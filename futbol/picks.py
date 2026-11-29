@@ -119,17 +119,21 @@ def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
 
     dfs(0, [], 1.0, 0.0)
     found.sort(key=lambda x: -x[0])
-    out, used = [], []
-    for logp, legs, odds in found:
-        ids = {(l["match_id"], l["market"], l["outcome"]) for l in legs}
-        if any(len(ids & u) > len(ids) // 2 for u in used):    # que las alternativas sean distintas
+    # Tres perfiles (idea tomada de la herramienta de Codex): la combinada más probable con
+    # exactamente 2, 3 y 4 selecciones dentro del rango de cuota. Más patas = más riesgo a igual
+    # cuota (el margen de la casa se acumula), así que la probabilidad baja de un perfil al siguiente.
+    out = []
+    for k in (2, 3, 4):
+        best = next(((lp, legs, odds) for lp, legs, odds in found if len(legs) == k), None)
+        if best is None:
             continue
-        used.append(ids)
+        _, legs, odds = best
         pr = float(np.prod([l["prob"] for l in legs]))
-        out.append({"legs": legs, "odds": float(odds), "prob": pr, "fair": 1 / pr})
-        if len(out) == n:
-            break
-    return out
+        out.append({"legs": legs, "odds": float(odds), "prob": pr, "fair": 1 / pr, "perfil": PROFILE[k]})
+    return out[:n]
+
+
+PROFILE = {2: "Conservadora", 3: "Equilibrada", 4: "Ambiciosa"}
 
 
 def _ah_profit(margin: np.ndarray, line: float, odds: float) -> np.ndarray:
