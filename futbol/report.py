@@ -166,6 +166,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .note { font-size: 13px; color: var(--muted); max-width: 75ch; margin: 0; }
 
 .pp { display: grid; gap: 4px; }
+.pp[hidden], section[hidden] { display: none !important; }
 .pp-btn { font: 600 13px var(--body); color: var(--surface); background: var(--accent); border: 0; border-radius: 8px;
   padding: 9px 12px; cursor: pointer; text-align: center; }
 .pp-btn:hover { filter: brightness(1.08); }
@@ -854,6 +855,59 @@ def progress_html() -> str:
 el número. La señal de que aprendemos es que la línea de esta temporada se mantenga por debajo de la referencia jornada tras jornada.</p>"""
 
 
+PROFILE = {"1": "Muy conservadora", "2": "Conservadora", "3": "Equilibrada", "4": "Ambiciosa"}
+
+
+def combos_played_html(mid: str, matches: pd.DataFrame) -> str:
+    """Combinadas propuestas antes del partido (las del partido y las de varios partidos que lo incluían),
+    con cada selección marcada como acertada o fallada y el resultado de la combinada."""
+    import json as _json
+    from .learning import settle_match
+    from .recap import pre_kickoff
+    p = db.query("SELECT rowid AS rid, run_id, created_at, ptype, match_id, legs, odds, prob, result, profit FROM picks "
+                 "WHERE kind='live' AND (ptype LIKE 'partido%' OR ptype LIKE 'combinada%') AND (match_id=? OR legs LIKE ?)",
+                 (mid, f"%{mid}%"))
+    if p.empty:
+        return ""
+    p["match_id"] = mid
+    p = pre_kickoff(p, matches)
+    if p.empty:
+        return ""
+    p = p[p.run_id == p.run_id.max()]
+    info = matches.set_index("match_id")
+    settled = {}
+
+    def leg_res(l):
+        m_ = l["match_id"]
+        if m_ not in settled:
+            row = info.loc[m_] if m_ in info.index else None
+            settled[m_] = settle_match(row) if row is not None and bool(row.played) else {}
+        return settled[m_].get((l["market"], l["outcome"]))
+
+    cards = []
+    for x in p.sort_values("ptype").itertuples():
+        legs = _json.loads(x.legs)
+        multi = x.ptype.startswith("combinada")
+        li = []
+        for l in legs:
+            r_ = leg_res(l)
+            ic, cl = {"win": ("✓", "res-win"), "lose": ("✗", "res-lose"), "void": ("↺", "nd")}.get(r_, ("·", "nd"))
+            who = (f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small>"
+                   if multi and l["match_id"] in info.index else "")
+            li.append(f"<div class='leg'><span><span class='{cl}'>{ic}</span> {e(_sel_label(l['market'], l['outcome']))}{who}</span>"
+                      f"<span class='num'>{pct(l['prob'])}</span></div>")
+        res = x.result if isinstance(x.result, str) else None
+        badge = ({"win": "<span class='chip ok'>Acertada</span>", "lose": "<span class='chip warn'>Fallada</span>",
+                  "void": "<span class='chip'>Nula</span>"}.get(res, "<span class='chip'>Pendiente de otros partidos</span>"))
+        gain = (f" · {'+' if x.profit > 0 else ''}{x.profit:.2f} u." if res in ("win", "lose") and x.profit == x.profit else "")
+        cards.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{PROFILE.get(x.ptype[-1], x.ptype)}{' · varios partidos' if multi else ''}</span>{badge}</div>
+  <div class="combo-head"><span class="big">@ {x.odds:.2f}</span><span class="sub">probabilidad {pct(x.prob)}{gain}</span></div>{''.join(li)}</div>""")
+    own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result == "win")
+    n_own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result in ("win", "lose"))
+    head = f"<p class='note'>Combinadas del partido acertadas: <b>{own} de {n_own}</b>. Propuestas antes del inicio.</p>" if n_own else ""
+    return f"<div class='panel'><h3>Combinadas propuestas</h3>{head}<div class='sgp'>{''.join(cards)}</div></div>"
+
+
 def cronica_html(r) -> str:
     """Crónica del analista: cómo pensábamos que sería el partido y cómo fue (lectura global, no solo datos)."""
     from . import analyst
@@ -968,6 +1022,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   {cronica_html(r)}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
     <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
+  {combos_played_html(r.match_id, matches) if not config.SEGUNDA else ''}
   {f'<div class="arch-embed" data-mid="{e(r.match_id)}"></div>' if r.played else ''}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
@@ -1448,7 +1503,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == config.LIGA else
          (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
         for lg, name in (("1", "Primera"), ("2", "Segunda")))
-    page = f"""<title>Laboratorio LaLiga</title>
+    page = f"""<title>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -1468,7 +1523,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 <section>
   <div class="sec-head"><h2>Partidos</h2>
-  <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
+  <p>{'Toca un partido para ver su análisis: forma, cara a cara, contexto, once probable y el signo para la quiniela.' if config.SEGUNDA else 'Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.'}</p></div>
   <div class="mlist">{list_html}</div>
   {('<div class="sec-head"><h2 style="font-size:22px">Ya jugados</h2><p>Qué dijimos y qué pasó.</p></div><div class="mlist">' + played_list + '</div>') if played_list else ''}
 </section>

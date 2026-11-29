@@ -62,5 +62,5 @@ BLEND_LOOKBACK = 760           # nº de predicciones evaluadas recientes para ap
 
 # Tarea "prepartido" que dispara el botón de cada partido del panel (fire_trigger)
 PREPARTIDO_TRIGGER = "trig_01J1kkB2ksKXhEQeVsCBQhRK"
-PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": os.environ.get("PANEL_URL_2", "")}
+PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u"}
 PANEL_URL = PANEL_URLS.get(LIGA, "")
