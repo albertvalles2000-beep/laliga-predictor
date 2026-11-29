@@ -136,7 +136,8 @@ def half_fractions(matches: pd.DataFrame, ref: pd.Timestamp) -> tuple[float, flo
 
 
 def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
-                 use_bajas: bool = False, mkt_w: dict | None = None) -> tuple[pd.DataFrame, dict]:
+                 use_bajas: bool = False, mkt_w: dict | None = None,
+                 auto: dict | None = None) -> tuple[pd.DataFrame, dict]:
     """Catálogo completo (probabilidad cruda) para cada partido de `target`.
     Si hay cuotas, 1X2 y +2,5 se combinan con el mercado según el peso aprendido."""
     piv = rows.pivot_table(index="match_id", columns=["model", "market", "outcome"], values="value")
@@ -157,7 +158,7 @@ def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
             pO = w * pO + (1 - w) * mm.mO
         lh, la = mk.fit_lambdas(pH, pA, pO, lam0)
         if use_bajas:
-            mh, ma, used = bajas.multipliers(r.home, r.away, r.date)
+            mh, ma, used = bajas.multipliers(r.home, r.away, r.date, (auto or {}).get(r.match_id))
             lh, la = lh * mh, la * ma
             if used:
                 bajas_used[r.match_id] = used
@@ -322,7 +323,7 @@ def settled_history() -> pd.DataFrame:
     """Todo el catálogo ya liquidado (backtest + última versión en vivo de cada partido)."""
     h = db.query("SELECT match_id, kind, created_at, market, outcome, prob_raw, prob, result "
                  "FROM catalog WHERE result IS NOT NULL")
-    live = h[h.kind == "live"].sort_values("created_at")
+    live = recap.pre_kickoff(h[h.kind == "live"], db.load_matches()).sort_values("created_at")
     live = live.drop_duplicates(["match_id", "market", "outcome"], keep="last")
     bt = h[(h.kind == "backtest") & ~h.match_id.isin(set(live.match_id))]
     return pd.concat([bt, live], ignore_index=True)
@@ -369,7 +370,22 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     bh = bh[(bh.model == "blend") & bh.market.isin(["1X2", "OU25"])].sort_values("created_at") \
         .drop_duplicates(["match_id", "market", "outcome"], keep="last")
     mkt_w = learn_market_weights(bh, matches)
-    cat, bajas_used = catalog_rows(rows, target, fh, fa, use_bajas=True, mkt_w=mkt_w)
+    auto, lineup_status = {}, {}
+    # Once confirmado desde ESPN: en el prepartido y, en cualquier predicción, para los partidos que
+    # empiezan en las próximas 3 h (así ninguna versión posterior pierde el ajuste por alineaciones).
+    try:
+        from . import espn
+        ko = recap.kickoff_utc(target)
+        now_utc = pd.Timestamp.now(tz="UTC")
+        season_start = matches[matches.season == matches.season.max()].date.min()
+        for (r, k) in zip(target.itertuples(), ko):
+            soon = k is not pd.NaT and now_utc - pd.Timedelta(hours=1) <= k <= now_utc + pd.Timedelta(hours=3)
+            if match_filter or hours_ahead is not None or soon:
+                b, st = espn.auto_bajas(r.home, r.away, k.tz_convert(None) if k is not pd.NaT else r.date, season_start)
+                auto[r.match_id], lineup_status[r.match_id] = b, st
+    except Exception as ex:
+        lineup_status = {mid: f"ESPN no disponible ({ex})" for mid in target.match_id}
+    cat, bajas_used = catalog_rows(rows, target, fh, fa, use_bajas=True, mkt_w=mkt_w, auto=auto)
     params = cat[cat.market == "_PARAM"]
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
                      params.assign(prob=params.prob_raw)], ignore_index=True)
@@ -390,6 +406,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                         [(run_id, k, a, b, n, created) for k, (a, b, n) in cal.items()])
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
             "safe": safe, "combos": combo_list, "values": vals, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "lineups": lineup_status,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}
 

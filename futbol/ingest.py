@@ -238,6 +238,14 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     df["referee"] = df["referee"].astype(object)
     df["time"] = df["time"].astype(object)
     df = apply_fixtures(df, refresh_current)
+    if refresh_current:   # resultados al momento desde ESPN para lo que football-data aún no tiene
+        try:
+            from . import espn
+            df, n = espn.fill_results(df, season_label(cur))
+            if n:
+                print(f"[ESPN] {n} resultados recientes añadidos")
+        except Exception as ex:   # ESPN es un complemento: si falla, se sigue sin él
+            print(f"[aviso] ESPN no disponible: {ex}")
     df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")
     df = df.drop_duplicates("match_id", keep="first")
     unknown = sorted(set(df.home) - KNOWN)

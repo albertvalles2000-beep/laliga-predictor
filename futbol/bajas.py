@@ -64,13 +64,18 @@ def active_for(team: str, match_date: pd.Timestamp) -> list[dict]:
     return [b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)]
 
 
-def multipliers(home: str, away: str, match_date: pd.Timestamp) -> tuple[float, float, list[dict]]:
-    """Factores multiplicativos para λ local y λ visitante."""
+def multipliers(home: str, away: str, match_date: pd.Timestamp,
+                extra: list[dict] | None = None) -> tuple[float, float, list[dict]]:
+    """Factores multiplicativos para λ local y λ visitante (bajas manuales + `extra`,
+    p. ej. las deducidas del once confirmado; sin duplicar jugadores)."""
     own = {home: 0.0, away: 0.0}
     opp = {home: 0.0, away: 0.0}
     used = []
     for team in (home, away):
-        for b in active_for(team, match_date):
+        items = active_for(team, match_date)
+        seen = {b["jugador"].lower() for b in items}
+        items += [b for b in (extra or []) if b["equipo"] == team and b["jugador"].lower() not in seen]
+        for b in items:
             o, r = IMPACT[(b["pos"], b["importancia"])]
             own[team] += o
             opp[team] += r
