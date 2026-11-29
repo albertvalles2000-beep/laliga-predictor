@@ -336,6 +336,10 @@ def rebuild_backtest_picks(lo: float = 2.0, hi: float = 4.0, verbose: bool = Tru
     db.clear_table_kind("picks", "backtest")
     db.append("picks", allp[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
                              "result", "profit"]])
+    try:   # corrección de la probabilidad conjunta de las combinadas del partido con el histórico
+        picks.fit_sgp_calibration()
+    except Exception as ex:
+        print(f"[aviso] calibración de combinadas: {ex}")
     return allp
 
 

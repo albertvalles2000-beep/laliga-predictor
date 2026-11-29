@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** partido igualado (Celta 38 %, empate 25 %, Villarreal 37 %), con goles en los dos lados (al menos 2), tarjetas del Villarreal por el duelo de su banda derecha con Javi Galán y un árbitro que saca 6,1 por partido, y un Villarreal con más balón, al menos 11 tiros y al menos 4 córners.\n\n**Resultado:** 1-2 (1-1 al descanso). Goles: Mikautadze de penalti (3'), Jutglà (30') y Mikautadze (54'). Tiros 11-5, a puerta 3-2, posesión 59 %-41 % para el Celta, córners 3-2, faltas 14-15, tarjetas 1-6 (Villarreal: Comesaña, Mikautadze, Gueye, Mouriño, Macià y Ayoze; Celta: Marcos Alonso).\n\n**Comparación:** se cumplieron las tesis de goles (3 en total, marcaron los dos) y las de tarjetas (6 del Villarreal, 7 en total). Fallaron las tres de volumen del Villarreal: hizo 5 tiros (esperábamos al menos 11), 2 córners (al menos 4) y tuvo el 41 % del balón en lugar de dominar. Con el 0-1 en el minuto 3, el Villarreal jugó por detrás del balón todo el partido; las tesis de volumen dependían de un guion que el penalti cambió. El resultado (37 %) era tan probable como la victoria local. Tres de las cuatro combinadas del partido fallaron por llevar al Celta como no perdedor (doble oportunidad 1X o empate no válido local).",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Al menos 2 goles: 3.",
+    "Marcaron los dos equipos.",
+    "Villarreal con al menos 2 tarjetas: 6.",
+    "Al menos 5 tarjetas en total: 7."
+  ],
+  "fallamos": [
+    "Villarreal con al menos 11 tiros: 5.",
+    "Villarreal con al menos 4 córners: 2.",
+    "Javi Galán con al menos 2 faltas recibidas: 1.",
+    "Tres combinadas del partido con el Celta como no perdedor."
+  ],
+  "match_id": "2026-27_CeltadeVigo_Villarreal",
+  "created_at": "2026-11-29T19:51:37.900433+00:00",
+  "sha256": "4ca574814ebbd72f2d396d527e7a3a867d7748d4212f37d589d3c2e5a51db738"
+}
