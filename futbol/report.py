@@ -300,6 +300,14 @@ details.panel > summary { font-size: 14px; }
 .fr-G { background: var(--good); } .fr-E { background: var(--draw); } .fr-P { background: var(--bad); }
 .qtab td.qs { background: color-mix(in srgb, var(--good) 22%, transparent); font-weight: 700; }
 .chip.small { font-size: 10px; padding: 1px 6px; }
+.jnav { display: flex; gap: 8px; align-items: center; }
+.jnav button { font: 700 18px var(--body); width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); cursor: pointer; }
+.jnav button:disabled { opacity: .35; cursor: default; }
+.jnav select { font: 600 15px var(--body); height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); }
+.jd { display: grid; gap: 12px; }
+.jd[hidden] { display: none !important; }
 .arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--fg); min-height: 44px; }
@@ -611,6 +619,84 @@ def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios") -> 
 </div>"""
 
 
+JD: dict = {}   # filas por jornada (por jugar / jugadas) para el navegador de jornadas
+
+
+def _n(x, d=0):
+    return f"{x:.{d}f}"
+
+
+def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
+    """Análisis global de una jornada: lo jugado frente a lo esperado y lo que queda por jugar."""
+    from . import jornadas
+    parts = []
+    rr = R[R.jornada == md] if R is not None and not R.empty else pd.DataFrame()
+    S = jornadas.summarize(rr) if not rr.empty else {}
+    if S:
+        line = lambda lab, ok, n, ex: (f"<li><b>{lab}:</b> {ok} de {n} (esperábamos {ex:.1f})</li>" if n else "")
+        sor = " · ".join(f"{e(x['partido'])} ({pct(x['p_real'])} al resultado)" for x in S["sorpresas"] if x["p_real"] < 0.35)
+        parts.append(f"""<h4 class='an-h'>Jugado con pronóstico previo: {S['partidos']} partido{'s' if S['partidos'] != 1 else ''}</h4><ul class='news'>
+{line('Ganó el favorito', S['fav_ok'], S['partidos'], S['fav_exp'])}{line('Tesis del analista', S['tesis_ok'], S['tesis_n'], S['tesis_exp'])}
+{line('Combinadas del partido', S['combos_ok'], S['combos_n'], S['combos_exp'])}{line('Mercados seguros', S['seguros_ok'], S['seguros_n'], S['seguros_exp'])}
+{('<li><b>Resultados inesperados:</b> ' + sor + '</li>') if sor else ''}</ul>
+<p class='note'>Con tan pocos partidos, quedar por encima o por debajo de lo esperado es sobre todo azar; la tendencia se ve en el balance de todas las jornadas.</p>""")
+    prev = [x for x in J.get("prev", []) if x[2] == x[2]]
+    if prev:
+        def fav(x):
+            ps = {"1": x[2], "X": x[3], "2": x[4]}
+            k = max(ps, key=ps.get)
+            return k, ps[k]
+        clear = [f"{e(x[0])} – {e(x[1])} ({fav(x)[0]} {pct(fav(x)[1])})" for x in sorted(prev, key=lambda x: -fav(x)[1]) if fav(x)[1] >= 0.6]
+        openm = [f"{e(x[0])} – {e(x[1])}" for x in prev if fav(x)[1] < 0.45]
+        parts.append(f"""<h4 class='an-h'>Por jugar: {len(prev)} partido{'s' if len(prev) != 1 else ''}</h4><ul class='news'>
+<li><b>Favoritos claros (60 % o más):</b> {', '.join(clear) or 'ninguno'}</li>
+<li><b>Partidos más abiertos (ningún signo llega al 45 %):</b> {', '.join(openm) or 'ninguno'}</li></ul>""")
+    return "".join(parts) or "<p class='note'>Sin datos de esta jornada todavía.</p>"
+
+
+def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
+    """(navegador de jornadas con su análisis, balance de todas las jornadas)."""
+    from . import jornadas
+    if not JD:
+        return "", ""
+    mds = sorted(JD)
+    pending = [m for m in mds if JD[m]["up"]]
+    default = min(pending) if pending else max(mds)
+    opts = "".join(f"<option value='{m}'{' selected' if m == default else ''}>Jornada {m}</option>" for m in mds)
+    blocks = []
+    for m in mds:
+        J = JD[m]
+        blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
+  <div class="panel"><h3>Análisis de la jornada {m}</h3>{jornada_summary(m, J, R)}</div>
+  {('<h4 class="an-h">Por jugar</h4><div class="mlist">' + ''.join(J['up']) + '</div>') if J['up'] else ''}
+  {('<h4 class="an-h">Jugados · qué dijimos y qué pasó</h4><div class="mlist">' + ''.join(J['done']) + '</div>') if J['done'] else ''}
+</div>""")
+    nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada">
+  <button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
+  <select id="jsel" aria-label="Jornada">{opts}</select>
+  <button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div>{''.join(blocks)}"""
+    bal = ""
+    if R is not None and not R.empty:
+        rows = []
+        for m, g in R.groupby("jornada"):
+            S = jornadas.summarize(g)
+            c = lambda ok, n, ex: f"{ok}/{n} <span class='nd'>({ex:.1f})</span>" if n else "–"
+            rows.append(f"<tr><td class='l'>Jornada {m}</td><td>{S['partidos']}</td><td>{c(S['fav_ok'], S['partidos'], S['fav_exp'])}</td>"
+                        f"<td>{c(S['tesis_ok'], S['tesis_n'], S['tesis_exp'])}</td><td>{c(S['combos_ok'], S['combos_n'], S['combos_exp'])}</td>"
+                        f"<td>{c(S['seguros_ok'], S['seguros_n'], S['seguros_exp'])}</td></tr>")
+        T = jornadas.summarize(R)
+        c = lambda ok, n, ex: f"<b>{ok}/{n}</b> <span class='nd'>({ex:.1f})</span>" if n else "–"
+        rows.append(f"<tr><td class='l'><b>Total</b></td><td><b>{T['partidos']}</b></td><td>{c(T['fav_ok'], T['partidos'], T['fav_exp'])}</td>"
+                    f"<td>{c(T['tesis_ok'], T['tesis_n'], T['tesis_exp'])}</td><td>{c(T['combos_ok'], T['combos_n'], T['combos_exp'])}</td>"
+                    f"<td>{c(T['seguros_ok'], T['seguros_n'], T['seguros_exp'])}</td></tr>")
+        bal = ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Jornada</th><th>Partidos</th><th>Ganó el favorito</th><th>Tesis</th>"
+               "<th>Combinadas del partido</th><th>Mercados seguros</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
+               "<p class='note'>Cumplidos / total y, entre paréntesis, lo esperado según las probabilidades que dimos antes de cada partido. "
+               "Solo cuentan pronósticos emitidos antes del inicio. Si lo cumplido se mantiene cerca de lo esperado, el modelo está bien "
+               "calibrado; para saber si ganamos dinero hace falta además comparar con las cuotas reales.</p>")
+    return nav, bal
+
+
 def match_views(res) -> tuple[str, str]:
     """(lista con mini resumen por partido, fichas completas de cada partido)."""
     from .features import LAST
@@ -678,6 +764,10 @@ def match_views(res) -> tuple[str, str]:
   <span class="mpick">{top_txt}<span class="mchips">{"".join(chips)}</span></span>
   <span class="mgo" aria-hidden="true">›</span>
 </a>""")
+        if r.matchday == r.matchday:
+            jd_ = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
+            jd_["up"].append(rows[-1])
+            jd_["prev"].append((r.home, r.away, h, dr, a))
         # ---------- ficha completa
         lu = LAST.get("lineups", {}).get(r.match_id)
         if lu:
@@ -997,6 +1087,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <span class="mscore">{e(status)}</span>
   <span class="mpick"><span class="rk">Qué dijimos y qué pasó</span><span class="mchips">{chip}</span></span>
   <span class="mgo" aria-hidden="true">›</span></a>""")
+        JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})["done"].append(rows[-1])
         d = det.get(r.match_id)
         body = []
         if d:
@@ -1255,6 +1346,28 @@ def misses_table(mi: pd.DataFrame) -> str:
     out.append("</tbody></table></div>")
     return "".join(out)
 
+
+JORNADAS_JS = r"""
+<script>
+(() => {
+  const sel = document.getElementById("jsel"); if (!sel) return;
+  const blocks = Array.from(document.querySelectorAll(".jd"));
+  const btn = d => document.querySelector(`.jnav button[data-d="${d}"]`);
+  const show = v => {
+    blocks.forEach(b => { b.hidden = b.dataset.jd !== v; });
+    sel.value = v;
+    const i = sel.selectedIndex;
+    btn(-1).disabled = i <= 0; btn(1).disabled = i >= sel.options.length - 1;
+  };
+  sel.addEventListener("change", () => show(sel.value));
+  document.querySelectorAll(".jnav button").forEach(b => b.addEventListener("click", () => {
+    const i = sel.selectedIndex + Number(b.dataset.d);
+    if (i >= 0 && i < sel.options.length) show(sel.options[i].value);
+  }));
+  show(sel.value);
+})();
+</script>
+"""
 
 ARCHIVE_JS = (config.ROOT / "futbol" / "archive_view.js").read_text(encoding="utf-8")
 
@@ -1517,6 +1630,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     seg_txt = (f"{pct(seg.acierto.iloc[0], 1)}" if len(seg) else "–")
     seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
     stale = (f"<span class='chip warn'>{res['stale_count']} sin resultado aún</span>" if res["stale_count"] else "")
+    JD.clear()
     list_html, details_html = match_views(res)
     try:
         played_list, played_details = played_views(matches, res)
@@ -1524,6 +1638,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         print(f"[aviso] vista de jugados: {ex}")
         played_list, played_details = "", ""
     details_html += played_details + '<section class="detail" id="archivo-ver" hidden></section>'
+    try:   # navegador de jornadas, análisis de cada jornada y balance acumulado
+        from . import jornadas as _jor
+        _R = _jor.records(matches, res.get("autopsy"))
+        jnav_html, bal_html = jornadas_html(_R)
+    except Exception as ex:
+        print(f"[aviso] jornadas: {ex}")
+        jnav_html, bal_html = "", ""
     try:   # archivo de la temporada en curso (el resto se genera con `python -m futbol archivo`)
         from . import archive
         cur = matches[matches.played].season.max()
@@ -1549,7 +1670,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 {('<p class="note">El tablero de la quiniela (15 partidos, dobles, Pleno al 15 y el análisis de tu quiniela) está en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
 
-<section>
+<section id="jornadas">
+  <div class="sec-head"><h2>Jornadas</h2>
+  <p>{'Toca un partido para ver su análisis: forma, cara a cara, contexto, once probable y el signo para la quiniela.' if config.SEGUNDA else 'Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.'}</p></div>
+  {jnav_html}
+</section>
+{('<section id="balance"><div class="sec-head"><h2>Balance de todas las jornadas</h2><p>Lo cumplido frente a lo esperado en cada jornada con pronóstico en vivo, y el total.</p></div>' + bal_html + '</section>') if bal_html else ''}
+
+<section hidden>
   <div class="sec-head"><h2>Partidos</h2>
   <p>{'Toca un partido para ver su análisis: forma, cara a cara, contexto, once probable y el signo para la quiniela.' if config.SEGUNDA else 'Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.'}</p></div>
   <div class="mlist">{list_html}</div>
@@ -1635,7 +1763,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
-""" + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + JORNADAS_JS + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
