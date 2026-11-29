@@ -367,6 +367,31 @@ def cmd_analisis(args):
     print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
 
 
+def cmd_cronica(args):
+    """Guarda la crónica posterior al partido (cómo pensábamos que sería y cómo fue)."""
+    from . import analyst
+    from .teams import canonical
+    m = db.load_matches()
+    m = m[m.played].sort_values("date", ascending=False)
+    q = args.partido.lower()
+    hit = m[m.match_id.str.lower().str.contains(q.replace(" ", "")) |
+            m.apply(lambda r: q in f"{r.home} - {r.away}".lower() or q in r.home.lower() or q in r.away.lower(), axis=1)]
+    if hit.empty:
+        print("No encuentro un partido jugado con ese nombre.")
+        return
+    r = hit.iloc[0]
+    doc = json.loads(open(args.fichero, encoding="utf-8").read())
+    path = analyst.save_cronica(r.match_id, doc)
+    print(f"Crónica de {r.home} - {r.away} guardada y sellada: {path}")
+
+
+def cmd_archivo(args):
+    """Regenera el archivo de partidos jugados del panel (reports/archivo/*.json)."""
+    from . import archive
+    idx = archive.build(args.temporadas or None)
+    print(f"Archivo: {len(idx['m'])} partidos.")
+
+
 def cmd_autopsia(args):
     """Comprueba las tesis de las previas de partidos ya jugados."""
     from . import analyst
@@ -482,6 +507,10 @@ def main(argv=None):
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
+    s = sub.add_parser("cronica", help="crónica posterior: cómo pensábamos que sería el partido y cómo fue")
+    s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_cronica)
+    s = sub.add_parser("archivo", help="regenera el archivo de partidos jugados del panel")
+    s.add_argument("temporadas", nargs="*"); s.set_defaults(f=cmd_archivo)
     s = sub.add_parser("cuotas-b365", help="importa las cuotas de bet365 apuntadas en el panel y re-ajusta")
     s.add_argument("archivo", nargs="?"); s.set_defaults(f=cmd_cuotas_b365)
     s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')

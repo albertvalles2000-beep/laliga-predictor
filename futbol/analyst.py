@@ -142,6 +142,45 @@ def save(match_id: str, doc: dict) -> str:
     return str(path)
 
 
+CRONICAS = config.DATA_DIR / "cronicas"
+
+
+def save_cronica(match_id: str, doc: dict) -> str:
+    """Crónica posterior al partido: cómo pensábamos que sería y cómo fue (lectura global).
+    {"cronica": markdown, "veredicto": "acertada|parcial|errada", "acertamos": [...], "fallamos": [...]}"""
+    errs = []
+    if not isinstance(doc.get("cronica"), str) or len(doc["cronica"]) < 80:
+        errs.append("falta 'cronica' (texto de al menos unas líneas)")
+    if doc.get("veredicto") not in ("acertada", "parcial", "errada"):
+        errs.append("'veredicto' debe ser acertada, parcial o errada")
+    for k in ("acertamos", "fallamos"):
+        if k in doc and not (isinstance(doc[k], list) and all(isinstance(x, str) for x in doc[k])):
+            errs.append(f"'{k}' debe ser una lista de frases")
+    m = db.load_matches()
+    row = m[m.match_id == match_id]
+    if row.empty or not bool(row.played.iloc[0]):
+        errs.append("el partido aún no tiene resultado")
+    if errs:
+        raise ValueError("; ".join(errs))
+    CRONICAS.mkdir(parents=True, exist_ok=True)
+    doc = {k: doc[k] for k in ("cronica", "veredicto", "acertamos", "fallamos") if k in doc}
+    doc.update(match_id=match_id, created_at=pd.Timestamp.now(tz="UTC").isoformat())
+    doc["sha256"] = hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    path = CRONICAS / f"{match_id}.json"
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+    return str(path)
+
+
+def load_cronica(match_id: str) -> dict | None:
+    path = CRONICAS / f"{match_id}.json"
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
 def load_all() -> list[dict]:
     if not DIR.exists():
         return []
