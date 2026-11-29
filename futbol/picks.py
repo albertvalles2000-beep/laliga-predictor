@@ -318,6 +318,16 @@ def _clean(legs: list) -> list:
     return [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
 
 
+def _builder_odds(j: float, legs: list) -> float:
+    """Cuota de «crear apuesta» estilo bet365: producto de las cuotas de cada selección (cada una con su margen)
+    corregido por la correlación (prob. conjunta frente al producto de probabilidades). El margen se acumula
+    por selección, como en la casa."""
+    from . import b365
+    ratio = float(np.prod([1 / (l["prob"] * l["odds"]) for l in legs]))
+    extra = b365.factors().get("crear_apuesta", {"factor": 1.0})["factor"]
+    return float(1 / (j * ratio * extra))
+
+
 def _sgp_odds(j: float) -> float:
     """Cuota de «crear apuesta» estilo bet365 para una probabilidad conjunta j."""
     from . import b365
@@ -329,7 +339,7 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
     """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
     conservadora, equilibrada, ambiciosa), la más probable de cada tramo (ver _sgp_found)."""
     found = _sgp_found(cm, max_legs) if found is None else found
-    od = _sgp_odds(np.array([j for j, _ in found])) if found else []
+    od = [_builder_odds(j, legs) for j, legs in found]
     out = []
     for name, a, b in profile_bands(lo, hi):
         band = [(j, legs) for (j, legs), o in zip(found, od) if a <= o < b or (b == hi and a <= o <= hi)]
@@ -337,7 +347,7 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
             continue
         j, legs = max(band, key=lambda x: x[0])
         clean = _clean(legs)
-        out.append({"legs": clean, "odds": _sgp_odds(j), "prob": float(j), "fair": float(1 / j),
+        out.append({"legs": clean, "odds": _builder_odds(j, legs), "prob": float(j), "fair": float(1 / j),
                     "perfil": name, "tramo": (round(a, 2), round(b, 2)), "mismo_partido": True,
                     "prob_si_independientes": float(np.prod([l["prob"] for l in legs]))})
     return out
@@ -376,13 +386,13 @@ def _leg_json(l: dict, with_match: bool = False) -> list:
 def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 6) -> list[dict]:
     """Para cada cuota objetivo de LADDER, hasta k combinadas del mismo partido distintas, las más probables."""
     found = _sgp_found(cm) if found is None else found
-    od = _sgp_odds(np.array([j for j, _ in found])) if found else []
+    od = [_builder_odds(j, legs) for j, legs in found]
     out = []
     for t, a, b in _ladder_bands():
         band = sorted([(j, legs) for (j, legs), o in zip(found, od) if a <= o < b], key=lambda x: -x[0])
         sel = _pick_diverse(band, lambda x: frozenset((l["market"], l["outcome"]) for l in x[1]), k)
         if sel:
-            out.append({"t": t, "o": [{"odds": round(float(_sgp_odds(j)), 2), "prob": round(j, 4),
+            out.append({"t": t, "o": [{"odds": round(_builder_odds(j, legs), 2), "prob": round(j, 4),
                                        "legs": [_leg_json(l) for l in legs]} for j, legs in sel]})
     return out
 
