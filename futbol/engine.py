@@ -121,7 +121,7 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
                       (feats.season.str[:4].astype(int) >= config.FIRST_TRAIN_SEASON)]
         from . import cache
         from .ml import TARGET_GROUPS
-        k = cache.key("ml-v2", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
+        k = cache.key("ml-v3", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
                       len(train.columns), sorted(TARGET_GROUPS.items()))
         ml = cache.get("ml", k)
         if ml is None:

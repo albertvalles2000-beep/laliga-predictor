@@ -26,6 +26,11 @@ REG_PARAMS = dict(objective="poisson", n_estimators=200, learning_rate=0.03, num
                   min_child_samples=100, reg_lambda=5.0, subsample=0.8, subsample_freq=1,
                   colsample_bytree=0.5, random_state=0, verbose=-1)
 RECENCY_HALF_LIFE_DAYS = 5 * 365
+# Validado 2023-26 (entrenar con lo anterior a cada temporada y predecirla): acortar la vida media
+# EMPEORA casi todos los mercados (1X2, córners, tarjetas, tiros), porque lo reciente ya entra por las
+# variables (forma, Elo, estilo, once, bajas) y más historia enseña mejor cómo se traducen. Excepción
+# consistente en las tres temporadas: más/menos 2,5 goles, mejor con 2 años.
+HALF_LIFE_BY = {"over25": 2 * 365}
 
 # estadística -> cómo se calcula a partir de las columnas del partido
 STATS = {
@@ -99,8 +104,9 @@ class MLModels:
         age = (ref_date - train.date).dt.days.to_numpy(float)
         w = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
         Xc = lambda name: train[self.cols_by[name]].to_numpy(float)
+        wt = lambda name: 0.5 ** (age / HALF_LIFE_BY.get(name, RECENCY_HALF_LIFE_DAYS))
         for name in ("result", "over25", "btts"):
-            self.models[name] = lgb.LGBMClassifier(**CLF_PARAMS).fit(Xc(name), t[name], sample_weight=w)
+            self.models[name] = lgb.LGBMClassifier(**CLF_PARAMS).fit(Xc(name), t[name], sample_weight=wt(name))
         for name in STATS:
             y = t[name].to_numpy(float)
             ok = ~np.isnan(y)

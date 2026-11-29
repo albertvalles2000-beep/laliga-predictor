@@ -263,6 +263,24 @@ details.panel > summary { font-size: 14px; }
 .chips.small .chip { font-size: 11px; padding: 2px 8px; }
 .mrow.done { opacity: .95; }
 .mscore { font-family: var(--display); font-size: 26px; font-weight: 700; }
+.up { color: var(--good); font-weight: 600; } .down { color: var(--bad); font-weight: 600; }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 8px; }
+.chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; font-size: 13px; }
+.chart .lg { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; color: var(--muted); font-size: 12px; }
+.chart .lg i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--accent); margin-right: -6px; }
+.chart .lg i.s2 { border-top: 2px dashed var(--muted); }
+.chart .lg i.s3 { width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .ch-narrow { display: none; }
+@media (max-width: 600px) { .chart .ch-wide { display: none; } .chart .ch-narrow { display: block; } }
+.panel { align-content: start; }
+.chart .g { stroke: var(--line); stroke-width: 1; }
+.chart .ref { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
+.chart .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.chart .sm { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.chart .lv { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+.chart .hit { fill: transparent; }
+.chart .pt:hover .sm, .chart .pt:hover .lv { r: 7; }
 .arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--fg); min-height: 44px; }
@@ -592,6 +610,79 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota ≈bet365: estimación de lo que daría "
             "su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
+
+
+def progress_html() -> str:
+    """Sección «¿Estamos mejorando?» (ver progress.py)."""
+    from . import progress
+    try:
+        P = progress.compute()
+        T = progress.theses()
+    except Exception as ex:
+        return f"<p class='note'>Sin métricas de evolución ({e(str(ex))}).</p>"
+    if not P:
+        return ""
+    f3 = lambda x: "–" if x is None else f"{x:.3f}"
+    ref = P["ref_b"]
+    def delta(x):
+        if x is None:
+            return ""
+        d = (ref - x) / ref
+        return (f"<span class='up'>▲ {100 * d:.0f} % mejor</span>" if d > 0.01 else
+                f"<span class='down'>▼ {100 * -d:.0f} % peor</span>" if d < -0.01 else "<span class='nd'>= igual</span>")
+    few = P["n_vivo"] < 80
+    tiles = f"""<div class="stat-row">
+  <div class="stat"><span class="v">{f3(P['temporada_b'])}</span><span class="l">error medio esta temporada (simulado) · referencia {f3(ref)} {delta(P['temporada_b'])}</span></div>
+  <div class="stat"><span class="v">{f3(P['vivo_b'])}</span><span class="l">error en vivo · {P['n_vivo']} partido{'s' if P['n_vivo'] != 1 else ''} {delta(P['vivo_b'])}{' · aún muy pocos para sacar conclusiones' if few else ''}</span></div>
+  {f'<div class="stat"><span class="v">{pct(T["acierto"])}</span><span class="l">acierto de las tesis del analista con confianza media {pct(T["confianza"])} · {T["n"]} tesis en {T["partidos"]} partido{"s" if T["partidos"] != 1 else ""}</span></div>' if T else ''}
+</div>"""
+    # gráfica: error por jornada con la referencia
+    J = [j for j in P["jornadas"] if j["matchday"] is not None]
+    svg = ""
+    def chart(W, H, L, R, Tm, B, every):
+        ys = [j["b"] for j in J] + [ref]
+        lo, hi = min(ys) * 0.95, max(ys) * 1.05
+        X = lambda i: L + (W - L - R) * i / (len(J) - 1)
+        Y = lambda v: Tm + (H - Tm - B) * (1 - (v - lo) / (hi - lo))
+        pts = " ".join(f"{X(i):.1f},{Y(j['b']):.1f}" for i, j in enumerate(J))
+        ticks = np.linspace(lo, hi, 4)
+        grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/>"
+                       f"<text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>{t:.3f}</text>" for t in ticks)
+        xl = "".join(f"<text x='{X(i):.1f}' y='{H - 10}' text-anchor='middle'>J{j['matchday']}</text>"
+                     for i, j in enumerate(J) if i % every == 0 or i == len(J) - 1)
+        dots = "".join(f"<g class='pt'><circle cx='{X(i):.1f}' cy='{Y(j['b']):.1f}' r='12' class='hit'/>"
+                       f"<circle cx='{X(i):.1f}' cy='{Y(j['b']):.1f}' r='{5 if j['live'] else 4}' class='{'lv' if j['live'] else 'sm'}'/>"
+                       f"<title>Jornada {j['matchday']}: error {j['b']:.3f} en {j['n']} partidos"
+                       f"{(' (' + str(j['live']) + ' en vivo)') if j['live'] else ' (simulado)'}</title></g>" for i, j in enumerate(J))
+        return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Error medio por jornada frente a la referencia de temporadas anteriores">{grid}'
+                f'<line x1="{L}" x2="{W - R}" y1="{Y(ref):.1f}" y2="{Y(ref):.1f}" class="ref"/>'
+                f'<polyline points="{pts}" class="ln"/>{dots}{xl}</svg>')
+    if len(J) >= 2:
+        svg = f"""<figure class="chart"><figcaption><b>Error medio por jornada · {e(P['temporada'])}</b>
+  <span class="lg"><i class="s1"></i>Esta temporada <i class="s2"></i>Referencia {e(P['referencia'][0])} a {e(P['referencia'][-1])} <i class="s3"></i>Con partidos en vivo</span></figcaption>
+<div class="ch-wide">{chart(640, 220, 44, 12, 14, 30, 1 if len(J) <= 20 else 2)}</div>
+<div class="ch-narrow">{chart(340, 210, 40, 10, 12, 28, max(1, len(J) // 5))}</div>
+<p class="note">Más abajo es mejor. Cada punto es la media de las ~312 predicciones de los partidos de esa jornada. Pasa el dedo o el ratón por un punto para ver el detalle.</p></figure>"""
+    fam = "".join(
+        f"<tr><td class='l'>{e(f['grupo'])}</td><td>{f3(f['ref'])}</td><td>{f3(f['temporada'])}</td>"
+        f"<td>{f3(f['vivo'])}{(' <span class=nd>(' + str(f['n_vivo']) + ')</span>') if f['n_vivo'] else ''}</td>"
+        f"<td class='l'>{('<span class=up>▲ mejor</span>' if f['temporada'] is not None and f['temporada'] < f['ref'] * 0.99 else '<span class=down>▼ peor</span>' if f['temporada'] is not None and f['temporada'] > f['ref'] * 1.01 else '<span class=nd>=</span>')}</td></tr>"
+        for f in P["familias"])
+    cal = "".join(
+        f"<tr><td class='l'>{e(c['tramo'])}</td><td>{pct(c['pred'])}</td><td>{pct(c['real'])} <span class='nd'>({c['n']})</span></td>"
+        f"<td>{pct(c['real_vivo']) if c['n_vivo'] else '–'}{(' <span class=nd>(' + str(c['n_vivo']) + ')</span>') if c['n_vivo'] else ''}</td></tr>"
+        for c in P["calibracion"])
+    return f"""{tiles}{svg}
+<div class="two">
+  <div class="panel"><h3>Por tipo de mercado</h3><div class="tbl-wrap"><table><thead><tr><th class="l">Mercado</th><th>Referencia</th>
+    <th>Esta temporada</th><th>En vivo (n)</th><th class="l">Tendencia</th></tr></thead><tbody>{fam}</tbody></table></div>
+    <p class="note">Error medio (Brier): más bajo es mejor. La tendencia compara esta temporada con las tres anteriores.</p></div>
+  <div class="panel"><h3>Cuando decimos X %, ¿se cumple X %?</h3><div class="tbl-wrap"><table><thead><tr><th class="l">Decimos</th><th>Media</th>
+    <th>Se cumple (temporada)</th><th>En vivo</th></tr></thead><tbody>{cal}</tbody></table></div>
+    <p class="note">Bien calibrado = la columna «se cumple» parecida a «media». En vivo hay todavía muy pocas selecciones.</p></div>
+</div>
+<p class="note">Cómo leerlo: con menos de 80-100 partidos en vivo las diferencias son sobre todo ruido; un solo partido bueno o malo mueve mucho
+el número. La señal de que aprendemos es que la línea de esta temporada se mantenga por debajo de la referencia jornada tras jornada.</p>"""
 
 
 def cronica_html(r) -> str:
@@ -1202,6 +1293,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
   <div class="mlist">{list_html}</div>
   {('<div class="sec-head"><h2 style="font-size:22px">Ya jugados</h2><p>Qué dijimos y qué pasó.</p></div><div class="mlist">' + played_list + '</div>') if played_list else ''}
+</section>
+
+<section id="mejora">
+  <div class="sec-head"><h2>¿Estamos mejorando?</h2>
+  <p>Lo que mide si el laboratorio aprende de verdad: el error de las predicciones jornada a jornada frente a las temporadas
+  anteriores, por tipo de mercado, la calibración y el acierto de las tesis del analista.</p></div>
+  {progress_html()}
 </section>
 
 <section id="archivo-sec">
