@@ -364,7 +364,7 @@ def _leg_json(l: dict, with_match: bool = False) -> list:
     return [lab, round(float(l["prob"]), 3)]
 
 
-def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 3) -> list[dict]:
+def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 6) -> list[dict]:
     """Para cada cuota objetivo de LADDER, hasta k combinadas del mismo partido distintas, las más probables."""
     found = _sgp_found(cm) if found is None else found
     out = []
@@ -382,7 +382,7 @@ def sgp_both(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0) -> tuple[list[d
     return same_match_combos(cm, lo, hi, found=found), sgp_ladder(cm, found)
 
 
-def combo_ladder(pool: pd.DataFrame, k: int = 3, per_match: int = 4, max_legs: int = 4) -> list[dict]:
+def combo_ladder(pool: pd.DataFrame, k: int = 6, per_match: int = 4, max_legs: int = 4) -> list[dict]:
     """Escalera de combinadas entre partidos (una selección por partido) para el generador del panel."""
     if pool.empty:
         return []

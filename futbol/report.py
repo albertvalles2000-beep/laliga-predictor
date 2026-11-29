@@ -136,6 +136,18 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .combo-head .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .leg { font-size: 13px; display: grid; grid-template-columns: 1fr auto; gap: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
 .leg small { display: block; color: var(--muted); }
+.leg .num { display: inline-flex; align-items: center; gap: 6px; }
+.leg-x { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 12px; line-height: 1;
+  width: 24px; height: 24px; border-radius: 50%; }
+.leg-x:hover, .leg-x:focus-visible { background: var(--line); color: var(--bad); }
+.cb-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding-top: 8px; }
+.cb-ctl button { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 32px; }
+.cb-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+.cb-msg { font-size: 12px; color: var(--muted); }
+.cb-ex { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-ex button { font: 12px var(--body); border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px;
+  padding: 3px 9px; cursor: pointer; text-decoration: line-through; }
 .res-win { color: var(--good); font-weight: 700; } .res-lose { color: var(--bad); font-weight: 700; } .res-void { color: var(--muted); }
 .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 2px; }
@@ -373,7 +385,8 @@ def gen_html(data: list, gid: str, multi: bool = False) -> str:
   </div>
   <div class="gen-meter" aria-hidden="true"><i></i></div>
   <div class="gen-out" aria-live="polite"></div>
-  <script type="application/json">{js}</script>
+  <div class="cb-ex"></div>
+  <script type="application/json" id="lad-{gid}">{js}</script>
 </div>"""
 
 
@@ -495,7 +508,7 @@ def match_views(res) -> tuple[str, str]:
       <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
     </div>
   </div>
-  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []))}{gen_html(lad.get(r.match_id), sid + "-gen")}</div>
+  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None)}{gen_html(lad.get(r.match_id), sid + "-gen")}</div>
   {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
@@ -505,17 +518,30 @@ def match_views(res) -> tuple[str, str]:
     return "\n".join(rows), "\n".join(details)
 
 
-def sgp_html(lst: list[dict]) -> str:
+def _leg_x(key: str) -> str:
+    return (f'<button type="button" class="leg-x" data-key="{e(key)}" title="Quitar esta selección" '
+            f'aria-label="Quitar {e(key)}">✕</button>')
+
+
+def _cb_ctl(gid: str | None) -> str:
+    if not gid:
+        return ""
+    return ("<div class='cb-ex'></div><div class='cb-ctl'><button type='button' class='cb-swap'>↻ Cambiar combinada</button>"
+            "<button type='button' class='cb-reset' hidden>Volver a la recomendada</button><span class='cb-msg' aria-live='polite'></span></div>")
+
+
+def sgp_html(lst: list[dict], gid: str | None = None) -> str:
     """Las cuatro combinadas del mismo partido (una por escalón de riesgo)."""
     if not lst:
         return "<p class='note'>No hay combinaciones del partido en los tramos de cuota.</p>"
     out = []
     for cb in lst:
         legs = "".join(f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}</span>"
-                       f"<span class='num'>{pct(l['prob'])}</span></div>" for l in cb["legs"])
-        out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
+                       f"<span class='num'>{pct(l['prob'])}{_leg_x(_sel_label(l['market'], l['outcome'])) if gid else ''}</span></div>"
+                       for l in cb["legs"])
+        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
-  {legs}</div>""")
+  {legs}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota estimada con el margen típico de "
             "«crear apuesta»: compárala con la de tu casa.</p>")
@@ -613,16 +639,19 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 4) -> tuple[str, 
 
 def combos_html(res) -> str:
     info = res["target"].set_index("match_id")
+    gid = "multi-gen" if (res.get("ladder") or {}).get("multi") else None
+    key = lambda l: f"{info.loc[l['match_id']].home} - {info.loc[l['match_id']].away}: {_sel_label(l['market'], l['outcome'])}"
     out = []
     for i, cb in enumerate(res["combos"], 1):
         legs = "".join(
             f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}"
             f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small></span>"
-            f"<span class='num'>{pct(l['prob'])} · mín {1 / l['prob']:.2f}</span></div>" for l in cb["legs"])
-        out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
+            f"<span class='num'>{pct(l['prob'])} · mín {1 / l['prob']:.2f}{_leg_x(key(l)) if gid else ''}</span></div>" for l in cb["legs"])
+        tr = cb.get("tramo", ("", ""))
+        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
   <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
-  {legs}</div>""")
+  {legs}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
 
@@ -827,29 +856,74 @@ JS = r"""
 </script>
 <script>
 (() => {
+  const LAD = {};
+  document.querySelectorAll('script[id^="lad-"]').forEach(sc => { try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
+  const pct = p => (100 * p).toFixed(0) + "%";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const keyset = o => o.legs.map(l => l[0]).sort().join("|");
+  const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
+    `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
+  const comboHtml = (o, eyebrow) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
+    <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
+    ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>`;
+  const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
+  const exHtml = (box, ex, redraw) => {
+    box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+    box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { ex.delete(b.dataset.k); redraw(); }));
+  };
+
+  // Combinadas recomendadas: cambiar por otra del mismo tramo o quitar una selección
+  document.querySelectorAll(".combo[data-lad]").forEach(card => {
+    const data = LAD[card.dataset.lad]; if (!data) return;
+    const lo = parseFloat(card.dataset.lo), hi = parseFloat(card.dataset.hi);
+    const body = card.querySelector(".cb-body"), orig = body.innerHTML, msg = card.querySelector(".cb-msg");
+    const origKeys = [...body.querySelectorAll(".leg-x")].map(b => b.dataset.key);
+    const origKey = origKeys.slice().sort().join("|");
+    const seen = new Set([origKey]), pool = [];
+    data.flatMap(st => st.o).filter(o => o.odds >= lo && o.odds < hi * 1.0001).sort((a, b) => b.prob - a.prob)
+      .forEach(o => { const k = keyset(o); if (!seen.has(k)) { seen.add(k); pool.push(o); } });
+    const ex = new Set(); let idx = -1;
+    const avail = () => pool.filter(o => clean(o, ex));
+    const draw = () => {
+      const okOrig = !origKeys.some(k => ex.has(k)), list = avail();
+      if (idx === -1 && !okOrig) idx = 0;
+      if (idx >= list.length) idx = okOrig ? -1 : 0;
+      if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} alternativas en este tramo` : ""; }
+      else if (!list.length) { body.innerHTML = orig; msg.textContent = "No hay otra combinada en este tramo sin esa selección."; }
+      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo}–${hi}`);
+             msg.textContent = ""; }
+      card.querySelector(".cb-reset").hidden = idx === -1 && !ex.size;
+      exHtml(card.querySelector(".cb-ex"), ex, draw);
+    };
+    card.querySelector(".cb-swap").addEventListener("click", () => { idx++; draw(); });
+    card.querySelector(".cb-reset").addEventListener("click", () => { ex.clear(); idx = -1; draw(); });
+    body.addEventListener("click", ev => { const b = ev.target.closest(".leg-x"); if (!b) return; ex.add(b.dataset.key); idx = 0; draw(); });
+    msg.textContent = pool.length ? `${pool.length} alternativas en este tramo` : "";
+  });
+
+  // Generador a la carta
   document.querySelectorAll(".gen").forEach(g => {
-    let data; try { data = JSON.parse(g.querySelector("script").textContent); } catch (_) { return; }
-    if (!data.length) return;
+    const data = LAD[g.dataset.gen]; if (!data || !data.length) return;
     const input = g.querySelector("input"), out = g.querySelector(".gen-out"), mark = g.querySelector(".gen-meter i");
     const btn = a => g.querySelector(`[data-act="${a}"]`);
-    const pct = p => (100 * p).toFixed(0) + "%";
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
     const near = t => data.reduce((b, x, i) => Math.abs(Math.log(x.t / t)) < Math.abs(Math.log(data[b].t / t)) ? i : b, 0);
+    const ex = new Set();
     let i = near(2.5), j = 0;
     const show = () => {
-      const st = data[i], o = st.o[j % st.o.length];
+      const st = data[i], opts = st.o.filter(o => clean(o, ex));
       input.value = st.t.toFixed(2).replace(/0$/, "");
       mark.style.left = (100 * i / Math.max(1, data.length - 1)) + "%";
       btn("down").disabled = i === 0; btn("up").disabled = i === data.length - 1;
-      btn("alt").disabled = st.o.length < 2;
-      btn("alt").textContent = st.o.length > 1 ? `Otra opción (${(j % st.o.length) + 1}/${st.o.length})` : "Otra opción";
+      btn("alt").disabled = opts.length < 2;
+      btn("alt").textContent = opts.length > 1 ? `Otra opción (${(j % opts.length) + 1}/${opts.length})` : "Otra opción";
+      exHtml(g.querySelector(".cb-ex"), ex, show);
+      if (!opts.length) { out.innerHTML = `<p class="note">No hay combinada a esta cuota sin las selecciones quitadas. Prueba otra cuota o vuelve a permitir alguna.</p>`; return; }
+      const o = opts[j % opts.length];
       const risk = o.prob >= 0.55 ? "riesgo bajo" : o.prob >= 0.4 ? "riesgo medio-bajo" : o.prob >= 0.28 ? "riesgo medio" :
         o.prob >= 0.18 ? "riesgo alto" : "riesgo muy alto";
-      out.innerHTML = `<div class="combo"><div class="combo-head"><span class="eyebrow">A la carta · ${risk} · ${o.legs.length} selecciones</span></div>
-        <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
-        ${o.legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}</span></div>`).join("")}
-        <p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p></div>`;
+      out.innerHTML = `<div class="combo">${comboHtml(o, `A la carta · ${risk} · ${o.legs.length} selecciones`)}</div>`;
     };
+    out.addEventListener("click", ev => { const b = ev.target.closest(".leg-x"); if (!b) return; ex.add(b.dataset.key); j = 0; show(); });
     btn("down").addEventListener("click", () => { if (i > 0) { i--; j = 0; show(); } });
     btn("up").addEventListener("click", () => { if (i < data.length - 1) { i++; j = 0; show(); } });
     btn("alt").addEventListener("click", () => { j++; show(); });
