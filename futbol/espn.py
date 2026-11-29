@@ -70,9 +70,26 @@ def events_on(day: pd.Timestamp, max_age_s: float | None = 1800) -> list[dict]:
     return out
 
 
+def _completed(d: dict | None) -> bool:
+    try:
+        return bool(d["header"]["competitions"][0]["status"]["type"]["completed"])
+    except (KeyError, IndexError, TypeError):
+        return False
+
+
 def summary(event_id: str, final: bool) -> dict | None:
-    # terminado: caché permanente; pendiente: refresco cada 10 min (alineaciones)
-    return _get(f"{BASE}/summary?event={event_id}", f"sum_{event_id}.json", None if final else 600)
+    """Terminado: caché permanente, pero SOLO si la copia guardada ya es la del final (la misma
+    ruta se usa antes y durante el partido para leer el once; una copia de mitad de partido no
+    vale como resultado). Pendiente: refresco cada 10 min."""
+    url, name = f"{BASE}/summary?event={event_id}", f"sum_{event_id}.json"
+    if not final:
+        return _get(url, name, 600)
+    d = _get(url, name, None)
+    if not _completed(d):
+        d = _get(url, name, 0)          # fuerza la descarga
+        if not _completed(d):
+            return None                 # aún no es definitivo: mejor sin resultado que con uno a medias
+    return d
 
 
 def _stat(team_box: dict, name: str) -> float:
