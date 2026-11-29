@@ -104,6 +104,10 @@ def parse_football_data(text: str, start_year: int) -> pd.DataFrame:
     out["bet_h"], out["bet_d"], out["bet_a"] = _coalesce(raw, BET_1X2)
     out["bet_o25"], out["bet_u25"] = _coalesce(raw, BET_OU)
     out["ah_line"], out["bet_ahh"], out["bet_aha"] = _coalesce(raw, BET_AH)
+    # bet365 por separado: es la casa del usuario (se muestran sus cuotas cuando las hay)
+    out["b365_h"], out["b365_d"], out["b365_a"] = _coalesce(raw, [("B365H", "B365D", "B365A")])
+    out["b365_o25"], out["b365_u25"] = _coalesce(raw, [("B365>2.5", "B365<2.5")])
+    out["b365_ahh"], out["b365_aha"] = _coalesce(raw, [("B365AHH", "B365AHA")])
     out["source"] = "football-data"
     return out.dropna(subset=["date"])
 
@@ -175,7 +179,8 @@ FIXTURE_URLS = [
     "https://raw.githubusercontent.com/ggiordy3198/football-data-mirror/HEAD/fixtures.csv",
 ]
 FIXTURE_COLS = ["date", "time", "referee", "odds_h", "odds_d", "odds_a", "odds_o25", "odds_u25",
-                "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25", "ah_line", "bet_ahh", "bet_aha"]
+                "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25", "ah_line", "bet_ahh", "bet_aha",
+                "b365_h", "b365_d", "b365_a", "b365_o25", "b365_u25", "b365_ahh", "b365_aha"]
 
 
 def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
@@ -189,6 +194,9 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
         return df
     fx = parse_football_data(fx.to_csv(index=False), current_season_start())
     df = df.copy()
+    for c in FIXTURE_COLS:
+        if c not in df:
+            df[c] = np.nan
     key = df.set_index(["home", "away"]).index
     pending = ~df.played
     for r in fx.itertuples():
@@ -255,7 +263,7 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
             "fthg", "ftag", "hthg", "htag", "hxg", "axg", "hs", "as_", "hst", "ast", "hf", "af", "hc", "ac",
             "hy", "ay", "hr", "ar", "referee", "odds_h", "odds_d", "odds_a", "odds_o25",
             "odds_u25", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25", "ah_line", "bet_ahh", "bet_aha",
-            "source"]
+            "b365_h", "b365_d", "b365_a", "b365_o25", "b365_u25", "b365_ahh", "b365_aha", "source"]
     for c in cols:
         if c not in df:
             df[c] = np.nan
@@ -298,7 +306,8 @@ def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False)
     db.save_matches(df)
     try:   # foto de las cuotas actuales de los partidos pendientes
         up = df[~df.played & df.bet_h.notna()][["match_id", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25",
-                                                 "ah_line", "bet_ahh", "bet_aha"]].copy()
+                                                 "ah_line", "bet_ahh", "bet_aha", "b365_h", "b365_d", "b365_a",
+                                                 "b365_o25", "b365_u25"]].copy()
         if not up.empty:
             up["taken_at"] = pd.Timestamp.now(tz="UTC").isoformat()
             db.append("odds_snapshots", up)

@@ -24,7 +24,7 @@
 - Deportivo: posesión 48.59 (49.143) · pases 421 · precisión 0.83 · centros 19.5 · juego directo 0.14 · entradas 16.9 · despejes 27.9 · faltas 11.2 · concede: tiros 14.5, córners 5.8, centros 17.9
 - Barcelona: posesión 69.73 (49.143) · pases 698 · precisión 0.91 · centros 13.4 · juego directo 0.04 · entradas 15.8 · despejes 15.3 · faltas 11.7 · concede: tiros 7.1, córners 2.8, centros 7.8
 
-## Once (once confirmado (ESPN)) · formación habitual {'Deportivo': '4-2-3-1', 'Barcelona': '4-3-3'}
+## Once (once confirmado (ESPN)) · formación habitual {'Deportivo': '4-4-2', 'Barcelona': '4-3-3'}
 - Deportivo: Leo Román (G), Miguel Loureiro (CD-L), José María Giménez (CD-R), Adrià Altimira (RB), Yeremay Hernández (LM), Lorenzo Amatucci (RM), Marc Casadó (AM), Giacomo Quagliata (LB), David Mella (AM-R), Pierre-Emerick Aubameyang (F), Bil Nsongo (F)
 - Barcelona: Joan García (G), Eric García (RB), Pau Cubarsí (CD-R), João Cancelo (LB), Gerard Martín (CD-L), Dani Olmo (RM), Pedri (LM), Frenkie de Jong (CD-R), Lamine Yamal (RF), Raphinha (F), Anthony Gordon (LM)
 

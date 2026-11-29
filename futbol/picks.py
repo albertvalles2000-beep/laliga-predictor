@@ -34,15 +34,18 @@ def family(key: str) -> str:
     return re.sub(r"[-+]?\d+(\.\d+)?$", "", key)
 
 
-def real_odds(market: str, outcome: str, m) -> float | None:
-    table = {("1X2", "1"): "bet_h", ("1X2", "X"): "bet_d", ("1X2", "2"): "bet_a",
-             ("TOT2.5", "más"): "bet_o25", ("TOT2.5", "menos"): "bet_u25"}
-    col = table.get((market, outcome))
-    if col and m is not None:
-        v = getattr(m, col, None)
-        if v is not None and not pd.isna(v) and v > 1:
-            return float(v)
-    return None
+REAL_COLS = {("1X2", "1"): "h", ("1X2", "X"): "d", ("1X2", "2"): "a", ("TOT2.5", "más"): "o25", ("TOT2.5", "menos"): "u25"}
+
+
+def real_odds(market: str, outcome: str, m, with_book: bool = False):
+    """Cuota real: la de bet365 si la hay (casa del usuario); si no, la media del mercado."""
+    suf = REAL_COLS.get((market, outcome))
+    if suf and m is not None:
+        for pre, book in (("b365_", "bet365"), ("bet_", "media")):
+            v = m.get(pre + suf) if hasattr(m, "get") else getattr(m, pre + suf, None)
+            if v is not None and not pd.isna(v) and v > 1:
+                return (float(v), book) if with_book else float(v)
+    return (None, "") if with_book else None
 
 
 def est_odds(market: str, p: float) -> float:
@@ -56,9 +59,9 @@ def enrich(cat: pd.DataFrame, matches: pd.DataFrame, rel: pd.DataFrame | None) -
     rows = []
     for r in c.itertuples():
         m = info.loc[r.match_id] if r.match_id in info.index else None
-        ro = real_odds(r.market, r.outcome, m)
-        rows.append((ro if ro else est_odds(r.market, r.prob), "real" if ro else "estimada"))
-    c["odds"], c["odds_src"] = zip(*rows) if rows else ([], [])
+        ro, book = real_odds(r.market, r.outcome, m, with_book=True)
+        rows.append((ro if ro else est_odds(r.market, r.prob), "real" if ro else "estimada", book))
+    c["odds"], c["odds_src"], c["odds_book"] = zip(*rows) if rows else ([], [], [])
     c["fair"] = 1 / c["prob"].clip(lower=1e-6)
     return c
 
@@ -195,6 +198,8 @@ def ah_value(params: pd.DataFrame, matches: pd.DataFrame, lo=2.0, hi=4.0, edge=V
             continue
         m = info.loc[mid]
         line, oh, oa = m.get("ah_line"), m.get("bet_ahh"), m.get("bet_aha")
+        if not pd.isna(m.get("b365_ahh", np.nan)) and not pd.isna(m.get("b365_aha", np.nan)):
+            oh, oa = m.get("b365_ahh"), m.get("b365_aha")   # bet365, la casa del usuario
         if pd.isna(line) or pd.isna(oh) or pd.isna(oa):
             continue
         p = dict(zip(g.outcome, g.prob_raw))
