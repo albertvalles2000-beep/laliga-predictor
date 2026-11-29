@@ -167,6 +167,40 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .pcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
 .plist li { display: flex; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding-top: 3px; }
+
+.mlist { display: grid; gap: 6px; }
+.day { margin: 12px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.mrow { display: grid; grid-template-columns: 56px minmax(150px, 1.2fr) minmax(180px, 1.4fr) minmax(200px, 1.6fr) 18px; gap: 14px;
+  align-items: center; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  color: var(--fg); text-decoration: none; }
+.mrow:hover { border-color: var(--accent); }
+.mrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mt { font-family: var(--mono); font-size: 14px; display: grid; } .mt small { color: var(--muted); font-size: 11px; }
+.mteams { display: grid; gap: 2px; font-family: var(--display); font-size: 19px; line-height: 1.1; min-width: 0; }
+.mteams b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mbar { display: grid; gap: 4px; min-width: 0; } .mbar small { color: var(--muted); font-size: 11px; }
+.bar.mini { height: 20px; font-size: 10.5px; }
+.mpick { display: grid; gap: 5px; font-size: 12.5px; min-width: 0; }
+.mpick .rk { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+.mchips { display: flex; flex-wrap: wrap; gap: 4px; }
+.mchips .chip { font-size: 10.5px; padding: 1px 7px; }
+.chip.ok { border-color: var(--good); color: var(--good); }
+.mgo { font-family: var(--display); font-size: 26px; color: var(--muted); }
+.detail { display: grid; gap: 14px; }
+.back { font-size: 14px; color: var(--accent); font-weight: 600; text-decoration: none; justify-self: start; }
+.back:hover { text-decoration: underline; }
+.dhead { display: grid; gap: 4px; }
+.dtitle { font-family: var(--display); font-size: clamp(30px, 5vw, 44px); margin: 0; line-height: 1.05; }
+.dtitle .vs { color: var(--muted); font-size: .6em; }
+.dgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; align-items: start; }
+.dcol { display: grid; gap: 14px; min-width: 0; }
+.detail .panel h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; }
+details.panel > summary { font-size: 14px; }
+@media (max-width: 860px) {
+  .mrow { grid-template-columns: 48px 1fr 18px; grid-template-areas: "t teams go" "bar bar bar" "pick pick pick"; gap: 8px 12px; }
+  .mt { grid-area: t; } .mteams { grid-area: teams; } .mbar { grid-area: bar; } .mpick { grid-area: pick; } .mgo { grid-area: go; }
+  .dgrid { grid-template-columns: 1fr; }
+}
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -257,82 +291,124 @@ def news_html(r) -> str:
     return f"<details><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
 
 
-def ficha_html(res, r) -> str:
+def slug(match_id: str) -> str:
+    import re as _re
+    import unicodedata as _u
+    t = "".join(c for c in _u.normalize("NFKD", match_id) if not _u.combining(c))
+    return "p-" + _re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
+
+
+def match_views(res) -> tuple[str, str]:
+    """(lista con mini resumen por partido, fichas completas de cada partido)."""
     from .features import LAST
-    an = LAST.get("an")
-    lineups = LAST.get("lineups", {})
-    lu = lineups.get(r.match_id)
-    if lu:
-        xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
-    elif an is not None:
-        ex = LAST.get("out_players", {})
-        xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}; src = "Once probable"
-    else:
-        xi, src = {}, ""
-    doc = res.get("analyst", {}).get(r.match_id)
-    au = res.get("autopsy")
-    au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
-    parts = [f"<details {'open' if doc else ''}><summary>Análisis del partido</summary>{analyst_html(doc, au)}</details>"]
-    if xi:
-        parts.append(f"<details><summary>{src} y duelos clave</summary>{pitch_svg(an, xi, r.home, r.away)}"
-                     f"<h4 class='an-h'>Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</details>")
-    parts.append(f"<details><summary>Estilo de juego</summary>{style_html(an, r.home, r.away)}</details>")
-    ph = players_html(res.get("players"), r.match_id, r.home, r.away)
-    if ph:
-        parts.append(f"<details><summary>Jugadores: tarjeta, gol, tiro a puerta</summary>{ph}</details>")
-    return "".join(parts)
-
-
-def match_cards(res) -> str:
     target, c, safe = res["target"], res["catalog"], res["safe"]
-    cards = []
+    an = LAST.get("an")
+    rows, details, last_day = [], [], None
+    from .recap import kickoff_utc
+    ko_es = dict(zip(target.match_id, kickoff_utc(target).dt.tz_convert("Europe/Madrid")))   # hora peninsular
     for r in target.sort_values(["date", "time", "home"], na_position="last").itertuples():
         cm = c[c.match_id == r.match_id]
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
         g = lambda m, o: float(d.get((m, o), np.nan))
         h, dr, a = g("1X2", "1"), g("1X2", "X"), g("1X2", "2")
-        # goles esperados: P(un equipo no marca) = exp(-λ) en el modelo de goles
         z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market").prob_raw
-        lam = {"lh": float(-np.log(max(z.get("L_TOT0.5", np.nan), 1e-9))),
-               "la": float(-np.log(max(z.get("V_TOT0.5", np.nan), 1e-9)))}
+        lh = float(-np.log(max(z.get("L_TOT0.5", np.nan), 1e-9)))
+        la = float(-np.log(max(z.get("V_TOT0.5", np.nan), 1e-9)))
         scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
-        when = fdate(r.date) + (f" · {r.time}" if isinstance(r.time, str) and r.time else "")
+        k = ko_es.get(r.match_id)
+        hour = f"{k:%H:%M}" if isinstance(r.time, str) and r.time and k is not None and k is not pd.NaT else ""
+        when = fdate(r.date) + (f" · {hour} (hora peninsular)" if hour else "")
         odds = "" if pd.isna(r.bet_h) else f"cuotas {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
         bj = res["bajas"].get(r.match_id, [])
-        lu = res.get("lineups", {}).get(r.match_id)
-        bj_html = (f"<p class='note'>Alineaciones: {e(lu)}.</p>" if lu else "") + (
+        lu_status = res.get("lineups", {}).get(r.match_id)
+        confirmed = r.match_id in LAST.get("lineups", {})
+        doc = res.get("analyst", {}).get(r.match_id)
+        sp = safe[safe.match_id == r.match_id]
+        fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
+        sid = slug(r.match_id)
+        # ---------- fila de la lista
+        day = fdate(r.date)
+        if day != last_day:
+            rows.append(f"<h3 class='day'>{e(day)}</h3>")
+            last_day = day
+        chips = []
+        if doc:
+            chips.append("<span class='chip ok'>Previa lista</span>")
+        if confirmed:
+            chips.append("<span class='chip ok'>Once confirmado</span>")
+        if isinstance(r.referee, str) and r.referee:
+            chips.append(f"<span class='chip'>Árbitro: {e(r.referee)}</span>")
+        top = sp.iloc[0] if len(sp) else None
+        top_txt = (f"<span class='rk'>Más seguro</span> {e(_sel_label(top.market, top.outcome))} "
+                   f"<b>{pct(top.prob)}</b>") if top is not None else ""
+        rows.append(f"""<a class="mrow" href="#{sid}">
+  <span class="mt">{e(hour or "–")}<small>J{int(r.matchday)}</small></span>
+  <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
+  <span class="mbar"><span class="bar mini" aria-label="1 {pct(h)}, X {pct(dr)}, 2 {pct(a)}">
+    <span class="h" style="width:{100 * h:.1f}%">{pct(h)}</span><span class="d" style="width:{100 * dr:.1f}%">{pct(dr)}</span>
+    <span class="a" style="width:{100 * a:.1f}%">{pct(a)}</span></span>
+    <small>{lh:.1f} – {la:.1f} goles esp. · {e(fav[2])} {pct(fav[1])}</small></span>
+  <span class="mpick">{top_txt}<span class="mchips">{"".join(chips)}</span></span>
+  <span class="mgo" aria-hidden="true">›</span>
+</a>""")
+        # ---------- ficha completa
+        lu = LAST.get("lineups", {}).get(r.match_id)
+        if lu:
+            xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
+        elif an is not None:
+            ex = LAST.get("out_players", {})
+            xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
+            src = "Once probable (aún no hay alineación oficial)"
+        else:
+            xi, src = {}, ""
+        au = res.get("autopsy")
+        au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
+        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
             f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + b['importancia'] + ')' for b in bj))}</p>"
             if bj else "")
-        sp = safe[safe.match_id == r.match_id]
         picks_html = "".join(
-            f"<div class='pick'><span class='sel'>{e(_sel_label(s.market, s.outcome))}</span>"
-            f"<span class='num'>{pct(s.prob)}</span>"
-            f"<span class='odds'>mín {s.fair:.2f} · <span class='tag {'real' if s.odds_src == 'real' else ''}'>"
-            f"{'cuota' if s.odds_src == 'real' else 'est.'} {s.odds:.2f}</span></span></div>"
-            for s in sp.itertuples())
-        cards.append(f"""
-<article class="match">
-  <div class="mhead"><span>{e(when)}</span><span>Jornada {int(r.matchday)}</span></div>
-  <div class="teams"><span class="t">{e(r.home)}</span>
-    <span class="xg">{lam.get('lh', np.nan):.2f} – {lam.get('la', np.nan):.2f}<br>goles esp.</span>
-    <span class="t away">{e(r.away)}</span></div>
-  <div class="bar" role="img" aria-label="Local {pct(h)}, empate {pct(dr)}, visitante {pct(a)}">
-    <span class="h" style="width:{100 * h:.1f}%">1 · {pct(h)}</span>
-    <span class="d" style="width:{100 * dr:.1f}%">X · {pct(dr)}</span>
-    <span class="a" style="width:{100 * a:.1f}%">2 · {pct(a)}</span></div>
-  <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{s} {pct(v)}" for s, v in scores)}</span></div>
-  {bj_html}
-  {context_html(r)}
-  <div class="picks"><span class="eyebrow">Mercados más seguros</span>{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div>
-  <div class="pp">
-    <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
-    <span class="pp-msg" role="status" aria-live="polite"></span>
+            f"<div class='pick'><span class='sel'>{e(_sel_label(x.market, x.outcome))}</span>"
+            f"<span class='num'>{pct(x.prob)}</span>"
+            f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
+            f"{'cuota' if x.odds_src == 'real' else 'est.'} {x.odds:.2f}</span></span></div>" for x in sp.itertuples())
+        ph = players_html(res.get("players"), r.match_id, r.home, r.away)
+        details.append(f"""<section class="detail" id="{sid}" hidden>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+  <div class="dhead">
+    <span class="eyebrow">{e(when)} · Jornada {int(r.matchday)}{(' · ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''}</span>
+    <h2 class="dtitle">{e(r.home)} <span class="vs">vs</span> {e(r.away)}</h2>
   </div>
-  {ficha_html(res, r)}
+  <div class="dgrid">
+    <div class="dcol">
+      <div class="panel">
+        <div class="teams"><span class="t">{e(r.home)}</span><span class="xg">{lh:.2f} – {la:.2f}<br>goles esp.</span><span class="t away">{e(r.away)}</span></div>
+        <div class="bar" role="img" aria-label="Local {pct(h)}, empate {pct(dr)}, visitante {pct(a)}">
+          <span class="h" style="width:{100 * h:.1f}%">1 · {pct(h)}</span><span class="d" style="width:{100 * dr:.1f}%">X · {pct(dr)}</span>
+          <span class="a" style="width:{100 * a:.1f}%">2 · {pct(a)}</span></div>
+        <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{sc} {pct(v)}" for sc, v in scores)}</span></div>
+        <dl class="kv"><div><dt>+2,5 goles</dt><dd>{pct(g('TOT2.5', 'más'))}</dd></div><div><dt>Ambos marcan</dt><dd>{pct(g('BTTS', 'sí'))}</dd></div>
+          <div><dt>Córners +9,5</dt><dd>{pct(g('C_TOT9.5', 'más'))}</dd></div><div><dt>Tarjetas +4,5</dt><dd>{pct(g('T_TOT4.5', 'más'))}</dd></div></dl>
+        {bj_html}
+        <div class="pp">
+          <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
+          <span class="pp-msg" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="panel"><h3>Contexto</h3>{context_html(r)}</div>
+      <div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div></div>
+      {f'<div class="panel"><h3>Jugadores: tarjeta, gol, tiro a puerta</h3>{ph}</div>' if ph else ''}
+    </div>
+    <div class="dcol">
+      <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
+    </div>
+  </div>
+  {f'<div class="panel"><h3>{e(src)}</h3><div class="two"><div>{pitch_svg(an, xi, r.home, r.away)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
+  <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
-  <details><summary>Ver los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
-</article>""")
-    return "\n".join(cards)
+  <details class="panel"><summary>Los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+</section>""")
+    return "\n".join(rows), "\n".join(details)
 
 
 def combos_html(res) -> str:
@@ -534,6 +610,23 @@ def misses_table(mi: pd.DataFrame) -> str:
 JS = r"""
 <script>
 (() => {
+  const home = document.getElementById("inicio");
+  const show = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
+    if (target && target.classList.contains("detail")) {
+      home.hidden = true; target.hidden = false; window.scrollTo(0, 0);
+    } else {
+      home.hidden = false;
+    }
+  };
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+<script>
+(() => {
   const TRIGGER = "__TRIGGER__";
   const SERVER = "Claude Code Remote";
   const buttons = Array.from(document.querySelectorAll(".pp-btn"));
@@ -623,12 +716,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
     stale = (f"<span class='chip warn'>{res['stale_count']} partidos pasados sin resultado en la fuente</span>"
              if res["stale_count"] else "")
+    list_html, details_html = match_views(res)
     page = f"""<title>Laboratorio LaLiga</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>{CSS}</style>
 <div class="wrap">
+<div id="inicio">
 <header>
   <span class="eyebrow">Primera División · {e(matches.season.max())} · jornada {md}</span>
   <h1>Laboratorio LaLiga</h1>
@@ -639,6 +734,12 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
   <span class="chip">{num(len(played))} partidos de histórico</span><span class="chip">{len(res['cal'])} mercados calibrados</span>
   <span class="chip">Generado {pd.Timestamp.now():%d/%m/%Y %H:%M}</span>{stale}</div>
 </header>
+
+<section>
+  <div class="sec-head"><h2>Partidos</h2>
+  <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
+  <div class="mlist">{list_html}</div>
+</section>
 
 <section>
   <div class="stat-row">
@@ -661,13 +762,6 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
   <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
   <p>Cuotas reales del mercado donde la probabilidad del modelo (ya combinada con la del mercado) supera a la de la cuota.</p></div>
   {values_html(res)}
-</section>
-
-<section>
-  <div class="sec-head"><h2>Partidos</h2>
-  <p>Probabilidad 1X2, goles esperados, marcadores más probables y los mercados más seguros. "mín" es la cuota justa:
-  por debajo no compensa apostar. Despliega cada partido para ver todos los pronósticos.</p></div>
-  <div class="grid">{match_cards(res)}</div>
 </section>
 
 <section>
@@ -699,9 +793,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
   {sim_table(sim)}
 </section>
 
+</div>
+{details_html}
 <footer>
   <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
-  Alineaciones: bajas introducidas a mano hasta conectar una fuente automática. Árbitro: no publicado para LaLiga en estas fuentes.</p>
+  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca y ESPN.</p>
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
