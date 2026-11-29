@@ -262,7 +262,25 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     return df[cols].reset_index(drop=True)
 
 
-def ingest(refresh: bool = True) -> pd.DataFrame:
+def ingest(refresh: bool = True, with_context: bool = True) -> pd.DataFrame:
     df = build_matches(refresh_current=refresh)
+    if with_context:
+        try:
+            from . import context, news
+            ctx = context.build(df, current_season_start())
+            if "referee" in ctx:
+                ref = dict(zip(ctx.match_id, ctx.referee))
+                df["referee"] = df["referee"].where(df["referee"].notna(), df.match_id.map(ref))
+            db.save_table("context", ctx)
+            cur = df[df.season == df.season.max()]
+            news.refresh(sorted(set(cur.home) | set(cur.away)))
+        except Exception as ex:   # el contexto es un complemento: si falla, se sigue sin él
+            print(f"[aviso] contexto no disponible: {ex}")
+    from .bajas import referees_override
+    ov = referees_override()
+    if ov:   # árbitros designados registrados a mano para partidos aún no jugados
+        df["referee"] = df["referee"].astype(object)
+        m = df.match_id.isin(ov) & df["referee"].isna()
+        df.loc[m, "referee"] = df.loc[m, "match_id"].map(ov)
     db.save_matches(df)
     return df

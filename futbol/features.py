@@ -271,12 +271,30 @@ class FeatureBuilder:
 
 FEATURE_PREFIXES = ("h_", "a_", "d_")
 MATCH_FEATURES = ["elo_diff", "elo_exp_home", "round", "month", "h2h_n", "h2h_ppg", "h2h_gd",
-                  "ref_n", "ref_cards", "ref_fouls", "ref_home_win", "ref_goals"]
+                  "ref_n", "ref_cards", "ref_fouls", "ref_home_win", "ref_goals",
+                  "wx_temp", "wx_rain", "wx_wind"]
+# Variables de contexto (calendario en todas las competiciones, viajes) que se añaden desde la
+# tabla `context`; las de equipo llevan prefijo h_/a_ y entran solas por feature_columns.
+CONTEXT_COLS = ["h_rest_all", "a_rest_all", "h_next_all", "a_next_all", "h_prev_euro", "a_prev_euro",
+                "h_next_euro", "a_next_euro", "h_games14_all", "a_games14_all", "h_euro30", "a_euro30",
+                "h_km14", "a_km14", "h_prev_trip_km", "a_prev_trip_km", "a_travel_km", "wx_temp", "wx_rain", "wx_wind"]
 
 
-def feature_columns(df: pd.DataFrame) -> list[str]:
-    return [c for c in df.columns if c.startswith(FEATURE_PREFIXES)] + MATCH_FEATURES
+def feature_columns(df: pd.DataFrame, exclude: set[str] | None = None) -> list[str]:
+    cols = [c for c in df.columns if c.startswith(FEATURE_PREFIXES)] + [c for c in MATCH_FEATURES if c in df.columns]
+    return [c for c in cols if not exclude or c not in exclude]
 
 
-def build_features(matches: pd.DataFrame) -> pd.DataFrame:
-    return FeatureBuilder().build(matches)
+def build_features(matches: pd.DataFrame, use_context: bool = True) -> pd.DataFrame:
+    f = FeatureBuilder().build(matches)
+    if use_context:
+        from . import db
+        ctx = db.load_table("context")
+        if ctx is not None and not ctx.empty:
+            keep = ["match_id"] + [c for c in CONTEXT_COLS if c in ctx.columns]
+            f = f.merge(ctx[keep], on="match_id", how="left")
+            for side in ("h", "a"):
+                if f"{side}_rest_all" in f:
+                    f[f"d_rest_all"] = f["h_rest_all"] - f["a_rest_all"]
+                    f[f"d_games14_all"] = f["h_games14_all"] - f["a_games14_all"]
+    return f

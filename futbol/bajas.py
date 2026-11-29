@@ -97,3 +97,25 @@ def expire(matches: pd.DataFrame) -> int:
             keep.append(b)
     save(keep)
     return len(items) - len(keep)
+
+
+# ----------------------------------------------------------------------------
+# Árbitro designado (se registra en el pre-partido cuando se publica la designación)
+# ----------------------------------------------------------------------------
+REF_PATH = config.DATA_DIR / "arbitros.json"
+
+
+def set_referee(match_id: str, referee: str) -> None:
+    try:
+        d = json.loads(REF_PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        d = {}
+    d[match_id] = referee
+    REF_PATH.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def referees_override() -> dict:
+    try:
+        return json.loads(REF_PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
