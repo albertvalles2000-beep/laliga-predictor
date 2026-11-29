@@ -15,12 +15,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import time
 
 import numpy as np
 import pandas as pd
 
-from . import bajas, db, engine, evaluate, ingest, learning, recap
+from . import bajas, config, db, engine, evaluate, ingest, learning, recap, store
 from . import markets as mk
 
 pd.set_option("display.width", 200)
@@ -29,6 +30,26 @@ pd.set_option("display.max_columns", 30)
 
 def _pct(x, d=1):
     return "  –  " if x is None or x != x else f"{100 * x:.{d}f}%"
+
+
+def persist(msg: str) -> None:
+    """Guarda la memoria del sistema (Parquet) y, si hay repositorio remoto, la sube."""
+    store.export()
+    root = str(config.ROOT)
+    git = lambda *a: subprocess.run(["git", "-C", root, *a], capture_output=True, text=True)
+    if git("remote").stdout.strip() == "":
+        print("(memoria exportada en data/store; sin repositorio remoto configurado)")
+        return
+    git("add", "-A")
+    if git("diff", "--cached", "--quiet").returncode != 0:
+        git("commit", "-m", msg)
+    for i in range(4):
+        r = git("push", "-u", "origin", "HEAD")
+        if r.returncode == 0:
+            print("Memoria guardada en GitHub.")
+            return
+        time.sleep(2 ** (i + 1))
+    print("⚠ No se pudo subir a GitHub: " + r.stderr.strip()[-300:])
 
 
 def cmd_ingest(args):
@@ -146,11 +167,15 @@ def cmd_predict(args):
 def cmd_prepartido(args):
     print("Actualizando datos (horarios, cuotas) y bajas…")
     cmd_ingest(args)
-    res = engine.predict_upcoming(days_ahead=2, hours_ahead=args.horas, lo=args.cuota_min, hi=args.cuota_max)
+    res = engine.predict_upcoming(days_ahead=10 if args.partido else 2,
+                                  hours_ahead=None if args.partido else args.horas,
+                                  lo=args.cuota_min, hi=args.cuota_max, match_filter=args.partido)
     if res is None or res.get("empty"):
-        print(f"No hay partidos en las próximas {args.horas} horas.")
+        print("No hay partidos que encajen." if args.partido else f"No hay partidos en las próximas {args.horas} horas.")
         return
     print_predictions(res)
+    if not args.no_guardar:
+        persist(f"Prepartido {args.partido or ''} {pd.Timestamp.now():%d/%m %H:%M}".strip())
 
 
 def cmd_mercados(args):
@@ -253,6 +278,7 @@ def cmd_update(args):
     cmd_recap(argparse.Namespace(dias=7))
     print("\n— Re-aprendiendo y prediciendo —")
     cmd_predict(args)
+    persist(f"Actualización {pd.Timestamp.now():%d/%m/%Y}")
 
 
 def cmd_report(args):
@@ -274,6 +300,8 @@ def main(argv=None):
     s = sub.add_parser("evaluate"); s.add_argument("--kind", default="backtest"); s.set_defaults(f=cmd_evaluate)
     s = sub.add_parser("predict"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_predict)
     s = sub.add_parser("prepartido"); s.add_argument("--horas", type=float, default=3); odds_args(s)
+    s.add_argument("--partido", help="equipo o id del partido a recalcular (ignora --horas)")
+    s.add_argument("--no-guardar", action="store_true")
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_prepartido)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
     s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "clear"])
@@ -286,6 +314,8 @@ def main(argv=None):
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
     s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_report)
     args = p.parse_args(argv)
+    if store.restore_if_needed():
+        print("Memoria restaurada desde data/store (entorno nuevo).")
     args.f(args)
 
 

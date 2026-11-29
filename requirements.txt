@@ -4,3 +4,4 @@ scipy>=1.11
 scikit-learn>=1.4
 requests>=2.31
 lightgbm>=4.0
+pyarrow>=14
