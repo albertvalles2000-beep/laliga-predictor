@@ -410,6 +410,38 @@ def cmd_quiniela_mia(args):
     print("Pestaña Quiniela:", report_quiniela.build())
 
 
+def cmd_quiniela_importar(args):
+    """Importa las quinielas guardadas en la pestaña Quiniela (ArtifactData list de «quinielas» con out_dir)."""
+    from pathlib import Path as _P
+    from . import quiniela, report_quiniela
+    n = 0
+    for f in sorted(_P(args.directorio).rglob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d = d.get("data", d)
+        if d.get("fecha") and d.get("columnas"):
+            old = quiniela.MIAS / f"{d['fecha']}.json"
+            keep = json.loads(old.read_text(encoding="utf-8")).get("comentario") if old.exists() else None
+            t = {"fecha": d["fecha"], "columnas": d["columnas"], "pleno": d.get("pleno") or None}
+            if keep:
+                t["comentario"] = keep
+            quiniela.save_ticket(t)
+            n += 1
+    print(f"{n} quinielas importadas. Pestaña:", report_quiniela.build())
+
+
+def cmd_quiniela_comentario(args):
+    """Añade el comentario del analista a la quiniela del usuario de una jornada (tono objetivo)."""
+    from . import quiniela, report_quiniela
+    path = quiniela.MIAS / f"{args.fecha}.json"
+    if not path.exists():
+        print("No hay quiniela guardada para esa fecha.")
+        return
+    t = json.loads(path.read_text(encoding="utf-8"))
+    t["comentario"] = args.texto
+    path.write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("Comentario guardado. Pestaña:", report_quiniela.build())
+
+
 def cmd_quiniela_panel(args):
     from . import report_quiniela
     print("Pestaña Quiniela:", report_quiniela.build())
@@ -543,6 +575,10 @@ def main(argv=None):
     s.add_argument("fichero"); s.add_argument("--dobles", type=int, default=4); s.set_defaults(f=cmd_quiniela)
     s = sub.add_parser("quiniela-mia", help="guarda tu quiniela (JSON con columnas de 14 signos y pleno) y la analiza")
     s.add_argument("fichero"); s.set_defaults(f=cmd_quiniela_mia)
+    s = sub.add_parser("quiniela-importar", help="importa las quinielas guardadas desde la pestaña (out_dir de ArtifactData)")
+    s.add_argument("directorio"); s.set_defaults(f=cmd_quiniela_importar)
+    s = sub.add_parser("quiniela-comentario", help="comentario del analista sobre tu quiniela de una jornada")
+    s.add_argument("fecha"); s.add_argument("texto"); s.set_defaults(f=cmd_quiniela_comentario)
     s = sub.add_parser("quiniela-panel", help="regenera la pestaña Quiniela"); s.set_defaults(f=cmd_quiniela_panel)
     s = sub.add_parser("archivo", help="regenera el archivo de partidos jugados del panel")
     s.add_argument("temporadas", nargs="*"); s.set_defaults(f=cmd_archivo)

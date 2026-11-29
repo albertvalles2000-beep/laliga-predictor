@@ -112,6 +112,36 @@ def upcoming_html() -> str:
             "dos ligas con su 1X2 y un signo sugerido (fijo si el favorito pasa del 50 %, si no doble).</p></div>" + "".join(out) + "</section>")
 
 
+QJS = (config.ROOT / "futbol" / "quiniela_view.js").read_text(encoding="utf-8")
+
+
+def form_html(B: dict, A: dict, fecha: str) -> str:
+    """Formulario para marcar tu quiniela (análisis inmediato en la página) + datos del tablero."""
+    import json as _json
+    rows = []
+    for i, r in enumerate(B["partidos"]):
+        url = config.PANEL_URLS.get(r.get("liga") or "")
+        rows.append({"n": r["n"], "local": r["local"], "visitante": r["visitante"], "p": r.get("p"),
+                     "real": A["real"][i] if i < len(A["real"]) else None,
+                     "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
+    data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<div class="panel" id="q-form"><h3>Marca tu quiniela</h3>
+<p class="note">Toca 1, X o 2 en cada partido (dos o tres signos = doble o triple). Bajo cada botón, la probabilidad del análisis. El análisis se actualiza al momento; «Guardar» la deja registrada para revisarla tras la jornada.</p>
+<div class="tbl-wrap"><table class="qform"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th>Real</th></tr></thead><tbody></tbody></table></div>
+<p class="q-pleno an-p"></p>
+<div class="gen-ctl"><button type="button" class="q-save">Guardar mi quiniela</button><span class="q-msg cb-msg" aria-live="polite"></span></div>
+<div class="q-out"></div></div>
+<script type="application/json" id="q-data">{data}</script>"""
+
+
+def upload_html() -> str:
+    return """<div class="panel" id="q-up"><h3>O súbela como foto o texto</h3>
+<p class="note">Sube una foto del boleto o pega tus signos. La leo en la siguiente revisión (o pídemelo en el chat) y aparecerá aquí analizada.</p>
+<label class="q-file"><input type="file" accept="image/*" id="q-photo"> Elegir foto del boleto</label>
+<textarea id="q-text" rows="4" placeholder="Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
+<div class="gen-ctl"><button type="button" class="q-send">Enviar texto</button><span class="q-msg cb-msg" aria-live="polite"></span></div></div>"""
+
+
 def history_html(W: list[dict]) -> str:
     rows = []
     for w in W:
@@ -134,18 +164,39 @@ def build() -> str:
     if cur:
         B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
         head = f"Jornada {B.get('jornada') or '–'} · {cur['fecha']}"
+        com = (f"<div class='panel'><h3>Comentario del analista</h3><p class='an-p'>{e(T['comentario'])}</p></div>" if T and T.get("comentario") else "")
         body = (f"<section><div class='sec-head'><h2>Tablero de la jornada</h2></div>{board_html(B, A)}</section>"
-                f"<section><div class='sec-head'><h2>Tu quiniela</h2></div>{ticket_html(B, A, T)}</section>")
+                f"<section><div class='sec-head'><h2>Tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}{com}"
+                f"{ticket_html(B, A, T) if T else ''}{upload_html()}</section>")
     else:
         head = "Sin jornada cargada"
         body = ("<section><p class='note'>La lista oficial de la jornada se carga el viernes por la mañana (tarea automática). "
-                "Entonces aparecerá aquí el tablero con los 15 partidos, los 4 dobles y el Pleno al 15. Si quieres que analice tu "
-                "quiniela, mándamela en el chat.</p></section>")
+                "Entonces aparecerá aquí el tablero con los 15 partidos, los 4 dobles, el Pleno al 15 y el formulario para marcar tu "
+                "quiniela. Mientras, puedes subirla como foto o texto.</p>" + upload_html() + "</section>")
     page = f"""<title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>{CSS}</style>
+<style>{CSS}
+.qform td {{ padding: 6px 8px; }}
+.qb {{ font: 700 15px var(--mono); width: 52px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--fg); cursor: pointer; display: grid; place-items: center; line-height: 1.1; }}
+.qb small {{ font: 400 10px var(--mono); color: var(--muted); }}
+.qb[aria-pressed="true"] {{ background: var(--accent); border-color: var(--accent); color: var(--surface); }}
+.qb[aria-pressed="true"] small {{ color: var(--surface); }}
+.q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
+#q-up textarea {{ width: 100%; font: 14px var(--mono); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
+.q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
+.qtab td.qr {{ text-decoration: underline; }}
+@media (max-width: 600px) {{
+  .qform thead {{ display: none; }}
+  .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
+  .qform td {{ border: 0; padding: 0; }}
+  .qform td:nth-child(2) {{ grid-column: 2 / -1; text-align: left; }}
+  .qform td:nth-child(3) {{ grid-column: 2; }}
+  .qb {{ width: 100%; }}
+}}
+</style>
 <div class="wrap"><div id="inicio">
 <header>
   <nav class="lg-switch" aria-label="Elegir pestaña">{league_switch("q")}</nav>
@@ -157,7 +208,8 @@ def build() -> str:
 {body}
 {upcoming_html() if not cur or pd.Timestamp(cur['fecha']) < pd.Timestamp.today().normalize() else ''}
 <section><div class="sec-head"><h2>Historial</h2><p>Aciertos de cada jornada (sobre los partidos jugados).</p></div>{history_html(W)}</section>
-</div></div>"""
+</div></div>
+{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     return str(OUT)
