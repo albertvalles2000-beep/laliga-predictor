@@ -345,6 +345,7 @@ def combos_html(res) -> str:
             f"<span class='num'>{pct(l['prob'])} · mín {1 / l['prob']:.2f}</span></div>" for l in cb["legs"])
         out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
+  <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
   {legs}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
@@ -650,8 +651,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
 
 <section>
   <div class="sec-head"><h2>Combinadas recomendadas · cuota {lo:g}-{hi:g}</h2>
-  <p>Tres perfiles: la combinación más probable con 2, 3 y 4 selecciones (una por partido) dentro del rango de cuota.
-  Más selecciones = más riesgo a igual cuota.
+  <p>Tres escalones de riesgo con cuota creciente: conservadora, equilibrada y ambiciosa. En cada tramo, la combinación con
+  mejor equilibrio entre probabilidad y pago (una selección por partido).
   "est." es una cuota estimada: compruébala en tu casa y apuesta solo si es igual o mayor.</p></div>
   <div class="two">{combos_html(res)}</div>
 </section>
