@@ -181,6 +181,7 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
     c = picks.enrich(cat, matches, rel)
     safe = picks.safest(c)
     combo_list = picks.combos(picks.combo_pool(c), lo, hi)
+    sgp = {mid: picks.same_match_combos(g, lo, hi) for mid, g in c.groupby("match_id")}
     mkt_w = mkt_w or {"1X2": 0.0, "OU25": 0.0}
     vals = picks.value_bets(c, matches, lo, hi)
     params = cat[cat.market == "_PARAM"]
@@ -190,7 +191,7 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
     if not vals.empty:
         ok = np.where(vals.market == "TOT2.5", mkt_w["OU25"], mkt_w["1X2"]) >= MIN_MODEL_WEIGHT
         vals = vals[ok].reset_index(drop=True)
-    return c, safe, combo_list, vals
+    return c, safe, combo_list, vals, sgp
 
 
 # ----------------------------------------------------------------------------
@@ -240,8 +241,8 @@ def backtest(first_season: int = 2015, retrain_every: int = config.ML_RETRAIN_EV
         cat = learning.settle_catalog(cat[cat.market != "_PARAM"], matches)
         cat["created_at"] = start.isoformat()
         cat_hist.append(cat)
-        c, safe, combo_list, vals = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
-        pr = picks.to_rows(safe, combo_list, vals)
+        c, safe, combo_list, vals, sgp = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
+        pr = picks.to_rows(safe, combo_list, vals, sgp)
         pr["created_at"] = start.isoformat()
         pick_rows.append(pr)
         if verbose and (i % 20 == 0 or i == len(weeks) - 1):
@@ -295,8 +296,8 @@ def rebuild_backtest_picks(lo: float = 2.0, hi: float = 4.0, verbose: bool = Tru
             rel = learning.reliability(past) if not past.empty else None
             rel_season = s_
         full = pd.concat([g, params_from_catalog(g)], ignore_index=True)
-        _, safe, combo_list, vals = make_picks(full, matches, rel, lo, hi)
-        pr = picks.to_rows(safe, combo_list, vals)
+        _, safe, combo_list, vals, sgp = make_picks(full, matches, rel, lo, hi)
+        pr = picks.to_rows(safe, combo_list, vals, sgp)
         pr["created_at"] = g.created_at.iloc[0]
         out.append(pr)
     allp = pd.concat(out, ignore_index=True).assign(kind="backtest", run_id="backtest-rebuild")
@@ -394,7 +395,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     params = cat[cat.market == "_PARAM"]
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
                      params.assign(prob=params.prob_raw)], ignore_index=True)
-    c, safe, combo_list, vals = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w)
+    c, safe, combo_list, vals, sgp = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w)
     # mercados de jugador (tarjeta, gol, tiro a puerta) para los titulares (confirmados o probables)
     player_tbl = pd.DataFrame()
     try:
@@ -418,7 +419,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         db.append("catalog", cat[cat.market != "_PARAM"].assign(kind="live", run_id=run_id, created_at=created,
                                                                 result=None)[
             ["match_id", "kind", "run_id", "created_at", "market", "outcome", "prob_raw", "prob", "result"]])
-        pr = picks.to_rows(safe, combo_list, vals).assign(kind="live", run_id=run_id, created_at=created,
+        pr = picks.to_rows(safe, combo_list, vals, sgp).assign(kind="live", run_id=run_id, created_at=created,
                                                           result=None, profit=np.nan)
         db.append("picks", pr[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
                                "result", "profit"]])
@@ -435,7 +436,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         from . import seal
         seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
-            "safe": safe, "combos": combo_list, "values": vals, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
             "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}

@@ -133,6 +133,9 @@ def print_predictions(res, show_markets: bool = False):
         sc = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
         print(f"   +2,5 {_pct(d.get(('TOT2.5', 'más')))} · ambos marcan {_pct(d.get(('BTTS', 'sí')))} · "
               f"marcadores {', '.join(f'{s} {_pct(v, 0)}' for s, v in sc)}")
+        for cb in res.get("sgp", {}).get(mid, []):
+            print(f"   Combinada {cb['perfil'].lower()} @{cb['odds']:.2f} ({_pct(cb['prob'])}): " +
+                  " + ".join(mk.label(l["market"], l["outcome"]) for l in cb["legs"]))
         safe = res["safe"][res["safe"].match_id == mid]
         if len(safe):
             print("   Más seguros:")
