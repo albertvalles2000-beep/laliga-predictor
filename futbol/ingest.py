@@ -68,6 +68,10 @@ ODDS_1X2 = [("PSCH", "PSCD", "PSCA"), ("PSH", "PSD", "PSA"), ("AvgCH", "AvgCD", 
             ("AvgH", "AvgD", "AvgA"), ("BbAvH", "BbAvD", "BbAvA"), ("B365H", "B365D", "B365A")]
 ODDS_OU = [("PC>2.5", "PC<2.5"), ("P>2.5", "P<2.5"), ("AvgC>2.5", "AvgC<2.5"),
            ("Avg>2.5", "Avg<2.5"), ("BbAv>2.5", "BbAv<2.5"), ("B365>2.5", "B365<2.5")]
+# Cuotas "para apostar": media de casas ANTES del cierre (lo que encuentra quien apuesta 1-2 días antes)
+BET_1X2 = [("AvgH", "AvgD", "AvgA"), ("BbAvH", "BbAvD", "BbAvA"), ("B365H", "B365D", "B365A")]
+BET_OU = [("Avg>2.5", "Avg<2.5"), ("BbAv>2.5", "BbAv<2.5"), ("B365>2.5", "B365<2.5")]
+BET_AH = [("AHh", "AvgAHH", "AvgAHA"), ("BbAHh", "BbAvAHH", "BbAvAHA"), ("AHh", "B365AHH", "B365AHA")]
 
 
 def _coalesce(df: pd.DataFrame, options: list[tuple]) -> list[pd.Series]:
@@ -89,14 +93,17 @@ def parse_football_data(text: str, start_year: int) -> pd.DataFrame:
         "time": raw.get("Time", pd.Series(None, index=raw.index)),
         "home": raw["HomeTeam"].map(canonical),
         "away": raw["AwayTeam"].map(canonical),
-        "fthg": pd.to_numeric(raw["FTHG"], errors="coerce"),
-        "ftag": pd.to_numeric(raw["FTAG"], errors="coerce"),
+        "fthg": pd.to_numeric(raw["FTHG"], errors="coerce") if "FTHG" in raw else np.nan,
+        "ftag": pd.to_numeric(raw["FTAG"], errors="coerce") if "FTAG" in raw else np.nan,
     })
     for src, dst in STAT_COLS.items():
         out[dst] = pd.to_numeric(raw[src], errors="coerce") if src in raw else np.nan
     out["referee"] = raw["Referee"] if "Referee" in raw else None
     out["odds_h"], out["odds_d"], out["odds_a"] = _coalesce(raw, ODDS_1X2)
     out["odds_o25"], out["odds_u25"] = _coalesce(raw, ODDS_OU)
+    out["bet_h"], out["bet_d"], out["bet_a"] = _coalesce(raw, BET_1X2)
+    out["bet_o25"], out["bet_u25"] = _coalesce(raw, BET_OU)
+    out["ah_line"], out["bet_ahh"], out["bet_aha"] = _coalesce(raw, BET_AH)
     out["source"] = "football-data"
     return out.dropna(subset=["date"])
 
@@ -162,6 +169,39 @@ def _assign_matchdays(df: pd.DataFrame) -> pd.Series:
     return md
 
 
+FIXTURE_URLS = [
+    "https://www.football-data.co.uk/fixtures.csv",
+    "https://raw.githubusercontent.com/Nimbusglo/football-data-mirror/HEAD/data/fixtures.csv",
+    "https://raw.githubusercontent.com/ggiordy3198/football-data-mirror/HEAD/fixtures.csv",
+]
+FIXTURE_COLS = ["date", "time", "referee", "odds_h", "odds_d", "odds_a", "odds_o25", "odds_u25",
+                "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25", "ah_line", "bet_ahh", "bet_aha"]
+
+
+def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
+    """Próxima jornada desde fixtures.csv: fecha/hora reales, árbitro (si lo hay) y cuotas actuales."""
+    txt = _fetch(FIXTURE_URLS, "fixtures.csv", refresh)
+    if not txt:
+        return df
+    fx = pd.read_csv(io.StringIO(txt), on_bad_lines="skip")
+    fx = fx[fx["Div"] == config.FD_LEAGUE_CODE]
+    if fx.empty:
+        return df
+    fx = parse_football_data(fx.to_csv(index=False), current_season_start())
+    df = df.copy()
+    key = df.set_index(["home", "away"]).index
+    pending = ~df.played
+    for r in fx.itertuples():
+        hit = np.where(pending & (key == (r.home, r.away)))[0]
+        if len(hit):
+            i = df.index[hit[0]]
+            for c in FIXTURE_COLS:
+                v = getattr(r, c)
+                if v is not None and not (isinstance(v, float) and np.isnan(v)) and not pd.isna(v):
+                    df.at[i, c] = v
+    return df
+
+
 def build_matches(refresh_current: bool = True, today: date | None = None) -> pd.DataFrame:
     cur = current_season_start(today)
     frames = []
@@ -192,6 +232,12 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
         df["matchday"] = np.nan
     df["matchday"] = df["matchday"].fillna(_assign_matchdays(df))
     df["played"] = df["fthg"].notna() & df["ftag"].notna()
+    for c in FIXTURE_COLS:
+        if c not in df:
+            df[c] = np.nan
+    df["referee"] = df["referee"].astype(object)
+    df["time"] = df["time"].astype(object)
+    df = apply_fixtures(df, refresh_current)
     df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")
     df = df.drop_duplicates("match_id", keep="first")
     unknown = sorted(set(df.home) - KNOWN)
@@ -200,7 +246,8 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     cols = ["match_id", "season", "matchday", "date", "time", "home", "away", "played",
             "fthg", "ftag", "hthg", "htag", "hxg", "axg", "hs", "as_", "hst", "ast", "hf", "af", "hc", "ac",
             "hy", "ay", "hr", "ar", "referee", "odds_h", "odds_d", "odds_a", "odds_o25",
-            "odds_u25", "source"]
+            "odds_u25", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25", "ah_line", "bet_ahh", "bet_aha",
+            "source"]
     for c in cols:
         if c not in df:
             df[c] = np.nan

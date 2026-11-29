@@ -8,7 +8,9 @@ from . import config, db
 from .dc import DixonColes, markets_from_matrix
 from .evaluate import realized
 from .features import build_features
-from .ml import MLModels
+from . import bajas, learning, picks, recap
+from . import markets as mk
+from .ml import STATS, MLModels
 
 BLENDED_MARKETS = ("1X2", "OU25", "BTTS")
 W_GRID = np.linspace(0, 1, 21)
@@ -46,6 +48,49 @@ def learn_blend_weights(history: pd.DataFrame, real: pd.DataFrame, lookback=conf
     return weights
 
 
+MKT_GRID = np.linspace(0, 1, 21)
+
+
+def market_implied(df: pd.DataFrame) -> pd.DataFrame:
+    """Probabilidades implícitas (sin margen) de las cuotas 'para apostar' (medias pre-cierre)."""
+    o = df[["match_id", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25"]].copy()
+    inv = 1 / o[["bet_h", "bet_d", "bet_a"]]
+    s3 = inv.sum(1)
+    inv2 = 1 / o[["bet_o25", "bet_u25"]]
+    s2 = inv2.sum(1)
+    return pd.DataFrame({"match_id": o.match_id, "mH": inv.bet_h / s3, "mD": inv.bet_d / s3, "mA": inv.bet_a / s3,
+                         "mO": inv2.bet_o25 / s2}).set_index("match_id")
+
+
+def learn_market_weights(blend_hist: pd.DataFrame, matches: pd.DataFrame, lookback: int = 1500) -> dict:
+    """Peso del modelo frente al mercado (1 = solo modelo, 0 = solo cuotas), que minimiza el
+    log-loss en las predicciones ya evaluadas. El mercado es el rival a batir: el sistema
+    aprende cuánto de su opinión propia aporta información que las cuotas no tienen."""
+    out = {"1X2": 1.0, "OU25": 1.0}
+    if blend_hist is None or blend_hist.empty:
+        return out
+    mk_ = market_implied(matches).dropna()
+    played = matches[matches.played].set_index("match_id")
+    b = blend_hist[blend_hist.model == "blend"]
+    w1 = b[b.market == "1X2"].pivot_table(index="match_id", columns="outcome", values="value")
+    w1 = w1.join(mk_, how="inner").join(played[["fthg", "ftag"]], how="inner").tail(lookback)
+    if len(w1) > 200:
+        res = np.select([w1.fthg > w1.ftag, w1.fthg == w1.ftag], [0, 1], 2)
+        P = w1[["H", "D", "A"]].to_numpy(); M = w1[["mH", "mD", "mA"]].to_numpy()
+        ll = [-np.log(np.clip((w * P + (1 - w) * M)[np.arange(len(res)), res], 1e-12, 1)).mean() for w in MKT_GRID]
+        out["1X2"] = float(MKT_GRID[int(np.argmin(ll))])
+    w2 = b[(b.market == "OU25") & (b.outcome == "over")].set_index("match_id")[["value"]]
+    w2 = w2.join(mk_, how="inner").join(played[["fthg", "ftag"]], how="inner").tail(lookback)
+    if len(w2) > 200:
+        y = ((w2.fthg + w2.ftag) > 2.5).to_numpy(float)
+        ll = []
+        for w in MKT_GRID:
+            q = np.clip(w * w2.value.to_numpy() + (1 - w) * w2.mO.to_numpy(), 1e-12, 1 - 1e-12)
+            ll.append(-(y * np.log(q) + (1 - y) * np.log(1 - q)).mean())
+        out["OU25"] = float(MKT_GRID[int(np.argmin(ll))])
+    return out
+
+
 def blend(dc_rows: pd.DataFrame, ml_rows: pd.DataFrame, weights: dict) -> pd.DataFrame:
     a = dc_rows.assign(model="dc")
     b = ml_rows.assign(model="ml")
@@ -70,7 +115,7 @@ def blend(dc_rows: pd.DataFrame, ml_rows: pd.DataFrame, weights: dict) -> pd.Dat
 
 def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd.DataFrame,
                       ref_date: pd.Timestamp, weights: dict, ml: MLModels | None = None):
-    """Entrena (si hace falta) y predice `targets_df`. Devuelve (filas, modelo_ml)."""
+    """Entrena (si hace falta) y predice `targets_df`. Devuelve (filas, modelo_ml, dc)."""
     if ml is None:
         train = feats[feats.played & (feats.date < ref_date) &
                       (feats.season.str[:4].astype(int) >= config.FIRST_TRAIN_SEASON)]
@@ -79,6 +124,72 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
     dc = DixonColes().fit(matches, ref_date, current_teams=teams)
     rows = blend(dc_predict(dc, targets_df), ml.predict(targets_df), weights)
     return rows, ml, dc
+
+
+def half_fractions(matches: pd.DataFrame, ref: pd.Timestamp) -> tuple[float, float]:
+    """Fracción de goles que se marcan en la 1ª parte (local, visitante), últimos 5 años."""
+    m = matches[matches.played & (matches.date < ref) & (matches.date >= ref - pd.Timedelta(days=5 * 365))]
+    m = m.dropna(subset=["hthg", "htag"])
+    if len(m) < 200:
+        return 0.44, 0.44
+    return float(m.hthg.sum() / m.fthg.sum()), float(m.htag.sum() / m.ftag.sum())
+
+
+def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
+                 use_bajas: bool = False, mkt_w: dict | None = None) -> tuple[pd.DataFrame, dict]:
+    """Catálogo completo (probabilidad cruda) para cada partido de `target`.
+    Si hay cuotas, 1X2 y +2,5 se combinan con el mercado según el peso aprendido."""
+    piv = rows.pivot_table(index="match_id", columns=["model", "market", "outcome"], values="value")
+    mimp = market_implied(target)
+    mkt_w = mkt_w or {"1X2": 1.0, "OU25": 1.0}
+    out, bajas_used = [], {}
+    for r in target.itertuples():
+        p = piv.loc[r.match_id]
+        g = lambda model, m, o: float(p.get((model, m, o), np.nan))
+        lam0 = (g("dc", "EXP", "home_goals"), g("dc", "EXP", "away_goals"))
+        pH, pA, pO = g("blend", "1X2", "H"), g("blend", "1X2", "A"), g("blend", "OU25", "over")
+        mm = mimp.loc[r.match_id]
+        if not np.isnan(mm.mH):
+            w = mkt_w["1X2"]
+            pH, pA = w * pH + (1 - w) * mm.mH, w * pA + (1 - w) * mm.mA
+        if not np.isnan(mm.mO):
+            w = mkt_w["OU25"]
+            pO = w * pO + (1 - w) * mm.mO
+        lh, la = mk.fit_lambdas(pH, pA, pO, lam0)
+        if use_bajas:
+            mh, ma, used = bajas.multipliers(r.home, r.away, r.date)
+            lh, la = lh * mh, la * ma
+            if used:
+                bajas_used[r.match_id] = used
+        stats = {}
+        for k in STATS:
+            mu, al = g("ml", "EXP", k), g("ml", "DISP", k)
+            if mu == mu:
+                stats[k] = (max(mu, 0.01), al if al == al else 0.0)
+        for mkey, oc, pr in mk.match_catalog(lh, la, fh, fa, stats):
+            out.append((r.match_id, mkey, oc, pr))
+        for k, v in (("lh", lh), ("la", la), ("fh", fh), ("fa", fa)):
+            out.append((r.match_id, "_PARAM", k, v))
+    return pd.DataFrame(out, columns=["match_id", "market", "outcome", "prob_raw"]), bajas_used
+
+
+MIN_MODEL_WEIGHT = 0.10   # por debajo, el modelo no ha demostrado aportar sobre las cuotas
+
+
+def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mkt_w: dict | None = None):
+    c = picks.enrich(cat, matches, rel)
+    safe = picks.safest(c)
+    combo_list = picks.combos(picks.combo_pool(c), lo, hi)
+    mkt_w = mkt_w or {"1X2": 0.0, "OU25": 0.0}
+    vals = picks.value_bets(c, matches, lo, hi)
+    params = cat[cat.market == "_PARAM"]
+    ah = picks.ah_value(params, matches, lo, hi)
+    vals = pd.concat([vals, ah], ignore_index=True) if not ah.empty else vals
+    # Solo se recomienda "valor" donde el modelo ha demostrado información propia frente al mercado
+    if not vals.empty:
+        ok = np.where(vals.market == "TOT2.5", mkt_w["OU25"], mkt_w["1X2"]) >= MIN_MODEL_WEIGHT
+        vals = vals[ok].reset_index(drop=True)
+    return c, safe, combo_list, vals
 
 
 # ----------------------------------------------------------------------------
@@ -94,16 +205,25 @@ def backtest(first_season: int = 2015, retrain_every: int = config.ML_RETRAIN_EV
     history = pd.DataFrame({"match_id": pd.Series(dtype=str), "model": pd.Series(dtype=str),
                             "market": pd.Series(dtype=str), "outcome": pd.Series(dtype=str),
                             "value": pd.Series(dtype=float)})
-    all_rows, ml, last_train_season, weeks_since = [], None, None, 0
+    all_rows, cat_hist, pick_rows, blend_hist = [], [], [], []
+    mkt_w = {"1X2": 1.0, "OU25": 1.0}
+    ml, last_train_season, weeks_since = None, None, 0
+    cal, rel, cal_season = {}, None, None
     weeks = sorted(test.week.unique())
     run_id = f"backtest-{pd.Timestamp.now():%Y%m%d-%H%M%S}"
-    weight_log = {}
     for i, wk in enumerate(weeks):
         block = test[test.week == wk]
         start = block.date.min()
         season = block.season.iloc[0]
         if ml is None or season != last_train_season or weeks_since >= retrain_every:
             ml, last_train_season, weeks_since = None, season, 0
+        if season != cal_season and cat_hist:
+            # al empezar cada temporada, re-aprende calibración y fiabilidad con todo lo anterior
+            h = pd.concat(cat_hist, ignore_index=True)
+            cal = learning.fit_calibrators(h)
+            rel = learning.reliability(h)
+            cal_season = season
+            mkt_w = learn_market_weights(pd.concat(blend_hist), matches)
         weights = learn_blend_weights(history, real)
         rows, ml, _ = train_and_predict(feats, matches, block, start, weights, ml)
         weeks_since += 1
@@ -111,15 +231,79 @@ def backtest(first_season: int = 2015, retrain_every: int = config.ML_RETRAIN_EV
         all_rows.append(rows)
         history = pd.concat([history, rows[rows.model.isin(["dc", "ml"]) &
                                            rows.market.isin(BLENDED_MARKETS)]], ignore_index=True)
-        weight_log[season] = weights
+        blend_hist.append(rows[(rows.model == "blend") & rows.market.isin(["1X2", "OU25"])])
+        fh, fa = half_fractions(matches, start)
+        cat, _ = catalog_rows(rows, block, fh, fa, mkt_w=mkt_w)
+        cat = learning.apply_calibration(cat, cal)
+        params = cat[cat.market == "_PARAM"]
+        cat = learning.settle_catalog(cat[cat.market != "_PARAM"], matches)
+        cat["created_at"] = start.isoformat()
+        cat_hist.append(cat)
+        c, safe, combo_list, vals = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
+        pr = picks.to_rows(safe, combo_list, vals)
+        pr["created_at"] = start.isoformat()
+        pick_rows.append(pr)
         if verbose and (i % 20 == 0 or i == len(weeks) - 1):
             ws = ", ".join(f"{k}: w_dc={v[0]:.2f}" for k, v in weights.items())
-            print(f"  [{i + 1}/{len(weeks)}] {wk:%Y-%m-%d} {season}  pesos -> {ws}", flush=True)
+            print(f"  [{i + 1}/{len(weeks)}] {wk:%Y-%m-%d} {season}  pesos -> {ws} | calibrados {len(cal)} | "
+                  f"modelo/mercado 1X2 {mkt_w['1X2']:.2f} OU {mkt_w['OU25']:.2f}",
+                  flush=True)
     out = pd.concat(all_rows, ignore_index=True)
     db.clear_kind("backtest")
     db.save_predictions(out, run_id, "backtest", notes=f"walk-forward desde {first_season}")
     db.save_blend_weights(run_id, learn_blend_weights(history, real))
+    catalog = pd.concat(cat_hist, ignore_index=True).assign(kind="backtest", run_id=run_id)
+    db.clear_table_kind("catalog", "backtest")
+    db.append("catalog", catalog[["match_id", "kind", "run_id", "created_at", "market", "outcome",
+                                  "prob_raw", "prob", "result"]])
+    allp = pd.concat(pick_rows, ignore_index=True).assign(kind="backtest", run_id=run_id)
+    db.clear_table_kind("picks", "backtest")
+    allp = recap.settle_picks(allp, matches)
+    db.append("picks", allp[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
+                             "result", "profit"]])
     return out
+
+
+def params_from_catalog(cat: pd.DataFrame) -> pd.DataFrame:
+    """Reconstruye λ local/visitante del catálogo: P(local no marca) = exp(-λ_local)."""
+    z = cat[cat.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cat.outcome == "menos")]
+    w = z.pivot_table(index="match_id", columns="market", values="prob_raw")
+    rows = []
+    for mid, r in w.iterrows():
+        rows += [(mid, "_PARAM", "lh", -np.log(max(r["L_TOT0.5"], 1e-9))),
+                 (mid, "_PARAM", "la", -np.log(max(r["V_TOT0.5"], 1e-9)))]
+    out = pd.DataFrame(rows, columns=["match_id", "market", "outcome", "prob_raw"])
+    out["prob"] = out.prob_raw
+    return out
+
+
+def rebuild_backtest_picks(lo: float = 2.0, hi: float = 4.0, verbose: bool = True) -> pd.DataFrame:
+    """Regenera las recomendaciones del backtest desde el catálogo guardado (sin re-entrenar).
+    La fiabilidad de cada temporada se calcula solo con temporadas anteriores."""
+    matches = db.load_matches()
+    cat = db.query("SELECT match_id, created_at, market, outcome, prob_raw, prob, result FROM catalog "
+                   "WHERE kind='backtest'")
+    cat["week"] = pd.to_datetime(cat.created_at).dt.to_period("W-MON").dt.start_time
+    season = cat.match_id.str[:7]
+    cat["season"] = season
+    out, rel, rel_season = [], None, None
+    for wk, g in cat.groupby("week", sort=True):
+        s_ = g.season.iloc[0]
+        if s_ != rel_season:
+            past = cat[cat.season < s_]
+            rel = learning.reliability(past) if not past.empty else None
+            rel_season = s_
+        full = pd.concat([g, params_from_catalog(g)], ignore_index=True)
+        _, safe, combo_list, vals = make_picks(full, matches, rel, lo, hi)
+        pr = picks.to_rows(safe, combo_list, vals)
+        pr["created_at"] = g.created_at.iloc[0]
+        out.append(pr)
+    allp = pd.concat(out, ignore_index=True).assign(kind="backtest", run_id="backtest-rebuild")
+    allp = recap.settle_picks(allp, matches)
+    db.clear_table_kind("picks", "backtest")
+    db.append("picks", allp[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
+                             "result", "profit"]])
+    return allp
 
 
 # ----------------------------------------------------------------------------
@@ -134,7 +318,18 @@ def current_weights(real: pd.DataFrame) -> dict:
     return learn_blend_weights(preds, real)
 
 
-def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, store: bool = True):
+def settled_history() -> pd.DataFrame:
+    """Todo el catálogo ya liquidado (backtest + última versión en vivo de cada partido)."""
+    h = db.query("SELECT match_id, kind, created_at, market, outcome, prob_raw, prob, result "
+                 "FROM catalog WHERE result IS NOT NULL")
+    live = h[h.kind == "live"].sort_values("created_at")
+    live = live.drop_duplicates(["match_id", "market", "outcome"], keep="last")
+    bt = h[(h.kind == "backtest") & ~h.match_id.isin(set(live.match_id))]
+    return pd.concat([bt, live], ignore_index=True)
+
+
+def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, store: bool = True,
+                     lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None):
     matches = db.load_matches()
     feats = build_features(matches)
     real = realized(matches)
@@ -142,22 +337,53 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     pending = feats[~feats.played].sort_values("date")
     if pending.empty:
         return None
-    today = today or pd.Timestamp.today().normalize()
+    now = pd.Timestamp.now()
+    today = today or now.normalize()
     last_played = matches[matches.played].date.max()
-    # Partidos a predecir: próximos `days_ahead` días desde hoy. Si los datos están
-    # desactualizados se avisa (habrá partidos ya disputados sin resultado en la fuente).
     stale = pending[pending.date < today]
     target = pending[(pending.date >= today) & (pending.date <= today + pd.Timedelta(days=days_ahead))]
+    ko_all = recap.kickoff_utc(target)
+    target = target[~(ko_all < pd.Timestamp.now(tz="UTC")).to_numpy()]      # excluye partidos ya empezados
+    if hours_ahead is not None:   # modo pre-partido: solo lo que empieza en las próximas horas
+        ko = target.date + pd.to_timedelta(target.time.fillna("21:00").astype(str) + ":00")
+        target = target[(ko >= now - pd.Timedelta(hours=1)) & (ko <= now + pd.Timedelta(hours=hours_ahead))]
+        if target.empty:
+            return {"target": target, "empty": True}
     if target.empty:
         target = pending[pending.matchday == pending.matchday.min()]
     ref = min(target.date.min(), today)
     rows, ml, dc = train_and_predict(feats, matches, target, ref, weights)
-    run_id = f"live-{pd.Timestamp.now():%Y%m%d-%H%M%S}"
+    hist = settled_history()
+    cal = learning.fit_calibrators(hist) if not hist.empty else {}
+    rel = learning.reliability(hist) if not hist.empty else None
+    fh, fa = half_fractions(matches, ref)
+    bh = db.load_predictions()
+    bh = bh[(bh.model == "blend") & bh.market.isin(["1X2", "OU25"])].sort_values("created_at") \
+        .drop_duplicates(["match_id", "market", "outcome"], keep="last")
+    mkt_w = learn_market_weights(bh, matches)
+    cat, bajas_used = catalog_rows(rows, target, fh, fa, use_bajas=True, mkt_w=mkt_w)
+    params = cat[cat.market == "_PARAM"]
+    cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
+                     params.assign(prob=params.prob_raw)], ignore_index=True)
+    c, safe, combo_list, vals = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w)
+    run_id = f"live-{now:%Y%m%d-%H%M%S}"
+    created = pd.Timestamp.now(tz="UTC").isoformat()
     if store:
         db.save_predictions(rows, run_id, "live", notes=f"datos hasta {last_played:%Y-%m-%d}")
         db.save_blend_weights(run_id, weights)
-    return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml,
-            "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats}
+        db.append("catalog", cat[cat.market != "_PARAM"].assign(kind="live", run_id=run_id, created_at=created,
+                                                                result=None)[
+            ["match_id", "kind", "run_id", "created_at", "market", "outcome", "prob_raw", "prob", "result"]])
+        pr = picks.to_rows(safe, combo_list, vals).assign(kind="live", run_id=run_id, created_at=created,
+                                                          result=None, profit=np.nan)
+        db.append("picks", pr[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
+                               "result", "profit"]])
+        db.execute_many("INSERT INTO calibrators VALUES (?,?,?,?,?,?)",
+                        [(run_id, k, a, b, n, created) for k, (a, b, n) in cal.items()])
+    return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
+            "safe": safe, "combos": combo_list, "values": vals, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
+            "range": (lo, hi)}
 
 
 def simulate_season(n_sims: int = 10000, seed: int = 0) -> pd.DataFrame:

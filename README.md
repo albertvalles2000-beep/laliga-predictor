@@ -6,15 +6,28 @@ guarda de forma inmutable para compararla luego con el resultado real.
 
 ## Qué predice
 
-Para cada partido:
+**312 pronósticos por partido** (131 mercados), cada uno con su probabilidad y su cuota justa:
 
-| Mercado | Modelo |
+| Grupo | Mercados |
 |---|---|
-| 1X2 (local / empate / visitante) | Dixon-Coles + ML, mezclados |
-| Más/menos 2,5 goles, ambos marcan | Dixon-Coles + ML, mezclados |
-| Más/menos 1,5 y 3,5, goles esperados, marcador exacto | Dixon-Coles |
-| Córners y tarjetas esperados (y líneas ±) | ML (regresión Poisson) |
-| Proyección de la temporada (campeón, top 4, descenso) | Monte Carlo con Dixon-Coles |
+| Resultado | 1X2, doble oportunidad, empate no válido, margen de victoria, hándicaps ±1,5 / ±2,5 |
+| Goles | total ±0,5 … ±5,5, goles exactos, par/impar, ambos marcan, goles de cada equipo, portería a cero, gana sin encajar |
+| Mitades | resultado al descanso, 2ª parte, descanso/final, goles por mitad, ambos marcan por mitad, mitad con más goles, marca/gana en ambas partes |
+| Marcador | resultado exacto (0-0 … 4-4 y otros) |
+| Crear apuesta | gana y ambos marcan, gana y +1,5/+2,5, doble oportunidad y ±goles, ambos marcan y +2,5… |
+| Córners, tarjetas, tiros a puerta, tiros | totales y por equipo con varias líneas, quién tendrá más |
+| Faltas, roja | faltas totales, habrá tarjeta roja |
+
+Y además, en cada jornada:
+
+- **Mercados más seguros** de cada partido: alta probabilidad *y* fiabilidad demostrada en el histórico.
+- **Combinadas con cuota 2-4** (configurable): una selección segura por partido, eligiendo la
+  combinación con más probabilidad dentro del rango.
+- **Simples con valor** con cuota real 2-4: donde nuestra probabilidad supera a la de la cuota.
+- **Proyección de la temporada** (campeón, top 4, descenso).
+
+Una sola regla por selección calcula la probabilidad **y** liquida la apuesta con el resultado
+real, así que la predicción y el recap son siempre coherentes.
 
 ## Qué tiene en cuenta (variables pre-partido)
 
@@ -36,33 +49,53 @@ Todas se calculan **solo con información anterior al partido** (no hay fuga de 
 
 ## Cómo aprende
 
-1. **Predicciones inmutables**: cada predicción se guarda en SQLite con su fecha de emisión.
-2. **Evaluación**: cuando llegan resultados, se comparan con lo predicho: log-loss, Brier,
-   RPS, % de acierto y calibración. También contra el **mercado de apuestas**, que es la
-   referencia más exigente.
-3. **Mezcla adaptativa**: los pesos entre Dixon-Coles y ML se reajustan en cada mercado según
-   cuál ha acertado más en las últimas ~760 predicciones (unas dos temporadas).
-4. **Re-entrenamiento** con los datos nuevos; los partidos recientes pesan más.
-5. **Análisis de errores**: lista de las mayores sorpresas para detectar qué variable falta.
+1. **Pronósticos inmutables**: cada versión se guarda con su hora de emisión. En el recap solo
+   cuenta la última emitida **antes** del inicio del partido.
+2. **Recap**: tras la jornada se liquidan los 312 pronósticos de cada partido y todas las
+   recomendaciones (✓ / ✗ / anulada), con el beneficio por unidad.
+3. **Calibración por mercado**: si en un mercado el modelo dice 70 % y se cumple el 64 %, aprende
+   la corrección y la aplica al siguiente pronóstico de ese mercado.
+4. **Fiabilidad**: los "más seguros" priorizan lo que históricamente se cumple en ese mercado y
+   tramo de probabilidad, no solo lo que el modelo cree.
+5. **Modelo frente a mercado**: aprende cuánto fiarse de sus probabilidades frente a las de las
+   cuotas (el mercado es el rival a batir) y combina ambas.
+6. **Mezcla de modelos** (Dixon-Coles vs ML) y **re-entrenamiento** con los datos nuevos.
 
 El **backtest walk-forward** simula todo esto desde 2015/16: cada jornada se predice
 usando solo lo ocurrido antes, como si fuera en vivo.
+
+## Alineaciones y bajas
+
+Ninguna fuente de alineaciones es accesible desde este entorno todavía, así que las bajas se
+introducen a mano y se re-predice antes del partido:
+
+```bash
+python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave   # POR/DEF/MED/DEL · clave/titular/rotacion
+python -m futbol prepartido --horas 3                          # recalcula lo que empieza pronto
+```
+
+El ajuste por baja es heurístico (efecto típico de la literatura) hasta tener histórico de
+alineaciones con el que estimarlo. Con acceso a la API de ESPN se automatizaría la lectura de
+alineaciones confirmadas y del árbitro.
 
 ## Uso
 
 ```bash
 pip install -r requirements.txt
 
-python -m futbol ingest               # descarga/actualiza datos
-python -m futbol backtest --desde 2015 # simulación histórica (~20 min)
-python -m futbol predict --dias 10    # predicciones de los próximos 10 días
-python -m futbol simulate             # proyección de la temporada
-python -m futbol update               # ciclo completo: datos → evaluar → re-aprender → predecir
-python -m futbol evaluate --kind live # cómo van las predicciones en vivo
-python -m futbol report               # panel HTML en reports/panel.html
+python -m futbol ingest                 # datos, horarios y cuotas actuales
+python -m futbol backtest --desde 2015  # simulación histórica (~25 min)
+python -m futbol predict                # próximos 10 días: seguros, combinadas y valor
+python -m futbol predict --cuota-min 2 --cuota-max 4
+python -m futbol mercados "Barcelona"   # los 312 pronósticos de un partido
+python -m futbol prepartido --horas 3   # tras confirmarse alineaciones/bajas
+python -m futbol recap                  # qué se acertó y qué no
+python -m futbol update                 # ciclo completo: datos → recap → re-aprender → predecir
+python -m futbol report                 # panel HTML en reports/panel.html
 ```
 
-Lo ideal es ejecutar `update` dos veces por semana (tras cada jornada).
+Rutina recomendada: `update` el lunes/martes y el jueves (tras cada jornada), `bajas` +
+`prepartido` el día de partido.
 
 ## Fuentes de datos
 
@@ -81,7 +114,12 @@ futbol/
   ingest.py     descarga y unificación de fuentes
   features.py   variables pre-partido (Elo, forma, calendario, H2H, árbitro…)
   dc.py         modelo Dixon-Coles (matriz de marcadores)
-  ml.py         LightGBM: 1X2, goles, ambos marcan, córners, tarjetas
+  ml.py         LightGBM: 1X2, goles, ambos marcan y estadísticas por equipo
+  markets.py    catálogo de 131 mercados: probabilidad y liquidación con la misma regla
+  learning.py   liquidación, calibración por mercado y fiabilidad histórica
+  picks.py      más seguros, combinadas en rango de cuota, simples con valor
+  recap.py      liquidación de recomendaciones, recap y desvíos
+  bajas.py      bajas/alineaciones y su efecto en los goles esperados
   engine.py     mezcla adaptativa, backtest, predicción en vivo, simulación
   evaluate.py   métricas, calibración, comparación con el mercado
   report.py     panel HTML
@@ -93,8 +131,7 @@ data/futbol.db  partidos, predicciones, pesos aprendidos
 
 - **Árbitros**: añadir una fuente con la designación arbitral (p. ej. scraping de la RFEF o de
   BDFutbol) para activar las variables de árbitro, clave sobre todo en tarjetas.
-- **Alineaciones y bajas**: lesiones, sanciones y once titular (la mayor fuente de información
-  que falta).
+- **Alineaciones automáticas**: conectar ESPN (u otra API) para once confirmado y árbitro.
 - **Competiciones europeas y Copa**: para medir mejor el cansancio y las rotaciones.
 - **Más ligas**: el diseño sirve para cualquier liga de football-data.co.uk.
-- **Cuotas en vivo**: usarlas como variable y buscar *value bets* donde el modelo discrepa del mercado.
+- **Más cuotas**: córners/tarjetas reales para medir valor también en esos mercados.
