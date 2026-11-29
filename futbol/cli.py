@@ -1,39 +1,47 @@
 """Interfaz de línea de comandos.
 
-    python -m futbol ingest              # descarga/actualiza datos
-    python -m futbol backtest --desde 2015
-    python -m futbol evaluate [--kind live|backtest]
-    python -m futbol predict [--dias 10]
+    python -m futbol ingest                    # descarga/actualiza datos, horarios y cuotas
+    python -m futbol backtest --desde 2015     # simulación histórica completa
+    python -m futbol predict [--dias 10] [--cuota-min 2 --cuota-max 4]
+    python -m futbol prepartido [--horas 3]    # re-predice lo que empieza pronto (tras alineaciones)
+    python -m futbol mercados "Real Madrid"    # TODOS los mercados de un partido
+    python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave | list | clear [equipo]
+    python -m futbol recap [--dias 7]          # qué se acertó y qué no
+    python -m futbol update                    # datos -> recap -> re-aprender -> predecir
     python -m futbol simulate
-    python -m futbol update              # ciclo completo: datos -> evaluar -> re-aprender -> predecir
-    python -m futbol report              # genera el panel HTML
+    python -m futbol report                    # panel HTML
 """
 from __future__ import annotations
 
 import argparse
+import json
 import time
 
+import numpy as np
 import pandas as pd
 
-from . import db, engine, evaluate, ingest
+from . import bajas, db, engine, evaluate, ingest, learning, recap
+from . import markets as mk
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", 30)
 
 
-def _fmt_pct(x):
-    return f"{100 * x:5.1f}%"
+def _pct(x, d=1):
+    return "  –  " if x is None or x != x else f"{100 * x:.{d}f}%"
 
 
 def cmd_ingest(args):
     t = time.time()
-    df = ingest.ingest(refresh=not args.offline)
+    df = ingest.ingest(refresh=not getattr(args, "offline", False))
     played = df[df.played]
+    n_exp = bajas.expire(df)
     print(f"Partidos: {len(df)} ({len(played)} jugados, {len(df) - len(played)} por jugar) "
           f"| temporadas {df.season.min()} → {df.season.max()} | último resultado {played.date.max():%Y-%m-%d} "
-          f"| {time.time() - t:.1f}s")
+          f"| {time.time() - t:.1f}s" + (f" | {n_exp} bajas caducadas" if n_exp else ""))
 
 
+# ----------------------------------------------------------------------------
 def show_scores(kind: str):
     preds = db.load_predictions(kind)
     if preds.empty:
@@ -41,18 +49,24 @@ def show_scores(kind: str):
         return
     matches = db.load_matches()
     preds = preds.sort_values("created_at").drop_duplicates(["match_id", "model", "market", "outcome"], keep="last")
-    ids = set(preds.match_id)
-    mk = evaluate.market_probs(matches[matches.match_id.isin(ids)])
-    sc = evaluate.score(pd.concat([preds, mk]), matches)
+    mkp = evaluate.market_probs(matches[matches.match_id.isin(set(preds.match_id))])
+    sc = evaluate.score(pd.concat([preds, mkp]), matches, markets=("1X2", "OU25", "BTTS"))
     if sc.empty:
         print("Ninguna predicción tiene aún resultado real.")
         return
-    print(f"\n=== Rendimiento ({kind}) — menor log-loss/Brier/RPS es mejor ===")
+    print(f"\n=== Modelos base ({kind}) — menor log-loss es mejor ===")
     print(sc.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
-    print("\nCalibración 1X2 (modelo final):")
-    print(evaluate.calibration(preds, matches).to_string(index=False, float_format=lambda x: f"{x:.3f}"))
-    print("\nMayores sorpresas (menos probabilidad dada al resultado real):")
-    print(evaluate.biggest_misses(preds, matches, n=10).to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+    p = db.query("SELECT * FROM picks WHERE kind=?", (kind,))
+    if kind == "live":
+        p = recap.valid_live_picks(matches)
+    s = recap.summarize(p) if not p.empty else pd.DataFrame()
+    if not s.empty:
+        print(f"\n=== Recomendaciones ({kind}) — beneficio por unidad apostada ===")
+        print(s.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+    h = db.query("SELECT market, outcome, prob, result FROM catalog WHERE kind=? AND result IS NOT NULL", (kind,))
+    if not h.empty:
+        print(f"\n=== Catálogo completo por grupos ({kind}) ===")
+        print(recap.group_performance(h).to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 
 
 def cmd_backtest(args):
@@ -68,75 +82,209 @@ def cmd_evaluate(args):
     show_scores(args.kind)
 
 
-def print_predictions(res):
-    rows, target = res["rows"], res["target"]
-    b = rows[rows.model == "blend"]
-    piv = b.pivot_table(index="match_id", columns=["market", "outcome"], values="value")
-    print(f"\nDatos con resultados hasta {res['last_played']:%Y-%m-%d}. "
-          f"Pesos de mezcla aprendidos (DC vs ML): " +
-          ", ".join(f"{k} {v[0]:.2f}/{1 - v[0]:.2f}" for k, v in res["weights"].items()))
+# ----------------------------------------------------------------------------
+def leg_text(l: dict) -> str:
+    lab = mk.label(l["market"], l["outcome"]) if l["market"] in mk.BY_KEY else f"Hándicap asiático {l['outcome']}"
+    return lab
+
+
+def print_predictions(res, show_markets: bool = False):
+    target, c = res["target"], res["catalog"]
+    lo, hi = res["range"]
+    print(f"\nDatos con resultados hasta {res['last_played']:%Y-%m-%d}. Peso modelo/mercado: "
+          f"1X2 {res['mkt_w']['1X2']:.2f}, +2,5 {res['mkt_w']['OU25']:.2f}. Mercados calibrados: {len(res['cal'])}.")
     if res["stale_count"]:
-        print(f"⚠  Hay {res['stale_count']} partidos ya pasados sin resultado en la fuente: las predicciones "
-              f"no incorporan esos resultados. Ejecuta `update` cuando la fuente se actualice.")
-    for r in target.sort_values(["date", "time"]).itertuples():
-        p = piv.loc[r.match_id]
-        g = lambda m, o: p.get((m, o), float("nan"))
-        scores = sorted([(o, v) for (m, o), v in p.items() if m == "SCORE" and v == v], key=lambda x: -x[1])[:3]
-        print(f"\n{r.date:%a %d/%m} {r.time or '':>5}  J{int(r.matchday)}  {r.home} vs {r.away}")
-        print(f"   1X2: 1 {_fmt_pct(g('1X2', 'H'))} | X {_fmt_pct(g('1X2', 'D'))} | 2 {_fmt_pct(g('1X2', 'A'))}"
-              f"   goles esperados {g('EXP', 'home_goals'):.2f} - {g('EXP', 'away_goals'):.2f}")
-        print(f"   +2.5: {_fmt_pct(g('OU25', 'over'))}  +1.5: {_fmt_pct(g('OU15', 'over'))}  "
-              f"+3.5: {_fmt_pct(g('OU35', 'over'))}  Ambos marcan: {_fmt_pct(g('BTTS', 'yes'))}")
-        extra = []
-        if ("EXP", "corners") in p:
-            extra.append(f"córners esperados {g('EXP', 'corners'):.1f} (+9.5: {_fmt_pct(g('CORNERS95', 'over'))})")
-        if ("EXP", "cards") in p:
-            extra.append(f"tarjetas esperadas {g('EXP', 'cards'):.1f} (+4.5: {_fmt_pct(g('CARDS45', 'over'))})")
-        if extra:
-            print("   " + " | ".join(extra))
-        print("   Marcadores más probables: " + ", ".join(f"{s} ({_fmt_pct(v).strip()})" for s, v in scores))
+        print(f"⚠  {res['stale_count']} partidos pasados sin resultado en la fuente todavía.")
+    info = target.set_index("match_id")
+    for mid, r in info.sort_values(["date", "time"]).iterrows():
+        cm = c[c.match_id == mid]
+        d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
+        print(f"\n{r.date:%a %d/%m} {r.time if isinstance(r.time, str) else '':>5}  J{int(r.matchday)}  "
+              f"{r.home} vs {r.away}")
+        if mid in res["bajas"]:
+            print("   Bajas aplicadas: " + ", ".join(f"{b['jugador']} ({b['equipo']}, {b['pos']} {b['importancia']})"
+                                                     for b in res["bajas"][mid]))
+        odds = "" if pd.isna(r.bet_h) else f"   cuotas {r.bet_h:.2f} / {r.bet_d:.2f} / {r.bet_a:.2f}"
+        print(f"   1X2: 1 {_pct(d.get(('1X2', '1')))} | X {_pct(d.get(('1X2', 'X')))} | 2 {_pct(d.get(('1X2', '2')))}"
+              + odds)
+        sc = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
+        print(f"   +2,5 {_pct(d.get(('TOT2.5', 'más')))} · ambos marcan {_pct(d.get(('BTTS', 'sí')))} · "
+              f"marcadores {', '.join(f'{s} {_pct(v, 0)}' for s, v in sc)}")
+        safe = res["safe"][res["safe"].match_id == mid]
+        if len(safe):
+            print("   Más seguros:")
+            for s in safe.itertuples():
+                print(f"     · {mk.label(s.market, s.outcome):48s} {_pct(s.prob)}  confianza {_pct(s.trust)}  "
+                      f"cuota mín {s.fair:.2f}  ({s.odds_src} ~{s.odds:.2f})")
+    print(f"\n=== Combinadas recomendadas (cuota {lo:g}-{hi:g}) ===")
+    if not res["combos"]:
+        print("   No hay combinación de selecciones seguras en ese rango.")
+    for i, cb in enumerate(res["combos"], 1):
+        print(f"  Opción {i}: cuota ~{cb['odds']:.2f} · probabilidad {_pct(cb['prob'])} · "
+              f"cuota justa {cb['fair']:.2f} (apuesta solo si tu casa paga más)")
+        for l in cb["legs"]:
+            r = info.loc[l["match_id"]]
+            print(f"     · {r.home} - {r.away}: {leg_text(l)}  ({_pct(l['prob'])}, mín {1 / l['prob']:.2f}, "
+                  f"{'cuota' if l.get('odds_src') == 'real' else 'est.'} ~{l['odds']:.2f})")
+    print(f"\n=== Simples con valor (cuota real {lo:g}-{hi:g}) ===")
+    v = res["values"]
+    if v.empty:
+        print("   Ninguna: el modelo no ve suficiente ventaja sobre las cuotas actuales.")
+    for r in v.sort_values("ev", ascending=False).itertuples() if not v.empty else []:
+        t = info.loc[r.match_id]
+        print(f"   · {t.home} - {t.away}: {r.label} @ {r.odds:.2f}  (prob {_pct(r.prob)}, valor esperado {_pct(r.ev)})")
 
 
 def cmd_predict(args):
-    res = engine.predict_upcoming(days_ahead=args.dias)
+    res = engine.predict_upcoming(days_ahead=args.dias, lo=args.cuota_min, hi=args.cuota_max)
     if res is None:
         print("No hay partidos pendientes en el calendario.")
         return
     print_predictions(res)
 
 
+def cmd_prepartido(args):
+    print("Actualizando datos (horarios, cuotas) y bajas…")
+    cmd_ingest(args)
+    res = engine.predict_upcoming(days_ahead=2, hours_ahead=args.horas, lo=args.cuota_min, hi=args.cuota_max)
+    if res is None or res.get("empty"):
+        print(f"No hay partidos en las próximas {args.horas} horas.")
+        return
+    print_predictions(res)
+
+
+def cmd_mercados(args):
+    """Muestra TODOS los mercados de un partido (última predicción guardada)."""
+    m = db.load_matches()
+    q = args.equipo.lower()
+    cand = m[~m.played & (m.home.str.lower().str.contains(q) | m.away.str.lower().str.contains(q))].sort_values("date")
+    if cand.empty:
+        print("No encuentro un partido pendiente de ese equipo.")
+        return
+    r = cand.iloc[0]
+    c = db.query("SELECT * FROM catalog WHERE kind='live' AND match_id=?", (r.match_id,))
+    if c.empty:
+        print("Ese partido aún no tiene predicción. Ejecuta `predict` primero.")
+        return
+    c = c[c.run_id == c.run_id.max()]
+    print(f"{r.home} vs {r.away} — {r.date:%d/%m/%Y} (predicción {c.created_at.iloc[0][:16]})")
+    d = {(a, b): v for a, b, v in zip(c.market, c.outcome, c.prob)}
+    group = None
+    for mkt in mk.CATALOG:
+        if (mkt.key, mkt.outcomes[0][0]) not in d:
+            continue
+        if mkt.group != group:
+            group = mkt.group
+            print(f"\n== {group} ==")
+        sel = "  ".join(f"{lab} {_pct(d[(mkt.key, code)])} ({1 / max(d[(mkt.key, code)], 1e-6):.2f})"
+                        for code, lab, _ in mkt.outcomes)
+        print(f"  {mkt.name:38s} {sel}")
+    print("\nEntre paréntesis: cuota justa (mínima a la que compensa apostar).")
+
+
+def cmd_bajas(args):
+    if args.accion == "add":
+        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia)
+        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}). "
+              f"Ejecuta `prepartido` o `predict` para recalcular.")
+    elif args.accion == "list":
+        items = bajas.load()
+        if not items:
+            print("No hay bajas registradas.")
+        for b in items:
+            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}")
+    elif args.accion == "clear":
+        bajas.clear(args.equipo)
+        print("Bajas eliminadas.")
+
+
+def cmd_recap(args):
+    matches = db.load_matches()
+    n_m, n_p = recap.settle_pending(matches)
+    print(f"Liquidados: {n_m} partidos y {n_p} recomendaciones nuevas.")
+    since = pd.Timestamp.today().normalize() - pd.Timedelta(days=args.dias)
+    ids = db.query("SELECT DISTINCT match_id FROM catalog WHERE kind='live' AND result IS NOT NULL").match_id
+    recent = matches[matches.match_id.isin(set(ids)) & (matches.date >= since)].sort_values("date")
+    if recent.empty:
+        print(f"Sin partidos predichos en vivo con resultado en los últimos {args.dias} días.")
+    det = recap.match_recap(list(recent.match_id), matches)
+    tot_s = sum(d["seguros_cumplidos"] for d in det)
+    tot_n = sum(d["seguros_total"] for d in det)
+    tot_e = sum(d["seguros_esperado"] for d in det)
+    for d in det:
+        p = d["pred_1x2"]
+        print(f"\n{d['fecha']}  {d['local']} {d['marcador']} {d['visitante']}   "
+              f"(dimos 1 {_pct(p[0], 0)} X {_pct(p[1], 0)} 2 {_pct(p[2], 0)}; al resultado real {_pct(d['prob_resultado'], 0)})")
+        print(f"   Selecciones probables (60-95%) cumplidas: {d['seguros_cumplidos']}/{d['seguros_total']} "
+              f"(esperábamos {d['seguros_esperado']:.1f})")
+        for l in d["recomendaciones"]:
+            mark = {"win": "✓", "lose": "✗", "void": "↺"}.get(l["resultado"], "·")
+            print(f"   {mark} [{l['tipo']}] {l['seleccion']} ({_pct(l['prob'], 0)}, ~{l['cuota']:.2f})")
+        if d["sorpresas"]:
+            print("   Sorpresas: " + "; ".join(d["sorpresas"]))
+    vp = recap.valid_live_picks(matches)
+    s = recap.summarize(vp) if not vp.empty else pd.DataFrame()
+    if not s.empty:
+        print("\n=== Balance acumulado de recomendaciones en vivo (1 unidad por apuesta) ===")
+        print(s.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
+    hist = engine.settled_history()
+    if not hist.empty:
+        print("\n=== Mercados donde la realidad más se aleja de lo predicho (se corrigen en la siguiente predicción) ===")
+        dm = recap.drift_markets(hist, min_n=200)
+        for r in dm.itertuples():
+            print(f"   {r.seleccion:55s} predicho {_pct(r.pred)} · real {_pct(r.real)} · n={r.n}")
+    if det:
+        recap.save_recap(f"Recap {pd.Timestamp.today():%d/%m/%Y}", {
+            "partidos": det, "seguros": [tot_s, tot_n, tot_e],
+            "balance": s.to_dict("records") if not s.empty else []})
+        print(f"\nTotal de la semana: {tot_s}/{tot_n} selecciones probables cumplidas (esperado {tot_e:.1f}).")
+
+
 def cmd_simulate(args):
     t = engine.simulate_season(n_sims=args.n)
     for c in ("campeon", "top4", "top6", "descenso"):
-        t[c] = t[c].map(_fmt_pct)
+        t[c] = t[c].map(_pct)
     print(t.to_string(index=False))
 
 
 def cmd_update(args):
     cmd_ingest(args)
-    print("\n— Evaluando predicciones en vivo anteriores —")
-    show_scores("live")
-    print("\n— Re-entrenando y prediciendo —")
+    print("\n— Recap: liquidando lo que ya se ha jugado —")
+    cmd_recap(argparse.Namespace(dias=7))
+    print("\n— Re-aprendiendo y prediciendo —")
     cmd_predict(args)
 
 
 def cmd_report(args):
     from . import report
-    path = report.build_report(days_ahead=args.dias)
+    path = report.build_report(days_ahead=args.dias, lo=args.cuota_min, hi=args.cuota_max)
     print(f"Panel generado: {path}")
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="futbol", description="Predicción de partidos de LaLiga")
     sub = p.add_subparsers(dest="cmd", required=True)
+
+    def odds_args(s):
+        s.add_argument("--cuota-min", type=float, default=2.0)
+        s.add_argument("--cuota-max", type=float, default=4.0)
+
     s = sub.add_parser("ingest"); s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_ingest)
     s = sub.add_parser("backtest"); s.add_argument("--desde", type=int, default=2015); s.set_defaults(f=cmd_backtest)
     s = sub.add_parser("evaluate"); s.add_argument("--kind", default="backtest"); s.set_defaults(f=cmd_evaluate)
-    s = sub.add_parser("predict"); s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_predict)
+    s = sub.add_parser("predict"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_predict)
+    s = sub.add_parser("prepartido"); s.add_argument("--horas", type=float, default=3); odds_args(s)
+    s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_prepartido)
+    s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
+    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "clear"])
+    s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
+    s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
+    s.set_defaults(f=cmd_bajas)
+    s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
-    s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10)
+    s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
-    s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_report)
+    s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_report)
     args = p.parse_args(argv)
     args.f(args)
 

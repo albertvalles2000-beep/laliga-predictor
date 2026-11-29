@@ -1,17 +1,17 @@
 """Modelos de machine learning sobre las variables pre-partido.
 
-- Clasificadores (gradient boosting, LightGBM) para 1X2, más/menos 2.5 goles y ambos marcan.
-- Regresores Poisson para córners totales y tarjetas totales.
+- Clasificadores (gradient boosting, LightGBM) para 1X2, más/menos 2,5 goles y ambos marcan.
+- Regresores Poisson para las estadísticas de CADA equipo: córners, tarjetas, tiros, tiros a
+  puerta, y totales de faltas y rojas. Con la sobredispersión estimada (binomial negativa).
 Los partidos recientes pesan más (vida media configurable), porque el fútbol cambia.
 """
 from __future__ import annotations
 
 import warnings
 
+import lightgbm as lgb
 import numpy as np
 import pandas as pd
-from scipy.stats import poisson
-import lightgbm as lgb
 
 from .features import feature_columns
 
@@ -22,12 +22,19 @@ warnings.filterwarnings("ignore", category=UserWarning)
 CLF_PARAMS = dict(n_estimators=300, learning_rate=0.015, num_leaves=6, min_child_samples=150,
                   reg_lambda=10.0, subsample=0.8, subsample_freq=1, colsample_bytree=0.4,
                   random_state=0, verbose=-1)
-REG_PARAMS = dict(objective="poisson", n_estimators=200, learning_rate=0.04, num_leaves=12,
-                  min_child_samples=60, reg_lambda=2.0, subsample=0.8, subsample_freq=1,
-                  colsample_bytree=0.6, random_state=0, verbose=-1)
+REG_PARAMS = dict(objective="poisson", n_estimators=200, learning_rate=0.03, num_leaves=8,
+                  min_child_samples=100, reg_lambda=5.0, subsample=0.8, subsample_freq=1,
+                  colsample_bytree=0.5, random_state=0, verbose=-1)
 RECENCY_HALF_LIFE_DAYS = 5 * 365
-CORNER_LINES = (8.5, 9.5, 10.5)
-CARD_LINES = (3.5, 4.5, 5.5)
+
+# estadística -> cómo se calcula a partir de las columnas del partido
+STATS = {
+    "hc": lambda d: d.hc, "ac": lambda d: d.ac,
+    "hcards": lambda d: d.hy + d.hr.fillna(0), "acards": lambda d: d.ay + d.ar.fillna(0),
+    "hst": lambda d: d.hst, "ast": lambda d: d.ast,
+    "hs": lambda d: d.hs, "as": lambda d: d.as_,
+    "fouls": lambda d: d.hf + d.af, "reds": lambda d: d.hr + d.ar,
+}
 
 
 def targets(df: pd.DataFrame) -> pd.DataFrame:
@@ -35,14 +42,15 @@ def targets(df: pd.DataFrame) -> pd.DataFrame:
     t["result"] = np.select([df.fthg > df.ftag, df.fthg == df.ftag], ["H", "D"], "A")
     t["over25"] = ((df.fthg + df.ftag) > 2.5).astype(int)
     t["btts"] = ((df.fthg > 0) & (df.ftag > 0)).astype(int)
-    t["corners"] = df.hc + df.ac
-    t["cards"] = df.hy + df.ay + 2 * (df.hr.fillna(0) + df.ar.fillna(0))
+    for k, f in STATS.items():
+        t[k] = f(df)
     return t
 
 
 class MLModels:
     def __init__(self):
         self.models: dict = {}
+        self.alpha: dict[str, float] = {}   # sobredispersión: var = mu + alpha * mu^2
         self.cols: list[str] = []
 
     def fit(self, train: pd.DataFrame, ref_date: pd.Timestamp):
@@ -57,11 +65,15 @@ class MLModels:
         w = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
         for name in ("result", "over25", "btts"):
             self.models[name] = lgb.LGBMClassifier(**CLF_PARAMS).fit(X, t[name], sample_weight=w)
-        for name in ("corners", "cards"):
-            ok = t[name].notna().to_numpy()
-            if ok.sum() > 500:
-                self.models[name] = lgb.LGBMRegressor(**REG_PARAMS).fit(
-                    X[ok], t[name][ok], sample_weight=w[ok])
+        for name in STATS:
+            y = t[name].to_numpy(float)
+            ok = ~np.isnan(y)
+            if ok.sum() < 500:
+                continue
+            m = lgb.LGBMRegressor(**REG_PARAMS).fit(X[ok], y[ok], sample_weight=w[ok])
+            self.models[name] = m
+            mu = m.predict(X[ok])
+            self.alpha[name] = float(max(0.0, (np.mean((y[ok] - mu) ** 2) - mu.mean()) / np.mean(mu ** 2)))
         return self
 
     def predict(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -77,16 +89,12 @@ class MLModels:
             p = self.models[name].predict_proba(X)[:, 1]
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": pos, "value": p}))
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": neg, "value": 1 - p}))
-        for name, lines in (("corners", CORNER_LINES), ("cards", CARD_LINES)):
-            if name not in self.models:
-                continue
-            mu = self.models[name].predict(X)
-            out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name, "value": mu}))
-            for line in lines:
-                p_over = 1 - poisson.cdf(np.floor(line), mu)
-                key = f"{name.upper()}{str(line).replace('.', '')}"
-                out.append(pd.DataFrame({"match_id": ids, "market": key, "outcome": "over", "value": p_over}))
-                out.append(pd.DataFrame({"match_id": ids, "market": key, "outcome": "under", "value": 1 - p_over}))
+        for name in STATS:
+            if name in self.models:
+                out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name,
+                                         "value": self.models[name].predict(X)}))
+                out.append(pd.DataFrame({"match_id": ids, "market": "DISP", "outcome": name,
+                                         "value": self.alpha[name]}))
         return pd.concat(out, ignore_index=True)
 
     def importances(self, df: pd.DataFrame, n_repeats=3) -> pd.Series:

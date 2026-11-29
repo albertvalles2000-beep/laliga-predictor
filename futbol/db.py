@@ -27,6 +27,26 @@ CREATE TABLE IF NOT EXISTS runs (
     created_at  TEXT NOT NULL,
     notes       TEXT
 );
+CREATE TABLE IF NOT EXISTS catalog (
+    match_id TEXT NOT NULL, kind TEXT NOT NULL, run_id TEXT NOT NULL, created_at TEXT NOT NULL,
+    market TEXT NOT NULL, outcome TEXT NOT NULL,
+    prob_raw REAL NOT NULL,      -- probabilidad del modelo antes de calibrar
+    prob REAL NOT NULL,          -- probabilidad final (calibrada con lo aprendido)
+    result TEXT                  -- win / lose / void cuando se conoce el resultado
+);
+CREATE INDEX IF NOT EXISTS ix_cat ON catalog(kind, match_id);
+CREATE TABLE IF NOT EXISTS picks (
+    kind TEXT NOT NULL, run_id TEXT NOT NULL, created_at TEXT NOT NULL,
+    ptype TEXT NOT NULL,         -- seguro / combinada1..3 / valor
+    match_id TEXT, legs TEXT NOT NULL, odds REAL NOT NULL, prob REAL,
+    result TEXT, profit REAL     -- liquidación: win / lose / void y beneficio por unidad
+);
+CREATE TABLE IF NOT EXISTS calibrators (
+    run_id TEXT NOT NULL, market TEXT NOT NULL, a REAL, b REAL, n INTEGER, created_at TEXT
+);
+CREATE TABLE IF NOT EXISTS recaps (
+    created_at TEXT NOT NULL, title TEXT, payload TEXT
+);
 CREATE TABLE IF NOT EXISTS blend_weights (
     run_id      TEXT NOT NULL,
     market      TEXT NOT NULL,
@@ -96,3 +116,25 @@ def save_blend_weights(run_id: str, weights: dict[str, tuple[float, int]]) -> No
     with connect() as con:
         con.executemany("INSERT INTO blend_weights VALUES (?,?,?,?,?)",
                         [(run_id, m, w, n, now) for m, (w, n) in weights.items()])
+
+
+def clear_table_kind(table: str, kind: str) -> None:
+    with connect() as con:
+        con.execute(f"DELETE FROM {table} WHERE kind=?", (kind,))
+
+
+def append(table: str, df: pd.DataFrame) -> None:
+    if df is None or df.empty:
+        return
+    with connect() as con:
+        df.to_sql(table, con, if_exists="append", index=False, chunksize=50000)
+
+
+def query(sql: str, params=()) -> pd.DataFrame:
+    with connect() as con:
+        return pd.read_sql(sql, con, params=params)
+
+
+def execute_many(sql: str, rows) -> None:
+    with connect() as con:
+        con.executemany(sql, rows)

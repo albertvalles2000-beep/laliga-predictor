@@ -1,0 +1,94 @@
+"""Bajas y alineaciones.
+
+Mientras no haya una fuente automática de alineaciones accesible, las bajas se registran a mano
+(lesionados, sancionados, o titulares que no salen en el once confirmado):
+
+    python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave
+    python -m futbol bajas list
+    python -m futbol bajas clear
+
+Cada baja ajusta los goles esperados del partido. Los ajustes son heurísticos (de la literatura
+sobre impacto de jugadores) hasta tener histórico de alineaciones con el que estimarlos:
+  - atacante (DEL) o centrocampista (MED) ausente  -> baja la producción de goles de su equipo
+  - defensa (DEF) o portero (POR) ausente          -> sube la del rival
+Una baja caduca después del siguiente partido de ese equipo.
+"""
+from __future__ import annotations
+
+import json
+
+import pandas as pd
+
+from . import config
+from .teams import canonical
+
+PATH = config.DATA_DIR / "bajas.json"
+# (efecto sobre goles propios, efecto sobre goles del rival) según posición e importancia
+IMPACT = {
+    ("DEL", "clave"): (-0.09, 0.0), ("DEL", "titular"): (-0.04, 0.0), ("DEL", "rotacion"): (-0.01, 0.0),
+    ("MED", "clave"): (-0.05, 0.03), ("MED", "titular"): (-0.025, 0.015), ("MED", "rotacion"): (-0.01, 0.0),
+    ("DEF", "clave"): (0.0, 0.06), ("DEF", "titular"): (0.0, 0.03), ("DEF", "rotacion"): (0.0, 0.01),
+    ("POR", "clave"): (0.0, 0.08), ("POR", "titular"): (0.0, 0.04), ("POR", "rotacion"): (0.0, 0.0),
+}
+CAP = 0.25
+
+
+def load() -> list[dict]:
+    try:
+        return json.loads(PATH.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+
+
+def save(items: list[dict]) -> None:
+    PATH.parent.mkdir(parents=True, exist_ok=True)
+    PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def add(team: str, player: str, pos: str, importance: str) -> dict:
+    pos, importance = pos.upper(), importance.lower().replace("ó", "o")
+    if (pos, importance) not in IMPACT:
+        raise ValueError("posición: POR/DEF/MED/DEL; importancia: clave/titular/rotacion")
+    item = {"equipo": canonical(team), "jugador": player, "pos": pos, "importancia": importance,
+            "desde": pd.Timestamp.today().strftime("%Y-%m-%d")}
+    items = load() + [item]
+    save(items)
+    return item
+
+
+def clear(team: str | None = None) -> None:
+    save([] if team is None else [b for b in load() if b["equipo"] != canonical(team)])
+
+
+def active_for(team: str, match_date: pd.Timestamp) -> list[dict]:
+    return [b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)]
+
+
+def multipliers(home: str, away: str, match_date: pd.Timestamp) -> tuple[float, float, list[dict]]:
+    """Factores multiplicativos para λ local y λ visitante."""
+    own = {home: 0.0, away: 0.0}
+    opp = {home: 0.0, away: 0.0}
+    used = []
+    for team in (home, away):
+        for b in active_for(team, match_date):
+            o, r = IMPACT[(b["pos"], b["importancia"])]
+            own[team] += o
+            opp[team] += r
+            used.append(b)
+    clip = lambda x: max(-CAP, min(CAP, x))
+    mh = 1 + clip(own[home] + opp[away])
+    ma = 1 + clip(own[away] + opp[home])
+    return mh, ma, used
+
+
+def expire(matches: pd.DataFrame) -> int:
+    """Elimina bajas cuyo equipo ya ha jugado (con resultado) después de registrarlas."""
+    items, keep = load(), []
+    played = matches[matches.played]
+    for b in items:
+        t, since = b["equipo"], pd.Timestamp(b["desde"])
+        later = played[((played.home == t) | (played.away == t)) & (played.date >= since)]
+        if later.empty:
+            keep.append(b)
+    save(keep)
+    return len(items) - len(keep)

@@ -7,7 +7,8 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config, db, engine, evaluate
+from . import config, db, engine, evaluate, recap
+from . import markets as mk
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MONTHS = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -17,6 +18,10 @@ MARKET_NAMES = {"1X2": "Resultado 1X2", "OU25": "Más/menos 2,5 goles", "BTTS": 
 MODEL_NAMES = {"blend": "Modelo final", "dc": "Dixon-Coles", "ml": "Machine learning", "mercado": "Mercado (cuotas)"}
 
 e = html.escape
+
+
+def num(n) -> str:
+    return f"{int(n):,}".replace(",", ".")
 
 
 def pct(x, d=0):
@@ -100,41 +105,189 @@ svg text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
 .cellbar { position: relative; }
 .cellbar i { position: absolute; left: 0; top: 20%; bottom: 20%; background: var(--accent); opacity: .18; border-radius: 3px; }
 footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-width: 75ch; }
+
+.picks { display: grid; gap: 6px; }
+.pick { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; font-size: 13px;
+  padding: 6px 0; border-top: 1px solid var(--line); }
+.pick .sel { min-width: 0; }
+.pick .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick .odds { font-family: var(--mono); color: var(--muted); white-space: nowrap; font-size: 12px; }
+.tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.tag.real { border-color: var(--home); color: var(--home); }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 600; }
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mk-group { margin-top: 10px; }
+.mk-group h4 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.mk-row { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 8px; font-size: 12px; padding: 3px 0; }
+.mk-row .opts { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--mono); }
+.mk-row .opts b { font-weight: 600; }
+.mk-row .opts span.hi { color: var(--home); }
+.combo { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 8px; min-width: 0; }
+.combo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.combo-head .big { font-family: var(--display); font-size: 34px; font-weight: 700; line-height: 1; }
+.combo-head .sub { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.leg { font-size: 13px; display: grid; grid-template-columns: 1fr auto; gap: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+.leg small { display: block; color: var(--muted); }
+.res-win { color: var(--good); font-weight: 700; } .res-lose { color: var(--bad); font-weight: 700; } .res-void { color: var(--muted); }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 2px; }
+.stat .v { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 12px; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); max-width: 75ch; margin: 0; }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
 
+def _sel_label(market, outcome):
+    return mk.label(market, outcome) if market in mk.BY_KEY else f"Hándicap asiático {outcome}"
+
+
+def all_markets_html(cm: pd.DataFrame) -> str:
+    d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
+    parts, group = [], None
+    for m in mk.CATALOG:
+        if (m.key, m.outcomes[0][0]) not in d:
+            continue
+        if m.group != group:
+            if group is not None:
+                parts.append("</div>")
+            group = m.group
+            parts.append(f"<div class='mk-group'><h4>{e(group)}</h4>")
+        best = max(d[(m.key, c)] for c, _, _ in m.outcomes)
+        opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(lab)} <b>{pct(d[(m.key, c)])}</b></span>"
+                        for c, lab, _ in m.outcomes)
+        parts.append(f"<div class='mk-row'><span>{e(m.name)}</span><span class='opts'>{opts}</span></div>")
+    parts.append("</div>")
+    return "".join(parts)
+
+
 def match_cards(res) -> str:
-    rows, target = res["rows"], res["target"]
-    piv = rows[rows.model == "blend"].pivot_table(index="match_id", columns=["market", "outcome"], values="value")
+    target, c, safe = res["target"], res["catalog"], res["safe"]
     cards = []
     for r in target.sort_values(["date", "time", "home"], na_position="last").itertuples():
-        p = piv.loc[r.match_id]
-        g = lambda m, o: float(p.get((m, o), np.nan))
-        h, d, a = g("1X2", "H"), g("1X2", "D"), g("1X2", "A")
-        scores = sorted([(o, v) for (m, o), v in p.items() if m == "SCORE" and v == v], key=lambda x: -x[1])[:3]
-        corners = f"{g('EXP', 'corners'):.1f}" if ("EXP", "corners") in p else "–"
-        cards_ = f"{g('EXP', 'cards'):.1f}" if ("EXP", "cards") in p else "–"
+        cm = c[c.match_id == r.match_id]
+        d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
+        g = lambda m, o: float(d.get((m, o), np.nan))
+        h, dr, a = g("1X2", "1"), g("1X2", "X"), g("1X2", "2")
+        par = cm[cm.market == "_PARAM"]
+        lam = dict(zip(par.outcome, par.prob_raw))
+        scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
         when = fdate(r.date) + (f" · {r.time}" if isinstance(r.time, str) and r.time else "")
+        odds = "" if pd.isna(r.bet_h) else f"cuotas {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
+        bj = res["bajas"].get(r.match_id, [])
+        bj_html = (f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ')' for b in bj))}</p>"
+                   if bj else "")
+        sp = safe[safe.match_id == r.match_id]
+        picks_html = "".join(
+            f"<div class='pick'><span class='sel'>{e(_sel_label(s.market, s.outcome))}</span>"
+            f"<span class='num'>{pct(s.prob)}</span>"
+            f"<span class='odds'>mín {s.fair:.2f} · <span class='tag {'real' if s.odds_src == 'real' else ''}'>"
+            f"{'cuota' if s.odds_src == 'real' else 'est.'} {s.odds:.2f}</span></span></div>"
+            for s in sp.itertuples())
         cards.append(f"""
 <article class="match">
   <div class="mhead"><span>{e(when)}</span><span>Jornada {int(r.matchday)}</span></div>
   <div class="teams"><span class="t">{e(r.home)}</span>
-    <span class="xg">{g('EXP', 'home_goals'):.2f} – {g('EXP', 'away_goals'):.2f}<br>goles esp.</span>
+    <span class="xg">{lam.get('lh', np.nan):.2f} – {lam.get('la', np.nan):.2f}<br>goles esp.</span>
     <span class="t away">{e(r.away)}</span></div>
-  <div class="bar" role="img" aria-label="Local {pct(h)}, empate {pct(d)}, visitante {pct(a)}">
+  <div class="bar" role="img" aria-label="Local {pct(h)}, empate {pct(dr)}, visitante {pct(a)}">
     <span class="h" style="width:{100 * h:.1f}%">1 · {pct(h)}</span>
-    <span class="d" style="width:{100 * d:.1f}%">X · {pct(d)}</span>
+    <span class="d" style="width:{100 * dr:.1f}%">X · {pct(dr)}</span>
     <span class="a" style="width:{100 * a:.1f}%">2 · {pct(a)}</span></div>
-  <dl class="kv">
-    <div><dt>+2,5 goles</dt><dd>{pct(g('OU25', 'over'))}</dd></div>
-    <div><dt>Ambos marcan</dt><dd>{pct(g('BTTS', 'yes'))}</dd></div>
-    <div><dt>Córners</dt><dd>{corners}</dd></div>
-    <div><dt>Tarjetas</dt><dd>{cards_}</dd></div>
-  </dl>
-  <div class="scores">Marcadores más probables: {", ".join(f"<b>{s}</b> {pct(v)}" for s, v in scores)}</div>
+  <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{s} {pct(v)}" for s, v in scores)}</span></div>
+  {bj_html}
+  <div class="picks"><span class="eyebrow">Mercados más seguros</span>{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div>
+  <details><summary>Ver los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
 </article>""")
     return "\n".join(cards)
+
+
+def combos_html(res) -> str:
+    info = res["target"].set_index("match_id")
+    out = []
+    for i, cb in enumerate(res["combos"], 1):
+        legs = "".join(
+            f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}"
+            f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small></span>"
+            f"<span class='num'>{pct(l['prob'])} · mín {1 / l['prob']:.2f}</span></div>" for l in cb["legs"])
+        out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">Opción {i} · {len(cb['legs'])} selecciones</span></div>
+  <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
+  {legs}</div>""")
+    return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
+
+
+def values_html(res) -> str:
+    v = res["values"]
+    if v.empty:
+        return "<p class='note'>Ahora mismo el modelo no ve ventaja suficiente sobre las cuotas en ese rango.</p>"
+    info = res["target"].set_index("match_id")
+    rows = ["<div class='tbl-wrap'><table><thead><tr><th class='l'>Partido</th><th class='l'>Apuesta</th><th>Cuota</th>"
+            "<th>Prob. modelo</th><th>Valor esperado</th></tr></thead><tbody>"]
+    for r in v.sort_values("ev", ascending=False).itertuples():
+        t = info.loc[r.match_id]
+        rows.append(f"<tr><td class='l'>{e(t.home)} – {e(t.away)}</td><td class='l'>{e(r.label)}</td><td>{r.odds:.2f}</td>"
+                    f"<td>{pct(r.prob, 1) if r.prob == r.prob else '–'}</td><td>+{pct(r.ev, 1)}</td></tr>")
+    rows.append("</tbody></table></div>")
+    return "".join(rows)
+
+
+def track_record_html(summary: pd.DataFrame, title_note: str) -> str:
+    if summary.empty:
+        return "<p class='note'>Sin datos todavía.</p>"
+    names = {"seguro": "Mercados seguros", "combinada": "Combinadas", "valor": "Simples con valor"}
+    rows = ["<div class='tbl-wrap'><table><thead><tr><th class='l'>Tipo</th><th>Apuestas</th><th>Acierto esperado</th>"
+            "<th>Acierto real</th><th>Cuota media</th><th>Beneficio (u)</th><th>Rentabilidad</th></tr></thead><tbody>"]
+    for r in summary.itertuples():
+        cls = "res-win" if r.roi > 0 else "res-lose"
+        rows.append(f"<tr><td class='l'>{names.get(r.tipo, r.tipo)}</td><td>{int(r.apuestas)}</td><td>{pct(r.esperado, 1)}</td>"
+                    f"<td>{pct(r.acierto, 1)}</td><td>{r.cuota_media:.2f}</td><td class='{cls}'>{r.beneficio:+.1f}</td>"
+                    f"<td class='{cls}'>{r.roi * 100:+.1f}%</td></tr>")
+    rows.append(f"</tbody></table></div><p class='note'>{title_note}</p>")
+    return "".join(rows)
+
+
+def recap_html(det: list[dict]) -> str:
+    if not det:
+        return ("<p class='note'>Todavía no hay partidos predichos en vivo con resultado. Tras la jornada, "
+                "<code>python -m futbol update</code> liquida cada pronóstico y aparece aquí.</p>")
+    out = []
+    for d in det:
+        legs = "".join(
+            f"<div class='leg'><span><span class='res-{l['resultado'] or 'void'}'>"
+            f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])}"
+            f"<small>{e(l['tipo'])}</small></span><span class='num'>{pct(l['prob'])} · {l['cuota']:.2f}</span></div>"
+            for l in d["recomendaciones"])
+        out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(d['fecha'])}</span>
+<span class="sub">al resultado real le dimos {pct(d['prob_resultado'])}</span></div>
+<div class="combo-head"><span class="big" style="font-size:24px">{e(d['local'])} {e(d['marcador'])} {e(d['visitante'])}</span></div>
+<p class="note">Selecciones probables cumplidas: {d['seguros_cumplidos']}/{d['seguros_total']} (esperábamos {d['seguros_esperado']:.1f}).
+{('Sorpresas: ' + e('; '.join(d['sorpresas']))) if d['sorpresas'] else ''}</p>{legs}</div>""")
+    return "<div class='two'>" + "".join(out) + "</div>"
+
+
+def group_table(g: pd.DataFrame) -> str:
+    if g.empty:
+        return ""
+    rows = ["<div class='tbl-wrap'><table><thead><tr><th class='l'>Grupo de mercados</th><th>Selecciones evaluadas</th>"
+            "<th>Prob. media predicha</th><th>Frecuencia real</th><th>Brier</th></tr></thead><tbody>"]
+    for r in g.sort_values("selecciones", ascending=False).itertuples():
+        rows.append(f"<tr><td class='l'>{e(r.grupo)}</td><td>{num(r.selecciones)}</td><td>{pct(r.prob_media, 1)}</td>"
+                    f"<td>{pct(r.real, 1)}</td><td>{r.brier:.4f}</td></tr>")
+    rows.append("</tbody></table></div>")
+    return "".join(rows)
+
+
+def drift_table(dm: pd.DataFrame) -> str:
+    if dm.empty:
+        return ""
+    rows = ["<div class='tbl-wrap'><table><thead><tr><th class='l'>Selección</th><th>Casos</th><th>Predicho</th>"
+            "<th>Real</th><th>Desvío</th></tr></thead><tbody>"]
+    for r in dm.itertuples():
+        rows.append(f"<tr><td class='l'>{e(r.seleccion)}</td><td>{num(r.n)}</td><td>{pct(r.pred, 1)}</td>"
+                    f"<td>{pct(r.real, 1)}</td><td>{100 * r.desvio:+.1f} pp</td></tr>")
+    rows.append("</tbody></table></div>")
+    return "".join(rows)
 
 
 def perf_table(sc: pd.DataFrame) -> str:
@@ -245,32 +398,34 @@ def misses_table(mi: pd.DataFrame) -> str:
     return "".join(out)
 
 
-def build_report(days_ahead: int = 10) -> str:
-    res = engine.predict_upcoming(days_ahead=days_ahead, store=True)
+def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     matches = db.load_matches()
+    recap.settle_pending(matches)
+    res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
     bt = db.load_predictions("backtest")
-    mk = evaluate.market_probs(matches[matches.match_id.isin(set(bt.match_id))]) if not bt.empty else pd.DataFrame()
-    allp = pd.concat([bt, mk]) if not bt.empty else bt
-    sc = evaluate.score(allp, matches) if not bt.empty else pd.DataFrame()
+    mkp = evaluate.market_probs(matches[matches.match_id.isin(set(bt.match_id))]) if not bt.empty else pd.DataFrame()
+    allp = pd.concat([bt, mkp]) if not bt.empty else bt
+    sc = evaluate.score(allp, matches, markets=("1X2", "OU25", "BTTS")) if not bt.empty else pd.DataFrame()
     cal = evaluate.calibration(bt, matches) if not bt.empty else pd.DataFrame(columns=["pred", "real", "n"])
-    mi = evaluate.biggest_misses(bt[bt.match_id.isin(matches[matches.season == matches.season.max()].match_id)], matches, n=8) \
-        if not bt.empty else pd.DataFrame()
     sim = engine.simulate_season()
-    live = db.load_predictions("live")
-    live_sc = evaluate.score(live.sort_values("created_at").drop_duplicates(
-        ["match_id", "model", "market", "outcome"], keep="last"), matches) if not live.empty else pd.DataFrame()
+    bt_picks = db.query("SELECT * FROM picks WHERE kind='backtest'")
+    bt_sum = recap.summarize(bt_picks) if not bt_picks.empty else pd.DataFrame()
+    live_picks = recap.valid_live_picks(matches)
+    live_sum = recap.summarize(live_picks) if not live_picks.empty else pd.DataFrame()
+    since = pd.Timestamp.today().normalize() - pd.Timedelta(days=8)
+    ids = db.query("SELECT DISTINCT match_id FROM catalog WHERE kind='live' AND result IS NOT NULL").match_id
+    recent = matches[matches.match_id.isin(set(ids)) & (matches.date >= since)].sort_values("date")
+    det = recap.match_recap(list(recent.match_id), matches)
+    hist = engine.settled_history()
+    groups = recap.group_performance(hist) if not hist.empty else pd.DataFrame()
+    drift = recap.drift_markets(hist, min_n=300) if not hist.empty else pd.DataFrame()
     played = matches[matches.played]
-    n_seasons = matches.season.nunique()
     target = res["target"]
     md = int(target.matchday.min())
-    blend1x2 = sc[(sc.market == "1X2") & (sc.model == "blend")] if not sc.empty else pd.DataFrame()
-    mkt1x2 = sc[(sc.market == "1X2") & (sc.model == "mercado")] if not sc.empty else pd.DataFrame()
-    summary = ""
-    if len(blend1x2) and len(mkt1x2):
-        b, m = blend1x2.iloc[0], mkt1x2.iloc[0]
-        summary = (f"En {int(b.n)} partidos de backtest el modelo final acierta el resultado más probable el "
-                   f"{pct(b.acierto, 1)} de las veces (mercado: {pct(m.acierto, 1)}), con log-loss {b.log_loss:.4f} "
-                   f"frente a {m.log_loss:.4f} de las cuotas de cierre.")
+    n_sel = int((res["catalog"].market != "_PARAM").sum() / max(len(target), 1))
+    seg = bt_sum[bt_sum.tipo == "seguro"] if not bt_sum.empty else pd.DataFrame()
+    seg_txt = (f"{pct(seg.acierto.iloc[0], 1)}" if len(seg) else "–")
+    seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
     stale = (f"<span class='chip warn'>{res['stale_count']} partidos pasados sin resultado en la fuente</span>"
              if res["stale_count"] else "")
     page = f"""<title>Laboratorio LaLiga</title>
@@ -280,47 +435,76 @@ def build_report(days_ahead: int = 10) -> str:
 <style>{CSS}</style>
 <div class="wrap">
 <header>
-  <span class="eyebrow">Primera División · {e(matches.season.max())} · predicción jornada {md}</span>
+  <span class="eyebrow">Primera División · {e(matches.season.max())} · jornada {md}</span>
   <h1>Laboratorio LaLiga</h1>
-  <p class="lede">Predicciones de cada partido a partir de {len(played):,} partidos desde {e(matches.season.min())}:
-  Elo, forma reciente, tiros, xG, descanso y próximo rival, cara a cara y clasificación. Dos modelos
-  (Dixon-Coles y machine learning) se combinan con pesos que se reajustan según lo que acierta cada uno.</p>
+  <p class="lede">{n_sel} pronósticos por partido (resultado, goles, mitades, hándicaps, marcador, córners, tarjetas, tiros
+  y faltas), los mercados más seguros, combinadas de cuota {lo:g}-{hi:g} y apuestas con valor frente a las cuotas reales.
+  Cada pronóstico se liquida después del partido y corrige al siguiente.</p>
   <div class="chips"><span class="chip">Resultados hasta {res['last_played']:%d/%m/%Y}</span>
-  <span class="chip">{n_seasons} temporadas</span><span class="chip">Generado {pd.Timestamp.now():%d/%m/%Y %H:%M}</span>{stale}</div>
+  <span class="chip">{num(len(played))} partidos de histórico</span><span class="chip">{len(res['cal'])} mercados calibrados</span>
+  <span class="chip">Generado {pd.Timestamp.now():%d/%m/%Y %H:%M}</span>{stale}</div>
 </header>
 
 <section>
-  <div class="sec-head"><h2>Próximos partidos</h2>
-  <p>Barra: probabilidad de victoria local (1), empate (X) y visitante (2). Goles esperados según Dixon-Coles.</p></div>
-  <div class="grid">{match_cards(res)}</div>
-</section>
-
-<section>
-  <div class="sec-head"><h2>¿Cuánto acierta?</h2><p>{summary}</p></div>
-  {perf_table(sc)}
-  <div class="two">
-    <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces? Los puntos deberían caer sobre la diagonal.</p>{calibration_svg(cal)}</div>
-    <div class="panel"><h3>Log-loss por temporada</h3><p>Error probabilístico medio del 1X2 en cada temporada del backtest.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
+  <div class="stat-row">
+    <div class="stat"><span class="v">{seg_txt}</span><span class="l">acierto real de los "más seguros" en el backtest (esperado {seg_exp})</span></div>
+    <div class="stat"><span class="v">{pct(res['mkt_w']['1X2'])}</span><span class="l">peso del modelo frente a las cuotas en 1X2, aprendido</span></div>
+    <div class="stat"><span class="v">{len(target)}</span><span class="l">partidos pronosticados</span></div>
+    <div class="stat"><span class="v">{n_sel}</span><span class="l">pronósticos por partido</span></div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Lo que va aprendiendo</h2><p>Peso de Dixon-Coles frente a machine learning en cada mercado, aprendido de las últimas {config.BLEND_LOOKBACK} predicciones evaluadas.</p></div>
-  <div class="panel">{weights_block(res['weights'])}</div>
-  {('<div class="sec-head"><h2 style="font-size:22px">Predicciones en vivo evaluadas</h2></div>' + perf_table(live_sc)) if not live_sc.empty else ''}
-  <div class="sec-head"><h2 style="font-size:22px">Mayores sorpresas de la temporada</h2><p>Resultados a los que el modelo dio menos probabilidad. Sirven para buscar qué variable falta.</p></div>
-  {misses_table(mi) if len(mi) else ''}
+  <div class="sec-head"><h2>Combinadas recomendadas · cuota {lo:g}-{hi:g}</h2>
+  <p>Una selección segura por partido, eligiendo la combinación con más probabilidad de acierto dentro del rango de cuota.
+  "est." es una cuota estimada: compruébala en tu casa y apuesta solo si es igual o mayor.</p></div>
+  <div class="two">{combos_html(res)}</div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>Proyección de la temporada</h2><p>10.000 simulaciones del resto del calendario con Dixon-Coles.</p></div>
+  <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
+  <p>Cuotas reales del mercado donde la probabilidad del modelo (ya combinada con la del mercado) supera a la de la cuota.</p></div>
+  {values_html(res)}
+</section>
+
+<section>
+  <div class="sec-head"><h2>Partidos</h2>
+  <p>Probabilidad 1X2, goles esperados, marcadores más probables y los mercados más seguros. "mín" es la cuota justa:
+  por debajo no compensa apostar. Despliega cada partido para ver todos los pronósticos.</p></div>
+  <div class="grid">{match_cards(res)}</div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>Recap: qué se acertó y qué no</h2><p>Partidos de los últimos días con pronóstico emitido antes del inicio.</p></div>
+  {recap_html(det)}
+  <div class="sec-head"><h2 style="font-size:22px">Balance en vivo</h2></div>
+  {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
+  <div class="sec-head"><h2 style="font-size:22px">Histórico (backtest 2015-hoy)</h2></div>
+  {track_record_html(bt_sum, "Simulación jornada a jornada con lo que se sabía antes de cada partido. Simples con valor: cuotas medias reales previas al cierre. Seguros y combinadas: cuotas estimadas con margen típico de casa.")}
+</section>
+
+<section>
+  <div class="sec-head"><h2>Lo que va aprendiendo</h2><p>Fiabilidad por grupo de mercados y desvíos que la calibración está corrigiendo.</p></div>
+  {group_table(groups)}
+  <div class="sec-head"><h2 style="font-size:22px">Mayores desvíos detectados</h2><p>La siguiente predicción de estos mercados ya incorpora la corrección.</p></div>
+  {drift_table(drift)}
+  <div class="two">
+    <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces?</p>{calibration_svg(cal)}</div>
+    <div class="panel"><h3>Log-loss por temporada</h3><p>Error del 1X2 por temporada frente a las cuotas de cierre.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
+  </div>
+  <div class="sec-head"><h2 style="font-size:22px">Modelos base frente al mercado</h2></div>
+  {perf_table(sc)}
+</section>
+
+<section>
+  <div class="sec-head"><h2>Proyección de la temporada</h2><p>10.000 simulaciones del resto del calendario.</p></div>
   {sim_table(sim)}
 </section>
 
 <footer>
-  <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG) y openfootball (calendario).
-  El árbitro aún no está disponible para LaLiga en estas fuentes; el modelo ya está preparado para usarlo.</p>
-  <p>Las probabilidades son estimaciones. El fútbol tiene mucha varianza: incluso el mercado de apuestas falla el favorito en casi la mitad de los partidos.</p>
+  <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
+  Alineaciones: bajas introducidas a mano hasta conectar una fuente automática. Árbitro: no publicado para LaLiga en estas fuentes.</p>
+  <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
 """
