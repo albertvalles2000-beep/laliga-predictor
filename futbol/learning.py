@@ -42,16 +42,21 @@ def _grid_index(grid: str, a: dict):
             return None, True
         idx = (min(int(vals["h"]), mk.PAIR_MAX[grid]), min(int(vals["a"]), mk.PAIR_MAX[grid]))
         return idx, True
+    if grid == "first":
+        if np.isnan(vals["w"]) or np.isnan(vals["t"]):
+            return None, True
+        return (int(vals["w"]), int(vals["t"]) if vals["w"] > 0 else 0), True
     if np.isnan(vals["t"]):
         return None, True
-    return (min(int(vals["t"]), mk.TOTAL_MAX[grid]),), True
+    top = mk.POSS_MAX if grid == "poss" else mk.TOTAL_MAX[grid]
+    return (min(max(int(vals["t"]), 0), top),), True
 
 
 def settle_match(row) -> dict:
     """{(market, outcome): 'win'|'lose'|'void'} para todo el catálogo de un partido jugado."""
     a = mk.actual_values(row)
     out = {}
-    idx_cache = {g: _grid_index(g, a) for g in ("goals", *mk.PAIR_MAX, *mk.TOTAL_MAX)}
+    idx_cache = {g: _grid_index(g, a) for g in ("goals", *mk.PAIR_MAX, *mk.TOTAL_MAX, "poss", "first")}
     for m in mk.CATALOG:
         idx, has_ht = idx_cache[m.grid]
         if idx is None or (m.group == "Mitades" and not has_ht):

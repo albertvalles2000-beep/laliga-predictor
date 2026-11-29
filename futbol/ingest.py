@@ -348,6 +348,11 @@ def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False)
         df["referee"] = df["referee"].astype(object)
         m = df.match_id.isin(ov) & df["referee"].isna()
         df.loc[m, "referee"] = df.loc[m, "match_id"].map(ov)
+    try:   # fueras de juego, paradas, posesión y primer gol (ESPN)
+        from . import players
+        df = players.enrich_matches(df)
+    except Exception as ex:
+        print(f"[aviso] estadística extra de ESPN no disponible: {ex}")
     db.save_matches(df)
     try:   # foto de las cuotas actuales de los partidos pendientes
         up = df[~df.played & df.bet_h.notna()][["match_id", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25",

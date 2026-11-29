@@ -19,7 +19,7 @@ from . import config, db
 from . import markets as mk
 
 OUT = config.REPORTS_DIR / "archivo"
-EXP_KEYS = ["hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls"]
+EXP_KEYS = ["hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls", "hoff", "aoff", "hsav", "asav", "hposs"]
 RES = {"win": 1, "lose": 0, "void": 2}
 
 
@@ -127,7 +127,9 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
                 stats = {k: (e[k], disp.get(k, 0.0)) for k in EXP_KEYS if k in e}
                 real = {"_gh": r.fthg, "_ga": r.ftag, "hs": r.hs, "as": r.as_, "hst": r.hst, "ast": r.ast, "hc": r.hc,
                         "ac": r.ac, "hcards": cards(r.hy, r.hr), "acards": cards(r.ay, r.ar),
-                        "fouls": None if pd.isna(r.hf) or pd.isna(r.af) else r.hf + r.af}
+                        "fouls": None if pd.isna(r.hf) or pd.isna(r.af) else r.hf + r.af,
+                        **{k: (None if pd.isna(getattr(r, k, np.nan)) else (round(float(getattr(r, k))) if k == "hposs" else getattr(r, k)))
+                           for k in ("hoff", "aoff", "hsav", "asav", "hposs")}}
                 probs = {k: v[0] for k, v in d.items()}
                 resd = {k: v[2] for k, v in d.items()}
                 for x in mk.predictions_summary(probs, resd, lam[0] or np.nan, lam[1] or np.nan, stats, real):

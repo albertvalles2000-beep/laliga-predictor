@@ -18,7 +18,16 @@ MARKETS = {
     "tarjeta": ("Verá tarjeta", lambda d: ((d.yellowCards.fillna(0) + d.redCards.fillna(0)) > 0).astype(int), "p_yellowCards"),
     "gol": ("Marcará", lambda d: (d.totalGoals.fillna(0) > 0).astype(int), "p_totalGoals"),
     "tiro_puerta": ("Al menos un tiro a puerta", lambda d: (d.shotsOnTarget.fillna(0) > 0).astype(int), "p_shotsOnTarget"),
+    "tiros2": ("Al menos 2 tiros", lambda d: (d.totalShots.fillna(0) >= 2).astype(int), "p_totalShots"),
+    "faltas_com": ("Al menos 2 faltas cometidas", lambda d: (d.foulsCommitted.fillna(0) >= 2).astype(int), "p_foulsCommitted"),
+    "faltas_rec": ("Al menos 2 faltas recibidas", lambda d: (d.foulsSuffered.fillna(0) >= 2).astype(int), "p_foulsSuffered"),
 }
+SHORT = {"tarjeta": "Tarjeta", "gol": "Gol", "tiro_puerta": "Tiro a puerta", "tiros2": "2+ tiros",
+         "faltas_com": "2+ faltas cometidas", "faltas_rec": "2+ faltas recibidas"}
+# liquidación con la fila del jugador en player_stats
+HIT = {"tarjeta": lambda x: (x.yellowCards or 0) + (x.redCards or 0) > 0, "gol": lambda x: (x.totalGoals or 0) > 0,
+       "tiro_puerta": lambda x: (x.shotsOnTarget or 0) > 0, "tiros2": lambda x: (x.totalShots or 0) >= 2,
+       "faltas_com": lambda x: (x.foulsCommitted or 0) >= 2, "faltas_rec": lambda x: (x.foulsSuffered or 0) >= 2}
 PARAMS = dict(n_estimators=250, learning_rate=0.03, num_leaves=8, min_child_samples=200, reg_lambda=10.0,
               subsample=0.8, subsample_freq=1, colsample_bytree=0.7, random_state=0, verbose=-1)
 BASE_COLS = ["exp_min", "min_hist", "p_foulsCommitted", "p_foulsSuffered", "p_yellowCards", "p_totalShots",

@@ -177,6 +177,8 @@ def collect(first_season: int | None = None, verbose: bool = True, workers: int 
                     key.get(((day - pd.Timedelta(days=1)).strftime("%Y%m%d"), tm.get("home"), tm.get("away")))
                 if mid:
                     events.append((e["id"], mid))
+    if events:   # mapa evento ESPN -> partido (lo usa first_goals)
+        db.save_table("espn_events", pd.DataFrame(events, columns=["event_id", "match_id"]).drop_duplicates("match_id"))
     # incremental: solo los partidos que aún no están en la base
     old_ps, old_tb = db.load_table("player_stats"), db.load_table("team_box")
     have = set(old_ps.match_id) if old_ps is not None and not old_ps.empty else set()
@@ -205,3 +207,71 @@ def collect(first_season: int | None = None, verbose: bool = True, workers: int 
     db.save_table("player_stats", ps)
     db.save_table("team_box", tb)
     return ps, tb
+
+
+GOAL_TYPES = {"Goal", "Goal - Header", "Penalty - Scored", "Own Goal", "Goal - Volley", "Goal - Free-kick"}
+# Tramos del primer gol: 0 = 1-15', 1 = 16-30', 2 = 31-45'+, 3 = 46-60', 4 = 61-90'+
+FG_EDGES = (15, 30, 45, 60)
+
+
+def _fg_bucket(clock: str | None) -> tuple[int, float] | None:
+    m = re.match(r"(\d+)'(?:\+(\d+))?", clock or "")
+    if not m:
+        return None
+    base, extra = int(m.group(1)), int(m.group(2) or 0)
+    if base <= 45 and (extra or base <= 45):
+        t = 0 if base <= 15 else 1 if base <= 30 else 2
+    else:
+        t = 3 if base <= 60 else 4
+    return t, base + extra / 100
+
+
+def first_goals() -> pd.DataFrame:
+    """Primer gol de cada partido (desde los resúmenes de ESPN en caché): fg_w 0 sin goles / 1 local /
+    2 visitante, y fg_t el tramo de minutos. Los goles en propia puerta cuentan para el beneficiado."""
+    ev = db.load_table("espn_events")
+    if ev is None or ev.empty:
+        return pd.DataFrame(columns=["match_id", "fg_w", "fg_t"])
+    out = []
+    for eid, mid in zip(ev.event_id, ev.match_id):
+        path = CACHE / f"sum_{eid}.json"
+        if not path.exists():
+            continue
+        try:
+            d = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        comp = d.get("header", {}).get("competitions", [{}])[0].get("competitors", [])
+        side = {canonical(c["team"]["displayName"]): c.get("homeAway") for c in comp}
+        score = sum(int(c.get("score") or 0) for c in comp)
+        goals = []
+        for k in d.get("keyEvents", []) or []:
+            if (k.get("type") or {}).get("text") in GOAL_TYPES:
+                b = _fg_bucket((k.get("clock") or {}).get("displayValue"))
+                s = side.get(canonical((k.get("team") or {}).get("displayName")))
+                if b and s:
+                    goals.append((b[1], b[0], s))
+        if score == 0:
+            out.append((mid, 0, 0))
+        elif goals:
+            _, t, s = min(goals)
+            out.append((mid, 1 if s == "home" else 2, t))
+    return pd.DataFrame(out, columns=["match_id", "fg_w", "fg_t"])
+
+
+def enrich_matches(df: pd.DataFrame) -> pd.DataFrame:
+    """Añade a los partidos: fueras de juego, paradas y posesión (ESPN) y el primer gol (quién y cuándo)."""
+    df = df.drop(columns=[c for c in ("hoff", "aoff", "hsav", "asav", "hposs", "fg_w", "fg_t") if c in df.columns])
+    tb = db.load_table("team_box")
+    if tb is not None and not tb.empty:
+        for side, p in (("home", "h"), ("away", "a")):
+            t = tb[tb.side == side].drop_duplicates("match_id").set_index("match_id")
+            df[f"{p}off"] = df.match_id.map(t.offsides)
+            df[f"{p}sav"] = df.match_id.map(t.saves)
+            if side == "home":
+                df["hposs"] = df.match_id.map(t.possessionPct)
+    fg = first_goals()
+    if not fg.empty:
+        fg = fg.set_index("match_id")
+        df["fg_w"], df["fg_t"] = df.match_id.map(fg.fg_w), df.match_id.map(fg.fg_t)
+    return df

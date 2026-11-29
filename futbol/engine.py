@@ -121,7 +121,7 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
                       (feats.season.str[:4].astype(int) >= config.FIRST_TRAIN_SEASON)]
         from . import cache
         from .ml import TARGET_GROUPS
-        k = cache.key("ml-v3", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
+        k = cache.key("ml-v4", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
                       len(train.columns), sorted(TARGET_GROUPS.items()))
         ml = cache.get("ml", k)
         if ml is None:
@@ -435,7 +435,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         if PR is not None and not PR.empty:
             hist = PR[PR.minutes.notna()] if "minutes" in PR else PR.iloc[0:0]
             hist = hist.merge(matches[["match_id", "season"]], on="match_id")
-            kp = cache.key("pm-v1", len(hist), hist.match_id.iloc[-1] if len(hist) else "")
+            kp = cache.key("pm-v2", len(hist), hist.match_id.iloc[-1] if len(hist) else "")
             PM = cache.get("player_markets", kp)
             if PM is None:
                 PM = pmk.train_live(pmk.assemble(hist, feats), hist.season)
@@ -461,7 +461,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                         [(run_id, k, a, b, n, created) for k, (a, b, n) in cal.items()])
         jp = pd.DataFrame()
         if not player_tbl.empty:
-            jp = player_tbl.melt(id_vars=["match_id", "player_id", "jugador", "side"], value_vars=["tarjeta", "gol", "tiro_puerta"],
+            jp = player_tbl.melt(id_vars=["match_id", "player_id", "jugador", "side"], value_vars=[c for c in player_tbl.columns if c in __import__("futbol.player_markets", fromlist=["MARKETS"]).MARKETS],
                                  var_name="market", value_name="prob").rename(columns={"side": "team_side"})
             jp = jp.assign(kind="live", run_id=run_id, created_at=created, result=None)
             db.append("player_preds", jp[["kind", "run_id", "created_at", "match_id", "player_id", "jugador", "team_side",
