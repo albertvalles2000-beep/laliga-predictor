@@ -22,6 +22,7 @@ RATES = ["foulsCommitted", "foulsSuffered", "yellowCards", "totalShots", "shotsO
          "goalAssists"]
 STYLE = ["possessionPct", "totalPasses", "pass_acc", "totalCrosses", "long_share", "totalTackles",
          "totalClearance", "interceptions", "foulsCommitted", "wonCorners", "totalShots", "offsides"]
+GENERIC_POS = {"", "G", "D", "M", "F", "SUB"}
 PRIOR_MIN = 450.0         # minutos de "prior" hacia la media de la posición (5 partidos)
 DECAY = 0.985             # por partido del jugador: lo reciente pesa más
 STYLE_ALPHA = 0.18        # media exponencial del estilo (~ últimos 10 partidos)
@@ -275,7 +276,10 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
     for r in pending:
         lu = (lineups or {}).get(r.match_id)
         if lu:
-            xi = {"home": lu["home"], "away": lu["away"]}
+            # antes del partido ESPN publica posiciones genéricas (G/D/M/F): se usa la habitual del jugador
+            fix = lambda lst: [(i, an.pos.get(i, p) if (p or "").upper() in GENERIC_POS else p) for i, p in lst]
+            xi = {"home": fix(lu["home"]), "away": fix(lu["away"])}
+            lu["home"], lu["away"] = xi["home"], xi["away"]
             fm = lu.get("formation", {})
         else:
             xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, (out_players or {}).get(t))]

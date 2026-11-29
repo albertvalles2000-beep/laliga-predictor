@@ -187,8 +187,8 @@ def usage(team: str, before: pd.Timestamp, season_start: pd.Timestamp, last_n: i
                 lu = lineup(d or {}).get(team, [])
                 if lu:
                     games += 1
-                    for name, pos, st in lu:
-                        starts.append((name, pos, int(st)))
+                    for x in lu:
+                        starts.append((x[0], x[1], int(x[2])))
         day -= pd.Timedelta(days=1)
     if not starts:
         return pd.DataFrame(columns=["jugador", "pos", "titular", "rate"])
