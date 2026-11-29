@@ -1,0 +1,64 @@
+{
+  "previa": "## Planteamiento esperado (once confirmado)\nPartido muy igualado entre dos equipos que llegan tocados: el Celta ha ganado 1 de sus últimos 5 y el Villarreal 2 de 5, y los dos jugaron en Europa entre semana (el Celta con solo 3 días de descanso). Giráldez sale con su 3-4-3: Radu; Cáceres, Álvaro Núñez, Marcos Alonso; Javi Rueda y Javi Galán de carrileros, Antañón e Ilaix en el medio, y arriba Jutglà con Swedberg y Hugo Álvarez. El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la derecha, Comesaña y Pape Gueye por dentro y Mikautadze con Oluwaseyi arriba. El Villarreal tendrá más el balón (56 % de media frente al 47 % del Celta).\n\n## Claves\n1. **Javi Galán contra la banda derecha del Villarreal.** Galán provoca 1,9 faltas por 90 y le esperan Freeman, Buchanan (0,37 amarillas por 90) y Macià (0,31): es el duelo con más riesgo de tarjeta del partido. Con González Esteban, que saca 6,1 tarjetas por partido, espero un partido con amonestaciones, sobre todo del Villarreal.\n2. **Goles en los dos lados.** Los cinco últimos cara a cara tuvieron 3, 7, 3, 2 y 3 goles, y ambos marcan tiene un 62 %. Las bajas atrás del Villarreal (Pau Navarro, Cardona) y el cansancio europeo apuntan a un partido abierto.\n3. **Mikautadze**, la principal amenaza (2,8 tiros y 0,47 goles por 90), frente a una defensa de tres del Celta que concede 14,8 tiros por partido.\n4. **Lo que se juegan:** los dos están a 1 y 3 puntos del descenso; nadie se puede permitir perder.\n\n## Lo que dicen los números\nMercado y modelo: Celta 38 %, empate 25 %, Villarreal 37 %; más de 2,5 goles 56 %; córners 4,9 – 5,2; tarjetas 2,5 – 2,6. Sin cuotas, el modelo inclinaba la balanza hacia el Villarreal (42 %), pero con sus bajas el mercado lo deja parejo.\n\n## Dónde puede fallar esta lectura\nSi el cansancio pesa más que la necesidad, puede salir un partido lento y cerrado (1-0, 0-0). Si el Villarreal se adelanta pronto, el Celta tendrá que asumir riesgos y el partido se rompería.",
+  "tesis": [
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.74
+    },
+    {
+      "texto": "El Celta marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.72
+    },
+    {
+      "texto": "El Villarreal marcará",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.68
+    },
+    {
+      "texto": "El Villarreal verá al menos 2 tarjetas (banda derecha contra Galán, árbitro tarjetero)",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.62
+    },
+    {
+      "texto": "Al menos 5 tarjetas en total",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.55
+    },
+    {
+      "texto": "El Villarreal sacará al menos 4 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.62
+    },
+    {
+      "texto": "Javi Galán recibirá al menos 2 faltas",
+      "stat": "jugador_faltas_recibidas:Javi Galán",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.55
+    },
+    {
+      "texto": "El Villarreal hará al menos 11 tiros",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.64
+    }
+  ],
+  "match_id": "2026-27_CeltadeVigo_Villarreal",
+  "created_at": "2026-11-29T17:06:58.314183+00:00",
+  "sha256": "434db027c16856288c359b6891692a64cdff28e9362b340c9b0f92e2f10e8951"
+}

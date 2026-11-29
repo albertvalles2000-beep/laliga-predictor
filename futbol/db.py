@@ -131,6 +131,10 @@ def append(table: str, df: pd.DataFrame) -> None:
     if df is None or df.empty:
         return
     with connect() as con:
+        have = [r[1] for r in con.execute(f"PRAGMA table_info({table})").fetchall()]
+        for c in df.columns:   # columnas nuevas (p. ej. cuotas de bet365): se añaden a la tabla existente
+            if have and c not in have:
+                con.execute(f'ALTER TABLE {table} ADD COLUMN "{c}"')
         df.to_sql(table, con, if_exists="append", index=False, chunksize=50000)
 
 
