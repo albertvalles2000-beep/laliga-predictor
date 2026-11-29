@@ -31,5 +31,17 @@ def put(name: str, key: str, value) -> None:
         pickle.dump({"key": key, "value": value}, fh, protocol=pickle.HIGHEST_PROTOCOL)
 
 
+def peek(name: str):
+    """El último valor guardado con ese nombre, sea cual sea su clave (o None)."""
+    p = _path(name)
+    if not p.exists():
+        return None
+    try:
+        with p.open("rb") as fh:
+            return pickle.load(fh).get("value")
+    except Exception:
+        return None
+
+
 def key(*parts) -> str:
     return hashlib.sha1("|".join(map(str, parts)).encode()).hexdigest()

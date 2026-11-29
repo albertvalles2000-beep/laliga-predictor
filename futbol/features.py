@@ -317,7 +317,13 @@ LAST = {}   # último Analyzer (perfiles de jugadores y estilos) para reutilizar
 
 
 def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dict | None = None) -> pd.DataFrame:
-    f = FeatureBuilder().build(matches)
+    from . import cache as _cache
+    _k = _cache.key("fb-v1", int(pd.util.hash_pandas_object(matches.astype(str), index=False).sum()), len(matches.columns))
+    f = _cache.get("features_base", _k)
+    if f is None:
+        f = FeatureBuilder().build(matches)
+        _cache.put("features_base", _k, f)
+    f = f.copy()
     if use_context:   # jugadores, estilo, once y duelos (ESPN, desde 2015-16)
         from . import analysis, db
         ps, tb = db.load_table("player_stats"), db.load_table("team_box")

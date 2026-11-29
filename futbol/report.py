@@ -711,6 +711,10 @@ def match_views(res) -> tuple[str, str]:
     except (KeyError, ValueError, AttributeError, IndexError):
         run_es = "–"
     lad = (res.get("ladder") or {}).get("sgp", {})
+    try:
+        run_iso = pd.Timestamp(res["run_id"].split("-", 1)[1].replace("-", ""), tz="UTC").isoformat()
+    except (KeyError, ValueError, AttributeError, IndexError):
+        run_iso = ""
     for r in target.sort_values(["date", "time", "home"], na_position="last").itertuples():
         cm = c[c.match_id == r.match_id]
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
@@ -818,7 +822,7 @@ def match_views(res) -> tuple[str, str]:
         <div class="pp"{' hidden' if config.SEGUNDA else ''}>
           <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
           <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
-            data-ko="{ko_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
+            data-ko="{ko_iso}" data-run="{run_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
           <span class="pp-msg" role="status" aria-live="polite"></span>
         </div>
       </div>
@@ -950,6 +954,7 @@ def progress_html() -> str:
     <th>Se cumple (temporada)</th><th>En vivo</th></tr></thead><tbody>{cal}</tbody></table></div>
     <p class="note">Bien calibrado = la columna «se cumple» parecida a «media». En vivo hay todavía muy pocas selecciones.</p></div>
 </div>
+{clv_html()}
 <p class="note">Cómo leerlo: con menos de 80-100 partidos en vivo las diferencias son sobre todo ruido; un solo partido bueno o malo mueve mucho
 el número. La señal de que aprendemos es que la línea de esta temporada se mantenga por debajo de la referencia jornada tras jornada.</p>"""
 
@@ -1017,6 +1022,32 @@ def reviewed_html(r) -> str:
     return (f'<div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" '
             f'data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button>'
             f'<span class="pp-msg" role="status" aria-live="polite"></span></div>')
+
+
+def clv_html() -> str:
+    """¿Ventaja real sobre el mercado? Información frente al cierre de Pinnacle y CLV de las recomendaciones."""
+    from . import clv
+    try:
+        I = clv.information("backtest", "ml")
+        C = clv.picks_clv("backtest")
+        L = clv.picks_clv("live")
+    except Exception as ex:
+        return f"<p class='note'>CLV no disponible ({e(str(ex))}).</p>"
+    if not I:
+        return ""
+    t = I["pendiente"] / I["pendiente_se"] if I["pendiente_se"] else 0
+    live = (f"En vivo: {L['n']} selecciones, CLV medio {100 * L['clv_medio']:+.1f} %." if L.get("n") else "En vivo aún no hay selecciones con cuota de cierre.")
+    return f"""<div class="panel"><h3>¿Tenemos ventaja sobre el mercado? (CLV)</h3>
+<div class="stat-row mini">
+  <div class="stat"><span class="v">{I['brier_modelo']:.3f}</span><span class="l">error del 1X2 del modelo · apertura {I['brier_apertura']:.3f} · cierre {I['brier_cierre']:.3f} (Pinnacle, {I['n']} partidos)</span></div>
+  <div class="stat"><span class="v">{pct(I['cierre_hacia_modelo'])}</span><span class="l">veces que el cierre se movió hacia el modelo cuando discrepaba más de 5 puntos (50 % = azar)</span></div>
+  <div class="stat"><span class="v">{100 * C.get('clv_medio', 0):+.1f} %</span><span class="l">CLV medio de las recomendaciones con cuota real (1X2 y goles 2,5) · {C.get('n', 0)} selecciones · {pct(C.get('positivos'))} mejoran el cierre</span></div>
+</div>
+<p class="an-p"><b>Lectura:</b> en 1X2 y goles el modelo, por sí solo, es menos preciso que el mercado y apenas anticipa sus movimientos
+(pendiente {I['pendiente']:.3f}, {t:.1f} errores típicos; correlación {I['correlacion']:.2f}). Las recomendaciones en esos mercados se toman
+de media por debajo del precio de cierre: <b>no hay evidencia de ventaja en 1X2 ni en goles</b>. Por eso el modelo pesa casi cero frente a las
+cuotas en esos mercados. Si hay margen, estará en mercados secundarios (córners, tarjetas, tiros, crear apuesta), donde no tenemos
+cuotas de cierre para medirlo: hacen falta cuotas reales de bet365. {live}</p></div>"""
 
 
 def cronica_html(r) -> str:
@@ -1532,6 +1563,20 @@ JS = r"""
       default: return "No se pudo lanzar. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
     }
   };
+  // pulsación pendiente: se recuerda en este navegador hasta que llegue un cálculo más nuevo (o 30 min)
+  const key = b => (b.classList.contains("rv-btn") ? "rv:" : "pp:") + b.dataset.mid;
+  const pending = b => {
+    let t = null;
+    try { t = Number(localStorage.getItem(key(b))) || null; } catch (_) {}
+    if (!t) return null;
+    const run = b.dataset.run ? Date.parse(b.dataset.run) : NaN;
+    if (Date.now() - t > 30 * 60 * 1000 || (!isNaN(run) && run > t)) {
+      try { localStorage.removeItem(key(b)); } catch (_) {}
+      return null;
+    }
+    return t;
+  };
+  const mark = b => { try { localStorage.setItem(key(b), String(Date.now())); } catch (_) {} };
   let mcp = null;
   buttons.forEach(b => { b.hidden = false; b.disabled = true; say(b, "Conectando…", ""); });
   claude.use("mcp").then(ns => {
@@ -1539,6 +1584,14 @@ JS = r"""
     buttons.forEach(b => {
       if (!mcp) { b.hidden = true; fallback(b); return; }
       b.disabled = false;
+      const pend = pending(b);
+      if (pend) {
+        b.disabled = true;
+        say(b, (b.classList.contains("rv-btn") ? "Revisando" : "Calculando el prepartido") + "… pulsado a las " +
+          new Date(pend).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"}) +
+          ". Tarda unos minutos; vuelve a abrir el panel para ver el resultado.", "ok");
+        return;
+      }
       if (b.classList.contains("rv-btn")) {
         say(b, "Descarga el resultado, comprueba tesis y combinadas y escribe la crónica (tarda unos minutos).", ""); return;
       }
@@ -1557,8 +1610,9 @@ JS = r"""
         text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Liga: __LIGA__. Pulsado el " +
               new Date().toLocaleString("es-ES") + "."
       });
-      say(btn, btn.classList.contains("rv-btn") ? "Enviado. En unos minutos el panel se actualiza con el recap y la crónica." :
-        "Enviado. En unos minutos el panel se actualiza con el análisis pre-partido.", "ok");
+      mark(btn);
+      say(btn, btn.classList.contains("rv-btn") ? "Revisando… en unos minutos el panel se actualiza con el recap y la crónica." :
+        "Calculando el prepartido… en unos minutos el panel se actualiza con el análisis.", "ok");
     } catch (err) {
       say(btn, errorText(err, btn), "err");
       btn.disabled = false;
