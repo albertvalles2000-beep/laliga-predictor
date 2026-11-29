@@ -76,7 +76,10 @@ def settle_picks(p: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
         elif all(s == "void" for s in sts):
             res.append("void"); prof.append(0.0)
         else:
-            odds = np.prod([l["odds"] for l, (s, _) in zip(legs, states) if s == "win"])
+            if str(r.ptype).startswith("partido") and all(s_ == "win" for s_ in sts):
+                odds = r.odds          # mismo partido: cuota de la combinada (las patas están correlacionadas)
+            else:
+                odds = np.prod([l["odds"] for l, (s, _) in zip(legs, states) if s == "win"])
             res.append("win"); prof.append(float(odds - 1))
     return p.assign(result=res, profit=prof)
 
