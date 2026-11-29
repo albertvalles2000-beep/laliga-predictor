@@ -1,0 +1,1099 @@
+{
+ "partido": {
+  "id": "2026-27_CeltadeVigo_Villarreal",
+  "local": "Celta de Vigo",
+  "visitante": "Villarreal",
+  "fecha": "2026-11-29",
+  "hora_uk": "17:30",
+  "jornada": 14.0,
+  "estadio": null,
+  "arbitro": "González Esteban",
+  "arbitro_tarjetas_partido": 6.142857142857143,
+  "arbitro_faltas_partido": 23.571428571428573,
+  "arbitro_victorias_local": 0.2857142857142857,
+  "arbitro_partidos": 7.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.3848537036298328,
+   0.24645032400039676,
+   0.36869597236977075
+  ],
+  "mas_2_5": 0.5625141433387393,
+  "ambos_marcan": 0.6247943419443617,
+  "corners_esperados": [
+   4.875642797295737,
+   5.163055925866188
+  ],
+  "tarjetas_esperadas": [
+   2.4745914141639203,
+   2.574465954328715
+  ],
+  "faltas_esperadas_total": 23.796803931863604,
+  "tiros_esperados": [
+   13.405372062861614,
+   14.022909595227325
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.3032858433436374,
+   0.27859463920567584,
+   0.4181195174506869
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   2.7,
+   3.45,
+   2.46
+  ],
+  "cuota_mas_2_5": 1.73,
+  "linea_handicap_asiatico": 0.0,
+  "movimiento": {
+   "desde": "2026-11-29T12:20",
+   "hasta": "2026-11-29T14:33",
+   "cuota_local": [
+    2.7,
+    2.7
+   ],
+   "cuota_empate": [
+    3.45,
+    3.45
+   ],
+   "cuota_visitante": [
+    2.46,
+    2.46
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
+ },
+ "forma": {
+  "Celta de Vigo": [
+   "18/10 vs Alavés 2-1 G",
+   "25/10 vs Real Betis 0-0 E",
+   "31/10 en Rayo Vallecano 0-3 P",
+   "08/11 vs Levante 0-0 E",
+   "21/11 en Real Madrid 1-2 P"
+  ],
+  "Villarreal": [
+   "17/10 vs Elche 0-0 E",
+   "24/10 en Valencia 2-1 G",
+   "30/10 vs Espanyol 0-1 P",
+   "08/11 vs Getafe 2-0 G",
+   "22/11 en Barcelona 2-3 P"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1461.8206106364773,
+   1527.6884487033517
+  ],
+  "tendencia_elo_5": [
+   -13.096851346049107,
+   -6.130900399889015
+  ],
+  "posicion": [
+   15.0,
+   10.0
+  ],
+  "puntos_por_partido": [
+   1.0,
+   1.1538461538461537
+  ],
+  "goles_favor_10": [
+   1.0,
+   1.5
+  ],
+  "goles_contra_10": [
+   0.8,
+   1.3
+  ],
+  "tiros_puerta_10": [
+   3.8,
+   5.4
+  ],
+  "xg_5": [
+   1.558,
+   1.456
+  ],
+  "xg_contra_5": [
+   1.468,
+   1.138
+  ],
+  "eficacia_10": [
+   0.2631578947368421,
+   0.2777777777777778
+  ]
+ },
+ "motivacion": {
+  "Celta de Vigo": {
+   "puntos_sobre_Champions": -14.0,
+   "puntos_sobre_Europa": -6.0,
+   "puntos_sobre_descenso": 1.0,
+   "jornadas_restantes": 25.0
+  },
+  "Villarreal": {
+   "puntos_sobre_Champions": -12.0,
+   "puntos_sobre_Europa": -4.0,
+   "puntos_sobre_descenso": 3.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Celta de Vigo": {
+   "dias_descanso": 2.9895833333333335,
+   "viene_de_europa": true,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 465.2128925167946
+  },
+  "Villarreal": {
+   "dias_descanso": 3.9895833333333335,
+   "viene_de_europa": true,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 2970.6719575418515
+  }
+ },
+ "viaje_visitante_km": 410.2614040971726,
+ "clima": {
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
+ },
+ "estilo": {
+  "Celta de Vigo": {
+   "propio": {
+    "possessionPct": 46.793,
+    "totalPasses": 477.385,
+    "pass_acc": 0.851,
+    "totalCrosses": 11.618,
+    "long_share": 0.103,
+    "totalTackles": 13.449,
+    "totalClearance": 21.725,
+    "foulsCommitted": 12.21,
+    "wonCorners": 3.156,
+    "totalShots": 11.602,
+    "offsides": 3.575,
+    "interceptions": 8.762
+   },
+   "concede": {
+    "possessionPct": 53.207,
+    "totalPasses": 539.009,
+    "pass_acc": 0.864,
+    "totalCrosses": 17.743,
+    "long_share": 0.105,
+    "totalTackles": 12.084,
+    "totalClearance": 15.561,
+    "foulsCommitted": 11.102,
+    "wonCorners": 4.559,
+    "totalShots": 14.818,
+    "offsides": 1.287,
+    "interceptions": 10.598
+   }
+  },
+  "Villarreal": {
+   "propio": {
+    "possessionPct": 55.896,
+    "totalPasses": 501.445,
+    "pass_acc": 0.848,
+    "totalCrosses": 15.531,
+    "long_share": 0.102,
+    "totalTackles": 17.125,
+    "totalClearance": 21.567,
+    "foulsCommitted": 11.926,
+    "wonCorners": 6.14,
+    "totalShots": 14.871,
+    "offsides": 2.074,
+    "interceptions": 7.225
+   },
+   "concede": {
+    "possessionPct": 44.104,
+    "totalPasses": 395.405,
+    "pass_acc": 0.794,
+    "totalCrosses": 14.743,
+    "long_share": 0.143,
+    "totalTackles": 19.546,
+    "totalClearance": 27.357,
+    "foulsCommitted": 12.159,
+    "wonCorners": 5.506,
+    "totalShots": 13.141,
+    "offsides": 1.381,
+    "interceptions": 7.454
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.231,
+  "totalPasses": 436.581,
+  "pass_acc": 0.817,
+  "totalCrosses": 18.164,
+  "long_share": 0.134,
+  "totalTackles": 16.682,
+  "totalClearance": 22.498,
+  "interceptions": 8.676,
+  "foulsCommitted": 12.389,
+  "wonCorners": 4.89,
+  "totalShots": 13.207,
+  "offsides": 1.88
+ },
+ "once": {
+  "fuente": "once confirmado (ESPN)",
+  "Celta de Vigo": [
+   {
+    "jugador": "Andrei Radu",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 3224,
+    "foulsCommitted": 0.002,
+    "foulsSuffered": 0.198,
+    "yellowCards": 0.067,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Sebastián Cáceres",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 396,
+    "foulsCommitted": 0.892,
+    "foulsSuffered": 0.836,
+    "yellowCards": 0.229,
+    "totalShots": 0.47,
+    "shotsOnTarget": 0.07,
+    "totalGoals": 0.019,
+    "goalAssists": 0.026
+   },
+   {
+    "jugador": "Álvaro Núñez",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1888,
+    "foulsCommitted": 0.792,
+    "foulsSuffered": 0.893,
+    "yellowCards": 0.108,
+    "totalShots": 0.432,
+    "shotsOnTarget": 0.134,
+    "totalGoals": 0.007,
+    "goalAssists": 0.068
+   },
+   {
+    "jugador": "Marcos Alonso",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4162,
+    "foulsCommitted": 0.963,
+    "foulsSuffered": 0.797,
+    "yellowCards": 0.225,
+    "totalShots": 0.808,
+    "shotsOnTarget": 0.174,
+    "totalGoals": 0.049,
+    "goalAssists": 0.005
+   },
+   {
+    "jugador": "Andrés Antañón",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 204,
+    "foulsCommitted": 1.568,
+    "foulsSuffered": 1.015,
+    "yellowCards": 0.175,
+    "totalShots": 1.628,
+    "shotsOnTarget": 0.657,
+    "totalGoals": 0.073,
+    "goalAssists": 0.073
+   },
+   {
+    "jugador": "Javi Rueda",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1644,
+    "foulsCommitted": 1.507,
+    "foulsSuffered": 1.324,
+    "yellowCards": 0.348,
+    "totalShots": 0.844,
+    "shotsOnTarget": 0.161,
+    "totalGoals": 0.076,
+    "goalAssists": 0.2
+   },
+   {
+    "jugador": "Ilaix Moriba",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3875,
+    "foulsCommitted": 1.545,
+    "foulsSuffered": 1.999,
+    "yellowCards": 0.294,
+    "totalShots": 0.886,
+    "shotsOnTarget": 0.243,
+    "totalGoals": 0.074,
+    "goalAssists": 0.082
+   },
+   {
+    "jugador": "Javi Galán",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4607,
+    "foulsCommitted": 1.529,
+    "foulsSuffered": 1.903,
+    "yellowCards": 0.233,
+    "totalShots": 0.419,
+    "shotsOnTarget": 0.088,
+    "totalGoals": 0.011,
+    "goalAssists": 0.077
+   },
+   {
+    "jugador": "Ferran Jutglà",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1915,
+    "foulsCommitted": 1.342,
+    "foulsSuffered": 1.666,
+    "yellowCards": 0.153,
+    "totalShots": 2.274,
+    "shotsOnTarget": 1.053,
+    "totalGoals": 0.392,
+    "goalAssists": 0.107
+   },
+   {
+    "jugador": "Williot Swedberg",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2075,
+    "foulsCommitted": 1.664,
+    "foulsSuffered": 2.153,
+    "yellowCards": 0.146,
+    "totalShots": 1.804,
+    "shotsOnTarget": 0.832,
+    "totalGoals": 0.292,
+    "goalAssists": 0.271
+   },
+   {
+    "jugador": "Hugo Álvarez",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2530,
+    "foulsCommitted": 1.217,
+    "foulsSuffered": 1.143,
+    "yellowCards": 0.161,
+    "totalShots": 1.293,
+    "shotsOnTarget": 0.511,
+    "totalGoals": 0.198,
+    "goalAssists": 0.175
+   }
+  ],
+  "Villarreal": [
+   {
+    "jugador": "Péter Gulácsi",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 763,
+    "foulsCommitted": 0.007,
+    "foulsSuffered": 0.045,
+    "yellowCards": 0.023,
+    "totalShots": 0.002,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
+   },
+   {
+    "jugador": "Alex Freeman",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 935,
+    "foulsCommitted": 0.832,
+    "foulsSuffered": 1.02,
+    "yellowCards": 0.203,
+    "totalShots": 0.448,
+    "shotsOnTarget": 0.162,
+    "totalGoals": 0.074,
+    "goalAssists": 0.016
+   },
+   {
+    "jugador": "Logan Costa",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2206,
+    "foulsCommitted": 0.777,
+    "foulsSuffered": 0.204,
+    "yellowCards": 0.115,
+    "totalShots": 0.572,
+    "shotsOnTarget": 0.172,
+    "totalGoals": 0.051,
+    "goalAssists": 0.04
+   },
+   {
+    "jugador": "Carlos Romero",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 3846,
+    "foulsCommitted": 1.06,
+    "foulsSuffered": 0.763,
+    "yellowCards": 0.186,
+    "totalShots": 1.071,
+    "shotsOnTarget": 0.292,
+    "totalGoals": 0.124,
+    "goalAssists": 0.054
+   },
+   {
+    "jugador": "Renato Veiga",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2666,
+    "foulsCommitted": 0.909,
+    "foulsSuffered": 0.254,
+    "yellowCards": 0.271,
+    "totalShots": 0.364,
+    "shotsOnTarget": 0.072,
+    "totalGoals": 0.005,
+    "goalAssists": 0.033
+   },
+   {
+    "jugador": "Tajon Buchanan",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2048,
+    "foulsCommitted": 1.241,
+    "foulsSuffered": 2.132,
+    "yellowCards": 0.367,
+    "totalShots": 1.785,
+    "shotsOnTarget": 0.626,
+    "totalGoals": 0.265,
+    "goalAssists": 0.079
+   },
+   {
+    "jugador": "Santi Comesaña",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4376,
+    "foulsCommitted": 1.694,
+    "foulsSuffered": 1.141,
+    "yellowCards": 0.265,
+    "totalShots": 0.961,
+    "shotsOnTarget": 0.26,
+    "totalGoals": 0.095,
+    "goalAssists": 0.111
+   },
+   {
+    "jugador": "Carlos Macià",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 440,
+    "foulsCommitted": 1.508,
+    "foulsSuffered": 1.13,
+    "yellowCards": 0.31,
+    "totalShots": 0.978,
+    "shotsOnTarget": 0.188,
+    "totalGoals": 0.053,
+    "goalAssists": 0.054
+   },
+   {
+    "jugador": "Pape Gueye",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3528,
+    "foulsCommitted": 1.424,
+    "foulsSuffered": 2.294,
+    "yellowCards": 0.256,
+    "totalShots": 1.913,
+    "shotsOnTarget": 0.586,
+    "totalGoals": 0.199,
+    "goalAssists": 0.054
+   },
+   {
+    "jugador": "Georges Mikautadze",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2085,
+    "foulsCommitted": 0.653,
+    "foulsSuffered": 1.695,
+    "yellowCards": 0.057,
+    "totalShots": 2.767,
+    "shotsOnTarget": 1.358,
+    "totalGoals": 0.465,
+    "goalAssists": 0.192
+   },
+   {
+    "jugador": "Tani Oluwaseyi",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 946,
+    "foulsCommitted": 1.368,
+    "foulsSuffered": 0.919,
+    "yellowCards": 0.133,
+    "totalShots": 1.769,
+    "shotsOnTarget": 0.665,
+    "totalGoals": 0.183,
+    "goalAssists": 0.129
+   }
+  ],
+  "formacion_habitual": {
+   "Celta de Vigo": "3-4-3",
+   "Villarreal": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4607,
+     "foulsCommitted": 1.529,
+     "foulsSuffered": 1.903,
+     "yellowCards": 0.233,
+     "totalShots": 0.419,
+     "shotsOnTarget": 0.088,
+     "totalGoals": 0.011,
+     "goalAssists": 0.077
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Alex Freeman",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 935,
+     "foulsCommitted": 0.832,
+     "foulsSuffered": 1.02,
+     "yellowCards": 0.203,
+     "totalShots": 0.448,
+     "shotsOnTarget": 0.162,
+     "totalGoals": 0.074,
+     "goalAssists": 0.016
+    },
+    {
+     "jugador": "Tajon Buchanan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2048,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 2.132,
+     "yellowCards": 0.367,
+     "totalShots": 1.785,
+     "shotsOnTarget": 0.626,
+     "totalGoals": 0.265,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Carlos Macià",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 440,
+     "foulsCommitted": 1.508,
+     "foulsSuffered": 1.13,
+     "yellowCards": 0.31,
+     "totalShots": 0.978,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.053,
+     "goalAssists": 0.054
+    }
+   ],
+   "intensidad_faltas": 6.815,
+   "riesgo_tarjeta": 1.675
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Tajon Buchanan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2048,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 2.132,
+     "yellowCards": 0.367,
+     "totalShots": 1.785,
+     "shotsOnTarget": 0.626,
+     "totalGoals": 0.265,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Carlos Macià",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 440,
+     "foulsCommitted": 1.508,
+     "foulsSuffered": 1.13,
+     "yellowCards": 0.31,
+     "totalShots": 0.978,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.053,
+     "goalAssists": 0.054
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4607,
+     "foulsCommitted": 1.529,
+     "foulsSuffered": 1.903,
+     "yellowCards": 0.233,
+     "totalShots": 0.419,
+     "shotsOnTarget": 0.088,
+     "totalGoals": 0.011,
+     "goalAssists": 0.077
+    }
+   ],
+   "intensidad_faltas": 4.987,
+   "riesgo_tarjeta": 0.759
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1644,
+     "foulsCommitted": 1.507,
+     "foulsSuffered": 1.324,
+     "yellowCards": 0.348,
+     "totalShots": 0.844,
+     "shotsOnTarget": 0.161,
+     "totalGoals": 0.076,
+     "goalAssists": 0.2
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Carlos Romero",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3846,
+     "foulsCommitted": 1.06,
+     "foulsSuffered": 0.763,
+     "yellowCards": 0.186,
+     "totalShots": 1.071,
+     "shotsOnTarget": 0.292,
+     "totalGoals": 0.124,
+     "goalAssists": 0.054
+    },
+    {
+     "jugador": "Tani Oluwaseyi",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 946,
+     "foulsCommitted": 1.368,
+     "foulsSuffered": 0.919,
+     "yellowCards": 0.133,
+     "totalShots": 1.769,
+     "shotsOnTarget": 0.665,
+     "totalGoals": 0.183,
+     "goalAssists": 0.129
+    }
+   ],
+   "intensidad_faltas": 3.214,
+   "riesgo_tarjeta": 0.422
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Tani Oluwaseyi",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 946,
+     "foulsCommitted": 1.368,
+     "foulsSuffered": 0.919,
+     "yellowCards": 0.133,
+     "totalShots": 1.769,
+     "shotsOnTarget": 0.665,
+     "totalGoals": 0.183,
+     "goalAssists": 0.129
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1644,
+     "foulsCommitted": 1.507,
+     "foulsSuffered": 1.324,
+     "yellowCards": 0.348,
+     "totalShots": 0.844,
+     "shotsOnTarget": 0.161,
+     "totalGoals": 0.076,
+     "goalAssists": 0.2
+    }
+   ],
+   "intensidad_faltas": 1.384,
+   "riesgo_tarjeta": 0.319
+  }
+ ],
+ "jugadores_clave": {
+  "Celta de Vigo": {
+   "amenaza": [
+    {
+     "jugador": "Ferran Jutglà",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 1915,
+     "foulsCommitted": 1.342,
+     "foulsSuffered": 1.666,
+     "yellowCards": 0.153,
+     "totalShots": 2.274,
+     "shotsOnTarget": 1.053,
+     "totalGoals": 0.392,
+     "goalAssists": 0.107
+    },
+    {
+     "jugador": "Williot Swedberg",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2075,
+     "foulsCommitted": 1.664,
+     "foulsSuffered": 2.153,
+     "yellowCards": 0.146,
+     "totalShots": 1.804,
+     "shotsOnTarget": 0.832,
+     "totalGoals": 0.292,
+     "goalAssists": 0.271
+    },
+    {
+     "jugador": "Hugo Álvarez",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2530,
+     "foulsCommitted": 1.217,
+     "foulsSuffered": 1.143,
+     "yellowCards": 0.161,
+     "totalShots": 1.293,
+     "shotsOnTarget": 0.511,
+     "totalGoals": 0.198,
+     "goalAssists": 0.175
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Williot Swedberg",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2075,
+     "foulsCommitted": 1.664,
+     "foulsSuffered": 2.153,
+     "yellowCards": 0.146,
+     "totalShots": 1.804,
+     "shotsOnTarget": 0.832,
+     "totalGoals": 0.292,
+     "goalAssists": 0.271
+    },
+    {
+     "jugador": "Ilaix Moriba",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3875,
+     "foulsCommitted": 1.545,
+     "foulsSuffered": 1.999,
+     "yellowCards": 0.294,
+     "totalShots": 0.886,
+     "shotsOnTarget": 0.243,
+     "totalGoals": 0.074,
+     "goalAssists": 0.082
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1644,
+     "foulsCommitted": 1.507,
+     "foulsSuffered": 1.324,
+     "yellowCards": 0.348,
+     "totalShots": 0.844,
+     "shotsOnTarget": 0.161,
+     "totalGoals": 0.076,
+     "goalAssists": 0.2
+    },
+    {
+     "jugador": "Ilaix Moriba",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3875,
+     "foulsCommitted": 1.545,
+     "foulsSuffered": 1.999,
+     "yellowCards": 0.294,
+     "totalShots": 0.886,
+     "shotsOnTarget": 0.243,
+     "totalGoals": 0.074,
+     "goalAssists": 0.082
+    },
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4607,
+     "foulsCommitted": 1.529,
+     "foulsSuffered": 1.903,
+     "yellowCards": 0.233,
+     "totalShots": 0.419,
+     "shotsOnTarget": 0.088,
+     "totalGoals": 0.011,
+     "goalAssists": 0.077
+    }
+   ]
+  },
+  "Villarreal": {
+   "amenaza": [
+    {
+     "jugador": "Georges Mikautadze",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2085,
+     "foulsCommitted": 0.653,
+     "foulsSuffered": 1.695,
+     "yellowCards": 0.057,
+     "totalShots": 2.767,
+     "shotsOnTarget": 1.358,
+     "totalGoals": 0.465,
+     "goalAssists": 0.192
+    },
+    {
+     "jugador": "Tajon Buchanan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2048,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 2.132,
+     "yellowCards": 0.367,
+     "totalShots": 1.785,
+     "shotsOnTarget": 0.626,
+     "totalGoals": 0.265,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Pape Gueye",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3528,
+     "foulsCommitted": 1.424,
+     "foulsSuffered": 2.294,
+     "yellowCards": 0.256,
+     "totalShots": 1.913,
+     "shotsOnTarget": 0.586,
+     "totalGoals": 0.199,
+     "goalAssists": 0.054
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Pape Gueye",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3528,
+     "foulsCommitted": 1.424,
+     "foulsSuffered": 2.294,
+     "yellowCards": 0.256,
+     "totalShots": 1.913,
+     "shotsOnTarget": 0.586,
+     "totalGoals": 0.199,
+     "goalAssists": 0.054
+    },
+    {
+     "jugador": "Tajon Buchanan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2048,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 2.132,
+     "yellowCards": 0.367,
+     "totalShots": 1.785,
+     "shotsOnTarget": 0.626,
+     "totalGoals": 0.265,
+     "goalAssists": 0.079
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Tajon Buchanan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2048,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 2.132,
+     "yellowCards": 0.367,
+     "totalShots": 1.785,
+     "shotsOnTarget": 0.626,
+     "totalGoals": 0.265,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Carlos Macià",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 440,
+     "foulsCommitted": 1.508,
+     "foulsSuffered": 1.13,
+     "yellowCards": 0.31,
+     "totalShots": 0.978,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.053,
+     "goalAssists": 0.054
+    },
+    {
+     "jugador": "Renato Veiga",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 2666,
+     "foulsCommitted": 0.909,
+     "foulsSuffered": 0.254,
+     "yellowCards": 0.271,
+     "totalShots": 0.364,
+     "shotsOnTarget": 0.072,
+     "totalGoals": 0.005,
+     "goalAssists": 0.033
+    }
+   ]
+  }
+ },
+ "cara_a_cara": [
+  "2024-05-05 Celta de Vigo 3-2 Villarreal",
+  "2024-08-26 Villarreal 4-3 Celta de Vigo",
+  "2025-04-23 Celta de Vigo 3-0 Villarreal",
+  "2025-08-31 Celta de Vigo 1-1 Villarreal",
+  "2026-04-26 Villarreal 2-1 Celta de Vigo"
+ ],
+ "noticias": {
+  "Celta de Vigo": [
+   {
+    "fecha": "2026-11-28",
+    "titular": "Celta - Villarreal | A remontar el vuelo: previa, análisis, pronóstico y predicción",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-27",
+    "titular": "Starfelt recibe el alta médica",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "A qué hora es Celta de Vigo - Villarreal: horario, dónde ver en TV y canal del partido de LaLiga EA Sports",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Para Marco Garcés el fichaje imposible del Celta es Fer López",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Giráldez: “Tenemos que encontrar resultados desde la tranquilidad\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Borja Iglesias y Starfelt entran en la convocatoria del Celta",
+    "señales": []
+   }
+  ],
+  "Villarreal": [
+   {
+    "fecha": "2026-11-28",
+    "titular": "Celta - Villarreal | A remontar el vuelo: previa, análisis, pronóstico y predicción",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-27",
+    "titular": "Cheick sube al primer equipo mientras el Villarreal medita sobre fichar un mediocentro",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-11-23",
+    "titular": "José Luis Sánchez estalla por la polémica del Barcelona-Villarreal: \"Es una norma que aplican cuando les interesa\"",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
+    "fecha": "2026-11-23",
+    "titular": "Iturralde señala el penalti \"desapercibido\" del Barcelona al Villarreal y la sanción a Fermín",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "A qué hora es Celta de Vigo - Villarreal: horario, dónde ver en TV y canal del partido de LaLiga EA Sports",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Giráldez: “Tenemos que encontrar resultados desde la tranquilidad\"",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %)."
+ ]
+}
