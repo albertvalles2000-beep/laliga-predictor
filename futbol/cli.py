@@ -392,6 +392,37 @@ def cmd_leccion(args):
     print("Lección añadida al cuaderno.")
 
 
+def cmd_cuotas_b365(args):
+    """Importa las cuotas de bet365 apuntadas en el panel (lista de ArtifactData, colección «cuotas»)
+    y re-ajusta la curva de margen de bet365."""
+    import json as _json
+    from . import b365
+    rows = []
+    if args.archivo:
+        from pathlib import Path as _P
+        src = _P(args.archivo)
+        if src.is_dir():      # out_dir de ArtifactData: un JSON por documento
+            docs = [_json.loads(f.read_text(encoding="utf-8")) for f in sorted(src.rglob("*.json"))]
+        else:
+            raw = _json.loads(src.read_text(encoding="utf-8"))
+            docs = raw.get("documents", raw.get("docs", raw)) if isinstance(raw, dict) else raw
+            docs = docs if isinstance(docs, list) else [docs]
+        for d in docs:
+            d = d.get("data", d) if isinstance(d, dict) else {}
+            if all(k in d for k in ("p", "q", "fam")):
+                rows.append({k: d.get(k) for k in ("mid", "sel", "fam", "p", "q", "t")})
+    old = b365.user_rows()
+    seen = {(r.get("sel"), r.get("q"), r.get("t")) for r in old}
+    new = [r for r in rows if (r.get("sel"), r.get("q"), r.get("t")) not in seen]
+    b365.USER.write_text(_json.dumps(old + new, ensure_ascii=False, indent=1), encoding="utf-8")
+    b365.fit()
+    b365.factors.cache_clear()
+    print(f"{len(new)} cuotas nuevas de bet365 (total {len(old) + len(new)}).")
+    for fam, v in b365.factors().items():
+        print(f"  {fam:14s} factor {v['factor']:.3f}  ({v['vistas']} vistas)")
+    print(b365.summary())
+
+
 def cmd_verificar(args):
     from . import seal
     v = seal.verify()
@@ -451,6 +482,8 @@ def main(argv=None):
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
+    s = sub.add_parser("cuotas-b365", help="importa las cuotas de bet365 apuntadas en el panel y re-ajusta")
+    s.add_argument("archivo", nargs="?"); s.set_defaults(f=cmd_cuotas_b365)
     s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')
     s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_dossier)
     s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_analisis)

@@ -184,9 +184,12 @@ def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
 MIN_MODEL_WEIGHT = 0.10   # por debajo, el modelo no ha demostrado aportar sobre las cuotas
 
 
+LADDER: dict = {"last": None}   # no en DataFrame.attrs: pandas lo copiaría en cada operación
+
+
 def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mkt_w: dict | None = None,
                ladder: bool = False):
-    """`ladder`: además deja en c.attrs["ladder"] la escalera de combinadas para el generador del panel."""
+    """`ladder`: además deja en LADDER["last"] la escalera de combinadas para el generador del panel."""
     c = picks.enrich(cat, matches, rel)
     safe = picks.safest(c)
     pool = picks.combo_pool(c)
@@ -209,7 +212,7 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
     if not vals.empty:
         ok = np.where(vals.market == "TOT2.5", mkt_w["OU25"], mkt_w["1X2"]) >= MIN_MODEL_WEIGHT
         vals = vals[ok].reset_index(drop=True)
-    c.attrs["ladder"] = lad
+    LADDER["last"] = lad
     return c, safe, combo_list, vals, sgp
 
 
@@ -467,7 +470,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         from . import seal
         seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
-            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": c.attrs.get("ladder"), "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
             "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}
