@@ -26,6 +26,14 @@ def kickoff_utc(matches: pd.DataFrame) -> pd.Series:
     return local.dt.tz_localize("Europe/London", ambiguous="NaT", nonexistent="shift_forward").dt.tz_convert("UTC")
 
 
+def pre_kickoff(df: pd.DataFrame, matches: pd.DataFrame) -> pd.DataFrame:
+    """Solo filas emitidas ANTES del inicio de su partido (las demás no cuentan ni enseñan)."""
+    ko = dict(zip(matches.match_id, kickoff_utc(matches)))
+    created = pd.to_datetime(df.created_at, utc=True, format="mixed")
+    k = pd.to_datetime(df.match_id.map(ko), utc=True)
+    return df[(created < k).to_numpy()]
+
+
 def _settle_leg(leg: dict, info: pd.DataFrame, cache: dict):
     """Devuelve (estado, beneficio_si_sencilla) para una pata."""
     mid = leg["match_id"]
@@ -142,6 +150,8 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
         return []
     ph = ",".join("?" * len(match_ids))
     cat = db.query(f"SELECT * FROM catalog WHERE kind=? AND match_id IN ({ph})", (kind, *match_ids))
+    if kind == "live":
+        cat = pre_kickoff(cat, matches)
     cat = cat.sort_values("created_at").drop_duplicates(["match_id", "market", "outcome"], keep="last")
     p = valid_live_picks(matches) if kind == "live" else db.query("SELECT * FROM picks WHERE kind=?", (kind,))
     info = matches.set_index("match_id")

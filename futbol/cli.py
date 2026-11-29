@@ -122,6 +122,8 @@ def print_predictions(res, show_markets: bool = False):
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
         print(f"\n{r.date:%a %d/%m} {r.time if isinstance(r.time, str) else '':>5}  J{int(r.matchday)}  "
               f"{r.home} vs {r.away}")
+        if res.get("lineups", {}).get(mid):
+            print(f"   Alineaciones: {res['lineups'][mid]}")
         if mid in res["bajas"]:
             print("   Bajas aplicadas: " + ", ".join(f"{b['jugador']} ({b['equipo']}, {b['pos']} {b['importancia']})"
                                                      for b in res["bajas"][mid]))
@@ -228,7 +230,9 @@ def cmd_recap(args):
     n_m, n_p = recap.settle_pending(matches)
     print(f"Liquidados: {n_m} partidos y {n_p} recomendaciones nuevas.")
     since = pd.Timestamp.today().normalize() - pd.Timedelta(days=args.dias)
-    ids = db.query("SELECT DISTINCT match_id FROM catalog WHERE kind='live' AND result IS NOT NULL").match_id
+    lv = db.query("SELECT match_id, created_at FROM catalog WHERE kind='live' AND result IS NOT NULL "
+                  "GROUP BY match_id, created_at")
+    ids = recap.pre_kickoff(lv, matches).match_id if not lv.empty else []
     recent = matches[matches.match_id.isin(set(ids)) & (matches.date >= since)].sort_values("date")
     if recent.empty:
         print(f"Sin partidos predichos en vivo con resultado en los últimos {args.dias} días.")

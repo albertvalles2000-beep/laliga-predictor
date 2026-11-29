@@ -185,8 +185,10 @@ def match_cards(res) -> str:
         when = fdate(r.date) + (f" · {r.time}" if isinstance(r.time, str) and r.time else "")
         odds = "" if pd.isna(r.bet_h) else f"cuotas {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
         bj = res["bajas"].get(r.match_id, [])
-        bj_html = (f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ')' for b in bj))}</p>"
-                   if bj else "")
+        lu = res.get("lineups", {}).get(r.match_id)
+        bj_html = (f"<p class='note'>Alineaciones: {e(lu)}.</p>" if lu else "") + (
+            f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + b['importancia'] + ')' for b in bj))}</p>"
+            if bj else "")
         sp = safe[safe.match_id == r.match_id]
         picks_html = "".join(
             f"<div class='pick'><span class='sel'>{e(_sel_label(s.market, s.outcome))}</span>"
@@ -480,7 +482,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     live_picks = recap.valid_live_picks(matches)
     live_sum = recap.summarize(live_picks) if not live_picks.empty else pd.DataFrame()
     since = pd.Timestamp.today().normalize() - pd.Timedelta(days=8)
-    ids = db.query("SELECT DISTINCT match_id FROM catalog WHERE kind='live' AND result IS NOT NULL").match_id
+    lv = db.query("SELECT match_id, created_at FROM catalog WHERE kind='live' AND result IS NOT NULL "
+                  "GROUP BY match_id, created_at")
+    ids = recap.pre_kickoff(lv, matches).match_id if not lv.empty else []
     recent = matches[matches.match_id.isin(set(ids)) & (matches.date >= since)].sort_values("date")
     det = recap.match_recap(list(recent.match_id), matches)
     hist = engine.settled_history()

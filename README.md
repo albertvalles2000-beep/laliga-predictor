@@ -66,8 +66,14 @@ usando solo lo ocurrido antes, como si fuera en vivo.
 
 ## Alineaciones y bajas
 
-Ninguna fuente de alineaciones es accesible desde este entorno todavía, así que las bajas se
-introducen a mano y se re-predice antes del partido:
+**Automático (ESPN):** cuando se publica el once confirmado (~1 h antes), el sistema detecta qué
+titulares habituales (≥60 % de titularidades en los últimos 10 partidos) no salen de inicio y los
+convierte en bajas. Se activa con el botón **Prepartido** de cada partido en el panel, con
+`python -m futbol prepartido --partido "Valencia"`, o en cualquier predicción para los partidos que
+empiezan en las próximas 3 horas. ESPN también aporta los resultados y estadísticas al terminar cada
+partido (football-data tarda días). ESPN no publica el árbitro de LaLiga.
+
+**Manual** (lesiones conocidas antes de que salga el once):
 
 ```bash
 python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave   # POR/DEF/MED/DEL · clave/titular/rotacion
@@ -75,8 +81,14 @@ python -m futbol prepartido --horas 3                          # recalcula lo qu
 ```
 
 El ajuste por baja es heurístico (efecto típico de la literatura) hasta tener histórico de
-alineaciones con el que estimarlo. Con acceso a la API de ESPN se automatizaría la lectura de
-alineaciones confirmadas y del árbitro.
+alineaciones suficiente para estimarlo.
+
+## Automatización
+
+- **Actualización** programada lunes y jueves a las 9:42 (Europe/Madrid): `update` + panel.
+- **Botón Prepartido** del panel: dispara una tarea que ejecuta `prepartido --partido` y republica el panel.
+- **Memoria**: `data/store/*.parquet` (predicciones, catálogo liquidado, recomendaciones, calibración)
+  se sube a GitHub tras cada ejecución; en un entorno nuevo la base se reconstruye sola.
 
 ## Uso
 
@@ -131,7 +143,7 @@ data/futbol.db  partidos, predicciones, pesos aprendidos
 
 - **Árbitros**: añadir una fuente con la designación arbitral (p. ej. scraping de la RFEF o de
   BDFutbol) para activar las variables de árbitro, clave sobre todo en tarjetas.
-- **Alineaciones automáticas**: conectar ESPN (u otra API) para once confirmado y árbitro.
+- **Árbitro**: buscar una fuente que publique la designación arbitral de LaLiga.
 - **Competiciones europeas y Copa**: para medir mejor el cansancio y las rotaciones.
 - **Más ligas**: el diseño sirve para cualquier liga de football-data.co.uk.
 - **Más cuotas**: córners/tarjetas reales para medir valor también en esos mercados.

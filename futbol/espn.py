@@ -1,0 +1,218 @@
+"""ESPN: resultados al momento, estadísticas y alineaciones confirmadas.
+
+- Resultados: rellena los partidos de la temporada actual que ya se han jugado pero que
+  football-data aún no publica (tarda días). Incluye descanso, tiros, tiros a puerta,
+  córners, faltas y tarjetas, así que el recap puede liquidar casi todos los mercados.
+- Alineaciones: cuando ESPN publica el once confirmado (~1 h antes), detecta qué titulares
+  habituales del equipo no juegan y los convierte en bajas automáticas para el prepartido.
+ESPN no publica el árbitro de LaLiga.
+"""
+from __future__ import annotations
+
+import json
+import time
+
+import numpy as np
+import pandas as pd
+import requests
+
+from . import config
+from .teams import canonical
+
+BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1"
+CACHE = config.RAW_DIR / "espn"
+SESSION = requests.Session()
+SESSION.headers["User-Agent"] = "laliga-predictor/0.1"
+
+
+def _get(url: str, cache_name: str | None = None, max_age_s: float | None = None) -> dict | None:
+    """GET con caché en disco. max_age_s=None: la caché no caduca (partidos terminados)."""
+    path = CACHE / cache_name if cache_name else None
+    if path and path.exists() and (max_age_s is None or time.time() - path.stat().st_mtime < max_age_s):
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            pass
+    for i in range(3):
+        try:
+            r = SESSION.get(url, timeout=20)
+            if r.status_code == 200:
+                d = r.json()
+                if path:
+                    CACHE.mkdir(parents=True, exist_ok=True)
+                    path.write_text(json.dumps(d), encoding="utf-8")
+                return d
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(1 + i)
+    return None
+
+
+def available() -> bool:
+    try:
+        return SESSION.get(f"{BASE}/scoreboard", timeout=10).status_code == 200
+    except requests.RequestException:
+        return False
+
+
+def events_on(day: pd.Timestamp, max_age_s: float | None = 1800) -> list[dict]:
+    d = _get(f"{BASE}/scoreboard?dates={day:%Y%m%d}", f"sb_{day:%Y%m%d}.json", max_age_s)
+    out = []
+    for e in (d or {}).get("events", []):
+        c = e["competitions"][0]
+        teams = {x["homeAway"]: x for x in c["competitors"]}
+        if "home" not in teams or "away" not in teams:
+            continue
+        out.append({"id": e["id"], "date": pd.Timestamp(e["date"]),
+                    "home": canonical(teams["home"]["team"]["displayName"]),
+                    "away": canonical(teams["away"]["team"]["displayName"]),
+                    "status": e["status"]["type"]["name"], "completed": e["status"]["type"].get("completed", False)})
+    return out
+
+
+def summary(event_id: str, final: bool) -> dict | None:
+    # terminado: caché permanente; pendiente: refresco cada 10 min (alineaciones)
+    return _get(f"{BASE}/summary?event={event_id}", f"sum_{event_id}.json", None if final else 600)
+
+
+def _stat(team_box: dict, name: str) -> float:
+    for s in team_box.get("statistics", []):
+        if s.get("name") == name:
+            try:
+                return float(s.get("displayValue"))
+            except (TypeError, ValueError):
+                return np.nan
+    return np.nan
+
+
+def result_row(ev: dict, d: dict) -> dict | None:
+    comp = d.get("header", {}).get("competitions", [{}])[0]
+    by = {x.get("homeAway"): x for x in comp.get("competitors", [])}
+    if "home" not in by or "away" not in by:
+        return None
+    box = {t.get("homeAway") or ("home" if i == 0 else "away"): t
+           for i, t in enumerate(d.get("boxscore", {}).get("teams", []))}
+    def ls(side, k):
+        try:
+            return float(by[side]["linescores"][k]["displayValue"])
+        except (KeyError, IndexError, TypeError, ValueError):
+            return np.nan
+    row = {"home": ev["home"], "away": ev["away"], "fthg": float(by["home"]["score"]), "ftag": float(by["away"]["score"]),
+           "hthg": ls("home", 0), "htag": ls("away", 0)}
+    for side, p in (("home", "h"), ("away", "a")):
+        b = box.get(side, {})
+        row[f"{p}s" if p == "h" else "as_"] = _stat(b, "totalShots")
+        row[f"{p}st"] = _stat(b, "shotsOnTarget")
+        row[f"{p}c"] = _stat(b, "wonCorners")
+        row[f"{p}f"] = _stat(b, "foulsCommitted")
+        row[f"{p}y"] = _stat(b, "yellowCards")
+        row[f"{p}r"] = _stat(b, "redCards")
+    return row
+
+
+def fill_results(df: pd.DataFrame, season: str, today: pd.Timestamp | None = None) -> tuple[pd.DataFrame, int]:
+    """Rellena con ESPN los partidos de `season` ya disputados que siguen sin resultado."""
+    today = today or pd.Timestamp.now().normalize()
+    pend = df[(df.season == season) & ~df.played & (df.date <= today)]
+    if pend.empty:
+        return df, 0
+    df = df.copy()
+    n = 0
+    days = sorted(set(pend.date.dt.normalize()) | {today - pd.Timedelta(days=k) for k in range(0, 3)})
+    for day in days:
+        for ev in events_on(day, max_age_s=None if day < today - pd.Timedelta(days=2) else 1800):
+            if not ev["completed"]:
+                continue
+            idx = df.index[(df.season == season) & (df.home == ev["home"]) & (df.away == ev["away"]) & ~df.played]
+            if len(idx) == 0:
+                continue
+            d = summary(ev["id"], final=True)
+            row = result_row(ev, d) if d else None
+            if not row:
+                continue
+            i = idx[0]
+            for k, v in row.items():
+                if k not in ("home", "away"):
+                    df.at[i, k] = v
+            df.at[i, "played"] = True
+            df.at[i, "source"] = "espn"
+            n += 1
+    return df, n
+
+
+# ----------------------------------------------------------------------------
+# Alineaciones
+# ----------------------------------------------------------------------------
+POS_MAP = [("G", "POR"), ("CD", "DEF"), ("LB", "DEF"), ("RB", "DEF"), ("D", "DEF"), ("SW", "DEF"),
+           ("DM", "MED"), ("CM", "MED"), ("LM", "MED"), ("RM", "MED"), ("AM", "MED"), ("M", "MED"),
+           ("CF", "DEL"), ("F", "DEL"), ("LW", "DEL"), ("RW", "DEL"), ("ST", "DEL")]
+
+
+def pos_group(abbr: str | None) -> str:
+    a = (abbr or "").upper()
+    if a == "G":
+        return "POR"
+    if a in ("AM-L", "AM-R", "LW", "RW"):     # extremos: atacantes
+        return "DEL"
+    for k, v in POS_MAP:
+        if a.startswith(k):
+            return v
+    return "MED"
+
+
+def lineup(d: dict) -> dict:
+    """{equipo: [(jugador, grupo_posición, titular), ...]} — vacío si no hay once publicado."""
+    out = {}
+    for r in d.get("rosters", []) or []:
+        roster = r.get("roster", []) or []
+        if not any(p.get("starter") for p in roster):
+            continue
+        out[canonical(r["team"]["displayName"])] = [
+            (p["athlete"].get("displayName"), pos_group(p.get("position", {}).get("abbreviation")), bool(p.get("starter")))
+            for p in roster]
+    return out
+
+
+def usage(team: str, before: pd.Timestamp, season_start: pd.Timestamp, last_n: int = 10) -> pd.DataFrame:
+    """Titularidades de cada jugador en los últimos `last_n` partidos del equipo esta temporada."""
+    starts = []
+    day = before.normalize() - pd.Timedelta(days=1)
+    games = 0
+    while day >= season_start and games < last_n:
+        for ev in events_on(day, max_age_s=None):
+            if ev["completed"] and team in (ev["home"], ev["away"]):
+                d = summary(ev["id"], final=True)
+                lu = lineup(d or {}).get(team, [])
+                if lu:
+                    games += 1
+                    for name, pos, st in lu:
+                        starts.append((name, pos, int(st)))
+        day -= pd.Timedelta(days=1)
+    if not starts:
+        return pd.DataFrame(columns=["jugador", "pos", "titular", "rate"])
+    u = pd.DataFrame(starts, columns=["jugador", "pos", "titular"])
+    g = u.groupby("jugador").agg(pos=("pos", lambda s: s.mode().iloc[0]), titular=("titular", "sum")).reset_index()
+    g["rate"] = g.titular / games
+    return g.sort_values("rate", ascending=False)
+
+
+def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Timestamp) -> tuple[list[dict], str]:
+    """Bajas deducidas del once confirmado: titulares habituales (>=60% de titularidades en los
+    últimos 10 partidos) que no salen de inicio. Devuelve (bajas, estado)."""
+    evs = [e for e in events_on(kickoff.normalize(), max_age_s=300) if e["home"] == home and e["away"] == away]
+    if not evs:
+        return [], "partido no encontrado en ESPN"
+    d = summary(evs[0]["id"], final=False)
+    lu = lineup(d or {})
+    if home not in lu or away not in lu:
+        return [], "alineaciones aún no publicadas"
+    out = []
+    for team in (home, away):
+        xi = {n for n, _, st in lu[team] if st}
+        u = usage(team, kickoff, season_start)
+        for r in u.itertuples():
+            if r.rate >= 0.6 and r.jugador not in xi:
+                imp = "clave" if (r.rate >= 0.85 or r.pos == "POR") else "titular"
+                out.append({"equipo": team, "jugador": r.jugador, "pos": r.pos, "importancia": imp,
+                            "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}"})
+    return out, "once confirmado"
