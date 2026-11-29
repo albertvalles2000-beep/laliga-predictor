@@ -232,8 +232,19 @@ for _m in CATALOG:
 BETTABLE_NO = {"BTTS", "ROJA", "BTTS_H1", "BTTS_H2", "CS_L", "CS_V"}
 
 
+# Mercados que NO ofrece bet365 en LaLiga: se calculan para el análisis, pero nunca se recomiendan
+# (mercados seguros, combinadas). Si el usuario detecta otro que no existe, se añade aquí.
+NOT_IN_BET365_GROUPS = {"Faltas", "Fueras de juego", "Posesión", "Porteros"}
+NOT_IN_BET365_KEYS = {"PG15", "PG30", "PG2T", "PG_L30", "PG_V30"}
+
+
+def in_bet365(market: str) -> bool:
+    m = BY_KEY.get(market)
+    return m is not None and m.group not in NOT_IN_BET365_GROUPS and market not in NOT_IN_BET365_KEYS
+
+
 def bettable(market: str, outcome: str) -> bool:
-    return outcome != "no" or market in BETTABLE_NO
+    return (outcome != "no" or market in BETTABLE_NO) and in_bet365(market)
 
 
 def _nb_pmf(mu: float, alpha: float, kmax: int) -> np.ndarray:
