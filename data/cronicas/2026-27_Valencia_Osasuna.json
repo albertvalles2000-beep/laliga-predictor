@@ -1,0 +1,18 @@
+{
+  "cronica": "Esperábamos un partido de la zona baja trabado, con muchas faltas, poco gol y Osasuna buscando el área con centros hacia Budimir. **El tono del partido lo leímos bien**: 27 faltas (esperábamos 26), 5 tarjetas (4,9), 0-0 al descanso con tres amarillas antes del minuto 45 y Osasuna centrando 20 veces. El 1-1 final encaja en el «poco gol» y en un empate al que dábamos un 25 %.\n\n**Lo que no vimos fue quién iba a tener el balón.** Dimos por hecho que el Valencia (39 % de posesión media) renunciaría a él, y en casa, ante un rival con bajas atrás, tuvo el 55 %. El partido no fue de segundas jugadas sino de un Valencia con la pelota y poca profundidad (13 tiros, solo 3 a puerta) frente a un Osasuna más directo y más preciso (13 tiros, 5 a puerta).\n\n**Lo decidieron los banquillos, no los nueves.** Budimir, nuestra amenaza principal, acabó con un solo tiro y fuera. El 0-1 llegó en el 63' de Rubén García, que había salido en el 58', con asistencia de Raúl Moro desde la izquierda. El Valencia respondió con un doble cambio en el 68' y empató en el 74' con un cabezazo de Hugo Duro a centro de David Otorbi, los dos recién entrados. El escenario que señalamos como riesgo («si Osasuna marca, el Valencia tendrá que llevar la iniciativa y el partido se abre») se dio, pero en la segunda parte y con un empate rápido que lo volvió a cerrar.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Partido trabado y de muchas faltas: 27, con 3 amarillas en la primera parte (Moi Gómez, el lateral que señalamos ante Dani Raba, vio una en el 28').",
+    "Poco gol y empate posible: 1-1, con 0-0 al descanso.",
+    "Osasuna atacando por fuera con centros: 20 centros y el gol llegó de una jugada por la izquierda.",
+    "Córners y tarjetas en lo previsto: 6-5 córners (esperábamos 5,6-4,1) y 3-2 tarjetas."
+  ],
+  "fallamos": [
+    "La posesión: el Valencia tuvo el 55 % en vez de renunciar al balón como fuera de casa.",
+    "La amenaza principal no fue Budimir (1 tiro, ninguno a puerta) sino los extremos y los suplentes de Osasuna.",
+    "No anticipamos el peso de los cambios: los dos goles los marcaron jugadores que salieron del banquillo (Rubén García y Hugo Duro)."
+  ],
+  "match_id": "2026-27_Valencia_Osasuna",
+  "created_at": "2026-11-29T15:29:42.972959+00:00",
+  "sha256": "aa06529782c729b562ce0f9fc050ca8c229904f05d7de273fd3a5d514897a73b"
+}

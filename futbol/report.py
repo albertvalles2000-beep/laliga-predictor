@@ -263,6 +263,29 @@ details.panel > summary { font-size: 14px; }
 .chips.small .chip { font-size: 11px; padding: 2px 8px; }
 .mrow.done { opacity: .95; }
 .mscore { font-family: var(--display); font-size: 26px; font-weight: 700; }
+.arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
+.arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--fg); min-height: 44px; }
+.arch-ctl select { font: 14px var(--body); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); min-height: 44px; }
+.arch-ctl input:focus-visible, .arch-ctl select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.verdict { font-size: 14px; padding: 8px 12px; border-radius: 8px; background: var(--bg); border-left: 4px solid var(--draw); color: var(--fg) !important; }
+.verdict.v2 { border-color: var(--good); } .verdict.v0 { border-color: var(--bad); }
+.reading { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.reading li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; font-size: 13px; }
+.reading li p { margin: 2px 0 0; color: var(--muted); }
+.reading .ri { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--line); }
+.reading .v2 .ri { background: var(--good); color: var(--surface); } .reading .v0 .ri { background: var(--bad); color: var(--surface); }
+.reading .v1 .ri { background: var(--draw); color: var(--surface); }
+.stat-row.mini .stat { padding: 10px; } .stat-row.mini .v { font-size: 24px; }
+.pf { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf button { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px;
+  padding: 6px 12px; cursor: pointer; min-height: 32px; }
+.pf button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.pl details { border-top: 1px solid var(--line); padding: 6px 0; }
+.pl summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.pl .news { margin-top: 6px; }
+.arch-embed { display: grid; gap: 16px; }
 @media (max-width: 860px) { .mrow.done { grid-template-areas: "t teams go" "bar bar bar" "pick pick pick"; } .mscore { grid-area: bar; } }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
@@ -571,7 +594,35 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
             "su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
 
 
-def played_views(matches: pd.DataFrame, res: dict, days: int = 4) -> tuple[str, str]:
+def cronica_html(r) -> str:
+    """Crónica del analista: cómo pensábamos que sería el partido y cómo fue (lectura global, no solo datos)."""
+    from . import analyst
+    c = analyst.load_cronica(r.match_id)
+    if not c:
+        return ""
+    v = {"acertada": ("v2", "Lectura acertada"), "parcial": ("v1", "Lectura parcialmente acertada"),
+         "errada": ("v0", "Lectura errada")}.get(c.get("veredicto"), ("v1", ""))
+    li = lambda xs, ic, cl: "".join(f"<li class='{cl}'><span class='ri'>{ic}</span><div><p>{e(x)}</p></div></li>" for x in xs or [])
+    return f"""<div class="panel cronica"><h3>Cómo pensábamos que sería y cómo fue</h3>
+  {f'<p class="verdict {v[0]}"><b>{v[1]}</b></p>' if v[1] else ''}
+  {_md(c.get("cronica", ""))}
+  {('<h4 class="an-h">Lo que leímos bien</h4><ul class="reading">' + li(c.get('acertamos'), '✓', 'v2') + '</ul>') if c.get('acertamos') else ''}
+  {('<h4 class="an-h">Lo que no vimos</h4><ul class="reading">' + li(c.get('fallamos'), '✗', 'v0') + '</ul>') if c.get('fallamos') else ''}
+  <p class="note">Escrita tras el partido · sellada {e(c.get('created_at', '')[:16].replace('T', ' '))} UTC</p></div>"""
+
+
+def lessons_html(r) -> str:
+    from . import analyst
+    tag = f"{r.home} - {r.away}"
+    ls = [l.split(": ", 1)[1] if ": " in l else l for l in analyst.lessons(200) if tag in l.split(": ", 1)[0]]
+    if not ls:
+        return ""
+    return ("<div class='panel'><h3>Lo que hemos aprendido</h3><ul class='news'>"
+            + "".join(f"<li>📓 {e(x)}</li>" for x in ls) + "</ul><p class='note'>Apuntado en el cuaderno del analista: "
+            "se tiene en cuenta en las próximas previas.</p></div>")
+
+
+def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str, str]:
     """Partidos ya jugados (o en juego) de los últimos días con previa/pronóstico emitido antes del
     inicio: fila en la lista y ficha «qué dijimos y qué pasó»."""
     import json as _json
@@ -654,8 +705,10 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 4) -> tuple[str, 
   <a class="back" href="#inicio">← Todos los partidos</a>
   <div class="dhead"><span class="eyebrow">{fdate(r.date)} · Jornada {int(r.matchday)} · qué dijimos y qué pasó</span>
     <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2></div>
+  {cronica_html(r)}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
-    <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div></div></div>
+    <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
+  {f'<div class="arch-embed" data-mid="{e(r.match_id)}"></div>' if r.played else ''}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)
@@ -860,18 +913,29 @@ def misses_table(mi: pd.DataFrame) -> str:
     return "".join(out)
 
 
+ARCHIVE_JS = (config.ROOT / "futbol" / "archive_view.js").read_text(encoding="utf-8")
+
 JS = r"""
 <script>
 (() => {
   const home = document.getElementById("inicio");
   const show = () => {
     const id = decodeURIComponent(location.hash.slice(1));
-    const target = id && document.getElementById(id);
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
+    if (id.startsWith("a/")) {               // partido del archivo
+      const v = document.getElementById("archivo-ver");
+      home.hidden = true; v.hidden = false; window.scrollTo(0, 0);
+      if (window.LabArchive) window.LabArchive.open(id.slice(2), v, {});
+      return;
+    }
+    const target = id && document.getElementById(id);
     if (target && target.classList.contains("detail")) {
       home.hidden = true; target.hidden = false; window.scrollTo(0, 0);
+      const emb = target.querySelector(".arch-embed");
+      if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {
       home.hidden = false;
+      if (id) { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
     }
   };
   window.addEventListener("hashchange", show);
@@ -1111,7 +1175,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     except Exception as ex:
         print(f"[aviso] vista de jugados: {ex}")
         played_list, played_details = "", ""
-    details_html += played_details
+    details_html += played_details + '<section class="detail" id="archivo-ver" hidden></section>'
+    try:   # archivo de la temporada en curso (el resto se genera con `python -m futbol archivo`)
+        from . import archive
+        cur = matches[matches.played].season.max()
+        archive.build([cur], verbose=False)
+    except Exception as ex:
+        print(f"[aviso] archivo no actualizado: {ex}")
     page = f"""<title>Laboratorio LaLiga</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1132,6 +1202,17 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
   <div class="mlist">{list_html}</div>
   {('<div class="sec-head"><h2 style="font-size:22px">Ya jugados</h2><p>Qué dijimos y qué pasó.</p></div><div class="mlist">' + played_list + '</div>') if played_list else ''}
+</section>
+
+<section id="archivo-sec">
+  <div class="sec-head"><h2>Archivo</h2>
+  <p>Cualquier partido desde 2015-16: cómo esperábamos que fuera y cómo fue, y las 312 predicciones con acierto o fallo.
+  Los anteriores a la era en vivo son simulaciones con la información previa a cada partido.</p></div>
+  <div class="arch-ctl">
+    <input type="search" id="arch-q" placeholder="Equipo, «barça madrid», «2024-05»…" aria-label="Buscar partido" autocomplete="off">
+    <select id="arch-season" aria-label="Temporada"><option value="">Todas las temporadas</option></select>
+  </div>
+  <div id="arch-list" class="mlist"></div>
 </section>
 
 <section>
@@ -1195,7 +1276,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
-""" + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER) + """
+""" + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
