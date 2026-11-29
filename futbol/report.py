@@ -396,7 +396,8 @@ def all_markets_html(cm: pd.DataFrame) -> str:
         best = max(d[(m.key, c)] for c, _, _ in m.outcomes)
         opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(lab)} <b>{pct(d[(m.key, c)])}</b></span>"
                         for c, lab, _ in m.outcomes)
-        parts.append(f"<div class='mk-row'><span>{e(m.name)}</span><span class='opts'>{opts}</span></div>")
+        tag = "" if mk.in_bet365(m.key) else " <span class='nd'>· solo análisis</span>"
+        parts.append(f"<div class='mk-row'><span>{e(m.name)}{tag}</span><span class='opts'>{opts}</span></div>")
     parts.append("</div>")
     return "".join(parts)
 
@@ -1785,7 +1786,8 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
         top = g.sort_values(k, ascending=False).head(5)
         li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
                      f"<span class='num'>{pct(getattr(r, k))} · mín {1 / max(getattr(r, k), 1e-6):.2f}</span></li>" for r in top.itertuples())
-        cols.append(f"<div><h4 class='an-h'>{lab}</h4><ul class='plist'>{li}</ul></div>")
+        from .player_markets import NOT_IN_BET365 as _NB
+        cols.append(f"<div><h4 class='an-h'>{lab}{' <span class=nd>· solo análisis</span>' if k in _NB else ''}</h4><ul class='plist'>{li}</ul></div>")
     return f"<div class='pcols'>{''.join(cols)}</div><p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula.</p>"
 
 

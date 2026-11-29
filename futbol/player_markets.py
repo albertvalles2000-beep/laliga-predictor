@@ -24,6 +24,7 @@ MARKETS = {
 }
 SHORT = {"tarjeta": "Tarjeta", "gol": "Gol", "tiro_puerta": "Tiro a puerta", "tiros2": "2+ tiros",
          "faltas_com": "2+ faltas cometidas", "faltas_rec": "2+ faltas recibidas"}
+NOT_IN_BET365 = {"faltas_com", "faltas_rec"}   # solo análisis (no se ofrecen como apuesta de jugador)
 # liquidación con la fila del jugador en player_stats
 HIT = {"tarjeta": lambda x: (x.yellowCards or 0) + (x.redCards or 0) > 0, "gol": lambda x: (x.totalGoals or 0) > 0,
        "tiro_puerta": lambda x: (x.shotsOnTarget or 0) > 0, "tiros2": lambda x: (x.totalShots or 0) >= 2,
