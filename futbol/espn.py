@@ -19,7 +19,7 @@ import requests
 from . import config
 from .teams import canonical
 
-BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1"
+BASE = config.ESPN_BASE
 CACHE = config.RAW_DIR / "espn"
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "laliga-predictor/0.1"

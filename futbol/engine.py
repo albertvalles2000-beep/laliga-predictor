@@ -219,7 +219,7 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
 # ----------------------------------------------------------------------------
 # Backtest walk-forward
 # ----------------------------------------------------------------------------
-def backtest(first_season: int = 2015, retrain_every: int = config.ML_RETRAIN_EVERY_WEEKS,
+def backtest(first_season: int = config.FIRST_BACKTEST_SEASON, retrain_every: int = config.ML_RETRAIN_EVERY_WEEKS,
              verbose: bool = True) -> pd.DataFrame:
     matches = db.load_matches()
     feats = build_features(matches)

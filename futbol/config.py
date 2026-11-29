@@ -1,28 +1,51 @@
-"""Configuración central: rutas, fuentes de datos e hiperparámetros."""
+"""Configuración central: rutas, fuentes de datos e hiperparámetros.
+
+La liga se elige con la variable de entorno LIGA ("1" Primera, por defecto; "2" Segunda) o con
+`python -m futbol --liga 2 ...`. Cada liga tiene su propia memoria (datos, base, modelos, previas,
+cuaderno) y su propio panel.
+"""
+import os
 from pathlib import Path
 
+LIGA = os.environ.get("LIGA", "1").strip() or "1"
+SEGUNDA = LIGA == "2"
+LEAGUE_NAME = "LaLiga Hypermotion (Segunda)" if SEGUNDA else "LaLiga EA Sports (Primera)"
+LEAGUE_SHORT = "Segunda" if SEGUNDA else "Primera"
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "data"
+DATA_DIR = ROOT / "data" / "segunda" if SEGUNDA else ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 DB_PATH = DATA_DIR / "futbol.db"
-REPORTS_DIR = ROOT / "reports"
+REPORTS_DIR = ROOT / "reports" / "segunda" if SEGUNDA else ROOT / "reports"
 
 # --- Fuentes -----------------------------------------------------------------
 # football-data.co.uk: histórico con estadísticas (tiros, córners, tarjetas...) y cuotas.
 # Se intenta primero la web oficial y, si no es accesible, un mirror en GitHub.
-FD_LEAGUE_CODE = "SP1"
+FD_LEAGUE_CODE = "SP2" if SEGUNDA else "SP1"
 FD_URLS = [
-    "https://www.football-data.co.uk/mmz4281/{code}/SP1.csv",
-    "https://raw.githubusercontent.com/Nimbusglo/football-data-mirror/HEAD/data/mmz4281/{code}/SP1.csv",
-    "https://raw.githubusercontent.com/Juako7017/football-data-mirror/HEAD/data/{code}/SP1.csv",
-    "https://raw.githubusercontent.com/huhao930422-debug/football-odds-mirror/main/data/la-liga/season-{code}.csv",
-]
+    f"https://www.football-data.co.uk/mmz4281/{{code}}/{FD_LEAGUE_CODE}.csv",
+    f"https://raw.githubusercontent.com/Nimbusglo/football-data-mirror/HEAD/data/mmz4281/{{code}}/{FD_LEAGUE_CODE}.csv",
+    f"https://raw.githubusercontent.com/Juako7017/football-data-mirror/HEAD/data/{{code}}/{FD_LEAGUE_CODE}.csv",
+] + ([] if SEGUNDA else ["https://raw.githubusercontent.com/huhao930422-debug/football-odds-mirror/main/data/la-liga/season-{code}.csv"])
 # openfootball: calendario completo (incluye partidos futuros) y resultados de la temporada.
-OPENFOOTBALL_URL = "https://raw.githubusercontent.com/openfootball/espana/master/{season}/1-liga.txt"
+OPENFOOTBALL_URL = ("https://raw.githubusercontent.com/openfootball/espana/master/{season}/"
+                    + ("2-liga2.txt" if SEGUNDA else "1-liga.txt"))
+# ESPN: liga para resultados en vivo, alineaciones, jugadores, árbitros y noticias
+ESPN_LEAGUE = "esp.2" if SEGUNDA else "esp.1"
+ESPN_BASE = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{ESPN_LEAGUE}"
 
-FIRST_SEASON = 2000          # temporada inicial a descargar (2000-01). Sirve para "calentar" Elo.
-FIRST_TRAIN_SEASON = 2005    # desde aquí hay estadísticas de tiros fiables para entrenar modelos.
-OPENFOOTBALL_FIRST = 2012    # openfootball tiene LaLiga desde 2012-13
+# Segunda: solo las 5 últimas temporadas completas (los equipos cambian mucho con ascensos y descensos)
+FIRST_SEASON = 2021 if SEGUNDA else 2000          # temporada inicial a descargar. Sirve para "calentar" Elo.
+FIRST_TRAIN_SEASON = 2021 if SEGUNDA else 2005    # desde aquí se entrenan los modelos
+OPENFOOTBALL_FIRST = 2021 if SEGUNDA else 2012    # openfootball tiene LaLiga desde 2012-13
+FIRST_PLAYER_SEASON = 2021 if SEGUNDA else 2015   # base de jugadores de ESPN
+FIRST_BACKTEST_SEASON = 2022 if SEGUNDA else 2015
+
+# Zonas de la tabla (índices 0-based sobre la clasificación ordenada): zona alta, zona media y descenso
+# contado desde abajo. Primera: 4º (Champions), 7º (Europa), 18º (descenso). Segunda: 2º (ascenso
+# directo), 6º (playoff), 19º (descenso).
+ZONES = (1, 5, 4) if SEGUNDA else (3, 6, 3)
+ZONE_NAMES = ("ascenso directo", "playoff", "descenso") if SEGUNDA else ("Champions", "Europa", "descenso")
 
 # --- Modelos -----------------------------------------------------------------
 ELO_K = 20.0
@@ -39,4 +62,5 @@ BLEND_LOOKBACK = 760           # nº de predicciones evaluadas recientes para ap
 
 # Tarea "prepartido" que dispara el botón de cada partido del panel (fire_trigger)
 PREPARTIDO_TRIGGER = "trig_01J1kkB2ksKXhEQeVsCBQhRK"
-PANEL_URL = "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd"
+PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": os.environ.get("PANEL_URL_2", "")}
+PANEL_URL = PANEL_URLS.get(LIGA, "")

@@ -21,7 +21,7 @@ import requests
 from . import config, db
 from .teams import canonical
 
-BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1"
+BASE = config.ESPN_BASE
 CACHE = config.RAW_DIR / "espn_full"
 UA = "laliga-predictor/0.1 (proyecto personal de prediccion)"
 SESSION = requests.Session()
@@ -52,6 +52,8 @@ def compact(d: dict) -> dict:
                                  "subbedOut": p.get("subbedOut"),
                                  "stats": [{"name": s_.get("name"), "value": s_.get("value")} for s_ in p.get("stats", [])]}
                                 for p in r.get("roster", [])]} for r in d.get("rosters", [])],
+        "gameInfo": {"officials": [{"displayName": o.get("displayName"), "order": o.get("order")}
+                                   for o in ((d.get("gameInfo") or {}).get("officials") or [])]},
         "keyEvents": [{"type": {"text": (k.get("type") or {}).get("text")}, "clock": k.get("clock"),
                        "team": {"displayName": (k.get("team") or {}).get("displayName")},
                        "participants": [{"athlete": {"displayName": a.get("athlete", {}).get("displayName")}}
@@ -132,7 +134,9 @@ def parse_summary(d: dict, match_id: str) -> tuple[list[dict], list[dict]]:
             for s in PLAYER_STATS:
                 row[s] = st.get(s, np.nan)
             players.append(row)
-        teams.append({"match_id": match_id, "team": team, "side": side, "formation": r.get("formation")})
+        offs = sorted((d.get("gameInfo") or {}).get("officials") or [], key=lambda o: o.get("order") or 99)
+        teams.append({"match_id": match_id, "team": team, "side": side, "formation": r.get("formation"),
+                      "referee": offs[0].get("displayName") if offs else None})
     box = d.get("boxscore", {}).get("teams", [])
     for t in box:
         team = canonical(t["team"]["displayName"])
@@ -147,9 +151,10 @@ def parse_summary(d: dict, match_id: str) -> tuple[list[dict], list[dict]]:
     return players, teams
 
 
-def collect(first_season: int = 2015, verbose: bool = True, workers: int = 6) -> tuple[pd.DataFrame, pd.DataFrame]:
+def collect(first_season: int | None = None, verbose: bool = True, workers: int = 6) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Descarga (con caché) los resúmenes de todos los partidos jugados desde `first_season`."""
     from concurrent.futures import ThreadPoolExecutor
+    first_season = config.FIRST_PLAYER_SEASON if first_season is None else first_season
     m = db.load_matches()
     m = m[m.played & (m.season.str[:4].astype(int) >= first_season)]
     key = {(r.date.strftime("%Y%m%d"), r.home, r.away): r.match_id for r in m.itertuples()}

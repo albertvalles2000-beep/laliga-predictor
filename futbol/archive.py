@@ -18,7 +18,7 @@ import pandas as pd
 from . import config, db
 from . import markets as mk
 
-OUT = config.ROOT / "reports" / "archivo"
+OUT = config.REPORTS_DIR / "archivo"
 EXP_KEYS = ["hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls"]
 RES = {"win": 1, "lose": 0, "void": 2}
 
@@ -73,7 +73,7 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
     OUT.mkdir(parents=True, exist_ok=True)
     sel, idx = labels()
     matches = db.load_matches()
-    played = matches[matches.played & (matches.season >= "2015-16")].copy()
+    played = matches[matches.played & (matches.season.str[:4].astype(int) >= config.FIRST_BACKTEST_SEASON)].copy()
     tb = db.load_table("team_box")
     poss = {}
     if tb is not None and not tb.empty:

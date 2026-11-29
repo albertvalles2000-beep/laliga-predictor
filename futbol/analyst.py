@@ -353,7 +353,8 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
                   "goles_favor_10": [g("h_gf10"), g("a_gf10")], "goles_contra_10": [g("h_ga10"), g("a_ga10")],
                   "tiros_puerta_10": [g("h_sotf10"), g("a_sotf10")], "xg_5": [g("h_xgf5"), g("a_xgf5")],
                   "xg_contra_5": [g("h_xga5"), g("a_xga5")], "eficacia_10": [g("h_conv10"), g("a_conv10")]},
-        "motivacion": {t: {"puntos_sobre_4o": g(f"{p}_gap_top4"), "puntos_sobre_7o": g(f"{p}_gap_europe"),
+        "motivacion": {t: {f"puntos_sobre_{config.ZONE_NAMES[0].replace(' ', '_')}": g(f"{p}_gap_top4"),
+                           f"puntos_sobre_{config.ZONE_NAMES[1]}": g(f"{p}_gap_europe"),
                            "puntos_sobre_descenso": g(f"{p}_gap_releg"), "jornadas_restantes": g(f"{p}_games_left")}
                        for t, p in ((r.home, "h"), (r.away, "a"))},
         "calendario": {t: {"dias_descanso": g(f"{p}_rest_all"), "viene_de_europa": bool(g(f"{p}_prev_euro") or 0),
