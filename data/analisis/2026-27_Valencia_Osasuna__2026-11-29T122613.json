@@ -1,0 +1,57 @@
+{
+  "previa": "## Planteamiento esperado\nPartido de la zona baja: el Valencia está justo en la línea del descenso (17º) y Osasuna, 3 puntos por encima. Ninguno de los dos quiere el balón: el Valencia promedia un 39 % de posesión, juego directo y 29 despejes por partido; Osasuna, un 45 %. Espero un partido trabado, de segundas jugadas y con mucho balón parado. Aguirre repite el 4-4-2 con Sadiq y Javi Guerra arriba; Arrasate, su 4-3-3 con Budimir de referencia.\n\n## Claves\n1. **El centro lateral de Osasuna contra el área del Valencia.** Osasuna centra 21,8 veces por partido y el Valencia concede 22,3 centros: Budimir (3 tiros y 0,58 goles por 90) es la amenaza principal del partido.\n2. **Bajas defensivas de Osasuna.** No están Catena (central titular) ni Aitor Fernández (su portero habitual; juega Sergio Herrera), ni Bretones. Es la razón por la que el modelo sube al Valencia del 45 % al 48 % tras conocer el once.\n3. **Muchas faltas.** El Valencia comete 15,6 faltas por partido, Osasuna 14,8 y Alberola pita 26,9 por partido. El duelo más caliente es la banda derecha del Valencia: Dani Raba provoca 2,4 faltas por 90 y le esperan Diego Rico y Moi Gómez.\n4. **Poco gol.** Valencia 0,8 y Osasuna 1,0 goles por partido en los últimos 10, con xG del Valencia de 0,86. Los últimos cinco cara a cara: 1-0, 1-0, 0-0, 3-3 y 0-1.\n\n## Lo que dicen los números\nModelo con el once: Valencia 48 %, empate 25 %, Osasuna 26 %; más de 2,5 goles 49 %; córners 5,6 – 4,1; tarjetas 2,3 – 2,6; faltas 26. Las cuotas (2,13 / 3,22 / 3,49) no se han movido en la última hora.\n\n## Dónde puede fallar esta lectura\nSi Osasuna marca pronto, el Valencia tendrá que llevar la iniciativa que no suele tener y el partido se abriría. Las bajas de Osasuna pesan sobre el papel, pero su sustituto en portería tiene experiencia.",
+  "tesis": [
+    {
+      "texto": "Partido de muchas faltas: al menos 25 entre los dos",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 25,
+      "confianza": 0.6
+    },
+    {
+      "texto": "Habrá al menos 4 tarjetas",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.62
+    },
+    {
+      "texto": "El Valencia no dominará el balón: tendrá como mucho un 52 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 52,
+      "confianza": 0.65
+    },
+    {
+      "texto": "Osasuna buscará el área con centros: al menos 16",
+      "stat": "centros_visitante",
+      "op": ">=",
+      "valor": 16,
+      "confianza": 0.6
+    },
+    {
+      "texto": "Budimir hará al menos un tiro a puerta",
+      "stat": "jugador_tiros_puerta:Ante Budimir",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.62
+    },
+    {
+      "texto": "El Valencia hará al menos 3 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.72
+    },
+    {
+      "texto": "No habrá más de 3 goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.75
+    }
+  ],
+  "match_id": "2026-27_Valencia_Osasuna",
+  "created_at": "2026-11-29T12:26:13.347798+00:00",
+  "sha256": "784ae008b9ae60c5fe95ef2dff95f8ac9cf52cf5386103178d7980dca516f629"
+}
