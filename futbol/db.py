@@ -1,0 +1,98 @@
+"""Persistencia en SQLite: partidos, predicciones (inmutables) y ejecuciones."""
+from __future__ import annotations
+
+import sqlite3
+from contextlib import contextmanager
+
+import pandas as pd
+
+from . import config
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS predictions (
+    match_id    TEXT NOT NULL,
+    kind        TEXT NOT NULL,      -- 'backtest' | 'live'
+    model       TEXT NOT NULL,      -- 'dc' | 'ml' | 'blend'
+    market      TEXT NOT NULL,      -- '1X2', 'OU25', 'BTTS', 'SCORE', 'EXP', ...
+    outcome     TEXT NOT NULL,      -- 'H','D','A','over','under','yes','no','2-1', 'home_goals'...
+    value       REAL NOT NULL,      -- probabilidad (o valor esperado si market='EXP')
+    created_at  TEXT NOT NULL,      -- momento en que se emitió la predicción (antes del partido)
+    run_id      TEXT NOT NULL,
+    PRIMARY KEY (match_id, kind, model, market, outcome, run_id)
+);
+CREATE INDEX IF NOT EXISTS ix_pred_match ON predictions(match_id, kind);
+CREATE TABLE IF NOT EXISTS runs (
+    run_id      TEXT PRIMARY KEY,
+    kind        TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    notes       TEXT
+);
+CREATE TABLE IF NOT EXISTS blend_weights (
+    run_id      TEXT NOT NULL,
+    market      TEXT NOT NULL,
+    w_dc        REAL NOT NULL,
+    n_samples   INTEGER NOT NULL,
+    created_at  TEXT NOT NULL
+);
+"""
+
+
+@contextmanager
+def connect():
+    config.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(config.DB_PATH)
+    try:
+        con.executescript(SCHEMA)
+        yield con
+        con.commit()
+    finally:
+        con.close()
+
+
+def save_matches(df: pd.DataFrame) -> None:
+    out = df.copy()
+    out["date"] = out["date"].dt.strftime("%Y-%m-%d")
+    with connect() as con:
+        out.to_sql("matches", con, if_exists="replace", index=False)
+
+
+def load_matches() -> pd.DataFrame:
+    with connect() as con:
+        df = pd.read_sql("SELECT * FROM matches", con)
+    df["date"] = pd.to_datetime(df["date"])
+    df["played"] = df["played"].astype(bool)
+    return df
+
+
+def save_predictions(rows: pd.DataFrame, run_id: str, kind: str, notes: str = "") -> None:
+    if rows.empty:
+        return
+    now = pd.Timestamp.now(tz="UTC").isoformat()
+    rows = rows.assign(kind=kind, run_id=run_id)
+    if "created_at" not in rows:
+        rows["created_at"] = now
+    with connect() as con:
+        con.execute("INSERT OR REPLACE INTO runs VALUES (?,?,?,?)", (run_id, kind, now, notes))
+        rows[["match_id", "kind", "model", "market", "outcome", "value", "created_at", "run_id"]] \
+            .to_sql("predictions", con, if_exists="append", index=False)
+
+
+def clear_kind(kind: str) -> None:
+    with connect() as con:
+        con.execute("DELETE FROM predictions WHERE kind=?", (kind,))
+        con.execute("DELETE FROM runs WHERE kind=?", (kind,))
+
+
+def load_predictions(kind: str | None = None) -> pd.DataFrame:
+    q, p = "SELECT * FROM predictions", ()
+    if kind:
+        q, p = q + " WHERE kind=?", (kind,)
+    with connect() as con:
+        return pd.read_sql(q, con, params=p)
+
+
+def save_blend_weights(run_id: str, weights: dict[str, tuple[float, int]]) -> None:
+    now = pd.Timestamp.now(tz="UTC").isoformat()
+    with connect() as con:
+        con.executemany("INSERT INTO blend_weights VALUES (?,?,?,?,?)",
+                        [(run_id, m, w, n, now) for m, (w, n) in weights.items()])
