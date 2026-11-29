@@ -114,7 +114,7 @@ def blend(dc_rows: pd.DataFrame, ml_rows: pd.DataFrame, weights: dict) -> pd.Dat
 
 
 def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd.DataFrame,
-                      ref_date: pd.Timestamp, weights: dict, ml: MLModels | None = None):
+                      ref_date: pd.Timestamp, weights: dict, ml: MLModels | None = None, allow_recent: bool = False):
     """Entrena (si hace falta) y predice `targets_df`. Devuelve (filas, modelo_ml, dc)."""
     if ml is None:
         train = feats[feats.played & (feats.date < ref_date) &
@@ -124,9 +124,18 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
         k = cache.key("ml-v4", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
                       len(train.columns), sorted(TARGET_GROUPS.items()))
         ml = cache.get("ml", k)
+        sig = (len(train.columns), str(sorted(TARGET_GROUPS.items())), "ml-v4")
+        if ml is None and allow_recent:
+            # en vivo: si hay un modelo de hace ≤ 3 días al que le faltan pocos partidos, se reutiliza (el reentreno
+            # completo lo hacen las actualizaciones programadas); un resultado más apenas cambia los modelos
+            meta = cache.peek("ml-meta") or {}
+            if (meta.get("sig") == sig and (ref_date - pd.Timestamp(meta.get("date"))).days <= 3
+                    and 0 <= len(train) - meta.get("n", 0) <= 40):
+                ml = cache.peek("ml")
         if ml is None:
             ml = MLModels().fit(train, ref_date)
             cache.put("ml", k, ml)
+            cache.put("ml-meta", "x", {"sig": sig, "date": str(ref_date), "n": len(train)})
     teams = sorted(set(targets_df.home) | set(targets_df.away))
     dc = DixonColes().fit(matches, ref_date, current_teams=teams)
     rows = blend(dc_predict(dc, targets_df), ml.predict(targets_df), weights)
@@ -389,7 +398,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     if target.empty:
         target = pending[pending.matchday == pending.matchday.min()]
     ref = min(target.date.min(), today)
-    rows, ml, dc = train_and_predict(feats, matches, target, ref, weights)
+    rows, ml, dc = train_and_predict(feats, matches, target, ref, weights, allow_recent=True)
     from . import cache
     nset = db.query("SELECT COUNT(*) n, MAX(created_at) m FROM catalog WHERE result IS NOT NULL").iloc[0]
     kc = cache.key("cal-v1", int(nset.n), nset.m)
