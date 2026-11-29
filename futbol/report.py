@@ -1019,7 +1019,9 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   <div class="dhead"><span class="eyebrow">{fdate(r.date)} · Jornada {int(r.matchday)} · qué dijimos y qué pasó</span>
-    <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2></div>
+    <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2>
+    <div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" data-mid="{e(r.match_id)}"
+      data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button><span class="pp-msg" role="status" aria-live="polite"></span></div></div>
   {cronica_html(r)}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
     <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
@@ -1372,7 +1374,7 @@ JS = r"""
 (() => {
   const TRIGGER = "__TRIGGER__";
   const SERVER = "Claude Code Remote";
-  const buttons = Array.from(document.querySelectorAll(".pp-btn"));
+  const buttons = Array.from(document.querySelectorAll(".pp-btn"));   // incluye los «Revisar partido» (.rv-btn)
   const say = (btn, text, cls) => {
     const m = btn.parentElement.querySelector(".pp-msg");
     m.textContent = text; m.className = "pp-msg" + (cls ? " " + cls : "");
@@ -1399,6 +1401,9 @@ JS = r"""
     buttons.forEach(b => {
       if (!mcp) { b.hidden = true; fallback(b); return; }
       b.disabled = false;
+      if (b.classList.contains("rv-btn")) {
+        say(b, "Descarga el resultado, comprueba tesis y combinadas y escribe la crónica (tarda unos minutos).", ""); return;
+      }
       const ko = b.dataset.ko ? Date.parse(b.dataset.ko) : NaN;
       if (!isNaN(ko) && Date.now() > ko) { b.hidden = true; say(b, "El partido ya ha empezado.", ""); return; }
       say(b, b.dataset.done ? "Solo hace falta repetirlo si hay cambios de última hora." :
@@ -1410,11 +1415,12 @@ JS = r"""
     btn.disabled = true; say(btn, "Enviando…", "");
     try {
       await mcp.callTool(SERVER, "fire_trigger", {
-        trigger_id: TRIGGER,
+        trigger_id: btn.dataset.trigger || TRIGGER,
         text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Liga: __LIGA__. Pulsado el " +
               new Date().toLocaleString("es-ES") + "."
       });
-      say(btn, "Enviado. En unos minutos el panel se actualiza con el análisis pre-partido.", "ok");
+      say(btn, btn.classList.contains("rv-btn") ? "Enviado. En unos minutos el panel se actualiza con el recap y la crónica." :
+        "Enviado. En unos minutos el panel se actualiza con el análisis pre-partido.", "ok");
     } catch (err) {
       say(btn, errorText(err, btn), "err");
       btn.disabled = false;
