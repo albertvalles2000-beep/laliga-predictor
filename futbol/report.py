@@ -215,6 +215,11 @@ details.panel > summary { font-size: 14px; }
 .duel-b ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
 .duel-vs { font-family: var(--display); color: var(--muted); font-size: 15px; }
 .lineup > div { min-width: 0; }
+
+.chips.small .chip { font-size: 11px; padding: 2px 8px; }
+.mrow.done { opacity: .95; }
+.mscore { font-family: var(--display); font-size: 26px; font-weight: 700; }
+@media (max-width: 860px) { .mrow.done { grid-template-areas: "t teams go" "bar bar bar" "pick pick pick"; } .mscore { grid-area: bar; } }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -447,6 +452,96 @@ def sgp_html(lst: list[dict]) -> str:
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota estimada con el margen típico de "
             "«crear apuesta»: compárala con la de tu casa.</p>")
+
+
+def played_views(matches: pd.DataFrame, res: dict, days: int = 4) -> tuple[str, str]:
+    """Partidos ya jugados (o en juego) de los últimos días con previa/pronóstico emitido antes del
+    inicio: fila en la lista y ficha «qué dijimos y qué pasó»."""
+    import json as _json
+    from .recap import kickoff_utc, match_recap, pre_kickoff
+    now = pd.Timestamp.now(tz="UTC")
+    m = matches[(matches.date >= pd.Timestamp.today().normalize() - pd.Timedelta(days=days))].copy()
+    m["ko"] = kickoff_utc(m).to_numpy()
+    m = m[(m.ko <= now) | m.played]
+    if m.empty:
+        return "", ""
+    cat = db.query("SELECT match_id, run_id, created_at FROM catalog WHERE kind='live' GROUP BY match_id, run_id")
+    cat = pre_kickoff(cat, matches) if not cat.empty else cat
+    m = m[m.match_id.isin(set(cat.match_id))]
+    if m.empty:
+        return "", ""
+    det = {d["match_id"]: d for d in match_recap(list(m[m.played].match_id), matches)}
+    au = res.get("autopsy")
+    tb = db.load_table("team_box")
+    rows, details = [], []
+    ko_es = dict(zip(m.match_id, pd.to_datetime(m.ko, utc=True).dt.tz_convert("Europe/Madrid")))
+    for r in m.sort_values("ko", ascending=False).itertuples():
+        sid = slug(r.match_id) + "-final"
+        doc = res.get("analyst", {}).get(r.match_id)
+        aum = au[au.match_id == r.match_id] if au is not None and not au.empty else None
+        hits = (aum.estado == "acierto").sum() if aum is not None and len(aum) else None
+        tot = aum.estado.isin(["acierto", "fallo"]).sum() if aum is not None and len(aum) else None
+        status = f"{int(r.fthg)}-{int(r.ftag)}" if r.played else "En juego / sin resultado aún"
+        chip = (f"<span class='chip ok'>Tesis {hits}/{tot}</span>" if tot else "")
+        rows.append(f"""<a class="mrow done" href="#{sid}"><span class="mt">{ko_es[r.match_id]:%H:%M}<small>{fdate(r.date)}</small></span>
+  <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
+  <span class="mscore">{e(status)}</span>
+  <span class="mpick"><span class="rk">Qué dijimos y qué pasó</span><span class="mchips">{chip}</span></span>
+  <span class="mgo" aria-hidden="true">›</span></a>""")
+        d = det.get(r.match_id)
+        body = []
+        if d:
+            p1 = d["pred_1x2"]
+            body.append(f"<p class='an-p'>Dimos 1 {pct(p1[0])} · X {pct(p1[1])} · 2 {pct(p1[2])}. Al resultado real, "
+                        f"{pct(d['prob_resultado'])}. Marcador más probable: {e(d['marcador_mas_probable'])} "
+                        f"(al real le dimos {pct(d['prob_marcador_real'], 1)}).</p>"
+                        f"<p class='an-p'>Selecciones probables (60-95 %) cumplidas: <b>{d['seguros_cumplidos']}/{d['seguros_total']}</b> "
+                        f"(esperábamos {d['seguros_esperado']:.1f}).</p>")
+            legs = "".join(f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
+                           f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
+                           f"<span class='nd'>({e(l['tipo'])}, {pct(l['prob'])})</span></li>" for l in d["recomendaciones"])
+            if legs:
+                body.append(f"<h4 class='an-h'>Recomendaciones</h4><ul class='news'>{legs}</ul>")
+        # estadística real frente a lo esperado
+        if r.played:
+            pe = db.query("SELECT market, outcome, value, run_id, created_at FROM predictions WHERE kind='live' AND match_id=? AND model='ml' AND market='EXP'", (r.match_id,))
+            pe = pre_kickoff(pe.assign(match_id=r.match_id), matches) if not pe.empty else pe
+            pe = pe[pe.run_id == pe.run_id.max()] if not pe.empty else pe
+            E = dict(zip(pe.outcome, pe.value)) if not pe.empty else {}
+            t = tb[tb.match_id == r.match_id].set_index("side") if tb is not None else None
+            poss = (f"{t.loc['home', 'possessionPct']:.0f}% – {t.loc['away', 'possessionPct']:.0f}%"
+                    if t is not None and "home" in t.index and "away" in t.index else "–")
+            def row_(lab, real, exp):
+                return f"<tr><td class='l'>{lab}</td><td>{real}</td><td>{exp}</td></tr>"
+            fmt2 = lambda a, b: f"{a:.1f} – {b:.1f}" if a is not None and b is not None else "–"
+            g = lambda c: None if pd.isna(getattr(r, c)) else int(getattr(r, c))
+            body.append("<h4 class='an-h'>Lo que pasó frente a lo esperado</h4><div class='tbl-wrap'><table><thead><tr>"
+                        "<th class='l'></th><th>Real</th><th>Esperado</th></tr></thead><tbody>"
+                        + row_("Goles", f"{int(r.fthg)} – {int(r.ftag)}", "")
+                        + row_("Posesión", poss, "")
+                        + row_("Tiros", f"{g('hs')} – {g('as_')}", fmt2(E.get('hs'), E.get('as')))
+                        + row_("Tiros a puerta", f"{g('hst')} – {g('ast')}", fmt2(E.get('hst'), E.get('ast')))
+                        + row_("Córners", f"{g('hc')} – {g('ac')}", fmt2(E.get('hc'), E.get('ac')))
+                        + row_("Tarjetas", f"{(g('hy') or 0) + (g('hr') or 0)} – {(g('ay') or 0) + (g('ar') or 0)}", fmt2(E.get('hcards'), E.get('acards')))
+                        + row_("Faltas", f"{g('hf')} – {g('af')}", f"{E.get('fouls'):.1f} en total" if E.get('fouls') else "–")
+                        + "</tbody></table></div>")
+            jp = db.query("SELECT jugador, market, prob, result, created_at, match_id FROM player_preds WHERE kind='live' AND match_id=? AND result IS NOT NULL", (r.match_id,))
+            if not jp.empty:
+                jp = pre_kickoff(jp, matches).sort_values("created_at").drop_duplicates(["jugador", "market"], keep="last")
+                lab = {"tarjeta": "Tarjeta", "gol": "Gol", "tiro_puerta": "Tiro a puerta"}
+                top = jp[jp.result != "void"].sort_values("prob", ascending=False).groupby("market").head(3)
+                li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
+                             f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
+                body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
+        details.append(f"""<section class="detail" id="{sid}" hidden>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+  <div class="dhead"><span class="eyebrow">{fdate(r.date)} · Jornada {int(r.matchday)} · qué dijimos y qué pasó</span>
+    <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2></div>
+  <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
+    <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div></div></div>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+</section>""")
+    return "\n".join(rows), "\n".join(details)
 
 
 def combos_html(res) -> str:
@@ -775,9 +870,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     seg = bt_sum[bt_sum.tipo == "seguro"] if not bt_sum.empty else pd.DataFrame()
     seg_txt = (f"{pct(seg.acierto.iloc[0], 1)}" if len(seg) else "–")
     seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
-    stale = (f"<span class='chip warn'>{res['stale_count']} partidos pasados sin resultado en la fuente</span>"
-             if res["stale_count"] else "")
+    stale = (f"<span class='chip warn'>{res['stale_count']} sin resultado aún</span>" if res["stale_count"] else "")
     list_html, details_html = match_views(res)
+    try:
+        played_list, played_details = played_views(matches, res)
+    except Exception as ex:
+        print(f"[aviso] vista de jugados: {ex}")
+        played_list, played_details = "", ""
+    details_html += played_details
     page = f"""<title>Laboratorio LaLiga</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -788,18 +888,16 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <header>
   <span class="eyebrow">Primera División · {e(matches.season.max())} · jornada {md}</span>
   <h1>Laboratorio LaLiga</h1>
-  <p class="lede">{n_sel} pronósticos por partido (resultado, goles, mitades, hándicaps, marcador, córners, tarjetas, tiros
-  y faltas), los mercados más seguros, combinadas de cuota {lo:g}-{hi:g} y apuestas con valor frente a las cuotas reales.
-  Cada pronóstico se liquida después del partido y corrige al siguiente.</p>
-  <div class="chips"><span class="chip">Resultados hasta {res['last_played']:%d/%m/%Y}</span>
-  <span class="chip">{num(len(played))} partidos de histórico</span><span class="chip">{len(res['cal'])} mercados calibrados</span>
-  <span class="chip">Generado {pd.Timestamp.now():%d/%m/%Y %H:%M}</span>{stale}</div>
+  <p class="lede">Análisis razonado y pronósticos de cada partido, comprobados después de jugarse.</p>
+  <div class="chips small"><span class="chip">Resultados hasta {res['last_played']:%d/%m}</span>
+  <span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
 </header>
 
 <section>
   <div class="sec-head"><h2>Partidos</h2>
   <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
   <div class="mlist">{list_html}</div>
+  {('<div class="sec-head"><h2 style="font-size:22px">Ya jugados</h2><p>Qué dijimos y qué pasó.</p></div><div class="mlist">' + played_list + '</div>') if played_list else ''}
 </section>
 
 <section>
