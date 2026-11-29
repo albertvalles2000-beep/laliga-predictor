@@ -54,18 +54,22 @@ def _exp(kind: str, ids: list[str], matches: pd.DataFrame) -> dict:
         return {}
     q = ",".join("?" * len(ids))
     model = "blend"
-    pe = db.query(f"SELECT match_id, run_id, created_at, outcome, value FROM predictions WHERE kind=? AND model=? "
-                  f"AND market='EXP' AND match_id IN ({q})", (kind, model, *ids))
-    if pe.empty and kind == "live":
-        pe = db.query(f"SELECT match_id, run_id, created_at, outcome, value FROM predictions WHERE kind=? AND model='ml' "
-                      f"AND market='EXP' AND match_id IN ({q})", (kind, *ids))
+    pe = db.query(f"SELECT match_id, run_id, created_at, market, outcome, value FROM predictions WHERE kind=? AND model=? "
+                  f"AND market IN ('EXP', 'DISP') AND match_id IN ({q})", (kind, model, *ids))
+    if (pe.empty or not (pe.market == "DISP").any()) and kind == "live":
+        pe2 = db.query(f"SELECT match_id, run_id, created_at, market, outcome, value FROM predictions WHERE kind=? AND model='ml' "
+                       f"AND market IN ('EXP', 'DISP') AND match_id IN ({q})", (kind, *ids))
+        pe = pd.concat([pe, pe2[~pe2.set_index(['match_id', 'market', 'outcome']).index.isin(
+            pe.set_index(['match_id', 'market', 'outcome']).index)]], ignore_index=True) if not pe.empty else pe2
     if pe.empty:
         return {}
     if kind == "live":
         from .recap import pre_kickoff
         pe = pre_kickoff(pe, matches)
         pe = pe[pe.run_id == pe.groupby("match_id").run_id.transform("max")]
-    return {mid: dict(zip(g.outcome, g.value)) for mid, g in pe.groupby("match_id")}
+    return {mid: {"EXP": dict(zip(g[g.market == "EXP"].outcome, g[g.market == "EXP"].value)),
+                  "DISP": dict(zip(g[g.market == "DISP"].outcome, g[g.market == "DISP"].value))}
+            for mid, g in pe.groupby("match_id")}
 
 
 def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
@@ -81,6 +85,9 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
             s = dict(zip(g.side, g.possessionPct))
             poss[mid] = [_num(s.get("home"), 1), _num(s.get("away"), 1)]
     live = _live_catalog(matches)
+    pn_path = OUT / "pron.json"
+    pn = json.loads(pn_path.read_text(encoding="utf-8")) if pn_path.exists() else []
+    pn_idx = {k: i for i, k in enumerate(pn)}
     live_ids = set(live.match_id) if not live.empty else set()
     todo = sorted(played.season.unique()) if seasons is None else seasons
     for season in todo:
@@ -105,7 +112,8 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
             p1 = [_num(d.get(("1X2", o), (np.nan,))[0], 3) for o in ("1", "X", "2")]
             lam = [_num(-np.log(max(d[(k, "menos")][1], 1e-9)), 2) if (k, "menos") in d else None
                    for k in ("L_TOT0.5", "V_TOT0.5")]
-            e = exp.get(r.match_id, {})
+            ed = exp.get(r.match_id, {"EXP": {}, "DISP": {}})
+            e, disp = ed["EXP"], ed["DISP"]
             rows = []
             for (a, b), (p, _, res) in d.items():
                 i = idx.get((a, b))
@@ -113,18 +121,40 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
                     rows.append([i, int(round(100 * p)), RES[res]])
             rows.sort(key=lambda x: x[0])
             cards = lambda y, rr: None if pd.isna(y) else int(y) + (0 if pd.isna(rr) else int(rr))
+            # pronósticos resumidos: un rango por estadística y la opción más probable de cada mercado
+            pq = []
+            try:
+                stats = {k: (e[k], disp.get(k, 0.0)) for k in EXP_KEYS if k in e}
+                real = {"_gh": r.fthg, "_ga": r.ftag, "hs": r.hs, "as": r.as_, "hst": r.hst, "ast": r.ast, "hc": r.hc,
+                        "ac": r.ac, "hcards": cards(r.hy, r.hr), "acards": cards(r.ay, r.ar),
+                        "fouls": None if pd.isna(r.hf) or pd.isna(r.af) else r.hf + r.af}
+                probs = {k: v[0] for k, v in d.items()}
+                resd = {k: v[2] for k, v in d.items()}
+                for x in mk.predictions_summary(probs, resd, lam[0] or np.nan, lam[1] or np.nan, stats, real):
+                    key = f"{x['grupo']}|{x['nombre']}|{x['tipo']}"
+                    if key not in pn_idx:
+                        pn_idx[key] = len(pn)
+                        pn.append(key)
+                    h = 2 if x["hit"] is None else int(bool(x["hit"]))
+                    row_ = [pn_idx[key], x["texto"], int(round(100 * x["prob"])), h]
+                    if x["tipo"] == "rango":
+                        row_ += [x["moda"], x["lo50"], x["hi50"], x["real"]]
+                    pq.append(row_)
+            except Exception:
+                pq = []
             out[r.match_id] = {
                 "src": "live" if r.match_id in live_ids else "backtest",
                 "s": [_num(r.fthg), _num(r.ftag), _num(r.hthg), _num(r.htag)],
                 "st": [_num(r.hs), _num(r.as_), _num(r.hst), _num(r.ast), _num(r.hc), _num(r.ac),
                        cards(r.hy, r.hr), cards(r.ay, r.ar), _num(r.hf), _num(r.af)],
                 "pos": poss.get(r.match_id), "p": p1, "lam": lam,
-                "e": [_num(e.get(k), 1) for k in EXP_KEYS], "r": rows,
+                "e": [_num(e.get(k), 1) for k in EXP_KEYS], "r": rows, "pq": pq,
                 "ref": r.referee if isinstance(r.referee, str) else None}
         (OUT / f"{season}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if verbose:
             print(f"  archivo {season}: {len(out)} partidos", flush=True)
-    index = {"sel": sel, "m": [[r.match_id, f"{r.date:%Y-%m-%d}", r.season, _num(r.matchday), r.home, r.away,
+    pn_path.write_text(json.dumps(pn, ensure_ascii=False), encoding="utf-8")
+    index = {"sel": sel, "pn": pn, "m": [[r.match_id, f"{r.date:%Y-%m-%d}", r.season, _num(r.matchday), r.home, r.away,
                                   _num(r.fthg), _num(r.ftag), 1 if r.match_id in live_ids else 0]
                                  for r in played.sort_values("date", ascending=False).itertuples()]}
     (OUT / "indice.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -133,4 +163,4 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
 
 def files() -> dict:
     """Mapa de ficheros para publicar con el artifact: {"archivo/<x>.json": ruta}."""
-    return {f"archivo/{p.name}": str(p) for p in sorted(OUT.glob("*.json")) if p.name != "indice.json"}
+    return {f"archivo/{p.name}": str(p) for p in sorted(OUT.glob("*.json")) if p.name != "pron.json"}
