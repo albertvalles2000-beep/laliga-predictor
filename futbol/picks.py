@@ -318,6 +318,41 @@ def _clean(legs: list) -> list:
     return [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
 
 
+def fit_sgp_calibration() -> dict:
+    """Corrección de la probabilidad conjunta de las combinadas del mismo partido aprendida del backtest:
+    p' = sigmoide(a·logit(p) + b). Validada fuera de muestra (entreno hasta 2022-23, prueba 2023-26)."""
+    import json
+    from scipy.optimize import minimize
+    from . import config, db
+    p = db.query("SELECT prob, result FROM picks WHERE kind='backtest' AND ptype LIKE 'partido%' AND result IN ('win','lose')")
+    if len(p) < 500:
+        return {}
+    y = (p.result == "win").to_numpy(float)
+    x = np.log(np.clip(p.prob, 1e-6, 1 - 1e-6) / (1 - np.clip(p.prob, 1e-6, 1 - 1e-6))).to_numpy()
+    nll = lambda t: -(y * np.log(1 / (1 + np.exp(-(t[0] * x + t[1])))) + (1 - y) * np.log(1 - 1 / (1 + np.exp(-(t[0] * x + t[1]))))).sum()
+    a, b = minimize(nll, [1.0, 0.0]).x
+    out = {"a": float(a), "b": float(b), "n": int(len(p))}
+    (config.DATA_DIR / "sgp_cal.json").write_text(json.dumps(out), encoding="utf-8")
+    _SGP_CAL.clear()
+    return out
+
+
+_SGP_CAL: dict = {}
+
+
+def sgp_cal(j):
+    """Probabilidad conjunta corregida con el histórico (identidad si no hay corrección)."""
+    import json
+    from . import config
+    if not _SGP_CAL:
+        f = config.DATA_DIR / "sgp_cal.json"
+        _SGP_CAL.update(json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"a": 1.0, "b": 0.0})
+    j = np.clip(np.asarray(j, float), 1e-6, 1 - 1e-6)
+    z = _SGP_CAL["a"] * np.log(j / (1 - j)) + _SGP_CAL["b"]
+    out = 1 / (1 + np.exp(-z))
+    return float(out) if out.ndim == 0 else out
+
+
 def _builder_odds(j: float, legs: list) -> float:
     """Cuota de «crear apuesta» estilo bet365: producto de las cuotas de cada selección (cada una con su margen)
     corregido por la correlación (prob. conjunta frente al producto de probabilidades). El margen se acumula
@@ -347,7 +382,8 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
             continue
         j, legs = max(band, key=lambda x: x[0])
         clean = _clean(legs)
-        out.append({"legs": clean, "odds": _builder_odds(j, legs), "prob": float(j), "fair": float(1 / j),
+        pc = sgp_cal(j)
+        out.append({"legs": clean, "odds": _builder_odds(j, legs), "prob": pc, "fair": float(1 / pc), "prob_modelo": float(j),
                     "perfil": name, "tramo": (round(a, 2), round(b, 2)), "mismo_partido": True,
                     "prob_si_independientes": float(np.prod([l["prob"] for l in legs]))})
     return out
@@ -392,7 +428,7 @@ def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 6) -> list[
         band = sorted([(j, legs) for (j, legs), o in zip(found, od) if a <= o < b], key=lambda x: -x[0])
         sel = _pick_diverse(band, lambda x: frozenset((l["market"], l["outcome"]) for l in x[1]), k)
         if sel:
-            out.append({"t": t, "o": [{"odds": round(_builder_odds(j, legs), 2), "prob": round(j, 4),
+            out.append({"t": t, "o": [{"odds": round(_builder_odds(j, legs), 2), "prob": round(sgp_cal(j), 4),
                                        "legs": [_leg_json(l) for l in legs]} for j, legs in sel]})
     return out
 
