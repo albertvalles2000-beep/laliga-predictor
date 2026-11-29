@@ -96,11 +96,11 @@ def combo_pool(c: pd.DataFrame) -> pd.DataFrame:
 
 
 def profile_bands(lo: float, hi: float) -> list[tuple[str, float, float]]:
-    """Divide el rango de cuota en tres tramos crecientes (reparto geométrico): a más riesgo, más
-    cuota. Para 2-4: conservadora 2,0-2,5 · equilibrada 2,5-3,2 · ambiciosa 3,2-4,0."""
+    """Cuatro tramos de cuota crecientes: a más riesgo, más cuota. Para 2-4:
+    muy conservadora 1,5-2,0 · conservadora 2,0-2,5 · equilibrada 2,5-3,2 · ambiciosa 3,2-4,0."""
     r = (hi / lo) ** (1 / 3)
     c1, c2 = lo * r, lo * r * r
-    return [("Conservadora", lo, c1), ("Equilibrada", c1, c2), ("Ambiciosa", c2, hi)]
+    return [("Muy conservadora", lo * 0.75, lo), ("Conservadora", lo, c1), ("Equilibrada", c1, c2), ("Ambiciosa", c2, hi)]
 
 
 # Criterio dentro de cada tramo de cuota: "prob" (máxima probabilidad). Validado 2015-26: los tres
@@ -109,7 +109,7 @@ def profile_bands(lo: float, hi: float) -> list[tuple[str, float, float]]:
 COMBO_CRITERION = "prob"
 
 
-def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
+def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 4,
            per_match: int = 4, max_legs: int = 4) -> list[dict]:
     """Tres combinadas (una selección por partido), una por tramo de cuota creciente. Dentro de
     cada tramo se elige el mejor equilibrio entre probabilidad y pago: máximo retorno esperado
@@ -132,9 +132,11 @@ def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
                 legs.pop()
         dfs(i + 1, legs, odds, logp)
 
+    lo_all = profile_bands(lo, hi)[0][1]
+    lo, lo_user = lo_all, lo
     dfs(0, [], 1.0, 0.0)
     out, used = [], []
-    for name, a, b in profile_bands(lo, hi)[:n]:
+    for name, a, b in profile_bands(lo_user, hi)[:n]:
         band = [(lp, legs, odds) for lp, legs, odds in found if a <= odds < b or (b == hi and a <= odds <= hi)]
         if not band:
             continue
@@ -215,7 +217,7 @@ def settle_ah(outcome: str, row, odds: float) -> float | None:
     return float(_ah_profit(np.array([d]), ln, odds)[0])
 
 
-def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame) -> pd.DataFrame:
+def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sgp: dict | None = None) -> pd.DataFrame:
     """Serializa recomendaciones para guardarlas en la tabla `picks`."""
     rows = []
     leg = lambda r: {"match_id": r["match_id"], "market": r["market"], "outcome": r["outcome"],
@@ -225,7 +227,93 @@ def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame) ->
         rows.append(("seguro", r["match_id"], json.dumps([leg(r)]), float(r["odds"]), float(r["prob"])))
     for i, cmb in enumerate(combo_list):
         rows.append((f"combinada{i + 1}", None, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
+    for mid, lst in (sgp or {}).items():
+        for i, cmb in enumerate(lst):
+            rows.append((f"partido{i + 1}", mid, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
     for r in values.to_dict("records") if not values.empty else []:
         rows.append(("valor", r["match_id"], json.dumps([{**leg({**r, "odds_src": "real"}), "ev": float(r["ev"])}]),
                      float(r["odds"]), float(r["prob"]) if r["prob"] == r["prob"] else np.nan))
     return pd.DataFrame(rows, columns=["ptype", "match_id", "legs", "odds", "prob"])
+
+
+# ----------------------------------------------------------------------------
+# Combinadas del mismo partido ("crear apuesta")
+# ----------------------------------------------------------------------------
+SGP_MARGIN = 0.10                 # las casas cobran más margen en las combinadas del mismo partido
+SGP_GOALS_GROUPS = {"Resultado": "res", "Hándicap": "res", "Goles": "goles", "Goles por equipo": "eq",
+                    "Mitades": "mit"}
+SGP_OTHER_GROUPS = {"Córners": "cor", "Tarjetas": "tar", "Tiros": "tir", "Faltas": "fal"}
+
+
+def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_group: int = 2,
+                      max_legs: int = 4) -> list[dict]:
+    """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
+    conservadora, equilibrada, ambiciosa), la más probable de cada tramo.
+    Probabilidad conjunta EXACTA para las selecciones de goles/resultado/mitades (se calculan
+    sobre la misma rejilla de marcadores por mitades, así que la correlación entre ellas cuenta)
+    y, como máximo, una selección de córners, tarjetas, tiros y faltas, tratadas como
+    independientes del resto (aproximación). Cuota estimada con margen de "crear apuesta"."""
+    if cm.empty:
+        return []
+    raw = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob_raw)}
+    try:
+        lh = -np.log(max(raw[("L_TOT0.5", "menos")], 1e-9))
+        la = -np.log(max(raw[("V_TOT0.5", "menos")], 1e-9))
+        p_h1_0 = raw.get(("H1_TOT0.5", "menos"))
+        f = float(np.clip(-np.log(max(p_h1_0, 1e-9)) / (lh + la), 0.3, 0.6)) if p_h1_0 else 0.44
+    except KeyError:
+        return []
+    P = mk.goals_grid(lh, la, f, f).ravel()
+    c = cm[(cm.prob >= 0.45) & (cm.prob <= 0.93)].copy()
+    c = c[[mk.bettable(a, b) and mk.BY_KEY.get(a) is not None for a, b in zip(c.market, c.outcome)]]
+    c["grp"] = [{**SGP_GOALS_GROUPS, **SGP_OTHER_GROUPS}.get(mk.BY_KEY[a].group) for a in c.market]
+    c = c[c.grp.notna()]
+    c["event"] = [mk.EVENT_ID[(a, b)] for a, b in zip(c.market, c.outcome)]
+    c = c.sort_values("prob", ascending=False).drop_duplicates("event")
+    # por tipo de mercado, la mejor selección de cada nivel de probabilidad (así hay patas para
+    # todos los tramos de cuota, de la muy conservadora a la ambiciosa)
+    c["nivel"] = np.digitize(c.prob, [0.6, 0.75, 0.85])
+    c["main"] = [mk.BY_KEY[a].tier == "main" for a in c.market]
+    c = c.sort_values(["main", "prob"], ascending=False)
+    groups = [g.groupby("nivel").head(1).to_dict("records") for _, g in c.groupby("grp")]
+    goals_keys = set(SGP_GOALS_GROUPS.values())
+    for g in groups:
+        for leg in g:
+            if leg["grp"] in goals_keys:
+                leg["_mask"] = mk.BY_KEY[leg["market"]].masks[leg["outcome"]].ravel()
+    found = []
+
+    def rec(i, legs):
+        if len(legs) >= 2:
+            gm = [l["_mask"] for l in legs if "_mask" in l]
+            # sin patas contenidas en otra (p. ej. "visitante +1,5" ya implica "total +1,5")
+            if any(not (a & ~b).any() or not (b & ~a).any() for k, a in enumerate(gm) for b in gm[k + 1:]):
+                gm = None
+        if len(legs) >= 2 and gm is not None:
+            pg = float(P[np.logical_and.reduce(gm)].sum()) if gm else 1.0  # noqa: E501
+            po = float(np.prod([l["prob"] for l in legs if "_mask" not in l])) if any("_mask" not in l for l in legs) else 1.0
+            joint = pg * po
+            # sin patas redundantes: si una selección ya implica otra, la combinada no aporta nada
+            if joint < 0.97 * min(l["prob"] for l in legs) and joint > 0:
+                found.append((joint, list(legs)))
+        if len(legs) == max_legs or i == len(groups):
+            return
+        for leg in groups[i]:
+            legs.append(leg)
+            rec(i + 1, legs)
+            legs.pop()
+        rec(i + 1, legs)
+
+    rec(0, [])
+    out = []
+    for name, a, b in profile_bands(lo, hi):
+        band = [(j, legs) for j, legs in found if a <= 1 / (j * (1 + SGP_MARGIN)) < b
+                or (b == hi and a <= 1 / (j * (1 + SGP_MARGIN)) <= hi)]
+        if not band:
+            continue
+        j, legs = max(band, key=lambda x: x[0])
+        clean = [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
+        out.append({"legs": clean, "odds": float(1 / (j * (1 + SGP_MARGIN))), "prob": float(j), "fair": float(1 / j),
+                    "perfil": name, "tramo": (round(a, 2), round(b, 2)), "mismo_partido": True,
+                    "prob_si_independientes": float(np.prod([l["prob"] for l in legs]))})
+    return out

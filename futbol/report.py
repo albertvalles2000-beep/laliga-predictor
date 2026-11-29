@@ -201,6 +201,8 @@ details.panel > summary { font-size: 14px; }
   .mt { grid-area: t; } .mteams { grid-area: teams; } .mbar { grid-area: bar; } .mpick { grid-area: pick; } .mgo { grid-area: go; }
   .dgrid { grid-template-columns: 1fr; }
 }
+
+.sgp { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -402,6 +404,7 @@ def match_views(res) -> tuple[str, str]:
       <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
     </div>
   </div>
+  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []))}</div>
   {f'<div class="panel"><h3>{e(src)}</h3><div class="two"><div>{pitch_svg(an, xi, r.home, r.away)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
@@ -409,6 +412,22 @@ def match_views(res) -> tuple[str, str]:
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)
+
+
+def sgp_html(lst: list[dict]) -> str:
+    """Las cuatro combinadas del mismo partido (una por escalón de riesgo)."""
+    if not lst:
+        return "<p class='note'>No hay combinaciones del partido en los tramos de cuota.</p>"
+    out = []
+    for cb in lst:
+        legs = "".join(f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}</span>"
+                       f"<span class='num'>{pct(l['prob'])}</span></div>" for l in cb["legs"])
+        out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
+  <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
+  {legs}</div>""")
+    return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
+            "posibles (las selecciones del mismo partido no son independientes). Cuota estimada con el margen típico de "
+            "«crear apuesta»: compárala con la de tu casa.</p>")
 
 
 def combos_html(res) -> str:
@@ -751,9 +770,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
 </section>
 
 <section>
-  <div class="sec-head"><h2>Combinadas recomendadas · cuota {lo:g}-{hi:g}</h2>
-  <p>Tres escalones de riesgo con cuota creciente: conservadora, equilibrada y ambiciosa. En cada tramo, la combinación con
-  mejor equilibrio entre probabilidad y pago (una selección por partido).
+  <div class="sec-head"><h2>Combinadas de varios partidos</h2>
+  <p>Cuatro escalones de riesgo con cuota creciente (muy conservadora, conservadora, equilibrada y ambiciosa), con una
+  selección por partido: en cada tramo, la combinación más probable. Las combinadas de un solo partido están en su ficha.
   "est." es una cuota estimada: compruébala en tu casa y apuesta solo si es igual o mayor.</p></div>
   <div class="two">{combos_html(res)}</div>
 </section>

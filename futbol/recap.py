@@ -137,7 +137,7 @@ def valid_live_picks(matches: pd.DataFrame) -> pd.DataFrame:
     first_ko = p.legs.map(lambda s: min((ko.get(l["match_id"]) for l in json.loads(s)
                                          if ko.get(l["match_id"]) is not pd.NaT), default=pd.NaT))
     p = p[(created < pd.to_datetime(first_ko, utc=True))].copy()
-    singles = p[p.ptype.isin(["seguro", "valor"])]
+    singles = p[p.ptype.isin(["seguro", "valor"]) | p.ptype.str.startswith("partido")]
     last_run = singles.groupby("match_id").run_id.transform("max")
     singles = singles[singles.run_id == last_run]
     comb = p[p.ptype.str.startswith("combinada")].copy()
@@ -155,7 +155,8 @@ def summarize(p: pd.DataFrame) -> pd.DataFrame:
     p = p[p.result.notna() & (p.result != "void")].copy()
     if p.empty:
         return pd.DataFrame()
-    p["kind_"] = np.where(p.ptype.str.startswith("combinada"), "combinada", p.ptype)
+    p["kind_"] = np.where(p.ptype.str.startswith("combinada"), "combinada",
+                          np.where(p.ptype.str.startswith("partido"), "combinada_partido", p.ptype))
     p["win"] = (p.result == "win").astype(float)
     g = p.groupby("kind_").agg(apuestas=("win", "size"), aciertos=("win", "sum"), esperado=("prob", "mean"),
                                cuota_media=("odds", "mean"), beneficio=("profit", "sum"))
