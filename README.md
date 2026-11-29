@@ -65,6 +65,39 @@ Todas se calculan **solo con información anterior al partido** (no hay fuga de 
 El **backtest walk-forward** simula todo esto desde 2015/16: cada jornada se predice
 usando solo lo ocurrido antes, como si fuera en vivo.
 
+## El analista: jugadores, estilos, duelos y previas razonadas
+
+**Base de datos de jugadores (ESPN, 2015-16 en adelante, 128.000 actuaciones):** por jugador y partido,
+minutos, posición, faltas cometidas y recibidas, tarjetas, tiros, tiros a puerta, goles y asistencias; por
+equipo, posesión, pases, precisión, centros, juego directo, entradas, despejes y formación.
+
+Con ello, y siempre con datos anteriores a cada partido (`analysis.py`):
+- **Perfil de cada jugador** por 90 minutos, con contracción hacia la media de su posición.
+- **Estilo de cada equipo** (últimos ~10 partidos) y lo que concede al rival.
+- **Lectura del once:** fuerza ofensiva frente a la habitual, rotaciones, titulares habituales ausentes,
+  defensa de 5, cambio de sistema, faltas y tarjetas que suman los titulares.
+- **Duelos por banda:** atacantes de una banda (faltas que provocan) contra los defensores rivales de esa
+  banda (faltas y amarillas que cometen).
+- **Motivación:** puntos sobre el 4º, el 7º y el descenso, jornadas restantes; derbis.
+
+Validado por mercado (elección en 2022-24, confirmación en 2024-26): faltas -5,3 % de error, tiros a
+puerta -1,2 %, tarjetas -0,7/-0,8 % (las del visitante, con los duelos por banda), córners -0,4/-0,7 %,
++2,5 goles -0,5 %. En 1X2 no mejora y no se usa.
+
+**Mercados de jugador** (`player_markets.py`): verá tarjeta, marcará, al menos un tiro a puerta, para cada
+titular. Mejoran al cálculo ingenuo (-1,2 %, -2,5 %, -1,9 % de error) y se calibran con la última temporada.
+
+**Previas razonadas** (`analyst.py`):
+1. `python -m futbol dossier <equipo|todos>` reúne el expediente: modelo y mercado (con movimiento de
+   cuotas), forma, motivación, calendario, clima, estilos, once, duelos, jugadores clave, cara a cara,
+   noticias y lecciones del cuaderno.
+2. Claude escribe la previa con **tesis comprobables** (`{"texto","stat","op","valor","confianza"}`) y la
+   guarda sellada: `python -m futbol analisis <equipo> previa.json`.
+3. `python -m futbol autopsia` comprueba cada tesis con la estadística real (incluidas las de jugadores) y
+   mide la calibración de la confianza.
+4. Las lecciones se apuntan con `python -m futbol leccion "..."` en `data/cuaderno.md` y entran en el
+   siguiente dossier.
+
 ## Entorno del partido
 
 | Información | Fuente | Uso |

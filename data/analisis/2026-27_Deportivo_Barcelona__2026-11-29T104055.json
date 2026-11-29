@@ -1,0 +1,57 @@
+{
+  "previa": "## Planteamiento esperado\nPartido de dominio azulgrana contra bloque bajo. El Barça llega con un 70 % de posesión media, 698 pases por partido y solo 7 tiros concedidos; el Dépor de Hidalgo juega en 4-4-2, concede 14,5 tiros y despeja 28 balones por partido. Lo lógico es un Dépor replegado, cediendo el balón y buscando transiciones por la derecha (Luismi Cruz, Mella), que es su banda más activa.\n\n## Claves\n1. **Desgaste del Barça.** Jugó el miércoles en Bakú (casi 4.000 km en 14 días, menos de 4 días de descanso). Lo normal es dominio con menos ritmo en la segunda parte y algunas rotaciones; no cambia el favorito, pero rebaja algo la goleada.\n2. **La banda izquierda azulgrana contra la derecha del Dépor** es el duelo con más riesgo de tarjeta del partido: los interiores/laterales derechos del Dépor (Luismi Cruz, Amatucci, Ximo Navarro) cometen entre 1 y 1,9 faltas por 90 y acumulan amarillas. Con un árbitro de 5,2 tarjetas por partido (Díaz de Mera), espero que el Dépor vea más tarjetas que el Barça.\n3. **Bajas a vigilar.** Fermín López tiene dos partidos de sanción (recurrida por el club) y Lamine Yamal se perdió el partido de Champions por lesión: si Yamal no es titular, baja la amenaza por la derecha y el foco se va a la izquierda. Revisar con el once oficial.\n4. **Contexto.** El Dépor, recién ascendido, está a 3 puntos del descenso y en casa compite (2 empates y 1 victoria en sus últimos 3 en Riazor); el Barça es líder y ha marcado 3,9 goles por partido en los últimos 10.\n\n## Lo que dicen los números\nModelo y mercado coinciden: Barça 77 %, más de 2,5 goles 77 %, goles esperados 1,1 – 2,4. El modelo sin cuotas es algo menos optimista con el Barça (73 %), coherente con el cansancio.\n\n## Dónde puede fallar esta lectura\nUn gol tempranero del Dépor cambiaría el guion (más posesión del Barça todavía, menos faltas del Dépor). Si Yamal y Fermín no juegan y el Barça rota mucho, el partido puede ser más cerrado de lo que dicen las cuotas.",
+  "tesis": [
+    {
+      "texto": "El Barça dominará la posesión: el Dépor tendrá como mucho un 35 %",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 35,
+      "confianza": 0.75
+    },
+    {
+      "texto": "El Barça hará al menos 15 tiros",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.72
+    },
+    {
+      "texto": "El Barça marcará al menos 2 goles",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68
+    },
+    {
+      "texto": "El Dépor verá al menos 2 tarjetas (bloque bajo, duelo en su banda derecha y árbitro tarjetero)",
+      "stat": "tarjetas_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.72
+    },
+    {
+      "texto": "El Dépor verá más tarjetas que el Barça o las mismas: espero al menos 4 entre los dos",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.66
+    },
+    {
+      "texto": "El Barça sacará al menos 5 córners ante un rival que concede 5,8 por partido",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.66
+    },
+    {
+      "texto": "Habrá más de 2,5 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.72
+    }
+  ],
+  "match_id": "2026-27_Deportivo_Barcelona",
+  "created_at": "2026-11-29T10:40:55.700027+00:00",
+  "sha256": "0fd4be03e233ad8156dead499cd5b24638524049a72f5529864a7c4ae29c5a4f"
+}

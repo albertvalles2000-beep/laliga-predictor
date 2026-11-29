@@ -168,8 +168,10 @@ def lineup(d: dict) -> dict:
         if not any(p.get("starter") for p in roster):
             continue
         out[canonical(r["team"]["displayName"])] = [
-            (p["athlete"].get("displayName"), pos_group(p.get("position", {}).get("abbreviation")), bool(p.get("starter")))
+            (p["athlete"].get("displayName"), pos_group(p.get("position", {}).get("abbreviation")), bool(p.get("starter")),
+             str(p["athlete"].get("id")), (p.get("position") or {}).get("abbreviation"))
             for p in roster]
+        out["_formation_" + canonical(r["team"]["displayName"])] = r.get("formation")
     return out
 
 
@@ -208,7 +210,7 @@ def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Tim
         return [], "alineaciones aún no publicadas"
     out = []
     for team in (home, away):
-        xi = {n for n, _, st in lu[team] if st}
+        xi = {x[0] for x in lu[team] if x[2]}
         u = usage(team, kickoff, season_start)
         for r in u.itertuples():
             if r.rate >= 0.6 and r.jugador not in xi:
@@ -216,3 +218,22 @@ def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Tim
                 out.append({"equipo": team, "jugador": r.jugador, "pos": r.pos, "importancia": imp,
                             "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}"})
     return out, "once confirmado"
+
+
+def confirmed_lineups(target: pd.DataFrame, hours: float = 3.0) -> dict:
+    """Once confirmado (ids ESPN y posiciones) de los partidos que empiezan pronto, para el análisis."""
+    from .recap import kickoff_utc
+    out = {}
+    now = pd.Timestamp.now(tz="UTC")
+    for r, k in zip(target.itertuples(), kickoff_utc(target)):
+        if k is pd.NaT or not (now - pd.Timedelta(hours=1) <= k <= now + pd.Timedelta(hours=hours)):
+            continue
+        evs = [e for e in events_on(k.tz_convert(None).normalize(), max_age_s=300) if e["home"] == r.home and e["away"] == r.away]
+        if not evs:
+            continue
+        lu = lineup(summary(evs[0]["id"], final=False) or {})
+        if r.home in lu and r.away in lu:
+            out[r.match_id] = {"home": [(x[3], x[4]) for x in lu[r.home] if x[2]],
+                               "away": [(x[3], x[4]) for x in lu[r.away] if x[2]],
+                               "formation": {"home": lu.get("_formation_" + r.home), "away": lu.get("_formation_" + r.away)}}
+    return out

@@ -19,7 +19,8 @@ from . import config, db
 PATH = config.DATA_DIR / "seals.jsonl"
 
 
-def _payload(run_id: str, created_at: str, cat: pd.DataFrame, picks: pd.DataFrame) -> bytes:
+def _payload(run_id: str, created_at: str, cat: pd.DataFrame, picks: pd.DataFrame,
+             players: pd.DataFrame | None = None) -> bytes:
     c = cat[["match_id", "market", "outcome", "prob_raw", "prob"]].copy()
     c["prob_raw"] = c.prob_raw.astype(float).round(10)
     c["prob"] = c.prob.astype(float).round(10)
@@ -29,11 +30,16 @@ def _payload(run_id: str, created_at: str, cat: pd.DataFrame, picks: pd.DataFram
     p["prob"] = p.prob.astype(float).round(10)
     p = p.fillna("").astype(str).sort_values(["ptype", "match_id", "legs"]).values.tolist()
     doc = {"run_id": run_id, "created_at": created_at, "catalog": c, "picks": p}
+    if players is not None and not players.empty:
+        j = players[["match_id", "jugador", "market", "prob"]].copy()
+        j["prob"] = j.prob.astype(float).round(10)
+        doc["jugadores"] = j.astype(str).sort_values(["match_id", "jugador", "market"]).values.tolist()
     return json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
-def seal(run_id: str, created_at: str, cat: pd.DataFrame, picks: pd.DataFrame) -> str:
-    h = hashlib.sha256(_payload(run_id, created_at, cat, picks)).hexdigest()
+def seal(run_id: str, created_at: str, cat: pd.DataFrame, picks: pd.DataFrame,
+         players: pd.DataFrame | None = None) -> str:
+    h = hashlib.sha256(_payload(run_id, created_at, cat, picks, players)).hexdigest()
     rec = {"run_id": run_id, "created_at": created_at, "sha256": h, "n_pronosticos": int(len(cat)),
            "n_recomendaciones": int(len(picks)), "partidos": sorted(set(cat.match_id))}
     PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -57,7 +63,9 @@ def verify() -> pd.DataFrame:
                        (rec["run_id"],))
         pk = db.query("SELECT ptype, match_id, legs, odds, prob FROM picks WHERE kind='live' AND run_id=?",
                       (rec["run_id"],))
-        h = hashlib.sha256(_payload(rec["run_id"], rec["created_at"], cat, pk)).hexdigest()
+        jp = db.query("SELECT match_id, jugador, market, prob FROM player_preds WHERE kind='live' AND run_id=?",
+                      (rec["run_id"],))
+        h = hashlib.sha256(_payload(rec["run_id"], rec["created_at"], cat, pk, jp)).hexdigest()
         out.append({"run_id": rec["run_id"], "emitida": rec["created_at"][:19], "partidos": len(rec["partidos"]),
                     "estado": "intacta" if h == rec["sha256"] else ("sin datos" if cat.empty else "MODIFICADA")})
     return pd.DataFrame(out)

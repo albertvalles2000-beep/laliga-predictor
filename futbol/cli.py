@@ -286,6 +286,79 @@ def cmd_recap(args):
         print(f"\nTotal de la semana: {tot_s}/{tot_n} selecciones probables cumplidas (esperado {tot_e:.1f}).")
 
 
+def _find_match(q: str):
+    m = db.load_matches()
+    q = q.lower()
+    cand = m[~m.played & (m.match_id.str.lower() == q) |
+             (~m.played & (m.home.str.lower().str.contains(q, regex=False) | m.away.str.lower().str.contains(q, regex=False)))]
+    return m, (cand.sort_values("date").iloc[0] if not cand.empty else None)
+
+
+def cmd_dossier(args):
+    """Expediente completo del partido (o de todos los próximos) para que el analista razone la previa."""
+    from . import analyst, espn
+    from .features import LAST, build_features
+    m = db.load_matches()
+    if args.partido == "todos":
+        today = pd.Timestamp.today().normalize()
+        sel = m[~m.played & (m.date >= today) & (m.date <= today + pd.Timedelta(days=args.dias))]
+    else:
+        _, r = _find_match(args.partido)
+        if r is None:
+            print("No encuentro un partido pendiente con ese nombre.")
+            return
+        sel = m[m.match_id == r.match_id]
+    lineups = espn.confirmed_lineups(sel, hours=6.0)
+    feats = build_features(m, lineups=lineups)
+    out = config.DATA_DIR / "dossiers"
+    out.mkdir(parents=True, exist_ok=True)
+    state = {"matches": m, "feats": feats, "an": LAST.get("an"), "lineups": lineups}
+    for mid in sel.sort_values("date").match_id:
+        D, txt = analyst.dossier(mid, state)
+        (out / f"{mid}.json").write_text(json.dumps(D, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        (out / f"{mid}.md").write_text(txt, encoding="utf-8")
+        if args.partido != "todos":
+            print(txt)
+        print(f"Dossier: data/dossiers/{mid}.md")
+
+
+def cmd_analisis(args):
+    """Guarda (sellada) la previa del analista: JSON con 'previa' y 'tesis'."""
+    from . import analyst
+    m, r = _find_match(args.partido)
+    if r is None:
+        print("No encuentro un partido pendiente con ese nombre.")
+        return
+    doc = json.loads(open(args.fichero, encoding="utf-8").read())
+    path = analyst.save(r.match_id, doc)
+    print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
+
+
+def cmd_autopsia(args):
+    """Comprueba las tesis de las previas de partidos ya jugados."""
+    from . import analyst
+    m = db.load_matches()
+    au = analyst.autopsy(m)
+    if au.empty:
+        print("Todavía no hay previas del analista con partido jugado.")
+        return
+    mark = {"acierto": "✓", "fallo": "✗", "anulada": "↺", "sin_dato": "·"}
+    for partido, g in au.groupby("partido", sort=False):
+        print(f"\n{partido}")
+        for t in g.itertuples():
+            print(f"  {mark[t.estado]} ({t.confianza:.0%}) {t.tesis}  → real: {t.real}")
+    tr = analyst.track_record(au)
+    if tr:
+        print(f"\nTesis comprobadas: {tr['tesis']} · acierto {tr['acierto']:.1%} con confianza media {tr['confianza_media']:.1%} "
+              f"· Brier {tr['brier']:.3f}")
+
+
+def cmd_leccion(args):
+    from . import analyst
+    analyst.add_lesson(args.texto, args.partido or "")
+    print("Lección añadida al cuaderno.")
+
+
 def cmd_verificar(args):
     from . import seal
     v = seal.verify()
@@ -308,6 +381,8 @@ def cmd_update(args):
     cmd_ingest(args)
     print("\n— Recap: liquidando lo que ya se ha jugado —")
     cmd_recap(argparse.Namespace(dias=7))
+    print("\n— Autopsia de las previas del analista —")
+    cmd_autopsia(args)
     print("\n— Re-aprendiendo y prediciendo —")
     cmd_predict(args)
     persist(f"Actualización {pd.Timestamp.now():%d/%m/%Y}")
@@ -343,6 +418,11 @@ def main(argv=None):
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
+    s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')
+    s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_dossier)
+    s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_analisis)
+    s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)
+    s = sub.add_parser("leccion"); s.add_argument("texto"); s.add_argument("--partido"); s.set_defaults(f=cmd_leccion)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)

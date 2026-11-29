@@ -41,6 +41,10 @@ CREATE TABLE IF NOT EXISTS picks (
     match_id TEXT, legs TEXT NOT NULL, odds REAL NOT NULL, prob REAL,
     result TEXT, profit REAL     -- liquidación: win / lose / void y beneficio por unidad
 );
+CREATE TABLE IF NOT EXISTS player_preds (
+    kind TEXT NOT NULL, run_id TEXT NOT NULL, created_at TEXT NOT NULL, match_id TEXT NOT NULL,
+    player_id TEXT, jugador TEXT, team_side TEXT, market TEXT NOT NULL, prob REAL NOT NULL, result TEXT
+);
 CREATE TABLE IF NOT EXISTS calibrators (
     run_id TEXT NOT NULL, market TEXT NOT NULL, a REAL, b REAL, n INTEGER, created_at TEXT
 );
