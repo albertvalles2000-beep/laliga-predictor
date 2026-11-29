@@ -300,7 +300,7 @@ def build_report(days_ahead: int = 10) -> str:
   {perf_table(sc)}
   <div class="two">
     <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces? Los puntos deberían caer sobre la diagonal.</p>{calibration_svg(cal)}</div>
-    <div class="panel"><h3>Log-loss por temporada</h3><p>Error probabilístico medio del 1X2 en cada temporada del backtest.</p>{season_svg(bt, matches) if not bt.empty else ''}</div>
+    <div class="panel"><h3>Log-loss por temporada</h3><p>Error probabilístico medio del 1X2 en cada temporada del backtest.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
   </div>
 </section>
 
