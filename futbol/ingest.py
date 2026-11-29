@@ -278,7 +278,7 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     df = df.sort_values(["date", "time", "home"], na_position="last").reset_index(drop=True)
     if "matchday" not in df:
         df["matchday"] = np.nan
-    df["matchday"] = df["matchday"].fillna(_assign_matchdays(df))
+    df["matchday"] = pd.to_numeric(df["matchday"], errors="coerce").fillna(_assign_matchdays(df))
     df["played"] = df["fthg"].notna() & df["ftag"].notna()
     for c in FIXTURE_COLS:
         if c not in df:

@@ -385,6 +385,23 @@ def cmd_cronica(args):
     print(f"Crónica de {r.home} - {r.away} guardada y sellada: {path}")
 
 
+def cmd_quiniela(args):
+    """Monta el tablero de la quiniela con la lista oficial (JSON) y lo guarda en data/quiniela/."""
+    from . import quiniela
+    spec = json.loads(open(args.fichero, encoding="utf-8").read())
+    path, B = quiniela.save(spec, args.dobles)
+    print(f"Tablero guardado: {path} · {B['dobles']} dobles ({B['apuestas']} apuestas)")
+    for r in B["partidos"]:
+        if r.get("p"):
+            print(f"  {r['n']:>2}. {r['local']} - {r['visitante']}: 1 {r['p'][0]:.0%} X {r['p'][1]:.0%} 2 {r['p'][2]:.0%} -> {r['signo']}")
+        else:
+            print(f"  {r['n']:>2}. {r['local']} - {r['visitante']}: SIN PRONÓSTICO")
+    A = B["aciertos"]
+    print(f"Aciertos esperados {A['esperados']:.1f}/{A['n']} · " + " · ".join(f"P(>={k}) {v:.1%}" for k, v in sorted(A['al_menos'].items(), reverse=True)))
+    if B.get("pleno"):
+        print("Pleno al 15: " + " · ".join(f"{c} {p:.0%}" for c, p in B["pleno"]))
+
+
 def cmd_archivo(args):
     """Regenera el archivo de partidos jugados del panel (reports/archivo/*.json)."""
     from . import archive
@@ -509,6 +526,8 @@ def main(argv=None):
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("cronica", help="crónica posterior: cómo pensábamos que sería el partido y cómo fue")
     s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_cronica)
+    s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")
+    s.add_argument("fichero"); s.add_argument("--dobles", type=int, default=4); s.set_defaults(f=cmd_quiniela)
     s = sub.add_parser("archivo", help="regenera el archivo de partidos jugados del panel")
     s.add_argument("temporadas", nargs="*"); s.set_defaults(f=cmd_archivo)
     s = sub.add_parser("cuotas-b365", help="importa las cuotas de bet365 apuntadas en el panel y re-ajusta")

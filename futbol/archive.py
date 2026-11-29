@@ -35,7 +35,7 @@ def labels() -> tuple[list[list], dict]:
 def _num(v, nd=None):
     if v is None or (isinstance(v, float) and np.isnan(v)) or pd.isna(v):
         return None
-    return round(float(v), nd) if nd is not None else int(v)
+    return round(float(v), nd) if nd is not None else int(float(v))
 
 
 def _live_catalog(matches: pd.DataFrame) -> pd.DataFrame:
