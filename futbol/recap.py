@@ -96,6 +96,26 @@ def settle_pending(matches: pd.DataFrame) -> tuple[int, int]:
             upd.append((r, mid, mkey, oc))
     if upd:
         db.execute_many("UPDATE catalog SET result=? WHERE kind='live' AND match_id=? AND market=? AND outcome=?", upd)
+    # mercados de jugador: tarjeta / gol / tiro a puerta (anulada si no jugó)
+    jp = db.query("SELECT rowid AS rid, match_id, player_id, market FROM player_preds WHERE kind='live' AND result IS NULL")
+    pst = db.load_table("player_stats")
+    if not jp.empty and pst is not None:
+        jp = jp[jp.match_id.isin(played)]
+        st = pst.assign(player_id=pst.player_id.astype(str)).set_index(["match_id", "player_id"])
+        upd_j = []
+        for r in jp.itertuples():
+            k = (r.match_id, str(r.player_id))
+            if k not in st.index:
+                if r.match_id in set(pst.match_id):
+                    upd_j.append(("void", int(r.rid)))
+                continue
+            x = st.loc[k]
+            x = x.iloc[0] if isinstance(x, pd.DataFrame) else x
+            hit = {"tarjeta": (x.yellowCards or 0) + (x.redCards or 0) > 0, "gol": (x.totalGoals or 0) > 0,
+                   "tiro_puerta": (x.shotsOnTarget or 0) > 0}[r.market]
+            upd_j.append(("win" if hit else "lose", int(r.rid)))
+        if upd_j:
+            db.execute_many("UPDATE player_preds SET result=? WHERE rowid=?", upd_j)
     pp = db.query("SELECT rowid AS rid, * FROM picks WHERE kind='live' AND result IS NULL")
     n_p = 0
     if not pp.empty:

@@ -36,18 +36,18 @@ CSS = """
 /* Layout: columna única de lectura; tarjetas de partido en rejilla que pasa a 1 columna en móvil */
 :root {
   --bg: #f3f6f5; --surface: #ffffff; --fg: #13201c; --muted: #5b6a65; --line: #dbe3e0;
-  --home: #0f6e66; --draw: #9aa3a0; --away: #c4561d; --accent: #0f6e66; --good: #1f7a4d; --bad: #b4382f;
+  --home: #0f6e66; --draw: #9aa3a0; --away: #c4561d; --accent: #0f6e66; --good: #1f7a4d; --bad: #b4382f; --pitch: #e6f1ec; --pitch-line: #b9d3c7;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0d1412; --surface: #141e1b; --fg: #e4ebe8; --muted: #94a39d; --line: #24312d;
-  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60;
+  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60; --pitch: #12241e; --pitch-line: #2b4a3f;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --bg: #0d1412; --surface: #141e1b; --fg: #e4ebe8; --muted: #94a39d; --line: #24312d;
-  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60;
+  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60; --pitch: #12241e; --pitch-line: #2b4a3f;
   color-scheme: dark; }
 * { box-sizing: border-box; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
@@ -150,6 +150,23 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12px; }
 .nd { color: var(--muted); font-family: var(--mono); font-size: 11px; }
 .tag.sig { border-color: var(--away); color: var(--away); }
+
+.an-h { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.an-p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; }
+.an-ul { margin: 0 0 6px; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
+.pl { font-size: 8.5px; fill: var(--fg); font-family: var(--body); }
+.stys { display: grid; gap: 4px; font-size: 12px; }
+.sty { display: grid; grid-template-columns: 44px 1fr 92px 1fr 44px; gap: 6px; align-items: center; }
+.sty.head { font-size: 11px; color: var(--muted); }
+.sty.head span:first-child { color: var(--home); font-weight: 600; } .sty.head span:last-child { color: var(--away); font-weight: 600; text-align: right; }
+.sv { font-family: var(--mono); font-variant-numeric: tabular-nums; } .sv.a { text-align: right; }
+.sl { text-align: center; color: var(--muted); }
+.sb { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; display: flex; }
+.sty .sb:nth-of-type(2) { justify-content: flex-end; }
+.sb i { display: block; height: 100%; } .sb i.h { background: var(--home); } .sb i.a { background: var(--away); }
+.pcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 12px; }
+.plist li { display: flex; justify-content: space-between; gap: 6px; border-top: 1px solid var(--line); padding-top: 3px; }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -240,6 +257,32 @@ def news_html(r) -> str:
     return f"<details><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
 
 
+def ficha_html(res, r) -> str:
+    from .features import LAST
+    an = LAST.get("an")
+    lineups = LAST.get("lineups", {})
+    lu = lineups.get(r.match_id)
+    if lu:
+        xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
+    elif an is not None:
+        ex = LAST.get("out_players", {})
+        xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}; src = "Once probable"
+    else:
+        xi, src = {}, ""
+    doc = res.get("analyst", {}).get(r.match_id)
+    au = res.get("autopsy")
+    au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
+    parts = [f"<details {'open' if doc else ''}><summary>Análisis del partido</summary>{analyst_html(doc, au)}</details>"]
+    if xi:
+        parts.append(f"<details><summary>{src} y duelos clave</summary>{pitch_svg(an, xi, r.home, r.away)}"
+                     f"<h4 class='an-h'>Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</details>")
+    parts.append(f"<details><summary>Estilo de juego</summary>{style_html(an, r.home, r.away)}</details>")
+    ph = players_html(res.get("players"), r.match_id, r.home, r.away)
+    if ph:
+        parts.append(f"<details><summary>Jugadores: tarjeta, gol, tiro a puerta</summary>{ph}</details>")
+    return "".join(parts)
+
+
 def match_cards(res) -> str:
     target, c, safe = res["target"], res["catalog"], res["safe"]
     cards = []
@@ -248,8 +291,10 @@ def match_cards(res) -> str:
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
         g = lambda m, o: float(d.get((m, o), np.nan))
         h, dr, a = g("1X2", "1"), g("1X2", "X"), g("1X2", "2")
-        par = cm[cm.market == "_PARAM"]
-        lam = dict(zip(par.outcome, par.prob_raw))
+        # goles esperados: P(un equipo no marca) = exp(-λ) en el modelo de goles
+        z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market").prob_raw
+        lam = {"lh": float(-np.log(max(z.get("L_TOT0.5", np.nan), 1e-9))),
+               "la": float(-np.log(max(z.get("V_TOT0.5", np.nan), 1e-9)))}
         scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
         when = fdate(r.date) + (f" · {r.time}" if isinstance(r.time, str) and r.time else "")
         odds = "" if pd.isna(r.bet_h) else f"cuotas {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
@@ -283,6 +328,7 @@ def match_cards(res) -> str:
     <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
     <span class="pp-msg" role="status" aria-live="polite"></span>
   </div>
+  {ficha_html(res, r)}
   {news_html(r)}
   <details><summary>Ver los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
 </article>""")
@@ -542,6 +588,12 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     matches = db.load_matches()
     recap.settle_pending(matches)
     res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
+    from . import analyst
+    res["analyst"] = analyst.latest_pre_kickoff(matches)
+    try:
+        res["autopsy"] = analyst.autopsy(matches)
+    except Exception:
+        res["autopsy"] = None
     bt = db.load_predictions("backtest")
     mkp = evaluate.market_probs(matches[matches.match_id.isin(set(bt.match_id))]) if not bt.empty else pd.DataFrame()
     allp = pd.concat([bt, mkp]) if not bt.empty else bt
@@ -620,6 +672,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
 <section>
   <div class="sec-head"><h2>Recap: qué se acertó y qué no</h2><p>Partidos de los últimos días con pronóstico emitido antes del inicio.</p></div>
   {recap_html(det)}
+  <div class="sec-head"><h2 style="font-size:22px">El analista</h2><p>Tesis de las previas razonadas, comprobadas con la estadística real del partido.</p></div>
+  {analyst_record_html(res.get("autopsy"))}
   <div class="sec-head"><h2 style="font-size:22px">Balance en vivo</h2></div>
   {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
   <div class="sec-head"><h2 style="font-size:22px">Histórico (backtest 2015-hoy)</h2></div>
@@ -656,3 +710,153 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     path = config.REPORTS_DIR / "panel.html"
     path.write_text(page, encoding="utf-8")
     return str(path)
+
+
+# ----------------------------------------------------------------------------
+# Ficha de partido: análisis, campo, duelos, estilos, jugadores
+# ----------------------------------------------------------------------------
+POS_XY = {"G": (5, 50), "SW": (14, 50), "CD": (18, 50), "CD-L": (19, 64), "CD-R": (19, 36), "LB": (24, 86),
+          "RB": (24, 14), "LWB": (30, 88), "RWB": (30, 12), "DM": (31, 50), "CM": (40, 50), "CM-L": (40, 66),
+          "CM-R": (40, 34), "M": (40, 50), "LM": (45, 85), "RM": (45, 15), "AM": (52, 50), "AM-L": (55, 78),
+          "AM-R": (55, 22), "LF": (60, 74), "RF": (60, 26), "LW": (60, 84), "RW": (60, 16), "CF-L": (63, 60),
+          "CF-R": (63, 40), "RCF": (63, 42), "LCF": (63, 58), "F": (66, 50), "ST": (66, 50)}
+
+
+def _md(text: str) -> str:
+    """Markdown mínimo (títulos, listas, negritas) a HTML seguro."""
+    import re as _re
+    out, in_list = [], False
+    for raw in (text or "").splitlines():
+        line = e(raw.strip())
+        line = _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", line)
+        if not line:
+            if in_list:
+                out.append("</ul>"); in_list = False
+            continue
+        if line.startswith("## "):
+            if in_list:
+                out.append("</ul>"); in_list = False
+            out.append(f"<h4 class='an-h'>{line[3:]}</h4>")
+        elif _re.match(r"^(\d+\.|-) ", line):
+            if not in_list:
+                out.append("<ul class='an-ul'>"); in_list = True
+            out.append(f"<li>{_re.sub(r'^(\d+\.|-) ', '', line)}</li>")
+        else:
+            if in_list:
+                out.append("</ul>"); in_list = False
+            out.append(f"<p class='an-p'>{line}</p>")
+    if in_list:
+        out.append("</ul>")
+    return "".join(out)
+
+
+def pitch_svg(an, xi: dict, home: str, away: str) -> str:
+    W, H = 340, 220
+    parts = [f"<svg viewBox='0 0 {W} {H}' width='100%' role='img' aria-label='Alineaciones sobre el campo'>",
+             f"<rect x='1' y='1' width='{W - 2}' height='{H - 2}' rx='6' fill='var(--pitch)' stroke='var(--line)'/>",
+             f"<line x1='{W / 2}' y1='1' x2='{W / 2}' y2='{H - 1}' stroke='var(--pitch-line)' fill='none'/>",
+             f"<circle cx='{W / 2}' cy='{H / 2}' r='24' stroke='var(--pitch-line)' fill='none'/>",
+             f"<rect x='1' y='{H / 2 - 45}' width='34' height='90' stroke='var(--pitch-line)' fill='none'/>",
+             f"<rect x='{W - 35}' y='{H / 2 - 45}' width='34' height='90' stroke='var(--pitch-line)' fill='none'/>"]
+    for sd, color in (("home", "var(--home)"), ("away", "var(--away)")):
+        used = {}
+        for pid, pos in xi.get(sd, []):
+            x, y = POS_XY.get(pos if isinstance(pos, str) else "", (40, 50))
+            k = (x, y)
+            n = used.get(k, 0); used[k] = n + 1
+            y = y + (n * 9 if y <= 50 else -n * 9)
+            px = x / 100 * W if sd == "home" else W - x / 100 * W
+            py = y / 100 * H if sd == "home" else H - y / 100 * H
+            name = an.name.get(pid, str(pid)) if an is not None else str(pid)
+            short = name.split()[-1] if len(name) > 12 else name
+            parts.append(f"<circle cx='{px:.0f}' cy='{py:.0f}' r='6.5' fill='{color}'><title>{e(name)} ({e(str(pos))})</title></circle>")
+            parts.append(f"<text x='{px:.0f}' y='{py + 15:.0f}' text-anchor='middle' class='pl'>{e(short)}</text>")
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+STYLE_ROWS = [("possessionPct", "Posesión %", "{:.0f}"), ("totalPasses", "Pases", "{:.0f}"), ("pass_acc", "Precisión", "{:.0%}"),
+              ("totalCrosses", "Centros", "{:.1f}"), ("long_share", "Juego directo", "{:.0%}"), ("totalTackles", "Entradas", "{:.1f}"),
+              ("totalClearance", "Despejes", "{:.1f}"), ("foulsCommitted", "Faltas", "{:.1f}")]
+
+
+def style_html(an, home: str, away: str) -> str:
+    if an is None or not an.style_for.get(home) or not an.style_for.get(away):
+        return "<p class='note'>Sin datos de estilo suficientes.</p>"
+    rows = []
+    for k, lab, fmt in STYLE_ROWS:
+        a, b = an.style_for[home].get(k), an.style_for[away].get(k)
+        lg = [v.get(k) for v in an.style_for.values() if v.get(k) is not None]
+        if a is None or b is None or not lg:
+            continue
+        mx = max(max(lg), a, b) or 1
+        rows.append(f"<div class='sty'><span class='sv h'>{fmt.format(a)}</span>"
+                    f"<span class='sb'><i class='h' style='width:{100 * a / mx:.0f}%'></i></span>"
+                    f"<span class='sl'>{lab}</span>"
+                    f"<span class='sb'><i class='a' style='width:{100 * b / mx:.0f}%'></i></span>"
+                    f"<span class='sv a'>{fmt.format(b)}</span></div>")
+    return f"<div class='stys'><div class='sty head'><span>{e(home)}</span><span></span><span>últimos partidos</span><span></span><span>{e(away)}</span></div>{''.join(rows)}</div>"
+
+
+def duels_html(an, xi: dict, home: str, away: str) -> str:
+    if an is None:
+        return ""
+    items = []
+    for d in an.duels(xi)[:3]:
+        atk_team = home if d["atacan"] == "home" else away
+        a = ", ".join(f"{x['jugador']} <span class='nd'>{x['foulsSuffered']:.1f} faltas rec.</span>" for x in d["atacantes"])
+        f = ", ".join(f"{x['jugador']} <span class='nd'>{x['foulsCommitted']:.1f} com. · {x['yellowCards']:.2f} am.</span>" for x in d["defensores"])
+        lvl = "alto" if d["riesgo_tarjeta"] > 1.5 else "medio" if d["riesgo_tarjeta"] > 0.8 else "bajo"
+        items.append(f"<li><b>{e(atk_team)}</b> ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}: {a} "
+                     f"<b>contra</b> {f} <span class='tag {'sig' if lvl == 'alto' else ''}'>riesgo de tarjeta {lvl}</span></li>")
+    return "<ul class='news'>" + "".join(items) + "</ul><p class='note'>Por 90 minutos, con datos anteriores al partido.</p>"
+
+
+def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
+    if pt is None or pt.empty:
+        return ""
+    g = pt[pt.match_id == match_id]
+    if g.empty:
+        return ""
+    cols = []
+    for k, lab in (("tarjeta", "Verá tarjeta"), ("gol", "Marcará"), ("tiro_puerta", "Tiro a puerta")):
+        top = g.sort_values(k, ascending=False).head(5)
+        li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
+                     f"<span class='num'>{pct(getattr(r, k))} · mín {1 / max(getattr(r, k), 1e-6):.2f}</span></li>" for r in top.itertuples())
+        cols.append(f"<div><h4 class='an-h'>{lab}</h4><ul class='plist'>{li}</ul></div>")
+    return f"<div class='pcols'>{''.join(cols)}</div><p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula.</p>"
+
+
+def analyst_html(doc: dict | None, results: pd.DataFrame | None) -> str:
+    if not doc:
+        return "<p class='note'>Previa del analista pendiente.</p>"
+    res = {}
+    if results is not None and not results.empty:
+        res = {int(r.n): r for r in results.itertuples()}
+    lis = []
+    for i, t in enumerate(doc.get("tesis", []), 1):
+        r = res.get(i)
+        mark = {"acierto": "✓", "fallo": "✗", "anulada": "↺"}.get(getattr(r, "estado", ""), "·")
+        cls = {"acierto": "res-win", "fallo": "res-lose"}.get(getattr(r, "estado", ""), "nd")
+        real = f" <span class='nd'>(real: {e(str(r.real))})</span>" if r is not None and r.real is not None else ""
+        lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· confianza {pct(t['confianza'])}</span>{real}</li>")
+    sello = doc.get("sha256", "")[:12]
+    return (f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Tesis comprobables</h4><ul class='news'>{''.join(lis)}</ul>"
+            f"<p class='note'>Previa emitida {e(doc.get('created_at', '')[:16].replace('T', ' '))} UTC · sello {e(sello)}…</p>")
+
+
+def analyst_record_html(au) -> str:
+    from . import analyst
+    if au is None or au.empty:
+        return "<p class='note'>Aún no hay previas del analista con partido jugado. La primera es el Deportivo - Barcelona del 29/11.</p>"
+    tr = analyst.track_record(au)
+    head = (f"<div class='stat-row'><div class='stat'><span class='v'>{tr['aciertos']}/{tr['tesis']}</span><span class='l'>tesis acertadas</span></div>"
+            f"<div class='stat'><span class='v'>{pct(tr['acierto'])}</span><span class='l'>acierto real (confianza media {pct(tr['confianza_media'])})</span></div>"
+            f"<div class='stat'><span class='v'>{tr['brier']:.3f}</span><span class='l'>Brier de la confianza (menor es mejor)</span></div></div>") if tr else ""
+    rows = []
+    for partido, g in au.sort_values("fecha", ascending=False).groupby("partido", sort=False):
+        lis = "".join(f"<li><span class='{ {'acierto': 'res-win', 'fallo': 'res-lose'}.get(t.estado, 'nd') }'>"
+                      f"{ {'acierto': '✓', 'fallo': '✗', 'anulada': '↺'}.get(t.estado, '·') }</span> {e(t.tesis)} "
+                      f"<span class='nd'>({pct(t.confianza)}; real {e(str(t.real))})</span></li>" for t in g.itertuples())
+        rows.append(f"<div class='combo'><div class='combo-head'><span class='eyebrow'>{e(partido)}</span></div><ul class='news'>{lis}</ul></div>")
+    return head + "<div class='two'>" + "".join(rows[:6]) + "</div>"

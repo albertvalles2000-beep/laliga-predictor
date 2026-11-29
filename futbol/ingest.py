@@ -272,6 +272,8 @@ def ingest(refresh: bool = True, with_context: bool = True) -> pd.DataFrame:
                 ref = dict(zip(ctx.match_id, ctx.referee))
                 df["referee"] = df["referee"].where(df["referee"].notna(), df.match_id.map(ref))
             db.save_table("context", ctx)
+            from . import players
+            players.collect(2015, verbose=False)   # jugadores y estilo (caché: solo baja lo nuevo)
             cur = df[df.season == df.season.max()]
             news.refresh(sorted(set(cur.home) | set(cur.away)))
         except Exception as ex:   # el contexto es un complemento: si falla, se sigue sin él
@@ -283,4 +285,12 @@ def ingest(refresh: bool = True, with_context: bool = True) -> pd.DataFrame:
         m = df.match_id.isin(ov) & df["referee"].isna()
         df.loc[m, "referee"] = df.loc[m, "match_id"].map(ov)
     db.save_matches(df)
+    try:   # foto de las cuotas actuales de los partidos pendientes
+        up = df[~df.played & df.bet_h.notna()][["match_id", "bet_h", "bet_d", "bet_a", "bet_o25", "bet_u25",
+                                                 "ah_line", "bet_ahh", "bet_aha"]].copy()
+        if not up.empty:
+            up["taken_at"] = pd.Timestamp.now(tz="UTC").isoformat()
+            db.append("odds_snapshots", up)
+    except Exception as ex:
+        print(f"[aviso] no se guardó la foto de cuotas: {ex}")
     return df

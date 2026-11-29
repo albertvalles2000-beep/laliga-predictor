@@ -333,7 +333,12 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                      lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None,
                      match_filter: str | None = None):
     matches = db.load_matches()
-    feats = build_features(matches)
+    try:   # once confirmado de los partidos inminentes: entra en las variables de jugadores/duelos
+        from . import espn
+        lineups = espn.confirmed_lineups(matches[~matches.played], hours=3.0 if not match_filter else 6.0)
+    except Exception:
+        lineups = {}
+    feats = build_features(matches, lineups=lineups)
     real = realized(matches)
     weights = current_weights(real)
     pending = feats[~feats.played].sort_values("date")
@@ -390,6 +395,21 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
                      params.assign(prob=params.prob_raw)], ignore_index=True)
     c, safe, combo_list, vals = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w)
+    # mercados de jugador (tarjeta, gol, tiro a puerta) para los titulares (confirmados o probables)
+    player_tbl = pd.DataFrame()
+    try:
+        from . import player_markets as pmk
+        from .features import LAST
+        PR = LAST.get("player_rows")
+        if PR is not None and not PR.empty:
+            hist = PR[PR.minutes.notna()] if "minutes" in PR else PR.iloc[0:0]
+            hist = hist.merge(matches[["match_id", "season"]], on="match_id")
+            PM = pmk.train_live(pmk.assemble(hist, feats), hist.season)
+            up = PR[PR.match_id.isin(set(target.match_id))]
+            if not up.empty:
+                player_tbl = pmk.predict_calibrated(PM, pmk.assemble(up, feats))
+    except Exception as ex:
+        print(f"[aviso] mercados de jugador no disponibles: {ex}")
     run_id = f"live-{now:%Y%m%d-%H%M%S}"
     created = pd.Timestamp.now(tz="UTC").isoformat()
     if store:
@@ -404,12 +424,19 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                                "result", "profit"]])
         db.execute_many("INSERT INTO calibrators VALUES (?,?,?,?,?,?)",
                         [(run_id, k, a, b, n, created) for k, (a, b, n) in cal.items()])
+        jp = pd.DataFrame()
+        if not player_tbl.empty:
+            jp = player_tbl.melt(id_vars=["match_id", "player_id", "jugador", "side"], value_vars=["tarjeta", "gol", "tiro_puerta"],
+                                 var_name="market", value_name="prob").rename(columns={"side": "team_side"})
+            jp = jp.assign(kind="live", run_id=run_id, created_at=created, result=None)
+            db.append("player_preds", jp[["kind", "run_id", "created_at", "match_id", "player_id", "jugador", "team_side",
+                                          "market", "prob", "result"]])
         # sello SHA-256 de lo emitido (se sube a GitHub con la memoria: fecha externa verificable)
         from . import seal
-        seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr)
+        seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
             "safe": safe, "combos": combo_list, "values": vals, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
-            "lineups": lineup_status,
+            "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}
 

@@ -156,6 +156,20 @@ class FeatureBuilder:
         f["season_ppg"] = self.table.pts[team] / gp if gp else np.nan
         f["season_gdpg"] = self.table.gd[team] / gp if gp else np.nan
         f["position"] = self.table.position(team, self.season_teams)
+        # lo que se juega: puntos sobre el 4º (Champions), el 7º (Europa) y el 18º (descenso)
+        if gp:
+            pts = sorted((self.table.pts[t] for t in self.season_teams), reverse=True)
+            n = len(pts)
+            me = self.table.pts[team]
+            f["gap_top4"] = float(me - pts[3]) if n > 3 else np.nan
+            f["gap_europe"] = float(me - pts[6]) if n > 6 else np.nan
+            f["gap_releg"] = float(me - pts[n - 3]) if n > 3 else np.nan
+            left = max(2 * (n - 1) - gp, 0)
+            f["games_left"] = float(left)
+            # "nada en juego": fuera del alcance de Europa y del descenso con lo que queda
+            f["nothing_to_play"] = float(left > 0 and f["gap_europe"] < -3 * left and f["gap_releg"] > 3 * left)
+        else:
+            f.update(gap_top4=np.nan, gap_europe=np.nan, gap_releg=np.nan, games_left=np.nan, nothing_to_play=np.nan)
         f["promoted"] = float(team not in self.prev_season_teams) if self.prev_season_teams else np.nan
         # calendario: descanso, próximo partido y rival (congestión / rotaciones)
         dates, opps = sched[team]
@@ -176,6 +190,7 @@ class FeatureBuilder:
             "elo_exp_home": 1 / (1 + 10 ** (-(eh + config.ELO_HOME_ADV - ea) / 400)),
             "round": _nz(r.matchday),
             "month": float(r.date.month),
+            "derby": float(frozenset((r.home, r.away)) in DERBIES),
         }
         meet = self.h2h[frozenset((r.home, r.away))][-6:]
         pts, gd = [], []
@@ -270,7 +285,19 @@ class FeatureBuilder:
 
 
 FEATURE_PREFIXES = ("h_", "a_", "d_")
-MATCH_FEATURES = ["elo_diff", "elo_exp_home", "round", "month", "h2h_n", "h2h_ppg", "h2h_gd",
+DERBIES = {frozenset(p) for p in [
+    ("Real Madrid", "Atlético de Madrid"), ("Real Madrid", "Barcelona"), ("Real Madrid", "Getafe"),
+    ("Real Madrid", "Rayo Vallecano"), ("Atlético de Madrid", "Getafe"), ("Atlético de Madrid", "Rayo Vallecano"),
+    ("Getafe", "Rayo Vallecano"), ("Leganés", "Getafe"), ("Sevilla", "Real Betis"), ("Barcelona", "Espanyol"),
+    ("Athletic Club", "Real Sociedad"), ("Athletic Club", "Osasuna"), ("Real Sociedad", "Osasuna"),
+    ("Athletic Club", "Alavés"), ("Real Sociedad", "Alavés"), ("Eibar", "Real Sociedad"), ("Eibar", "Athletic Club"),
+    ("Valencia", "Levante"), ("Valencia", "Villarreal"), ("Villarreal", "Levante"), ("Elche", "Hércules"),
+    ("Celta de Vigo", "Deportivo"), ("Real Oviedo", "Sporting Gijón"), ("Málaga", "Granada"), ("Cádiz", "Sevilla"),
+    ("Las Palmas", "Tenerife"), ("Racing", "Athletic Club"), ("Almería", "Granada"), ("Mallorca", "Espanyol"),
+    ("Valladolid", "Real Oviedo"), ("Zaragoza", "Huesca"), ("Girona", "Barcelona"), ("Girona", "Espanyol"),
+]}
+
+MATCH_FEATURES = ["elo_diff", "elo_exp_home", "round", "month", "derby", "h2h_n", "h2h_ppg", "h2h_gd",
                   "ref_n", "ref_cards", "ref_fouls", "ref_home_win", "ref_goals",
                   "wx_temp", "wx_rain", "wx_wind"]
 # Variables de contexto (calendario en todas las competiciones, viajes) que se añaden desde la
@@ -285,8 +312,23 @@ def feature_columns(df: pd.DataFrame, exclude: set[str] | None = None) -> list[s
     return [c for c in cols if not exclude or c not in exclude]
 
 
-def build_features(matches: pd.DataFrame, use_context: bool = True) -> pd.DataFrame:
+LAST = {}   # último Analyzer (perfiles de jugadores y estilos) para reutilizar en dossier/panel
+
+
+def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dict | None = None) -> pd.DataFrame:
     f = FeatureBuilder().build(matches)
+    if use_context:   # jugadores, estilo, once y duelos (ESPN, desde 2015-16)
+        from . import analysis, db
+        ps, tb = db.load_table("player_stats"), db.load_table("team_box")
+        if ps is not None and not ps.empty:
+            from . import bajas as _bajas
+            out_players = {}
+            for b in _bajas.load():      # bajas registradas (lesión/sanción): fuera del once probable
+                out_players.setdefault(b["equipo"], set()).add(b["jugador"])
+            F, an, PR = analysis.build(ps, tb, matches, lineups, player_rows=True, out_players=out_players)
+            LAST["out_players"] = out_players
+            LAST["an"], LAST["lineups"], LAST["player_rows"] = an, lineups or {}, PR
+            f = f.merge(F, on="match_id", how="left")
     if use_context:
         from . import db
         ctx = db.load_table("context")

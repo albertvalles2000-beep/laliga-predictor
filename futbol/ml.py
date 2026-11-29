@@ -41,15 +41,25 @@ STATS = {
 # (entreno 2005-22, prueba 2022-26): el árbitro mejora tarjetas (-1,3%) y faltas (-2,9%);
 # el calendario real/viajes mejora córners; ninguno mejora 1X2 ni goles (añaden ruido).
 GROUPS = {
+    "once": lambda c: any(k in c for k in ("_xi_", "_rotations", "_regulars_out", "_back5", "_formation_change")),
+    "estilo": lambda c: "_sty_" in c or "_con_" in c or c.endswith(("_poss_exp", "_cross_exp")),
+    "duelos": lambda c: "_duel_" in c or c.endswith("_top_dribbler"),
+    "motivacion": lambda c: any(k in c for k in ("gap_top4", "gap_europe", "gap_releg", "games_left",
+                                                 "nothing_to_play")) or c == "derby",
     "ref": lambda c: c.startswith("ref_"),
     "cal": lambda c: any(k in c for k in ("rest_all", "next_all", "_euro", "games14_all", "euro30", "km14",
                                           "trip_km", "travel_km")),
     "wx": lambda c: c.startswith("wx_"),
 }
+# Jugadores/estilo (selección en 2022-24, confirmado en 2024-26): faltas -5,3% con el once; tarjetas del
+# visitante -0,7% con los duelos por banda; tiros a puerta -1,2%; córners -0,4/-0,7%; +2,5 -0,5%.
+# En 1X2 ninguno mejora fuera de muestra.
 TARGET_GROUPS = {
-    "result": set(), "over25": set(), "btts": set(),
-    "hcards": {"ref", "cal"}, "acards": {"ref", "cal"}, "fouls": {"ref", "cal"}, "reds": {"ref", "cal"},
-    "hc": {"cal"}, "ac": {"cal"}, "hst": set(), "ast": set(), "hs": set(), "as": set(),
+    "result": set(), "over25": {"once", "duelos"}, "btts": {"once", "motivacion"},
+    "hcards": {"ref", "cal", "once", "motivacion"}, "acards": {"ref", "cal", "duelos"},
+    "fouls": {"ref", "cal", "once"}, "reds": {"ref", "cal"},
+    "hc": {"cal", "once"}, "ac": {"cal", "duelos", "estilo"},
+    "hst": {"once"}, "ast": {"once"}, "hs": {"once"}, "as": {"once"},
 }
 
 
