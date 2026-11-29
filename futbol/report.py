@@ -69,7 +69,7 @@ section { display: grid; gap: 16px; min-width: 0; }
 .sec-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .match { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
-.mhead { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.mhead { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
 .teams .t { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.1; }
 .teams .t.away { text-align: right; }
@@ -77,10 +77,17 @@ section { display: grid; gap: 16px; min-width: 0; }
 .bar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; font-family: var(--mono); font-size: 12px; font-weight: 600; }
 .bar span { display: flex; align-items: center; justify-content: center; color: #fff; min-width: 0; overflow: hidden; white-space: nowrap; }
 .bar .h { background: var(--home); } .bar .d { background: var(--draw); } .bar .a { background: var(--away); }
+.bar span.nolab { font-size: 0; }
+.legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: -2px; }
+.legend div { display: grid; gap: 1px; border-left: 4px solid var(--c); padding-left: 8px; min-width: 0; }
+.legend div:nth-child(2) { justify-self: center; } .legend div:last-child { justify-self: end; text-align: right; border-left: 0; border-right: 4px solid var(--c); padding: 0 8px 0 0; }
+.legend b { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.legend small { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .kv div { display: grid; gap: 2px; }
 .kv dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
-.kv dd { margin: 0; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.kv dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kv { border-top: 1px solid var(--line); padding-top: 10px; }
 .scores { font-size: 13px; color: var(--muted); }
 .scores b { font-family: var(--mono); color: var(--fg); font-weight: 600; }
 .tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
@@ -143,6 +150,21 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .pp-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 .pp-btn:disabled { opacity: .6; cursor: default; }
 .pp-msg { font-size: 12px; color: var(--muted); }
+.pp-btn.again { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.pp-state { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg); }
+.pp-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--draw); flex: none; }
+.pp-state.ok::before { background: var(--good); }
+.gen { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+.gen-ctl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gen-ctl button { font: 600 13px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 8px; padding: 8px 12px; cursor: pointer; min-height: 38px; }
+.gen-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+.gen-ctl button:disabled { opacity: .4; cursor: default; color: var(--fg); border-color: var(--line); }
+.gen-ctl label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.gen-ctl input { width: 76px; font: 600 15px var(--mono); padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--fg); }
+.gen-meter { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--good), var(--draw), var(--away)); position: relative; }
+.gen-meter i { position: absolute; top: -4px; width: 4px; height: 14px; border-radius: 2px; background: var(--fg); transform: translateX(-2px); }
 .pp-msg.ok { color: var(--good); } .pp-msg.err { color: var(--bad); }
 
 .ctx { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
@@ -317,6 +339,44 @@ def slug(match_id: str) -> str:
     return "p-" + _re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
 
 
+def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini: bool = False) -> str:
+    """Barra 1X2. En la ficha, los porcentajes van debajo (legibles aunque un tramo sea estrecho);
+    en la lista, solo se rotula un tramo si cabe."""
+    segs = [("h", h, "1"), ("d", dr, "X"), ("a", a, "2")]
+    lim = 0.16 if mini else 1.1
+    inner = "".join(f'<span class="{k}{"" if v >= lim else " nolab"}" style="width:{100 * v:.1f}%">{pct(v)}</span>' for k, v, _ in segs)
+    bar = (f'<span class="bar{" mini" if mini else ""}" role="img" aria-label="1 {pct(h)}, X {pct(dr)}, 2 {pct(a)}">'
+           f'{inner}</span>')
+    if mini:
+        return bar
+    names = {"h": home, "d": "Empate", "a": away}
+    colors = {"h": "var(--home)", "d": "var(--draw)", "a": "var(--away)"}
+    leg = "".join(f'<div style="--c:{colors[k]}"><small>{lab} · {e(names[k])}</small><b>{pct(v)}</b></div>' for k, v, lab in segs)
+    return f'{bar}<div class="legend">{leg}</div>'
+
+
+def gen_html(data: list, gid: str, multi: bool = False) -> str:
+    """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas."""
+    import json as _json
+    if not data:
+        return ""
+    js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    what = "de varios partidos" if multi else "de este partido"
+    return f"""<div class="gen" data-gen="{gid}">
+  <h4 class="an-h">Combinada a la carta</h4>
+  <p class="note">Pide más o menos riesgo, o escribe la cuota que buscas: te propongo la combinación {what} más probable que la paga.</p>
+  <div class="gen-ctl">
+    <button type="button" data-act="down" aria-label="Menos riesgo">− Menos riesgo</button>
+    <label>Cuota <input type="number" inputmode="decimal" min="1.3" max="12" step="0.1" value="2.5" aria-label="Cuota objetivo"></label>
+    <button type="button" data-act="up" aria-label="Más riesgo">+ Más riesgo</button>
+    <button type="button" data-act="alt">Otra opción</button>
+  </div>
+  <div class="gen-meter" aria-hidden="true"><i></i></div>
+  <div class="gen-out" aria-live="polite"></div>
+  <script type="application/json">{js}</script>
+</div>"""
+
+
 def match_views(res) -> tuple[str, str]:
     """(lista con mini resumen por partido, fichas completas de cada partido)."""
     from .features import LAST
@@ -325,6 +385,12 @@ def match_views(res) -> tuple[str, str]:
     rows, details, last_day = [], [], None
     from .recap import kickoff_utc
     ko_es = dict(zip(target.match_id, kickoff_utc(target).dt.tz_convert("Europe/Madrid")))   # hora peninsular
+    try:
+        run_es = pd.Timestamp(res["run_id"].split("-", 1)[1].replace("-", ""), tz="UTC").tz_convert("Europe/Madrid")
+        run_es = f"{run_es:%H:%M} del {run_es:%d/%m}"
+    except (KeyError, ValueError, AttributeError, IndexError):
+        run_es = "–"
+    lad = (res.get("ladder") or {}).get("sgp", {})
     for r in target.sort_values(["date", "time", "home"], na_position="last").itertuples():
         cm = c[c.match_id == r.match_id]
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
@@ -333,7 +399,7 @@ def match_views(res) -> tuple[str, str]:
         z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market").prob_raw
         lh = float(-np.log(max(z.get("L_TOT0.5", np.nan), 1e-9)))
         la = float(-np.log(max(z.get("V_TOT0.5", np.nan), 1e-9)))
-        scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])[:3]
+        scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR" and o != "otro"], key=lambda x: -x[1])[:3]
         k = ko_es.get(r.match_id)
         hour = f"{k:%H:%M}" if isinstance(r.time, str) and r.time and k is not None and k is not pd.NaT else ""
         when = fdate(r.date) + (f" · {hour} (hora peninsular)" if hour else "")
@@ -341,6 +407,9 @@ def match_views(res) -> tuple[str, str]:
         bj = res["bajas"].get(r.match_id, [])
         lu_status = res.get("lineups", {}).get(r.match_id)
         confirmed = r.match_id in LAST.get("lineups", {})
+        ko_iso = k.tz_convert("UTC").isoformat() if k is not None and k is not pd.NaT else ""
+        pp_state = (f"Prepartido calculado a las {run_es} con el once confirmado" if confirmed
+                    else f"Pronóstico de las {run_es} con el once probable · el oficial sale ~1 h antes")
         doc = res.get("analyst", {}).get(r.match_id)
         sp = safe[safe.match_id == r.match_id]
         fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
@@ -363,9 +432,7 @@ def match_views(res) -> tuple[str, str]:
         rows.append(f"""<a class="mrow" href="#{sid}">
   <span class="mt">{e(hour or "–")}<small>J{int(r.matchday)}</small></span>
   <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
-  <span class="mbar"><span class="bar mini" aria-label="1 {pct(h)}, X {pct(dr)}, 2 {pct(a)}">
-    <span class="h" style="width:{100 * h:.1f}%">{pct(h)}</span><span class="d" style="width:{100 * dr:.1f}%">{pct(dr)}</span>
-    <span class="a" style="width:{100 * a:.1f}%">{pct(a)}</span></span>
+  <span class="mbar">{bar_html(h, dr, a, mini=True)}
     <small>{lh:.1f} – {la:.1f} goles esp. · {e(fav[2])} {pct(fav[1])}</small></span>
   <span class="mpick">{top_txt}<span class="mchips">{"".join(chips)}</span></span>
   <span class="mgo" aria-hidden="true">›</span>
@@ -408,15 +475,15 @@ def match_views(res) -> tuple[str, str]:
     <div class="dcol">
       <div class="panel">
         <div class="teams"><span class="t">{e(r.home)}</span><span class="xg">{lh:.2f} – {la:.2f}<br>goles esp.</span><span class="t away">{e(r.away)}</span></div>
-        <div class="bar" role="img" aria-label="Local {pct(h)}, empate {pct(dr)}, visitante {pct(a)}">
-          <span class="h" style="width:{100 * h:.1f}%">1 · {pct(h)}</span><span class="d" style="width:{100 * dr:.1f}%">X · {pct(dr)}</span>
-          <span class="a" style="width:{100 * a:.1f}%">2 · {pct(a)}</span></div>
-        <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{sc} {pct(v)}" for sc, v in scores)}</span></div>
+        {bar_html(h, dr, a, r.home, r.away)}
+        <div class="mhead"><span>{e(odds)}</span><span>marcadores: {" · ".join(f"{sc} {pct(v)}" for sc, v in scores)}</span></div>
         <dl class="kv"><div><dt>+2,5 goles</dt><dd>{pct(g('TOT2.5', 'más'))}</dd></div><div><dt>Ambos marcan</dt><dd>{pct(g('BTTS', 'sí'))}</dd></div>
           <div><dt>Córners +9,5</dt><dd>{pct(g('C_TOT9.5', 'más'))}</dd></div><div><dt>Tarjetas +4,5</dt><dd>{pct(g('T_TOT4.5', 'más'))}</dd></div></dl>
         {bj_html}
         <div class="pp">
-          <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
+          <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
+          <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
+            data-ko="{ko_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
           <span class="pp-msg" role="status" aria-live="polite"></span>
         </div>
       </div>
@@ -428,7 +495,7 @@ def match_views(res) -> tuple[str, str]:
       <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
     </div>
   </div>
-  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []))}</div>
+  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []))}{gen_html(lad.get(r.match_id), sid + "-gen")}</div>
   {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
@@ -760,6 +827,39 @@ JS = r"""
 </script>
 <script>
 (() => {
+  document.querySelectorAll(".gen").forEach(g => {
+    let data; try { data = JSON.parse(g.querySelector("script").textContent); } catch (_) { return; }
+    if (!data.length) return;
+    const input = g.querySelector("input"), out = g.querySelector(".gen-out"), mark = g.querySelector(".gen-meter i");
+    const btn = a => g.querySelector(`[data-act="${a}"]`);
+    const pct = p => (100 * p).toFixed(0) + "%";
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const near = t => data.reduce((b, x, i) => Math.abs(Math.log(x.t / t)) < Math.abs(Math.log(data[b].t / t)) ? i : b, 0);
+    let i = near(2.5), j = 0;
+    const show = () => {
+      const st = data[i], o = st.o[j % st.o.length];
+      input.value = st.t.toFixed(2).replace(/0$/, "");
+      mark.style.left = (100 * i / Math.max(1, data.length - 1)) + "%";
+      btn("down").disabled = i === 0; btn("up").disabled = i === data.length - 1;
+      btn("alt").disabled = st.o.length < 2;
+      btn("alt").textContent = st.o.length > 1 ? `Otra opción (${(j % st.o.length) + 1}/${st.o.length})` : "Otra opción";
+      const risk = o.prob >= 0.55 ? "riesgo bajo" : o.prob >= 0.4 ? "riesgo medio-bajo" : o.prob >= 0.28 ? "riesgo medio" :
+        o.prob >= 0.18 ? "riesgo alto" : "riesgo muy alto";
+      out.innerHTML = `<div class="combo"><div class="combo-head"><span class="eyebrow">A la carta · ${risk} · ${o.legs.length} selecciones</span></div>
+        <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
+        ${o.legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}</span></div>`).join("")}
+        <p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p></div>`;
+    };
+    btn("down").addEventListener("click", () => { if (i > 0) { i--; j = 0; show(); } });
+    btn("up").addEventListener("click", () => { if (i < data.length - 1) { i++; j = 0; show(); } });
+    btn("alt").addEventListener("click", () => { j++; show(); });
+    input.addEventListener("change", () => { const v = parseFloat(String(input.value).replace(",", ".")); if (v > 1) { i = near(v); j = 0; show(); } });
+    show();
+  });
+})();
+</script>
+<script>
+(() => {
   const TRIGGER = "__TRIGGER__";
   const SERVER = "Claude Code Remote";
   const buttons = Array.from(document.querySelectorAll(".pp-btn"));
@@ -788,7 +888,11 @@ JS = r"""
     mcp = ns;
     buttons.forEach(b => {
       if (!mcp) { b.hidden = true; fallback(b); return; }
-      b.disabled = false; say(b, "Púlsalo cuando se conozcan las alineaciones.", "");
+      b.disabled = false;
+      const ko = b.dataset.ko ? Date.parse(b.dataset.ko) : NaN;
+      if (!isNaN(ko) && Date.now() > ko) { b.hidden = true; say(b, "El partido ya ha empezado.", ""); return; }
+      say(b, b.dataset.done ? "Solo hace falta repetirlo si hay cambios de última hora." :
+        "Púlsalo cuando salga el once oficial.", "");
     });
   }).catch(() => buttons.forEach(b => { b.hidden = true; fallback(b); }));
   buttons.forEach(btn => btn.addEventListener("click", async () => {
@@ -915,6 +1019,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   selección por partido: en cada tramo, la combinación más probable. Las combinadas de un solo partido están en su ficha.
   "est." es una cuota estimada: compruébala en tu casa y apuesta solo si es igual o mayor.</p></div>
   <div class="two">{combos_html(res)}</div>
+  {('<div class="panel">' + gen_html((res.get("ladder") or {}).get("multi"), "multi-gen", True) + '</div>') if (res.get("ladder") or {}).get("multi") else ''}
 </section>
 
 <section>

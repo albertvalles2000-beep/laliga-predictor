@@ -184,11 +184,22 @@ def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
 MIN_MODEL_WEIGHT = 0.10   # por debajo, el modelo no ha demostrado aportar sobre las cuotas
 
 
-def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mkt_w: dict | None = None):
+def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mkt_w: dict | None = None,
+               ladder: bool = False):
+    """`ladder`: además deja en c.attrs["ladder"] la escalera de combinadas para el generador del panel."""
     c = picks.enrich(cat, matches, rel)
     safe = picks.safest(c)
-    combo_list = picks.combos(picks.combo_pool(c), lo, hi)
-    sgp = {mid: picks.same_match_combos(g, lo, hi) for mid, g in c.groupby("match_id")}
+    pool = picks.combo_pool(c)
+    combo_list = picks.combos(pool, lo, hi)
+    if ladder:
+        both = {mid: picks.sgp_both(g, lo, hi) for mid, g in c.groupby("match_id")}
+        sgp = {mid: v[0] for mid, v in both.items()}
+        names = matches.set_index("match_id")[["home", "away"]]
+        pool_n = pool.join(names, on="match_id")
+        lad = {"sgp": {mid: v[1] for mid, v in both.items()}, "multi": picks.combo_ladder(pool_n)}
+    else:
+        sgp = {mid: picks.same_match_combos(g, lo, hi) for mid, g in c.groupby("match_id")}
+        lad = None
     mkt_w = mkt_w or {"1X2": 0.0, "OU25": 0.0}
     vals = picks.value_bets(c, matches, lo, hi)
     params = cat[cat.market == "_PARAM"]
@@ -198,6 +209,7 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
     if not vals.empty:
         ok = np.where(vals.market == "TOT2.5", mkt_w["OU25"], mkt_w["1X2"]) >= MIN_MODEL_WEIGHT
         vals = vals[ok].reset_index(drop=True)
+    c.attrs["ladder"] = lad
     return c, safe, combo_list, vals, sgp
 
 
@@ -410,7 +422,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     params = cat[cat.market == "_PARAM"]
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
                      params.assign(prob=params.prob_raw)], ignore_index=True)
-    c, safe, combo_list, vals, sgp = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w)
+    c, safe, combo_list, vals, sgp = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w, ladder=True)
     # mercados de jugador (tarjeta, gol, tiro a puerta) para los titulares (confirmados o probables)
     player_tbl = pd.DataFrame()
     try:
@@ -455,7 +467,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         from . import seal
         seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
-            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": c.attrs.get("ladder"), "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
             "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}

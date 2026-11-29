@@ -5,7 +5,7 @@
 - 1X2 final: 9% / 12% / 79% · solo modelo (sin cuotas): 13% / 14% / 73%
 - +2,5: 78% · ambos marcan: 62%
 - Córners esperados [4.107701951671785, 6.141974609008343] · tarjetas [2.6158492173625962, 2.1267404669093057] · faltas totales 22.507057330901404 · tiros [10.311114138052735, 18.95619964433616]
-- Cuotas 1X2 [9.8, 7.12, 1.21] · +2,5 1.23 · movimiento: {'desde': '2026-11-29T12:20', 'hasta': '2026-11-29T14:22', 'cuota_local': [np.float64(9.8), np.float64(9.8)], 'cuota_empate': [np.float64(7.12), np.float64(7.12)], 'cuota_visitante': [np.float64(1.21), np.float64(1.21)], 'cambio_prob_local_pp': np.float64(0.0)}
+- Cuotas 1X2 [9.8, 7.12, 1.21] · +2,5 1.23 · movimiento: {'desde': '2026-11-29T12:20', 'hasta': '2026-11-29T14:33', 'cuota_local': [np.float64(9.8), np.float64(9.8)], 'cuota_empate': [np.float64(7.12), np.float64(7.12)], 'cuota_visitante': [np.float64(1.21), np.float64(1.21)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Deportivo: 16/10 vs Levante 1-1 E | 24/10 en Atlético de Madrid 0-1 P | 02/11 vs Osasuna 2-1 G | 07/11 en Espanyol 0-0 E | 21/11 en Alavés 1-3 P
