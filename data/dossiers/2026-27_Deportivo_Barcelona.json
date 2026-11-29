@@ -20,20 +20,20 @@
    0.13236440073051112,
    0.7722111054352929
   ],
-  "mas_2_5": 0.7735186792383328,
-  "ambos_marcan": 0.637020424550237,
+  "mas_2_5": 0.7732918978783091,
+  "ambos_marcan": 0.6366780981782959,
   "corners_esperados": [
-   4.214914349194363,
-   6.180226969184214
+   3.9978903041726443,
+   6.141974609008343
   ],
   "tarjetas_esperadas": [
-   2.915058987223367,
+   2.6801382877569035,
    2.1267404669093057
   ],
-  "faltas_esperadas_total": 22.47623917737402,
+  "faltas_esperadas_total": 22.563025822647685,
   "tiros_esperados": [
-   10.041809285429343,
-   18.87848680769119
+   10.303279652351247,
+   18.66015932752855
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.13289434326164734,
@@ -49,7 +49,23 @@
   ],
   "cuota_mas_2_5": 1.23,
   "linea_handicap_asiatico": 2.0,
-  "movimiento": null
+  "movimiento": {
+   "desde": "2026-11-29T12:20",
+   "hasta": "2026-11-29T13:18",
+   "cuota_local": [
+    9.8,
+    9.8
+   ],
+   "cuota_empate": [
+    7.12,
+    7.12
+   ],
+   "cuota_visitante": [
+    1.21,
+    1.21
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Deportivo": [
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 893.8730540375838,
  "clima": {
-  "temperatura": 13.8,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 6.5
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Deportivo": {
@@ -536,7 +552,7 @@
    }
   ],
   "formacion_habitual": {
-   "Deportivo": "4-4-2",
+   "Deportivo": "4-2-3-1",
    "Barcelona": "4-3-3"
   }
  },
@@ -1094,6 +1110,11 @@
    },
    {
     "fecha": "2026-11-29",
+    "titular": "A qué hora es el Deportivo - Barcelona: horario y dónde ver hoy en TV y online el partido de LaLiga EA Sports",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
     "titular": "El partido más 'difícil' de Casadó",
     "señales": []
    },
@@ -1110,11 +1131,6 @@
    {
     "fecha": "2026-11-27",
     "titular": "Antonio Hidalgo avisa al Barça: \"“Todos los equipos tienen puntos débiles”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-26",
-    "titular": "Aubameyang sufre un accidente cuando se dirigía a entrenar",
     "señales": []
    }
   ],

@@ -154,7 +154,9 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .an-h { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .an-p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; }
 .an-ul { margin: 0 0 6px; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
-.pl { font-size: 8.5px; fill: var(--fg); font-family: var(--body); }
+.pl { font-size: 12px; fill: var(--fg); font-family: var(--body); font-weight: 600; paint-order: stroke; stroke: var(--pitch); stroke-width: 3px; }
+.pf { font-size: 12px; font-family: var(--mono); font-weight: 600; }
+.pitch { max-width: 420px; display: block; margin: 0 auto; }
 .stys { display: grid; gap: 4px; font-size: 12px; }
 .sty { display: grid; grid-template-columns: 44px 1fr 92px 1fr 44px; gap: 6px; align-items: center; }
 .sty.head { font-size: 11px; color: var(--muted); }
@@ -203,6 +205,16 @@ details.panel > summary { font-size: 14px; }
 }
 
 .sgp { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+
+.lineup { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .lineup { grid-template-columns: 1fr; } }
+
+.duel { border-top: 1px solid var(--line); padding: 8px 0; display: grid; gap: 4px; font-size: 13px; }
+.duel-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+.duel-b { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.duel-b ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; min-width: 0; }
+.duel-vs { font-family: var(--display); color: var(--muted); font-size: 15px; }
+.lineup > div { min-width: 0; }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -363,6 +375,13 @@ def match_views(res) -> tuple[str, str]:
             src = "Once probable (aún no hay alineación oficial)"
         else:
             xi, src = {}, ""
+        if lu:
+            fm_xi = lu.get("formation", {})
+        elif an is not None:
+            fm_xi = {sd: (max(set(an.formations[t][-8:]), key=an.formations[t][-8:].count) if an.formations[t] else None)
+                     for sd, t in (("home", r.home), ("away", r.away))}
+        else:
+            fm_xi = {}
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
@@ -405,7 +424,7 @@ def match_views(res) -> tuple[str, str]:
     </div>
   </div>
   <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []))}</div>
-  {f'<div class="panel"><h3>{e(src)}</h3><div class="two"><div>{pitch_svg(an, xi, r.home, r.away)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
+  {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
   <details class="panel"><summary>Los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
@@ -697,10 +716,33 @@ JS = r"""
 """
 
 
-def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
+SNAP = config.RAW_DIR / "cache" / "last_report.pkl"
+
+
+def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
+                 fast: bool = False) -> str:
+    """Genera el panel. `res`: predicción ya calculada (prepartido, una sola pasada).
+    `fast`: re-pinta con la última predicción guardada (p. ej. tras escribir una previa), sin recalcular."""
+    import pickle
+    from .features import LAST
     matches = db.load_matches()
-    recap.settle_pending(matches)
-    res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
+    if fast and SNAP.exists():
+        with SNAP.open("rb") as fh:
+            snap = pickle.load(fh)
+        res = snap["res"]
+        LAST.update(snap["last"])
+    else:
+        recap.settle_pending(matches)
+        if res is None:
+            res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
+        try:
+            SNAP.parent.mkdir(parents=True, exist_ok=True)
+            with SNAP.open("wb") as fh:
+                pickle.dump({"res": {k: v for k, v in res.items() if k not in ("ml", "dc")},
+                             "last": {k: LAST.get(k) for k in ("an", "lineups", "out_players")}}, fh,
+                            protocol=pickle.HIGHEST_PROTOCOL)
+        except Exception as ex:
+            print(f"[aviso] no se guardó la instantánea del panel: {ex}")
     from . import analyst
     res["analyst"] = analyst.latest_pre_kickoff(matches)
     try:
@@ -866,27 +908,79 @@ def _md(text: str) -> str:
     return "".join(out)
 
 
-def pitch_svg(an, xi: dict, home: str, away: str) -> str:
-    W, H = 340, 220
-    parts = [f"<svg viewBox='0 0 {W} {H}' width='100%' role='img' aria-label='Alineaciones sobre el campo'>",
-             f"<rect x='1' y='1' width='{W - 2}' height='{H - 2}' rx='6' fill='var(--pitch)' stroke='var(--line)'/>",
-             f"<line x1='{W / 2}' y1='1' x2='{W / 2}' y2='{H - 1}' stroke='var(--pitch-line)' fill='none'/>",
-             f"<circle cx='{W / 2}' cy='{H / 2}' r='24' stroke='var(--pitch-line)' fill='none'/>",
-             f"<rect x='1' y='{H / 2 - 45}' width='34' height='90' stroke='var(--pitch-line)' fill='none'/>",
-             f"<rect x='{W - 35}' y='{H / 2 - 45}' width='34' height='90' stroke='var(--pitch-line)' fill='none'/>"]
-    for sd, color in (("home", "var(--home)"), ("away", "var(--away)")):
-        used = {}
-        for pid, pos in xi.get(sd, []):
-            x, y = POS_XY.get(pos if isinstance(pos, str) else "", (40, 50))
-            k = (x, y)
-            n = used.get(k, 0); used[k] = n + 1
-            y = y + (n * 9 if y <= 50 else -n * 9)
-            px = x / 100 * W if sd == "home" else W - x / 100 * W
-            py = y / 100 * H if sd == "home" else H - y / 100 * H
-            name = an.name.get(pid, str(pid)) if an is not None else str(pid)
-            short = name.split()[-1] if len(name) > 12 else name
-            parts.append(f"<circle cx='{px:.0f}' cy='{py:.0f}' r='6.5' fill='{color}'><title>{e(name)} ({e(str(pos))})</title></circle>")
-            parts.append(f"<text x='{px:.0f}' y='{py + 15:.0f}' text-anchor='middle' class='pl'>{e(short)}</text>")
+DEPTH = {"G": 0, "SW": 1, "CD": 1, "CD-L": 1, "CD-R": 1, "LB": 1, "RB": 1, "D": 1, "LWB": 1.4, "RWB": 1.4,
+         "DM": 2, "CM": 2.5, "CM-L": 2.5, "CM-R": 2.5, "M": 2.5, "LM": 2.6, "RM": 2.6, "AM": 3, "AM-L": 3.2,
+         "AM-R": 3.2, "LW": 3.6, "RW": 3.6, "LF": 3.8, "RF": 3.8, "CF-L": 4, "CF-R": 4, "LCF": 4, "RCF": 4,
+         "F": 4, "ST": 4}
+
+
+def _lat(pos) -> float:
+    a = (pos or "").upper() if isinstance(pos, str) else ""
+    if a.endswith("-L") or a in ("LB", "LWB", "LM", "LW", "LF", "LCF"):
+        return 0.0
+    if a.endswith("-R") or a in ("RB", "RWB", "RM", "RW", "RF", "RCF"):
+        return 2.0
+    return 1.0
+
+
+def _lines(players: list, formation) -> list[list]:
+    """Agrupa el once en líneas (portero, defensa, medios, ataque) según el sistema."""
+    gk = [p for p in players if (p[1] or "") == "G"][:1]
+    rest = sorted([p for p in players if p not in gk], key=lambda p: (DEPTH.get(p[1] or "", 2.5), _lat(p[1])))
+    counts = None
+    if isinstance(formation, str):
+        try:
+            counts = [int(x) for x in formation.split("-")]
+        except ValueError:
+            counts = None
+    if not counts or sum(counts) != len(rest):
+        groups = {}
+        for p in rest:
+            d = DEPTH.get(p[1] or "", 2.5)
+            k = 1 if d < 1.5 else 2 if d < 2.8 else 3 if d < 3.5 else 4
+            groups.setdefault(k, []).append(p)
+        lines = [groups[k] for k in sorted(groups)]
+    else:
+        lines, i = [], 0
+        for n in counts:
+            lines.append(rest[i:i + n]); i += n
+    return [gk] + [sorted(l, key=lambda p: _lat(p[1])) for l in lines if l]
+
+
+def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None) -> str:
+    """Pizarra vertical: local abajo atacando hacia arriba, visitante arriba atacando hacia abajo."""
+    W, H = 420, 670
+    m = 14
+    top, bot = 26, H - 26          # el campo va de `top` a `bot`; los rótulos fuera
+    PH = bot - top
+    parts = [f"<svg viewBox='0 0 {W} {H}' width='100%' class='pitch' role='img' aria-label='Alineaciones de {e(home)} y {e(away)}'>",
+             f"<rect x='{m}' y='{top}' width='{W - 2 * m}' height='{PH}' rx='8' fill='var(--pitch)' stroke='var(--pitch-line)'/>",
+             f"<line x1='{m}' y1='{H / 2}' x2='{W - m}' y2='{H / 2}' stroke='var(--pitch-line)'/>",
+             f"<circle cx='{W / 2}' cy='{H / 2}' r='46' fill='none' stroke='var(--pitch-line)'/>",
+             f"<rect x='{W / 2 - 90}' y='{top}' width='180' height='70' fill='none' stroke='var(--pitch-line)'/>",
+             f"<rect x='{W / 2 - 90}' y='{bot - 70}' width='180' height='70' fill='none' stroke='var(--pitch-line)'/>",
+             f"<rect x='{W / 2 - 40}' y='{top}' width='80' height='26' fill='none' stroke='var(--pitch-line)'/>",
+             f"<rect x='{W / 2 - 40}' y='{bot - 26}' width='80' height='26' fill='none' stroke='var(--pitch-line)'/>"]
+    formation = formation or {}
+    for sd, color, team in (("home", "var(--home)", home), ("away", "var(--away)", away)):
+        lines = _lines(xi.get(sd, []), formation.get(sd))
+        n_lines = len(lines)
+        for li, line in enumerate(lines):
+            # profundidad: portero junto a su portería, la línea más adelantada cerca del centro
+            depth = 0.06 + 0.40 * (li / max(n_lines - 1, 1))
+            y = top + PH * (1 - depth) if sd == "home" else top + PH * depth
+            for k, (pid, pos) in enumerate(line):
+                frac = (k + 1) / (len(line) + 1)
+                x = m + (W - 2 * m) * (frac if sd == "home" else 1 - frac)
+                name = an.name.get(pid, str(pid)) if an is not None else str(pid)
+                short = name.split()[-1] if len(name) > 11 and " " in name else name
+                short = short if len(short) <= 13 else short[:12] + "."
+                parts.append(f"<g><title>{e(name)} · {e(str(pos or ''))}</title>"
+                             f"<circle cx='{x:.0f}' cy='{y:.0f}' r='11' fill='{color}' stroke='var(--surface)' stroke-width='2'/>"
+                             f"<text x='{x:.0f}' y='{y + 25:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g>")
+        fm = formation.get(sd) or "–"
+        ty = H - 7 if sd == "home" else 17
+        parts.append(f"<text x='{m + 4}' y='{ty}' class='pf' fill='{color}'>{e(team)} · {e(str(fm))}</text>")
     parts.append("</svg>")
     return "".join(parts)
 
@@ -918,14 +1012,18 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
     if an is None:
         return ""
     items = []
-    for d in an.duels(xi)[:3]:
+    for d in an.duels(xi)[:4]:
         atk_team = home if d["atacan"] == "home" else away
-        a = ", ".join(f"{x['jugador']} <span class='nd'>{x['foulsSuffered']:.1f} faltas rec.</span>" for x in d["atacantes"])
-        f = ", ".join(f"{x['jugador']} <span class='nd'>{x['foulsCommitted']:.1f} com. · {x['yellowCards']:.2f} am.</span>" for x in d["defensores"])
+        def_team = away if d["atacan"] == "home" else home
+        a = "".join(f"<li>{e(x['jugador'])} <span class='nd'>provoca {x['foulsSuffered']:.1f} faltas</span></li>" for x in d["atacantes"])
+        f = "".join(f"<li>{e(x['jugador'])} <span class='nd'>comete {x['foulsCommitted']:.1f} · {x['yellowCards']:.2f} amarillas</span></li>"
+                    for x in d["defensores"])
         lvl = "alto" if d["riesgo_tarjeta"] > 1.5 else "medio" if d["riesgo_tarjeta"] > 0.8 else "bajo"
-        items.append(f"<li><b>{e(atk_team)}</b> ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}: {a} "
-                     f"<b>contra</b> {f} <span class='tag {'sig' if lvl == 'alto' else ''}'>riesgo de tarjeta {lvl}</span></li>")
-    return "<ul class='news'>" + "".join(items) + "</ul><p class='note'>Por 90 minutos, con datos anteriores al partido.</p>"
+        items.append(f"""<div class="duel"><div class="duel-h"><span><b>{e(atk_team)}</b> ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}</span>
+  <span class="tag {'sig' if lvl == 'alto' else ''}">riesgo de tarjeta {lvl}</span></div>
+  <div class="duel-b"><ul>{a}</ul><span class="duel-vs">vs</span><ul>{f}</ul></div>
+  <span class="nd">{e(def_team)} defiende esa banda</span></div>""")
+    return "".join(items) + "<p class='note'>Faltas y amarillas por 90 minutos, con datos anteriores al partido.</p>"
 
 
 def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:

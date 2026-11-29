@@ -55,22 +55,30 @@ def side(pos) -> str:
     return "C"
 
 
+def _ddf():
+    return defaultdict(float)
+
+
+def _pair():
+    return [0.0, 0.0]
+
+
 class Analyzer:
     def __init__(self):
-        self.acc = defaultdict(lambda: defaultdict(float))
+        self.acc = defaultdict(_ddf)
         self.mins = defaultdict(float)
         self.pos = {}
         self.name = {}
         self.team_of = {}
-        self.pos_tot = defaultdict(lambda: defaultdict(float))
+        self.pos_tot = defaultdict(_ddf)
         self.pos_min = defaultdict(float)
-        self.starts = defaultdict(lambda: defaultdict(float))   # equipo -> jugador -> titularidades ponderadas
+        self.starts = defaultdict(_ddf)   # equipo -> jugador -> titularidades ponderadas
         self.style_for = defaultdict(dict)
         self.style_against = defaultdict(dict)
         self.last_xi = {}
         self.attack_usual = defaultdict(float)
         self.formations = defaultdict(list)
-        self.start_min = defaultdict(lambda: [0.0, 0.0])   # jugador -> [minutos como titular, titularidades]
+        self.start_min = defaultdict(_pair)   # jugador -> [minutos como titular, titularidades]
 
     # ------------------------------------------------------------------ perfiles
     def per90(self, pid, stat: str) -> float:
@@ -238,42 +246,43 @@ def prepare(ps: pd.DataFrame, tb: pd.DataFrame):
     return ps, tb
 
 
-def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: dict | None = None,
-          player_rows: bool = False, out_players: dict | None = None):
-    """Variables por partido para todo el histórico con datos de jugadores y para los partidos
-    pendientes (con `lineups` = {match_id: {'home': [(pid,pos)], 'away': [...], 'formation': {...}}}
-    o, si no, el once probable). Devuelve (DataFrame de variables, Analyzer con el estado actual)."""
+REAL_COLS = ["minutes", "yellowCards", "redCards", "totalGoals", "shotsOnTarget", "totalShots",
+             "foulsCommitted", "foulsSuffered"]
+CACHE_VERSION = "an-v3"
+
+
+def build_played(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame):
+    """Recorre todo el histórico con datos de jugadores. Devuelve (variables, Analyzer, filas jugador)."""
     ps, tb = prepare(ps, tb)
     P = {k: g for k, g in ps.groupby("match_id")}
     TB = {k: g.set_index("side") for k, g in tb.groupby("match_id")}
     an = Analyzer()
     rows, PR = [], []
     first = matches[matches.match_id.isin(set(ps.match_id))].date.min()
-    m = matches[(matches.date >= first)].sort_values(["date", "match_id"])
-    pending = []
+    m = matches[(matches.date >= first) & matches.match_id.isin(set(P))].sort_values(["date", "match_id"])
     for d, day in m.groupby("date", sort=True):
         for r in day.itertuples():
-            pm = P.get(r.match_id)
-            if pm is None:
-                if not r.played:
-                    pending.append(r)
-                continue
-            xi = {sd: list(zip(pm[(pm.side == sd) & pm.starter].player_id, pm[(pm.side == sd) & pm.starter].pos))
-                  for sd in ("home", "away")}
+            pm = P[r.match_id]
+            st = pm[pm.starter]
+            xi = {sd: list(zip(st.player_id[st.side == sd], st.pos[st.side == sd])) for sd in ("home", "away")}
             tbm = TB.get(r.match_id)
             fm = {sd: (tbm.loc[sd, "formation"] if tbm is not None and sd in tbm.index else None) for sd in ("home", "away")}
             rows.append({"match_id": r.match_id, **an.features(r.home, r.away, xi, fm)})
-            if player_rows:
-                pr = pd.DataFrame(an.player_rows(r.match_id, xi))
-                real = pm[pm.starter][["player_id", "minutes", "yellowCards", "redCards", "totalGoals", "shotsOnTarget",
-                                        "totalShots", "foulsCommitted", "foulsSuffered"]]
-                PR.append(pr.merge(real, on="player_id", how="left"))
+            real = {pid: vals for pid, vals in zip(st.player_id, st[REAL_COLS].itertuples(index=False, name=None))}
+            for row in an.player_rows(r.match_id, xi):
+                vals = real.get(row["player_id"])
+                if vals is not None:
+                    row.update(dict(zip(REAL_COLS, vals)))
+                PR.append(row)
         for r in day.itertuples():
-            pm = P.get(r.match_id)
-            if pm is not None:
-                an.update(r.home, r.away, pm, TB.get(r.match_id))
-    # partidos pendientes: once confirmado o probable
-    for r in pending:
+            an.update(r.home, r.away, P[r.match_id], TB.get(r.match_id))
+    return pd.DataFrame(rows), an, pd.DataFrame(PR)
+
+
+def pending_rows(an: "Analyzer", matches: pd.DataFrame, lineups: dict | None, out_players: dict | None):
+    """Variables de los partidos pendientes con el once confirmado (si lo hay) o el probable."""
+    rows, PR = [], []
+    for r in matches[~matches.played].itertuples():
         lu = (lineups or {}).get(r.match_id)
         if lu:
             # antes del partido ESPN publica posiciones genéricas (G/D/M/F): se usa la habitual del jugador
@@ -287,8 +296,36 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
             fm = {sd: (max(set(an.formations[t][-8:]), key=an.formations[t][-8:].count) if an.formations[t] else None)
                   for sd, t in (("home", r.home), ("away", r.away))}
         rows.append({"match_id": r.match_id, **an.features(r.home, r.away, xi, fm)})
-        if player_rows:
-            PR.append(pd.DataFrame(an.player_rows(r.match_id, xi)))
+        PR += an.player_rows(r.match_id, xi)
+    return pd.DataFrame(rows), pd.DataFrame(PR)
+
+
+def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: dict | None = None,
+          player_rows: bool = False, out_players: dict | None = None):
+    """Histórico (con caché en disco: solo se recalcula si hay partidos nuevos) + partidos pendientes.
+    Devuelve (variables, Analyzer[, filas por jugador])."""
+    import hashlib
+    import pickle
+    from . import config
+    key = hashlib.sha1(f"{CACHE_VERSION}|{len(ps)}|{ps.match_id.nunique()}|{len(tb)}|"
+                       f"{sorted(ps.match_id.unique())[-1] if len(ps) else ''}".encode()).hexdigest()
+    path = config.RAW_DIR / "cache" / "analysis.pkl"
+    F, an, PR = None, None, None
+    if path.exists():
+        try:
+            with path.open("rb") as fh:
+                c = pickle.load(fh)
+            if c.get("key") == key:
+                F, an, PR = c["F"], c["an"], c["PR"]
+        except Exception:
+            F = None
+    if F is None:
+        F, an, PR = build_played(ps, tb, matches)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("wb") as fh:
+            pickle.dump({"key": key, "F": F, "an": an, "PR": PR}, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    Fp, PRp = pending_rows(an, matches, lineups, out_players)
+    F_all = pd.concat([F, Fp], ignore_index=True)
     if player_rows:
-        return pd.DataFrame(rows), an, (pd.concat(PR, ignore_index=True) if PR else pd.DataFrame())
-    return pd.DataFrame(rows), an
+        return F_all, an, pd.concat([PR, PRp], ignore_index=True)
+    return F_all, an

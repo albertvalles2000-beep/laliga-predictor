@@ -172,8 +172,14 @@ def collect(first_season: int = 2015, verbose: bool = True, workers: int = 6) ->
                     key.get(((day - pd.Timedelta(days=1)).strftime("%Y%m%d"), tm.get("home"), tm.get("away")))
                 if mid:
                     events.append((e["id"], mid))
+    # incremental: solo los partidos que aún no están en la base
+    old_ps, old_tb = db.load_table("player_stats"), db.load_table("team_box")
+    have = set(old_ps.match_id) if old_ps is not None and not old_ps.empty else set()
+    events = [ev for ev in events if ev[1] not in have]
     if verbose:
-        print(f"  {len(events)} partidos localizados en ESPN", flush=True)
+        print(f"  {len(events)} partidos nuevos en ESPN", flush=True)
+    if not events and old_ps is not None:
+        return old_ps, old_tb
     P, T = [], []
 
     def one(ev):
@@ -187,8 +193,10 @@ def collect(first_season: int = 2015, verbose: bool = True, workers: int = 6) ->
             T += t
             if verbose and i % 500 == 0:
                 print(f"  [{i}/{len(events)}] jugadores {len(P)}", flush=True)
-    ps = pd.DataFrame(P).drop_duplicates(["match_id", "player"])
-    tb = pd.DataFrame(T).drop_duplicates(["match_id", "team"])
+    ps = pd.concat([old_ps, pd.DataFrame(P)] if old_ps is not None else [pd.DataFrame(P)], ignore_index=True)
+    tb = pd.concat([old_tb, pd.DataFrame(T)] if old_tb is not None else [pd.DataFrame(T)], ignore_index=True)
+    ps = ps.drop_duplicates(["match_id", "player"])
+    tb = tb.drop_duplicates(["match_id", "team"])
     db.save_table("player_stats", ps)
     db.save_table("team_box", tb)
     return ps, tb
