@@ -4,8 +4,8 @@
 ## Modelo y mercado
 - 1X2 final: 10% / 13% / 77% · solo modelo (sin cuotas): 13% / 14% / 73%
 - +2,5: 77% · ambos marcan: 64%
-- Córners esperados [4.214914349194363, 6.180226969184214] · tarjetas [2.915058987223367, 2.1267404669093057] · faltas totales 22.47623917737402 · tiros [10.041809285429343, 18.87848680769119]
-- Cuotas 1X2 [9.8, 7.12, 1.21] · +2,5 1.23 · movimiento: sin datos aún
+- Córners esperados [3.9978903041726443, 6.141974609008343] · tarjetas [2.6801382877569035, 2.1267404669093057] · faltas totales 22.563025822647685 · tiros [10.303279652351247, 18.66015932752855]
+- Cuotas 1X2 [9.8, 7.12, 1.21] · +2,5 1.23 · movimiento: {'desde': '2026-11-29T12:20', 'hasta': '2026-11-29T13:18', 'cuota_local': [np.float64(9.8), np.float64(9.8)], 'cuota_empate': [np.float64(7.12), np.float64(7.12)], 'cuota_visitante': [np.float64(1.21), np.float64(1.21)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Deportivo: 16/10 vs Levante 1-1 E | 24/10 en Atlético de Madrid 0-1 P | 02/11 vs Osasuna 2-1 G | 07/11 en Espanyol 0-0 E | 21/11 en Alavés 1-3 P
@@ -18,13 +18,13 @@
 ## Calendario y viaje
 - {"Deportivo": {"dias_descanso": 8.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 468.10510153394296}, "Barcelona": {"dias_descanso": 3.8958333333333335, "viene_de_europa": true, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 3962.719332879881}} · viaje visitante 893.8730540375838 km
 ## Clima
-- {'temperatura': 13.8, 'lluvia_mm': 0.0, 'viento_kmh': 6.5}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Deportivo: posesión 48.59 (49.143) · pases 421 · precisión 0.83 · centros 19.5 · juego directo 0.14 · entradas 16.9 · despejes 27.9 · faltas 11.2 · concede: tiros 14.5, córners 5.8, centros 17.9
 - Barcelona: posesión 69.73 (49.143) · pases 698 · precisión 0.91 · centros 13.4 · juego directo 0.04 · entradas 15.8 · despejes 15.3 · faltas 11.7 · concede: tiros 7.1, córners 2.8, centros 7.8
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Deportivo': '4-4-2', 'Barcelona': '4-3-3'}
+## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Deportivo': '4-2-3-1', 'Barcelona': '4-3-3'}
 - Deportivo: Leo Román (G), Giacomo Quagliata (LB), Mario Soriano Carreno (CM-R), Luismi Cruz (RM), Bil Nsongo (F), Yeremay Hernández (LM), José María Giménez (CD-R), Miguel Loureiro (CD-L), Lorenzo Amatucci (RM), Ximo Navarro (RB), David Mella (AM-R)
 - Barcelona: Lamine Yamal (RF), Joan García (G), Pedri (LM), Fermín López (RM), Gerard Martín (CD-L), Raphinha (F), Pau Cubarsí (CD-R), João Cancelo (LB), Eric García (RB), Rodri (CM), Anthony Gordon (LM)
 
@@ -43,10 +43,10 @@
 
 ## Noticias de la semana
 - Deportivo 2026-11-27 ['regreso'] Adrià Altimira reivindica al Dépor antes de recibir al Barça: "Nos merecemos estar en Primera y lo vamos a demostrar"
+- Deportivo 2026-11-29 [] A qué hora es el Deportivo - Barcelona: horario y dónde ver hoy en TV y online el partido de LaLiga EA Sports
 - Deportivo 2026-11-29 [] El partido más 'difícil' de Casadó
 - Deportivo 2026-11-28 [] Deportivo - Barcelona: El Barça se rearma
 - Deportivo 2026-11-28 [] Alineaciones probables de Dépor y Barça para el partido de la jornada 14 de LaLiga EA Sports
-- Deportivo 2026-11-27 [] Antonio Hidalgo avisa al Barça: "“Todos los equipos tienen puntos débiles”
 - Barcelona 2026-11-25 ['sanción'] Barcelona to appeal Fermín López's two-match ban - sources
 - Barcelona 2026-11-23 ['lesión'] Lamine Yamal out of Barcelona's Champions League game at Sabah
 - Barcelona 2026-11-26 [] Transfer rumors, news: Barça, Madrid jockey for position in Erling Haaland chase

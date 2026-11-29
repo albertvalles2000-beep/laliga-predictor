@@ -262,12 +262,23 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     return df[cols].reset_index(drop=True)
 
 
-def ingest(refresh: bool = True, with_context: bool = True) -> pd.DataFrame:
+CONTEXT_MAX_AGE_H = 6
+
+
+def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False) -> pd.DataFrame:
+    """quick=True (prepartido): reutiliza el contexto pesado si tiene menos de 6 h."""
+    import time as _t
     df = build_matches(refresh_current=refresh)
     if with_context:
         try:
             from . import context, news
-            ctx = context.build(df, current_season_start())
+            stamp = config.RAW_DIR / "cache" / "context.stamp"
+            fresh = quick and stamp.exists() and _t.time() - stamp.stat().st_mtime < CONTEXT_MAX_AGE_H * 3600
+            ctx = db.load_table("context") if fresh else None
+            if ctx is None:
+                ctx = context.build(df, current_season_start())
+                stamp.parent.mkdir(parents=True, exist_ok=True)
+                stamp.write_text(pd.Timestamp.now().isoformat())
             if "referee" in ctx:
                 ref = dict(zip(ctx.match_id, ctx.referee))
                 df["referee"] = df["referee"].where(df["referee"].notna(), df.match_id.map(ref))

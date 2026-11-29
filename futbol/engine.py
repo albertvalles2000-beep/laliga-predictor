@@ -119,7 +119,14 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
     if ml is None:
         train = feats[feats.played & (feats.date < ref_date) &
                       (feats.season.str[:4].astype(int) >= config.FIRST_TRAIN_SEASON)]
-        ml = MLModels().fit(train, ref_date)
+        from . import cache
+        from .ml import TARGET_GROUPS
+        k = cache.key("ml-v2", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
+                      len(train.columns), sorted(TARGET_GROUPS.items()))
+        ml = cache.get("ml", k)
+        if ml is None:
+            ml = MLModels().fit(train, ref_date)
+            cache.put("ml", k, ml)
     teams = sorted(set(targets_df.home) | set(targets_df.away))
     dc = DixonColes().fit(matches, ref_date, current_teams=teams)
     rows = blend(dc_predict(dc, targets_df), ml.predict(targets_df), weights)
@@ -332,11 +339,11 @@ def settled_history() -> pd.DataFrame:
 
 def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, store: bool = True,
                      lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None,
-                     match_filter: str | None = None):
+                     match_filter: str | None = None, lineup_hours: float = 3.0):
     matches = db.load_matches()
     try:   # once confirmado de los partidos inminentes: entra en las variables de jugadores/duelos
         from . import espn
-        lineups = espn.confirmed_lineups(matches[~matches.played], hours=3.0 if not match_filter else 6.0)
+        lineups = espn.confirmed_lineups(matches[~matches.played], hours=6.0 if match_filter else lineup_hours)
     except Exception:
         lineups = {}
     feats = build_features(matches, lineups=lineups)
@@ -368,9 +375,17 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         target = pending[pending.matchday == pending.matchday.min()]
     ref = min(target.date.min(), today)
     rows, ml, dc = train_and_predict(feats, matches, target, ref, weights)
-    hist = settled_history()
-    cal = learning.fit_calibrators(hist) if not hist.empty else {}
-    rel = learning.reliability(hist) if not hist.empty else None
+    from . import cache
+    nset = db.query("SELECT COUNT(*) n, MAX(created_at) m FROM catalog WHERE result IS NOT NULL").iloc[0]
+    kc = cache.key("cal-v1", int(nset.n), nset.m)
+    cr = cache.get("calibracion", kc)
+    if cr is None:
+        hist = settled_history()
+        cal = learning.fit_calibrators(hist) if not hist.empty else {}
+        rel = learning.reliability(hist) if not hist.empty else None
+        cache.put("calibracion", kc, (cal, rel))
+    else:
+        cal, rel = cr
     fh, fa = half_fractions(matches, ref)
     bh = db.load_predictions()
     bh = bh[(bh.model == "blend") & bh.market.isin(["1X2", "OU25"])].sort_values("created_at") \
@@ -405,7 +420,11 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         if PR is not None and not PR.empty:
             hist = PR[PR.minutes.notna()] if "minutes" in PR else PR.iloc[0:0]
             hist = hist.merge(matches[["match_id", "season"]], on="match_id")
-            PM = pmk.train_live(pmk.assemble(hist, feats), hist.season)
+            kp = cache.key("pm-v1", len(hist), hist.match_id.iloc[-1] if len(hist) else "")
+            PM = cache.get("player_markets", kp)
+            if PM is None:
+                PM = pmk.train_live(pmk.assemble(hist, feats), hist.season)
+                cache.put("player_markets", kp, PM)
             up = PR[PR.match_id.isin(set(target.match_id))]
             if not up.empty:
                 player_tbl = pmk.predict_calibrated(PM, pmk.assemble(up, feats))

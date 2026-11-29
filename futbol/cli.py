@@ -109,7 +109,7 @@ def leg_text(l: dict) -> str:
     return lab
 
 
-def print_predictions(res, show_markets: bool = False):
+def print_predictions(res, show_markets: bool = False, only=None):
     target, c = res["target"], res["catalog"]
     lo, hi = res["range"]
     print(f"\nDatos con resultados hasta {res['last_played']:%Y-%m-%d}. Peso modelo/mercado: "
@@ -117,7 +117,8 @@ def print_predictions(res, show_markets: bool = False):
     if res["stale_count"]:
         print(f"⚠  {res['stale_count']} partidos pasados sin resultado en la fuente todavía.")
     info = target.set_index("match_id")
-    for mid, r in info.sort_values(["date", "time"]).iterrows():
+    show = info if only is None else info[info.index.isin(set(only))]
+    for mid, r in show.sort_values(["date", "time"]).iterrows():
         cm = c[c.match_id == mid]
         d = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob)}
         print(f"\n{r.date:%a %d/%m} {r.time if isinstance(r.time, str) else '':>5}  J{int(r.matchday)}  "
@@ -171,15 +172,43 @@ def cmd_predict(args):
 
 
 def cmd_prepartido(args):
-    print("Actualizando datos (horarios, cuotas) y bajas…")
-    cmd_ingest(args)
-    res = engine.predict_upcoming(days_ahead=10 if args.partido else 2,
-                                  hours_ahead=None if args.partido else args.horas,
-                                  lo=args.cuota_min, hi=args.cuota_max, match_filter=args.partido)
-    if res is None or res.get("empty"):
-        print("No hay partidos que encajen." if args.partido else f"No hay partidos en las próximas {args.horas} horas.")
+    print("Actualizando datos (resultados, cuotas, once, noticias)…")
+    t0 = time.time()
+    df = ingest.ingest(refresh=True, quick=True)
+    bajas.expire(df)
+    print(f"Datos listos en {time.time() - t0:.0f}s")
+    res = engine.predict_upcoming(days_ahead=10, lo=args.cuota_min, hi=args.cuota_max,
+                                  lineup_hours=6.0 if args.partido else args.horas)
+    if res is None:
+        print("No hay partidos pendientes.")
         return
-    print_predictions(res)
+    tgt = res["target"]
+    if args.partido:
+        q = args.partido.lower()
+        sel = tgt[(tgt.match_id.str.lower() == q) | tgt.home.str.lower().str.contains(q, regex=False) |
+                  tgt.away.str.lower().str.contains(q, regex=False)].head(1)
+    else:
+        ko = recap.kickoff_utc(tgt)
+        now = pd.Timestamp.now(tz="UTC")
+        sel = tgt[((ko >= now - pd.Timedelta(hours=1)) & (ko <= now + pd.Timedelta(hours=args.horas))).to_numpy()]
+    print(f"Predicción lista en {time.time() - t0:.0f}s")
+    if sel.empty:
+        print("No hay partidos que encajen.")
+    else:
+        print_predictions(res, only=list(sel.match_id))
+        # dossier del analista en la misma pasada (once confirmado incluido)
+        from . import analyst
+        from .features import LAST
+        state = {"matches": db.load_matches(), "feats": res["feats"], "an": LAST.get("an"), "lineups": LAST.get("lineups", {})}
+        out = config.DATA_DIR / "dossiers"
+        out.mkdir(parents=True, exist_ok=True)
+        for mid in sel.match_id:
+            D, txt = analyst.dossier(mid, state)
+            (out / f"{mid}.json").write_text(json.dumps(D, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+            (out / f"{mid}.md").write_text(txt, encoding="utf-8")
+            print(f"Dossier: data/dossiers/{mid}.md")
+    from . import report
+    print(f"Panel: {report.build_report(res=res, lo=args.cuota_min, hi=args.cuota_max)} ({time.time() - t0:.0f}s en total)")
     if not args.no_guardar:
         persist(f"Prepartido {args.partido or ''} {pd.Timestamp.now():%d/%m %H:%M}".strip())
 
@@ -394,7 +423,7 @@ def cmd_update(args):
 
 def cmd_report(args):
     from . import report
-    path = report.build_report(days_ahead=args.dias, lo=args.cuota_min, hi=args.cuota_max)
+    path = report.build_report(days_ahead=args.dias, lo=args.cuota_min, hi=args.cuota_max, fast=args.rapido)
     print(f"Panel generado: {path}")
 
 
@@ -430,7 +459,9 @@ def main(argv=None):
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
-    s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_report)
+    s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s)
+    s.add_argument("--rapido", action="store_true", help="re-pinta con la última predicción (tras escribir una previa)")
+    s.set_defaults(f=cmd_report)
     args = p.parse_args(argv)
     if store.restore_if_needed():
         print("Memoria restaurada desde data/store (entorno nuevo).")
