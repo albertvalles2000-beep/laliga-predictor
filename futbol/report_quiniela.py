@@ -1,0 +1,133 @@
+"""Pestaña «Quiniela»: tablero de la jornada, análisis de la quiniela del usuario e historial.
+Bebe de las dos ligas (predicciones y resultados de Primera y Segunda)."""
+from __future__ import annotations
+
+import html
+
+import pandas as pd
+
+from . import config, quiniela
+from .report import CSS, league_switch, slug
+
+e = html.escape
+pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
+OUT = config.ROOT / "reports" / "quiniela" / "panel.html"
+
+
+def _link(r: dict) -> str:
+    name = f"{e(r['local'])} – {e(r['visitante'])}"
+    url = config.PANEL_URLS.get(r.get("liga") or "")
+    return f'<a href="{e(url)}#{slug(r["match_id"])}" target="_top">{name}</a>' if url and r.get("match_id") else name
+
+
+def board_html(B: dict, A: dict) -> str:
+    rows = []
+    for i, r in enumerate(B["partidos"]):
+        lg = {"1": "1ª", "2": "2ª"}.get(r.get("liga"), "–")
+        real = A["real"][i] if i < len(A["real"]) else None
+        if not r.get("p"):
+            rows.append(f"<tr><td>{r['n']}</td><td class='l'>{e(r['local'])} – {e(r['visitante'])}</td><td colspan='5' class='l nd'>sin pronóstico</td></tr>")
+            continue
+        sel = set(r.get("signo", "")) if r["n"] <= 14 else set()
+        cells = "".join(f"<td class='{'qs' if k in sel else ''}{' qr' if real == k else ''}'>{pct(r['p'][j])}</td>" for j, k in enumerate("1X2"))
+        sg = (f"<b>{e(r['signo'])}</b>" + (" <span class='nd'>doble</span>" if r.get("tipo") == "doble" else "")) if r["n"] <= 14 else "Pleno"
+        res = "" if real is None else (f"<span class='{'res-win' if real in sel else 'res-lose'}'>{real}</span>" if r["n"] <= 14 else real)
+        rows.append(f"<tr><td>{r['n']}</td><td class='l'><span class='chip small'>{lg}</span> {_link(r)}</td>{cells}<td class='l'>{sg}</td><td>{res}</td></tr>")
+    al = B["aciertos"].get("al_menos", {})
+    tiles = "".join(f"<div class='stat'><span class='v'>{pct(al.get(k))}</span><span class='l'>{k} o más aciertos</span></div>"
+                    for k in sorted(al, reverse=True)[:4])
+    ours = A.get("nuestra")
+    res_line = (f"<p class='an-p'>Con los resultados: <b>{ours['aciertos']} de {ours['jugados']}</b> aciertos en los partidos ya jugados"
+                f"{'' if ours['jugados'] == 14 else ' (faltan partidos por jugar)'}.</p>") if ours and A["jugados"] else ""
+    pl = B.get("pleno")
+    pleno = (f"<p class='an-p'><b>Pleno al 15</b>: " + " · ".join(f"{e(c)} {pct(p)}" for c, p in pl)
+             + (f" · resultado: <b>{e(A['pleno_real'])}</b>" if A.get("pleno_real") else "") + "</p>") if pl else ""
+    return f"""<p class='note'>{B['dobles']} dobles · {B['apuestas']} apuestas · aciertos esperados {B['aciertos']['esperados']:.1f} de {B['aciertos']['n']}
+{(' · <a href="' + e(B['fuente']) + '" target="_blank" rel="noopener">lista oficial</a>') if B.get('fuente') else ''}</p>
+<div class="tbl-wrap"><table class="qtab"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th class="l">Propuesta</th><th>Real</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>{res_line}
+<div class="stat-row mini">{tiles}</div>{pleno}
+<p class="note">Probabilidades de los análisis de Primera y Segunda (toca un partido para ver su ficha). En verde, los signos propuestos;
+subrayado, el resultado. Los dobles van donde más sube la probabilidad de acertar los 14. Acertar 14 es muy improbable incluso con
+dobles: tómalo como orientación, no como garantía.</p>"""
+
+
+def ticket_html(B: dict, A: dict, T: dict | None) -> str:
+    if not T:
+        return ("<p class='note'>Aún no tengo tu quiniela de esta jornada. Mándamela en el chat (foto del boleto o los 14 signos "
+                "y el Pleno) y aparecerá aquí analizada: probabilidad de cada signo según los análisis, aciertos esperados, y "
+                "después de la jornada, en qué partidos estuviste cerca.</p>")
+    out = []
+    for k, col in enumerate(A["mias"], 1):
+        rows = "".join(
+            f"<tr><td>{x['n']}</td><td class='l'>{_link(B['partidos'][x['n'] - 1])}</td><td><b>{e(x['signo'])}</b></td>"
+            f"<td>{pct(x['p'])}{' <span class=nd>contra el análisis</span>' if x['contra'] else ''}</td>"
+            f"<td>{'' if x['real'] is None else x['real']}</td>"
+            f"<td>{'' if x['hit'] is None else ('<span class=res-win>✓</span>' if x['hit'] else '<span class=res-lose>✗</span>')}</td></tr>"
+            for x in col["filas"])
+        ev = ", ".join(f"{x['n']} ({e(B['partidos'][x['n'] - 1]['local'])}: salió {x['real']} con {pct(x['p_real'])})" for x in col["evitables"])
+        su = ", ".join(f"{x['n']} ({x['real']} con {pct(x['p_real'])})" for x in col["sorpresas"])
+        p14_txt = f" (probabilidad de 14: {pct(col['p14'])})" if col.get("p14") is not None else ""
+        summary = (f"<p class='an-p'><b>{col['aciertos']} aciertos de {col['jugados']}</b> partidos jugados · antes de la jornada esperábamos "
+                   f"{col['esperados']:.1f} con esta columna{p14_txt}.</p>")
+        if A["jugados"]:
+            summary += (f"<p class='an-p'>Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): {ev or 'ninguno'}.</p>"
+                        f"<p class='an-p'>Sorpresas (el resultado tenía menos de un 20 %): {su or 'ninguna'}.</p>")
+            ours = A.get("nuestra")
+            if ours:
+                summary += f"<p class='an-p'>La propuesta del análisis ({B['dobles']} dobles) llevaba {ours['aciertos']} aciertos.</p>"
+        out.append(f"""<div class="panel"><h3>Columna {k} · {col['apuestas']} apuesta{'s' if col['apuestas'] != 1 else ''}</h3>{summary}
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th class="l">Partido</th><th>Tu signo</th><th>Prob.</th><th>Real</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></div>""")
+    if T.get("pleno"):
+        out.append(f"<p class='an-p'>Tu Pleno al 15: <b>{e(T['pleno'])}</b>{(' · resultado ' + e(A['pleno_real'])) if A.get('pleno_real') else ''}.</p>")
+    return "".join(out)
+
+
+def history_html(W: list[dict]) -> str:
+    rows = []
+    for w in W:
+        A, B = w["analisis"], w["tablero"]
+        mine = A["mias"][0] if A["mias"] else None
+        ours = A.get("nuestra")
+        rows.append(f"<tr><td class='l'>{e(w['fecha'])}</td><td>{e(str(B.get('jornada') or '–'))}</td>"
+                    f"<td>{(str(mine['aciertos']) + '/' + str(mine['jugados'])) if mine and A['jugados'] else '–'}</td>"
+                    f"<td>{(str(ours['aciertos']) + '/' + str(ours['jugados'])) if ours and A['jugados'] else '–'}</td>"
+                    f"<td>{B['aciertos']['esperados']:.1f}</td></tr>")
+    if not rows:
+        return "<p class='note'>Aún no hay jornadas guardadas.</p>"
+    return ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Fecha</th><th>Jornada</th><th>Tu quiniela</th><th>Propuesta</th>"
+            "<th>Esperados</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
+
+
+def build() -> str:
+    W = quiniela.weeks()
+    cur = W[0] if W else None
+    if cur:
+        B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
+        head = f"Jornada {B.get('jornada') or '–'} · {cur['fecha']}"
+        body = (f"<section><div class='sec-head'><h2>Tablero de la jornada</h2></div>{board_html(B, A)}</section>"
+                f"<section><div class='sec-head'><h2>Tu quiniela</h2></div>{ticket_html(B, A, T)}</section>")
+    else:
+        head = "Sin jornada cargada"
+        body = ("<section><p class='note'>La lista oficial de la jornada se carga el viernes por la mañana (tarea automática). "
+                "Entonces aparecerá aquí el tablero con los 15 partidos, los 4 dobles y el Pleno al 15. Si quieres que analice tu "
+                "quiniela, mándamela en el chat.</p></section>")
+    page = f"""<title>Laboratorio Quiniela</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>{CSS}</style>
+<div class="wrap"><div id="inicio">
+<header>
+  <nav class="lg-switch" aria-label="Elegir pestaña">{league_switch("q")}</nav>
+  <span class="eyebrow">Quiniela · {e(head)}</span>
+  <h1>Laboratorio Quiniela</h1>
+  <p class="lede">Los 15 partidos de la jornada con las probabilidades de los análisis de Primera y Segunda, y el análisis de tu quiniela.</p>
+  <div class="chips small"><span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span></div>
+</header>
+{body}
+<section><div class="sec-head"><h2>Historial</h2><p>Aciertos de cada jornada (sobre los partidos jugados).</p></div>{history_html(W)}</section>
+</div></div>"""
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(page, encoding="utf-8")
+    return str(OUT)
