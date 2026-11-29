@@ -25,8 +25,10 @@ MODEL = config.DATA_DIR / "b365_modelo.json"
 USER = config.DATA_DIR / "b365_usuario.json"
 GRID = np.array([0.02, 0.05, 0.08, 0.12, 0.17, 0.23, 0.30, 0.38, 0.46, 0.55, 0.65, 0.75, 0.85, 0.95])
 # factor extra sobre la curva por familia de mercado, antes de ver cuotas del usuario
-PRIOR = {"principal": 1.0, "goles": 1.01, "equipo": 1.03, "corners": 1.04, "tarjetas": 1.05, "tiros": 1.06,
-         "faltas": 1.06, "mitades": 1.03, "marcador": 1.10, "jugador": 1.08, "crear_apuesta": 1.05, "otros": 1.04}
+# Margen extra de bet365 sobre la curva de 1X2/goles, por familia (a priori; se corrige con las cuotas reales
+# que apunta el usuario). En mercados secundarios y de jugador bet365 cobra bastante más que en el 1X2.
+PRIOR = {"principal": 1.0, "goles": 1.03, "equipo": 1.06, "corners": 1.09, "tarjetas": 1.10, "tiros": 1.12,
+         "faltas": 1.12, "mitades": 1.06, "marcador": 1.20, "jugador": 1.15, "crear_apuesta": 1.0, "otros": 1.08}
 PRIOR_N = 6          # peso del factor a priori, en «cuotas vistas»
 
 
