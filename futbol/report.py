@@ -117,6 +117,7 @@ footer { color: var(--muted); font-size: 13px; display: grid; gap: 6px; max-widt
 .pick { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; font-size: 13px;
   padding: 6px 0; border-top: 1px solid var(--line); }
 .pick .sel { min-width: 0; }
+.pick .mine { grid-column: 1 / -1; }
 .pick .num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pick .odds { font-family: var(--mono); color: var(--muted); white-space: nowrap; font-size: 12px; }
 .tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
@@ -145,6 +146,15 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
   border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 32px; }
 .cb-ctl button:hover { border-color: var(--accent); color: var(--accent); }
 .cb-msg { font-size: 12px; color: var(--muted); }
+.mine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; border-top: 1px dashed var(--line); padding-top: 8px; font-size: 13px; }
+.mine label { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.mine input { width: 70px; font: 600 14px var(--mono); padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--bg); color: var(--fg); }
+.mine input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mine output { font-weight: 600; }
+.mine.good output { color: var(--good); } .mine.bad output { color: var(--bad); } .mine.even output { color: var(--muted); }
+.mine.compact { border: 0; padding: 0; gap: 4px 6px; font-size: 12px; justify-content: flex-end; }
+.mine.compact input { width: 54px; font-size: 12px; padding: 3px 5px; }
 .cb-ex { display: flex; flex-wrap: wrap; gap: 6px; }
 .cb-ex button { font: 12px var(--body); border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px;
   padding: 3px 9px; cursor: pointer; text-decoration: line-through; }
@@ -416,7 +426,11 @@ def match_views(res) -> tuple[str, str]:
         k = ko_es.get(r.match_id)
         hour = f"{k:%H:%M}" if isinstance(r.time, str) and r.time and k is not None and k is not pd.NaT else ""
         when = fdate(r.date) + (f" · {hour} (hora peninsular)" if hour else "")
-        odds = "" if pd.isna(r.bet_h) else f"cuotas {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
+        b3 = [getattr(r, k, np.nan) for k in ("b365_h", "b365_d", "b365_a")]
+        if all(v == v and v is not None for v in b3):
+            odds = f"bet365 {b3[0]:.2f} · {b3[1]:.2f} · {b3[2]:.2f}"
+        else:
+            odds = "" if pd.isna(r.bet_h) else f"cuotas (media) {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
         bj = res["bajas"].get(r.match_id, [])
         lu_status = res.get("lineups", {}).get(r.match_id)
         confirmed = r.match_id in LAST.get("lineups", {})
@@ -476,7 +490,8 @@ def match_views(res) -> tuple[str, str]:
             f"<div class='pick'><span class='sel'>{e(_sel_label(x.market, x.outcome))}</span>"
             f"<span class='num'>{pct(x.prob)}</span>"
             f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
-            f"{'cuota' if x.odds_src == 'real' else 'est.'} {x.odds:.2f}</span></span></div>" for x in sp.itertuples())
+            f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else 'est.'} {x.odds:.2f}</span></span>"
+            f"{_mine(x.prob, True)}</div>" for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
@@ -518,6 +533,13 @@ def match_views(res) -> tuple[str, str]:
     return "\n".join(rows), "\n".join(details)
 
 
+def _mine(p: float, compact: bool = False) -> str:
+    """Casilla «tu cuota»: el usuario escribe la cuota de su casa (bet365) y ve si compensa."""
+    return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
+            f'<input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" '
+            f'aria-label="Cuota de bet365"></label><output></output></span>')
+
+
 def _leg_x(key: str) -> str:
     return (f'<button type="button" class="leg-x" data-key="{e(key)}" title="Quitar esta selección" '
             f'aria-label="Quitar {e(key)}">✕</button>')
@@ -541,7 +563,7 @@ def sgp_html(lst: list[dict], gid: str | None = None) -> str:
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
-  {legs}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'])}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota estimada con el margen típico de "
             "«crear apuesta»: compárala con la de tu casa.</p>")
@@ -651,7 +673,7 @@ def combos_html(res) -> str:
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
   <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
-  {legs}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'])}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
 
@@ -856,6 +878,19 @@ JS = r"""
 </script>
 <script>
 (() => {
+  // «Tu cuota»: valor esperado con la cuota que ve el usuario en su casa
+  document.addEventListener("input", ev => {
+    const inp = ev.target.closest(".mine input"); if (!inp) return;
+    const box = inp.closest(".mine"), out = box.querySelector("output"), p = parseFloat(box.dataset.p);
+    const q = parseFloat(String(inp.value).replace(",", "."));
+    box.classList.remove("good", "bad", "even");
+    if (!(q > 1)) { out.textContent = ""; return; }
+    const ev_ = p * q - 1, pc = Math.round(Math.abs(ev_) * 100), min = (1 / p).toFixed(2);
+    const short = box.classList.contains("compact");
+    if (ev_ >= 0.03) { box.classList.add("good"); out.textContent = short ? `✓ +${pc}%` : `✓ Merece la pena: +${pc}% de valor esperado (mínimo ${min})`; }
+    else if (ev_ > -0.03) { box.classList.add("even"); out.textContent = short ? "≈ justa" : `≈ Cuota justa: ni ganas ni pierdes a la larga (mínimo ${min})`; }
+    else { box.classList.add("bad"); out.textContent = short ? `✗ −${pc}%` : `✗ No compensa: −${pc}% esperado. Necesitas al menos ${min}`; }
+  });
   const LAD = {};
   document.querySelectorAll('script[id^="lad-"]').forEach(sc => { try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
   const pct = p => (100 * p).toFixed(0) + "%";
@@ -865,7 +900,8 @@ JS = r"""
     `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
   const comboHtml = (o, eyebrow) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
-    ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>`;
+    ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
+    <span class="mine" data-p="${o.prob}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output></span>`;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
   const exHtml = (box, ex, redraw) => {
     box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
