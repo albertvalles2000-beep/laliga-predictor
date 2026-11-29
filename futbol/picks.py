@@ -245,8 +245,7 @@ SGP_GOALS_GROUPS = {"Resultado": "res", "Hándicap": "res", "Goles": "goles", "G
 SGP_OTHER_GROUPS = {"Córners": "cor", "Tarjetas": "tar", "Tiros": "tir", "Faltas": "fal"}
 
 
-def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_group: int = 2,
-                      max_legs: int = 4) -> list[dict]:
+def _sgp_found(cm: pd.DataFrame, max_legs: int = 4) -> list[tuple[float, list]]:
     """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
     conservadora, equilibrada, ambiciosa), la más probable de cada tramo.
     Probabilidad conjunta EXACTA para las selecciones de goles/resultado/mitades (se calculan
@@ -305,6 +304,22 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
         rec(i + 1, legs)
 
     rec(0, [])
+    return found
+
+
+def _clean(legs: list) -> list:
+    return [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
+
+
+def _sgp_odds(j: float) -> float:
+    return float(1 / (j * (1 + SGP_MARGIN)))
+
+
+def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_group: int = 2,
+                      max_legs: int = 4, found: list | None = None) -> list[dict]:
+    """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
+    conservadora, equilibrada, ambiciosa), la más probable de cada tramo (ver _sgp_found)."""
+    found = _sgp_found(cm, max_legs) if found is None else found
     out = []
     for name, a, b in profile_bands(lo, hi):
         band = [(j, legs) for j, legs in found if a <= 1 / (j * (1 + SGP_MARGIN)) < b
@@ -312,8 +327,90 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
         if not band:
             continue
         j, legs = max(band, key=lambda x: x[0])
-        clean = [{k: v for k, v in l.items() if not k.startswith("_") and k not in ("grp", "event")} for l in legs]
+        clean = _clean(legs)
         out.append({"legs": clean, "odds": float(1 / (j * (1 + SGP_MARGIN))), "prob": float(j), "fair": float(1 / j),
                     "perfil": name, "tramo": (round(a, 2), round(b, 2)), "mismo_partido": True,
                     "prob_si_independientes": float(np.prod([l["prob"] for l in legs]))})
+    return out
+
+
+# Escalera de cuotas objetivo para el generador «a la carta» del panel (más / menos riesgo)
+LADDER = [1.3, 1.4, 1.5, 1.65, 1.8, 2.0, 2.25, 2.5, 2.8, 3.2, 3.6, 4.0, 4.5, 5.0, 6.0, 7.0, 8.5, 10.0]
+
+
+def _ladder_bands():
+    """Cada cuota objetivo t cubre [t, siguiente): la combinada propuesta paga al menos lo pedido."""
+    t = LADDER
+    return list(zip(t, t, t[1:] + [t[-1] * 1.2]))
+
+
+def _pick_diverse(cands: list, key, k: int = 3) -> list:
+    """Las k más probables, evitando repetir más de la mitad de las selecciones de otra ya elegida."""
+    out = []
+    for c in cands:
+        ids = key(c)
+        if any(len(ids & key(o)) > len(ids) / 2 for o in out):
+            continue
+        out.append(c)
+        if len(out) == k:
+            break
+    return out
+
+
+def _leg_json(l: dict, with_match: bool = False) -> list:
+    lab = mk.label(l["market"], l["outcome"])
+    if with_match:
+        lab = f"{l.get('home', '')} - {l.get('away', '')}: {lab}" if l.get("home") else lab
+    return [lab, round(float(l["prob"]), 3)]
+
+
+def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 3) -> list[dict]:
+    """Para cada cuota objetivo de LADDER, hasta k combinadas del mismo partido distintas, las más probables."""
+    found = _sgp_found(cm) if found is None else found
+    out = []
+    for t, a, b in _ladder_bands():
+        band = sorted([(j, legs) for j, legs in found if a <= _sgp_odds(j) < b], key=lambda x: -x[0])
+        sel = _pick_diverse(band, lambda x: frozenset((l["market"], l["outcome"]) for l in x[1]), k)
+        if sel:
+            out.append({"t": t, "o": [{"odds": round(_sgp_odds(j), 2), "prob": round(j, 4),
+                                       "legs": [_leg_json(l) for l in legs]} for j, legs in sel]})
+    return out
+
+
+def sgp_both(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0) -> tuple[list[dict], list[dict]]:
+    found = _sgp_found(cm)
+    return same_match_combos(cm, lo, hi, found=found), sgp_ladder(cm, found)
+
+
+def combo_ladder(pool: pd.DataFrame, k: int = 3, per_match: int = 4, max_legs: int = 4) -> list[dict]:
+    """Escalera de combinadas entre partidos (una selección por partido) para el generador del panel."""
+    if pool.empty:
+        return []
+    cands = {mid: g.sort_values("prob", ascending=False).head(per_match).to_dict("records")
+             for mid, g in pool.groupby("match_id")}
+    mids = sorted(cands, key=lambda m: -cands[m][0]["prob"])[:12]
+    bands = _ladder_bands()
+    top = bands[-1][2]
+    found = []
+
+    def dfs(i, legs, odds, logp):
+        if len(legs) >= 2:
+            found.append((logp, list(legs), odds))
+        if i == len(mids) or len(legs) == max_legs:
+            return
+        for leg in cands[mids[i]]:
+            if odds * leg["odds"] <= top:
+                legs.append(leg)
+                dfs(i + 1, legs, odds * leg["odds"], logp + np.log(leg["prob"]))
+                legs.pop()
+        dfs(i + 1, legs, odds, logp)
+
+    dfs(0, [], 1.0, 0.0)
+    out = []
+    for t, a, b in bands:
+        band = sorted([x for x in found if a <= x[2] < b], key=lambda x: -x[0])
+        sel = _pick_diverse(band, lambda x: frozenset((l["match_id"], l["market"], l["outcome"]) for l in x[1]), k)
+        if sel:
+            out.append({"t": t, "o": [{"odds": round(float(o), 2), "prob": round(float(np.exp(lp)), 4),
+                                       "legs": [_leg_json(l, True) for l in legs]} for lp, legs, o in sel]})
     return out
