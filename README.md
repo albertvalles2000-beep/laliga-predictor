@@ -64,6 +64,23 @@ Todas se calculan **solo con información anterior al partido** (no hay fuga de 
 El **backtest walk-forward** simula todo esto desde 2015/16: cada jornada se predice
 usando solo lo ocurrido antes, como si fuera en vivo.
 
+## Entorno del partido
+
+| Información | Fuente | Uso |
+|---|---|---|
+| Árbitro de cada partido (97 % desde 2000) | BDFutbol | Variables de árbitro (tarjetas, faltas, % victorias locales) en los modelos de tarjetas, faltas y rojas |
+| Árbitro designado de la próxima jornada | Noticias de la designación (lo registra el pre-partido) | `python -m futbol arbitro "Valencia" "Alberola Rojas"` |
+| Calendario real en todas las competiciones | ESPN (Liga, Champions, Europa, Conference, Copa, Supercopa) | Descanso real, carga de partidos, Europa antes/después, km de viaje; en córners, tarjetas y faltas |
+| Distancia de viaje | Geocodificación de Open-Meteo | km del visitante y km en 14 días |
+| Clima a la hora del partido | Open-Meteo (histórico y previsión) | Se muestra en el panel; se completa poco a poco (cupo diario gratuito) |
+| Noticias de la semana | Marca (RSS por equipo) y ESPN | Panel + señales (lesión, sanción, entrenador…); el pre-partido registra bajas confirmadas |
+
+Cada bloque entra solo en los modelos donde mejora fuera de muestra (entreno 2005-22, prueba
+2022-26): el árbitro mejora tarjetas (-1,3 %) y faltas (-2,9 %); el calendario mejora córners;
+ninguno mejora 1X2 ni goles, así que ahí no se usan. Fuentes descartadas por prohibir el acceso
+automático: Google News, LaLiga (robots.txt), Transfermarkt, FBref, AS, BeSoccer; Understat ya
+no publica los datos en sus páginas públicas.
+
 ## Alineaciones y bajas
 
 **Automático (ESPN):** cuando se publica el once confirmado (~1 h antes), el sistema detecta qué

@@ -37,6 +37,29 @@ STATS = {
 }
 
 
+# Bloques de variables de contexto y en qué modelos entran. Validado fuera de muestra
+# (entreno 2005-22, prueba 2022-26): el árbitro mejora tarjetas (-1,3%) y faltas (-2,9%);
+# el calendario real/viajes mejora córners; ninguno mejora 1X2 ni goles (añaden ruido).
+GROUPS = {
+    "ref": lambda c: c.startswith("ref_"),
+    "cal": lambda c: any(k in c for k in ("rest_all", "next_all", "_euro", "games14_all", "euro30", "km14",
+                                          "trip_km", "travel_km")),
+    "wx": lambda c: c.startswith("wx_"),
+}
+TARGET_GROUPS = {
+    "result": set(), "over25": set(), "btts": set(),
+    "hcards": {"ref", "cal"}, "acards": {"ref", "cal"}, "fouls": {"ref", "cal"}, "reds": {"ref", "cal"},
+    "hc": {"cal"}, "ac": {"cal"}, "hst": set(), "ast": set(), "hs": set(), "as": set(),
+}
+
+
+def _group_of(col: str) -> str | None:
+    for g, f in GROUPS.items():
+        if f(col):
+            return g
+    return None
+
+
 def targets(df: pd.DataFrame) -> pd.DataFrame:
     t = pd.DataFrame(index=df.index)
     t["result"] = np.select([df.fthg > df.ftag, df.fthg == df.ftag], ["H", "D"], "A")
@@ -59,17 +82,21 @@ class MLModels:
         nn = train[cols].notna().sum()
         nu = train[cols].nunique()
         self.cols = [c for c in cols if nu[c] >= 2 and nn[c] >= 100]
-        X = train[self.cols].to_numpy(float)
+        # columnas de cada modelo: base + bloques de contexto que ese mercado ha demostrado aprovechar
+        self.cols_by = {name: [c for c in self.cols if _group_of(c) is None or _group_of(c) in grp]
+                        for name, grp in TARGET_GROUPS.items()}
         t = targets(train)
         age = (ref_date - train.date).dt.days.to_numpy(float)
         w = 0.5 ** (age / RECENCY_HALF_LIFE_DAYS)
+        Xc = lambda name: train[self.cols_by[name]].to_numpy(float)
         for name in ("result", "over25", "btts"):
-            self.models[name] = lgb.LGBMClassifier(**CLF_PARAMS).fit(X, t[name], sample_weight=w)
+            self.models[name] = lgb.LGBMClassifier(**CLF_PARAMS).fit(Xc(name), t[name], sample_weight=w)
         for name in STATS:
             y = t[name].to_numpy(float)
             ok = ~np.isnan(y)
             if ok.sum() < 500:
                 continue
+            X = Xc(name)
             m = lgb.LGBMRegressor(**REG_PARAMS).fit(X[ok], y[ok], sample_weight=w[ok])
             self.models[name] = m
             mu = m.predict(X[ok])
@@ -78,21 +105,21 @@ class MLModels:
 
     def predict(self, df: pd.DataFrame) -> pd.DataFrame:
         """Devuelve filas largas: match_id, market, outcome, value."""
-        X = df[self.cols].to_numpy(float)
+        Xc = lambda name: df[self.cols_by[name]].to_numpy(float)
         ids = df.match_id.to_numpy()
         out = []
         m = self.models["result"]
-        P = m.predict_proba(X)
+        P = m.predict_proba(Xc("result"))
         for k, cls in enumerate(m.classes_):
             out.append(pd.DataFrame({"match_id": ids, "market": "1X2", "outcome": cls, "value": P[:, k]}))
         for name, mk, pos, neg in (("over25", "OU25", "over", "under"), ("btts", "BTTS", "yes", "no")):
-            p = self.models[name].predict_proba(X)[:, 1]
+            p = self.models[name].predict_proba(Xc(name))[:, 1]
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": pos, "value": p}))
             out.append(pd.DataFrame({"match_id": ids, "market": mk, "outcome": neg, "value": 1 - p}))
         for name in STATS:
             if name in self.models:
                 out.append(pd.DataFrame({"match_id": ids, "market": "EXP", "outcome": name,
-                                         "value": self.models[name].predict(X)}))
+                                         "value": self.models[name].predict(Xc(name))}))
                 out.append(pd.DataFrame({"match_id": ids, "market": "DISP", "outcome": name,
                                          "value": self.alpha[name]}))
         return pd.concat(out, ignore_index=True)
@@ -100,8 +127,8 @@ class MLModels:
     def importances(self, df: pd.DataFrame, n_repeats=3) -> pd.Series:
         """Importancia por permutación del modelo 1X2 (qué variables pesan más)."""
         from sklearn.inspection import permutation_importance
-        X = df[self.cols].to_numpy(float)
+        X = df[self.cols_by["result"]].to_numpy(float)
         y = targets(df)["result"]
         r = permutation_importance(self.models["result"], X, y, scoring="neg_log_loss",
                                    n_repeats=n_repeats, random_state=0)
-        return pd.Series(r.importances_mean, index=self.cols).sort_values(ascending=False)
+        return pd.Series(r.importances_mean, index=self.cols_by["result"]).sort_values(ascending=False)

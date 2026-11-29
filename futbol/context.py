@@ -1,0 +1,358 @@
+"""Entorno del partido: árbitro, calendario real en todas las competiciones, viajes y clima.
+
+Fuentes (todas permiten el acceso automático según su robots.txt; nos identificamos con un
+User-Agent propio y cacheamos en disco para no repetir peticiones):
+  - BDFutbol: árbitro y estadio de cada partido de LaLiga (una página por temporada).
+  - ESPN: calendario de cada equipo en TODAS las competiciones (Liga, Champions, Europa League,
+    Conference, Copa, Supercopa) con la ciudad del estadio.
+  - Open-Meteo: geocodificación de ciudades y clima por hora (histórico y previsión).
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import time
+from html import unescape
+
+import numpy as np
+import pandas as pd
+import requests
+
+from . import config
+from .teams import canonical
+
+UA = "laliga-predictor/0.1 (proyecto personal de prediccion)"
+SESSION = requests.Session()
+SESSION.headers["User-Agent"] = UA
+CACHE = config.RAW_DIR / "context"
+
+
+def _get(url: str, name: str, max_age_s: float | None, kind: str = "json", pause: float = 0.5):
+    path = CACHE / name
+    if path.exists() and (max_age_s is None or time.time() - path.stat().st_mtime < max_age_s):
+        txt = path.read_text(encoding="utf-8")
+        return json.loads(txt) if kind == "json" else txt
+    for i in range(3):
+        try:
+            r = SESSION.get(url, timeout=40)
+            if r.status_code == 200:
+                CACHE.mkdir(parents=True, exist_ok=True)
+                txt = r.text
+                path.write_text(txt, encoding="utf-8")
+                time.sleep(pause)
+                return r.json() if kind == "json" else txt
+            if r.status_code in (403, 404, 405, 410):
+                return None
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(2 + 2 * i)
+    if path.exists():
+        txt = path.read_text(encoding="utf-8")
+        return json.loads(txt) if kind == "json" else txt
+    return None
+
+
+# ----------------------------------------------------------------------------
+# Árbitros y estadios (BDFutbol)
+# ----------------------------------------------------------------------------
+_ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
+_CELL = re.compile(r"<td[^>]*>(.*?)</td>", re.S)
+_TXT = lambda s: unescape(re.sub(r"<[^>]+>", " ", s)).strip()
+
+
+def bdfutbol_season(start_year: int, current: bool = False) -> pd.DataFrame:
+    code = f"{start_year}-{(start_year + 1) % 100:02d}"
+    html = _get(f"https://www.bdfutbol.com/es/t/t{code}.html", f"bdf_{code}.html",
+                12 * 3600 if current else None, kind="text", pause=2.0)
+    if not html:
+        return pd.DataFrame()
+    rows = []
+    for md, tr in re.findall(r"<tr[^>]*data-jornada='(\d+)'[^>]*>(.*?)</tr>", html, re.S):
+        tds = _CELL.findall(tr)
+        if len(tds) < 6:
+            continue
+        date = _TXT(tds[0])
+        if not re.match(r"\d{2}/\d{2}/\d{4}", date):
+            continue
+        ref_m = re.search(r"href='\.\./r/r(\d+)\.html'>([^<]+)<", tds[5])
+        rows.append({"date": pd.to_datetime(date, dayfirst=True), "home": canonical(_TXT(tds[1])),
+                     "away": canonical(_TXT(tds[3])), "stadium": _TXT(tds[4]),
+                     "referee": unescape(ref_m.group(2)).strip() if ref_m else None,
+                     "referee_id": ref_m.group(1) if ref_m else None, "matchday_bdf": int(md)})
+    return pd.DataFrame(rows)
+
+
+def referees(matches: pd.DataFrame, current_start: int) -> pd.DataFrame:
+    first = int(matches.season.str[:4].astype(int).min())
+    frames = [bdfutbol_season(y, current=(y >= current_start - 1)) for y in range(first, current_start + 1)]
+    df = pd.concat([f for f in frames if not f.empty], ignore_index=True)
+    return df
+
+
+# ----------------------------------------------------------------------------
+# Calendario en todas las competiciones (ESPN)
+# ----------------------------------------------------------------------------
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+OFFICIAL = {"LALIGA", "UEFA Champions League", "UEFA Europa League", "UEFA Europa Conference League",
+            "UEFA Conference League", "Copa del Rey", "Spanish Supercopa", "UEFA Super Cup",
+            "FIFA Club World Cup", "Spanish LALIGA", "LaLiga"}
+EURO = {"UEFA Champions League", "UEFA Europa League", "UEFA Europa Conference League", "UEFA Conference League",
+        "UEFA Super Cup", "FIFA Club World Cup"}
+
+
+def espn_team_ids(years: range) -> dict[str, str]:
+    ids = {}
+    for y in years:
+        d = _get(f"{ESPN}/esp.1/scoreboard?dates={y}&limit=1000", f"espn_sb_{y}.json",
+                 None if y < pd.Timestamp.today().year else 86400)
+        for e in (d or {}).get("events", []):
+            for c in e["competitions"][0]["competitors"]:
+                ids[canonical(c["team"]["displayName"])] = c["team"]["id"]
+    return ids
+
+
+def espn_schedules(teams_ids: dict[str, str], seasons: range, current_start: int) -> pd.DataFrame:
+    rows = []
+    for team, tid in teams_ids.items():
+        for y in seasons:
+            d = _get(f"{ESPN}/all/teams/{tid}/schedule?season={y}", f"espn_sched_{tid}_{y}.json",
+                     6 * 3600 if y >= current_start else None, pause=0.2)
+            for e in (d or {}).get("events", []):
+                lg = (e.get("league") or {}).get("name") or (e.get("league") or {}).get("abbreviation") or ""
+                comp = e["competitions"][0]
+                me = [c for c in comp["competitors"] if c["team"]["id"] == tid]
+                op = [c for c in comp["competitors"] if c["team"]["id"] != tid]
+                if not me or not op:
+                    continue
+                v = comp.get("venue") or {}
+                rows.append({"team": team, "date": pd.Timestamp(e["date"]).tz_convert(None), "competition": lg,
+                             "home": me[0].get("homeAway") == "home", "opponent": canonical(op[0]["team"]["displayName"]),
+                             "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")})
+    df = pd.DataFrame(rows).drop_duplicates(["team", "date"])
+    df["official"] = df.competition.isin(OFFICIAL) | df.competition.str.contains("LALIGA|Champions|Europa|Conference|Copa del Rey|Supercopa", case=False, regex=True)
+    df["euro"] = df.competition.isin(EURO) | df.competition.str.contains("Champions|Europa|Conference|Super Cup|Club World", case=False, regex=True)
+    return df[df.official].sort_values(["team", "date"]).reset_index(drop=True)
+
+
+# ----------------------------------------------------------------------------
+# Ciudades, distancias y clima (Open-Meteo)
+# ----------------------------------------------------------------------------
+TEAM_CITY = {
+    "Alavés": "Vitoria-Gasteiz", "Albacete": "Albacete", "Almería": "Almería", "Athletic Club": "Bilbao",
+    "Atlético de Madrid": "Madrid", "Barcelona": "Barcelona", "Real Betis": "Sevilla", "Cádiz": "Cádiz",
+    "Celta de Vigo": "Vigo", "Compostela": "Santiago de Compostela", "Córdoba": "Córdoba", "Eibar": "Eibar",
+    "Elche": "Elche", "Espanyol": "Cornellà de Llobregat", "Extremadura": "Almendralejo", "Getafe": "Getafe",
+    "Gimnàstic": "Tarragona", "Girona": "Girona", "Granada": "Granada", "Hércules": "Alicante", "Huesca": "Huesca",
+    "Deportivo": "A Coruña", "Las Palmas": "Las Palmas de Gran Canaria", "Leganés": "Leganés", "Lleida": "Lleida",
+    "Levante": "Valencia", "Logroñés": "Logroño", "Málaga": "Málaga", "Mallorca": "Palma", "Mérida": "Mérida",
+    "Murcia": "Murcia", "Numancia": "Soria", "Osasuna": "Pamplona", "Real Oviedo": "Oviedo", "Real Madrid": "Madrid",
+    "Recreativo": "Huelva", "Salamanca": "Salamanca", "Racing": "Santander", "Sevilla": "Sevilla",
+    "Real Sociedad": "San Sebastián", "Sporting Gijón": "Gijón", "Tenerife": "Santa Cruz de Tenerife",
+    "Valencia": "Valencia", "Valladolid": "Valladolid", "Rayo Vallecano": "Madrid", "Villarreal": "Villarreal",
+    "Xerez": "Jerez de la Frontera", "Zaragoza": "Zaragoza",
+}
+
+
+def geocode(city, country=None) -> tuple[float, float] | None:
+    if not isinstance(city, str) or not city.strip():
+        return None
+    country = country if isinstance(country, str) else None
+    key = re.sub(r"[^a-z0-9]+", "_", f"{city}_{country or ''}".lower())
+    d = _get(f"https://geocoding-api.open-meteo.com/v1/search?name={requests.utils.quote(city)}&count=5&language=es",
+             f"geo_{key}.json", None, pause=0.2)
+    res = (d or {}).get("results") or []
+    if country:
+        pref = [r for r in res if (r.get("country") or "").lower().startswith(country.lower()[:4])]
+        res = pref or res
+    if not res:
+        return None
+    return float(res[0]["latitude"]), float(res[0]["longitude"])
+
+
+def km(a, b) -> float:
+    if a is None or b is None:
+        return np.nan
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def team_coords() -> dict[str, tuple[float, float]]:
+    out = {}
+    for t, c in TEAM_CITY.items():
+        g = geocode(c, "España")
+        if g:
+            out[t] = g
+    return out
+
+
+WX_STATE = {"blocked": False}
+
+
+def _fetch_json(url: str):
+    if WX_STATE["blocked"]:
+        return None
+    for i in range(3):
+        try:
+            r = SESSION.get(url, timeout=90)
+            if r.status_code == 200:
+                return r.json()
+            if r.status_code == 429:
+                # cupo de Open-Meteo: si es el diario, se deja para la próxima ejecución
+                if "daily" in r.text.lower() or "day" in r.text.lower() or i == 2:
+                    WX_STATE["blocked"] = True
+                    return None
+                time.sleep(65)
+                continue
+            if r.status_code in (400, 403, 404):
+                return None
+        except (requests.RequestException, ValueError):
+            pass
+        time.sleep(5 + 5 * i)
+    return None
+
+
+WX_VARS = "temperature_2m,precipitation,wind_speed_10m"
+
+
+def weather_at(coord: tuple[float, float], kickoffs: pd.Series) -> pd.DataFrame:
+    """Clima en cada hora de inicio (UTC): temperatura, lluvia (3 h) y viento. Histórico vía
+    archivo de Open-Meteo y previsión para los próximos 16 días. Solo se guardan las horas
+    de partido, no la serie completa."""
+    lat, lon = round(coord[0], 2), round(coord[1], 2)
+    today = pd.Timestamp.today().normalize()
+    ko = pd.to_datetime(kickoffs).dt.floor("h")
+    out = []
+    hist = ko[ko < today - pd.Timedelta(days=6)]
+    if len(hist):
+        d = _fetch_json(f"https://archive-api.open-meteo.com/v1/archive?latitude={lat}&longitude={lon}"
+                        f"&start_date={hist.min():%Y-%m-%d}&end_date={hist.max():%Y-%m-%d}&hourly={WX_VARS}&timezone=GMT")
+        if d and "hourly" in d:
+            out.append(pd.DataFrame(d["hourly"]))
+        time.sleep(12.0)   # cada petición larga pesa mucho en el cupo por minuto de Open-Meteo
+    if (ko >= today - pd.Timedelta(days=7)).any():
+        f = _fetch_json(f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&hourly={WX_VARS}"
+                        f"&past_days=7&forecast_days=16&timezone=GMT")
+        if f and "hourly" in f:
+            out.append(pd.DataFrame(f["hourly"]))
+    if not out:
+        return pd.DataFrame()
+    w = pd.concat(out, ignore_index=True)
+    w["time"] = pd.to_datetime(w["time"])
+    w = w.drop_duplicates("time", keep="last").set_index("time").sort_index()
+    w["rain3"] = w.precipitation.rolling(3, min_periods=1).sum()
+    idx = w.index.get_indexer(ko, method="nearest", tolerance=pd.Timedelta(hours=2))
+    res = pd.DataFrame({"ko": ko.to_numpy()})
+    ok = idx >= 0
+    for col, src in (("wx_temp", "temperature_2m"), ("wx_rain", "rain3"), ("wx_wind", "wind_speed_10m")):
+        vals = np.full(len(ko), np.nan)
+        vals[ok] = w[src].to_numpy()[idx[ok]]
+        res[col] = vals
+    return res
+
+
+# ----------------------------------------------------------------------------
+# Variables de contexto por partido
+# ----------------------------------------------------------------------------
+def build(matches: pd.DataFrame, current_start: int, verbose: bool = True) -> pd.DataFrame:
+    """Tabla por match_id con variables de contexto (NaN donde no hay dato)."""
+    from .recap import kickoff_utc
+    m = matches.copy()
+    m["ko"] = kickoff_utc(m).dt.tz_convert(None)
+    m["ko"] = m["ko"].fillna(m.date + pd.Timedelta(hours=19))
+    out = pd.DataFrame({"match_id": m.match_id})
+
+    # 1) árbitro
+    try:
+        refs = referees(m, current_start)
+        if not refs.empty:
+            r = refs.drop_duplicates(["home", "away", "date"])
+            key = m[["match_id", "home", "away", "date"]].merge(r, on=["home", "away"], how="left", suffixes=("", "_r"))
+            key = key[(key.date_r.isna()) | ((key.date - key.date_r).abs() <= pd.Timedelta(days=200))]
+            key = key.sort_values("referee").drop_duplicates("match_id")
+            out = out.merge(key[["match_id", "referee", "stadium"]], on="match_id", how="left")
+            if verbose:
+                print(f"[contexto] árbitro conocido en {out.referee.notna().sum()} partidos")
+    except Exception as ex:
+        print(f"[aviso] árbitros no disponibles: {ex}")
+
+    # 2) calendario real en todas las competiciones (desde 2014-15)
+    try:
+        y0 = max(2014, int(m.season.str[:4].astype(int).min()))
+        ids = espn_team_ids(range(y0, current_start + 2))
+        teams = set(m[m.season.str[:4].astype(int) >= y0].home)
+        sched = espn_schedules({t: i for t, i in ids.items() if t in teams}, range(y0, current_start + 1), current_start)
+        coords = team_coords()
+        city_c = {}
+        def ccoord(city, country):
+            if not city:
+                return None
+            k = (city, country)
+            if k not in city_c:
+                city_c[k] = geocode(city, country)
+            return city_c[k]
+        feats = []
+        by_team = {t: g.reset_index(drop=True) for t, g in sched.groupby("team")}
+        for r in m.itertuples():
+            row = {"match_id": r.match_id}
+            for side, team in (("h", r.home), ("a", r.away)):
+                g = by_team.get(team)
+                if g is None or r.season[:4] < str(y0):
+                    continue
+                d = g.date.to_numpy()
+                ko = np.datetime64(r.ko)
+                i_prev = np.searchsorted(d, ko - np.timedelta64(6, "h")) - 1
+                i_next = np.searchsorted(d, ko + np.timedelta64(6, "h"))
+                if i_prev >= 0:
+                    row[f"{side}_rest_all"] = min((ko - d[i_prev]) / np.timedelta64(1, "D"), 30)
+                    row[f"{side}_prev_euro"] = float(g.euro.iloc[i_prev] and (ko - d[i_prev]) / np.timedelta64(1, "D") <= 8)
+                    # kilómetros del último viaje (si jugó fuera)
+                    pv = g.iloc[i_prev]
+                    row[f"{side}_prev_trip_km"] = 0.0 if pv.home else km(coords.get(team), ccoord(pv.city, pv.country))
+                if i_next < len(d):
+                    row[f"{side}_next_all"] = min((d[i_next] - ko) / np.timedelta64(1, "D"), 30)
+                    row[f"{side}_next_euro"] = float(g.euro.iloc[i_next] and (d[i_next] - ko) / np.timedelta64(1, "D") <= 8)
+                w14 = (d >= ko - np.timedelta64(14, "D")) & (d < ko - np.timedelta64(6, "h"))
+                row[f"{side}_games14_all"] = float(w14.sum())
+                row[f"{side}_euro30"] = float(((d >= ko - np.timedelta64(30, "D")) & (d < ko) & g.euro.to_numpy()).sum())
+                trips = g[w14 & ~g.home.to_numpy()]
+                row[f"{side}_km14"] = float(sum(km(coords.get(team), ccoord(t.city, t.country)) or 0 for t in trips.itertuples()))
+            row["a_travel_km"] = km(coords.get(r.away), coords.get(r.home))
+            feats.append(row)
+        out = out.merge(pd.DataFrame(feats), on="match_id", how="left")
+        if verbose:
+            print(f"[contexto] calendario completo de {len(by_team)} equipos ({len(sched)} partidos oficiales)")
+    except Exception as ex:
+        print(f"[aviso] calendario ESPN no disponible: {ex}")
+
+    # 3) clima a la hora del partido en la ciudad del local (desde 2014-15; caché por partido)
+    try:
+        coords = team_coords()
+        cache_path = CACHE / "wx_matches.csv"
+        old = pd.read_csv(cache_path) if cache_path.exists() else pd.DataFrame(columns=["match_id"])
+        today = pd.Timestamp.today().normalize()
+        # se reutiliza lo histórico; lo reciente/futuro (previsión) se vuelve a pedir
+        keep = old[old.match_id.isin(m[m.date < today - pd.Timedelta(days=7)].match_id)]
+        need = m[(m.season.str[:4].astype(int) >= 2014) & ~m.match_id.isin(keep.match_id)]
+        new = []
+        # primero lo próximo (previsión) y luego el histórico que falte, temporada a temporada
+        need = need.assign(_fut=need.date >= today - pd.Timedelta(days=7)).sort_values(["_fut", "date"], ascending=[False, False])
+        for team, g in need.groupby("home", sort=False):
+            c = coords.get(team)
+            if c is None or WX_STATE["blocked"]:
+                continue
+            wres = weather_at(c, g.ko)
+            if not wres.empty:
+                new.append(pd.DataFrame({"match_id": g.match_id.to_numpy(), "wx_temp": wres.wx_temp.to_numpy(),
+                                         "wx_rain": wres.wx_rain.to_numpy(), "wx_wind": wres.wx_wind.to_numpy()}))
+        allwx = pd.concat([keep] + new, ignore_index=True) if new else keep
+        CACHE.mkdir(parents=True, exist_ok=True)
+        allwx.to_csv(cache_path, index=False)
+        out = out.merge(allwx, on="match_id", how="left")
+        if verbose:
+            print(f"[contexto] clima en {out.wx_temp.notna().sum()} partidos"
+                  + (" (cupo diario de Open-Meteo agotado: se completará en próximas ejecuciones)" if WX_STATE["blocked"] else ""))
+    except Exception as ex:
+        print(f"[aviso] clima no disponible: {ex}")
+    return out

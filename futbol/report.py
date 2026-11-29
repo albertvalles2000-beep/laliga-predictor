@@ -144,6 +144,12 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .pp-btn:disabled { opacity: .6; cursor: default; }
 .pp-msg { font-size: 12px; color: var(--muted); }
 .pp-msg.ok { color: var(--good); } .pp-msg.err { color: var(--bad); }
+
+.ctx { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+.ctx b { color: var(--fg); font-weight: 600; }
+.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12px; }
+.nd { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+.tag.sig { border-color: var(--away); color: var(--away); }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -169,6 +175,69 @@ def all_markets_html(cm: pd.DataFrame) -> str:
         parts.append(f"<div class='mk-row'><span>{e(m.name)}</span><span class='opts'>{opts}</span></div>")
     parts.append("</div>")
     return "".join(parts)
+
+
+def _num(v):
+    try:
+        v = float(v)
+        return None if np.isnan(v) else v
+    except (TypeError, ValueError):
+        return None
+
+
+def context_html(r) -> str:
+    """Árbitro, clima, descanso real, Europa y viaje del partido."""
+    g = lambda k: _num(getattr(r, k, None))
+    items = []
+    ref = getattr(r, "referee", None)
+    if isinstance(ref, str) and ref:
+        rc = g("ref_cards")
+        items.append(f"<li><b>Árbitro</b> {e(ref)}" + (f" · {rc:.1f} tarjetas/partido" if rc else "") + "</li>")
+    else:
+        items.append("<li><b>Árbitro</b> pendiente de designación</li>")
+    t, rain, wind = g("wx_temp"), g("wx_rain"), g("wx_wind")
+    if t is not None:
+        items.append(f"<li><b>Clima</b> {t:.0f} °C · lluvia {rain or 0:.1f} mm · viento {wind or 0:.0f} km/h</li>")
+    for side, name in (("h", r.home), ("a", r.away)):
+        rest = g(f"{side}_rest_all")
+        if rest is None:
+            continue
+        bits = [f"{rest:.0f} días de descanso"]
+        if g(f"{side}_prev_euro"):
+            bits.append("viene de jugar en Europa")
+        if g(f"{side}_next_euro"):
+            bits.append("juega en Europa en los próximos días")
+        n14 = g(f"{side}_games14_all")
+        if n14:
+            bits.append(f"{n14:.0f} partidos en 14 días")
+        km = g(f"{side}_km14")
+        if km and km > 300:
+            bits.append(f"{km:,.0f} km de viaje en 14 días".replace(",", "."))
+        items.append(f"<li><b>{e(name)}</b> {e(' · '.join(bits))}</li>")
+    tk = g("a_travel_km")
+    if tk and tk > 50:
+        items.append(f"<li><b>Viaje del visitante</b> {tk:,.0f} km</li>".replace(",", "."))
+    return "<ul class='ctx'>" + "".join(items) + "</ul>"
+
+
+def news_html(r) -> str:
+    try:
+        from . import news
+    except Exception:
+        return ""
+    parts = []
+    for team in (r.home, r.away):
+        w = news.week(team, pd.Timestamp.now())
+        if w is None or w.empty:
+            continue
+        lis = "".join(
+            f"<li><span class='nd'>{e(str(x.date)[5:10].replace('-', '/'))}</span> "
+            + "".join(f"<span class='tag sig'>{e(sg)}</span> " for sg in (x.signals or []))
+            + f"{e(x.title)} <span class='nd'>({e(x.source)})</span></li>" for x in w.itertuples())
+        parts.append(f"<div class='mk-group'><h4>{e(team)}</h4><ul class='news'>{lis}</ul></div>")
+    if not parts:
+        return ""
+    return f"<details><summary>Noticias de la semana</summary>{''.join(parts)}</details>"
 
 
 def match_cards(res) -> str:
@@ -208,11 +277,13 @@ def match_cards(res) -> str:
     <span class="a" style="width:{100 * a:.1f}%">2 · {pct(a)}</span></div>
   <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{s} {pct(v)}" for s, v in scores)}</span></div>
   {bj_html}
+  {context_html(r)}
   <div class="picks"><span class="eyebrow">Mercados más seguros</span>{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div>
   <div class="pp">
     <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
     <span class="pp-msg" role="status" aria-live="polite"></span>
   </div>
+  {news_html(r)}
   <details><summary>Ver los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
 </article>""")
     return "\n".join(cards)

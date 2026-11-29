@@ -225,6 +225,23 @@ def cmd_bajas(args):
         print("Bajas eliminadas.")
 
 
+def cmd_arbitro(args):
+    """Registra el árbitro designado de un partido pendiente (búsqueda por equipo)."""
+    from .context import bdfutbol_season  # noqa: F401  (los nombres siguen el formato de BDFutbol)
+    m = db.load_matches()
+    q = args.equipo.lower()
+    cand = m[~m.played & (m.home.str.lower().str.contains(q) | m.away.str.lower().str.contains(q))].sort_values("date")
+    if cand.empty:
+        print("No encuentro un partido pendiente de ese equipo.")
+        return
+    r = cand.iloc[0]
+    bajas.set_referee(r.match_id, args.arbitro)
+    known = m[m.referee == args.arbitro]
+    print(f"Árbitro de {r.home} - {r.away}: {args.arbitro} "
+          f"({len(known)} partidos suyos en el histórico" + ("" if len(known) else "; revisa cómo se escribe el nombre") + ").")
+    print("Se aplicará en la próxima predicción (prepartido/predict).")
+
+
 def cmd_recap(args):
     matches = db.load_matches()
     n_m, n_p = recap.settle_pending(matches)
@@ -312,6 +329,7 @@ def main(argv=None):
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.set_defaults(f=cmd_bajas)
+    s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)

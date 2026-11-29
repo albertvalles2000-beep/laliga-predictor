@@ -138,3 +138,14 @@ def query(sql: str, params=()) -> pd.DataFrame:
 def execute_many(sql: str, rows) -> None:
     with connect() as con:
         con.executemany(sql, rows)
+
+
+def save_table(name: str, df: pd.DataFrame) -> None:
+    with connect() as con:
+        df.to_sql(name, con, if_exists="replace", index=False)
+
+
+def load_table(name: str) -> pd.DataFrame | None:
+    with connect() as con:
+        ok = con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (name,)).fetchone()
+        return pd.read_sql(f"SELECT * FROM {name}", con) if ok else None
