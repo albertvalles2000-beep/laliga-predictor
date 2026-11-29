@@ -83,6 +83,35 @@ def ticket_html(B: dict, A: dict, T: dict | None) -> str:
     return "".join(out)
 
 
+def upcoming_html() -> str:
+    """Mientras no haya lista oficial: próximos partidos de Primera y Segunda con su 1X2 y el signo sugerido."""
+    from .report import quiniela_sign
+    today = pd.Timestamp.today().normalize()
+    out = []
+    for liga, name in (("1", "Primera"), ("2", "Segunda")):
+        P = quiniela._league_probs(liga)
+        if P.empty:
+            continue
+        P["date"] = pd.to_datetime(P["date"])
+        P = P[(P.date >= today) & (P.played == 0)].sort_values(["date", "time"]).head(12)
+        rows = []
+        for _, r in P.iterrows():
+            ps = [float(r["1"]), float(r["X"]), float(r["2"])]
+            t = sum(ps)
+            ps = [x / t for x in ps]
+            sg, sp = quiniela_sign(*ps)
+            link = _link({"local": r.home, "visitante": r.away, "liga": liga, "match_id": r.match_id})
+            rows.append(f"<tr><td class='l'>{r.date:%d/%m}</td><td class='l'>{link}</td>" + "".join(f"<td>{pct(x)}</td>" for x in ps)
+                        + f"<td class='l'><b>{sg}</b> <span class='nd'>{pct(sp)}</span></td></tr>")
+        if rows:
+            out.append(f"<h4 class='an-h'>{name}</h4><div class='tbl-wrap'><table><thead><tr><th class='l'>Día</th><th class='l'>Partido</th>"
+                       f"<th>1</th><th>X</th><th>2</th><th class='l'>Signo sugerido</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>")
+    if not out:
+        return ""
+    return ("<section><div class='sec-head'><h2>Próximos partidos</h2><p>Hasta que se cargue la lista oficial, los próximos partidos de las "
+            "dos ligas con su 1X2 y un signo sugerido (fijo si el favorito pasa del 50 %, si no doble).</p></div>" + "".join(out) + "</section>")
+
+
 def history_html(W: list[dict]) -> str:
     rows = []
     for w in W:
@@ -126,6 +155,7 @@ def build() -> str:
   <div class="chips small"><span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span></div>
 </header>
 {body}
+{upcoming_html() if not cur or pd.Timestamp(cur['fecha']) < pd.Timestamp.today().normalize() else ''}
 <section><div class="sec-head"><h2>Historial</h2><p>Aciertos de cada jornada (sobre los partidos jugados).</p></div>{history_html(W)}</section>
 </div></div>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
