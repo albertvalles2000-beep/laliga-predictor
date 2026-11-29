@@ -129,10 +129,29 @@ def validate(doc: dict) -> list[str]:
     return errs
 
 
+def _model_table(match_id: str) -> list[str]:
+    try:
+        from . import thesis_model
+        return thesis_model.table(thesis_model.dists(match_id))
+    except Exception:
+        return []
+
+
 def save(match_id: str, doc: dict) -> str:
     errs = validate(doc)
     if errs:
         raise ValueError("; ".join(errs))
+    try:   # probabilidad del modelo de cada tesis (para comparar después analista frente a modelo)
+        from . import thesis_model
+        Dm = thesis_model.dists(match_id)
+        for t in doc.get("tesis", []):
+            pm = thesis_model.prob(t, Dm)
+            t["p_modelo"] = None if pm is None else round(pm, 4)
+            if pm is not None and abs(float(t["confianza"]) - pm) > 0.15:
+                print(f"[aviso] tesis «{t['texto'][:60]}»: confianza {float(t['confianza']):.0%} frente a {pm:.0%} del modelo. "
+                      "Si no hay un motivo concreto, ajústala.")
+    except Exception as ex:
+        print(f"[aviso] sin probabilidades del modelo para las tesis: {ex}")
     DIR.mkdir(parents=True, exist_ok=True)
     doc = {**doc, "match_id": match_id, "created_at": pd.Timestamp.now(tz="UTC").isoformat()}
     body = json.dumps(doc, ensure_ascii=False, sort_keys=True)
@@ -223,7 +242,7 @@ def autopsy(matches: pd.DataFrame) -> pd.DataFrame:
             est, val = check(t, r, tbm, psm)
             rows.append({"match_id": mid, "fecha": r.date, "partido": f"{r.home} - {r.away}", "n": i + 1,
                          "tesis": t["texto"], "stat": t["stat"], "op": t["op"], "valor": t["valor"],
-                         "confianza": float(t["confianza"]), "real": val, "estado": est})
+                         "confianza": float(t["confianza"]), "p_modelo": t.get("p_modelo"), "real": val, "estado": est})
     return pd.DataFrame(rows)
 
 
@@ -232,8 +251,14 @@ def track_record(au: pd.DataFrame) -> dict:
     if a.empty:
         return {}
     y = (a.estado == "acierto").astype(float)
-    return {"tesis": int(len(a)), "aciertos": int(y.sum()), "acierto": float(y.mean()),
-            "confianza_media": float(a.confianza.mean()), "brier": float(((a.confianza - y) ** 2).mean())}
+    out = {"tesis": int(len(a)), "aciertos": int(y.sum()), "acierto": float(y.mean()),
+           "confianza_media": float(a.confianza.mean()), "brier": float(((a.confianza - y) ** 2).mean())}
+    if "p_modelo" in a and a.p_modelo.notna().any():   # ¿mejora el analista al modelo en las mismas tesis?
+        b = a[a.p_modelo.notna()]
+        yb = (b.estado == "acierto").astype(float)
+        out.update(con_modelo=int(len(b)), brier_analista=float(((b.confianza - yb) ** 2).mean()),
+                   brier_modelo=float(((b.p_modelo.astype(float) - yb) ** 2).mean()))
+    return out
 
 
 # ----------------------------------------------------------------------------
@@ -370,6 +395,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
                                             if an.formations[t] else None) for t in (r.home, r.away)}},
         "duelos_banda": an.duels(xi)[:4],
         "jugadores_clave": key_players,
+        "prob_modelo": _model_table(match_id),
         "cara_a_cara": h2h,
         "noticias": nw,
         "lecciones_cuaderno": lessons(),
@@ -426,6 +452,10 @@ def render(D: dict) -> str:
         lines.append(f"- {t} · amenaza: " + ", ".join(f"{x['jugador']} ({x['totalShots']:.1f} tiros, {x['totalGoals']:.2f} goles/90)" for x in k["amenaza"])
                      + " · provocan faltas: " + ", ".join(f"{x['jugador']} ({x['foulsSuffered']:.1f})" for x in k["provocan_faltas"])
                      + " · tarjetas: " + ", ".join(f"{x['jugador']} ({x['yellowCards']:.2f})" for x in k["candidatos_tarjeta"]))
+    if D.get("prob_modelo"):
+        lines += ["", "## Probabilidades del modelo (punto de partida de las tesis)",
+                  "La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo "
+                  "no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo."] + D["prob_modelo"]
     lines += ["", f"## Cara a cara\n- " + " | ".join(D["cara_a_cara"]), "", "## Noticias de la semana"]
     for t, items in D["noticias"].items():
         for x in items[:5]:
