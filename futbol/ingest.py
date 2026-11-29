@@ -199,6 +199,8 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
             df[c] = np.nan
     key = df.set_index(["home", "away"]).index
     pending = ~df.played
+    season = season_label(current_season_start())
+    new = []
     for r in fx.itertuples():
         hit = np.where(pending & (key == (r.home, r.away)))[0]
         if len(hit):
@@ -207,7 +209,45 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
                 v = getattr(r, c)
                 if v is not None and not (isinstance(v, float) and np.isnan(v)) and not pd.isna(v):
                     df.at[i, c] = v
+        elif not ((df.season == season) & (df.home == r.home) & (df.away == r.away)).any():
+            # partido que el calendario aún no tiene (p. ej. Segunda sin calendario de openfootball)
+            new.append({**{c: getattr(r, c) for c in FIXTURE_COLS}, "home": r.home, "away": r.away,
+                        "season": season, "played": False, "fthg": np.nan, "ftag": np.nan, "source": "fixtures"})
+    if new:
+        df = _append_pending(df, pd.DataFrame(new))
     return df
+
+
+def _append_pending(df: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
+    """Añade partidos pendientes con una jornada estimada (partidos jugados del equipo + 1)."""
+    season = new.season.iloc[0]
+    cur = df[df.season == season]
+    gp = pd.concat([cur.home, cur.away]).value_counts()
+    md_now = cur.matchday.max() if len(cur) else 0
+    new = new.copy()
+    new["matchday"] = [float(max(gp.get(h, 0), gp.get(a, 0), md_now - 1 if pd.notna(md_now) else 0) + 1)
+                       for h, a in zip(new.home, new.away)]
+    return pd.concat([df, new], ignore_index=True).sort_values(["date", "time", "home"], na_position="last").reset_index(drop=True)
+
+
+def add_upcoming_espn(df: pd.DataFrame, days: int = 10) -> pd.DataFrame:
+    """Próximas jornadas desde el calendario de ESPN si las fuentes anteriores no las tienen."""
+    from . import espn
+    season = season_label(current_season_start())
+    today = pd.Timestamp.today().normalize()
+    have = set(zip(df[df.season == season].home, df[df.season == season].away))
+    new = []
+    for k in range(days + 1):
+        day = today + pd.Timedelta(days=k)
+        for ev in espn.events_on(day, max_age_s=6 * 3600):
+            if ev["completed"] or (ev["home"], ev["away"]) in have:
+                continue
+            ko = ev["date"].tz_convert("Europe/London")       # football-data usa hora del Reino Unido
+            new.append({"home": ev["home"], "away": ev["away"], "season": season, "played": False,
+                        "date": ko.tz_localize(None).normalize(), "time": f"{ko:%H:%M}",
+                        "fthg": np.nan, "ftag": np.nan, "source": "espn"})
+            have.add((ev["home"], ev["away"]))
+    return _append_pending(df, pd.DataFrame(new)) if new else df
 
 
 def build_matches(refresh_current: bool = True, today: date | None = None) -> pd.DataFrame:
@@ -246,6 +286,11 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
     df["referee"] = df["referee"].astype(object)
     df["time"] = df["time"].astype(object)
     df = apply_fixtures(df, refresh_current)
+    if refresh_current:
+        try:
+            df = add_upcoming_espn(df)
+        except Exception as ex:
+            print(f"[aviso] calendario de ESPN no disponible: {ex}")
     if refresh_current:   # resultados al momento desde ESPN para lo que football-data aún no tiene
         try:
             from . import espn
