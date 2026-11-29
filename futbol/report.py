@@ -135,6 +135,15 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .stat .v { font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .stat .l { font-size: 12px; color: var(--muted); }
 .note { font-size: 13px; color: var(--muted); max-width: 75ch; margin: 0; }
+
+.pp { display: grid; gap: 4px; }
+.pp-btn { font: 600 13px var(--body); color: var(--surface); background: var(--accent); border: 0; border-radius: 8px;
+  padding: 9px 12px; cursor: pointer; text-align: center; }
+.pp-btn:hover { filter: brightness(1.08); }
+.pp-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+.pp-btn:disabled { opacity: .6; cursor: default; }
+.pp-msg { font-size: 12px; color: var(--muted); }
+.pp-msg.ok { color: var(--good); } .pp-msg.err { color: var(--bad); }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 """
 
@@ -198,6 +207,10 @@ def match_cards(res) -> str:
   <div class="mhead"><span>{e(odds)}</span><span>{", ".join(f"{s} {pct(v)}" for s, v in scores)}</span></div>
   {bj_html}
   <div class="picks"><span class="eyebrow">Mercados más seguros</span>{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div>
+  <div class="pp">
+    <button type="button" class="pp-btn" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Prepartido: recalcular con alineaciones</button>
+    <span class="pp-msg" role="status" aria-live="polite"></span>
+  </div>
   <details><summary>Ver los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
 </article>""")
     return "\n".join(cards)
@@ -398,6 +411,60 @@ def misses_table(mi: pd.DataFrame) -> str:
     return "".join(out)
 
 
+JS = r"""
+<script>
+(() => {
+  const TRIGGER = "__TRIGGER__";
+  const SERVER = "Claude Code Remote";
+  const buttons = Array.from(document.querySelectorAll(".pp-btn"));
+  const say = (btn, text, cls) => {
+    const m = btn.parentElement.querySelector(".pp-msg");
+    m.textContent = text; m.className = "pp-msg" + (cls ? " " + cls : "");
+  };
+  const fallback = (btn) => say(btn, "Desde aquí no se puede lanzar. Escríbeme en el chat: «prepartido " +
+    btn.dataset.name + "».", "");
+  const errorText = (err, btn) => {
+    switch (err && err.code) {
+      case "server_not_connected": return "Añade el conector «Claude Code Remote» en Ajustes → Conectores de claude.ai y vuelve a pulsar.";
+      case "needs_reauth": return "Vuelve a conectar «Claude Code Remote» en Ajustes → Conectores.";
+      case "approval_required": case "not_in_manifest": case "consent_required":
+        return "Hace falta tu permiso: pulsa otra vez y acepta el aviso de claude.ai.";
+      case "blocked_by_policy": return "Tu organización no permite esta acción desde el panel. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
+      case "server_unavailable": case "upstream_error":
+        return "No sé si llegó (el servicio no respondió). Espera un par de minutos antes de volver a pulsar.";
+      case "tool_error": return "La tarea no se pudo lanzar. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
+      default: return "No se pudo lanzar. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
+    }
+  };
+  let mcp = null;
+  buttons.forEach(b => { b.hidden = false; b.disabled = true; say(b, "Conectando…", ""); });
+  claude.use("mcp").then(ns => {
+    mcp = ns;
+    buttons.forEach(b => {
+      if (!mcp) { b.hidden = true; fallback(b); return; }
+      b.disabled = false; say(b, "Púlsalo cuando se conozcan las alineaciones.", "");
+    });
+  }).catch(() => buttons.forEach(b => { b.hidden = true; fallback(b); }));
+  buttons.forEach(btn => btn.addEventListener("click", async () => {
+    if (!mcp) return;
+    btn.disabled = true; say(btn, "Enviando…", "");
+    try {
+      await mcp.callTool(SERVER, "fire_trigger", {
+        trigger_id: TRIGGER,
+        text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Pulsado el " +
+              new Date().toLocaleString("es-ES") + "."
+      });
+      say(btn, "Enviado. En unos minutos el panel se actualiza con el análisis pre-partido.", "ok");
+    } catch (err) {
+      say(btn, errorText(err, btn), "err");
+      btn.disabled = false;
+    }
+  }));
+})();
+</script>
+"""
+
+
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
     matches = db.load_matches()
     recap.settle_pending(matches)
@@ -507,6 +574,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0) -> str:
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
+""" + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"

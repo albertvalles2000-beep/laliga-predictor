@@ -329,7 +329,8 @@ def settled_history() -> pd.DataFrame:
 
 
 def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, store: bool = True,
-                     lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None):
+                     lo: float = 2.0, hi: float = 4.0, hours_ahead: float | None = None,
+                     match_filter: str | None = None):
     matches = db.load_matches()
     feats = build_features(matches)
     real = realized(matches)
@@ -344,6 +345,13 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     target = pending[(pending.date >= today) & (pending.date <= today + pd.Timedelta(days=days_ahead))]
     ko_all = recap.kickoff_utc(target)
     target = target[~(ko_all < pd.Timestamp.now(tz="UTC")).to_numpy()]      # excluye partidos ya empezados
+    if match_filter:              # un partido concreto (botón "prepartido" del panel)
+        q = match_filter.lower()
+        sel = (target.match_id.str.lower() == q) | target.home.str.lower().str.contains(q, regex=False) | \
+            target.away.str.lower().str.contains(q, regex=False)
+        target = target[sel].head(1)
+        if target.empty:
+            return {"target": target, "empty": True}
     if hours_ahead is not None:   # modo pre-partido: solo lo que empieza en las próximas horas
         ko = target.date + pd.to_timedelta(target.time.fillna("21:00").astype(str) + ":00")
         target = target[(ko >= now - pd.Timedelta(hours=1)) & (ko <= now + pd.Timedelta(hours=hours_ahead))]
