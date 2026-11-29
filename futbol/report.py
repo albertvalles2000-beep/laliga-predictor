@@ -297,6 +297,8 @@ details.panel > summary { font-size: 14px; }
 .flist .fs { font-family: var(--mono); font-weight: 600; }
 .fr { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--surface); }
 .fr-G { background: var(--good); } .fr-E { background: var(--draw); } .fr-P { background: var(--bad); }
+.qtab td.qs { background: color-mix(in srgb, var(--good) 22%, transparent); font-weight: 700; }
+.chip.small { font-size: 10px; padding: 1px 6px; }
 .arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--fg); min-height: 44px; }
@@ -509,6 +511,57 @@ def slug(match_id: str) -> str:
     return "p-" + _re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
 
 
+def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
+    """Signo sugerido sin presupuesto: fijo si el favorito pasa del 50 %, si no doble con los dos más probables."""
+    ps = {"1": h, "X": dr, "2": a}
+    order = sorted(ps, key=lambda k: -ps[k])
+    if ps[order[0]] >= 0.5:
+        return order[0], ps[order[0]]
+    two = sorted(order[:2], key="1X2".index)
+    return "".join(two), ps[two[0]] + ps[two[1]]
+
+
+def quiniela_html() -> str:
+    """Tablero de la quiniela (ver quiniela.py): los 15 partidos oficiales, signos y Pleno al 15."""
+    from . import quiniela
+    try:
+        B = quiniela.latest()
+    except Exception as ex:
+        return f"<p class='note'>Tablero no disponible ({e(str(ex))}).</p>"
+    if not B:
+        return ("<p class='note'>La lista oficial de la jornada se carga el viernes por la mañana; entonces aparece aquí el "
+                "tablero con los 15 partidos, los 4 dobles y el Pleno al 15. Mientras, cada partido de Segunda de abajo lleva "
+                "su signo sugerido.</p>")
+    rows = []
+    for r in B["partidos"]:
+        if not r.get("p"):
+            rows.append(f"<tr><td>{r['n']}</td><td class='l'>{e(r['local'])} – {e(r['visitante'])}</td>"
+                        f"<td colspan='4' class='l nd'>sin pronóstico (no está en nuestras ligas o aún no se ha calculado)</td></tr>")
+            continue
+        sel = set(r["signo"]) if r["n"] <= 14 else set()
+        cells = "".join(f"<td class='{'qs' if k in sel else ''}'>{pct(r['p'][i])}</td>" for i, k in enumerate("1X2"))
+        lg = "1ª" if r.get("liga") == "1" else "2ª"
+        sign = (f"<b>{e(r['signo'])}</b>" + (" <span class='nd'>doble</span>" if r.get("tipo") == "doble" else "")) if r["n"] <= 14 else "Pleno"
+        rows.append(f"<tr><td>{r['n']}</td><td class='l'><span class='chip small'>{lg}</span> {e(r['local'])} – {e(r['visitante'])}</td>"
+                    f"{cells}<td class='l'>{sign}</td></tr>")
+    A = B["aciertos"]
+    al = A.get("al_menos", {})
+    n = A.get("n", 14)
+    tiles = "".join(f"<div class='stat'><span class='v'>{pct(al.get(k))}</span><span class='l'>{k} o más aciertos</span></div>"
+                    for k in sorted(al, reverse=True)[:4] if al.get(k) is not None)
+    pl = B.get("pleno")
+    pleno = (f"<p class='an-p'><b>Pleno al 15</b> ({e(B['partidos'][14]['local'])} – {e(B['partidos'][14]['visitante'])}): "
+             + " · ".join(f"{e(c)} {pct(p)}" for c, p in pl) + "</p>") if pl else ""
+    head = f"Jornada {B['jornada']} · " if B.get("jornada") else ""
+    return f"""<p class='note'>{head}{B['dobles']} dobles · {B['apuestas']} apuestas · aciertos esperados {A['esperados']:.1f} de {n}
+{(' · fuente: <a href="' + e(B['fuente']) + '" target="_blank" rel="noopener">lista oficial</a>') if B.get('fuente') else ''}</p>
+<div class="tbl-wrap"><table class="qtab"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th class="l">Signo</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<div class="stat-row mini">{tiles}</div>{pleno}
+<p class="note">Los dobles van donde más sube la probabilidad de acertar los 14. En verde, los signos jugados.
+{('Faltan pronósticos en los partidos ' + ', '.join(map(str, B['faltan'])) + '.') if B.get('faltan') else ''}</p>"""
+
+
 def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini: bool = False) -> str:
     """Barra 1X2. En la ficha, los porcentajes van debajo (legibles aunque un tramo sea estrecho);
     en la lista, solo se rotula un tramo si cabe."""
@@ -604,6 +657,9 @@ def match_views(res) -> tuple[str, str]:
         top = sp.iloc[0] if len(sp) else None
         top_txt = (f"<span class='rk'>Más seguro</span> {e(_sel_label(top.market, top.outcome))} "
                    f"<b>{pct(top.prob)}</b>") if top is not None else ""
+        if config.SEGUNDA and h == h:
+            qs, qp = quiniela_sign(h, dr, a)
+            top_txt = f"<span class='rk'>Quiniela</span> signo <b>{qs}</b> ({pct(qp)})"
         rows.append(f"""<a class="mrow" href="#{sid}">
   <span class="mt">{e(hour or "–")}<small>J{int(r.matchday)}</small></span>
   <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
@@ -658,7 +714,8 @@ def match_views(res) -> tuple[str, str]:
         <dl class="kv"><div><dt>+2,5 goles</dt><dd>{pct(g('TOT2.5', 'más'))}</dd></div><div><dt>Ambos marcan</dt><dd>{pct(g('BTTS', 'sí'))}</dd></div>
           <div><dt>Córners +9,5</dt><dd>{pct(g('C_TOT9.5', 'más'))}</dd></div><div><dt>Tarjetas +4,5</dt><dd>{pct(g('T_TOT4.5', 'más'))}</dd></div></dl>
         {bj_html}
-        <div class="pp">
+        {f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>' if config.SEGUNDA and h == h else ''}
+        <div class="pp"{' hidden' if config.SEGUNDA else ''}>
           <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
           <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
             data-ko="{ko_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
@@ -667,20 +724,20 @@ def match_views(res) -> tuple[str, str]:
       </div>
       {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
       <div class="panel"><h3>Contexto</h3>{context_html(r)}</div>
-      <div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div></div>
-      {f'<div class="panel"><h3>Jugadores: tarjeta, gol, tiro a puerta</h3>{ph}</div>' if ph else ''}
+      {'' if config.SEGUNDA else f'<div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>'}
+      {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph and not config.SEGUNDA else ''}
     </div>
     <div class="dcol">
       <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
     </div>
   </div>
-  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
+  {'' if config.SEGUNDA else f'<div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>'}
   {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
-  {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
-  <details class="panel"><summary>Los {len(ps_)} pronósticos del partido</summary>{condensed_html(ps_)}
-    <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></details>
+  {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) and not config.SEGUNDA else ''}
+  {'' if config.SEGUNDA else f"""<details class="panel"><summary>Los {len(ps_)} pronósticos del partido</summary>{condensed_html(ps_)}
+    <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></details>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)
@@ -1407,6 +1464,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
 </header>
 
+{('<section id="quiniela"><div class="sec-head"><h2>Quiniela</h2><p>Los 15 partidos oficiales de la jornada (Primera y Segunda), con el 1X2 de cada uno, dónde poner los dobles y el Pleno al 15.</p></div>' + quiniela_html() + '</section>') if config.SEGUNDA else ''}
+
 <section>
   <div class="sec-head"><h2>Partidos</h2>
   <p>Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.</p></div>
@@ -1441,7 +1500,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   </div>
 </section>
 
-<section>
+<section{' hidden' if config.SEGUNDA else ''}>
   <div class="sec-head"><h2>Combinadas de varios partidos</h2>
   <p>Cuatro escalones de riesgo con cuota creciente (muy conservadora, conservadora, equilibrada y ambiciosa), con una
   selección por partido: en cada tramo, la combinación más probable. Las combinadas de un solo partido están en su ficha.
@@ -1450,7 +1509,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {('<div class="panel">' + gen_html((res.get("ladder") or {}).get("multi"), "multi-gen", True) + '</div>') if (res.get("ladder") or {}).get("multi") else ''}
 </section>
 
-<section>
+<section{' hidden' if config.SEGUNDA else ''}>
   <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
   <p>Cuotas reales del mercado donde la probabilidad del modelo (ya combinada con la del mercado) supera a la de la cuota.</p></div>
   {values_html(res)}
