@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.09542449383419602,
-   0.13236440073051112,
-   0.7722111054352929
+   0.0850288569935905,
+   0.12462441874571066,
+   0.7903467242606989
   ],
-  "mas_2_5": 0.7732918978783091,
-  "ambos_marcan": 0.6366780981782959,
+  "mas_2_5": 0.7776965175600227,
+  "ambos_marcan": 0.622281502556491,
   "corners_esperados": [
-   3.9978903041726443,
+   4.107701951671785,
    6.141974609008343
   ],
   "tarjetas_esperadas": [
-   2.6801382877569035,
+   2.6158492173625962,
    2.1267404669093057
   ],
-  "faltas_esperadas_total": 22.563025822647685,
+  "faltas_esperadas_total": 22.507057330901404,
   "tiros_esperados": [
-   10.303279652351247,
-   18.66015932752855
+   10.311114138052735,
+   18.95619964433616
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.13289434326164734,
@@ -51,7 +51,7 @@
   "linea_handicap_asiatico": 2.0,
   "movimiento": {
    "desde": "2026-11-29T12:20",
-   "hasta": "2026-11-29T13:18",
+   "hasta": "2026-11-29T14:22",
    "cuota_local": [
     9.8,
     9.8
@@ -238,7 +238,7 @@
   "offsides": 1.871
  },
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Deportivo": [
    {
     "jugador": "Leo Román",
@@ -255,74 +255,18 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Giacomo Quagliata",
-    "pos": "LB",
+    "jugador": "Miguel Loureiro",
+    "pos": "CD-L",
     "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 963,
-    "foulsCommitted": 1.288,
-    "foulsSuffered": 1.36,
-    "yellowCards": 0.254,
-    "totalShots": 0.564,
-    "shotsOnTarget": 0.159,
-    "totalGoals": 0.011,
-    "goalAssists": 0.016
-   },
-   {
-    "jugador": "Mario Soriano Carreno",
-    "pos": "CM-R",
-    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 916,
+    "minutos_ponderados": 534,
     "foulsCommitted": 1.1,
-    "foulsSuffered": 1.326,
-    "yellowCards": 0.14,
-    "totalShots": 1.298,
-    "shotsOnTarget": 0.432,
-    "totalGoals": 0.16,
-    "goalAssists": 0.152
-   },
-   {
-    "jugador": "Luismi Cruz",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 677,
-    "foulsCommitted": 1.886,
-    "foulsSuffered": 1.518,
-    "yellowCards": 0.255,
-    "totalShots": 1.367,
-    "shotsOnTarget": 0.44,
-    "totalGoals": 0.112,
-    "goalAssists": 0.188
-   },
-   {
-    "jugador": "Bil Nsongo",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 800,
-    "foulsCommitted": 1.411,
-    "foulsSuffered": 1.324,
-    "yellowCards": 0.128,
-    "totalShots": 2.846,
-    "shotsOnTarget": 0.866,
-    "totalGoals": 0.251,
-    "goalAssists": 0.049
-   },
-   {
-    "jugador": "Yeremay Hernández",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 585,
-    "foulsCommitted": 0.97,
-    "foulsSuffered": 1.869,
-    "yellowCards": 0.27,
-    "totalShots": 1.5,
-    "shotsOnTarget": 0.652,
-    "totalGoals": 0.127,
-    "goalAssists": 0.123
+    "foulsSuffered": 1.076,
+    "yellowCards": 0.2,
+    "totalShots": 0.407,
+    "shotsOnTarget": 0.148,
+    "totalGoals": 0.016,
+    "goalAssists": 0.022
    },
    {
     "jugador": "José María Giménez",
@@ -339,18 +283,32 @@
     "goalAssists": 0.036
    },
    {
-    "jugador": "Miguel Loureiro",
-    "pos": "CD-L",
+    "jugador": "Adrià Altimira",
+    "pos": "RB",
     "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 534,
-    "foulsCommitted": 1.1,
-    "foulsSuffered": 1.076,
-    "yellowCards": 0.2,
-    "totalShots": 0.407,
-    "shotsOnTarget": 0.148,
-    "totalGoals": 0.016,
-    "goalAssists": 0.022
+    "banda": "R",
+    "minutos_ponderados": 2214,
+    "foulsCommitted": 1.314,
+    "foulsSuffered": 1.307,
+    "yellowCards": 0.288,
+    "totalShots": 0.308,
+    "shotsOnTarget": 0.073,
+    "totalGoals": 0.006,
+    "goalAssists": 0.008
+   },
+   {
+    "jugador": "Yeremay Hernández",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 585,
+    "foulsCommitted": 0.97,
+    "foulsSuffered": 1.869,
+    "yellowCards": 0.27,
+    "totalShots": 1.5,
+    "shotsOnTarget": 0.652,
+    "totalGoals": 0.127,
+    "goalAssists": 0.123
    },
    {
     "jugador": "Lorenzo Amatucci",
@@ -367,18 +325,32 @@
     "goalAssists": 0.1
    },
    {
-    "jugador": "Ximo Navarro",
-    "pos": "RB",
+    "jugador": "Marc Casadó",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1867,
+    "foulsCommitted": 1.694,
+    "foulsSuffered": 2.076,
+    "yellowCards": 0.146,
+    "totalShots": 0.819,
+    "shotsOnTarget": 0.097,
+    "totalGoals": 0.045,
+    "goalAssists": 0.106
+   },
+   {
+    "jugador": "Giacomo Quagliata",
+    "pos": "LB",
     "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 4543,
-    "foulsCommitted": 0.997,
-    "foulsSuffered": 1.333,
-    "yellowCards": 0.288,
-    "totalShots": 0.481,
-    "shotsOnTarget": 0.116,
-    "totalGoals": 0.02,
-    "goalAssists": 0.024
+    "banda": "L",
+    "minutos_ponderados": 963,
+    "foulsCommitted": 1.288,
+    "foulsSuffered": 1.36,
+    "yellowCards": 0.254,
+    "totalShots": 0.564,
+    "shotsOnTarget": 0.159,
+    "totalGoals": 0.011,
+    "goalAssists": 0.016
    },
    {
     "jugador": "David Mella",
@@ -393,23 +365,37 @@
     "shotsOnTarget": 0.819,
     "totalGoals": 0.175,
     "goalAssists": 0.076
+   },
+   {
+    "jugador": "Pierre-Emerick Aubameyang",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1494,
+    "foulsCommitted": 0.802,
+    "foulsSuffered": 0.796,
+    "yellowCards": 0.089,
+    "totalShots": 2.654,
+    "shotsOnTarget": 1.331,
+    "totalGoals": 0.656,
+    "goalAssists": 0.15
+   },
+   {
+    "jugador": "Bil Nsongo",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 800,
+    "foulsCommitted": 1.411,
+    "foulsSuffered": 1.324,
+    "yellowCards": 0.128,
+    "totalShots": 2.846,
+    "shotsOnTarget": 0.866,
+    "totalGoals": 0.251,
+    "goalAssists": 0.049
    }
   ],
   "Barcelona": [
-   {
-    "jugador": "Lamine Yamal",
-    "pos": "RF",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 4298,
-    "foulsCommitted": 1.07,
-    "foulsSuffered": 1.926,
-    "yellowCards": 0.105,
-    "totalShots": 4.377,
-    "shotsOnTarget": 1.325,
-    "totalGoals": 0.506,
-    "goalAssists": 0.43
-   },
    {
     "jugador": "Joan García",
     "pos": "G",
@@ -425,60 +411,18 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Pedri",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 4526,
-    "foulsCommitted": 0.457,
-    "foulsSuffered": 1.656,
-    "yellowCards": 0.085,
-    "totalShots": 0.886,
-    "shotsOnTarget": 0.322,
-    "totalGoals": 0.122,
-    "goalAssists": 0.23
-   },
-   {
-    "jugador": "Fermín López",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 2983,
-    "foulsCommitted": 1.902,
-    "foulsSuffered": 1.211,
-    "yellowCards": 0.216,
-    "totalShots": 2.867,
-    "shotsOnTarget": 1.205,
-    "totalGoals": 0.446,
-    "goalAssists": 0.357
-   },
-   {
-    "jugador": "Gerard Martín",
-    "pos": "CD-L",
+    "jugador": "Eric García",
+    "pos": "RB",
     "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 2680,
-    "foulsCommitted": 0.889,
-    "foulsSuffered": 0.451,
-    "yellowCards": 0.196,
-    "totalShots": 0.419,
-    "shotsOnTarget": 0.19,
-    "totalGoals": 0.046,
-    "goalAssists": 0.045
-   },
-   {
-    "jugador": "Raphinha",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 3912,
-    "foulsCommitted": 0.728,
-    "foulsSuffered": 1.088,
-    "yellowCards": 0.21,
-    "totalShots": 3.624,
-    "shotsOnTarget": 1.326,
-    "totalGoals": 0.739,
-    "goalAssists": 0.269
+    "banda": "R",
+    "minutos_ponderados": 4376,
+    "foulsCommitted": 0.976,
+    "foulsSuffered": 0.648,
+    "yellowCards": 0.186,
+    "totalShots": 0.731,
+    "shotsOnTarget": 0.268,
+    "totalGoals": 0.079,
+    "goalAssists": 0.056
    },
    {
     "jugador": "Pau Cubarsí",
@@ -509,32 +453,88 @@
     "goalAssists": 0.151
    },
    {
-    "jugador": "Eric García",
-    "pos": "RB",
+    "jugador": "Gerard Martín",
+    "pos": "CD-L",
     "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 4376,
-    "foulsCommitted": 0.976,
-    "foulsSuffered": 0.648,
-    "yellowCards": 0.186,
-    "totalShots": 0.731,
-    "shotsOnTarget": 0.268,
-    "totalGoals": 0.079,
-    "goalAssists": 0.056
+    "banda": "C",
+    "minutos_ponderados": 2680,
+    "foulsCommitted": 0.889,
+    "foulsSuffered": 0.451,
+    "yellowCards": 0.196,
+    "totalShots": 0.419,
+    "shotsOnTarget": 0.19,
+    "totalGoals": 0.046,
+    "goalAssists": 0.045
    },
    {
-    "jugador": "Rodri",
-    "pos": "CM",
+    "jugador": "Dani Olmo",
+    "pos": "RM",
     "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2290,
+    "foulsCommitted": 1.255,
+    "foulsSuffered": 1.838,
+    "yellowCards": 0.117,
+    "totalShots": 2.796,
+    "shotsOnTarget": 0.906,
+    "totalGoals": 0.338,
+    "goalAssists": 0.333
+   },
+   {
+    "jugador": "Pedri",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4526,
+    "foulsCommitted": 0.457,
+    "foulsSuffered": 1.656,
+    "yellowCards": 0.085,
+    "totalShots": 0.886,
+    "shotsOnTarget": 0.322,
+    "totalGoals": 0.122,
+    "goalAssists": 0.23
+   },
+   {
+    "jugador": "Frenkie de Jong",
+    "pos": "CD-R",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4026,
-    "foulsCommitted": 1.817,
-    "foulsSuffered": 1.215,
-    "yellowCards": 0.183,
-    "totalShots": 0.921,
-    "shotsOnTarget": 0.264,
-    "totalGoals": 0.08,
-    "goalAssists": 0.084
+    "minutos_ponderados": 4179,
+    "foulsCommitted": 0.887,
+    "foulsSuffered": 1.23,
+    "yellowCards": 0.208,
+    "totalShots": 0.445,
+    "shotsOnTarget": 0.183,
+    "totalGoals": 0.079,
+    "goalAssists": 0.14
+   },
+   {
+    "jugador": "Lamine Yamal",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 4298,
+    "foulsCommitted": 1.07,
+    "foulsSuffered": 1.926,
+    "yellowCards": 0.105,
+    "totalShots": 4.377,
+    "shotsOnTarget": 1.325,
+    "totalGoals": 0.506,
+    "goalAssists": 0.43
+   },
+   {
+    "jugador": "Raphinha",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3912,
+    "foulsCommitted": 0.728,
+    "foulsSuffered": 1.088,
+    "yellowCards": 0.21,
+    "totalShots": 3.624,
+    "shotsOnTarget": 1.326,
+    "totalGoals": 0.739,
+    "goalAssists": 0.269
    },
    {
     "jugador": "Anthony Gordon",
@@ -559,116 +559,60 @@
  "duelos_banda": [
   {
    "atacan": "away",
-   "banda_ataque": "L",
+   "banda_ataque": "R",
    "atacantes": [
     {
-     "jugador": "Pedri",
-     "pos": "LM",
+     "jugador": "Dani Olmo",
+     "pos": "RM",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4526,
-     "foulsCommitted": 0.457,
-     "foulsSuffered": 1.656,
-     "yellowCards": 0.085,
-     "totalShots": 0.886,
-     "shotsOnTarget": 0.322,
-     "totalGoals": 0.122,
-     "goalAssists": 0.23
+     "banda": "R",
+     "minutos_ponderados": 2290,
+     "foulsCommitted": 1.255,
+     "foulsSuffered": 1.838,
+     "yellowCards": 0.117,
+     "totalShots": 2.796,
+     "shotsOnTarget": 0.906,
+     "totalGoals": 0.338,
+     "goalAssists": 0.333
     },
     {
-     "jugador": "Anthony Gordon",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 647,
-     "foulsCommitted": 1.079,
-     "foulsSuffered": 1.054,
-     "yellowCards": 0.183,
-     "totalShots": 2.376,
-     "shotsOnTarget": 1.223,
-     "totalGoals": 0.199,
-     "goalAssists": 0.327
+     "jugador": "Lamine Yamal",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4298,
+     "foulsCommitted": 1.07,
+     "foulsSuffered": 1.926,
+     "yellowCards": 0.105,
+     "totalShots": 4.377,
+     "shotsOnTarget": 1.325,
+     "totalGoals": 0.506,
+     "goalAssists": 0.43
     }
    ],
    "defensores": [
     {
-     "jugador": "Luismi Cruz",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 677,
-     "foulsCommitted": 1.886,
-     "foulsSuffered": 1.518,
-     "yellowCards": 0.255,
-     "totalShots": 1.367,
-     "shotsOnTarget": 0.44,
-     "totalGoals": 0.112,
-     "goalAssists": 0.188
-    },
-    {
-     "jugador": "Lorenzo Amatucci",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 799,
-     "foulsCommitted": 1.727,
-     "foulsSuffered": 1.42,
-     "yellowCards": 0.356,
-     "totalShots": 0.569,
-     "shotsOnTarget": 0.203,
-     "totalGoals": 0.038,
-     "goalAssists": 0.1
-    },
-    {
-     "jugador": "Ximo Navarro",
-     "pos": "RB",
+     "jugador": "Giacomo Quagliata",
+     "pos": "LB",
      "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 4543,
-     "foulsCommitted": 0.997,
-     "foulsSuffered": 1.333,
-     "yellowCards": 0.288,
-     "totalShots": 0.481,
-     "shotsOnTarget": 0.116,
-     "totalGoals": 0.02,
-     "goalAssists": 0.024
+     "banda": "L",
+     "minutos_ponderados": 963,
+     "foulsCommitted": 1.288,
+     "foulsSuffered": 1.36,
+     "yellowCards": 0.254,
+     "totalShots": 0.564,
+     "shotsOnTarget": 0.159,
+     "totalGoals": 0.011,
+     "goalAssists": 0.016
     }
    ],
-   "intensidad_faltas": 12.489,
-   "riesgo_tarjeta": 2.436
+   "intensidad_faltas": 4.849,
+   "riesgo_tarjeta": 0.956
   },
   {
    "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
-    {
-     "jugador": "Luismi Cruz",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 677,
-     "foulsCommitted": 1.886,
-     "foulsSuffered": 1.518,
-     "yellowCards": 0.255,
-     "totalShots": 1.367,
-     "shotsOnTarget": 0.44,
-     "totalGoals": 0.112,
-     "goalAssists": 0.188
-    },
-    {
-     "jugador": "Lorenzo Amatucci",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 799,
-     "foulsCommitted": 1.727,
-     "foulsSuffered": 1.42,
-     "yellowCards": 0.356,
-     "totalShots": 0.569,
-     "shotsOnTarget": 0.203,
-     "totalGoals": 0.038,
-     "goalAssists": 0.1
-    },
     {
      "jugador": "David Mella",
      "pos": "AM-R",
@@ -686,20 +630,6 @@
    ],
    "defensores": [
     {
-     "jugador": "Pedri",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4526,
-     "foulsCommitted": 0.457,
-     "foulsSuffered": 1.656,
-     "yellowCards": 0.085,
-     "totalShots": 0.886,
-     "shotsOnTarget": 0.322,
-     "totalGoals": 0.122,
-     "goalAssists": 0.23
-    },
-    {
      "jugador": "João Cancelo",
      "pos": "LB",
      "grupo": "DEF",
@@ -712,6 +642,20 @@
      "shotsOnTarget": 0.337,
      "totalGoals": 0.088,
      "goalAssists": 0.151
+    },
+    {
+     "jugador": "Pedri",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4526,
+     "foulsCommitted": 0.457,
+     "foulsSuffered": 1.656,
+     "yellowCards": 0.085,
+     "totalShots": 0.886,
+     "shotsOnTarget": 0.322,
+     "totalGoals": 0.122,
+     "goalAssists": 0.23
     },
     {
      "jugador": "Anthony Gordon",
@@ -728,43 +672,65 @@
      "goalAssists": 0.327
     }
    ],
-   "intensidad_faltas": 12.008,
-   "riesgo_tarjeta": 2.026
+   "intensidad_faltas": 3.518,
+   "riesgo_tarjeta": 0.594
   },
   {
    "atacan": "away",
-   "banda_ataque": "R",
+   "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Lamine Yamal",
-     "pos": "RF",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4298,
-     "foulsCommitted": 1.07,
-     "foulsSuffered": 1.926,
-     "yellowCards": 0.105,
-     "totalShots": 4.377,
-     "shotsOnTarget": 1.325,
-     "totalGoals": 0.506,
-     "goalAssists": 0.43
+     "jugador": "Pedri",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4526,
+     "foulsCommitted": 0.457,
+     "foulsSuffered": 1.656,
+     "yellowCards": 0.085,
+     "totalShots": 0.886,
+     "shotsOnTarget": 0.322,
+     "totalGoals": 0.122,
+     "goalAssists": 0.23
     },
     {
-     "jugador": "Fermín López",
-     "pos": "RM",
+     "jugador": "Anthony Gordon",
+     "pos": "LM",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2983,
-     "foulsCommitted": 1.902,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.216,
-     "totalShots": 2.867,
-     "shotsOnTarget": 1.205,
-     "totalGoals": 0.446,
-     "goalAssists": 0.357
+     "banda": "L",
+     "minutos_ponderados": 647,
+     "foulsCommitted": 1.079,
+     "foulsSuffered": 1.054,
+     "yellowCards": 0.183,
+     "totalShots": 2.376,
+     "shotsOnTarget": 1.223,
+     "totalGoals": 0.199,
+     "goalAssists": 0.327
     }
    ],
    "defensores": [
+    {
+     "jugador": "David Mella",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 363,
+     "foulsCommitted": 1.055,
+     "foulsSuffered": 1.217,
+     "yellowCards": 0.209,
+     "totalShots": 1.935,
+     "shotsOnTarget": 0.819,
+     "totalGoals": 0.175,
+     "goalAssists": 0.076
+    }
+   ],
+   "intensidad_faltas": 2.858,
+   "riesgo_tarjeta": 0.566
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
     {
      "jugador": "Giacomo Quagliata",
      "pos": "LB",
@@ -778,59 +744,9 @@
      "shotsOnTarget": 0.159,
      "totalGoals": 0.011,
      "goalAssists": 0.016
-    },
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 585,
-     "foulsCommitted": 0.97,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.27,
-     "totalShots": 1.5,
-     "shotsOnTarget": 0.652,
-     "totalGoals": 0.127,
-     "goalAssists": 0.123
-    }
-   ],
-   "intensidad_faltas": 7.084,
-   "riesgo_tarjeta": 1.643
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 585,
-     "foulsCommitted": 0.97,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.27,
-     "totalShots": 1.5,
-     "shotsOnTarget": 0.652,
-     "totalGoals": 0.127,
-     "goalAssists": 0.123
     }
    ],
    "defensores": [
-    {
-     "jugador": "Fermín López",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2983,
-     "foulsCommitted": 1.902,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.216,
-     "totalShots": 2.867,
-     "shotsOnTarget": 1.205,
-     "totalGoals": 0.446,
-     "goalAssists": 0.357
-    },
     {
      "jugador": "Eric García",
      "pos": "RB",
@@ -844,15 +760,43 @@
      "shotsOnTarget": 0.268,
      "totalGoals": 0.079,
      "goalAssists": 0.056
+    },
+    {
+     "jugador": "Dani Olmo",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2290,
+     "foulsCommitted": 1.255,
+     "foulsSuffered": 1.838,
+     "yellowCards": 0.117,
+     "totalShots": 2.796,
+     "shotsOnTarget": 0.906,
+     "totalGoals": 0.338,
+     "goalAssists": 0.333
     }
    ],
-   "intensidad_faltas": 5.377,
-   "riesgo_tarjeta": 0.749
+   "intensidad_faltas": 3.033,
+   "riesgo_tarjeta": 0.412
   }
  ],
  "jugadores_clave": {
   "Deportivo": {
    "amenaza": [
+    {
+     "jugador": "Pierre-Emerick Aubameyang",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 1494,
+     "foulsCommitted": 0.802,
+     "foulsSuffered": 0.796,
+     "yellowCards": 0.089,
+     "totalShots": 2.654,
+     "shotsOnTarget": 1.331,
+     "totalGoals": 0.656,
+     "goalAssists": 0.15
+    },
     {
      "jugador": "Bil Nsongo",
      "pos": "F",
@@ -880,24 +824,24 @@
      "shotsOnTarget": 0.819,
      "totalGoals": 0.175,
      "goalAssists": 0.076
-    },
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 585,
-     "foulsCommitted": 0.97,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.27,
-     "totalShots": 1.5,
-     "shotsOnTarget": 0.652,
-     "totalGoals": 0.127,
-     "goalAssists": 0.123
     }
    ],
    "provocan_faltas": [
     {
+     "jugador": "Marc Casadó",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 1867,
+     "foulsCommitted": 1.694,
+     "foulsSuffered": 2.076,
+     "yellowCards": 0.146,
+     "totalShots": 0.819,
+     "shotsOnTarget": 0.097,
+     "totalGoals": 0.045,
+     "goalAssists": 0.106
+    },
+    {
      "jugador": "Yeremay Hernández",
      "pos": "LM",
      "grupo": "MED",
@@ -910,20 +854,6 @@
      "shotsOnTarget": 0.652,
      "totalGoals": 0.127,
      "goalAssists": 0.123
-    },
-    {
-     "jugador": "Luismi Cruz",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 677,
-     "foulsCommitted": 1.886,
-     "foulsSuffered": 1.518,
-     "yellowCards": 0.255,
-     "totalShots": 1.367,
-     "shotsOnTarget": 0.44,
-     "totalGoals": 0.112,
-     "goalAssists": 0.188
     }
    ],
    "candidatos_tarjeta": [
@@ -942,18 +872,18 @@
      "goalAssists": 0.1
     },
     {
-     "jugador": "Ximo Navarro",
+     "jugador": "Adrià Altimira",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 4543,
-     "foulsCommitted": 0.997,
-     "foulsSuffered": 1.333,
+     "minutos_ponderados": 2214,
+     "foulsCommitted": 1.314,
+     "foulsSuffered": 1.307,
      "yellowCards": 0.288,
-     "totalShots": 0.481,
-     "shotsOnTarget": 0.116,
-     "totalGoals": 0.02,
-     "goalAssists": 0.024
+     "totalShots": 0.308,
+     "shotsOnTarget": 0.073,
+     "totalGoals": 0.006,
+     "goalAssists": 0.008
     },
     {
      "jugador": "Yeremay Hernández",
@@ -1002,18 +932,18 @@
      "goalAssists": 0.269
     },
     {
-     "jugador": "Fermín López",
+     "jugador": "Dani Olmo",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 2983,
-     "foulsCommitted": 1.902,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.216,
-     "totalShots": 2.867,
-     "shotsOnTarget": 1.205,
-     "totalGoals": 0.446,
-     "goalAssists": 0.357
+     "minutos_ponderados": 2290,
+     "foulsCommitted": 1.255,
+     "foulsSuffered": 1.838,
+     "yellowCards": 0.117,
+     "totalShots": 2.796,
+     "shotsOnTarget": 0.906,
+     "totalGoals": 0.338,
+     "goalAssists": 0.333
     }
    ],
    "provocan_faltas": [
@@ -1032,18 +962,18 @@
      "goalAssists": 0.43
     },
     {
-     "jugador": "Pedri",
-     "pos": "LM",
+     "jugador": "Dani Olmo",
+     "pos": "RM",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4526,
-     "foulsCommitted": 0.457,
-     "foulsSuffered": 1.656,
-     "yellowCards": 0.085,
-     "totalShots": 0.886,
-     "shotsOnTarget": 0.322,
-     "totalGoals": 0.122,
-     "goalAssists": 0.23
+     "banda": "R",
+     "minutos_ponderados": 2290,
+     "foulsCommitted": 1.255,
+     "foulsSuffered": 1.838,
+     "yellowCards": 0.117,
+     "totalShots": 2.796,
+     "shotsOnTarget": 0.906,
+     "totalGoals": 0.338,
+     "goalAssists": 0.333
     }
    ],
    "candidatos_tarjeta": [
@@ -1062,20 +992,6 @@
      "goalAssists": 0.151
     },
     {
-     "jugador": "Fermín López",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2983,
-     "foulsCommitted": 1.902,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.216,
-     "totalShots": 2.867,
-     "shotsOnTarget": 1.205,
-     "totalGoals": 0.446,
-     "goalAssists": 0.357
-    },
-    {
      "jugador": "Raphinha",
      "pos": "F",
      "grupo": "DEL",
@@ -1088,6 +1004,20 @@
      "shotsOnTarget": 1.326,
      "totalGoals": 0.739,
      "goalAssists": 0.269
+    },
+    {
+     "jugador": "Frenkie de Jong",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 4179,
+     "foulsCommitted": 0.887,
+     "foulsSuffered": 1.23,
+     "yellowCards": 0.208,
+     "totalShots": 0.445,
+     "shotsOnTarget": 0.183,
+     "totalGoals": 0.079,
+     "goalAssists": 0.14
     }
    ]
   }

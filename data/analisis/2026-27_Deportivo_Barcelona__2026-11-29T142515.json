@@ -1,0 +1,64 @@
+{
+  "previa": "## Planteamiento esperado (once confirmado)\nLamine Yamal **es titular** pese a perderse la Champions, y el Barça sale con su once fuerte: Joan García; Eric García, Cubarsí, Gerard Martín, Cancelo; De Jong, Pedri, Olmo; Lamine, Raphinha y Gordon. Fermín López no juega (sanción). El Dépor sale con Aubameyang y Nsongo arriba, Casadó por detrás, Yeremay y Mella en las bandas y Amatucci en el doble pivote, con Quagliata de lateral izquierdo. Es un once más ofensivo de lo esperado: sin Soriano, Luismi Cruz ni Ximo Navarro, Hidalgo busca salir rápido por fuera en vez de encerrarse.\n\n## Claves\n1. **Lamine Yamal contra Quagliata.** Es el duelo del partido: Lamine provoca 1,9 faltas por 90 y Olmo 1,8 por el mismo carril, y Quagliata comete 1,3 faltas y ve 0,25 amarillas por 90. Con Díaz de Mera (5,2 tarjetas por partido), la amarilla del lateral izquierdo del Dépor es la apuesta de jugador más clara.\n2. **El Dépor con dos puntas deja más espacio entre líneas.** El Barça debería generar mucho: espero más de 15 tiros y al menos 2 goles azulgranas. Por el mismo motivo el Dépor tendrá alguna ocasión (Aubameyang marca 0,66 goles por 90), así que ambos marcan es posible pero no lo fuerzo.\n3. **El cansancio del Barça (Bakú el miércoles)** pesa menos de lo previsto, porque Flick no ha rotado. Si se nota, será en la segunda parte.\n4. **Tarjetas.** El bloque del Dépor tiene a Amatucci (0,36 amarillas por 90) y Altimira (0,29) como candidatos. Espero que el Dépor vea más tarjetas que el Barça.\n\n## Lo que dicen los números\nMercado y modelo: Barça 79 %, más de 2,5 goles 78 %, ambos marcan 62 %. Sin cuotas, el modelo daba un 73 % al Barça; el once titular completo de Flick justifica acercarse al mercado.\n\n## Dónde puede fallar esta lectura\nSi el Dépor marca primero con sus dos puntas, el partido se parte y aumentan las faltas del Barça. Si Lamine no llega físicamente y sale pronto, cae la tesis de la tarjeta de Quagliata.",
+  "tesis": [
+    {
+      "texto": "El Barça hará al menos 15 tiros",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.72
+    },
+    {
+      "texto": "El Barça marcará al menos 2 goles",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7
+    },
+    {
+      "texto": "Habrá más de 2,5 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.74
+    },
+    {
+      "texto": "El Dépor tendrá como mucho un 38 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 38,
+      "confianza": 0.75
+    },
+    {
+      "texto": "El Dépor verá al menos 2 tarjetas",
+      "stat": "tarjetas_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7
+    },
+    {
+      "texto": "Lamine Yamal recibirá al menos 2 faltas",
+      "stat": "jugador_faltas_recibidas:Lamine Yamal",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.58
+    },
+    {
+      "texto": "Al menos 4 tarjetas en total (Díaz de Mera, duelo Lamine-Quagliata); la amarilla de Quagliata, cerca del 33 %, es la apuesta de jugador con valor",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.6
+    },
+    {
+      "texto": "Lamine Yamal hará al menos 1 tiro a puerta",
+      "stat": "jugador_tiros_puerta:Lamine Yamal",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.72
+    }
+  ],
+  "match_id": "2026-27_Deportivo_Barcelona",
+  "created_at": "2026-11-29T14:25:15.512488+00:00",
+  "sha256": "3887a0a53af9ab94c81147e5374aa9130d5816141769e5a69e96f02073c59892"
+}
