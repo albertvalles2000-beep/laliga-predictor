@@ -153,6 +153,10 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .mine input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .mine output { font-weight: 600; }
 .mine.good output { color: var(--good); } .mine.bad output { color: var(--bad); } .mine.even output { color: var(--muted); }
+.mine .stake { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.mine.compact .stake { text-align: right; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.bank input { width: 120px; font: 600 16px var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
 .mine.compact { border: 0; padding: 0; gap: 4px 6px; font-size: 12px; justify-content: flex-end; }
 .mine.compact input { width: 54px; font-size: 12px; padding: 3px 5px; }
 .cb-ex { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -799,7 +803,7 @@ def match_views(res) -> tuple[str, str]:
             f"<span class='num'>{pct(x.prob)}</span>"
             f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
             f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else '≈bet365'} {x.odds:.2f}</span></span>"
-            f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market))}</div>" for x in sp.itertuples())
+            f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market), 1.0, x.odds)}</div>" for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
@@ -847,13 +851,16 @@ def match_views(res) -> tuple[str, str]:
     return "\n".join(rows), "\n".join(details)
 
 
-def _mine(p: float, compact: bool = False, mid: str = "", sel: str = "", fam: str = "") -> str:
-    """Casilla «tu cuota»: el usuario escribe la cuota de bet365 y ve si compensa; se guarda para
-    que el modelo aprenda el margen de bet365 en ese tipo de mercado (b365.py)."""
+STAKE_W = {"Muy conservadora": 1.0, "Conservadora": 1.0, "Equilibrada": 0.5, "Ambiciosa": 0.5}
+
+
+def _mine(p: float, compact: bool = False, mid: str = "", sel: str = "", fam: str = "", w: float = 1.0, o: float = 0.0) -> str:
+    """Casilla «tu cuota»: el usuario escribe la cuota de bet365 y ve si compensa (se guarda para que el
+    modelo aprenda el margen de bet365) + cuánto apostar según su banca (guía de apuestas)."""
     return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}" data-mid="{e(mid)}" data-sel="{e(sel)}" '
-            f'data-fam="{e(fam)}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
+            f'data-fam="{e(fam)}" data-w="{w}" data-o="{o:.2f}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
             f'<input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" '
-            f'aria-label="Cuota de bet365"></label><output></output></span>')
+            f'aria-label="Cuota de bet365"></label><output></output><span class="stake"></span></span>')
 
 
 def _leg_x(key: str) -> str:
@@ -879,7 +886,7 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
-  {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta")}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota ≈bet365: estimación de lo que daría "
             "su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
@@ -1193,7 +1200,7 @@ def combos_html(res) -> str:
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
   <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
-  {legs}{_mine(cb['prob'], False, "varios", " + ".join(key(l) for l in cb['legs']), "multi")}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'], False, "varios", " + ".join(key(l) for l in cb['legs']), "multi", STAKE_W.get(cb.get('perfil', ''), 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
 
@@ -1431,13 +1438,57 @@ JS = r"""
 </script>
 <script>
 (() => {
+  // ---------- guía de apuestas: unidad = 1 % de la banca; media unidad en los perfiles de más riesgo;
+  // con cuota real de bet365 y valor positivo, Kelly prudente (1/4, tope 2 % de la banca)
+  const getBank = () => { try { return parseFloat(localStorage.getItem("banca")) || 0; } catch (_) { return 0; } };
+  const money = x => x >= 10 ? Math.round(x) + " €" : x.toFixed(2).replace(".", ",") + " €";
+  const binq = (n, p, q) => { let c = 0, pk = Math.pow(1 - p, n); for (let k = 0; k <= n; k++) {
+      c += pk; if (c >= q) return k; pk = pk * (n - k) / (k + 1) * p / (1 - p); } return n; };
+  window.updateStake = box => {
+    const st = box.querySelector(".stake"); if (!st) return;
+    const p = parseFloat(box.dataset.p), w = parseFloat(box.dataset.w || "1"), bank = getBank();
+    const q = parseFloat(String((box.querySelector("input") || {}).value || "").replace(",", "."));
+    const unit = bank * 0.01, lo = binq(10, p, 0.1), hi = binq(10, p, 0.9);
+    const exp = `En 10 apuestas así, lo normal es acertar entre ${lo} y ${hi}.`;
+    let txt;
+    if (q > 1) {
+      const ev = p * q - 1;
+      if (ev > 0.02) {
+        const k = Math.min(0.25 * ev / (q - 1), 0.02);
+        txt = bank ? `Con valor a ${q}: apuesta hasta ${money(k * bank)} (Kelly prudente).` : `Con valor a ${q}: hasta un ${(100 * k).toFixed(1)} % de tu banca.`;
+      } else {
+        txt = bank ? `Sin valor a ${q}: si la juegas, como mucho ${money(unit * 0.5)} (media unidad).` : "Sin valor a esa cuota: si la juegas, como mucho media unidad.";
+      }
+    } else {
+      txt = bank ? `Sugerencia: ${money(unit * w)} (${w === 1 ? "1 unidad" : "media unidad"}). Mira antes la cuota de bet365.`
+        : `Sugerencia: ${w === 1 ? "1 unidad" : "media unidad"} (1 unidad = 1 % de tu banca; escríbela arriba, en «Cuánto apostar»).`;
+    }
+    const t = (box.classList.contains("compact") ? "" : exp + " ") + txt;
+    if (st.textContent !== t) st.textContent = t;
+  };
+  const refreshStakes = () => document.querySelectorAll(".mine").forEach(b => window.updateStake(b));
+  const bankIn = document.getElementById("banca");
+  if (bankIn) {
+    const b0 = getBank(); if (b0) bankIn.value = b0;
+    bankIn.addEventListener("input", () => { try { localStorage.setItem("banca", String(parseFloat(bankIn.value.replace(",", ".")) || "")); } catch (_) {}
+      refreshStakes(); const cap = document.getElementById("banca-cap"); const v = getBank();
+      if (cap) cap.textContent = v ? `Unidad: ${money(v * 0.01)} · tope por jornada: ${money(v * 0.05)}.` : ""; });
+    bankIn.dispatchEvent(new Event("input"));
+  }
+  let stakeTimer = null;   // tarjetas nuevas (alternativas, a la carta): se rellenan tras pintarse
+  new MutationObserver(muts => {
+    if (!muts.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.(".mine, .combo") || n.querySelector?.(".mine"))))) return;
+    clearTimeout(stakeTimer); stakeTimer = setTimeout(refreshStakes, 50);
+  }).observe(document.body, {childList: true, subtree: true});
+  refreshStakes();
   // «Tu cuota»: valor esperado con la cuota que ve el usuario en su casa
   document.addEventListener("input", ev => {
     const inp = ev.target.closest(".mine input"); if (!inp) return;
     const box = inp.closest(".mine"), out = box.querySelector("output"), p = parseFloat(box.dataset.p);
     const q = parseFloat(String(inp.value).replace(",", "."));
     box.classList.remove("good", "bad", "even");
-    if (!(q > 1)) { out.textContent = ""; return; }
+    if (!(q > 1)) { out.textContent = ""; if (window.updateStake) window.updateStake(box); return; }
+    if (window.updateStake) window.updateStake(box);
     const ev_ = p * q - 1, pc = Math.round(Math.abs(ev_) * 100), min = (1 / p).toFixed(2);
     const short = box.classList.contains("compact");
     if (ev_ >= 0.03) { box.classList.add("good"); out.textContent = short ? `✓ +${pc}%` : `✓ Merece la pena: +${pc}% de valor esperado (mínimo ${min})`; }
@@ -1471,7 +1522,7 @@ JS = r"""
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
-    <span class="mine" data-p="${o.prob}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output></span>`;
+    <span class="mine" data-p="${o.prob}" data-w="${o.prob >= 0.5 ? 1 : 0.5}" data-o="${o.odds}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output><span class="stake"></span></span>`;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
   const exHtml = (box, ex, redraw) => {
     box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
@@ -1723,6 +1774,17 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 </header>
 
 {('<p class="note">El tablero de la quiniela (15 partidos, dobles, Pleno al 15 y el análisis de tu quiniela) está en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
+
+{'' if config.SEGUNDA else """<section id="apostar"><div class="sec-head"><h2>Cuánto apostar</h2>
+  <p>Una guía prudente para no depender de una jornada. Escribe tu banca (el dinero que destinas a apostar) y cada recomendación dirá cuánto.</p></div>
+  <div class="panel"><div class="bank"><label for="banca"><b>Tu banca</b></label><input id="banca" type="text" inputmode="decimal" placeholder="p. ej. 200" autocomplete="off">
+  <span id="banca-cap" class="note"></span></div>
+  <ul class="news">
+    <li><b>Unidad = 1 % de la banca.</b> Mercados seguros, combinadas muy conservadoras y conservadoras: 1 unidad. Equilibradas y ambiciosas: media unidad (más riesgo, menos dinero).</li>
+    <li><b>Tope por jornada: 5 % de la banca</b>, aunque haya muchas recomendaciones. Si se llega al tope, juega solo las de perfil más bajo.</li>
+    <li><b>Si escribes la cuota real de bet365</b> en la casilla de una recomendación: con valor (paga más que nuestra probabilidad), apuesta según Kelly prudente (un cuarto, máximo 2 % de la banca); sin valor, como mucho media unidad o no la juegues.</li>
+    <li><b>No subas la apuesta para recuperar</b> una mala jornada. Con márgenes de la casa, lo normal es perder un poco a la larga salvo que se apueste con valor.</li>
+  </ul><p class="note">Tu banca se guarda solo en este navegador.</p></div></section>"""}
 
 <section id="jornadas">
   <div class="sec-head"><h2>Jornadas</h2>
