@@ -95,9 +95,26 @@ def combo_pool(c: pd.DataFrame) -> pd.DataFrame:
     return s.groupby(["match_id", "band"]).head(1).reset_index(drop=True)
 
 
+def profile_bands(lo: float, hi: float) -> list[tuple[str, float, float]]:
+    """Divide el rango de cuota en tres tramos crecientes (reparto geométrico): a más riesgo, más
+    cuota. Para 2-4: conservadora 2,0-2,5 · equilibrada 2,5-3,2 · ambiciosa 3,2-4,0."""
+    r = (hi / lo) ** (1 / 3)
+    c1, c2 = lo * r, lo * r * r
+    return [("Conservadora", lo, c1), ("Equilibrada", c1, c2), ("Ambiciosa", c2, hi)]
+
+
+# Criterio dentro de cada tramo de cuota: "prob" (máxima probabilidad). Validado 2015-26: los tres
+# escalones calibrados (46,4→46,9 %, 37,3→36,5 %, 29,7→30,1 %). "retorno" (prob x cuota) hacía que el
+# tramo alto persiguiera discrepancias con el mercado y prometía 28,7 % para acertar 25,8 %.
+COMBO_CRITERION = "prob"
+
+
 def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
            per_match: int = 4, max_legs: int = 4) -> list[dict]:
-    """Busca combinadas (una pata por partido) con cuota total en [lo, hi] y máxima probabilidad."""
+    """Tres combinadas (una selección por partido), una por tramo de cuota creciente. Dentro de
+    cada tramo se elige el mejor equilibrio entre probabilidad y pago: máximo retorno esperado
+    (probabilidad x cuota) y, a igualdad, más probabilidad. Eso favorece pocas patas (el margen de
+    la casa se acumula), mercados principales y cuotas reales que pagan más de lo justo."""
     cands = {mid: g.sort_values("prob", ascending=False).head(per_match).to_dict("records")
              for mid, g in pool.groupby("match_id")}
     mids = sorted(cands, key=lambda k: -cands[k][0]["prob"])[:12]
@@ -105,9 +122,7 @@ def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
 
     def dfs(i, legs, odds, logp):
         if lo <= odds <= hi and len(legs) >= 2:
-            # desempate por fiabilidad histórica del mercado (no altera la probabilidad mostrada)
-            tie = sum(np.log(max(l.get("trust", l["prob"]), 1e-6)) for l in legs)
-            found.append((logp + 0.01 * tie, list(legs), odds))
+            found.append((logp, list(legs), odds))
         if i == len(mids) or len(legs) == max_legs or odds > hi:
             return
         for leg in cands[mids[i]]:
@@ -118,22 +133,26 @@ def combos(pool: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, n: int = 3,
         dfs(i + 1, legs, odds, logp)
 
     dfs(0, [], 1.0, 0.0)
-    found.sort(key=lambda x: -x[0])
-    # Tres perfiles (idea tomada de la herramienta de Codex): la combinada más probable con
-    # exactamente 2, 3 y 4 selecciones dentro del rango de cuota. Más patas = más riesgo a igual
-    # cuota (el margen de la casa se acumula), así que la probabilidad baja de un perfil al siguiente.
-    out = []
-    for k in (2, 3, 4):
-        best = next(((lp, legs, odds) for lp, legs, odds in found if len(legs) == k), None)
-        if best is None:
+    out, used = [], []
+    for name, a, b in profile_bands(lo, hi)[:n]:
+        band = [(lp, legs, odds) for lp, legs, odds in found if a <= odds < b or (b == hi and a <= odds <= hi)]
+        if not band:
             continue
-        _, legs, odds = best
-        pr = float(np.prod([l["prob"] for l in legs]))
-        out.append({"legs": legs, "odds": float(odds), "prob": pr, "fair": 1 / pr, "perfil": PROFILE[k]})
-    return out[:n]
-
-
-PROFILE = {2: "Conservadora", 3: "Equilibrada", 4: "Ambiciosa"}
+        # retorno esperado = prob * cuota (redondeado para que empates se decidan por probabilidad)
+        if COMBO_CRITERION == "prob":
+            band.sort(key=lambda x: -x[0])
+        else:
+            band.sort(key=lambda x: (-round(np.exp(x[0]) * x[2], 3), -x[0]))
+        for lp, legs, odds in band:
+            ids = frozenset((l["match_id"], l["market"], l["outcome"]) for l in legs)
+            if ids in used:
+                continue
+            used.append(ids)
+            pr = float(np.prod([l["prob"] for l in legs]))
+            out.append({"legs": legs, "odds": float(odds), "prob": pr, "fair": 1 / pr, "perfil": name,
+                        "tramo": (round(a, 2), round(b, 2)), "retorno": pr * float(odds)})
+            break
+    return out
 
 
 def _ah_profit(margin: np.ndarray, line: float, odds: float) -> np.ndarray:

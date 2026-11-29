@@ -143,7 +143,8 @@ def print_predictions(res, show_markets: bool = False):
     if not res["combos"]:
         print("   No hay combinación de selecciones seguras en ese rango.")
     for i, cb in enumerate(res["combos"], 1):
-        print(f"  {cb.get('perfil', f'Opción {i}')} ({len(cb['legs'])} selecciones): cuota ~{cb['odds']:.2f} · probabilidad {_pct(cb['prob'])} · "
+        print(f"  {cb.get('perfil', f'Opción {i}')} (tramo {cb.get('tramo', ('', ''))[0]}-{cb.get('tramo', ('', ''))[1]}, "
+              f"{len(cb['legs'])} selecciones): cuota ~{cb['odds']:.2f} · probabilidad {_pct(cb['prob'])} · "
               f"cuota justa {cb['fair']:.2f} (apuesta solo si tu casa paga más)")
         for l in cb["legs"]:
             r = info.loc[l["match_id"]]

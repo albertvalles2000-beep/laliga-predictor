@@ -21,9 +21,10 @@ guarda de forma inmutable para compararla luego con el resultado real.
 Y además, en cada jornada:
 
 - **Mercados más seguros** de cada partido: alta probabilidad *y* fiabilidad demostrada en el histórico.
-- **Combinadas con cuota 2-4** (configurable), en tres perfiles: la combinación más probable con
-  2 (conservadora), 3 (equilibrada) y 4 selecciones (ambiciosa), una por partido. En el backtest
-  aciertan al menos lo que dicen: 48,7 % / 44,5 % / 45,8 % reales frente a 46,4 / 43,8 / 41,2 % esperados.
+- **Combinadas con cuota 2-4** (configurable), en tres escalones de riesgo con **cuota creciente**:
+  conservadora (2,0-2,5), equilibrada (2,5-3,2) y ambiciosa (3,2-4,0). El tramo fija lo que paga y dentro de
+  él se elige la combinación más probable (una selección por partido). Backtest 2015-26: aciertos reales
+  46,9 % / 36,5 % / 30,1 % frente a 46,4 / 37,3 / 29,7 % esperados.
 - **Simples con valor** con cuota real 2-4: donde nuestra probabilidad supera a la de la cuota.
 - **Proyección de la temporada** (campeón, top 4, descenso).
 
