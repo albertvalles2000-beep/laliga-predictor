@@ -114,8 +114,10 @@ def settle_pending(matches: pd.DataFrame) -> tuple[int, int]:
                 continue
             x = st.loc[k]
             x = x.iloc[0] if isinstance(x, pd.DataFrame) else x
-            hit = {"tarjeta": (x.yellowCards or 0) + (x.redCards or 0) > 0, "gol": (x.totalGoals or 0) > 0,
-                   "tiro_puerta": (x.shotsOnTarget or 0) > 0}[r.market]
+            from .player_markets import HIT
+            if r.market not in HIT:
+                continue
+            hit = HIT[r.market](x)
             upd_j.append(("win" if hit else "lose", int(r.rid)))
         if upd_j:
             db.execute_many("UPDATE player_preds SET result=? WHERE rowid=?", upd_j)

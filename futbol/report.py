@@ -348,7 +348,7 @@ def pron_summary(cm: pd.DataFrame, rows: pd.DataFrame | None) -> list[dict]:
             g = rows[rows.model == mdl]
             E = dict(zip(g[g.market == "EXP"].outcome, g[g.market == "EXP"].value))
             D = dict(zip(g[g.market == "DISP"].outcome, g[g.market == "DISP"].value))
-            for k in ("hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls"):
+            for k in ("hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls", "hoff", "aoff", "hsav", "asav", "hposs"):
                 if k in E:
                     stats[k] = (E[k], D.get(k, stats.get(k, (0, 0))[1]))
     return mk.predictions_summary(probs, None, lh, la, stats)
@@ -899,7 +899,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             jp = db.query("SELECT jugador, market, prob, result, created_at, match_id FROM player_preds WHERE kind='live' AND match_id=? AND result IS NOT NULL", (r.match_id,))
             if not jp.empty:
                 jp = pre_kickoff(jp, matches).sort_values("created_at").drop_duplicates(["jugador", "market"], keep="last")
-                lab = {"tarjeta": "Tarjeta", "gol": "Gol", "tiro_puerta": "Tiro a puerta"}
+                from .player_markets import SHORT as lab
                 top = jp[jp.result != "void"].sort_values("prob", ascending=False).groupby("market").head(3)
                 li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
                              f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
@@ -1664,7 +1664,10 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
     if g.empty:
         return ""
     cols = []
-    for k, lab in (("tarjeta", "Verá tarjeta"), ("gol", "Marcará"), ("tiro_puerta", "Tiro a puerta")):
+    from .player_markets import MARKETS as _PM
+    for k, (lab, _, _) in _PM.items():
+        if k not in g:
+            continue
         top = g.sort_values(k, ascending=False).head(5)
         li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
                      f"<span class='num'>{pct(getattr(r, k))} · mín {1 / max(getattr(r, k), 1e-6):.2f}</span></li>" for r in top.itertuples())

@@ -39,7 +39,12 @@ STATS = {
     "hst": lambda d: d.hst, "ast": lambda d: d.ast,
     "hs": lambda d: d.hs, "as": lambda d: d.as_,
     "fouls": lambda d: d.hf + d.af, "reds": lambda d: d.hr + d.ar,
+    # ESPN (desde 2015-16 en Primera): fueras de juego, paradas del portero y posesión del local
+    "hoff": lambda d: d.hoff if "hoff" in d else np.nan, "aoff": lambda d: d.aoff if "aoff" in d else np.nan,
+    "hsav": lambda d: d.hsav if "hsav" in d else np.nan, "asav": lambda d: d.asav if "asav" in d else np.nan,
+    "hposs": lambda d: d.hposs if "hposs" in d else np.nan,
 }
+CONTINUOUS = {"hposs"}   # media y desviación típica (normal), no binomial negativa
 
 
 # Bloques de variables de contexto y en qué modelos entran. Validado fuera de muestra
@@ -65,6 +70,8 @@ TARGET_GROUPS = {
     "fouls": {"ref", "cal", "once"}, "reds": {"ref", "cal"},
     "hc": {"cal", "once"}, "ac": {"cal", "duelos", "estilo"},
     "hst": {"once"}, "ast": {"once"}, "hs": {"once"}, "as": {"once"},
+    "hoff": {"estilo", "once"}, "aoff": {"estilo", "once"}, "hsav": {"estilo", "once"}, "asav": {"estilo", "once"},
+    "hposs": {"estilo", "once"},
 }
 
 
@@ -113,10 +120,14 @@ class MLModels:
             if ok.sum() < 500:
                 continue
             X = Xc(name)
-            m = lgb.LGBMRegressor(**REG_PARAMS).fit(X[ok], y[ok], sample_weight=w[ok])
+            params = {**REG_PARAMS, "objective": "regression"} if name in CONTINUOUS else REG_PARAMS
+            m = lgb.LGBMRegressor(**params).fit(X[ok], y[ok], sample_weight=w[ok])
             self.models[name] = m
             mu = m.predict(X[ok])
-            self.alpha[name] = float(max(0.0, (np.mean((y[ok] - mu) ** 2) - mu.mean()) / np.mean(mu ** 2)))
+            if name in CONTINUOUS:   # desviación típica del error (para la normal)
+                self.alpha[name] = float(np.std(y[ok] - mu))
+            else:
+                self.alpha[name] = float(max(0.0, (np.mean((y[ok] - mu) ** 2) - mu.mean()) / np.mean(mu ** 2)))
         return self
 
     def predict(self, df: pd.DataFrame) -> pd.DataFrame:

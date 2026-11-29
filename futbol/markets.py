@@ -22,7 +22,9 @@ from scipy.optimize import minimize
 from scipy.stats import nbinom, poisson
 
 HALF_MAX = 8          # goles máximos por equipo y mitad en la rejilla
-PAIR_MAX = {"corners": 24, "cards": 12, "sot": 22, "shots": 45}
+PAIR_MAX = {"corners": 24, "cards": 12, "sot": 22, "shots": 45, "offsides": 15, "saves": 16}
+POSS_MAX = 100        # posesión del local en % (entero)
+FG_BUCKETS = (15, 30, 45, 60, 90)   # tramos del primer gol: 1-15, 16-30, 31-45+, 46-60, 61-90+
 TOTAL_MAX = {"fouls": 70, "reds": 6}
 
 
@@ -169,11 +171,26 @@ def build_catalog() -> list[Market]:
     for line in (20.5, 22.5, 24.5, 26.5, 28.5):
         add(f"F_TOT{line}", f"Faltas totales {fmt(line)}", "Faltas", "fouls", _ou(lambda g: g["t"], line))
     add("ROJA", "Habrá tarjeta roja", "Tarjetas", "reds", _yn(lambda g: g["t"] > 0))
+    # --- ESPN: fueras de juego, paradas y posesión
+    team_block("offsides", "FJ", "Fueras de juego", "Fueras de juego", (2.5, 3.5, 4.5, 5.5), (0.5, 1.5, 2.5, 3.5),
+               (0.5, 1.5, 2.5, 3.5))
+    team_block("saves", "PA", "Paradas", "Porteros", (3.5, 4.5, 5.5, 6.5, 7.5), (1.5, 2.5, 3.5, 4.5), (1.5, 2.5, 3.5, 4.5))
+    for line in (40.5, 45.5, 50.5, 55.5, 60.5):
+        add(f"POS_L{line}", f"Posesión del local {fmt(line)} %", "Posesión", "poss", _ou(lambda g: g["t"], line))
+    # --- Primer gol: quién y cuándo
+    W, TT = (lambda g: g["w"]), (lambda g: g["t"])
+    add("PG", "Primer gol", "Primer gol", "first", [("1", "Local", lambda g: W(g) == 1), ("2", "Visitante", lambda g: W(g) == 2),
+                                                     ("0", "Sin goles", lambda g: W(g) == 0)])
+    add("PG15", "Gol antes del minuto 16", "Primer gol", "first", _yn(lambda g: (W(g) > 0) & (TT(g) == 0)))
+    add("PG30", "Gol antes del minuto 31", "Primer gol", "first", _yn(lambda g: (W(g) > 0) & (TT(g) <= 1)))
+    add("PG2T", "El primer gol llega en la 2ª parte", "Primer gol", "first", _yn(lambda g: (W(g) > 0) & (TT(g) >= 3)))
+    add("PG_L30", "El local marca el primer gol antes del 31'", "Primer gol", "first", _yn(lambda g: (W(g) == 1) & (TT(g) <= 1)))
+    add("PG_V30", "El visitante marca el primer gol antes del 31'", "Primer gol", "first", _yn(lambda g: (W(g) == 2) & (TT(g) <= 1)))
     return M
 
 
-GROUP_ORDER = ["Resultado", "Hándicap", "Goles", "Goles por equipo", "Mitades", "Marcador", "Crear apuesta",
-               "Córners", "Tarjetas", "Tiros", "Faltas"]
+GROUP_ORDER = ["Resultado", "Hándicap", "Goles", "Goles por equipo", "Mitades", "Primer gol", "Marcador", "Crear apuesta",
+               "Córners", "Tarjetas", "Tiros", "Faltas", "Fueras de juego", "Porteros", "Posesión"]
 CATALOG = sorted(build_catalog(), key=lambda m: GROUP_ORDER.index(m.group))   # orden estable por grupo
 BY_KEY = {m.key: m for m in CATALOG}
 
@@ -188,10 +205,15 @@ def _grid_arrays(grid: str) -> dict:
     if grid in PAIR_MAX:
         h, a = np.indices((PAIR_MAX[grid] + 1,) * 2)
         return {"h": h, "a": a}
+    if grid == "poss":
+        return {"t": np.arange(POSS_MAX + 1)}
+    if grid == "first":
+        w, t = np.indices((3, len(FG_BUCKETS)))
+        return {"w": w, "t": t}
     return {"t": np.arange(TOTAL_MAX[grid] + 1)}
 
 
-_ARR = {g: _grid_arrays(g) for g in ("goals", *PAIR_MAX, *TOTAL_MAX)}
+_ARR = {g: _grid_arrays(g) for g in ("goals", *PAIR_MAX, *TOTAL_MAX, "poss", "first")}
 for _m in CATALOG:
     _g = _ARR[_m.grid]
     _m.masks = {code: np.asarray(pred(_g), bool) for code, _, pred in _m.outcomes}
@@ -224,6 +246,33 @@ def _nb_pmf(mu: float, alpha: float, kmax: int) -> np.ndarray:
     return p / p.sum()
 
 
+def _normal_pmf(mu: float, sd: float, kmax: int) -> np.ndarray:
+    from scipy.stats import norm
+    k = np.arange(kmax + 1)
+    sd = max(float(sd if sd == sd else 8.0), 1.0)
+    p = norm.cdf(k + 0.5, mu, sd) - norm.cdf(k - 0.5, mu, sd)
+    return p / p.sum()
+
+
+def first_goal_grid(lh: float, la: float, fh: float, fa: float) -> np.ndarray:
+    """P(quién marca primero, en qué tramo): procesos de Poisson por equipo con intensidad distinta en cada
+    mitad (la misma hipótesis que la rejilla de goles por mitades). Fila 0 = sin goles."""
+    P = np.zeros((3, len(FG_BUCKETS)))
+    S, t0 = 1.0, 0
+    for b, t1 in enumerate(FG_BUCKETS):
+        first_half = t1 <= 45
+        rh = lh * (fh if first_half else 1 - fh) / 45
+        ra = la * (fa if first_half else 1 - fa) / 45
+        tot, d = rh + ra, t1 - t0
+        pb = S * (1 - np.exp(-tot * d))
+        if tot > 0:
+            P[1, b], P[2, b] = pb * rh / tot, pb * ra / tot
+        S *= np.exp(-tot * d)
+        t0 = t1
+    P[0, 0] = S
+    return P
+
+
 def goals_grid(lh: float, la: float, fh: float, fa: float) -> np.ndarray:
     k = np.arange(HALF_MAX + 1)
     ph1, pa1 = poisson.pmf(k, lh * fh), poisson.pmf(k, la * fa)
@@ -251,7 +300,12 @@ def fit_lambdas(p_home: float, p_away: float, p_over25: float, lam0: tuple[float
 def match_catalog(lh: float, la: float, fh: float, fa: float, stats: dict) -> list[tuple[str, str, float]]:
     """Probabilidad de cada selección del catálogo. `stats`: {nombre: (media, alpha)}."""
     grids = {"goals": goals_grid(lh, la, fh, fa)}
-    pairs = {"corners": ("hc", "ac"), "cards": ("hcards", "acards"), "sot": ("hst", "ast"), "shots": ("hs", "as")}
+    pairs = {"corners": ("hc", "ac"), "cards": ("hcards", "acards"), "sot": ("hst", "ast"), "shots": ("hs", "as"),
+             "offsides": ("hoff", "aoff"), "saves": ("hsav", "asav")}
+    if "hposs" in stats:
+        grids["poss"] = _normal_pmf(*stats["hposs"], POSS_MAX)
+    if lh == lh and la == la:
+        grids["first"] = first_goal_grid(lh, la, fh, fa)
     for g, (kh, ka) in pairs.items():
         if kh in stats and ka in stats:
             grids[g] = np.outer(_nb_pmf(*stats[kh], PAIR_MAX[g]), _nb_pmf(*stats[ka], PAIR_MAX[g]))
@@ -285,6 +339,10 @@ def actual_values(r) -> dict:
         "shots": {"h": v(r.hs), "a": v(r.as_)},
         "fouls": {"t": v(r.hf) + v(r.af)},
         "reds": {"t": hr + ar},
+        "offsides": {"h": v(getattr(r, "hoff", np.nan)), "a": v(getattr(r, "aoff", np.nan))},
+        "saves": {"h": v(getattr(r, "hsav", np.nan)), "a": v(getattr(r, "asav", np.nan))},
+        "poss": {"t": float(np.round(v(getattr(r, "hposs", np.nan))))},
+        "first": {"w": v(getattr(r, "fg_w", np.nan)), "t": v(getattr(r, "fg_t", np.nan))},
     }
 
 
@@ -294,7 +352,7 @@ def settle(market_key: str, outcome: str, actual: dict) -> str | None:
     if m is None:
         return None
     g = actual[m.grid]
-    needed = {"t"} if m.grid in TOTAL_MAX else {"h", "a"}
+    needed = {"t"} if m.grid in TOTAL_MAX or m.grid == "poss" else {"w", "t"} if m.grid == "first" else {"h", "a"}
     if m.grid == "goals" and m.group == "Mitades":
         needed = {"h", "a", "h1", "a1"}
     if any(np.isnan(g[k]) for k in needed):
@@ -395,6 +453,13 @@ RANGE_STATS = [  # (grupo, nombre, componentes, bases de escalera a las que sust
     ("Tarjetas", "Tarjetas del local", ("hcards",), "T_L"),
     ("Tarjetas", "Tarjetas del visitante", ("acards",), "T_V"),
     ("Faltas", "Faltas totales", ("fouls",), "F_TOT"),
+    ("Fueras de juego", "Fueras de juego totales", ("hoff", "aoff"), "FJ_TOT"),
+    ("Fueras de juego", "Fueras de juego del local", ("hoff",), "FJ_L"),
+    ("Fueras de juego", "Fueras de juego del visitante", ("aoff",), "FJ_V"),
+    ("Porteros", "Paradas totales", ("hsav", "asav"), "PA_TOT"),
+    ("Porteros", "Paradas del portero local", ("hsav",), "PA_L"),
+    ("Porteros", "Paradas del portero visitante", ("asav",), "PA_V"),
+    ("Posesión", "Posesión del local (%)", ("hposs",), "POS_L"),
 ]
 RANGE_BASES = {b for *_, b in RANGE_STATS}
 REAL_KEYS = {"_gh": "fthg", "_ga": "ftag", "hs": "hs", "as": "as_", "hst": "hst", "ast": "ast", "hc": "hc", "ac": "ac",
@@ -407,7 +472,8 @@ def stat_ranges(lh: float, la: float, stats: dict, real: dict | None = None, cov
     comp = {"_gh": _nb_pmf(lh, 0, 15), "_ga": _nb_pmf(la, 0, 15)} if lh == lh and la == la else {}
     for k, (mu, al) in stats.items():
         if mu == mu and mu is not None:
-            comp[k] = _nb_pmf(float(mu), float(al if al == al and al is not None else 0), 60 if k != "fouls" else 80)
+            al = float(al if al == al and al is not None else 0)
+            comp[k] = _normal_pmf(float(mu), al or 8.0, POSS_MAX) if k == "hposs" else _nb_pmf(float(mu), al, 60 if k != "fouls" else 80)
     out = []
     t = (1 - cover) / 2
     for grp, name, parts, base in RANGE_STATS:
