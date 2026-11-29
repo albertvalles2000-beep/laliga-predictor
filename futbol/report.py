@@ -288,6 +288,15 @@ details.panel > summary { font-size: 14px; }
 .lg-switch .lg-on { background: var(--accent); color: var(--surface); }
 .lg-switch .lg-off { color: var(--fg); }
 .lg-switch .lg-off:hover { background: var(--bg); }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.flist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.flist li { display: grid; grid-template-columns: 24px 64px 1fr auto; gap: 8px; align-items: center; }
+.flist.h2h li { grid-template-columns: 64px 1fr auto; }
+.flist .fd { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.flist .fo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flist .fs { font-family: var(--mono); font-weight: 600; }
+.fr { width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font: 700 11px var(--mono); color: var(--surface); }
+.fr-G { background: var(--good); } .fr-E { background: var(--draw); } .fr-P { background: var(--bad); }
 .arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--fg); min-height: 44px; }
@@ -345,6 +354,47 @@ def _num(v):
         return None if np.isnan(v) else v
     except (TypeError, ValueError):
         return None
+
+
+MATCHES_REF: dict = {"m": None}   # partidos de la liga para las fichas (lo fija build_report)
+
+
+def form_html(matches: pd.DataFrame, r) -> str:
+    """Últimos 5 resultados de cada equipo en liga y últimos 5 enfrentamientos directos (antes del partido)."""
+    pl = matches[matches.played & (matches.date < r.date)]
+    if pl.empty:
+        return ""
+
+    def res(x, team):
+        gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
+        return "G" if gf > ga else "E" if gf == ga else "P"
+
+    def team_block(team):
+        g = pl[(pl.home == team) | (pl.away == team)].sort_values("date").tail(5)
+        if g.empty:
+            return f"<div class='fm'><h4 class='an-h'>{e(team)}</h4><p class='note'>Sin partidos previos en la base.</p></div>"
+        rs = [res(x, team) for x in g.itertuples()]
+        pts = sum(3 if v == "G" else 1 if v == "E" else 0 for v in rs)
+        rows = "".join(
+            f"<li><span class='fr fr-{res(x, team)}' aria-label='{ {'G': 'ganó', 'E': 'empató', 'P': 'perdió'}[res(x, team)] }'>{res(x, team)}</span>"
+            f"<span class='fd'>{x.date:%d/%m/%y}</span><span class='fo'>{'vs' if x.home == team else 'en'} {e(x.away if x.home == team else x.home)}</span>"
+            f"<span class='fs'>{int(x.fthg)}-{int(x.ftag)}</span></li>" for x in g.iloc[::-1].itertuples())
+        return (f"<div class='fm'><h4 class='an-h'>{e(team)} <span class='nd'>{''.join(rs[::-1])} · {pts} de {3 * len(rs)} puntos</span></h4>"
+                f"<ul class='flist'>{rows}</ul></div>")
+
+    h = pl[((pl.home == r.home) & (pl.away == r.away)) | ((pl.home == r.away) & (pl.away == r.home))].sort_values("date").tail(5)
+    if h.empty:
+        h2h = "<p class='note'>No se han enfrentado en las temporadas de la base.</p>"
+    else:
+        w = {r.home: 0, r.away: 0, "E": 0}
+        for x in h.itertuples():
+            v = res(x, r.home)
+            w[r.home if v == "G" else r.away if v == "P" else "E"] += 1
+        rows = "".join(f"<li><span class='fd'>{x.date:%d/%m/%y}</span><span class='fo'>{e(x.home)} – {e(x.away)}</span>"
+                       f"<span class='fs'>{int(x.fthg)}-{int(x.ftag)}</span></li>" for x in h.iloc[::-1].itertuples())
+        h2h = (f"<p class='note'>{e(r.home)} {w[r.home]} · empates {w['E']} · {e(r.away)} {w[r.away]}</p><ul class='flist h2h'>{rows}</ul>")
+    return (f"<div class='panel'><h3>Últimos resultados y cara a cara</h3><div class='fgrid'>{team_block(r.home)}{team_block(r.away)}</div>"
+            f"<h4 class='an-h'>Últimos enfrentamientos directos</h4>{h2h}<p class='note'>Partidos de liga.</p></div>")
 
 
 def context_html(r) -> str:
@@ -563,6 +613,7 @@ def match_views(res) -> tuple[str, str]:
           <span class="pp-msg" role="status" aria-live="polite"></span>
         </div>
       </div>
+      {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
       <div class="panel"><h3>Contexto</h3>{context_html(r)}</div>
       <div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class='note'>Ninguno supera el umbral de confianza.</p>"}</div></div>
       {f'<div class="panel"><h3>Jugadores: tarjeta, gol, tiro a puerta</h3>{ph}</div>' if ph else ''}
@@ -1217,6 +1268,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     import pickle
     from .features import LAST
     matches = db.load_matches()
+    MATCHES_REF["m"] = matches
     if fast and SNAP.exists():
         with SNAP.open("rb") as fh:
             snap = pickle.load(fh)
