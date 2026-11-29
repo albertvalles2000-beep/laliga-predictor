@@ -310,3 +310,157 @@ def label(market_key: str, outcome: str) -> str:
     m = BY_KEY[market_key]
     o = dict((c, l) for c, l, _ in m.outcomes)[outcome]
     return f"{m.name}: {o}"
+
+
+# ----------------------------------------------------------------------------
+# Pronósticos «de verdad»: una escalera de líneas (tiros 6,5 / 7,5 / 8,5…) es UNA predicción (un rango)
+# ----------------------------------------------------------------------------
+import re as _re
+
+_LADDER = _re.compile(r"^(.*?)(\d+\.5)$")
+
+
+def ladder_of(key: str):
+    """(base, línea) si el mercado es una línea más/menos de una escalera; None si no."""
+    m = _LADDER.match(key)
+    if not m or key.startswith("HCP") or key not in BY_KEY:
+        return None
+    outs = {o for o, *_ in BY_KEY[key].outcomes}
+    return (m.group(1), float(m.group(2))) if {"más", "menos"} <= outs else None
+
+
+def base_name(key: str) -> str:
+    return _re.sub(r"\s*\d+[.,]5\s*$", "", BY_KEY[key].name).strip()
+
+
+def condensed(probs: dict, results: dict | None = None, hi: float = 0.9, lo: float = 0.1) -> list[dict]:
+    """Un pronóstico por estadística (rango con ~80 %) y uno por mercado (su opción más probable).
+    probs: {(market, outcome): prob}; results: {(market, outcome): 'win'|'lose'|'void'} opcional."""
+    ladders, single = {}, {}
+    for (k, o), p in probs.items():
+        if k not in BY_KEY:
+            continue
+        lad = ladder_of(k)
+        if lad:
+            if o == "más":
+                ladders.setdefault(lad[0], {})[lad[1]] = (k, p)
+        else:
+            single.setdefault(k, []).append((o, p))
+    out = []
+    for base, lines in ladders.items():
+        ls = sorted(lines)
+        po = {l: lines[l][1] for l in ls}
+        a = max([l for l in ls if po[l] >= hi], default=None)
+        b = min([l for l in ls if po[l] <= lo], default=None)
+        if a is None and b is None:
+            continue
+        k0 = lines[ls[0]][0]
+        lo_i = int(a + 0.5) if a is not None else 0
+        txt = (f"entre {lo_i} y {int(b - 0.5)}" if a is not None and b is not None else
+               f"{lo_i} o más" if a is not None else f"como mucho {int(b - 0.5)}")
+        prob = (po[a] if a is not None else 1.0) - (po[b] if b is not None else 0.0)
+        hit = None
+        if results:
+            ra = results.get((lines[a][0], "más")) if a is not None else "win"
+            rb = results.get((lines[b][0], "más")) if b is not None else "lose"
+            if ra in ("win", "lose") and rb in ("win", "lose"):
+                hit = ra == "win" and rb == "lose"
+        out.append({"tipo": "rango", "grupo": BY_KEY[k0].group, "nombre": base_name(k0), "texto": txt,
+                    "prob": float(prob), "hit": hit, "orden": GROUP_ORDER.index(BY_KEY[k0].group) if BY_KEY[k0].group in GROUP_ORDER else 99})
+    for k, os_ in single.items():
+        o, p = max(os_, key=lambda x: x[1])
+        lab = dict((c, l) for c, l, *_ in BY_KEY[k].outcomes).get(o, o)
+        r = results.get((k, o)) if results else None
+        out.append({"tipo": "mercado", "grupo": BY_KEY[k].group, "nombre": BY_KEY[k].name, "texto": lab,
+                    "prob": float(p), "hit": None if r not in ("win", "lose") else r == "win",
+                    "orden": GROUP_ORDER.index(BY_KEY[k].group) if BY_KEY[k].group in GROUP_ORDER else 99})
+    return sorted(out, key=lambda x: (x["orden"], x["tipo"] != "rango", x["nombre"]))
+
+
+# Rango del ~80 % de cada estadística, con la misma distribución que usan las líneas del catálogo
+RANGE_STATS = [  # (grupo, nombre, componentes, bases de escalera a las que sustituye)
+    ("Goles", "Total goles", ("_gh", "_ga"), "TOT"),
+    ("Goles por equipo", "Goles del local", ("_gh",), "L_TOT"),
+    ("Goles por equipo", "Goles del visitante", ("_ga",), "V_TOT"),
+    ("Tiros", "Tiros totales", ("hs", "as"), "TI_TOT"),
+    ("Tiros", "Tiros del local", ("hs",), "TI_L"),
+    ("Tiros", "Tiros del visitante", ("as",), "TI_V"),
+    ("Tiros", "Tiros a puerta totales", ("hst", "ast"), "TP_TOT"),
+    ("Tiros", "Tiros a puerta del local", ("hst",), "TP_L"),
+    ("Tiros", "Tiros a puerta del visitante", ("ast",), "TP_V"),
+    ("Córners", "Córners totales", ("hc", "ac"), "C_TOT"),
+    ("Córners", "Córners del local", ("hc",), "C_L"),
+    ("Córners", "Córners del visitante", ("ac",), "C_V"),
+    ("Tarjetas", "Tarjetas totales", ("hcards", "acards"), "T_TOT"),
+    ("Tarjetas", "Tarjetas del local", ("hcards",), "T_L"),
+    ("Tarjetas", "Tarjetas del visitante", ("acards",), "T_V"),
+    ("Faltas", "Faltas totales", ("fouls",), "F_TOT"),
+]
+RANGE_BASES = {b for *_, b in RANGE_STATS}
+REAL_KEYS = {"_gh": "fthg", "_ga": "ftag", "hs": "hs", "as": "as_", "hst": "hst", "ast": "ast", "hc": "hc", "ac": "ac",
+             "hcards": "hcards", "acards": "acards", "fouls": "fouls"}
+
+
+def stat_ranges(lh: float, la: float, stats: dict, real: dict | None = None, cover: float = 0.8) -> list[dict]:
+    """Para cada estadística: lo más probable, la media y el rango central que concentra ~`cover`.
+    stats: {nombre: (media, alpha)}; real: {componente: valor} para comprobar si cayó dentro."""
+    comp = {"_gh": _nb_pmf(lh, 0, 15), "_ga": _nb_pmf(la, 0, 15)} if lh == lh and la == la else {}
+    for k, (mu, al) in stats.items():
+        if mu == mu and mu is not None:
+            comp[k] = _nb_pmf(float(mu), float(al if al == al and al is not None else 0), 60 if k != "fouls" else 80)
+    out = []
+    t = (1 - cover) / 2
+    for grp, name, parts, base in RANGE_STATS:
+        if not all(p in comp for p in parts):
+            continue
+        pmf = comp[parts[0]]
+        for p in parts[1:]:
+            pmf = np.convolve(pmf, comp[p])
+        cdf = np.cumsum(pmf)
+        a = int(np.searchsorted(cdf, t, side="right"))
+        b = int(np.searchsorted(cdf, 1 - t, side="left"))
+        prob = float(cdf[b] - (cdf[a - 1] if a > 0 else 0))
+        a50 = int(np.searchsorted(cdf, 0.25, side="right"))
+        b50 = int(np.searchsorted(cdf, 0.75, side="left"))
+        rv = None
+        if real is not None:
+            vals = [real.get(p) for p in parts]
+            rv = None if any(v is None or v != v for v in vals) else int(sum(vals))
+        out.append({"tipo": "rango", "grupo": grp, "nombre": name, "texto": f"entre {a} y {b}" if a < b else f"{a}",
+                    "lo": a, "hi": b, "lo50": a50, "hi50": b50, "moda": int(np.argmax(pmf)), "media": float(np.dot(np.arange(len(pmf)), pmf)),
+                    "prob": prob, "real": rv, "hit": None if rv is None else a <= rv <= b, "base": base,
+                    "orden": GROUP_ORDER.index(grp) if grp in GROUP_ORDER else 99})
+    return out
+
+
+def predictions_summary(probs: dict, results: dict | None, lh: float, la: float, stats: dict,
+                        real: dict | None = None) -> list[dict]:
+    """Los pronósticos del partido, uno por estadística o mercado: rangos para las estadísticas
+    y la opción más probable de cada mercado; las escaleras restantes (goles por parte), su línea más igualada."""
+    rng = stat_ranges(lh, la, stats, real)
+    covered = {x["base"] for x in rng}
+    out = list(rng)
+    ladders = {}
+    for (k, o), p in probs.items():
+        lad = ladder_of(k) if k in BY_KEY else None
+        if lad and lad[0] not in covered and o == "más":
+            ladders.setdefault(lad[0], []).append((abs(p - 0.5), k, p))
+    for base, ls in ladders.items():
+        _, k, p = min(ls)
+        o, pp = ("más", p) if p >= 0.5 else ("menos", 1 - p)
+        r = results.get((k, o)) if results else None
+        out.append({"tipo": "linea", "grupo": BY_KEY[k].group, "nombre": BY_KEY[k].name, "texto": label(k, o).split(": ")[-1],
+                    "prob": float(pp), "hit": None if r not in ("win", "lose") else r == "win",
+                    "orden": GROUP_ORDER.index(BY_KEY[k].group) if BY_KEY[k].group in GROUP_ORDER else 99})
+    single = {}
+    for (k, o), p in probs.items():
+        if k in BY_KEY and not ladder_of(k):
+            single.setdefault(k, []).append((o, p))
+    for k, os_ in single.items():
+        o, p = max(os_, key=lambda x: x[1])
+        r = results.get((k, o)) if results else None
+        lab = dict((c, l) for c, l, *_ in BY_KEY[k].outcomes).get(o, o)
+        out.append({"tipo": "mercado", "grupo": BY_KEY[k].group, "nombre": BY_KEY[k].name, "texto": lab,
+                    "prob": float(p), "hit": None if r not in ("win", "lose") else r == "win",
+                    "orden": GROUP_ORDER.index(BY_KEY[k].group) if BY_KEY[k].group in GROUP_ORDER else 99})
+    return sorted(out, key=lambda x: (x["orden"], {"rango": 0, "linea": 1, "mercado": 2}[x["tipo"]], x["nombre"]))

@@ -316,7 +316,10 @@ details.panel > summary { font-size: 14px; }
 .pf button { font: 600 12px var(--body); border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px;
   padding: 6px 12px; cursor: pointer; min-height: 32px; }
 .pf button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
-.pl details { border-top: 1px solid var(--line); padding: 6px 0; }
+.pl details, .pql details { border-top: 1px solid var(--line); padding: 6px 0; }
+.pql summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+.pql .news { margin-top: 6px; }
+.pq { display: grid; grid-template-columns: 18px 1fr; gap: 6px; align-items: start; }
 .pl summary { cursor: pointer; font-size: 13px; font-weight: 600; }
 .pl .news { margin-top: 6px; }
 .arch-embed { display: grid; gap: 16px; }
@@ -327,6 +330,53 @@ details.panel > summary { font-size: 14px; }
 
 def _sel_label(market, outcome):
     return mk.label(market, outcome) if market in mk.BY_KEY else f"Hándicap asiático {outcome}"
+
+
+def pron_summary(cm: pd.DataFrame, rows: pd.DataFrame | None) -> list[dict]:
+    """Pronósticos resumidos de un partido por jugar (rango por estadística, opción más probable por mercado)."""
+    if cm.empty:
+        return []
+    raw = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob_raw)}
+    probs = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob) if a in mk.BY_KEY}
+    try:
+        lh = -np.log(max(raw[("L_TOT0.5", "menos")], 1e-9)); la = -np.log(max(raw[("V_TOT0.5", "menos")], 1e-9))
+    except KeyError:
+        lh = la = np.nan
+    stats = {}
+    if rows is not None and not rows.empty:
+        for mdl in ("ml", "blend"):
+            g = rows[rows.model == mdl]
+            E = dict(zip(g[g.market == "EXP"].outcome, g[g.market == "EXP"].value))
+            D = dict(zip(g[g.market == "DISP"].outcome, g[g.market == "DISP"].value))
+            for k in ("hs", "as", "hst", "ast", "hc", "ac", "hcards", "acards", "fouls"):
+                if k in E:
+                    stats[k] = (E[k], D.get(k, stats.get(k, (0, 0))[1]))
+    return mk.predictions_summary(probs, None, lh, la, stats)
+
+
+def ranges_html(ps: list[dict]) -> str:
+    rg = [x for x in ps if x["tipo"] == "rango"]
+    if not rg:
+        return ""
+    rows = "".join(f"<tr><td class='l'>{e(x['nombre'])}</td><td><b>{x['moda']}</b></td><td>{x['lo50']}–{x['hi50']}</td>"
+                   f"<td>{x['lo']}–{x['hi']} <span class='nd'>({pct(x['prob'])})</span></td></tr>" for x in rg)
+    return ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Estadística</th><th>Más prob.</th><th>Normal</th>"
+            f"<th>Casi seguro</th></tr></thead><tbody>{rows}</tbody></table></div>"
+            "<p class='note'>Un pronóstico por estadística: el valor más probable, el rango central del 50 % y el rango que "
+            "cubre ~80-90 %. Las líneas sueltas (más de 8,5, 9,5…) siguen abajo, en todos los pronósticos.</p>")
+
+
+def condensed_html(ps: list[dict]) -> str:
+    others = [x for x in ps if x["tipo"] != "rango"]
+    out, group = [], None
+    for x in others:
+        if x["grupo"] != group:
+            if group is not None:
+                out.append("</ul>")
+            group = x["grupo"]
+            out.append(f"<h4 class='an-h'>{e(group)}</h4><ul class='news'>")
+        out.append(f"<li><b>{e(x['nombre'])}</b>: {e(x['texto'])} <span class='nd'>({pct(x['prob'])})</span></li>")
+    return "".join(out) + ("</ul>" if out else "")
 
 
 def all_markets_html(cm: pd.DataFrame) -> str:
@@ -591,6 +641,8 @@ def match_views(res) -> tuple[str, str]:
             f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else '≈bet365'} {x.odds:.2f}</span></span>"
             f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market))}</div>" for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
+        rws = res.get("rows")
+        ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   <div class="dhead">
@@ -626,7 +678,9 @@ def match_views(res) -> tuple[str, str]:
   {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
-  <details class="panel"><summary>Los {len(cm[cm.market != '_PARAM'])} pronósticos del partido</summary>{all_markets_html(cm)}</details>
+  {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
+  <details class="panel"><summary>Los {len(ps_)} pronósticos del partido</summary>{condensed_html(ps_)}
+    <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></details>
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)

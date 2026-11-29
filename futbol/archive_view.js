@@ -58,7 +58,29 @@
   }
 
   // ---------- render de un partido del archivo
-  function render(el, mid, m, info, sel, opts = {}) {
+  function pronHtml(m, pn) {
+    if (!m.pq || !m.pq.length || !pn) return "";
+    const items = m.pq.map(r => { const [g, n, t] = pn[r[0]].split("|");
+      return {g, n, t, txt: r[1], p: r[2] / 100, h: r[3], moda: r[4], lo50: r[5], hi50: r[6], real: r[7]}; });
+    const valid = items.filter(x => x.h !== 2), ok = valid.filter(x => x.h === 1).length;
+    const exp = valid.reduce((s, x) => s + x.p, 0);
+    const rng = items.filter(x => x.t === "rango"), rok = rng.filter(x => x.h === 1).length;
+    const row = x => `<li class="pq"><span class="${x.h === 2 ? "nd" : x.h ? "res-win" : "res-lose"}">${x.h === 2 ? "·" : x.h ? "✓" : "✗"}</span>
+      <div><b>${esc(x.n)}</b>: ${x.t === "rango" ? `lo más probable <b>${x.moda}</b> · lo normal ${x.lo50}–${x.hi50} · casi seguro ${esc(x.txt)}` : esc(x.txt)}
+      <span class="nd">(${pct(x.p)})${x.t === "rango" && x.real != null ? ` · hubo <b>${x.real}</b>` : ""}</span></div></li>`;
+    const groups = {};
+    items.forEach(x => (groups[x.g] = groups[x.g] || []).push(x));
+    const body = f => Object.entries(groups).map(([g, xs]) => {
+      const ys = xs.filter(x => f === "all" || (f === "ok" ? x.h === 1 : x.h === 0));
+      if (!ys.length) return "";
+      return `<details${f !== "all" || g === "Goles" || g === "Resultado" ? " open" : ""}><summary>${esc(g)} <span class="nd">${xs.filter(x => x.h === 1).length}/${xs.filter(x => x.h !== 2).length} acertados</span></summary><ul class="news">${ys.map(row).join("")}</ul></details>`;
+    }).join("") || `<p class="note">Ninguno en este filtro.</p>`;
+    return {head: `<div class="stat-row mini">
+        <div class="stat"><span class="v">${ok}/${valid.length}</span><span class="l">pronósticos acertados · esperábamos ${exp.toFixed(0)}</span></div>
+        <div class="stat"><span class="v">${rok}/${rng.filter(x => x.h !== 2).length}</span><span class="l">estadísticas dentro del rango «casi seguro»</span></div></div>`, body, n: items.length};
+  }
+
+  function render(el, mid, m, info, sel, opts = {}, pn = null) {
     const [id, date, season, md, H, A] = info;
     const R = reading(m, H, A), st = m.st || [], e = m.e || [];
     const fmt = (a, b) => (a == null || b == null) ? "–" : `${a} – ${b}`;
@@ -95,7 +117,12 @@
           <tr><td class="l">Faltas</td><td>${fmt(st[8], st[9])}</td><td>${e[8] != null ? e[8].toFixed(1) + " en total" : "–"}</td></tr>
         </tbody></table></div></div>
       </div><div class="dcol">
-        <div class="panel"><h3>Las ${valid.length} predicciones</h3>
+        ${(() => { const P = pronHtml(m, pn); return P ? `<div class="panel"><h3>Los ${P.n} pronósticos</h3>${P.head}
+          <div class="pf pq-f" role="group" aria-label="Filtrar pronósticos">${[["all", "Todos"], ["ok", "Acertados"], ["ko", "Fallados"]].map(([k, l], i) =>
+            `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+          <div class="pql">${P.body("all")}</div>
+          <p class="note">Una predicción por estadística (su rango) y por mercado (su opción más probable). «Casi seguro» es el rango con ~80-90 % de probabilidad; «lo normal», el 50 % central.</p></div>` : ""; })()}
+        <details class="panel"><summary>Las ${valid.length} selecciones sueltas (cada línea por separado)</summary>
           <div class="stat-row mini">
             <div class="stat"><span class="v">${probOk}/${prob.length}</span><span class="l">de lo que dábamos como probable (≥50%) se cumplió · esperábamos ${expOk.toFixed(0)}</span></div>
             <div class="stat"><span class="v">${surpr.length}</span><span class="l">sorpresas (le dábamos menos del 25% y pasó)</span></div>
@@ -107,7 +134,7 @@
               `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}
           </div>
           <div class="pl"></div>
-        </div>
+        </details>
       </div></div>`;
     const list = el.querySelector(".pl");
     const draw = f => {
@@ -123,8 +150,11 @@
             `<span class="nd">(${pct(x.p)} · ${x.r === 1 ? "pasó" : x.r === 0 ? "no pasó" : "nula"})</span></li>`).join("") + `</ul></details>`;
       }).join("") : `<p class="note">Ninguna en este filtro.</p>`;
     };
-    el.querySelectorAll(".pf button").forEach(b => b.addEventListener("click", () => {
-      el.querySelectorAll(".pf button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(b.dataset.f); }));
+    el.querySelectorAll(".pf:not(.pq-f) button").forEach(b => b.addEventListener("click", () => {
+      el.querySelectorAll(".pf:not(.pq-f) button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(b.dataset.f); }));
+    const P = pronHtml(m, pn), pql = el.querySelector(".pql");
+    if (P && pql) el.querySelectorAll(".pq-f button").forEach(b => b.addEventListener("click", () => {
+      el.querySelectorAll(".pq-f button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); pql.innerHTML = P.body(b.dataset.f); }));
     draw("all");
   }
 
@@ -135,7 +165,7 @@
       if (!info) { el.innerHTML = `<p class="note">Partido no encontrado en el archivo.</p>`; return; }
       const season = await load(info[2]), m = season[mid];
       if (!m) { el.innerHTML = `<p class="note">Este partido aún no tiene predicciones liquidadas.</p>`; return; }
-      render(el, mid, m, info, idx.sel, opts);
+      render(el, mid, m, info, idx.sel, opts, idx.pn);
     } catch (err) {
       el.innerHTML = `<p class="note">No se pudo cargar el archivo (${esc(err.message || err)}).</p>`;
     }
