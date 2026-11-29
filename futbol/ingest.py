@@ -1,0 +1,213 @@
+"""Descarga y unificación de datos de partidos.
+
+Produce una única tabla `matches` con una fila por partido (jugado o por jugar):
+fecha, equipos, resultado, estadísticas, cuotas de mercado y árbitro (si la fuente lo trae).
+"""
+from __future__ import annotations
+
+import io
+import re
+from datetime import date, datetime
+
+import numpy as np
+import pandas as pd
+import requests
+
+from . import config, db
+from .teams import KNOWN, canonical
+
+SESSION = requests.Session()
+SESSION.headers["User-Agent"] = "laliga-predictor/0.1"
+
+
+def season_label(start_year: int) -> str:
+    return f"{start_year}-{(start_year + 1) % 100:02d}"
+
+
+def fd_code(start_year: int) -> str:
+    return f"{start_year % 100:02d}{(start_year + 1) % 100:02d}"
+
+
+def current_season_start(today: date | None = None) -> int:
+    today = today or date.today()
+    return today.year if today.month >= 7 else today.year - 1
+
+
+# ----------------------------------------------------------------------------
+# Descarga con caché
+# ----------------------------------------------------------------------------
+def _fetch(urls: list[str], cache_name: str, refresh: bool) -> str | None:
+    config.RAW_DIR.mkdir(parents=True, exist_ok=True)
+    path = config.RAW_DIR / cache_name
+    if path.exists() and not refresh:
+        return path.read_text(encoding="utf-8")
+    for url in urls:
+        try:
+            r = SESSION.get(url, timeout=30)
+        except requests.RequestException:
+            continue
+        if r.status_code == 200 and len(r.content) > 200:
+            try:
+                text = r.content.decode("utf-8-sig")
+            except UnicodeDecodeError:
+                text = r.content.decode("latin-1")
+            path.write_text(text, encoding="utf-8")
+            return text
+    return path.read_text(encoding="utf-8") if path.exists() else None
+
+
+# ----------------------------------------------------------------------------
+# football-data.co.uk
+# ----------------------------------------------------------------------------
+STAT_COLS = {
+    "HTHG": "hthg", "HTAG": "htag", "HxG": "hxg", "AxG": "axg", "HS": "hs", "AS": "as_", "HST": "hst", "AST": "ast",
+    "HF": "hf", "AF": "af", "HC": "hc", "AC": "ac", "HY": "hy", "AY": "ay", "HR": "hr", "AR": "ar",
+}
+# Preferencia de cuotas: Pinnacle cierre > Pinnacle > media cierre > media > Bet365
+ODDS_1X2 = [("PSCH", "PSCD", "PSCA"), ("PSH", "PSD", "PSA"), ("AvgCH", "AvgCD", "AvgCA"),
+            ("AvgH", "AvgD", "AvgA"), ("BbAvH", "BbAvD", "BbAvA"), ("B365H", "B365D", "B365A")]
+ODDS_OU = [("PC>2.5", "PC<2.5"), ("P>2.5", "P<2.5"), ("AvgC>2.5", "AvgC<2.5"),
+           ("Avg>2.5", "Avg<2.5"), ("BbAv>2.5", "BbAv<2.5"), ("B365>2.5", "B365<2.5")]
+
+
+def _coalesce(df: pd.DataFrame, options: list[tuple]) -> list[pd.Series]:
+    n = len(options[0])
+    out = [pd.Series(np.nan, index=df.index) for _ in range(n)]
+    for opt in options:
+        if all(c in df.columns for c in opt):
+            for i, c in enumerate(opt):
+                out[i] = out[i].fillna(pd.to_numeric(df[c], errors="coerce"))
+    return out
+
+
+def parse_football_data(text: str, start_year: int) -> pd.DataFrame:
+    raw = pd.read_csv(io.StringIO(text), on_bad_lines="skip")
+    raw = raw.dropna(subset=["HomeTeam", "AwayTeam", "Date"])
+    out = pd.DataFrame({
+        "season": season_label(start_year),
+        "date": pd.to_datetime(raw["Date"], dayfirst=True, format="mixed", errors="coerce"),
+        "time": raw.get("Time", pd.Series(None, index=raw.index)),
+        "home": raw["HomeTeam"].map(canonical),
+        "away": raw["AwayTeam"].map(canonical),
+        "fthg": pd.to_numeric(raw["FTHG"], errors="coerce"),
+        "ftag": pd.to_numeric(raw["FTAG"], errors="coerce"),
+    })
+    for src, dst in STAT_COLS.items():
+        out[dst] = pd.to_numeric(raw[src], errors="coerce") if src in raw else np.nan
+    out["referee"] = raw["Referee"] if "Referee" in raw else None
+    out["odds_h"], out["odds_d"], out["odds_a"] = _coalesce(raw, ODDS_1X2)
+    out["odds_o25"], out["odds_u25"] = _coalesce(raw, ODDS_OU)
+    out["source"] = "football-data"
+    return out.dropna(subset=["date"])
+
+
+# ----------------------------------------------------------------------------
+# openfootball (formato Football.TXT)
+# ----------------------------------------------------------------------------
+_DATE_RE = re.compile(r"^\s*(?:[A-Z][a-z]{2}\s+)?([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$")
+_MATCH_RE = re.compile(
+    r"^\s+(?:(\d{1,2}[:.]\d{2})\s+)?(.+?)\s+v\s+(.+?)"
+    r"(?:\s+(\d+)-(\d+)(?:\s+\((\d+)-(\d+)\))?)?\s*(?:\[.*\])?\s*$")
+_MD_RE = re.compile(r"(?:Matchday|Jornada)\s+(\d+)", re.I)
+
+
+def parse_openfootball(text: str, start_year: int) -> pd.DataFrame:
+    rows, md, cur, year, last_month = [], None, None, start_year, None
+    for line in text.splitlines():
+        line = line.split("@")[0].rstrip()  # quita estadio si lo hubiera
+        if not line.strip() or line.lstrip().startswith(("#", "=")):
+            continue
+        m = _MD_RE.search(line)
+        if m and " v " not in line:
+            md = int(m.group(1))
+            continue
+        m = _DATE_RE.match(line)
+        if m:
+            mon, day, yr = m.groups()
+            month = datetime.strptime(mon, "%b").month
+            if yr:
+                year = int(yr)
+            elif last_month and month < last_month and last_month >= 7 and month < 7:
+                year += 1
+            last_month = month
+            cur = date(year, month, int(day))
+            continue
+        m = _MATCH_RE.match(line)
+        if m and cur:
+            t, h, a, fh, fa, hh, ha = m.groups()
+            rows.append({
+                "season": season_label(start_year), "date": pd.Timestamp(cur),
+                "time": t.replace(".", ":") if t else None, "matchday": md,
+                "home": canonical(h), "away": canonical(a),
+                "fthg": float(fh) if fh else np.nan, "ftag": float(fa) if fa else np.nan,
+                "hthg": float(hh) if hh else np.nan, "htag": float(ha) if ha else np.nan,
+                "source": "openfootball",
+            })
+    return pd.DataFrame(rows)
+
+
+# ----------------------------------------------------------------------------
+# Unificación
+# ----------------------------------------------------------------------------
+def _assign_matchdays(df: pd.DataFrame) -> pd.Series:
+    """Aproxima la jornada como el nº de partido del equipo con más partidos jugados."""
+    md = pd.Series(np.nan, index=df.index)
+    for _, g in df.sort_values(["date"]).groupby("season"):
+        count: dict[str, int] = {}
+        for idx, r in g.iterrows():
+            n = max(count.get(r.home, 0), count.get(r.away, 0)) + 1
+            count[r.home] = count.get(r.home, 0) + 1
+            count[r.away] = count.get(r.away, 0) + 1
+            md[idx] = n
+    return md
+
+
+def build_matches(refresh_current: bool = True, today: date | None = None) -> pd.DataFrame:
+    cur = current_season_start(today)
+    frames = []
+    for y in range(config.FIRST_SEASON, cur + 1):
+        code = fd_code(y)
+        refresh = refresh_current and y >= cur - 1
+        txt = _fetch([u.format(code=code) for u in config.FD_URLS], f"fd_{code}.csv", refresh)
+        fd = parse_football_data(txt, y) if txt else pd.DataFrame()
+        of = pd.DataFrame()
+        if y >= config.OPENFOOTBALL_FIRST:
+            s = f"{y}-{(y + 1) % 100:02d}"
+            otxt = _fetch([config.OPENFOOTBALL_URL.format(season=s)], f"of_{code}.txt", refresh)
+            of = parse_openfootball(otxt, y) if otxt else pd.DataFrame()
+        if not fd.empty and not of.empty:
+            # football-data manda (trae estadísticas); openfootball aporta jornada,
+            # partidos futuros y resultados que football-data aún no tenga.
+            fd = fd.merge(of[["home", "away", "matchday"]], on=["home", "away"], how="left")
+            extra = of.merge(fd[["home", "away"]], on=["home", "away"], how="left", indicator=True)
+            extra = extra[extra["_merge"] == "left_only"].drop(columns="_merge")
+            frames += [fd, extra]
+        elif not fd.empty:
+            frames.append(fd)
+        elif not of.empty:
+            frames.append(of)
+    df = pd.concat(frames, ignore_index=True)
+    df = df.sort_values(["date", "time", "home"], na_position="last").reset_index(drop=True)
+    if "matchday" not in df:
+        df["matchday"] = np.nan
+    df["matchday"] = df["matchday"].fillna(_assign_matchdays(df))
+    df["played"] = df["fthg"].notna() & df["ftag"].notna()
+    df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")
+    df = df.drop_duplicates("match_id", keep="first")
+    unknown = sorted(set(df.home) - KNOWN)
+    if unknown:
+        print(f"[aviso] equipos sin normalizar: {unknown}")
+    cols = ["match_id", "season", "matchday", "date", "time", "home", "away", "played",
+            "fthg", "ftag", "hthg", "htag", "hxg", "axg", "hs", "as_", "hst", "ast", "hf", "af", "hc", "ac",
+            "hy", "ay", "hr", "ar", "referee", "odds_h", "odds_d", "odds_a", "odds_o25",
+            "odds_u25", "source"]
+    for c in cols:
+        if c not in df:
+            df[c] = np.nan
+    return df[cols].reset_index(drop=True)
+
+
+def ingest(refresh: bool = True) -> pd.DataFrame:
+    df = build_matches(refresh_current=refresh)
+    db.save_matches(df)
+    return df

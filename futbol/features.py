@@ -1,0 +1,282 @@
+"""Ingeniería de variables pre-partido.
+
+Recorre los partidos en orden cronológico. Para cada fecha, PRIMERO calcula las
+variables de todos los partidos de ese día con la información disponible hasta el
+día anterior, y DESPUÉS actualiza el estado con los resultados. Así no hay fuga de
+información del futuro (excepto el calendario, que se conoce de antemano y se usa a
+propósito: descanso, próximo rival, congestión).
+"""
+from __future__ import annotations
+
+import bisect
+import math
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+
+from . import config
+
+
+@dataclass
+class Game:
+    date: pd.Timestamp
+    venue: str           # 'H' | 'A'
+    gf: float
+    ga: float
+    sf: float
+    sa: float
+    sotf: float
+    sota: float
+    cf: float            # córners a favor
+    ca: float
+    cards: float         # tarjetas propias (amarilla=1, roja=2)
+    fouls: float
+    pts: int
+    opp_elo: float
+    xgf: float = float("nan")   # goles esperados (football-data los publica desde 2026-27)
+    xga: float = float("nan")
+
+
+@dataclass
+class SeasonTable:
+    pts: dict = field(default_factory=lambda: defaultdict(int))
+    gp: dict = field(default_factory=lambda: defaultdict(int))
+    gd: dict = field(default_factory=lambda: defaultdict(int))
+    gf: dict = field(default_factory=lambda: defaultdict(int))
+
+    def position(self, team: str, teams: list[str]) -> float:
+        if self.gp[team] == 0:
+            return np.nan
+        ranking = sorted(teams, key=lambda t: (-self.pts[t], -self.gd[t], -self.gf[t]))
+        return float(ranking.index(team) + 1)
+
+
+def _mean(vals) -> float:
+    vals = [v for v in vals if v is not None and not (isinstance(v, float) and math.isnan(v))]
+    return float(np.mean(vals)) if vals else np.nan
+
+
+def _ewm(vals, alpha=0.15) -> float:
+    acc, w = None, 0.0
+    for v in vals:
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            continue
+        acc = v if acc is None else alpha * v + (1 - alpha) * acc
+        w += 1
+    return float(acc) if acc is not None else np.nan
+
+
+def _nz(x):
+    return np.nan if x is None or pd.isna(x) else float(x)
+
+
+class FeatureBuilder:
+    def __init__(self):
+        self.elo: dict[str, float] = {}
+        self.last_elo: dict[str, float] = {}       # rating guardado de equipos que descendieron
+        self.hist: dict[str, list[Game]] = defaultdict(list)
+        self.h2h: dict[frozenset, list[tuple]] = defaultdict(list)
+        self.ref: dict[str, list[tuple]] = defaultdict(list)
+        self.table = SeasonTable()
+        self.season = None
+        self.season_teams: list[str] = []
+        self.prev_season_teams: set[str] = set()
+        self.elo_hist: dict[str, list[float]] = defaultdict(list)
+
+    # ---------------------------------------------------------------- temporada
+    def _new_season(self, season: str, teams: list[str]):
+        mean = np.mean(list(self.elo.values())) if self.elo else 1500.0
+        new_elo = {}
+        for t in teams:
+            if t in self.elo:
+                e = self.elo[t]
+                new_elo[t] = mean + (1 - config.ELO_SEASON_REGRESSION) * (e - mean)
+            elif t in self.last_elo:     # vuelve tras años fuera
+                new_elo[t] = 0.5 * self.last_elo[t] + 0.5 * config.ELO_PROMOTED
+            else:
+                new_elo[t] = config.ELO_PROMOTED
+        for t, e in self.elo.items():
+            if t not in teams:
+                self.last_elo[t] = e
+        self.prev_season_teams = set(self.season_teams)
+        self.elo = new_elo
+        self.season, self.season_teams = season, teams
+        self.table = SeasonTable()
+
+    # ---------------------------------------------------------------- variables
+    def _team_feats(self, team: str, venue: str, d: pd.Timestamp, sched: dict) -> dict:
+        h = self.hist[team]
+        f: dict[str, float] = {"elo": self.elo[team], "n_games": float(len(h))}
+        for n in (5, 10):
+            last = h[-n:]
+            f[f"ppg{n}"] = _mean([g.pts for g in last])
+            f[f"gf{n}"] = _mean([g.gf for g in last])
+            f[f"ga{n}"] = _mean([g.ga for g in last])
+            f[f"sotf{n}"] = _mean([g.sotf for g in last])
+            f[f"sota{n}"] = _mean([g.sota for g in last])
+            f[f"sf{n}"] = _mean([g.sf for g in last])
+            f[f"sa{n}"] = _mean([g.sa for g in last])
+            f[f"cf{n}"] = _mean([g.cf for g in last])
+            f[f"ca{n}"] = _mean([g.ca for g in last])
+            f[f"cards{n}"] = _mean([g.cards for g in last])
+            f[f"fouls{n}"] = _mean([g.fouls for g in last])
+            f[f"oppelo{n}"] = _mean([g.opp_elo for g in last])   # dureza del calendario reciente
+            f[f"xgf{n}"] = _mean([g.xgf for g in last])
+            f[f"xga{n}"] = _mean([g.xga for g in last])
+        for k in ("gf", "ga", "sotf", "sota"):
+            f[f"ewm_{k}"] = _ewm([getattr(g, k) for g in h[-30:]])
+        ven = [g for g in h[-20:] if g.venue == venue][-5:]
+        f["ven_ppg5"] = _mean([g.pts for g in ven])
+        f["ven_gf5"] = _mean([g.gf for g in ven])
+        f["ven_ga5"] = _mean([g.ga for g in ven])
+        # eficacia: goles por tiro a puerta (suerte/finalización), propensa a regresar a la media
+        sot10 = sum(g.sotf for g in h[-10:] if not math.isnan(g.sotf))
+        f["conv10"] = sum(g.gf for g in h[-10:]) / sot10 if sot10 > 0 else np.nan
+        sota10 = sum(g.sota for g in h[-10:] if not math.isnan(g.sota))
+        f["save10"] = 1 - sum(g.ga for g in h[-10:]) / sota10 if sota10 > 0 else np.nan
+        # rachas
+        unbeaten = winless = scoring = 0
+        for g in reversed(h):
+            if g.pts > 0: unbeaten += 1
+            else: break
+        for g in reversed(h):
+            if g.pts < 3: winless += 1
+            else: break
+        for g in reversed(h):
+            if g.gf > 0: scoring += 1
+            else: break
+        f.update(unbeaten=unbeaten, winless=winless, scoring_streak=scoring)
+        eh = self.elo_hist[team]
+        f["elo_trend5"] = self.elo[team] - eh[-5] if len(eh) >= 5 else np.nan
+        # temporada en curso
+        gp = self.table.gp[team]
+        f["season_gp"] = float(gp)
+        f["season_ppg"] = self.table.pts[team] / gp if gp else np.nan
+        f["season_gdpg"] = self.table.gd[team] / gp if gp else np.nan
+        f["position"] = self.table.position(team, self.season_teams)
+        f["promoted"] = float(team not in self.prev_season_teams) if self.prev_season_teams else np.nan
+        # calendario: descanso, próximo partido y rival (congestión / rotaciones)
+        dates, opps = sched[team]
+        i_prev = bisect.bisect_left(dates, d) - 1          # último partido anterior a d
+        i_next = bisect.bisect_right(dates, d)             # primer partido posterior a d
+        has_prev, has_next = i_prev >= 0, i_next < len(dates)
+        f["rest_days"] = min((d - dates[i_prev]).days, 30) if has_prev else np.nan
+        f["next_days"] = min((dates[i_next] - d).days, 30) if has_next else np.nan
+        f["next_opp_elo"] = self.elo.get(opps[i_next], config.ELO_PROMOTED) if has_next else np.nan
+        f["prev_opp_elo"] = self.elo.get(opps[i_prev], config.ELO_PROMOTED) if has_prev else np.nan
+        f["games_14d"] = float(i_prev + 1 - bisect.bisect_left(dates, d - pd.Timedelta(days=14)))
+        return f
+
+    def _match_feats(self, r) -> dict:
+        eh, ea = self.elo[r.home], self.elo[r.away]
+        f = {
+            "elo_diff": eh + config.ELO_HOME_ADV - ea,
+            "elo_exp_home": 1 / (1 + 10 ** (-(eh + config.ELO_HOME_ADV - ea) / 400)),
+            "round": _nz(r.matchday),
+            "month": float(r.date.month),
+        }
+        meet = self.h2h[frozenset((r.home, r.away))][-6:]
+        pts, gd = [], []
+        for (_, hh, hg, ag) in meet:
+            my, ot = (hg, ag) if hh == r.home else (ag, hg)
+            pts.append(3 if my > ot else 1 if my == ot else 0)
+            gd.append(my - ot)
+        f["h2h_n"] = float(len(meet))
+        f["h2h_ppg"] = _mean(pts)
+        f["h2h_gd"] = _mean(gd)
+        ref = self.ref.get(r.referee) if isinstance(r.referee, str) and r.referee else None
+        if ref:
+            last = ref[-40:]
+            f["ref_n"] = float(len(ref))
+            f["ref_cards"] = _mean([x[0] for x in last])
+            f["ref_fouls"] = _mean([x[1] for x in last])
+            f["ref_home_win"] = _mean([x[2] for x in last])
+            f["ref_goals"] = _mean([x[3] for x in last])
+        else:
+            f.update(ref_n=0.0, ref_cards=np.nan, ref_fouls=np.nan, ref_home_win=np.nan, ref_goals=np.nan)
+        return f
+
+    # ---------------------------------------------------------------- actualización
+    def _update(self, r):
+        hg, ag = r.fthg, r.ftag
+        eh, ea = self.elo[r.home], self.elo[r.away]
+        exp_h = 1 / (1 + 10 ** (-(eh + config.ELO_HOME_ADV - ea) / 400))
+        res = 1.0 if hg > ag else 0.5 if hg == ag else 0.0
+        mult = math.log(abs(hg - ag) + 1) + 1
+        delta = config.ELO_K * mult * (res - exp_h)
+        self.elo[r.home], self.elo[r.away] = eh + delta, ea - delta
+        ph, pa = (3, 0) if hg > ag else (1, 1) if hg == ag else (0, 3)
+        hy, ay = _nz(r.hy), _nz(r.ay)
+        hr, ar = _nz(r.hr), _nz(r.ar)
+        hcards = hy + 2 * (0 if math.isnan(hr) else hr) if not math.isnan(hy) else np.nan
+        acards = ay + 2 * (0 if math.isnan(ar) else ar) if not math.isnan(ay) else np.nan
+        self.hist[r.home].append(Game(r.date, "H", hg, ag, _nz(r.hs), _nz(r.as_), _nz(r.hst), _nz(r.ast),
+                                      _nz(r.hc), _nz(r.ac), hcards, _nz(r.hf), ph, ea, _nz(r.hxg), _nz(r.axg)))
+        self.hist[r.away].append(Game(r.date, "A", ag, hg, _nz(r.as_), _nz(r.hs), _nz(r.ast), _nz(r.hst),
+                                      _nz(r.ac), _nz(r.hc), acards, _nz(r.af), pa, eh, _nz(r.axg), _nz(r.hxg)))
+        self.elo_hist[r.home].append(eh)
+        self.elo_hist[r.away].append(ea)
+        for t, p, gdiff, gf in ((r.home, ph, hg - ag, hg), (r.away, pa, ag - hg, ag)):
+            self.table.pts[t] += p
+            self.table.gp[t] += 1
+            self.table.gd[t] += gdiff
+            self.table.gf[t] += gf
+        self.h2h[frozenset((r.home, r.away))].append((r.date, r.home, hg, ag))
+        if isinstance(r.referee, str) and r.referee:
+            tc = (hcards + acards) if not (math.isnan(hcards) or math.isnan(acards)) else np.nan
+            tf = _nz(r.hf) + _nz(r.af)
+            self.ref[r.referee].append((tc, tf, float(hg > ag), hg + ag))
+
+    # ---------------------------------------------------------------- bucle
+    def build(self, matches: pd.DataFrame) -> pd.DataFrame:
+        m = matches.sort_values(["date", "match_id"]).reset_index(drop=True)
+        records = list(m.itertuples())
+        raw: dict[str, list] = defaultdict(list)
+        for r in records:
+            raw[r.home].append((r.date, r.away))
+            raw[r.away].append((r.date, r.home))
+        sched = {}
+        for t, lst in raw.items():
+            lst.sort()
+            sched[t] = ([x[0] for x in lst], [x[1] for x in lst])
+        teams_by_season = {s: sorted(set(g.home) | set(g.away)) for s, g in m.groupby("season")}
+        days: dict = defaultdict(list)
+        for r in records:
+            days[r.date].append(r)
+        rows = []
+        for d in sorted(days):
+            day = days[d]
+            for r in day:
+                if r.season != self.season:
+                    self._new_season(r.season, teams_by_season[r.season])
+            for r in day:
+                fh = self._team_feats(r.home, "H", d, sched)
+                fa = self._team_feats(r.away, "A", d, sched)
+                row = {"match_id": r.match_id}
+                row.update({f"h_{k}": v for k, v in fh.items()})
+                row.update({f"a_{k}": v for k, v in fa.items()})
+                for k in fh:
+                    if k not in ("promoted",):
+                        row[f"d_{k}"] = fh[k] - fa[k]
+                row.update(self._match_feats(r))
+                rows.append(row)
+            for r in day:
+                if r.played:
+                    self._update(r)
+        feats = pd.DataFrame(rows)
+        return m.merge(feats, on="match_id", how="left")
+
+
+FEATURE_PREFIXES = ("h_", "a_", "d_")
+MATCH_FEATURES = ["elo_diff", "elo_exp_home", "round", "month", "h2h_n", "h2h_ppg", "h2h_gd",
+                  "ref_n", "ref_cards", "ref_fouls", "ref_home_win", "ref_goals"]
+
+
+def feature_columns(df: pd.DataFrame) -> list[str]:
+    return [c for c in df.columns if c.startswith(FEATURE_PREFIXES)] + MATCH_FEATURES
+
+
+def build_features(matches: pd.DataFrame) -> pd.DataFrame:
+    return FeatureBuilder().build(matches)
