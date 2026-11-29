@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import config, db, engine, evaluate, recap
+from . import b365, config, db, engine, evaluate, recap
 from . import markets as mk
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -377,14 +377,14 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
     return f'{bar}<div class="legend">{leg}</div>'
 
 
-def gen_html(data: list, gid: str, multi: bool = False) -> str:
+def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios") -> str:
     """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas."""
     import json as _json
     if not data:
         return ""
     js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     what = "de varios partidos" if multi else "de este partido"
-    return f"""<div class="gen" data-gen="{gid}">
+    return f"""<div class="gen" data-gen="{gid}" data-mid="{e(mid)}" data-fam="{'multi' if multi else 'crear_apuesta'}">
   <h4 class="an-h">Combinada a la carta</h4>
   <p class="note">Pide más o menos riesgo, o escribe la cuota que buscas: te propongo la combinación {what} más probable que la paga.</p>
   <div class="gen-ctl">
@@ -490,8 +490,8 @@ def match_views(res) -> tuple[str, str]:
             f"<div class='pick'><span class='sel'>{e(_sel_label(x.market, x.outcome))}</span>"
             f"<span class='num'>{pct(x.prob)}</span>"
             f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
-            f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else 'est.'} {x.odds:.2f}</span></span>"
-            f"{_mine(x.prob, True)}</div>" for x in sp.itertuples())
+            f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else '≈bet365'} {x.odds:.2f}</span></span>"
+            f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market))}</div>" for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
@@ -523,7 +523,7 @@ def match_views(res) -> tuple[str, str]:
       <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
     </div>
   </div>
-  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None)}{gen_html(lad.get(r.match_id), sid + "-gen")}</div>
+  <div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
   {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
   <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   {news_html(r)}
@@ -533,9 +533,11 @@ def match_views(res) -> tuple[str, str]:
     return "\n".join(rows), "\n".join(details)
 
 
-def _mine(p: float, compact: bool = False) -> str:
-    """Casilla «tu cuota»: el usuario escribe la cuota de su casa (bet365) y ve si compensa."""
-    return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
+def _mine(p: float, compact: bool = False, mid: str = "", sel: str = "", fam: str = "") -> str:
+    """Casilla «tu cuota»: el usuario escribe la cuota de bet365 y ve si compensa; se guarda para
+    que el modelo aprenda el margen de bet365 en ese tipo de mercado (b365.py)."""
+    return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}" data-mid="{e(mid)}" data-sel="{e(sel)}" '
+            f'data-fam="{e(fam)}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
             f'<input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" '
             f'aria-label="Cuota de bet365"></label><output></output></span>')
 
@@ -552,7 +554,7 @@ def _cb_ctl(gid: str | None) -> str:
             "<button type='button' class='cb-reset' hidden>Volver a la recomendada</button><span class='cb-msg' aria-live='polite'></span></div>")
 
 
-def sgp_html(lst: list[dict], gid: str | None = None) -> str:
+def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
     """Las cuatro combinadas del mismo partido (una por escalón de riesgo)."""
     if not lst:
         return "<p class='note'>No hay combinaciones del partido en los tramos de cuota.</p>"
@@ -563,10 +565,10 @@ def sgp_html(lst: list[dict], gid: str | None = None) -> str:
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
-  {legs}{_mine(cb['prob'])}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta")}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
-            "posibles (las selecciones del mismo partido no son independientes). Cuota estimada con el margen típico de "
-            "«crear apuesta»: compárala con la de tu casa.</p>")
+            "posibles (las selecciones del mismo partido no son independientes). Cuota ≈bet365: estimación de lo que daría "
+            "su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
 
 
 def played_views(matches: pd.DataFrame, res: dict, days: int = 4) -> tuple[str, str]:
@@ -673,7 +675,7 @@ def combos_html(res) -> str:
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
   <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
-  {legs}{_mine(cb['prob'])}</div>{_cb_ctl(gid)}</div>""")
+  {legs}{_mine(cb['prob'], False, "varios", " + ".join(key(l) for l in cb['legs']), "multi")}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
 
@@ -891,6 +893,23 @@ JS = r"""
     else if (ev_ > -0.03) { box.classList.add("even"); out.textContent = short ? "≈ justa" : `≈ Cuota justa: ni ganas ni pierdes a la larga (mínimo ${min})`; }
     else { box.classList.add("bad"); out.textContent = short ? `✗ −${pc}%` : `✗ No compensa: −${pc}% esperado. Necesitas al menos ${min}`; }
   });
+  const ctxOf = card => { const g = document.querySelector(`.gen[data-gen="${card.dataset.lad}"]`);
+    return g ? {mid: g.dataset.mid, fam: g.dataset.fam} : {}; };
+  // Guardar la cuota de bet365 que apunta el usuario: el modelo aprende el margen de bet365
+  let dbp = null;
+  const getDb = () => (dbp = dbp || (window.claude && claude.use ? claude.use("db").catch(() => null) : Promise.resolve(null)));
+  document.addEventListener("change", async ev => {
+    const inp = ev.target.closest(".mine input"); if (!inp) return;
+    const box = inp.closest(".mine"), q = parseFloat(String(inp.value).replace(",", ".")), p = parseFloat(box.dataset.p);
+    if (!(q > 1.01 && q < 200) || !box.dataset.fam || box.dataset.saved === String(q)) return;
+    const db = await getDb(); if (!db) return;
+    try {
+      await db.collection("cuotas").add({mid: box.dataset.mid || "", sel: box.dataset.sel || "", fam: box.dataset.fam,
+        p: Math.round(p * 10000) / 10000, q, t: new Date().toISOString()});
+      box.dataset.saved = String(q);
+      const out = box.querySelector("output"); out.textContent += " · guardada, el modelo aprende de ella";
+    } catch (_) { /* sin permiso o sin conexión: el veredicto sigue funcionando */ }
+  });
   const LAD = {};
   document.querySelectorAll('script[id^="lad-"]').forEach(sc => { try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
   const pct = p => (100 * p).toFixed(0) + "%";
@@ -898,10 +917,10 @@ JS = r"""
   const keyset = o => o.legs.map(l => l[0]).sort().join("|");
   const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
     `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
-  const comboHtml = (o, eyebrow) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
+  const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
-    <span class="mine" data-p="${o.prob}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output></span>`;
+    <span class="mine" data-p="${o.prob}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output></span>`;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
   const exHtml = (box, ex, redraw) => {
     box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
@@ -926,7 +945,8 @@ JS = r"""
       if (idx >= list.length) idx = okOrig ? -1 : 0;
       if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} alternativas en este tramo` : ""; }
       else if (!list.length) { body.innerHTML = orig; msg.textContent = "No hay otra combinada en este tramo sin esa selección."; }
-      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo}–${hi}`);
+      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo}–${hi}`,
+             ctxOf(card));
              msg.textContent = ""; }
       card.querySelector(".cb-reset").hidden = idx === -1 && !ex.size;
       exHtml(card.querySelector(".cb-ex"), ex, draw);
@@ -957,7 +977,7 @@ JS = r"""
       const o = opts[j % opts.length];
       const risk = o.prob >= 0.55 ? "riesgo bajo" : o.prob >= 0.4 ? "riesgo medio-bajo" : o.prob >= 0.28 ? "riesgo medio" :
         o.prob >= 0.18 ? "riesgo alto" : "riesgo muy alto";
-      out.innerHTML = `<div class="combo">${comboHtml(o, `A la carta · ${risk} · ${o.legs.length} selecciones`)}</div>`;
+      out.innerHTML = `<div class="combo">${comboHtml(o, `A la carta · ${risk} · ${o.legs.length} selecciones`, {mid: g.dataset.mid, fam: g.dataset.fam})}</div>`;
     };
     out.addEventListener("click", ev => { const b = ev.target.closest(".leg-x"); if (!b) return; ex.add(b.dataset.key); j = 0; show(); });
     btn("down").addEventListener("click", () => { if (i > 0) { i--; j = 0; show(); } });

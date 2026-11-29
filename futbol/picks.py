@@ -49,7 +49,9 @@ def real_odds(market: str, outcome: str, m, with_book: bool = False):
 
 
 def est_odds(market: str, p: float) -> float:
-    return 1 / (max(p, 1e-6) * (1 + MARGIN[mk.BY_KEY[market].tier]))
+    """Cuota estimada «estilo bet365»: su curva de margen aprendida (ver b365.py)."""
+    from . import b365
+    return b365.odds(p, market)
 
 
 def enrich(cat: pd.DataFrame, matches: pd.DataFrame, rel: pd.DataFrame | None) -> pd.DataFrame:
@@ -60,7 +62,7 @@ def enrich(cat: pd.DataFrame, matches: pd.DataFrame, rel: pd.DataFrame | None) -
     for r in c.itertuples():
         m = info.loc[r.match_id] if r.match_id in info.index else None
         ro, book = real_odds(r.market, r.outcome, m, with_book=True)
-        rows.append((ro if ro else est_odds(r.market, r.prob), "real" if ro else "estimada", book))
+        rows.append((ro if ro else est_odds(r.market, r.prob), "real" if ro else "estimada", book or "≈bet365"))
     c["odds"], c["odds_src"], c["odds_book"] = zip(*rows) if rows else ([], [], [])
     c["fair"] = 1 / c["prob"].clip(lower=1e-6)
     return c
@@ -317,7 +319,9 @@ def _clean(legs: list) -> list:
 
 
 def _sgp_odds(j: float) -> float:
-    return float(1 / (j * (1 + SGP_MARGIN)))
+    """Cuota de «crear apuesta» estilo bet365 para una probabilidad conjunta j."""
+    from . import b365
+    return b365.odds(j, fam="crear_apuesta")
 
 
 def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_group: int = 2,
@@ -325,15 +329,15 @@ def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_gr
     """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
     conservadora, equilibrada, ambiciosa), la más probable de cada tramo (ver _sgp_found)."""
     found = _sgp_found(cm, max_legs) if found is None else found
+    od = _sgp_odds(np.array([j for j, _ in found])) if found else []
     out = []
     for name, a, b in profile_bands(lo, hi):
-        band = [(j, legs) for j, legs in found if a <= 1 / (j * (1 + SGP_MARGIN)) < b
-                or (b == hi and a <= 1 / (j * (1 + SGP_MARGIN)) <= hi)]
+        band = [(j, legs) for (j, legs), o in zip(found, od) if a <= o < b or (b == hi and a <= o <= hi)]
         if not band:
             continue
         j, legs = max(band, key=lambda x: x[0])
         clean = _clean(legs)
-        out.append({"legs": clean, "odds": float(1 / (j * (1 + SGP_MARGIN))), "prob": float(j), "fair": float(1 / j),
+        out.append({"legs": clean, "odds": _sgp_odds(j), "prob": float(j), "fair": float(1 / j),
                     "perfil": name, "tramo": (round(a, 2), round(b, 2)), "mismo_partido": True,
                     "prob_si_independientes": float(np.prod([l["prob"] for l in legs]))})
     return out
@@ -372,12 +376,13 @@ def _leg_json(l: dict, with_match: bool = False) -> list:
 def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 6) -> list[dict]:
     """Para cada cuota objetivo de LADDER, hasta k combinadas del mismo partido distintas, las más probables."""
     found = _sgp_found(cm) if found is None else found
+    od = _sgp_odds(np.array([j for j, _ in found])) if found else []
     out = []
     for t, a, b in _ladder_bands():
-        band = sorted([(j, legs) for j, legs in found if a <= _sgp_odds(j) < b], key=lambda x: -x[0])
+        band = sorted([(j, legs) for (j, legs), o in zip(found, od) if a <= o < b], key=lambda x: -x[0])
         sel = _pick_diverse(band, lambda x: frozenset((l["market"], l["outcome"]) for l in x[1]), k)
         if sel:
-            out.append({"t": t, "o": [{"odds": round(_sgp_odds(j), 2), "prob": round(j, 4),
+            out.append({"t": t, "o": [{"odds": round(float(_sgp_odds(j)), 2), "prob": round(j, 4),
                                        "legs": [_leg_json(l) for l in legs]} for j, legs in sel]})
     return out
 
