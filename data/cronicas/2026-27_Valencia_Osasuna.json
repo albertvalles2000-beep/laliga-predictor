@@ -1,18 +1,19 @@
 {
-  "cronica": "Esperábamos un partido de la zona baja trabado, con muchas faltas, poco gol y Osasuna buscando el área con centros hacia Budimir. **El tono del partido lo leímos bien**: 27 faltas (esperábamos 26), 5 tarjetas (4,9), 0-0 al descanso con tres amarillas antes del minuto 45 y Osasuna centrando 20 veces. El 1-1 final encaja en el «poco gol» y en un empate al que dábamos un 25 %.\n\n**Lo que no vimos fue quién iba a tener el balón.** Dimos por hecho que el Valencia (39 % de posesión media) renunciaría a él, y en casa, ante un rival con bajas atrás, tuvo el 55 %. El partido no fue de segundas jugadas sino de un Valencia con la pelota y poca profundidad (13 tiros, solo 3 a puerta) frente a un Osasuna más directo y más preciso (13 tiros, 5 a puerta).\n\n**Lo decidieron los banquillos, no los nueves.** Budimir, nuestra amenaza principal, acabó con un solo tiro y fuera. El 0-1 llegó en el 63' de Rubén García, que había salido en el 58', con asistencia de Raúl Moro desde la izquierda. El Valencia respondió con un doble cambio en el 68' y empató en el 74' con un cabezazo de Hugo Duro a centro de David Otorbi, los dos recién entrados. El escenario que señalamos como riesgo («si Osasuna marca, el Valencia tendrá que llevar la iniciativa y el partido se abre») se dio, pero en la segunda parte y con un empate rápido que lo volvió a cerrar.",
+  "cronica": "**Previsión:** partido igualado de la zona baja (Valencia 48 %, empate 25 %, Osasuna 26 %), con muchas faltas (al menos 25), al menos 4 tarjetas, poco gol (no más de 3), Osasuna con al menos 16 centros, Budimir con al menos un tiro a puerta y el Valencia con como mucho un 52 % de posesión.\n\n**Resultado:** 1-1 (0-0 al descanso). Goles: Rubén García (63', había entrado en el 58') y Hugo Duro (74', había entrado en el 68'). Tiros 13-13, a puerta 3-5, posesión 55 %-45 %, faltas 27, tarjetas 5 (3-2), córners 6-5, centros de Osasuna 20.\n\n**Comparación:** se cumplieron las tesis de faltas, tarjetas, centros, goles totales y tiros a puerta del Valencia (5 de 7). El empate tenía un 25 %. Fallaron la posesión (el Valencia tuvo el 55 % con un umbral del 52 %; umbral demasiado ajustado, apuntado en el cuaderno) y Budimir (un tiro, fuera; lo consigue en el 64 % de sus titularidades, así que es un resultado normal dentro de lo esperable). Los dos goles los marcaron suplentes, algo que el análisis previo no consideraba.",
   "veredicto": "parcial",
   "acertamos": [
-    "Partido trabado y de muchas faltas: 27, con 3 amarillas en la primera parte (Moi Gómez, el lateral que señalamos ante Dani Raba, vio una en el 28').",
-    "Poco gol y empate posible: 1-1, con 0-0 al descanso.",
-    "Osasuna atacando por fuera con centros: 20 centros y el gol llegó de una jugada por la izquierda.",
-    "Córners y tarjetas en lo previsto: 6-5 córners (esperábamos 5,6-4,1) y 3-2 tarjetas."
+    "Al menos 25 faltas: 27.",
+    "Al menos 4 tarjetas: 5.",
+    "Osasuna con al menos 16 centros: 20.",
+    "No más de 3 goles: 2.",
+    "Valencia con al menos 3 tiros a puerta: 3."
   ],
   "fallamos": [
-    "La posesión: el Valencia tuvo el 55 % en vez de renunciar al balón como fuera de casa.",
-    "La amenaza principal no fue Budimir (1 tiro, ninguno a puerta) sino los extremos y los suplentes de Osasuna.",
-    "No anticipamos el peso de los cambios: los dos goles los marcaron jugadores que salieron del banquillo (Rubén García y Hugo Duro)."
+    "Valencia con como mucho un 52 % de posesión: 55 %.",
+    "Budimir con al menos un tiro a puerta: 0.",
+    "Favorito del 1X2 (Valencia 48 %): acabó en empate."
   ],
   "match_id": "2026-27_Valencia_Osasuna",
-  "created_at": "2026-11-29T15:29:42.972959+00:00",
-  "sha256": "aa06529782c729b562ce0f9fc050ca8c229904f05d7de273fd3a5d514897a73b"
+  "created_at": "2026-11-29T18:42:36.533605+00:00",
+  "sha256": "016cc310c2231b25135894b1d474074cda9b5ab2356f6b3b0b84004739f1c386"
 }

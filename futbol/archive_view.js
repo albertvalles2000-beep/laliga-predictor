@@ -53,7 +53,7 @@
       cmp("Faltas", tot(st[8], st[9]), e[8], "más cortado de lo previsto", "más fluido de lo previsto", 3);
     }
     const score = out.length ? out.reduce((s, x) => s + x.v, 0) / (2 * out.length) : null;
-    const verdict = score == null ? "" : score >= 0.75 ? "Lectura acertada" : score >= 0.5 ? "Lectura parcialmente acertada" : "Lectura errada";
+    const verdict = score == null ? "" : `Se cumplieron ${out.filter(x => x.v === 2).length} de ${out.length} puntos de la lectura previa`;
     return {items: out, score, verdict, icon};
   }
 
@@ -104,7 +104,7 @@
     el.innerHTML = `${head}
       <div class="dgrid"><div class="dcol">
         <div class="panel"><h3>Cómo esperábamos el partido y cómo fue</h3>
-          ${R.verdict ? `<p class="verdict v${R.score >= 0.75 ? 2 : R.score >= 0.5 ? 1 : 0}"><b>${R.verdict}</b> · ${Math.round(100 * R.score)}% de la lectura se cumplió</p>` : ""}
+          ${R.verdict ? `<p class="verdict v${R.score >= 0.75 ? 2 : R.score >= 0.5 ? 1 : 0}"><b>${R.verdict}</b> (≈ cuenta como medio punto)</p>` : ""}
           <ul class="reading">${R.items.map(x => `<li class="v${x.v}"><span class="ri">${R.icon(x.v)}</span><div><b>${esc(x.k)}</b><p>${esc(x.t)}</p></div></li>`).join("")}</ul>
           <p class="note">1X2 previo: 1 ${pct(m.p[0])} · X ${pct(m.p[1])} · 2 ${pct(m.p[2])}</p></div>
         <div class="panel"><h3>Lo que pasó frente a lo esperado</h3><div class="tbl-wrap"><table><thead><tr><th class="l"></th><th>Real</th><th>Esperado</th></tr></thead><tbody>

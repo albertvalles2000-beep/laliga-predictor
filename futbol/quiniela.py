@@ -139,4 +139,102 @@ def latest() -> dict | None:
     if not files:
         return None
     d = json.loads(files[-1].read_text(encoding="utf-8"))
+    return _board_of(d, files[-1].stem)
+
+
+def _board_of(d: dict, fecha: str) -> dict:
+    """Jornada que aún no ha empezado: se recalcula con la última predicción. Ya empezada: el tablero tal como
+    se guardó antes de los partidos (no se reescribe con información posterior)."""
+    if pd.Timestamp(fecha) <= pd.Timestamp.today().normalize():
+        return d["tablero"]
     return build(d["spec"], d["tablero"].get("dobles", 4), d["tablero"].get("triples", 0))
+
+
+# ----------------------------------------------------------------------------
+# La quiniela del usuario: análisis antes y después de la jornada
+# ----------------------------------------------------------------------------
+MIAS = DIR / "mias"
+
+
+def _results() -> dict:
+    """{match_id: (goles local, goles visitante)} de los partidos jugados de las dos ligas."""
+    out = {}
+    for liga, path in DBS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(path) as con:
+            m = pd.read_sql("SELECT match_id, fthg, ftag, played FROM matches WHERE played=1", con)
+        out.update({r.match_id: (int(r.fthg), int(r.ftag)) for r in m.itertuples() if r.fthg == r.fthg})
+    return out
+
+
+def _sign(g: tuple[int, int]) -> str:
+    return "1" if g[0] > g[1] else "X" if g[0] == g[1] else "2"
+
+
+def _pleno_bucket(g: tuple[int, int]) -> str:
+    b = lambda x: "M" if x >= 3 else str(x)
+    return f"{b(g[0])}-{b(g[1])}"
+
+
+def save_ticket(ticket: dict) -> str:
+    """ticket: {"fecha": "AAAA-MM-DD" (la de la jornada), "columnas": [["1","X2",...14 signos], ...],
+    "pleno": "2-1" opcional, "nota": opcional}. Se empareja con el tablero de esa fecha."""
+    MIAS.mkdir(parents=True, exist_ok=True)
+    cols = ticket.get("columnas") or []
+    for c in cols:
+        if len(c) != 14 or any(not s or set(s) - set("1X2") for s in c):
+            raise ValueError("cada columna debe tener 14 signos con 1, X o 2 (p. ej. '1', 'X2', '1X2')")
+    path = MIAS / f"{ticket['fecha']}.json"
+    path.write_text(json.dumps(ticket, ensure_ascii=False, indent=1), encoding="utf-8")
+    return str(path)
+
+
+def evaluate(board: dict, ticket: dict | None) -> dict:
+    """Análisis de la jornada: nuestra propuesta y (si la hay) la quiniela del usuario."""
+    res = _results()
+    rows = board["partidos"]
+    real = [(_sign(res[r["match_id"]]) if r.get("match_id") in res else None) for r in rows]
+    played = sum(x is not None for x in real[:14])
+
+    def column(signs: list[str]) -> dict:
+        per, ps = [], []
+        for i, (r, s) in enumerate(zip(rows[:14], signs)):
+            p = sum(r["p"]["1X2".index(c)] for c in s) if r.get("p") else None
+            ps.append(p)
+            hit = None if real[i] is None or not s else real[i] in s
+            p_real = r["p"]["1X2".index(real[i])] if r.get("p") and real[i] else None
+            per.append({"n": r["n"], "signo": s, "p": p, "real": real[i], "hit": hit, "p_real": p_real,
+                        "contra": p is not None and p < 0.30})
+        hits = sum(1 for x in per if x["hit"])
+        valid = [p for p in ps if p is not None]
+        dist = hits_distribution(valid) if valid else np.array([1.0])
+        return {"filas": per, "aciertos": hits, "jugados": played, "esperados": float(sum(valid)),
+                "p14": float(dist[-1]) if len(valid) == 14 else None,
+                "apuestas": int(np.prod([len(s) for s in signs]))}
+
+    ours = column([r.get("signo", "") or "" for r in rows[:14]]) if any(r.get("signo") for r in rows[:14]) else None
+    mine = []
+    for c in (ticket or {}).get("columnas", []):
+        col = column(c)
+        # fallos «evitables» (el resultado real tenía ≥ 40 % y no lo cubriste) y «sorpresas» (< 20 %)
+        col["evitables"] = [x for x in col["filas"] if x["hit"] is False and (x["p_real"] or 0) >= 0.40]
+        col["sorpresas"] = [x for x in col["filas"] if x["hit"] is False and (x["p_real"] or 1) < 0.20]
+        mine.append(col)
+    pleno_real = _pleno_bucket(res[rows[14]["match_id"]]) if len(rows) >= 15 and rows[14].get("match_id") in res else None
+    return {"real": real, "jugados": played, "nuestra": ours, "mias": mine,
+            "pleno_real": pleno_real, "pleno_mio": (ticket or {}).get("pleno")}
+
+
+def weeks() -> list[dict]:
+    """Todas las jornadas guardadas, de la más reciente a la más antigua, con tablero, ticket y análisis."""
+    if not DIR.exists():
+        return []
+    out = []
+    for f in sorted(DIR.glob("*.json"), reverse=True):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        board = _board_of(d, f.stem)
+        tpath = MIAS / f.name
+        ticket = json.loads(tpath.read_text(encoding="utf-8")) if tpath.exists() else None
+        out.append({"fecha": f.stem, "tablero": board, "ticket": ticket, "analisis": evaluate(board, ticket)})
+    return out

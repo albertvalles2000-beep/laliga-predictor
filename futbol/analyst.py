@@ -146,7 +146,8 @@ CRONICAS = config.DATA_DIR / "cronicas"
 
 
 def save_cronica(match_id: str, doc: dict) -> str:
-    """Crónica posterior al partido: cómo pensábamos que sería y cómo fue (lectura global).
+    """Crónica posterior al partido: cómo pensábamos que sería y cómo fue (lectura global). Tono objetivo:
+    hechos y números frente a lo esperado, sin autoelogios; separar lo que fue razonamiento de lo que fue azar.
     {"cronica": markdown, "veredicto": "acertada|parcial|errada", "acertamos": [...], "fallamos": [...]}"""
     errs = []
     if not isinstance(doc.get("cronica"), str) or len(doc["cronica"]) < 80:

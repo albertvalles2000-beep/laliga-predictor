@@ -513,6 +513,14 @@ def slug(match_id: str) -> str:
     return "p-" + _re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
 
 
+def league_switch(current: str) -> str:
+    """Pestañas Primera · Segunda · Quiniela (cada una es su propio panel)."""
+    return "".join(
+        (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == current else
+         (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
+        for lg, name in (("1", "Primera"), ("2", "Segunda"), ("q", "Quiniela")))
+
+
 def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
     """Signo sugerido sin presupuesto: fijo si el favorito pasa del 50 %, si no doble con los dos más probables."""
     ps = {"1": h, "X": dr, "2": a}
@@ -645,7 +653,7 @@ def match_views(res) -> tuple[str, str]:
         fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
         sid = slug(r.match_id)
         # ---------- fila de la lista
-        day = fdate(r.date)
+        day = f"Jornada {int(r.matchday)}" if r.matchday == r.matchday else fdate(r.date)
         if day != last_day:
             rows.append(f"<h3 class='day'>{e(day)}</h3>")
             last_day = day
@@ -663,7 +671,7 @@ def match_views(res) -> tuple[str, str]:
             qs, qp = quiniela_sign(h, dr, a)
             top_txt = f"<span class='rk'>Quiniela</span> signo <b>{qs}</b> ({pct(qp)})"
         rows.append(f"""<a class="mrow" href="#{sid}">
-  <span class="mt">{e(hour or "–")}<small>J{int(r.matchday)}</small></span>
+  <span class="mt">{e(hour or "–")}<small>{e(fdate(r.date))}</small></span>
   <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
   <span class="mbar">{bar_html(h, dr, a, mini=True)}
     <small>{lh:.1f} – {la:.1f} goles esp. · {e(fav[2])} {pct(fav[1])}</small></span>
@@ -909,21 +917,34 @@ def combos_played_html(mid: str, matches: pd.DataFrame) -> str:
     return f"<div class='panel'><h3>Combinadas propuestas</h3>{head}<div class='sgp'>{''.join(cards)}</div></div>"
 
 
+def reviewed_html(r) -> str:
+    """Botón «Revisar partido» mientras no esté revisado; si ya tiene crónica, solo la marca de revisado."""
+    from . import analyst
+    c = analyst.load_cronica(r.match_id) if r.played else None
+    if c:
+        when = pd.Timestamp(c.get("created_at")).tz_convert("Europe/Madrid") if c.get("created_at") else None
+        return f"<p class='pp-state ok'>Revisado{f' el {when:%d/%m a las %H:%M}' if when is not None else ''}</p>"
+    return (f'<div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" '
+            f'data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button>'
+            f'<span class="pp-msg" role="status" aria-live="polite"></span></div>')
+
+
 def cronica_html(r) -> str:
     """Crónica del analista: cómo pensábamos que sería el partido y cómo fue (lectura global, no solo datos)."""
     from . import analyst
     c = analyst.load_cronica(r.match_id)
     if not c:
         return ""
-    v = {"acertada": ("v2", "Lectura acertada"), "parcial": ("v1", "Lectura parcialmente acertada"),
-         "errada": ("v0", "Lectura errada")}.get(c.get("veredicto"), ("v1", ""))
+    v = {"acertada": ("v2", "La lectura previa se cumplió en lo esencial"), "parcial": ("v1", "La lectura previa se cumplió solo en parte"),
+         "errada": ("v0", "La lectura previa no se cumplió")}.get(c.get("veredicto"), ("v1", ""))
     li = lambda xs, ic, cl: "".join(f"<li class='{cl}'><span class='ri'>{ic}</span><div><p>{e(x)}</p></div></li>" for x in xs or [])
     return f"""<div class="panel cronica"><h3>Cómo pensábamos que sería y cómo fue</h3>
   {f'<p class="verdict {v[0]}"><b>{v[1]}</b></p>' if v[1] else ''}
   {_md(c.get("cronica", ""))}
-  {('<h4 class="an-h">Lo que leímos bien</h4><ul class="reading">' + li(c.get('acertamos'), '✓', 'v2') + '</ul>') if c.get('acertamos') else ''}
-  {('<h4 class="an-h">Lo que no vimos</h4><ul class="reading">' + li(c.get('fallamos'), '✗', 'v0') + '</ul>') if c.get('fallamos') else ''}
-  <p class="note">Escrita tras el partido · sellada {e(c.get('created_at', '')[:16].replace('T', ' '))} UTC</p></div>"""
+  {('<h4 class="an-h">Se cumplió</h4><ul class="reading">' + li(c.get('acertamos'), '✓', 'v2') + '</ul>') if c.get('acertamos') else ''}
+  {('<h4 class="an-h">No se cumplió</h4><ul class="reading">' + li(c.get('fallamos'), '✗', 'v0') + '</ul>') if c.get('fallamos') else ''}
+  <p class="note">Un partido es una muestra de uno: aciertos o fallos aislados no demuestran si el método funciona; eso solo se ve
+  con muchas jornadas (sección «¿Estamos mejorando?»). Escrita tras el partido · sellada {e(c.get('created_at', '')[:16].replace('T', ' '))} UTC</p></div>"""
 
 
 def lessons_html(r) -> str:
@@ -958,8 +979,13 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     tb = db.load_table("team_box")
     rows, details = [], []
     ko_es = dict(zip(m.match_id, pd.to_datetime(m.ko, utc=True).dt.tz_convert("Europe/Madrid")))
-    for r in m.sort_values("ko", ascending=False).itertuples():
+    last_jd = None
+    for r in m.sort_values(["matchday", "ko"], ascending=[False, False]).itertuples():
         sid = slug(r.match_id) + "-final"
+        jd = f"Jornada {int(r.matchday)}"
+        if jd != last_jd:
+            rows.append(f"<h3 class='day'>{e(jd)}</h3>")
+            last_jd = jd
         doc = res.get("analyst", {}).get(r.match_id)
         aum = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         hits = (aum.estado == "acierto").sum() if aum is not None and len(aum) else None
@@ -1020,8 +1046,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <a class="back" href="#inicio">← Todos los partidos</a>
   <div class="dhead"><span class="eyebrow">{fdate(r.date)} · Jornada {int(r.matchday)} · qué dijimos y qué pasó</span>
     <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2>
-    <div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" data-mid="{e(r.match_id)}"
-      data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button><span class="pp-msg" role="status" aria-live="polite"></span></div></div>
+    {reviewed_html(r)}</div>
   {cronica_html(r)}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
     <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
@@ -1505,11 +1530,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         archive.build([cur], verbose=False)
     except Exception as ex:
         print(f"[aviso] archivo no actualizado: {ex}")
-    other = "2" if config.LIGA == "1" else "1"
-    switch = "".join(
-        (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == config.LIGA else
-         (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
-        for lg, name in (("1", "Primera"), ("2", "Segunda")))
+    switch = league_switch(config.LIGA)
     page = f"""<title>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1526,7 +1547,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
 </header>
 
-{('<section id="quiniela"><div class="sec-head"><h2>Quiniela</h2><p>Los 15 partidos oficiales de la jornada (Primera y Segunda), con el 1X2 de cada uno, dónde poner los dobles y el Pleno al 15.</p></div>' + quiniela_html() + '</section>') if config.SEGUNDA else ''}
+{('<p class="note">El tablero de la quiniela (15 partidos, dobles, Pleno al 15 y el análisis de tu quiniela) está en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
 
 <section>
   <div class="sec-head"><h2>Partidos</h2>

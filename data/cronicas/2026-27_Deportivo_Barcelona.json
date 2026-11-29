@@ -1,18 +1,20 @@
 {
-  "cronica": "Esperábamos un Barça dominador ante un Dépor con dos puntas que le dejaría espacios, con Lamine Yamal como foco del partido y su duelo con Quagliata como fuente de tarjetas. **El guion se cumplió casi al pie de la letra**: Lamine marcó en el minuto 2 a pase de Pedri, el Dépor empató en el 9' con Aubameyang (la amenaza que señalamos, 0,66 goles por 90) y el Barça volvió a ponerse por delante con un cabezazo de Olmo en el 20'. Al descanso, 1-2; al final, 1-5, con 23 tiros del Barça (12 a puerta) y un 74 % de posesión.\n\n**Lamine fue el partido.** Un gol, dos asistencias a Raphinha (que acabó con tres goles), cuatro tiros a puerta y dos faltas recibidas. Quagliata, su par, vio amarilla en el 23' y fue sustituido en el 56': la apuesta de jugador con valor que destacamos (~33 %) se cumplió.\n\n**Lo que no salió fueron las tarjetas en conjunto.** Esperábamos al menos 4 y que el Dépor viera 2; hubo 3 (Cancelo, Quagliata y Lamine en el descuento) y el Dépor solo vio una. Con el partido roto pronto y el Dépor sin balón (26 %), no hubo la tensión que suele traer tarjetas, y Díaz de Mera estuvo por debajo de su media.",
+  "cronica": "**Previsión:** Barça 79 %, más de 2,5 goles 78 %, Barça con al menos 15 tiros, Dépor con como mucho un 38 % de posesión y al menos 4 tarjetas en el partido, con el duelo Lamine Yamal–Quagliata como principal fuente de amonestaciones.\n\n**Resultado:** 1-5 (1-2 al descanso). Goles: Lamine Yamal (2'), Aubameyang (9'), Olmo (20') y Raphinha (tres). Barça: 23 tiros, 12 a puerta, 74 % de posesión. Tarjetas: 3 (Cancelo 5', Quagliata 23', Lamine Yamal 90'+4'). Córners 4-8.\n\n**Comparación:** el resultado y el volumen ofensivo del Barça coincidieron con lo previsto, que era también lo que daba el mercado (79 %): acertar al favorito claro aporta poca información. Lamine Yamal recibió 2 faltas y vio amarilla su par, Quagliata (le dábamos ~33 %); es un solo caso y no permite concluir nada sobre ese tipo de apuesta. Las tarjetas quedaron por debajo de lo previsto (3 frente a 4 o más) y el Dépor vio 1 en lugar de 2: con el partido decidido pronto, el ritmo de amonestaciones bajó. Dos de las cuatro combinadas del partido fallaron por córners (12 frente a menos de 10,5) y por goles en la primera parte (3 frente a menos de 2,5).",
   "veredicto": "acertada",
   "acertamos": [
-    "Dominio y ocasiones del Barça: 23 tiros (esperábamos al menos 15) y 5 goles.",
-    "Partido abierto: 6 goles, con el Dépor marcando gracias a Aubameyang.",
-    "Lamine Yamal como figura: gol, dos asistencias, 4 tiros a puerta y 2 faltas recibidas.",
-    "La amarilla de Quagliata, el lateral que marcaba a Lamine.",
-    "Posesión del Dépor por debajo del 38 %: tuvo el 26 %."
+    "Ganador y margen: 1-5 (Barça 79 %).",
+    "Barça con al menos 15 tiros: 23.",
+    "Más de 2,5 goles: 6.",
+    "Posesión del Dépor por debajo del 38 %: 26 %.",
+    "Lamine Yamal con al menos 2 faltas recibidas y 1 tiro a puerta: 2 y 4."
   ],
   "fallamos": [
-    "El volumen de tarjetas: 3 en total y solo 1 del Dépor; el partido se decidió pronto y perdió tensión.",
-    "La combinada equilibrada (menos de 10,5 córners: hubo 12) y la ambiciosa (menos de 2,5 goles en la 1.ª parte: hubo 3)."
+    "Al menos 4 tarjetas: hubo 3.",
+    "Dépor con al menos 2 tarjetas: vio 1.",
+    "Combinada equilibrada: menos de 10,5 córners (hubo 12).",
+    "Combinada ambiciosa: menos de 2,5 goles en la 1.ª parte (hubo 3)."
   ],
   "match_id": "2026-27_Deportivo_Barcelona",
-  "created_at": "2026-11-29T17:57:05.242841+00:00",
-  "sha256": "ecb3ebf5f363b49b5893bbf0e85db459356a5e553240e589d1bc57019de8c91e"
+  "created_at": "2026-11-29T18:42:34.785850+00:00",
+  "sha256": "e6eec030a84608dfa46bb77233cad9b13ae87d8a87a00b1e484640f8d074526f"
 }

@@ -402,6 +402,19 @@ def cmd_quiniela(args):
         print("Pleno al 15: " + " · ".join(f"{c} {p:.0%}" for c, p in B["pleno"]))
 
 
+def cmd_quiniela_mia(args):
+    """Guarda la quiniela del usuario (JSON) y regenera la pestaña Quiniela."""
+    from . import quiniela, report_quiniela
+    t = json.loads(open(args.fichero, encoding="utf-8").read())
+    print("Quiniela guardada:", quiniela.save_ticket(t))
+    print("Pestaña Quiniela:", report_quiniela.build())
+
+
+def cmd_quiniela_panel(args):
+    from . import report_quiniela
+    print("Pestaña Quiniela:", report_quiniela.build())
+
+
 def cmd_archivo(args):
     """Regenera el archivo de partidos jugados del panel (reports/archivo/*.json)."""
     from . import archive
@@ -528,6 +541,9 @@ def main(argv=None):
     s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_cronica)
     s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")
     s.add_argument("fichero"); s.add_argument("--dobles", type=int, default=4); s.set_defaults(f=cmd_quiniela)
+    s = sub.add_parser("quiniela-mia", help="guarda tu quiniela (JSON con columnas de 14 signos y pleno) y la analiza")
+    s.add_argument("fichero"); s.set_defaults(f=cmd_quiniela_mia)
+    s = sub.add_parser("quiniela-panel", help="regenera la pestaña Quiniela"); s.set_defaults(f=cmd_quiniela_panel)
     s = sub.add_parser("archivo", help="regenera el archivo de partidos jugados del panel")
     s.add_argument("temporadas", nargs="*"); s.set_defaults(f=cmd_archivo)
     s = sub.add_parser("cuotas-b365", help="importa las cuotas de bet365 apuntadas en el panel y re-ajusta")
