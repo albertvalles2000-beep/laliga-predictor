@@ -21,8 +21,9 @@ guarda de forma inmutable para compararla luego con el resultado real.
 Y además, en cada jornada:
 
 - **Mercados más seguros** de cada partido: alta probabilidad *y* fiabilidad demostrada en el histórico.
-- **Combinadas con cuota 2-4** (configurable): una selección segura por partido, eligiendo la
-  combinación con más probabilidad dentro del rango.
+- **Combinadas con cuota 2-4** (configurable), en tres perfiles: la combinación más probable con
+  2 (conservadora), 3 (equilibrada) y 4 selecciones (ambiciosa), una por partido. En el backtest
+  aciertan al menos lo que dicen: 48,7 % / 44,5 % / 45,8 % reales frente a 46,4 / 43,8 / 41,2 % esperados.
 - **Simples con valor** con cuota real 2-4: donde nuestra probabilidad supera a la de la cuota.
 - **Proyección de la temporada** (campeón, top 4, descenso).
 
@@ -81,6 +82,16 @@ ninguno mejora 1X2 ni goles, así que ahí no se usan. Fuentes descartadas por p
 automático: Google News, LaLiga (robots.txt), Transfermarkt, FBref, AS, BeSoccer; Understat ya
 no publica los datos en sus páginas públicas.
 
+## Previas selladas
+
+Cada predicción en vivo se sella con una huella SHA-256 de su contenido exacto (pronósticos y
+recomendaciones) en `data/seals.jsonl`, que se sube a GitHub en el mismo momento: el commit fija
+una fecha externa. `python -m futbol verificar` recalcula todas las huellas; si alguien cambiara
+una sola probabilidad después, aparecería como MODIFICADA. (Idea adoptada de la versión de Codex,
+tras compararlas: en los mismos 1.597 partidos este motor es más preciso en todos los mercados
+comparables y mezclar las probabilidades de Codex no aporta nada, pero su rigor de validación
+y sus perfiles de combinada sí mejoraban esta herramienta.)
+
 ## Alineaciones y bajas
 
 **Automático (ESPN):** cuando se publica el once confirmado (~1 h antes), el sistema detecta qué
@@ -121,6 +132,7 @@ python -m futbol prepartido --horas 3   # tras confirmarse alineaciones/bajas
 python -m futbol recap                  # qué se acertó y qué no
 python -m futbol update                 # ciclo completo: datos → recap → re-aprender → predecir
 python -m futbol report                 # panel HTML en reports/panel.html
+python -m futbol verificar              # comprueba que ninguna previa sellada se ha modificado
 ```
 
 Rutina recomendada: `update` el lunes/martes y el jueves (tras cada jornada), `bajas` +

@@ -404,6 +404,9 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                                "result", "profit"]])
         db.execute_many("INSERT INTO calibrators VALUES (?,?,?,?,?,?)",
                         [(run_id, k, a, b, n, created) for k, (a, b, n) in cal.items()])
+        # sello SHA-256 de lo emitido (se sube a GitHub con la memoria: fecha externa verificable)
+        from . import seal
+        seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
             "safe": safe, "combos": combo_list, "values": vals, "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
             "lineups": lineup_status,

@@ -143,7 +143,7 @@ def print_predictions(res, show_markets: bool = False):
     if not res["combos"]:
         print("   No hay combinación de selecciones seguras en ese rango.")
     for i, cb in enumerate(res["combos"], 1):
-        print(f"  Opción {i}: cuota ~{cb['odds']:.2f} · probabilidad {_pct(cb['prob'])} · "
+        print(f"  {cb.get('perfil', f'Opción {i}')} ({len(cb['legs'])} selecciones): cuota ~{cb['odds']:.2f} · probabilidad {_pct(cb['prob'])} · "
               f"cuota justa {cb['fair']:.2f} (apuesta solo si tu casa paga más)")
         for l in cb["legs"]:
             r = info.loc[l["match_id"]]
@@ -286,6 +286,17 @@ def cmd_recap(args):
         print(f"\nTotal de la semana: {tot_s}/{tot_n} selecciones probables cumplidas (esperado {tot_e:.1f}).")
 
 
+def cmd_verificar(args):
+    from . import seal
+    v = seal.verify()
+    if v.empty:
+        print("No hay previas selladas todavía.")
+        return
+    print(v.to_string(index=False))
+    bad = (v.estado == "MODIFICADA").sum()
+    print(f"\n{len(v)} previas selladas · {bad} modificadas" + ("" if bad else " · todas intactas"))
+
+
 def cmd_simulate(args):
     t = engine.simulate_season(n_sims=args.n)
     for c in ("campeon", "top4", "top6", "descenso"):
@@ -331,6 +342,7 @@ def main(argv=None):
     s.set_defaults(f=cmd_bajas)
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
+    s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
