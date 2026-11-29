@@ -281,6 +281,13 @@ details.panel > summary { font-size: 14px; }
 .chart .lv { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
 .chart .hit { fill: transparent; }
 .chart .pt:hover .sm, .chart .pt:hover .lv { r: 7; }
+.lg-switch { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); width: fit-content; }
+.lg-switch a, .lg-switch span { font: 600 13px var(--body); padding: 6px 16px; border-radius: 999px; text-decoration: none; min-height: 32px;
+  display: inline-flex; align-items: center; }
+.lg-switch .lg-on { background: var(--accent); color: var(--surface); }
+.lg-switch .lg-off { color: var(--fg); }
+.lg-switch .lg-off:hover { background: var(--bg); }
 .arch-ctl { display: flex; flex-wrap: wrap; gap: 8px; }
 .arch-ctl input { flex: 1 1 240px; font: 15px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
   background: var(--surface); color: var(--fg); min-height: 44px; }
@@ -1186,7 +1193,7 @@ JS = r"""
     try {
       await mcp.callTool(SERVER, "fire_trigger", {
         trigger_id: TRIGGER,
-        text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Pulsado el " +
+        text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Liga: __LIGA__. Pulsado el " +
               new Date().toLocaleString("es-ES") + "."
       });
       say(btn, "Enviado. En unos minutos el panel se actualiza con el análisis pre-partido.", "ok");
@@ -1273,6 +1280,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         archive.build([cur], verbose=False)
     except Exception as ex:
         print(f"[aviso] archivo no actualizado: {ex}")
+    other = "2" if config.LIGA == "1" else "1"
+    switch = "".join(
+        (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == config.LIGA else
+         (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
+        for lg, name in (("1", "Primera"), ("2", "Segunda")))
     page = f"""<title>Laboratorio LaLiga</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1281,8 +1293,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <div class="wrap">
 <div id="inicio">
 <header>
-  <span class="eyebrow">Primera División · {e(matches.season.max())} · jornada {md}</span>
-  <h1>Laboratorio LaLiga</h1>
+  <nav class="lg-switch" aria-label="Elegir división">{switch}</nav>
+  <span class="eyebrow">{e(config.LEAGUE_NAME)} · {e(matches.season.max())} · jornada {md}</span>
+  <h1>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</h1>
   <p class="lede">Análisis razonado y pronósticos de cada partido, comprobados después de jugarse.</p>
   <div class="chips small"><span class="chip">Resultados hasta {res['last_played']:%d/%m}</span>
   <span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
@@ -1304,7 +1317,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 <section id="archivo-sec">
   <div class="sec-head"><h2>Archivo</h2>
-  <p>Cualquier partido desde 2015-16: cómo esperábamos que fuera y cómo fue, y las 312 predicciones con acierto o fallo.
+  <p>Cualquier partido desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}: cómo esperábamos que fuera y cómo fue, y las 312 predicciones con acierto o fallo.
   Los anteriores a la era en vivo son simulaciones con la información previa a cada partido.</p></div>
   <div class="arch-ctl">
     <input type="search" id="arch-q" placeholder="Equipo, «barça madrid», «2024-05»…" aria-label="Buscar partido" autocomplete="off">
@@ -1344,7 +1357,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {analyst_record_html(res.get("autopsy"))}
   <div class="sec-head"><h2 style="font-size:22px">Balance en vivo</h2></div>
   {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
-  <div class="sec-head"><h2 style="font-size:22px">Histórico (backtest 2015-hoy)</h2></div>
+  <div class="sec-head"><h2 style="font-size:22px">Histórico (backtest {config.FIRST_BACKTEST_SEASON}-hoy)</h2></div>
   {track_record_html(bt_sum, "Simulación jornada a jornada con lo que se sabía antes de cada partido. Simples con valor: cuotas medias reales previas al cierre. Seguros y combinadas: cuotas estimadas con margen típico de casa.")}
 </section>
 
@@ -1374,7 +1387,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
-""" + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER) + """
+""" + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"

@@ -161,9 +161,10 @@ class FeatureBuilder:
             pts = sorted((self.table.pts[t] for t in self.season_teams), reverse=True)
             n = len(pts)
             me = self.table.pts[team]
-            f["gap_top4"] = float(me - pts[3]) if n > 3 else np.nan
-            f["gap_europe"] = float(me - pts[6]) if n > 6 else np.nan
-            f["gap_releg"] = float(me - pts[n - 3]) if n > 3 else np.nan
+            z1, z2, z3 = config.ZONES   # zona alta, media y descenso (Primera: 4º, 7º, 18º; Segunda: 2º, 6º, 19º)
+            f["gap_top4"] = float(me - pts[z1]) if n > z1 else np.nan
+            f["gap_europe"] = float(me - pts[z2]) if n > z2 else np.nan
+            f["gap_releg"] = float(me - pts[n - z3]) if n > z3 else np.nan
             left = max(2 * (n - 1) - gp, 0)
             f["games_left"] = float(left)
             # "nada en juego": fuera del alcance de Europa y del descenso con lo que queda

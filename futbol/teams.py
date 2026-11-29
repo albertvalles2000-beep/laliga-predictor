@@ -20,10 +20,20 @@ FD_NAMES = {
     "Tenerife": "Tenerife", "Valencia": "Valencia", "Valladolid": "Valladolid",
     "Vallecano": "Rayo Vallecano", "Villareal": "Villarreal", "Villarreal": "Villarreal",
     "Xerez": "Xerez", "Zaragoza": "Zaragoza",
+    # Segunda (2021-22 en adelante)
+    "Alcorcon": "Alcorcón", "Amorebieta": "Amorebieta", "Andorra": "Andorra", "Burgos": "Burgos",
+    "Cartagena": "Cartagena", "Castellon": "Castellón", "Celta B": "Celta B", "Ceuta": "Ceuta",
+    "Cultural Leonesa": "Cultural Leonesa", "Eldense": "Eldense", "Ferrol": "Racing Ferrol",
+    "Fuenlabrada": "Fuenlabrada", "Ibiza": "Ibiza", "Lugo": "Lugo", "Mirandes": "Mirandés",
+    "Ponferradina": "Ponferradina", "Sabadell": "Sabadell", "Sociedad B": "Real Sociedad B",
+    "Villarreal B": "Villarreal B",
 }
 
 # Palabras clave (sin tildes, minúsculas) -> canónico. El ORDEN importa.
 _KEYWORDS = [
+    # filiales y homónimos primero (si no, «Celta B» sería el Celta y «Racing de Ferrol» el Racing)
+    ("celta b", "Celta B"), ("fortuna", "Celta B"), ("sociedad b", "Real Sociedad B"), ("sociedad ii", "Real Sociedad B"),
+    ("villarreal b", "Villarreal B"), ("villarreal ii", "Villarreal B"), ("ferrol", "Racing Ferrol"),
     ("alaves", "Alavés"), ("atletico", "Atlético de Madrid"), ("athletic", "Athletic Club"),
     ("real madrid", "Real Madrid"), ("espanyol", "Espanyol"), ("espanol", "Espanyol"),
     ("barcelona", "Barcelona"), ("betis", "Real Betis"), ("sociedad", "Real Sociedad"),
@@ -39,6 +49,10 @@ _KEYWORDS = [
     ("cordoba", "Córdoba"), ("zaragoza", "Zaragoza"), ("tenerife", "Tenerife"),
     ("numancia", "Numancia"), ("recreativo", "Recreativo"), ("xerez", "Xerez"),
     ("hercules", "Hércules"), ("murcia", "Murcia"), ("albacete", "Albacete"),
+    ("alcorcon", "Alcorcón"), ("amorebieta", "Amorebieta"), ("andorra", "Andorra"), ("burgos", "Burgos"),
+    ("cartagena", "Cartagena"), ("castellon", "Castellón"), ("ceuta", "Ceuta"), ("leonesa", "Cultural Leonesa"),
+    ("eldense", "Eldense"), ("fuenlabrada", "Fuenlabrada"), ("ibiza", "Ibiza"), ("lugo", "Lugo"),
+    ("mirandes", "Mirandés"), ("ponferradina", "Ponferradina"), ("sabadell", "Sabadell"),
 ]
 
 

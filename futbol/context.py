@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from . import config
+from . import config, db
 from .teams import canonical
 
 UA = "laliga-predictor/0.1 (proyecto personal de prediccion)"
@@ -84,6 +84,13 @@ def bdfutbol_season(start_year: int, current: bool = False) -> pd.DataFrame:
 
 
 def referees(matches: pd.DataFrame, current_start: int) -> pd.DataFrame:
+    if config.SEGUNDA:   # BDFutbol no publica los árbitros de Segunda: se toman de los resúmenes de ESPN
+        tb = db.load_table("team_box")
+        if tb is None or tb.empty or "referee" not in tb:
+            return pd.DataFrame()
+        r = tb.dropna(subset=["referee"]).drop_duplicates("match_id")[["match_id", "referee"]]
+        r = r.merge(matches[["match_id", "date", "home", "away"]], on="match_id")
+        return r.drop(columns="match_id").assign(stadium=None)
     first = int(matches.season.str[:4].astype(int).min())
     frames = [bdfutbol_season(y, current=(y >= current_start - 1)) for y in range(first, current_start + 1)]
     df = pd.concat([f for f in frames if not f.empty], ignore_index=True)
@@ -104,7 +111,7 @@ EURO = {"UEFA Champions League", "UEFA Europa League", "UEFA Europa Conference L
 def espn_team_ids(years: range) -> dict[str, str]:
     ids = {}
     for y in years:
-        d = _get(f"{ESPN}/esp.1/scoreboard?dates={y}&limit=1000", f"espn_sb_{y}.json",
+        d = _get(f"{ESPN}/{config.ESPN_LEAGUE}/scoreboard?dates={y}&limit=1000", f"espn_sb_{y}.json",
                  None if y < pd.Timestamp.today().year else 86400)
         for e in (d or {}).get("events", []):
             for c in e["competitions"][0]["competitors"]:
@@ -151,6 +158,11 @@ TEAM_CITY = {
     "Real Sociedad": "San Sebastián", "Sporting Gijón": "Gijón", "Tenerife": "Santa Cruz de Tenerife",
     "Valencia": "Valencia", "Valladolid": "Valladolid", "Rayo Vallecano": "Madrid", "Villarreal": "Villarreal",
     "Xerez": "Jerez de la Frontera", "Zaragoza": "Zaragoza",
+    "Alcorcón": "Alcorcón", "Amorebieta": "Amorebieta-Etxano", "Andorra": "Andorra la Vella", "Burgos": "Burgos",
+    "Cartagena": "Cartagena", "Castellón": "Castellón de la Plana", "Celta B": "Vigo", "Ceuta": "Ceuta",
+    "Cultural Leonesa": "León", "Eldense": "Elda", "Racing Ferrol": "Ferrol", "Fuenlabrada": "Fuenlabrada",
+    "Ibiza": "Ibiza", "Lugo": "Lugo", "Mirandés": "Miranda de Ebro", "Ponferradina": "Ponferrada",
+    "Sabadell": "Sabadell", "Real Sociedad B": "San Sebastián", "Villarreal B": "Villarreal",
 }
 
 

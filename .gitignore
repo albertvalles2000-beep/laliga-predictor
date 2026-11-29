@@ -3,3 +3,5 @@ __pycache__/
 data/raw/
 data/*.db
 reports/
+data/segunda/raw/
+data/segunda/*.db

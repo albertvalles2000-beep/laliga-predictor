@@ -66,7 +66,7 @@ def _rss(team: str, slug: str) -> list[dict]:
 
 def _espn() -> list[dict]:
     try:
-        d = json.loads(_get("https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/news?limit=50") or "{}")
+        d = json.loads(_get(f"{config.ESPN_BASE}/news?limit=50") or "{}")
     except json.JSONDecodeError:
         return []
     out = []

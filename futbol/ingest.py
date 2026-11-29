@@ -292,7 +292,7 @@ def ingest(refresh: bool = True, with_context: bool = True, quick: bool = False)
                 df["referee"] = df["referee"].where(df["referee"].notna(), df.match_id.map(ref))
             db.save_table("context", ctx)
             from . import players
-            players.collect(2015, verbose=False)   # jugadores y estilo (caché: solo baja lo nuevo)
+            players.collect(config.FIRST_PLAYER_SEASON, verbose=False)   # jugadores y estilo (caché: solo baja lo nuevo)
             cur = df[df.season == df.season.max()]
             news.refresh(sorted(set(cur.home) | set(cur.away)))
         except Exception as ex:   # el contexto es un complemento: si falla, se sigue sin él

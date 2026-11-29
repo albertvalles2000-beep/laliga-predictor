@@ -149,12 +149,43 @@ python -m futbol prepartido --horas 3                          # recalcula lo qu
 El ajuste por baja es heurístico (efecto típico de la literatura) hasta tener histórico de
 alineaciones suficiente para estimarlo.
 
+## Archivo, crónicas y evolución
+
+- **Archivo** (`python -m futbol archivo`): todos los partidos jugados desde el inicio del backtest, con las ~312
+  predicciones previas y si se cumplieron, la estadística esperada frente a la real y una lectura global automática
+  («cómo esperábamos el partido y cómo fue»). El panel lo carga por temporadas (`reports/archivo/*.json`).
+- **Crónicas** (`python -m futbol cronica "<Local - Visitante>" <json>`): lectura global escrita tras el partido,
+  comparando el planteamiento de la previa con lo que pasó; veredicto acertada / parcial / errada.
+- **¿Estamos mejorando?**: error (Brier) jornada a jornada frente a las tres temporadas anteriores, por familia de
+  mercado, calibración y acierto de las tesis.
+- **Peso de lo reciente**: Dixon-Coles con vida media de 1 año; LightGBM con 5 años (2 en más/menos 2,5). Validado
+  2023-26: acortarlo empeora casi todos los mercados, porque lo reciente ya entra por las variables (forma, Elo, estilo,
+  once, bajas).
+
 ## Automatización
 
 - **Actualización** programada lunes y jueves a las 9:42 (Europe/Madrid): `update` + panel.
 - **Botón Prepartido** del panel: dispara una tarea que ejecuta `prepartido --partido` y republica el panel.
 - **Memoria**: `data/store/*.parquet` (predicciones, catálogo liquidado, recomendaciones, calibración)
   se sube a GitHub tras cada ejecución; en un entorno nuevo la base se reconstruye sola.
+
+## Segunda División
+
+El mismo sistema funciona para LaLiga Hypermotion con `--liga 2` delante de cualquier comando
+(o la variable de entorno `LIGA=2`):
+
+```bash
+python -m futbol --liga 2 ingest
+python -m futbol --liga 2 backtest
+python -m futbol --liga 2 prepartido --partido Zaragoza
+```
+
+- Memoria separada en `data/segunda/` (base, modelos, previas, crónicas, cuaderno, cuotas bet365) y panel propio
+  en `reports/segunda/`. El selector Primera / Segunda de la cabecera enlaza los dos paneles.
+- Solo las 5 últimas temporadas (2021-22 en adelante): los equipos cambian mucho con ascensos y descensos.
+- Zonas de la tabla propias: ascenso directo (2º), playoff (6º) y descenso (19º).
+- Árbitros desde los resúmenes de ESPN (BDFutbol no los publica para Segunda).
+- Filiales (Celta B, Real Sociedad B, Villarreal B) y Racing de Ferrol se distinguen de los primeros equipos.
 
 ## Uso
 

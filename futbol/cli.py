@@ -492,7 +492,7 @@ def main(argv=None):
         s.add_argument("--cuota-max", type=float, default=4.0)
 
     s = sub.add_parser("ingest"); s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_ingest)
-    s = sub.add_parser("backtest"); s.add_argument("--desde", type=int, default=2015); s.set_defaults(f=cmd_backtest)
+    s = sub.add_parser("backtest"); s.add_argument("--desde", type=int, default=config.FIRST_BACKTEST_SEASON); s.set_defaults(f=cmd_backtest)
     s = sub.add_parser("evaluate"); s.add_argument("--kind", default="backtest"); s.set_defaults(f=cmd_evaluate)
     s = sub.add_parser("predict"); s.add_argument("--dias", type=int, default=10); odds_args(s); s.set_defaults(f=cmd_predict)
     s = sub.add_parser("prepartido"); s.add_argument("--horas", type=float, default=3); odds_args(s)
