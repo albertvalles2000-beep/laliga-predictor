@@ -567,7 +567,6 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-foot > div { padding: 10px 12px; } .st-foot > div + div { border-left: 1px solid rgba(255,255,255,.15); }
 .st-foot small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
 .st-foot a { color: #fff; } .st-foot a.hl { text-decoration: none; } .st-foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
-.detail:has(.ftab[data-ft="resumen"]:not([hidden]) .stad) .mban { display: none; }
 @media (max-width: 960px) { .st-field { aspect-ratio: auto; min-height: 250px; } .st-in { position: relative; inset: auto; left: 0; right: 0; padding: 50px 26px 44px; gap: 8px; }
   .st-t .cr { width: 46px; height: 46px; } .st-t b { font-size: 15px; } .st-t em { font-size: 16px; } .st-mid .hsc { font-size: 34px; padding: 4px 10px; }
   .st-lab { flex-direction: column; align-items: flex-start; gap: 4px; } .st-foot { grid-template-columns: 1fr !important; } .st-foot > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); } }
@@ -624,7 +623,6 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .ps-team b { display: block; font: 700 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ps-team small { color: var(--muted); font-size: 12px; }
 .ps-team .fm { display: flex; gap: 2px; } .ps-team .fm i { font: 700 10px/16px var(--display); font-style: normal; width: 16px; text-align: center; color: #fff; }
 .ps-team .fm i.fG { background: var(--good); } .ps-team .fm i.fE { background: #9aa6b2; } .ps-team .fm i.fP { background: var(--bad); }
-.detail:has(.ftab[data-ft="resumen"]:not([hidden]) .ph-hero) .mban { display: none; }
 @media (max-width: 860px) { .ph-hero { grid-template-columns: 1fr; } .ph-side { border-left: 0; border-top: 1px solid var(--line); }
   .ph-img { min-height: 220px; } .ph-t .cr { width: 50px; height: 50px; } .ph-t b { font-size: 15px; } .ph-t em { font-size: 15px; } .ph-mid .hsc { font-size: 32px; padding: 4px 10px; }
   .ph-lab { flex-direction: column; align-items: flex-start; } .ph-cred { max-width: 55%; } }
@@ -671,6 +669,47 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .b3-bar i.on { background: var(--navy); }
 .b3-n { margin: 0; font-size: 12px; color: var(--muted); }
 .pb-tiles div { padding: 7px 14px; } .pb-tiles b { font-size: 18px !important; }
+/* ficha: cabecera fija y resumen en dos columnas */
+.fh { background: var(--navy); color: #fff; padding: 14px 20px 12px; display: grid; gap: 10px; }
+.fh-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+.fh-t { display: flex; align-items: center; gap: 12px; min-width: 0; } .fh-t.a { flex-direction: row-reverse; text-align: right; }
+.fh-t .cr { width: 56px; height: 56px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+.fh-t b { display: block; font: 700 24px/1.05 var(--display); text-transform: uppercase; }
+.fh-t small { display: block; font-size: 12.5px; color: #c9d6e2; margin: 2px 0 4px; }
+.fh-t .fm { display: inline-flex; gap: 2px; } .fh-t .fm i { font: 700 10px/16px var(--display); font-style: normal; width: 16px; text-align: center; color: #fff; }
+.fh-t .fm i.fG { background: var(--good); } .fh-t .fm i.fE { background: #8a97a5; } .fh-t .fm i.fP { background: var(--bad); }
+.fh-c { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.fh-c > span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
+.fh-c .mvs { font: 700 34px/1 var(--display); } .fh-c .hsc { font: 700 42px/1 var(--display); } .fh-c .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
+.fh-c .msc { font: 700 26px var(--display); }
+.fh-c small { font-size: 12px; color: #c9d6e2; max-width: 380px; }
+.fh .b3 { padding: 0; } .fh .b3-l { color: #c9d6e2; } .fh .b3-l b { color: #fff; } .fh .b3-l.on span, .fh .b3-l.real span { color: #fff; }
+.fh .b3-bar .s0, .fh .b3-bar .s2 { background: rgba(255,255,255,.28); } .fh .b3-bar .s1 { background: rgba(255,255,255,.16); }
+.fh .b3-bar i.on { background: var(--sky); } .fh .b3-l em { background: var(--sky); color: var(--navy); } .fh .b3-n { color: #c9d6e2; }
+.fr-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.fr-r { display: grid; gap: 14px; }
+.lu-card { padding-bottom: 10px; } .lu-card .lu-h { background: transparent; }
+.lu-cap { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.lu-n { font-size: 17px !important; }
+.plan p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; color: var(--fg); }
+.fr-l { display: grid; gap: 14px; }
+.dcol .fgrid { grid-template-columns: 1fr !important; gap: 12px; }
+.pl-k { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.45; } .pl-k li { margin-bottom: 4px; }
+.pl-b { font-size: 13.5px; color: var(--muted); }
+.go-tab { border: 0; background: none; padding: 0; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); cursor: pointer; }
+.go-tab:hover { text-decoration: underline; }
+.llegan .f2 li { font-size: 13.5px; }
+.claves .pb { border: 0; } .claves .pb-tiles { border-top: 0; grid-template-columns: repeat(3, 1fr); } .claves .pb-tiles div { border-bottom: 1px solid var(--line); }
+.claves .pb-tiles div:last-child:nth-child(3n+2) { grid-column: span 2; }
+.claves .pb-foot { display: grid; gap: 4px; } .claves .pb-pick { display: grid; gap: 2px; }
+.fm-last { margin: 8px 0 0; font-size: 13.5px; }
+footer, footer p, footer .note { max-width: none !important; }
+@media (max-width: 960px) { .fr-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .fh { padding: 12px; }
+  .fh-row { grid-template-columns: 1fr 1fr; gap: 10px; } .fh-c { grid-column: 1 / -1; grid-row: 1; }
+  .fh-t, .fh-t.a { flex-direction: column; text-align: center; gap: 4px; } .fh-t > div { display: grid; justify-items: center; }
+  .fh-t .cr { width: 40px; height: 40px; } .fh-t b { font-size: 15px; } .fh-t small { font-size: 11px; margin: 1px 0 3px; }
+  .fh-c .mvs { font-size: 26px; } .fh-c .hsc { font-size: 32px; } .fh-c small { font-size: 11px; } }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -958,14 +997,14 @@ def form_html(matches: pd.DataFrame, r) -> str:
     def team_block(team):
         g = pl[(pl.home == team) | (pl.away == team)].sort_values("date").tail(5)
         if g.empty:
-            return f"<div class='fm'><h4 class='an-h'>{e(team)}</h4><p class='note'>Sin partidos previos en la base.</p></div>"
+            return f"<div class='fmb'><h4 class='an-h'>{e(team)}</h4><p class='note'>Sin partidos previos en la base.</p></div>"
         rs = [res(x, team) for x in g.itertuples()]
         pts = sum(3 if v == "G" else 1 if v == "E" else 0 for v in rs)
         rows = "".join(
             f"<li><span class='fr fr-{res(x, team)}' aria-label='{ {'G': 'ganó', 'E': 'empató', 'P': 'perdió'}[res(x, team)] }'>{res(x, team)}</span>"
             f"<span class='fd'>{x.date:%d/%m/%y}</span><span class='fo'>{'vs' if x.home == team else 'en'} {e(x.away if x.home == team else x.home)}</span>"
             f"<span class='fs'>{int(x.fthg)}-{int(x.ftag)}</span></li>" for x in g.iloc[::-1].itertuples())
-        return (f"<div class='fm'><h4 class='an-h'>{e(team)} <span class='nd'>{''.join(rs[::-1])} · {pts} de {3 * len(rs)} puntos</span></h4>"
+        return (f"<div class='fmb'><h4 class='an-h'>{e(team)} <span class='nd'>· {pts} de {3 * len(rs)} puntos en los últimos {len(rs)}</span></h4>"
                 f"<ul class='flist'>{rows}</ul></div>")
 
     h = pl[((pl.home == r.home) & (pl.away == r.away)) | ((pl.home == r.away) & (pl.away == r.home))].sort_values("date").tail(5)
@@ -979,8 +1018,10 @@ def form_html(matches: pd.DataFrame, r) -> str:
         rows = "".join(f"<li><span class='fd'>{x.date:%d/%m/%y}</span><span class='fo'>{e(x.home)} – {e(x.away)}</span>"
                        f"<span class='fs'>{int(x.fthg)}-{int(x.ftag)}</span></li>" for x in h.iloc[::-1].itertuples())
         h2h = (f"<p class='note'>{e(r.home)} {w[r.home]} · empates {w['E']} · {e(r.away)} {w[r.away]}</p><ul class='flist h2h'>{rows}</ul>")
+    pm = last_meeting(r.home, r.away, r.match_id)
+    last = f"<p class='fm-last'>Último: {meeting_link(pm)}</p>" if pm is not None else ""
     return (f"<div class='panel'><h3>Últimos resultados y cara a cara</h3><div class='fgrid'>{team_block(r.home)}{team_block(r.away)}</div>"
-            f"<h4 class='an-h'>Últimos enfrentamientos directos</h4>{h2h}<p class='note'>Partidos de liga.</p></div>")
+            f"<h4 class='an-h'>Enfrentamientos directos (liga)</h4>{h2h}{last}</div>")
 
 
 def context_html(r) -> str:
@@ -1131,11 +1172,13 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
     return f'{bar}<div class="legend">{leg}</div>'
 
 
-def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios") -> str:
+def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", home: str = "", away: str = "") -> str:
     """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas."""
     import json as _json
     if not data:
         return ""
+    if home and away:   # nombres de los equipos en vez de «local»/«visitante»
+        data = [{**t, "o": [{**o, "legs": [[fem(team_named(l[0], home, away))] + list(l[1:]) for l in o["legs"]]} for o in t["o"]]} for t in data]
     js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     what = "de varios partidos" if multi else "de este partido"
     return f"""<div class="gen" data-gen="{gid}" data-mid="{e(mid)}" data-fam="{'multi' if multi else 'crear_apuesta'}">
@@ -2162,6 +2205,137 @@ def _kit_defs(kh: tuple, ka: tuple, uid: str) -> str:
     return "<defs>" + "".join(out) + "</defs>"
 
 
+def stadium_name(team: str) -> str:
+    from . import fotos
+    return fotos.STADIUM.get(team, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
+
+
+def _form_chips(team: str, before) -> tuple[str, dict]:
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return "", {}
+    kn = pd.Timestamp(before)
+    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
+    g = m[m.played & ((m.home == team) | (m.away == team)) & (m.date < kn)].sort_values("date").tail(5)
+    chips = "".join(f"<i class='f{x}'>{x}</i>" for x in (("G" if (r.fthg > r.ftag if r.home == team else r.ftag > r.fthg) else
+                                                          ("E" if r.fthg == r.ftag else "P")) for r in g.itertuples()))
+    return chips, season_stats(team, kn)
+
+
+def _sections(md: str) -> dict:
+    out, cur = {}, None
+    for line in (md or "").splitlines():
+        if line.startswith("## "):
+            cur = line[3:].strip().lower()
+            out[cur] = []
+        elif cur is not None and line.strip():
+            out[cur].append(line.strip())
+    return out
+
+
+def plan_html(doc: dict | None, an, home: str, away: str) -> str:
+    """El planteamiento: lo esencial de la previa (cómo se espera el partido y sus claves), con enlace a la previa entera."""
+    import re as _re
+    body = ""
+    if doc and doc.get("previa"):
+        S = _sections(doc["previa"])
+        intro = " ".join(S.get("planteamiento esperado", [])[:2])
+        claves = []
+        for l in S.get("claves", [])[:3]:
+            m_ = _re.search(r"\*\*(.+?)\*\*\s*(.*)", l)
+            if m_:
+                first = _re.split(r"(?<=[.!?])\s", m_.group(2).strip(), maxsplit=1)[0]
+                claves.append(f"<li><b>{e(m_.group(1).rstrip('.'))}.</b> {e(first)}</li>")
+        bajas = [e(_re.sub(r"^- ", "", l)) for l in S.get("bajas", [])[:2]]
+        body = (f"<p>{e(intro)}</p>" if intro else "") + (f"<ul class='pl-k'>{''.join(claves)}</ul>" if claves else "")
+        if bajas:
+            body += "<p class='pl-b'><b>Bajas.</b> " + " ".join(bajas) + "</p>"
+        body += "<button type='button' class='go-tab' data-go='analisis'>Leer la previa completa →</button>"
+    elif an is not None and an.style_for.get(home) and an.style_for.get(away):
+        sh, sa = an.style_for[home], an.style_for[away]
+        ph, pa = sh.get("possessionPct"), sa.get("possessionPct")
+        if ph and pa:
+            quien = home if ph > pa else away
+            body = (f"<p>El {e(quien)} es el que más suele tener el balón ({max(ph, pa):.0f} % de media frente a {min(ph, pa):.0f} %). "
+                    f"La previa del analista se publica antes del partido.</p>")
+    return f"<div class='panel plan'><h3>El planteamiento</h3>{body or '<p class=note>La previa se publica antes del partido.</p>'}</div>"
+
+
+def llegan_html(home: str, away: str, before, n: int = 3) -> str:
+    """Cómo llegan: los datos más llamativos de cada equipo antes del partido."""
+    from . import crests
+    H, A = team_facts(home, before, "home")[:n], team_facts(away, before, "away")[:n]
+    if not H and not A:
+        return ""
+    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul></div>")
+    return f"<div class='panel facts2 llegan'><h3>Cómo llegan</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
+
+
+def como_fue_html(r) -> str:
+    """Cómo fue: lo esencial de la crónica, con enlace a la crónica entera."""
+    import re as _re
+    from . import analyst
+    c = analyst.load_cronica(r.match_id)
+    if not c:
+        return ""
+    txt = _re.sub(r"^Previsión \(predicción real antes del inicio\):\s*", "", c.get("cronica", "").split("\n")[0])
+    frases = _re.split(r"(?<=[.!?])\s", txt)
+    v = {"acertada": ("v2", "La lectura previa se cumplió"), "parcial": ("v1", "La lectura previa se cumplió en parte"),
+         "errada": ("v0", "La lectura previa no se cumplió")}.get(c.get("veredicto"), ("v1", ""))
+    return (f"<div class='panel plan'><h3>Cómo fue</h3>{f'<p class=\"verdict {v[0]}\"><b>{v[1]}</b></p>' if v[1] else ''}"
+            f"<p>{e(' '.join(frases[:3]))}</p><button type='button' class='go-tab' data-go='cronica'>Leer la crónica completa →</button></div>")
+
+
+def ficha_header(home: str, away: str, center: str, top: str, sub: str, before, p=None, real: int | None = None,
+                 note: str = "") -> str:
+    """Cabecera de la ficha, igual en todas las pestañas: equipos con su posición y forma, hora o marcador,
+    dónde y quién pita, y el 1 X 2 en una barra."""
+    from . import crests
+
+    def team(t, side):
+        chips, S = _form_chips(t, before)
+        info = f"{S['pos']}.º · {S['pts']} pts" if S else ""
+        return (f"<div class='fh-t {side}'>{crests.img(t, 56)}<div><b>{e(t)}</b><small>{info}</small>"
+                f"<span class='fm'>{chips}</span></div></div>")
+    bar = ""
+    if p is not None and all(v == v for v in p):
+        bar = bar1x2(home, away, p, fav=None if real is not None else int(np.argmax(p)), real=real, note=note)
+    return (f"<header class='fh'><div class='fh-row'>{team(home, 'h')}<div class='fh-c'><span>{e(top)}</span>{center}"
+            f"<small>{e(sub)}</small></div>{team(away, 'a')}</div>{bar}</header>")
+
+
+def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, title: str, uid: str) -> str:
+    """El estadio dibujado con los dos onces (vertical en el móvil)."""
+    from . import crests
+    fm = formation or {}
+    if xi and xi.get("home") and xi.get("away"):
+        cap = f"{e(home)} {e(str(fm.get('home') or ''))} · {e(away)} {e(str(fm.get('away') or ''))}"
+        body = (f"<div class='lu-h'>{lineup_stadium_svg(home, away, xi, names, fm, uid)}</div>"
+                f"<div class='lu-v'>{pitch_svg(_Names(names), xi, home, away, fm, tag='m' + uid)}</div>"
+                f"<p class='lu-cap'>{cap}</p>")
+    else:
+        body = f"<div class='lu-h lu-only'>{stadium_svg(crests.color(home), uid)}</div><p class='lu-cap'>Alineaciones aún no disponibles.</p>"
+    return f"<div class='panel lu-card'><h3>{e(title)}</h3>{body}</div>"
+
+
+def match_stats_html(r) -> str:
+    """El partido en cifras: lo que hizo cada equipo, en barras enfrentadas."""
+    g = lambda k: getattr(r, k, None)
+    rows = [("Tiros", g("hs"), g("as_")), ("Tiros a puerta", g("hst"), g("ast")), ("Posesión %", g("hposs"), (100 - g("hposs")) if g("hposs") == g("hposs") and g("hposs") is not None else None),
+            ("Córners", g("hc"), g("ac")), ("Faltas", g("hf"), g("af")),
+            ("Tarjetas", (g("hy") or 0) + (g("hr") or 0) if g("hy") == g("hy") else None, (g("ay") or 0) + (g("ar") or 0) if g("ay") == g("ay") else None),
+            ("Goles esperados (xG)", g("hxg"), g("axg"))]
+    out = []
+    for lab, a, b in rows:
+        if a is None or b is None or a != a or b != b:
+            continue
+        tot = (a + b) or 1
+        fmt = (lambda v: f"{v:.1f}".replace(".", ",")) if "xG" in lab else (lambda v: f"{v:.0f}")
+        out.append(f"<div class='cmp-r'><span class='va{' w' if a > b else ''}'>{fmt(a)}</span><span class='bars'><i class='ba' style='width:{100 * a / tot:.0f}%'></i>"
+                   f"<i class='bb' style='width:{100 * b / tot:.0f}%'></i></span><span class='vb{' w' if b > a else ''}'>{fmt(b)}</span><small>{e(lab)}</small></div>")
+    return f"<div class='panel cmp'><h3>El partido en cifras</h3>{''.join(out)}</div>" if out else ""
+
+
 def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: dict, uid: str) -> str:
     """El estadio dibujado con los dos onces encima: el local ataca hacia la derecha y el visitante hacia la izquierda."""
     from . import crests
@@ -2192,9 +2366,9 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
                 name = names.get(pid, "") or ""
                 short = name.split()[-1] if len(name) > 12 and " " in name else name
                 short = short if len(short) <= 13 else short[:12] + "."
-                g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='url(#lk-{sd}-{uid})' "
-                         f"stroke='rgba(0,0,0,.55)' stroke-width='1.2'/><text x='{x:.0f}' y='{y + 29:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
-    return base.replace('viewBox="0 0 1000 600"', 'viewBox="118 40 764 520"').replace("</svg>", "".join(g) + "</svg>")
+                g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='url(#lk-{sd}-{uid})' "
+                         f"stroke='rgba(0,0,0,.55)' stroke-width='1'/><text x='{x:.0f}' y='{y + 37:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
+    return base.replace("</svg>", "".join(g) + "</svg>")
 
 
 class _Names:
@@ -2215,25 +2389,6 @@ def played_xi(mid: str):
     names = dict(zip(ps.player_id, ps.player))
     fm = {r.side: r.formation for r in tb.itertuples() if isinstance(r.formation, str)} if not tb.empty else {}
     return xi, names, fm
-
-
-def lineup_hero(home: str, away: str, label: str, when: str, mid_html: str, xi: dict, names: dict, formation: dict,
-                src: str, side: str, uid: str) -> str:
-    """Cabecera de la ficha: el estadio dibujado con los onces y, al lado, la columna de datos del partido."""
-    from . import crests
-    fm = formation or {}
-    bar = (f"<div class='lu-bar'><div class='lu-t'>{crests.img(home, 40)}<div><b>{e(home)}</b><small>{e(str(fm.get('home') or ''))}</small></div></div>"
-           f"<div class='lu-c'><span>{e(label)}</span>{mid_html}<small>{e(when)}</small></div>"
-           f"<div class='lu-t a'><div><b>{e(away)}</b><small>{e(str(fm.get('away') or ''))}</small></div>{crests.img(away, 40)}</div></div>")
-    if xi and xi.get("home") and xi.get("away"):
-        field = (f"<div class='lu-h'>{lineup_stadium_svg(home, away, xi, names, fm, uid)}</div>"
-                 f"<div class='lu-v'>{pitch_svg(_Names(names), xi, home, away, fm, tag='m' + uid)}</div>"
-                 f"<p class='lu-src'>{e(src)}</p>")
-    else:
-        from . import crests as _c
-        field = f"<div class='lu-h lu-only'>{stadium_svg(_c.color(home), uid)}</div><p class='lu-src'>Alineaciones aún no disponibles.</p>"
-    return (f"<div class='ph-hero lu'><div class='lu-main'>{bar}{field}</div>"
-            + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
 
 
 def fotos_credits() -> str:
@@ -2263,35 +2418,6 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
            f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}</div>")
     return (f"<div class='ph-hero{' lnk' if link else ''}{' big' if big else ''}{' noside' if not side else ''}'{attrs}>{img}"
             + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
-
-
-def match_side(home: str, away: str, ko, referee: str | None = None, score=None) -> str:
-    """Columna de datos junto a la foto: cuándo, dónde, árbitro y cómo llega cada equipo."""
-    from . import crests, fotos
-    rows = []
-    try:
-        k = pd.Timestamp(ko)
-        k = k.tz_convert("Europe/Madrid") if k.tzinfo else k
-        rows.append(("Cuándo", _day_label(k) + (f", {k:%H:%M}" if (k.hour or k.minute) else (", hora por confirmar" if score is None else ""))))
-    except Exception:
-        pass
-    st = fotos.STADIUM.get(home, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
-    if st:
-        rows.append(("Estadio", st))
-    if isinstance(referee, str) and referee.strip():
-        rows.append(("Árbitro", referee))
-    dl = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in rows)
-    teams = ""
-    m = MATCHES_REF.get("m")
-    kn = pd.Timestamp(ko)
-    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
-    for t in (home, away):
-        S = season_stats(t, kn) if m is not None else {}
-        g = m[m.played & ((m.home == t) | (m.away == t)) & (m.date < kn)].sort_values("date").tail(5) if m is not None else m
-        form = "".join(f"<i class='f{r}'>{r}</i>" for r in (("G" if (x.fthg > x.ftag if x.home == t else x.ftag > x.fthg) else ("E" if x.fthg == x.ftag else "P")) for x in g.itertuples()))
-        teams += (f"<div class='ps-team'>{crests.img(t, 26)}<div><b>{e(t)}</b><small>{(str(S['pos']) + '.º · ' + str(S['pts']) + ' pts') if S else ''}</small></div>"
-                  f"<span class='fm'>{form}</span></div>")
-    return f"<h4>El partido</h4><dl>{dl}</dl><h4>Cómo llegan</h4>{teams}"
 
 
 def best_bet(match_ids: list) -> dict | None:
@@ -2582,8 +2708,8 @@ def match_views(res) -> tuple[str, str]:
         if lu:
             fm_xi = lu.get("formation", {})
         elif an is not None:
-            fm_xi = {sd: (max(set(an.formations[t][-8:]), key=an.formations[t][-8:].count) if an.formations[t] else None)
-                     for sd, t in (("home", r.home), ("away", r.away))}
+            from .analysis import usual_formation
+            fm_xi = {sd: usual_formation(an.formations[t]) for sd, t in (("home", r.home), ("away", r.away))}
         else:
             fm_xi = {}
         au = res.get("autopsy")
@@ -2595,9 +2721,17 @@ def match_views(res) -> tuple[str, str]:
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
+        _sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + (f", {hour}" if hour else ", hora por confirmar"), stadium_name(r.home),
+                                       ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
+        _head = ficha_header(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", f"Jornada {int(r.matchday)}", _sub, r.date,
+                             p=(h, dr, a) if h == h else None)
+        _lu = lineup_card(r.home, r.away, xi, (an.name if an is not None else {}), fm_xi, (src.split(" (")[0] if src else "Alineaciones"),
+                          slug(r.match_id)[2:])
+        _quini = (f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>'
+                  if config.SEGUNDA and h == h else "")
         details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
-  {match_banner(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", e(fdate(r.date)) + f" · Jornada {int(r.matchday)}" + ((' · Árbitro: ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''))}
+  {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
@@ -2606,28 +2740,22 @@ def match_views(res) -> tuple[str, str]:
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", (_day_label(pd.Timestamp(r.date)) + (", hora por confirmar" if not hour else "")), f"<div class='hdr'>{e(hour or 'vs')}</div>", xi, (an.name if an is not None else {}), fm_xi, src.split(" (")[0] if src else "", (f"<h4>Probabilidades</h4>{bar1x2(r.home, r.away, (h, dr, a), fav=int(np.argmax([h, dr, a])))}" if h == h else "") + match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee), slug(r.match_id)[2:])}
-    {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}
-    {ficha_extra(r.home, r.away, r.match_id)}
+    <div class="fr-grid"><div class="fr-l">{_lu}{llegan_html(r.home, r.away, r.date)}</div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div></div>
     <div class="dgrid">
-      <div class="dcol">{facts_html(r.home, r.away, r.date)}{compare_html(r.home, r.away, r.date, lh, la)}</div>
-      <div class="dcol">{press_html(r.home, r.away)}{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
+      <div class="dcol">{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
+      <div class="dcol">{press_html(r.home, r.away)}</div>
     </div>
-    <div class="panel pp-panel">
-      {bj_html}
-      {f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>' if config.SEGUNDA and h == h else ''}
-      <div class="pp"{' hidden' if config.SEGUNDA else ''}>
+    {'' if config.SEGUNDA else f"""<div class="panel pp-panel"><div class="pp">
         <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
         <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
           data-ko="{ko_iso}" data-run="{run_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
         <span class="pp-msg" role="status" aria-live="polite"></span>
-      </div>
-    </div>
+      </div></div>"""}
   </div>
   <div class="ftab" data-ft="analisis" hidden>
     <div class="dgrid">
       <div class="dcol"><div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div></div>
-      <div class="dcol"><div class="panel"><h3>Contexto</h3>{context_html(r)}</div>{news_html(r)}</div>
+      <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}<div class="panel"><h3>Contexto</h3>{context_html(r)}</div>{news_html(r)}</div>
     </div>
   </div>
   <div class="ftab" data-ft="onces" hidden>
@@ -2637,7 +2765,7 @@ def match_views(res) -> tuple[str, str]:
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel"><h3>Mercados más seguros</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
     <p class="note">Por debajo de esa cuota, a la larga se pierde dinero aunque se acierte a menudo.</p></div>
-    <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
+    <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
@@ -3007,9 +3135,18 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
                 body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
         sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
+        _rk = ko_es.get(r.match_id, r.date)
+        _sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + (f", {pd.Timestamp(_rk):%H:%M}" if sc_ else ""), stadium_name(r.home),
+                                       ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
+        _real = (0 if sc_[0] > sc_[1] else (1 if sc_[0] == sc_[1] else 2)) if sc_ else None
+        _center = (f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>" if sc_ else f"<span class='msc'>{e(status)}</span>")
+        _head = ficha_header(r.home, r.away, _center, ("Final" if sc_ else f"Jornada {int(r.matchday)}"), _sub, r.date,
+                             p=tuple(d["pred_1x2"]) if d else None, real=_real, note="Lo que dimos antes del partido")
+        _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
+        _lu = lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f")
         details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
-  {match_banner(r.home, r.away, f"<span class='msc'>{e(status)}</span>", f"{fdate(r.date)} · Jornada {int(r.matchday)}")}
+  {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
@@ -3017,10 +3154,11 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {(lambda X: lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", "Final · " + _day_label(pd.Timestamp(r.date)), f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>", X[0], X[1], X[2], "Once inicial", (f"<h4>Lo que dimos antes del partido</h4>{bar1x2(r.home, r.away, d['pred_1x2'], real=(0 if sc_[0] > sc_[1] else (1 if sc_[0] == sc_[1] else 2)))}" if d else "") + match_side(r.home, r.away, ko_es.get(r.match_id, r.date), r.referee, score=sc_), slug(r.match_id)[2:] + "f"))(played_xi(r.match_id)) if sc_ else ''}
-    {surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}
-    {ficha_extra(r.home, r.away, r.match_id)}
-    <div class="dgrid"><div class="dcol">{compare_html(r.home, r.away, r.date)}</div><div class="dcol">{facts_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div></div>
+    <div class="fr-grid"><div class="fr-l">{_lu}</div><div class="fr-r">{como_fue_html(r)}{surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}</div></div>
+    <div class="dgrid">
+      <div class="dcol">{match_stats_html(r) if sc_ else ''}</div>
+      <div class="dcol">{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div>
+    </div>
   </div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
@@ -3270,6 +3408,11 @@ JORNADAS_JS = r"""
 })();
 </script>
 <script>
+document.addEventListener("click", ev => {
+  const go = ev.target.closest(".go-tab"); if (!go) return;
+  const d = go.closest(".detail"); const t = d && d.querySelector('.fnav button[data-ft="' + go.dataset.go + '"]');
+  if (t) { t.click(); d.querySelector(".fnav").scrollIntoView({block: "start"}); }
+});
 document.addEventListener("click", ev => {
   const b = ev.target.closest(".fnav button"); if (!b) return;
   const d = b.closest(".detail");

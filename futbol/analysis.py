@@ -293,7 +293,7 @@ def pending_rows(an: "Analyzer", matches: pd.DataFrame, lineups: dict | None, ou
         else:
             xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, (out_players or {}).get(t))]
                   for sd, t in (("home", r.home), ("away", r.away))}
-            fm = {sd: (max(set(an.formations[t][-8:]), key=an.formations[t][-8:].count) if an.formations[t] else None)
+            fm = {sd: (usual_formation(an.formations[t]) if an.formations[t] else None)
                   for sd, t in (("home", r.home), ("away", r.away))}
         rows.append({"match_id": r.match_id, **an.features(r.home, r.away, xi, fm)})
         PR += an.player_rows(r.match_id, xi)
@@ -329,3 +329,9 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
     if player_rows:
         return F_all, an, pd.concat([PR, PRp], ignore_index=True)
     return F_all, an
+
+
+def usual_formation(L: list):
+    """Sistema habitual: el más usado en los 8 últimos partidos; si empatan, el más reciente (siempre el mismo)."""
+    L = [x for x in (L or [])[-8:] if x]
+    return max(set(L), key=lambda f: (L.count(f), max(i for i, x in enumerate(L) if x == f))) if L else None

@@ -403,7 +403,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         "estilo": style, "estilo_media_liga": {k: (round(v, 3) if v else v) for k, v in league_style.items()},
         "once": {"fuente": xi_src,
                  r.home: [an.profile(i) for i, _ in xi["home"]], r.away: [an.profile(i) for i, _ in xi["away"]],
-                 "formacion_habitual": {t: (max(set(an.formations[t][-8:]), key=an.formations[t][-8:].count)
+                 "formacion_habitual": {t: (analysis.usual_formation(an.formations[t])
                                             if an.formations[t] else None) for t in (r.home, r.away)}},
         "duelos_banda": an.duels(xi)[:4],
         "jugadores_clave": key_players,
