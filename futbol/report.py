@@ -481,6 +481,26 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
   .potd { grid-template-columns: 1fr auto; } .potd .pl { grid-column: 1 / -1; }
   .jh .jnav { margin-left: 0; }
 }
+.hero .hmid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -60%); text-align: center; z-index: 3; display: grid; gap: 6px; justify-items: center; }
+.hero .hsc { font: 700 54px/1 var(--display); background: var(--navy); padding: 6px 18px; letter-spacing: .02em; } .hero .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
+.hero .hhit { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; padding: 3px 8px; }
+.hero .hhit.yes { background: #e3f1e8; color: var(--good); } .hero .hhit.no { background: #eef1f4; color: var(--muted); }
+.mban { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; background: var(--navy); color: #fff; padding: 22px 26px; }
+.mban .mbt { display: flex; align-items: center; gap: 16px; min-width: 0; } .mban .mbt.a { flex-direction: row-reverse; text-align: right; }
+.mban .mbt .cr { background: #fff; padding: 8px; }
+.mban .mbt b { font: 700 clamp(20px, 3vw, 30px)/1.05 var(--display); text-transform: uppercase; }
+.mban .mc { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.mban .mvs { font: 700 26px var(--display); color: var(--sky); } .mban .msc { font: 700 44px/1 var(--display); letter-spacing: .03em; }
+.mban small { color: var(--navy-ink); font-size: 12.5px; max-width: 34ch; }
+.cmp { gap: 12px; }
+.cmp-r { display: grid; grid-template-columns: 48px 1fr 48px; gap: 2px 10px; align-items: center; }
+.cmp-r small { grid-column: 1 / -1; grid-row: 1; text-align: center; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.cmp-r .va, .cmp-r .vb { font: 700 16px var(--display); color: var(--muted); } .cmp-r .vb { text-align: right; } .cmp-r .w { color: var(--navy); }
+.cmp-r .bars { display: flex; gap: 2px; height: 10px; } .cmp-r .ba { background: var(--home); margin-left: auto; } .cmp-r .bb { background: var(--away); }
+.cmp-r .bars { justify-content: center; }
+@media (max-width: 960px) { .mban { padding: 16px; gap: 10px; } .mban .mbt { flex-direction: column; text-align: center; gap: 6px; } .mban .mbt.a { flex-direction: column; text-align: center; }
+  .mban .mbt .cr { width: 48px; height: 48px; } .mban .msc { font-size: 32px; } .hero .hmid { position: static; transform: none; grid-column: 1 / -1; margin: 8px 0; }
+  .hero .t { flex-direction: column; gap: 6px; text-align: center; } .hero .t.r { flex-direction: column-reverse; text-align: center; justify-content: center; } .hero .t .cr { width: 44px; height: 44px; } .hero .t b { font-size: 16px; } }
 """
 
 
@@ -792,6 +812,59 @@ def _day_label(k) -> str:
     return f"{dias[k.weekday()]} {k.day} de {meses[k.month - 1]}"
 
 
+def season_stats(team: str, before) -> dict:
+    """Datos de la temporada en curso antes de una fecha: puntos, posición, goles por partido, forma."""
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return {}
+    season = m[m.date <= pd.Timestamp(before)].season.max()
+    p = m[m.played & (m.season == season) & (m.date < pd.Timestamp(before))]
+    st = {}
+    for r in p.itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            d = st.setdefault(t, {"pj": 0, "pts": 0, "gf": 0, "ga": 0})
+            d["pj"] += 1; d["gf"] += gf; d["ga"] += ga; d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
+    order = sorted(st, key=lambda t: (-st[t]["pts"], -(st[t]["gf"] - st[t]["ga"])))
+    d = st.get(team)
+    if not d:
+        return {}
+    g = p[(p.home == team) | (p.away == team)].sort_values("date").tail(5)
+    f5 = sum(3 if (x.fthg > x.ftag if x.home == team else x.ftag > x.fthg) else (1 if x.fthg == x.ftag else 0) for x in g.itertuples())
+    return {"pos": order.index(team) + 1, "pts": d["pts"], "gfpg": d["gf"] / d["pj"], "gapg": d["ga"] / d["pj"], "f5": f5, "n": len(order)}
+
+
+def match_banner(home: str, away: str, center: str, sub: str = "") -> str:
+    """Cabecera de la ficha: escudos grandes, nombres y, en medio, la hora o el marcador."""
+    from . import crests
+    return f"""<div class="mban"><div class="mbt h">{crests.img(home, 72)}<b>{e(home)}</b></div>
+<div class="mc">{center}{f'<small>{sub}</small>' if sub else ''}</div>
+<div class="mbt a">{crests.img(away, 72)}<b>{e(away)}</b></div></div>"""
+
+
+def compare_html(home: str, away: str, date, lh=None, la=None) -> str:
+    """Comparativa visual de los dos equipos (barras enfrentadas)."""
+    A, B = season_stats(home, date), season_stats(away, date)
+    if not A or not B:
+        return ""
+    rows = [("Posición", A["pos"], B["pos"], lambda v: f"{v}.º", True), ("Puntos", A["pts"], B["pts"], str, False),
+            ("Puntos en los últimos 5", A["f5"], B["f5"], str, False),
+            ("Goles a favor por partido", A["gfpg"], B["gfpg"], lambda v: f"{v:.1f}".replace(".", ","), False),
+            ("Goles en contra por partido", A["gapg"], B["gapg"], lambda v: f"{v:.1f}".replace(".", ","), True)]
+    if lh is not None and la is not None and lh == lh and la == la:
+        rows.append(("Goles esperados en este partido", lh, la, lambda v: f"{v:.1f}".replace(".", ","), False))
+    out = []
+    for lab, a, b, fmt, low in rows:
+        if low:   # menos es mejor: la barra mide lo «bueno»
+            sa, sb = (1 / max(a, .01)), (1 / max(b, .01))
+        else:
+            sa, sb = a, b
+        tot = (sa + sb) or 1
+        wa, wb = 100 * sa / tot, 100 * sb / tot
+        out.append(f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fmt(a)}</span><span class='bars'><i class='ba' style='width:{wa:.0f}%'></i><i class='bb' style='width:{wb:.0f}%'></i></span>"
+                   f"<span class='vb{' w' if sb > sa else ''}'>{fmt(b)}</span><small>{e(lab)}</small></div>")
+    return f"<div class='panel cmp'><h3>Cara a cara en datos</h3>{''.join(out)}</div>"
+
+
 def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -> str:
     """Fila de partido: local y visitante a la misma altura, forma debajo de cada uno y, en medio, el 1 X 2
     (por jugar) o el marcador con la marca de si salió nuestro signo (jugado)."""
@@ -855,53 +928,90 @@ def _headline(home: str, away: str) -> str:
     return cands[0]["title"] if cands else ""
 
 
-def hero_html(prev: list, res: dict) -> str:
-    """Partido de la jornada sobre el campo: el balón se coloca hacia el favorito."""
+FEATURED = config.DATA_DIR / "partido_jornada.json"
+
+
+def featured_match(md: int, J: dict) -> dict | None:
+    """Partido de la jornada: se elige una vez (los dos equipos con más puntos al empezar la jornada) y se
+    mantiene toda la jornada, aunque ya se haya jugado."""
+    import json as _json
+    infos = [x["info"] for x in J["up"] + J["done"] if x.get("info")]
+    if not infos:
+        return None
+    m = MATCHES_REF.get("m")
+    season = m[m.played].season.max() if m is not None else ""
+    key = f"{season}-{md}"
+    saved = _json.loads(FEATURED.read_text()) if FEATURED.exists() else {}
+    mid = saved.get(key)
+    hit = [x for x in infos if x["mid"] == mid]
+    if hit:
+        return hit[0]
+    pts = {}
+    if m is not None:
+        before = m[m.played & (m.season == season) & (pd.to_numeric(m.matchday, errors="coerce") < md)]
+        for r in before.itertuples():
+            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                pts[t] = pts.get(t, 0) + (3 if gf > ga else (1 if gf == ga else 0))
+    x = max(infos, key=lambda x: (pts.get(x["home"], 0) + pts.get(x["away"], 0), -abs((x["p"] or (0, 0, 0))[0] - (x["p"] or (0, 0, 0))[2])))
+    saved[key] = x["mid"]
+    FEATURED.parent.mkdir(parents=True, exist_ok=True)
+    FEATURED.write_text(_json.dumps(saved, ensure_ascii=False, indent=1))
+    return x
+
+
+def hero_html(x: dict | None, res: dict) -> str:
+    """Partido de la jornada sobre el campo: por jugar, % de victoria y el balón hacia el favorito;
+    jugado, el marcador y si salió nuestro signo."""
     from . import crests, sanciones
-    up = [x for x in prev if x[2] == x[2]]
-    if not up:
+    if not x:
         return ""
     m = MATCHES_REF.get("m")
-    elo = {}
+    home, away, mid, ko, score, p = x["home"], x["away"], x["mid"], x["ko"], x["score"], x["p"]
+    ok_p = p is not None and all(v == v for v in p)
+    pos = 50 + ((p[2] - p[0]) * 44 if ok_p else 0)
     try:
-        from .features import LAST as _L
+        kk = pd.Timestamp(ko)
+        when = _day_label(kk) + (f" · {kk:%H:%M}" if kk.hour or kk.minute else "")
     except Exception:
-        _L = {}
-    # el partido entre los dos equipos mejor clasificados (suma de puntos de la temporada)
-    season = m[m.played].season.max()
-    pts = {}
-    for r in m[m.played & (m.season == season)].itertuples():
-        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
-            pts[t] = pts.get(t, 0) + (3 if gf > ga else (1 if gf == ga else 0))
-    x = max(up, key=lambda x: (pts.get(x[0], 0) + pts.get(x[1], 0), -abs(x[2] - x[4])))
-    home, away, h, dr, a, mid, ko, top = x
-    pos = 50 + (a - h) * 44
-    when = (_day_label(ko) + (f" · {ko:%H:%M}" if ko.hour or ko.minute else "")) if ko is not None and ko is not pd.NaT else ""
-    # bajas: sanciones automáticas + registradas
+        when = ""
+    if score is not None:
+        mid_html = f"<div class='hsc'>{score[0]}<i>-</i>{score[1]}</div>"
+        if ok_p:
+            pred = "1X2"[int(np.argmax(p))]
+            real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
+            mid_html += f"<div class='hhit {'yes' if pred == real else 'no'}'>{'✓ Acertamos' if pred == real else '✗ Fallamos'} el signo ({pred})</div>"
+        lh_ = la_ = ""
+        when = "Final · " + when
+    else:
+        mid_html = ""
+        lh_, la_ = (pct(p[0]), pct(p[2])) if ok_p else ("", "")
     bj = []
-    try:
-        st = sanciones.status(m)
-        for t in (home, away):
-            for s_ in st.get(t, {}).get("sancionados", []):
-                if s_["titularidades"] >= 0.5:
-                    bj.append(f"<b>{e(s_['jugador'])}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
-    except Exception:
-        pass
-    for b in res.get("bajas", {}).get(mid, []):
-        if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
-            bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
-    h2h = m[m.played & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
-    last = (f"{e(h2h.iloc[0].home)} {int(h2h.iloc[0].fthg)}-{int(h2h.iloc[0].ftag)} {e(h2h.iloc[0].away)} · {h2h.iloc[0].date:%m/%Y}"
-            if len(h2h) else "Sin precedentes recientes")
+    if score is None:
+        try:
+            st = sanciones.status(m)
+            for t in (home, away):
+                for s_ in st.get(t, {}).get("sancionados", []):
+                    if s_["titularidades"] >= 0.5:
+                        bj.append(f"<b>{e(s_['jugador'])}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
+        except Exception:
+            pass
+        for b in res.get("bajas", {}).get(mid, []):
+            if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
+                bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
+    prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
+    last = (f"{e(prev_m.iloc[0].home)} {int(prev_m.iloc[0].fthg)}-{int(prev_m.iloc[0].ftag)} {e(prev_m.iloc[0].away)} · {prev_m.iloc[0].date:%m/%Y}"
+            if len(prev_m) else "Sin precedentes recientes")
     news = _headline(home, away)
-    cells = [("Bajas", "; ".join(bj) or "Sin bajas destacadas"), ("Último enfrentamiento", last)]
+    cells = ([("Bajas", "; ".join(bj) or "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
     if news:
         cells.append(("En la prensa", f"«{e(news)}»"))
     foot = "".join(f"<div><small>{k_}</small>{v_}</div>" for k_, v_ in cells)
-    return f"""<section class="hero"><span class="cc"></span><span class="ar l"></span><span class="ar r"></span><i class="ball" style="left:{pos:.1f}%"></i>
+    ball = "" if score is not None else f'<i class="ball" style="left:{pos:.1f}%"></i>'
+    return f"""<section class="hero{' played' if score is not None else ''}"><span class="cc"></span><span class="ar l"></span><span class="ar r"></span>{ball}
 <div class="in2"><div class="lab"><span>Partido de la jornada</span><span>{e(when)}</span></div>
-<a class="t" href="#{slug(mid)}">{crests.img(home, 56)}<div><b>{e(home)}</b><em>{pct(h)}</em></div></a>
-<a class="t r" href="#{slug(mid)}"><div><b>{e(away)}</b><em>{pct(a)}</em></div>{crests.img(away, 56)}</a>
+<a class="t" href="#{x['sid']}">{crests.img(home, 56)}<div><b>{e(home)}</b><em>{lh_}</em></div></a>
+<a class="t r" href="#{x['sid']}"><div><b>{e(away)}</b><em>{la_}</em></div>{crests.img(away, 56)}</a>
+{f'<div class="hmid">{mid_html}</div>' if mid_html else ''}
 <div class="foot" style="grid-template-columns:repeat({len(cells)},1fr)">{foot}</div></div></section>"""
 
 
@@ -986,7 +1096,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
         ok_n = sum(1 for x in J["done"] if "hit yes" in x["html"]); tot_n = sum(1 for x in J["done"] if "class='hit" in x["html"])
         tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
-  {hero_html(J['prev'], RES_REF.get('res', {})) if J['up'] else ''}
+  {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
   {tally}
   {days}
@@ -1092,7 +1202,9 @@ def match_views(res) -> tuple[str, str]:
         if r.matchday == r.matchday:
             jd_ = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
             jd_["up"].append({"ko": k if k is not None and k is not pd.NaT else pd.Timestamp(r.date, tz="Europe/Madrid"),
-                              "html": fx_row(sid, hour, r.home, r.away, (h, dr, a), r.date)})
+                              "html": fx_row(sid, hour, r.home, r.away, (h, dr, a), r.date),
+                              "info": {"home": r.home, "away": r.away, "p": (h, dr, a), "mid": r.match_id, "sid": sid,
+                                       "ko": k if hour else pd.Timestamp(r.date), "score": None}})
             jd_["prev"].append((r.home, r.away, h, dr, a, r.match_id, k if hour else pd.Timestamp(r.date), sp.iloc[0] if len(sp) else None))
         # ---------- ficha completa
         lu = LAST.get("lineups", {}).get(r.match_id)
@@ -1127,10 +1239,7 @@ def match_views(res) -> tuple[str, str]:
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
-  <div class="dhead">
-    <span class="eyebrow">{e(when)} · Jornada {int(r.matchday)}{(' · ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''}</span>
-    <h2 class="dtitle">{e(r.home)} <span class="vs">vs</span> {e(r.away)}</h2>
-  </div>
+  {match_banner(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", e(fdate(r.date)) + f" · Jornada {int(r.matchday)}" + ((' · Árbitro: ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''))}
   <div class="dgrid">
     <div class="dcol">
       <div class="panel">
@@ -1148,6 +1257,7 @@ def match_views(res) -> tuple[str, str]:
           <span class="pp-msg" role="status" aria-live="polite"></span>
         </div>
       </div>
+      {compare_html(r.home, r.away, r.date, lh, la)}
       {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
       <div class="panel"><h3>Contexto</h3>{context_html(r)}</div>
       {'' if config.SEGUNDA else f'<div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>'}
@@ -1472,7 +1582,9 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
         JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})["done"].append(
             {"ko": ko_es[r.match_id], "html": fx_row(sid, f"{ko_es[r.match_id]:%H:%M}", r.home, r.away,
                                                    tuple(d["pred_1x2"]) if d else None, r.date,
-                                                   score=(int(r.fthg), int(r.ftag)) if r.played else None)})
+                                                   score=(int(r.fthg), int(r.ftag)) if r.played else None),
+             "info": {"home": r.home, "away": r.away, "p": tuple(d["pred_1x2"]) if d else None, "mid": r.match_id, "sid": sid,
+                      "ko": ko_es[r.match_id], "score": (int(r.fthg), int(r.ftag)) if r.played else None}})
         body = []
         if d:
             p1 = d["pred_1x2"]
@@ -1519,9 +1631,9 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
-  <div class="dhead"><span class="eyebrow">{fdate(r.date)} · Jornada {int(r.matchday)} · qué dijimos y qué pasó</span>
-    <h2 class="dtitle">{e(r.home)} <span class="vs">{e(status)}</span> {e(r.away)}</h2>
-    {reviewed_html(r)}</div>
+  {match_banner(r.home, r.away, f"<span class='msc'>{e(status)}</span>", f"{fdate(r.date)} · Jornada {int(r.matchday)}")}
+  <div class="dhead">{reviewed_html(r)}</div>
+  {compare_html(r.home, r.away, r.date)}
   {cronica_html(r)}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
     <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
@@ -2096,7 +2208,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 <div class="view" data-view="jornada">
   <div class="jgrid"><div class="jmain">
-  <div class="jh"><h1 id="jtitle">Jornada {md}</h1><span class="jmeta">{e(config.LEAGUE_NAME)} · resultados hasta {res['last_played']:%d/%m} · actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}
+  <div class="jh"><h1 id="jtitle">Jornada {md}</h1>
     {(jnav_html.split("<!--JBLOCKS-->")[0]) if "<!--JBLOCKS-->" in jnav_html else ''}</div>
   {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en <b>Quiniela</b>.</p>') if config.SEGUNDA else ''}
   <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
