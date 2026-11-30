@@ -176,7 +176,7 @@ def build() -> str:
     page = f"""<title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 .qform td {{ padding: 6px 8px; }}
 .qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
@@ -199,7 +199,7 @@ def build() -> str:
 </style>
 <header class="appbar">
   <div class="appbar-in">
-    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Laboratorio LaLiga</span>
+    <span class="brand">Laboratorio<span>Quiniela</span></span>
     <nav class="lg-switch" aria-label="Elegir competición">{league_switch("q")}</nav>
   </div>
 </header>
