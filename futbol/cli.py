@@ -367,6 +367,29 @@ def cmd_analisis(args):
     print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
 
 
+def cmd_errores(args):
+    """Revisión semanal de errores (fallos grandes por mercado y sesgos de temporada)."""
+    from . import errores
+    o = errores.review(jornada=args.jornada)
+    if not o:
+        print("Sin predicciones con resultado para revisar.")
+        return
+    print(errores.to_markdown(o))
+    print(f"\nGuardada en {errores.save(o)}")
+
+
+def cmd_pendientes(args):
+    """Partidos terminados (inicio + 2 h 5 min) en los últimos días que aún no tienen crónica."""
+    from . import analyst
+    m = db.load_matches()
+    ko = recap.kickoff_utc(m)
+    now = pd.Timestamp.now(tz="UTC")
+    done = (ko <= now - pd.Timedelta(minutes=125)) & (ko >= now - pd.Timedelta(days=args.dias))
+    out = [{"match_id": r.match_id, "partido": f"{r.home} - {r.away}", "inicio": str(k.tz_convert("Europe/Madrid"))}
+           for r, k in zip(m[done].itertuples(), ko[done]) if not analyst.load_cronica(r.match_id)]
+    print(json.dumps(out, ensure_ascii=False) if out else "NADA")
+
+
 def cmd_cronica(args):
     """Guarda la crónica posterior al partido (cómo pensábamos que sería y cómo fue)."""
     from . import analyst
@@ -569,6 +592,10 @@ def main(argv=None):
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
+    s = sub.add_parser("errores", help="revisión de errores de la jornada (fallos grandes y sesgos)")
+    s.add_argument("--jornada", type=int); s.set_defaults(f=cmd_errores)
+    s = sub.add_parser("pendientes", help="partidos terminados sin crónica (para el post partido automático)")
+    s.add_argument("--dias", type=int, default=1); s.set_defaults(f=cmd_pendientes)
     s = sub.add_parser("cronica", help="crónica posterior: cómo pensábamos que sería el partido y cómo fue")
     s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_cronica)
     s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")
