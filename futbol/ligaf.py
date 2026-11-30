@@ -122,7 +122,7 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals
     from . import crests as _cr
     import html
     e = html.escape
@@ -317,5 +317,5 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 }})();
 </script>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
+    OUT.write_text(es_decimals(page), encoding="utf-8")
     return str(OUT)

@@ -7,7 +7,7 @@ import html
 import pandas as pd
 
 from . import config, quiniela
-from .report import CSS, league_switch, slug, appbar_html
+from .report import CSS, league_switch, slug, appbar_html, es_decimals
 
 e = html.escape
 pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
@@ -136,7 +136,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
 
 def upload_html() -> str:
     return """<div class="panel" id="q-up"><h3>O súbela como foto o texto</h3>
-<p class="note">Sube una foto del boleto o pega tus signos. La leo en la siguiente revisión (o pídemelo en el chat) y aparecerá aquí analizada.</p>
+<p class="note">Sube una foto del boleto o pega tus signos: aparecerá aquí analizada tras la siguiente actualización.</p>
 <label class="q-file"><input type="file" accept="image/*" id="q-photo"> Elegir foto del boleto</label>
 <textarea id="q-text" rows="4" placeholder="Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
 <div class="gen-ctl"><button type="button" class="q-send">Enviar texto</button><span class="q-msg cb-msg" aria-live="polite"></span></div></div>"""
@@ -393,5 +393,5 @@ def build() -> str:
 </div></div></div>
 {JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
+    OUT.write_text(es_decimals(page), encoding="utf-8")
     return str(OUT)

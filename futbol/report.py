@@ -616,6 +616,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .ph-cred { position: absolute; right: 10px; bottom: 7px; font-size: 10.5px; color: rgba(255,255,255,.75); text-decoration: none; max-width: 60%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ph-cred:hover { color: #fff; text-decoration: underline; }
 .ph-side { padding: 14px 16px; display: grid; align-content: start; gap: 8px; border-left: 1px solid var(--line); }
+.ph-side .b3 { padding: 0 0 4px; } .ph-side .b3-l b { font-size: 18px; } .ph-side .b3-l span { display: none; } .ph-side .b3-l { font-size: 12px; }
 .ph-side h4 { margin: 0; font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .ph-side dl { margin: 0 0 6px; display: grid; gap: 6px; } .ph-side dl div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; font-size: 13.5px; }
 .ph-side dt { color: var(--muted); } .ph-side dd { margin: 0; font-weight: 500; }
@@ -643,7 +644,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sc-n { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #edf0f3; padding-top: 8px; }
 .sc-n small { display: block; font-size: 11px; color: var(--muted); } .sc-n b { font: 700 18px var(--display); }
 .sc-q { font-size: 13px; color: var(--muted); border-top: 1px solid #edf0f3; padding-top: 8px; } .sc-q b { font: 700 17px var(--display); color: var(--fg); margin: 0 2px; }
-.ph-hero.lu { grid-template-columns: minmax(0, 1fr) 290px; }
+.ph-hero.lu { grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); }
 .lu-main { display: grid; align-content: start; background: #0e1a26; }
 .lu-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 10px 16px; background: var(--navy); color: #fff; }
 .lu-t { display: flex; align-items: center; gap: 10px; min-width: 0; } .lu-t.a { justify-content: flex-end; text-align: right; }
@@ -659,6 +660,17 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .lu-src { margin: 0; padding: 6px 14px; font-size: 12px; color: #c9d6e2; background: #0e1a26; }
 @media (max-width: 860px) { .ph-hero.lu { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .lu-h:not(.lu-only) { display: none; } .lu-v { display: block; } .lu-t b { font-size: 14px; } .lu-t .cr { width: 30px; height: 30px; } .lu-c .hsc { font-size: 26px; } }
+.b3 { padding: 12px 16px 10px; display: grid; gap: 8px; }
+.b3-top { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: end; }
+.b3-l { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13.5px; color: var(--muted); }
+.b3-l:nth-child(2) { justify-content: center; } .b3-l:nth-child(3) { justify-content: flex-end; }
+.b3-l span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b3-l b { font: 700 22px var(--display); color: var(--fg); } .b3-l.on b { color: var(--navy); } .b3-l.on span { color: var(--fg); font-weight: 500; }
+.b3-l em { font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; background: var(--navy); color: #fff; padding: 2px 6px; }
+.b3-bar { display: flex; gap: 2px; height: 8px; } .b3-bar i { display: block; } .b3-bar .s0 { background: #8fa6bd; } .b3-bar .s1 { background: #c3ccd5; } .b3-bar .s2 { background: #8fa6bd; }
+.b3-bar i.on { background: var(--navy); }
+.b3-n { margin: 0; font-size: 12px; color: var(--muted); }
+.pb-tiles div { padding: 7px 14px; } .pb-tiles b { font-size: 18px !important; }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -781,21 +793,59 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 """
 
 
+def team_named(t: str, home: str, away: str) -> str:
+    """Cambia «local»/«visitante» por el nombre de cada equipo en un texto."""
+    import re as _re
+    t = _re.sub(r"\bdel portero local\b", f"del portero del {home}", t)
+    t = _re.sub(r"\bdel portero visitante\b", f"del portero del {away}", t)
+    t = _re.sub(r"\b(del|al) local\b", lambda m_: f"{m_.group(1)} {home}", t, flags=_re.I)
+    t = _re.sub(r"\b(del|al) visitante\b", lambda m_: f"{m_.group(1)} {away}", t, flags=_re.I)
+    t = _re.sub(r"\b[Ee]l local\b", f"el {home}", t)
+    t = _re.sub(r"\b[Ee]l visitante\b", f"el {away}", t)
+    t = _re.sub(r"\bGana local\b", f"Gana el {home}", t)
+    t = _re.sub(r"\bGana visitante\b", f"Gana el {away}", t)
+    t = _re.sub(r"\bLocal\b", home, t)
+    t = _re.sub(r"\bVisitante\b", away, t)
+    t = _re.sub(r"\blocal\b", home, t)
+    return _re.sub(r"\bvisitante\b", away, t)
+
+
+def named_html(html_: str, home: str, away: str) -> str:
+    """Aplica team_named solo al texto visible (no a atributos ni a código)."""
+    import re as _re
+    parts = _re.split(r"(<script.*?</script>|<style.*?</style>)", html_, flags=_re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = _re.sub(r">([^<]+)<", lambda m_: ">" + fem(team_named(m_.group(1), home, away)) + "<", parts[i])
+    return "".join(parts)
+
+
+FEM = ("Real Sociedad",)
+
+
+def es_decimals(html_: str) -> str:
+    """Decimales con coma en todo el texto visible (no toca scripts, estilos ni atributos; 4.024 o 10.000 son miles y se quedan)."""
+    import re as _re
+    parts = _re.split(r"(<script.*?</script>|<style.*?</style>)", html_, flags=_re.S)
+    rx = _re.compile(r"(?<![\d.,])(-?\d+)\.(\d{1,2})(?![\d])")
+    for i in range(0, len(parts), 2):
+        parts[i] = _re.sub(r">([^<]+)<", lambda m_: ">" + rx.sub(r"\1,\2", m_.group(1)) + "<", parts[i])
+    return "".join(parts)
+
+
+def fem(t: str) -> str:
+    """Artículo femenino para los equipos que lo llevan («de la Real Sociedad», no «del Real Sociedad»)."""
+    for n in FEM:
+        t = t.replace(f"del {n}", f"de la {n}").replace(f"al {n}", f"a la {n}").replace(f"el {n}", f"la {n}").replace(f"El {n}", f"La {n}")
+    return t
+
+
 def safe_card(x, home: str, away: str, mid: str = "", with_input: bool = True, href: str = "") -> str:
     """Tarjeta de una selección «segura»: qué es, probabilidad en barra, cuota mínima frente a la de mercado
     y si compensa. «Local»/«visitante» se cambian por el nombre del equipo."""
     import re as _re
     from . import crests
     lab = _sel_label(x.market, x.outcome)
-    def named(t):
-        t = _re.sub(r"\b(del|al) local\b", lambda m_: f"{m_.group(1)} {home}", t, flags=_re.I)
-        t = _re.sub(r"\b(del|al) visitante\b", lambda m_: f"{m_.group(1)} {away}", t, flags=_re.I)
-        t = _re.sub(r"\bGana local\b", f"Gana el {home}", t)
-        t = _re.sub(r"\bGana visitante\b", f"Gana el {away}", t)
-        t = _re.sub(r"\bLocal\b", home, t)
-        t = _re.sub(r"\bVisitante\b", away, t)
-        t = _re.sub(r"\blocal\b", home, t)
-        return _re.sub(r"\bvisitante\b", away, t)
+    named = lambda t: team_named(t, home, away)
     cat, sel = (lab.split(": ", 1) + [""])[:2] if ": " in lab else ("", lab)
     sel = named(sel) or lab
     cat = named(cat)
@@ -845,10 +895,10 @@ def ranges_html(ps: list[dict]) -> str:
         return ""
     rows = "".join(f"<tr><td class='l'>{e(x['nombre'])}</td><td><b>{x['moda']}</b></td><td>{x['lo50']}–{x['hi50']}</td>"
                    f"<td>{x['lo']}–{x['hi']} <span class='nd'>({pct(x['prob'])})</span></td></tr>" for x in rg)
-    return ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Estadística</th><th>Más prob.</th><th>Normal</th>"
+    return ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Estadística</th><th>Lo más probable</th><th>Normal</th>"
             f"<th>Casi seguro</th></tr></thead><tbody>{rows}</tbody></table></div>"
-            "<p class='note'>Un pronóstico por estadística: el valor más probable, el rango central del 50 % y el rango que "
-            "cubre ~80-90 %. Las líneas sueltas (más de 8,5, 9,5…) siguen abajo, en todos los pronósticos.</p>")
+            "<p class='note'>«Lo más probable» es la cifra que más esperamos; «normal», lo que pasa la mitad de las veces; "
+            "«casi seguro», lo que pasa casi siempre. Las líneas concretas (más de 8,5, 9,5…) están más abajo.</p>")
 
 
 def condensed_html(ps: list[dict]) -> str:
@@ -878,7 +928,7 @@ def all_markets_html(cm: pd.DataFrame) -> str:
         best = max(d[(m.key, c)] for c, _, _ in m.outcomes)
         opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(lab)} <b>{pct(d[(m.key, c)])}</b></span>"
                         for c, lab, _ in m.outcomes)
-        tag = "" if mk.in_bet365(m.key) else " <span class='nd'>· solo análisis</span>"
+        tag = "" if mk.in_bet365(m.key) else " <span class='nd'>· las casas no suelen ofrecerlo</span>"
         parts.append(f"<div class='mk-row'><span>{e(m.name)}{tag}</span><span class='opts'>{opts}</span></div>")
     parts.append("</div>")
     return "".join(parts)
@@ -945,7 +995,8 @@ def context_html(r) -> str:
         items.append("<li><b>Árbitro</b> pendiente de designación</li>")
     t, rain, wind = g("wx_temp"), g("wx_rain"), g("wx_wind")
     if t is not None:
-        items.append(f"<li><b>Clima</b> {t:.0f} °C · lluvia {rain or 0:.1f} mm · viento {wind or 0:.0f} km/h</li>")
+        rain_t = "sin lluvia" if not rain or rain < 0.1 else f"lluvia {f'{rain:.1f}'.replace('.', ',')} mm"
+        items.append(f"<li><b>Clima</b> {t:.0f} °C · {rain_t} · viento {wind or 0:.0f} km/h</li>")
     for side, name in (("h", r.home), ("a", r.away)):
         rest = g(f"{side}_rest_all")
         if rest is None:
@@ -957,7 +1008,7 @@ def context_html(r) -> str:
             bits.append("juega en Europa en los próximos días")
         n14 = g(f"{side}_games14_all")
         if n14:
-            bits.append(f"{n14:.0f} partidos en 14 días")
+            bits.append(f"{n14:.0f} partido{'s' if n14 != 1 else ''} en 14 días")
         km = g(f"{side}_km14")
         if km and km > 300:
             bits.append(f"{km:,.0f} km de viaje en 14 días".replace(",", "."))
@@ -1152,13 +1203,12 @@ def season_stats(team: str, before) -> dict:
     return {"pos": order.index(team) + 1, "pts": d["pts"], "gfpg": d["gf"] / d["pj"], "gapg": d["ga"] / d["pj"], "f5": f5, "n": len(order)}
 
 
-def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top) -> str:
+def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = True) -> str:
     """Bloque principal de la ficha: 1 X 2 con escudos, cifras clave y la apuesta más segura."""
     from . import crests
     if not (h == h):
         return ""
     k = int(np.argmax([h, dr, a]))
-    cell = lambda i, lab, name, v, crest: (f"<div class='pb-o{' on' if i == k else ''}'>{crest}<span>{lab}</span><b>{pct(v)}</b><small>{e(name)}</small></div>")
     tiles = [("Goles esperados", f"{lh:.1f} – {la:.1f}".replace(".", ",")), ("Más de 2,5 goles", pct(g('TOT2.5', 'más'))),
              ("Marcan los dos", pct(g('BTTS', 'sí'))), ("Más de 9,5 córners", pct(g('C_TOT9.5', 'más'))),
              ("Más de 4,5 tarjetas", pct(g('T_TOT4.5', 'más')))]
@@ -1167,8 +1217,8 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top) -> str:
     pick = ""
     if top is not None and not config.SEGUNDA:
         pick = (f"<div class='pb-pick'><span>Lo más seguro en este partido</span><b>{e(_sel_label(top.market, top.outcome))}</b>"
-                f"<em>{pct(top.prob)} · cuota mínima {1 / float(top.prob):.2f}</em></div>")
-    return f"""<div class="pb"><div class="pb-1x2">{cell(0, '1', home, h, crests.img(home, 30))}{cell(1, 'X', 'Empate', dr, '')}{cell(2, '2', away, a, crests.img(away, 30))}</div>
+                f"<em>{pct(top.prob)} · juega si te pagan {_c(1 / float(top.prob))} o más</em></div>")
+    return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
 <div class="pb-tiles">{t_html}</div>
 <div class="pb-foot"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
 
@@ -1265,12 +1315,12 @@ def apuestas_html(res: dict) -> str:
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
 <section><div class="sub-h"><h2>Lo más seguro de cada partido</h2></div><div class="sc-grid">{rows or "<p class='note'>Sin selecciones por encima del umbral.</p>"}</div></section>
-<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no hay combinadas con todas las selecciones por jugar.</p>"}</section>
-<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Ahora mismo el modelo no ve ventaja sobre las cuotas en esta jornada.</p>"}</section>
+<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no quedan combinadas: hay pocos partidos por jugar.</p>"}</section>
+<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no encontramos ninguna apuesta que pague más de lo que vale.</p>"}</section>
 </div>""")
     nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
            f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Siguiente'>›</button></div>")
-    return nav + "".join(blocks) + """<p class="note">Solo se muestran partidos que todavía no se han jugado. «mín.» es la cuota mínima que compensa: juega solo si la casa paga eso o más.</p>"""
+    return nav + "".join(blocks) + """<p class="note">Solo salen partidos que aún no se han jugado. La cuota que indicamos es la mínima para que la apuesta salga a cuenta a la larga.</p>"""
 
 
 def leaders_html(matches: pd.DataFrame) -> str:
@@ -1465,13 +1515,12 @@ def resultados_html(R, autopsy, det) -> str:
         for g_, d in lv.groupby("g"):
             p_ = float(d.profit.sum())
             rows += (f"<tr><td class='l'><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i>{e(g_)}</td><td>{len(d)}</td>"
-                     f"<td>{int((d.result == 'win').sum())} <span class='nd'>({d.prob.sum():.1f})</span></td><td>{d.odds.mean():.2f}</td>"
-                     f"<td class='{'pos' if p_ >= 0 else 'neg'}'>{p_:+.1f}</td></tr>")
+                     f"<td>{int((d.result == 'win').sum())} <span class='nd'>({f'{d.prob.sum():.1f}'.replace('.', ',')})</span></td><td>{_c(d.odds.mean())}</td>"
+                     f"<td class='{'pos' if p_ >= 0 else 'neg'}'>{f'{p_:+.1f}'.replace('.', ',')}</td></tr>")
         out.append(f"""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
-<p class="lead2">Cada recomendación cuenta como una apuesta de 1 unidad a la cuota que dimos. Todavía son pocas: hasta que no haya varias
-jornadas, el resultado depende mucho de la suerte.</p>
+<p class="lead2">Como si se hubiera apostado 1 unidad a cada recomendación publicada. Aún son pocas: de momento pesa mucho la suerte.</p>
 <div class="np-box big4">{tiles}</div>
-<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperado)</th><th>Cuota media</th><th>Unidades</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
+<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
     # 2. histórico simulado
     bt = db.query("SELECT ptype, created_at, odds, prob, result, profit FROM picks WHERE kind='backtest' AND result IN ('win','lose')")
     if not bt.empty:
@@ -1490,13 +1539,10 @@ jornadas, el resultado depende mucho de la suerte.</p>
                              f"con cuota media {_c(d.odds.mean())}; a la larga, {"ganan" if roi > 0 else "pierden"} un {f"{abs(100 * roi):.1f}".replace(".", ",")} % de lo apostado.</li>")
         xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
         out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
-<p class="lead2">Simulación jornada a jornada: cada temporada se pronostica solo con lo que se sabía antes de cada partido, y se apuesta
-1 unidad a cada recomendación con la cuota estimada de las casas de apuestas. La línea es el beneficio acumulado en % de todo lo apostado de ese tipo.</p>
+<p class="lead2">Repetimos cada temporada desde 2015 usando solo lo que se sabía antes de cada partido. La línea es lo ganado o perdido, en % de lo apostado.</p>
 {line_svg(series, xl, '%')}
 <ul class="exp">{''.join(lines_txt)}</ul>
-<p class="note">Lectura: acertar mucho no es lo mismo que ganar. Las apuestas «seguras» se cumplen casi siempre, pero pagan tan poco que el
-margen de la casa se come la ganancia. Para ganar dinero hace falta apostar solo cuando la cuota real que te ofrezcan sea mayor que la cuota mínima
-que damos.</p></section>""")
+<p class="note">Acertar mucho no es lo mismo que ganar: las «seguras» salen casi siempre, pero pagan tan poco que el margen de la casa se come la ganancia. Solo compensa apostar cuando te pagan más que la cuota mínima que indicamos.</p></section>""")
     # 3. por jornada
     if R is not None and not R.empty:
         from . import jornadas
@@ -1511,11 +1557,11 @@ que damos.</p></section>""")
                     continue
                 st = "up" if ok - exv >= 1 else ("down" if exv - ok >= 1 else "eq")
                 cells += (f"<td><div class='mb {st}'><span style='width:{100 * ok / n:.0f}%'></span><em style='left:{min(100, 100 * exv / n):.0f}%'></em></div>"
-                          f"<small>{ok}/{n} · esp. {exv:.1f}</small></td>")
+                          f"<small>{ok}/{n} · esperábamos {f'{exv:.1f}'.replace('.', ',')}</small></td>")
             bars += f"<tr><td class='l'><b>Jornada {m_}</b></td>{cells}</tr>"
         out.append(f"""<section><div class="sub-h"><h2>Jornada a jornada</h2></div>
-<p class="lead2">La barra es lo acertado y la raya negra, lo que cabía esperar con las probabilidades que dimos. Verde si salió mejor de lo esperado y rojo si salió peor.</p>
-<div class="tbl-wrap"><table class="jbars"><thead><tr><th class="l">Jornada</th><th>Ganó el favorito</th><th>Tesis</th><th>Combinadas</th><th>Seguras</th></tr></thead><tbody>{bars}</tbody></table></div></section>""")
+<p class="lead2">La barra es lo que acertamos y la raya negra, lo que esperábamos. Verde: mejor de lo esperado; rojo: peor.</p>
+<div class="tbl-wrap"><table class="jbars"><thead><tr><th class="l">Jornada</th><th>Ganó el favorito</th><th>Previsiones</th><th>Combinadas</th><th>Seguras</th></tr></thead><tbody>{bars}</tbody></table></div></section>""")
     # 4. tesis por nivel de confianza
     A = autopsy
     if A is not None and not A.empty and "confianza" in A:
@@ -1526,10 +1572,9 @@ que damos.</p></section>""")
             for b_, g in a.groupby("b", observed=True):
                 real = (g.estado == "acierto").mean()
                 rows += (f"<div class='cal-r'><span>{b_}</span><div class='cal-b'><i style='width:{100 * real:.0f}%'></i><em style='left:{100 * g.confianza.mean():.0f}%'></em></div>"
-                         f"<b>{100 * real:.0f}%</b><small>{len(g)} tesis</small></div>")
-            out.append(f"""<section><div class="sub-h"><h2>Las tesis del analista</h2></div>
-<p class="lead2">Cuando el analista dice «70 % de confianza», debería acertar unas 7 de cada 10. La barra es lo que acertó de verdad y la raya, la confianza que
-puso. Si coinciden, sabe medir lo que sabe.</p><div class="cal">{rows}</div></section>""")
+                         f"<b>{100 * real:.0f}%</b><small>{len(g)} previsiones</small></div>")
+            out.append(f"""<section><div class="sub-h"><h2>Las previsiones del analista</h2></div>
+<p class="lead2">Si una previsión va con «70 % de confianza», debería cumplirse 7 de cada 10 veces. La barra es lo que se cumplió y la raya, la confianza que pusimos.</p><div class="cal">{rows}</div></section>""")
     out.append(f"<details class='panel'><summary>Partido a partido: todo lo que recomendamos y si salió</summary>{recap_html(det)}</details>")
     return "".join(out)
 
@@ -1546,21 +1591,17 @@ def hbars_html(items: list, fmt, title_l: str = "", note: str = "") -> str:
 
 def modelo_html(groups, cal, allp, matches, bt) -> str:
     out = []
-    out.append("""<p class="lead2">Esta pestaña responde a tres preguntas sobre el modelo que calcula las probabilidades: si sus porcentajes son
-de fiar, si mejora con el tiempo, y si sabe más que las casas de apuestas.</p>""")
+    out.append("""<p class="lead2">Tres preguntas para saber cuánto fiarse de nuestros porcentajes.</p>""")
     out.append(f"""<section><div class="sub-h"><h2>1. ¿Sus porcentajes son de fiar?</h2></div>
-<p class="lead2">Si el modelo dice «60 %», eso debería pasar unas 6 de cada 10 veces. En el gráfico, cada punto agrupa muchos partidos con una
-probabilidad parecida: cuanto más pegados a la diagonal, mejor calibrado.</p>
+<p class="lead2">Si decimos «60 %», debería pasar 6 de cada 10 veces. Cada punto junta muchos pronósticos parecidos: cuanto más cerca de la diagonal, más fiables.</p>
 <div class="panel calp">{calibration_svg(cal)}</div></section>""")
     out.append(f"""<section><div class="sub-h"><h2>2. ¿Mejora con el tiempo?</h2></div>
-<p class="lead2">Error medio de los pronósticos en cada jornada (más bajo es mejor), comparado con el de las tres temporadas anteriores.</p>
+<p class="lead2">Cuánto nos equivocamos en cada jornada, comparado con las tres temporadas anteriores.</p>
 {progress_html()}</section>""")
     if not bt.empty:
         out.append(f"""<section><div class="sub-h"><h2>3. ¿Sabe más que las casas de apuestas?</h2></div>
-<p class="lead2">Comparamos el error del modelo en el resultado (1X2) con el de las cuotas de cierre, que son la referencia más difícil de batir.
-Si la línea del modelo está por encima de la del mercado, las casas aciertan más. Es lo normal: el mercado incorpora mucha información.
-Por eso solo tiene sentido apostar cuando la cuota real es mejor que la que calculamos.</p>
-<div class="panel">{season_svg(allp, matches)}</div></section>""")
+{clv_html()}
+<div class="panel">{season_svg(allp, matches)}<p class="note">Error en el resultado (1 X 2) de cada temporada: nuestro modelo frente a las cuotas finales de las casas. Cuanto más abajo, mejor.</p></div></section>""")
     out.append(f"<details class='panel'><summary>Revisión de errores de la última jornada</summary>{errores_html()}</details>")
     return "".join(out)
 
@@ -1904,16 +1945,21 @@ def surprises_html(mid: str, d: dict | None, home: str, away: str, score) -> str
     return f"<div class='surp'><h3>Lo que no esperábamos</h3><ul>{li}</ul></div>"
 
 
-def played_block(home: str, away: str, p, score) -> str:
+def bar1x2(home: str, away: str, p, fav: int | None = None, real: int | None = None, note: str = "") -> str:
+    """1 X 2 en una sola barra: arriba cada opción con su porcentaje, debajo la barra repartida."""
     from . import crests
+    labs = [(crests.img(home, 22) + f"<span>{e(home)}</span>"), "<span>Empate</span>", (f"<span>{e(away)}</span>" + crests.img(away, 22))]
+    top = "".join(f"<div class='b3-l{' on' if i == fav else ''}{' real' if i == real else ''}'>{labs[i]}<b>{pct(p[i])}</b>"
+                  f"{'<em>Resultado</em>' if i == real else ''}</div>" for i in range(3))
+    bar = "".join(f"<i class='s{i}{' on' if i == fav else ''}' style='flex:{max(p[i], .02):.3f}'></i>" for i in range(3))
+    return f"<div class='b3'><div class='b3-top'>{top}</div><div class='b3-bar'>{bar}</div>{f'<p class=b3-n>{e(note)}</p>' if note else ''}</div>"
+
+
+def played_block(home: str, away: str, p, score) -> str:
     if not p:
         return ""
     real = 0 if score[0] > score[1] else (1 if score[0] == score[1] else 2)
-    cells = ""
-    for i, (lab, name, crest) in enumerate((("1", home, crests.img(home, 30)), ("X", "Empate", ""), ("2", away, crests.img(away, 30)))):
-        cells += (f"<div class='pb-o{' real' if i == real else ''}'>{crest}<span>{lab}</span><b>{pct(p[i])}</b><small>{e(name)}</small>"
-                  f"{'<i>Lo que pasó</i>' if i == real else ''}</div>")
-    return f"<div class='pb'><div class='pb-1x2'>{cells}</div><div class='pb-foot'><span>Probabilidades que dimos antes del partido</span></div></div>"
+    return f"<div class='pb'>{bar1x2(home, away, p, real=real, note='Probabilidades que dimos antes del partido')}</div>"
 
 
 def standings_html(matches: pd.DataFrame) -> str:
@@ -2148,7 +2194,7 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
                 short = short if len(short) <= 13 else short[:12] + "."
                 g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='url(#lk-{sd}-{uid})' "
                          f"stroke='rgba(0,0,0,.55)' stroke-width='1.2'/><text x='{x:.0f}' y='{y + 29:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
-    return base.replace("</svg>", "".join(g) + "</svg>")
+    return base.replace('viewBox="0 0 1000 600"', 'viewBox="118 40 764 520"').replace("</svg>", "".join(g) + "</svg>")
 
 
 class _Names:
@@ -2316,16 +2362,18 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
         head = "Los favoritos no perdonan"
     else:
         head = "Jornada sin sobresaltos"
-    if seg_all:
-        head += ": pleno en las apuestas seguras"
+    if seg_all and fav_d > -1:
+        head += " y pleno en las apuestas seguras"
+    elif seg_all:
+        head += ", pero las apuestas seguras salieron todas"
     lead = []
     if held:
         lead.append(f"{' y '.join(held[:2])} cumpli{'eron' if len(held[:2]) > 1 else 'ó'} como favorito")
     if fell:
         lead.append(f"{', '.join(fell[:-1]) + ' y ' + fell[-1] if len(fell) > 1 else fell[0]} se dej{'aron' if len(fell) > 1 else 'ó'} los puntos que le{'s' if len(fell) > 1 else ''} dábamos")
     lead = ("; ".join(lead) + ". ") if lead else ""
-    lead += f"Las tesis del analista se cumplieron en {S['tesis_ok']} de {S['tesis_n']}." if S["tesis_n"] else ""
-    nums = [("Favoritos", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Tesis", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
+    lead += f"De nuestras {S['tesis_n']} previsiones concretas (goles, tarjetas, córners…), se cumplieron {S['tesis_ok']}." if S["tesis_n"] else ""
+    nums = [("Favoritos", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Previsiones", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
             ("Combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]), ("Seguras", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])]
     box = "".join(f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {ex:.1f}</em></div>".replace(".", ",", 1) if False else
                   f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {str(round(ex, 1)).replace('.', ',')}</em></div>"
@@ -2476,7 +2524,7 @@ def match_views(res) -> tuple[str, str]:
         when = fdate(r.date) + (f" · {hour} (hora peninsular)" if hour else "")
         b3 = [getattr(r, k, np.nan) for k in ("b365_h", "b365_d", "b365_a")]
         if all(v == v and v is not None for v in b3):
-            odds = f"Cuotas {_c(b3[0])} · {_c(b3[1])} · {_c(b3[2])}"
+            odds = f"Cuotas de las casas (1 X 2): {_c(b3[0])} · {_c(b3[1])} · {_c(b3[2])}"
         else:
             odds = "" if pd.isna(r.bet_h) else f"cuotas (media) {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
         bj = res["bajas"].get(r.match_id, [])
@@ -2541,13 +2589,13 @@ def match_views(res) -> tuple[str, str]:
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
-            f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + b['importancia'] + ')' for b in bj))}</p>"
+            f"<p class='note'>Bajas que tenemos en cuenta: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + {'titular': 'titular habitual', 'clave': 'jugador clave'}.get(b['importancia'], b['importancia']) + ')' for b in bj))}</p>"
             if bj else "")
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
-        details.append(f"""<section class="detail" id="{sid}" hidden>
+        details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", e(fdate(r.date)) + f" · Jornada {int(r.matchday)}" + ((' · Árbitro: ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''))}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
@@ -2558,8 +2606,8 @@ def match_views(res) -> tuple[str, str]:
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", (_day_label(pd.Timestamp(r.date)) + (", hora por confirmar" if not hour else "")), f"<div class='hdr'>{e(hour or 'vs')}</div>", xi, (an.name if an is not None else {}), fm_xi, src.split(" (")[0] if src else "", match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee), slug(r.match_id)[2:])}
-    {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
+    {lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", (_day_label(pd.Timestamp(r.date)) + (", hora por confirmar" if not hour else "")), f"<div class='hdr'>{e(hour or 'vs')}</div>", xi, (an.name if an is not None else {}), fm_xi, src.split(" (")[0] if src else "", (f"<h4>Probabilidades</h4>{bar1x2(r.home, r.away, (h, dr, a), fav=int(np.argmax([h, dr, a])))}" if h == h else "") + match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee), slug(r.match_id)[2:])}
+    {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}
     {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid">
       <div class="dcol">{facts_html(r.home, r.away, r.date)}{compare_html(r.home, r.away, r.date, lh, la)}</div>
@@ -2598,7 +2646,7 @@ def match_views(res) -> tuple[str, str]:
     <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></div>
   </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
-</section>""")
+</section>""", r.home, r.away))
     return "\n".join(rows), "\n".join(details)
 
 
@@ -2630,12 +2678,12 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
         legs = "".join(f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}</span>"
                        f"<span class='num'>{pct(l['prob'])}{_leg_x(_sel_label(l['market'], l['outcome'])) if gid else ''}</span></div>"
                        for l in cb["legs"])
-        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota {cb['tramo'][0]}–{cb['tramo'][1]}</span></div>
-  <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
+        out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
+  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar · juega si te pagan {_c(cb['fair'])} o más</span></div>
   {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
             "posibles (las selecciones del mismo partido no son independientes). Cuota estimada: lo que darían "
-            "las casas en su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
+            "las casas en su «crear apuesta».</p>")
 
 
 def _fmt_j(x) -> str:
@@ -2682,10 +2730,15 @@ def progress_html() -> str:
         return (f"<span class='up'>▲ {100 * d:.0f} % mejor</span>" if d > 0.01 else
                 f"<span class='down'>▼ {100 * -d:.0f} % peor</span>" if d < -0.01 else "<span class='nd'>= igual</span>")
     few = P["n_vivo"] < 80
+    def verdict(x):
+        if x is None:
+            return "–"
+        d = (ref - x) / ref
+        return f"{100 * d:.0f} % mejor" if d > 0.01 else (f"{100 * -d:.0f} % peor" if d < -0.01 else "Igual")
     tiles = f"""<div class="stat-row">
-  <div class="stat"><span class="v">{f3(P['temporada_b'])}</span><span class="l">error medio esta temporada (simulado) · referencia {f3(ref)} {delta(P['temporada_b'])}</span></div>
-  <div class="stat"><span class="v">{f3(P['vivo_b'])}</span><span class="l">error en vivo · {P['n_vivo']} partido{'s' if P['n_vivo'] != 1 else ''} {delta(P['vivo_b'])}{' · aún muy pocos para sacar conclusiones' if few else ''}</span></div>
-  {f'<div class="stat"><span class="v">{pct(T["acierto"])}</span><span class="l">acierto de las tesis del analista con confianza media {pct(T["confianza"])} · {T["n"]} tesis en {T["partidos"]} partido{"s" if T["partidos"] != 1 else ""}</span></div>' if T else ''}
+  <div class="stat"><span class="v">{verdict(P['temporada_b'])}</span><span class="l">acierto de esta temporada frente a las tres anteriores</span></div>
+  <div class="stat"><span class="v">{P['n_vivo']}</span><span class="l">partido{'s' if P['n_vivo'] != 1 else ''} con pronóstico publicado antes de jugarse{': aún pocos para sacar conclusiones' if few else ''}</span></div>
+  {f'<div class="stat"><span class="v">{pct(T["acierto"])}</span><span class="l">de las previsiones concretas del analista se cumplieron ({T["n"]} en {T["partidos"]} partido{"s" if T["partidos"] != 1 else ""}; confianza media {pct(T["confianza"])})</span></div>' if T else ''}
 </div>"""
     # gráfica: error por jornada con la referencia
     J = [j for j in P["jornadas"] if j["matchday"] is not None]
@@ -2713,7 +2766,7 @@ def progress_html() -> str:
   <span class="lg"><i class="s1"></i>Esta temporada <i class="s2"></i>Referencia {e(P['referencia'][0])} a {e(P['referencia'][-1])} <i class="s3"></i>Con partidos en vivo</span></figcaption>
 <div class="ch-wide">{chart(640, 220, 44, 12, 14, 30, 1 if len(J) <= 20 else 2)}</div>
 <div class="ch-narrow">{chart(340, 210, 40, 10, 12, 28, max(1, len(J) // 5))}</div>
-<p class="note">Más abajo es mejor. Cada punto es la media de las ~312 predicciones de los partidos de esa jornada. Pasa el dedo o el ratón por un punto para ver el detalle.</p></figure>"""
+<p class="note">Cuanto más abajo, menos se equivoca. La línea gris es lo habitual en las tres temporadas anteriores. Pasa el dedo o el ratón por un punto para ver la jornada.</p></figure>"""
     fam = "".join(
         f"<tr><td class='l'>{e(f['grupo'])}</td><td>{f3(f['ref'])}</td><td>{f3(f['temporada'])}</td>"
         f"<td>{f3(f['vivo'])}{(' <span class=nd>(' + str(f['n_vivo']) + ')</span>') if f['n_vivo'] else ''}</td>"
@@ -2724,17 +2777,15 @@ def progress_html() -> str:
         f"<td>{pct(c['real_vivo']) if c['n_vivo'] else '–'}{(' <span class=nd>(' + str(c['n_vivo']) + ')</span>') if c['n_vivo'] else ''}</td></tr>"
         for c in P["calibracion"])
     return f"""{tiles}{svg}
+<details class="panel"><summary>Detalle técnico (error por mercado y calibración en tabla)</summary>
 <div class="two">
   <div class="panel"><h3>Por tipo de mercado</h3><div class="tbl-wrap"><table><thead><tr><th class="l">Mercado</th><th>Referencia</th>
     <th>Esta temporada</th><th>En vivo (n)</th><th class="l">Tendencia</th></tr></thead><tbody>{fam}</tbody></table></div>
-    <p class="note">Error medio (Brier): más bajo es mejor. La tendencia compara esta temporada con las tres anteriores.</p></div>
+    <p class="note">Error medio (índice de Brier): cuanto más bajo, mejor. «Referencia» es la media de las tres temporadas anteriores.</p></div>
   <div class="panel"><h3>Cuando decimos X %, ¿se cumple X %?</h3><div class="tbl-wrap"><table><thead><tr><th class="l">Decimos</th><th>Media</th>
     <th>Se cumple (temporada)</th><th>En vivo</th></tr></thead><tbody>{cal}</tbody></table></div>
-    <p class="note">Bien calibrado = la columna «se cumple» parecida a «media». En vivo hay todavía muy pocas selecciones.</p></div>
-</div>
-{clv_html()}
-<p class="note">Cómo leerlo: con menos de 80-100 partidos en vivo las diferencias son sobre todo ruido; un solo partido bueno o malo mueve mucho
-el número. La señal de que aprendemos es que la línea de esta temporada se mantenga por debajo de la referencia jornada tras jornada.</p>"""
+    <p class="note">Si lo que «se cumple» se parece a lo que decimos, los porcentajes son de fiar.</p></div>
+</div></details>"""
 
 
 PROFILE = {"1": "Muy conservadora", "2": "Conservadora", "3": "Equilibrada", "4": "Ambiciosa"}
@@ -2828,11 +2879,11 @@ def clv_html() -> str:
                 "conviene tratar las recomendaciones de 1X2 y goles con cautela.")
     live = (f"En vivo llevamos {L['n']} selecciones con cuota final: de media, {abs(100 * L['clv_medio']):.1f} % {'mejor' if L['clv_medio'] > 0 else 'peor'} que el cierre."
             if L.get("n") else "En vivo todavía no hay selecciones con cuota final para medirlo.")
-    return f"""<div class="panel"><h3>¿Sabemos más que las casas de apuestas?</h3>
+    return f"""<div class="panel">
 <div class="stat-row mini">
-  <div class="stat"><span class="v">{c3(I['brier_modelo'])}</span><span class="l">error del modelo en el 1X2 (más bajo es mejor) · las cuotas de cierre de Pinnacle: {c3(I['brier_cierre'])} · {I['n']} partidos</span></div>
+  <div class="stat"><span class="v">{'Las casas' if peor else 'Nosotros'}</span><span class="l">aciertan más el resultado (1 X 2), comparando nuestros porcentajes con las cuotas finales en {I['n']} partidos</span></div>
   <div class="stat"><span class="v">{pct(I['cierre_hacia_modelo'])}</span><span class="l">de las veces que discrepábamos en más de 5 puntos, la cuota acabó moviéndose hacia nosotros (50 % sería azar)</span></div>
-  <div class="stat"><span class="v">{clv_m:+.1f} %</span><span class="l">diferencia media entre la cuota a la que recomendábamos y la cuota final ({C.get('n', 0)} selecciones de 1X2 y goles)</span></div>
+  <div class="stat"><span class="v">{clv_m:+.1f} %</span><span class="l">de media, la cuota de nuestras recomendaciones frente a la cuota final de las casas ({C.get('n', 0)} apuestas de resultado y goles; en negativo, la cuota empeoró después)</span></div>
 </div>
 <p class="an-p"><b>Lectura:</b> {lect} {live}</p></div>"""
 
@@ -2914,14 +2965,14 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
         body = []
         if d:
             p1 = d["pred_1x2"]
-            body.append(f"<p class='an-p'>Dimos 1 {pct(p1[0])} · X {pct(p1[1])} · 2 {pct(p1[2])}. Al resultado real, "
-                        f"{pct(d['prob_resultado'])}. Marcador más probable: {e(d['marcador_mas_probable'])} "
-                        f"(al real le dimos {pct(d['prob_marcador_real'], 1)}).</p>"
-                        f"<p class='an-p'>Selecciones probables (60-95 %) cumplidas: <b>{d['seguros_cumplidos']}/{d['seguros_total']}</b> "
-                        f"(esperábamos {d['seguros_esperado']:.1f}).</p>")
+            body.append(f"<p class='an-p'>Antes del partido dimos un {pct(p1[0])} a que ganara el {e(r.home)}, un {pct(p1[1])} al empate y un {pct(p1[2])} a que ganara el {e(r.away)}; "
+                        f"a lo que pasó le dábamos un {pct(d['prob_resultado'])}. El marcador que más esperábamos era el {e(d['marcador_mas_probable'])}; "
+                        f"al resultado final le dábamos un {pct(d['prob_marcador_real'], 1).replace('.', ',')}.</p>"
+                        f"<p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
+                        f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p>")
             legs = "".join(f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
                            f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
-                           f"<span class='nd'>({e(l['tipo'])}, {pct(l['prob'])})</span></li>" for l in d["recomendaciones"])
+                           f"<span class='nd'>({e(_tipo(l['tipo']))}, {pct(l['prob'])})</span></li>" for l in d["recomendaciones"])
             if legs:
                 body.append(f"<h4 class='an-h'>Recomendaciones</h4><ul class='news'>{legs}</ul>")
         # estadística real frente a lo esperado
@@ -2956,7 +3007,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
                 body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
         sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
-        details.append(f"""<section class="detail" id="{sid}" hidden>
+        details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='msc'>{e(status)}</span>", f"{fdate(r.date)} · Jornada {int(r.matchday)}")}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
@@ -2966,15 +3017,14 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {(lambda X: lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", "Final · " + _day_label(pd.Timestamp(r.date)), f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>", X[0], X[1], X[2], "Once inicial", match_side(r.home, r.away, ko_es.get(r.match_id, r.date), r.referee, score=sc_), slug(r.match_id)[2:] + "f"))(played_xi(r.match_id)) if sc_ else ''}
-    {played_block(r.home, r.away, d["pred_1x2"] if d else None, sc_) if sc_ else ''}
+    {(lambda X: lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", "Final · " + _day_label(pd.Timestamp(r.date)), f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>", X[0], X[1], X[2], "Once inicial", (f"<h4>Lo que dimos antes del partido</h4>{bar1x2(r.home, r.away, d['pred_1x2'], real=(0 if sc_[0] > sc_[1] else (1 if sc_[0] == sc_[1] else 2)))}" if d else "") + match_side(r.home, r.away, ko_es.get(r.match_id, r.date), r.referee, score=sc_), slug(r.match_id)[2:] + "f"))(played_xi(r.match_id)) if sc_ else ''}
     {surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}
     {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid"><div class="dcol">{compare_html(r.home, r.away, r.date)}</div><div class="dcol">{facts_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div></div>
   </div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
-    <div class="dgrid"><div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div></div><div class="dcol">{lessons_html(r)}</div></div>
+    <div class="dgrid"><div class="dcol"><div class="panel"><h3>La previa y sus previsiones</h3>{analyst_html(doc, aum)}</div></div><div class="dcol">{lessons_html(r)}</div></div>
   </div>
   <div class="ftab" data-ft="datos" hidden>
     <div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div>
@@ -2982,7 +3032,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   </div>
   {f'<div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div>' if r.played else ''}
   <a class="back" href="#inicio">← Todos los partidos</a>
-</section>""")
+</section>""", r.home, r.away))
     return "\n".join(rows), "\n".join(details)
 
 
@@ -2995,11 +3045,11 @@ def combos_html(res) -> str:
         legs = "".join(
             f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}"
             f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small></span>"
-            f"<span class='num'>{pct(l['prob'])} · mín {1 / l['prob']:.2f}{_leg_x(key(l)) if gid else ''}</span></div>" for l in cb["legs"])
+            f"<span class='num'>{pct(l['prob'])} · cuota mínima {_c(1 / l['prob'])}{_leg_x(key(l)) if gid else ''}</span></div>" for l in cb["legs"])
         tr = cb.get("tramo", ("", ""))
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
-  <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
-  <p class="note">Tramo de cuota {cb.get('tramo', ('', ''))[0]}–{cb.get('tramo', ('', ''))[1]} · retorno esperado {cb.get('retorno', cb['prob'] * cb['odds']):.2f} por euro con la cuota estimada</p>
+  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar · juega si te pagan {_c(cb['fair'])} o más</span></div>
+  
   {legs}{_mine(cb['prob'], False, "varios", " + ".join(key(l) for l in cb['legs']), "multi", STAKE_W.get(cb.get('perfil', ''), 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
 
@@ -3034,21 +3084,29 @@ def track_record_html(summary: pd.DataFrame, title_note: str) -> str:
     return "".join(rows)
 
 
+TIPOS = {"seguro": "segura", "partido1": "combinada muy conservadora", "partido2": "combinada conservadora",
+         "partido3": "combinada equilibrada", "partido4": "combinada ambiciosa", "combinada": "combinada de varios partidos",
+         "valor": "simple con valor"}
+
+
+def _tipo(t) -> str:
+    return TIPOS.get(str(t), str(t))
+
+
 def recap_html(det: list[dict]) -> str:
     if not det:
-        return ("<p class='note'>Todavía no hay partidos predichos en vivo con resultado. Tras la jornada, "
-                "<code>python -m futbol update</code> liquida cada pronóstico y aparece aquí.</p>")
+        return "<p class='note'>Todavía no hay partidos con pronóstico publicado y resultado.</p>"
     out = []
     for d in det:
         legs = "".join(
             f"<div class='leg'><span><span class='res-{l['resultado'] or 'void'}'>"
             f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])}"
-            f"<small>{e(l['tipo'])}</small></span><span class='num'>{pct(l['prob'])} · {l['cuota']:.2f}</span></div>"
+            f"<small>{e(_tipo(l['tipo']))}</small></span><span class='num'>{pct(l['prob'])} · cuota {_c(l['cuota'])}</span></div>"
             for l in d["recomendaciones"])
         out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(d['fecha'])}</span>
-<span class="sub">al resultado real le dimos {pct(d['prob_resultado'])}</span></div>
+<span class="sub">a lo que pasó le dábamos un {pct(d['prob_resultado'])}</span></div>
 <div class="combo-head"><span class="rc-t">{e(d['local'])} <b>{e(d['marcador'])}</b> {e(d['visitante'])}</span></div>
-<p class="note">Selecciones probables cumplidas: {d['seguros_cumplidos']}/{d['seguros_total']} (esperábamos {d['seguros_esperado']:.1f}).
+<p class="note">Opciones probables cumplidas: {d['seguros_cumplidos']} de {d['seguros_total']} (esperábamos unas {round(d['seguros_esperado'])}).
 {('Sorpresas: ' + e('; '.join(d['sorpresas']))) if d['sorpresas'] else ''}</p>{legs}</div>""")
     return "<div class='two'>" + "".join(out) + "</div>"
 
@@ -3361,7 +3419,7 @@ JS = r"""
   const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
     `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
-    <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
+    <div class="combo-head"><span class="big">${pct(o.prob)}</span><span class="sub">de acertar · juega si te pagan ${(1 / o.prob).toFixed(2).replace(".", ",")} o más</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
     `;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
@@ -3697,6 +3755,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
+    page = es_decimals(page)
     path.write_text(page, encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
@@ -3867,8 +3926,8 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
     for d in an.duels(xi)[:4]:
         atk_team = home if d["atacan"] == "home" else away
         def_team = away if d["atacan"] == "home" else home
-        a = "".join(f"<li>{e(x['jugador'])} <span class='nd'>provoca {x['foulsSuffered']:.1f} faltas</span></li>" for x in d["atacantes"])
-        f = "".join(f"<li>{e(x['jugador'])} <span class='nd'>comete {x['foulsCommitted']:.1f} · {x['yellowCards']:.2f} amarillas</span></li>"
+        a = "".join(f"<li>{e(x['jugador'])} <span class='nd'>recibe {f'{x["foulsSuffered"]:.1f}'.replace('.', ',')} faltas por partido</span></li>" for x in d["atacantes"])
+        f = "".join(f"<li>{e(x['jugador'])} <span class='nd'>{f'{x["foulsCommitted"]:.1f}'.replace('.', ',')} faltas por partido · una amarilla cada {max(1, round(1 / x['yellowCards'])) if x['yellowCards'] else '–'} partidos</span></li>"
                     for x in d["defensores"])
         lvl = "alto" if d["riesgo_tarjeta"] > 1.5 else "medio" if d["riesgo_tarjeta"] > 0.8 else "bajo"
         items.append(f"""<div class="duel"><div class="duel-h"><span><b>{e(atk_team)}</b> ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}</span>
@@ -3891,9 +3950,9 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
             continue
         top = g.sort_values(k, ascending=False).head(5)
         li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
-                     f"<span class='num'>{pct(getattr(r, k))} · mín {1 / max(getattr(r, k), 1e-6):.2f}</span></li>" for r in top.itertuples())
+                     f"<span class='num'>{pct(getattr(r, k))} · cuota mínima {_c(1 / max(getattr(r, k), 1e-6))}</span></li>" for r in top.itertuples())
         from .player_markets import NOT_IN_BET365 as _NB
-        cols.append(f"<div><h4 class='an-h'>{lab}{' <span class=nd>· solo análisis</span>' if k in _NB else ''}</h4><ul class='plist'>{li}</ul></div>")
+        cols.append(f"<div><h4 class='an-h'>{lab}{' <span class=nd>· las casas no suelen ofrecerlo</span>' if k in _NB else ''}</h4><ul class='plist'>{li}</ul></div>")
     return f"<div class='pcols'>{''.join(cols)}</div><p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula.</p>"
 
 
