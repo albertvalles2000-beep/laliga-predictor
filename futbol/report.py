@@ -944,6 +944,29 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .legal[open] summary::before { content: "–"; }
 .lg-b .lg-anx { grid-column: 1 / -1 !important; border-top: 1px solid var(--line); padding-top: 10px; } .lg-b .lg-anx p { margin: 0 0 6px; font-size: 12px !important; }
 @media (max-width: 760px) { .lg-b { grid-template-columns: 1fr; } .lg-b > div, .lg-b > div:nth-child(n+4) { grid-column: auto; } }
+/* Lectura del partido */
+.lx-hd { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.lx-hd b { font: 700 16px var(--display); color: var(--navy); } .lx-hd b:last-child { text-align: right; }
+.lx-hd span { font-size: 12px; color: var(--muted); text-align: center; }
+.lx-m { padding: 10px 0; border-top: 1px solid var(--line); } .lx-m h4 { margin: 0 0 8px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: center; }
+.lx-r { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(120px, 190px) minmax(0, 1fr) 74px; gap: 8px; align-items: center; padding: 3px 0; }
+.lx-v { font: 700 15px var(--display); color: var(--navy); line-height: 1.05; } .lx-v.a { text-align: right; }
+.lx-v small { display: block; font: 400 11px var(--body); color: var(--muted); }
+.lx-n { font-size: 12.5px; text-align: center; color: var(--fg); line-height: 1.25; }
+.lx-b { height: 8px; background: #edf1f5; display: flex; } .lx-b.h { justify-content: flex-end; }
+.lx-b i { display: block; height: 100%; } .lx-b i.good { background: var(--good); } .lx-b i.bad { background: var(--bad); } .lx-b i.mid { background: var(--navy); opacity: .55; }
+.lx-st { display: grid; gap: 2px; padding: 6px 0; font-size: 13px; } .lx-st em { font-style: normal; font-weight: 700; }
+.lx-cx { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; } .lx-cx li { font-size: 14px; line-height: 1.5; padding: 10px 12px; background: var(--surface); border-left: 3px solid var(--accent); }
+.lx-tag { display: inline-block; margin-right: 8px; padding: 2px 6px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; background: var(--navy); color: #fff; }
+.lx-a { font-size: 14px; margin: 0 0 10px; }
+.lx-e { display: grid; grid-template-columns: 120px 1fr; gap: 2px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.lx-e b { font: 700 14px var(--display); } .lx-e small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+.lx-ep { grid-row: span 2; height: 8px; background: #edf1f5; } .lx-ep i { display: block; height: 100%; background: var(--navy); }
+.lx-vg { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lx-vg b { font: 700 12.5px var(--display); text-transform: uppercase; margin-right: 4px; }
+.lx-chip { padding: 4px 9px; background: #fff4d6; color: #6b4a00; font-size: 12.5px; }
+.lx-ev ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .lx-ev li { display: flex; gap: 8px; font-size: 14px; }
+.lx-ev li span { font-weight: 700; } .lx-ev li.ok span { color: var(--good); } .lx-ev li.ko span { color: var(--bad); }
+@media (max-width: 760px) { .lx-r { grid-template-columns: 56px 1fr 96px 1fr 56px; gap: 6px; } .lx-n { font-size: 11.5px; } .lx-e { grid-template-columns: 80px 1fr; } }
 /* Resumen en vídeo (canal oficial de LaLiga) */
 .vid { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); }
 .vid:hover { border-color: var(--navy); } .vid .vp { flex: none; width: 38px; height: 38px; border-radius: 50% !important; background: #d4252a; display: grid; place-items: center; }
@@ -3023,6 +3046,7 @@ def match_views(res) -> tuple[str, str]:
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
+    <button type="button" data-ft="lectura" aria-selected="false">Lectura</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
     {f'<button type="button" data-ft="onces" aria-selected="false">Onces y estilo</button>' if xi or an is not None else ''}
     {'' if config.SEGUNDA else '<button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>'}
@@ -3038,6 +3062,7 @@ def match_views(res) -> tuple[str, str]:
         <span class="pp-msg" role="status" aria-live="polite"></span>
       </div></div>"""}
   </div>
+  <div class="ftab" data-ft="lectura" hidden>{lectura_html(r.match_id)}</div>
   <div class="ftab" data-ft="analisis" hidden>
     <div class="dgrid">
       <div class="dcol"><div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div></div>
@@ -3318,6 +3343,87 @@ def cronica_html(r) -> str:
 </div>"""
 
 
+def lectura_html(match_id: str, played: bool = False) -> str:
+    """Pestaña «Lectura»: los dos equipos por momentos del juego frente a la liga, dónde se decide, guion y qué
+    vigilar (motor futbol/lectura.py). En los jugados, además, la lectura frente a lo que pasó."""
+    from . import lectura as LE
+    try:
+        L = LE.lectura(match_id)
+    except Exception as ex:
+        return f"<p class='note'>Lectura no disponible ({e(str(ex))}).</p>"
+    if not L:
+        return "<p class='note'>Aún no hay suficientes partidos de los dos equipos para hacer la lectura.</p>"
+    na, nb = L["home"], L["away"]
+    KEY = {"ataque": ["posesion", "pct_largo", "tiros", "xg_tiro", "pct_centro", "pct_filtrado"],
+           "defensa": ["xg_c", "faltas_alto", "fueras_juego_provocados", "cabeza_c"],
+           "transicion_of": ["tiros_contra"], "transicion_def": ["tiros_contra_c"], "abp": ["xg_abp", "tiros_abp_c", "corners"]}
+    MALO = {"tiros_c", "xg_c", "xg_tiro_c", "cabeza_c", "tiros_contra_c", "tiros_abp_c", "ppda"}
+
+    def fmt(col, v):
+        if v is None or v != v:
+            return "–"
+        if col.startswith("pct_") or col == "precision":
+            return f"{100 * v:.0f} %"
+        if col == "posesion":
+            return f"{v:.0f} %"
+        return f"{v:.2f}" if col.startswith("xg") else f"{v:.1f}"
+
+    def bar(col, p, lado):
+        if p != p:
+            return f"<span class='lx-b {lado}'></span>"
+        cls = ("bad" if (col in MALO and p >= .7) or (col not in MALO and p <= .3) else
+               "good" if (col in MALO and p <= .3) or (col not in MALO and p >= .7) else "mid")
+        return f"<span class='lx-b {lado}'><i class='{cls}' style='width:{max(4, 100 * p):.0f}%'></i></span>"
+
+    blocks = []
+    for mo, titulo in LE.MOMENTOS.items():
+        ha = {x["col"]: x for x in L["perfiles"][na][mo]}
+        aw = {x["col"]: x for x in L["perfiles"][nb][mo]}
+        rows = ""
+        for col in KEY.get(mo, []):
+            if col not in ha:
+                continue
+            x, y = ha[col], aw[col]
+            if x["valor"] != x["valor"] and y["valor"] != y["valor"]:
+                continue
+            rows += (f"<div class='lx-r'><span class='lx-v'>{fmt(col, x['valor'])}<small>{LE.nivel(x['pct'])}</small></span>{bar(col, x['pct'], 'h')}"
+                     f"<span class='lx-n'>{e(x['nombre'])}</span>{bar(col, y['pct'], 'a')}"
+                     f"<span class='lx-v a'>{fmt(col, y['valor'])}<small>{LE.nivel(y['pct'])}</small></span></div>")
+        if rows:
+            blocks.append(f"<div class='lx-m'><h4>{e(titulo)}</h4>{rows}</div>")
+    est = ""
+    for nm in (na, nb):
+        E_ = L["perfiles"][nm]["_estado"]
+        if all(E_.get(k) == E_.get(k) for k in ("t90_gan", "t90_emp", "t90_per")):
+            est += (f"<div class='lx-st'><b>{e(nm)}</b><span>tiros por 90 min: ganando <em>{fmt('x', E_['t90_gan'])}</em> · empatando "
+                    f"<em>{fmt('x', E_['t90_emp'])}</em> · perdiendo <em>{fmt('x', E_['t90_per'])}</em></span></div>")
+    cx = "".join(f"<li><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{e(c['texto'])}</li>" for c in L["cruces"])
+    g = L["guion"]
+    esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * x['p']:.0f}%'></i></span><b>{e(x['k'])} · {100 * x['p']:.0f} %</b>"
+                  f"<small>{e(x['texto'])}</small></div>" for x in g["escenarios"])
+    arr = (f"<p class='lx-a'>Posesión esperada de {e(na)}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: {e(na)} <b>{g['tiros_a']:.1f}</b>, "
+           f"{e(nb)} <b>{g['tiros_b']:.1f}</b></p>") if g["posesion_a"] == g["posesion_a"] else ""
+    vig = "".join(f"<span class='lx-chip'>{e(v)}</span>" for v in L["vigilar"])
+    ev_html = ""
+    if played:
+        try:
+            ev = LE.evaluate(match_id, L)
+        except Exception:
+            ev = None
+        if ev and ev["puntos"]:
+            li = "".join(f"<li class='{'ok' if p['ok'] else 'ko'}'><span>{'✓' if p['ok'] else '✗'}</span>{e(p['punto'])} <small>· real: {e(p['real'])}</small></li>"
+                         for p in ev["puntos"])
+            ev_html = (f"<div class='panel lx-ev'><h3>La lectura frente a lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}</h3>"
+                       f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado.</p></div>")
+    return (f"{ev_html}<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
+            f"<div class='lx-hd'><b>{e(na)}</b><span>percentil frente a la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
+            f"{f'<h4 class=an-h>Según el marcador</h4>{est}' if est else ''}</div>"
+            + (f"<div class='panel'><h3>Dónde se decide</h3><ul class='lx-cx'>{cx}</ul></div>" if cx else "")
+            + f"<div class='panel'><h3>Guion del partido</h3>{arr}{esc}{f'<div class=lx-vg><b>Qué vigilar</b>{vig}</div>' if vig else ''}</div>"
+            + "<p class='note'>Lectura del motor con la narración jugada a jugada de los últimos partidos de cada equipo "
+              "(más peso a los recientes). Método: momentos del juego, cruces de estilos y efectos del marcador.</p>")
+
+
 def lessons_html(r) -> str:
     from . import analyst
     tag = f"{r.home} - {r.away}"
@@ -3434,6 +3540,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
+    <button type="button" data-ft="lectura" aria-selected="false">Lectura</button>
     <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
     <button type="button" data-ft="datos" aria-selected="false">Pronósticos</button>
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
@@ -3445,6 +3552,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
       <div class="dcol">{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div>
     </div>
   </div>
+  <div class="ftab" data-ft="lectura" hidden>{lectura_html(r.match_id, played=bool(r.played))}</div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
     <div class="dgrid"><div class="dcol"><div class="panel"><h3>La previa y sus previsiones</h3>{analyst_html(doc, aum)}</div></div><div class="dcol">{lessons_html(r)}</div></div>

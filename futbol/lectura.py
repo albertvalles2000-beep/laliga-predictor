@@ -1,0 +1,591 @@
+"""Motor de lectura de partidos (método: docs/manual_analista.md).
+
+1. xG propio a partir de la narración jugada a jugada (zona, parte del cuerpo, cómo llegó la ocasión).
+2. Métricas de cada equipo en cada partido, ordenadas por momentos del juego (ataque organizado, defensa
+   organizada, transiciones, balón parado) y por estado del marcador.
+3. Perfil de un equipo antes de un partido (sus últimos partidos, con más peso a los recientes) y su
+   percentil frente a la liga.
+4. Cruce de perfiles: dónde se decide el partido (punto fuerte de uno contra punto débil del otro).
+5. Guion: cómo arranca, escenarios por marcador y qué vigilar.
+6. Evaluación de la lectura después del partido.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from . import config, db
+
+K_SHRINK = 40.0
+PEN_XG = 0.76
+N_PERFIL = 19          # partidos que entran en el perfil (≈ media temporada)
+HALF_LIFE = 10.0       # vida media del peso (en partidos)
+
+
+# ============================================================================ xG propio
+def fit_xg(S: pd.DataFrame) -> dict:
+    """Probabilidad de gol por tipo de tiro: tasa observada con contracción jerárquica
+    (zona → zona+cuerpo → zona+cuerpo+asistencia+situación)."""
+    s = S[S.situacion != "penalti"].copy()
+    s["g"] = (s.resultado == "gol").astype(float)
+    glob = s.g.mean()
+    lv1 = s.groupby("zona").g.agg(["sum", "count"])
+    t1 = {z: (r["sum"] + K_SHRINK * glob) / (r["count"] + K_SHRINK) for z, r in lv1.iterrows()}
+    lv2 = s.groupby(["zona", "cuerpo"]).g.agg(["sum", "count"])
+    t2 = {k: (r["sum"] + K_SHRINK * t1[k[0]]) / (r["count"] + K_SHRINK) for k, r in lv2.iterrows()}
+    lv3 = s.groupby(["zona", "cuerpo", "asistencia", "situacion"]).g.agg(["sum", "count"])
+    t3 = {k: (r["sum"] + K_SHRINK * t2[k[:2]]) / (r["count"] + K_SHRINK) for k, r in lv3.iterrows()}
+    return {"glob": glob, "t1": t1, "t2": t2, "t3": t3}
+
+
+def xg_of(S: pd.DataFrame, M: dict) -> np.ndarray:
+    out = []
+    for z, c, a, si in zip(S.zona, S.cuerpo, S.asistencia, S.situacion):
+        if si == "penalti":
+            out.append(PEN_XG)
+            continue
+        out.append(M["t3"].get((z, c, a, si), M["t2"].get((z, c), M["t1"].get(z, M["glob"]))))
+    return np.array(out)
+
+
+# ============================================================================ métricas por partido
+def _state_minutes(goals: pd.DataFrame, end: float = 94.0) -> dict:
+    """Minutos que cada lado pasó ganando / empatando / perdiendo."""
+    t, gh, ga = 0.0, 0, 0
+    out = {"home": {-1: 0.0, 0: 0.0, 1: 0.0}, "away": {-1: 0.0, 0: 0.0, 1: 0.0}}
+    for g in goals.sort_values("minuto").itertuples():
+        mn = min(max(float(g.minuto), t), end)
+        d = int(np.sign(gh - ga))
+        out["home"][d] += mn - t
+        out["away"][-d] += mn - t
+        t = mn
+        if g.side == "home":
+            gh += 1
+        else:
+            ga += 1
+    d = int(np.sign(gh - ga))
+    out["home"][d] += end - t
+    out["away"][-d] += end - t
+    return out
+
+
+def team_match_table(force: bool = False) -> pd.DataFrame:
+    """Una fila por equipo y partido con las métricas de los momentos del juego (cacheada en la base)."""
+    if not force:
+        try:
+            T = db.query("SELECT * FROM lectura_tm")
+            if not T.empty:
+                return T
+        except Exception:
+            pass
+    S = db.query("SELECT * FROM pbp_shots")
+    E = db.query("SELECT * FROM pbp_events")
+    G = db.query("SELECT * FROM pbp_goals")
+    tb = db.load_table("team_box")
+    m = db.load_matches().set_index("match_id")
+    M = fit_xg(S)
+    S["xg"] = xg_of(S, M)
+    S["area"] = S.zona.isin(["area_pequena", "area_centro", "area_lado", "penalti", "angulo"])
+    rows = []
+    gby = dict(tuple(G.groupby("match_id"))) if len(G) else {}
+    sby = dict(tuple(S.groupby("match_id")))
+    eby = dict(tuple(E.groupby("match_id")))
+    tbi = {(r.match_id, r.side): r for r in tb.itertuples()} if tb is not None else {}
+    for mid, s in sby.items():
+        if mid not in m.index:
+            continue
+        r = m.loc[mid]
+        e = eby.get(mid, pd.DataFrame(columns=E.columns))
+        mins = _state_minutes(gby.get(mid, pd.DataFrame(columns=["minuto", "side"])))
+        for side, rs in (("home", "away"), ("away", "home")):
+            team = r.home if side == "home" else r.away
+            a, c = s[s.side == side], s[s.side == rs]
+            ea, ec = e[e.side == side], e[e.side == rs]
+            box, rbox = tbi.get((mid, side)), tbi.get((mid, rs))
+            n_a = max(len(a), 1)
+            row = {"match_id": mid, "season": r.season, "date": r.date, "team": team, "side": side,
+                   "rival": r.away if side == "home" else r.home,
+                   # ---- ataque organizado
+                   "tiros": len(a), "xg": a.xg.sum(), "goles": int((a.resultado == "gol").sum()),
+                   "xg_tiro": a.xg.mean() if len(a) else np.nan, "pct_area": a.area.mean() if len(a) else np.nan,
+                   "pct_centro": (a.asistencia.isin(["centro", "pase_cabeza"])).sum() / n_a,
+                   "pct_filtrado": (a.asistencia == "pase_filtrado").sum() / n_a,
+                   "pct_individual": (a.asistencia == "sin_asistencia").sum() / n_a,
+                   "pct_lejano": (a.zona.isin(["fuera_area", "lejos"])).sum() / n_a,
+                   "pct_izq": (a.lado == "izq").sum() / n_a, "pct_der": (a.lado == "der").sum() / n_a,
+                   "top_tirador": (a.jugador.value_counts().iloc[0] / n_a) if len(a) else np.nan,
+                   # ---- transición defensa→ataque
+                   "tiros_contra": int((a.situacion == "contraataque").sum()),
+                   "xg_contra": a[a.situacion == "contraataque"].xg.sum(),
+                   # ---- balón parado
+                   "tiros_abp": int(a.situacion.isin(["corner", "balon_parado"]).sum()),
+                   "xg_abp": a[a.situacion.isin(["corner", "balon_parado"])].xg.sum(),
+                   "goles_abp": int((a.situacion.isin(["corner", "balon_parado"]) & (a.resultado == "gol")).sum()),
+                   "corners": int((ea.tipo == "Corner Awarded").sum()),
+                   "tiros_cabeza": int((a.cuerpo == "cabeza").sum()),
+                   # ---- defensa organizada (lo que concede)
+                   "tiros_c": len(c), "xg_c": c.xg.sum(), "goles_c": int((c.resultado == "gol").sum()),
+                   "xg_tiro_c": c.xg.mean() if len(c) else np.nan,
+                   "pct_area_c": c.area.mean() if len(c) else np.nan,
+                   "cabeza_c": int((c.cuerpo == "cabeza").sum()),
+                   "pct_izq_c": (c.lado == "izq").sum() / max(len(c), 1), "pct_der_c": (c.lado == "der").sum() / max(len(c), 1),
+                   # ---- transición ataque→defensa (lo que concede al contraataque)
+                   "tiros_contra_c": int((c.situacion == "contraataque").sum()),
+                   "xg_contra_c": c[c.situacion == "contraataque"].xg.sum(),
+                   "tiros_abp_c": int(c.situacion.isin(["corner", "balon_parado"]).sum()),
+                   "xg_abp_c": c[c.situacion.isin(["corner", "balon_parado"])].xg.sum(),
+                   "corners_c": int((ec.tipo == "Corner Awarded").sum()),
+                   # ---- presión / altura (faltas que comete el equipo, según dónde)
+                   "faltas": int(((ea.tipo == "Foul") & (ea.detalle == "falta")).sum()),
+                   "faltas_alto": int(((ea.tipo == "Foul") & (ea.detalle == "campo_rival")).sum()),
+                   "faltas_bajo": int(((ea.tipo == "Foul") & (ea.detalle == "campo_propio")).sum()),
+                   "fueras_juego": int((ea.tipo == "Offside").sum()),
+                   "fueras_juego_provocados": int((ec.tipo == "Offside").sum()),
+                   "amarillas": int((ea.tipo == "Yellow Card").sum()),
+                   }
+            # ---- estado del marcador: tiros y xG por 90 ganando / empatando / perdiendo
+            for st, nm in ((1, "gan"), (0, "emp"), (-1, "per")):
+                mi = mins[side][st]
+                aa = a[np.sign(a.estado) == st]
+                cc = c[np.sign(c.estado) == -st]
+                row[f"min_{nm}"] = mi
+                row[f"tiros_{nm}"] = len(aa)
+                row[f"xg_{nm}"] = aa.xg.sum()
+                row[f"tiros_c_{nm}"] = len(cc)
+            # ---- estadística de equipo (ESPN)
+            if box is not None:
+                row.update({"posesion": box.possessionPct if box.possessionPct and box.possessionPct > 0 else np.nan,
+                            "pases": box.totalPasses if box.totalPasses else np.nan,
+                            "precision": (box.accuratePasses / box.totalPasses) if box.totalPasses else np.nan,
+                            "pct_largo": (box.totalLongBalls / box.totalPasses) if box.totalPasses else np.nan,
+                            "centros": box.totalCrosses, "despejes": box.totalClearance,
+                            "acc_def": (box.totalTackles or 0) + (box.interceptions or 0) + (box.foulsCommitted or 0)})
+                if rbox is not None and row["acc_def"]:
+                    row["ppda"] = rbox.totalPasses / row["acc_def"]
+            rows.append(row)
+    T = pd.DataFrame(rows)
+    with db.connect() as con:
+        T.to_sql("lectura_tm", con, if_exists="replace", index=False)
+    return T
+
+
+# ============================================================================ perfiles
+# (columna, nombre, momento, «más es» para el texto)
+METRICAS = [
+    ("posesion", "posesión", "ataque", "más balón"),
+    ("precision", "precisión de pase", "ataque", "más precisión"),
+    ("pct_largo", "juego directo (balón largo)", "ataque", "más directo"),
+    ("centros", "centros por partido", "ataque", "más centros"),
+    ("tiros", "tiros por partido", "ataque", "más tiros"),
+    ("xg", "xG por partido", "ataque", "más peligro"),
+    ("xg_tiro", "calidad de sus ocasiones (xG por tiro)", "ataque", "mejores ocasiones"),
+    ("pct_area", "tiros desde dentro del área", "ataque", "más dentro del área"),
+    ("pct_centro", "ocasiones tras centro", "ataque", "más por centro"),
+    ("pct_filtrado", "ocasiones tras pase filtrado", "ataque", "más por dentro"),
+    ("pct_lejano", "tiros desde fuera", "ataque", "más desde lejos"),
+    ("tiros_c", "tiros que concede", "defensa", "concede más"),
+    ("xg_c", "xG que concede", "defensa", "concede más peligro"),
+    ("xg_tiro_c", "calidad de lo que concede", "defensa", "concede mejores ocasiones"),
+    ("cabeza_c", "remates de cabeza que concede", "defensa", "sufre más por alto"),
+    ("ppda", "pases que deja dar al rival por acción defensiva (PPDA)", "defensa", "presiona menos"),
+    ("faltas_alto", "faltas en campo rival (presión alta)", "defensa", "presiona más arriba"),
+    ("fueras_juego_provocados", "fueras de juego que provoca (línea alta)", "defensa", "línea más alta"),
+    ("tiros_contra", "tiros al contraataque", "transicion_of", "más contra"),
+    ("tiros_contra_c", "tiros que concede al contraataque", "transicion_def", "sufre más a la contra"),
+    ("tiros_abp", "tiros a balón parado", "abp", "más balón parado"),
+    ("xg_abp", "xG a balón parado", "abp", "más peligro a balón parado"),
+    ("tiros_abp_c", "tiros a balón parado que concede", "abp", "sufre más a balón parado"),
+    ("corners", "córners a favor", "abp", "más córners"),
+]
+EXTRA = ["pct_izq", "pct_der", "pct_izq_c", "pct_der_c", "tiros_cabeza", "corners_c"]
+MOMENTOS = {"ataque": "Ataque organizado", "defensa": "Defensa organizada", "transicion_def": "Transición ataque→defensa",
+            "transicion_of": "Transición defensa→ataque", "abp": "Balón parado"}
+
+
+def _weights(n: int) -> np.ndarray:
+    w = 0.5 ** (np.arange(n)[::-1] / HALF_LIFE)
+    return w / w.sum()
+
+
+def profile(T: pd.DataFrame, team: str, before, n: int = N_PERFIL) -> dict | None:
+    """Perfil del equipo con sus últimos `n` partidos antes de `before` (más peso a los recientes)."""
+    g = T[(T.team == team) & (pd.to_datetime(T.date) < pd.Timestamp(before))].sort_values("date").tail(n)
+    if len(g) < 5:
+        return None
+    w = _weights(len(g))
+    out = {"n": len(g)}
+    for col in [c for c, *_ in METRICAS] + EXTRA:
+        v = g[col].to_numpy(float) if col in g else np.full(len(g), np.nan)
+        ok = ~np.isnan(v)
+        out[col] = float(np.sum(v[ok] * w[ok]) / w[ok].sum()) if ok.any() else np.nan
+    # estado del marcador: tiros por 90 en cada estado (con los mismos partidos)
+    for nm in ("gan", "emp", "per"):
+        mi = g[f"min_{nm}"].sum()
+        out[f"t90_{nm}"] = 90 * g[f"tiros_{nm}"].sum() / mi if mi >= 60 else np.nan
+        out[f"tc90_{nm}"] = 90 * g[f"tiros_c_{nm}"].sum() / mi if mi >= 60 else np.nan
+        out[f"min_{nm}"] = mi
+    out["goles_vs_xg"] = float(g.goles.sum() - g.xg.sum())
+    out["goles_c_vs_xg"] = float(g.goles_c.sum() - g.xg_c.sum())
+    return out
+
+
+def league_ref(T: pd.DataFrame, before, seasons: int = 2) -> pd.DataFrame:
+    """Distribución de los perfiles de equipo de la liga (para los percentiles)."""
+    d = pd.Timestamp(before)
+    ss = sorted(T[pd.to_datetime(T.date) < d].season.unique())[-seasons:]
+    g = T[T.season.isin(ss) & (pd.to_datetime(T.date) < d)]
+    cols = [c for c, *_ in METRICAS if c in g]
+    return g.groupby(["season", "team"])[cols].mean()
+
+
+def pct(ref: pd.DataFrame, col: str, v: float) -> float:
+    s = ref[col].dropna()
+    if not len(s) or v != v:
+        return np.nan
+    return float((s < v).mean())
+
+
+NIVEL = [(0.9, "muy alto"), (0.7, "alto"), (0.3, "medio"), (0.1, "bajo"), (-1, "muy bajo")]
+
+
+def nivel(p: float) -> str:
+    return next(n for t, n in NIVEL if p >= t) if p == p else "sin datos"
+
+
+# ============================================================================ predicción por canal (cruce de perfiles)
+CANALES = [("tiros", "tiros_c", "tiros"), ("xg", "xg_c", "xG"), ("tiros_cabeza", "cabeza_c", "remates de cabeza"),
+           ("tiros_contra", "tiros_contra_c", "tiros al contraataque"), ("tiros_abp", "tiros_abp_c", "tiros a balón parado"),
+           ("corners", "corners_c", "córners")]
+
+
+def league_means(T: pd.DataFrame, before, seasons: int = 2) -> dict:
+    d = pd.Timestamp(before)
+    ss = sorted(T[pd.to_datetime(T.date) < d].season.unique())[-seasons:]
+    g = T[T.season.isin(ss) & (pd.to_datetime(T.date) < d)]
+    return {c: float(g[c].mean()) for c in set(sum(([a, b] for a, b, _ in CANALES), [])) if c in g}
+
+
+# contracción hacia la media de la liga (en «partidos equivalentes»); se ajusta con valor_lectura()
+SHRINK = {"tiros": 6, "xg": 6, "tiros_cabeza": 20, "tiros_contra": 0, "tiros_abp": 20, "corners": 10}
+
+
+def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
+    """Lo que esperamos de A en este partido en cada canal: lo suyo × lo que concede B / media de la liga,
+    con los dos números acercados a la media según cuántos partidos los sostienen."""
+    shrink = SHRINK if shrink is None else shrink
+    out = {}
+    for f, c, _ in CANALES:
+        a, b, mu = A.get(f), B.get(c), lm.get(f)
+        if not all(v is not None and v == v for v in (a, b, mu)) or mu <= 0:
+            out[f] = np.nan
+            continue
+        k = shrink.get(f, 0)
+        na_, nb_ = A.get("n", N_PERFIL), B.get("n", N_PERFIL)
+        a = (na_ * a + k * mu) / (na_ + k)
+        b = (nb_ * b + k * mu) / (nb_ + k)
+        out[f] = a * b / mu
+    return out
+
+
+DISP = {"tiros": 9.0, "faltas_alto": 5.0, "corners": 12.0}   # sobredispersión (binomial negativa): r
+
+
+def poisson_ok(real: float, mu: float, cover: float = 0.6, col: str = "") -> bool:
+    """¿Cae el valor real dentro del intervalo central (60 %) esperado? Poisson, o binomial negativa en los
+    recuentos que varían más de lo que diría una Poisson (tiros, faltas, córners)."""
+    from scipy.stats import nbinom, poisson
+    if mu != mu or real != real or mu <= 0:
+        return False
+    r = DISP.get(col)
+    if r:
+        p_ = r / (r + mu)
+        lo, hi = nbinom.ppf((1 - cover) / 2, r, p_), nbinom.ppf(1 - (1 - cover) / 2, r, p_)
+    else:
+        lo, hi = poisson.ppf((1 - cover) / 2, mu), poisson.ppf(1 - (1 - cover) / 2, mu)
+    return lo <= real <= hi
+
+
+# ============================================================================ cruces y guion
+def _f(v, d=1):
+    return f"{v:.{d}f}".replace(".", ",") if v == v else "–"
+
+
+def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None) -> list[dict]:
+    """Dónde se decide: canales en los que un equipo debería producir muy por encima de la media de la liga
+    (su fuerza × la debilidad del rival) y choques de estilo. Ordenados por fuerza."""
+    P = lambda prof, col: pct(ref, col, prof.get(col, np.nan))
+    out = []
+    if lm:
+        for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
+            ex = esperado(X, Y, lm)
+            for f, c, nombre in CANALES:
+                if f in ("tiros", "xg"):
+                    continue
+                mu, v = lm.get(f), ex.get(f)
+                if not (mu and v == v) or v < 0.6:
+                    continue
+                ratio = v / mu
+                if ratio >= 1.3:
+                    out.append({"fuerza": round(min(0.99, 0.5 + (ratio - 1) / 2), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
+                                "tiros_abp": "abp", "corners": "abp"}[f],
+                                "texto": f"{nx} debería generar {_f(v)} {nombre} (la media de la liga es {_f(mu)}): suma lo que produce "
+                                         f"({_f(X.get(f))} por partido) y lo que concede {ny} ({_f(Y.get(c))}).",
+                                "vigilar": f"{nombre.capitalize()} de {nx}", "check": (nx, f, "poisson", v)})
+
+    def add(fuerza, momento, texto, vigilar, check=None):
+        if fuerza == fuerza and fuerza >= 0.55:
+            out.append({"fuerza": round(float(fuerza), 2), "momento": momento, "texto": texto, "vigilar": vigilar, "check": check})
+
+    for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
+        # 3. presión alta contra salida frágil
+        f = np.sqrt(P(X, "faltas_alto") * (1 - P(Y, "precision")))
+        add(f, "defensa", f"{nx} presiona arriba ({_f(X['faltas_alto'])} faltas por partido en campo rival) y {ny} sale con poca precisión "
+                          f"({_f(100 * Y['precision'], 0)} % de pases buenos).",
+            f"Faltas de {nx} en campo de {ny} y pérdidas de {ny} en su salida", (nx, "faltas_alto", "poisson", X.get("faltas_alto")))
+        # 4. bloque bajo contra posesión sin profundidad
+        f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
+        add(f, "ataque", f"{ny} tendrá el balón ({_f(Y['posesion'], 0)} % de media) pero tira poco desde dentro del área "
+                         f"({_f(100 * Y['pct_area'], 0)} %), y {nx} suele defender atrás: partido de pocas ocasiones claras para {ny}.",
+            f"Tiros de {ny} desde fuera del área", (ny, "pct_area", "<="))
+        # 6. banda contra banda (perspectiva del atacante en los dos lados)
+        for lado, nombre in (("izq", "izquierda"), ("der", "derecha")):
+            fb = Y.get(f"pct_{lado}_c", np.nan)   # proporción de tiros que concede por esa banda
+            if X.get(f"pct_{lado}", 0) >= 0.36 and fb == fb and fb >= 0.33:
+                add(0.6 + min(0.3, (X[f"pct_{lado}"] - 0.33) + (fb - 0.30)), "ataque",
+                    f"{nx} carga su banda {nombre} ({_f(100 * X[f'pct_{lado}'], 0)} % de sus tiros) y es por donde más concede {ny} "
+                    f"({_f(100 * fb, 0)} % de los tiros que recibe).", f"Duelo de la banda {nombre} de {nx}", (nx, f"pct_{lado}", ">="))
+    out.sort(key=lambda x: -x["fuerza"])
+    return out
+
+
+def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None = None) -> dict:
+    """Arranque, escenarios por marcador y señales en directo."""
+    pos_a = (A["posesion"] + (100 - B["posesion"])) / 2 if A.get("posesion") == A.get("posesion") and B.get("posesion") == B.get("posesion") else np.nan
+    if lm:
+        tir_a, tir_b = esperado(A, B, lm)["tiros"], esperado(B, A, lm)["tiros"]
+    else:
+        tir_a, tir_b = (A["tiros"] + B["tiros_c"]) / 2, (B["tiros"] + A["tiros_c"]) / 2
+    esc = []
+    if lam:
+        lh, la = lam
+        p0 = float(np.exp(-(lh + la)))
+        pa = (1 - p0) * lh / (lh + la)
+        pb = (1 - p0) * la / (lh + la)
+        esc = [{"k": f"Se adelanta {na}", "p": pa}, {"k": f"Se adelanta {nb}", "p": pb}, {"k": "Sin goles", "p": p0}]
+    def cambio(X, Y, nx, ny):
+        a, b = X.get("t90_gan"), X.get("t90_emp")
+        c, d = Y.get("t90_per"), Y.get("t90_emp")
+        if not all(v == v and v is not None for v in (a, b, c, d)):
+            return ""
+        return (f"{nx} pasa de {_f(b)} a {_f(a)} tiros por 90 minutos cuando gana; {ny}, de {_f(d)} a {_f(c)} cuando pierde.")
+    for e in esc:
+        if e["k"].endswith(na):
+            e["texto"] = cambio(A, B, na, nb)
+        elif e["k"].endswith(nb):
+            e["texto"] = cambio(B, A, nb, na)
+        else:
+            e["texto"] = "Con 0-0, el partido sigue el guion de partida."
+    return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc}
+
+
+def lectura(match_id: str) -> dict | None:
+    """Lectura completa de un partido (antes de que se juegue, con los datos hasta ese día)."""
+    m = db.load_matches().set_index("match_id")
+    if match_id not in m.index:
+        return None
+    r = m.loc[match_id]
+    T = team_match_table()
+    A, B = profile(T, r.home, r.date), profile(T, r.away, r.date)
+    if not A or not B:
+        return None
+    ref = league_ref(T, r.date)
+    lam = None
+    try:
+        c = db.query("SELECT outcome, prob FROM catalog WHERE kind='live' AND match_id=? AND market='_PARAM'", (match_id,))
+        if c.empty:
+            c = db.query("SELECT outcome, prob_raw AS prob FROM catalog WHERE match_id=? AND market='_PARAM'", (match_id,))
+        d = dict(zip(c.outcome, c.prob))
+        if "lh" in d and "la" in d:
+            lam = (float(d["lh"]), float(d["la"]))
+    except Exception:
+        pass
+    if lam is None:   # sin predicción guardada (partidos antiguos): goles esperados a partir de las cuotas
+        try:
+            from . import markets as mk
+            from .engine import market_implied
+            mi = market_implied(m.reset_index()[m.reset_index().match_id == match_id]).dropna()
+            if len(mi):
+                x = mi.iloc[0]
+                lam = mk.fit_lambdas(float(x.mH), float(x.mA), float(x.mO), (1.4, 1.1))
+        except Exception:
+            pass
+    perfiles = {}
+    for nm, X in ((r.home, A), (r.away, B)):
+        perfiles[nm] = {mo: [{"col": col, "nombre": nombre, "valor": X.get(col), "pct": pct(ref, col, X.get(col, np.nan)),
+                              "mas": mas} for col, nombre, mom, mas in METRICAS if mom == mo] for mo in MOMENTOS}
+        perfiles[nm]["_estado"] = {k: X.get(k) for k in ("t90_gan", "t90_emp", "t90_per", "tc90_gan", "tc90_emp", "tc90_per")}
+        perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X["n"]}
+    lm = league_means(T, r.date)
+    cx = cruces(A, B, ref, r.home, r.away, lm)
+    gu = guion(A, B, r.home, r.away, lam, lm)
+    gu["esperado"] = {r.home: esperado(A, B, lm), r.away: esperado(B, A, lm)}
+    return {"match_id": match_id, "home": r.home, "away": r.away, "perfiles": perfiles, "cruces": cx[:4], "guion": gu,
+            "vigilar": [c["vigilar"] for c in cx[:3]], "raw": {"A": A, "B": B}}
+
+
+def markdown(L: dict) -> str:
+    """Bloque de texto para el dossier del analista."""
+    if not L:
+        return ""
+    na, nb = L["home"], L["away"]
+    out = ["## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)"]
+    for nm in (na, nb):
+        P = L["perfiles"][nm]
+        out.append(f"### {nm}")
+        for mo, titulo in MOMENTOS.items():
+            items = [x for x in P[mo] if x["pct"] == x["pct"]]
+            if not items:
+                continue
+            txt = "; ".join(f"{x['nombre']} {_f(100 * x['valor'], 0) + ' %' if x['col'].startswith('pct_') or x['col'] == 'precision' else (_f(x['valor'], 0) + ' %' if x['col'] == 'posesion' else _f(x['valor'], 2 if x['col'].startswith('xg') else 1))}"
+                            f" ({nivel(x['pct'])})" for x in items)
+            out.append(f"- **{titulo}**: {txt}")
+        e = P["_estado"]
+        out.append(f"- **Según el marcador** (tiros por 90 / concedidos por 90): ganando {_f(e['t90_gan'])}/{_f(e['tc90_gan'])}, "
+                   f"empatando {_f(e['t90_emp'])}/{_f(e['tc90_emp'])}, perdiendo {_f(e['t90_per'])}/{_f(e['tc90_per'])}")
+        s = P["_suerte"]
+        out.append(f"- **Goles frente a xG** en esos {s['n']} partidos: marcados {s['goles_vs_xg']:+.1f}, encajados {s['goles_c_vs_xg']:+.1f} "
+                   "(positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)".replace(".", ",", 2))
+    if L["cruces"]:
+        out.append("### Dónde se decide (cruces)")
+        out += [f"- [{MOMENTOS[c['momento']]}] {c['texto']} (fuerza {_f(c['fuerza'], 2)})" for c in L["cruces"]]
+    g = L["guion"]
+    out.append("### Guion")
+    out.append(f"- Arranque: posesión esperada de {na} ~{_f(g['posesion_a'], 0)} %; tiros esperados {na} {_f(g['tiros_a'])} · {nb} {_f(g['tiros_b'])}.")
+    for e in g["escenarios"]:
+        out.append(f"- {e['k']} ({_f(100 * e['p'], 0)} %): {e['texto']}")
+    if L["vigilar"]:
+        out.append("- Qué vigilar: " + "; ".join(L["vigilar"]) + ".")
+    # punto de partida de las tesis de lectura
+    from scipy.stats import nbinom, poisson
+    STAT = {"tiros_cabeza": "tiros_cabeza", "tiros_abp": "tiros_balon_parado", "tiros_contra": "tiros_contraataque",
+            "corners": "corners", "tiros": "tiros"}
+    out.append("### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)")
+    for nm, suf in ((na, "local"), (nb, "visitante")):
+        ex = L["guion"].get("esperado", {}).get(nm, {})
+        parts = []
+        for f, st in STAT.items():
+            mu = ex.get(f)
+            if mu is None or mu != mu:
+                continue
+            r_ = DISP.get(f)
+            sf = (lambda k: float(nbinom.sf(k - 1, r_, r_ / (r_ + mu)))) if r_ else (lambda k: float(poisson.sf(k - 1, mu)))
+            ks = [1, 2, 3] if mu < 4 else [int(mu) - 2, int(mu), int(mu) + 2]
+            parts.append(f"{st}_{suf}: media {_f(mu)} · " + " · ".join(f"≥{k}: {100 * sf(k):.0f} %" for k in ks if k > 0))
+        if ex.get("xg") == ex.get("xg"):
+            parts.append(f"xg_{suf}: {_f(ex.get('xg'), 2)}")
+        out.append(f"- {nm}: " + " | ".join(parts))
+    out.append("- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.")
+    return "\n".join(out)
+
+
+# ============================================================================ evaluación de la lectura
+def _team_avg(T: pd.DataFrame, team: str, before, col: str) -> float:
+    g = T[(T.team == team) & (pd.to_datetime(T.date) < pd.Timestamp(before))].sort_values("date").tail(N_PERFIL)
+    if col not in g or len(g) < 5:
+        return np.nan
+    w = _weights(len(g)); v = g[col].to_numpy(float); ok = ~np.isnan(v)
+    return float(np.sum(v[ok] * w[ok]) / w[ok].sum()) if ok.any() else np.nan
+
+
+def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None) -> dict | None:
+    """Compara la lectura previa con lo que pasó. Cada punto vale 1 si se cumplió (nota = media)."""
+    T = team_match_table() if T is None else T
+    L = L or lectura(match_id)
+    real = T[T.match_id == match_id]
+    if L is None or real.empty:
+        return None
+    R = {r.team: r for r in real.itertuples()}
+    na, nb = L["home"], L["away"]
+    if na not in R or nb not in R:
+        return None
+    m = db.load_matches().set_index("match_id")
+    date = m.loc[match_id].date
+    puntos = []
+    g = L["guion"]
+    if g["posesion_a"] == g["posesion_a"] and R[na].posesion == R[na].posesion and R[na].posesion > 0:
+        puntos.append({"punto": f"Posesión de {na} ~{_f(g['posesion_a'], 0)} % (±8)", "real": f"{_f(R[na].posesion, 0)} %",
+                       "ok": abs(R[na].posesion - g["posesion_a"]) <= 8})
+    for nm, esp in ((na, g["tiros_a"]), (nb, g["tiros_b"])):
+        puntos.append({"punto": f"Tiros de {nm} ~{_f(esp)}", "real": str(R[nm].tiros), "ok": poisson_ok(R[nm].tiros, esp, col="tiros")})
+    quien = na if g["tiros_a"] >= g["tiros_b"] else nb
+    otro = nb if quien == na else na
+    puntos.append({"punto": f"{quien} tira más que {otro}", "real": f"{R[quien].tiros}-{R[otro].tiros}",
+                   "ok": R[quien].tiros >= R[otro].tiros})
+    for c in L["cruces"]:
+        if not c.get("check"):
+            continue
+        team, col, op = c["check"][:3]
+        v = getattr(R[team], col, np.nan)
+        if op == "poisson":
+            ref = c["check"][3]
+            if ref is None or ref != ref or v != v:
+                continue
+            ok = poisson_ok(v, ref, col=col)
+            puntos.append({"punto": f"{c['vigilar']} ~{_f(ref)}", "real": _f(v, 0), "ok": bool(ok)})
+            continue
+        ref = _team_avg(T, team, date, col)
+        if ref != ref or v != v:
+            continue
+        ok = v >= ref if op == ">=" else v <= ref
+        puntos.append({"punto": c["vigilar"], "real": f"{_f(v if not col.startswith('pct_') else 100 * v, 0 if col.startswith('pct_') else 1)}"
+                       f" (su media {_f(ref if not col.startswith('pct_') else 100 * ref, 0 if col.startswith('pct_') else 1)})", "ok": bool(ok)})
+    nota = float(np.mean([p["ok"] for p in puntos])) if puntos else np.nan
+    return {"match_id": match_id, "nota": nota, "puntos": puntos}
+
+
+def backtest(seasons: list[str], verbose: bool = True) -> pd.DataFrame:
+    """Nota de la lectura en todos los partidos de esas temporadas (lectura hecha solo con datos anteriores)."""
+    T = team_match_table()
+    m = db.load_matches()
+    ids = m[m.season.isin(seasons) & m.played & m.match_id.isin(set(T.match_id))].sort_values("date").match_id
+    rows = []
+    for mid in ids:
+        L = lectura(mid)
+        ev = evaluate(mid, L, T) if L else None
+        if not ev:
+            continue
+        for p in ev["puntos"]:
+            tipo = ("posesión" if p["punto"].startswith("Posesión") else "tiros" if p["punto"].startswith("Tiros de")
+                    else "quién tira más" if "tira más" in p["punto"]
+                    else "cruce: " + next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), "?"))
+            rows.append({"match_id": mid, "tipo": tipo, "ok": p["ok"]})
+    D = pd.DataFrame(rows)
+    if verbose and len(D):
+        print(D.groupby("tipo").ok.agg(["mean", "count"]).round(3).to_string())
+        print("nota media de lectura:", round(D.groupby("match_id").ok.mean().mean(), 3))
+    return D
+
+
+def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFrame:
+    """¿Aporta el cruce de perfiles? Error medio por canal: predicción por cruce (lo mío × lo que concede el rival)
+    frente a la media propia sin mirar al rival. Menos error = mejor lectura."""
+    T = team_match_table()
+    m = db.load_matches()
+    ids = set(m[m.season.isin(seasons) & m.played].match_id)
+    rows = []
+    for r in T[T.match_id.isin(ids)].sort_values("date").itertuples():
+        A, B = profile(T, r.team, r.date), profile(T, r.rival, r.date)
+        if not A or not B:
+            continue
+        lm = league_means(T, r.date)
+        ex = esperado(A, B, lm, shrink)
+        for f, c, nombre in CANALES:
+            v = getattr(r, f)
+            if v != v or ex[f] != ex[f] or A.get(f) != A.get(f):
+                continue
+            rows.append({"canal": nombre, "real": v, "lectura": ex[f], "media_propia": A[f]})
+    D = pd.DataFrame(rows)
+    out = D.groupby("canal").apply(lambda g: pd.Series({
+        "error_lectura": (g.real - g.lectura).abs().mean(), "error_media_propia": (g.real - g.media_propia).abs().mean(), "n": len(g)}))
+    out["mejora_%"] = 100 * (1 - out.error_lectura / out.error_media_propia)
+    return out.round(3)

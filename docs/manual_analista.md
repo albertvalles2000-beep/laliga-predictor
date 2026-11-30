@@ -1,0 +1,109 @@
+# Manual del analista · El Laboratorio
+
+> Lo importante es la **lectura del partido**. El pronóstico es una consecuencia: si sabemos cómo se va a
+> jugar, las probabilidades salen de ahí. Una lectura es buena si lo que dice sobre *cómo* se juega se cumple,
+> aunque el resultado salga por otro lado (un gol de rebote no invalida una lectura; un 1-0 «acertado» con un
+> partido que no se pareció en nada a lo previsto no la valida).
+
+Este manual es el método que siguen el motor (`futbol/lectura.py`), el dossier y las previas. Cada afirmación
+de una lectura tiene que poder comprobarse con datos después del partido.
+
+---
+
+## 1. El marco: los momentos del juego
+
+Se lee cada equipo en los cinco momentos clásicos del análisis táctico (Tamarit y la escuela de la
+periodización táctica): ataque organizado, defensa organizada, transición ataque→defensa (reorganización),
+transición defensa→ataque (contraataque) y balón parado. Ningún equipo es «bueno» o «malo» en abstracto:
+es bueno o malo **en un momento concreto**, y los partidos se deciden en los momentos donde uno es fuerte
+y el otro débil.
+
+| Momento | Qué preguntamos | Cómo lo medimos con nuestros datos |
+|---|---|---|
+| **Ataque organizado** | ¿Quiere el balón? ¿Cómo progresa: en corto, en largo, por fuera? ¿Por dónde y cómo crea? ¿Qué calidad tienen sus ocasiones? | Posesión, pases y precisión, % de balón largo (juego directo), centros por partido; de la narración jugada a jugada: de dónde vienen sus tiros (centro, pase filtrado, regate, disparo lejano), zona de tiro, % de tiros dentro del área, xG por tiro, banda por la que ataca, dependencia de 1-2 jugadores |
+| **Defensa organizada** | ¿Dónde defiende (bloque alto, medio o bajo)? ¿Cuánto concede y de qué calidad? ¿Por dónde le hacen daño? | Altura media de sus faltas y acciones defensivas, pases que permite por acción defensiva (aprox. PPDA), fueras de juego que provoca (línea alta), tiros y xG concedidos, zona y banda de los tiros que concede, tiros de cabeza concedidos |
+| **Transición ataque→defensa** | Cuando pierde el balón, ¿le hacen daño a la contra? ¿Corta con faltas? | Tiros concedidos tras contraataque, faltas y amarillas en campo rival (falta táctica) |
+| **Transición defensa→ataque** | ¿Vive de robar y correr? | % de sus tiros y goles que llegan al contraataque, rapidez con que convierte un robo en tiro |
+| **Balón parado** | ¿Le saca rédito? ¿Lo sufre? | % de tiros y goles de córner y falta a favor y en contra, córners que genera, goles de cabeza |
+
+Y un sexto eje que lo atraviesa todo: **el marcador**. Los equipos juegan distinto ganando, empatando y
+perdiendo (el que gana suele tirar menos pero con más calidad y vive de la contra; el que pierde acumula
+tiros, córners y centros de peor calidad). Cada perfil se mide también por estado del marcador.
+
+## 2. El cruce: dónde se decide el partido
+
+Con los dos perfiles delante, el analista busca **choques**: un punto fuerte de uno contra un punto débil del
+otro. Reglas de cruce que el motor comprueba (cada una con su número):
+
+1. **Centros contra juego aéreo**: equipo que crea mucho por centro o córner contra equipo que concede muchos
+   tiros de cabeza o de balón parado.
+2. **Contraataque contra equipo que se descompensa**: equipo que vive de la transición contra rival de
+   posesión alta, bloque alto o que concede muchos tiros a la contra.
+3. **Presión contra salida frágil**: equipo que presiona arriba (acciones defensivas altas) contra rival de
+   poca precisión en el pase o que sale en largo por obligación.
+4. **Bloque bajo contra posesión estéril**: rival que defiende atrás contra un equipo que tiene el balón pero
+   tira poco desde dentro del área (posesión sin profundidad).
+5. **Banda contra banda**: la banda por la que más ataca uno contra la banda por la que más concede el otro
+   (y los duelos individuales de esa banda: faltas recibidas y tarjetas del lateral).
+6. **Balón parado**: amenaza a balón parado contra vulnerabilidad a balón parado.
+7. **Gestión del marcador**: equipo que se encierra cuando gana contra equipo que remonta (o se hunde)
+   cuando pierde.
+
+Cada cruce se escribe así: *quién, en qué momento, contra qué debilidad, con qué número y qué se espera
+ver en el partido si la lectura es buena*.
+
+## 3. El guion: cómo se va a jugar
+
+La lectura termina en un guion con tres capas:
+
+1. **Arranque (0-0)**: quién tendrá el balón y dónde se jugará (en qué campo), cuántas ocasiones y de qué tipo.
+2. **Escenarios por marcador**: si se adelanta A, si se adelanta B, si llega 0-0 al descanso. Para cada uno,
+   qué cambia (volumen, quién ataca, qué tipo de ocasión) según cómo juega cada equipo en ese estado, y su
+   probabilidad (del modelo de goles).
+3. **Qué vigilar en directo**: 2-3 señales que, si aparecen o no en los primeros 20-30 minutos, confirman o
+   desmienten la lectura (p. ej., «si el Getafe no llega a 3 córners al descanso, su plan de balón parado no
+   está funcionando»).
+
+## 4. Cómo se escribe una previa
+
+1. **La lectura en tres frases**: el partido que esperamos.
+2. **Planteamientos**: cada equipo en los momentos que importan para este partido (no los cinco siempre).
+3. **Dónde se decide**: los 2-3 cruces más fuertes, con números.
+4. **Guion y escenarios**.
+5. **Qué vigilar**.
+6. **Tesis comprobables** (5-8). Al menos la mitad deben ser **de lectura** (cómo se juega: posesión, de
+   dónde salen las ocasiones, balón parado, quién domina por banda, volumen según marcador) y no solo de
+   resultado. Cada tesis con su confianza, que parte del número del modelo y solo se aparta con un motivo
+   escrito.
+7. **Dónde puede fallar la lectura**.
+
+Reglas de estilo: hechos y números; sin adjetivos de relleno; nada de certezas; separar lo que es lectura
+de lo que es azar; un partido no demuestra nada.
+
+## 5. Evaluar la lectura (y aprender)
+
+Después de cada partido se puntúa **la lectura**, no solo el resultado:
+
+- Cada afirmación del guion y cada tesis de lectura se comprueba con la estadística final y la narración
+  jugada a jugada (de dónde salieron los tiros, por qué banda, en qué estado del marcador).
+- Se guarda una **nota de lectura** por partido (0-1) separada del acierto del signo.
+- Si un tipo de afirmación falla de forma sistemática (por ejemplo, sobrestimamos el balón parado de los
+  equipos pequeños), se apunta en el cuaderno y el motor lo corrige; si falla solo una vez, es ruido.
+- El objetivo a medio plazo: que la nota de lectura suba y que las probabilidades derivadas de la lectura
+  mejoren el log-loss frente al mercado.
+
+## 6. Lo que este manual NO es
+
+No es un sistema de apuestas. Las cuotas y las combinadas son una aplicación de la lectura, no su objetivo.
+Y no sustituye ver los partidos: la narración jugada a jugada da cantidad y calidad de ocasiones, pero no
+ve los movimientos sin balón, las vigilancias ni las alturas exactas de las líneas; cuando una lectura
+dependa de eso, se dice.
+
+## Fuentes de la metodología
+
+- Momentos del juego (Tamarit) y análisis táctico por momentos: trabajos de la U. de Barcelona, U. de
+  Granada y revistas *Retos* y *Cuadernos de Psicología del Deporte*.
+- Estructura del informe de rival: material de la PFSA y de Total Football Analysis; The Mastermind.
+- Métricas de estilo (PPDA, *field tilt*, directness, *build-up*): definiciones de Opta / Stats Perform y Sky Sports.
+- Efectos del marcador: StatsBomb (*Score effects*), The Analyst (*game state*), *Frontiers in Psychology* (2023).
+- Eficacia de los estilos según contexto: Fernández-Navarro et al. (LJMU, Premier League 2015-16).
