@@ -51,7 +51,7 @@ def _ligaf():
 
 
 def build() -> str:
-    from .report import CSS, _day_label, league_switch, stadium_svg, slug
+    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS
     from .report_quiniela import _q_jornadas
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
@@ -104,9 +104,8 @@ def build() -> str:
 
     def card_up(x):
         k = x["ko"]
-        when = ("Hoy" if k.normalize() == now.normalize() else ("Mañana" if k.normalize() == now.normalize() + pd.Timedelta(days=1)
-                else _day_label(k).split(" de ")[0])) + (f" · {k:%H:%M}" if k.hour or k.minute else "")
-        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'>{tag(x['lg'])}<span>{e(when)}</span></div>"
+        when = (f"<span class='dl'>{e(_day_label(k).split(' de ')[0])}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+        return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'>{tag(x['lg'])}<span data-day='{k:%Y-%m-%d}'>{when}</span></div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(x['home'])}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(x['away'])}</b></span></div>{bar(x['p'])}</a>")
 
@@ -141,10 +140,16 @@ def build() -> str:
     pk = P1.get("pick")
     pick = ""
     if pk:
-        pick = (f"<a class='ptpick' href='{e(_url('1', pk.get('sid', '')))}' target='_top'><span class='k'>Nuestra apuesta de la jornada</span>"
+        cc = lambda v: f"{v:.2f}".replace(".", ",")
+        book = "bet365 paga" if pk.get("real") else "bet365 pagaría unos"
+        if pk.get("value"):
+            head, sub = "Nuestra apuesta de la jornada", f"de probabilidad · cuota mínima {cc(pk['fair'])} · {book} {cc(pk['odds'])}"
+        else:
+            head, sub = "Lo más probable de la jornada", f"de probabilidad · no compensa: {book} {cc(pk['odds'])} y haría falta {cc(pk['fair'])} o más"
+        pick = (f"<a class='ptpick' href='{e(_url('1', pk.get('sid', '')))}' target='_top'><span class='k'>{head}</span>"
                 f"<span class='pk-teams'>{crests.img(pk['home'], 40)}<i>vs</i>{crests.img(pk['away'], 40)}</span>"
                 f"<span class='pk-m'>{e(pk['home'])} – {e(pk['away'])}</span><b class='pk-l'>{e(pk['label'])}</b>"
-                f"<span class='pk-p'>{pct(pk['prob'])}<small>de probabilidad · cuota mínima {1 / pk['prob']:.2f}</small></span>"
+                f"<span class='pk-p'>{pct(pk['prob'])}<small>{e(sub)}</small></span>"
                 f"<span class='ring' style='--v:{pk['prob'] * 360:.0f}deg'></span></a>")
 
     # ---------- quiniela: boleto en miniatura ----------
@@ -217,7 +222,9 @@ def build() -> str:
     news = _load(config.ROOT / "data" / "news.json") or []
     lim = (now - pd.Timedelta(days=4)).strftime("%Y-%m-%d")
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 2, "crisis": 2}
-    cand = [x for x in news if x.get("date", "") >= lim and x.get("title") and x.get("link", "").startswith("http")]
+    from .news import _OFF
+    cand = [x for x in news if lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M") and x.get("title")
+            and x.get("link", "").startswith("http") and not _OFF.search(x["title"]) and not _OFF.search(x.get("summary") or "")]
     cand.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     seen, press = set(), []
     for x in cand:
@@ -252,7 +259,7 @@ def build() -> str:
   <nav class="lg-switch" aria-label="Elegir sección">{league_switch("h")}</nav>
 </div></header>
 <div class="wrap pt">
-  <div class="pt-date">{e(today_lbl)}</div>
+  <div class="pt-date" data-today>{e(today_lbl)}</div>
   <section class="pt-hero">
     <div class="pt-hl">{hero}</div>
     <div class="pt-hr">{pick}{quin}</div>
@@ -264,7 +271,8 @@ def build() -> str:
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div></section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   <p class="note">Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
-</div>"""
+</div>
+{RELDATE_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     return str(OUT)

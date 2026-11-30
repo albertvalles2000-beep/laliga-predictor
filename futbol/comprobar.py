@@ -1,0 +1,198 @@
+"""Comprobaciones de lo que se publica: que cada dato esté al día y que cada número cuadre.
+
+Se ejecuta en cada refresco y deja el resultado en data/comprobaciones.json. Cada comprobación devuelve
+avisos de dos niveles: «error» (algo publicado es falso o incoherente y hay que corregirlo antes de
+republicar) y «aviso» (algo merece una mirada: dato viejo, diferencia grande con el mercado).
+"""
+from __future__ import annotations
+
+import json
+import sqlite3
+
+import pandas as pd
+import requests
+
+from . import config
+
+ROOT = config.ROOT
+DBS = {"Primera": ROOT / "data" / "futbol.db", "Segunda": ROOT / "data" / "segunda" / "futbol.db"}
+ESPN = {"Primera": "esp.1", "Segunda": "esp.2"}
+UA = {"User-Agent": "laliga-predictor (uso personal; comprobaciones)"}
+OUT = ROOT / "data" / "comprobaciones.json"
+
+
+def _matches(path) -> pd.DataFrame:
+    with sqlite3.connect(path) as con:
+        m = pd.read_sql("SELECT * FROM matches", con)
+    m["date"] = pd.to_datetime(m.date)
+    m["played"] = m.played.astype(bool)
+    return m
+
+
+def _table(m: pd.DataFrame) -> dict:
+    season = m[m.played].season.max()
+    st = {}
+    for r in m[m.played & (m.season == season)].itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            d = st.setdefault(t, [0, 0])
+            d[0] += 1
+            d[1] += 3 if gf > ga else (1 if gf == ga else 0)
+    return st
+
+
+def standings(out: list) -> None:
+    """Nuestra clasificación (calculada con los resultados) frente a la de ESPN, equipo a equipo."""
+    from .teams import canonical
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        ours = _table(_matches(path))
+        try:
+            js = requests.get(f"https://site.api.espn.com/apis/v2/sports/soccer/{ESPN[lg]}/standings", headers=UA, timeout=30).json()
+            entries = js["children"][0]["standings"]["entries"]
+        except Exception as ex:
+            out.append(("aviso", lg, f"No se pudo leer la clasificación de ESPN para comparar ({ex})."))
+            continue
+        bad = []
+        for en in entries:
+            S = {s["name"]: s.get("value") for s in en["stats"]}
+            t = canonical(en["team"]["displayName"])
+            pj, pts = int(S.get("gamesPlayed") or 0), int(S.get("points") or 0)
+            o = ours.get(t)
+            if o is None:
+                bad.append(f"{en['team']['displayName']} (no lo encontramos en nuestra tabla)")
+            elif (o[0], o[1]) != (pj, pts):
+                # si ESPN va un partido por delante es que falta cargar un resultado
+                bad.append(f"{t}: nosotros {o[0]} PJ / {o[1]} pts, ESPN {pj} PJ / {pts} pts")
+        if bad:
+            out.append(("error", lg, "Clasificación distinta de la oficial: " + "; ".join(bad[:6]) + ("…" if len(bad) > 6 else "")))
+        else:
+            out.append(("ok", lg, f"Clasificación igual que la de ESPN ({len(entries)} equipos)."))
+
+
+def missing_results(out: list) -> None:
+    """Partidos que ya deberían haber terminado y siguen sin resultado (saldrían como «por jugar»)."""
+    now = pd.Timestamp.now(tz="Europe/Madrid").tz_localize(None)
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        m = _matches(path)
+        t = m.time.fillna("00:00") if "time" in m else "00:00"
+        ko = pd.to_datetime(m.date.dt.strftime("%Y-%m-%d") + " " + t, errors="coerce")
+        late = m[~m.played & (ko < now - pd.Timedelta(hours=2, minutes=30)) & (ko > now - pd.Timedelta(days=10))]
+        if len(late):
+            out.append(("error", lg, "Sin resultado cargado: " + ", ".join(f"{r.home}-{r.away}" for r in late.itertuples())))
+        old = m[~m.played & (ko <= now - pd.Timedelta(days=10)) & (m.season == m.season.max())]
+        if len(old):
+            out.append(("ok", lg, "Aplazados sin fecha nueva (no salen en el panel hasta que la tengan): "
+                        + ", ".join(f"{r.home}-{r.away} ({r.date:%d/%m})" for r in old.itertuples())))
+
+
+def probabilities(out: list) -> None:
+    """Coherencia interna de la última predicción de cada partido pendiente."""
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(path) as con:
+            run = pd.read_sql("SELECT run_id FROM runs WHERE kind='live' ORDER BY created_at DESC LIMIT 1", con)
+            if run.empty:
+                continue
+            c = pd.read_sql("SELECT match_id, market, outcome, prob FROM catalog WHERE run_id=?", con, params=(run.run_id.iloc[0],))
+        errs = []
+        for mid, g in c.groupby("match_id"):
+            P = {(r.market, r.outcome): r.prob for r in g.itertuples()}
+            x = [P.get(("1X2", k)) for k in "1X2"]
+            if None in x or abs(sum(x) - 1) > 0.01:
+                errs.append(f"{mid}: 1X2 no suma 1")
+                continue
+            if any(not 0 <= v <= 1 for v in g.prob):
+                errs.append(f"{mid}: probabilidades fuera de 0-1")
+            for (mk, oc), v in P.items():   # pares complementarios
+                pair = {"sí": "no", "más": "menos"}.get(oc)
+                if pair and (mk, pair) in P and abs(v + P[(mk, pair)] - 1) > 0.01:
+                    errs.append(f"{mid}: {mk} no suma 1")
+                    break
+            d = P.get(("DOBLE", "1X"))
+            if d is not None and abs(d - (x[0] + x[1])) > 0.02:
+                errs.append(f"{mid}: doble oportunidad 1X distinta de 1+X")
+            tots = [P.get((f"TOT{k}.5", "más")) for k in range(6)]
+            tots = [v for v in tots if v is not None]
+            if any(a < b - 1e-6 for a, b in zip(tots, tots[1:])):
+                errs.append(f"{mid}: más de N goles no decrece con N")
+        if errs:
+            out.append(("error", lg, "Probabilidades incoherentes: " + "; ".join(errs[:6])))
+        else:
+            out.append(("ok", lg, f"Probabilidades coherentes en {c.match_id.nunique()} partidos (última predicción)."))
+
+
+def vs_market(out: list, tol: float = 0.15) -> None:
+    """Nuestro 1X2 frente al de las casas (sin margen). Una diferencia muy grande suele ser una baja o un
+    dato que nos falta, o un error: se avisa para revisarlo antes de publicarlo como apuesta."""
+    for lg, path in DBS.items():
+        if not path.exists():
+            continue
+        m = _matches(path)
+        with sqlite3.connect(path) as con:
+            run = pd.read_sql("SELECT run_id FROM runs WHERE kind='live' ORDER BY created_at DESC LIMIT 1", con)
+            if run.empty:
+                continue
+            c = pd.read_sql("SELECT match_id, outcome, prob FROM catalog WHERE run_id=? AND market='1X2'", con, params=(run.run_id.iloc[0],))
+        up = m[~m.played].set_index("match_id")
+        far = []
+        for mid, g in c.groupby("match_id"):
+            if mid not in up.index:
+                continue
+            r = up.loc[mid]
+            od = [r.get(f"b365_{k}") if pd.notna(r.get(f"b365_{k}")) else r.get(f"bet_{k}") for k in "hda"]
+            if any(pd.isna(o) or not o for o in od):
+                continue
+            imp = [1 / o for o in od]
+            imp = [v / sum(imp) for v in imp]
+            ours = [float(g[g.outcome == k].prob.iloc[0]) for k in "1X2"]
+            dmax = max(abs(a - b) for a, b in zip(ours, imp))
+            if dmax > tol:
+                far.append(f"{r.home}-{r.away} (nosotros {'/'.join(f'{100 * v:.0f}' for v in ours)}, mercado {'/'.join(f'{100 * v:.0f}' for v in imp)})")
+        if far:
+            out.append(("aviso", lg, "Lejos del mercado, revisar bajas y datos: " + "; ".join(far)))
+
+
+def freshness(out: list) -> None:
+    """Edad de cada fuente que se enseña en los paneles."""
+    now = pd.Timestamp.now()
+    def age_h(p):
+        return (now - pd.Timestamp.fromtimestamp(p.stat().st_mtime)).total_seconds() / 3600 if p.exists() else None
+    for name, p, lim in (("Noticias de Primera", ROOT / "data" / "news.json", 6), ("Noticias de Segunda", ROOT / "data" / "segunda" / "news.json", 12),
+                         ("Liga F", ROOT / "data" / "ligaf" / "partidos.json", 12), ("Lista de la quiniela", ROOT / "data" / "quiniela_oficial.json", 12)):
+        a = age_h(p)
+        if a is None:
+            out.append(("aviso", name, "No hay datos guardados."))
+        elif a > lim:
+            out.append(("aviso", name, f"Datos de hace {a:.0f} h (límite {lim} h)."))
+    try:
+        items = json.loads((ROOT / "data" / "news.json").read_text(encoding="utf-8"))
+        newest = max(x.get("date", "") for x in items)
+        if newest and (now - pd.Timestamp(newest)).total_seconds() > 36 * 3600:
+            out.append(("aviso", "Noticias", f"La noticia más reciente es del {newest[:16]}: puede que las fuentes no respondan."))
+    except Exception:
+        pass
+    from . import report
+    if not report.snapshot_is_current():
+        out.append(("error", "Primera", "El panel no enseña la última predicción guardada: hay que regenerarlo con `report` (sin --rapido)."))
+
+
+def run(verbose: bool = True) -> list:
+    out: list = []
+    for f in (missing_results, standings, probabilities, vs_market, freshness):
+        try:
+            f(out)
+        except Exception as ex:
+            out.append(("aviso", f.__name__, f"La comprobación falló: {ex}"))
+    OUT.write_text(json.dumps({"hecho": pd.Timestamp.now(tz="Europe/Madrid").isoformat(),
+                               "resultados": [{"nivel": a, "donde": b, "texto": c} for a, b, c in out]},
+                              ensure_ascii=False, indent=1), encoding="utf-8")
+    if verbose:
+        for a, b, c in out:
+            print(f"{ {'error': '✗', 'aviso': '!', 'ok': '✓'}[a] } [{b}] {c}")
+        n = sum(1 for a, _, _ in out if a == "error")
+        print(f"\n{n} errores · {sum(1 for a, _, _ in out if a == 'aviso')} avisos")
+    return out
