@@ -501,37 +501,36 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 @media (max-width: 960px) { .mban { padding: 16px; gap: 10px; } .mban .mbt { flex-direction: column; text-align: center; gap: 6px; } .mban .mbt.a { flex-direction: column; text-align: center; }
   .mban .mbt .cr { width: 48px; height: 48px; } .mban .msc { font-size: 32px; } .hero .hmid { position: static; transform: none; grid-column: 1 / -1; margin: 8px 0; }
   .hero .t { flex-direction: column; gap: 6px; text-align: center; } .hero .t.r { flex-direction: column-reverse; text-align: center; justify-content: center; } .hero .t .cr { width: 44px; height: 44px; } .hero .t b { font-size: 16px; } }
-.stadium { display: block; padding: 18px; color: #fff; text-decoration: none;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, transparent 2px 6px), linear-gradient(var(--tc), var(--tc));
-  box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), inset 0 0 30px rgba(0,0,0,.35); }
+.stadium { display: block; padding: 46px 52px; color: #fff; text-decoration: none; position: relative;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.20) 0 2px, transparent 2px 7px), linear-gradient(var(--tc), var(--tc));
+  box-shadow: inset 0 0 0 6px rgba(0,0,0,.35), inset 0 0 60px rgba(0,0,0,.45); }
+.stadium::before, .stadium::after { content: ""; position: absolute; left: 50%; width: 120px; height: 10px; transform: translateX(-50%); background: rgba(0,0,0,.45); }
+.stadium::before { top: 18px; } .stadium::after { bottom: 18px; }
 .stadium:hover .hero { filter: brightness(1.04); }
 .stadium:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .stadium .hero { box-shadow: 0 0 0 3px rgba(0,0,0,.25); }
 .hero .t .cr { background: transparent !important; padding: 0 !important; box-shadow: none !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
 .mban .mbt .cr { background: transparent !important; padding: 0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
-.hero .hhit { max-width: 280px; text-transform: none; font-size: 13px; letter-spacing: 0; line-height: 1.3; }
+.hero .hhit { display: grid; text-align: center; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .02em; padding: 4px 12px; }
+.hero .hhit small { font: 700 10.5px var(--display); letter-spacing: .08em; opacity: .8; }
 .hit { text-transform: none; letter-spacing: 0; font-size: 11.5px; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 960px) { .stadium { padding: 10px; } }
-.mcheck { background: var(--surface); border: 1px solid var(--line); margin-top: 18px !important; }
-.mc-head { padding: 12px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 4px; }
-.mc-head h3 { margin: 0; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); letter-spacing: .03em; }
-.mc-head p { margin: 0; font-size: 14px; color: var(--fg); }
-.mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-.mc-card { padding: 14px 16px; display: grid; gap: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.mc-top { display: flex; justify-content: space-between; gap: 8px; font: 500 12px var(--body); color: var(--muted); }
-.mc-top i { font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; }
-.mc-card.up .mc-top i { background: #e3f1e8; color: var(--good); } .mc-card.down .mc-top i { background: #fbe9e7; color: var(--bad); } .mc-card.eq .mc-top i { background: #eef1f4; color: var(--muted); }
-.mc-num { font-size: 13px; color: var(--muted); } .mc-num b { font: 700 30px/1 var(--display); color: var(--navy); margin-right: 4px; }
-.mc-bar { position: relative; height: 8px; background: #e6eaee; }
-.mc-bar span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
-.mc-card.up .mc-bar span { background: var(--good); } .mc-card.down .mc-bar span { background: var(--bad); }
-.mc-bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--fg); transform: translateX(-1px); }
-.mc-exp { font-size: 12px; color: var(--muted); }
-.mc-sor { padding: 12px 16px; border-bottom: 1px solid var(--line); }
-.mc-sor h4 { margin: 0 0 6px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.mc-sor ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.mc-sor li { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13.5px; } .mc-sor li span { color: var(--muted); }
-.mc-note { margin: 0; padding: 10px 16px; font-size: 12px; color: var(--muted); }
+@media (max-width: 960px) { .stadium { padding: 20px 14px; } .stadium::before, .stadium::after { display: none; } }
+.np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
+.np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+.np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
+.np-lead { margin: 0 0 14px; font: 400 16px/1.5 Georgia, "Times New Roman", serif; color: #2a3540; max-width: 68ch; }
+.np-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border-top: 1px solid var(--navy); border-bottom: 1px solid var(--navy); }
+.np-box div { padding: 10px 12px; display: grid; gap: 1px; } .np-box div + div { border-left: 1px solid var(--line); }
+.np-box b { font: 700 34px/1 var(--display); color: var(--navy); } .np-box b small { font-size: 18px; color: var(--muted); }
+.np-box span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; } .np-box em { font-style: normal; font-size: 12px; color: var(--muted); }
+.np-sor { margin-top: 12px; } .np-sor h4 { margin: 0 0 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.np-sor ul { list-style: none; margin: 0; padding: 0; } .np-sor li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted var(--line-2); font-size: 14px; }
+.np-sor li span { font: 700 14px var(--display); color: var(--bad); }
+.np-foot { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); }
+.stadium { cursor: pointer; }
+.hero .foot a.hl { color: #fff; text-decoration: none; position: relative; z-index: 4; }
+.hero .foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
+.hero .foot a.hl:hover { text-decoration: underline; text-decoration-color: var(--sky); }
 """
 
 
@@ -906,9 +905,9 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -
             pred = "1X2"[int(np.argmax(probs))]
             real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
             ok = pred == real
-            who = {"1": home, "X": "empate", "2": away}[pred]
-            mid += (f"<span class='hit {'yes' if ok else 'no'}' title='Lo más probable según el modelo: {e(who)} ({pct(max(probs))})'>"
-                    f"{'✓' if ok else '✗'} dábamos {e(who if pred == 'X' else 'gana ' + who)}</span>")
+            who = {"1": home, "X": "Empate", "2": away}[pred]
+            mid += (f"<span class='hit {'yes' if ok else 'no'}' title='Nuestro pronóstico: {e(who)} ({pct(max(probs))})'>"
+                    f"{e(who)} {pct(max(probs))} {'✓' if ok else '✗'}</span>")
         cls = " done"
     elif probs and all(v == v for v in probs):
         k = int(np.argmax(probs))
@@ -957,7 +956,7 @@ def _headline(home: str, away: str) -> str:
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 1, "crisis": 1}
     cands = [x for x in items if x.get("team") in (home, away) and x.get("date", "") >= lim and x.get("title")]
     cands.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
-    return cands[0]["title"] if cands else ""
+    return (cands[0]["title"], cands[0].get("link") or "") if cands else ("", "")
 
 
 FEATURED = config.DATA_DIR / "partido_jornada.json"
@@ -1011,9 +1010,9 @@ def hero_html(x: dict | None, res: dict) -> str:
         if ok_p:
             pred = "1X2"[int(np.argmax(p))]
             real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
-            who = {"1": f"ganaba el {home}", "X": "empate", "2": f"ganaba el {away}"}[pred]
-            mid_html += (f"<div class='hhit {'yes' if pred == real else 'no'}'>{'✓ Acertamos' if pred == real else '✗ Fallamos'}: "
-                         f"lo más probable era que {e(who) if pred != 'X' else 'hubiera empate'} ({pct(max(p))})</div>")
+            who = {"1": home, "X": "Empate", "2": away}[pred]
+            mid_html += (f"<div class='hhit {'yes' if pred == real else 'no'}'><small>{'Pronóstico cumplido' if pred == real else 'Pronóstico fallido'}</small>"
+                         f"{e(who)} · {pct(max(p))}</div>")
         lh_ = la_ = ""
         when = "Final · " + when
     else:
@@ -1033,20 +1032,26 @@ def hero_html(x: dict | None, res: dict) -> str:
             if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
                 bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
     prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
-    last = (f"{e(prev_m.iloc[0].home)} {int(prev_m.iloc[0].fthg)}-{int(prev_m.iloc[0].ftag)} {e(prev_m.iloc[0].away)} · {prev_m.iloc[0].date:%m/%Y}"
-            if len(prev_m) else "Sin precedentes recientes")
-    news = _headline(home, away)
+    if len(prev_m):
+        pm = prev_m.iloc[0]
+        txt = f"{e(pm.home)} {int(pm.fthg)}-{int(pm.ftag)} {e(pm.away)} · {pm.date:%m/%Y}"
+        in_arch = int(str(pm.season)[:4]) >= config.FIRST_BACKTEST_SEASON
+        last = (f"<a class='hl' href='#a/{e(pm.match_id)}'>{txt} <span>Ver partido →</span></a>" if in_arch else txt)
+    else:
+        last = "Sin precedentes recientes"
+    news, link = _headline(home, away)
     cells = ([("Bajas", "; ".join(bj) or "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
     if news:
-        cells.append(("En la prensa", f"«{e(news)}»"))
+        cells.append(("En la prensa", (f"<a class='hl' href='{e(link)}' target='_blank' rel='noopener'>«{e(news)}» <span>Leer →</span></a>"
+                                       if link.startswith("http") else f"«{e(news)}»")))
     foot = "".join(f"<div><small>{k_}</small>{v_}</div>" for k_, v_ in cells)
     ball = "" if score is not None else f'<i class="ball" style="left:{pos:.1f}%"></i>'
-    return f"""<a class="stadium" href="#{x['sid']}" style="--tc:{crests.color(home)}" aria-label="Ver la ficha de {e(home)} - {e(away)}"><section class="hero{' played' if score is not None else ''}"><span class="cc"></span><span class="ar l"></span><span class="ar r"></span>{ball}
+    return f"""<div class="stadium" data-href="#{x['sid']}" role="link" tabindex="0" style="--tc:{crests.color(home)}" aria-label="Ver la ficha de {e(home)} - {e(away)}"><section class="hero{' played' if score is not None else ''}"><span class="cc"></span><span class="ar l"></span><span class="ar r"></span>{ball}
 <div class="in2"><div class="lab"><span>Partido de la jornada</span><span>{e(when)}</span></div>
 <div class="t">{crests.img(home, 64)}<div><b>{e(home)}</b><em>{lh_}</em></div></div>
 <div class="t r"><div><b>{e(away)}</b><em>{la_}</em></div>{crests.img(away, 64)}</div>
 {f'<div class="hmid">{mid_html}</div>' if mid_html else ''}
-<div class="foot" style="grid-template-columns:repeat({len(cells)},1fr)">{foot}</div></div></section></a>"""
+<div class="foot" style="grid-template-columns:repeat({len(cells)},1fr)">{foot}</div></div></section></div>"""
 
 
 def pick_of_day(prev: list) -> str:
@@ -1071,51 +1076,53 @@ def pick_of_day(prev: list) -> str:
 
 
 def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
-    """Cómo nos va la jornada: cada tipo de pronóstico con lo acertado frente a lo esperado (barra con marca),
-    una frase de lectura y los resultados que no esperábamos."""
+    """La jornada contada como en un diario: titular, entradilla y la caja de números (acertado y esperado)."""
     from . import jornadas
     rr = R[R.jornada == md] if R is not None and not R.empty else pd.DataFrame()
     S = jornadas.summarize(rr) if not rr.empty else {}
     if not S:
         return ""
-    items = [("Ganó el favorito", "partidos", S["fav_ok"], S["partidos"], S["fav_exp"]),
-             ("Tesis del analista", "tesis", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
-             ("Combinadas del partido", "combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]),
-             ("Apuestas seguras", "apuestas", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])]
-    items = [x for x in items if x[3]]
-    def state(ok, ex):
-        return "up" if ok - ex >= 1 else ("down" if ex - ok >= 1 else "eq")
-    cards = ""
-    for lab, unit, ok, n, ex in items:
-        st = state(ok, ex)
-        word = {"up": "Mejor de lo esperado", "down": "Peor de lo esperado", "eq": "Lo esperado"}[st]
-        cards += (f"<div class='mc-card {st}'><div class='mc-top'><span>{lab}</span><i>{word}</i></div>"
-                  f"<div class='mc-num'><b>{ok}</b> de {n} {unit}</div>"
-                  f"<div class='mc-bar'><span style='width:{100 * ok / n:.0f}%'></span><em style='left:{min(100, 100 * ex / n):.0f}%' title='Lo esperado'></em></div>"
-                  f"<div class='mc-exp'>Lo esperado: {ex:.1f}".replace(".", ",") + "</div></div>")
-    ups = [x[0].lower() for x in items if state(x[2], x[4]) == "up"]
-    downs = [x[0].lower() for x in items if state(x[2], x[4]) == "down"]
-    eqs = [x[0].lower() for x in items if state(x[2], x[4]) == "eq"]
-    join = lambda xs: (", ".join(xs[:-1]) + " y " + xs[-1]) if len(xs) > 1 else (xs[0] if xs else "")
-    parts = []
-    if eqs:
-        parts.append(f"{join(eqs).capitalize()}: como se esperaba")
-    if ups:
-        parts.append(f"{join(ups)}: por encima")
-    if downs:
-        parts.append(f"{join(downs)}: por debajo")
-    lead = ("; ".join(parts) + ".") if parts else ""
-    if S["partidos"] < 6:
-        lead += f" Con {S['partidos']} partidos, las diferencias son sobre todo azar."
+    fav_d = S["fav_ok"] - S["fav_exp"]
+    seg_all = S["seguros_n"] and S["seguros_ok"] == S["seguros_n"]
+    # favoritos que fallaron y que cumplieron (de las filas jugadas)
+    fell, held = [], []
+    for x in J.get("done", []):
+        i = x.get("info") or {}
+        p, sc = i.get("p"), i.get("score")
+        if not p or sc is None or not all(v == v for v in p):
+            continue
+        k = int(np.argmax(p))
+        fav = [i["home"], None, i["away"]][k]
+        if fav is None:
+            continue
+        won = (sc[0] > sc[1]) if k == 0 else (sc[1] > sc[0])
+        (held if won else fell).append(fav)
+    if fav_d <= -1:
+        head = "Jornada de sorpresas" if len(fell) >= 2 else "Al favorito le costó"
+    elif fav_d >= 1:
+        head = "Los favoritos no perdonan"
+    else:
+        head = "Jornada sin sobresaltos"
+    if seg_all:
+        head += ": pleno en las apuestas seguras"
+    lead = []
+    if held:
+        lead.append(f"{' y '.join(held[:2])} cumpli{'eron' if len(held[:2]) > 1 else 'ó'} como favorito")
+    if fell:
+        lead.append(f"{', '.join(fell[:-1]) + ' y ' + fell[-1] if len(fell) > 1 else fell[0]} se dej{'aron' if len(fell) > 1 else 'ó'} los puntos que le{'s' if len(fell) > 1 else ''} dábamos")
+    lead = ("; ".join(lead) + ". ") if lead else ""
+    lead += f"Las tesis del analista se cumplieron en {S['tesis_ok']} de {S['tesis_n']}." if S["tesis_n"] else ""
+    nums = [("Favoritos", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Tesis", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
+            ("Combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]), ("Seguras", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])]
+    box = "".join(f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {ex:.1f}</em></div>".replace(".", ",", 1) if False else
+                  f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {str(round(ex, 1)).replace('.', ',')}</em></div>"
+                  for lab, ok, n, ex in nums if n)
     sor = [x for x in S["sorpresas"] if x["p_real"] < 0.35]
-    sor_html = ""
-    if sor:
-        li = "".join(f"<li><b>{e(x['partido'])}</b><span>a ese resultado le dábamos un {pct(x['p_real'])}</span></li>" for x in sor)
-        sor_html = f"<div class='mc-sor'><h4>Lo que no esperábamos</h4><ul>{li}</ul></div>"
-    return (f"<section class='mcheck'><div class='mc-head'><h3>Cómo nos va la jornada</h3><p>{e(lead)}</p></div>"
-            f"<div class='mc-grid'>{cards}</div>{sor_html}"
-            "<p class='mc-note'>Cada barra es lo acertado; la raya, lo que cabía esperar según las probabilidades que dimos antes de cada partido. "
-            "Solo cuentan pronósticos emitidos antes del inicio.</p></section>")
+    sor_html = "".join(f"<li>{e(x['partido'])}<span>{pct(x['p_real'])}</span></li>" for x in sor)
+    return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
+            f"<div class='np-box'>{box}</div>"
+            f"{('<div class=np-sor><h4>Resultados que no esperábamos</h4><ul>' + sor_html + '</ul></div>') if sor_html else ''}"
+            f"<p class='np-foot'>Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
 
 
 def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
@@ -1893,6 +1900,16 @@ def misses_table(mi: pd.DataFrame) -> str:
 
 
 JORNADAS_JS = r"""
+<script>
+document.addEventListener("click", ev => {
+  const st = ev.target.closest(".stadium"); if (!st || ev.target.closest("a")) return;
+  location.hash = st.dataset.href;
+});
+document.addEventListener("keydown", ev => {
+  const st = ev.target.closest && ev.target.closest(".stadium");
+  if (st && ev.target === st && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); location.hash = st.dataset.href; }
+});
+</script>
 <script>
 (() => {
   const sel = document.getElementById("jsel"); if (!sel) return;
