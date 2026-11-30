@@ -47,7 +47,7 @@ STADIUM = {
     # Segunda
     "Albacete": ("Estadio Carlos Belmonte", "Estadio Carlos Belmonte"),
     "Almería": ("Estadio de los Juegos Mediterráneos", "Estadio de los Juegos Mediterráneos"),
-    "Andorra": ("Estadio Nacional de Andorra", "Estadi Nacional (Andorra)"),
+    "Andorra": ("Estadio Nacional de Andorra", "Estadi Nacional"),
     "Burgos": ("Estadio Municipal de El Plantío", "Estadio Municipal de El Plantío"),
     "Castellón": ("Estadio Castalia", "Estadio Castalia"),
     "Celta B": ("Estadio de Balaídos", "Balaídos"),  # el Celta Fortuna juega en Balaídos en Segunda

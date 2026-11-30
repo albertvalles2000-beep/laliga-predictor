@@ -417,13 +417,16 @@ def cmd_refrescar(args):
     print("\nPaneles cambiados (republicar): " + (", ".join(f"{f} → {config.PANEL_URLS[PANELES[f]]}" for f in changed) or "ninguno"))
     if fotos_new:
         names = [f.rsplit("/", 1)[-1] for f in fotos_new]
-        print("Fotos nuevas: republica estos paneles (aunque no hayan cambiado) añadiendo a files las fotos que usan:")
+        lines = []
         for panel, key in PANELES.items():
             html_ = (config.ROOT / panel).read_text(encoding="utf-8") if (config.ROOT / panel).exists() else ""
             uses = [n for n in names if f"fotos/{n}" in html_]
             if uses:
                 base = panel.rsplit("/", 1)[0]
-                print(f"  {config.PANEL_URLS[key]}: " + ", ".join(f"\"fotos/{n}\": \"{base}/fotos/{n}\"" for n in uses))
+                lines.append(f"  {config.PANEL_URLS[key]}: " + ", ".join(f"\"fotos/{n}\": \"{base}/fotos/{n}\"" for n in uses))
+        if lines:
+            print("Fotos nuevas: republica estos paneles (aunque no hayan cambiado) añadiendo a files las fotos que usan:")
+            print("\n".join(lines))
     if fallos or any(a == "error" for a, _, _ in res):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
 
