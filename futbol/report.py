@@ -626,6 +626,22 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .proj td.pc.d { background: rgba(192,57,43,var(--a)); color: #fff; }
 .tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .proj td.pc.lt { color: var(--fg); }
+.facts2 .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.facts2 h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); }
+.facts2 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.facts2 li { font-size: 14px; padding-left: 12px; border-left: 3px solid var(--accent); line-height: 1.35; }
+.press ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.press li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; line-height: 1.35; }
+.press li a { color: var(--fg); text-decoration: none; font-weight: 500; } .press li a:hover { color: var(--accent); text-decoration: underline; }
+.press small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.surp { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--bad); padding: 14px 18px; }
+.surp h3 { margin: 0 0 8px; font: 700 18px var(--display); text-transform: uppercase; color: var(--bad); letter-spacing: .02em; }
+.surp ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; }
+.surp li { display: grid; gap: 2px; } .surp small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.surp b { font: 500 16px/1.3 var(--body); color: var(--fg); }
+.pb-o.real { background: var(--navy); } .pb-o.real b, .pb-o.real small, .pb-o.real span { color: #fff; }
+.pb-o i { font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--sky); margin-top: 4px; }
+@media (max-width: 760px) { .facts2 .f2 { grid-template-columns: 1fr; } }
 """
 
 
@@ -1427,6 +1443,161 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
     return "".join(out)
 
 
+def team_facts(team: str, before, venue: str = "") -> list[str]:
+    """Datos de racha del equipo antes del partido, en frases cortas (los más llamativos primero)."""
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return []
+    g = m[m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date")
+    if g.empty:
+        return []
+    seq = []
+    for x in g.itertuples():
+        gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
+        seq.append((gf, ga, x.home == team, x.season))
+    def run(cond, s_=seq):
+        n = 0
+        for t in reversed(s_):
+            if not cond(t):
+                break
+            n += 1
+        return n
+    facts = []
+    c = run(lambda t: t[0] >= t[1])
+    if c >= 3:
+        facts.append((c, f"Lleva {c} partidos sin perder"))
+    c = run(lambda t: t[0] > t[1])
+    if c >= 3:
+        facts.append((c + 1, f"Encadena {c} victorias seguidas"))
+    c = run(lambda t: t[0] <= t[1])
+    if c >= 3:
+        facts.append((c, f"Lleva {c} partidos sin ganar"))
+    c = run(lambda t: t[0] < t[1])
+    if c >= 3:
+        facts.append((c + 1, f"Viene de {c} derrotas seguidas"))
+    c = run(lambda t: t[0] > 0)
+    if c >= 4:
+        facts.append((c - 1, f"Ha marcado en sus últimos {c} partidos"))
+    c = run(lambda t: t[0] == 0)
+    if c >= 2:
+        facts.append((c + 1, f"No marca desde hace {c} partidos"))
+    c = run(lambda t: t[1] > 0)
+    if c >= 5:
+        facts.append((c - 2, f"Ha encajado en los últimos {c} partidos"))
+    c = run(lambda t: t[1] == 0)
+    if c >= 2:
+        facts.append((c + 1, f"{c} partidos seguidos sin encajar"))
+    cur = seq[-1][3]
+    if venue in ("home", "away"):
+        vs = [t for t in seq if t[3] == cur and t[2] == (venue == "home")]
+        if len(vs) >= 3:
+            w = sum(t[0] > t[1] for t in vs); d_ = sum(t[0] == t[1] for t in vs); l_ = sum(t[0] < t[1] for t in vs)
+            pl = lambda n, a, b: f"{n} {a if n == 1 else b}"
+            facts.append((1.5, f"{'En casa' if venue == 'home' else 'Fuera'} esta temporada: {pl(w, 'victoria', 'victorias')}, "
+                               f"{pl(d_, 'empate', 'empates')} y {pl(l_, 'derrota', 'derrotas')}"))
+    last5 = seq[-5:]
+    gf5, ga5 = sum(t[0] for t in last5), sum(t[1] for t in last5)
+    facts.append((1, f"Últimos 5 partidos: {int(gf5)} goles a favor y {int(ga5)} en contra"))
+    lx = g.iloc[-1]
+    gf_, ga_ = (lx.fthg, lx.ftag) if lx.home == team else (lx.ftag, lx.fthg)
+    rival = lx.away if lx.home == team else lx.home
+    verb = "Ganó" if gf_ > ga_ else ("Empató" if gf_ == ga_ else "Perdió")
+    facts.append((2.2, f"{verb} {int(gf_)}-{int(ga_)} {'al' if gf_ > ga_ else 'con el' if gf_ == ga_ else 'ante el'} {rival} en su último partido"))
+    try:
+        ps = db.load_table("player_stats")
+        ids = set(m[(m.season == cur) & m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].match_id)
+        gs = ps[ps.match_id.isin(ids) & (ps.team == team)].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        if len(gs) and gs.iloc[0] >= 2:
+            facts.append((2.1, f"Su máximo goleador: {gs.index[0]}, con {int(gs.iloc[0])} goles"))
+    except Exception:
+        pass
+    return [f for _, f in sorted(facts, key=lambda x: -x[0])[:5]]
+
+
+def facts_html(home: str, away: str, before) -> str:
+    from . import crests
+    H, A = team_facts(home, before, "home"), team_facts(away, before, "away")
+    if not H and not A:
+        return ""
+    m = MATCHES_REF.get("m")
+    hh = m[m.played & (m.date < pd.Timestamp(before)) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(5)
+    if len(hh) >= 2:
+        wh = sum(1 for x in hh.itertuples() if (x.fthg > x.ftag and x.home == home) or (x.ftag > x.fthg and x.away == home))
+        wa = sum(1 for x in hh.itertuples() if (x.fthg > x.ftag and x.home == away) or (x.ftag > x.fthg and x.away == away))
+        v = lambda n: f"{n} victoria" if n == 1 else f"{n} victorias"
+        H.append(f"Contra el {away}: {v(wh)} en los últimos {len(hh)} enfrentamientos")
+        A.append(f"Contra el {home}: {v(wa)} en los últimos {len(hh)} enfrentamientos")
+    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul></div>")
+    return f"<div class='panel facts2'><h3>Lo que hay que saber</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
+
+
+def press_html(home: str, away: str, n: int = 6) -> str:
+    """Las noticias más relevantes de la semana de los dos equipos, con enlace."""
+    import json as _json
+    from . import crests
+    try:
+        items = _json.loads((config.ROOT / "data" / "news.json").read_text())
+    except Exception:
+        return ""
+    lim = (pd.Timestamp.now() - pd.Timedelta(days=9)).strftime("%Y-%m-%d")
+    pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 2, "crisis": 2, "rotaciones": 1}
+    c = [x for x in items if x.get("team") in (home, away) and x.get("date", "") >= lim and x.get("title")]
+    c.sort(key=lambda x: (max([pri.get(s_, 0) for s_ in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
+    seen, out = set(), []
+    for x in c:
+        k = x["title"][:60]
+        if k in seen:
+            continue
+        seen.add(k)
+        tag = ", ".join(x.get("signals") or [])
+        link = x.get("link") or ""
+        t = f"«{e(x['title'])}»"
+        out.append(f"<li>{crests.img(x['team'], 18)}<div>{(f'<a href={chr(39)}{e(link)}{chr(39)} target=_blank rel=noopener>{t}</a>' if link.startswith('http') else t)}"
+                   f"<small>{e(x.get('source', ''))} · {pd.Timestamp(x['date']):%d/%m}{(' · ' + e(tag)) if tag else ''}</small></div></li>")
+        if len(out) >= n:
+            break
+    return f"<div class='panel press'><h3>En la prensa esta semana</h3><ul>{''.join(out)}</ul></div>" if out else ""
+
+
+def surprises_html(mid: str, d: dict | None, home: str, away: str, score) -> str:
+    """Las sorpresas del partido: lo que pasó y le dábamos poca probabilidad."""
+    items = []
+    if d:
+        pr = d.get("prob_resultado")
+        if pr is not None and pr < 0.4:
+            res = "el empate" if score[0] == score[1] else f"la victoria del {home if score[0] > score[1] else away}"
+            items.append((pr, f"Le dábamos un {pct(pr)} a {res}", "El resultado"))
+    try:
+        from . import errores
+        R = errores.records(MATCHES_REF["m"])
+        R = R[(R.match_id == mid) & (R.stat != "1X2")]
+        for x in R.itertuples():
+            if x.z == x.z and abs(x.z) >= 1.6:
+                items.append((0.1 / abs(x.z), f"{x.nombre}: esperábamos {x.esperado:.1f} y fueron {x.real:g}".replace(".", ","), "Estadística"))
+    except Exception:
+        pass
+    if d:
+        for t in d.get("sorpresas", [])[:3]:
+            items.append((0.5, t, "Mercado"))
+    if not items:
+        return ""
+    items.sort(key=lambda x: x[0])
+    li = "".join(f"<li><small>{e(k)}</small><b>{e(t)}</b></li>" for _, t, k in items[:6])
+    return f"<div class='surp'><h3>Las sorpresas</h3><ul>{li}</ul></div>"
+
+
+def played_block(home: str, away: str, p, score) -> str:
+    from . import crests
+    if not p:
+        return ""
+    real = 0 if score[0] > score[1] else (1 if score[0] == score[1] else 2)
+    cells = ""
+    for i, (lab, name, crest) in enumerate((("1", home, crests.img(home, 30)), ("X", "Empate", ""), ("2", away, crests.img(away, 30)))):
+        cells += (f"<div class='pb-o{' real' if i == real else ''}'>{crest}<span>{lab}</span><b>{pct(p[i])}</b><small>{e(name)}</small>"
+                  f"{'<i>Lo que pasó</i>' if i == real else ''}</div>")
+    return f"<div class='pb'><div class='pb-1x2'>{cells}</div><div class='pb-foot'><span>Probabilidades que dimos antes del partido</span></div></div>"
+
+
 def standings_html(matches: pd.DataFrame) -> str:
     """Clasificación de la temporada en curso con escudos y zonas."""
     from . import crests
@@ -1812,8 +1983,8 @@ def match_views(res) -> tuple[str, str]:
     {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
     {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid">
-      <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}</div>
-      <div class="dcol">{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
+      <div class="dcol">{facts_html(r.home, r.away, r.date)}{compare_html(r.home, r.away, r.date, lh, la)}</div>
+      <div class="dcol">{press_html(r.home, r.away)}{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
     </div>
     <div class="panel pp-panel">
       {bj_html}
@@ -2199,16 +2370,31 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
                              f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
                 body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
+        sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='msc'>{e(status)}</span>", f"{fdate(r.date)} · Jornada {int(r.matchday)}")}
-  <div class="dhead">{reviewed_html(r)}</div>
-  {compare_html(r.home, r.away, r.date)}
-  {cronica_html(r)}
-  <div class="dgrid"><div class="dcol"><div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div></div>
-    <div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div>{lessons_html(r)}</div></div>
-  {combos_played_html(r.match_id, matches) if not config.SEGUNDA else ''}
-  {f'<div class="arch-embed" data-mid="{e(r.match_id)}"></div>' if r.played else ''}
+  <nav class="fnav" role="tablist" aria-label="Secciones del partido">
+    <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
+    <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
+    <button type="button" data-ft="datos" aria-selected="false">Pronósticos</button>
+    {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
+  </nav>
+  <div class="ftab" data-ft="resumen">
+    {played_block(r.home, r.away, d["pred_1x2"] if d else None, sc_) if sc_ else ''}
+    {surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}
+    {ficha_extra(r.home, r.away, r.match_id)}
+    <div class="dgrid"><div class="dcol">{compare_html(r.home, r.away, r.date)}</div><div class="dcol">{facts_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div></div>
+  </div>
+  <div class="ftab" data-ft="cronica" hidden>
+    {cronica_html(r)}
+    <div class="dgrid"><div class="dcol"><div class="panel"><h3>Previa del analista y sus tesis</h3>{analyst_html(doc, aum)}</div></div><div class="dcol">{lessons_html(r)}</div></div>
+  </div>
+  <div class="ftab" data-ft="datos" hidden>
+    <div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div>
+    {combos_played_html(r.match_id, matches) if not config.SEGUNDA else ''}
+  </div>
+  {f'<div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div>' if r.played else ''}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)
@@ -2429,6 +2615,8 @@ document.addEventListener("click", ev => {
   const d = b.closest(".detail");
   d.querySelectorAll(".fnav button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
   d.querySelectorAll(".ftab").forEach(t => { t.hidden = t.dataset.ft !== b.dataset.ft; });
+  const emb = d.querySelector(".ftab:not([hidden]) .arch-embed");
+  if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
 });
 </script>
 <script>
