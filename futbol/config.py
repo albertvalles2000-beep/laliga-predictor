@@ -65,5 +65,5 @@ PREPARTIDO_TRIGGER = "trig_01J1kkB2ksKXhEQeVsCBQhRK"
 # Tarea "revisar" del botón de los partidos jugados: resultado, recap, autopsia, crónica y panel
 REVISAR_TRIGGER = "trig_01BRrHuLcj2PdScS5nnDCeqk"
 PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u",
-              "q": "https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ"}
+              "q": "https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ", "f": "https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD"}
 PANEL_URL = PANEL_URLS.get(LIGA, "")

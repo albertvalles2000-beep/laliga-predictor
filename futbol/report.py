@@ -832,7 +832,7 @@ def league_switch(current: str) -> str:
     return "".join(
         (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == current else
          (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
-        for lg, name in (("1", "Primera"), ("2", "Segunda"), ("q", "Quiniela")))
+        for lg, name in (("1", "Primera"), ("2", "Segunda"), ("q", "Quiniela"), ("f", "Liga F")))
 
 
 def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
