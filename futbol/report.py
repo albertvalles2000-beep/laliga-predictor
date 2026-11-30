@@ -1361,7 +1361,7 @@ jornadas, el resultado depende mucho de la suerte.</p>
             acc = (d.result == "win").mean()
             roi = d.profit.sum() / nb
             lines_txt.append(f"<li><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i><b>{e(g_)}</b>: aciertan el {100 * acc:.0f} % "
-                             f"con cuota media {d.odds.mean():.2f}; a la larga, {'ganan' if roi > 0 else 'pierden'} un {abs(100 * roi):.1f} % de lo apostado.</li>")
+                             f"con cuota media {_c(d.odds.mean())}; a la larga, {"ganan" if roi > 0 else "pierden"} un {f"{abs(100 * roi):.1f}".replace(".", ",")} % de lo apostado.</li>")
         xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
         out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
 <p class="lead2">Simulación jornada a jornada: cada temporada se pronostica solo con lo que se sabía antes de cada partido, y se apuesta
@@ -1701,17 +1701,25 @@ def facts_html(home: str, away: str, before) -> str:
     return f"<div class='panel facts2'><h3>Lo que hay que saber</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
 
 
+def _league_teams() -> list[str]:
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return []
+    cur = m[m.season == m.season.max()]
+    return sorted(set(cur.home) | set(cur.away))
+
+
 def press_html(home: str, away: str, n: int = 6) -> str:
     """Las noticias más relevantes de la semana de los dos equipos, con enlace."""
     import json as _json
     from . import crests
     try:
-        items = _json.loads((config.ROOT / "data" / "news.json").read_text())
+        items = _json.loads((config.DATA_DIR / "news.json").read_text())
     except Exception:
         return ""
-    lim = (pd.Timestamp.now() - pd.Timedelta(days=9)).strftime("%Y-%m-%d")
+    from . import news as _news
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 2, "crisis": 2, "rotaciones": 1}
-    c = [x for x in items if x.get("team") in (home, away) and x.get("date", "") >= lim and x.get("title")]
+    c = _news.relevant(items, home, away, days=7, all_teams=_league_teams())
     c.sort(key=lambda x: (max([pri.get(s_, 0) for s_ in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     seen, out = set(), []
     for x in c:
@@ -1823,12 +1831,12 @@ def _headline(home: str, away: str) -> str:
     """Titular de la semana más relevante para el partido (noticias ya recogidas)."""
     import json as _json
     try:
-        items = _json.loads((config.ROOT / "data" / "news.json").read_text())
+        items = _json.loads((config.DATA_DIR / "news.json").read_text())
     except Exception:
         return ""
-    lim = (pd.Timestamp.now() - pd.Timedelta(days=8)).strftime("%Y-%m-%d")
+    from . import news as _news
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 1, "crisis": 1}
-    cands = [x for x in items if x.get("team") in (home, away) and x.get("date", "") >= lim and x.get("title")]
+    cands = _news.relevant(items, home, away, days=7, all_teams=_league_teams())
     cands.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     return (cands[0]["title"], cands[0].get("link") or "") if cands else ("", "")
 
@@ -1967,9 +1975,29 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
 <div class="st-t">{crests.img(away, 72)}<b>{e(away)}</b><em>{la_}</em></div></div></div>{foot_html}</div>"""
 
 
+def best_bet(match_ids: list) -> dict | None:
+    """Selección de la jornada entre los partidos por jugar: la más probable de las que compensan a la cuota
+    de bet365 (real si la hay; si no, la estimada). Si ninguna compensa, la más probable marcada como tal."""
+    sp = (RES_REF.get("res") or {}).get("safe")
+    if sp is None or sp.empty:
+        return None
+    sp = sp[sp.match_id.isin(set(match_ids)) & (sp.prob >= 0.55)]
+    if sp.empty:
+        return None
+    val = sp[sp.odds >= sp.fair]
+    x = (val if len(val) else sp).sort_values("prob", ascending=False).iloc[0]
+    t = RES_REF["res"]["target"].set_index("match_id")
+    return {"mid": x.match_id, "home": t.loc[x.match_id, "home"], "away": t.loc[x.match_id, "away"],
+            "label": _sel_label(x.market, x.outcome), "prob": float(x.prob), "fair": float(x.fair), "odds": float(x.odds),
+            "real": x.odds_src == "real", "value": bool(len(val)), "sid": slug(x.match_id)}
+
+
+def _c(v: float) -> str:
+    return f"{v:.2f}".replace(".", ",")
+
+
 def pick_of_day(prev: list) -> str:
-    """Nuestra apuesta de la jornada: la selección «segura» con más probabilidad (Primera) o el signo
-    más claro para la quiniela (Segunda)."""
+    """Primera: la apuesta de la jornada (ver best_bet). Segunda: el signo más claro para la quiniela."""
     up = [x for x in prev if x[2] == x[2]]
     if not up:
         return ""
@@ -1978,14 +2006,15 @@ def pick_of_day(prev: list) -> str:
         k = int(np.argmax([x[2], x[3], x[4]]))
         return (f"<div class='potd'><span class='pl'>Fijo de la jornada</span><span class='pv'>{e(x[0])} – {e(x[1])}: "
                 f"<b>{'1X2'[k]}</b></span><span class='pp'>{pct(max(x[2], x[3], x[4]))}</span></div>")
-    c = [x for x in up if x[7] is not None]
-    if not c:
+    b = best_bet([x[5] for x in up])
+    if not b:
         return ""
-    x = max(c, key=lambda x: float(x[7].prob))
-    t = x[7]
-    return (f"<a class='potd' href='#{slug(x[5])}'><span class='pl'>Nuestra apuesta de la jornada</span>"
-            f"<span class='pv'><b>{e(_sel_label(t.market, t.outcome))}</b> · {e(x[0])} – {e(x[1])}</span>"
-            f"<span class='pp'>{pct(t.prob)}<small>cuota mínima {1 / float(t.prob):.2f}</small></span></a>")
+    book = "bet365 paga" if b["real"] else "bet365 pagaría unos"
+    sub = (f"cuota mínima {_c(b['fair'])} · {book} {_c(b['odds'])}" if b["value"]
+           else f"no compensa: {book} {_c(b['odds'])} y haría falta {_c(b['fair'])} o más")
+    return (f"<a class='potd' href='#{b['sid']}'><span class='pl'>{'Nuestra apuesta de la jornada' if b['value'] else 'Lo más probable de la jornada'}</span>"
+            f"<span class='pv'><b>{e(b['label'])}</b> · {e(b['home'])} – {e(b['away'])}</span>"
+            f"<span class='pp'>{pct(b['prob'])}<small>{e(sub)}</small></span></a>")
 
 
 def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
@@ -2058,12 +2087,9 @@ def portada_json(md: int) -> None:
             if config.SEGUNDA:
                 x = max(up, key=lambda x: max(x[2], x[3], x[4]))
                 k = int(np.argmax([x[2], x[3], x[4]]))
-                pick = {"label": f"Fijo: {'1X2'[k]}", "home": x[0], "away": x[1], "prob": float(max(x[2], x[3], x[4]))}
+                pick = {"label": f"Fijo: {'1X2'[k]}", "home": x[0], "away": x[1], "prob": float(max(x[2], x[3], x[4])), "value": None}
             else:
-                c = [x for x in up if x[7] is not None]
-                if c:
-                    x = max(c, key=lambda x: float(x[7].prob))
-                    pick = {"label": _sel_label(x[7].market, x[7].outcome), "home": x[0], "away": x[1], "prob": float(x[7].prob), "sid": slug(x[5])}
+                pick = best_bet([x[5] for x in up])
         season = m[m.played].season.max()
         pl = m[m.played & (m.season == season)]
         st = {}
@@ -2109,7 +2135,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
             kd = kd.tz_localize("Europe/Madrid") if kd.tzinfo is None else kd.tz_convert("Europe/Madrid")
             dl = _day_label(kd)
             if dl != cur:
-                days += ("</div>" if cur else "") + f"<h3 class='day{' today' if kd.normalize() == today else ''}'>{e(dl)}{'<em>Hoy</em>' if kd.normalize() == today else ''}</h3><div class='fxs'>"
+                days += ("</div>" if cur else "") + f"<h3 class='day' data-day='{kd:%Y-%m-%d}'>{e(dl)}<em class='rel' hidden></em></h3><div class='fxs'>"
                 cur = dl
             days += x["html"]
         days += "</div>" if cur else ""
@@ -2524,19 +2550,29 @@ def clv_html() -> str:
         return f"<p class='note'>CLV no disponible ({e(str(ex))}).</p>"
     if not I:
         return ""
-    t = I["pendiente"] / I["pendiente_se"] if I["pendiente_se"] else 0
-    live = (f"En vivo: {L['n']} selecciones, CLV medio {100 * L['clv_medio']:+.1f} %." if L.get("n") else "En vivo aún no hay selecciones con cuota de cierre.")
-    return f"""<div class="panel"><h3>¿Tenemos ventaja sobre el mercado? (CLV)</h3>
+    c3 = lambda v: f"{v:.3f}".replace(".", ",")
+    clv_m = 100 * C.get("clv_medio", 0)
+    peor = I["brier_modelo"] > I["brier_cierre"]
+    sigue = I["cierre_hacia_modelo"] > 0.55
+    if peor and clv_m <= 0 and not sigue:
+        lect = ("Con estos números no tenemos ventaja en el resultado ni en los goles: las casas aciertan más y, cuando "
+                "discrepamos, la cuota no se mueve hacia nosotros más que por azar. Por eso en esos mercados el modelo se apoya casi "
+                "del todo en las cuotas. Si hay margen, estará en córners, tarjetas o tiros, y para comprobarlo hacen falta cuotas reales de bet365.")
+    elif clv_m > 0 and sigue:
+        lect = ("Hay indicios de ventaja: cuando discrepamos, la cuota tiende a moverse hacia nosotros y las recomendaciones salen "
+                "de media a mejor precio que el final. Hay que confirmarlo en vivo antes de fiarse.")
+    else:
+        lect = ("Los números no son concluyentes: unos apuntan a favor y otros en contra. Hasta que haya más partidos en vivo, "
+                "conviene tratar las recomendaciones de 1X2 y goles con cautela.")
+    live = (f"En vivo llevamos {L['n']} selecciones con cuota final: de media, {abs(100 * L['clv_medio']):.1f} % {'mejor' if L['clv_medio'] > 0 else 'peor'} que el cierre."
+            if L.get("n") else "En vivo todavía no hay selecciones con cuota final para medirlo.")
+    return f"""<div class="panel"><h3>¿Sabemos más que las casas de apuestas?</h3>
 <div class="stat-row mini">
-  <div class="stat"><span class="v">{I['brier_modelo']:.3f}</span><span class="l">error del 1X2 del modelo · apertura {I['brier_apertura']:.3f} · cierre {I['brier_cierre']:.3f} (Pinnacle, {I['n']} partidos)</span></div>
-  <div class="stat"><span class="v">{pct(I['cierre_hacia_modelo'])}</span><span class="l">veces que el cierre se movió hacia el modelo cuando discrepaba más de 5 puntos (50 % = azar)</span></div>
-  <div class="stat"><span class="v">{100 * C.get('clv_medio', 0):+.1f} %</span><span class="l">CLV medio de las recomendaciones con cuota real (1X2 y goles 2,5) · {C.get('n', 0)} selecciones · {pct(C.get('positivos'))} mejoran el cierre</span></div>
+  <div class="stat"><span class="v">{c3(I['brier_modelo'])}</span><span class="l">error del modelo en el 1X2 (más bajo es mejor) · las cuotas de cierre de Pinnacle: {c3(I['brier_cierre'])} · {I['n']} partidos</span></div>
+  <div class="stat"><span class="v">{pct(I['cierre_hacia_modelo'])}</span><span class="l">de las veces que discrepábamos en más de 5 puntos, la cuota acabó moviéndose hacia nosotros (50 % sería azar)</span></div>
+  <div class="stat"><span class="v">{clv_m:+.1f} %</span><span class="l">diferencia media entre la cuota a la que recomendábamos y la cuota final ({C.get('n', 0)} selecciones de 1X2 y goles)</span></div>
 </div>
-<p class="an-p"><b>Lectura:</b> en 1X2 y goles el modelo, por sí solo, es menos preciso que el mercado y apenas anticipa sus movimientos
-(pendiente {I['pendiente']:.3f}, {t:.1f} errores típicos; correlación {I['correlacion']:.2f}). Las recomendaciones en esos mercados se toman
-de media por debajo del precio de cierre: <b>no hay evidencia de ventaja en 1X2 ni en goles</b>. Por eso el modelo pesa casi cero frente a las
-cuotas en esos mercados. Si hay margen, estará en mercados secundarios (córners, tarjetas, tiros, crear apuesta), donde no tenemos
-cuotas de cierre para medirlo: hacen falta cuotas reales de bet365. {live}</p></div>"""
+<p class="an-p"><b>Lectura:</b> {lect} {live}</p></div>"""
 
 
 def cronica_html(r) -> str:
@@ -2887,6 +2923,22 @@ def misses_table(mi: pd.DataFrame) -> str:
     return "".join(out)
 
 
+RELDATE_JS = r"""<script>
+(function () {   // «Hoy» y «Mañana» se calculan al abrir la página, no al generarla
+  const d0 = new Date(), iso = x => x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+  const today = iso(d0), tom = iso(new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1));
+  document.querySelectorAll("[data-day]").forEach(el => {
+    const lab = el.dataset.day === today ? "Hoy" : (el.dataset.day === tom ? "Mañana" : "");
+    const rel = el.querySelector(".rel"), dl = el.querySelector(".dl");
+    if (rel && lab) { rel.textContent = lab; rel.hidden = false; }
+    if (dl && lab) dl.textContent = lab;
+    el.classList.toggle("today", lab === "Hoy");
+  });
+  const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });
+})();
+</script>"""
+
 JORNADAS_JS = r"""
 <script>
 (() => {
@@ -2965,6 +3017,8 @@ document.addEventListener("keydown", ev => {
 })();
 </script>
 """
+JORNADAS_JS += RELDATE_JS
+
 
 ARCHIVE_JS = (config.ROOT / "futbol" / "archive_view.js").read_text(encoding="utf-8")
 
@@ -3202,6 +3256,33 @@ JS = r"""
 SNAP = config.RAW_DIR / "cache" / "last_report.pkl"
 
 
+def save_snapshot(res: dict) -> None:
+    """Guarda la predicción que pinta el panel. Se llama en cada predicción completa para que el panel
+    rápido nunca enseñe números más viejos que los últimos guardados."""
+    import pickle
+    from .features import LAST
+    try:
+        SNAP.parent.mkdir(parents=True, exist_ok=True)
+        with SNAP.open("wb") as fh:
+            pickle.dump({"res": {k: v for k, v in res.items() if k not in ("ml", "dc")},
+                         "last": {k: LAST.get(k) for k in ("an", "lineups", "out_players")}}, fh,
+                        protocol=pickle.HIGHEST_PROTOCOL)
+    except Exception as ex:
+        print(f"[aviso] no se guardó la instantánea del panel: {ex}")
+
+
+def snapshot_is_current() -> bool:
+    """¿La instantánea del panel corresponde a la última predicción en vivo guardada?"""
+    import pickle
+    try:
+        with SNAP.open("rb") as fh:
+            rid = pickle.load(fh)["res"].get("run_id", "")
+        last = db.query("SELECT run_id FROM runs WHERE kind='live' ORDER BY created_at DESC LIMIT 1")
+        return last.empty or last.run_id.iloc[0] == rid
+    except Exception:
+        return False
+
+
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
                  fast: bool = False) -> str:
     """Genera el panel. `res`: predicción ya calculada (prepartido, una sola pasada).
@@ -3210,6 +3291,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     from .features import LAST
     matches = db.load_matches()
     MATCHES_REF["m"] = matches
+    if fast and SNAP.exists() and not snapshot_is_current():
+        print("[aviso] hay una predicción guardada más reciente que la del panel: se recalcula todo")
+        fast = False
     if fast and SNAP.exists():
         with SNAP.open("rb") as fh:
             snap = pickle.load(fh)
@@ -3222,14 +3306,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         recap.settle_pending(matches)
         if res is None:
             res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
-        try:
-            SNAP.parent.mkdir(parents=True, exist_ok=True)
-            with SNAP.open("wb") as fh:
-                pickle.dump({"res": {k: v for k, v in res.items() if k not in ("ml", "dc")},
-                             "last": {k: LAST.get(k) for k in ("an", "lineups", "out_players")}}, fh,
-                            protocol=pickle.HIGHEST_PROTOCOL)
-        except Exception as ex:
-            print(f"[aviso] no se guardó la instantánea del panel: {ex}")
+        save_snapshot(res)
     from . import analyst
     res["analyst"] = analyst.latest_pre_kickoff(matches)
     try:

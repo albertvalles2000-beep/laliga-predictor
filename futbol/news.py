@@ -118,3 +118,43 @@ def week(team: str, before: pd.Timestamp, days: int = 7, n: int = 6) -> pd.DataF
     sel = df[(df.team == team) & (d <= before) & (d >= before - pd.Timedelta(days=days))].copy()
     sel["n_sig"] = sel.signals.map(len)
     return sel.sort_values(["n_sig", "date"], ascending=False).head(n)
+
+
+# ---------------------------------------------------------------------------
+# Qué titulares se pueden enseñar junto a un partido
+_OFF = re.compile(r"\b(PP|PSOE|Vox|Sumar|Podemos|elecciones|Gobierno|Congreso|Senado|Moncloa|Feij[oó]o|Pedro S[aá]nchez|ministr[oa]|"
+                  r"pol[ií]tic[oa]|tribunales?|juicio|herencia|boda|novia|novio|divorcio)\b", re.I)
+_PREP = r"(?:frente al?|ante el|ante la|ante|contra el|contra la|contra|en el campo del|visita al?|visita a la)\s+"
+
+
+def _aliases(team: str) -> list[str]:
+    words = [w for w in team.split() if w not in ("Real", "Club", "de", "CF", "CD", "UD", "SD", "RC", "FC")]
+    out = {team}
+    if words and len(words[0]) > 3:
+        out.add(words[0])
+    if team == "Real Madrid":
+        out.add("Madrid")
+    if team == "Barcelona":
+        out.add("Barça")
+    return sorted(out, key=len, reverse=True)
+
+
+def relevant(items: list[dict], home: str, away: str, days: int = 7, all_teams: list[str] | None = None) -> list[dict]:
+    """Titulares de los dos equipos que pueden enseñarse junto a su partido: de los últimos `days` días,
+    sin temas ajenos al fútbol (política, tribunales, vida privada) y sin los que hablan de otro rival
+    («... no estará frente al Atlético» en la previa contra el Espanyol: es de otro partido)."""
+    now = pd.Timestamp.now()
+    lim = (now - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    others = [t for t in (all_teams or list(MARCA_SLUG)) if t not in (home, away)]
+    pats = [re.compile(_PREP + re.escape(a) + r"\b", re.I) for t in others for a in _aliases(t)]
+    out = []
+    for x in items:
+        if x.get("team") not in (home, away) or not x.get("title") or not (lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M")):
+            continue
+        txt = x["title"]
+        if _OFF.search(txt) or _OFF.search(x.get("summary") or ""):
+            continue
+        if any(p.search(txt) for p in pats):
+            continue
+        out.append(x)
+    return out

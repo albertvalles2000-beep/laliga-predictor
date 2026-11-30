@@ -168,6 +168,8 @@ def cmd_predict(args):
     if res is None:
         print("No hay partidos pendientes en el calendario.")
         return
+    from . import report
+    report.save_snapshot(res)
     print_predictions(res)
 
 
@@ -365,6 +367,73 @@ def cmd_analisis(args):
     doc = json.loads(open(args.fichero, encoding="utf-8").read())
     path = analyst.save(r.match_id, doc)
     print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
+
+
+PANELES = {   # fichero generado → artefacto publicado
+    "reports/portada/panel.html": "h", "reports/panel.html": "1", "reports/segunda/panel.html": "2",
+    "reports/ligaf/panel.html": "f", "reports/quiniela/panel.html": "q"}
+
+
+def _hashes() -> dict:
+    import hashlib
+    return {f: hashlib.sha1((config.ROOT / f).read_bytes()).hexdigest() for f in PANELES if (config.ROOT / f).exists()}
+
+
+def cmd_refrescar(args):
+    """Refresco ligero (cada 2 h): datos que cambian durante el día y paneles, sin recalcular predicciones.
+    Al final comprueba lo publicado y lista los paneles que han cambiado y hay que republicar."""
+    import subprocess
+    import sys
+    t0 = time.time()
+    py = [sys.executable, "-m", "futbol"]
+    steps = [("Resultados, calendario, cuotas y noticias de Primera", py + ["ingest-rapido"]),
+             ("Resultados, calendario y noticias de Segunda", py + ["--liga", "2", "ingest-rapido"]),
+             ("Panel de Primera", py + ["report", "--rapido"]),
+             ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
+             ("Quiniela", py + ["quiniela-panel"]),
+             ("Liga F", py + ["ligaf"]),
+             ("Portada", py + ["portada"])]
+    fallos = []
+    for name, cmd in steps:
+        t = time.time()
+        r = subprocess.run(cmd, cwd=config.ROOT, capture_output=True, text=True)
+        ok = r.returncode == 0
+        print(f"{'✓' if ok else '✗'} {name} ({time.time() - t:.0f}s)")
+        if not ok:
+            fallos.append(name)
+            print("   " + (r.stderr or r.stdout).strip().splitlines()[-1][:300])
+    print(f"\nComprobaciones ({time.time() - t0:.0f}s hasta aquí):")
+    from . import comprobar
+    res = comprobar.run()
+    pub = config.ROOT / "data" / "publicado.json"
+    old = json.loads(pub.read_text()) if pub.exists() else {}
+    now = _hashes()
+    changed = [f for f in now if now[f] != old.get(f)]
+    print("\nPaneles cambiados (republicar): " + (", ".join(f"{f} → {config.PANEL_URLS[PANELES[f]]}" for f in changed) or "ninguno"))
+    if fallos or any(a == "error" for a, _, _ in res):
+        print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
+
+
+def cmd_publicado(args):
+    """Marca los paneles actuales como publicados (para que el refresco solo republique lo que cambie)."""
+    (config.ROOT / "data" / "publicado.json").write_text(json.dumps(_hashes(), indent=1))
+    print("Marcados como publicados.")
+
+
+def cmd_ingest_rapido(args):
+    """Ingesta para el refresco: resultados, calendario, cuotas, once y noticias; reutiliza el contexto
+    pesado (clima, viajes, árbitros) si es reciente."""
+    df = ingest.ingest(refresh=True, quick=True)
+    bajas.expire(df)
+    played = df[df.played]
+    print(f"Partidos: {len(df)} · último resultado {played.date.max():%Y-%m-%d}")
+
+
+def cmd_comprobar(args):
+    from . import comprobar
+    res = comprobar.run()
+    if any(a == "error" for a, _, _ in res):
+        raise SystemExit(1)
 
 
 def cmd_portada(args):
@@ -607,6 +676,10 @@ def main(argv=None):
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
     s = sub.add_parser("portada", help="portada común El Laboratorio"); s.set_defaults(f=cmd_portada)
+    s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
+    s = sub.add_parser("publicado", help="marca los paneles actuales como publicados"); s.set_defaults(f=cmd_publicado)
+    s = sub.add_parser("ingest-rapido", help="ingesta ligera (refresco)"); s.set_defaults(f=cmd_ingest_rapido)
+    s = sub.add_parser("comprobar", help="comprueba que lo publicado está al día y cuadra"); s.set_defaults(f=cmd_comprobar)
     s = sub.add_parser("errores", help="revisión de errores de la jornada (fallos grandes y sesgos)")
     s.add_argument("--jornada", type=int); s.set_defaults(f=cmd_errores)
     s = sub.add_parser("pendientes", help="partidos terminados sin crónica (para el post partido automático)")
