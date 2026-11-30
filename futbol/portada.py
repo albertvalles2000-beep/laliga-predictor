@@ -51,7 +51,7 @@ def _ligaf():
 
 
 def build() -> str:
-    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html
+    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, fotos_credits
     from .report_quiniela import _q_jornadas
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
@@ -142,9 +142,9 @@ def build() -> str:
         cc = lambda v: f"{v:.2f}".replace(".", ",")
         book = "cuota real" if pk.get("real") else "cuota estimada"
         if pk.get("value"):
-            head, sub = "Nuestra apuesta de la jornada", f"de probabilidad · cuota mínima {cc(pk['fair'])} · {book} {cc(pk['odds'])}"
+            head, sub = "Nuestra apuesta de la jornada", f"de probabilidad · juega si te pagan {cc(pk['fair'])} o más"
         else:
-            head, sub = "Lo más probable de la jornada", f"de probabilidad · no compensa: {book} {cc(pk['odds'])} y haría falta {cc(pk['fair'])} o más"
+            head, sub = "Lo más probable de la jornada", f"de probabilidad · juega si te pagan {cc(pk['fair'])} o más"
         pick = (f"<a class='ptpick' href='{e(_url('1', pk.get('sid', '')))}' target='_top'><span class='k'>{head}</span>"
                 f"<span class='pk-teams'>{crests.img(pk['home'], 40)}<i>vs</i>{crests.img(pk['away'], 40)}</span>"
                 f"<span class='pk-m'>{e(pk['home'])} – {e(pk['away'])}</span><b class='pk-l'>{e(pk['label'])}</b>"
@@ -266,6 +266,7 @@ def build() -> str:
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div></section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
+  <p class="note">{fotos_credits()}</p>
   <p class="note">Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </div>
 {RELDATE_JS}"""
