@@ -286,6 +286,18 @@ def _pct(x):
     return "–" if x is None or x != x else f"{100 * x:.0f}%"
 
 
+def _sanciones(r) -> dict:
+    """Sancionados y apercibidos de cada equipo para su próximo partido (solo partidos sin jugar)."""
+    if bool(getattr(r, "played", False)):
+        return {}
+    try:
+        from . import sanciones
+        st = sanciones.status()
+        return {t: st.get(t, {"sancionados": [], "apercibidos": []}) for t in (r.home, r.away)}
+    except Exception:
+        return {}
+
+
 def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
     """Expediente completo del partido. `state` permite reutilizar cálculos pesados entre partidos
     (claves: matches, feats, an, lineups). Devuelve (dict, texto legible)."""
@@ -396,6 +408,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         "duelos_banda": an.duels(xi)[:4],
         "jugadores_clave": key_players,
         "prob_modelo": _model_table(match_id),
+        "sanciones": _sanciones(r),
         "cara_a_cara": h2h,
         "noticias": nw,
         "lecciones_cuaderno": lessons(),
@@ -441,6 +454,12 @@ def render(D: dict) -> str:
     lines += ["", f"## Once ({D['once']['fuente']}) · formación habitual {D['once']['formacion_habitual']}"]
     for t in (L, V):
         lines.append(f"- {t}: " + ", ".join(f"{x['jugador']} ({x['pos']})" for x in D["once"][t]))
+    if D.get("sanciones"):
+        lines += ["", "## Sanciones y apercibidos (calculado con las tarjetas de liga)"]
+        for t, v in D["sanciones"].items():
+            sa = ", ".join(f"{x['jugador']} ({x['motivo']}, titular {x['titularidades']:.0%} de los últimos 10)" for x in v["sancionados"]) or "ninguno"
+            ap = ", ".join(f"{x['jugador']} ({x['amarillas']} am.)" for x in v["apercibidos"] if x["titularidades"] >= 0.3) or "ninguno relevante"
+            lines.append(f"- {t} · sancionados: {sa} · apercibidos: {ap}")
     lines += ["", "## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')"]
     for d in D["duelos_banda"]:
         a = ", ".join(f"{x['jugador']} {x['foulsSuffered']:.1f} rec" for x in d["atacantes"])

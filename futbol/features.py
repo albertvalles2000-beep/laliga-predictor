@@ -332,6 +332,13 @@ def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dic
             out_players = {}
             for b in _bajas.load():      # bajas registradas (lesión/sanción): fuera del once probable
                 out_players.setdefault(b["equipo"], set()).add(b["jugador"])
+            try:                         # sancionados para su próximo partido (ciclo de amarillas o roja)
+                from . import sanciones
+                for t, v in sanciones.status(matches, ps).items():
+                    for x in v["sancionados"]:
+                        out_players.setdefault(t, set()).add(x["jugador"])
+            except Exception:
+                pass
             F, an, PR = analysis.build(ps, tb, matches, lineups, player_rows=True, out_players=out_players)
             LAST["out_players"] = out_players
             LAST["an"], LAST["lineups"], LAST["player_rows"] = an, lineups or {}, PR

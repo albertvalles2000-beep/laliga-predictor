@@ -1,0 +1,66 @@
+"""Sanciones y apercibidos por tarjetas en liga (con la estadística de jugadores de ESPN).
+
+Reglas de LaLiga (simplificadas): 5 amarillas en liga = 1 partido de sanción (y de nuevo a las 10, 15...);
+roja (directa o por doble amarilla) = al menos 1 partido; las dos amarillas de una doble amarilla no
+cuentan para el ciclo. Se considera sancionado para el siguiente partido de liga quien cumplió el ciclo o
+vio roja en el ÚLTIMO partido de su equipo (si se lo perdió por otra causa, la sanción podría seguir
+pendiente: caso raro que no se modela). Apercibido: a una amarilla del siguiente ciclo.
+"""
+from __future__ import annotations
+
+import pandas as pd
+
+from . import db
+
+
+def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) -> dict:
+    """{equipo: {"sancionados": [...], "apercibidos": [...]}} para el próximo partido de liga de cada equipo."""
+    matches = db.load_matches() if matches is None else matches
+    ps = db.load_table("player_stats") if ps is None else ps
+    if ps is None or ps.empty:
+        return {}
+    season = matches[matches.played].season.max()
+    played = matches[matches.played & (matches.season == season)][["match_id", "date", "home", "away"]]
+    p = ps[ps.match_id.isin(set(played.match_id))].merge(played[["match_id", "date"]], on="match_id")
+    if p.empty:
+        return {}
+    p = p.sort_values("date")
+    y, r = p.yellowCards.fillna(0), p.redCards.fillna(0)
+    p = p.assign(am=y.where(r == 0, 0), roja=(r > 0).astype(int))   # doble amarilla: no cuenta para el ciclo
+    p["acum"] = p.groupby(["team", "player"]).am.cumsum()
+    out = {}
+    for team, g in p.groupby("team"):
+        last_mid = played[(played.home == team) | (played.away == team)].sort_values("date").match_id.iloc[-1]
+        last = g[g.match_id == last_mid]
+        usage = g.groupby("player").starter.apply(lambda s: s.tail(10).mean())
+        pos = g.groupby("player").pos.agg(lambda s: s.mode().iat[0] if len(s.mode()) else None)
+        susp, warn = [], []
+        for x in last.itertuples():
+            if x.roja:
+                susp.append({"jugador": x.player, "motivo": "roja (al menos 1 partido)", "titularidades": float(usage.get(x.player, 0)),
+                             "pos": pos.get(x.player)})
+            elif x.am > 0 and x.acum % 5 == 0:
+                susp.append({"jugador": x.player, "motivo": f"ciclo de amarillas ({int(x.acum)}.ª)", "titularidades": float(usage.get(x.player, 0)),
+                             "pos": pos.get(x.player)})
+        tot = g.groupby("player").am.sum()
+        for pl, a in tot.items():
+            if a % 5 == 4 and pl not in {s["jugador"] for s in susp}:
+                warn.append({"jugador": pl, "amarillas": int(a), "titularidades": float(usage.get(pl, 0))})
+        out[team] = {"sancionados": susp, "apercibidos": sorted(warn, key=lambda w: -w["titularidades"])}
+    return out
+
+
+GROUP = {"G": "POR", "GK": "POR"}
+
+
+def as_bajas(team: str, st: dict) -> list[dict]:
+    """Sancionados con peso real (titulares habituales) en el formato de bajas.py."""
+    from .analysis import group as _group
+    out = []
+    for s in st.get(team, {}).get("sancionados", []):
+        if s["titularidades"] < 0.5:
+            continue
+        g = _group(s["pos"]) if s.get("pos") else "MED"
+        out.append({"equipo": team, "jugador": s["jugador"], "pos": g if g in ("POR", "DEF", "MED", "DEL") else "MED",
+                    "importancia": "clave" if s["titularidades"] >= 0.85 else "titular", "fuente": f"sanción: {s['motivo']}"})
+    return out
