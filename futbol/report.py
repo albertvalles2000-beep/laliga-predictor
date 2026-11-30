@@ -686,14 +686,17 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .fh .b3 { padding: 0; } .fh .b3-l { color: #c9d6e2; } .fh .b3-l b { color: #fff; } .fh .b3-l.on span, .fh .b3-l.real span { color: #fff; }
 .fh .b3-bar .s0, .fh .b3-bar .s2 { background: rgba(255,255,255,.28); } .fh .b3-bar .s1 { background: rgba(255,255,255,.16); }
 .fh .b3-bar i.on { background: var(--sky); } .fh .b3-l em { background: var(--sky); color: var(--navy); } .fh .b3-n { color: #c9d6e2; }
-.fr-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.fr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .fr-r { display: grid; gap: 14px; }
 .lu-card { padding-bottom: 10px; } .lu-card .lu-h { background: transparent; }
 .lu-cap { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
-.lu-n { font-size: 17px !important; }
+.lu-n { font-size: 15px !important; }
 .plan p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.5; color: var(--fg); }
 .fr-l { display: grid; gap: 14px; }
 .dcol .fgrid { grid-template-columns: 1fr !important; gap: 12px; }
+.ftab > .panel .fgrid { grid-template-columns: 1fr 1fr; gap: 28px; }
+.ftab > .panel .flist.h2h { max-width: 560px; }
+@media (max-width: 760px) { .ftab > .panel .fgrid { grid-template-columns: 1fr; } }
 .pl-k { margin: 0 0 8px; padding-left: 18px; font-size: 14px; line-height: 1.45; } .pl-k li { margin-bottom: 4px; }
 .pl-b { font-size: 13.5px; color: var(--muted); }
 .go-tab { border: 0; background: none; padding: 0; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); cursor: pointer; }
@@ -829,6 +832,35 @@ footer, footer p, footer .note { max-width: none !important; }
 .pb-o.real { background: var(--navy); } .pb-o.real b, .pb-o.real small, .pb-o.real span { color: #fff; }
 .pb-o i { font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--sky); margin-top: 4px; }
 @media (max-width: 760px) { .facts2 .f2 { grid-template-columns: 1fr; } }
+
+/* ===================== Sistema común: una sola tipografía y los mismos tamaños en todo el proyecto =====================
+   Títulos y cifras: Roboto Condensed (--display). Todo el texto corrido: Roboto (--body). Sin serifas ni monoespaciadas. */
+body, button, input, select, textarea { font-family: var(--body); }
+.lead2, .np-lead, .surp li, .plan p, .an-p, .cronica p, .an-ul li, .pl-k li, .panel p:not(.note):not(.lu-cap):not(.b3-n):not(.pl-b):not(.fm-last):not(.verdict) {
+  font-family: var(--body) !important; font-size: 14.5px !important; line-height: 1.55 !important; color: var(--fg) !important; }
+.lead2, .np-lead { max-width: 75ch; }
+.note, .lu-cap, .b3-n, .pl-b, .nd { font-family: var(--body); }
+.note { font-size: 12.5px; color: var(--muted); }
+.surp li { font-size: 15px !important; }
+.flist .fd, .flist .fs, .eyebrow { font-family: var(--display); }
+/* títulos de panel: siempre igual */
+.panel h3, .detail .panel h3, .box h4 { font: 700 12.5px var(--display) !important; text-transform: uppercase; letter-spacing: .06em; }
+.panel h3, .detail .panel h3 { color: var(--muted); margin: 0 0 10px; }
+.an-h { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; }
+.sub-h h2, .st-sec h2 { font: 700 20px var(--display) !important; text-transform: uppercase; color: var(--navy); letter-spacing: .01em; }
+/* lo más seguro dentro de «Claves»: en vertical, sin cortar el texto */
+.claves .pb-pick { grid-template-columns: 1fr !important; text-align: left; gap: 2px; }
+.claves .pb-pick em { justify-self: start; }
+.fh-c small { max-width: 480px; }
+/* prepartido: discreto, una línea */
+.pp-panel { padding: 10px 14px !important; }
+.pp-panel .pp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.pp-panel .pp-btn { width: auto !important; padding: 7px 14px !important; font-size: 12.5px !important; }
+.pp-panel .pp-msg { font-size: 12px; color: var(--muted); }
+/* mercados de jugador y lista de pronósticos: legibles y compactos */
+.plist { font-size: 13px; } .plist li { align-items: baseline; }
+.plist .num { display: grid; justify-items: end; white-space: nowrap; } .plist .num b { font: 700 14px var(--display); } .plist .num small { font-size: 11px; color: var(--muted); }
+ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-inside: avoid; font-size: 13.5px; }
 """
 
 
@@ -948,7 +980,7 @@ def condensed_html(ps: list[dict]) -> str:
             if group is not None:
                 out.append("</ul>")
             group = x["grupo"]
-            out.append(f"<h4 class='an-h'>{e(group)}</h4><ul class='news'>")
+            out.append(f"<h4 class='an-h'>{e(group)}</h4><ul class='news cond'>")
         out.append(f"<li><b>{e(x['nombre'])}</b>: {e(x['texto'])} <span class='nd'>({pct(x['prob'])})</span></li>")
     return "".join(out) + ("</ul>" if out else "")
 
@@ -2368,7 +2400,8 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
                 short = short if len(short) <= 13 else short[:12] + "."
                 g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='url(#lk-{sd}-{uid})' "
                          f"stroke='rgba(0,0,0,.55)' stroke-width='1'/><text x='{x:.0f}' y='{y + 37:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
-    return base.replace("</svg>", "".join(g) + "</svg>")
+    # solo el césped (sin gradas): ocupa menos y los nombres se leen mejor
+    return base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace("</svg>", "".join(g) + "</svg>")
 
 
 class _Names:
@@ -2740,11 +2773,8 @@ def match_views(res) -> tuple[str, str]:
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
   <div class="ftab" data-ft="resumen">
-    <div class="fr-grid"><div class="fr-l">{_lu}{llegan_html(r.home, r.away, r.date)}</div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div></div>
-    <div class="dgrid">
-      <div class="dcol">{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
-      <div class="dcol">{press_html(r.home, r.away)}</div>
-    </div>
+    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 3)}</div></div>
+    {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
     {'' if config.SEGUNDA else f"""<div class="panel pp-panel"><div class="pp">
         <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
         <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
@@ -2763,7 +2793,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   </div>
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
-    <div class="panel"><h3>Mercados más seguros</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
+    <div class="panel"><h3>Lo más seguro</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
     <p class="note">Por debajo de esa cuota, a la larga se pierde dinero aunque se acierte a menudo.</p></div>
     <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
@@ -2809,9 +2839,8 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
   <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar · juega si te pagan {_c(cb['fair'])} o más</span></div>
   {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
-    return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
-            "posibles (las selecciones del mismo partido no son independientes). Cuota estimada: lo que darían "
-            "las casas en su «crear apuesta».</p>")
+    return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>La probabilidad de cada combinada tiene en cuenta que las selecciones "
+            "de un mismo partido están relacionadas.</p>")
 
 
 def _fmt_j(x) -> str:
@@ -3828,7 +3857,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     except Exception as ex:
         print(f"[aviso] archivo no actualizado: {ex}")
     switch = league_switch(config.LIGA)
-    page = f"""<title>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</title>
+    page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
@@ -4093,7 +4122,7 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
             continue
         top = g.sort_values(k, ascending=False).head(5)
         li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
-                     f"<span class='num'>{pct(getattr(r, k))} · cuota mínima {_c(1 / max(getattr(r, k), 1e-6))}</span></li>" for r in top.itertuples())
+                     f"<span class='num'><b>{pct(getattr(r, k))}</b><small>desde {_c(1 / max(getattr(r, k), 1e-6))}</small></span></li>" for r in top.itertuples())
         from .player_markets import NOT_IN_BET365 as _NB
         cols.append(f"<div><h4 class='an-h'>{lab}{' <span class=nd>· las casas no suelen ofrecerlo</span>' if k in _NB else ''}</h4><ul class='plist'>{li}</ul></div>")
     return f"<div class='pcols'>{''.join(cols)}</div><p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula.</p>"
@@ -4112,7 +4141,7 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None) -> str:
         cls = {"acierto": "res-win", "fallo": "res-lose"}.get(getattr(r, "estado", ""), "nd")
         real = f" <span class='nd'>(real: {e(str(r.real))})</span>" if r is not None and r.real is not None else ""
         lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· confianza {pct(t['confianza'])}</span>{real}</li>")
-    return f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Tesis comprobables</h4><ul class='news'>{''.join(lis)}</ul>"
+    return f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Previsiones concretas</h4><ul class='news'>{''.join(lis)}</ul>"
 
 
 def analyst_record_html(au) -> str:
