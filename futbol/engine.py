@@ -121,10 +121,10 @@ def train_and_predict(feats: pd.DataFrame, matches: pd.DataFrame, targets_df: pd
                       (feats.season.str[:4].astype(int) >= config.FIRST_TRAIN_SEASON)]
         from . import cache
         from .ml import TARGET_GROUPS
-        k = cache.key("ml-v4", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
+        k = cache.key("ml-v5", len(train), train.match_id.iloc[-1] if len(train) else "", ref_date.date(),
                       len(train.columns), sorted(TARGET_GROUPS.items()))
         ml = cache.get("ml", k)
-        sig = (len(train.columns), str(sorted(TARGET_GROUPS.items())), "ml-v4")
+        sig = (len(train.columns), str(sorted(TARGET_GROUPS.items())), "ml-v5")
         if ml is None and allow_recent:
             # en vivo: si hay un modelo de hace ≤ 3 días al que le faltan pocos partidos, se reutiliza (el reentreno
             # completo lo hacen las actualizaciones programadas); un resultado más apenas cambia los modelos
