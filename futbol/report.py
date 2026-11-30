@@ -881,7 +881,7 @@ def league_switch(current: str) -> str:
     return "".join(
         (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == current else
          (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
-        for lg, name in (("1", "Primera"), ("2", "Segunda"), ("f", "Liga F"), ("q", "Quiniela")))
+        for lg, name in (("h", "Inicio"), ("1", "Primera"), ("2", "Segunda"), ("f", "Liga F"), ("q", "Quiniela")))
 
 
 def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
@@ -2038,6 +2038,56 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
             f"<p class='np-foot'>Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
 
 
+def portada_json(md: int) -> None:
+    """Resumen de la jornada para la portada común (El Laboratorio): se guarda junto a los datos de la liga."""
+    import json as _json
+    try:
+        m = MATCHES_REF.get("m")
+        J = JD.get(md) or {}
+        def clean(x):
+            p = x.get("p")
+            return {"home": x["home"], "away": x["away"], "mid": x["mid"], "sid": x["sid"], "ko": str(x["ko"]),
+                    "score": list(x["score"]) if x.get("score") is not None else None,
+                    "p": [float(v) for v in p] if p is not None and all(v == v for v in p) else None}
+        rows = [clean(x["info"]) for x in J.get("up", []) + J.get("done", []) if x.get("info")]
+        prev_done = [clean(x["info"]) for x in (JD.get(md - 1) or {}).get("done", []) if x.get("info")]
+        fm = featured_match(md, J) if J else None
+        pick = None
+        up = [x for x in J.get("prev", []) if x[2] == x[2]]
+        if up and J.get("up"):
+            if config.SEGUNDA:
+                x = max(up, key=lambda x: max(x[2], x[3], x[4]))
+                k = int(np.argmax([x[2], x[3], x[4]]))
+                pick = {"label": f"Fijo: {'1X2'[k]}", "home": x[0], "away": x[1], "prob": float(max(x[2], x[3], x[4]))}
+            else:
+                c = [x for x in up if x[7] is not None]
+                if c:
+                    x = max(c, key=lambda x: float(x[7].prob))
+                    pick = {"label": _sel_label(x[7].market, x[7].outcome), "home": x[0], "away": x[1], "prob": float(x[7].prob), "sid": slug(x[5])}
+        season = m[m.played].season.max()
+        pl = m[m.played & (m.season == season)]
+        st = {}
+        for r in pl.itertuples():
+            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                d = st.setdefault(t, {"team": t, "pj": 0, "pts": 0, "dg": 0, "gf": 0, "form": ""})
+                d["pj"] += 1; d["dg"] += int(gf - ga); d["gf"] += int(gf); d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
+                d["form"] = (d["form"] + ("G" if gf > ga else ("E" if gf == ga else "P")))[-5:]
+        table = sorted(st.values(), key=lambda d: (-d["pts"], -d["dg"], -d["gf"]))
+        scorers = []
+        try:
+            ps = db.load_table("player_stats")
+            ps = ps[ps.match_id.isin(set(pl.match_id))]
+            g = ps.groupby(["player", "team"]).totalGoals.sum().sort_values(ascending=False).head(3)
+            scorers = [{"player": a, "team": b, "goals": int(v)} for (a, b), v in g.items()]
+        except Exception:
+            pass
+        out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick,
+               "table": table, "scorers": scorers, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
+        (config.DATA_DIR / "portada.json").write_text(_json.dumps(out, ensure_ascii=False, indent=1))
+    except Exception as ex:
+        print(f"[portada] no se pudo guardar el resumen: {ex}")
+
+
 def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     """(navegador de jornadas con su análisis, balance de todas las jornadas)."""
     from . import jornadas
@@ -2047,6 +2097,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     pending = [m for m in mds if JD[m]["up"]]
     default = min(pending) if pending else max(mds)
     opts = "".join(f"<option value='{m}'{' selected' if m == default else ''}>Jornada {m}</option>" for m in mds)
+    portada_json(default)
     blocks = []
     for m in mds:
         J = JD[m]
