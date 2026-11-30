@@ -643,6 +643,22 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sc-n { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #edf0f3; padding-top: 8px; }
 .sc-n small { display: block; font-size: 11px; color: var(--muted); } .sc-n b { font: 700 18px var(--display); }
 .sc-q { font-size: 13px; color: var(--muted); border-top: 1px solid #edf0f3; padding-top: 8px; } .sc-q b { font: 700 17px var(--display); color: var(--fg); margin: 0 2px; }
+.ph-hero.lu { grid-template-columns: minmax(0, 1fr) 290px; }
+.lu-main { display: grid; align-content: start; background: #0e1a26; }
+.lu-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 10px 16px; background: var(--navy); color: #fff; }
+.lu-t { display: flex; align-items: center; gap: 10px; min-width: 0; } .lu-t.a { justify-content: flex-end; text-align: right; }
+.lu-t b { display: block; font: 700 19px/1.05 var(--display); text-transform: uppercase; } .lu-t small { color: var(--sky); font: 700 12px var(--display); }
+.lu-c { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.lu-c > span { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
+.lu-c small { font-size: 11.5px; color: #c9d6e2; }
+.lu-c .hsc { font: 700 34px/1 var(--display); } .lu-c .hsc i { font-style: normal; padding: 0 5px; color: var(--sky); }
+.lu-c .hdr { font: 700 15px var(--display); } .lu-c .hdr small { display: none; }
+.lu-h svg, .lu-h .st-svg { position: static; inset: auto; display: block; width: 100%; height: auto; }
+.lu-n { font: 700 13px var(--display); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 3px; }
+.lu-v { display: none; background: var(--surface); padding: 8px; }
+.lu-src { margin: 0; padding: 6px 14px; font-size: 12px; color: #c9d6e2; background: #0e1a26; }
+@media (max-width: 860px) { .ph-hero.lu { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .lu-h:not(.lu-only) { display: none; } .lu-v { display: block; } .lu-t b { font-size: 14px; } .lu-t .cr { width: 30px; height: 30px; } .lu-c .hsc { font-size: 26px; } }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -2085,6 +2101,95 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                       (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else "")), lh_, la_, side_html, attrs, link) + foot_html
 
 
+def _kit_defs(kh: tuple, ka: tuple, uid: str) -> str:
+    out = []
+    for sd, (base, sec, pat) in (("home", kh), ("away", ka)):
+        if pat == "rayas":
+            inner = f"<rect width='1' height='1' fill='{base}'/>" + "".join(f"<rect x='{x:.3f}' width='0.125' height='1' fill='{sec}'/>" for x in (0.125, 0.375, 0.625, 0.875))
+        elif pat == "franja":
+            inner = f"<rect width='1' height='1' fill='{base}'/><rect y='0.36' width='1' height='0.22' fill='{sec}'/>"
+        elif pat == "banda":
+            inner = f"<rect width='1' height='1' fill='{base}'/><polygon points='0.05,0 0.35,0 1,0.75 1,1 0.85,1' fill='{sec}'/>"
+        else:
+            inner = f"<rect width='1' height='1' fill='{base}'/>"
+        out.append(f"<pattern id='lk-{sd}-{uid}' patternContentUnits='objectBoundingBox' width='1' height='1'>{inner}</pattern>")
+    return "<defs>" + "".join(out) + "</defs>"
+
+
+def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: dict, uid: str) -> str:
+    """El estadio dibujado con los dos onces encima: el local ataca hacia la derecha y el visitante hacia la izquierda."""
+    from . import crests
+    kh, ka = crests.kits_for(home, away)
+    base = stadium_svg(crests.color(home), uid)
+    k = 660 / 105
+    x0, y0, W, H = 170, 300 - 34 * k, 660, 68 * k
+    shirt = "M-9,-13 L-4,-14 Q0,-10 4,-14 L9,-13 L15,-5 L10.5,-1 L9,-4 L9,14 L-9,14 L-9,-4 L-10.5,-1 L-15,-5 Z"
+    g = [_kit_defs(kh, ka, uid)]
+    for sd in ("home", "away"):
+        lines = _lines(xi.get(sd, []), (formation or {}).get(sd))
+        n = len(lines)
+        def flat(pos):
+            a = (pos or "").upper() if isinstance(pos, str) else ""
+            if a in ("LB", "LWB", "LM", "LW", "LF"):
+                return 0.0
+            if a in ("RB", "RWB", "RM", "RW", "RF"):
+                return 2.0
+            return 0.6 if a.endswith("-L") else (1.4 if a.endswith("-R") else 1.0)
+        for li, line in enumerate(lines):
+            line = sorted(line, key=lambda p_: flat(p_[1]))
+            frac = li / max(n - 1, 1)
+            dx = 22 + frac * (W / 2 - 62)
+            x = x0 + dx if sd == "home" else x0 + W - dx
+            for j, (pid, pos) in enumerate(line):
+                fy = (j + 1) / (len(line) + 1)
+                y = y0 + H * (fy if sd == "home" else 1 - fy)
+                name = names.get(pid, "") or ""
+                short = name.split()[-1] if len(name) > 12 and " " in name else name
+                short = short if len(short) <= 13 else short[:12] + "."
+                g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='url(#lk-{sd}-{uid})' "
+                         f"stroke='rgba(0,0,0,.55)' stroke-width='1.2'/><text x='{x:.0f}' y='{y + 29:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
+    return base.replace("</svg>", "".join(g) + "</svg>")
+
+
+class _Names:
+    def __init__(self, d):
+        self.name = d
+
+
+def played_xi(mid: str):
+    """Once inicial que jugó (actas de ESPN): jugadores con su posición, nombres y sistema."""
+    try:
+        ps = db.query("SELECT side, player_id, player, pos FROM player_stats WHERE match_id=? AND starter=1", (mid,))
+        tb = db.query("SELECT side, formation FROM team_box WHERE match_id=?", (mid,))
+    except Exception:
+        return {}, {}, {}
+    if ps.empty:
+        return {}, {}, {}
+    xi = {sd: [(r.player_id, r.pos) for r in ps[ps.side == sd].itertuples()] for sd in ("home", "away")}
+    names = dict(zip(ps.player_id, ps.player))
+    fm = {r.side: r.formation for r in tb.itertuples() if isinstance(r.formation, str)} if not tb.empty else {}
+    return xi, names, fm
+
+
+def lineup_hero(home: str, away: str, label: str, when: str, mid_html: str, xi: dict, names: dict, formation: dict,
+                src: str, side: str, uid: str) -> str:
+    """Cabecera de la ficha: el estadio dibujado con los onces y, al lado, la columna de datos del partido."""
+    from . import crests
+    fm = formation or {}
+    bar = (f"<div class='lu-bar'><div class='lu-t'>{crests.img(home, 40)}<div><b>{e(home)}</b><small>{e(str(fm.get('home') or ''))}</small></div></div>"
+           f"<div class='lu-c'><span>{e(label)}</span>{mid_html}<small>{e(when)}</small></div>"
+           f"<div class='lu-t a'><div><b>{e(away)}</b><small>{e(str(fm.get('away') or ''))}</small></div>{crests.img(away, 40)}</div></div>")
+    if xi and xi.get("home") and xi.get("away"):
+        field = (f"<div class='lu-h'>{lineup_stadium_svg(home, away, xi, names, fm, uid)}</div>"
+                 f"<div class='lu-v'>{pitch_svg(_Names(names), xi, home, away, fm, tag='m' + uid)}</div>"
+                 f"<p class='lu-src'>{e(src)}</p>")
+    else:
+        from . import crests as _c
+        field = f"<div class='lu-h lu-only'>{stadium_svg(_c.color(home), uid)}</div><p class='lu-src'>Alineaciones aún no disponibles.</p>"
+    return (f"<div class='ph-hero lu'><div class='lu-main'>{bar}{field}</div>"
+            + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
+
+
 def fotos_credits() -> str:
     from . import fotos
     c = fotos.load()
@@ -2453,7 +2558,7 @@ def match_views(res) -> tuple[str, str]:
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": k if hour else pd.Timestamp(r.date), "score": None, "p": None}, res, label=f"Jornada {int(r.matchday)}", link=False, foot=False, side=match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee))}
+    {lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", (_day_label(pd.Timestamp(r.date)) + (", hora por confirmar" if not hour else "")), f"<div class='hdr'>{e(hour or 'vs')}</div>", xi, (an.name if an is not None else {}), fm_xi, src.split(" (")[0] if src else "", match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee), slug(r.match_id)[2:])}
     {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
     {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid">
@@ -2861,7 +2966,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": r.date, "score": sc_, "p": None}, {}, label=f"Jornada {int(r.matchday)}", link=False, foot=False, side=match_side(r.home, r.away, r.date, r.referee)) if sc_ else ''}
+    {(lambda X: lineup_hero(r.home, r.away, f"Jornada {int(r.matchday)}", "Final · " + _day_label(pd.Timestamp(r.date)), f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>", X[0], X[1], X[2], "Once inicial", match_side(r.home, r.away, ko_es.get(r.match_id, r.date), r.referee, score=sc_), slug(r.match_id)[2:] + "f"))(played_xi(r.match_id)) if sc_ else ''}
     {played_block(r.home, r.away, d["pred_1x2"] if d else None, sc_) if sc_ else ''}
     {surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}
     {ficha_extra(r.home, r.away, r.match_id)}
@@ -3675,7 +3780,7 @@ def _lines(players: list, formation) -> list[list]:
     return [gk] + [sorted(l, key=lambda p: _lat(p[1])) for l in lines if l]
 
 
-def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None) -> str:
+def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None, tag: str = "") -> str:
     """Pizarra vertical: local abajo atacando hacia arriba, visitante arriba atacando hacia abajo."""
     W, H = 420, 670
     m = 14
@@ -3693,7 +3798,7 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None)
     from . import crests
     kh, ka = crests.kits_for(home, away)
     import re as _re
-    uid = _re.sub(r'[^a-z0-9]', '', (home + away).lower())
+    uid = _re.sub(r'[^a-z0-9]', '', (home + away).lower()) + tag
     defs = []
     for sd, (base, sec, pat) in (("home", kh), ("away", ka)):
         if pat == "rayas":
