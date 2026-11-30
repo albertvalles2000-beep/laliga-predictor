@@ -52,6 +52,24 @@ def load() -> dict:
     return _C
 
 
+_USED: dict = {}
+
+
+def reset_used() -> None:
+    _USED.clear()
+
+
+def css() -> str:
+    """Reglas CSS de los escudos usados en la página (una por escudo)."""
+    base = ".crx{display:inline-block;flex:none;vertical-align:middle;width:var(--s);height:var(--s);background:center/contain no-repeat}"
+    return base + "".join(f".crx-{k}{{background-image:url({v})}}" for k, v in _USED.items())
+
+
+def with_crests(page: str) -> str:
+    """Mete el CSS de los escudos usados en el primer bloque de estilos de la página."""
+    return page.replace("</style>", css() + "</style>", 1)
+
+
 def img(team: str, size: int = 24, cls: str = "cr") -> str:
     src = load().get(team)
     if not src:   # equipos modestos sin escudo en las fuentes: escudo genérico con iniciales
@@ -60,7 +78,11 @@ def img(team: str, size: int = 24, cls: str = "cr") -> str:
         return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 32 34" aria-hidden="true">'
                 f'<path d="M16 2 L29 6 V16 C29 24 23 29 16 31 C9 29 3 24 3 16 V6 Z" fill="#1b3550" stroke="#0f1e2e" stroke-width="1"/>'
                 f'<text x="16" y="20" text-anchor="middle" font-family="Roboto Condensed, Arial" font-weight="700" font-size="11" fill="#fff">{ini}</text></svg>')
-    return f'<img class="{cls}" src="{src}" width="{size}" height="{size}" alt="">'
+    # cada escudo se guarda una sola vez por página (en el CSS) y aquí solo se referencia: la página pesa mucho menos
+    import hashlib
+    cid = hashlib.md5(team.encode()).hexdigest()[:8]
+    _USED[cid] = src
+    return f'<i class="{cls} crx crx-{cid}" style="--s:{size}px" aria-hidden="true"></i>'
 
 
 _COL: dict = {}

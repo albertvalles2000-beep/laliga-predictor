@@ -100,7 +100,8 @@
       <h2 class="dtitle">${esc(H)} <span class="vs">${fmt(m.s[0], m.s[1])}</span> ${esc(A)}</h2>
       <p class="note">${m.s[2] != null ? `Descanso ${m.s[2]}–${m.s[3]} · ` : ""}${m.src === "live" ? "Pronóstico en vivo, emitido antes del partido." :
         "Simulación: lo que el modelo habría dicho con la información disponible antes del partido (sin cuotas de cierre ni previa del analista)."}
-      ${info[8] ? ` <a href="#${slug(mid)}-final">Ver previa, tesis y crónica del analista →</a>` : ""}</p></div>`;
+      ${info[8] ? ` <a href="#${slug(mid)}-final">Ver previa, tesis y crónica del analista →</a>` : ""}</p>
+      ${m.v ? `<a class="vid" href="${esc(m.v[0])}" target="_blank" rel="noopener"><span class="vp" aria-hidden="true"></span><span><b>${m.v[1] ? "Ver el resumen del partido" : "Buscar el resumen del partido"}</b><small>${m.v[1] ? "Vídeo oficial · canal de LaLiga en YouTube" : "Se abre la búsqueda en el canal oficial de LaLiga en YouTube"}</small></span></a>` : ""}</div>`;
     el.innerHTML = `${head}
       <div class="dgrid"><div class="dcol">
         <div class="panel"><h3>Cómo esperábamos el partido y cómo fue</h3>

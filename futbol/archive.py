@@ -73,6 +73,7 @@ def _exp(kind: str, ids: list[str], matches: pd.DataFrame) -> dict:
 
 
 def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
+    from . import videos
     """Escribe el índice y los JSON de las temporadas indicadas (todas si None). Devuelve el índice."""
     OUT.mkdir(parents=True, exist_ok=True)
     sel, idx = labels()
@@ -152,6 +153,12 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
                 "pos": poss.get(r.match_id), "p": p1, "lam": lam,
                 "e": [_num(e.get(k), 1) for k in EXP_KEYS], "r": rows, "pq": pq,
                 "ref": r.referee if isinstance(r.referee, str) else None}
+            if (pd.Timestamp.now() - pd.Timestamp(r.date).tz_localize(None)).days < 330 and not pd.isna(r.fthg):
+                try:  # resumen en vídeo del canal oficial (o la búsqueda en el canal si aún no está localizado)
+                    url, exacto = videos.link(r.home, r.away, r.date, int(r.fthg), int(r.ftag))
+                    out[r.match_id]["v"] = [url, int(exacto)]
+                except Exception:
+                    pass
         (OUT / f"{season}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         if verbose:
             print(f"  archivo {season}: {len(out)} partidos", flush=True)

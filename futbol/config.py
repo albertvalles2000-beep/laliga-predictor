@@ -68,3 +68,7 @@ PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "ht
               "q": "https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ", "f": "https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD",
               "h": "https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5"}
 PANEL_URL = PANEL_URLS.get(LIGA, "")
+# Aviso legal: quién publica las páginas y cómo contactar (se muestran tal cual; vacíos = texto genérico).
+# También se pueden poner con las variables de entorno LAB_TITULAR y LAB_CONTACTO.
+TITULAR = os.environ.get("LAB_TITULAR", "")
+CONTACTO = os.environ.get("LAB_CONTACTO", "")

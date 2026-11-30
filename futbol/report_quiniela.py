@@ -6,8 +6,8 @@ import html
 
 import pandas as pd
 
-from . import config, quiniela
-from .report import CSS, league_switch, slug, appbar_html, es_decimals
+from . import config, crests, quiniela
+from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer
 
 e = html.escape
 pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
@@ -390,8 +390,10 @@ def build() -> str:
 <div class="wrap"><div id="inicio"><div class="view">
 <div class="jh"><h1>Quiniela</h1></div>
 {body}
+{site_footer("Fuentes: combinacionganadora.com (boleto y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
+             "La quiniela es un juego de Loterías y Apuestas del Estado.")}
 </div></div></div>
 {JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(es_decimals(page), encoding="utf-8")
+    OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
     return str(OUT)

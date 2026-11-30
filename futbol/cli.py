@@ -390,6 +390,7 @@ def cmd_refrescar(args):
     py = [sys.executable, "-m", "futbol"]
     steps = [("Resultados, calendario, cuotas y noticias de Primera", py + ["ingest-rapido"]),
              ("Resultados, calendario y noticias de Segunda", py + ["--liga", "2", "ingest-rapido"]),
+             ("Resúmenes en vídeo (canales oficiales de LaLiga)", py + ["videos"]),
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
@@ -415,8 +416,14 @@ def cmd_refrescar(args):
     changed = [f for f in changed if f in PANELES]
     print("\nPaneles cambiados (republicar): " + (", ".join(f"{f} → {config.PANEL_URLS[PANELES[f]]}" for f in changed) or "ninguno"))
     if fotos_new:
-        print("Fotos nuevas: añádelas a files de Primera y de la portada (y republica las dos aunque no hayan cambiado): "
-              + ", ".join(f"\"fotos/{f.rsplit('/', 1)[-1]}\": \"{f}\"" for f in fotos_new))
+        names = [f.rsplit("/", 1)[-1] for f in fotos_new]
+        print("Fotos nuevas: republica estos paneles (aunque no hayan cambiado) añadiendo a files las fotos que usan:")
+        for panel, key in PANELES.items():
+            html_ = (config.ROOT / panel).read_text(encoding="utf-8") if (config.ROOT / panel).exists() else ""
+            uses = [n for n in names if f"fotos/{n}" in html_]
+            if uses:
+                base = panel.rsplit("/", 1)[0]
+                print(f"  {config.PANEL_URLS[key]}: " + ", ".join(f"\"fotos/{n}\": \"{base}/fotos/{n}\"" for n in uses))
     if fallos or any(a == "error" for a, _, _ in res):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
 
@@ -441,6 +448,12 @@ def cmd_comprobar(args):
     res = comprobar.run()
     if any(a == "error" for a, _, _ in res):
         raise SystemExit(1)
+
+
+def cmd_videos(args):
+    """Resúmenes en vídeo nuevos de los canales oficiales de LaLiga en YouTube (feed RSS público)."""
+    from . import videos
+    videos.refresh(verbose=True)
 
 
 def cmd_portada(args):
@@ -683,6 +696,7 @@ def main(argv=None):
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
     s = sub.add_parser("portada", help="portada común El Laboratorio"); s.set_defaults(f=cmd_portada)
+    s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
     s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
     s = sub.add_parser("publicado", help="marca los paneles actuales como publicados"); s.set_defaults(f=cmd_publicado)
     s = sub.add_parser("ingest-rapido", help="ingesta ligera (refresco)"); s.set_defaults(f=cmd_ingest_rapido)

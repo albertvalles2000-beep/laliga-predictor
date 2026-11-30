@@ -1,0 +1,82 @@
+[
+ {
+  "id": "sB73mkY2RcQ",
+  "liga": 1,
+  "title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T23:00:11+00:00",
+  "home": "Deportivo",
+  "away": "Barcelona",
+  "hg": 1,
+  "ag": 5
+ },
+ {
+  "id": "4DydzY2Ls18",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 2 - 4 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T23:00:07+00:00",
+  "home": "Real Sociedad",
+  "away": "Sevilla",
+  "hg": 2,
+  "ag": 4
+ },
+ {
+  "id": "rr2jU3wKMsA",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 2 - 4 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T22:13:07+00:00",
+  "home": "Real Sociedad",
+  "away": "Sevilla",
+  "hg": 2,
+  "ag": 4
+ },
+ {
+  "id": "7x13l85GcIA",
+  "liga": 2,
+  "title": "UD ALMERÍA 1 - 0 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-29T22:20:34+00:00",
+  "home": "Almería",
+  "away": "Sporting Gijón",
+  "hg": 1,
+  "ag": 0
+ },
+ {
+  "id": "WAiqb71hhFQ",
+  "liga": 2,
+  "title": "CÁDIZ CF 1 - 3 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-29T19:46:08+00:00",
+  "home": "Cádiz",
+  "away": "Córdoba",
+  "hg": 1,
+  "ag": 3
+ },
+ {
+  "id": "69dxw99NeeM",
+  "liga": 2,
+  "title": "RCD MALLORCA 0 - 0 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-29T17:29:55+00:00",
+  "home": "Mallorca",
+  "away": "Castellón",
+  "hg": 0,
+  "ag": 0
+ },
+ {
+  "id": "umP2NFf9eHg",
+  "liga": 2,
+  "title": "GRANADA CF 3 - 1 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-29T15:17:38+00:00",
+  "home": "Granada",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 1
+ },
+ {
+  "id": "1hn3Z4-SFn4",
+  "liga": 2,
+  "title": "REAL VALLADOLID 3 - 1 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-28T22:15:34+00:00",
+  "home": "Valladolid",
+  "away": "Real Sociedad B",
+  "hg": 3,
+  "ag": 1
+ }
+]
