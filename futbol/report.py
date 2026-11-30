@@ -539,6 +539,28 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .hero .foot a.hl { color: #fff; text-decoration: none; position: relative; z-index: 4; }
 .hero .foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
 .hero .foot a.hl:hover { text-decoration: underline; text-decoration-color: var(--sky); }
+.fnav { display: flex; gap: 0; border-bottom: 2px solid var(--navy); overflow-x: auto; scrollbar-width: none; margin-top: -14px; background: var(--surface); }
+.fnav button { font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: none; border: 0;
+  padding: 12px 16px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.fnav button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--accent); }
+.fnav button:hover { color: var(--navy); }
+.ftab { display: grid; gap: 14px; }
+.pb { background: var(--surface); border: 1px solid var(--line); }
+.pb-1x2 { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.pb-o { display: grid; justify-items: center; gap: 2px; padding: 16px 8px; text-align: center; }
+.pb-o + .pb-o { border-left: 1px solid var(--line); }
+.pb-o span { font: 700 12px var(--display); color: var(--muted); } .pb-o b { font: 700 40px/1 var(--display); color: var(--navy); }
+.pb-o small { font-size: 12.5px; color: var(--muted); } .pb-o .cr { margin-bottom: 4px; }
+.pb-o.on { background: var(--navy); } .pb-o.on b, .pb-o.on small, .pb-o.on span { color: #fff; } .pb-o.on .cr { filter: drop-shadow(0 0 3px rgba(255,255,255,.5)); }
+.pb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); border-top: 1px solid var(--line); }
+.pb-tiles div { padding: 10px 14px; display: grid; gap: 2px; border-right: 1px solid var(--line); }
+.pb-tiles span { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; } .pb-tiles b { font: 700 22px var(--display); color: var(--fg); }
+.pb-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.pb-foot b { color: var(--fg); }
+.pb-pick { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); border-left: 4px solid var(--good); background: #f3faf6; }
+.pb-pick span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--good); } .pb-pick b { font-size: 15px; } .pb-pick em { font-style: normal; font: 700 15px var(--display); color: var(--good); }
+.pp-panel:empty { display: none; }
+@media (max-width: 960px) { .pb-o b { font-size: 28px; } .pb-pick { grid-template-columns: 1fr; } .fnav { margin-top: -6px; } }
 """
 
 
@@ -871,6 +893,27 @@ def season_stats(team: str, before) -> dict:
     return {"pos": order.index(team) + 1, "pts": d["pts"], "gfpg": d["gf"] / d["pj"], "gapg": d["ga"] / d["pj"], "f5": f5, "n": len(order)}
 
 
+def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top) -> str:
+    """Bloque principal de la ficha: 1 X 2 con escudos, cifras clave y la apuesta más segura."""
+    from . import crests
+    if not (h == h):
+        return ""
+    k = int(np.argmax([h, dr, a]))
+    cell = lambda i, lab, name, v, crest: (f"<div class='pb-o{' on' if i == k else ''}'>{crest}<span>{lab}</span><b>{pct(v)}</b><small>{e(name)}</small></div>")
+    tiles = [("Goles esperados", f"{lh:.1f} – {la:.1f}".replace(".", ",")), ("Más de 2,5 goles", pct(g('TOT2.5', 'más'))),
+             ("Marcan los dos", pct(g('BTTS', 'sí'))), ("Más de 9,5 córners", pct(g('C_TOT9.5', 'más'))),
+             ("Más de 4,5 tarjetas", pct(g('T_TOT4.5', 'más')))]
+    t_html = "".join(f"<div><span>{lab}</span><b>{v}</b></div>" for lab, v in tiles)
+    sc = " · ".join(f"<b>{e(x)}</b> {pct(v)}" for x, v in scores)
+    pick = ""
+    if top is not None and not config.SEGUNDA:
+        pick = (f"<div class='pb-pick'><span>Lo más seguro en este partido</span><b>{e(_sel_label(top.market, top.outcome))}</b>"
+                f"<em>{pct(top.prob)} · cuota mínima {1 / float(top.prob):.2f}</em></div>")
+    return f"""<div class="pb"><div class="pb-1x2">{cell(0, '1', home, h, crests.img(home, 30))}{cell(1, 'X', 'Empate', dr, '')}{cell(2, '2', away, a, crests.img(away, 30))}</div>
+<div class="pb-tiles">{t_html}</div>
+<div class="pb-foot"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
+
+
 def match_banner(home: str, away: str, center: str, sub: str = "") -> str:
     """Cabecera de la ficha: escudos grandes, nombres y, en medio, la hora o el marcador."""
     from . import crests
@@ -909,13 +952,6 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -
     from . import crests
     if score is not None:
         mid = f"<span class='sc'>{score[0]}<i>-</i>{score[1]}</span>"
-        if probs and all(v == v for v in probs):
-            pred = "1X2"[int(np.argmax(probs))]
-            real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
-            ok = pred == real
-            who = {"1": home, "X": "Empate", "2": away}[pred]
-            mid += (f"<span class='hit {'yes' if ok else 'no'}' title='Nuestro pronóstico: {e(who)} ({pct(max(probs))})'>"
-                    f"{e(who)} {pct(max(probs))} {'✓' if ok else '✗'}</span>")
         cls = " done"
     elif probs and all(v == v for v in probs):
         k = int(np.argmax(probs))
@@ -1171,7 +1207,6 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
-  {tally}
   {days}
   {jornada_summary(m, J, R)}
 </div>""")
@@ -1313,40 +1348,50 @@ def match_views(res) -> tuple[str, str]:
         details.append(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {match_banner(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", e(fdate(r.date)) + f" · Jornada {int(r.matchday)}" + ((' · Árbitro: ' + e(r.referee)) if isinstance(r.referee, str) and r.referee else ''))}
-  <div class="dgrid">
-    <div class="dcol">
-      <div class="panel">
-        <div class="teams"><span class="t">{e(r.home)}</span><span class="xg">{lh:.2f} – {la:.2f}<br>goles esp.</span><span class="t away">{e(r.away)}</span></div>
-        {bar_html(h, dr, a, r.home, r.away)}
-        <div class="mhead"><span>{e(odds)}</span><span>marcadores: {" · ".join(f"{sc} {pct(v)}" for sc, v in scores)}</span></div>
-        <dl class="kv"><div><dt>+2,5 goles</dt><dd>{pct(g('TOT2.5', 'más'))}</dd></div><div><dt>Ambos marcan</dt><dd>{pct(g('BTTS', 'sí'))}</dd></div>
-          <div><dt>Córners +9,5</dt><dd>{pct(g('C_TOT9.5', 'más'))}</dd></div><div><dt>Tarjetas +4,5</dt><dd>{pct(g('T_TOT4.5', 'más'))}</dd></div></dl>
-        {bj_html}
-        {f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>' if config.SEGUNDA and h == h else ''}
-        <div class="pp"{' hidden' if config.SEGUNDA else ''}>
-          <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
-          <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
-            data-ko="{ko_iso}" data-run="{run_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
-          <span class="pp-msg" role="status" aria-live="polite"></span>
-        </div>
-      </div>
-      {compare_html(r.home, r.away, r.date, lh, la)}
-      {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
-      <div class="panel"><h3>Contexto</h3>{context_html(r)}</div>
-      {'' if config.SEGUNDA else f'<div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>'}
-      {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph and not config.SEGUNDA else ''}
+  <nav class="fnav" role="tablist" aria-label="Secciones del partido">
+    <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
+    <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
+    {f'<button type="button" data-ft="onces" aria-selected="false">Onces y estilo</button>' if xi or an is not None else ''}
+    {'' if config.SEGUNDA else '<button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>'}
+    {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
+  </nav>
+  <div class="ftab" data-ft="resumen">
+    {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
+    <div class="dgrid">
+      <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}</div>
+      <div class="dcol">{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
     </div>
-    <div class="dcol">
-      <div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div>
+    <div class="panel pp-panel">
+      {bj_html}
+      {f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>' if config.SEGUNDA and h == h else ''}
+      <div class="pp"{' hidden' if config.SEGUNDA else ''}>
+        <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
+        <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
+          data-ko="{ko_iso}" data-run="{run_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
+        <span class="pp-msg" role="status" aria-live="polite"></span>
+      </div>
     </div>
   </div>
-  {'' if config.SEGUNDA else f'<div class="panel"><h3>Combinadas del partido · cuatro escalones de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>'}
-  {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
-  <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
-  {news_html(r)}
-  {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) and not config.SEGUNDA else ''}
-  {'' if config.SEGUNDA else f"""<details class="panel"><summary>Los {len(ps_)} pronósticos del partido</summary>{condensed_html(ps_)}
-    <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></details>"""}
+  <div class="ftab" data-ft="analisis" hidden>
+    <div class="dgrid">
+      <div class="dcol"><div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div></div>
+      <div class="dcol"><div class="panel"><h3>Contexto</h3>{context_html(r)}</div>{news_html(r)}</div>
+    </div>
+  </div>
+  <div class="ftab" data-ft="onces" hidden>
+    {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
+    <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
+  </div>
+  {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
+    <div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
+    <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
+    {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
+  </div>
+  <div class="ftab" data-ft="mercados" hidden>
+    {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
+    <div class="panel"><h3>Los {len(ps_)} pronósticos del partido</h3>{condensed_html(ps_)}
+    <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></div>
+  </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""")
     return "\n".join(rows), "\n".join(details)
@@ -1917,6 +1962,14 @@ def misses_table(mi: pd.DataFrame) -> str:
 
 
 JORNADAS_JS = r"""
+<script>
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".fnav button"); if (!b) return;
+  const d = b.closest(".detail");
+  d.querySelectorAll(".fnav button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+  d.querySelectorAll(".ftab").forEach(t => { t.hidden = t.dataset.ft !== b.dataset.ft; });
+});
+</script>
 <script>
 document.addEventListener("click", ev => {
   const st = ev.target.closest(".stadium"); if (!st || ev.target.closest("a")) return;
