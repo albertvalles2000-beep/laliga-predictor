@@ -58,7 +58,8 @@ def compact(d: dict) -> dict:
                        "team": {"displayName": (k.get("team") or {}).get("displayName")},
                        "participants": [{"athlete": {"displayName": a.get("athlete", {}).get("displayName")}}
                                         for a in k.get("participants", [])]}
-                      for k in d.get("keyEvents", []) or [] if (k.get("type") or {}).get("text") in keep_ev],
+                      for k in d.get("keyEvents", []) or [] if (k.get("type") or {}).get("text") in keep_ev
+                      or "Goal" in ((k.get("type") or {}).get("text") or "")],
         "boxscore": {"teams": [{"team": {"displayName": t["team"]["displayName"]}, "homeAway": t.get("homeAway"),
                                 "statistics": [{"name": s_.get("name"), "displayValue": s_.get("displayValue")}
                                                for s_ in t.get("statistics", [])]}

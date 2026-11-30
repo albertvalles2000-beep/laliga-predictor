@@ -8,7 +8,7 @@
   const pct = p => p == null ? "–" : Math.round(100 * p) + "%";
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; };
   const slug = id => "p-" + id.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
-  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const ALIAS = {"barca": "barcelona", "madrid": "real madrid", "atleti": "atletico", "betis": "real betis", "sevilla": "sevilla",
     "real": "real", "athletic": "athletic", "bilbao": "athletic", "depor": "deportivo", "celta": "celta", "rayo": "rayo"};
 
