@@ -434,6 +434,21 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
                 auto[r.match_id], lineup_status[r.match_id] = b, st
     except Exception as ex:
         lineup_status = {mid: f"ESPN no disponible ({ex})" for mid in target.match_id}
+    # Sanciones automáticas (ciclo de amarillas o roja en el último partido): solo en el primer partido
+    # pendiente de cada equipo y si aún no hay once confirmado (el once ya refleja la ausencia).
+    try:
+        from . import sanciones
+        st_s, seen_t = sanciones.status(matches), set()
+        for r in target.sort_values("date").itertuples():
+            for t in (r.home, r.away):
+                if t in seen_t:
+                    continue
+                seen_t.add(t)
+                if not auto.get(r.match_id):
+                    auto.setdefault(r.match_id, [])
+                    auto[r.match_id] = auto[r.match_id] + sanciones.as_bajas(t, st_s)
+    except Exception as ex:
+        print(f"[sanciones] no disponibles: {ex}")
     cat, bajas_used = catalog_rows(rows, target, fh, fa, use_bajas=True, mkt_w=mkt_w, auto=auto)
     params = cat[cat.market == "_PARAM"]
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
