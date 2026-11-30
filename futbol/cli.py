@@ -395,6 +395,8 @@ def cmd_refrescar(args):
     steps = [("Resultados, calendario, cuotas y noticias de Primera", py + ["ingest-rapido"]),
              ("Resultados, calendario y noticias de Segunda", py + ["--liga", "2", "ingest-rapido"]),
              ("Resúmenes en vídeo (canales oficiales de LaLiga)", py + ["videos"]),
+             ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
+             ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
@@ -461,6 +463,38 @@ def cmd_videos(args):
     """Resúmenes en vídeo nuevos de los canales oficiales de LaLiga en YouTube (feed RSS público)."""
     from . import videos
     videos.refresh(verbose=True)
+
+
+def cmd_jugadas(args):
+    """Narración jugada a jugada (ESPN): descarga lo que falte y rehace las tablas del motor de lectura."""
+    from . import lectura, pbp
+    pbp.collect(args.desde, verbose=True)
+    pbp.build_tables(verbose=True)
+    lectura.team_match_table(force=True)
+    print("Tablas del motor de lectura al día.")
+
+
+def cmd_lectura(args):
+    """Lectura de un partido por momentos del juego (y, si ya se jugó, la lectura frente a lo que pasó)."""
+    from . import lectura
+    L = lectura.lectura(args.partido)
+    if not L:
+        print("Sin datos suficientes para la lectura.")
+        return
+    print(lectura.markdown(L))
+    ev = lectura.evaluate(args.partido, L)
+    if ev:
+        print(f"\nLectura frente a lo que pasó: {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}")
+        for p_ in ev["puntos"]:
+            print(f"  {'✓' if p_['ok'] else '✗'} {p_['punto']} · real {p_['real']}")
+
+
+def cmd_lectura_backtest(args):
+    """Calidad de la lectura en temporadas pasadas (sin ver el futuro) y valor del cruce de perfiles."""
+    from . import lectura
+    seasons = args.temporadas.split(",")
+    print(lectura.valor_lectura(seasons).to_string())
+    lectura.backtest(seasons)
 
 
 def cmd_portada(args):
@@ -703,6 +737,9 @@ def main(argv=None):
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
     s = sub.add_parser("portada", help="portada común El Laboratorio"); s.set_defaults(f=cmd_portada)
+    s = sub.add_parser("jugadas", help="narración jugada a jugada y tablas del motor de lectura"); s.add_argument("--desde", default=None); s.set_defaults(f=cmd_jugadas)
+    s = sub.add_parser("lectura", help="lectura de un partido por momentos del juego"); s.add_argument("partido"); s.set_defaults(f=cmd_lectura)
+    s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
     s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
     s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
     s = sub.add_parser("publicado", help="marca los paneles actuales como publicados"); s.set_defaults(f=cmd_publicado)

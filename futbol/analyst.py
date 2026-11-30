@@ -76,6 +76,23 @@ def actual(stat: str, r, tb: pd.DataFrame | None, ps: pd.DataFrame | None):
               "centros_visitante": ("away", "totalCrosses")}
         if stat in tm and tm[stat][0] in t.index:
             return v(t.loc[tm[stat][0], tm[stat][1]])
+    # tesis de lectura (motor de lectura, narración jugada a jugada): <métrica>_local / <métrica>_visitante
+    LECT = {"tiros_cabeza": "tiros_cabeza", "tiros_balon_parado": "tiros_abp", "tiros_contraataque": "tiros_contra",
+            "xg": "xg", "pct_tiros_area": "pct_area", "faltas_campo_rival": "faltas_alto", "fueras_juego": "fueras_juego",
+            "tiros_tras_centro": None}
+    for k, col in LECT.items():
+        for suf, side in (("_local", "home"), ("_visitante", "away")):
+            if stat == k + suf:
+                try:
+                    T = db.query("SELECT * FROM lectura_tm WHERE match_id=? AND side=?", (r.match_id, side))
+                except Exception:
+                    return None
+                if T.empty:
+                    return None
+                if col is None:   # tiros tras centro = % tras centro × tiros
+                    return v(T.pct_centro.iloc[0] * T.tiros.iloc[0])
+                x = v(T[col].iloc[0])
+                return 100 * x if x is not None and col.startswith("pct_") else x
     if ":" in stat and ps is not None and not ps.empty:
         kind, name = stat.split(":", 1)
         rowp = ps[ps.player.map(_plain) == _plain(name)]
@@ -413,6 +430,11 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         "noticias": nw,
         "lecciones_cuaderno": lessons(),
     }
+    try:   # lectura por momentos del juego (motor futbol/lectura.py, método en docs/manual_analista.md)
+        from . import lectura as _lec
+        D["lectura"] = _lec.markdown(_lec.lectura(match_id))
+    except Exception as ex:
+        D["lectura"] = f"(lectura no disponible: {ex})"
     return D, render(D)
 
 
@@ -451,6 +473,8 @@ def render(D: dict) -> str:
                      f"entradas {s.get('totalTackles', 0):.1f} · despejes {s.get('totalClearance', 0):.1f} · faltas {s.get('foulsCommitted', 0):.1f} "
                      f"· concede: tiros {c.get('totalShots', 0):.1f}, córners {c.get('wonCorners', 0):.1f}, centros {c.get('totalCrosses', 0):.1f}"
                      if s else f"- {t}: sin datos de estilo")
+    if D.get("lectura"):
+        lines += ["", D["lectura"]]
     lines += ["", f"## Once ({D['once']['fuente']}) · formación habitual {D['once']['formacion_habitual']}"]
     for t in (L, V):
         lines.append(f"- {t}: " + ", ".join(f"{x['jugador']} ({x['pos']})" for x in D["once"][t]))
