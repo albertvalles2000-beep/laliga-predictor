@@ -1,0 +1,64 @@
+{
+  "previa": "## Once confirmado\n- **Espanyol (4-2-3-1):** Fortuño; El Hilali, Cabrera, Hartman, Alejandro Santiago; Pol Lozano, Bauza, Hinojo; Bryan Zaragoza, Puado; Roberto Fernández. Sin Edu Expósito ni Javi Hernández, dos titulares habituales del medio, y sin Riedel (5.ª amarilla): Hartman pasa al centro de la defensa.\n- **Getafe (4-4-2):** Soria; Andrés García, Boselli, Zaid Romero, Mojica; Terrats, Gudelj, Mangala, Mario Martín; Satriano, Ünal. Vuelve Boselli; siguen fuera Djené (roja), Carvajal, Azón y Francho.\n\n## Planteamiento esperado\nChoque de estilos: el Espanyol quiere el balón (57 % de posesión esperada) y el Getafe lo cede (35 % de media, el más bajo de la liga) y busca a Ünal y Satriano en largo. Sin Expósito, el Espanyol pierde a su mejor pasador entre líneas: es probable que tenga el balón pero le cueste más pisar el área. El Getafe llega con 4 días de descanso tras la Conference y más de 4.000 km en 14 días; el Espanyol, con 10 días de descanso.\n\n## Claves\n1. **Pocos goles.** Ninguno de los dos marca mucho (0,9 y 0,7 por partido en los 10 últimos) y el modelo da 2,3 goles; solo un 19 % de que haya 4 o más.\n2. **Faltas y tarjetas.** Se esperan unas 29 faltas y 5,6 tarjetas, más del Getafe (3,0). Terrats y Mario Martín están apercibidos. Duelo a vigilar: Bryan Zaragoza (1,9 faltas recibidas por 90') contra la banda de Andrés García y Terrats.\n3. **Ataque del Getafe.** Sin Azón ni Francho, su ataque depende de Ünal (2,3 tiros por 90') y Satriano; en sus 5 últimos partidos generó 0,79 xG por encuentro.\n\n## Dónde puede fallar\nSi el Getafe marca primero, el Espanyol tendrá aún más balón pero pocas ideas sin Expósito, y el partido puede acabar 0-1. Si el Espanyol se adelanta pronto, el Getafe tendrá que abrirse y el partido puede romperse. El modelo ve al Espanyol favorito (49 %), no claro favorito.",
+  "tesis": [
+    {
+      "texto": "No habrá más de 3 goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.8073
+    },
+    {
+      "texto": "El Getafe no marcará más de 1 gol (sin Azón ni Francho)",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7839
+    },
+    {
+      "texto": "El Getafe verá al menos 2 tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.8009
+    },
+    {
+      "texto": "Al menos 24 faltas entre los dos",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 24,
+      "confianza": 0.79,
+      "p_modelo": 0.8132
+    },
+    {
+      "texto": "El Espanyol tendrá al menos un 52 % de posesión (algo menos que el modelo: le falta Expósito)",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.74,
+      "p_modelo": 0.7752
+    },
+    {
+      "texto": "El Espanyol hará al menos 3 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.78,
+      "p_modelo": 0.8278
+    },
+    {
+      "texto": "El Espanyol sacará al menos 4 córners (volumen que depende del marcador)",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.65,
+      "p_modelo": 0.7113
+    }
+  ],
+  "match_id": "2026-27_Espanyol_Getafe",
+  "created_at": "2026-11-30T19:23:38.498205+00:00",
+  "sha256": "3c2e19d765ec799067906c7554489bc74af5b4024d2f36478656677222f51947"
+}

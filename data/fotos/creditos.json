@@ -145,5 +145,54 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
   "autor": "Arne Müseler",
   "url": "https://commons.wikimedia.org/wiki/File:Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg"
+ },
+ "Real Sociedad B": {
+  "file": "Donostia-San_Sebastián_Zubieta_Facilities_2.jpg",
+  "lic": "CC BY 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by/3.0",
+  "autor": "Валерий Дед",
+  "url": "https://commons.wikimedia.org/wiki/File:Donostia-San_Sebasti%C3%A1n_Zubieta_Facilities_2.jpg"
+ },
+ "Sporting Gijón": {
+  "file": "Estadio_El_Molinón.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Diario El Comercio - Gijón",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Molin%C3%B3n.jpg"
+ },
+ "Tenerife": {
+  "file": "RodriguezLopez2008.jpg",
+  "lic": "CC BY-SA 2.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "autor": "Edub",
+  "url": "https://commons.wikimedia.org/wiki/File:RodriguezLopez2008.jpg"
+ },
+ "Valladolid": {
+  "file": "Estadio_José_Zorrilla_de_Valladolid_(noviembre_de_2019).jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Rastrojo",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Jos%C3%A9_Zorrilla_de_Valladolid_(noviembre_de_2019).jpg"
+ },
+ "Alavés": {
+  "file": "Mendizorrotza_diciembre_2021.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "MarcosMarinM",
+  "url": "https://commons.wikimedia.org/wiki/File:Mendizorrotza_diciembre_2021.jpg"
+ },
+ "Athletic Club": {
+  "file": "Panorama_im_San_Mamés_Stadion.jpg",
+  "lic": "CC0",
+  "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "autor": "Marco Almbauer",
+  "url": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg"
+ },
+ "Getafe": {
+  "file": "The_Coliseum_Alfonso_Pérez_in_2018.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Vincenzo.togni",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Coliseum_Alfonso_P%C3%A9rez_in_2018.jpg"
  }
 }
