@@ -193,11 +193,36 @@ def _q_jornadas() -> list[dict]:
         PP["rank"] = (PP.kind == "live").astype(int)
         PP = PP.sort_values(["rank", "created_at"]).groupby(["match_id", "outcome"]).tail(1)
         W = PP.pivot_table(index=["match_id", "home", "away", "date"], columns="outcome", values="value", aggfunc="last").reset_index()
+    # Probabilidad FINAL publicada (la de los paneles: modelo combinado con las cuotas, bajas y calibración),
+    # la última emitida antes del inicio. Si no la hay, la del modelo solo (W).
+    F = []
+    for liga, path in quiniela.DBS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(path) as con:
+            try:
+                f_ = pd.read_sql("SELECT c.match_id, c.outcome, c.prob, c.created_at, m.home, m.away, m.date, m.time FROM catalog c "
+                                 "JOIN matches m ON m.match_id = c.match_id WHERE c.market='1X2' AND c.kind='live' AND m.date >= '2026-08-01'", con)
+            except Exception:
+                continue
+        if not f_.empty:
+            F.append(f_)
+    FF = pd.DataFrame()
+    if F:
+        FF = pd.concat(F, ignore_index=True)
+        FF["date"] = pd.to_datetime(FF.date)
+        ko = FF.date + pd.to_timedelta(FF.time.fillna("12:00").astype(str).str.slice(0, 5) + ":00", errors="coerce").fillna(pd.Timedelta(hours=12))
+        FF = FF[pd.to_datetime(FF.created_at, utc=True, errors="coerce").dt.tz_localize(None) < ko]
+        FF = FF.sort_values("created_at").groupby(["match_id", "outcome"]).tail(1)
+        FF = FF.pivot_table(index=["match_id", "home", "away", "date"], columns="outcome", values="prob", aggfunc="last").reset_index()
 
     def find(home, away, d):
-        if PP.empty or home not in known or away not in known:
+        if home not in known or away not in known:
             return None
-        g = W[(W.home == home) & (W.away == away) & ((W.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=5))]
+        near_ = lambda T: T[(T.home == home) & (T.away == away) & ((T.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=5))]
+        g = near_(FF) if not FF.empty else FF
+        if g.empty:
+            g = near_(W) if not PP.empty else g
         if g.empty:
             return None
         x = g.iloc[0]
@@ -215,11 +240,24 @@ def _q_jornadas() -> list[dict]:
     ALL["date"] = pd.to_datetime(ALL.date)
     RR = ALL[ALL.fthg.notna()]
 
+    # partidos jugados con ficha completa (predicción en vivo guardada); el resto abre la ficha del archivo
+    con_ficha = set()
+    for liga, path in quiniela.DBS.items():
+        if path.exists():
+            with sqlite3.connect(path) as con:
+                try:
+                    con_ficha |= set(pd.read_sql("SELECT DISTINCT match_id FROM catalog WHERE kind='live'", con).match_id)
+                except Exception:
+                    pass
+
     def href(home, away, d):
+        import urllib.parse
         g = ALL[(ALL.home == home) & (ALL.away == away) & ((ALL.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
         if g.empty or not config.PANEL_URLS.get(g.iloc[0].liga):
             return ""
         x = g.iloc[0]
+        if x.fthg == x.fthg and x.match_id not in con_ficha:
+            return f"{config.PANEL_URLS[x.liga]}#a/{urllib.parse.quote(x.match_id)}"
         return f"{config.PANEL_URLS[x.liga]}#{slug(x.match_id)}{'-final' if x.fthg == x.fthg else ''}"
 
     def live(home, away, d):
@@ -269,6 +307,61 @@ def _q_jornadas() -> list[dict]:
     return out
 
 
+def mia_analisis(j: dict) -> str:
+    """Análisis automático de la quiniela del usuario en una jornada (con los datos, sin opinión)."""
+    mia = (j["mia"] or {}).get("columnas", [None])[0] if j.get("mia") else None
+    if not mia:
+        return ""
+    filas = [r for r in j["filas"] if r["n"] <= 14]
+    pct_ = lambda v: f"{100 * v:.0f} %"
+    nom = lambda r: f"{r['n']}. {r['local']}–{r['visitante']}"
+    jug = [r for r in filas if r.get("final") and r.get("real")]
+    ok = [r for r in jug if r["real"] in mia[r["n"] - 1]]
+    esp = sum(sum(r["p"]["1X2".index(c)] for c in mia[r["n"] - 1]) for r in jug if r.get("p"))
+    n_con_p = sum(1 for r in jug if r.get("p"))
+    apuestas = 1
+    for sgn in mia:
+        apuestas *= max(1, len(sgn))
+    dobles = [r for r in filas if len(mia[r["n"] - 1]) > 1]
+    dob_ok = [r for r in dobles if r in ok]
+    dob_salva = [r for r in dob_ok if r.get("p") and max(r["p"]) != r["p"]["1X2".index(r["real"])]]  # el doble cubrió lo que no era favorito
+    contra = [r for r in filas if r.get("p") and sum(r["p"]["1X2".index(c)] for c in mia[r["n"] - 1]) < 0.30]
+    fallos = [r for r in jug if r not in ok]
+    sorpresa = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] < 0.20]
+    evitable = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] >= 0.40]
+    resto = [r for r in fallos if r not in sorpresa and r not in evitable]
+    stats = (f"<div class='qa-s'><div><b>{len(ok)}<small>/{len(jug)}</small></b><span>aciertos</span></div>"
+             + (f"<div><b>{str(round(esp, 1)).replace('.', ',')}</b><span>esperados según el análisis{'' if n_con_p == len(jug) else f' ({n_con_p} partidos con probabilidad)'}</span></div>" if n_con_p else "")
+             + f"<div><b>{apuestas}</b><span>apuestas ({str(f'{apuestas * 0.75:.2f}').replace('.', ',')} €)</span></div>"
+             + f"<div><b>{len(dob_ok)}<small>/{len(dobles)}</small></b><span>dobles o triples que cumplieron</span></div></div>")
+    li = []
+    if sorpresa:
+        li.append("<li><b>Sorpresas</b> (el resultado tenía menos de un 20 %): " + "; ".join(
+            f"{e(nom(r))}, salió {r['real']} ({pct_(r['p']['1X2'.index(r['real'])])})" for r in sorpresa) + ".</li>")
+    if evitable:
+        li.append("<li><b>Fallos evitables</b> (el resultado tenía un 40 % o más y no lo cubriste): " + "; ".join(
+            f"{e(nom(r))}, pusiste {e(mia[r['n'] - 1])} y salió {r['real']} ({pct_(r['p']['1X2'.index(r['real'])])})" for r in evitable) + ".</li>")
+    if resto:
+        li.append("<li><b>Otros fallos</b>: " + "; ".join(
+            f"{e(nom(r))}, pusiste {e(mia[r['n'] - 1])} y salió {r['real']}" + (f" ({pct_(r['p']['1X2'.index(r['real'])])})" if r.get("p") else "")
+            for r in resto) + ".</li>")
+    if contra:
+        li.append("<li><b>Contra el análisis</b> (tu signo tenía menos de un 30 %): " + "; ".join(
+            f"{e(nom(r))} ({e(mia[r['n'] - 1])}, {pct_(sum(r['p']['1X2'.index(c)] for c in mia[r['n'] - 1]))})"
+            + (" ✓" if r in ok else (" ✗" if r in jug else "")) for r in contra) + ".</li>")
+    if dob_salva:
+        li.append("<li><b>Dobles que salvaron el signo</b> (salió el que no era favorito): " + "; ".join(e(nom(r)) for r in dob_salva) + ".</li>")
+    pl = next((r for r in j["filas"] if r["n"] == 15), None)
+    mp = (j["mia"] or {}).get("pleno")
+    if pl and mp and pl.get("final") and pl.get("goles"):
+        ps = lambda v: "M" if v >= 3 else str(v)
+        real = f"{ps(pl['goles'][0])}-{ps(pl['goles'][1])}"
+        li.append(f"<li><b>Pleno al 15</b>: pusiste {e(mp)} y salió {real} {'✓' if real == mp else '✗'}.</li>")
+    com = (j["mia"] or {}).get("comentario")
+    return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
+            + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
+
+
 def jornadas_q_html() -> str:
     """Cada jornada como el boleto oficial: 15 partidos, el resultado y el signo marcado en rojo según se
     juegan; si subiste tu quiniela, tu columna al lado."""
@@ -304,6 +397,10 @@ def jornadas_q_html() -> str:
                     mok = (r["real"] in ms) if r["real"] and r.get("final") else None
                     my_ok += bool(mok)
                     mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</span>"
+                elif pl and (j["mia"] or {}).get("pleno"):
+                    mp = str(j["mia"]["pleno"])
+                    pok = (mp == f"{pl_sign(g[0])}-{pl_sign(g[1])}") if done and r.get("final") else None
+                    mine = f"<span class='me{' y' if pok else (' n' if pok is False else '')}'>{e(mp)}</span>"
                 else:
                     mine = "<span class='me e'></span>"
             tag_ = "a" if r.get("href") else "div"
@@ -318,8 +415,9 @@ def jornadas_q_html() -> str:
                 f"<span class='qt a'>Visitante</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
         jug14 = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("final"))
         foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
+
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
-<div class="ticket">{head}{colh}{rows}{foot}</div></div>""")
+<div class="ticket">{head}{colh}{rows}{foot}</div>{mia_analisis(j)}</div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
 <select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
     return nav + "".join(blocks)
@@ -360,6 +458,17 @@ def build() -> str:
 .q-actions {{ margin-bottom: 10px; }} .q-actions .q-file {{ padding: 8px 14px; border: 1px solid var(--navy); color: var(--navy); cursor: pointer; }}
 .q-actions .q-file input {{ position: absolute; opacity: 0; width: 1px; height: 1px; }}
 .qsc.live {{ color: #d50f25; }}
+.qa {{ margin-top: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid #d50f25; }}
+.qa h3 {{ margin: 0 0 12px; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; color: #a01818; }}
+.qa-s {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }}
+.qa-s > div {{ display: grid; gap: 2px; padding: 10px 12px; background: #fbf6f6; }}
+.qa-s b {{ font: 700 28px/1 var(--display); color: var(--navy); }} .qa-s b small {{ font-size: 15px; color: var(--muted); }}
+.qa-s span {{ font-size: 12.5px; color: var(--muted); }}
+.qa ul {{ margin: 0 0 6px; padding-left: 18px; display: grid; gap: 6px; }} .qa li {{ font-size: 14px; line-height: 1.5; }}
+.qa .tk-c {{ margin-top: 10px; border-top: 0; }}
+.tk-c {{ padding: 12px 16px 14px; border-top: 1px dashed var(--line); background: #fffaf3; }}
+.tk-c b {{ display: block; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #a01818; margin-bottom: 4px; }}
+.tk-c p {{ margin: 0; font-size: 14px; line-height: 1.5; }}
 .q-actions .q-read {{ background: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; }}
 .q-actions .q-read:disabled {{ opacity: .6; }}
 .qtab td.qr {{ text-decoration: underline; }}

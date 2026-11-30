@@ -8,6 +8,7 @@ from __future__ import annotations
 import html
 import json
 import sqlite3
+import urllib.parse
 
 import numpy as np
 import pandas as pd
@@ -102,13 +103,18 @@ def build() -> str:
             continue
         with sqlite3.connect(path) as con:
             q = pd.read_sql("SELECT match_id, home, away, date, time, fthg, ftag FROM matches WHERE fthg IS NOT NULL ORDER BY date DESC LIMIT 14", con)
+            try:
+                ficha = set(pd.read_sql("SELECT DISTINCT match_id FROM catalog WHERE kind='live'", con).match_id)
+            except Exception:
+                ficha = set()
         seen = {x.get("mid") for x in done}
         for r in q.itertuples():
             if r.match_id in seen:
                 continue
             ko = _ts(f"{r.date[:10]} {r.time or '00:00'}")
             done.append({"lg": lg, "mid": r.match_id, "home": r.home, "away": r.away, "ko": ko, "score": [int(r.fthg), int(r.ftag)], "p": None,
-                         "href": _url(lg, slug(r.match_id) + "-final")})
+                         "href": _url(lg, slug(r.match_id) + "-final") if r.match_id in ficha
+                         else _url(lg, "a/" + urllib.parse.quote(r.match_id))})
     for x in fdf[fdf.date >= now - pd.Timedelta(hours=2)].head(10).itertuples():
         if not x.played:
             M = LF.model(fdf, x.date)
