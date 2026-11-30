@@ -439,14 +439,14 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     try:
         from . import sanciones
         st_s, seen_t = sanciones.status(matches), set()
+        confirmed = {mid for mid, b in auto.items() if b}       # once confirmado: ya refleja las ausencias
         for r in target.sort_values("date").itertuples():
             for t in (r.home, r.away):
                 if t in seen_t:
                     continue
                 seen_t.add(t)
-                if not auto.get(r.match_id):
-                    auto.setdefault(r.match_id, [])
-                    auto[r.match_id] = auto[r.match_id] + sanciones.as_bajas(t, st_s)
+                if r.match_id not in confirmed:
+                    auto[r.match_id] = auto.get(r.match_id, []) + sanciones.as_bajas(t, st_s)
     except Exception as ex:
         print(f"[sanciones] no disponibles: {ex}")
     cat, bajas_used = catalog_rows(rows, target, fh, fa, use_bajas=True, mkt_w=mkt_w, auto=auto)
