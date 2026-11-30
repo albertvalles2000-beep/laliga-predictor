@@ -128,6 +128,10 @@ def print_predictions(res, show_markets: bool = False, only=None):
         if mid in res["bajas"]:
             print("   Bajas aplicadas: " + ", ".join(f"{b['jugador']} ({b['equipo']}, {b['pos']} {b['importancia']})"
                                                      for b in res["bajas"][mid]))
+        banq = [b for b in (res.get("auto") or {}).get(mid, []) if b.get("banquillo")]
+        if banq:
+            print("   En el banquillo (titulares habituales; no cuentan como baja): "
+                  + ", ".join(f"{b['jugador']} ({b['equipo']})" for b in banq))
         odds = "" if pd.isna(r.bet_h) else f"   cuotas {r.bet_h:.2f} / {r.bet_d:.2f} / {r.bet_a:.2f}"
         print(f"   1X2: 1 {_pct(d.get(('1X2', '1')))} | X {_pct(d.get(('1X2', 'X')))} | 2 {_pct(d.get(('1X2', '2')))}"
               + odds)
