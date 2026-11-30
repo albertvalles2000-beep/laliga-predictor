@@ -64,6 +64,8 @@ BLEND_LOOKBACK = 760           # nº de predicciones evaluadas recientes para ap
 PREPARTIDO_TRIGGER = "trig_01J1kkB2ksKXhEQeVsCBQhRK"
 # Tarea "revisar" del botón de los partidos jugados: resultado, recap, autopsia, crónica y panel
 REVISAR_TRIGGER = "trig_01BRrHuLcj2PdScS5nnDCeqk"
+# Tarea "leer boleto" del botón de la pestaña Quiniela (lee las fotos o textos subidos y los analiza)
+QUINIELA_TRIGGER = "trig_01VudQn5q2UU7o51o8kwRycg"
 PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u",
               "q": "https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ", "f": "https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD",
               "h": "https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5"}
