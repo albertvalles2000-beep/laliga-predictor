@@ -135,10 +135,13 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
 
 
 def upload_html() -> str:
-    return """<div class="panel" id="q-up"><h3>Foto o texto del boleto</h3>
-<p class="note">Sube una foto del boleto o pega tus signos: aparecerá aquí analizada tras la siguiente actualización.</p>
-<label class="q-file"><input type="file" accept="image/*" id="q-photo"> Elegir foto del boleto</label>
-<textarea id="q-text" rows="4" placeholder="Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
+    return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}"><h3>Foto o texto del boleto</h3>
+<p class="note">Sube una foto del boleto o pega tus signos. Se lee sola en la siguiente revisión automática (cada 2 horas, de 10:00 a 24:00)
+y aparece en el boleto de la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
+<div class="q-ups" aria-live="polite"></div>
+<div class="gen-ctl q-actions"><label class="q-file"><input type="file" accept="image/*" id="q-photo"> Subir foto del boleto</label>
+<button type="button" class="q-read pp-btn" hidden>Leer mi boleto ahora</button></div>
+<textarea id="q-text" rows="3" placeholder="O pega tus signos. Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
 <div class="gen-ctl"><button type="button" class="q-send">Enviar texto</button><span class="q-msg cb-msg" aria-live="polite"></span></div></div>"""
 
 
@@ -225,6 +228,15 @@ def _q_jornadas() -> list[dict]:
     near = lambda d, pool: next((k for k in sorted(pool) if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
     out = []
     dates = sorted(set(off) | set(k for k in boards if not near(k, off) and not any(0 <= (pd.Timestamp(o) - pd.Timestamp(k)).days <= 4 for o in off)))
+    # cada quiniela del usuario va a UNA jornada: la de su misma fecha o, si no hay, la más cercana (máx. 4 días)
+    asign = {}
+    for k in mias:
+        if k in dates:
+            asign[k] = k
+        else:
+            cerca = sorted(dates, key=lambda x: abs((pd.Timestamp(x) - pd.Timestamp(k)).days))
+            if cerca and abs((pd.Timestamp(cerca[0]) - pd.Timestamp(k)).days) <= 4:
+                asign[k] = cerca[0]
     for d in dates:
         j = off.get(d)
         bk = d if d in boards else next((k for k in boards if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
@@ -241,14 +253,18 @@ def _q_jornadas() -> list[dict]:
                 k = sorted(range(3), key=lambda i: -pr[i])
                 signo = "1X2"[k[0]] if pr[k[0]] >= 0.5 else "".join(sorted("1X2"[i] for i in k[:2]))
             g = x.get("goles")
-            if not g or g[0] is None:
-                g = live(x["local"], x["visitante"], d)
-                if g:
-                    x = {**x, "goles": g}
+            de_bd = False
+            if not x.get("final"):
+                gb = live(x["local"], x["visitante"], d)   # resultado final ya cargado en nuestra base (LaLiga)
+                if gb:
+                    x, g, de_bd = {**x, "goles": gb}, gb, True
             real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
-            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": x.get("final") or (real is not None),
+            # la fuente oficial a veces deja «final» sin marcar: con marcador y la jornada de hace 3 días o más, está terminado
+            viejo = (pd.Timestamp.now().normalize() - pd.Timestamp(d)).days >= 3
+            fin = (bool(x.get("final")) or de_bd or (viejo and real is not None)) if j else real is not None
+            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin,
                          "href": href(x["local"], x["visitante"], d)})
-        mk = d if d in mias else next((k for k in mias if abs((pd.Timestamp(d) - pd.Timestamp(k)).days) <= 4), None)
+        mk = next((k for k, v in asign.items() if v == d), None)
         out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None})
     return out
 
@@ -271,20 +287,21 @@ def jornadas_q_html() -> str:
         for r in j["filas"]:
             pl = r["n"] == 15
             g = r.get("goles")
-            done = bool(g and g[0] is not None)
-            jug += done
+            done = bool(g and g[0] is not None)      # hay marcador (final o en juego)
+            jug += bool(r.get("final"))
             if pl:
                 hs, as_ = (pl_sign(g[0]), pl_sign(g[1])) if done else ("", "")
                 boxes = ("<span class='qbx pl'>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
                          + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
                 boxes = "<span class='qbx'>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
-            score = f"<span class='qsc'>{g[0]}<i>-</i>{g[1]}</span>" if done else "<span class='qsc pend'>–</span>"
+            score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else ' title="En juego"'}>{g[0]}<i>-</i>{g[1]}</span>"
+                     if done else "<span class='qsc pend'>–</span>")
             mine = ""
             if mia:
                 if not pl and r["n"] <= len(mia):
                     ms = mia[r["n"] - 1]
-                    mok = (r["real"] in ms) if r["real"] else None
+                    mok = (r["real"] in ms) if r["real"] and r.get("final") else None
                     my_ok += bool(mok)
                     mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</span>"
                 else:
@@ -299,7 +316,8 @@ def jornadas_q_html() -> str:
                 f"<span class='tk-st'>{e(state)}</span></div>")
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
                 f"<span class='qt a'>Visitante</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
-        foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {min(jug, 14)} jugados</div>" if mia else "")
+        jug14 = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("final"))
+        foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
 <div class="ticket">{head}{colh}{rows}{foot}</div></div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
@@ -333,6 +351,17 @@ def build() -> str:
 .q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
 #q-up textarea {{ width: 100%; font: 14px var(--body); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
+.q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
+.q-up1 {{ display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); }}
+.q-up1 img, .q-up1 .q-ic {{ width: 52px; height: 52px; object-fit: cover; background: #f3f4f6; display: grid; place-items: center; font: 700 18px var(--display); color: var(--muted); }}
+.q-up1 b {{ display: block; font: 700 14px var(--display); }} .q-up1 small {{ color: var(--muted); font-size: 12.5px; }}
+.q-st {{ font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px; white-space: nowrap; }}
+.q-st.pend {{ background: #fff4d6; color: #8a5a00; }} .q-st.ok {{ background: #e3f4e8; color: #1b6b35; }} .q-st.err {{ background: #fde4e4; color: #a01818; }}
+.q-actions {{ margin-bottom: 10px; }} .q-actions .q-file {{ padding: 8px 14px; border: 1px solid var(--navy); color: var(--navy); cursor: pointer; }}
+.q-actions .q-file input {{ position: absolute; opacity: 0; width: 1px; height: 1px; }}
+.qsc.live {{ color: #d50f25; }}
+.q-actions .q-read {{ background: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; }}
+.q-actions .q-read:disabled {{ opacity: .6; }}
 .qtab td.qr {{ text-decoration: underline; }}
 .qsum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 10px; }}
 .qsum div {{ padding: 10px 14px; display: grid; }} .qsum div + div {{ border-left: 1px solid var(--line); }}

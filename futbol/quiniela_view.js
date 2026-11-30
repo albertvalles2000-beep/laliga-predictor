@@ -86,27 +86,86 @@
     analyse();
   }
 
-  // ---------- foto del boleto o texto
+  // ---------- foto del boleto o texto: lista de lo subido con su estado y botón para leerlo ya
   const up = document.getElementById("q-up");
   if (up) {
-    const m = up.querySelector(".q-msg");
+    const m = up.querySelector(".q-msg"), list = up.querySelector(".q-ups"), readBtn = up.querySelector(".q-read");
+    const TRIG = up.dataset.trigger, SERVER = "Claude Code Remote";
+    const fmt = t => { try { return new Date(t).toLocaleString("es-ES", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); } catch (_) { return ""; } };
+    let items = {fotos: [], textos: []}, pendientes = 0, mcp = null;
+    const KEY = "q-read-pulsado";
+    const pulsado = () => { try { const t = Number(localStorage.getItem(KEY)) || 0; return Date.now() - t < 20 * 60 * 1000 ? t : 0; } catch (_) { return 0; } };
+    function render() {
+      const all = [...items.fotos.map(d => ({...d, kind: "foto"})), ...items.textos.map(d => ({...d, kind: "texto"}))]
+        .sort((a, b) => String(b.t || "").localeCompare(String(a.t || ""))).slice(0, 5);
+      pendientes = all.filter(d => !d.estado).length;
+      list.textContent = "";
+      all.forEach(d => {
+        const row = document.createElement("div"); row.className = "q-up1";
+        if (d.kind === "foto" && String(d.url || "").startsWith("/_blob/")) {
+          const im = document.createElement("img"); im.src = d.url; im.alt = "Foto del boleto"; im.loading = "lazy"; row.append(im);
+        } else { const ic = document.createElement("span"); ic.className = "q-ic"; ic.textContent = "Aa"; row.append(ic); }
+        const tx = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
+        b.textContent = (d.kind === "foto" ? "Foto del boleto" : "Signos en texto") + " · " + fmt(d.t);
+        sm.textContent = d.resumen ? d.resumen : (d.estado ? "" : (pulsado() ? "Leyendo… aparecerá aquí en unos minutos." :
+          (mcp ? "Subido. Pulsa «Leer mi boleto ahora» o espera a la próxima revisión." : "Subido ✓. Se lee en la próxima revisión automática (cada 2 horas).")));
+        tx.append(b, sm); row.append(tx);
+        const st = document.createElement("span");
+        st.className = "q-st " + (d.estado === "leida" ? "ok" : d.estado === "error" ? "err" : "pend");
+        st.textContent = d.estado === "leida" ? "Leído ✓" : d.estado === "error" ? "Revisar" : "Pendiente";
+        row.append(st); list.append(row);
+      });
+      if (readBtn) {
+        readBtn.hidden = !(mcp && pendientes);
+        readBtn.disabled = !!pulsado();
+        readBtn.textContent = pulsado() ? "Leyendo tu boleto…" : "Leer mi boleto ahora";
+      }
+    }
+    ready.then(() => {
+      if (!db) return;
+      ["fotos", "textos"].forEach(c => {
+        try {
+          db.collection(c).orderBy("t", "desc").limit(5).onSnapshot(snap => {
+            items[c] = snap.docs.map(x => x.data()); render();
+          }, () => {});
+        } catch (_) {}
+      });
+    });
+    if (window.claude && claude.use) claude.use("mcp").then(ns => { mcp = ns; render(); }).catch(() => {});
+    if (readBtn) readBtn.addEventListener("click", async () => {
+      if (!mcp) return;
+      readBtn.disabled = true; m.textContent = "Enviando…";
+      try {
+        await mcp.callTool(SERVER, "fire_trigger", {trigger_id: TRIG, text: "Boleto subido en la pestaña Quiniela. Pulsado el " + new Date().toLocaleString("es-ES") + "."});
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (_) {}
+        m.textContent = "Leyendo tu boleto… en unos minutos aparece aquí como «Leído» y en el boleto de la jornada.";
+      } catch (err) {
+        const c = err && err.code;
+        m.textContent = c === "server_not_connected" || c === "needs_reauth" ? "Conecta «Claude Code Remote» en Ajustes → Conectores de claude.ai y vuelve a pulsar." :
+          (c === "approval_required" || c === "consent_required" || c === "not_in_manifest") ? "Hace falta tu permiso: pulsa otra vez y acepta el aviso de claude.ai." :
+          "No se pudo lanzar ahora. Se leerá solo en la próxima revisión (cada 2 horas).";
+      }
+      render();
+    });
     up.querySelector("input[type=file]").addEventListener("change", async ev => {
       const f = ev.target.files && ev.target.files[0]; if (!f) return;
       await ready;
-      if (!assets || !db) { m.textContent = "No se puede subir desde aquí. Mándame la foto en el chat."; return; }
+      if (!assets || !db) { m.textContent = "Desde aquí no se puede subir (hace falta ser el dueño de la página). Mándame la foto en el chat."; return; }
       m.textContent = "Subiendo…";
       try {
         const a = await assets.upload(f);
         await db.collection("fotos").add({id: a.id, url: a.url, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
-        m.textContent = "Foto recibida. La leeré en la próxima revisión; si la quieres ya, dímelo en el chat.";
+        m.textContent = mcp ? "Foto subida ✓. Ahora pulsa «Leer mi boleto ahora»." : "Foto subida ✓. Se leerá en la próxima revisión (cada 2 horas).";
       } catch (e) { m.textContent = "No se pudo subir. Mándame la foto en el chat."; }
+      ev.target.value = "";
     });
     up.querySelector(".q-send").addEventListener("click", async () => {
-      const t = up.querySelector("textarea").value.trim(); if (!t) return;
+      const ta = up.querySelector("textarea"), t = ta.value.trim(); if (!t) return;
       await ready;
-      if (!db) { m.textContent = "No se puede guardar desde aquí. Pégamelo en el chat."; return; }
+      if (!db) { m.textContent = "Desde aquí no se puede guardar. Pégamelo en el chat."; return; }
       try { await db.collection("textos").add({texto: t, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
-        m.textContent = "Recibido. Lo analizo en la próxima revisión o cuando me lo pidas."; } catch (e) { m.textContent = "No se pudo guardar. Pégamelo en el chat."; }
+        ta.value = ""; m.textContent = mcp ? "Recibido ✓. Pulsa «Leer mi boleto ahora»." : "Recibido ✓. Se leerá en la próxima revisión (cada 2 horas)."; }
+      catch (e) { m.textContent = "No se pudo guardar. Pégamelo en el chat."; }
     });
   }
 })();
