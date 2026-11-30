@@ -68,25 +68,28 @@ def deviance(y, mu, cont):
     return float(2 * np.mean(t - (y - mu)))
 
 
-def run(f: pd.DataFrame, extra_groups: dict[str, list[str]], base_cols: list[str]):
+def run(f: pd.DataFrame, extra_groups: dict[str, list[str]], base_cols: list[str], seasons=None,
+        only: dict[str, list[str]] | None = None, seeds=(0,)):
     t = ml.targets(f)
     rows = []
-    for season in TEST:
+    for season in seasons or TEST:
         tr, te = f[f.season < season], f[f.season == season]
         ref = te.date.min()
         age = (ref - tr.date).dt.days.to_numpy(float)
         w = 0.5 ** (age / ml.RECENCY_HALF_LIFE_DAYS)
-        for name in TARGETS:
+        for name in (only or TARGETS):
             grp = ml.TARGET_GROUPS[name]
             cols = [c for c in base_cols if ml._group_of(c) is None or ml._group_of(c) in grp]
             y, yt = t.loc[tr.index, name].to_numpy(float), t.loc[te.index, name].to_numpy(float)
             ok, okt = ~np.isnan(y), ~np.isnan(yt)
             cont = name in ml.CONTINUOUS
             params = {**ml.REG_PARAMS, "objective": "regression"} if cont else ml.REG_PARAMS
-            for var, add in [("base", [])] + [(k, v) for k, v in extra_groups.items()]:
+            if okt.sum() < 50:
+                continue
+            for var, add in [("base", [])] + [(k, v) for k, v in extra_groups.items() if not only or k in only[name]]:
                 X = tr[cols + add].to_numpy(float)
-                m = lgb.LGBMRegressor(**params).fit(X[ok], y[ok], sample_weight=w[ok])
-                mu = m.predict(te[cols + add].to_numpy(float)[okt])
+                mu = np.mean([lgb.LGBMRegressor(**{**params, "random_state": sd}).fit(X[ok], y[ok], sample_weight=w[ok])
+                              .predict(te[cols + add].to_numpy(float)[okt]) for sd in seeds], axis=0)
                 rows.append((season, name, var, deviance(yt[okt], mu, cont)))
     return pd.DataFrame(rows, columns=["season", "target", "variant", "err"])
 
@@ -97,7 +100,12 @@ if __name__ == "__main__":
     nn, nu = f[base].notna().sum(), f[base].nunique()
     base = [c for c in base if nu[c] >= 2 and nn[c] >= 100]
     new = candidates(f)
-    r = run(f, new, base)
+    if len(sys.argv) > 3 and sys.argv[3] == "confirm":
+        only = {"ac": ["cruces"], "as": ["cruces"], "hc": ["cruces"], "hoff": ["cruces"], "hs": ["cruces", "cansancio", "dominio"],
+                "aoff": ["cansancio"], "hsav": ["cansancio", "once_vs_habitual"], "acards": ["once_vs_habitual"]}
+        r = run(f, new, base, seasons=["2021-22", "2022-23", "2026-27"], only=only, seeds=(0, 1, 2))
+    else:
+        r = run(f, new, base)
     r.to_csv(sys.argv[2], index=False)
     p = r.pivot_table(index=["target", "season"], columns="variant", values="err")
     rel = p.drop(columns="base").div(p.base, axis=0) - 1
