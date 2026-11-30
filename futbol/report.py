@@ -454,7 +454,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .hit { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; }
 .hit.yes { background: #e3f1e8; color: var(--good); } .hit.no { background: #eef1f4; color: var(--muted); }
 .jsum { margin-top: 18px !important; }
-.jside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 68px); }
+.jside { position: static; }
 .box { background: var(--surface); border: 1px solid var(--line); }
 .box h4 { margin: 0; padding: 8px 12px; background: var(--navy); color: #fff; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; }
 .stand table { font-size: 13px; } .stand th { text-align: right; padding: 6px 8px; background: transparent; } .stand th.l { text-align: left; }
@@ -561,6 +561,60 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .pb-pick span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--good); } .pb-pick b { font-size: 15px; } .pb-pick em { font-style: normal; font: 700 15px var(--display); color: var(--good); }
 .pp-panel:empty { display: none; }
 @media (max-width: 960px) { .pb-o b { font-size: 28px; } .pb-pick { grid-template-columns: 1fr; } .fnav { margin-top: -6px; } }
+.jh .jnav { margin-left: auto; }
+.ad { display: grid; gap: 22px; }
+.ab-list { background: var(--surface); border: 1px solid var(--line); }
+.ab-r { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) 60px 80px; gap: 12px; align-items: center; padding: 10px 14px; color: var(--fg); text-decoration: none; }
+.ab-r + .ab-r { border-top: 1px solid var(--line); } .ab-r:hover { background: var(--surface-2); }
+.ab-m { display: flex; align-items: center; gap: 6px; font: 700 14.5px var(--display); min-width: 0; } .ab-s { font-size: 14px; }
+.ab-p { font: 700 18px var(--display); color: var(--good); text-align: right; } .ab-o { font-size: 12.5px; color: var(--muted); text-align: right; }
+.ab-cs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ab-c { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); }
+.ab-ch { display: grid; grid-template-columns: 1fr auto; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.ab-ch span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ab-ch b { grid-row: span 2; font: 700 28px var(--display); color: var(--navy); align-self: center; } .ab-ch em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.ab-c ul { list-style: none; margin: 0; padding: 4px 14px 10px; } .ab-c li { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; border-bottom: 1px dotted var(--line-2); }
+.ab-c li b { font-weight: 600; font-size: 13.5px; } .ab-c li span { grid-column: 1; font-size: 12px; color: var(--muted); } .ab-c li em { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 700 15px var(--display); font-style: normal; color: var(--good); }
+@media (max-width: 760px) { .ab-r { grid-template-columns: 1fr auto; } .ab-s { grid-column: 1; } .ab-o { grid-column: 2; } }
+.jside { display: grid; gap: 14px; }
+.ldr ol { list-style: none; margin: 0; padding: 4px 0; }
+.ldr li { display: grid; grid-template-columns: 20px 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 5px 12px; font-size: 13.5px; border-bottom: 1px solid #edf0f3; }
+.ldr li:last-child { border-bottom: 0; }
+.ldr li .n { color: var(--muted); font-size: 12px; } .ldr li b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ldr li em { font: 700 15px var(--display); font-style: normal; color: var(--navy); }
+.ldr li:first-child em { font-size: 18px; }
+.box h4 span { float: right; font-weight: 500; color: var(--navy-ink); text-transform: none; letter-spacing: 0; font-size: 12px; }
+.ldr .rachas li { grid-template-columns: 78px 18px minmax(0, 1fr) auto; }
+.ldr .rk { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .03em; padding: 2px 5px; text-align: center; }
+.ldr .rk.up { background: #e3f1e8; color: var(--good); } .ldr .rk.dn { background: #fbe9e7; color: var(--bad); }
+.fx-extra { display: grid; grid-template-columns: 1fr 1fr; background: var(--navy); color: #fff; font-size: 13.5px; }
+.fx-extra > div { padding: 10px 14px; } .fx-extra > div + div { border-left: 1px solid rgba(255,255,255,.15); }
+.fx-extra small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
+.fx-extra a.hl { color: #fff; text-decoration: none; } .fx-extra a.hl span { color: var(--sky); font-weight: 700; margin-left: 4px; white-space: nowrap; }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tl li { display: grid; grid-template-columns: 44px 24px 1fr; align-items: center; padding: 6px 8px; font-size: 14px; border-bottom: 1px solid #edf0f3; }
+.tl li.a { grid-template-columns: 1fr 24px 44px; text-align: right; } .tl li.a .mn { order: 3; } .tl li.a .ic { order: 2; } .tl li.a b { order: 1; }
+.tl .mn { font: 700 14px var(--display); color: var(--navy); } .tl b { font-weight: 500; }
+.xis { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .xi { margin: 0; padding-left: 20px; font-size: 13.5px; display: grid; gap: 3px; }
+@media (max-width: 760px) { .fx-extra { grid-template-columns: 1fr; } .fx-extra > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); } }
+.lead2 { margin: 0; font: 400 15.5px/1.55 Georgia, "Times New Roman", serif; color: #2a3540; max-width: 72ch; }
+.big4 { background: var(--surface); }
+.big4 b.pos, td.pos { color: var(--good); } .big4 b.neg, td.neg { color: var(--bad); }
+.dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: 0; }
+.lchart { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; }
+.lchart svg { width: 100%; height: auto; display: block; }
+.lchart svg text { fill: var(--muted); font: 12px var(--body); }
+.lchart .g { stroke: #e3e7ec; stroke-width: 1; } .lchart .z { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lchart figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.lchart figcaption i { display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: 3px; }
+.exp { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14.5px; }
+.jbars td { vertical-align: middle; min-width: 120px; } .jbars small { font-size: 11.5px; color: var(--muted); }
+.mb { position: relative; height: 8px; background: #e6eaee; margin-bottom: 3px; } .mb span { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
+.mb.up span { background: var(--good); } .mb.down span { background: var(--bad); } .mb em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--fg); }
+.cal { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; }
+.cal-r { display: grid; grid-template-columns: 90px 1fr 50px 70px; gap: 12px; align-items: center; font-size: 13.5px; }
+.cal-b { position: relative; height: 14px; background: #e6eaee; } .cal-b i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
+.cal-b em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bad); } .cal-r b { font: 700 16px var(--display); } .cal-r small { color: var(--muted); }
 """
 
 
@@ -966,6 +1020,316 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -
             f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
 
 
+def apuestas_html(res: dict) -> str:
+    """Apuestas por jornada, solo con partidos que aún no se han jugado: la apuesta de la jornada, lo más seguro de
+    cada partido, las combinadas de varios partidos (todas sus selecciones por jugar) y las simples con valor."""
+    from . import crests
+    t = res["target"].copy()
+    if t.empty:
+        return "<p class='note'>No hay partidos pendientes.</p>"
+    t["md"] = pd.to_numeric(t.matchday, errors="coerce")
+    pend = set(t.match_id)
+    info = t.set_index("match_id")
+    safe = res["safe"]
+    mds = sorted(int(x) for x in t.md.dropna().unique())
+    blocks, opts = [], ""
+    for i, m in enumerate(mds):
+        tm = t[t.md == m].sort_values(["date", "time"], na_position="last")
+        ids = set(tm.match_id)
+        opts += f"<option value='a{m}'{' selected' if i == 0 else ''}>Jornada {m}</option>"
+        # lo más seguro de cada partido
+        rows = ""
+        for r in tm.itertuples():
+            sp = safe[safe.match_id == r.match_id].sort_values("prob", ascending=False)
+            if sp.empty:
+                continue
+            x = sp.iloc[0]
+            rows += (f"<a class='ab-r' href='#{slug(r.match_id)}'><span class='ab-m'>{crests.img(r.home, 18)}{e(r.home)} – {e(r.away)}{crests.img(r.away, 18)}</span>"
+                     f"<span class='ab-s'>{e(_sel_label(x.market, x.outcome))}</span><span class='ab-p'>{pct(x.prob)}</span>"
+                     f"<span class='ab-o'>mín. {1 / float(x.prob):.2f}</span></a>")
+        # combinadas cuyas selecciones son todas de esta jornada y están por jugar
+        cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
+        cb_html = ""
+        for cb in cbs:
+            legs = "".join(f"<li><b>{e(_sel_label(l['market'], l['outcome']))}</b><span>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</span>"
+                           f"<em>{pct(l['prob'])}</em></li>" for l in cb["legs"])
+            cb_html += (f"<div class='ab-c'><div class='ab-ch'><span>{e(cb.get('perfil', ''))}</span><b>@ {cb['odds']:.2f}</b><em>{pct(cb['prob'])} de acierto</em></div>"
+                        f"<ul>{legs}</ul></div>")
+        v = res["values"]
+        v = v[v.match_id.isin(ids)] if not v.empty else v
+        v_html = "".join(f"<tr><td class='l'>{e(info.loc[r.match_id].home)} – {e(info.loc[r.match_id].away)}</td><td class='l'>{e(r.label)}</td>"
+                         f"<td>{r.odds:.2f}</td><td>{pct(r.prob, 1)}</td><td>+{pct(r.ev, 1)}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
+        J = JD.get(m, {})
+        blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
+{pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
+<section><div class="sub-h"><h2>Lo más seguro de cada partido</h2></div><div class="ab-list">{rows or "<p class='note'>Sin selecciones por encima del umbral.</p>"}</div></section>
+<section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no hay combinadas con todas las selecciones por jugar.</p>"}</section>
+<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Ahora mismo el modelo no ve ventaja sobre las cuotas en esta jornada.</p>"}</section>
+</div>""")
+    nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
+           f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Siguiente'>›</button></div>")
+    return nav + "".join(blocks) + """<p class="note">Solo se muestran partidos que todavía no se han jugado. «mín.» es la cuota mínima que compensa: juega solo si bet365 paga eso o más.</p>"""
+
+
+def leaders_html(matches: pd.DataFrame) -> str:
+    """Debajo de la clasificación: goleadores, asistentes y rachas de la temporada."""
+    from . import crests
+    season = matches[matches.played].season.max()
+    played = matches[matches.played & (matches.season == season)].sort_values("date")
+    out = ""
+    try:
+        ps = db.load_table("player_stats")
+        ps = ps[ps.match_id.isin(set(played.match_id))]
+        def top(col, title, unit):
+            g = ps.groupby(["player", "team"])[col].sum().sort_values(ascending=False)
+            g = g[g > 0].head(5)
+            if g.empty:
+                return ""
+            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<b>{e(pl)}</b><em>{int(v)}</em></li>" for i, ((pl, t), v) in enumerate(g.items(), 1))
+            return f"<div class='box ldr'><h4>{title}<span>{unit}</span></h4><ol>{li}</ol></div>"
+        out += top("totalGoals", "Pichichi", "goles") + top("goalAssists", "Asistencias", "asist.")
+    except Exception:
+        pass
+    # rachas en curso
+    res = {}
+    for r in played.itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            res.setdefault(t, []).append("G" if gf > ga else ("E" if gf == ga else "P"))
+    def run(seq, ok):
+        n = 0
+        for x in reversed(seq):
+            if x not in ok:
+                break
+            n += 1
+        return n
+    items = []
+    for lab, ok, word in (("Sin perder", "GE", "partidos sin perder"), ("Ganando", "G", "victorias seguidas"),
+                          ("Sin ganar", "EP", "partidos sin ganar"), ("Perdiendo", "P", "derrotas seguidas")):
+        best = max(res, key=lambda t: run(res[t], ok)) if res else None
+        n = run(res[best], ok) if best else 0
+        if n >= 3:
+            items.append(f"<li><span class='rk {'up' if 'G' in ok else 'dn'}'>{lab}</span>{crests.img(best, 16)}<b>{e(best)}</b><em>{n}</em></li>")
+    if items:
+        out += f"<div class='box ldr'><h4>Rachas<span>partidos</span></h4><ol class='rachas'>{''.join(items)}</ol></div>"
+    return out
+
+
+CRON_NEEDED: set = set()
+
+
+def last_meeting(home: str, away: str, exclude: str = ""):
+    m = MATCHES_REF.get("m")
+    g = m[m.played & (m.match_id != exclude) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date")
+    return g.iloc[-1] if len(g) else None
+
+
+def _summary(match_id: str) -> dict | None:
+    import json as _json
+    from . import players
+    eid = _espn_event(match_id)
+    if not eid:
+        return None
+    pth = players.CACHE / f"sum_{eid}.json"
+    try:
+        return _json.loads(pth.read_text(encoding="utf-8")) if pth.exists() else None
+    except Exception:
+        return None
+
+
+def meeting_link(pm) -> str:
+    """Enlace al último enfrentamiento: nuestra página de crónica si tenemos el resumen; si no, ESPN."""
+    if pm is None:
+        return "Sin precedentes recientes"
+    txt = f"{e(pm.home)} {int(pm.fthg)}-{int(pm.ftag)} {e(pm.away)} · {pm.date:%m/%Y}"
+    if _summary(pm.match_id):
+        CRON_NEEDED.add(pm.match_id)
+        return f"<a class='hl' href='#cr-{slug(pm.match_id)[2:]}'>{txt} <span>Ver crónica →</span></a>"
+    eid = _espn_event(pm.match_id)
+    return (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} <span>Ver crónica →</span></a>"
+            if eid else txt)
+
+
+def old_match_html(mid: str) -> str:
+    """Página de crónica de un partido pasado con los datos de ESPN: goles, tarjetas, onces y estadísticas."""
+    from . import crests
+    d = _summary(mid)
+    m = MATCHES_REF.get("m")
+    r = m[m.match_id == mid]
+    if d is None or r.empty:
+        return ""
+    r = r.iloc[0]
+    side = {}
+    for c in d["header"]["competitions"][0]["competitors"]:
+        side[c["team"]["displayName"]] = c.get("homeAway")
+    ev = []
+    for k in d.get("keyEvents", []):
+        t = k["type"]["text"]
+        if t == "Substitution":
+            continue
+        who = (k.get("participants") or [{}])[0].get("athlete", {}).get("displayName", "")
+        ic = "⚽" if "Goal" in t or "Penalty" in t else ("🟥" if "Red" in t else "🟨")
+        extra = " (p.)" if "Penalty" in t else (" (p.p.)" if "Own" in t else "")
+        h = side.get((k.get("team") or {}).get("displayName")) == "home"
+        ev.append(f"<li class='{'h' if h else 'a'}'><span class='mn'>{e((k.get('clock') or {}).get('displayValue', ''))}</span><span class='ic'>{ic}</span><b>{e(who)}{extra}</b></li>")
+    stats = {}
+    for t in d.get("boxscore", {}).get("teams", []):
+        stats[t.get("homeAway") or side.get(t["team"]["displayName"])] = {x["name"]: x["displayValue"] for x in t["statistics"]}
+    rows = ""
+    for key, lab in (("possessionPct", "Posesión (%)"), ("totalShots", "Tiros"), ("shotsOnTarget", "Tiros a puerta"), ("wonCorners", "Córners"),
+                     ("foulsCommitted", "Faltas"), ("yellowCards", "Amarillas"), ("redCards", "Rojas"), ("offsides", "Fueras de juego"), ("saves", "Paradas")):
+        a, b = stats.get("home", {}).get(key), stats.get("away", {}).get(key)
+        if a is None and b is None:
+            continue
+        try:
+            fa, fb = float(a), float(b); tot = (fa + fb) or 1
+            bar = f"<span class='bars'><i class='ba' style='width:{100 * fa / tot:.0f}%'></i><i class='bb' style='width:{100 * fb / tot:.0f}%'></i></span>"
+        except (TypeError, ValueError):
+            bar = "<span class='bars'></span>"
+        rows += f"<div class='cmp-r'><span class='va'>{e(str(a))}</span>{bar}<span class='vb'>{e(str(b))}</span><small>{lab}</small></div>"
+    xi = ""
+    for ro in d.get("rosters", []):
+        st = [p["athlete"]["displayName"] for p in ro["roster"] if p.get("starter")]
+        xi += f"<div><h4 class='an-h'>{e(ro['team']['displayName'])}{(' · ' + e(ro.get('formation'))) if ro.get('formation') else ''}</h4><ol class='xi'>" + "".join(f"<li>{e(x)}</li>" for x in st) + "</ol></div>"
+    eid = _espn_event(mid)
+    n_goals = sum(1 for x in ev if "⚽" in x)
+    if n_goals < int(r.fthg) + int(r.ftag):
+        ev.append("<li class='nd'>Algún gol de este partido no tiene el detalle de autor en los datos disponibles.</li>")
+    return f"""<section class="detail" id="cr-{slug(mid)[2:]}" hidden>
+  <a class="back" href="javascript:history.back()">← Volver</a>
+  {match_banner(r.home, r.away, f"<span class='msc'>{int(r.fthg)}-{int(r.ftag)}</span>", f"{fdate(r.date)} · Temporada {e(str(r.season))}")}
+  <div class="dgrid"><div class="dcol"><div class="panel"><h3>El partido</h3><ul class="tl">{''.join(ev) or '<li>Sin goles ni tarjetas registrados.</li>'}</ul></div>
+    <div class="panel cmp"><h3>Estadísticas</h3>{rows}</div></div>
+    <div class="dcol"><div class="panel"><h3>Alineaciones</h3><div class="xis">{xi}</div></div></div></div>
+  {f'<p class="note">Datos: ESPN · <a href="https://www.espn.com/soccer/match/_/gameId/{eid}" target="_blank" rel="noopener">ver en ESPN</a></p>' if eid else ''}
+</section>"""
+
+
+def ficha_extra(home: str, away: str, mid: str) -> str:
+    """Bloque «último enfrentamiento + en la prensa» de la ficha (lo mismo que el partido de la jornada)."""
+    pm = last_meeting(home, away, mid)
+    news, link = _headline(home, away)
+    cells = [("Último enfrentamiento", meeting_link(pm))]
+    if news:
+        cells.append(("En la prensa", (f"<a class='hl' href='{e(link)}' target='_blank' rel='noopener'>«{e(news)}» <span>Leer →</span></a>"
+                                       if link.startswith("http") else f"«{e(news)}»")))
+    return "<div class='fx-extra'>" + "".join(f"<div><small>{k}</small>{v}</div>" for k, v in cells) + "</div>"
+
+
+PALETTE = {"Seguras": "#1f4e86", "Combinadas del partido": "#5fb3c9", "Combinadas de varios": "#b7791f", "Simples con valor": "#2e7d4f"}
+
+
+def _group_ptype(t: str) -> str:
+    return ("Seguras" if t == "seguro" else "Combinadas del partido" if t.startswith("partido") else
+            "Combinadas de varios" if t.startswith("combinada") else "Simples con valor" if t == "valor" else t)
+
+
+def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260) -> str:
+    """Gráfico de líneas simple (SVG a escala, colores por serie, línea del cero)."""
+    W, L, R, T, B = 760, 48, 14, 14, 30
+    ys = [y for v in series.values() for _, y in v] + [0]
+    lo, hi = min(ys), max(ys)
+    if hi - lo < 1e-9:
+        hi = lo + 1
+    pad = (hi - lo) * .08
+    lo, hi = lo - pad, hi + pad
+    n = max(len(xlabels) - 1, 1)
+    X = lambda i: L + (W - L - R) * i / n
+    Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
+    ticks = np.linspace(lo, hi, 5)
+    grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/><text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>{t:,.0f}{unit}</text>".replace(",", ".") for t in ticks)
+    zero = f"<line x1='{L}' x2='{W - R}' y1='{Y(0):.1f}' y2='{Y(0):.1f}' class='z'/>"
+    every = 1 if sum(1 for l in xlabels if l) <= 14 else max(1, len(xlabels) // 8)
+    xl = "".join(f"<text x='{X(i):.1f}' y='{h - 8}' text-anchor='middle'>{e(str(l))}</text>" for i, l in enumerate(xlabels) if l and i % every == 0)
+    lines = "".join(f"<polyline fill='none' stroke='{PALETTE.get(k, '#555')}' stroke-width='2.4' points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
+    leg = "".join(f"<span><i style='background:{PALETTE.get(k, '#555')}'></i>{e(k)}</span>" for k in series)
+    return f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img'>{grid}{zero}{lines}{xl}</svg><figcaption>{leg}</figcaption></figure>"
+
+
+def resultados_html(R, autopsy, det) -> str:
+    """Pestaña Resultados: qué ha pasado con lo que recomendamos, en cifras y gráficos, explicado."""
+    out = []
+    # 1. en vivo
+    lv = recap.valid_live_picks(MATCHES_REF["m"])
+    lv = lv[lv.result.isin(["win", "lose"])] if not lv.empty else lv
+    if not lv.empty:
+        lv["g"] = lv.ptype.map(_group_ptype)
+        n, w, ex, pr = len(lv), int((lv.result == "win").sum()), float(lv.prob.sum()), float(lv.profit.sum())
+        tiles = (f"<div><b>{n}</b><span>apuestas resueltas</span></div><div><b>{w}<small>/{n}</small></b><span>acertadas · esperado {ex:.1f}</span></div>".replace(".", ",", 0)
+                 + f"<div><b class='{'pos' if pr >= 0 else 'neg'}'>{pr:+.1f}</b><span>unidades ganadas</span></div>"
+                 + f"<div><b class='{'pos' if pr >= 0 else 'neg'}'>{100 * pr / n:+.0f}%</b><span>rentabilidad</span></div>")
+        rows = ""
+        for g_, d in lv.groupby("g"):
+            p_ = float(d.profit.sum())
+            rows += (f"<tr><td class='l'><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i>{e(g_)}</td><td>{len(d)}</td>"
+                     f"<td>{int((d.result == 'win').sum())} <span class='nd'>({d.prob.sum():.1f})</span></td><td>{d.odds.mean():.2f}</td>"
+                     f"<td class='{'pos' if p_ >= 0 else 'neg'}'>{p_:+.1f}</td></tr>")
+        out.append(f"""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
+<p class="lead2">Cada recomendación cuenta como una apuesta de 1 unidad a la cuota que dimos. Todavía son pocas: hasta que no haya varias
+jornadas, el resultado depende mucho de la suerte.</p>
+<div class="np-box big4">{tiles}</div>
+<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperado)</th><th>Cuota media</th><th>Unidades</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
+    # 2. histórico simulado
+    bt = db.query("SELECT ptype, created_at, odds, prob, result, profit FROM picks WHERE kind='backtest' AND result IN ('win','lose')")
+    if not bt.empty:
+        bt["g"] = bt.ptype.map(_group_ptype)
+        bt["m"] = bt.created_at.str[:7]
+        months = sorted(bt.m.unique())
+        series = {}
+        lines_txt = []
+        for g_, d in bt.groupby("g"):
+            per = d.groupby("m").profit.sum().reindex(months, fill_value=0).cumsum()
+            nb = len(d)
+            series[g_] = [(i, float(v) / nb * 100) for i, v in enumerate(per.values)]   # % de lo apostado
+            acc = (d.result == "win").mean()
+            roi = d.profit.sum() / nb
+            lines_txt.append(f"<li><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i><b>{e(g_)}</b>: aciertan el {100 * acc:.0f} % "
+                             f"con cuota media {d.odds.mean():.2f}; a la larga, {'ganan' if roi > 0 else 'pierden'} un {abs(100 * roi):.1f} % de lo apostado.</li>")
+        xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
+        out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
+<p class="lead2">Simulación jornada a jornada: cada temporada se pronostica solo con lo que se sabía antes de cada partido, y se apuesta
+1 unidad a cada recomendación con la cuota estimada de bet365. La línea es el beneficio acumulado en % de todo lo apostado de ese tipo.</p>
+{line_svg(series, xl, '%')}
+<ul class="exp">{''.join(lines_txt)}</ul>
+<p class="note">Lectura: acertar mucho no es lo mismo que ganar. Las apuestas «seguras» se cumplen casi siempre, pero pagan tan poco que el
+margen de la casa se come la ganancia. Para ganar dinero hace falta apostar solo cuando la cuota real de bet365 sea mayor que la cuota mínima
+que damos.</p></section>""")
+    # 3. por jornada
+    if R is not None and not R.empty:
+        from . import jornadas
+        bars = ""
+        for m_, g in R.groupby("jornada"):
+            S = jornadas.summarize(g)
+            cells = ""
+            for lab, ok, n, exv in (("Favoritos", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Tesis", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
+                                    ("Combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]), ("Seguras", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])):
+                if not n:
+                    cells += "<td></td>"
+                    continue
+                st = "up" if ok - exv >= 1 else ("down" if exv - ok >= 1 else "eq")
+                cells += (f"<td><div class='mb {st}'><span style='width:{100 * ok / n:.0f}%'></span><em style='left:{min(100, 100 * exv / n):.0f}%'></em></div>"
+                          f"<small>{ok}/{n} · esp. {exv:.1f}</small></td>")
+            bars += f"<tr><td class='l'><b>Jornada {m_}</b></td>{cells}</tr>"
+        out.append(f"""<section><div class="sub-h"><h2>Jornada a jornada</h2></div>
+<p class="lead2">La barra es lo acertado y la raya negra, lo que cabía esperar con las probabilidades que dimos. Verde si salió mejor de lo esperado y rojo si salió peor.</p>
+<div class="tbl-wrap"><table class="jbars"><thead><tr><th class="l">Jornada</th><th>Ganó el favorito</th><th>Tesis</th><th>Combinadas</th><th>Seguras</th></tr></thead><tbody>{bars}</tbody></table></div></section>""")
+    # 4. tesis por nivel de confianza
+    A = autopsy
+    if A is not None and not A.empty and "confianza" in A:
+        a = A[A.estado.isin(["acierto", "fallo"])].copy()
+        if len(a):
+            a["b"] = pd.cut(a.confianza, [0.5, 0.6, 0.7, 0.8, 1.0], labels=["50-60 %", "60-70 %", "70-80 %", "80 % o más"], include_lowest=True)
+            rows = ""
+            for b_, g in a.groupby("b", observed=True):
+                real = (g.estado == "acierto").mean()
+                rows += (f"<div class='cal-r'><span>{b_}</span><div class='cal-b'><i style='width:{100 * real:.0f}%'></i><em style='left:{100 * g.confianza.mean():.0f}%'></em></div>"
+                         f"<b>{100 * real:.0f}%</b><small>{len(g)} tesis</small></div>")
+            out.append(f"""<section><div class="sub-h"><h2>Las tesis del analista</h2></div>
+<p class="lead2">Cuando el analista dice «70 % de confianza», debería acertar unas 7 de cada 10. La barra es lo que acertó de verdad y la raya, la confianza que
+puso. Si coinciden, sabe medir lo que sabe.</p><div class="cal">{rows}</div></section>""")
+    out.append(f"<details class='panel'><summary>Partido a partido: todo lo que recomendamos y si salió</summary>{recap_html(det)}</details>")
+    return "".join(out)
+
+
 def standings_html(matches: pd.DataFrame) -> str:
     """Clasificación de la temporada en curso con escudos y zonas."""
     from . import crests
@@ -1084,14 +1448,7 @@ def hero_html(x: dict | None, res: dict) -> str:
             if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
                 bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
     prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
-    if len(prev_m):
-        pm = prev_m.iloc[0]
-        txt = f"{e(pm.home)} {int(pm.fthg)}-{int(pm.ftag)} {e(pm.away)} · {pm.date:%m/%Y}"
-        eid = _espn_event(pm.match_id)
-        last = (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} "
-                f"<span>Ver crónica →</span></a>" if eid else txt)
-    else:
-        last = "Sin precedentes recientes"
+    last = meeting_link(prev_m.iloc[0] if len(prev_m) else None)
     news, link = _headline(home, away)
     cells = ([("Bajas", "; ".join(bj) or "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
     if news:
@@ -1356,6 +1713,7 @@ def match_views(res) -> tuple[str, str]:
   </nav>
   <div class="ftab" data-ft="resumen">
     {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
+    {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid">
       <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}</div>
       <div class="dcol">{form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}</div>
@@ -1960,6 +2318,15 @@ def misses_table(mi: pd.DataFrame) -> str:
 
 JORNADAS_JS = r"""
 <script>
+(() => {
+  const sel = document.getElementById("asel"); if (!sel) return;
+  const show = v => { document.querySelectorAll(".ad").forEach(b => { b.hidden = b.dataset.ad !== v; }); sel.value = v; };
+  sel.addEventListener("change", () => show(sel.value));
+  document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
+    const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
+})();
+</script>
+<script>
 document.addEventListener("click", ev => {
   const b = ev.target.closest(".fnav button"); if (!b) return;
   const d = b.closest(".detail");
@@ -2297,6 +2664,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
     stale = (f"<span class='chip warn'>{res['stale_count']} sin resultado aún</span>" if res["stale_count"] else "")
     JD.clear()
+    CRON_NEEDED.clear()
     RES_REF['res'] = res
     list_html, details_html = match_views(res)
     try:
@@ -2305,6 +2673,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         print(f"[aviso] vista de jugados: {ex}")
         played_list, played_details = "", ""
     details_html += played_details + '<section class="detail" id="archivo-ver" hidden></section>'
+    _R = None
     try:   # navegador de jornadas, análisis de cada jornada y balance acumulado
         from . import jornadas as _jor
         _R = _jor.records(matches, res.get("autopsy"))
@@ -2346,42 +2715,17 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en <b>Quiniela</b>.</p>') if config.SEGUNDA else ''}
   <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
   </div>
-  <aside class="jside">{standings_html(matches)}</aside></div>
+  <aside class="jside">{standings_html(matches)}{leaders_html(matches)}</aside></div>
 </div>
 
 {'' if config.SEGUNDA else f"""<div class="view" data-view="apuestas" hidden>
-  <div class="pagehead"><div><span class="eyebrow">Próximos partidos</span><h1>Apuestas</h1></div></div>
-  <section>
-    <div class="sec-head"><h2>Combinadas de varios partidos</h2>
-    <p>Cuatro niveles de riesgo, con una selección por partido. Las combinadas de un solo partido están en la ficha de cada partido.
-    «est.» es una cuota estimada: compruébala en bet365 y juega solo si es igual o mayor.</p></div>
-    <div class="two">{combos_html(res)}</div>
-    {('<div class="panel">' + gen_html((res.get("ladder") or {}).get("multi"), "multi-gen", True) + '</div>') if (res.get("ladder") or {}).get("multi") else ''}
-  </section>
-  <section>
-    <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
-    <p>Cuotas reales donde nuestra probabilidad supera a la que implica la cuota.</p></div>
-    {values_html(res)}
-  </section>
+  <div class="jh"><h1>Apuestas</h1></div>
+  {apuestas_html(res)}
 </div>"""}
 
 <div class="view" data-view="resultados" hidden>
-  <div class="pagehead"><div><span class="eyebrow">Solo pronósticos emitidos antes de cada partido</span><h1>Resultados</h1></div></div>
-  {('<section id="balance"><div class="sec-head"><h2>Balance por jornada</h2><p>Lo cumplido frente a lo esperado en cada jornada y el total.</p></div>' + bal_html + '</section>') if bal_html else ''}
-  <section>
-    <div class="sec-head"><h2>Últimos partidos</h2><p>Qué se acertó y qué no en los partidos de los últimos días.</p></div>
-    {recap_html(det)}
-  </section>
-  <section>
-    <div class="sec-head"><h2>Tesis del analista</h2><p>Las tesis de las previas, comprobadas con la estadística real.</p></div>
-    {analyst_record_html(res.get("autopsy"))}
-  </section>
-  <section>
-    <div class="sec-head"><h2>Balance de apuestas en vivo</h2></div>
-    {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
-    <details class="panel"><summary>Histórico simulado (backtest {config.FIRST_BACKTEST_SEASON}-hoy)</summary>
-    {track_record_html(bt_sum, "Simulación jornada a jornada con lo que se sabía antes de cada partido. Simples con valor: cuotas medias reales previas al cierre. Seguros y combinadas: cuotas estimadas con margen típico de casa.")}</details>
-  </section>
+  <div class="jh"><h1>Resultados</h1></div>
+  {resultados_html(_R, res.get("autopsy"), det)}
 </div>
 
 <div class="view" data-view="modelo" hidden>
@@ -2430,6 +2774,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 </div>
 {details_html}
+{"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
 <footer>
   <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
   Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca y ESPN.</p>
