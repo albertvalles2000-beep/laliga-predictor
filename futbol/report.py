@@ -501,11 +501,19 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 @media (max-width: 960px) { .mban { padding: 16px; gap: 10px; } .mban .mbt { flex-direction: column; text-align: center; gap: 6px; } .mban .mbt.a { flex-direction: column; text-align: center; }
   .mban .mbt .cr { width: 48px; height: 48px; } .mban .msc { font-size: 32px; } .hero .hmid { position: static; transform: none; grid-column: 1 / -1; margin: 8px 0; }
   .hero .t { flex-direction: column; gap: 6px; text-align: center; } .hero .t.r { flex-direction: column-reverse; text-align: center; justify-content: center; } .hero .t .cr { width: 44px; height: 44px; } .hero .t b { font-size: 16px; } }
-.stadium { display: block; padding: 46px 52px; color: #fff; text-decoration: none; position: relative;
-  background: repeating-linear-gradient(0deg, rgba(0,0,0,.20) 0 2px, transparent 2px 7px), linear-gradient(var(--tc), var(--tc));
-  box-shadow: inset 0 0 0 6px rgba(0,0,0,.35), inset 0 0 60px rgba(0,0,0,.45); }
-.stadium::before, .stadium::after { content: ""; position: absolute; left: 50%; width: 120px; height: 10px; transform: translateX(-50%); background: rgba(0,0,0,.45); }
-.stadium::before { top: 18px; } .stadium::after { bottom: 18px; }
+.stadium { display: block; position: relative; padding: 64px 74px; color: #fff; text-decoration: none; border-radius: 110px / 90px !important;
+  background:
+    radial-gradient(circle at 7% 12%, #fffbe0 0 5px, rgba(255,251,224,.35) 6px, transparent 16px),
+    radial-gradient(circle at 93% 12%, #fffbe0 0 5px, rgba(255,251,224,.35) 6px, transparent 16px),
+    radial-gradient(circle at 7% 88%, #fffbe0 0 5px, rgba(255,251,224,.35) 6px, transparent 16px),
+    radial-gradient(circle at 93% 88%, #fffbe0 0 5px, rgba(255,251,224,.35) 6px, transparent 16px),
+    radial-gradient(circle, rgba(0,0,0,.22) 1px, transparent 1.6px) 0 0 / 5px 5px,
+    var(--tc);
+  box-shadow: inset 0 0 0 9px #1a2129, inset 0 0 0 11px rgba(255,255,255,.35), inset 0 0 0 30px rgba(0,0,0,.20),
+    inset 0 0 0 33px rgba(255,255,255,.45), inset 0 0 0 52px rgba(0,0,0,.08), 0 6px 18px rgba(18,38,58,.25); }
+.stadium .hero { box-shadow: 0 0 0 7px #2c6a42, 0 0 0 9px rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.35); }
+.stadium::before, .stadium::after { content: ""; position: absolute; left: 50%; width: 90px; height: 14px; transform: translateX(-50%); background: #1a2129; }
+.stadium::before { top: 0; } .stadium::after { bottom: 0; }
 .stadium:hover .hero { filter: brightness(1.04); }
 .stadium:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .stadium .hero { box-shadow: 0 0 0 3px rgba(0,0,0,.25); }
@@ -514,7 +522,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .hero .hhit { display: grid; text-align: center; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .02em; padding: 4px 12px; }
 .hero .hhit small { font: 700 10.5px var(--display); letter-spacing: .08em; opacity: .8; }
 .hit { text-transform: none; letter-spacing: 0; font-size: 11.5px; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 960px) { .stadium { padding: 20px 14px; } .stadium::before, .stadium::after { display: none; } }
+@media (max-width: 960px) { .stadium { padding: 30px 22px; border-radius: 48px / 40px !important; } .stadium::before, .stadium::after { width: 50px; height: 8px; } }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -945,6 +953,20 @@ def standings_html(matches: pd.DataFrame) -> str:
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
 
 
+_EV: dict = {}
+
+
+def _espn_event(match_id: str) -> str:
+    """Id del partido en ESPN (para enlazar su crónica)."""
+    if not _EV:
+        try:
+            ev = db.load_table("espn_events")
+            _EV.update(dict(zip(ev.match_id, ev.event_id.astype(str))))
+        except Exception:
+            _EV["_"] = ""
+    return _EV.get(match_id, "")
+
+
 def _headline(home: str, away: str) -> str:
     """Titular de la semana más relevante para el partido (noticias ya recogidas)."""
     import json as _json
@@ -1007,12 +1029,6 @@ def hero_html(x: dict | None, res: dict) -> str:
         when = ""
     if score is not None:
         mid_html = f"<div class='hsc'>{score[0]}<i>-</i>{score[1]}</div>"
-        if ok_p:
-            pred = "1X2"[int(np.argmax(p))]
-            real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
-            who = {"1": home, "X": "Empate", "2": away}[pred]
-            mid_html += (f"<div class='hhit {'yes' if pred == real else 'no'}'><small>{'Pronóstico cumplido' if pred == real else 'Pronóstico fallido'}</small>"
-                         f"{e(who)} · {pct(max(p))}</div>")
         lh_ = la_ = ""
         when = "Final · " + when
     else:
@@ -1035,8 +1051,9 @@ def hero_html(x: dict | None, res: dict) -> str:
     if len(prev_m):
         pm = prev_m.iloc[0]
         txt = f"{e(pm.home)} {int(pm.fthg)}-{int(pm.ftag)} {e(pm.away)} · {pm.date:%m/%Y}"
-        in_arch = int(str(pm.season)[:4]) >= config.FIRST_BACKTEST_SEASON
-        last = (f"<a class='hl' href='#a/{e(pm.match_id)}'>{txt} <span>Ver partido →</span></a>" if in_arch else txt)
+        eid = _espn_event(pm.match_id)
+        last = (f"<a class='hl' href='https://www.espn.com/soccer/match/_/gameId/{eid}' target='_blank' rel='noopener'>{txt} "
+                f"<span>Ver crónica →</span></a>" if eid else txt)
     else:
         last = "Sin precedentes recientes"
     news, link = _headline(home, away)
