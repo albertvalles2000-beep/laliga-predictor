@@ -3091,7 +3091,10 @@
     "n": 15,
     "local": "Espanyol",
     "visitante": "Getafe",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    }
   ]
