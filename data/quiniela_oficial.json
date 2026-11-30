@@ -1,0 +1,2947 @@
+{
+ "2026-11-25": {
+  "fecha": "2026-11-25",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Arsenal",
+    "visitante": "B. Dortmund",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Feyenoord",
+    "visitante": "Porto",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Manchester City",
+    "visitante": "Nápoles",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Real Madrid",
+    "visitante": "PSV",
+    "goles": [
+     5,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Sl. Bratislava",
+    "visitante": "Real Betis",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Sabah",
+    "visitante": "Barcelona",
+    "goles": [
+     1,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Slavia Praga",
+    "visitante": "Villarreal",
+    "goles": [
+     0,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Brujas",
+    "visitante": "Liverpool",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Inter De Milán",
+    "visitante": "Stuttgart",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "PSG",
+    "visitante": "Roma",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Shakhtar",
+    "visitante": "Fenerbahçe",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Sporting",
+    "visitante": "Manch. United",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Celta de Vigo",
+    "visitante": "Bournemouth",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Crystal Palace",
+    "visitante": "Real Sociedad",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Atlético de Madrid",
+    "visitante": "Viking",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-11-22": {
+  "fecha": "2026-11-22",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Alavés",
+    "visitante": "Deportivo",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Rayo Vallecano",
+    "visitante": "Valencia",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Real Madrid",
+    "visitante": "Celta de Vigo",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Barcelona",
+    "visitante": "Villarreal",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Racing",
+    "visitante": "Real Sociedad",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Osasuna",
+    "visitante": "Málaga",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Getafe",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Tenerife",
+    "visitante": "Mallorca",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Sporting Gijón",
+    "visitante": "Las Palmas",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Girona",
+    "visitante": "Eibar",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Eibar Femenino",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Granada Femenino",
+    "visitante": "Real Madrid CF Femenino",
+    "goles": [
+     1,
+     5
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Real Sociedad Femenino",
+    "visitante": "Sevilla Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Tenerife Femenino",
+    "visitante": "Madrid CFF",
+    "goles": [
+     0,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Sevilla",
+    "visitante": "Real Betis",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-11-18": {
+  "fecha": "2026-11-18",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Bosnia-Herzegovina",
+    "visitante": "Rumania",
+    "goles": [
+     2,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Ucrania",
+    "visitante": "Georgia",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Gales",
+    "visitante": "Portugal",
+    "goles": [
+     2,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Hungría",
+    "visitante": "Irlanda del Norte",
+    "goles": [
+     1,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Polonia",
+    "visitante": "Suecia",
+    "goles": [
+     1,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Rep. Irlanda",
+    "visitante": "Kosovo",
+    "goles": [
+     3,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Real Madrid CF Femenino",
+    "visitante": "Inter De Milán Femenino",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Hacken Femenino",
+    "visitante": "Manchester City Femenino",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Chelsea F",
+    "visitante": "Paris SG F",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Juventus FEM",
+    "visitante": "Leuven Femenino",
+    "goles": [
+     2,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Austria Viena Femenino",
+    "visitante": "Bayern M. F",
+    "goles": [
+     0,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Arsenal FEM",
+    "visitante": "Ol Lyonnes Femenino",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Barcelona Femenino",
+    "visitante": "Servette Femenino",
+    "goles": [
+     6,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Benfica FEM",
+    "visitante": "Roma Femenino",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Dinamarca",
+    "visitante": "Noruega",
+    "goles": [
+     2,
+     3
+    ],
+    "final": false
+   }
+  ]
+ },
+ "2026-11-15": {
+  "fecha": "2026-11-15",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Valladolid",
+    "visitante": "CD. Castellón",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "R. Sociedad B",
+    "visitante": "Sporting Gijón",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Almería",
+    "visitante": "FC Andorra",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Mallorca",
+    "visitante": "Córdoba",
+    "goles": [
+     3,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Real Oviedo",
+    "visitante": "Girona",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Tenerife",
+    "visitante": "Ceuta",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Granada",
+    "visitante": "Las Palmas",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Eibar",
+    "visitante": "Cádiz",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Eldense",
+    "visitante": "Sabadell",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Bélgica",
+    "visitante": "Italia",
+    "goles": [
+     4,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Alavés Femenino",
+    "visitante": "Eibar Femenino",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Real Sociedad Femenino",
+    "visitante": "Athletic de Bilbao Femenino",
+    "goles": [
+     1,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Sevilla Femenino",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Valencia Femenino",
+    "visitante": "Granada Femenino",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "España",
+    "visitante": "Inglaterra",
+    "goles": [
+     2,
+     3
+    ],
+    "final": false
+   }
+  ]
+ },
+ "2026-11-08": {
+  "fecha": "2026-11-08",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Málaga",
+    "visitante": "Racing",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Osasuna",
+    "visitante": "Athletic de Bilbao",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Valencia",
+    "visitante": "Real Madrid",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Elche",
+    "visitante": "Real Betis",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Real Sociedad",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Celta de Vigo",
+    "visitante": "Levante",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Villarreal",
+    "visitante": "Getafe",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Cádiz",
+    "visitante": "Real Oviedo",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Girona",
+    "visitante": "Almería",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Sporting Gijón",
+    "visitante": "Valladolid",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Athletic de Bilbao Femenino",
+    "visitante": "Real Madrid CF Femenino",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Logroño Femenino",
+    "visitante": "Sevilla Femenino",
+    "goles": [
+     2,
+     2
+    ],
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Eibar Femenino",
+    "visitante": "Real Sociedad Femenino",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Tenerife Femenino",
+    "visitante": "Alavés Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Atlético de Madrid",
+    "visitante": "Barcelona",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-11-04": {
+  "fecha": "2026-11-04",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Barcelona",
+    "visitante": "Aston Villa",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Bodoglimt",
+    "visitante": "Lille",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Manch. United",
+    "visitante": "Roma",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Villarreal",
+    "visitante": "PSG",
+    "goles": [
+     0,
+     6
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "AEK Atenas",
+    "visitante": "Real Madrid",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Fenerbahçe",
+    "visitante": "Liverpool",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "B. Dortmund",
+    "visitante": "Real Betis",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Porto",
+    "visitante": "Nápoles",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Lens",
+    "visitante": "Como",
+    "goles": [
+     1,
+     9
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Leipzig",
+    "visitante": "Manchester City",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Slavia Praga",
+    "visitante": "Arsenal",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Real Sociedad",
+    "visitante": "Lyon",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Celta de Vigo",
+    "visitante": "R. Unión Sg",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Getafe",
+    "visitante": "Brighton",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Atlético de Madrid",
+    "visitante": "Bayern M.",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-11-01": {
+  "fecha": "2026-11-01",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Levante",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Rayo Vallecano",
+    "visitante": "Celta de Vigo",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Real Betis",
+    "visitante": "Málaga",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Barcelona",
+    "visitante": "Alavés",
+    "goles": [
+     6,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Getafe",
+    "visitante": "Sevilla",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Racing",
+    "visitante": "Real Madrid",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Elche",
+    "visitante": "Valencia",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Eibar",
+    "visitante": "Almería",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Eldense",
+    "visitante": "Granada",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Burgos",
+    "visitante": "CD. Castellón",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Alavés Femenino",
+    "visitante": "Real Sociedad Femenino",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Madrid CFF",
+    "visitante": "Deportivo Femenino",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Sevilla Femenino",
+    "visitante": "Real Madrid CF Femenino",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Tenerife Femenino",
+    "visitante": "Athletic de Bilbao Femenino",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Athletic de Bilbao",
+    "visitante": "Real Sociedad",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-28": {
+  "fecha": "2026-10-28",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Alcalá",
+    "visitante": "Las Palmas",
+    "goles": [
+     1,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Alcoyano",
+    "visitante": "Mallorca",
+    "goles": [
+     0,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Arosa SC",
+    "visitante": "Pontevedra CF",
+    "goles": [
+     2,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Atlético Calatayud",
+    "visitante": "Osasuna",
+    "goles": [
+     0,
+     6
+    ],
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "CD Badajoz",
+    "visitante": "Tenerife",
+    "goles": [
+     0,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "CD Cieza",
+    "visitante": "Granada",
+    "goles": [
+     0,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Conquense",
+    "visitante": "CD. Castellón",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "CD Covadonga",
+    "visitante": "Valladolid",
+    "goles": [
+     0,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "CD Minera",
+    "visitante": "Cartagena",
+    "goles": [
+     0,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Don Benito",
+    "visitante": "Extremadura",
+    "goles": [
+     2,
+     4
+    ],
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "CD Laredo",
+    "visitante": "Burgos",
+    "goles": [
+     2,
+     4
+    ],
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Numancia",
+    "visitante": "Real Oviedo",
+    "goles": [
+     3,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Tudelano",
+    "visitante": "R. Zaragoza",
+    "goles": [
+     0,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Xerez",
+    "visitante": "Cádiz",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Recreativo",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-25": {
+  "fecha": "2026-10-25",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Rayo Vallecano",
+    "visitante": "Elche",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Valencia",
+    "visitante": "Villarreal",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Atlético de Madrid",
+    "visitante": "Deportivo",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Athletic de Bilbao",
+    "visitante": "Getafe",
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Celta de Vigo",
+    "visitante": "Real Betis",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Real Sociedad",
+    "visitante": "Levante",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Sevilla",
+    "visitante": "Osasuna",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Leganés",
+    "visitante": "Mallorca",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Almería",
+    "visitante": "Real Oviedo",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Sabadell",
+    "visitante": "Tenerife",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Logroño Femenino",
+    "visitante": "Badalona Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Deportivo Femenino",
+    "visitante": "Alavés Femenino",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Eibar Femenino",
+    "visitante": "Madrid CFF",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Real Madrid CF Femenino",
+    "visitante": "Tenerife Femenino",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Barcelona",
+    "visitante": "Real Madrid",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-21": {
+  "fecha": "2026-10-21",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Porto",
+    "visitante": "PSV",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Liverpool",
+    "visitante": "Villarreal",
+    "goles": [
+     4,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Manchester City",
+    "visitante": "AEK Atenas",
+    "goles": [
+     5,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Nápoles",
+    "visitante": "Bodoglimt",
+    "goles": [
+     4,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Stuttgart",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Como",
+    "visitante": "Manch. United",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Bayern M.",
+    "visitante": "Arsenal",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Brujas",
+    "visitante": "Lens",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Inter De Milán",
+    "visitante": "Shakhtar",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Real Betis",
+    "visitante": "Feyenoord",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Real Madrid",
+    "visitante": "Leipzig",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Celtic",
+    "visitante": "Celta de Vigo",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Lillestroem",
+    "visitante": "Real Sociedad",
+    "goles": [
+     0,
+     6
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Getafe",
+    "visitante": "Lugano",
+    "goles": [
+     2,
+     5
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "PSG",
+    "visitante": "Barcelona",
+    "goles": [
+     4,
+     2
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-18": {
+  "fecha": "2026-10-18",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Espanyol",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Villarreal",
+    "visitante": "Elche",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Real Betis",
+    "visitante": "Barcelona",
+    "goles": [
+     2,
+     5
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Valencia",
+    "visitante": "Athletic de Bilbao",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Celta de Vigo",
+    "visitante": "Alavés",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Málaga",
+    "visitante": "Real Sociedad",
+    "goles": [
+     2,
+     5
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Real Madrid",
+    "visitante": "Sevilla",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Eibar",
+    "visitante": "Mallorca",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Las Palmas",
+    "visitante": "CD. Castellón",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Burgos",
+    "visitante": "Sabadell",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Athletic de Bilbao Femenino",
+    "visitante": "Valencia Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Real Madrid CF Femenino",
+    "visitante": "Espanyol Femenino",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Eibar Femenino",
+    "visitante": "Deportivo Femenino",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Atlético Madrid Femenino",
+    "visitante": "Madrid CFF",
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Getafe",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-14": {
+  "fecha": "2026-10-14",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Villarreal",
+    "visitante": "Nápoles",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Atlético de Madrid",
+    "visitante": "Manch. United",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Arsenal",
+    "visitante": "Lille",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Galatasaray",
+    "visitante": "Barcelona",
+    "goles": [
+     1,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Inter De Milán",
+    "visitante": "Brujas",
+    "goles": [
+     3,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Viking",
+    "visitante": "Bayern M.",
+    "goles": [
+     3,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Feyenoord",
+    "visitante": "Como",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Lask Linz",
+    "visitante": "Liverpool",
+    "goles": [
+     3,
+     6
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Real Betis",
+    "visitante": "Porto",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Bodoglimt",
+    "visitante": "B. Dortmund",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Manchester City",
+    "visitante": "PSG",
+    "goles": [
+     2,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "R. Unión Sg",
+    "visitante": "Real Sociedad",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Celta de Vigo",
+    "visitante": "Juventus",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "CSU Craiova",
+    "visitante": "Getafe",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Roma",
+    "visitante": "Real Madrid",
+    "goles": [
+     3,
+     4
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-10-11": {
+  "fecha": "2026-10-11",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Rayo Vallecano",
+    "visitante": "Athletic de Bilbao",
+    "goles": [
+     0,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Alavés",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Barcelona",
+    "visitante": "Getafe",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Elche",
+    "visitante": "Celta de Vigo",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Real Sociedad",
+    "visitante": "Deportivo",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Real Betis",
+    "visitante": "Osasuna",
+    "goles": [
+     5,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Racing",
+    "visitante": "Valencia",
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Levante",
+    "visitante": "Sevilla",
+    "goles": [
+     3,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Eldense",
+    "visitante": "Córdoba",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Andorra",
+    "visitante": "CD. Castellón",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Almería",
+    "visitante": "Leganés",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Mallorca",
+    "visitante": "Las Palmas",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Burgos",
+    "visitante": "Granada",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Real Oviedo",
+    "visitante": "Eibar",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Real Madrid",
+    "visitante": "Villarreal",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-09-30": {
+  "fecha": "2026-09-30",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Luxemburgo",
+    "visitante": "Islandia",
+    "goles": [
+     0,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Eslovaquia",
+    "visitante": "Kazajistán",
+    "goles": [
+     2,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Repub. Checa",
+    "visitante": "Inglaterra",
+    "goles": [
+     0,
+     2
+    ],
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Eslovenia",
+    "visitante": "Irlanda del Norte",
+    "goles": [
+     2,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Bulgaria",
+    "visitante": "Estonia",
+    "goles": [
+     0,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "S. Marino",
+    "visitante": "Albania",
+    "goles": [
+     0,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Escocia",
+    "visitante": "Suiza",
+    "goles": [
+     0,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Azerbaiyán",
+    "visitante": "Liechtenstein",
+    "goles": [
+     0,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Grecia",
+    "visitante": "Países Bajos",
+    "goles": [
+     2,
+     2
+    ],
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Alemania",
+    "visitante": "Serbia",
+    "goles": [
+     2,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Rep. Irlanda",
+    "visitante": "Austria",
+    "goles": [
+     2,
+     2
+    ],
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Gales",
+    "visitante": "Noruega",
+    "goles": [
+     2,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Malta",
+    "visitante": "Gibraltar",
+    "goles": [
+     1,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Dinamarca",
+    "visitante": "Portugal F",
+    "goles": [
+     2,
+     4
+    ],
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "España",
+    "visitante": "Croacia",
+    "goles": [
+     4,
+     1
+    ],
+    "final": false
+   }
+  ]
+ },
+ "2026-09-27": {
+  "fecha": "2026-09-27",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Ceuta",
+    "visitante": "R. Sociedad B",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Granada",
+    "visitante": "Andorra",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Celta Fortuna",
+    "visitante": "Sabadell",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Tenerife",
+    "visitante": "Cádiz",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Valladolid",
+    "visitante": "Córdoba",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Mallorca",
+    "visitante": "Almería",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Burgos",
+    "visitante": "Eldense",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Eibar",
+    "visitante": "Las Palmas",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Real Oviedo",
+    "visitante": "Sporting Gijón",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Leganés",
+    "visitante": "CD. Castellón",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Athletic de Bilbao Femenino",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Valencia Femenino",
+    "visitante": "Tenerife Femenino",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Sevilla Femenino",
+    "visitante": "Eibar Femenino",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Deportivo Femenino",
+    "visitante": "Espanyol Femenino",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Inglaterra",
+    "visitante": "España",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-09-20": {
+  "fecha": "2026-09-20",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Osasuna",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Athletic de Bilbao",
+    "visitante": "Alavés",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Sevilla",
+    "visitante": "Barcelona",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Getafe",
+    "visitante": "Málaga",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Deportivo",
+    "visitante": "Real Betis",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Villarreal",
+    "visitante": "Levante",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Valencia",
+    "visitante": "Real Sociedad",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "FC Andorra",
+    "visitante": "Sporting Gijón",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "CD. Castellón",
+    "visitante": "Tenerife",
+    "goles": [
+     5,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Leganés",
+    "visitante": "Granada",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Atlético Madrid Femenino",
+    "visitante": "Logroño Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Eibar Femenino",
+    "visitante": "Athletic de Bilbao Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Real Madrid CF Femenino",
+    "visitante": "Valencia Femenino",
+    "goles": [
+     3,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Tenerife Femenino",
+    "visitante": "Sevilla Femenino",
+    "goles": [
+     1,
+     3
+    ],
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Atlético de Madrid",
+    "visitante": "Real Madrid",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-09-16": {
+  "fecha": "2026-09-16",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Rayo Vallecano",
+    "visitante": "Espanyol",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Alavés",
+    "visitante": "Valencia",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Elche",
+    "visitante": "Real Madrid",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Atlético de Madrid",
+    "visitante": "Osasuna",
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Deportivo",
+    "visitante": "Sevilla",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Barcelona",
+    "visitante": "Racing",
+    "goles": [
+     7,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Levante",
+    "visitante": "Athletic de Bilbao",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Real Betis",
+    "visitante": "Getafe",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Omonia",
+    "visitante": "Celta de Vigo",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Milan",
+    "visitante": "Benfica",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Anderlecht",
+    "visitante": "Lyon",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Celtic",
+    "visitante": "Ferencvaros",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Plzen",
+    "visitante": "R. Unión Sg",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Real Sociedad",
+    "visitante": "Bournemouth",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Málaga",
+    "visitante": "Villarreal",
+    "goles": [
+     1,
+     3
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-09-13": {
+  "fecha": "2026-09-13",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Athletic de Bilbao",
+    "visitante": "Elche",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Levante",
+    "visitante": "Barcelona",
+    "goles": [
+     2,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Osasuna",
+    "visitante": "Espanyol",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Racing",
+    "visitante": "Alavés",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Real Madrid",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Sevilla",
+    "visitante": "Valencia",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Villarreal",
+    "visitante": "Real Betis",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Cádiz",
+    "visitante": "Las Palmas",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Tenerife",
+    "visitante": "Leganés",
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Valladolid",
+    "visitante": "Real Oviedo",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Alavés Femenino",
+    "visitante": "Granada Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Logroño Femenino",
+    "visitante": "Valencia Femenino",
+    "goles": [
+     2,
+     1
+    ],
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Eibar Femenino",
+    "visitante": "Badalona Femenino",
+    "goles": [
+     1,
+     4
+    ],
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Madrid CFF",
+    "visitante": "Sevilla Femenino",
+    "goles": [
+     1,
+     0
+    ],
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Real Sociedad",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     0,
+     3
+    ],
+    "final": true
+   }
+  ]
+ },
+ "2026-09-09": {
+  "fecha": "2026-09-09",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "B. Dortmund",
+    "visitante": "Villarreal",
+    "goles": [
+     3,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Porto",
+    "visitante": "Manchester City",
+    "goles": [
+     0,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Lille Losc",
+    "visitante": "Real Betis",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Real Madrid",
+    "visitante": "Inter De Milán",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Barcelona",
+    "visitante": "Feyenoord",
+    "goles": [
+     5,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "PSG",
+    "visitante": "Sl. Bratislava",
+    "goles": [
+     6,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Sporting",
+    "visitante": "Galatasaray",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Nápoles",
+    "visitante": "Arsenal",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Fenerbahçe",
+    "visitante": "Roma",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "PSV",
+    "visitante": "Shakhtar",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Como",
+    "visitante": "Leipzig",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Bayern M.",
+    "visitante": "Bodoglimt",
+    "goles": [
+     5,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Manch. United",
+    "visitante": "Sabah",
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "S. Praga",
+    "visitante": "Lens",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Liverpool",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     2,
+     1
+    ],
+    "final": true
+   }
+  ]
+ }
+}
