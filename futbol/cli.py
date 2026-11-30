@@ -367,6 +367,13 @@ def cmd_analisis(args):
     print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
 
 
+def cmd_ligaf(args):
+    """Panel sencillo de Liga F (datos de ESPN)."""
+    from . import ligaf
+    ligaf.fetch()
+    print(f"Panel Liga F: {ligaf.build()}")
+
+
 def cmd_errores(args):
     """Revisión semanal de errores (fallos grandes por mercado y sesgos de temporada)."""
     from . import errores
@@ -592,6 +599,7 @@ def main(argv=None):
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
+    s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
     s = sub.add_parser("errores", help="revisión de errores de la jornada (fallos grandes y sesgos)")
     s.add_argument("--jornada", type=int); s.set_defaults(f=cmd_errores)
     s = sub.add_parser("pendientes", help="partidos terminados sin crónica (para el post partido automático)")
