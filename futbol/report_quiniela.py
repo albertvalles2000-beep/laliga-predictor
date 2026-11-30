@@ -201,6 +201,17 @@ def _q_jornadas() -> list[dict]:
         v = [float(x.get("H", x.get("1", float("nan")))), float(x.get("D", x.get("X", float("nan")))), float(x.get("A", x.get("2", float("nan"))))]
         t = sum(v)
         return [a / t for a in v] if t == t and t > 0 else None
+    R = []
+    for liga, path in quiniela.DBS.items():
+        if path.exists():
+            with sqlite3.connect(path) as con:
+                R.append(pd.read_sql("SELECT home, away, date, fthg, ftag FROM matches WHERE date >= '2026-08-01' AND fthg IS NOT NULL", con))
+    RR = pd.concat(R, ignore_index=True) if R else pd.DataFrame(columns=["home", "away", "date", "fthg", "ftag"])
+    RR["date"] = pd.to_datetime(RR.date)
+
+    def live(home, away, d):
+        g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
+        return [int(g.iloc[0].fthg), int(g.iloc[0].ftag)] if len(g) else None
     near = lambda d, pool: next((k for k in sorted(pool) if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
     out = []
     dates = sorted(set(off) | set(k for k in boards if not near(k, off) and not any(0 <= (pd.Timestamp(o) - pd.Timestamp(k)).days <= 4 for o in off)))
@@ -220,6 +231,10 @@ def _q_jornadas() -> list[dict]:
                 k = sorted(range(3), key=lambda i: -pr[i])
                 signo = "1X2"[k[0]] if pr[k[0]] >= 0.5 else "".join(sorted("1X2"[i] for i in k[:2]))
             g = x.get("goles")
+            if not g or g[0] is None:
+                g = live(x["local"], x["visitante"], d)
+                if g:
+                    x = {**x, "goles": g}
             real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
             rows.append({**x, "p": pr, "signo": signo, "real": real, "final": x.get("final") or (real is not None)})
         mk = d if d in mias else next((k for k in mias if abs((pd.Timestamp(d) - pd.Timestamp(k)).days) <= 4), None)
@@ -228,7 +243,8 @@ def _q_jornadas() -> list[dict]:
 
 
 def jornadas_q_html() -> str:
-    """Cada jornada como un boleto: 15 filas, casillas 1 X 2 con nuestro signo marcado, el resultado y si acertamos."""
+    """Cada jornada como el boleto oficial: 15 partidos, el resultado y el signo marcado en rojo según se
+    juegan; si subiste tu quiniela, tu columna al lado."""
     from . import crests
     from .report import _day_label
     JJ = _q_jornadas()
@@ -236,55 +252,46 @@ def jornadas_q_html() -> str:
         return "<p class='note'>Aún no hay jornadas de quiniela cargadas.</p>"
     default = JJ[-1]["fecha"]
     opts = "".join(f"<option value='{j['fecha']}'{' selected' if j['fecha'] == default else ''}>{e(_day_label(pd.Timestamp(j['fecha'])))}</option>" for j in reversed(JJ))
+    pl_sign = lambda v: "M" if v >= 3 else str(v)
     blocks = []
     for j in JJ:
         mia = (j["mia"] or {}).get("columnas", [None])[0] if j["mia"] else None
-        rows, ok_n, tot, my_ok, jug = "", 0, 0, 0, 0
+        rows, my_ok, jug = "", 0, 0
         for r in j["filas"]:
             pl = r["n"] == 15
-            boxes = ""
-            for i, k in enumerate("1X2"):
-                ours = bool(r["signo"]) and k in r["signo"] and not pl
-                real = r["real"] == k
-                v = r["p"][i] if r["p"] else None
-                boxes += (f"<span class='bx{' ours' if ours else ''}{' real' if real else ''}'><b>{k}</b>"
-                          f"{f'<small>{pct(v)}</small>' if v is not None else ''}</span>")
             g = r.get("goles")
-            if g and g[0] is not None:
-                score = f"<span class='sc'>{g[0]}-{g[1]}</span>"
-                if not pl:
-                    jug += 1
+            done = bool(g and g[0] is not None)
+            jug += done
+            if pl:
+                hs, as_ = (pl_sign(g[0]), pl_sign(g[1])) if done else ("", "")
+                boxes = ("<span class='qbx pl'>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
+                         + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
-                score = "<span class='sc pend'>Por jugar</span>"
-            mark = ""
-            if r["real"] and r["signo"] and not pl:
-                tot += 1
-                hit = r["real"] in r["signo"]
-                ok_n += hit
-                mark = f"<span class='mk {'y' if hit else 'n'}'>{'✓' if hit else '✗'}</span>"
-            elif not pl:
-                mark = "<span class='mk'></span>"
+                boxes = "<span class='qbx'>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
+            score = f"<span class='qsc'>{g[0]}<i>-</i>{g[1]}</span>" if done else "<span class='qsc pend'>–</span>"
             mine = ""
-            if mia and not pl and r["n"] <= len(mia):
-                ms = mia[r["n"] - 1]
-                mok = (r["real"] in ms) if r["real"] else None
-                my_ok += bool(mok)
-                mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}' title='Tu signo'>{e(ms)}</span>"
-            rows += (f"<div class='qrow{' pleno' if pl else ''}'><span class='qn'>{'P15' if pl else r['n']}</span>"
-                     f"<span class='qm'><span class='t'>{crests.img(r['local'], 20)}<b>{e(r['local'])}</b></span>"
-                     f"<span class='t'>{crests.img(r['visitante'], 20)}<b>{e(r['visitante'])}</b></span></span>"
-                     f"<span class='qbx'>{boxes}</span>{score}{mark}{mine}</div>")
-        head = (f"<div class='qhead'><div><b>{ok_n}<small>/{tot}</small></b><span>aciertos de nuestro boleto</span></div>"
-                + (f"<div><b>{my_ok}<small>/{jug}</small></b><span>aciertos de tu quiniela</span></div>" if mia else "")
-                + f"<div><b>{jug}<small>/14</small></b><span>partidos jugados</span></div></div>")
-        blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>{head}
-<div class="ticket"><div class="tk-h"><span>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span></div>{rows}
-<div class="tk-leg"><span><i class="lg ours"></i>Nuestro signo</span><span><i class="lg real"></i>Lo que pasó</span>{'<span><i class="lg me"></i>Tu signo</span>' if mia else ''}
-<span>El número pequeño es la probabilidad que le damos.</span></div></div></div>""")
+            if mia:
+                if not pl and r["n"] <= len(mia):
+                    ms = mia[r["n"] - 1]
+                    mok = (r["real"] in ms) if r["real"] else None
+                    my_ok += bool(mok)
+                    mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</span>"
+                else:
+                    mine = "<span class='me e'></span>"
+            rows += (f"<div class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}'><span class='qn'>{'P15' if pl else r['n']}</span>"
+                     f"<span class='qt h'><b>{e(r['local'])}</b>{crests.img(r['local'], 22)}</span>{score}"
+                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{boxes}{mine}</div>")
+        state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
+        head = (f"<div class='tk-h'><span class='tk-logo'>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
+                f"<span class='tk-st'>{e(state)}</span></div>")
+        colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
+                f"<span class='qt a'>Visitante</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
+        foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {min(jug, 14)} jugados</div>" if mia else "")
+        blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
+<div class="ticket">{head}{colh}{rows}{foot}</div></div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
 <select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
-    return nav + "".join(blocks) + ("<p class='note'>La lista de la próxima jornada aparece en cuanto se publica (normalmente entre el lunes y el miércoles); "
-                                    "los resultados se van marcando solos según se juegan los partidos.</p>")
+    return nav + "".join(blocks)
 
 
 def build() -> str:
@@ -330,29 +337,32 @@ def build() -> str:
 .qtab2 .qm {{ text-align: center; font: 700 14px var(--display); }} .qtab2 .qm.y {{ color: var(--good); }} .qtab2 .qm.n {{ color: var(--bad); text-decoration: line-through; }}
 .qtab2 tr.pleno td {{ border-top: 2px solid var(--navy); }}
 .jh .jnav {{ margin-left: auto; }}
-.qhead {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 12px; }}
-.qhead div {{ padding: 12px 16px; display: grid; }} .qhead div + div {{ border-left: 1px solid var(--line); }}
-.qhead b {{ font: 700 34px/1 var(--display); color: var(--navy); }} .qhead b small {{ font-size: 18px; color: var(--muted); }}
-.qhead span {{ font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
-.ticket {{ background: #fffdf7; border: 1px solid #e6dcc5; box-shadow: 0 2px 0 #e6dcc5; max-width: 820px; }}
-.tk-h {{ display: flex; justify-content: space-between; padding: 10px 16px; background: #c8102e; color: #fff; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
-.qrow {{ display: grid; grid-template-columns: 38px minmax(0, 1fr) 168px 74px 26px auto; gap: 10px; align-items: center; padding: 8px 14px; border-bottom: 1px dashed #e6dcc5; }}
-.qrow.pleno {{ border-top: 2px solid #c8102e; background: #fff6f0; }}
-.qn {{ font: 700 15px var(--display); color: #c8102e; text-align: center; }}
-.qm {{ display: grid; gap: 3px; min-width: 0; }} .qm .t {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
-.qm .t b {{ font: 600 14.5px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
-.qbx {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }}
-.bx {{ border: 1.5px solid #c8102e; height: 42px; display: grid; place-items: center; align-content: center; gap: 0; color: #c8102e; position: relative; background: #fff; }}
-.bx b {{ font: 700 15px/1 var(--display); }} .bx small {{ font: 500 10.5px var(--body); color: var(--muted); }}
-.bx.ours {{ background: var(--navy); border-color: var(--navy); color: #fff; }} .bx.ours small {{ color: var(--navy-ink); }}
-.bx.real {{ outline: 3px solid var(--good); outline-offset: 1px; }}
-.sc {{ font: 700 18px var(--display); color: var(--navy); text-align: center; }} .sc.pend {{ font: 500 11.5px var(--body); color: var(--muted); }}
-.mk {{ font: 700 18px var(--body); text-align: center; }} .mk.y {{ color: var(--good); }} .mk.n {{ color: var(--bad); }}
-.me {{ font: 700 14px var(--display); padding: 2px 7px; border: 1px solid var(--line); }} .me.y {{ color: var(--good); border-color: var(--good); }} .me.n {{ color: var(--bad); border-color: var(--bad); }}
-.tk-leg {{ display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); }}
-.lg {{ display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1.5px solid #c8102e; }}
-.lg.ours {{ background: var(--navy); border-color: var(--navy); }} .lg.real {{ outline: 3px solid var(--good); border-color: #c8102e; }} .lg.me {{ border-color: var(--fg); }}
-@media (max-width: 640px) {{ .qrow {{ grid-template-columns: 30px minmax(0, 1fr) 54px 22px; }} .qbx {{ grid-column: 2 / -1; grid-row: 2; }} .me {{ grid-column: 2; }} }}
+.ticket {{ --lae: #d50f25; background: var(--surface); border: 1px solid var(--line); border-top: 0; max-width: 900px; margin-top: 12px; }}
+.tk-h {{ display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; background: var(--lae); color: #fff; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
+.tk-logo {{ font: 700 22px/1 var(--display); letter-spacing: .02em; padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}
+.tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
+.qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
+.qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px 44px; }}
+.qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
+.qrow.qcols .qsc {{ font: inherit; color: inherit; }} .qbx-h, .me-h {{ text-align: center; }}
+.qrow.pleno {{ border-top: 2px solid var(--lae); border-bottom: 0; background: #fdf3f4; }}
+.qn {{ font: 700 15px var(--display); color: var(--lae); text-align: center; }}
+.qt {{ display: flex; align-items: center; gap: 9px; min-width: 0; }} .qt.h {{ justify-content: flex-end; text-align: right; }}
+.qt b {{ font: 500 15px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.qsc {{ font: 700 20px var(--display); color: var(--navy); text-align: center; white-space: nowrap; }} .qsc i {{ font-style: normal; padding: 0 4px; color: var(--muted); }}
+.qsc.pend {{ color: var(--line-2); }}
+.qbx {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }}
+.qbx.pl {{ grid-template-columns: repeat(4, 1fr) 6px repeat(4, 1fr); gap: 2px; }}
+.bx {{ border: 1.5px solid var(--lae); height: 32px; display: grid; place-items: center; color: var(--lae); font: 700 15px var(--display); background: #fff; }}
+.qbx.pl .bx {{ height: 28px; font-size: 12px; }}
+.bx.on {{ background: var(--lae); color: #fff; }}
+.me {{ font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
+.me.y {{ border-color: var(--good); color: var(--good); }} .me.n {{ border-color: var(--line-2); color: var(--muted); text-decoration: line-through; }} .me.e {{ border: 0; }}
+.tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}
+@media (max-width: 700px) {{ .tk-h {{ grid-template-columns: 1fr auto; }} .tk-h > span:nth-child(2) {{ grid-column: 1 / -1; grid-row: 2; }}
+  .qrow, .qrow.mine {{ grid-template-columns: 28px minmax(0, 1fr) 52px minmax(0, 1fr); gap: 6px 8px; padding: 9px 10px; }}
+  .qt b {{ font-size: 13.5px; }} .qt .cr {{ width: 18px; height: 18px; }} .qsc {{ font-size: 17px; }}
+  .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 210px; justify-self: center; }} .me {{ grid-column: 2 / -1; width: 60px; justify-self: center; }} .qrow.qcols {{ display: none; }} }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}

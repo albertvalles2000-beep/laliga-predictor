@@ -20,7 +20,9 @@ MESES = {m: i for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo
 ALIAS = {"Racing De Santander": "Racing", "Racing de Santander": "Racing", "Sporting de Gijón": "Sporting Gijón", "Betis": "Real Betis",
          "Celta": "Celta de Vigo", "Athletic": "Athletic Club", "Ath. Bilbao": "Athletic Club", "At. Madrid": "Atlético de Madrid",
          "R. Sociedad": "Real Sociedad", "R. Madrid": "Real Madrid", "R. Oviedo": "Real Oviedo", "Oviedo": "Real Oviedo",
-         "Deportivo de La Coruña": "Deportivo", "Dep. Coruña": "Deportivo", "Valladolid": "Valladolid", "Rayo": "Rayo Vallecano"}
+         "Deportivo de La Coruña": "Deportivo", "Dep. Coruña": "Deportivo", "Valladolid": "Valladolid", "Rayo": "Rayo Vallecano",
+         "Athletic de Bilbao": "Athletic Club", "FC Andorra": "Andorra", "CD. Castellón": "Castellón", "Cd. Castellón": "Castellón",
+         "UD Las Palmas": "Las Palmas", "CD Tenerife": "Tenerife", "Sporting": "Sporting Gijón"}
 
 
 def _lines(text: str) -> list[str]:
@@ -70,17 +72,30 @@ def parse(text: str) -> list[dict]:
 
 
 def fetch(verbose: bool = True) -> list[dict]:
-    """Descarga y guarda las jornadas (se fusionan con las ya guardadas)."""
+    """Descarga y guarda las jornadas (se fusionan con las ya guardadas). Se leen tres páginas: el listado de
+    resultados, la portada de la quiniela (trae la jornada en curso aunque no esté acabada) y la página del
+    último domingo, por si el listado aún no la incluye."""
+    import datetime as _dt
     saved = load()
-    try:
-        req = urllib.request.Request(URL, headers={"User-Agent": "laliga-predictor (uso personal; panel de la quiniela)"})
-        text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-        new = parse(text)
-    except Exception as ex:
+    today = _dt.date.today()
+    sunday = today - _dt.timedelta(days=(today.weekday() + 1) % 7)
+    urls = [URL, "https://www.combinacionganadora.com/quiniela/", f"{URL}{sunday:%Y-%m-%d}/"]
+    new, errs = [], []
+    for u in urls:
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": "laliga-predictor (uso personal; panel de la quiniela)"})
+            new += parse(urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
+        except Exception as ex:
+            errs.append(f"{u}: {ex}")
+    if not new:
         if verbose:
-            print(f"[quiniela] no se pudo leer la lista oficial: {ex}")
-        return list(saved.values())
+            print(f"[quiniela] no se pudo leer la lista oficial: {errs}")
+        return sorted(saved.values(), key=lambda j: j["fecha"])
     for j in new:
+        old = saved.get(j["fecha"])
+        # no perder resultados ya guardados si una página trae la jornada con menos datos
+        if old and sum(1 for x in old["partidos"] if x.get("goles")) > sum(1 for x in j["partidos"] if x.get("goles")):
+            continue
         saved[j["fecha"]] = j
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(saved, ensure_ascii=False, indent=1))
@@ -90,4 +105,8 @@ def fetch(verbose: bool = True) -> list[dict]:
 
 
 def load() -> dict:
-    return json.loads(OUT.read_text()) if OUT.exists() else {}
+    d = json.loads(OUT.read_text()) if OUT.exists() else {}
+    for j in d.values():
+        for x in j["partidos"]:
+            x["local"], x["visitante"] = ALIAS.get(x["local"], x["local"]), ALIAS.get(x["visitante"], x["visitante"])
+    return d
