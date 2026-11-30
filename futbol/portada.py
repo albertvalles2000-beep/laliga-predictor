@@ -246,7 +246,7 @@ def build() -> str:
                    f"<span><b>{e(s['player'])}</b><small>{LG[lg][0]} · {e(s['team'])}</small></span><em>{s['goals']}</em></a>")
 
     today_lbl = f"{_day_label(now)}"
-    page = f"""<title>El Laboratorio</title>
+    page = f"""<meta charset="utf-8"><title>El Laboratorio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">

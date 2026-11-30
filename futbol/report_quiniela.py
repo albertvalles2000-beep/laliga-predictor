@@ -135,7 +135,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
 
 
 def upload_html() -> str:
-    return """<div class="panel" id="q-up"><h3>O súbela como foto o texto</h3>
+    return """<div class="panel" id="q-up"><h3>Foto o texto del boleto</h3>
 <p class="note">Sube una foto del boleto o pega tus signos: aparecerá aquí analizada tras la siguiente actualización.</p>
 <label class="q-file"><input type="file" accept="image/*" id="q-photo"> Elegir foto del boleto</label>
 <textarea id="q-text" rows="4" placeholder="Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
@@ -319,7 +319,7 @@ def build() -> str:
         mine = f"<section><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>"
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
             f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")
-    page = f"""<title>Laboratorio Quiniela</title>
+    page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
@@ -331,7 +331,7 @@ def build() -> str:
 .qb[aria-pressed="true"] {{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }}
 .qb[aria-pressed="true"] small {{ color: var(--accent-ink); }}
 .q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
-#q-up textarea {{ width: 100%; font: 14px var(--mono); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
+#q-up textarea {{ width: 100%; font: 14px var(--body); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
 .qtab td.qr {{ text-decoration: underline; }}
 .qsum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 10px; }}

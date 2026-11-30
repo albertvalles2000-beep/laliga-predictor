@@ -271,7 +271,7 @@ def build() -> str:
                 + (f"<div class='panel'><h3>Últimos enfrentamientos</h3><ul class='lf-r'>{h2}</ul></div>" if h2 else "") + "</section>")
 
     fichas = "".join(ficha(x, False) for x in nxt.itertuples()) + "".join(ficha(x, True) for x in lst.itertuples())
-    page = f"""<title>Laboratorio Liga F</title>
+    page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
