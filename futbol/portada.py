@@ -141,7 +141,7 @@ def build() -> str:
     pick = ""
     if pk:
         cc = lambda v: f"{v:.2f}".replace(".", ",")
-        book = "bet365 paga" if pk.get("real") else "bet365 pagaría unos"
+        book = "cuota real" if pk.get("real") else "cuota estimada"
         if pk.get("value"):
             head, sub = "Nuestra apuesta de la jornada", f"de probabilidad · cuota mínima {cc(pk['fair'])} · {book} {cc(pk['odds'])}"
         else:

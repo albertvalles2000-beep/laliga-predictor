@@ -1144,7 +1144,7 @@ def apuestas_html(res: dict) -> str:
 </div>""")
     nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
            f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Siguiente'>›</button></div>")
-    return nav + "".join(blocks) + """<p class="note">Solo se muestran partidos que todavía no se han jugado. «mín.» es la cuota mínima que compensa: juega solo si bet365 paga eso o más.</p>"""
+    return nav + "".join(blocks) + """<p class="note">Solo se muestran partidos que todavía no se han jugado. «mín.» es la cuota mínima que compensa: juega solo si la casa paga eso o más.</p>"""
 
 
 def leaders_html(matches: pd.DataFrame) -> str:
@@ -1365,11 +1365,11 @@ jornadas, el resultado depende mucho de la suerte.</p>
         xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
         out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
 <p class="lead2">Simulación jornada a jornada: cada temporada se pronostica solo con lo que se sabía antes de cada partido, y se apuesta
-1 unidad a cada recomendación con la cuota estimada de bet365. La línea es el beneficio acumulado en % de todo lo apostado de ese tipo.</p>
+1 unidad a cada recomendación con la cuota estimada de las casas de apuestas. La línea es el beneficio acumulado en % de todo lo apostado de ese tipo.</p>
 {line_svg(series, xl, '%')}
 <ul class="exp">{''.join(lines_txt)}</ul>
 <p class="note">Lectura: acertar mucho no es lo mismo que ganar. Las apuestas «seguras» se cumplen casi siempre, pero pagan tan poco que el
-margen de la casa se come la ganancia. Para ganar dinero hace falta apostar solo cuando la cuota real de bet365 sea mayor que la cuota mínima
+margen de la casa se come la ganancia. Para ganar dinero hace falta apostar solo cuando la cuota real que te ofrezcan sea mayor que la cuota mínima
 que damos.</p></section>""")
     # 3. por jornada
     if R is not None and not R.empty:
@@ -2009,7 +2009,7 @@ def pick_of_day(prev: list) -> str:
     b = best_bet([x[5] for x in up])
     if not b:
         return ""
-    book = "bet365 paga" if b["real"] else "bet365 pagaría unos"
+    book = "cuota real" if b["real"] else "cuota estimada"
     sub = (f"cuota mínima {_c(b['fair'])} · {book} {_c(b['odds'])}" if b["value"]
            else f"no compensa: {book} {_c(b['odds'])} y haría falta {_c(b['fair'])} o más")
     return (f"<a class='potd' href='#{b['sid']}'><span class='pl'>{'Nuestra apuesta de la jornada' if b['value'] else 'Lo más probable de la jornada'}</span>"
@@ -2205,7 +2205,7 @@ def match_views(res) -> tuple[str, str]:
         when = fdate(r.date) + (f" · {hour} (hora peninsular)" if hour else "")
         b3 = [getattr(r, k, np.nan) for k in ("b365_h", "b365_d", "b365_a")]
         if all(v == v and v is not None for v in b3):
-            odds = f"bet365 {b3[0]:.2f} · {b3[1]:.2f} · {b3[2]:.2f}"
+            odds = f"Cuotas {_c(b3[0])} · {_c(b3[1])} · {_c(b3[2])}"
         else:
             odds = "" if pd.isna(r.bet_h) else f"cuotas (media) {r.bet_h:.2f} · {r.bet_d:.2f} · {r.bet_a:.2f}"
         bj = res["bajas"].get(r.match_id, [])
@@ -2276,7 +2276,7 @@ def match_views(res) -> tuple[str, str]:
             f"<div class='pick'><span class='sel'>{e(_sel_label(x.market, x.outcome))}</span>"
             f"<span class='num'>{pct(x.prob)}</span>"
             f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
-            f"{(getattr(x, 'odds_book', '') or 'cuota') if x.odds_src == 'real' else '≈bet365'} {x.odds:.2f}</span></span>"
+            f"{'real' if x.odds_src == 'real' else 'estimada'} {x.odds:.2f}</span></span>"
             f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market), 1.0, x.odds)}</div>" for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
@@ -2342,9 +2342,9 @@ def _mine(p: float, compact: bool = False, mid: str = "", sel: str = "", fam: st
     """Casilla «tu cuota»: el usuario escribe la cuota de bet365 y ve si compensa (se guarda para que el
     modelo aprenda el margen de bet365)."""
     return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}" data-mid="{e(mid)}" data-sel="{e(sel)}" '
-            f'data-fam="{e(fam)}" data-w="{w}" data-o="{o:.2f}"><label><span>{"bet365" if compact else "Tu cuota en bet365"}</span>'
+            f'data-fam="{e(fam)}" data-w="{w}" data-o="{o:.2f}"><label><span>{"Tu cuota" if compact else "Tu cuota en la casa"}</span>'
             f'<input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" '
-            f'aria-label="Cuota de bet365"></label><output></output></span>')
+            f'aria-label="Tu cuota"></label><output></output></span>')
 
 
 def _leg_x(key: str) -> str:
@@ -2372,8 +2372,8 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
   <div class="combo-head"><span class="big">@ {cb['odds']:.2f}</span><span class="sub">probabilidad {pct(cb['prob'])} · cuota justa {cb['fair']:.2f}</span></div>
   {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>Probabilidad conjunta calculada sobre los marcadores "
-            "posibles (las selecciones del mismo partido no son independientes). Cuota ≈bet365: estimación de lo que daría "
-            "su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
+            "posibles (las selecciones del mismo partido no son independientes). Cuota estimada: lo que darían "
+            "las casas en su «crear apuesta». Si apuntas abajo la cuota real que ves, el modelo aprende de ella.</p>")
 
 
 def _fmt_j(x) -> str:
@@ -2557,7 +2557,7 @@ def clv_html() -> str:
     if peor and clv_m <= 0 and not sigue:
         lect = ("Con estos números no tenemos ventaja en el resultado ni en los goles: las casas aciertan más y, cuando "
                 "discrepamos, la cuota no se mueve hacia nosotros más que por azar. Por eso en esos mercados el modelo se apoya casi "
-                "del todo en las cuotas. Si hay margen, estará en córners, tarjetas o tiros, y para comprobarlo hacen falta cuotas reales de bet365.")
+                "del todo en las cuotas. Si hay margen, estará en córners, tarjetas o tiros, y para comprobarlo hacen falta cuotas reales.")
     elif clv_m > 0 and sigue:
         lect = ("Hay indicios de ventaja: cuando discrepamos, la cuota tiende a moverse hacia nosotros y las recomendaciones salen "
                 "de media a mejor precio que el final. Hay que confirmarlo en vivo antes de fiarse.")
@@ -3101,7 +3101,7 @@ JS = r"""
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
-    <span class="mine" data-p="${o.prob}" data-w="${o.prob >= 0.5 ? 1 : 0.5}" data-o="${o.odds}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en bet365</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Cuota de bet365"></label><output></output></span>`;
+    <span class="mine" data-p="${o.prob}" data-w="${o.prob >= 0.5 ? 1 : 0.5}" data-o="${o.odds}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en la casa</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Tu cuota"></label><output></output></span>`;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
   const exHtml = (box, ex, redraw) => {
     box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
