@@ -114,7 +114,7 @@
    },
    {
     "n": 12,
-    "local": "Sporting",
+    "local": "Sporting Gijón",
     "visitante": "Manch. United",
     "goles": [
      2,
@@ -470,7 +470,7 @@
    {
     "n": 1,
     "local": "Valladolid",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      0,
      1
@@ -490,7 +490,7 @@
    {
     "n": 3,
     "local": "Almería",
-    "visitante": "FC Andorra",
+    "visitante": "Andorra",
     "goles": [
      2,
      1
@@ -635,7 +635,7 @@
    {
     "n": 2,
     "local": "Osasuna",
-    "visitante": "Athletic de Bilbao",
+    "visitante": "Athletic Club",
     "goles": [
      1,
      1
@@ -1025,7 +1025,7 @@
    {
     "n": 10,
     "local": "Burgos",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      1,
      1
@@ -1074,7 +1074,7 @@
    },
    {
     "n": 15,
-    "local": "Athletic de Bilbao",
+    "local": "Athletic Club",
     "visitante": "Real Sociedad",
     "goles": [
      2,
@@ -1150,7 +1150,7 @@
    {
     "n": 7,
     "local": "Conquense",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      0,
      3
@@ -1274,7 +1274,7 @@
    },
    {
     "n": 4,
-    "local": "Athletic de Bilbao",
+    "local": "Athletic Club",
     "visitante": "Getafe",
     "goles": [
      4,
@@ -1585,7 +1585,7 @@
    {
     "n": 4,
     "local": "Valencia",
-    "visitante": "Athletic de Bilbao",
+    "visitante": "Athletic Club",
     "goles": [
      0,
      0
@@ -1635,7 +1635,7 @@
    {
     "n": 9,
     "local": "Las Palmas",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      0,
      3
@@ -1865,7 +1865,7 @@
    {
     "n": 1,
     "local": "Rayo Vallecano",
-    "visitante": "Athletic de Bilbao",
+    "visitante": "Athletic Club",
     "goles": [
      0,
      0
@@ -1955,7 +1955,7 @@
    {
     "n": 10,
     "local": "Andorra",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      1,
      0
@@ -2265,7 +2265,7 @@
    {
     "n": 10,
     "local": "Leganés",
-    "visitante": "CD. Castellón",
+    "visitante": "Castellón",
     "goles": [
      0,
      2
@@ -2339,7 +2339,7 @@
    },
    {
     "n": 2,
-    "local": "Athletic de Bilbao",
+    "local": "Athletic Club",
     "visitante": "Alavés",
     "goles": [
      0,
@@ -2399,7 +2399,7 @@
    },
    {
     "n": 8,
-    "local": "FC Andorra",
+    "local": "Andorra",
     "visitante": "Sporting Gijón",
     "goles": [
      1,
@@ -2409,7 +2409,7 @@
    },
    {
     "n": 9,
-    "local": "CD. Castellón",
+    "local": "Castellón",
     "visitante": "Tenerife",
     "goles": [
      5,
@@ -2545,7 +2545,7 @@
    {
     "n": 7,
     "local": "Levante",
-    "visitante": "Athletic de Bilbao",
+    "visitante": "Athletic Club",
     "goles": [
      1,
      0
@@ -2639,7 +2639,7 @@
   "partidos": [
    {
     "n": 1,
-    "local": "Athletic de Bilbao",
+    "local": "Athletic Club",
     "visitante": "Elche",
     "goles": [
      1,
@@ -2854,7 +2854,7 @@
    },
    {
     "n": 7,
-    "local": "Sporting",
+    "local": "Sporting Gijón",
     "visitante": "Galatasaray",
     "goles": [
      3,
@@ -2941,6 +2941,158 @@
      1
     ],
     "final": true
+   }
+  ]
+ },
+ "2026-11-29": {
+  "fecha": "2026-11-29",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Real Betis",
+    "visitante": "Rayo Vallecano",
+    "goles": [
+     0,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 2,
+    "local": "Málaga",
+    "visitante": "Athletic Club",
+    "goles": [
+     3,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 3,
+    "local": "Elche",
+    "visitante": "Atlético de Madrid",
+    "goles": [
+     2,
+     3
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Real Madrid",
+    "visitante": "Alavés",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Valencia",
+    "visitante": "Osasuna",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 6,
+    "local": "Deportivo",
+    "visitante": "Barcelona",
+    "goles": [
+     1,
+     5
+    ],
+    "final": true
+   },
+   {
+    "n": 7,
+    "local": "Celta de Vigo",
+    "visitante": "Villarreal",
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
+   },
+   {
+    "n": 8,
+    "local": "Real Sociedad",
+    "visitante": "Sevilla",
+    "goles": [
+     2,
+     4
+    ],
+    "final": true
+   },
+   {
+    "n": 9,
+    "local": "Las Palmas",
+    "visitante": "Andorra",
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 10,
+    "local": "Albacete",
+    "visitante": "Tenerife",
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 11,
+    "local": "Eibar",
+    "visitante": "Burgos",
+    "goles": [
+     3,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 12,
+    "local": "Granada",
+    "visitante": "Ceuta",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 13,
+    "local": "Mallorca",
+    "visitante": "Castellón",
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 14,
+    "local": "Almería",
+    "visitante": "Sporting Gijón",
+    "goles": [
+     1,
+     0
+    ],
+    "final": true
+   },
+   {
+    "n": 15,
+    "local": "Espanyol",
+    "visitante": "Getafe",
+    "goles": null,
+    "final": false
    }
   ]
  }
