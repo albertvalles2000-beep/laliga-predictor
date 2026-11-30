@@ -615,6 +615,17 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .cal-r { display: grid; grid-template-columns: 90px 1fr 50px 70px; gap: 12px; align-items: center; font-size: 13.5px; }
 .cal-b { position: relative; height: 14px; background: #e6eaee; } .cal-b i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
 .cal-b em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bad); } .cal-r b { font: 700 16px var(--display); } .cal-r small { color: var(--muted); }
+.hbars { background: var(--surface); border: 1px solid var(--line); padding: 12px 16px; display: grid; gap: 8px; }
+.hb { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 44px; gap: 12px; align-items: center; font-size: 13.5px; }
+.hb-b { position: relative; height: 14px; background: #e6eaee; } .hb-b i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); }
+.hb-b em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bad); } .hb b { font: 700 15px var(--display); text-align: right; }
+.calp svg { max-width: 460px; margin: 0 auto; display: block; }
+.proj td { font-size: 14px; } .proj td.n { color: var(--muted); width: 30px; } .proj td.tn { text-align: left; display: flex; align-items: center; gap: 8px; }
+.proj td.pc { text-align: center; font: 700 14px var(--display); width: 90px; }
+.proj td.pc.c { background: rgba(31,78,134,var(--a)); color: #fff; } .proj td.pc.t { background: rgba(95,179,201,var(--a)); color: #0e2a36; }
+.proj td.pc.d { background: rgba(192,57,43,var(--a)); color: #fff; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.proj td.pc.lt { color: var(--fg); }
 """
 
 
@@ -1223,10 +1234,10 @@ def _group_ptype(t: str) -> str:
             "Combinadas de varios" if t.startswith("combinada") else "Simples con valor" if t == "valor" else t)
 
 
-def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260) -> str:
+def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: dict | None = None, zero: bool = True) -> str:
     """Gráfico de líneas simple (SVG a escala, colores por serie, línea del cero)."""
     W, L, R, T, B = 760, 48, 14, 14, 30
-    ys = [y for v in series.values() for _, y in v] + [0]
+    ys = [y for v in series.values() for _, y in v] + ([0] if zero else [])
     lo, hi = min(ys), max(ys)
     if hi - lo < 1e-9:
         hi = lo + 1
@@ -1237,12 +1248,13 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260) -> str:
     Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
     ticks = np.linspace(lo, hi, 5)
     grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/><text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>{t:,.0f}{unit}</text>".replace(",", ".") for t in ticks)
-    zero = f"<line x1='{L}' x2='{W - R}' y1='{Y(0):.1f}' y2='{Y(0):.1f}' class='z'/>"
+    zline = f"<line x1='{L}' x2='{W - R}' y1='{Y(0):.1f}' y2='{Y(0):.1f}' class='z'/>" if zero else ""
     every = 1 if sum(1 for l in xlabels if l) <= 14 else max(1, len(xlabels) // 8)
     xl = "".join(f"<text x='{X(i):.1f}' y='{h - 8}' text-anchor='middle'>{e(str(l))}</text>" for i, l in enumerate(xlabels) if l and i % every == 0)
-    lines = "".join(f"<polyline fill='none' stroke='{PALETTE.get(k, '#555')}' stroke-width='2.4' points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
-    leg = "".join(f"<span><i style='background:{PALETTE.get(k, '#555')}'></i>{e(k)}</span>" for k in series)
-    return f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img'>{grid}{zero}{lines}{xl}</svg><figcaption>{leg}</figcaption></figure>"
+    col = lambda k: (colors or {}).get(k) or PALETTE.get(k, "#555")
+    lines = "".join(f"<polyline fill='none' stroke='{col(k)}' stroke-width='2.4' points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
+    leg = "".join(f"<span><i style='background:{col(k)}'></i>{e(k)}</span>" for k in series)
+    return f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img'>{grid}{zline}{lines}{xl}</svg><figcaption>{leg}</figcaption></figure>"
 
 
 def resultados_html(R, autopsy, det) -> str:
@@ -1327,6 +1339,91 @@ que damos.</p></section>""")
 <p class="lead2">Cuando el analista dice «70 % de confianza», debería acertar unas 7 de cada 10. La barra es lo que acertó de verdad y la raya, la confianza que
 puso. Si coinciden, sabe medir lo que sabe.</p><div class="cal">{rows}</div></section>""")
     out.append(f"<details class='panel'><summary>Partido a partido: todo lo que recomendamos y si salió</summary>{recap_html(det)}</details>")
+    return "".join(out)
+
+
+def hbars_html(items: list, fmt, title_l: str = "", note: str = "") -> str:
+    """Barras horizontales: (etiqueta, valor, valor_ref opcional)."""
+    if not items:
+        return ""
+    mx = max(max(v, r or 0) for _, v, r in items) or 1
+    rows = "".join(f"<div class='hb'><span>{e(l)}</span><div class='hb-b'><i style='width:{100 * v / mx:.0f}%'></i>"
+                   f"{f'<em style=left:{100 * r / mx:.0f}%></em>' if r is not None else ''}</div><b>{fmt(v)}</b></div>" for l, v, r in items)
+    return f"<div class='hbars'>{rows}</div>"
+
+
+def modelo_html(groups, cal, allp, matches, bt) -> str:
+    out = []
+    out.append("""<p class="lead2">Esta pestaña responde a tres preguntas sobre el modelo que calcula las probabilidades: si sus porcentajes son
+de fiar, si mejora con el tiempo, y si sabe más que las casas de apuestas.</p>""")
+    out.append(f"""<section><div class="sub-h"><h2>1. ¿Sus porcentajes son de fiar?</h2></div>
+<p class="lead2">Si el modelo dice «60 %», eso debería pasar unas 6 de cada 10 veces. En el gráfico, cada punto agrupa muchos partidos con una
+probabilidad parecida: cuanto más pegados a la diagonal, mejor calibrado.</p>
+<div class="panel calp">{calibration_svg(cal)}</div></section>""")
+    out.append(f"""<section><div class="sub-h"><h2>2. ¿Mejora con el tiempo?</h2></div>
+<p class="lead2">Error medio de los pronósticos en cada jornada (más bajo es mejor), comparado con el de las tres temporadas anteriores.</p>
+{progress_html()}</section>""")
+    if not bt.empty:
+        out.append(f"""<section><div class="sub-h"><h2>3. ¿Sabe más que las casas de apuestas?</h2></div>
+<p class="lead2">Comparamos el error del modelo en el resultado (1X2) con el de las cuotas de cierre, que son la referencia más difícil de batir.
+Si la línea del modelo está por encima de la del mercado, las casas aciertan más. Es lo normal: el mercado incorpora mucha información.
+Por eso solo tiene sentido apostar cuando la cuota real es mejor que la que calculamos.</p>
+<div class="panel">{season_svg(allp, matches)}</div></section>""")
+    out.append(f"<details class='panel'><summary>Revisión de errores de la última jornada</summary>{errores_html()}</details>")
+    return "".join(out)
+
+
+def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
+    from . import crests
+    season = matches[matches.played].season.max()
+    p = matches[matches.played & (matches.season == season)].copy()
+    p["md"] = pd.to_numeric(p.matchday, errors="coerce")
+    out = []
+    # 1. proyección
+    if sim is not None and not sim.empty:
+        S = sim.sort_values("puntos_esperados", ascending=False)
+        def cell(v, kind):
+            a = min(1.0, float(v))
+            return (f"<td class='pc {kind}{' lt' if a < 0.45 else ''}' style='--a:{a:.2f}'>{'' if v < 0.005 else (f'{100 * v:.0f}%' if v < 0.995 else '✓')}</td>")
+        rows = "".join(f"<tr><td class='n'>{i}</td><td class='tn'>{crests.img(r.equipo, 18)}<span>{e(r.equipo)}</span></td><td>{r.puntos_actuales}</td>"
+                       f"<td><b>{r.puntos_esperados:.0f}</b></td>{cell(r.campeon, 'c')}{cell(r.top4, 't')}{cell(r.descenso, 'd')}</tr>"
+                       for i, r in enumerate(S.itertuples(), 1))
+        top_lab = "Ascenso" if config.SEGUNDA else "Top 4"
+        out.append(f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>
+<p class="lead2">Jugamos el resto del calendario 10.000 veces con las probabilidades de cada partido. «Puntos al final» es la media; las
+columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue campeón, quedó entre los cuatro primeros o descendió.</p>
+<div class="tbl-wrap"><table class="proj"><thead><tr><th>#</th><th class="l">Equipo</th><th>Puntos ahora</th><th>Puntos al final</th><th>Campeón</th><th>{top_lab}</th><th>Descenso</th></tr></thead>
+<tbody>{rows}</tbody></table></div></section>""")
+    # 2. evolución de puntos
+    if not p.empty:
+        pts = {}
+        for r in p.sort_values("date").itertuples():
+            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                pts.setdefault(t, []).append(3 if gf > ga else (1 if gf == ga else 0))
+        tot = {t: sum(v) for t, v in pts.items()}
+        top = sorted(tot, key=lambda t: -tot[t])[:6]
+        n = max(len(v) for v in pts.values())
+        series = {t: [(i, float(sum(pts[t][:i + 1]))) for i in range(len(pts[t]))] for t in top}
+        cols = {t: crests.color(t) if crests.color(t).lower() not in ("#e9e9e6", "#ffffff") else "#8a96a3" for t in top}
+        out.append(f"""<section><div class="sub-h"><h2>La carrera por arriba</h2></div>
+<p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 280, cols, zero=False)}</section>""")
+        # 3. ataque, defensa y forma
+        gf, ga, pj = {}, {}, {}
+        for r in p.itertuples():
+            for t, a_, b_ in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                gf[t] = gf.get(t, 0) + a_; ga[t] = ga.get(t, 0) + b_; pj[t] = pj.get(t, 0) + 1
+        att = sorted(gf, key=lambda t: -gf[t] / pj[t])[:6]
+        dfn = sorted(ga, key=lambda t: ga[t] / pj[t])[:6]
+        form = {t: sum(v[-5:]) for t, v in pts.items()}
+        hot = sorted(form, key=lambda t: -form[t])[:6]
+        cold = sorted(form, key=lambda t: form[t])[:6]
+        def lst(title, ts, val, fmt):
+            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<b>{e(t)}</b><em>{fmt(val(t))}</em></li>" for i, t in enumerate(ts, 1))
+            return f"<div class='box ldr'><h4>{title}</h4><ol>{li}</ol></div>"
+        one = lambda v: f"{v:.1f}".replace(".", ",")
+        out.append(f"""<section><div class="sub-h"><h2>Quién marca, quién encaja y quién llega en forma</h2></div>
+<div class="tgrid">{lst('Más goleadores (por partido)', att, lambda t: gf[t] / pj[t], one)}{lst('Menos goleados (por partido)', dfn, lambda t: ga[t] / pj[t], one)}
+{lst('En forma (puntos en los últimos 5)', hot, lambda t: form[t], str)}{lst('En crisis (puntos en los últimos 5)', cold, lambda t: form[t], str)}</div></section>""")
     return "".join(out)
 
 
@@ -2729,34 +2826,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 </div>
 
 <div class="view" data-view="modelo" hidden>
-  <div class="pagehead"><div><span class="eyebrow">Calibración, errores y aprendizaje</span><h1>Modelo</h1></div></div>
-  <div class="stat-row">
-    <div class="stat"><span class="v">{seg_txt}</span><span class="l">acierto de los «más seguros» en el backtest (esperado {seg_exp})</span></div>
-    <div class="stat"><span class="v">{pct(res['mkt_w']['1X2'])}</span><span class="l">peso del modelo frente a las cuotas en 1X2</span></div>
-    <div class="stat"><span class="v">{len(target)}</span><span class="l">partidos pronosticados</span></div>
-    <div class="stat"><span class="v">{n_sel}</span><span class="l">pronósticos por partido</span></div>
-  </div>
-  <section id="mejora">
-    <div class="sec-head"><h2>¿Estamos mejorando?</h2>
-    <p>Error de las predicciones jornada a jornada frente a las temporadas anteriores, calibración y acierto de las tesis.</p></div>
-    {progress_html()}
-    {errores_html()}
-  </section>
-  <section>
-    <div class="sec-head"><h2>Fiabilidad por mercado</h2><p>Qué grupos de mercados acierta mejor y qué desvíos está corrigiendo la calibración.</p></div>
-    {group_table(groups)}
-    <details class="panel"><summary>Mayores desvíos detectados</summary><p>La siguiente predicción de estos mercados ya incorpora la corrección.</p>{drift_table(drift)}</details>
-    <div class="two">
-      <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces?</p>{calibration_svg(cal)}</div>
-      <div class="panel"><h3>Log-loss por temporada</h3><p>Error del 1X2 por temporada frente a las cuotas de cierre.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
-    </div>
-    <details class="panel"><summary>Modelos base frente al mercado</summary>{perf_table(sc)}</details>
-  </section>
+  <div class="jh"><h1>Modelo</h1></div>
+  {modelo_html(groups, cal, allp, matches, bt)}
 </div>
 
 <div class="view" data-view="temporada" hidden>
-  <div class="pagehead"><div><span class="eyebrow">10.000 simulaciones del resto del calendario</span><h1>Proyección de la temporada</h1></div></div>
-  <section>{sim_table(sim)}</section>
+  <div class="jh"><h1>Temporada</h1></div>
+  {temporada_html(matches, sim)}
 </div>
 
 <div class="view" data-view="archivo" hidden>
