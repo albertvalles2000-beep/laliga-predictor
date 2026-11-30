@@ -75,5 +75,75 @@
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Alvarocoras10",
   "url": "https://commons.wikimedia.org/wiki/File:El_Plantio_Stadium.jpg"
+ },
+ "Ceuta": {
+  "file": "6092c97fa861df960efb2efd_Estadio-Murube-1.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Football Stadiums",
+  "url": "https://commons.wikimedia.org/wiki/File:6092c97fa861df960efb2efd_Estadio-Murube-1.jpg"
+ },
+ "Cádiz": {
+  "file": "EstadioCarranza1.jpg",
+  "lic": "Public domain",
+  "lic_url": "",
+  "autor": "No machine-readable author provided. Jecanre assumed (based on copyright claims)",
+  "url": "https://commons.wikimedia.org/wiki/File:EstadioCarranza1.jpg"
+ },
+ "Córdoba": {
+  "file": "ArcangelCordoba2Lega3.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Miguelazo84",
+  "url": "https://commons.wikimedia.org/wiki/File:ArcangelCordoba2Lega3.jpg"
+ },
+ "Eibar": {
+  "file": "Vista_parcial_de_Ipurua.JPG",
+  "lic": "CC BY 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by/3.0",
+  "autor": "Dilema",
+  "url": "https://commons.wikimedia.org/wiki/File:Vista_parcial_de_Ipurua.JPG"
+ },
+ "Eldense": {
+  "file": "Nuevo_Pepico_Amat_Elda.JPG",
+  "lic": "CC BY-SA 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "autor": "FoxR",
+  "url": "https://commons.wikimedia.org/wiki/File:Nuevo_Pepico_Amat_Elda.JPG"
+ },
+ "Girona": {
+  "file": "Estadio_montilivi_02-12-2018.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Jmsolerb",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_montilivi_02-12-2018.jpg"
+ },
+ "Granada": {
+  "file": "Granada_0-1Lega2016.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Miguelazo84",
+  "url": "https://commons.wikimedia.org/wiki/File:Granada_0-1Lega2016.jpg"
+ },
+ "Las Palmas": {
+  "file": "Estadio_Gran_Canaria.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Merelun",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Gran_Canaria.jpg"
+ },
+ "Leganés": {
+  "file": "CD_Leganés_2-0_Elche_CF_2024.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Miguelazo84",
+  "url": "https://commons.wikimedia.org/wiki/File:CD_Legan%C3%A9s_2-0_Elche_CF_2024.jpg"
+ },
+ "Mallorca": {
+  "file": "Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg",
+  "lic": "CC BY-SA 3.0 de",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "autor": "Arne Müseler",
+  "url": "https://commons.wikimedia.org/wiki/File:Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg"
  }
 }
