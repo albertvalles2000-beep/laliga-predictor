@@ -10,3 +10,4 @@ Lecciones aprendidas en las autopsias. Se leen antes de cada previa.
 - Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.
 - Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.
 - Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.
+- 2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».

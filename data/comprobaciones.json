@@ -1,15 +1,10 @@
 {
- "hecho": "2026-11-30T22:17:46.632988+01:00",
+ "hecho": "2026-11-30T23:20:57.158746+01:00",
  "resultados": [
   {
    "nivel": "ok",
    "donde": "Primera",
    "texto": "Aplazados sin fecha nueva (no salen en el panel hasta que la tengan): Rayo Vallecano-Athletic Club (10/10)"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Sin resultado cargado: Real Oviedo-Celta B"
   },
   {
    "nivel": "ok",
