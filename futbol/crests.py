@@ -100,6 +100,22 @@ KITS = {
 }
 
 
+# Segunda equipación (la habitual de cada club): se usa cuando el visitante choca con el local
+AWAY_KITS = {
+    "Real Madrid": ("#1b2a5e", "#ffffff", "liso"), "Barcelona": ("#ffffff", "#a50044", "liso"),
+    "Atlético de Madrid": ("#1b2a5e", "#cb3524", "liso"), "Athletic Club": ("#111111", "#ee2523", "liso"),
+    "Real Sociedad": ("#111111", "#0067b1", "liso"), "Real Betis": ("#111111", "#0bb363", "liso"),
+    "Villarreal": ("#0b4f9c", "#ffe667", "liso"), "Sevilla": ("#d71920", "#ffffff", "liso"), "Valencia": ("#111111", "#f28c28", "liso"),
+    "Celta de Vigo": ("#111111", "#8ac3ee", "liso"), "Osasuna": ("#ffffff", "#c8102e", "liso"), "Getafe": ("#ffffff", "#005999", "liso"),
+    "Espanyol": ("#111111", "#f28c28", "liso"), "Rayo Vallecano": ("#111111", "#e2001a", "banda"), "Alavés": ("#ffffff", "#005aa7", "liso"),
+    "Deportivo": ("#111111", "#1d5fae", "liso"), "Racing": ("#111111", "#0b6e3a", "liso"), "Levante": ("#ffffff", "#003e7e", "liso"),
+    "Elche": ("#0b7a3e", "#ffffff", "liso"), "Málaga": ("#111111", "#0b6fb8", "liso"), "Mallorca": ("#111111", "#c8102e", "liso"),
+    "Girona": ("#ffffff", "#d4202c", "liso"), "Las Palmas": ("#0055a5", "#ffe400", "liso"), "Sporting Gijón": ("#ffffff", "#d71920", "liso"),
+    "Real Oviedo": ("#ffffff", "#0054a6", "liso"), "Almería": ("#111111", "#d71920", "liso"), "Granada": ("#ffffff", "#c8102e", "liso"),
+    "Zaragoza": ("#0b4f9c", "#ffffff", "liso"), "Cádiz": ("#0b4f9c", "#ffe100", "liso"), "Castellón": ("#ffffff", "#111111", "liso"),
+}
+
+
 def kit(team: str) -> tuple[str, str, str]:
     return KITS.get(team) or (color(team), "#ffffff", "liso")
 
@@ -110,12 +126,13 @@ def _rgb(h: str) -> tuple[int, int, int]:
 
 
 def kits_for(home: str, away: str) -> tuple[tuple, tuple]:
-    """Equipaciones del partido; si el visitante choca con el local, viste una alternativa (oscura o blanca)."""
+    """Equipaciones del partido: el visitante viste la segunda si su primera se parece a la del local."""
     kh, ka = kit(home), kit(away)
-    a, b = _rgb(kh[0]), _rgb(ka[0])
-    if sum((x - y) ** 2 for x, y in zip(a, b)) ** .5 < 110:
-        light = sum(_rgb(kh[0])) > 500
-        ka = ("#1b2a5e", "#ffffff", "liso") if light else ("#ffffff", ka[0], "liso")
+    near = lambda a, b: sum((x - y) ** 2 for x, y in zip(_rgb(a), _rgb(b))) ** .5 < 110
+    if near(kh[0], ka[0]):
+        ka = AWAY_KITS.get(away) or (("#1b2a5e", "#ffffff", "liso") if sum(_rgb(kh[0])) > 500 else ("#ffffff", ka[0], "liso"))
+        if near(kh[0], ka[0]):
+            ka = ("#1b2a5e", "#ffffff", "liso") if sum(_rgb(kh[0])) > 500 else ("#ffffff", "#1b2a5e", "liso")
     return kh, ka
 
 

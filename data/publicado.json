@@ -1,9 +1,9 @@
 {
- "reports/portada/panel.html": "3619e9f0e5a0942e2e65eb202903e5e49f4aaed7",
- "reports/panel.html": "aa8f186a759f35ce5eb0d6bca80d76942474ef73",
- "reports/segunda/panel.html": "cdfda13d064ff1982819d4d730a729a49b435d4e",
- "reports/ligaf/panel.html": "1e00c0c2c7a97f3be8b2b4ee665b898b1f5bc045",
- "reports/quiniela/panel.html": "eab98b0a4f1274312f6a0a97c564d8bc369691cd",
+ "reports/portada/panel.html": "0e74a38ed5cdf325be32d30bd7a73d4adabccf5e",
+ "reports/panel.html": "64bc30f30952a3cb16a3c15eab77796215f3d9b1",
+ "reports/segunda/panel.html": "bce5d7b4973731480514921017f2c483fcd1647a",
+ "reports/ligaf/panel.html": "d57785027e5fce3e18dc344a9f2ac829e3ea470a",
+ "reports/quiniela/panel.html": "5e667c04999fd09ea0261e63fbb3c44e196ee039",
  "reports/fotos/atletico-de-madrid.jpg": "9aebd90c6a403627f5c0232d69f6d0e2a29d4f99",
  "reports/fotos/barcelona.jpg": "32c54505bedc093e64d147747dd0bd38ab871387",
  "reports/fotos/celta-de-vigo.jpg": "8c4528779ce0eec49d091208c65d328c72e9e847",
@@ -11,5 +11,6 @@
  "reports/fotos/elche.jpg": "9fa36a0a6e9a601c06be2eec5812a853e655cbb5",
  "reports/fotos/espanyol.jpg": "3131000119bd2c0955c4512760d54c599067614b",
  "reports/fotos/osasuna.jpg": "66003ac53cd100aae557c1762d90f3d7d709165c",
- "reports/fotos/rayo-vallecano.jpg": "0b113d1d50f364373ed8af6a8c206f473077c883"
+ "reports/fotos/rayo-vallecano.jpg": "0b113d1d50f364373ed8af6a8c206f473077c883",
+ "reports/fotos/villarreal.jpg": "46dde63017f14f0fe3cd1798f8c54723fbcdb3d8"
 }

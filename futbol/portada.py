@@ -51,7 +51,7 @@ def _ligaf():
 
 
 def build() -> str:
-    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, fotos_credits
+    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, fotos_credits, es_decimals
     from .report_quiniela import _q_jornadas
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
@@ -271,7 +271,7 @@ def build() -> str:
 </div>
 {RELDATE_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(page, encoding="utf-8")
+    OUT.write_text(es_decimals(page), encoding="utf-8")
     from . import fotos
     fotos.copy_to(OUT.parent)
     return str(OUT)
