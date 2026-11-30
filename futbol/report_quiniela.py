@@ -228,55 +228,63 @@ def _q_jornadas() -> list[dict]:
 
 
 def jornadas_q_html() -> str:
+    """Cada jornada como un boleto: 15 filas, casillas 1 X 2 con nuestro signo marcado, el resultado y si acertamos."""
     from . import crests
     from .report import _day_label
     JJ = _q_jornadas()
     if not JJ:
         return "<p class='note'>Aún no hay jornadas de quiniela cargadas.</p>"
-    today = pd.Timestamp.today().normalize()
-    pend = [j for j in JJ if any(r["real"] is None for r in j["filas"]) and pd.Timestamp(j["fecha"]) >= today - pd.Timedelta(days=3)]
-    default = (pend[0] if pend else JJ[-1])["fecha"]
-    opts = "".join(f"<option value='{j['fecha']}'{' selected' if j['fecha'] == default else ''}>{e(_day_label(pd.Timestamp(j['fecha'])))}</option>" for j in JJ)
+    default = JJ[-1]["fecha"]
+    opts = "".join(f"<option value='{j['fecha']}'{' selected' if j['fecha'] == default else ''}>{e(_day_label(pd.Timestamp(j['fecha'])))}</option>" for j in reversed(JJ))
     blocks = []
     for j in JJ:
         mia = (j["mia"] or {}).get("columnas", [None])[0] if j["mia"] else None
-        trs, ok_n, tot, my_ok = "", 0, 0, 0
+        rows, ok_n, tot, my_ok, jug = "", 0, 0, 0, 0
         for r in j["filas"]:
             pl = r["n"] == 15
-            cells = ""
+            boxes = ""
             for i, k in enumerate("1X2"):
+                ours = bool(r["signo"]) and k in r["signo"] and not pl
+                real = r["real"] == k
                 v = r["p"][i] if r["p"] else None
-                cls = ("sel " if r["signo"] and k in r["signo"] and not pl else "") + ("real" if r["real"] == k else "")
-                cells += f"<td class='qc {cls}'><span>{k}</span>{pct(v) if v is not None else ''}</td>"
-            res = (f"{r['goles'][0]}-{r['goles'][1]}" if r.get("goles") and r["goles"][0] is not None else "")
-            hit = ""
+                boxes += (f"<span class='bx{' ours' if ours else ''}{' real' if real else ''}'><b>{k}</b>"
+                          f"{f'<small>{pct(v)}</small>' if v is not None else ''}</span>")
+            g = r.get("goles")
+            if g and g[0] is not None:
+                score = f"<span class='sc'>{g[0]}-{g[1]}</span>"
+                if not pl:
+                    jug += 1
+            else:
+                score = "<span class='sc pend'>Por jugar</span>"
+            mark = ""
             if r["real"] and r["signo"] and not pl:
                 tot += 1
-                ok = r["real"] in r["signo"]
-                ok_n += ok
-                hit = f"<span class='qh {'y' if ok else 'n'}'>{'✓' if ok else '✗'}</span>"
+                hit = r["real"] in r["signo"]
+                ok_n += hit
+                mark = f"<span class='mk {'y' if hit else 'n'}'>{'✓' if hit else '✗'}</span>"
+            elif not pl:
+                mark = "<span class='mk'></span>"
             mine = ""
             if mia and not pl and r["n"] <= len(mia):
                 ms = mia[r["n"] - 1]
-                mok = r["real"] in ms if r["real"] else None
+                mok = (r["real"] in ms) if r["real"] else None
                 my_ok += bool(mok)
-                mine = f"<td class='qm{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</td>"
-            elif mia:
-                mine = "<td class='qm'></td>"
-            trs += (f"<tr class='{'pleno' if pl else ''}'><td class='qn'>{'P15' if pl else r['n']}</td>"
-                    f"<td class='qt'>{crests.img(r['local'], 18)}<span>{e(r['local'])}</span></td>"
-                    f"<td class='qt'>{crests.img(r['visitante'], 18)}<span>{e(r['visitante'])}</span></td>"
-                    f"{cells}<td class='qr'>{e(res)}<b>{e(r['real'] or '')}</b>{hit}</td>{mine}</tr>")
-        jug = sum(1 for r in j["filas"][:14] if r["real"])
-        head = (f"<div class='qsum'><div><b>{ok_n}<small>/{tot}</small></b><span>nuestro boleto</span></div>"
-                + (f"<div><b>{my_ok}<small>/{jug}</small></b><span>tu quiniela</span></div>" if mia else "")
-                + f"<div><b>{jug}<small>/14</small></b><span>partidos jugados</span></div></div>") if jug else ""
-        note = "" if j["con_tablero"] else "<p class='note'>Signos sugeridos con las probabilidades de cada partido (en esta jornada no se preparó tablero).</p>"
+                mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}' title='Tu signo'>{e(ms)}</span>"
+            rows += (f"<div class='qrow{' pleno' if pl else ''}'><span class='qn'>{'P15' if pl else r['n']}</span>"
+                     f"<span class='qm'><span class='t'>{crests.img(r['local'], 20)}<b>{e(r['local'])}</b></span>"
+                     f"<span class='t'>{crests.img(r['visitante'], 20)}<b>{e(r['visitante'])}</b></span></span>"
+                     f"<span class='qbx'>{boxes}</span>{score}{mark}{mine}</div>")
+        head = (f"<div class='qhead'><div><b>{ok_n}<small>/{tot}</small></b><span>aciertos de nuestro boleto</span></div>"
+                + (f"<div><b>{my_ok}<small>/{jug}</small></b><span>aciertos de tu quiniela</span></div>" if mia else "")
+                + f"<div><b>{jug}<small>/14</small></b><span>partidos jugados</span></div></div>")
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>{head}
-<div class="tbl-wrap"><table class="qtab2"><thead><tr><th>#</th><th class="l">Local</th><th class="l">Visitante</th><th>1</th><th>X</th><th>2</th><th>Resultado</th>{'<th>Tú</th>' if mia else ''}</tr></thead><tbody>{trs}</tbody></table></div>{note}</div>""")
-    nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
-<select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div>"""
-    return nav + "".join(blocks)
+<div class="ticket"><div class="tk-h"><span>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span></div>{rows}
+<div class="tk-leg"><span><i class="lg ours"></i>Nuestro signo</span><span><i class="lg real"></i>Lo que pasó</span>{'<span><i class="lg me"></i>Tu signo</span>' if mia else ''}
+<span>El número pequeño es la probabilidad que le damos.</span></div></div></div>""")
+    nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
+<select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
+    return nav + "".join(blocks) + ("<p class='note'>La lista de la próxima jornada aparece en cuanto se publica (normalmente entre el lunes y el miércoles); "
+                                    "los resultados se van marcando solos según se juegan los partidos.</p>")
 
 
 def build() -> str:
@@ -322,6 +330,29 @@ def build() -> str:
 .qtab2 .qm {{ text-align: center; font: 700 14px var(--display); }} .qtab2 .qm.y {{ color: var(--good); }} .qtab2 .qm.n {{ color: var(--bad); text-decoration: line-through; }}
 .qtab2 tr.pleno td {{ border-top: 2px solid var(--navy); }}
 .jh .jnav {{ margin-left: auto; }}
+.qhead {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 12px; }}
+.qhead div {{ padding: 12px 16px; display: grid; }} .qhead div + div {{ border-left: 1px solid var(--line); }}
+.qhead b {{ font: 700 34px/1 var(--display); color: var(--navy); }} .qhead b small {{ font-size: 18px; color: var(--muted); }}
+.qhead span {{ font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
+.ticket {{ background: #fffdf7; border: 1px solid #e6dcc5; box-shadow: 0 2px 0 #e6dcc5; max-width: 820px; }}
+.tk-h {{ display: flex; justify-content: space-between; padding: 10px 16px; background: #c8102e; color: #fff; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
+.qrow {{ display: grid; grid-template-columns: 38px minmax(0, 1fr) 168px 74px 26px auto; gap: 10px; align-items: center; padding: 8px 14px; border-bottom: 1px dashed #e6dcc5; }}
+.qrow.pleno {{ border-top: 2px solid #c8102e; background: #fff6f0; }}
+.qn {{ font: 700 15px var(--display); color: #c8102e; text-align: center; }}
+.qm {{ display: grid; gap: 3px; min-width: 0; }} .qm .t {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
+.qm .t b {{ font: 600 14.5px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.qbx {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }}
+.bx {{ border: 1.5px solid #c8102e; height: 42px; display: grid; place-items: center; align-content: center; gap: 0; color: #c8102e; position: relative; background: #fff; }}
+.bx b {{ font: 700 15px/1 var(--display); }} .bx small {{ font: 500 10.5px var(--body); color: var(--muted); }}
+.bx.ours {{ background: var(--navy); border-color: var(--navy); color: #fff; }} .bx.ours small {{ color: var(--navy-ink); }}
+.bx.real {{ outline: 3px solid var(--good); outline-offset: 1px; }}
+.sc {{ font: 700 18px var(--display); color: var(--navy); text-align: center; }} .sc.pend {{ font: 500 11.5px var(--body); color: var(--muted); }}
+.mk {{ font: 700 18px var(--body); text-align: center; }} .mk.y {{ color: var(--good); }} .mk.n {{ color: var(--bad); }}
+.me {{ font: 700 14px var(--display); padding: 2px 7px; border: 1px solid var(--line); }} .me.y {{ color: var(--good); border-color: var(--good); }} .me.n {{ color: var(--bad); border-color: var(--bad); }}
+.tk-leg {{ display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; font-size: 12.5px; color: var(--muted); }}
+.lg {{ display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1.5px solid #c8102e; }}
+.lg.ours {{ background: var(--navy); border-color: var(--navy); }} .lg.real {{ outline: 3px solid var(--good); border-color: #c8102e; }} .lg.me {{ border-color: var(--fg); }}
+@media (max-width: 640px) {{ .qrow {{ grid-template-columns: 30px minmax(0, 1fr) 54px 22px; }} .qbx {{ grid-column: 2 / -1; grid-row: 2; }} .me {{ grid-column: 2; }} }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
