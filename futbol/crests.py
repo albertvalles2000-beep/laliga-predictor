@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import re
 import io
 import json
 import urllib.request
@@ -53,9 +54,12 @@ def load() -> dict:
 
 def img(team: str, size: int = 24, cls: str = "cr") -> str:
     src = load().get(team)
-    if not src:
-        ini = "".join(w[0] for w in team.split()[:2]).upper()
-        return f'<span class="{cls} cr-x" style="width:{size}px;height:{size}px">{ini}</span>'
+    if not src:   # equipos modestos sin escudo en las fuentes: escudo genérico con iniciales
+        words = [w for w in re.sub(r"^(CD|CF|UD|SD|RC|CD\.)\s+", "", team).split() if w[0].isalpha()]
+        ini = "".join(w[0] for w in words[:2]).upper() or team[:2].upper()
+        return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 32 34" aria-hidden="true">'
+                f'<path d="M16 2 L29 6 V16 C29 24 23 29 16 31 C9 29 3 24 3 16 V6 Z" fill="#1b3550" stroke="#0f1e2e" stroke-width="1"/>'
+                f'<text x="16" y="20" text-anchor="middle" font-family="Roboto Condensed, Arial" font-weight="700" font-size="11" fill="#fff">{ini}</text></svg>')
     return f'<img class="{cls}" src="{src}" width="{size}" height="{size}" alt="">'
 
 
@@ -101,3 +105,106 @@ def color(team: str, default: str = "#1b3550") -> str:
             pass
     _COL[team] = out
     return out
+
+
+# ----------------------------------------------------------------------------
+# Escudos de equipos de fuera de LaLiga (quiniela: europeos, femeninos, selecciones)
+# ----------------------------------------------------------------------------
+MEN = ["esp.1", "esp.2", "esp.copa_del_rey", "esp.3", "aut.1", "cyp.1", "nor.1", "ukr.1", "aze.1", "gre.1", "sui.1", "cze.1", "rou.1", "eng.1", "eng.2", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "bel.1", "tur.1",
+       "sco.1", "uefa.champions", "uefa.europa", "uefa.europa.conf"]
+WOMEN = ["esp.w.1", "uefa.wchampions", "eng.w.1"]
+NATIONS = ["fifa.worldq.uefa", "uefa.nations"]
+ALIAS_X = {"nápoles": "napoli", "milan": "ac milan", "bayern m.": "bayern münchen", "b. dortmund": "borussia dortmund",
+           "brujas": "club brugge", "manch. united": "manchester united", "psg": "paris saint-germain", "paris sg": "paris saint-germain",
+           "inter de milán": "internazionale", "ol lyonnes": "lyon", "s. praga": "slavia prague", "slavia praga": "slavia prague",
+           "sl. bratislava": "slovan bratislava", "r. unión sg": "union st.-gilloise", "lille losc": "lille", "plzen": "viktoria plzen",
+           "aek atenas": "aek athens", "bodoglimt": "bodo/glimt", "csu craiova": "universitatea craiova", "lask linz": "lask",
+           "leipzig": "rb leipzig", "sporting": "sporting cp", "hacken": "bk häcken", "austria viena": "austria vienna",
+           "leuven": "oh leuven", "real madrid cf": "real madrid", "atlético madrid": "atlético de madrid", "athletic de bilbao": "athletic club",
+           "r. zaragoza": "zaragoza", "r. sociedad b": "real sociedad b", "cd. castellón": "castellón", "fc andorra": "andorra",
+           "bosnia-herzegovina": "bosnia y herzegovina", "rep. irlanda": "república de irlanda", "repub. checa": "chequia",
+           "s. marino": "san marino", "celta fortuna": "celta", "chelsea": "chelsea", "bournemouth": "afc bournemouth",
+           "brighton": "brighton & hove albion", "logroño": "dux logroño", "badalona": "badalona women", "roma": "as roma"}
+
+
+def _norm(n: str) -> str:
+    import unicodedata
+    n = unicodedata.normalize("NFKD", n.lower()).encode("ascii", "ignore").decode()
+    for w in (" femenino", " fem", " women", " w"):
+        n = n.replace(w, "")
+    n = re.sub(r"\b(fc|cf|cd|sd|ud|afc|sc|club|de futbol)\b\.?", " ", n)
+    return re.sub(r"\s+", " ", n).strip(" .")
+
+
+def _women(name: str) -> bool:
+    return bool(re.search(r"(Femenino|FEM\b| F$|Women|Madrid CFF)", name))
+
+
+def extend(names: list[str], verbose: bool = True) -> int:
+    """Busca y guarda escudos para nombres que aún no tienen (fuzzy sobre listas de equipos de ESPN)."""
+    import difflib
+    from PIL import Image
+    have = load()
+    todo = [n for n in names if n not in have]
+    if not todo:
+        return 0
+    pools = {}
+    for kind, lgs in (("men", MEN), ("women", WOMEN), ("nat", NATIONS)):
+        idx = {}
+        for lg in lgs:
+            u = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/teams?limit=500&lang=es&region=es"
+            try:
+                d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "laliga-predictor"}), timeout=30))
+                for t in d["sports"][0]["leagues"][0]["teams"]:
+                    t = t["team"]
+                    if t.get("logos"):
+                        idx.setdefault(_norm(t["displayName"]), t["logos"][0]["href"])
+            except Exception:
+                continue
+        pools[kind] = idx
+    added = 0
+    for n in todo:
+        base = re.sub(r"\s+(Femenino|FEM|F)$", "", n).strip()
+        key = ALIAS_X.get(base.lower(), base)
+        nk = _norm(key)
+        order = (["women", "nat"] if _women(n) else ["men", "nat"])
+        url = None
+        cands_k = [nk, _norm(base)]
+        for kind in order:
+            pool = pools.get(kind, {})
+            for k_ in cands_k:
+                if k_ in pool:
+                    url = pool[k_]
+                    break
+                sub = [p_ for p_ in pool if re.search(rf"\b{re.escape(k_)}\b", p_) or (len(p_) > 3 and re.search(rf"\b{re.escape(p_)}\b", k_))]
+                if len(sub) == 1:
+                    url = pool[sub[0]]
+                    break
+                c = difflib.get_close_matches(k_, list(pool), n=1, cutoff=0.82)
+                if c:
+                    url = pool[c[0]]
+                    break
+            if url:
+                break
+        if not url and _women(n):   # el femenino de un club: su escudo de club
+            pool = pools.get("men", {})
+            c = difflib.get_close_matches(nk, list(pool), n=1, cutoff=0.82)
+            url = pool[c[0]] if c else None
+        if not url:
+            if verbose:
+                print(f"[escudos] sin escudo: {n}")
+            continue
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "laliga-predictor"}), timeout=30).read()
+            im = Image.open(io.BytesIO(raw)).convert("RGBA")
+            im.thumbnail((64, 64))
+            b = io.BytesIO()
+            im.save(b, "PNG", optimize=True)
+            have[n] = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+            added += 1
+        except Exception:
+            continue
+    PATH.write_text(json.dumps(have))
+    if verbose:
+        print(f"[escudos] {added} añadidos")
+    return added
