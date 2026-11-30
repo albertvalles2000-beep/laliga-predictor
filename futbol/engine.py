@@ -439,7 +439,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     try:
         from . import sanciones
         st_s, seen_t = sanciones.status(matches), set()
-        confirmed = {mid for mid, b in auto.items() if b}       # once confirmado: ya refleja las ausencias
+        confirmed = {mid for mid, st in lineup_status.items() if st == "once confirmado"}   # el once ya refleja las ausencias
         for r in target.sort_values("date").itertuples():
             for t in (r.home, r.away):
                 if t in seen_t:
@@ -498,7 +498,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         from . import seal
         seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
-            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "cal": cal, "bajas": bajas_used, "mkt_w": mkt_w,
+            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "cal": cal, "bajas": bajas_used, "auto": auto, "mkt_w": mkt_w,
             "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}

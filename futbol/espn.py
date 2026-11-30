@@ -217,7 +217,10 @@ def usage(team: str, before: pd.Timestamp, season_start: pd.Timestamp, last_n: i
 
 def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Timestamp) -> tuple[list[dict], str]:
     """Bajas deducidas del once confirmado: titulares habituales (>=60% de titularidades en los
-    últimos 10 partidos) que no salen de inicio. Devuelve (bajas, estado)."""
+    últimos 10 partidos) que no salen de inicio. Devuelve (bajas, estado).
+    Los que están en el banquillo van marcados con "banquillo": True y NO cuentan como baja: en el backtest
+    (2022-26, Primera y Segunda) tratarlos como baja sobre las cuotas previas empeoraba el log-loss; no
+    contarlos era lo mejor de las variantes probadas."""
     evs = [e for e in events_on(kickoff.normalize(), max_age_s=300) if e["home"] == home and e["away"] == away]
     if not evs:
         return [], "partido no encontrado en ESPN"
@@ -228,12 +231,13 @@ def auto_bajas(home: str, away: str, kickoff: pd.Timestamp, season_start: pd.Tim
     out = []
     for team in (home, away):
         xi = {x[0] for x in lu[team] if x[2]}
+        conv = {x[0] for x in lu[team]}          # convocados: once + banquillo
         u = usage(team, kickoff, season_start)
         for r in u.itertuples():
             if r.rate >= 0.6 and r.jugador not in xi:
                 imp = "clave" if (r.rate >= 0.85 or r.pos == "POR") else "titular"
                 out.append({"equipo": team, "jugador": r.jugador, "pos": r.pos, "importancia": imp,
-                            "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}"})
+                            "fuente": "once ESPN", "titularidades": f"{r.rate:.0%}", "banquillo": r.jugador in conv})
     return out, "once confirmado"
 
 

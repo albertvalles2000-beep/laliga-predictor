@@ -76,6 +76,8 @@ def multipliers(home: str, away: str, match_date: pd.Timestamp,
         seen = {b["jugador"].lower() for b in items}
         items += [b for b in (extra or []) if b["equipo"] == team and b["jugador"].lower() not in seen]
         for b in items:
+            if b.get("banquillo"):      # titular habitual que empieza en el banquillo: no es baja
+                continue
             o, r = IMPACT[(b["pos"], b["importancia"])]
             own[team] += o
             opp[team] += r
