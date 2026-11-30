@@ -1,0 +1,996 @@
+{
+ "partido": {
+  "id": "2026-27_Alavés_Espanyol",
+  "local": "Alavés",
+  "visitante": "Espanyol",
+  "fecha": "2026-12-06",
+  "hora_uk": null,
+  "jornada": 15.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.4777699382575801,
+   0.27623330771544113,
+   0.24599675402697882
+  ],
+  "mas_2_5": 0.38643352035305767,
+  "ambos_marcan": 0.4662379079191487,
+  "corners_esperados": [
+   5.464667285892277,
+   4.005564341462388
+  ],
+  "tarjetas_esperadas": [
+   2.364415320341773,
+   2.8997211057131884
+  ],
+  "faltas_esperadas_total": 28.522594897136287,
+  "tiros_esperados": [
+   14.774832264907518,
+   9.930953346681266
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.48007327159796004,
+   0.27164911376339335,
+   0.24827761463864664
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Alavés": [
+   "23/10 vs Málaga 1-1 E",
+   "31/10 en Barcelona 1-6 P",
+   "06/11 en Sevilla 0-0 E",
+   "21/11 vs Deportivo 3-1 G",
+   "28/11 en Real Madrid 2-1 G"
+  ],
+  "Espanyol": [
+   "17/10 vs Atlético de Madrid 0-1 P",
+   "24/10 en Racing 1-2 P",
+   "30/10 en Villarreal 1-0 G",
+   "07/11 vs Deportivo 0-0 E",
+   "20/11 en Athletic Club 1-0 G"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1486.2749808797048,
+   1441.9435661359646
+  ],
+  "tendencia_elo_5": [
+   37.21825370052102,
+   19.66793450358091
+  ],
+  "posicion": [
+   9.0,
+   12.0
+  ],
+  "puntos_por_partido": [
+   1.3571428571428572,
+   1.1538461538461537
+  ],
+  "goles_favor_10": [
+   1.0,
+   0.9
+  ],
+  "goles_contra_10": [
+   1.6,
+   1.0
+  ],
+  "tiros_puerta_10": [
+   4.2,
+   3.2
+  ],
+  "xg_5": [
+   1.6175000000000002,
+   0.496
+  ],
+  "xg_contra_5": [
+   1.47,
+   1.2600000000000002
+  ],
+  "eficacia_10": [
+   0.23809523809523808,
+   0.28125
+  ]
+ },
+ "motivacion": {
+  "Alavés": {
+   "puntos_sobre_Champions": -8.0,
+   "puntos_sobre_Europa": -1.0,
+   "puntos_sobre_descenso": 7.0,
+   "jornadas_restantes": 24.0
+  },
+  "Espanyol": {
+   "puntos_sobre_Champions": -12.0,
+   "puntos_sobre_Europa": -5.0,
+   "puntos_sobre_descenso": 3.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Alavés": {
+   "dias_descanso": 8.041666666666666,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 283.79824689351585
+  },
+  "Espanyol": {
+   "dias_descanso": 16.041666666666668,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 0.0,
+   "km_14_dias": 0.0
+  }
+ },
+ "viaje_visitante_km": 426.2845650468746,
+ "clima": {
+  "temperatura": 3.4,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 3.1
+ },
+ "estilo": {
+  "Alavés": {
+   "propio": {
+    "possessionPct": 38.283,
+    "totalPasses": 316.431,
+    "pass_acc": 0.751,
+    "totalCrosses": 16.487,
+    "long_share": 0.191,
+    "totalTackles": 18.089,
+    "totalClearance": 28.253,
+    "foulsCommitted": 14.512,
+    "wonCorners": 4.007,
+    "totalShots": 12.446,
+    "offsides": 2.165,
+    "interceptions": 9.489
+   },
+   "concede": {
+    "possessionPct": 61.717,
+    "totalPasses": 535.027,
+    "pass_acc": 0.841,
+    "totalCrosses": 19.706,
+    "long_share": 0.109,
+    "totalTackles": 20.383,
+    "totalClearance": 23.777,
+    "foulsCommitted": 12.915,
+    "wonCorners": 5.638,
+    "totalShots": 13.68,
+    "offsides": 2.03,
+    "interceptions": 8.777
+   }
+  },
+  "Espanyol": {
+   "propio": {
+    "possessionPct": 46.084,
+    "totalPasses": 375.561,
+    "pass_acc": 0.792,
+    "totalCrosses": 17.111,
+    "long_share": 0.144,
+    "totalTackles": 16.445,
+    "totalClearance": 27.283,
+    "foulsCommitted": 14.815,
+    "wonCorners": 3.891,
+    "totalShots": 10.144,
+    "offsides": 1.994,
+    "interceptions": 8.934
+   },
+   "concede": {
+    "possessionPct": 53.916,
+    "totalPasses": 454.874,
+    "pass_acc": 0.827,
+    "totalCrosses": 18.839,
+    "long_share": 0.124,
+    "totalTackles": 16.167,
+    "totalClearance": 22.748,
+    "foulsCommitted": 12.04,
+    "wonCorners": 6.946,
+    "totalShots": 14.187,
+    "offsides": 1.265,
+    "interceptions": 9.278
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.102,
+  "totalPasses": 437.469,
+  "pass_acc": 0.817,
+  "totalCrosses": 18.031,
+  "long_share": 0.134,
+  "totalTackles": 16.732,
+  "totalClearance": 22.433,
+  "interceptions": 8.657,
+  "foulsCommitted": 12.381,
+  "wonCorners": 4.829,
+  "totalShots": 13.112,
+  "offsides": 1.862
+ },
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Alavés": [
+   {
+    "jugador": "Antonio Sivera",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 5112,
+    "foulsCommitted": 0.029,
+    "foulsSuffered": 0.089,
+    "yellowCards": 0.12,
+    "totalShots": 0.0,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.014
+   },
+   {
+    "jugador": "Nahuel Tenaglia",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4687,
+    "foulsCommitted": 0.974,
+    "foulsSuffered": 1.145,
+    "yellowCards": 0.199,
+    "totalShots": 0.729,
+    "shotsOnTarget": 0.21,
+    "totalGoals": 0.056,
+    "goalAssists": 0.01
+   },
+   {
+    "jugador": "Ville Koski",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1295,
+    "foulsCommitted": 0.869,
+    "foulsSuffered": 0.452,
+    "yellowCards": 0.061,
+    "totalShots": 0.36,
+    "shotsOnTarget": 0.167,
+    "totalGoals": 0.054,
+    "goalAssists": 0.013
+   },
+   {
+    "jugador": "Ángel Pérez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1801,
+    "foulsCommitted": 1.098,
+    "foulsSuffered": 1.192,
+    "yellowCards": 0.246,
+    "totalShots": 1.212,
+    "shotsOnTarget": 0.515,
+    "totalGoals": 0.115,
+    "goalAssists": 0.243
+   },
+   {
+    "jugador": "Pablo Ibáñez",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3363,
+    "foulsCommitted": 1.631,
+    "foulsSuffered": 2.166,
+    "yellowCards": 0.269,
+    "totalShots": 1.668,
+    "shotsOnTarget": 0.383,
+    "totalGoals": 0.062,
+    "goalAssists": 0.055
+   },
+   {
+    "jugador": "Abde Rebbach",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 2379,
+    "foulsCommitted": 1.763,
+    "foulsSuffered": 1.322,
+    "yellowCards": 0.351,
+    "totalShots": 1.388,
+    "shotsOnTarget": 0.441,
+    "totalGoals": 0.041,
+    "goalAssists": 0.104
+   },
+   {
+    "jugador": "Antonio Blanco",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4593,
+    "foulsCommitted": 1.816,
+    "foulsSuffered": 1.056,
+    "yellowCards": 0.263,
+    "totalShots": 0.934,
+    "shotsOnTarget": 0.207,
+    "totalGoals": 0.035,
+    "goalAssists": 0.08
+   },
+   {
+    "jugador": "Lucas Boyé",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4597,
+    "foulsCommitted": 2.371,
+    "foulsSuffered": 1.681,
+    "yellowCards": 0.199,
+    "totalShots": 2.554,
+    "shotsOnTarget": 0.881,
+    "totalGoals": 0.378,
+    "goalAssists": 0.094
+   },
+   {
+    "jugador": "Jonny",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 5011,
+    "foulsCommitted": 1.098,
+    "foulsSuffered": 0.825,
+    "yellowCards": 0.229,
+    "totalShots": 0.367,
+    "shotsOnTarget": 0.113,
+    "totalGoals": 0.02,
+    "goalAssists": 0.03
+   },
+   {
+    "jugador": "Toni Martínez",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2868,
+    "foulsCommitted": 1.473,
+    "foulsSuffered": 1.427,
+    "yellowCards": 0.128,
+    "totalShots": 3.119,
+    "shotsOnTarget": 1.043,
+    "totalGoals": 0.373,
+    "goalAssists": 0.078
+   },
+   {
+    "jugador": "Denis Suárez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3393,
+    "foulsCommitted": 1.249,
+    "foulsSuffered": 1.481,
+    "yellowCards": 0.216,
+    "totalShots": 0.726,
+    "shotsOnTarget": 0.282,
+    "totalGoals": 0.089,
+    "goalAssists": 0.136
+   }
+  ],
+  "Espanyol": [
+   {
+    "jugador": "Roberto Fernández",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3135,
+    "foulsCommitted": 1.666,
+    "foulsSuffered": 1.48,
+    "yellowCards": 0.106,
+    "totalShots": 2.034,
+    "shotsOnTarget": 0.849,
+    "totalGoals": 0.365,
+    "goalAssists": 0.062
+   },
+   {
+    "jugador": "Leandro Cabrera",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 5698,
+    "foulsCommitted": 0.966,
+    "foulsSuffered": 0.384,
+    "yellowCards": 0.154,
+    "totalShots": 0.806,
+    "shotsOnTarget": 0.216,
+    "totalGoals": 0.075,
+    "goalAssists": 0.021
+   },
+   {
+    "jugador": "Omar El Hilali",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4034,
+    "foulsCommitted": 1.49,
+    "foulsSuffered": 0.804,
+    "yellowCards": 0.258,
+    "totalShots": 0.076,
+    "shotsOnTarget": 0.013,
+    "totalGoals": 0.004,
+    "goalAssists": 0.059
+   },
+   {
+    "jugador": "Edu Expósito",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4097,
+    "foulsCommitted": 1.066,
+    "foulsSuffered": 1.435,
+    "yellowCards": 0.264,
+    "totalShots": 1.554,
+    "shotsOnTarget": 0.411,
+    "totalGoals": 0.063,
+    "goalAssists": 0.121
+   },
+   {
+    "jugador": "Ángel Fortuño",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 602,
+    "foulsCommitted": 0.008,
+    "foulsSuffered": 0.136,
+    "yellowCards": 0.027,
+    "totalShots": 0.002,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
+   },
+   {
+    "jugador": "Javi Hernandez",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 821,
+    "foulsCommitted": 1.919,
+    "foulsSuffered": 1.679,
+    "yellowCards": 0.215,
+    "totalShots": 1.31,
+    "shotsOnTarget": 0.381,
+    "totalGoals": 0.037,
+    "goalAssists": 0.414
+   },
+   {
+    "jugador": "Roger Hinojo",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 706,
+    "foulsCommitted": 1.313,
+    "foulsSuffered": 0.864,
+    "yellowCards": 0.466,
+    "totalShots": 0.535,
+    "shotsOnTarget": 0.145,
+    "totalGoals": 0.041,
+    "goalAssists": 0.041
+   },
+   {
+    "jugador": "Pol Lozano",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2856,
+    "foulsCommitted": 2.373,
+    "foulsSuffered": 0.981,
+    "yellowCards": 0.439,
+    "totalShots": 0.683,
+    "shotsOnTarget": 0.219,
+    "totalGoals": 0.053,
+    "goalAssists": 0.049
+   },
+   {
+    "jugador": "Quilindschy Hartman",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 476,
+    "foulsCommitted": 1.085,
+    "foulsSuffered": 0.389,
+    "yellowCards": 0.115,
+    "totalShots": 0.336,
+    "shotsOnTarget": 0.064,
+    "totalGoals": 0.017,
+    "goalAssists": 0.024
+   },
+   {
+    "jugador": "Tyrhys Dolan",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2216,
+    "foulsCommitted": 1.418,
+    "foulsSuffered": 1.575,
+    "yellowCards": 0.164,
+    "totalShots": 1.208,
+    "shotsOnTarget": 0.369,
+    "totalGoals": 0.099,
+    "goalAssists": 0.166
+   },
+   {
+    "jugador": "Bryan Zaragoza",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 2954,
+    "foulsCommitted": 0.834,
+    "foulsSuffered": 1.852,
+    "yellowCards": 0.202,
+    "totalShots": 2.004,
+    "shotsOnTarget": 0.872,
+    "totalGoals": 0.16,
+    "goalAssists": 0.167
+   }
+  ],
+  "formacion_habitual": {
+   "Alavés": "5-3-2",
+   "Espanyol": "4-2-3-1"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Tyrhys Dolan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2216,
+     "foulsCommitted": 1.418,
+     "foulsSuffered": 1.575,
+     "yellowCards": 0.164,
+     "totalShots": 1.208,
+     "shotsOnTarget": 0.369,
+     "totalGoals": 0.099,
+     "goalAssists": 0.166
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Abde Rebbach",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2379,
+     "foulsCommitted": 1.763,
+     "foulsSuffered": 1.322,
+     "yellowCards": 0.351,
+     "totalShots": 1.388,
+     "shotsOnTarget": 0.441,
+     "totalGoals": 0.041,
+     "goalAssists": 0.104
+    }
+   ],
+   "intensidad_faltas": 2.776,
+   "riesgo_tarjeta": 0.553
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Bryan Zaragoza",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2954,
+     "foulsCommitted": 0.834,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.202,
+     "totalShots": 2.004,
+     "shotsOnTarget": 0.872,
+     "totalGoals": 0.16,
+     "goalAssists": 0.167
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Ángel Pérez",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1801,
+     "foulsCommitted": 1.098,
+     "foulsSuffered": 1.192,
+     "yellowCards": 0.246,
+     "totalShots": 1.212,
+     "shotsOnTarget": 0.515,
+     "totalGoals": 0.115,
+     "goalAssists": 0.243
+    }
+   ],
+   "intensidad_faltas": 2.033,
+   "riesgo_tarjeta": 0.457
+  }
+ ],
+ "jugadores_clave": {
+  "Alavés": {
+   "amenaza": [
+    {
+     "jugador": "Toni Martínez",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2868,
+     "foulsCommitted": 1.473,
+     "foulsSuffered": 1.427,
+     "yellowCards": 0.128,
+     "totalShots": 3.119,
+     "shotsOnTarget": 1.043,
+     "totalGoals": 0.373,
+     "goalAssists": 0.078
+    },
+    {
+     "jugador": "Lucas Boyé",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4597,
+     "foulsCommitted": 2.371,
+     "foulsSuffered": 1.681,
+     "yellowCards": 0.199,
+     "totalShots": 2.554,
+     "shotsOnTarget": 0.881,
+     "totalGoals": 0.378,
+     "goalAssists": 0.094
+    },
+    {
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3363,
+     "foulsCommitted": 1.631,
+     "foulsSuffered": 2.166,
+     "yellowCards": 0.269,
+     "totalShots": 1.668,
+     "shotsOnTarget": 0.383,
+     "totalGoals": 0.062,
+     "goalAssists": 0.055
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3363,
+     "foulsCommitted": 1.631,
+     "foulsSuffered": 2.166,
+     "yellowCards": 0.269,
+     "totalShots": 1.668,
+     "shotsOnTarget": 0.383,
+     "totalGoals": 0.062,
+     "goalAssists": 0.055
+    },
+    {
+     "jugador": "Lucas Boyé",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4597,
+     "foulsCommitted": 2.371,
+     "foulsSuffered": 1.681,
+     "yellowCards": 0.199,
+     "totalShots": 2.554,
+     "shotsOnTarget": 0.881,
+     "totalGoals": 0.378,
+     "goalAssists": 0.094
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Abde Rebbach",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2379,
+     "foulsCommitted": 1.763,
+     "foulsSuffered": 1.322,
+     "yellowCards": 0.351,
+     "totalShots": 1.388,
+     "shotsOnTarget": 0.441,
+     "totalGoals": 0.041,
+     "goalAssists": 0.104
+    },
+    {
+     "jugador": "Pablo Ibáñez",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3363,
+     "foulsCommitted": 1.631,
+     "foulsSuffered": 2.166,
+     "yellowCards": 0.269,
+     "totalShots": 1.668,
+     "shotsOnTarget": 0.383,
+     "totalGoals": 0.062,
+     "goalAssists": 0.055
+    },
+    {
+     "jugador": "Antonio Blanco",
+     "pos": "CM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 4593,
+     "foulsCommitted": 1.816,
+     "foulsSuffered": 1.056,
+     "yellowCards": 0.263,
+     "totalShots": 0.934,
+     "shotsOnTarget": 0.207,
+     "totalGoals": 0.035,
+     "goalAssists": 0.08
+    }
+   ]
+  },
+  "Espanyol": {
+   "amenaza": [
+    {
+     "jugador": "Roberto Fernández",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3135,
+     "foulsCommitted": 1.666,
+     "foulsSuffered": 1.48,
+     "yellowCards": 0.106,
+     "totalShots": 2.034,
+     "shotsOnTarget": 0.849,
+     "totalGoals": 0.365,
+     "goalAssists": 0.062
+    },
+    {
+     "jugador": "Bryan Zaragoza",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2954,
+     "foulsCommitted": 0.834,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.202,
+     "totalShots": 2.004,
+     "shotsOnTarget": 0.872,
+     "totalGoals": 0.16,
+     "goalAssists": 0.167
+    },
+    {
+     "jugador": "Edu Expósito",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 4097,
+     "foulsCommitted": 1.066,
+     "foulsSuffered": 1.435,
+     "yellowCards": 0.264,
+     "totalShots": 1.554,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.063,
+     "goalAssists": 0.121
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Bryan Zaragoza",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2954,
+     "foulsCommitted": 0.834,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.202,
+     "totalShots": 2.004,
+     "shotsOnTarget": 0.872,
+     "totalGoals": 0.16,
+     "goalAssists": 0.167
+    },
+    {
+     "jugador": "Javi Hernandez",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 821,
+     "foulsCommitted": 1.919,
+     "foulsSuffered": 1.679,
+     "yellowCards": 0.215,
+     "totalShots": 1.31,
+     "shotsOnTarget": 0.381,
+     "totalGoals": 0.037,
+     "goalAssists": 0.414
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Roger Hinojo",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 706,
+     "foulsCommitted": 1.313,
+     "foulsSuffered": 0.864,
+     "yellowCards": 0.466,
+     "totalShots": 0.535,
+     "shotsOnTarget": 0.145,
+     "totalGoals": 0.041,
+     "goalAssists": 0.041
+    },
+    {
+     "jugador": "Pol Lozano",
+     "pos": "CM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2856,
+     "foulsCommitted": 2.373,
+     "foulsSuffered": 0.981,
+     "yellowCards": 0.439,
+     "totalShots": 0.683,
+     "shotsOnTarget": 0.219,
+     "totalGoals": 0.053,
+     "goalAssists": 0.049
+    },
+    {
+     "jugador": "Edu Expósito",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 4097,
+     "foulsCommitted": 1.066,
+     "foulsSuffered": 1.435,
+     "yellowCards": 0.264,
+     "totalShots": 1.554,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.063,
+     "goalAssists": 0.121
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 14.8 · ≥10: 88% · ≥12: 75% · ≥14: 58% · ≥16: 41% · ≥18: 26% · ≥20: 15%",
+  "- tiros_visitante: media 9.9 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 41% · ≥12: 31%",
+  "- tiros_puerta_local: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 54% · ≥6: 37% · ≥7: 23%",
+  "- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 13%",
+  "- corners_local: media 5.5 · ≥3: 88% · ≥4: 75% · ≥5: 60% · ≥6: 45% · ≥7: 32% · ≥8: 21%",
+  "- corners_visitante: media 4.0 · ≥2: 88% · ≥3: 73% · ≥4: 54% · ≥5: 37% · ≥6: 23% · ≥7: 14%",
+  "- corners_total: media 9.5 · ≥7: 80% · ≥8: 69% · ≥9: 58% · ≥10: 47% · ≥11: 36% · ≥12: 26%",
+  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 77% · ≥5: 60% · ≥6: 43% · ≥7: 28% · ≥8: 16%",
+  "- faltas_total: media 28.5 · ≥24: 80% · ≥26: 69% · ≥28: 55% · ≥30: 42% · ≥32: 30% · ≥34: 20%",
+  "- posesion_local: media 49.0 · ≥39: 90% · ≥44: 75% · ≥49: 53% · ≥54: 29% · ≥59: 13% · ≥64: 4%",
+  "- ambos_marcan: 47%",
+  "- resultado: 1 48% · X 28% · 2 25%"
+ ],
+ "sanciones": {
+  "Alavés": {
+   "sancionados": [],
+   "apercibidos": [
+    {
+     "jugador": "Abde Rebbach",
+     "amarillas": 4,
+     "titularidades": 0.9
+    }
+   ]
+  },
+  "Espanyol": {
+   "sancionados": [
+    {
+     "jugador": "Clemens Riedel",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.7777777777777778,
+     "pos": "CD-R"
+    }
+   ],
+   "apercibidos": []
+  }
+ },
+ "cara_a_cara": [
+  "2022-05-11 Alavés 2-1 Espanyol",
+  "2024-09-14 Espanyol 3-2 Alavés",
+  "2025-02-22 Alavés 0-1 Espanyol",
+  "2025-11-02 Alavés 2-1 Espanyol",
+  "2026-01-30 Espanyol 1-2 Alavés"
+ ],
+ "noticias": {
+  "Alavés": [
+   {
+    "fecha": "2026-11-27",
+    "titular": "Mendy vuelve a la vida... en un escenario complicado",
+    "señales": [
+     "lesión",
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "La regla por la que Mourinho pidió la roja para Quique y el desmentido de Denis: \"Estaba de espaldas, no lo vio\"",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-11-27",
+    "titular": "Mariano, el renacido",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Adiós a la racha y alarma en la Liga",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Tenaglia, tras asaltar el Bernabéu: «Si no compites como competimos hoy, es muy difícil ganar aquí»",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Toni Martínez rompe su sequía en el momento oportuno",
+    "señales": []
+   }
+  ],
+  "Espanyol": [
+   {
+    "fecha": "2026-11-24",
+    "titular": "Cala, operado con éxito",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "Espanyol - Getafe: Choque de estilos y estados",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Eder Sarabia: \"Estamos construyendo y a la vez siendo competitivo\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-25",
+    "titular": "Puado: “Me encanta el estilo de juego de Sarabia”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-24",
+    "titular": "Bauza: “Siempre espero dar lo mejor”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-24",
+    "titular": "Manolo González: \"Sin mí, los jugadores se han liberado y al Espanyol le ha ido bien\"",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).",
+  "2026-11-29 · Deportivo - Barcelona: Tarjetas con favorito muy claro (75 % o más): rebajar las tesis de tarjetas del equipo débil. Si el marcador se rompe pronto, el partido pierde tensión y bajan las amarillas aunque el débil haga muchas faltas (Dépor: 15 faltas y solo 1 amarilla con 1-2 al descanso).",
+  "2026-11-29 · Celta de Vigo - Villarreal: Tesis de volumen (tiros, córners, posesión) de un equipo en partidos igualados: no pasar de ~60 % de confianza. Dependen del marcador: si ese equipo se adelanta pronto, juega por detrás del balón y su volumen cae (Villarreal, 0-1 de penalti en el 3': 5 tiros y 2 córners frente a 11 y 4 esperados).",
+  "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
+  "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
+  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas."
+ ]
+}

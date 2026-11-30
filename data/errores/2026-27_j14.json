@@ -1,11 +1,11 @@
 {
  "jornada": 14,
  "temporada": "2026-27",
- "partidos": 8,
- "con_prediccion_real": 3,
+ "partidos": 9,
+ "con_prediccion_real": 4,
  "resultado": {
   "favorito_gana": 4,
-  "esperado_fav": 4.725541050209689,
+  "esperado_fav": 5.253496639445677,
   "sorpresas": [
    {
     "partido": "Real Madrid - Alavés",
@@ -21,10 +21,22 @@
     "partido": "Levante - Racing",
     "marcador": "1-3",
     "p": 0.20637524832356297
+   },
+   {
+    "partido": "Real Sociedad - Sevilla",
+    "marcador": "2-4",
+    "p": 0.23856617206199013
    }
   ]
  },
  "fallos_grandes": [
+  {
+   "partido": "Real Sociedad - Sevilla",
+   "stat": "Goles visitante",
+   "esperado": 1.2,
+   "real": 4.0,
+   "z": 2.5
+  },
   {
    "partido": "Málaga - Athletic Club",
    "stat": "Goles local",
@@ -61,127 +73,127 @@
    "z": 2.0
   }
  ],
- "fallos_grandes_esperados": 4.0,
- "fallos_grandes_n": 5,
+ "fallos_grandes_esperados": 4.5,
+ "fallos_grandes_n": 6,
  "sesgos": [
   {
    "stat": "hs",
    "nombre": "Tiros local",
-   "jornada": 0.7968974434490945,
-   "temporada": 0.8863969168738383,
-   "n": 137,
-   "t": 2.1717349253166245,
-   "rel": 0.062066153240385925,
+   "jornada": 1.2363715379305438,
+   "temporada": 0.914409723952884,
+   "n": 138,
+   "t": 2.251407216415273,
+   "rel": 0.06399625146079774,
    "patron": false,
    "vigilar": true
   },
   {
-   "stat": "as",
-   "nombre": "Tiros visitante",
-   "jornada": -0.7783827391945113,
-   "temporada": 0.761293705200115,
-   "n": 137,
-   "t": 1.7217251574706316,
-   "rel": 0.06717141241639729,
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": 1.4255407571350827,
+   "temporada": 0.16240630911821158,
+   "n": 138,
+   "t": 1.759038275073443,
+   "rel": 0.13373320349712253,
    "patron": false,
    "vigilar": false
   },
   {
-   "stat": "away_goals",
-   "nombre": "Goles visitante",
-   "jornada": 1.2560564103812402,
-   "temporada": 0.1432894534828275,
-   "n": 137,
-   "t": 1.5748224893324803,
-   "rel": 0.11799442464686058,
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": -0.9426232147533798,
+   "temporada": 0.739425294153561,
+   "n": 138,
+   "t": 1.6824326641071166,
+   "rel": 0.06524510578980104,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "fouls",
    "nombre": "Faltas totales",
-   "jornada": -0.45983674569159927,
-   "temporada": -0.5047480081424615,
-   "n": 137,
-   "t": -1.1265711292810308,
-   "rel": -0.020060185238382888,
-   "patron": false,
-   "vigilar": false
-  },
-  {
-   "stat": "acards",
-   "nombre": "Tarjetas visitante",
-   "jornada": 0.46778594281300473,
-   "temporada": -0.13303739767392456,
-   "n": 137,
-   "t": -1.115600455105077,
-   "rel": -0.05279474014750642,
-   "patron": false,
-   "vigilar": false
-  },
-  {
-   "stat": "hcards",
-   "nombre": "Tarjetas local",
-   "jornada": -0.02752985783450773,
-   "temporada": 0.13554499537897519,
-   "n": 137,
-   "t": 1.1076999764846496,
-   "rel": 0.06001242356838385,
+   "jornada": -0.7032259464876007,
+   "temporada": -0.5202957729592234,
+   "n": 138,
+   "t": -1.1690664970800342,
+   "rel": -0.020687103772579648,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "ast",
    "nombre": "Tiros a puerta visitante",
-   "jornada": 1.135334785938645,
-   "temporada": 0.21170234518128705,
-   "n": 137,
-   "t": 1.0497382052601307,
-   "rel": 0.05380963752555619,
+   "jornada": 1.3624999704963239,
+   "temporada": 0.23321045461444975,
+   "n": 138,
+   "t": 1.1581948412815488,
+   "rel": 0.05928894133863409,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "hst",
    "nombre": "Tiros a puerta local",
-   "jornada": -0.36507195486066313,
-   "temporada": 0.1989887782835883,
-   "n": 137,
-   "t": 1.0060936519405597,
-   "rel": 0.040105807050639486,
+   "jornada": 0.07160858522068134,
+   "temporada": 0.22338054732407991,
+   "n": 138,
+   "t": 1.1290148549643693,
+   "rel": 0.04499081798911219,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": -0.11123328758148027,
+   "temporada": 0.12890437421277057,
+   "n": 138,
+   "t": 1.0595670732230162,
+   "rel": 0.05715990892841351,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": 0.5630528361226307,
+   "temporada": -0.12247054709223207,
+   "n": 138,
+   "t": -1.030418165579056,
+   "rel": -0.04857973570694759,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "hc",
    "nombre": "Córners local",
-   "jornada": 1.9248221933859764,
-   "temporada": -0.07455668468068095,
-   "n": 137,
-   "t": -0.31285608894323724,
-   "rel": -0.013313446134354461,
+   "jornada": 1.2552604696511525,
+   "temporada": -0.10373550088029522,
+   "n": 138,
+   "t": -0.43518819946555537,
+   "rel": -0.0185118481884092,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "ac",
    "nombre": "Córners visitante",
-   "jornada": -1.166021448355279,
-   "temporada": 0.0601070073611172,
-   "n": 137,
-   "t": 0.2790850613767706,
-   "rel": 0.014106113269062156,
+   "jornada": -1.1291283423984777,
+   "temporada": 0.053628090679195585,
+   "n": 138,
+   "t": 0.25071170007087273,
+   "rel": 0.012594766906503942,
    "patron": false,
    "vigilar": false
   },
   {
    "stat": "home_goals",
    "nombre": "Goles local",
-   "jornada": -0.2958111064954005,
-   "temporada": -0.00832556136607088,
-   "n": 137,
-   "t": -0.0749213566307667,
-   "rel": -0.005252826496444118,
+   "jornada": -0.24307083635565924,
+   "temporada": -0.00696920711876406,
+   "n": 138,
+   "t": -0.06317027143235354,
+   "rel": -0.0043923223112319765,
    "patron": false,
    "vigilar": false
   }
@@ -193,11 +205,11 @@
   "falladas_confianza_alta": []
  },
  "conclusiones": [
-  "De los 8 partidos, 3 tienen predicción real guardada antes del inicio; el resto se evalúa con el backtest (también sin ver el resultado).",
-  "Favorito: ganó 4 de 8 (lo esperable era 4.7).",
-  "Fallos grandes en estadísticas (|z| ≥ 2): 5, frente a 4.0 esperables por azar.",
-  "A vigilar: tiros local +0.89 por partido (+6%, t = 2.2, 137 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
-  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, tiros local (+0.89 por partido, t = 2.2, 137 partidos).",
+  "De los 9 partidos, 4 tienen predicción real guardada antes del inicio; el resto se evalúa con el backtest (también sin ver el resultado).",
+  "Favorito: ganó 4 de 9 (lo esperable era 5.3).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 6, frente a 4.5 esperables por azar.",
+  "A vigilar: tiros local +0.91 por partido (+6%, t = 2.3, 138 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, tiros local (+0.91 por partido, t = 2.3, 138 partidos).",
   "Tesis: 16 de 23 (esperado 15.2); 0 falladas con confianza ≥ 75 %."
  ]
 }

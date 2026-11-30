@@ -1,0 +1,56 @@
+{
+  "previa": "## Planteamiento esperado\nGran diferencia de nivel: el Sevilla es 5.º y viene de ganar 2-4 en Anoeta; el Málaga es colista (0,36 puntos por partido), lleva cuatro derrotas seguidas y su entrenador está cuestionado. El Sevilla juega con poco balón (44 %) y mucho físico (15,3 faltas por partido); el Málaga toca más (49 %) pero concede 16,3 tiros por partido.\n\n## Bajas\nNo hay sanciones. El Málaga sigue sin Vivian ni Maroan según la prensa de la semana pasada.\n\n## Claves\n1. **Favorito claro.** El modelo da un 69 % al Sevilla, con 2,2 goles esperados y 6,2 tiros a puerta.\n2. **El Málaga marca, pero encaja.** Acaba de hacer 3 goles al Athletic, pero encaja 2,1 por partido. El modelo da un 55 % a que marque. No fuerzo la tesis de ambos marcan.\n3. **Córners del Sevilla.** Con dominio territorial esperado, 6,4 córners.\n\n## Dónde puede fallar\nEl Sevilla no tiene el balón por estilo: si el Málaga se adelanta, el partido se le puede complicar. Lección del cuaderno: con favorito claro, no inflar las tarjetas del equipo débil si el marcador se rompe pronto.",
+  "tesis": [
+    {
+      "texto": "El Sevilla marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.9,
+      "p_modelo": 0.888
+    },
+    {
+      "texto": "El Sevilla hará al menos 4 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8586
+    },
+    {
+      "texto": "El Málaga no marcará más de 1 gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": 0.8083
+    },
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.79,
+      "p_modelo": 0.7994
+    },
+    {
+      "texto": "El Sevilla sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8392
+    },
+    {
+      "texto": "No habrá más de 6 tarjetas",
+      "stat": "tarjetas_total",
+      "op": "<=",
+      "valor": 6,
+      "confianza": 0.82,
+      "p_modelo": 0.8261
+    }
+  ],
+  "match_id": "2026-27_Sevilla_Málaga",
+  "created_at": "2026-11-30T09:06:06.559161+00:00",
+  "sha256": "c099043681d8f9b78722f8e4365693cb3c467d71a6f47f7c15f58a116b58a931"
+}

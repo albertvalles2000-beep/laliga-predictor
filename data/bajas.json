@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "equipo": "Getafe",
+    "jugador": "Dani Carvajal",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-11-30"
+  }
+]
