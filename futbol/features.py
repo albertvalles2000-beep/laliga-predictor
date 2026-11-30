@@ -313,6 +313,21 @@ def feature_columns(df: pd.DataFrame, exclude: set[str] | None = None) -> list[s
     return [c for c in cols if not exclude or c not in exclude]
 
 
+def style_crosses(f: pd.DataFrame) -> pd.DataFrame:
+    """Cruce de estilos: lo que genera un equipo x lo que concede el rival (relativo a la media).
+    Validado (experiments/feature_lab.py): solo mejora fuera de muestra los fueras de juego del local
+    (-1% de error en 6 de 6 temporadas); en córners, tiros y tarjetas no se confirmó y no se usa."""
+    need = [f"{a}_{k}_{s}" for a in "ha" for k in ("sty", "con") for s in ("wonCorners", "offsides")]
+    if not all(c in f for c in need):
+        return f
+    for s in ("wonCorners", "totalShots", "totalCrosses", "offsides", "foulsCommitted"):
+        for a, b in (("h", "a"), ("a", "h")):
+            f[f"{a}_xcr_{s}"] = f[f"{a}_sty_{s}"] * f[f"{b}_con_{s}"] / (f[f"{a}_sty_{s}"].mean() + 1e-6)
+    f["d_xcr_poss_gap"] = f.h_sty_possessionPct - f.a_sty_possessionPct
+    f["d_xcr_poss_clash"] = f.h_sty_possessionPct + f.a_con_possessionPct - f.a_sty_possessionPct - f.h_con_possessionPct
+    return f
+
+
 LAST = {}   # último Analyzer (perfiles de jugadores y estilos) para reutilizar en dossier/panel
 
 
@@ -343,6 +358,7 @@ def build_features(matches: pd.DataFrame, use_context: bool = True, lineups: dic
             LAST["out_players"] = out_players
             LAST["an"], LAST["lineups"], LAST["player_rows"] = an, lineups or {}, PR
             f = f.merge(F, on="match_id", how="left")
+            f = style_crosses(f)
     if use_context:
         from . import db
         ctx = db.load_table("context")

@@ -60,17 +60,21 @@ GROUPS = {
     "cal": lambda c: any(k in c for k in ("rest_all", "next_all", "_euro", "games14_all", "euro30", "km14",
                                           "trip_km", "travel_km")),
     "wx": lambda c: c.startswith("wx_"),
+    "cruces": lambda c: "_xcr_" in c,
 }
 # Jugadores/estilo (selección en 2022-24, confirmado en 2024-26): faltas -5,3% con el once; tarjetas del
 # visitante -0,7% con los duelos por banda; tiros a puerta -1,2%; córners -0,4/-0,7%; +2,5 -0,5%.
 # En 1X2 ninguno mejora fuera de muestra.
+# Laboratorio dic-2026 (experiments/feature_lab.py; elegir en 2023-26 y confirmar en 2021-23 + 2026-27):
+# cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros/faltas/tarjetas), cansancio
+# combinado y dominio esperado. Solo se confirmó el cruce de estilos para fueras de juego del local.
 TARGET_GROUPS = {
     "result": set(), "over25": {"once", "duelos"}, "btts": {"once", "motivacion"},
     "hcards": {"ref", "cal", "once", "motivacion"}, "acards": {"ref", "cal", "duelos"},
     "fouls": {"ref", "cal", "once"}, "reds": {"ref", "cal"},
     "hc": {"cal", "once"}, "ac": {"cal", "duelos", "estilo"},
     "hst": {"once"}, "ast": {"once"}, "hs": {"once"}, "as": {"once"},
-    "hoff": {"estilo", "once"}, "aoff": {"estilo", "once"}, "hsav": {"estilo", "once"}, "asav": {"estilo", "once"},
+    "hoff": {"estilo", "once", "cruces"}, "aoff": {"estilo", "once"}, "hsav": {"estilo", "once"}, "asav": {"estilo", "once"},
     "hposs": {"estilo", "once"},
 }
 
