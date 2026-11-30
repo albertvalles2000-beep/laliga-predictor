@@ -33,23 +33,30 @@ def fdate(d: pd.Timestamp) -> str:
 
 
 CSS = """
-/* Layout: columna única de lectura; tarjetas de partido en rejilla que pasa a 1 columna en móvil */
+/* Layout: barra superior fija (marca, competición, apartados) + una vista por apartado; columna de 1120 px.
+   Estética de herramienta de análisis: neutros fríos, una sola tinta de acento (verde césped oscuro),
+   local/visitante en azul y óxido, números en mono tabular, radios pequeños y bordes finos. */
 :root {
-  --bg: #f3f6f5; --surface: #ffffff; --fg: #13201c; --muted: #5b6a65; --line: #dbe3e0;
-  --home: #0f6e66; --draw: #9aa3a0; --away: #c4561d; --accent: #0f6e66; --good: #1f7a4d; --bad: #b4382f; --pitch: #e6f1ec; --pitch-line: #b9d3c7;
-  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #f3f4f6; --surface: #ffffff; --surface-2: #f8f9fa; --fg: #111827; --muted: #5b6474; --line: #e2e5ea; --line-2: #cfd4dc;
+  --accent: #0d6b4f; --accent-ink: #ffffff; --home: #24508f; --draw: #9ca3af; --away: #b4532a;
+  --good: #15803d; --bad: #b42318; --warn: #b45309; --pitch: #eef3f0; --pitch-line: #c4d6cc;
+  --r: 6px; --bar-ink: #ffffff;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0d1412; --surface: #141e1b; --fg: #e4ebe8; --muted: #94a39d; --line: #24312d;
-  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60; --pitch: #12241e; --pitch-line: #2b4a3f;
+  --bg: #0b0e13; --surface: #12161d; --surface-2: #161b23; --fg: #e5e8ee; --muted: #8d96a5; --line: #222934; --line-2: #2f3744;
+  --accent: #34b98a; --accent-ink: #06150f; --home: #6a9be0; --draw: #5c6472; --away: #e08b5e;
+  --good: #3fbf72; --bad: #f0685d; --warn: #e3a344; --pitch: #101c17; --pitch-line: #23392f; --bar-ink: #0b0e13;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
-  --bg: #0d1412; --surface: #141e1b; --fg: #e4ebe8; --muted: #94a39d; --line: #24312d;
-  --home: #3bb8a8; --draw: #6c7774; --away: #ee8a4f; --accent: #3bb8a8; --good: #4cc38a; --bad: #ef6b60; --pitch: #12241e; --pitch-line: #2b4a3f;
+  --bg: #0b0e13; --surface: #12161d; --surface-2: #161b23; --fg: #e5e8ee; --muted: #8d96a5; --line: #222934; --line-2: #2f3744;
+  --accent: #34b98a; --accent-ink: #06150f; --home: #6a9be0; --draw: #5c6472; --away: #e08b5e;
+  --good: #3fbf72; --bad: #f0685d; --warn: #e3a344; --pitch: #101c17; --pitch-line: #23392f; --bar-ink: #0b0e13;
   color-scheme: dark; }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: 32px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
@@ -273,7 +280,7 @@ details.panel > summary { font-size: 14px; }
 .chart .lg i { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--accent); margin-right: -6px; }
 .chart .lg i.s2 { border-top: 2px dashed var(--muted); }
 .chart .lg i.s3 { width: 10px; height: 10px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); }
-.chart svg { width: 100%; height: auto; display: block; }
+.chart svg { width: 100%; height: auto; display: block; max-height: 300px; }
 .chart .ch-narrow { display: none; }
 @media (max-width: 600px) { .chart .ch-wide { display: none; } .chart .ch-narrow { display: block; } }
 .panel { align-content: start; }
@@ -342,6 +349,121 @@ details.panel > summary { font-size: 14px; }
 .arch-embed { display: grid; gap: 16px; }
 @media (max-width: 860px) { .mrow.done { grid-template-areas: "t teams go" "bar bar bar" "pick pick pick"; } .mscore { grid-area: bar; } }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
+
+/* ---------- capa profesional (sobrescribe lo anterior) ---------- */
+body { margin: 0; font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.appbar { display: block; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.appbar-in, .tabs-in { max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.appbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 16px var(--display); letter-spacing: .02em; color: var(--fg);
+  text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 18px; height: 18px; border-radius: 4px; background: var(--accent); position: relative; flex: none; }
+.brand-mark::after { content: ""; position: absolute; inset: 4px 8px; background: var(--surface); border-radius: 1px; }
+.tabs-in { overflow-x: auto; scrollbar-width: none; }
+.tabs-in::-webkit-scrollbar { display: none; }
+.tabs { display: flex; gap: 2px; }
+.tabs a { font: 500 13.5px var(--body); color: var(--muted); text-decoration: none; padding: 10px 12px 9px; border-bottom: 2px solid transparent;
+  white-space: nowrap; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lg-switch { border-radius: var(--r); padding: 2px; gap: 2px; background: var(--surface-2); }
+.lg-switch a, .lg-switch span { font: 500 12.5px var(--body); padding: 5px 12px; border-radius: 4px; min-height: 28px; }
+.lg-switch .lg-on { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line-2); font-weight: 600; }
+.lg-switch .lg-off { color: var(--muted); }
+.lg-switch .lg-off:hover { background: transparent; color: var(--fg); }
+.wrap { padding-block: 24px 64px; gap: 0; }
+#inicio { display: grid; }
+.view { display: grid; gap: 32px; }
+.pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pagehead h1 { font: 600 clamp(26px, 4vw, 34px)/1.1 var(--display); letter-spacing: 0; margin: 2px 0 0; }
+.pagehead .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12px var(--mono); color: var(--muted); }
+.pagehead .meta .chip { font-size: 11px; }
+.eyebrow { font: 500 11.5px var(--body); letter-spacing: .08em; }
+h2 { font: 600 19px/1.2 var(--display); letter-spacing: .01em; }
+section { gap: 14px; }
+.sec-head { display: grid; gap: 4px; justify-content: start; }
+.sec-head p { font-size: 13.5px; }
+.panel, .match, .combo, .stat, .tbl-wrap, .chart, .mrow { border-radius: var(--r); }
+.panel { padding: 16px 18px; }
+.panel h3 { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.chip { border-radius: 4px; font-size: 11px; padding: 2px 7px; background: transparent; }
+.chips.small .chip { font-size: 10.5px; }
+th { font-size: 10.5px; letter-spacing: .07em; background: var(--surface-2); }
+th, td { padding: 8px 12px; }
+td { font-size: 13px; }
+.stat { padding: 14px 16px; gap: 4px; }
+.stat .v { font: 600 26px/1.1 var(--mono); letter-spacing: -.01em; }
+.stat .l { font-size: 12px; line-height: 1.35; }
+.bar { height: 24px; border-radius: 3px; font: 500 11.5px var(--mono); gap: 1px; background: var(--surface); }
+.bar span { color: var(--bar-ink); }
+.bar.mini { height: 18px; font-size: 10.5px; }
+.legend b { font: 600 22px/1 var(--mono); }
+.kv dd { font: 600 18px/1.2 var(--mono); }
+.combo-head .big { font: 600 28px/1 var(--mono); }
+.mscore { font: 600 22px var(--mono); }
+.teams .t { font: 600 20px/1.15 var(--display); }
+.dtitle { font: 600 clamp(26px, 4.5vw, 38px)/1.1 var(--display); }
+/* lista de partidos: filas tipo tabla */
+.mlist { gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
+.mrow { border: 0; border-radius: 0; border-top: 1px solid var(--line); background: transparent; padding: 12px 16px; }
+.mlist > .mrow:first-child, .mlist > .day:first-child + .mrow { border-top: 0; }
+.mrow:hover { background: var(--surface-2); }
+.mlist .day { margin: 0; padding: 8px 16px; background: var(--surface-2); border-top: 1px solid var(--line); font-size: 11px; }
+.mlist > .day:first-child { border-top: 0; }
+.mteams { font: 600 16px/1.25 var(--display); }
+.mt { font-size: 13px; }
+.mgo { font: 400 20px var(--body); color: var(--line-2); }
+.mrow:hover .mgo { color: var(--accent); }
+.mpick { font-size: 12.5px; }
+.mpick b { font-family: var(--mono); font-weight: 600; }
+.jd { gap: 16px; }
+.jd .an-h { margin: 6px 0 -6px; }
+.jnav button, .jnav select { border-radius: var(--r); height: 36px; }
+.jnav button { width: 36px; font-size: 16px; }
+.jnav select { font-size: 14px; }
+.pp-btn { border-radius: var(--r); color: var(--accent-ink); }
+.pp-btn.again { color: var(--accent); }
+.verdict { border-radius: 0 var(--r) var(--r) 0; }
+.back { font-size: 13px; }
+details.panel > summary { color: var(--fg); font-size: 13.5px; }
+summary { color: var(--accent); }
+footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; }
+.two { gap: 12px; }
+@media (max-width: 600px) {
+  .brand { font-size: 15px; }
+  .appbar-in { padding-block: 8px; }
+  .lg-switch a, .lg-switch span { padding: 5px 7px; font-size: 12px; }
+  .brand { gap: 8px; font-size: 14px; }
+  .view { gap: 24px; }
+  .mrow { padding: 12px; }
+}
+.sub-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: -6px; }
+.kcap { margin: 0; font-size: 12.5px; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line);
+  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.kpi { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; }
+.kl { font-size: 11.5px; color: var(--muted); }
+.kv2 { font: 600 24px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+.kv2 small { font-size: 14px; color: var(--muted); font-weight: 500; }
+.ke { font-size: 11.5px; color: var(--muted); }
+.st { font-style: normal; font-weight: 600; }
+.st-up { color: var(--good); } .st-down { color: var(--bad); } .st-eq { color: var(--muted); }
+.facts { margin: 0; display: grid; gap: 8px; }
+.facts div { display: grid; gap: 2px; }
+.facts dt { font-size: 11.5px; color: var(--muted); }
+.facts dd { margin: 0; font-size: 13.5px; }
+.pagehead .meta { flex-basis: 100%; }
+.pagehead { align-items: center; }
+.rc-t { font: 600 19px/1.2 var(--display); }
+.rc-t b { font-family: var(--mono); font-weight: 600; padding: 0 4px; }
+.combo-head .sub { font-size: 12px; }
+.combo { gap: 10px; }
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
 """
 
 
@@ -633,30 +755,35 @@ def _n(x, d=0):
 
 
 def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
-    """Análisis global de una jornada: lo jugado frente a lo esperado y lo que queda por jugar."""
+    """Resumen de una jornada: lo jugado frente a lo esperado (cifras) y lo que queda por jugar."""
     from . import jornadas
     parts = []
     rr = R[R.jornada == md] if R is not None and not R.empty else pd.DataFrame()
     S = jornadas.summarize(rr) if not rr.empty else {}
     if S:
-        line = lambda lab, ok, n, ex: (f"<li><b>{lab}:</b> {ok} de {n} (esperábamos {ex:.1f})</li>" if n else "")
-        sor = " · ".join(f"{e(x['partido'])} ({pct(x['p_real'])} al resultado)" for x in S["sorpresas"] if x["p_real"] < 0.35)
-        parts.append(f"""<h4 class='an-h'>Jugado con pronóstico previo: {S['partidos']} partido{'s' if S['partidos'] != 1 else ''}</h4><ul class='news'>
-{line('Ganó el favorito', S['fav_ok'], S['partidos'], S['fav_exp'])}{line('Tesis del analista', S['tesis_ok'], S['tesis_n'], S['tesis_exp'])}
-{line('Combinadas del partido', S['combos_ok'], S['combos_n'], S['combos_exp'])}{line('Mercados seguros', S['seguros_ok'], S['seguros_n'], S['seguros_exp'])}
-{('<li><b>Resultados inesperados:</b> ' + sor + '</li>') if sor else ''}</ul>
-<p class='note'>Con tan pocos partidos, quedar por encima o por debajo de lo esperado es sobre todo azar; la tendencia se ve en el balance de todas las jornadas.</p>""")
+        def tile(lab, ok, n, ex):
+            if not n:
+                return ""
+            st = "up" if ok - ex >= 1 else ("down" if ex - ok >= 1 else "eq")
+            word = {"up": "por encima", "down": "por debajo", "eq": "en línea"}[st]
+            return (f"<div class='kpi'><span class='kl'>{lab}</span><span class='kv2'>{ok}<small>/{n}</small></span>"
+                    f"<span class='ke'>esperado {ex:.1f} · <i class='st st-{st}'>{word}</i></span></div>")
+        sor = " · ".join(f"{e(x['partido'])} <span class='nd'>({pct(x['p_real'])})</span>" for x in S["sorpresas"] if x["p_real"] < 0.35)
+        parts.append(f"""<p class='kcap'>Jugados con pronóstico previo: {S['partidos']} partido{'s' if S['partidos'] != 1 else ''}</p>
+<div class='kpis'>{tile('Ganó el favorito', S['fav_ok'], S['partidos'], S['fav_exp'])}{tile('Tesis del analista', S['tesis_ok'], S['tesis_n'], S['tesis_exp'])}
+{tile('Combinadas del partido', S['combos_ok'], S['combos_n'], S['combos_exp'])}{tile('Mercados seguros', S['seguros_ok'], S['seguros_n'], S['seguros_exp'])}</div>
+{('<p class="note"><b>Resultados inesperados:</b> ' + sor + '</p>') if sor else ''}
+<p class='note'>Con pocos partidos, quedar por encima o por debajo de lo esperado es sobre todo azar; la tendencia está en Resultados.</p>""")
     prev = [x for x in J.get("prev", []) if x[2] == x[2]]
     if prev:
         def fav(x):
             ps = {"1": x[2], "X": x[3], "2": x[4]}
             k = max(ps, key=ps.get)
             return k, ps[k]
-        clear = [f"{e(x[0])} – {e(x[1])} ({fav(x)[0]} {pct(fav(x)[1])})" for x in sorted(prev, key=lambda x: -fav(x)[1]) if fav(x)[1] >= 0.6]
+        clear = [f"{e(x[0])} – {e(x[1])} <span class='nd'>{fav(x)[0]} {pct(fav(x)[1])}</span>" for x in sorted(prev, key=lambda x: -fav(x)[1]) if fav(x)[1] >= 0.6]
         openm = [f"{e(x[0])} – {e(x[1])}" for x in prev if fav(x)[1] < 0.45]
-        parts.append(f"""<h4 class='an-h'>Por jugar: {len(prev)} partido{'s' if len(prev) != 1 else ''}</h4><ul class='news'>
-<li><b>Favoritos claros (60 % o más):</b> {', '.join(clear) or 'ninguno'}</li>
-<li><b>Partidos más abiertos (ningún signo llega al 45 %):</b> {', '.join(openm) or 'ninguno'}</li></ul>""")
+        parts.append(f"""<dl class='facts'><div><dt>Favoritos claros (60 % o más)</dt><dd>{' · '.join(clear) or 'ninguno'}</dd></div>
+<div><dt>Partidos más abiertos (ningún signo llega al 45 %)</dt><dd>{' · '.join(openm) or 'ninguno'}</dd></div></dl>""")
     return "".join(parts) or "<p class='note'>Sin datos de esta jornada todavía.</p>"
 
 
@@ -673,14 +800,14 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     for m in mds:
         J = JD[m]
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
-  <div class="panel"><h3>Análisis de la jornada {m}</h3>{jornada_summary(m, J, R)}</div>
-  {('<h4 class="an-h">Por jugar</h4><div class="mlist">' + ''.join(J['up']) + '</div>') if J['up'] else ''}
-  {('<h4 class="an-h">Jugados · qué dijimos y qué pasó</h4><div class="mlist">' + ''.join(J['done']) + '</div>') if J['done'] else ''}
+  {('<div class="sub-h"><h2>Por jugar</h2><span class="nd">' + str(len(J['up'])) + ' partido' + ('s' if len(J['up']) != 1 else '') + '</span></div><div class="mlist">' + ''.join(J['up']) + '</div>') if J['up'] else ''}
+  <div class="panel"><h3>Resumen de la jornada {m}</h3>{jornada_summary(m, J, R)}</div>
+  {('<div class="sub-h"><h2>Jugados</h2><span class="nd">qué dijimos y qué pasó</span></div><div class="mlist">' + ''.join(J['done']) + '</div>') if J['done'] else ''}
 </div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada">
   <button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
   <select id="jsel" aria-label="Jornada">{opts}</select>
-  <button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div>{''.join(blocks)}"""
+  <button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div><!--JBLOCKS-->{''.join(blocks)}"""
     bal = ""
     if R is not None and not R.empty:
         rows = []
@@ -765,7 +892,7 @@ def match_views(res) -> tuple[str, str]:
                    f"<b>{pct(top.prob)}</b>") if top is not None else ""
         if config.SEGUNDA and h == h:
             qs, qp = quiniela_sign(h, dr, a)
-            top_txt = f"<span class='rk'>Quiniela</span> signo <b>{qs}</b> ({pct(qp)})"
+            top_txt = f"<span class='rk'>Quiniela</span><span>Signo <b>{qs}</b> · {pct(qp)} de acertar</span>"
         rows.append(f"""<a class="mrow" href="#{sid}">
   <span class="mt">{e(hour or "–")}<small>{e(fdate(r.date))}</small></span>
   <span class="mteams"><b>{e(r.home)}</b><b>{e(r.away)}</b></span>
@@ -1274,7 +1401,7 @@ def recap_html(det: list[dict]) -> str:
             for l in d["recomendaciones"])
         out.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{e(d['fecha'])}</span>
 <span class="sub">al resultado real le dimos {pct(d['prob_resultado'])}</span></div>
-<div class="combo-head"><span class="big" style="font-size:24px">{e(d['local'])} {e(d['marcador'])} {e(d['visitante'])}</span></div>
+<div class="combo-head"><span class="rc-t">{e(d['local'])} <b>{e(d['marcador'])}</b> {e(d['visitante'])}</span></div>
 <p class="note">Selecciones probables cumplidas: {d['seguros_cumplidos']}/{d['seguros_total']} (esperábamos {d['seguros_esperado']:.1f}).
 {('Sorpresas: ' + e('; '.join(d['sorpresas']))) if d['sorpresas'] else ''}</p>{legs}</div>""")
     return "<div class='two'>" + "".join(out) + "</div>"
@@ -1421,6 +1548,7 @@ JORNADAS_JS = r"""
   const show = v => {
     blocks.forEach(b => { b.hidden = b.dataset.jd !== v; });
     sel.value = v;
+    const t = document.getElementById("jtitle"); if (t) t.textContent = "Jornada " + v;
     const i = sel.selectedIndex;
     btn(-1).disabled = i <= 0; btn(1).disabled = i >= sel.options.length - 1;
   };
@@ -1456,7 +1584,17 @@ JS = r"""
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {
       home.hidden = false;
-      if (id) { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
+      const views = document.querySelectorAll(".view");
+      let v = id.startsWith("v-") ? id.slice(2) : (window.__lastView || "jornada");
+      if (![...views].some(x => x.dataset.view === v)) v = "jornada";
+      if (id && !id.startsWith("v-") && id !== "inicio") {      // ancla dentro de una vista
+        const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
+      }
+      window.__lastView = v;
+      views.forEach(x => { x.hidden = x.dataset.view !== v; });
+      document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
+      if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
+      else if (id.startsWith("v-")) window.scrollTo(0, 0);
     }
   };
   window.addEventListener("hashchange", show);
@@ -1673,6 +1811,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
             snap = pickle.load(fh)
         res = snap["res"]
         LAST.update(snap["last"])
+        if "target" in res:   # la instantánea puede ser anterior a algún resultado
+            done = set(matches[matches.played].match_id)
+            res["target"] = res["target"][~res["target"].match_id.isin(done)]
     else:
         recap.settle_pending(matches)
         if res is None:
@@ -1743,108 +1884,116 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = f"""<title>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>{CSS}</style>
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand" href="#v-jornada"><span class="brand-mark" aria-hidden="true"></span>Laboratorio LaLiga</a>
+    <nav class="lg-switch" aria-label="Elegir competición">{switch}</nav>
+  </div>
+  <div class="tabs-in"><nav class="tabs" aria-label="Apartados">
+    <a href="#v-jornada" data-view="jornada">Jornada</a>
+    {'' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>'}
+    <a href="#v-resultados" data-view="resultados">Resultados</a>
+    <a href="#v-modelo" data-view="modelo">Modelo</a>
+    <a href="#v-temporada" data-view="temporada">Temporada</a>
+    <a href="#v-archivo" data-view="archivo">Archivo</a>
+  </nav></div>
+</header>
 <div class="wrap">
 <div id="inicio">
-<header>
-  <nav class="lg-switch" aria-label="Elegir división">{switch}</nav>
-  <span class="eyebrow">{e(config.LEAGUE_NAME)} · {e(matches.season.max())} · jornada {md}</span>
-  <h1>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</h1>
-  <p class="lede">Análisis razonado y pronósticos de cada partido, comprobados después de jugarse.</p>
-  <div class="chips small"><span class="chip">Resultados hasta {res['last_played']:%d/%m}</span>
-  <span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
-</header>
 
-{('<p class="note">El tablero de la quiniela (15 partidos, dobles, Pleno al 15 y el análisis de tu quiniela) está en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
-
-
-
-<section id="jornadas">
-  <div class="sec-head"><h2>Jornadas</h2>
-  <p>{'Toca un partido para ver su análisis: forma, cara a cara, contexto, once probable y el signo para la quiniela.' if config.SEGUNDA else 'Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.'}</p></div>
-  {jnav_html}
-</section>
-{('<section id="balance"><div class="sec-head"><h2>Balance de todas las jornadas</h2><p>Lo cumplido frente a lo esperado en cada jornada con pronóstico en vivo, y el total.</p></div>' + bal_html + '</section>') if bal_html else ''}
-
-<section hidden>
-  <div class="sec-head"><h2>Partidos</h2>
-  <p>{'Toca un partido para ver su análisis: forma, cara a cara, contexto, once probable y el signo para la quiniela.' if config.SEGUNDA else 'Toca un partido para ver su ficha completa: análisis, onces, duelos, estilos, jugadores y todos los pronósticos.'}</p></div>
-  <div class="mlist">{list_html}</div>
-  {('<div class="sec-head"><h2 style="font-size:22px">Ya jugados</h2><p>Qué dijimos y qué pasó.</p></div><div class="mlist">' + played_list + '</div>') if played_list else ''}
-</section>
-
-<section id="mejora">
-  <div class="sec-head"><h2>¿Estamos mejorando?</h2>
-  <p>Lo que mide si el laboratorio aprende de verdad: el error de las predicciones jornada a jornada frente a las temporadas
-  anteriores, por tipo de mercado, la calibración y el acierto de las tesis del analista.</p></div>
-  {progress_html()}
-  {errores_html()}
-</section>
-
-<section id="archivo-sec">
-  <div class="sec-head"><h2>Archivo</h2>
-  <p>Cualquier partido desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}: cómo esperábamos que fuera y cómo fue, y las 312 predicciones con acierto o fallo.
-  Los anteriores a la era en vivo son simulaciones con la información previa a cada partido.</p></div>
-  <div class="arch-ctl">
-    <input type="search" id="arch-q" placeholder="Equipo, «barça madrid», «2024-05»…" aria-label="Buscar partido" autocomplete="off">
-    <select id="arch-season" aria-label="Temporada"><option value="">Todas las temporadas</option></select>
+<div class="view" data-view="jornada">
+  <div class="pagehead">
+    <div><span class="eyebrow">{e(config.LEAGUE_NAME)} · {e(matches.season.max())}</span>
+    <h1 id="jtitle">Jornada {md}</h1></div>
+    {(jnav_html.split("<!--JBLOCKS-->")[0]) if "<!--JBLOCKS-->" in jnav_html else ''}
+    <div class="meta"><span>Resultados hasta {res['last_played']:%d/%m}</span><span>Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
   </div>
-  <div id="arch-list" class="mlist"></div>
-</section>
+  {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
+  <section id="jornadas">
+    {jnav_html.split("<!--JBLOCKS-->")[-1]}
+  </section>
+</div>
 
-<section>
+{'' if config.SEGUNDA else f"""<div class="view" data-view="apuestas" hidden>
+  <div class="pagehead"><div><span class="eyebrow">Próximos partidos</span><h1>Apuestas</h1></div></div>
+  <section>
+    <div class="sec-head"><h2>Combinadas de varios partidos</h2>
+    <p>Cuatro niveles de riesgo, con una selección por partido. Las combinadas de un solo partido están en la ficha de cada partido.
+    «est.» es una cuota estimada: compruébala en bet365 y juega solo si es igual o mayor.</p></div>
+    <div class="two">{combos_html(res)}</div>
+    {('<div class="panel">' + gen_html((res.get("ladder") or {}).get("multi"), "multi-gen", True) + '</div>') if (res.get("ladder") or {}).get("multi") else ''}
+  </section>
+  <section>
+    <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
+    <p>Cuotas reales donde nuestra probabilidad supera a la que implica la cuota.</p></div>
+    {values_html(res)}
+  </section>
+</div>"""}
+
+<div class="view" data-view="resultados" hidden>
+  <div class="pagehead"><div><span class="eyebrow">Solo pronósticos emitidos antes de cada partido</span><h1>Resultados</h1></div></div>
+  {('<section id="balance"><div class="sec-head"><h2>Balance por jornada</h2><p>Lo cumplido frente a lo esperado en cada jornada y el total.</p></div>' + bal_html + '</section>') if bal_html else ''}
+  <section>
+    <div class="sec-head"><h2>Últimos partidos</h2><p>Qué se acertó y qué no en los partidos de los últimos días.</p></div>
+    {recap_html(det)}
+  </section>
+  <section>
+    <div class="sec-head"><h2>Tesis del analista</h2><p>Las tesis de las previas, comprobadas con la estadística real.</p></div>
+    {analyst_record_html(res.get("autopsy"))}
+  </section>
+  <section>
+    <div class="sec-head"><h2>Balance de apuestas en vivo</h2></div>
+    {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
+    <details class="panel"><summary>Histórico simulado (backtest {config.FIRST_BACKTEST_SEASON}-hoy)</summary>
+    {track_record_html(bt_sum, "Simulación jornada a jornada con lo que se sabía antes de cada partido. Simples con valor: cuotas medias reales previas al cierre. Seguros y combinadas: cuotas estimadas con margen típico de casa.")}</details>
+  </section>
+</div>
+
+<div class="view" data-view="modelo" hidden>
+  <div class="pagehead"><div><span class="eyebrow">Calibración, errores y aprendizaje</span><h1>Modelo</h1></div></div>
   <div class="stat-row">
-    <div class="stat"><span class="v">{seg_txt}</span><span class="l">acierto real de los "más seguros" en el backtest (esperado {seg_exp})</span></div>
-    <div class="stat"><span class="v">{pct(res['mkt_w']['1X2'])}</span><span class="l">peso del modelo frente a las cuotas en 1X2, aprendido</span></div>
+    <div class="stat"><span class="v">{seg_txt}</span><span class="l">acierto de los «más seguros» en el backtest (esperado {seg_exp})</span></div>
+    <div class="stat"><span class="v">{pct(res['mkt_w']['1X2'])}</span><span class="l">peso del modelo frente a las cuotas en 1X2</span></div>
     <div class="stat"><span class="v">{len(target)}</span><span class="l">partidos pronosticados</span></div>
     <div class="stat"><span class="v">{n_sel}</span><span class="l">pronósticos por partido</span></div>
   </div>
-</section>
+  <section id="mejora">
+    <div class="sec-head"><h2>¿Estamos mejorando?</h2>
+    <p>Error de las predicciones jornada a jornada frente a las temporadas anteriores, calibración y acierto de las tesis.</p></div>
+    {progress_html()}
+    {errores_html()}
+  </section>
+  <section>
+    <div class="sec-head"><h2>Fiabilidad por mercado</h2><p>Qué grupos de mercados acierta mejor y qué desvíos está corrigiendo la calibración.</p></div>
+    {group_table(groups)}
+    <details class="panel"><summary>Mayores desvíos detectados</summary><p>La siguiente predicción de estos mercados ya incorpora la corrección.</p>{drift_table(drift)}</details>
+    <div class="two">
+      <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces?</p>{calibration_svg(cal)}</div>
+      <div class="panel"><h3>Log-loss por temporada</h3><p>Error del 1X2 por temporada frente a las cuotas de cierre.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
+    </div>
+    <details class="panel"><summary>Modelos base frente al mercado</summary>{perf_table(sc)}</details>
+  </section>
+</div>
 
-<section{' hidden' if config.SEGUNDA else ''}>
-  <div class="sec-head"><h2>Combinadas de varios partidos</h2>
-  <p>Cuatro escalones de riesgo con cuota creciente (muy conservadora, conservadora, equilibrada y ambiciosa), con una
-  selección por partido: en cada tramo, la combinación más probable. Las combinadas de un solo partido están en su ficha.
-  "est." es una cuota estimada: compruébala en tu casa y apuesta solo si es igual o mayor.</p></div>
-  <div class="two">{combos_html(res)}</div>
-  {('<div class="panel">' + gen_html((res.get("ladder") or {}).get("multi"), "multi-gen", True) + '</div>') if (res.get("ladder") or {}).get("multi") else ''}
-</section>
+<div class="view" data-view="temporada" hidden>
+  <div class="pagehead"><div><span class="eyebrow">10.000 simulaciones del resto del calendario</span><h1>Proyección de la temporada</h1></div></div>
+  <section>{sim_table(sim)}</section>
+</div>
 
-<section{' hidden' if config.SEGUNDA else ''}>
-  <div class="sec-head"><h2>Simples con valor · cuota {lo:g}-{hi:g}</h2>
-  <p>Cuotas reales del mercado donde la probabilidad del modelo (ya combinada con la del mercado) supera a la de la cuota.</p></div>
-  {values_html(res)}
-</section>
-
-<section>
-  <div class="sec-head"><h2>Recap: qué se acertó y qué no</h2><p>Partidos de los últimos días con pronóstico emitido antes del inicio.</p></div>
-  {recap_html(det)}
-  <div class="sec-head"><h2 style="font-size:22px">El analista</h2><p>Tesis de las previas razonadas, comprobadas con la estadística real del partido.</p></div>
-  {analyst_record_html(res.get("autopsy"))}
-  <div class="sec-head"><h2 style="font-size:22px">Balance en vivo</h2></div>
-  {track_record_html(live_sum, "1 unidad por apuesta. Solo cuentan pronósticos emitidos antes del partido.")}
-  <div class="sec-head"><h2 style="font-size:22px">Histórico (backtest {config.FIRST_BACKTEST_SEASON}-hoy)</h2></div>
-  {track_record_html(bt_sum, "Simulación jornada a jornada con lo que se sabía antes de cada partido. Simples con valor: cuotas medias reales previas al cierre. Seguros y combinadas: cuotas estimadas con margen típico de casa.")}
-</section>
-
-<section>
-  <div class="sec-head"><h2>Lo que va aprendiendo</h2><p>Fiabilidad por grupo de mercados y desvíos que la calibración está corrigiendo.</p></div>
-  {group_table(groups)}
-  <div class="sec-head"><h2 style="font-size:22px">Mayores desvíos detectados</h2><p>La siguiente predicción de estos mercados ya incorpora la corrección.</p></div>
-  {drift_table(drift)}
-  <div class="two">
-    <div class="panel"><h3>Calibración del 1X2</h3><p>Cuando el modelo dice 60 %, ¿ocurre el 60 % de las veces?</p>{calibration_svg(cal)}</div>
-    <div class="panel"><h3>Log-loss por temporada</h3><p>Error del 1X2 por temporada frente a las cuotas de cierre.</p>{season_svg(allp, matches) if not bt.empty else ''}</div>
-  </div>
-  <div class="sec-head"><h2 style="font-size:22px">Modelos base frente al mercado</h2></div>
-  {perf_table(sc)}
-</section>
-
-<section>
-  <div class="sec-head"><h2>Proyección de la temporada</h2><p>10.000 simulaciones del resto del calendario.</p></div>
-  {sim_table(sim)}
-</section>
+<div class="view" data-view="archivo" hidden>
+  <div class="pagehead"><div><span class="eyebrow">Desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}</span><h1>Archivo</h1></div></div>
+  <section id="archivo-sec">
+    <p class="note">Cualquier partido: cómo esperábamos que fuera, cómo fue y cada pronóstico con acierto o fallo.
+    Los anteriores a la era en vivo son simulaciones con la información previa a cada partido.</p>
+    <div class="arch-ctl">
+      <input type="search" id="arch-q" placeholder="Equipo, «barça madrid», «2024-05»…" aria-label="Buscar partido" autocomplete="off">
+      <select id="arch-season" aria-label="Temporada"><option value="">Todas las temporadas</option></select>
+    </div>
+    <div id="arch-list" class="mlist"></div>
+  </section>
+</div>
 
 </div>
 {details_html}

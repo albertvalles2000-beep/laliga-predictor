@@ -176,14 +176,14 @@ def build() -> str:
     page = f"""<title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>{CSS}
 .qform td {{ padding: 6px 8px; }}
-.qb {{ font: 700 15px var(--mono); width: 52px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+.qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
   color: var(--fg); cursor: pointer; display: grid; place-items: center; line-height: 1.1; }}
 .qb small {{ font: 400 10px var(--mono); color: var(--muted); }}
-.qb[aria-pressed="true"] {{ background: var(--accent); border-color: var(--accent); color: var(--surface); }}
-.qb[aria-pressed="true"] small {{ color: var(--surface); }}
+.qb[aria-pressed="true"] {{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }}
+.qb[aria-pressed="true"] small {{ color: var(--accent-ink); }}
 .q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
 #q-up textarea {{ width: 100%; font: 14px var(--mono); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
@@ -197,18 +197,22 @@ def build() -> str:
   .qb {{ width: 100%; }}
 }}
 </style>
-<div class="wrap"><div id="inicio">
-<header>
-  <nav class="lg-switch" aria-label="Elegir pestaña">{league_switch("q")}</nav>
-  <span class="eyebrow">Quiniela · {e(head)}</span>
-  <h1>Laboratorio Quiniela</h1>
-  <p class="lede">Los 15 partidos de la jornada con las probabilidades de los análisis de Primera y Segunda, y el análisis de tu quiniela.</p>
-  <div class="chips small"><span class="chip">Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span></div>
+<header class="appbar">
+  <div class="appbar-in">
+    <span class="brand"><span class="brand-mark" aria-hidden="true"></span>Laboratorio LaLiga</span>
+    <nav class="lg-switch" aria-label="Elegir competición">{league_switch("q")}</nav>
+  </div>
 </header>
+<div class="wrap"><div id="inicio"><div class="view">
+<div class="pagehead">
+  <div><span class="eyebrow">Quiniela · {e(head)}</span><h1>Quiniela</h1></div>
+  <div class="meta"><span>Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span></div>
+  <p class="note" style="flex-basis:100%">Los 15 partidos de la jornada con las probabilidades de los análisis de Primera y Segunda, y el análisis de tu quiniela.</p>
+</div>
 {body}
 {upcoming_html() if not cur or pd.Timestamp(cur['fecha']) < pd.Timestamp.today().normalize() else ''}
 <section><div class="sec-head"><h2>Historial</h2><p>Aciertos de cada jornada (sobre los partidos jugados).</p></div>{history_html(W)}</section>
-</div></div>
+</div></div></div>
 {QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
