@@ -7,7 +7,7 @@ import html
 import pandas as pd
 
 from . import config, quiniela
-from .report import CSS, league_switch, slug
+from .report import CSS, league_switch, slug, appbar_html
 
 e = html.escape
 pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
@@ -205,9 +205,19 @@ def _q_jornadas() -> list[dict]:
     for liga, path in quiniela.DBS.items():
         if path.exists():
             with sqlite3.connect(path) as con:
-                R.append(pd.read_sql("SELECT home, away, date, fthg, ftag FROM matches WHERE date >= '2026-08-01' AND fthg IS NOT NULL", con))
-    RR = pd.concat(R, ignore_index=True) if R else pd.DataFrame(columns=["home", "away", "date", "fthg", "ftag"])
-    RR["date"] = pd.to_datetime(RR.date)
+                q_ = pd.read_sql("SELECT match_id, home, away, date, fthg, ftag FROM matches WHERE date >= '2026-08-01'", con)
+                q_["liga"] = liga
+                R.append(q_)
+    ALL = pd.concat(R, ignore_index=True) if R else pd.DataFrame(columns=["match_id", "home", "away", "date", "fthg", "ftag", "liga"])
+    ALL["date"] = pd.to_datetime(ALL.date)
+    RR = ALL[ALL.fthg.notna()]
+
+    def href(home, away, d):
+        g = ALL[(ALL.home == home) & (ALL.away == away) & ((ALL.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
+        if g.empty or not config.PANEL_URLS.get(g.iloc[0].liga):
+            return ""
+        x = g.iloc[0]
+        return f"{config.PANEL_URLS[x.liga]}#{slug(x.match_id)}{'-final' if x.fthg == x.fthg else ''}"
 
     def live(home, away, d):
         g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
@@ -236,7 +246,8 @@ def _q_jornadas() -> list[dict]:
                 if g:
                     x = {**x, "goles": g}
             real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
-            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": x.get("final") or (real is not None)})
+            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": x.get("final") or (real is not None),
+                         "href": href(x["local"], x["visitante"], d)})
         mk = d if d in mias else next((k for k in mias if abs((pd.Timestamp(d) - pd.Timestamp(k)).days) <= 4), None)
         out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None})
     return out
@@ -278,9 +289,11 @@ def jornadas_q_html() -> str:
                     mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</span>"
                 else:
                     mine = "<span class='me e'></span>"
-            rows += (f"<div class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}'><span class='qn'>{'P15' if pl else r['n']}</span>"
+            tag_ = "a" if r.get("href") else "div"
+            hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
+            rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
                      f"<span class='qt h'><b>{e(r['local'])}</b>{crests.img(r['local'], 22)}</span>{score}"
-                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{boxes}{mine}</div>")
+                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
         head = (f"<div class='tk-h'><span class='tk-logo'>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")
@@ -342,6 +355,7 @@ def build() -> str:
 .tk-logo {{ font: 700 22px/1 var(--display); letter-spacing: .02em; padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}
 .tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
 .qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
+.qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ text-decoration: underline; }}
 .qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px 44px; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
 .qrow.qcols .qsc {{ font: inherit; color: inherit; }} .qbx-h, .me-h {{ text-align: center; }}
@@ -372,12 +386,7 @@ def build() -> str:
   .qb {{ width: 100%; }}
 }}
 </style>
-<header class="appbar">
-  <div class="appbar-in">
-    <span class="brand">Laboratorio<span>Quiniela</span></span>
-    <nav class="lg-switch" aria-label="Elegir competición">{league_switch("q")}</nav>
-  </div>
-</header>
+{appbar_html("q")}
 <div class="wrap"><div id="inicio"><div class="view">
 <div class="jh"><h1>Quiniela</h1></div>
 {body}

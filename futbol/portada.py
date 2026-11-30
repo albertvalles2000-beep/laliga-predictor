@@ -51,7 +51,7 @@ def _ligaf():
 
 
 def build() -> str:
-    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS
+    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html
     from .report_quiniela import _q_jornadas
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
@@ -131,10 +131,9 @@ def build() -> str:
             mid = f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if p else ""
             when = _day_label(ko) + f" · {ko:%H:%M}"
             lh, la = (pct(p[0]), pct(p[2])) if p else ("", "")
-        hero = (f"<a class='stad lnk hero-st' href='{e(_url('1', F['sid']))}' target='_top'><div class='st-field'>{stadium_svg(crests.color(F['home']), 'portada')}"
-                f"<div class='st-in'><div class='st-lab'><span>Partido de la jornada {P1.get('md', '')}</span><span>{e(when)}</span></div>"
-                f"<div class='st-t'>{crests.img(F['home'], 84)}<b>{e(F['home'])}</b><em>{lh}</em></div><div class='st-mid'>{mid}</div>"
-                f"<div class='st-t'>{crests.img(F['away'], 84)}<b>{e(F['away'])}</b><em>{la}</em></div></div></div></a>")
+        from .report import photo_hero
+        hero = (f"<a class='hero-a' href='{e(_url('1', F['sid']))}' target='_top'>"
+                + photo_hero(F["home"], F["away"], f"Partido de la jornada {P1.get('md', '')}", when, mid, lh, la, big=True) + "</a>")
 
     # ---------- apuesta de la jornada ----------
     pk = P1.get("pick")
@@ -254,10 +253,7 @@ def build() -> str:
 <style>{CSS}
 {PCSS}
 </style>
-<header class="appbar"><div class="appbar-in">
-  <span class="brand">El<span>Laboratorio</span></span>
-  <nav class="lg-switch" aria-label="Elegir sección">{league_switch("h")}</nav>
-</div></header>
+{appbar_html("h")}
 <div class="wrap pt">
   <div class="pt-date" data-today>{e(today_lbl)}</div>
   <section class="pt-hero">
@@ -275,6 +271,8 @@ def build() -> str:
 {RELDATE_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
+    from . import fotos
+    fotos.copy_to(OUT.parent)
     return str(OUT)
 
 
@@ -285,7 +283,7 @@ PCSS = """
 .pt-h::after { content: ""; flex: 1; height: 3px; background: var(--navy); }
 .pt-hero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 16px; align-items: stretch; }
 .pt-hr { display: grid; gap: 16px; grid-template-rows: auto 1fr; }
-.hero-st { text-decoration: none; }
+.hero-a { display: block; text-decoration: none; color: inherit; } .hero-a .ph-hero { height: 100%; } .hero-a .ph-img { min-height: 100%; }
 .hero-st .st-t .cr { width: 84px; height: 84px; } .hero-st .st-t b { font-size: 28px; }
 .ptpick { position: relative; display: grid; gap: 6px; padding: 18px 20px; background: var(--navy); color: #fff; text-decoration: none; overflow: hidden; }
 .ptpick .k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }

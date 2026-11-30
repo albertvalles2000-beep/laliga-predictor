@@ -77,6 +77,48 @@ KIT = {"Real Madrid": "#e9e9e6", "Barcelona": "#a50044", "Atlético de Madrid": 
        "Celta B": "#8ac3ee", "Real Sociedad B": "#0067b1", "Racing Ferrol": "#0b5c9e", "Villarreal B": "#ffe667"}
 
 
+# Primera equipación: (color base, color secundario, dibujo) — dibujo: liso, rayas, franja (horizontal), banda (diagonal)
+KITS = {
+    "Real Madrid": ("#ffffff", "#1b2a5e", "liso"), "Barcelona": ("#a50044", "#004d98", "rayas"),
+    "Atlético de Madrid": ("#cb3524", "#ffffff", "rayas"), "Athletic Club": ("#ee2523", "#ffffff", "rayas"),
+    "Real Sociedad": ("#0067b1", "#ffffff", "rayas"), "Real Betis": ("#0bb363", "#ffffff", "rayas"),
+    "Villarreal": ("#ffe667", "#005187", "liso"), "Sevilla": ("#ffffff", "#d71920", "liso"), "Valencia": ("#ffffff", "#111111", "liso"),
+    "Celta de Vigo": ("#8ac3ee", "#ffffff", "liso"), "Osasuna": ("#c8102e", "#0a2240", "liso"), "Getafe": ("#005999", "#005999", "liso"),
+    "Espanyol": ("#007fc8", "#ffffff", "rayas"), "Rayo Vallecano": ("#ffffff", "#e2001a", "banda"),
+    "Alavés": ("#005aa7", "#ffffff", "rayas"), "Deportivo": ("#1d5fae", "#ffffff", "rayas"), "Racing": ("#ffffff", "#0b6e3a", "liso"),
+    "Levante": ("#003e7e", "#b4003a", "rayas"), "Elche": ("#ffffff", "#0b7a3e", "franja"), "Málaga": ("#0b6fb8", "#ffffff", "rayas"),
+    "Mallorca": ("#c8102e", "#111111", "liso"), "Girona": ("#d4202c", "#ffffff", "rayas"), "Las Palmas": ("#ffe400", "#0055a5", "liso"),
+    "Almería": ("#d71920", "#ffffff", "rayas"), "Castellón": ("#111111", "#ffffff", "rayas"), "Granada": ("#c8102e", "#ffffff", "franja"),
+    "Eibar": ("#a50044", "#004d98", "rayas"), "Burgos": ("#ffffff", "#111111", "liso"), "Albacete": ("#ffffff", "#c8102e", "liso"),
+    "Tenerife": ("#ffffff", "#0b4f9c", "liso"), "Córdoba": ("#0b7a3e", "#ffffff", "rayas"), "Huesca": ("#a50044", "#004d98", "rayas"),
+    "Zaragoza": ("#ffffff", "#0b4f9c", "liso"), "Mirandés": ("#d71920", "#111111", "liso"), "Sporting Gijón": ("#d71920", "#ffffff", "rayas"),
+    "Real Oviedo": ("#0054a6", "#ffffff", "liso"), "Cádiz": ("#ffe100", "#0b4f9c", "liso"), "Ceuta": ("#ffffff", "#111111", "liso"),
+    "Cultural Leonesa": ("#ffffff", "#111111", "liso"), "Andorra": ("#004b93", "#ffd200", "liso"), "Valladolid": ("#5d2a83", "#ffffff", "rayas"),
+    "Leganés": ("#0a4da2", "#ffffff", "rayas"), "Celta B": ("#8ac3ee", "#ffffff", "liso"), "Real Sociedad B": ("#0067b1", "#ffffff", "rayas"),
+    "Villarreal B": ("#ffe667", "#005187", "liso"), "Eldense": ("#0b4f9c", "#d71920", "rayas"), "Sabadell": ("#0067b1", "#ffffff", "liso"),
+    "Racing Ferrol": ("#0b6e3a", "#ffffff", "liso"),
+}
+
+
+def kit(team: str) -> tuple[str, str, str]:
+    return KITS.get(team) or (color(team), "#ffffff", "liso")
+
+
+def _rgb(h: str) -> tuple[int, int, int]:
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def kits_for(home: str, away: str) -> tuple[tuple, tuple]:
+    """Equipaciones del partido; si el visitante choca con el local, viste una alternativa (oscura o blanca)."""
+    kh, ka = kit(home), kit(away)
+    a, b = _rgb(kh[0]), _rgb(ka[0])
+    if sum((x - y) ** 2 for x, y in zip(a, b)) ** .5 < 110:
+        light = sum(_rgb(kh[0])) > 500
+        ka = ("#1b2a5e", "#ffffff", "liso") if light else ("#ffffff", ka[0], "liso")
+    return kh, ka
+
+
 def color(team: str, default: str = "#1b3550") -> str:
     """Color principal del escudo (el más frecuente que no sea blanco, negro ni transparente)."""
     if team in KIT:

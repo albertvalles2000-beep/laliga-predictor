@@ -363,6 +363,32 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lg-switch .lg-on { background: #fff; color: var(--navy); border-color: #fff; box-shadow: none; }
 .lg-switch .lg-off { color: var(--navy-ink); }
 .lg-switch .lg-off:hover { color: #fff; background: transparent; }
+/* cabecera en dos niveles */
+.appbar { background: var(--navy); }
+.ab-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; gap: 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ab-top .ab-in { min-height: 54px; }
+.ab-top .brand { font-size: 20px; }
+.appbar .lg-switch { margin-left: auto; display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
+.appbar .lg-switch::-webkit-scrollbar { display: none; }
+.appbar .lg-switch a, .appbar .lg-switch span { display: flex; align-items: center; padding: 0 14px; border: 0; border-bottom: 3px solid transparent;
+  font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; color: var(--navy-ink); background: transparent; }
+.appbar .lg-switch .lg-on { color: #fff; background: transparent; border-bottom-color: var(--sky); }
+.appbar .lg-switch .lg-off:hover { color: #fff; }
+.ab-sub { background: #1b3550; border-top: 1px solid rgba(255,255,255,.08); }
+.ab-sub .ab-in { min-height: 42px; }
+.ab-sub .tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-left: -13px; }
+.ab-sub .tabs a { padding: 0 13px; font-size: 13.5px; border-bottom-width: 3px; }
+.ab-sub .tabs a[aria-current="page"] { background: transparent; border-bottom-color: #fff; }
+@media (max-width: 760px) {
+  .appbar { position: static; }
+  .ab-top .ab-in { flex-wrap: wrap; gap: 0; min-height: 0; }
+  .ab-top .brand { min-height: 44px; font-size: 17px; }
+  .appbar .lg-switch { margin-left: 0; flex-basis: 100%; margin-left: -14px; margin-right: -16px; padding-right: 16px; }
+  .appbar .lg-switch a, .appbar .lg-switch span { padding: 9px 14px; font-size: 12.5px; }
+  .ab-sub { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
+  .ab-sub .tabs { margin-right: -16px; padding-right: 16px; }
+  .ab-sub .tabs a { padding: 11px 12px; font-size: 12.5px; } }
 .wrap { max-width: 1200px; padding-block: 22px 60px; gap: 0; }
 #inicio { display: grid; }
 .view { display: grid; gap: 26px; }
@@ -469,8 +495,6 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .stand .leg i.z1 { background: var(--accent); } .stand .leg i.z2 { background: #5fb3c9; } .stand .leg i.z3 { background: var(--bad); }
 @media (max-width: 960px) {
   .jgrid { grid-template-columns: 1fr; } .jside { position: static; }
-  .appbar-in { flex-wrap: wrap; gap: 0 14px; } .tabs { order: 3; flex-basis: 100%; } .tabs a { padding: 9px 10px; }
-  .brand { font-size: 16px; min-height: 46px; } .lg-switch a, .lg-switch span { padding: 4px 7px; font-size: 12px; }
   .fx { grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr); row-gap: 6px; }
   .fx .tm { grid-column: 1 / -1; }
   .tq { flex-direction: column-reverse; gap: 4px; text-align: center; justify-content: center; }
@@ -572,6 +596,53 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
 .st-more { margin-top: 8px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); padding: 7px 14px; font: 700 12.5px var(--display); text-transform: uppercase; cursor: pointer; }
 @media (max-width: 960px) { .st-kpis div + div { border-left: 0; border-top: 1px solid var(--line); } .sortt td.tm, .sortt th:nth-child(3) { display: none; } }
+.ph-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; background: var(--surface); border: 1px solid var(--line); }
+.ph-hero.noside { grid-template-columns: 1fr; }
+.ph-hero.lnk { cursor: pointer; } .ph-hero.lnk:hover .ph-img { filter: brightness(1.06); }
+.ph-img { position: relative; min-height: 270px; background-size: cover !important; background-position: center !important; color: #fff; display: grid; }
+.ph-hero.big .ph-img { min-height: 380px; }
+.ph-ov { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr; align-items: center; padding: 16px 20px 30px; gap: 8px; }
+.ph-lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.ph-lab span { background: rgba(14,26,38,.78); padding: 4px 9px; }
+.ph-t { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.ph-t .cr { width: 76px; height: 76px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.6)); }
+.ph-t b { font: 700 22px/1.05 var(--display); text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+.ph-t em { font: 700 19px var(--display); font-style: normal; background: rgba(14,26,38,.82); padding: 2px 10px; }
+.ph-mid { display: grid; justify-items: center; }
+.ph-mid .hsc { font: 700 50px/1 var(--display); background: var(--navy); padding: 6px 16px; } .ph-mid .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
+.ph-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
+.ph-mid .hdr small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
+.ph-st { position: absolute; left: 12px; bottom: 8px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .06em; opacity: .9; }
+.ph-cred { position: absolute; right: 10px; bottom: 7px; font-size: 10.5px; color: rgba(255,255,255,.75); text-decoration: none; max-width: 60%; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-cred:hover { color: #fff; text-decoration: underline; }
+.ph-side { padding: 14px 16px; display: grid; align-content: start; gap: 8px; border-left: 1px solid var(--line); }
+.ph-side h4 { margin: 0; font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ph-side dl { margin: 0 0 6px; display: grid; gap: 6px; } .ph-side dl div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; font-size: 13.5px; }
+.ph-side dt { color: var(--muted); } .ph-side dd { margin: 0; font-weight: 500; }
+.ps-team { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 9px; align-items: center; padding: 6px 0; border-top: 1px solid #edf0f3; }
+.ps-team b { display: block; font: 700 14px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ps-team small { color: var(--muted); font-size: 12px; }
+.ps-team .fm { display: flex; gap: 2px; } .ps-team .fm i { font: 700 10px/16px var(--display); font-style: normal; width: 16px; text-align: center; color: #fff; }
+.ps-team .fm i.fG { background: var(--good); } .ps-team .fm i.fE { background: #9aa6b2; } .ps-team .fm i.fP { background: var(--bad); }
+.detail:has(.ftab[data-ft="resumen"]:not([hidden]) .ph-hero) .mban { display: none; }
+@media (max-width: 860px) { .ph-hero { grid-template-columns: 1fr; } .ph-side { border-left: 0; border-top: 1px solid var(--line); }
+  .ph-img { min-height: 220px; } .ph-t .cr { width: 50px; height: 50px; } .ph-t b { font-size: 15px; } .ph-t em { font-size: 15px; } .ph-mid .hsc { font-size: 32px; padding: 4px 10px; }
+  .ph-lab { flex-direction: column; align-items: flex-start; } .ph-cred { max-width: 55%; } }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.sc-card { display: grid; gap: 9px; align-content: start; padding: 13px 14px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); color: var(--fg); text-decoration: none; }
+.sc-card.lk:hover { border-color: var(--navy); }
+.sc-m { display: flex; align-items: center; gap: 6px; font: 700 12.5px var(--display); text-transform: uppercase; color: var(--muted); }
+.sc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sc-cat { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.sc-v { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 2px 7px; white-space: nowrap; }
+.sc-v.ok { background: #e3f1e8; color: var(--good); } .sc-v.no { background: #f1f3f6; color: var(--muted); }
+.sc-sel { font: 700 18px/1.15 var(--display); color: var(--navy); }
+.sc-g { position: relative; height: 26px; background: #edf1f5; }
+.sc-g i { position: absolute; inset: 0 auto 0 0; background: var(--navy); }
+.sc-g span { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 700 15px var(--display); color: var(--navy); }
+.sc-g i + span { mix-blend-mode: normal; }
+.sc-n { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #edf0f3; padding-top: 8px; }
+.sc-n small { display: block; font-size: 11px; color: var(--muted); } .sc-n b { font: 700 18px var(--display); }
+.sc-card .mine { justify-content: flex-start; }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -692,6 +763,43 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .pb-o i { font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--sky); margin-top: 4px; }
 @media (max-width: 760px) { .facts2 .f2 { grid-template-columns: 1fr; } }
 """
+
+
+def safe_card(x, home: str, away: str, mid: str = "", with_input: bool = True, href: str = "") -> str:
+    """Tarjeta de una selección «segura»: qué es, probabilidad en barra, cuota mínima frente a la de mercado
+    y si compensa. «Local»/«visitante» se cambian por el nombre del equipo."""
+    import re as _re
+    from . import crests
+    lab = _sel_label(x.market, x.outcome)
+    def named(t):
+        t = _re.sub(r"\b(del|al) local\b", lambda m_: f"{m_.group(1)} {home}", t, flags=_re.I)
+        t = _re.sub(r"\b(del|al) visitante\b", lambda m_: f"{m_.group(1)} {away}", t, flags=_re.I)
+        t = _re.sub(r"\bGana local\b", f"Gana el {home}", t)
+        t = _re.sub(r"\bGana visitante\b", f"Gana el {away}", t)
+        t = _re.sub(r"\bLocal\b", home, t)
+        t = _re.sub(r"\bVisitante\b", away, t)
+        t = _re.sub(r"\blocal\b", home, t)
+        return _re.sub(r"\bvisitante\b", away, t)
+    cat, sel = (lab.split(": ", 1) + [""])[:2] if ": " in lab else ("", lab)
+    sel = named(sel) or lab
+    cat = named(cat)
+    if sel == "Sí" and cat:
+        sel, cat = cat, "Sí"
+    elif sel == "No" and cat:
+        sel, cat = "No: " + cat[:1].lower() + cat[1:], "No"
+    cat = "" if cat in ("Sí", "No") else cat
+    real = x.odds_src == "real"
+    ok = float(x.odds) >= float(x.fair)
+    verdict = ("<span class='sc-v ok'>Compensa</span>" if ok else "<span class='sc-v no'>No compensa</span>")
+    who = (f"<span class='sc-m'>{crests.img(home, 18)}{e(home)} – {e(away)}{crests.img(away, 18)}</span>" if href else "")
+    tag_ = "a" if href else "div"
+    hr_ = f" href='{e(href)}'" if href else ""
+    return (f"<{tag_} class='sc-card{' lk' if href else ''}'{hr_}>{who}<div class='sc-top'><span class='sc-cat'>{e(cat)}</span>{verdict}</div>"
+            f"<b class='sc-sel'>{e(sel)}</b>"
+            f"<div class='sc-g'><i style='width:{100 * float(x.prob):.0f}%'></i><span>{pct(x.prob)}</span></div>"
+            f"<div class='sc-n'><div><small>Cuota mínima</small><b>{_c(float(x.fair))}</b></div>"
+            f"<div><small>{'Cuota real' if real else 'Cuota estimada'}</small><b>{_c(float(x.odds))}</b></div></div>"
+            + (_mine(x.prob, True, mid, lab, b365.family(x.market), 1.0, x.odds) if with_input else "") + f"</{tag_}>")
 
 
 def _sel_label(market, outcome):
@@ -882,6 +990,16 @@ def league_switch(current: str) -> str:
         (f'<span class="lg-on" aria-current="page">{name}</span>' if lg == current else
          (f'<a class="lg-off" href="{e(config.PANEL_URLS[lg])}" target="_top">{name}</a>' if config.PANEL_URLS.get(lg) else ""))
         for lg, name in (("h", "Inicio"), ("1", "Primera"), ("2", "Segunda"), ("f", "Liga F"), ("q", "Quiniela")))
+
+
+def appbar_html(current: str, tabs: str = "") -> str:
+    """Cabecera común: arriba las secciones del Laboratorio; debajo, si las hay, las pestañas de la sección."""
+    home = config.PANEL_URLS.get("h", "")
+    brand = (f'<a class="brand" href="{e(home)}" target="_top">El<span>Laboratorio</span></a>' if home and current != "h"
+             else '<span class="brand">El<span>Laboratorio</span></span>')
+    sub = f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav></div></div>' if tabs else ""
+    return (f'<header class="appbar"><div class="ab-top"><div class="ab-in">{brand}'
+            f'<nav class="lg-switch" aria-label="Secciones del Laboratorio">{league_switch(current)}</nav></div></div>{sub}</header>')
 
 
 def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
@@ -1119,10 +1237,7 @@ def apuestas_html(res: dict) -> str:
             sp = safe[safe.match_id == r.match_id].sort_values("prob", ascending=False)
             if sp.empty:
                 continue
-            x = sp.iloc[0]
-            rows += (f"<a class='ab-r' href='#{slug(r.match_id)}'><span class='ab-m'>{crests.img(r.home, 18)}{e(r.home)} – {e(r.away)}{crests.img(r.away, 18)}</span>"
-                     f"<span class='ab-s'>{e(_sel_label(x.market, x.outcome))}</span><span class='ab-p'>{pct(x.prob)}</span>"
-                     f"<span class='ab-o'>mín. {1 / float(x.prob):.2f}</span></a>")
+            rows += safe_card(sp.iloc[0], r.home, r.away, r.match_id, with_input=False, href=f"#{slug(r.match_id)}")
         # combinadas cuyas selecciones son todas de esta jornada y están por jugar
         cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
         cb_html = ""
@@ -1138,7 +1253,7 @@ def apuestas_html(res: dict) -> str:
         J = JD.get(m, {})
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
-<section><div class="sub-h"><h2>Lo más seguro de cada partido</h2></div><div class="ab-list">{rows or "<p class='note'>Sin selecciones por encima del umbral.</p>"}</div></section>
+<section><div class="sub-h"><h2>Lo más seguro de cada partido</h2></div><div class="sc-grid">{rows or "<p class='note'>Sin selecciones por encima del umbral.</p>"}</div></section>
 <section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no hay combinadas con todas las selecciones por jugar.</p>"}</section>
 <section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Ahora mismo el modelo no ve ventaja sobre las cuotas en esta jornada.</p>"}</section>
 </div>""")
@@ -1922,7 +2037,8 @@ def stadium_svg(tc: str, uid: str = "") -> str:
 <circle cx="500" cy="300" r="{r:.1f}"/><circle cx="500" cy="300" r="2.6" fill="{L}"/>{end(-1)}{end(1)}{corners}</g></svg>"""
 
 
-def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", link: bool = True, foot: bool = True) -> str:
+def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", link: bool = True, foot: bool = True,
+              side: str | None = None) -> str:
     """Partido sobre el estadio: por jugar, % de victoria de cada uno; jugado, el marcador."""
     from . import crests, sanciones
     if not x:
@@ -1932,7 +2048,8 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
     ok_p = p is not None and all(v == v for v in p)
     try:
         kk = pd.Timestamp(ko)
-        when = _day_label(kk) + (f" · {kk:%H:%M}" if kk.hour or kk.minute else "")
+        kk = kk.tz_convert("Europe/Madrid") if kk.tzinfo else kk
+        when = _day_label(kk) + (f" · {kk:%H:%M}" if kk.hour or kk.minute else (" · hora por confirmar" if score is None else ""))
     except Exception:
         when = ""
     if score is not None:
@@ -1968,11 +2085,58 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
         foot_html = (f"<div class='st-foot' style='grid-template-columns:repeat({len(cells)},1fr)'>"
                      + "".join(f"<div><small>{k_}</small>{v_}</div>" for k_, v_ in cells) + "</div>")
     attrs = (f' data-href="#{x["sid"]}" role="link" tabindex="0" aria-label="Ver la ficha de {e(home)} - {e(away)}"' if link else "")
-    return f"""<div class="stad{' lnk' if link else ''}"{attrs}><div class="st-field">{stadium_svg(crests.color(home), slug(mid + label))}
-<div class="st-in"><div class="st-lab"><span>{e(label)}</span><span>{e(when)}</span></div>
-<div class="st-t">{crests.img(home, 72)}<b>{e(home)}</b><em>{lh_}</em></div>
-<div class="st-mid">{mid_html}</div>
-<div class="st-t">{crests.img(away, 72)}<b>{e(away)}</b><em>{la_}</em></div></div></div>{foot_html}</div>"""
+    side_html = side if side is not None else ""
+    return photo_hero(home, away, label, when, (f'<div class="hsc">{score[0]}<i>-</i>{score[1]}</div>' if score is not None else
+                      (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else "")), lh_, la_, side_html, attrs, link) + foot_html
+
+
+def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
+               link: bool = False, big: bool = False) -> str:
+    """Cabecera de partido sobre la foto real del estadio del local (o el color de su equipación si no hay foto)."""
+    from . import crests, fotos
+    cred = fotos.load().get(home)
+    kb = crests.kit(home)[0]
+    bg = (f"background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
+          else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
+    credit = (f"<a class='ph-cred' href='{e(cred['url'])}' target='_blank' rel='noopener'>Foto: {e(cred['autor'])} · {e(cred['lic'])}</a>" if cred else "")
+    st = fotos.STADIUM.get(home, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
+    img = (f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'>"
+           f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
+           f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
+           f"<div class='ph-mid'>{mid}</div>"
+           f"<div class='ph-t'>{crests.img(away, 76)}<b>{e(away)}</b>{f'<em>{la}</em>' if la else ''}</div></div>"
+           f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}{credit}</div>")
+    return (f"<div class='ph-hero{' lnk' if link else ''}{' big' if big else ''}{' noside' if not side else ''}'{attrs}>{img}"
+            + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
+
+
+def match_side(home: str, away: str, ko, referee: str | None = None, score=None) -> str:
+    """Columna de datos junto a la foto: cuándo, dónde, árbitro y cómo llega cada equipo."""
+    from . import crests, fotos
+    rows = []
+    try:
+        k = pd.Timestamp(ko)
+        k = k.tz_convert("Europe/Madrid") if k.tzinfo else k
+        rows.append(("Cuándo", _day_label(k) + (f", {k:%H:%M}" if (k.hour or k.minute) else (", hora por confirmar" if score is None else ""))))
+    except Exception:
+        pass
+    st = fotos.STADIUM.get(home, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
+    if st:
+        rows.append(("Estadio", st))
+    if isinstance(referee, str) and referee.strip():
+        rows.append(("Árbitro", referee))
+    dl = "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in rows)
+    teams = ""
+    m = MATCHES_REF.get("m")
+    kn = pd.Timestamp(ko)
+    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
+    for t in (home, away):
+        S = season_stats(t, kn) if m is not None else {}
+        g = m[m.played & ((m.home == t) | (m.away == t)) & (m.date < kn)].sort_values("date").tail(5) if m is not None else m
+        form = "".join(f"<i class='f{r}'>{r}</i>" for r in (("G" if (x.fthg > x.ftag if x.home == t else x.ftag > x.fthg) else ("E" if x.fthg == x.ftag else "P")) for x in g.itertuples()))
+        teams += (f"<div class='ps-team'>{crests.img(t, 26)}<div><b>{e(t)}</b><small>{(str(S['pos']) + '.º · ' + str(S['pts']) + ' pts') if S else ''}</small></div>"
+                  f"<span class='fm'>{form}</span></div>")
+    return f"<h4>El partido</h4><dl>{dl}</dl><h4>Cómo llegan</h4>{teams}"
 
 
 def best_bet(match_ids: list) -> dict | None:
@@ -2272,12 +2436,7 @@ def match_views(res) -> tuple[str, str]:
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
             f"<p class='note'>Bajas aplicadas: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + b['importancia'] + ')' for b in bj))}</p>"
             if bj else "")
-        picks_html = "".join(
-            f"<div class='pick'><span class='sel'>{e(_sel_label(x.market, x.outcome))}</span>"
-            f"<span class='num'>{pct(x.prob)}</span>"
-            f"<span class='odds'>mín {x.fair:.2f} · <span class='tag {'real' if x.odds_src == 'real' else ''}'>"
-            f"{'real' if x.odds_src == 'real' else 'estimada'} {x.odds:.2f}</span></span>"
-            f"{_mine(x.prob, True, r.match_id, _sel_label(x.market, x.outcome), b365.family(x.market), 1.0, x.odds)}</div>" for x in sp.itertuples())
+        picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
@@ -2292,7 +2451,7 @@ def match_views(res) -> tuple[str, str]:
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": ko_iso or r.date, "score": None, "p": None}, res, label=f"Jornada {int(r.matchday)}", link=False, foot=False)}
+    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": k if hour else pd.Timestamp(r.date), "score": None, "p": None}, res, label=f"Jornada {int(r.matchday)}", link=False, foot=False, side=match_side(r.home, r.away, k if hour else pd.Timestamp(r.date), r.referee))}
     {prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None))}
     {ficha_extra(r.home, r.away, r.match_id)}
     <div class="dgrid">
@@ -2321,7 +2480,8 @@ def match_views(res) -> tuple[str, str]:
     <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
   </div>
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
-    <div class="panel"><h3>Mercados más seguros</h3><div class="picks">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
+    <div class="panel"><h3>Mercados más seguros</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
+    <p class="note">«Cuota mínima»: por debajo de ella, a la larga se pierde. «Compensa» si la cuota de mercado la iguala o la supera.</p></div>
     <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
   </div>
@@ -2704,7 +2864,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
   </nav>
   <div class="ftab" data-ft="resumen">
-    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": r.date, "score": sc_, "p": None}, {}, label=f"Jornada {int(r.matchday)}", link=False, foot=False) if sc_ else ''}
+    {hero_html({"home": r.home, "away": r.away, "mid": r.match_id, "sid": sid, "ko": r.date, "score": sc_, "p": None}, {}, label=f"Jornada {int(r.matchday)}", link=False, foot=False, side=match_side(r.home, r.away, r.date, r.referee)) if sc_ else ''}
     {played_block(r.home, r.away, d["pred_1x2"] if d else None, sc_) if sc_ else ''}
     {surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}
     {ficha_extra(r.home, r.away, r.match_id)}
@@ -2988,11 +3148,11 @@ document.addEventListener("click", ev => {
 </script>
 <script>
 document.addEventListener("click", ev => {
-  const st = ev.target.closest(".stad.lnk"); if (!st || ev.target.closest("a")) return;
+  const st = ev.target.closest(".stad.lnk, .ph-hero.lnk"); if (!st || ev.target.closest("a")) return;
   location.hash = st.dataset.href;
 });
 document.addEventListener("keydown", ev => {
-  const st = ev.target.closest && ev.target.closest(".stad.lnk");
+  const st = ev.target.closest && ev.target.closest(".stad.lnk, .ph-hero.lnk");
   if (st && ev.target === st && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); location.hash = st.dataset.href; }
 });
 </script>
@@ -3370,19 +3530,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}</style>
-<header class="appbar"><div class="appbar-in">
-  <a class="brand" href="#v-jornada">Laboratorio<span>{'LaLiga 2' if config.SEGUNDA else 'LaLiga'}</span></a>
-  <nav class="tabs" aria-label="Apartados">
-    <a href="#v-jornada" data-view="jornada">Jornada</a>
-    {'' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>'}
-    <a href="#v-resultados" data-view="resultados">Resultados</a>
-    <a href="#v-modelo" data-view="modelo">Modelo</a>
-    <a href="#v-temporada" data-view="temporada">Temporada</a>
-    <a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a>
-    <a href="#v-archivo" data-view="archivo">Archivo</a>
-  </nav>
-  <nav class="lg-switch" aria-label="Elegir competición">{switch}</nav>
-</div></header>
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-modelo" data-view="modelo">Modelo</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
 <div class="wrap">
 <div id="inicio">
 
@@ -3439,7 +3587,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 {"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
 <footer>
   <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
-  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca y ESPN.</p>
+  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Fotos de estadios: Wikimedia Commons (licencias libres, autor en cada foto).</p>
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
@@ -3448,6 +3596,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
     path.write_text(page, encoding="utf-8")
+    from . import fotos
+    fotos.copy_to(config.REPORTS_DIR)
     return str(path)
 
 
@@ -3543,7 +3693,26 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None)
              f"<rect x='{W / 2 - 40}' y='{top}' width='80' height='26' fill='none' stroke='var(--pitch-line)'/>",
              f"<rect x='{W / 2 - 40}' y='{bot - 26}' width='80' height='26' fill='none' stroke='var(--pitch-line)'/>"]
     formation = formation or {}
-    for sd, color, team in (("home", "var(--home)", home), ("away", "var(--away)", away)):
+    from . import crests
+    kh, ka = crests.kits_for(home, away)
+    import re as _re
+    uid = _re.sub(r'[^a-z0-9]', '', (home + away).lower())
+    defs = []
+    for sd, (base, sec, pat) in (("home", kh), ("away", ka)):
+        if pat == "rayas":
+            inner = f"<rect width='1' height='1' fill='{base}'/>" + "".join(f"<rect x='{x:.3f}' width='0.125' height='1' fill='{sec}'/>" for x in (0.125, 0.375, 0.625, 0.875))
+        elif pat == "franja":
+            inner = f"<rect width='1' height='1' fill='{base}'/><rect y='0.36' width='1' height='0.22' fill='{sec}'/>"
+        elif pat == "banda":
+            inner = f"<rect width='1' height='1' fill='{base}'/><polygon points='0.05,0 0.35,0 1,0.75 1,1 0.85,1' fill='{sec}'/>"
+        else:
+            inner = f"<rect width='1' height='1' fill='{base}'/>"
+        defs.append(f"<pattern id='kit-{sd}-{uid}' patternContentUnits='objectBoundingBox' width='1' height='1'>{inner}</pattern>")
+    parts.append("<defs>" + "".join(defs) + "</defs>")
+    shirt = "M-7,-10 L-3,-11 Q0,-8 3,-11 L7,-10 L12,-4 L8.5,-1 L7,-3 L7,11 L-7,11 L-7,-3 L-8.5,-1 L-12,-4 Z"
+    trim = {"home": kh, "away": ka}
+    for sd, color, team in (("home", trim["home"][1] if trim["home"][0].lower() in ("#ffffff",) else trim["home"][0], home),
+                            ("away", trim["away"][1] if trim["away"][0].lower() in ("#ffffff",) else trim["away"][0], away)):
         lines = _lines(xi.get(sd, []), formation.get(sd))
         n_lines = len(lines)
         for li, line in enumerate(lines):
@@ -3557,7 +3726,7 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None)
                 short = name.split()[-1] if len(name) > 11 and " " in name else name
                 short = short if len(short) <= 13 else short[:12] + "."
                 parts.append(f"<g><title>{e(name)} · {e(str(pos or ''))}</title>"
-                             f"<circle cx='{x:.0f}' cy='{y:.0f}' r='11' fill='{color}' stroke='var(--surface)' stroke-width='2'/>"
+                             f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='url(#kit-{sd}-{uid})' stroke='rgba(0,0,0,.45)' stroke-width='1'/>"
                              f"<text x='{x:.0f}' y='{y + 25:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g>")
         fm = formation.get(sd) or "–"
         ty = H - 7 if sd == "home" else 17
