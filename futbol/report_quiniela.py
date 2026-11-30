@@ -158,21 +158,139 @@ def history_html(W: list[dict]) -> str:
             "<th>Esperados</th></tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>")
 
 
+def _q_jornadas() -> list[dict]:
+    """Jornadas de la quiniela: lista oficial (con resultados) + nuestro tablero si lo hubo + tu quiniela."""
+    import json as _json
+    from . import quiniela_src
+    off = quiniela_src.load()
+    boards = {}
+    for f in sorted(quiniela.DIR.glob("*.json")):
+        try:
+            boards[f.stem] = quiniela._board_of(_json.loads(f.read_text(encoding="utf-8")), f.stem)
+        except Exception:
+            pass
+    mias = {f.stem: _json.loads(f.read_text(encoding="utf-8")) for f in quiniela.MIAS.glob("*.json")} if quiniela.MIAS.exists() else {}
+    import sqlite3
+    from . import crests
+    known = set(crests.load())
+    P = []
+    for liga, path in quiniela.DBS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(path) as con:
+            q = pd.read_sql("SELECT p.match_id, p.kind, p.outcome, p.value, p.created_at, m.home, m.away, m.date FROM predictions p "
+                            "JOIN matches m ON m.match_id = p.match_id WHERE p.model='blend' AND p.market='1X2' AND m.date >= '2026-08-01'", con)
+        if q.empty:
+            continue
+        q["liga"] = liga
+        P.append(q)
+    PP = pd.concat(P, ignore_index=True) if P else pd.DataFrame()
+    if not PP.empty:
+        PP["date"] = pd.to_datetime(PP.date)
+        PP["rank"] = (PP.kind == "live").astype(int)
+        PP = PP.sort_values(["rank", "created_at"]).groupby(["match_id", "outcome"]).tail(1)
+        W = PP.pivot_table(index=["match_id", "home", "away", "date"], columns="outcome", values="value", aggfunc="last").reset_index()
+
+    def find(home, away, d):
+        if PP.empty or home not in known or away not in known:
+            return None
+        g = W[(W.home == home) & (W.away == away) & ((W.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=5))]
+        if g.empty:
+            return None
+        x = g.iloc[0]
+        v = [float(x.get("H", x.get("1", float("nan")))), float(x.get("D", x.get("X", float("nan")))), float(x.get("A", x.get("2", float("nan"))))]
+        t = sum(v)
+        return [a / t for a in v] if t == t and t > 0 else None
+    near = lambda d, pool: next((k for k in sorted(pool) if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
+    out = []
+    dates = sorted(set(off) | set(k for k in boards if not near(k, off) and not any(0 <= (pd.Timestamp(o) - pd.Timestamp(k)).days <= 4 for o in off)))
+    for d in dates:
+        j = off.get(d)
+        bk = d if d in boards else next((k for k in boards if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
+        B = boards.get(bk)
+        rows = []
+        src = j["partidos"] if j else [{"n": r["n"], "local": r["local"], "visitante": r["visitante"], "goles": None, "final": False} for r in B["partidos"]]
+        for x in src:
+            br = next((r for r in (B or {}).get("partidos", []) if r["local"] == x["local"] and r["visitante"] == x["visitante"]), None)
+            pr = (br or {}).get("p")
+            if not pr:
+                pr = find(x["local"], x["visitante"], d)
+            signo = (br or {}).get("signo") if br else None
+            if not signo and pr and x["n"] <= 14:
+                k = sorted(range(3), key=lambda i: -pr[i])
+                signo = "1X2"[k[0]] if pr[k[0]] >= 0.5 else "".join(sorted("1X2"[i] for i in k[:2]))
+            g = x.get("goles")
+            real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
+            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": x.get("final") or (real is not None)})
+        mk = d if d in mias else next((k for k in mias if abs((pd.Timestamp(d) - pd.Timestamp(k)).days) <= 4), None)
+        out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None})
+    return out
+
+
+def jornadas_q_html() -> str:
+    from . import crests
+    from .report import _day_label
+    JJ = _q_jornadas()
+    if not JJ:
+        return "<p class='note'>Aún no hay jornadas de quiniela cargadas.</p>"
+    today = pd.Timestamp.today().normalize()
+    pend = [j for j in JJ if any(r["real"] is None for r in j["filas"]) and pd.Timestamp(j["fecha"]) >= today - pd.Timedelta(days=3)]
+    default = (pend[0] if pend else JJ[-1])["fecha"]
+    opts = "".join(f"<option value='{j['fecha']}'{' selected' if j['fecha'] == default else ''}>{e(_day_label(pd.Timestamp(j['fecha'])))}</option>" for j in JJ)
+    blocks = []
+    for j in JJ:
+        mia = (j["mia"] or {}).get("columnas", [None])[0] if j["mia"] else None
+        trs, ok_n, tot, my_ok = "", 0, 0, 0
+        for r in j["filas"]:
+            pl = r["n"] == 15
+            cells = ""
+            for i, k in enumerate("1X2"):
+                v = r["p"][i] if r["p"] else None
+                cls = ("sel " if r["signo"] and k in r["signo"] and not pl else "") + ("real" if r["real"] == k else "")
+                cells += f"<td class='qc {cls}'><span>{k}</span>{pct(v) if v is not None else ''}</td>"
+            res = (f"{r['goles'][0]}-{r['goles'][1]}" if r.get("goles") and r["goles"][0] is not None else "")
+            hit = ""
+            if r["real"] and r["signo"] and not pl:
+                tot += 1
+                ok = r["real"] in r["signo"]
+                ok_n += ok
+                hit = f"<span class='qh {'y' if ok else 'n'}'>{'✓' if ok else '✗'}</span>"
+            mine = ""
+            if mia and not pl and r["n"] <= len(mia):
+                ms = mia[r["n"] - 1]
+                mok = r["real"] in ms if r["real"] else None
+                my_ok += bool(mok)
+                mine = f"<td class='qm{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</td>"
+            elif mia:
+                mine = "<td class='qm'></td>"
+            trs += (f"<tr class='{'pleno' if pl else ''}'><td class='qn'>{'P15' if pl else r['n']}</td>"
+                    f"<td class='qt'>{crests.img(r['local'], 18)}<span>{e(r['local'])}</span></td>"
+                    f"<td class='qt'>{crests.img(r['visitante'], 18)}<span>{e(r['visitante'])}</span></td>"
+                    f"{cells}<td class='qr'>{e(res)}<b>{e(r['real'] or '')}</b>{hit}</td>{mine}</tr>")
+        jug = sum(1 for r in j["filas"][:14] if r["real"])
+        head = (f"<div class='qsum'><div><b>{ok_n}<small>/{tot}</small></b><span>nuestro boleto</span></div>"
+                + (f"<div><b>{my_ok}<small>/{jug}</small></b><span>tu quiniela</span></div>" if mia else "")
+                + f"<div><b>{jug}<small>/14</small></b><span>partidos jugados</span></div></div>") if jug else ""
+        note = "" if j["con_tablero"] else "<p class='note'>Signos sugeridos con las probabilidades de cada partido (en esta jornada no se preparó tablero).</p>"
+        blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>{head}
+<div class="tbl-wrap"><table class="qtab2"><thead><tr><th>#</th><th class="l">Local</th><th class="l">Visitante</th><th>1</th><th>X</th><th>2</th><th>Resultado</th>{'<th>Tú</th>' if mia else ''}</tr></thead><tbody>{trs}</tbody></table></div>{note}</div>""")
+    nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
+<select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div>"""
+    return nav + "".join(blocks)
+
+
 def build() -> str:
+    from . import quiniela_src
+    from .report import JORNADAS_JS
+    quiniela_src.fetch(verbose=False)
     W = quiniela.weeks()
     cur = W[0] if W else None
-    if cur:
+    mine = ""
+    if cur and pd.Timestamp(cur["fecha"]) >= pd.Timestamp.today().normalize() - pd.Timedelta(days=1):
         B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
-        head = f"Jornada {B.get('jornada') or '–'} · {cur['fecha']}"
-        com = (f"<div class='panel'><h3>Comentario del analista</h3><p class='an-p'>{e(T['comentario'])}</p></div>" if T and T.get("comentario") else "")
-        body = (f"<section><div class='sec-head'><h2>Tablero de la jornada</h2></div>{board_html(B, A)}</section>"
-                f"<section><div class='sec-head'><h2>Tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}{com}"
-                f"{ticket_html(B, A, T) if T else ''}{upload_html()}</section>")
-    else:
-        head = "Sin jornada cargada"
-        body = ("<section><p class='note'>La lista oficial de la jornada se carga el viernes por la mañana (tarea automática). "
-                "Entonces aparecerá aquí el tablero con los 15 partidos, los 4 dobles, el Pleno al 15 y el formulario para marcar tu "
-                "quiniela. Mientras, puedes subirla como foto o texto.</p>" + upload_html() + "</section>")
+        mine = f"<section><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>"
+    body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
+            f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")
     page = f"""<title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +306,22 @@ def build() -> str:
 #q-up textarea {{ width: 100%; font: 14px var(--mono); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
 .qtab td.qr {{ text-decoration: underline; }}
+.qsum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 10px; }}
+.qsum div {{ padding: 10px 14px; display: grid; }} .qsum div + div {{ border-left: 1px solid var(--line); }}
+.qsum b {{ font: 700 30px/1 var(--display); color: var(--navy); }} .qsum b small {{ font-size: 16px; color: var(--muted); }}
+.qsum span {{ font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
+.qtab2 td, .qtab2 th {{ padding: 7px 8px; }} .qtab2 th {{ text-align: center; }} .qtab2 th.l {{ text-align: left; }}
+.qtab2 .qn {{ font: 700 14px var(--display); color: var(--navy); width: 38px; text-align: center; }}
+.qtab2 .qt {{ text-align: left; white-space: nowrap; }} .qtab2 .qt span {{ margin-left: 6px; font-weight: 500; }} .qtab2 .qt .cr {{ vertical-align: -4px; }}
+.qtab2 .qc {{ width: 62px; text-align: center; font: 500 13px var(--display); color: var(--muted); border-left: 1px solid var(--line); }}
+.qtab2 .qc span {{ display: block; font-size: 10px; color: var(--muted); }}
+.qtab2 .qc.sel {{ background: #e6eef8; color: var(--navy); font-weight: 700; }}
+.qtab2 .qc.real {{ box-shadow: inset 0 -3px 0 var(--navy); color: var(--fg); }}
+.qtab2 .qr {{ text-align: center; white-space: nowrap; font: 500 13px var(--display); }} .qtab2 .qr b {{ margin-left: 6px; font-size: 15px; color: var(--navy); }}
+.qtab2 .qh {{ margin-left: 6px; font-weight: 700; }} .qtab2 .qh.y {{ color: var(--good); }} .qtab2 .qh.n {{ color: var(--bad); }}
+.qtab2 .qm {{ text-align: center; font: 700 14px var(--display); }} .qtab2 .qm.y {{ color: var(--good); }} .qtab2 .qm.n {{ color: var(--bad); text-decoration: line-through; }}
+.qtab2 tr.pleno td {{ border-top: 2px solid var(--navy); }}
+.jh .jnav {{ margin-left: auto; }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
@@ -204,16 +338,10 @@ def build() -> str:
   </div>
 </header>
 <div class="wrap"><div id="inicio"><div class="view">
-<div class="pagehead">
-  <div><span class="eyebrow">Quiniela · {e(head)}</span><h1>Quiniela</h1></div>
-  <div class="meta"><span>Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span></div>
-  <p class="note" style="flex-basis:100%">Los 15 partidos de la jornada con las probabilidades de los análisis de Primera y Segunda, y el análisis de tu quiniela.</p>
-</div>
+<div class="jh"><h1>Quiniela</h1></div>
 {body}
-{upcoming_html() if not cur or pd.Timestamp(cur['fecha']) < pd.Timestamp.today().normalize() else ''}
-<section><div class="sec-head"><h2>Historial</h2><p>Aciertos de cada jornada (sobre los partidos jugados).</p></div>{history_html(W)}</section>
 </div></div></div>
-{QJS}"""
+{JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     return str(OUT)

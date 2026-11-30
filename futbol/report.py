@@ -1275,8 +1275,7 @@ def match_views(res) -> tuple[str, str]:
         lu_status = res.get("lineups", {}).get(r.match_id)
         confirmed = r.match_id in LAST.get("lineups", {})
         ko_iso = k.tz_convert("UTC").isoformat() if k is not None and k is not pd.NaT else ""
-        pp_state = (f"Prepartido calculado a las {run_es} con el once confirmado" if confirmed
-                    else f"Pronóstico de las {run_es} con el once probable · el oficial sale ~1 h antes")
+        pp_state = ("Con el once confirmado" if confirmed else "Con el once probable")
         doc = res.get("analyst", {}).get(r.match_id)
         sp = safe[safe.match_id == r.match_id]
         fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
@@ -1595,8 +1594,7 @@ def reviewed_html(r) -> str:
     from . import analyst
     c = analyst.load_cronica(r.match_id) if r.played else None
     if c:
-        when = pd.Timestamp(c.get("created_at")).tz_convert("Europe/Madrid") if c.get("created_at") else None
-        return f"<p class='pp-state ok'>Revisado{f' el {when:%d/%m a las %H:%M}' if when is not None else ''}</p>"
+        return ""
     return (f'<div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" '
             f'data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button>'
             f'<span class="pp-msg" role="status" aria-live="polite"></span></div>')
@@ -1642,8 +1640,7 @@ def cronica_html(r) -> str:
   {_md(c.get("cronica", ""))}
   {('<h4 class="an-h">Se cumplió</h4><ul class="reading">' + li(c.get('acertamos'), '✓', 'v2') + '</ul>') if c.get('acertamos') else ''}
   {('<h4 class="an-h">No se cumplió</h4><ul class="reading">' + li(c.get('fallamos'), '✗', 'v0') + '</ul>') if c.get('fallamos') else ''}
-  <p class="note">Un partido es una muestra de uno: aciertos o fallos aislados no demuestran si el método funciona; eso solo se ve
-  con muchas jornadas (sección «¿Estamos mejorando?»). Escrita tras el partido · sellada {e(c.get('created_at', '')[:16].replace('T', ' '))} UTC</p></div>"""
+</div>"""
 
 
 def lessons_html(r) -> str:
@@ -2635,9 +2632,7 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None) -> str:
         cls = {"acierto": "res-win", "fallo": "res-lose"}.get(getattr(r, "estado", ""), "nd")
         real = f" <span class='nd'>(real: {e(str(r.real))})</span>" if r is not None and r.real is not None else ""
         lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· confianza {pct(t['confianza'])}</span>{real}</li>")
-    sello = doc.get("sha256", "")[:12]
-    return (f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Tesis comprobables</h4><ul class='news'>{''.join(lis)}</ul>"
-            f"<p class='note'>Previa emitida {e(doc.get('created_at', '')[:16].replace('T', ' '))} UTC · sello {e(sello)}…</p>")
+    return f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Tesis comprobables</h4><ul class='news'>{''.join(lis)}</ul>"
 
 
 def analyst_record_html(au) -> str:
