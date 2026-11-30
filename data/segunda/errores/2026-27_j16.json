@@ -1,0 +1,215 @@
+{
+ "jornada": 16,
+ "temporada": "2026-27",
+ "partidos": 10,
+ "con_prediccion_real": 3,
+ "resultado": {
+  "favorito_gana": 6,
+  "esperado_fav": 4.884749149703671,
+  "sorpresas": [
+   {
+    "partido": "Real Oviedo - Celta B",
+    "marcador": "2-2",
+    "p": 0.2168019893206838
+   }
+  ]
+ },
+ "fallos_grandes": [
+  {
+   "partido": "Eldense - Girona",
+   "stat": "Tiros a puerta local",
+   "esperado": 4.3,
+   "real": 13.0,
+   "z": 4.2
+  },
+  {
+   "partido": "Eldense - Girona",
+   "stat": "Tiros local",
+   "esperado": 14.4,
+   "real": 30.0,
+   "z": 3.5
+  },
+  {
+   "partido": "Real Oviedo - Celta B",
+   "stat": "Tiros a puerta visitante",
+   "esperado": 3.7,
+   "real": 10.0,
+   "z": 3.3
+  },
+  {
+   "partido": "Albacete - Tenerife",
+   "stat": "Córners visitante",
+   "esperado": 4.0,
+   "real": 10.0,
+   "z": 2.8
+  },
+  {
+   "partido": "Granada - Ceuta",
+   "stat": "Faltas totales",
+   "esperado": 28.3,
+   "real": 42.0,
+   "z": 2.6
+  },
+  {
+   "partido": "Real Oviedo - Celta B",
+   "stat": "Córners visitante",
+   "esperado": 3.7,
+   "real": 9.0,
+   "z": 2.6
+  },
+  {
+   "partido": "Albacete - Tenerife",
+   "stat": "Goles local",
+   "esperado": 1.3,
+   "real": 4.0,
+   "z": 2.3
+  },
+  {
+   "partido": "Eldense - Girona",
+   "stat": "Goles local",
+   "esperado": 0.9,
+   "real": 3.0,
+   "z": 2.1
+  },
+  {
+   "partido": "Granada - Ceuta",
+   "stat": "Córners local",
+   "esperado": 4.7,
+   "real": 0.0,
+   "z": -2.0
+  }
+ ],
+ "fallos_grandes_esperados": 5.0,
+ "fallos_grandes_n": 9,
+ "sesgos": [
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": -0.9774851679411698,
+   "temporada": 0.25834753438398944,
+   "n": 172,
+   "t": 2.1136672567365475,
+   "rel": 0.09039668417015687,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": 0.8459693368389127,
+   "temporada": 0.1746447275637258,
+   "n": 172,
+   "t": 1.7940812018202952,
+   "rel": 0.12414761004734859,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": 0.13484569829600304,
+   "temporada": 0.19014560809094042,
+   "n": 172,
+   "t": 1.6129466016491778,
+   "rel": 0.07653973953515579,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": 0.7918524352849785,
+   "temporada": 0.5459262702074823,
+   "n": 172,
+   "t": 1.5661534287621075,
+   "rel": 0.04895432204375488,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": 0.6681792195574587,
+   "temporada": 0.22381553034616364,
+   "n": 172,
+   "t": 1.228898615327562,
+   "rel": 0.04697510196424386,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": 1.0389058167334522,
+   "temporada": 0.39329821561291717,
+   "n": 172,
+   "t": 1.0228791932626784,
+   "rel": 0.014524837894495005,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": 0.6743186205317911,
+   "temporada": 0.3694996453124308,
+   "n": 172,
+   "t": 0.9451050162332628,
+   "rel": 0.02599932148536587,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": -0.06601903396724326,
+   "temporada": 0.07024337909885621,
+   "n": 172,
+   "t": 0.923399501148071,
+   "rel": 0.06463717905009797,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": 1.7028149821821121,
+   "temporada": 0.1171184459466448,
+   "n": 172,
+   "t": 0.6555782391431795,
+   "rel": 0.028219113126689458,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": 0.786580908290943,
+   "temporada": 0.09954088603164984,
+   "n": 172,
+   "t": 0.6275363235608178,
+   "rel": 0.02659045140299098,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": -1.3574218017841566,
+   "temporada": -0.0831953366333644,
+   "n": 172,
+   "t": -0.3712000335446039,
+   "rel": -0.015771460958909658,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {},
+ "conclusiones": [
+  "De los 10 partidos, 3 tienen predicción real guardada antes del inicio; el resto se evalúa con el backtest (también sin ver el resultado).",
+  "Favorito: ganó 6 de 10 (lo esperable era 4.9).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 9, frente a 5.0 esperables por azar.",
+  "A vigilar: tarjetas visitante +0.26 por partido (+9%, t = 2.1, 172 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, tarjetas visitante (+0.26 por partido, t = 2.1, 172 partidos)."
+ ]
+}

@@ -911,14 +911,38 @@ ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-ins
 .np-cb { height: 5px; background: #edf1f5; } .np-cb i { display: block; height: 100%; background: var(--navy); }
 .np-c.lv-lo .np-cb i { background: var(--bad); } .np-c.lv-md .np-cb i { background: var(--warn); } .np-c.lv-hi .np-cb i { background: var(--good); }
 .np-c small { font-size: 12px; color: var(--muted); }
+/* Dinamismo: respuesta al toque, tarjetas que se elevan, transición al cambiar de vista */
+button, .pp-btn, .go-tab, .qb, .bx, .appbar a, .fnav button, .jnav button, .seg-tabs button, .legal summary, .vid, .q-file {
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .18s ease; }
+button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { transform: scale(.96); }
+.fx, .mrow, .tile, .rc, .nw, .gs, .tb, .ptpick, .quin, .np-c, .dl-card, .pr-card, .rg-card, .qrow.lk, .q-up1, .lab-top {
+  transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease, background-color .15s ease; }
+@media (hover: hover) {
+  .fx:hover, .mrow:hover, .rc:hover, .nw:hover, .gs:hover, .tb:hover, .np-c:hover, .qrow.lk:hover, .vid:hover {
+    transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 32, 52, .12); }
+  .tile:hover, .ptpick:hover, .quin:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 32, 52, .22); }
+  .vid:hover .vp { transform: scale(1.08); } .vid .vp { transition: transform .18s ease; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view:not([hidden]), .ftab:not([hidden]), .jd:not([hidden]), section.detail:not([hidden]), #arch-detail > * {
+    animation: labIn .3s ease-out both; }
+  @keyframes labIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+.lab-top { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 44px; height: 44px; border: 0; border-radius: 50% !important;
+  background: var(--navy); color: #fff; font: 700 20px/44px var(--display); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+.lab-top.on { opacity: 1; transform: none; pointer-events: auto; } .lab-top:hover { background: #1a3550; }
 /* Pie común y aviso legal */
 .sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .sitef p { margin: 0; }
-.legal { margin-top: 6px; } .legal summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.legal { margin-top: 6px; } .legal summary { cursor: pointer; list-style: none; display: inline-flex; gap: 6px; align-items: center; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .lg-b { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 22px; margin-top: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); }
 .lg-b h4 { margin: 0 0 4px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--fg); }
 .lg-b p { margin: 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; } .lg-b a { color: var(--navy); }
 .lg-b > div { grid-column: span 2; } .lg-b > div:nth-child(n+4) { grid-column: span 3; } .lg-b .lg-d { grid-column: 1 / -1; font-size: 12px !important; }
+.legal summary::-webkit-details-marker { display: none; } .legal summary::before { content: "+"; font-size: 15px; width: 14px; }
+.legal[open] summary::before { content: "–"; }
+.lg-b .lg-anx { grid-column: 1 / -1 !important; border-top: 1px solid var(--line); padding-top: 10px; } .lg-b .lg-anx p { margin: 0 0 6px; font-size: 12px !important; }
 @media (max-width: 760px) { .lg-b { grid-template-columns: 1fr; } .lg-b > div, .lg-b > div:nth-child(n+4) { grid-column: auto; } }
 /* Resumen en vídeo (canal oficial de LaLiga) */
 .vid { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); }
@@ -1433,6 +1457,48 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -
             f'<span class="tq h"><span class="nm"><b>{e(home)}</b>{form_of(home, date)}</span>{crests.img(home, 24)}</span>'
             f'<span class="mid">{mid}</span>'
             f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
+
+
+def fill_played_jornadas(matches: pd.DataFrame) -> int:
+    """Completa cada jornada del navegador con TODOS sus partidos jugados: los que no tienen ficha propia
+    (sin predicción en vivo guardada) abren la ficha del archivo, que trae resultado, pronóstico y vídeo."""
+    import urllib.parse
+    from .recap import kickoff_utc
+    if not JD:
+        return 0
+    cur = matches[matches.played].season.max()
+    have = {x["info"]["mid"] for J in JD.values() for x in J["up"] + J["done"] if x.get("info")}
+    have |= {x.get("mid") for J in JD.values() for x in J["done"] if x.get("mid")}
+    md = pd.to_numeric(matches.matchday, errors="coerce")
+    m = matches[(matches.season == cur) & matches.played & md.isin(list(JD)) & ~matches.match_id.isin(have)].copy()
+    if m.empty:
+        return 0
+    m["ko"] = kickoff_utc(m).to_numpy()
+    ko = pd.to_datetime(m.ko, utc=True).dt.tz_convert("Europe/Madrid")
+    # lo que dimos antes del partido: la predicción en vivo emitida antes del inicio o, si no la hubo, la simulada
+    ids = ",".join("'" + x.replace("'", "''") + "'" for x in m.match_id)
+    q = db.query(f"SELECT match_id, outcome, value, kind, created_at FROM predictions WHERE model='blend' AND market='1X2' AND match_id IN ({ids})")
+    P = {}
+    if not q.empty:
+        kmap = dict(zip(m.match_id, pd.to_datetime(m.ko, utc=True)))
+        q["t"] = pd.to_datetime(q.created_at, utc=True, errors="coerce")
+        q = q[(q.kind != "live") | (q.t < q.match_id.map(kmap))]
+        q["rk"] = (q.kind == "live").astype(int)
+        q = q.sort_values(["rk", "created_at"]).groupby(["match_id", "outcome"]).tail(1)
+        for mid, g in q.groupby("match_id"):
+            d = dict(zip(g.outcome.astype(str), g.value))
+            v = (d.get("H", d.get("1")), d.get("D", d.get("X")), d.get("A", d.get("2")))
+            if all(x is not None for x in v):
+                t = sum(v)
+                P[mid] = tuple(x / t for x in v)
+    for r, k in zip(m.itertuples(), ko):
+        sid = "a/" + urllib.parse.quote(r.match_id)
+        sc = (int(r.fthg), int(r.ftag))
+        JD[int(r.matchday)]["done"].append({"ko": k, "mid": r.match_id,
+                                            "info": {"home": r.home, "away": r.away, "p": P.get(r.match_id), "mid": r.match_id,
+                                                     "sid": sid, "ko": k, "score": sc},
+                                            "html": fx_row(sid, f"{k:%H:%M}", r.home, r.away, None, r.date, score=sc)})
+    return len(m)
 
 
 def apuestas_html(res: dict) -> str:
@@ -2528,12 +2594,12 @@ MARCAS = ("Escudos de los clubes y logotipos de las competiciones: imágenes de 
           "para identificarlos. Proyecto independiente, sin relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado ni los clubes.")
 
 
-def legal_html() -> str:
-    """Aviso legal y privacidad (el mismo en todas las páginas, desplegable al pie)."""
+def legal_html(anexo: str = "") -> str:
+    """Aviso legal y privacidad (el mismo en todas las páginas, desplegable al pie). `anexo`: créditos de la página."""
     tit = f" de {e(config.TITULAR)}" if config.TITULAR else ""
     con = (f" Contacto: {e(config.CONTACTO)}." if config.CONTACTO else "")
     borrar = ("escribe al contacto de arriba" if config.CONTACTO else "pídeselo a quien te compartió esta página")
-    return f"""<details class="legal" id="aviso-legal"><summary>Aviso legal y privacidad</summary><div class="lg-b">
+    return f"""<details class="legal" id="aviso-legal"><summary>Aviso legal, privacidad y créditos</summary><div class="lg-b">
 <div><h4>Quién está detrás</h4><p>El Laboratorio es un proyecto personal y sin ánimo de lucro{tit}.{con} No es una casa de apuestas: no acepta
 apuestas, no vende pronósticos ni cobra por nada. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ninguna
 casa de apuestas ni ningún club.</p></div>
@@ -2550,15 +2616,52 @@ de LaLiga en YouTube. {MARCAS} Fotos de estadios: Wikimedia Commons, con el auto
 claude.ai (Anthropic), que trata los datos de acceso según su propia política de privacidad. Si en la Quiniela guardas tus signos o subes la
 foto o el texto de un boleto, se guarda en la propia página para analizarlo y lo puede ver quien tenga acceso a ella: no incluyas datos
 personales. Para borrar algo, {borrar}.</p></div>
+<div class="lg-anx"><h4>Anexo: créditos de esta página</h4>{anexo}</div>
 <p class="lg-d">Última revisión: {LEGAL_REVISION}.</p></div></details>"""
+
+
+DYN_JS = r"""<script>
+(() => {   // dinamismo común: barras que se llenan al aparecer, cifras que cuentan, botón «Arriba»
+  const top = document.createElement("button");
+  top.type = "button"; top.className = "lab-top"; top.setAttribute("aria-label", "Volver arriba"); top.textContent = "↑";
+  top.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
+  document.body.appendChild(top);
+  addEventListener("scroll", () => top.classList.toggle("on", scrollY > 700), {passive: true});
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const bars = [...document.querySelectorAll("i[style*='width'], span[style*='width']")]
+    .filter(el => /(^|;)\s*width:\s*[\d.]+%/.test(el.getAttribute("style") || ""));
+  const io = new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target; io.unobserve(el);
+    if (el.dataset.w) {
+      el.style.transition = "width .8s cubic-bezier(.22,.8,.24,1)";
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = el.dataset.w; }));
+    } else if (el.dataset.n) {
+      const fin = el.dataset.n, [ent, dec = ""] = fin.split(","), tgt = parseFloat(ent + "." + (dec || "0")), d = dec.length;
+      const suf = el.dataset.s || "", t0 = performance.now(), T = 700;
+      const step = t => { const k = Math.min(1, (t - t0) / T), v = tgt * (1 - Math.pow(1 - k, 3));
+        el.textContent = (d ? v.toFixed(d).replace(".", ",") : Math.round(v)) + suf; if (k < 1) requestAnimationFrame(step); else el.textContent = fin + suf; };
+      requestAnimationFrame(step);
+    }
+  }), {threshold: 0.2});
+  bars.forEach(el => { el.dataset.w = el.style.width; el.style.width = "0"; io.observe(el); });
+  document.querySelectorAll(".stat .v, .qa-s b, .np-m b, .pk-p, .tl-b, .hdr").forEach(el => {
+    if (el.children.length) return;
+    const m = (el.textContent || "").trim().match(/^(\d{1,4}(?:,\d{1,2})?)(\s?%)?$/);
+    if (!m || m[1] === "0") return;
+    el.dataset.n = m[1]; el.dataset.s = m[2] || ""; io.observe(el);
+  });
+})();
+</script>"""
 
 
 def site_footer(fuentes: str) -> str:
     """Pie común: fuentes de la página, marcas, créditos de fotos, juego responsable y aviso legal."""
     fc = fotos_credits()
-    return (f"<footer class='sitef'><p>{fuentes}</p><p>{MARCAS}</p>{f'<p>{fc}</p>' if fc else ''}"
-            "<p>Son estimaciones de probabilidad, no certezas. Solo mayores de 18 años: apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>"
-            f"{legal_html()}</footer>")
+    anexo = f"<p>{fuentes}</p><p>{MARCAS}</p>" + (f"<p>{fc}</p>" if fc else "")
+    return ("<footer class='sitef'><p>Son estimaciones de probabilidad, no certezas. Solo mayores de 18 años: apuesta con "
+            "responsabilidad y solo lo que puedas permitirte perder.</p>"
+            f"{legal_html(anexo)}</footer>" + DYN_JS)
 
 
 def fotos_credits() -> str:
@@ -4005,6 +4108,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     try:   # navegador de jornadas, análisis de cada jornada y balance acumulado
         from . import jornadas as _jor
         _R = _jor.records(matches, res.get("autopsy"))
+        fill_played_jornadas(matches)
         jnav_html, bal_html = jornadas_html(_R)
     except Exception as ex:
         print(f"[aviso] jornadas: {ex}")
