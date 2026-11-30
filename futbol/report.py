@@ -642,7 +642,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sc-g i + span { mix-blend-mode: normal; }
 .sc-n { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #edf0f3; padding-top: 8px; }
 .sc-n small { display: block; font-size: 11px; color: var(--muted); } .sc-n b { font: 700 18px var(--display); }
-.sc-card .mine { justify-content: flex-start; }
+.sc-q { font-size: 13px; color: var(--muted); border-top: 1px solid #edf0f3; padding-top: 8px; } .sc-q b { font: 700 17px var(--display); color: var(--fg); margin: 0 2px; }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -788,18 +788,13 @@ def safe_card(x, home: str, away: str, mid: str = "", with_input: bool = True, h
     elif sel == "No" and cat:
         sel, cat = "No: " + cat[:1].lower() + cat[1:], "No"
     cat = "" if cat in ("Sí", "No") else cat
-    real = x.odds_src == "real"
-    ok = float(x.odds) >= float(x.fair)
-    verdict = ("<span class='sc-v ok'>Compensa</span>" if ok else "<span class='sc-v no'>No compensa</span>")
     who = (f"<span class='sc-m'>{crests.img(home, 18)}{e(home)} – {e(away)}{crests.img(away, 18)}</span>" if href else "")
     tag_ = "a" if href else "div"
     hr_ = f" href='{e(href)}'" if href else ""
-    return (f"<{tag_} class='sc-card{' lk' if href else ''}'{hr_}>{who}<div class='sc-top'><span class='sc-cat'>{e(cat)}</span>{verdict}</div>"
+    return (f"<{tag_} class='sc-card{' lk' if href else ''}'{hr_}>{who}<div class='sc-top'><span class='sc-cat'>{e(cat)}</span></div>"
             f"<b class='sc-sel'>{e(sel)}</b>"
             f"<div class='sc-g'><i style='width:{100 * float(x.prob):.0f}%'></i><span>{pct(x.prob)}</span></div>"
-            f"<div class='sc-n'><div><small>Cuota mínima</small><b>{_c(float(x.fair))}</b></div>"
-            f"<div><small>{'Cuota real' if real else 'Cuota estimada'}</small><b>{_c(float(x.odds))}</b></div></div>"
-            + (_mine(x.prob, True, mid, lab, b365.family(x.market), 1.0, x.odds) if with_input else "") + f"</{tag_}>")
+            f"<div class='sc-q'>Juega si te pagan <b>{_c(float(x.fair))}</b> o más</div></{tag_}>")
 
 
 def _sel_label(market, outcome):
@@ -2090,6 +2085,15 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                       (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else "")), lh_, la_, side_html, attrs, link) + foot_html
 
 
+def fotos_credits() -> str:
+    from . import fotos
+    c = fotos.load()
+    if not c:
+        return ""
+    return "Fotos de estadios (Wikimedia Commons): " + "; ".join(
+        f"{e(fotos.STADIUM.get(t, (t,))[0].replace(' (2013)', '').replace(' (Getafe)', ''))}, {e(v['autor'])} ({e(v['lic'])})" for t, v in sorted(c.items())) + "."
+
+
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
                link: bool = False, big: bool = False) -> str:
     """Cabecera de partido sobre la foto real del estadio del local (o el color de su equipación si no hay foto)."""
@@ -2105,7 +2109,7 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
            f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
            f"<div class='ph-mid'>{mid}</div>"
            f"<div class='ph-t'>{crests.img(away, 76)}<b>{e(away)}</b>{f'<em>{la}</em>' if la else ''}</div></div>"
-           f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}{credit}</div>")
+           f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}</div>")
     return (f"<div class='ph-hero{' lnk' if link else ''}{' big' if big else ''}{' noside' if not side else ''}'{attrs}>{img}"
             + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
 
@@ -2173,9 +2177,7 @@ def pick_of_day(prev: list) -> str:
     b = best_bet([x[5] for x in up])
     if not b:
         return ""
-    book = "cuota real" if b["real"] else "cuota estimada"
-    sub = (f"cuota mínima {_c(b['fair'])} · {book} {_c(b['odds'])}" if b["value"]
-           else f"no compensa: {book} {_c(b['odds'])} y haría falta {_c(b['fair'])} o más")
+    sub = f"juega si te pagan {_c(b['fair'])} o más"
     return (f"<a class='potd' href='#{b['sid']}'><span class='pl'>{'Nuestra apuesta de la jornada' if b['value'] else 'Lo más probable de la jornada'}</span>"
             f"<span class='pv'><b>{e(b['label'])}</b> · {e(b['home'])} – {e(b['away'])}</span>"
             f"<span class='pp'>{pct(b['prob'])}<small>{e(sub)}</small></span></a>")
@@ -2481,7 +2483,7 @@ def match_views(res) -> tuple[str, str]:
   </div>
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel"><h3>Mercados más seguros</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
-    <p class="note">«Cuota mínima»: por debajo de ella, a la larga se pierde. «Compensa» si la cuota de mercado la iguala o la supera.</p></div>
+    <p class="note">Por debajo de esa cuota, a la larga se pierde dinero aunque se acierte a menudo.</p></div>
     <div class="panel"><h3>Combinadas del partido · cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
   </div>
@@ -2499,12 +2501,7 @@ STAKE_W = {"Muy conservadora": 1.0, "Conservadora": 1.0, "Equilibrada": 0.5, "Am
 
 
 def _mine(p: float, compact: bool = False, mid: str = "", sel: str = "", fam: str = "", w: float = 1.0, o: float = 0.0) -> str:
-    """Casilla «tu cuota»: el usuario escribe la cuota de bet365 y ve si compensa (se guarda para que el
-    modelo aprenda el margen de bet365)."""
-    return (f'<span class="mine{" compact" if compact else ""}" data-p="{p:.4f}" data-mid="{e(mid)}" data-sel="{e(sel)}" '
-            f'data-fam="{e(fam)}" data-w="{w}" data-o="{o:.2f}"><label><span>{"Tu cuota" if compact else "Tu cuota en la casa"}</span>'
-            f'<input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" '
-            f'aria-label="Tu cuota"></label><output></output></span>')
+    return ""   # sin casilla para apuntar cuotas (decisión del usuario)
 
 
 def _leg_x(key: str) -> str:
@@ -3261,7 +3258,7 @@ JS = r"""
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">@ ${o.odds.toFixed(2)}</span><span class="sub">probabilidad ${pct(o.prob)} · cuota justa ${(1 / o.prob).toFixed(2)}</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
-    <span class="mine" data-p="${o.prob}" data-w="${o.prob >= 0.5 ? 1 : 0.5}" data-o="${o.odds}" data-mid="${esc(ctx.mid || "")}" data-fam="${esc(ctx.fam || "")}" data-sel="${esc(o.legs.map(l => l[0]).join(" + "))}"><label><span>Tu cuota en la casa</span><input type="text" inputmode="decimal" autocomplete="off" placeholder="cuota" aria-label="Tu cuota"></label><output></output></span>`;
+    `;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
   const exHtml = (box, ex, redraw) => {
     box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
@@ -3587,7 +3584,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 {"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
 <footer>
   <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
-  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Fotos de estadios: Wikimedia Commons (licencias libres, autor en cada foto).</p>
+  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. {fotos_credits()}</p>
   <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
 </footer>
 </div>
