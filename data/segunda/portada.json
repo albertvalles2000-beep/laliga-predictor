@@ -1,0 +1,305 @@
+{
+ "md": 16,
+ "featured": {
+  "home": "Castellón",
+  "away": "Eibar",
+  "mid": "2026-27_Castellón_Eibar",
+  "sid": "p-2026-27-castellon-eibar",
+  "ko": "2026-12-09 21:00:00+01:00",
+  "score": null,
+  "p": [
+   0.5328968769210553,
+   0.24437171523268447,
+   0.2227314078462603
+  ]
+ },
+ "rows": [
+  {
+   "home": "Real Oviedo",
+   "away": "Celta B",
+   "mid": "2026-27_RealOviedo_CeltaB",
+   "sid": "p-2026-27-realoviedo-celtab",
+   "ko": "2026-11-30 20:30:00+01:00",
+   "score": null,
+   "p": [
+    0.6246630823222296,
+    0.2072450840282146,
+    0.16809183364955582
+   ]
+  },
+  {
+   "home": "Andorra",
+   "away": "Mallorca",
+   "mid": "2026-27_Andorra_Mallorca",
+   "sid": "p-2026-27-andorra-mallorca",
+   "ko": "2026-12-09 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.32271768925263533,
+    0.26115650551426733,
+    0.41612580523309717
+   ]
+  },
+  {
+   "home": "Castellón",
+   "away": "Eibar",
+   "mid": "2026-27_Castellón_Eibar",
+   "sid": "p-2026-27-castellon-eibar",
+   "ko": "2026-12-09 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5328968769210553,
+    0.24437171523268447,
+    0.2227314078462603
+   ]
+  },
+  {
+   "home": "Granada",
+   "away": "Tenerife",
+   "mid": "2026-27_Granada_Tenerife",
+   "sid": "p-2026-27-granada-tenerife",
+   "ko": "2026-12-09 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5350227443696134,
+    0.25217552305689545,
+    0.21280173257349128
+   ]
+  },
+  {
+   "home": "Almería",
+   "away": "Sporting Gijón",
+   "mid": "2026-27_Almería_SportingGijón",
+   "sid": "p-2026-27-almeria-sportinggijon-final",
+   "ko": "2026-11-29 21:00:00+01:00",
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.5595480893420673,
+    0.23063386235308436,
+    0.20981804830484815
+   ]
+  },
+  {
+   "home": "Cádiz",
+   "away": "Córdoba",
+   "mid": "2026-27_Cádiz_Córdoba",
+   "sid": "p-2026-27-cadiz-cordoba-final",
+   "ko": "2026-11-29 18:30:00+01:00",
+   "score": [
+    1,
+    3
+   ],
+   "p": [
+    0.2907470811325391,
+    0.22308802752097845,
+    0.48616489134648266
+   ]
+  }
+ ],
+ "prev": [],
+ "pick": {
+  "label": "Fijo: 1",
+  "home": "Real Oviedo",
+  "away": "Celta B",
+  "prob": 0.6246630823222296
+ },
+ "table": [
+  {
+   "team": "Almería",
+   "pj": 16,
+   "pts": 38,
+   "dg": 17,
+   "gf": 30,
+   "form": "EGGGG"
+  },
+  {
+   "team": "Castellón",
+   "pj": 15,
+   "pts": 34,
+   "dg": 21,
+   "gf": 26,
+   "form": "GEGGE"
+  },
+  {
+   "team": "Granada",
+   "pj": 15,
+   "pts": 30,
+   "dg": 9,
+   "gf": 25,
+   "form": "GGGEG"
+  },
+  {
+   "team": "Girona",
+   "pj": 16,
+   "pts": 27,
+   "dg": 11,
+   "gf": 28,
+   "form": "PPGGP"
+  },
+  {
+   "team": "Eibar",
+   "pj": 15,
+   "pts": 27,
+   "dg": 9,
+   "gf": 26,
+   "form": "PEEPG"
+  },
+  {
+   "team": "Burgos",
+   "pj": 16,
+   "pts": 27,
+   "dg": 1,
+   "gf": 21,
+   "form": "EGPGP"
+  },
+  {
+   "team": "Córdoba",
+   "pj": 16,
+   "pts": 26,
+   "dg": 5,
+   "gf": 31,
+   "form": "EGEGG"
+  },
+  {
+   "team": "Las Palmas",
+   "pj": 16,
+   "pts": 26,
+   "dg": 2,
+   "gf": 25,
+   "form": "GGPGG"
+  },
+  {
+   "team": "Mallorca",
+   "pj": 15,
+   "pts": 25,
+   "dg": 8,
+   "gf": 18,
+   "form": "EGEEE"
+  },
+  {
+   "team": "Sporting Gijón",
+   "pj": 16,
+   "pts": 23,
+   "dg": -4,
+   "gf": 16,
+   "form": "GPEPP"
+  },
+  {
+   "team": "Valladolid",
+   "pj": 16,
+   "pts": 22,
+   "dg": 3,
+   "gf": 26,
+   "form": "GGPEG"
+  },
+  {
+   "team": "Real Oviedo",
+   "pj": 15,
+   "pts": 21,
+   "dg": -1,
+   "gf": 20,
+   "form": "EPGPP"
+  },
+  {
+   "team": "Sabadell",
+   "pj": 16,
+   "pts": 20,
+   "dg": -1,
+   "gf": 13,
+   "form": "PEPEE"
+  },
+  {
+   "team": "Eldense",
+   "pj": 16,
+   "pts": 20,
+   "dg": -5,
+   "gf": 18,
+   "form": "PPGPG"
+  },
+  {
+   "team": "Tenerife",
+   "pj": 15,
+   "pts": 19,
+   "dg": -4,
+   "gf": 17,
+   "form": "EEGEP"
+  },
+  {
+   "team": "Leganés",
+   "pj": 16,
+   "pts": 19,
+   "dg": -8,
+   "gf": 17,
+   "form": "PPGGE"
+  },
+  {
+   "team": "Albacete",
+   "pj": 16,
+   "pts": 16,
+   "dg": -7,
+   "gf": 18,
+   "form": "GGGPG"
+  },
+  {
+   "team": "Cádiz",
+   "pj": 16,
+   "pts": 14,
+   "dg": -1,
+   "gf": 21,
+   "form": "PPEGP"
+  },
+  {
+   "team": "Celta B",
+   "pj": 15,
+   "pts": 14,
+   "dg": -7,
+   "gf": 20,
+   "form": "PEPPE"
+  },
+  {
+   "team": "Real Sociedad B",
+   "pj": 16,
+   "pts": 13,
+   "dg": -12,
+   "gf": 18,
+   "form": "GEEPP"
+  },
+  {
+   "team": "Andorra",
+   "pj": 15,
+   "pts": 11,
+   "dg": -11,
+   "gf": 20,
+   "form": "PEPPP"
+  },
+  {
+   "team": "Ceuta",
+   "pj": 16,
+   "pts": 5,
+   "dg": -25,
+   "gf": 13,
+   "form": "PPPPP"
+  }
+ ],
+ "scorers": [
+  {
+   "player": "Miguel de la Fuente",
+   "team": "Almería",
+   "goals": 9
+  },
+  {
+   "player": "Alvaro Marin",
+   "team": "Celta B",
+   "goals": 8
+  },
+  {
+   "player": "Enric Gallego",
+   "team": "Tenerife",
+   "goals": 8
+  }
+ ],
+ "updated": "2026-11-30T14:26:07.246080+01:00"
+}

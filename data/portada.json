@@ -1,0 +1,286 @@
+{
+ "md": 14,
+ "featured": {
+  "home": "Deportivo",
+  "away": "Barcelona",
+  "mid": "2026-27_Deportivo_Barcelona",
+  "sid": "p-2026-27-deportivo-barcelona-final",
+  "ko": "2026-11-29 16:15:00+01:00",
+  "score": [
+   1,
+   5
+  ],
+  "p": [
+   0.0850288569935905,
+   0.12462441874571066,
+   0.7903467242606989
+  ]
+ },
+ "rows": [
+  {
+   "home": "Espanyol",
+   "away": "Getafe",
+   "mid": "2026-27_Espanyol_Getafe",
+   "sid": "p-2026-27-espanyol-getafe",
+   "ko": "2026-11-30 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.46366459043139796,
+    0.2814360036725356,
+    0.25489940589606663
+   ]
+  },
+  {
+   "home": "Real Sociedad",
+   "away": "Sevilla",
+   "mid": "2026-27_RealSociedad_Sevilla",
+   "sid": "p-2026-27-realsociedad-sevilla-final",
+   "ko": "2026-11-29 21:00:00+01:00",
+   "score": [
+    2,
+    4
+   ],
+   "p": [
+    0.4197694073670924,
+    0.25593322869252927,
+    0.32429736394037834
+   ]
+  },
+  {
+   "home": "Celta de Vigo",
+   "away": "Villarreal",
+   "mid": "2026-27_CeltadeVigo_Villarreal",
+   "sid": "p-2026-27-celtadevigo-villarreal-final",
+   "ko": "2026-11-29 18:30:00+01:00",
+   "score": [
+    1,
+    2
+   ],
+   "p": [
+    0.3848537036298328,
+    0.24645032400039676,
+    0.36869597236977075
+   ]
+  },
+  {
+   "home": "Deportivo",
+   "away": "Barcelona",
+   "mid": "2026-27_Deportivo_Barcelona",
+   "sid": "p-2026-27-deportivo-barcelona-final",
+   "ko": "2026-11-29 16:15:00+01:00",
+   "score": [
+    1,
+    5
+   ],
+   "p": [
+    0.0850288569935905,
+    0.12462441874571066,
+    0.7903467242606989
+   ]
+  },
+  {
+   "home": "Valencia",
+   "away": "Osasuna",
+   "mid": "2026-27_Valencia_Osasuna",
+   "sid": "p-2026-27-valencia-osasuna-final",
+   "ko": "2026-11-29 14:00:00+01:00",
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.4846351052671661,
+    0.2534792748344952,
+    0.26188561989833853
+   ]
+  }
+ ],
+ "prev": [],
+ "pick": {
+  "label": "Hándicap visitante +1,5: Sí",
+  "home": "Espanyol",
+  "away": "Getafe",
+  "prob": 0.8118449231909436,
+  "sid": "p-2026-27-espanyol-getafe"
+ },
+ "table": [
+  {
+   "team": "Barcelona",
+   "pj": 14,
+   "pts": 39,
+   "dg": 40,
+   "gf": 56,
+   "form": "PGGGG"
+  },
+  {
+   "team": "Atlético de Madrid",
+   "pj": 14,
+   "pts": 34,
+   "dg": 17,
+   "gf": 29,
+   "form": "GGPGG"
+  },
+  {
+   "team": "Real Madrid",
+   "pj": 14,
+   "pts": 33,
+   "dg": 21,
+   "gf": 34,
+   "form": "GGGGP"
+  },
+  {
+   "team": "Real Betis",
+   "pj": 14,
+   "pts": 27,
+   "dg": 4,
+   "gf": 21,
+   "form": "EGGEP"
+  },
+  {
+   "team": "Sevilla",
+   "pj": 14,
+   "pts": 22,
+   "dg": 0,
+   "gf": 22,
+   "form": "GPEEG"
+  },
+  {
+   "team": "Real Sociedad",
+   "pj": 14,
+   "pts": 22,
+   "dg": -2,
+   "gf": 25,
+   "form": "GPGPP"
+  },
+  {
+   "team": "Racing",
+   "pj": 14,
+   "pts": 20,
+   "dg": -10,
+   "gf": 23,
+   "form": "GPGGG"
+  },
+  {
+   "team": "Athletic Club",
+   "pj": 13,
+   "pts": 19,
+   "dg": 4,
+   "gf": 19,
+   "form": "GGEPG"
+  },
+  {
+   "team": "Alavés",
+   "pj": 14,
+   "pts": 19,
+   "dg": 1,
+   "gf": 20,
+   "form": "EPEGG"
+  },
+  {
+   "team": "Villarreal",
+   "pj": 14,
+   "pts": 18,
+   "dg": 2,
+   "gf": 21,
+   "form": "GPGPG"
+  },
+  {
+   "team": "Osasuna",
+   "pj": 14,
+   "pts": 16,
+   "dg": -10,
+   "gf": 14,
+   "form": "PPEGE"
+  },
+  {
+   "team": "Espanyol",
+   "pj": 13,
+   "pts": 15,
+   "dg": 0,
+   "gf": 14,
+   "form": "PPGEG"
+  },
+  {
+   "team": "Deportivo",
+   "pj": 14,
+   "pts": 15,
+   "dg": -5,
+   "gf": 17,
+   "form": "PGEPP"
+  },
+  {
+   "team": "Rayo Vallecano",
+   "pj": 13,
+   "pts": 15,
+   "dg": -6,
+   "gf": 16,
+   "form": "PGPPG"
+  },
+  {
+   "team": "Celta de Vigo",
+   "pj": 14,
+   "pts": 13,
+   "dg": -2,
+   "gf": 12,
+   "form": "EPEPP"
+  },
+  {
+   "team": "Valencia",
+   "pj": 14,
+   "pts": 13,
+   "dg": -11,
+   "gf": 10,
+   "form": "PGPGE"
+  },
+  {
+   "team": "Levante",
+   "pj": 14,
+   "pts": 12,
+   "dg": -7,
+   "gf": 18,
+   "form": "PPEEP"
+  },
+  {
+   "team": "Getafe",
+   "pj": 13,
+   "pts": 12,
+   "dg": -13,
+   "gf": 8,
+   "form": "EPGPP"
+  },
+  {
+   "team": "Elche",
+   "pj": 14,
+   "pts": 11,
+   "dg": -7,
+   "gf": 17,
+   "form": "GPPEP"
+  },
+  {
+   "team": "Málaga",
+   "pj": 14,
+   "pts": 5,
+   "dg": -16,
+   "gf": 12,
+   "form": "EPPPP"
+  }
+ ],
+ "scorers": [
+  {
+   "player": "Raphinha",
+   "team": "Barcelona",
+   "goals": 18
+  },
+  {
+   "player": "Kylian Mbappé",
+   "team": "Real Madrid",
+   "goals": 14
+  },
+  {
+   "player": "Yassir Zabiri",
+   "team": "Racing",
+   "goals": 12
+  }
+ ],
+ "updated": "2026-11-30T14:25:35.764855+01:00"
+}
