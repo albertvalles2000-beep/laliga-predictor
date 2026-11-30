@@ -1,43 +1,166 @@
 {
- "md": 14,
+ "md": 15,
  "featured": {
-  "home": "Deportivo",
-  "away": "Barcelona",
-  "mid": "2026-27_Deportivo_Barcelona",
-  "sid": "p-2026-27-deportivo-barcelona-final",
-  "ko": "2026-11-29 16:15:00+01:00",
-  "score": [
-   1,
-   5
-  ],
+  "home": "Atlético de Madrid",
+  "away": "Real Betis",
+  "mid": "2026-27_AtléticodeMadrid_RealBetis",
+  "sid": "p-2026-27-atleticodemadrid-realbetis",
+  "ko": "2026-12-06 00:00:00",
+  "score": null,
   "p": [
-   0.0850288569935905,
-   0.12462441874571066,
-   0.7903467242606989
+   0.6014275159897143,
+   0.20549610983289715,
+   0.1930763741773886
   ]
  },
  "rows": [
   {
-   "home": "Espanyol",
-   "away": "Getafe",
-   "mid": "2026-27_Espanyol_Getafe",
-   "sid": "p-2026-27-espanyol-getafe",
-   "ko": "2026-11-30 21:00:00+01:00",
+   "home": "Alavés",
+   "away": "Espanyol",
+   "mid": "2026-27_Alavés_Espanyol",
+   "sid": "p-2026-27-alaves-espanyol",
+   "ko": "2026-12-06 00:00:00",
    "score": null,
    "p": [
-    0.49164624316089767,
-    0.2739986563943356,
-    0.23435510044476676
+    0.4777699382596467,
+    0.2762333077137118,
+    0.2459967540266416
    ]
   },
+  {
+   "home": "Athletic Club",
+   "away": "Real Madrid",
+   "mid": "2026-27_AthleticClub_RealMadrid",
+   "sid": "p-2026-27-athleticclub-realmadrid",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.16637414467466732,
+    0.1978271208349455,
+    0.6357987344903872
+   ]
+  },
+  {
+   "home": "Atlético de Madrid",
+   "away": "Real Betis",
+   "mid": "2026-27_AtléticodeMadrid_RealBetis",
+   "sid": "p-2026-27-atleticodemadrid-realbetis",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.6014275159897143,
+    0.20549610983289715,
+    0.1930763741773886
+   ]
+  },
+  {
+   "home": "Barcelona",
+   "away": "Celta de Vigo",
+   "mid": "2026-27_Barcelona_CeltadeVigo",
+   "sid": "p-2026-27-barcelona-celtadevigo",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.8083659229109402,
+    0.12334067744912539,
+    0.06829339963993442
+   ]
+  },
+  {
+   "home": "Getafe",
+   "away": "Valencia",
+   "mid": "2026-27_Getafe_Valencia",
+   "sid": "p-2026-27-getafe-valencia",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.42537473988444446,
+    0.2940979161151638,
+    0.2805273440003916
+   ]
+  },
+  {
+   "home": "Osasuna",
+   "away": "Elche",
+   "mid": "2026-27_Osasuna_Elche",
+   "sid": "p-2026-27-osasuna-elche",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.5077750816428919,
+    0.2490527018749409,
+    0.24317221648216722
+   ]
+  },
+  {
+   "home": "Racing",
+   "away": "Deportivo",
+   "mid": "2026-27_Racing_Deportivo",
+   "sid": "p-2026-27-racing-deportivo",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.5366256955706664,
+    0.2117446629863485,
+    0.25162964144298494
+   ]
+  },
+  {
+   "home": "Rayo Vallecano",
+   "away": "Levante",
+   "mid": "2026-27_RayoVallecano_Levante",
+   "sid": "p-2026-27-rayovallecano-levante",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.4987540858738495,
+    0.2603716710612893,
+    0.24087424306486108
+   ]
+  },
+  {
+   "home": "Sevilla",
+   "away": "Málaga",
+   "mid": "2026-27_Sevilla_Málaga",
+   "sid": "p-2026-27-sevilla-malaga",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.6909629687817479,
+    0.1855451051217862,
+    0.12349192609646632
+   ]
+  },
+  {
+   "home": "Villarreal",
+   "away": "Real Sociedad",
+   "mid": "2026-27_Villarreal_RealSociedad",
+   "sid": "p-2026-27-villarreal-realsociedad",
+   "ko": "2026-12-06 00:00:00",
+   "score": null,
+   "p": [
+    0.4988281810695993,
+    0.21806163273769494,
+    0.2831101861927057
+   ]
+  }
+ ],
+ "prev": [
   {
    "home": "Espanyol",
    "away": "Getafe",
    "mid": "2026-27_Espanyol_Getafe",
    "sid": "p-2026-27-espanyol-getafe-final",
    "ko": "2026-11-30 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    0
+   ],
+   "p": [
+    0.49164624316089767,
+    0.2739986563943356,
+    0.23435510044476676
+   ]
   },
   {
    "home": "Real Sociedad",
@@ -104,18 +227,17 @@
    ]
   }
  ],
- "prev": [],
  "pick": {
-  "mid": "2026-27_Espanyol_Getafe",
-  "home": "Espanyol",
-  "away": "Getafe",
-  "label": "Total goles 3,5: Menos de 3,5",
-  "prob": 0.8167600999293063,
-  "fair": 1.2243497204216438,
-  "odds": 1.1584831297313418,
+  "mid": "2026-27_Getafe_Valencia",
+  "home": "Getafe",
+  "away": "Valencia",
+  "label": "Hándicap visitante +1,5: Sí",
+  "prob": 0.8415669001651298,
+  "fair": 1.188259661595273,
+  "odds": 1.1585504960109727,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-espanyol-getafe"
+  "sid": "p-2026-27-getafe-valencia"
  },
  "table": [
   {
@@ -199,20 +321,20 @@
    "form": "GPGPG"
   },
   {
+   "team": "Espanyol",
+   "pj": 14,
+   "pts": 16,
+   "dg": 0,
+   "gf": 14,
+   "form": "PGEGE"
+  },
+  {
    "team": "Osasuna",
    "pj": 14,
    "pts": 16,
    "dg": -10,
    "gf": 14,
    "form": "PPEGE"
-  },
-  {
-   "team": "Espanyol",
-   "pj": 13,
-   "pts": 15,
-   "dg": 0,
-   "gf": 14,
-   "form": "PPGEG"
   },
   {
    "team": "Deportivo",
@@ -247,20 +369,20 @@
    "form": "PGPGE"
   },
   {
+   "team": "Getafe",
+   "pj": 14,
+   "pts": 13,
+   "dg": -13,
+   "gf": 8,
+   "form": "PGPPE"
+  },
+  {
    "team": "Levante",
    "pj": 14,
    "pts": 12,
    "dg": -7,
    "gf": 18,
    "form": "PPEEP"
-  },
-  {
-   "team": "Getafe",
-   "pj": 13,
-   "pts": 12,
-   "dg": -13,
-   "gf": 8,
-   "form": "EPGPP"
   },
   {
    "team": "Elche",
@@ -296,5 +418,5 @@
    "goals": 12
   }
  ],
- "updated": "2026-11-30T22:16:29.781694+01:00"
+ "updated": "2026-11-30T23:19:49.317004+01:00"
 }

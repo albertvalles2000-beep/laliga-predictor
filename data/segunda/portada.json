@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Real Oviedo",
-   "away": "Celta B",
-   "mid": "2026-27_RealOviedo_CeltaB",
-   "sid": "p-2026-27-realoviedo-celtab",
-   "ko": "2026-11-30 20:30:00+01:00",
-   "score": null,
-   "p": [
-    0.6246630823222296,
-    0.2072450840282146,
-    0.16809183364955582
-   ]
-  },
-  {
    "home": "Andorra",
    "away": "Mallorca",
    "mid": "2026-27_Andorra_Mallorca",
@@ -72,8 +59,15 @@
    "mid": "2026-27_RealOviedo_CeltaB",
    "sid": "p-2026-27-realoviedo-celtab-final",
    "ko": "2026-11-30 20:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    2
+   ],
+   "p": [
+    0.6246630823222296,
+    0.2072450840282146,
+    0.16809183364955582
+   ]
   },
   {
    "home": "Almería",
@@ -111,9 +105,9 @@
  "prev": [],
  "pick": {
   "label": "Fijo: 1",
-  "home": "Real Oviedo",
-  "away": "Celta B",
-  "prob": 0.6246630823222296,
+  "home": "Granada",
+  "away": "Tenerife",
+  "prob": 0.5350227443696134,
   "value": null
  },
  "table": [
@@ -207,11 +201,11 @@
   },
   {
    "team": "Real Oviedo",
-   "pj": 15,
-   "pts": 21,
+   "pj": 16,
+   "pts": 22,
    "dg": -1,
-   "gf": 20,
-   "form": "EPGPP"
+   "gf": 22,
+   "form": "PGPPE"
   },
   {
    "team": "Sabadell",
@@ -254,20 +248,20 @@
    "form": "GGGPG"
   },
   {
+   "team": "Celta B",
+   "pj": 16,
+   "pts": 15,
+   "dg": -7,
+   "gf": 22,
+   "form": "EPPEE"
+  },
+  {
    "team": "Cádiz",
    "pj": 16,
    "pts": 14,
    "dg": -1,
    "gf": 21,
    "form": "PPEGP"
-  },
-  {
-   "team": "Celta B",
-   "pj": 15,
-   "pts": 14,
-   "dg": -7,
-   "gf": 20,
-   "form": "PEPPE"
   },
   {
    "team": "Real Sociedad B",
@@ -296,14 +290,14 @@
  ],
  "scorers": [
   {
-   "player": "Miguel de la Fuente",
-   "team": "Almería",
+   "player": "Alvaro Marin",
+   "team": "Celta B",
    "goals": 9
   },
   {
-   "player": "Alvaro Marin",
-   "team": "Celta B",
-   "goals": 8
+   "player": "Miguel de la Fuente",
+   "team": "Almería",
+   "goals": 9
   },
   {
    "player": "Enric Gallego",
@@ -311,5 +305,5 @@
    "goals": 8
   }
  ],
- "updated": "2026-11-30T22:17:06.015334+01:00"
+ "updated": "2026-11-30T23:20:20.137781+01:00"
 }
