@@ -436,7 +436,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .hero .lab span:first-child { background: var(--navy); padding: 4px 9px; }
 .hero .t { display: flex; align-items: center; gap: 14px; align-self: center; color: #fff; text-decoration: none; }
 .hero .t.r { justify-content: flex-end; text-align: right; }
-.hero .t .cr { background: rgba(255,255,255,.92); padding: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.hero .t .cr { background-color: rgba(255,255,255,.92); padding: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
 .hero .t b { display: block; font: 700 28px/1 var(--display); text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
 .hero .t em { font: 700 18px var(--display); font-style: normal; }
 .hero .ball { position: absolute; top: 57%; width: 34px; height: 34px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50% !important;
@@ -511,7 +511,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .hero .hhit.yes { background: #e3f1e8; color: var(--good); } .hero .hhit.no { background: #eef1f4; color: var(--muted); }
 .mban { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 18px; background: var(--navy); color: #fff; padding: 22px 26px; }
 .mban .mbt { display: flex; align-items: center; gap: 16px; min-width: 0; } .mban .mbt.a { flex-direction: row-reverse; text-align: right; }
-.mban .mbt .cr { background: #fff; padding: 8px; }
+.mban .mbt .cr { background-color: #fff; padding: 8px; }
 .mban .mbt b { font: 700 clamp(20px, 3vw, 30px)/1.05 var(--display); text-transform: uppercase; }
 .mban .mc { display: grid; justify-items: center; gap: 4px; text-align: center; }
 .mban .mvs { font: 700 26px var(--display); color: var(--sky); } .mban .msc { font: 700 44px/1 var(--display); letter-spacing: .03em; }
@@ -541,8 +541,8 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .stadium:hover .hero { filter: brightness(1.04); }
 .stadium:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .stadium .hero { box-shadow: 0 0 0 3px rgba(0,0,0,.25); }
-.hero .t .cr { background: transparent !important; padding: 0 !important; box-shadow: none !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
-.mban .mbt .cr { background: transparent !important; padding: 0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+.hero .t .cr { background-color: transparent !important; padding: 0 !important; box-shadow: none !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.mban .mbt .cr { background-color: transparent !important; padding: 0 !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
 .hero .hhit { display: grid; text-align: center; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .02em; padding: 4px 12px; }
 .hero .hhit small { font: 700 10.5px var(--display); letter-spacing: .08em; opacity: .8; }
 .hit { text-transform: none; letter-spacing: 0; font-size: 11.5px; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
@@ -555,7 +555,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
 .st-lab span { background: rgba(14,26,38,.82); padding: 4px 9px; }
 .st-t { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.st-t .cr { width: 72px; height: 72px; background: transparent !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
+.st-t .cr { width: 72px; height: 72px; background-color: transparent !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.5)); }
 .st-t b { font: 700 24px/1.05 var(--display); text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,.55); }
 .st-t em { font: 700 20px var(--display); font-style: normal; background: rgba(14,26,38,.82); padding: 2px 10px; }
 .st-mid { display: grid; justify-items: center; } .st-t em:empty { display: none; }
@@ -861,6 +861,72 @@ body, button, input, select, textarea { font-family: var(--body); }
 .plist { font-size: 13px; } .plist li { align-items: baseline; }
 .plist .num { display: grid; justify-items: end; white-space: nowrap; } .plist .num b { font: 700 14px var(--display); } .plist .num small { font-size: 11px; color: var(--muted); }
 ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-inside: avoid; font-size: 13.5px; }
+
+/* onces y estilo: nombres legibles y duelos en tarjetas */
+.pitch .pl { font: 700 13.5px var(--display) !important; fill: #fff !important; paint-order: stroke; stroke: rgba(0,0,0,.7) !important; stroke-width: 3px !important; }
+.lineup { grid-template-columns: minmax(0, 420px) minmax(0, 1fr) !important; gap: 22px !important; align-items: start; }
+.dl-grid { display: grid; gap: 10px; }
+.dl-card { border: 1px solid var(--line); border-left: 4px solid var(--navy); padding: 10px 12px; display: grid; gap: 8px; }
+.dl-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; } .dl-h b { font: 700 15px var(--display); text-transform: uppercase; }
+.dl-r { margin-left: auto; font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; padding: 3px 8px; }
+.dl-r.r-bajo { background: #e3f1e8; color: var(--good); } .dl-r.r-medio { background: #fbf0dc; color: var(--warn); } .dl-r.r-alto { background: #f8e1de; color: var(--bad); }
+.dl-b { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dl-b small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 4px; }
+.dl-b ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.dl-b li { display: grid; grid-template-columns: minmax(0, 1fr) 70px 28px; gap: 8px; align-items: center; font-size: 13.5px; }
+.dl-n { min-width: 0; } .dl-n small { display: block; font: 400 11px var(--body); text-transform: none; letter-spacing: 0; margin: 0; }
+.dl-bar { height: 6px; background: #edf1f5; } .dl-bar i { display: block; height: 100%; background: var(--navy); }
+.dl-b li b { font: 700 14px var(--display); text-align: right; }
+/* selector por pestañas (mercados de jugador) */
+.seg-tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--navy); margin-bottom: 10px; width: fit-content; max-width: 100%; }
+.seg-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.seg-tabs button + button { border-left: 1px solid var(--line); } .seg-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.pm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; max-width: 760px; }
+.pm-list li { display: grid; grid-template-columns: 22px 20px minmax(0, 1fr) minmax(80px, 220px) 46px 76px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid #edf0f3; }
+.pm-list .rk { color: var(--muted); font: 700 12px var(--display); }
+.pm-n b { display: block; font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pm-n small { font-size: 11.5px; color: var(--muted); }
+.pm-bar { height: 8px; background: #edf1f5; } .pm-bar i { display: block; height: 100%; background: var(--navy); }
+.pm-p { font: 700 16px var(--display); text-align: right; } .pm-q { font-size: 11.5px; color: var(--muted); text-align: right; }
+/* todos los mercados: rangos dibujados y tarjetas por grupo */
+.rg-grid, .pr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+.rg-card, .pr-card { border: 1px solid var(--line); padding: 4px 14px 12px; }
+.rg-r { display: grid; grid-template-columns: minmax(0, 150px) 1fr 34px; gap: 10px; align-items: center; padding: 8px 0 14px; border-bottom: 1px solid #f0f3f6; }
+.rg-n { font-size: 13.5px; } .rg-v { font: 700 18px var(--display); color: var(--navy); text-align: right; }
+.rg-t { position: relative; height: 12px; background: #f1f4f7; }
+.rg-t i { position: absolute; top: 0; bottom: 0; } .rg-w { background: #c9d6e3; } .rg-c { background: #6f8fb0; } .rg-m { width: 3px; margin-left: -1px; top: -3px !important; bottom: -3px !important; background: var(--navy); }
+.rg-t small { position: absolute; top: 14px; transform: translateX(-50%); font: 700 10.5px var(--display); color: var(--muted); }
+.rg-leg i { display: inline-block; width: 12px; height: 8px; margin: 0 4px 0 8px; vertical-align: 0; } .rg-leg .lg-m { width: 3px; background: var(--navy); } .rg-leg .lg-c { background: #6f8fb0; } .rg-leg .lg-w { background: #c9d6e3; }
+.pr-r { display: grid; grid-template-columns: minmax(0, 1fr) 70px 40px; gap: 4px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid #f0f3f6; }
+.pr-n { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); }
+.pr-s { font: 500 14px var(--body); } .pr-b { height: 6px; background: #edf1f5; } .pr-b i { display: block; height: 100%; background: var(--navy); }
+.pr-r em { font: 700 14px var(--display); font-style: normal; text-align: right; }
+/* balance de la jornada */
+.np-ms { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; padding: 12px 0; border-top: 1px solid var(--navy); border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.np-m { display: grid; gap: 4px; } .np-m > span { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.np-m b { font: 700 30px/1 var(--display); color: var(--navy); } .np-m b small { font-size: 16px; color: var(--muted); } .np-m > small { font-size: 12px; color: var(--muted); }
+.np-cs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.np-c { display: grid; gap: 5px; padding: 8px 10px; border: 1px solid var(--line); border-top: 3px solid var(--line-2); text-decoration: none; color: var(--fg); }
+.np-c:hover { border-color: var(--navy); } .np-c.lv-lo { border-top-color: var(--bad); } .np-c.lv-md { border-top-color: var(--warn); } .np-c.lv-hi { border-top-color: var(--good); }
+.np-t { display: flex; align-items: center; gap: 6px; } .np-t b { font: 700 17px var(--display); }
+.np-cb { height: 5px; background: #edf1f5; } .np-cb i { display: block; height: 100%; background: var(--navy); }
+.np-c.lv-lo .np-cb i { background: var(--bad); } .np-c.lv-md .np-cb i { background: var(--warn); } .np-c.lv-hi .np-cb i { background: var(--good); }
+.np-c small { font-size: 12px; color: var(--muted); }
+/* Pie común y aviso legal */
+.sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.sitef p { margin: 0; }
+.legal { margin-top: 6px; } .legal summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.lg-b { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 22px; margin-top: 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); }
+.lg-b h4 { margin: 0 0 4px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--fg); }
+.lg-b p { margin: 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; } .lg-b a { color: var(--navy); }
+.lg-b > div { grid-column: span 2; } .lg-b > div:nth-child(n+4) { grid-column: span 3; } .lg-b .lg-d { grid-column: 1 / -1; font-size: 12px !important; }
+@media (max-width: 760px) { .lg-b { grid-template-columns: 1fr; } .lg-b > div, .lg-b > div:nth-child(n+4) { grid-column: auto; } }
+/* Resumen en vídeo (canal oficial de LaLiga) */
+.vid { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); }
+.vid:hover { border-color: var(--navy); } .vid .vp { flex: none; width: 38px; height: 38px; border-radius: 50% !important; background: #d4252a; display: grid; place-items: center; }
+.vid .vp::after { content: ""; margin-left: 3px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+.vid b { display: block; font: 700 15px var(--display); color: var(--navy); } .vid small { font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) { .lineup { grid-template-columns: 1fr !important; } .dl-b { grid-template-columns: 1fr; }
+  .pm-list li { grid-template-columns: 18px 18px minmax(0, 1fr) 42px 64px; } .pm-bar { display: none; } .rg-r { grid-template-columns: minmax(0, 110px) 1fr 30px; } }
 """
 
 
@@ -878,7 +944,8 @@ def team_named(t: str, home: str, away: str) -> str:
     t = _re.sub(r"\bLocal\b", home, t)
     t = _re.sub(r"\bVisitante\b", away, t)
     t = _re.sub(r"\blocal\b", home, t)
-    return _re.sub(r"\bvisitante\b", away, t)
+    t = _re.sub(r"\bvisitante\b", away, t)
+    return (t[:1].upper() + t[1:]) if t[:3] in ("el ", "la ") else t
 
 
 def named_html(html_: str, home: str, away: str) -> str:
@@ -961,28 +1028,46 @@ def pron_summary(cm: pd.DataFrame, rows: pd.DataFrame | None) -> list[dict]:
 
 
 def ranges_html(ps: list[dict]) -> str:
+    """Estadísticas previstas dibujadas: banda clara = casi seguro, banda oscura = lo normal, marca = lo más probable."""
     rg = [x for x in ps if x["tipo"] == "rango"]
     if not rg:
         return ""
-    rows = "".join(f"<tr><td class='l'>{e(x['nombre'])}</td><td><b>{x['moda']}</b></td><td>{x['lo50']}–{x['hi50']}</td>"
-                   f"<td>{x['lo']}–{x['hi']} <span class='nd'>({pct(x['prob'])})</span></td></tr>" for x in rg)
-    return ("<div class='tbl-wrap'><table><thead><tr><th class='l'>Estadística</th><th>Lo más probable</th><th>Normal</th>"
-            f"<th>Casi seguro</th></tr></thead><tbody>{rows}</tbody></table></div>"
-            "<p class='note'>«Lo más probable» es la cifra que más esperamos; «normal», lo que pasa la mitad de las veces; "
-            "«casi seguro», lo que pasa casi siempre. Las líneas concretas (más de 8,5, 9,5…) están más abajo.</p>")
+    groups = {}
+    for x in rg:
+        groups.setdefault(x["grupo"], []).append(x)
+    cards = []
+    for gname, xs in groups.items():
+        rows = []
+        for x in xs:
+            span = max(x["hi"] - x["lo"], 1)
+            d0, d1 = max(0, x["lo"] - span * .35), x["hi"] + span * .35
+            P = lambda v: 100 * (v - d0) / (d1 - d0)
+            rows.append(
+                f"<div class='rg-r' title='Lo normal: {x['lo50']}–{x['hi50']} · casi seguro: {x['lo']}–{x['hi']} ({pct(x['prob'])})'>"
+                f"<span class='rg-n'>{e(x['nombre'])}</span>"
+                f"<span class='rg-t'><i class='rg-w' style='left:{P(x['lo']):.1f}%;width:{P(x['hi']) - P(x['lo']):.1f}%'></i>"
+                f"<i class='rg-c' style='left:{P(x['lo50']):.1f}%;width:{max(P(x['hi50']) - P(x['lo50']), 1.5):.1f}%'></i>"
+                f"<i class='rg-m' style='left:{P(x['moda']):.1f}%'></i>"
+                f"<small style='left:{P(x['lo']):.1f}%'>{x['lo']}</small><small style='left:{P(x['hi']):.1f}%'>{x['hi']}</small></span>"
+                f"<b class='rg-v'>{x['moda']}</b></div>")
+        cards.append(f"<div class='rg-card'><h4 class='an-h'>{e(gname)}</h4>{''.join(rows)}</div>")
+    return (f"<div class='rg-grid'>{''.join(cards)}</div>"
+            "<p class='note rg-leg'><i class='lg-m'></i>lo más probable (la cifra de la derecha) · <i class='lg-c'></i>lo normal (la mitad de las veces) · "
+            "<i class='lg-w'></i>casi seguro (los números de los extremos)</p>")
 
 
 def condensed_html(ps: list[dict]) -> str:
+    """Un pronóstico por mercado, en tarjetas por grupo con su probabilidad en barra."""
     others = [x for x in ps if x["tipo"] != "rango"]
-    out, group = [], None
+    groups = {}
     for x in others:
-        if x["grupo"] != group:
-            if group is not None:
-                out.append("</ul>")
-            group = x["grupo"]
-            out.append(f"<h4 class='an-h'>{e(group)}</h4><ul class='news cond'>")
-        out.append(f"<li><b>{e(x['nombre'])}</b>: {e(x['texto'])} <span class='nd'>({pct(x['prob'])})</span></li>")
-    return "".join(out) + ("</ul>" if out else "")
+        groups.setdefault(x["grupo"], []).append(x)
+    cards = []
+    for gname, xs in groups.items():
+        rows = "".join(f"<div class='pr-r'><span class='pr-n'>{e(x['nombre'])}</span><b class='pr-s'>{e(x['texto'])}</b>"
+                       f"<span class='pr-b'><i style='width:{100 * x['prob']:.0f}%'></i></span><em>{pct(x['prob'])}</em></div>" for x in xs)
+        cards.append(f"<div class='pr-card'><h4 class='an-h'>{e(gname)}</h4>{rows}</div>")
+    return f"<div class='pr-grid'>{''.join(cards)}</div>"
 
 
 def all_markets_html(cm: pd.DataFrame) -> str:
@@ -2239,7 +2324,7 @@ def _kit_defs(kh: tuple, ka: tuple, uid: str) -> str:
 
 def stadium_name(team: str) -> str:
     from . import fotos
-    return fotos.STADIUM.get(team, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
+    return fotos.name(team)
 
 
 def _form_chips(team: str, before) -> tuple[str, dict]:
@@ -2301,6 +2386,20 @@ def llegan_html(home: str, away: str, before, n: int = 3) -> str:
         return ""
     col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul></div>")
     return f"<div class='panel facts2 llegan'><h3>Cómo llegan</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
+
+
+def video_html(r) -> str:
+    """Enlace al resumen en vídeo que publica LaLiga en su canal oficial de YouTube."""
+    from . import videos
+    try:
+        url, exacto = videos.link(r.home, r.away, r.date, int(r.fthg), int(r.ftag))
+    except Exception:
+        return ""
+    canal = "LALIGA HYPERMOTION" if config.SEGUNDA else "LALIGA EA SPORTS"
+    t, sub = (("Ver el resumen del partido", f"Vídeo oficial · canal de {canal} en YouTube") if exacto else
+              ("Buscar el resumen del partido", f"Se abre la búsqueda en el canal oficial de {canal} en YouTube"))
+    return (f"<a class='vid' href='{e(url)}' target='_blank' rel='noopener'><span class='vp' aria-hidden='true'></span>"
+            f"<span><b>{t}</b><small>{sub}</small></span></a>")
 
 
 def como_fue_html(r) -> str:
@@ -2424,13 +2523,51 @@ def played_xi(mid: str):
     return xi, names, fm
 
 
+LEGAL_REVISION = "30/11/2026"
+MARCAS = ("Escudos de los clubes y logotipos de las competiciones: imágenes de ESPN; son marcas de sus titulares y aquí solo sirven "
+          "para identificarlos. Proyecto independiente, sin relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado ni los clubes.")
+
+
+def legal_html() -> str:
+    """Aviso legal y privacidad (el mismo en todas las páginas, desplegable al pie)."""
+    tit = f" de {e(config.TITULAR)}" if config.TITULAR else ""
+    con = (f" Contacto: {e(config.CONTACTO)}." if config.CONTACTO else "")
+    borrar = ("escribe al contacto de arriba" if config.CONTACTO else "pídeselo a quien te compartió esta página")
+    return f"""<details class="legal" id="aviso-legal"><summary>Aviso legal y privacidad</summary><div class="lg-b">
+<div><h4>Quién está detrás</h4><p>El Laboratorio es un proyecto personal y sin ánimo de lucro{tit}.{con} No es una casa de apuestas: no acepta
+apuestas, no vende pronósticos ni cobra por nada. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ninguna
+casa de apuestas ni ningún club.</p></div>
+<div><h4>Qué valor tiene lo publicado</h4><p>Las probabilidades y las cuotas estimadas salen de modelos estadísticos y pueden fallar: son
+información, no consejos de apuesta ni garantía de nada. Los datos se comprueban automáticamente varias veces al día, pero puede haber
+errores o retrasos; en caso de duda, vale lo que publique cada competición.</p></div>
+<div><h4>Juego responsable</h4><p>Apostar y jugar a la quiniela solo está permitido a mayores de 18 años. Juega solo lo que puedas permitirte
+perder. Si el juego deja de ser un entretenimiento, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>
+hay información y ayuda.</p></div>
+<div><h4>Fuentes, marcas e imágenes</h4><p>Datos: football-data.co.uk, openfootball, ESPN, Understat, BDFutbol, Open-Meteo y
+combinacionganadora.com (quiniela). Noticias: titular y enlace a cada medio; el contenido es suyo. Vídeos: enlaces a los canales oficiales
+de LaLiga en YouTube. {MARCAS} Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.</p></div>
+<div><h4>Privacidad</h4><p>Estas páginas no usan cookies propias, analítica ni publicidad, y no piden datos personales. Están alojadas en
+claude.ai (Anthropic), que trata los datos de acceso según su propia política de privacidad. Si en la Quiniela guardas tus signos o subes la
+foto o el texto de un boleto, se guarda en la propia página para analizarlo y lo puede ver quien tenga acceso a ella: no incluyas datos
+personales. Para borrar algo, {borrar}.</p></div>
+<p class="lg-d">Última revisión: {LEGAL_REVISION}.</p></div></details>"""
+
+
+def site_footer(fuentes: str) -> str:
+    """Pie común: fuentes de la página, marcas, créditos de fotos, juego responsable y aviso legal."""
+    fc = fotos_credits()
+    return (f"<footer class='sitef'><p>{fuentes}</p><p>{MARCAS}</p>{f'<p>{fc}</p>' if fc else ''}"
+            "<p>Son estimaciones de probabilidad, no certezas. Solo mayores de 18 años: apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>"
+            f"{legal_html()}</footer>")
+
+
 def fotos_credits() -> str:
     from . import fotos
     c = fotos.load()
     if not c:
         return ""
     return "Fotos de estadios (Wikimedia Commons): " + "; ".join(
-        f"{e(fotos.STADIUM.get(t, (t,))[0].replace(' (2013)', '').replace(' (Getafe)', ''))}, {e(v['autor'])} ({e(v['lic'])})" for t, v in sorted(c.items())) + "."
+        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic'])})" for t, v in sorted(c.items())) + "."
 
 
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
@@ -2442,7 +2579,7 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
     bg = (f"background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
           else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
     credit = (f"<a class='ph-cred' href='{e(cred['url'])}' target='_blank' rel='noopener'>Foto: {e(cred['autor'])} · {e(cred['lic'])}</a>" if cred else "")
-    st = fotos.STADIUM.get(home, ("",))[0].replace(" (2013)", "").replace(" (Getafe)", "")
+    st = fotos.name(home)
     img = (f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'>"
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
            f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
@@ -2532,17 +2669,33 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
         lead.append(f"{', '.join(fell[:-1]) + ' y ' + fell[-1] if len(fell) > 1 else fell[0]} se dej{'aron' if len(fell) > 1 else 'ó'} los puntos que le{'s' if len(fell) > 1 else ''} dábamos")
     lead = ("; ".join(lead) + ". ") if lead else ""
     lead += f"De nuestras {S['tesis_n']} previsiones concretas (goles, tarjetas, córners…), se cumplieron {S['tesis_ok']}." if S["tesis_n"] else ""
-    nums = [("Favoritos", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Previsiones", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
-            ("Combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]), ("Seguras", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])]
-    box = "".join(f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {ex:.1f}</em></div>".replace(".", ",", 1) if False else
-                  f"<div><b>{ok}<small>/{n}</small></b><span>{lab}</span><em>esperado {str(round(ex, 1)).replace('.', ',')}</em></div>"
-                  for lab, ok, n, ex in nums if n)
-    sor = [x for x in S["sorpresas"] if x["p_real"] < 0.35]
-    sor_html = "".join(f"<li>{e(x['partido'])}<span>{pct(x['p_real'])}</span></li>" for x in sor)
+    nums = [("Ganó el favorito", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Previsiones concretas", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
+            ("Combinadas", S["combos_ok"], S["combos_n"], S["combos_exp"]), ("Lo más seguro", S["seguros_ok"], S["seguros_n"], S["seguros_exp"])]
+    meters = ""
+    for lab, ok, n, ex in nums:
+        if not n:
+            continue
+        st = "up" if ok - ex >= 1 else ("down" if ex - ok >= 1 else "eq")
+        meters += (f"<div class='np-m'><span>{e(lab)}</span><b>{ok}<small>/{n}</small></b>"
+                   f"<div class='mb {st}'><span style='width:{100 * ok / n:.0f}%'></span><em style='left:{min(100, 100 * ex / n):.0f}%'></em></div>"
+                   f"<small>esperábamos {str(round(ex, 1)).replace('.', ',')}</small></div>")
+    from . import crests
+    chips = []
+    for x in J.get("done", []):
+        i = x.get("info") or {}
+        p, sc = i.get("p"), i.get("score")
+        if not p or sc is None or not all(v == v for v in p):
+            continue
+        real = 0 if sc[0] > sc[1] else (1 if sc[0] == sc[1] else 2)
+        pr = float(p[real])
+        lvl = "hi" if pr >= .5 else ("md" if pr >= .3 else "lo")
+        chips.append((pr, f"<a class='np-c lv-{lvl}' href='#{i['sid']}'><span class='np-t'>{crests.img(i['home'], 20)}<b>{sc[0]}-{sc[1]}</b>{crests.img(i['away'], 20)}</span>"
+                          f"<span class='np-cb'><i style='width:{100 * pr:.0f}%'></i></span><small>le dábamos un {pct(pr)}</small></a>"))
+    chips_html = "".join(c for _, c in sorted(chips, key=lambda t: t[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
-            f"<div class='np-box'>{box}</div>"
-            f"{('<div class=np-sor><h4>Resultados que no esperábamos</h4><ul>' + sor_html + '</ul></div>') if sor_html else ''}"
-            f"<p class='np-foot'>Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
+            f"<div class='np-ms'>{meters}</div>"
+            + (f"<h4 class='an-h'>Cuánto esperábamos cada resultado <span class='nd'>· de la sorpresa a lo previsto</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
+            + "<p class='np-foot'>La barra es lo que salió y la raya, lo que esperábamos con nuestras probabilidades. Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
 
 
 def portada_json(md: int) -> None:
@@ -2800,7 +2953,7 @@ def match_views(res) -> tuple[str, str]:
   </div>
   <div class="ftab" data-ft="mercados" hidden>
     {f'<div class="panel"><h3>Estadísticas previstas</h3>{ranges_html(ps_)}</div>' if ranges_html(ps_) else ''}
-    <div class="panel"><h3>Los {len(ps_)} pronósticos del partido</h3>{condensed_html(ps_)}
+    <div class="panel"><h3>Lo más probable en cada mercado</h3>{condensed_html(ps_)}
     <details><summary>Ver las {len(cm[cm.market != '_PARAM'])} líneas y selecciones sueltas</summary>{all_markets_html(cm)}</details></div>
   </div>"""}
   <a class="back" href="#inicio">← Todos los partidos</a>
@@ -3183,7 +3336,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
   </nav>
   <div class="ftab" data-ft="resumen">
-    <div class="fr-grid"><div class="fr-l">{_lu}</div><div class="fr-r">{como_fue_html(r)}{surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}</div></div>
+    <div class="fr-grid"><div class="fr-l">{_lu}</div><div class="fr-r">{video_html(r) if sc_ else ''}{como_fue_html(r)}{surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ''}</div></div>
     <div class="dgrid">
       <div class="dcol">{match_stats_html(r) if sc_ else ''}</div>
       <div class="dcol">{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div>
@@ -3437,6 +3590,12 @@ JORNADAS_JS = r"""
 })();
 </script>
 <script>
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".seg-tabs button"); if (!b) return;
+  const box = b.closest(".seg");
+  box.querySelectorAll(".seg-tabs button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  box.querySelectorAll(".seg-p").forEach(x => { x.hidden = x.dataset.k !== b.dataset.k; });
+});
 document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
   const d = go.closest(".detail"); const t = d && d.querySelector('.fnav button[data-ft="' + go.dataset.go + '"]');
@@ -3917,17 +4076,16 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 </div>
 {details_html}
 {"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
-<footer>
-  <p>Fuentes: football-data.co.uk (resultados, estadísticas, cuotas, xG, calendario de la próxima jornada) y openfootball (calendario).
-  Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. {fotos_credits()}</p>
-  <p>Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
-</footer>
+{site_footer("Fuentes: football-data.co.uk (resultados, estadísticas y cuotas de referencia) y openfootball (calendario). xG: Understat. "
+              "Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
+              "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
 """ + JORNADAS_JS + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
-    page = es_decimals(page)
+    from . import crests as _cr
+    page = _cr.with_crests(es_decimals(page))
     path.write_text(page, encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
@@ -4092,40 +4250,49 @@ def style_html(an, home: str, away: str) -> str:
 
 
 def duels_html(an, xi: dict, home: str, away: str) -> str:
+    """Duelos por banda: quién ataca, quién defiende y cuántas faltas hacen/reciben, en barras."""
+    from . import crests
     if an is None:
         return ""
     items = []
     for d in an.duels(xi)[:4]:
         atk_team = home if d["atacan"] == "home" else away
         def_team = away if d["atacan"] == "home" else home
-        a = "".join(f"<li>{e(x['jugador'])} <span class='nd'>recibe {f'{x["foulsSuffered"]:.1f}'.replace('.', ',')} faltas por partido</span></li>" for x in d["atacantes"])
-        f = "".join(f"<li>{e(x['jugador'])} <span class='nd'>{f'{x["foulsCommitted"]:.1f}'.replace('.', ',')} faltas por partido · una amarilla cada {max(1, round(1 / x['yellowCards'])) if x['yellowCards'] else '–'} partidos</span></li>"
-                    for x in d["defensores"])
         lvl = "alto" if d["riesgo_tarjeta"] > 1.5 else "medio" if d["riesgo_tarjeta"] > 0.8 else "bajo"
-        items.append(f"""<div class="duel"><div class="duel-h"><span><b>{e(atk_team)}</b> ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}</span>
-  <span class="tag {'sig' if lvl == 'alto' else ''}">riesgo de tarjeta {lvl}</span></div>
-  <div class="duel-b"><ul>{a}</ul><span class="duel-vs">vs</span><ul>{f}</ul></div>
-  <span class="nd">{e(def_team)} defiende esa banda</span></div>""")
-    return "".join(items) + "<p class='note'>Faltas y amarillas por 90 minutos, con datos anteriores al partido.</p>"
+        bar = lambda v: f"<span class='dl-bar'><i style='width:{min(100, 100 * v / 3):.0f}%'></i></span>"
+        num = lambda v: f"{v:.1f}".replace(".", ",")
+        atk = "".join(f"<li><span class='dl-n'>{e(x['jugador'])}</span>{bar(x['foulsSuffered'])}<b>{num(x['foulsSuffered'])}</b></li>" for x in d["atacantes"])
+        dfn = "".join(f"<li><span class='dl-n'>{e(x['jugador'])}<small>{('amarilla cada ' + str(max(1, round(1 / x['yellowCards']))) + ' partidos') if x['yellowCards'] else 'sin amarillas'}</small></span>"
+                      f"{bar(x['foulsCommitted'])}<b>{num(x['foulsCommitted'])}</b></li>" for x in d["defensores"])
+        items.append(f"""<div class="dl-card"><div class="dl-h">{crests.img(atk_team, 22)}<b>{e(atk_team)}</b><span>ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}</span>
+  <em class="dl-r r-{lvl}">Riesgo de tarjeta {lvl}</em></div>
+  <div class="dl-b"><div><small>Atacan · faltas que reciben</small><ul>{atk}</ul></div>
+  <div><small>Defiende el {e(def_team)} · faltas que hacen</small><ul>{dfn}</ul></div></div></div>""")
+    return "<div class='dl-grid'>" + "".join(items) + "</div><p class='note'>Faltas por partido (90 minutos), con datos anteriores al partido.</p>"
 
 
 def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
+    """Mercados de jugador: un selector por mercado y una lista con barras (probabilidad y cuota mínima)."""
+    from . import crests
+    from .player_markets import MARKETS as _PM, NOT_IN_BET365 as _NB
     if pt is None or pt.empty:
         return ""
     g = pt[pt.match_id == match_id]
     if g.empty:
         return ""
-    cols = []
-    from .player_markets import MARKETS as _PM
-    for k, (lab, _, _) in _PM.items():
-        if k not in g:
-            continue
-        top = g.sort_values(k, ascending=False).head(5)
-        li = "".join(f"<li><span>{e(r.jugador)} <span class='nd'>{e(home if r.side == 'home' else away)}</span></span>"
-                     f"<span class='num'><b>{pct(getattr(r, k))}</b><small>desde {_c(1 / max(getattr(r, k), 1e-6))}</small></span></li>" for r in top.itertuples())
-        from .player_markets import NOT_IN_BET365 as _NB
-        cols.append(f"<div><h4 class='an-h'>{lab}{' <span class=nd>· las casas no suelen ofrecerlo</span>' if k in _NB else ''}</h4><ul class='plist'>{li}</ul></div>")
-    return f"<div class='pcols'>{''.join(cols)}</div><p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula.</p>"
+    tabs, panes = [], []
+    for i, (k, (lab, _, _)) in enumerate((k, v) for k, v in _PM.items() if k in g):
+        top = g.sort_values(k, ascending=False).head(8)
+        rows = "".join(
+            f"<li><span class='rk'>{j}</span>{crests.img(home if r.side == 'home' else away, 20)}"
+            f"<span class='pm-n'><b>{e(r.jugador)}</b><small>{e(home if r.side == 'home' else away)}</small></span>"
+            f"<span class='pm-bar'><i style='width:{100 * getattr(r, k):.0f}%'></i></span><b class='pm-p'>{pct(getattr(r, k))}</b>"
+            f"<small class='pm-q'>desde {_c(1 / max(getattr(r, k), 1e-6))}</small></li>" for j, r in enumerate(top.itertuples(), 1))
+        tabs.append(f"<button type='button' data-k='{k}' aria-pressed='{'true' if i == 0 else 'false'}'>{e(lab)}</button>")
+        note = "<p class='note'>Las casas no suelen ofrecer este mercado.</p>" if k in _NB else ""
+        panes.append(f"<div class='seg-p' data-k='{k}'{'' if i == 0 else ' hidden'}><ul class='pm-list'>{rows}</ul>{note}</div>")
+    return (f"<div class='seg'><div class='seg-tabs'>{''.join(tabs)}</div>{''.join(panes)}</div>"
+            "<p class='note'>Para titulares (once confirmado o probable). Si el jugador no juega, la apuesta se anula. «Desde» es la cuota mínima para que compense.</p>")
 
 
 def analyst_html(doc: dict | None, results: pd.DataFrame | None) -> str:

@@ -44,8 +44,39 @@ STADIUM = {
     "Sevilla": ("Estadio Ramón Sánchez-Pizjuán", "Ramón Sánchez Pizjuán Stadium"),
     "Valencia": ("Estadio de Mestalla", "Mestalla Stadium"),
     "Villarreal": ("Estadio de la Cerámica", "Estadio de la Cerámica"),
+    # Segunda
+    "Albacete": ("Estadio Carlos Belmonte", "Estadio Carlos Belmonte"),
+    "Almería": ("Estadio de los Juegos Mediterráneos", "Estadio de los Juegos Mediterráneos"),
+    "Andorra": ("Estadio Nacional de Andorra", "Estadi Nacional (Andorra)"),
+    "Burgos": ("Estadio Municipal de El Plantío", "Estadio Municipal de El Plantío"),
+    "Castellón": ("Estadio Castalia", "Estadio Castalia"),
+    "Celta B": ("Estadio de Balaídos", "Balaídos"),  # el Celta Fortuna juega en Balaídos en Segunda
+    "Ceuta": ("Estadio Alfonso Murube", "Estadio Alfonso Murube"),
+    "Cádiz": ("Estadio Nuevo Mirandilla", "Estadio Nuevo Mirandilla"),
+    "Córdoba": ("Estadio Nuevo Arcángel", "Estadio Nuevo Arcángel"),
+    "Eibar": ("Estadio Municipal de Ipurúa", "Ipurua Municipal Stadium"),
+    "Eldense": ("Nuevo Pepico Amat", "Nuevo Pepico Amat"),
+    "Girona": ("Estadio Municipal de Montilivi", "Estadi Montilivi"),
+    "Granada": ("Estadio Nuevo Los Cármenes", "Estadio Nuevo Los Cármenes"),
+    "Las Palmas": ("Estadio de Gran Canaria", "Estadio Gran Canaria"),
+    "Leganés": ("Estadio Municipal de Butarque", "Estadio Municipal de Butarque"),
+    "Mallorca": ("Estadio de Son Moix", "Estadi Mallorca Son Moix"),
+    "Real Oviedo": ("Estadio Carlos Tartiere", "Estadio Carlos Tartiere"),
+    "Real Sociedad B": ("Instalaciones de Zubieta", "Zubieta Facilities"),
+    "Sabadell": ("Estadio de la Nova Creu Alta", "Nova Creu Alta"),
+    "Sporting Gijón": ("Estadio El Molinón", "El Molinón"),
+    "Tenerife": ("Estadio Heliodoro Rodríguez López", "Estadio Heliodoro Rodríguez López"),
+    "Valladolid": ("Estadio José Zorrilla", "Estadio José Zorrilla"),
 }
+# nombre que se muestra cuando el título del artículo no sirve tal cual
+NAME = {"Athletic Club": "San Mamés", "Getafe": "Coliseum", "Real Sociedad B": "Zubieta",
+        "Almería": "Estadio de los Juegos Mediterráneos"}
 BAD_FILE = re.compile(r"map|mapa|location|plano|plan\b|logo|escudo|crest|\.svg$|\.png$|\.gif$", re.I)
+
+
+def name(team: str) -> str:
+    """Nombre del estadio para mostrar ("" si no lo tenemos)."""
+    return NAME.get(team) or STADIUM.get(team, ("",))[0]
 
 
 def slug(team: str) -> str:
@@ -72,14 +103,17 @@ def _lead_file(lang: str, title: str) -> str | None:
     src = (r.json().get("originalimage") or {}).get("source", "")
     if not src:
         return None
-    name = urllib.parse.unquote(src.split("?")[0].rsplit("/", 1)[-1])
+    parts = urllib.parse.unquote(src.split("?")[0]).split("/")
+    # .../commons/thumb/e/ee/<Archivo.jpg>/3840px-<Archivo.jpg>: el nombre real es el penúltimo tramo
+    name = parts[-2] if "thumb" in parts and len(parts) >= 2 else parts[-1]
+    name = re.sub(r"^\d+px-", "", name)
     return None if BAD_FILE.search(name) else name
 
 
 def _info(fname: str) -> dict | None:
     r = _get("https://commons.wikimedia.org/w/api.php", {
         "action": "query", "format": "json", "titles": f"File:{fname}", "prop": "imageinfo",
-        "iiprop": "url|extmetadata", "iiurlwidth": 1400})
+        "iiprop": "url|extmetadata", "iiurlwidth": 1280})  # 1280: tamaño estándar de Wikimedia (los demás se limitan más)
     pages = r.json().get("query", {}).get("pages", {})
     ii = next(iter(pages.values()), {}).get("imageinfo")
     if not ii:
@@ -99,38 +133,45 @@ def refresh(teams: list[str] | None = None, verbose: bool = True) -> dict:
         if team in cred and (DIR / f"{slug(team)}.jpg").exists():
             continue
         es, en = STADIUM.get(team, (None, None))
-        got = None
+        got, fallo = None, False
         for lang, title in (("es", es), ("en", en)):
             if not title:
                 continue
             try:
                 fname = _lead_file(lang, title)
-                time.sleep(1.5)
+                time.sleep(3)
                 if not fname:
                     continue
                 info = _info(fname)
-                time.sleep(1.5)
+                time.sleep(3)
                 if info and OK_LIC.search(info["lic"]) and info["thumb"]:
                     got = info
                     break
                 if verbose and info:
                     print(f"  {team}: {fname} descartada (licencia «{info['lic']}»)")
             except Exception as ex:
+                fallo = True
                 if verbose:
                     print(f"  {team}: {ex}")
         if not got:
             if verbose:
-                print(f"✗ {team}: sin foto libre")
+                print(f"✗ {team}: " + ("no se pudo consultar (se reintentará)" if fallo else "sin foto libre"))
             continue
-        raw = _get(got["thumb"]).content
+        try:
+            raw = _get(got["thumb"]).content
+        except Exception as ex:
+            if verbose:
+                print(f"  {team}: {ex} (se reintentará en el próximo refresco)")
+            time.sleep(10)
+            continue
         im = Image.open(io.BytesIO(raw)).convert("RGB")
-        im.thumbnail((1400, 1400))
+        im.thumbnail((1280, 1280))
         im.save(DIR / f"{slug(team)}.jpg", "JPEG", quality=74, optimize=True, progressive=True)
         cred[team] = {k: got[k] for k in ("file", "lic", "lic_url", "autor", "url")}
         CRED.write_text(json.dumps(cred, ensure_ascii=False, indent=1))
         if verbose:
             print(f"✓ {team}: {got['file']} · {got['lic']} · {got['autor']}")
-        time.sleep(2)
+        time.sleep(4)
     return cred
 
 

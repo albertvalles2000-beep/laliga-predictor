@@ -122,7 +122,7 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer
     from . import crests as _cr
     import html
     e = html.escape
@@ -302,7 +302,9 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 </div>
 <aside class="jside"><div class="box stand"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
 <tbody>{trs}</tbody></table><div class="leg"><span><i class="z1"></i>Campeona</span><span><i class="z2"></i>Champions</span><span><i class="z3"></i>Descenso</span></div></div></aside></div>
-</div></div>{fichas}</div>
+</div></div>{fichas}
+{site_footer("Fuentes: ESPN (calendario, resultados, clasificación y escudos). Probabilidades: modelo propio de goles.")}
+</div>
 {JORNADAS_JS}
 <script>
 (function () {{

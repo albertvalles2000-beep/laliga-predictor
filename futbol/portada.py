@@ -17,7 +17,7 @@ from . import config, crests
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
 e = html.escape
 TZ = "Europe/Madrid"
-LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#2d5f8a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
+LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
 
 
 def pct(v) -> str:
@@ -29,6 +29,33 @@ def _load(path):
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+LOGOS = {"1": ("https://a.espncdn.com/i/leaguelogos/soccer/500/15.png", "LALIGA EA SPORTS"),
+         "2": ("https://a.espncdn.com/i/leaguelogos/soccer/500/107.png", "LALIGA HYPERMOTION")}
+
+
+def league_logo(lg: str) -> str:
+    """Logotipo de la competición (ESPN) recortado y reducido, en data URI; se descarga una vez a data/logos/."""
+    import base64
+    import io
+    if lg not in LOGOS:
+        return ""
+    path = config.ROOT / "data" / "logos" / f"liga-{lg}.png"
+    if not path.exists():
+        try:
+            import requests
+            from PIL import Image
+            r = requests.get(LOGOS[lg][0], headers={"User-Agent": "laliga-predictor/0.1 (proyecto personal)"}, timeout=20)
+            r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGBA")
+            im = im.crop(im.getbbox())
+            im.thumbnail((360, 160))
+            path.parent.mkdir(parents=True, exist_ok=True)
+            im.save(path, "PNG", optimize=True)
+        except Exception:
+            return ""
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()
 
 
 def _url(lg: str, frag: str = "") -> str:
@@ -51,7 +78,7 @@ def _ligaf():
 
 
 def build() -> str:
-    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, fotos_credits, es_decimals
+    from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, site_footer, es_decimals
     from .report_quiniela import _q_jornadas
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
@@ -181,7 +208,8 @@ def build() -> str:
         pend = sum(1 for r in P.get("rows", []) if not r.get("score"))
         sub = hook.format(md=P.get("md", ""))
         big = f"{pend} por jugar" if pend else "Jornada terminada"
-        wm = crests.img(t["team"], 150, "wm") if t else ""
+        lo = league_logo(lg)
+        wm = f"<img class='tl-logo tl-logo{lg}' src='{lo}' alt='{LOGOS[lg][1]}'>" if lo else ""
         tiles.append(f"<a class='tile' style='--c:{LG[lg][1]}' href='{e(_url(lg))}' target='_top'>{wm}<span class='tl-n'>{LG[lg][0]}</span>"
                      f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>"
                      + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "") + "</a>")
@@ -189,7 +217,7 @@ def build() -> str:
     ftop = fl[0]["team"]["displayName"] if fl else ""
     fpts = next((s["displayValue"] for s in fl[0]["stats"] if s["name"] == "points"), "") if fl else ""
     fpend = sum(1 for x in up if x["lg"] == "f")
-    wmf = (f"<img class='wm' src='{fcr[ftop]}' width='150' height='150' alt=''>" if ftop in fcr else "")
+    wmf = "<span class='wm wq'>F</span>"
     tiles.append(f"<a class='tile' style='--c:{LG['f'][1]}' href='{e(_url('f'))}' target='_top'>{wmf}<span class='tl-n'>Liga F</span>"
                  f"<span class='tl-b'>{fpend} partidos próximos</span><span class='tl-s'>Probabilidades y fichas de cada partido</span>"
                  + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "") + "</a>")
@@ -266,12 +294,12 @@ def build() -> str:
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div></section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
-  <p class="note">{fotos_credits()}</p>
-  <p class="note">Son estimaciones de probabilidad, no certezas. Apuesta con responsabilidad y solo lo que puedas permitirte perder.</p>
+  {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
+               "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
 {RELDATE_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(es_decimals(page), encoding="utf-8")
+    OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
     from . import fotos
     fotos.copy_to(OUT.parent)
     return str(OUT)
@@ -309,6 +337,9 @@ PCSS = """
 .tile { position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; min-height: 170px; padding: 16px 18px; background: var(--c); color: #fff; text-decoration: none; }
 .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.10), transparent 55%); }
 .tile .wm { position: absolute; right: -26px; top: -18px; width: 150px; height: 150px; opacity: .22; filter: grayscale(.2); }
+.tiles .tile { padding-top: 84px; }
+.tile .tl-logo { position: absolute; top: 18px; left: 18px; width: auto; height: 50px; }
+.tile .tl-logo2 { height: 40px; top: 22px; }
 .tile .wq { font: 700 92px/1 var(--display); opacity: .2; width: auto; height: auto; right: -6px; top: -4px; letter-spacing: -.04em; }
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
@@ -355,7 +386,7 @@ PCSS = """
 .gs em { font: 700 30px var(--display); font-style: normal; color: var(--navy); } .gs.top { background: var(--navy); color: #fff; } .gs.top em { color: #fff; } .gs.top small { color: #c9d6e2; }
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, 1fr); } .tbs, .gss { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { min-height: 130px; padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
+@media (max-width: 560px) { .tiles .tile { padding-top: 62px; } .tile .tl-logo { height: 36px; top: 12px; left: 12px; } .tile .tl-logo2 { height: 28px; top: 16px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { min-height: 130px; padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
   .nws { grid-template-columns: 1fr; } .nw { min-height: 130px; } .rgrid { grid-template-columns: 1fr; } .rc { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .rc .lgt { display: none; }
   .pt-h { font-size: 20px; } .hero-st .st-t .cr { width: 50px; height: 50px; } .hero-st .st-t b { font-size: 16px; } }
 """

@@ -38,7 +38,7 @@ _KEYWORDS = [
     ("real madrid", "Real Madrid"), ("espanyol", "Espanyol"), ("espanol", "Espanyol"),
     ("barcelona", "Barcelona"), ("betis", "Real Betis"), ("sociedad", "Real Sociedad"),
     ("vallecano", "Rayo Vallecano"), ("rayo", "Rayo Vallecano"), ("racing", "Racing"),
-    ("santander", "Racing"), ("coruna", "Deportivo"), ("celta", "Celta de Vigo"),
+    ("santander", "Racing"), ("coruna", "Deportivo"), ("rc deportivo", "Deportivo"), ("celta", "Celta de Vigo"),
     ("sporting", "Sporting Gijón"), ("gijon", "Sporting Gijón"), ("oviedo", "Real Oviedo"),
     ("villarreal", "Villarreal"), ("valladolid", "Valladolid"), ("valencia", "Valencia"),
     ("sevilla", "Sevilla"), ("osasuna", "Osasuna"), ("getafe", "Getafe"),
@@ -53,6 +53,7 @@ _KEYWORDS = [
     ("cartagena", "Cartagena"), ("castellon", "Castellón"), ("ceuta", "Ceuta"), ("leonesa", "Cultural Leonesa"),
     ("eldense", "Eldense"), ("fuenlabrada", "Fuenlabrada"), ("ibiza", "Ibiza"), ("lugo", "Lugo"),
     ("mirandes", "Mirandés"), ("ponferradina", "Ponferradina"), ("sabadell", "Sabadell"),
+    ("deportivo", "Deportivo"),  # al final: «Deportivo Alavés» ya cae antes en «alaves»
 ]
 
 
