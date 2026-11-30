@@ -64,6 +64,40 @@ def _rss(team: str, slug: str) -> list[dict]:
     return out
 
 
+# Canales generales (no por equipo): cada noticia se asigna a los equipos que nombra el titular
+GENERAL = [("AS", "https://as.com/rss/futbol/primera.xml"), ("AS", "https://as.com/rss/futbol/segunda.xml"),
+           ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol"), ("Relevo", "https://www.relevo.com/rss/")]
+NICK = {"Barcelona": ["Barcelona", "Barça", "Barca"], "Atlético de Madrid": ["Atlético de Madrid", "Atlético", "Atleti"],
+        "Real Madrid": ["Real Madrid"], "Athletic Club": ["Athletic"], "Real Sociedad": ["Real Sociedad"],
+        "Real Betis": ["Betis"], "Celta de Vigo": ["Celta"], "Rayo Vallecano": ["Rayo"], "Deportivo": ["Deportivo", "Dépor"],
+        "Racing": ["Racing"], "Sporting Gijón": ["Sporting"], "Real Oviedo": ["Oviedo"], "Las Palmas": ["Las Palmas"]}
+
+
+def _items(xml: str) -> list[dict]:
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", xml or "", re.S):
+        g = lambda tag: html.unescape(re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", "", (re.search(
+            rf"<{tag}[^>]*>(.*?)</{tag}>", it, re.S) or [None, ""])[1])).strip()
+        try:
+            date = parsedate_to_datetime(g("pubDate")).astimezone(tz=None).replace(tzinfo=None)
+        except (TypeError, ValueError):
+            continue
+        out.append({"date": date.isoformat(timespec="minutes"), "title": g("title"), "summary": g("description")[:300], "link": g("link")})
+    return out
+
+
+def _general(teams: list[str]) -> list[dict]:
+    pats = {t: re.compile(r"(?<![\wÁÉÍÓÚáéíóúñÑ])(" + "|".join(re.escape(a) for a in NICK.get(t, [t])) + r")(?![\wÁÉÍÓÚáéíóúñÑ])")
+            for t in teams}
+    out = []
+    for source, url in GENERAL:
+        for x in _items(_get(url)):
+            for t, rx in pats.items():
+                if rx.search(x["title"]):
+                    out.append({**x, "team": t, "source": source})
+    return out
+
+
 def _espn() -> list[dict]:
     try:
         d = json.loads(_get(f"{config.ESPN_BASE}/news?limit=50") or "{}")
@@ -91,6 +125,7 @@ def refresh(teams: list[str]) -> pd.DataFrame:
         if t in MARCA_SLUG:
             items += _rss(t, MARCA_SLUG[t])
     items += [i for i in _espn() if i["team"] in teams]
+    items += _general(teams)
     old = load()
     df = pd.concat([old, pd.DataFrame(items)], ignore_index=True) if items else old
     if df.empty:

@@ -376,7 +376,9 @@ PANELES = {   # fichero generado → artefacto publicado
 
 def _hashes() -> dict:
     import hashlib
-    return {f: hashlib.sha1((config.ROOT / f).read_bytes()).hexdigest() for f in PANELES if (config.ROOT / f).exists()}
+    files = [f for f in PANELES if (config.ROOT / f).exists()]
+    files += sorted(str(p.relative_to(config.ROOT)) for p in (config.ROOT / "reports" / "fotos").glob("*.jpg"))
+    return {f: hashlib.sha1((config.ROOT / f).read_bytes()).hexdigest() for f in files}
 
 
 def cmd_refrescar(args):
@@ -409,7 +411,12 @@ def cmd_refrescar(args):
     old = json.loads(pub.read_text()) if pub.exists() else {}
     now = _hashes()
     changed = [f for f in now if now[f] != old.get(f)]
+    fotos_new = [f for f in changed if f.startswith("reports/fotos/")]
+    changed = [f for f in changed if f in PANELES]
     print("\nPaneles cambiados (republicar): " + (", ".join(f"{f} → {config.PANEL_URLS[PANELES[f]]}" for f in changed) or "ninguno"))
+    if fotos_new:
+        print("Fotos nuevas: añádelas a files de Primera y de la portada (y republica las dos aunque no hayan cambiado): "
+              + ", ".join(f"\"fotos/{f.rsplit('/', 1)[-1]}\": \"{f}\"" for f in fotos_new))
     if fallos or any(a == "error" for a, _, _ in res):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
 

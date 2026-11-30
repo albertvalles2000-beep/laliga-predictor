@@ -122,7 +122,7 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html
     from . import crests as _cr
     import html
     e = html.escape
@@ -243,7 +243,7 @@ def build() -> str:
         else:
             midh = f"<div class='hdr'><small>Empate</small>{pct(pd_)}</div>" if ok else f"<div class='hdr'>{x.date:%H:%M}</div>"
             lh_, la_ = (pct(ph), pct(pa)) if ok else ("", "")
-        stad = (f"<div class='stad'><div class='st-field'>{stadium_svg(color(x.home), 'f' + str(x.id))}<div class='st-in'>"
+        stad = (f"<div class='stad'><div class='st-field lf-bg' style='background:linear-gradient(135deg,{color(x.home)},#0e1a26 78%)'><div class='st-in'>"
                 f"<div class='st-lab'><span>Liga F</span><span>{e(when)}</span></div>"
                 f"<div class='st-t'>{img(x.home, 72)}<b>{e(x.home)}</b><em>{lh_}</em></div><div class='st-mid'>{midh}</div>"
                 f"<div class='st-t'>{img(x.away, 72)}<b>{e(x.away)}</b><em>{la_}</em></div></div></div></div>")
@@ -278,7 +278,7 @@ def build() -> str:
 <style>{CSS}
 .fx {{ grid-template-columns: 52px minmax(0, 1fr) 186px minmax(0, 1fr); }}
 a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:hover {{ background: #f2f6fa; }}
-.detail > .stad {{ width: 100%; max-width: 820px; justify-self: center; }}
+.detail > .stad {{ width: 100%; }} .lf-bg {{ aspect-ratio: auto !important; min-height: 230px; }} .lf-bg .st-in {{ position: relative; inset: auto; left: 0; right: 0; padding: 18px 24px 26px; min-height: 230px; }}
 .detail {{ display: grid; gap: 14px; }} .detail[hidden] {{ display: none; }}
 .lf-bar {{ display: flex; height: 34px; font: 700 14px var(--display); color: #fff; }} .lf-bar span {{ display: grid; place-items: center; min-width: 38px; }}
 .lf-bar .h {{ background: var(--navy); }} .lf-bar .d {{ background: #8a97a5; }} .lf-bar .a {{ background: #5fb3c9; }}
@@ -292,10 +292,7 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 .lf-r i {{ font-style: normal; font: 700 11px var(--display); width: 18px; height: 18px; display: grid; place-items: center; color: #fff; }}
 .lf-r i.fG {{ background: var(--good); }} .lf-r i.fE {{ background: #8a97a5; }} .lf-r i.fP {{ background: var(--bad); }}
 </style>
-<header class="appbar"><div class="appbar-in">
-  <span class="brand">Laboratorio<span>Liga F</span></span>
-  <nav class="lg-switch" aria-label="Elegir competición">{league_switch("f")}</nav>
-</div></header>
+{appbar_html("f")}
 <div class="wrap"><div id="inicio"><div class="view">
 <div class="jgrid"><div class="jmain">
   <div class="jh"><h1>Liga F</h1></div>

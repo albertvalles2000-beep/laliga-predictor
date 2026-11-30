@@ -1,7 +1,12 @@
 {
- "reports/portada/panel.html": "bf665cd9b85a562f8f8f00eebe74cea8bc2d70b9",
- "reports/panel.html": "e2e19e02bbc947fb137907c6625c6ed1d082c26b",
- "reports/segunda/panel.html": "1593ea98bea4c7c87de6855e27b220df62f7fd72",
- "reports/ligaf/panel.html": "6f4b7f4f5b29e2fef8177d99a0f1ea85d07f54b7",
- "reports/quiniela/panel.html": "2ccae225ba8b68f6ccee9df29d5eb9bad3e6848e"
+ "reports/portada/panel.html": "d98300028a4261e04b5b93014ecd7558e56a2d51",
+ "reports/panel.html": "62be7d4c9d3e2a2afbf0892707fb722ba27dfb69",
+ "reports/segunda/panel.html": "3e512e590bfbe5ef6b00b8afc1f1c69d1105c296",
+ "reports/ligaf/panel.html": "3be5cd53a36417f5fc8203344cf29fc139fe2663",
+ "reports/quiniela/panel.html": "4f58d33a4572ef7661be6553de57def6ed012b3c",
+ "reports/fotos/atletico-de-madrid.jpg": "9aebd90c6a403627f5c0232d69f6d0e2a29d4f99",
+ "reports/fotos/barcelona.jpg": "32c54505bedc093e64d147747dd0bd38ab871387",
+ "reports/fotos/celta-de-vigo.jpg": "8c4528779ce0eec49d091208c65d328c72e9e847",
+ "reports/fotos/elche.jpg": "9fa36a0a6e9a601c06be2eec5812a853e655cbb5",
+ "reports/fotos/osasuna.jpg": "66003ac53cd100aae557c1762d90f3d7d709165c"
 }
