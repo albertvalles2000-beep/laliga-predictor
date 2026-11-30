@@ -1,0 +1,56 @@
+{
+  "previa": "## Planteamiento esperado\nChoque de estilos: el Espanyol de Sarabia quiere el balón (46 % de media, 57 % esperado en casa) y el Getafe de Bordalás lo cede (35 %, el más bajo de la liga) y juega directo (23 % de balones largos). El Getafe llega mal: 18.º, tres derrotas en sus últimos cuatro partidos y 4 días de descanso tras la Conference, con más de 4.000 km en 14 días. El Espanyol ha descansado 10 días.\n\n## Bajas\n- Getafe: Djené (roja, titular en 10 de 10) y Carvajal (lesión muscular). Pierde a sus dos laterales/centrales de referencia por la derecha.\n- Espanyol: Riedel (5.ª amarilla).\n\n## Claves\n1. **Partido cerrado.** Los dos marcan poco (0,9 y 0,7 goles por partido en los 10 últimos). El modelo da 2,4 goles y un 42 % a más de 2,5. Espero un partido trabado, de pocas ocasiones.\n2. **Tarjetas y faltas.** Bordalás y un partido de tensión por abajo: el modelo espera 28,6 faltas y 5,4 tarjetas, con más amarillas del Getafe (3,0). Terrats y Mario Martín están apercibidos.\n3. **Volumen del Espanyol.** Con el balón, debería sumar más tiros y córners (15 y 5,4 esperados), aunque su eficacia es baja.\n\n## Dónde puede fallar\nSi el Getafe marca primero, el Espanyol tendrá aún más balón pero pocas ideas, y el partido puede acabar 0-1. El cansancio del Getafe es un factor a favor del local que el modelo ya recoge en parte.",
+  "tesis": [
+    {
+      "texto": "No habrá más de 3 goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7859
+    },
+    {
+      "texto": "Al menos 4 tarjetas en total",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7845
+    },
+    {
+      "texto": "El Getafe verá al menos 2 tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.8009
+    },
+    {
+      "texto": "El Espanyol tendrá al menos un 52 % de posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.72,
+      "p_modelo": 0.7631
+    },
+    {
+      "texto": "El Espanyol sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.73,
+      "p_modelo": 0.7484
+    },
+    {
+      "texto": "Al menos 24 faltas entre los dos",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 24,
+      "confianza": 0.78,
+      "p_modelo": 0.8045
+    }
+  ],
+  "match_id": "2026-27_Espanyol_Getafe",
+  "created_at": "2026-11-30T09:05:59.106059+00:00",
+  "sha256": "a465842d05f799ed64f5677e9bcbc5a33543e62b05d57d2751df4ca924077e1e"
+}

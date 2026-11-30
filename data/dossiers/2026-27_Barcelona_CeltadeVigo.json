@@ -1,0 +1,1114 @@
+{
+ "partido": {
+  "id": "2026-27_Barcelona_CeltadeVigo",
+  "local": "Barcelona",
+  "visitante": "Celta de Vigo",
+  "fecha": "2026-12-06",
+  "hora_uk": null,
+  "jornada": 15.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.8083659229119567,
+   0.12334067744939978,
+   0.06829339963864345
+  ],
+  "mas_2_5": 0.7098112393557474,
+  "ambos_marcan": 0.5226904853772789,
+  "corners_esperados": [
+   7.44800631100704,
+   3.058906544692451
+  ],
+  "tarjetas_esperadas": [
+   1.6228534573255013,
+   2.2762672765433694
+  ],
+  "faltas_esperadas_total": 24.062829261909847,
+  "tiros_esperados": [
+   21.25554810169917,
+   7.501791641785412
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.8159890774237039,
+   0.10453519018688012,
+   0.07947573238941606
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Barcelona": [
+   "25/10 vs Real Madrid 1-2 P",
+   "31/10 vs Alavés 6-1 G",
+   "08/11 en Atlético de Madrid 2-1 G",
+   "22/11 vs Villarreal 3-2 G",
+   "29/11 en Deportivo 5-1 G"
+  ],
+  "Celta de Vigo": [
+   "25/10 vs Real Betis 0-0 E",
+   "31/10 en Rayo Vallecano 0-3 P",
+   "08/11 vs Levante 0-0 E",
+   "21/11 en Real Madrid 1-2 P",
+   "29/11 vs Villarreal 1-2 P"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1797.7270568048805,
+   1444.931430829206
+  ],
+  "tendencia_elo_5": [
+   6.616076721361651,
+   -43.195103320258795
+  ],
+  "posicion": [
+   1.0,
+   15.0
+  ],
+  "puntos_por_partido": [
+   2.7857142857142856,
+   0.9285714285714286
+  ],
+  "goles_favor_10": [
+   3.9,
+   1.1
+  ],
+  "goles_contra_10": [
+   1.4,
+   1.0
+  ],
+  "tiros_puerta_10": [
+   7.8,
+   3.9
+  ],
+  "xg_5": [
+   2.32,
+   1.705
+  ],
+  "xg_contra_5": [
+   1.145,
+   1.57
+  ],
+  "eficacia_10": [
+   0.5,
+   0.28205128205128205
+  ]
+ },
+ "motivacion": {
+  "Barcelona": {
+   "puntos_sobre_Champions": 12.0,
+   "puntos_sobre_Europa": 19.0,
+   "puntos_sobre_descenso": 27.0,
+   "jornadas_restantes": 24.0
+  },
+  "Celta de Vigo": {
+   "puntos_sobre_Champions": -14.0,
+   "puntos_sobre_Europa": -7.0,
+   "puntos_sobre_descenso": 1.0,
+   "jornadas_restantes": 24.0
+  }
+ },
+ "calendario": {
+  "Barcelona": {
+   "dias_descanso": 7.239583333333333,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 4856.592386917465
+  },
+  "Celta de Vigo": {
+   "dias_descanso": 7.145833333333333,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 0.0
+  }
+ },
+ "viaje_visitante_km": 906.1028002886026,
+ "clima": {
+  "temperatura": 6.9,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 5.9
+ },
+ "estilo": {
+  "Barcelona": {
+   "propio": {
+    "possessionPct": 70.499,
+    "totalPasses": 710.615,
+    "pass_acc": 0.91,
+    "totalCrosses": 13.527,
+    "long_share": 0.042,
+    "totalTackles": 16.572,
+    "totalClearance": 16.34,
+    "foulsCommitted": 10.999,
+    "wonCorners": 6.686,
+    "totalShots": 21.112,
+    "offsides": 2.028,
+    "interceptions": 6.551
+   },
+   "concede": {
+    "possessionPct": 29.501,
+    "totalPasses": 292.034,
+    "pass_acc": 0.748,
+    "totalCrosses": 8.761,
+    "long_share": 0.187,
+    "totalTackles": 18.908,
+    "totalClearance": 22.373,
+    "foulsCommitted": 13.092,
+    "wonCorners": 3.008,
+    "totalShots": 7.043,
+    "offsides": 2.911,
+    "interceptions": 8.756
+   }
+  },
+  "Celta de Vigo": {
+   "propio": {
+    "possessionPct": 49.009,
+    "totalPasses": 502.336,
+    "pass_acc": 0.858,
+    "totalCrosses": 12.947,
+    "long_share": 0.096,
+    "totalTackles": 12.828,
+    "totalClearance": 19.795,
+    "foulsCommitted": 12.533,
+    "wonCorners": 3.128,
+    "totalShots": 11.494,
+    "offsides": 3.471,
+    "interceptions": 8.085
+   },
+   "concede": {
+    "possessionPct": 50.991,
+    "totalPasses": 520.468,
+    "pass_acc": 0.86,
+    "totalCrosses": 15.089,
+    "long_share": 0.104,
+    "totalTackles": 13.869,
+    "totalClearance": 18.34,
+    "foulsCommitted": 11.803,
+    "wonCorners": 4.099,
+    "totalShots": 13.051,
+    "offsides": 1.056,
+    "interceptions": 11.031
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.102,
+  "totalPasses": 437.469,
+  "pass_acc": 0.817,
+  "totalCrosses": 18.031,
+  "long_share": 0.134,
+  "totalTackles": 16.732,
+  "totalClearance": 22.433,
+  "interceptions": 8.657,
+  "foulsCommitted": 12.381,
+  "wonCorners": 4.829,
+  "totalShots": 13.112,
+  "offsides": 1.862
+ },
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Barcelona": [
+   {
+    "jugador": "Lamine Yamal",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 4324,
+    "foulsCommitted": 1.088,
+    "foulsSuffered": 1.927,
+    "yellowCards": 0.122,
+    "totalShots": 4.385,
+    "shotsOnTarget": 1.375,
+    "totalGoals": 0.515,
+    "goalAssists": 0.459
+   },
+   {
+    "jugador": "Joan García",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 4253,
+    "foulsCommitted": 0.002,
+    "foulsSuffered": 0.134,
+    "yellowCards": 0.03,
+    "totalShots": 0.006,
+    "shotsOnTarget": 0.006,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Pedri",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4548,
+    "foulsCommitted": 0.45,
+    "foulsSuffered": 1.626,
+    "yellowCards": 0.084,
+    "totalShots": 0.871,
+    "shotsOnTarget": 0.316,
+    "totalGoals": 0.12,
+    "goalAssists": 0.244
+   },
+   {
+    "jugador": "Gerard Martín",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2730,
+    "foulsCommitted": 0.864,
+    "foulsSuffered": 0.439,
+    "yellowCards": 0.19,
+    "totalShots": 0.407,
+    "shotsOnTarget": 0.185,
+    "totalGoals": 0.045,
+    "goalAssists": 0.043
+   },
+   {
+    "jugador": "Raphinha",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3944,
+    "foulsCommitted": 0.714,
+    "foulsSuffered": 1.087,
+    "yellowCards": 0.205,
+    "totalShots": 3.691,
+    "shotsOnTarget": 1.38,
+    "totalGoals": 0.784,
+    "goalAssists": 0.264
+   },
+   {
+    "jugador": "Pau Cubarsí",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4218,
+    "foulsCommitted": 0.861,
+    "foulsSuffered": 0.355,
+    "yellowCards": 0.124,
+    "totalShots": 0.36,
+    "shotsOnTarget": 0.06,
+    "totalGoals": 0.018,
+    "goalAssists": 0.065
+   },
+   {
+    "jugador": "João Cancelo",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 3791,
+    "foulsCommitted": 1.356,
+    "foulsSuffered": 1.149,
+    "yellowCards": 0.238,
+    "totalShots": 1.011,
+    "shotsOnTarget": 0.332,
+    "totalGoals": 0.087,
+    "goalAssists": 0.149
+   },
+   {
+    "jugador": "Fermín López",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2983,
+    "foulsCommitted": 1.902,
+    "foulsSuffered": 1.211,
+    "yellowCards": 0.216,
+    "totalShots": 2.867,
+    "shotsOnTarget": 1.205,
+    "totalGoals": 0.446,
+    "goalAssists": 0.357
+   },
+   {
+    "jugador": "Eric García",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4376,
+    "foulsCommitted": 0.981,
+    "foulsSuffered": 0.658,
+    "yellowCards": 0.183,
+    "totalShots": 0.777,
+    "shotsOnTarget": 0.264,
+    "totalGoals": 0.077,
+    "goalAssists": 0.055
+   },
+   {
+    "jugador": "Anthony Gordon",
+    "pos": "LF",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 721,
+    "foulsCommitted": 1.176,
+    "foulsSuffered": 1.195,
+    "yellowCards": 0.144,
+    "totalShots": 2.945,
+    "shotsOnTarget": 1.49,
+    "totalGoals": 0.265,
+    "goalAssists": 0.391
+   },
+   {
+    "jugador": "Rodri",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3999,
+    "foulsCommitted": 1.803,
+    "foulsSuffered": 1.227,
+    "yellowCards": 0.181,
+    "totalShots": 0.914,
+    "shotsOnTarget": 0.263,
+    "totalGoals": 0.079,
+    "goalAssists": 0.083
+   }
+  ],
+  "Celta de Vigo": [
+   {
+    "jugador": "Andrei Radu",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 3266,
+    "foulsCommitted": 0.002,
+    "foulsSuffered": 0.193,
+    "yellowCards": 0.065,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Ilaix Moriba",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3907,
+    "foulsCommitted": 1.534,
+    "foulsSuffered": 1.957,
+    "yellowCards": 0.288,
+    "totalShots": 0.868,
+    "shotsOnTarget": 0.238,
+    "totalGoals": 0.073,
+    "goalAssists": 0.08
+   },
+   {
+    "jugador": "Marcos Alonso",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4190,
+    "foulsCommitted": 0.963,
+    "foulsSuffered": 0.782,
+    "yellowCards": 0.24,
+    "totalShots": 0.792,
+    "shotsOnTarget": 0.17,
+    "totalGoals": 0.048,
+    "goalAssists": 0.005
+   },
+   {
+    "jugador": "Hugo Álvarez",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2574,
+    "foulsCommitted": 1.184,
+    "foulsSuffered": 1.143,
+    "yellowCards": 0.157,
+    "totalShots": 1.35,
+    "shotsOnTarget": 0.528,
+    "totalGoals": 0.193,
+    "goalAssists": 0.17
+   },
+   {
+    "jugador": "Javi Rueda",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1687,
+    "foulsCommitted": 1.543,
+    "foulsSuffered": 1.283,
+    "yellowCards": 0.336,
+    "totalShots": 0.861,
+    "shotsOnTarget": 0.199,
+    "totalGoals": 0.074,
+    "goalAssists": 0.194
+   },
+   {
+    "jugador": "Yoel Lago",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2121,
+    "foulsCommitted": 1.61,
+    "foulsSuffered": 1.2,
+    "yellowCards": 0.358,
+    "totalShots": 0.183,
+    "shotsOnTarget": 0.023,
+    "totalGoals": 0.006,
+    "goalAssists": 0.031
+   },
+   {
+    "jugador": "Javi Rodríguez",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3436,
+    "foulsCommitted": 1.125,
+    "foulsSuffered": 0.969,
+    "yellowCards": 0.193,
+    "totalShots": 0.478,
+    "shotsOnTarget": 0.14,
+    "totalGoals": 0.056,
+    "goalAssists": 0.063
+   },
+   {
+    "jugador": "Ferran Jutglà",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1953,
+    "foulsCommitted": 1.305,
+    "foulsSuffered": 1.733,
+    "yellowCards": 0.148,
+    "totalShots": 2.287,
+    "shotsOnTarget": 1.061,
+    "totalGoals": 0.419,
+    "goalAssists": 0.104
+   },
+   {
+    "jugador": "Javi Galán",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4628,
+    "foulsCommitted": 1.537,
+    "foulsSuffered": 1.887,
+    "yellowCards": 0.229,
+    "totalShots": 0.43,
+    "shotsOnTarget": 0.087,
+    "totalGoals": 0.011,
+    "goalAssists": 0.075
+   },
+   {
+    "jugador": "Williot Swedberg",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2126,
+    "foulsCommitted": 1.645,
+    "foulsSuffered": 2.223,
+    "yellowCards": 0.141,
+    "totalShots": 1.818,
+    "shotsOnTarget": 0.806,
+    "totalGoals": 0.283,
+    "goalAssists": 0.297
+   },
+   {
+    "jugador": "Sebastián Cáceres",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 480,
+    "foulsCommitted": 0.807,
+    "foulsSuffered": 0.755,
+    "yellowCards": 0.207,
+    "totalShots": 0.425,
+    "shotsOnTarget": 0.064,
+    "totalGoals": 0.017,
+    "goalAssists": 0.024
+   }
+  ],
+  "formacion_habitual": {
+   "Barcelona": "4-3-3",
+   "Celta de Vigo": "3-4-3"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Pedri",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4548,
+     "foulsCommitted": 0.45,
+     "foulsSuffered": 1.626,
+     "yellowCards": 0.084,
+     "totalShots": 0.871,
+     "shotsOnTarget": 0.316,
+     "totalGoals": 0.12,
+     "goalAssists": 0.244
+    },
+    {
+     "jugador": "Anthony Gordon",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 721,
+     "foulsCommitted": 1.176,
+     "foulsSuffered": 1.195,
+     "yellowCards": 0.144,
+     "totalShots": 2.945,
+     "shotsOnTarget": 1.49,
+     "totalGoals": 0.265,
+     "goalAssists": 0.391
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1687,
+     "foulsCommitted": 1.543,
+     "foulsSuffered": 1.283,
+     "yellowCards": 0.336,
+     "totalShots": 0.861,
+     "shotsOnTarget": 0.199,
+     "totalGoals": 0.074,
+     "goalAssists": 0.194
+    }
+   ],
+   "intensidad_faltas": 4.355,
+   "riesgo_tarjeta": 0.949
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4628,
+     "foulsCommitted": 1.537,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.229,
+     "totalShots": 0.43,
+     "shotsOnTarget": 0.087,
+     "totalGoals": 0.011,
+     "goalAssists": 0.075
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2983,
+     "foulsCommitted": 1.902,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.216,
+     "totalShots": 2.867,
+     "shotsOnTarget": 1.205,
+     "totalGoals": 0.446,
+     "goalAssists": 0.357
+    },
+    {
+     "jugador": "Eric García",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 4376,
+     "foulsCommitted": 0.981,
+     "foulsSuffered": 0.658,
+     "yellowCards": 0.183,
+     "totalShots": 0.777,
+     "shotsOnTarget": 0.264,
+     "totalGoals": 0.077,
+     "goalAssists": 0.055
+    }
+   ],
+   "intensidad_faltas": 5.439,
+   "riesgo_tarjeta": 0.752
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Lamine Yamal",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4324,
+     "foulsCommitted": 1.088,
+     "foulsSuffered": 1.927,
+     "yellowCards": 0.122,
+     "totalShots": 4.385,
+     "shotsOnTarget": 1.375,
+     "totalGoals": 0.515,
+     "goalAssists": 0.459
+    },
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2983,
+     "foulsCommitted": 1.902,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.216,
+     "totalShots": 2.867,
+     "shotsOnTarget": 1.205,
+     "totalGoals": 0.446,
+     "goalAssists": 0.357
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4628,
+     "foulsCommitted": 1.537,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.229,
+     "totalShots": 0.43,
+     "shotsOnTarget": 0.087,
+     "totalGoals": 0.011,
+     "goalAssists": 0.075
+    }
+   ],
+   "intensidad_faltas": 4.823,
+   "riesgo_tarjeta": 0.717
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1687,
+     "foulsCommitted": 1.543,
+     "foulsSuffered": 1.283,
+     "yellowCards": 0.336,
+     "totalShots": 0.861,
+     "shotsOnTarget": 0.199,
+     "totalGoals": 0.074,
+     "goalAssists": 0.194
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Pedri",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4548,
+     "foulsCommitted": 0.45,
+     "foulsSuffered": 1.626,
+     "yellowCards": 0.084,
+     "totalShots": 0.871,
+     "shotsOnTarget": 0.316,
+     "totalGoals": 0.12,
+     "goalAssists": 0.244
+    },
+    {
+     "jugador": "João Cancelo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3791,
+     "foulsCommitted": 1.356,
+     "foulsSuffered": 1.149,
+     "yellowCards": 0.238,
+     "totalShots": 1.011,
+     "shotsOnTarget": 0.332,
+     "totalGoals": 0.087,
+     "goalAssists": 0.149
+    }
+   ],
+   "intensidad_faltas": 2.317,
+   "riesgo_tarjeta": 0.413
+  }
+ ],
+ "jugadores_clave": {
+  "Barcelona": {
+   "amenaza": [
+    {
+     "jugador": "Raphinha",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3944,
+     "foulsCommitted": 0.714,
+     "foulsSuffered": 1.087,
+     "yellowCards": 0.205,
+     "totalShots": 3.691,
+     "shotsOnTarget": 1.38,
+     "totalGoals": 0.784,
+     "goalAssists": 0.264
+    },
+    {
+     "jugador": "Lamine Yamal",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4324,
+     "foulsCommitted": 1.088,
+     "foulsSuffered": 1.927,
+     "yellowCards": 0.122,
+     "totalShots": 4.385,
+     "shotsOnTarget": 1.375,
+     "totalGoals": 0.515,
+     "goalAssists": 0.459
+    },
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2983,
+     "foulsCommitted": 1.902,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.216,
+     "totalShots": 2.867,
+     "shotsOnTarget": 1.205,
+     "totalGoals": 0.446,
+     "goalAssists": 0.357
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Lamine Yamal",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4324,
+     "foulsCommitted": 1.088,
+     "foulsSuffered": 1.927,
+     "yellowCards": 0.122,
+     "totalShots": 4.385,
+     "shotsOnTarget": 1.375,
+     "totalGoals": 0.515,
+     "goalAssists": 0.459
+    },
+    {
+     "jugador": "Pedri",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4548,
+     "foulsCommitted": 0.45,
+     "foulsSuffered": 1.626,
+     "yellowCards": 0.084,
+     "totalShots": 0.871,
+     "shotsOnTarget": 0.316,
+     "totalGoals": 0.12,
+     "goalAssists": 0.244
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "João Cancelo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3791,
+     "foulsCommitted": 1.356,
+     "foulsSuffered": 1.149,
+     "yellowCards": 0.238,
+     "totalShots": 1.011,
+     "shotsOnTarget": 0.332,
+     "totalGoals": 0.087,
+     "goalAssists": 0.149
+    },
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2983,
+     "foulsCommitted": 1.902,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.216,
+     "totalShots": 2.867,
+     "shotsOnTarget": 1.205,
+     "totalGoals": 0.446,
+     "goalAssists": 0.357
+    },
+    {
+     "jugador": "Raphinha",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3944,
+     "foulsCommitted": 0.714,
+     "foulsSuffered": 1.087,
+     "yellowCards": 0.205,
+     "totalShots": 3.691,
+     "shotsOnTarget": 1.38,
+     "totalGoals": 0.784,
+     "goalAssists": 0.264
+    }
+   ]
+  },
+  "Celta de Vigo": {
+   "amenaza": [
+    {
+     "jugador": "Ferran Jutglà",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.305,
+     "foulsSuffered": 1.733,
+     "yellowCards": 0.148,
+     "totalShots": 2.287,
+     "shotsOnTarget": 1.061,
+     "totalGoals": 0.419,
+     "goalAssists": 0.104
+    },
+    {
+     "jugador": "Williot Swedberg",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2126,
+     "foulsCommitted": 1.645,
+     "foulsSuffered": 2.223,
+     "yellowCards": 0.141,
+     "totalShots": 1.818,
+     "shotsOnTarget": 0.806,
+     "totalGoals": 0.283,
+     "goalAssists": 0.297
+    },
+    {
+     "jugador": "Hugo Álvarez",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2574,
+     "foulsCommitted": 1.184,
+     "foulsSuffered": 1.143,
+     "yellowCards": 0.157,
+     "totalShots": 1.35,
+     "shotsOnTarget": 0.528,
+     "totalGoals": 0.193,
+     "goalAssists": 0.17
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Williot Swedberg",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2126,
+     "foulsCommitted": 1.645,
+     "foulsSuffered": 2.223,
+     "yellowCards": 0.141,
+     "totalShots": 1.818,
+     "shotsOnTarget": 0.806,
+     "totalGoals": 0.283,
+     "goalAssists": 0.297
+    },
+    {
+     "jugador": "Ilaix Moriba",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3907,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 1.957,
+     "yellowCards": 0.288,
+     "totalShots": 0.868,
+     "shotsOnTarget": 0.238,
+     "totalGoals": 0.073,
+     "goalAssists": 0.08
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Yoel Lago",
+     "pos": "CD",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 2121,
+     "foulsCommitted": 1.61,
+     "foulsSuffered": 1.2,
+     "yellowCards": 0.358,
+     "totalShots": 0.183,
+     "shotsOnTarget": 0.023,
+     "totalGoals": 0.006,
+     "goalAssists": 0.031
+    },
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1687,
+     "foulsCommitted": 1.543,
+     "foulsSuffered": 1.283,
+     "yellowCards": 0.336,
+     "totalShots": 0.861,
+     "shotsOnTarget": 0.199,
+     "totalGoals": 0.074,
+     "goalAssists": 0.194
+    },
+    {
+     "jugador": "Ilaix Moriba",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3907,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 1.957,
+     "yellowCards": 0.288,
+     "totalShots": 0.868,
+     "shotsOnTarget": 0.238,
+     "totalGoals": 0.073,
+     "goalAssists": 0.08
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%",
+  "- goles_1a_parte: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- tiros_local: media 21.3 · ≥17: 78% · ≥19: 66% · ≥21: 53% · ≥23: 39% · ≥25: 28% · ≥27: 18%",
+  "- tiros_visitante: media 7.5 · ≥5: 83% · ≥6: 72% · ≥7: 59% · ≥8: 47% · ≥9: 35% · ≥10: 25%",
+  "- tiros_puerta_local: media 7.7 · ≥5: 87% · ≥6: 77% · ≥7: 64% · ≥8: 51% · ≥9: 37% · ≥10: 26%",
+  "- tiros_puerta_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- corners_local: media 7.4 · ≥5: 81% · ≥6: 70% · ≥7: 58% · ≥8: 45% · ≥9: 34% · ≥10: 25%",
+  "- corners_visitante: media 3.1 · ≥1: 94% · ≥2: 78% · ≥3: 57% · ≥4: 36% · ≥5: 21% · ≥6: 11%",
+  "- corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 28%",
+  "- tarjetas_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
+  "- faltas_total: media 24.1 · ≥20: 80% · ≥22: 67% · ≥24: 53% · ≥26: 38% · ≥28: 25% · ≥30: 15%",
+  "- posesion_local: media 65.7 · ≥55: 91% · ≥60: 77% · ≥65: 56% · ≥70: 32% · ≥75: 14% · ≥80: 5%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 81% · X 12% · 2 7%"
+ ],
+ "sanciones": {
+  "Barcelona": {
+   "sancionados": [],
+   "apercibidos": []
+  },
+  "Celta de Vigo": {
+   "sancionados": [],
+   "apercibidos": []
+  }
+ },
+ "cara_a_cara": [
+  "2024-02-17 Celta de Vigo 1-2 Barcelona",
+  "2024-11-23 Celta de Vigo 2-2 Barcelona",
+  "2025-04-19 Barcelona 4-3 Celta de Vigo",
+  "2025-11-09 Celta de Vigo 2-4 Barcelona",
+  "2026-04-22 Barcelona 1-0 Celta de Vigo"
+ ],
+ "noticias": {
+  "Barcelona": [
+   {
+    "fecha": "2026-11-25",
+    "titular": "Barcelona to appeal Fermín López's two-match ban - sources",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-11-23",
+    "titular": "Lamine Yamal out of Barcelona's Champions League game at Sabah",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Flick in awe of Raphinha's 'hunger' after third hat trick of season for Barça",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Raphinha scores hat trick in Barcelona's win",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Moreno: Barcelona still make too many mistakes despite 5-1 win",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Deportivo La Coruña vs. Barcelona - Game Highlights",
+    "señales": []
+   }
+  ],
+  "Celta de Vigo": [
+   {
+    "fecha": "2026-11-28",
+    "titular": "Celta - Villarreal | A remontar el vuelo: previa, análisis, pronóstico y predicción",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-27",
+    "titular": "Starfelt recibe el alta médica",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Jutglà: \"El sábado iremos al Camp Nou a revertir esta situación\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Giráldez: \"Tenemos que empezar a jugar peor para ver si así llegan los resultados\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Marcos Alonso: “Si nos pasa todos los días, algo estamos haciendo mal\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "El Celta ya está en el lío",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).",
+  "2026-11-29 · Deportivo - Barcelona: Tarjetas con favorito muy claro (75 % o más): rebajar las tesis de tarjetas del equipo débil. Si el marcador se rompe pronto, el partido pierde tensión y bajan las amarillas aunque el débil haga muchas faltas (Dépor: 15 faltas y solo 1 amarilla con 1-2 al descanso).",
+  "2026-11-29 · Celta de Vigo - Villarreal: Tesis de volumen (tiros, córners, posesión) de un equipo en partidos igualados: no pasar de ~60 % de confianza. Dependen del marcador: si ese equipo se adelanta pronto, juega por detrás del balón y su volumen cae (Villarreal, 0-1 de penalti en el 3': 5 tiros y 2 córners frente a 11 y 4 esperados).",
+  "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
+  "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
+  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas."
+ ]
+}

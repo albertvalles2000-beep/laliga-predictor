@@ -1,0 +1,48 @@
+{
+  "previa": "## Planteamiento esperado\nEl Madrid llega tras perder 1-2 con el Alavés y con dos bajas en el centro del campo y la defensa: Bellingham (roja) y Konaté (5.ª amarilla). El Athletic viene de ganar 3-4 en Málaga, pero pierde a Ruiz de Galarreta (5.ª amarilla), su mediocentro organizador.\n\n## Bajas\n- Real Madrid: Bellingham y Konaté.\n- Athletic: Ruiz de Galarreta.\n\n## Claves\n1. **Favorito el Madrid, con bajas.** El modelo da un 64 % (ya con las bajas aplicadas; sin ellas sería algo más) y 2,2 goles visitantes.\n2. **El Athletic marcará con frecuencia en casa.** 63 % a que marque; 59 % a ambos marcan.\n3. **Volumen del Madrid.** 5,9 tiros a puerta y 5,8 córners esperados.\n\n## Dónde puede fallar\nLas ausencias de Bellingham y Konaté pueden pesar más de lo que recoge el modelo si obligan a improvisar en defensa. Por otro lado, el Athletic juega sin su organizador.",
+  "tesis": [
+    {
+      "texto": "El Real Madrid marcará al menos un gol",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": 0.8842
+    },
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.82,
+      "p_modelo": 0.824
+    },
+    {
+      "texto": "El Real Madrid hará al menos 4 tiros a puerta",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8285
+    },
+    {
+      "texto": "Al menos 8 córners en total",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.78,
+      "p_modelo": 0.7931
+    },
+    {
+      "texto": "El Athletic no superará el 51 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 51,
+      "confianza": 0.67,
+      "p_modelo": 0.7241
+    }
+  ],
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "created_at": "2026-11-30T09:05:54.456421+00:00",
+  "sha256": "009b21bca0e2ea9e9086d0dda490b92e828c18245510ff3fedc43f5f7d1af970"
+}

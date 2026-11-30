@@ -1,0 +1,14 @@
+{
+  "cronica": "Previsión (modelo): ventaja local corta (44 % frente a 29 %), signo sugerido 12. Resultado: 4-0. El Tenerife tuvo el 62 % del balón y 10 córners, pero el Albacete fue muy eficaz: 8 tiros a puerta y cuatro goles. Comparación: el signo entró en el doble. La goleada no se esperaba: el dominio territorial fue del Tenerife.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Signo 12: ganó el local"
+  ],
+  "fallamos": [
+    "Dominio del balón: fue del Tenerife",
+    "Margen: 4-0 por encima de lo esperado"
+  ],
+  "match_id": "2026-27_Albacete_Tenerife",
+  "created_at": "2026-11-30T09:01:04.534254+00:00",
+  "sha256": "c76c86ed85435c91b951a576426d0f87cd45e553f4470765d2dfbc3096abae5b"
+}
