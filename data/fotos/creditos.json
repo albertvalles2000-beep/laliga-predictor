@@ -243,5 +243,26 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Francesc Fort",
   "url": "https://commons.wikimedia.org/wiki/File:Estadi_de_Mestalla_-_Centenari.jpg"
+ },
+ "Castellón": {
+  "file": "CS-NUM.JPG",
+  "lic": "Public domain",
+  "lic_url": "",
+  "autor": "Basavisaldo",
+  "url": "https://commons.wikimedia.org/wiki/File:CS-NUM.JPG"
+ },
+ "Real Madrid": {
+  "file": "Estadio_Santiago_Bernabéu_—_Real_Madrid_Juvenil_A_-_Santiago_Wanderers_Sub-20_(Intercontinental_Sub-20_2026)_—_Récord_de_asistencia_en_un_partido_de_juveniles.jpg",
+  "lic": "CC0",
+  "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "autor": "Badefa",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_%E2%80%94_Real_Madrid_Juvenil_A_-_Santiago_Wanderers_Sub-20_(Intercontinental_Sub-20_2026)_%E2%80%94_R%C3%A9cord_de_asistencia_en_un_partido_de_juveniles.jpg"
+ },
+ "Real Oviedo": {
+  "file": "Carlos_Tartiere.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "La Voz de Asturias",
+  "url": "https://commons.wikimedia.org/wiki/File:Carlos_Tartiere.jpg"
  }
 }
