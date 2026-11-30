@@ -33,28 +33,19 @@ def fdate(d: pd.Timestamp) -> str:
 
 
 CSS = """
-/* Layout: barra superior fija (marca, competición, apartados) + una vista por apartado; columna de 1120 px.
-   Estética de herramienta de análisis: neutros fríos, una sola tinta de acento (verde césped oscuro),
-   local/visitante en azul y óxido, números en mono tabular, radios pequeños y bordes finos. */
+/* Layout: barra azul marino fija (marca, apartados, competición); en Jornada, columna de partidos + clasificación
+   a la derecha. Estilo de diario deportivo: tonos fríos, Roboto, esquinas rectas, escudos oficiales. Un solo tema claro. */
 :root {
-  --bg: #f3f4f6; --surface: #ffffff; --surface-2: #f8f9fa; --fg: #111827; --muted: #5b6474; --line: #e2e5ea; --line-2: #cfd4dc;
-  --accent: #0d6b4f; --accent-ink: #ffffff; --home: #24508f; --draw: #9ca3af; --away: #b4532a;
-  --good: #15803d; --bad: #b42318; --warn: #b45309; --pitch: #eef3f0; --pitch-line: #c4d6cc;
-  --r: 6px; --bar-ink: #ffffff;
-  --display: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
-  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #eef1f4; --surface: #ffffff; --surface-2: #f6f8fa; --fg: #14202b; --muted: #6b7783; --line: #dbe1e7; --line-2: #c7d0d9;
+  --navy: #12263a; --navy-2: #1b3550; --navy-ink: #a9b8c8; --sky: #8cc4f5;
+  --accent: #2f6fbf; --accent-ink: #ffffff; --home: #1f4e86; --draw: #9aa5b1; --away: #5f7f9f;
+  --good: #2e7d4f; --bad: #c0392b; --warn: #b7791f; --pitch: #2f7a4b; --pitch-2: #358553; --pitch-line: rgba(255,255,255,.6);
+  --r: 0px; --bar-ink: #ffffff;
+  --display: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --body: "Roboto", Arial, sans-serif;
+  --mono: "Roboto Condensed", "Arial Narrow", sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0b0e13; --surface: #12161d; --surface-2: #161b23; --fg: #e5e8ee; --muted: #8d96a5; --line: #222934; --line-2: #2f3744;
-  --accent: #34b98a; --accent-ink: #06150f; --home: #6a9be0; --draw: #5c6472; --away: #e08b5e;
-  --good: #3fbf72; --bad: #f0685d; --warn: #e3a344; --pitch: #101c17; --pitch-line: #23392f; --bar-ink: #0b0e13;
-  color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #0b0e13; --surface: #12161d; --surface-2: #161b23; --fg: #e5e8ee; --muted: #8d96a5; --line: #222934; --line-2: #2f3744;
-  --accent: #34b98a; --accent-ink: #06150f; --home: #6a9be0; --draw: #5c6472; --away: #e08b5e;
-  --good: #3fbf72; --bad: #f0685d; --warn: #e3a344; --pitch: #101c17; --pitch-line: #23392f; --bar-ink: #0b0e13;
-  color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
@@ -350,120 +341,146 @@ details.panel > summary { font-size: 14px; }
 @media (max-width: 860px) { .mrow.done { grid-template-areas: "t teams go" "bar bar bar" "pick pick pick"; } .mscore { grid-area: bar; } }
 @media (max-width: 480px) { .kv { grid-template-columns: repeat(2, 1fr); } .wrow { grid-template-columns: 110px 1fr 70px; } }
 
-/* ---------- capa profesional (sobrescribe lo anterior) ---------- */
-body { margin: 0; font-size: 14.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
-.appbar { display: block; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
-.appbar-in, .tabs-in { max-width: 1120px; margin: 0 auto;
+/* ---------- estilo diario deportivo (sobrescribe lo anterior) ---------- */
+* { border-radius: 0 !important; }
+body { margin: 0; font: 14px/1.45 var(--body); background: var(--bg); color: var(--fg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--navy); }
+.appbar { display: block; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); color: #fff; }
+.appbar-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; gap: 22px; min-height: 52px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.appbar-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 600 16px var(--display); letter-spacing: .02em; color: var(--fg);
-  text-decoration: none; white-space: nowrap; }
-.brand-mark { width: 18px; height: 18px; border-radius: 4px; background: var(--accent); position: relative; flex: none; }
-.brand-mark::after { content: ""; position: absolute; inset: 4px 8px; background: var(--surface); border-radius: 1px; }
-.tabs-in { overflow-x: auto; scrollbar-width: none; }
-.tabs-in::-webkit-scrollbar { display: none; }
-.tabs { display: flex; gap: 2px; }
-.tabs a { font: 500 13.5px var(--body); color: var(--muted); text-decoration: none; padding: 10px 12px 9px; border-bottom: 2px solid transparent;
-  white-space: nowrap; }
-.tabs a:hover { color: var(--fg); }
-.tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
-.tabs a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-.lg-switch { border-radius: var(--r); padding: 2px; gap: 2px; background: var(--surface-2); }
-.lg-switch a, .lg-switch span { font: 500 12.5px var(--body); padding: 5px 12px; border-radius: 4px; min-height: 28px; }
-.lg-switch .lg-on { background: var(--surface); color: var(--fg); box-shadow: 0 0 0 1px var(--line-2); font-weight: 600; }
-.lg-switch .lg-off { color: var(--muted); }
-.lg-switch .lg-off:hover { background: transparent; color: var(--fg); }
-.wrap { padding-block: 24px 64px; gap: 0; }
+.brand { display: flex; align-items: center; font: 700 19px var(--display); text-transform: uppercase; letter-spacing: .02em; color: #fff; text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--sky); margin-left: 5px; }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs a { display: flex; align-items: center; padding: 0 13px; font: 500 14px var(--display); text-transform: uppercase; color: var(--navy-ink);
+  text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
+.tabs a:hover { color: #fff; }
+.tabs a[aria-current="page"] { color: #fff; background: var(--navy-2); border-bottom-color: var(--accent); }
+.lg-switch { margin-left: auto; display: flex; align-items: center; gap: 0; padding: 0; border: 0; background: transparent; }
+.lg-switch a, .lg-switch span { padding: 6px 12px; font: 500 13px var(--display); text-transform: uppercase; color: var(--navy-ink);
+  border: 1px solid #2c4763; text-decoration: none; min-height: 0; }
+.lg-switch > * + * { border-left: 0; }
+.lg-switch .lg-on { background: #fff; color: var(--navy); border-color: #fff; box-shadow: none; }
+.lg-switch .lg-off { color: var(--navy-ink); }
+.lg-switch .lg-off:hover { color: #fff; background: transparent; }
+.wrap { max-width: 1200px; padding-block: 22px 60px; gap: 0; }
 #inicio { display: grid; }
-.view { display: grid; gap: 32px; }
-.pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px;
-  padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-.pagehead h1 { font: 600 clamp(26px, 4vw, 34px)/1.1 var(--display); letter-spacing: 0; margin: 2px 0 0; }
-.pagehead .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 12px var(--mono); color: var(--muted); }
-.pagehead .meta .chip { font-size: 11px; }
-.eyebrow { font: 500 11.5px var(--body); letter-spacing: .08em; }
-h2 { font: 600 19px/1.2 var(--display); letter-spacing: .01em; }
-section { gap: 14px; }
+.view { display: grid; gap: 26px; }
+h2 { font: 700 20px var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--navy); }
+.pagehead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; padding-bottom: 8px; border-bottom: 2px solid var(--navy); }
+.pagehead h1 { font: 700 28px/1.1 var(--display); text-transform: uppercase; color: var(--navy); margin: 0; }
+.eyebrow { font: 500 12px var(--body); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .sec-head { display: grid; gap: 4px; justify-content: start; }
 .sec-head p { font-size: 13.5px; }
-.panel, .match, .combo, .stat, .tbl-wrap, .chart, .mrow { border-radius: var(--r); }
-.panel { padding: 16px 18px; }
-.panel h3 { font: 600 12px var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-.chip { border-radius: 4px; font-size: 11px; padding: 2px 7px; background: transparent; }
-.chips.small .chip { font-size: 10.5px; }
-th { font-size: 10.5px; letter-spacing: .07em; background: var(--surface-2); }
-th, td { padding: 8px 12px; }
-td { font-size: 13px; }
-.stat { padding: 14px 16px; gap: 4px; }
-.stat .v { font: 600 26px/1.1 var(--mono); letter-spacing: -.01em; }
-.stat .l { font-size: 12px; line-height: 1.35; }
-.bar { height: 24px; border-radius: 3px; font: 500 11.5px var(--mono); gap: 1px; background: var(--surface); }
-.bar span { color: var(--bar-ink); }
-.bar.mini { height: 18px; font-size: 10.5px; }
-.legend b { font: 600 22px/1 var(--mono); }
-.kv dd { font: 600 18px/1.2 var(--mono); }
-.combo-head .big { font: 600 28px/1 var(--mono); }
-.mscore { font: 600 22px var(--mono); }
-.teams .t { font: 600 20px/1.15 var(--display); }
-.dtitle { font: 600 clamp(26px, 4.5vw, 38px)/1.1 var(--display); }
-/* lista de partidos: filas tipo tabla */
-.mlist { gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
-.mrow { border: 0; border-radius: 0; border-top: 1px solid var(--line); background: transparent; padding: 12px 16px; }
-.mlist > .mrow:first-child, .mlist > .day:first-child + .mrow { border-top: 0; }
-.mrow:hover { background: var(--surface-2); }
-.mlist .day { margin: 0; padding: 8px 16px; background: var(--surface-2); border-top: 1px solid var(--line); font-size: 11px; }
-.mlist > .day:first-child { border-top: 0; }
-.mteams { font: 600 16px/1.25 var(--display); }
-.mt { font-size: 13px; }
-.mgo { font: 400 20px var(--body); color: var(--line-2); }
-.mrow:hover .mgo { color: var(--accent); }
-.mpick { font-size: 12.5px; }
-.mpick b { font-family: var(--mono); font-weight: 600; }
-.jd { gap: 16px; }
-.jd .an-h { margin: 6px 0 -6px; }
-.jnav button, .jnav select { border-radius: var(--r); height: 36px; }
-.jnav button { width: 36px; font-size: 16px; }
-.jnav select { font-size: 14px; }
-.pp-btn { border-radius: var(--r); color: var(--accent-ink); }
-.pp-btn.again { color: var(--accent); }
-.verdict { border-radius: 0 var(--r) var(--r) 0; }
-.back { font-size: 13px; }
-details.panel > summary { color: var(--fg); font-size: 13.5px; }
+.panel, .match, .combo, .stat, .tbl-wrap, .chart { border: 1px solid var(--line); background: var(--surface); }
+.panel { padding: 14px 16px; }
+.panel h3 { font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.chip { font: 500 11px var(--body); padding: 2px 7px; background: transparent; }
+th { font: 500 11px var(--body); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: var(--surface-2); }
+th, td { padding: 7px 10px; } td { font: 14px var(--body); font-variant-numeric: tabular-nums; }
+.stat .v { font: 700 26px/1.1 var(--display); } .stat .l { font-size: 12px; }
+.bar { height: 22px; font: 700 12px var(--display); gap: 1px; } .bar span { color: #fff; } .bar .h { background: var(--home); } .bar .d { background: var(--draw); } .bar .a { background: var(--away); }
+.legend b, .kv dd, .combo-head .big, .mscore { font-family: var(--display); }
+.dtitle { font: 700 clamp(26px, 4.5vw, 38px)/1.1 var(--display); text-transform: uppercase; color: var(--navy); }
+.teams .t { font: 700 20px/1.15 var(--display); text-transform: uppercase; }
+.pp-btn { background: var(--navy); color: #fff; } .pp-btn.again { background: transparent; color: var(--navy); border: 1px solid var(--navy); }
 summary { color: var(--accent); }
-footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; }
-.two { gap: 12px; }
-@media (max-width: 600px) {
-  .brand { font-size: 15px; }
-  .appbar-in { padding-block: 8px; }
-  .lg-switch a, .lg-switch span { padding: 5px 7px; font-size: 12px; }
-  .brand { gap: 8px; font-size: 14px; }
-  .view { gap: 24px; }
-  .mrow { padding: 12px; }
-}
-.sub-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: -6px; }
-.kcap { margin: 0; font-size: 12.5px; color: var(--muted); }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line);
-  border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.kpi { background: var(--surface); padding: 12px 14px; display: grid; gap: 2px; }
-.kl { font-size: 11.5px; color: var(--muted); }
-.kv2 { font: 600 24px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
-.kv2 small { font-size: 14px; color: var(--muted); font-weight: 500; }
-.ke { font-size: 11.5px; color: var(--muted); }
-.st { font-style: normal; font-weight: 600; }
-.st-up { color: var(--good); } .st-down { color: var(--bad); } .st-eq { color: var(--muted); }
-.facts { margin: 0; display: grid; gap: 8px; }
-.facts div { display: grid; gap: 2px; }
-.facts dt { font-size: 11.5px; color: var(--muted); }
-.facts dd { margin: 0; font-size: 13.5px; }
-.pagehead .meta { flex-basis: 100%; }
-.pagehead { align-items: center; }
-.rc-t { font: 600 19px/1.2 var(--display); }
-.rc-t b { font-family: var(--mono); font-weight: 600; padding: 0 4px; }
-.combo-head .sub { font-size: 12px; }
-.combo { gap: 10px; }
+details.panel > summary { color: var(--navy); font: 700 13px var(--display); text-transform: uppercase; }
 a { color: var(--accent); }
-a:hover { text-decoration-thickness: 2px; }
+footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; }
+/* jornada */
+.jgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+.jmain { display: grid; gap: 14px; min-width: 0; }
+.jh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border-bottom: 2px solid var(--navy); padding-bottom: 8px; }
+.jh h1 { margin: 0; font: 700 28px var(--display); text-transform: uppercase; color: var(--navy); }
+.jmeta { color: var(--muted); font-size: 12.5px; }
+.jh .jnav { margin-left: auto; gap: 0; }
+.jnav button, .jnav select { height: 32px; border: 1px solid var(--line); background: var(--surface); font: 500 14px var(--display); color: var(--fg); }
+.jnav button { width: 32px; } .jnav select { margin: 0 -1px; padding: 0 8px; }
+.jd { gap: 0; }
+.jd > * + * { margin-top: 14px; }
+.hero { position: relative; color: #fff; overflow: hidden; background: repeating-linear-gradient(90deg, var(--pitch) 0 8.33%, var(--pitch-2) 8.33% 16.66%); }
+.hero::before { content: ""; position: absolute; inset: 14px; border: 2px solid var(--pitch-line); }
+.hero::after { content: ""; position: absolute; left: 50%; top: 14px; bottom: 14px; border-left: 2px solid var(--pitch-line); }
+.hero .cc { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; border: 2px solid var(--pitch-line); border-radius: 50% !important; transform: translate(-50%, -50%); }
+.hero .ar { position: absolute; top: 50%; width: 80px; height: 170px; border: 2px solid var(--pitch-line); transform: translateY(-50%); }
+.hero .ar.l { left: 14px; border-left: 0; } .hero .ar.r { right: 14px; border-right: 0; }
+.hero .in2 { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; padding: 26px 36px 22px; min-height: 330px; }
+.hero .lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
+.hero .lab span:first-child { background: var(--navy); padding: 4px 9px; }
+.hero .t { display: flex; align-items: center; gap: 14px; align-self: center; color: #fff; text-decoration: none; }
+.hero .t.r { justify-content: flex-end; text-align: right; }
+.hero .t .cr { background: rgba(255,255,255,.92); padding: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.3); }
+.hero .t b { display: block; font: 700 28px/1 var(--display); text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.hero .t em { font: 700 18px var(--display); font-style: normal; }
+.hero .ball { position: absolute; top: 57%; width: 34px; height: 34px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 35%, #fff 0 40%, #dedede 41%); box-shadow: 0 6px 12px rgba(0,0,0,.35); }
+.hero .ball::after { content: ""; position: absolute; inset: 10px; background: #1a1a1a; clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+.hero .foot { grid-column: 1 / -1; align-self: end; display: grid; font-size: 13px; background: rgba(18,38,58,.86); margin-top: 14px; }
+.hero .foot > div { padding: 9px 12px; } .hero .foot > div + div { border-left: 1px solid rgba(255,255,255,.15); }
+.hero .foot small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
+.potd { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 16px; padding: 12px 16px; background: var(--surface);
+  border: 1px solid var(--line); border-left: 4px solid var(--navy); color: var(--fg); text-decoration: none; }
+.potd .pl { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
+.potd .pv { font-size: 14px; } .potd .pv b { font-weight: 700; }
+.potd .pp { font: 700 22px var(--display); color: var(--good); text-align: right; display: grid; line-height: 1.1; }
+.potd .pp small { font: 400 11.5px var(--body); color: var(--muted); }
+.tally { margin: 0; font-size: 13px; color: var(--muted); } .tally b { color: var(--fg); }
+.day { margin: 14px 0 0 !important; padding: 7px 12px; background: var(--navy); color: #fff; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; display: flex; gap: 10px; align-items: center; }
+.day em { font-style: normal; background: var(--accent); padding: 1px 7px; font-size: 11px; }
+.fxs { background: var(--surface); border: 1px solid var(--line); border-top: 0; margin-top: 0 !important; }
+.fx { display: grid; grid-template-columns: 52px minmax(0, 1fr) 186px minmax(0, 1fr); gap: 14px; align-items: center; padding: 11px 12px;
+  color: var(--fg); text-decoration: none; }
+.fx + .fx { border-top: 1px solid var(--line); }
+.fx:hover { background: var(--surface-2); }
+.fx .tm { font: 500 13px var(--display); color: var(--muted); }
+.tq { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tq.h { justify-content: flex-end; text-align: right; }
+.nm { display: grid; gap: 3px; min-width: 0; }
+.nm b { font: 700 16px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tq.h .fm { justify-content: flex-end; }
+.fm { display: flex; gap: 2px; }
+.fm i { width: 14px; height: 14px; font: 700 9px/14px var(--body); color: #fff; text-align: center; font-style: normal; }
+.fG { background: var(--good); } .fE { background: var(--draw); } .fP { background: var(--bad); }
+.cr { object-fit: contain; flex: none; }
+.cr-x { display: inline-grid; place-items: center; background: var(--surface-2); color: var(--muted); font: 700 10px var(--display); }
+.mid { display: grid; justify-items: center; gap: 3px; }
+.ox { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); width: 100%; }
+.ox .o { text-align: center; font: 700 15px var(--display); padding: 4px 0; color: var(--muted); }
+.ox .o small { display: block; font: 500 10px var(--body); color: var(--muted); }
+.ox .o + .o { border-left: 1px solid var(--line); }
+.ox .o.on { background: var(--navy); color: #fff; } .ox .o.on small { color: var(--navy-ink); }
+.sc { font: 700 22px var(--display); color: var(--navy); letter-spacing: .02em; } .sc i { font-style: normal; padding: 0 4px; color: var(--muted); }
+.hit { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; }
+.hit.yes { background: #e3f1e8; color: var(--good); } .hit.no { background: #eef1f4; color: var(--muted); }
+.jsum { margin-top: 18px !important; }
+.jside { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 68px); }
+.box { background: var(--surface); border: 1px solid var(--line); }
+.box h4 { margin: 0; padding: 8px 12px; background: var(--navy); color: #fff; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; }
+.stand table { font-size: 13px; } .stand th { text-align: right; padding: 6px 8px; background: transparent; } .stand th.l { text-align: left; }
+.stand td { padding: 5px 8px; border-bottom: 1px solid #edf0f3; text-align: right; font-size: 13px; }
+.stand td.n { color: var(--muted); width: 30px; border-left: 3px solid transparent; }
+.stand td.tn { text-align: left; display: flex; align-items: center; gap: 7px; font-weight: 500; white-space: nowrap; }
+.stand td.tn span { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.stand td.p { font-weight: 700; }
+.stand tr.z1 td.n { border-left-color: var(--accent); } .stand tr.z2 td.n { border-left-color: #5fb3c9; } .stand tr.z3 td.n { border-left-color: var(--bad); }
+.stand .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; font-size: 11.5px; color: var(--muted); }
+.stand .leg i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
+.stand .leg i.z1 { background: var(--accent); } .stand .leg i.z2 { background: #5fb3c9; } .stand .leg i.z3 { background: var(--bad); }
+@media (max-width: 960px) {
+  .jgrid { grid-template-columns: 1fr; } .jside { position: static; }
+  .appbar-in { flex-wrap: wrap; gap: 0 14px; } .tabs { order: 3; flex-basis: 100%; } .tabs a { padding: 9px 10px; }
+  .brand { font-size: 16px; min-height: 46px; } .lg-switch a, .lg-switch span { padding: 4px 7px; font-size: 12px; }
+  .fx { grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr); row-gap: 6px; }
+  .fx .tm { grid-column: 1 / -1; }
+  .tq { flex-direction: column-reverse; gap: 4px; text-align: center; justify-content: center; }
+  .tq.a { flex-direction: column; } .tq.h .fm, .tq.a .fm { justify-content: center; } .nm { justify-items: center; }
+  .nm b { font-size: 14px; max-width: 100%; }
+  .hero .t b { font-size: 18px; } .hero .in2 { padding: 22px; min-height: 0; } .hero .ball { display: none; } .hero .lab { flex-direction: column; align-items: flex-start; gap: 4px; } .hero .foot { grid-template-columns: 1fr !important; }
+  .hero .foot > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); }
+  .potd { grid-template-columns: 1fr auto; } .potd .pl { grid-column: 1 / -1; }
+  .jh .jnav { margin-left: 0; }
+}
 """
 
 
@@ -747,11 +764,166 @@ def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios") -> 
 </div>"""
 
 
+RES_REF: dict = {}
 JD: dict = {}   # filas por jornada (por jugar / jugadas) para el navegador de jornadas
 
 
 def _n(x, d=0):
     return f"{x:.{d}f}"
+
+
+def form_of(team: str, before) -> str:
+    """Últimos 5 resultados de liga antes de una fecha, del más antiguo al más reciente (G/E/P)."""
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return ""
+    g = m[m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date").tail(5)
+    out = []
+    for x in g.itertuples():
+        gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
+        res = "G" if gf > ga else ("E" if gf == ga else "P")
+        out.append(f'<i class="f{res}" title="{e(x.home)} {int(x.fthg)}-{int(x.ftag)} {e(x.away)}">{res}</i>')
+    return '<span class="fm">' + "".join(out) + "</span>"
+
+
+def _day_label(k) -> str:
+    dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+    return f"{dias[k.weekday()]} {k.day} de {meses[k.month - 1]}"
+
+
+def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -> str:
+    """Fila de partido: local y visitante a la misma altura, forma debajo de cada uno y, en medio, el 1 X 2
+    (por jugar) o el marcador con la marca de si salió nuestro signo (jugado)."""
+    from . import crests
+    if score is not None:
+        mid = f"<span class='sc'>{score[0]}<i>-</i>{score[1]}</span>"
+        if probs and all(v == v for v in probs):
+            pred = "1X2"[int(np.argmax(probs))]
+            real = "1" if score[0] > score[1] else ("X" if score[0] == score[1] else "2")
+            ok = pred == real
+            mid += (f"<span class='hit {'yes' if ok else 'no'}' title='Nuestro signo: {pred} ({pct(max(probs))})'>"
+                    f"{'✓ acertado' if ok else '✗ fallado'} · {pred}</span>")
+        cls = " done"
+    elif probs and all(v == v for v in probs):
+        k = int(np.argmax(probs))
+        mid = "".join(f"<span class='o{' on' if i == k else ''}'><small>{lab}</small>{pct(v)}</span>" for i, (lab, v) in enumerate(zip("1X2", probs)))
+        mid = f"<span class='ox'>{mid}</span>"
+        cls = ""
+    else:
+        mid, cls = "<span class='ox nd'>–</span>", ""
+    return (f'<a class="fx{cls}" href="#{sid}"><span class="tm">{e(hour or "–")}</span>'
+            f'<span class="tq h"><span class="nm"><b>{e(home)}</b>{form_of(home, date)}</span>{crests.img(home, 24)}</span>'
+            f'<span class="mid">{mid}</span>'
+            f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
+
+
+def standings_html(matches: pd.DataFrame) -> str:
+    """Clasificación de la temporada en curso con escudos y zonas."""
+    from . import crests
+    season = matches[matches.played].season.max()
+    p = matches[matches.played & (matches.season == season)]
+    st = {}
+    for r in p.itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            d = st.setdefault(t, {"pj": 0, "pts": 0, "dg": 0, "gf": 0})
+            d["pj"] += 1; d["dg"] += int(gf - ga); d["gf"] += int(gf); d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
+    order = sorted(st, key=lambda t: (-st[t]["pts"], -st[t]["dg"], -st[t]["gf"]))
+    z1, z2, z3 = (2, 4, 4) if config.SEGUNDA else (4, 2, 3)     # ascenso/playoff/descenso · Champions/Europa/descenso
+    n = len(order)
+    def zone(i):
+        return "z1" if i <= z1 else ("z2" if i <= z1 + z2 else ("z3" if i > n - z3 else ""))
+    rows = "".join(f"<tr class='{zone(i)}'><td class='n'>{i}</td><td class='tn'>{crests.img(t, 16)}<span>{e(t)}</span></td>"
+                   f"<td>{st[t]['pj']}</td><td>{st[t]['dg']:+d}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
+    names = ("Ascenso directo", "Playoff", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
+    leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
+    return (f"<div class='box stand'><h4>Clasificación</h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
+
+
+def _headline(home: str, away: str) -> str:
+    """Titular de la semana más relevante para el partido (noticias ya recogidas)."""
+    import json as _json
+    try:
+        items = _json.loads((config.ROOT / "data" / "news.json").read_text())
+    except Exception:
+        return ""
+    lim = (pd.Timestamp.now() - pd.Timedelta(days=8)).strftime("%Y-%m-%d")
+    pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 1, "crisis": 1}
+    cands = [x for x in items if x.get("team") in (home, away) and x.get("date", "") >= lim and x.get("title")]
+    cands.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
+    return cands[0]["title"] if cands else ""
+
+
+def hero_html(prev: list, res: dict) -> str:
+    """Partido de la jornada sobre el campo: el balón se coloca hacia el favorito."""
+    from . import crests, sanciones
+    up = [x for x in prev if x[2] == x[2]]
+    if not up:
+        return ""
+    m = MATCHES_REF.get("m")
+    elo = {}
+    try:
+        from .features import LAST as _L
+    except Exception:
+        _L = {}
+    # el partido entre los dos equipos mejor clasificados (suma de puntos de la temporada)
+    season = m[m.played].season.max()
+    pts = {}
+    for r in m[m.played & (m.season == season)].itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            pts[t] = pts.get(t, 0) + (3 if gf > ga else (1 if gf == ga else 0))
+    x = max(up, key=lambda x: (pts.get(x[0], 0) + pts.get(x[1], 0), -abs(x[2] - x[4])))
+    home, away, h, dr, a, mid, ko, top = x
+    pos = 50 + (a - h) * 44
+    when = (_day_label(ko) + (f" · {ko:%H:%M}" if ko.hour or ko.minute else "")) if ko is not None and ko is not pd.NaT else ""
+    # bajas: sanciones automáticas + registradas
+    bj = []
+    try:
+        st = sanciones.status(m)
+        for t in (home, away):
+            for s_ in st.get(t, {}).get("sancionados", []):
+                if s_["titularidades"] >= 0.5:
+                    bj.append(f"<b>{e(s_['jugador'])}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
+    except Exception:
+        pass
+    for b in res.get("bajas", {}).get(mid, []):
+        if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
+            bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
+    h2h = m[m.played & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
+    last = (f"{e(h2h.iloc[0].home)} {int(h2h.iloc[0].fthg)}-{int(h2h.iloc[0].ftag)} {e(h2h.iloc[0].away)} · {h2h.iloc[0].date:%m/%Y}"
+            if len(h2h) else "Sin precedentes recientes")
+    news = _headline(home, away)
+    cells = [("Bajas", "; ".join(bj) or "Sin bajas destacadas"), ("Último enfrentamiento", last)]
+    if news:
+        cells.append(("En la prensa", f"«{e(news)}»"))
+    foot = "".join(f"<div><small>{k_}</small>{v_}</div>" for k_, v_ in cells)
+    return f"""<section class="hero"><span class="cc"></span><span class="ar l"></span><span class="ar r"></span><i class="ball" style="left:{pos:.1f}%"></i>
+<div class="in2"><div class="lab"><span>Partido de la jornada</span><span>{e(when)}</span></div>
+<a class="t" href="#{slug(mid)}">{crests.img(home, 56)}<div><b>{e(home)}</b><em>{pct(h)}</em></div></a>
+<a class="t r" href="#{slug(mid)}"><div><b>{e(away)}</b><em>{pct(a)}</em></div>{crests.img(away, 56)}</a>
+<div class="foot" style="grid-template-columns:repeat({len(cells)},1fr)">{foot}</div></div></section>"""
+
+
+def pick_of_day(prev: list) -> str:
+    """Nuestra apuesta de la jornada: la selección «segura» con más probabilidad (Primera) o el signo
+    más claro para la quiniela (Segunda)."""
+    up = [x for x in prev if x[2] == x[2]]
+    if not up:
+        return ""
+    if config.SEGUNDA:
+        x = max(up, key=lambda x: max(x[2], x[3], x[4]))
+        k = int(np.argmax([x[2], x[3], x[4]]))
+        return (f"<div class='potd'><span class='pl'>Fijo de la jornada</span><span class='pv'>{e(x[0])} – {e(x[1])}: "
+                f"<b>{'1X2'[k]}</b></span><span class='pp'>{pct(max(x[2], x[3], x[4]))}</span></div>")
+    c = [x for x in up if x[7] is not None]
+    if not c:
+        return ""
+    x = max(c, key=lambda x: float(x[7].prob))
+    t = x[7]
+    return (f"<a class='potd' href='#{slug(x[5])}'><span class='pl'>Nuestra apuesta de la jornada</span>"
+            f"<span class='pv'><b>{e(_sel_label(t.market, t.outcome))}</b> · {e(x[0])} – {e(x[1])}</span>"
+            f"<span class='pp'>{pct(t.prob)}<small>cuota mínima {1 / float(t.prob):.2f}</small></span></a>")
 
 
 def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
@@ -799,10 +971,26 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     blocks = []
     for m in mds:
         J = JD[m]
+        allr = sorted(J["up"] + J["done"], key=lambda x: pd.Timestamp(x["ko"]))
+        days, cur = "", None
+        today = pd.Timestamp.now(tz="Europe/Madrid").normalize()
+        for x in allr:
+            kd = pd.Timestamp(x["ko"])
+            kd = kd.tz_localize("Europe/Madrid") if kd.tzinfo is None else kd.tz_convert("Europe/Madrid")
+            dl = _day_label(kd)
+            if dl != cur:
+                days += ("</div>" if cur else "") + f"<h3 class='day{' today' if kd.normalize() == today else ''}'>{e(dl)}{'<em>Hoy</em>' if kd.normalize() == today else ''}</h3><div class='fxs'>"
+                cur = dl
+            days += x["html"]
+        days += "</div>" if cur else ""
+        ok_n = sum(1 for x in J["done"] if "hit yes" in x["html"]); tot_n = sum(1 for x in J["done"] if "class='hit" in x["html"])
+        tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
-  {('<div class="sub-h"><h2>Por jugar</h2><span class="nd">' + str(len(J['up'])) + ' partido' + ('s' if len(J['up']) != 1 else '') + '</span></div><div class="mlist">' + ''.join(J['up']) + '</div>') if J['up'] else ''}
-  <div class="panel"><h3>Resumen de la jornada {m}</h3>{jornada_summary(m, J, R)}</div>
-  {('<div class="sub-h"><h2>Jugados</h2><span class="nd">qué dijimos y qué pasó</span></div><div class="mlist">' + ''.join(J['done']) + '</div>') if J['done'] else ''}
+  {hero_html(J['prev'], RES_REF.get('res', {})) if J['up'] else ''}
+  {pick_of_day(J['prev']) if J['up'] else ''}
+  {tally}
+  {days}
+  <details class="panel jsum"><summary>Resumen de la jornada {m}: lo esperado frente a lo que pasó</summary>{jornada_summary(m, J, R)}</details>
 </div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada">
   <button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
@@ -903,8 +1091,9 @@ def match_views(res) -> tuple[str, str]:
 </a>""")
         if r.matchday == r.matchday:
             jd_ = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
-            jd_["up"].append(rows[-1])
-            jd_["prev"].append((r.home, r.away, h, dr, a))
+            jd_["up"].append({"ko": k if k is not None and k is not pd.NaT else pd.Timestamp(r.date, tz="Europe/Madrid"),
+                              "html": fx_row(sid, hour, r.home, r.away, (h, dr, a), r.date)})
+            jd_["prev"].append((r.home, r.away, h, dr, a, r.match_id, k if hour else pd.Timestamp(r.date), sp.iloc[0] if len(sp) else None))
         # ---------- ficha completa
         lu = LAST.get("lineups", {}).get(r.match_id)
         if lu:
@@ -1279,8 +1468,11 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <span class="mscore">{e(status)}</span>
   <span class="mpick"><span class="rk">Qué dijimos y qué pasó</span><span class="mchips">{chip}</span></span>
   <span class="mgo" aria-hidden="true">›</span></a>""")
-        JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})["done"].append(rows[-1])
         d = det.get(r.match_id)
+        JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})["done"].append(
+            {"ko": ko_es[r.match_id], "html": fx_row(sid, f"{ko_es[r.match_id]:%H:%M}", r.home, r.away,
+                                                   tuple(d["pred_1x2"]) if d else None, r.date,
+                                                   score=(int(r.fthg), int(r.ftag)) if r.played else None)})
         body = []
         if d:
             p1 = d["pred_1x2"]
@@ -1860,6 +2052,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     seg_exp = (f"{pct(seg.esperado.iloc[0], 1)}" if len(seg) else "–")
     stale = (f"<span class='chip warn'>{res['stale_count']} sin resultado aún</span>" if res["stale_count"] else "")
     JD.clear()
+    RES_REF['res'] = res
     list_html, details_html = match_views(res)
     try:
         played_list, played_details = played_views(matches, res)
@@ -1884,36 +2077,31 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = f"""<title>Laboratorio LaLiga{' 2' if config.SEGUNDA else ''}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}</style>
-<header class="appbar">
-  <div class="appbar-in">
-    <a class="brand" href="#v-jornada"><span class="brand-mark" aria-hidden="true"></span>Laboratorio LaLiga</a>
-    <nav class="lg-switch" aria-label="Elegir competición">{switch}</nav>
-  </div>
-  <div class="tabs-in"><nav class="tabs" aria-label="Apartados">
+<header class="appbar"><div class="appbar-in">
+  <a class="brand" href="#v-jornada">Laboratorio<span>{'LaLiga 2' if config.SEGUNDA else 'LaLiga'}</span></a>
+  <nav class="tabs" aria-label="Apartados">
     <a href="#v-jornada" data-view="jornada">Jornada</a>
     {'' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>'}
     <a href="#v-resultados" data-view="resultados">Resultados</a>
     <a href="#v-modelo" data-view="modelo">Modelo</a>
     <a href="#v-temporada" data-view="temporada">Temporada</a>
     <a href="#v-archivo" data-view="archivo">Archivo</a>
-  </nav></div>
-</header>
+  </nav>
+  <nav class="lg-switch" aria-label="Elegir competición">{switch}</nav>
+</div></header>
 <div class="wrap">
 <div id="inicio">
 
 <div class="view" data-view="jornada">
-  <div class="pagehead">
-    <div><span class="eyebrow">{e(config.LEAGUE_NAME)} · {e(matches.season.max())}</span>
-    <h1 id="jtitle">Jornada {md}</h1></div>
-    {(jnav_html.split("<!--JBLOCKS-->")[0]) if "<!--JBLOCKS-->" in jnav_html else ''}
-    <div class="meta"><span>Resultados hasta {res['last_played']:%d/%m}</span><span>Actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}</div>
+  <div class="jgrid"><div class="jmain">
+  <div class="jh"><h1 id="jtitle">Jornada {md}</h1><span class="jmeta">{e(config.LEAGUE_NAME)} · resultados hasta {res['last_played']:%d/%m} · actualizado {pd.Timestamp.now(tz="Europe/Madrid"):%d/%m %H:%M}</span>{stale}
+    {(jnav_html.split("<!--JBLOCKS-->")[0]) if "<!--JBLOCKS-->" in jnav_html else ''}</div>
+  {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en <b>Quiniela</b>.</p>') if config.SEGUNDA else ''}
+  <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
   </div>
-  {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en la pestaña <b>Quiniela</b>. Aquí, cada partido lleva su signo sugerido.</p>') if config.SEGUNDA else ''}
-  <section id="jornadas">
-    {jnav_html.split("<!--JBLOCKS-->")[-1]}
-  </section>
+  <aside class="jside">{standings_html(matches)}</aside></div>
 </div>
 
 {'' if config.SEGUNDA else f"""<div class="view" data-view="apuestas" hidden>
