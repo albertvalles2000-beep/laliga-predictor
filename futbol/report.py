@@ -38,7 +38,7 @@ CSS = """
 :root {
   --bg: #eef1f4; --surface: #ffffff; --surface-2: #f6f8fa; --fg: #14202b; --muted: #6b7783; --line: #dbe1e7; --line-2: #c7d0d9;
   --navy: #12263a; --navy-2: #1b3550; --navy-ink: #a9b8c8; --sky: #8cc4f5;
-  --accent: #2f6fbf; --accent-ink: #ffffff; --home: #1f4e86; --draw: #9aa5b1; --away: #5f7f9f;
+  --accent: #2f6fbf; --accent-ink: #ffffff; --home: #2563b8; --draw: #6b7783; --away: #7c3aed;
   --good: #2e7d4f; --bad: #c0392b; --warn: #b7791f; --pitch: #2f7a4b; --pitch-2: #358553; --pitch-line: rgba(255,255,255,.6);
   --r: 0px; --bar-ink: #ffffff;
   --display: "Roboto Condensed", "Arial Narrow", sans-serif;
@@ -61,7 +61,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 28px; margin: 0; 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--surface); }
-.chip.warn { border-color: var(--away); color: var(--away); }
+.chip.warn { border-color: var(--warn); color: var(--warn); }
 section { display: grid; gap: 16px; min-width: 0; }
 .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .sec-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 70ch; }
@@ -194,7 +194,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .ctx b { color: var(--fg); font-weight: 600; }
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 12px; }
 .nd { color: var(--muted); font-family: var(--mono); font-size: 11px; }
-.tag.sig { border-color: var(--away); color: var(--away); }
+.tag.sig { border-color: var(--warn); color: var(--warn); }
 
 .an-h { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .an-p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; }
@@ -205,7 +205,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .stys { display: grid; gap: 4px; font-size: 12px; }
 .sty { display: grid; grid-template-columns: 44px 1fr 92px 1fr 44px; gap: 6px; align-items: center; }
 .sty.head { font-size: 11px; color: var(--muted); }
-.sty.head span:first-child { color: var(--home); font-weight: 600; } .sty.head span:last-child { color: var(--away); font-weight: 600; text-align: right; }
+.sty.head span:first-child { color: var(--fg); font-weight: 600; } .sty.head span:last-child { color: var(--fg); font-weight: 600; text-align: right; }
 .sv { font-family: var(--mono); font-variant-numeric: tabular-nums; } .sv.a { text-align: right; }
 .sl { text-align: center; color: var(--muted); }
 .sb { height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; display: flex; }
@@ -946,8 +946,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .rc-card { border: 1px solid var(--line); background: var(--surface); }
 .rc-h { display: flex; justify-content: space-between; padding: 8px 12px; font: 700 14px var(--display); color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
-.rc-r { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-left: 4px solid var(--navy); }
-.rc-r.a { border-left-color: #5fb3c9; border-top: 1px dashed var(--line); }
+.rc-r { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; border-left: 4px solid var(--home); }
+.rc-r.a { border-left-color: var(--away); border-top: 1px dashed var(--line); }
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
@@ -983,6 +983,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-e b { font: 700 14px var(--display); } .lx-e small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 .lx-ep { grid-row: span 2; height: 8px; background: #edf1f5; } .lx-ep i { display: block; height: 100%; background: var(--navy); }
 /* Pestaña Análisis: capítulos a todo el ancho, de arriba abajo */
+.lchart .el { font: 600 12px var(--body, inherit); fill: var(--fg); } .lchart .el .ev { font-weight: 400; fill: var(--muted); }
+.lchart .hv { fill: transparent; cursor: crosshair; } .lchart .hv:hover { fill: rgba(18, 38, 58, .06); }
 .lt-b { position: relative; } .lt-b u { position: absolute; left: 2px; right: 2px; height: 2px; background: var(--fg); text-decoration: none; }
 .lt-tb { position: relative; } .lt-tb u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); text-decoration: none; }
 .axc-h { align-items: center; } .axc-h h3 { flex: 1; }
@@ -1004,7 +1006,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .kp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .kp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
 .kp-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.kp-v { display: flex; justify-content: space-between; font: 700 20px var(--display); } .kp-v b:first-child { color: var(--home); } .kp-v b:last-child { color: var(--away); }
+.kp-v { display: flex; justify-content: space-between; font: 700 20px var(--display); } .kp-v b { color: var(--fg); }
 .kp-b { display: flex; height: 8px; gap: 2px; } .kp-b i { display: block; height: 100%; } .kp-b .h { background: var(--home); } .kp-b .a { background: var(--away); }
 .kp-t { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); } .kp-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kp small { font-size: 11.5px; color: var(--muted); }
@@ -1858,7 +1860,7 @@ def ficha_extra(home: str, away: str, mid: str) -> str:
     return "<div class='fx-extra'>" + "".join(f"<div><small>{k}</small>{v}</div>" for k, v in cells) + "</div>"
 
 
-PALETTE = {"La recomendada": "#1f4e86", "Con más cuota": "#5fb3c9", "Seguras": "#1f4e86", "Combinadas del partido": "#5fb3c9", "Combinadas de varios": "#b7791f", "Simples con valor": "#2e7d4f"}
+PALETTE = {"La recomendada": "#2563b8", "Con más cuota": "#7c3aed", "Seguras": "#1f4e86", "Combinadas del partido": "#5fb3c9", "Combinadas de varios": "#b7791f", "Simples con valor": "#2e7d4f"}
 
 
 def _group_ptype(t: str) -> str:
@@ -1866,15 +1868,23 @@ def _group_ptype(t: str) -> str:
             "Combinadas de varios" if t.startswith("combinada") else "Simples con valor" if t == "valor" else t)
 
 
-def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: dict | None = None, zero: bool = True) -> str:
-    """Gráfico de líneas simple (SVG a escala, colores por serie, línea del cero)."""
-    W, L, R, T, B = 760, 48, 14, 14, 30
+# Paleta categórica validada (skill dataviz: banda de luminosidad, croma, separación con daltonismo y sin él), en
+# orden fijo. Los tonos con poco contraste sobre blanco van siempre con su nombre al final de la línea.
+CAT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
+
+
+def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: dict | None = None, zero: bool = True,
+             fmt=None, tips: list | None = None) -> str:
+    """Gráfico de líneas a escala: una sola escala, línea del cero, nombre de cada serie al final de su línea,
+    leyenda y, al pasar el dedo o el ratón por una jornada, los valores de todas las series."""
+    fmt = fmt or (lambda v: f"{v:,.0f}{unit}".replace(",", "."))
+    W, L, R, T, B = 760, 48, 118, 14, 30
     ys = [y for v in series.values() for _, y in v] + ([0] if zero else [])
     lo, hi = min(ys), max(ys)
     if hi - lo < 1e-9:
         hi = lo + 1
     pad = (hi - lo) * .08
-    lo, hi = lo - pad, hi + pad
+    lo, hi = (max(lo - pad, 0) if lo >= 0 else lo - pad), hi + pad   # sin negativos si no los hay (puntos, tiros)
     n = max(len(xlabels) - 1, 1)
     X = lambda i: L + (W - L - R) * i / n
     Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
@@ -1884,9 +1894,31 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     every = 1 if sum(1 for l in xlabels if l) <= 14 else max(1, len(xlabels) // 8)
     xl = "".join(f"<text x='{X(i):.1f}' y='{h - 8}' text-anchor='middle'>{e(str(l))}</text>" for i, l in enumerate(xlabels) if l and i % every == 0)
     col = lambda k: (colors or {}).get(k) or PALETTE.get(k, "#555")
-    lines = "".join(f"<polyline fill='none' stroke='{col(k)}' stroke-width='2.4' points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
+    lines = "".join(f"<polyline fill='none' stroke='{col(k)}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' "
+                    f"points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
+    # nombre al final de cada línea (texto en color de texto; el punto de color lleva la identidad), sin solaparse
+    ends = sorted(((Y(v[-1][1]), k, X(v[-1][0]), v[-1][1]) for k, v in series.items() if v), key=lambda x: x[0])
+    placed = []
+    for y, *_ in ends:
+        y_ = max(y, placed[-1] + 17) if placed else y
+        placed.append(y_)
+    ends_html = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='4' fill='{col(k)}' stroke='#fff' stroke-width='2'/>"
+                        f"<rect x='{W - R + 8}' y='{y_ - 5:.1f}' width='10' height='10' rx='2' fill='{col(k)}'/>"
+                        f"<text x='{W - R + 23}' y='{y_ + 4:.1f}' class='el'>{e(nombres.corto(k))} <tspan class='ev'>{e(fmt(val))}</tspan></text>"
+                        for (y, k, x, val), y_ in zip(ends, placed))
+    # capa de lectura: una franja por punto del eje con los valores de todas las series
+    by_i = {}
+    for k, v in series.items():
+        for i, y in v:
+            by_i.setdefault(i, []).append((y, k))
+    cw = (W - L - R) / max(n, 1)
+    hov = "".join(f"<rect class='hv' x='{X(i) - cw / 2:.1f}' y='{T}' width='{cw:.1f}' height='{h - T - B}'><title>"
+                  f"{e(str((tips or xlabels)[i]) if i < len(tips or xlabels) and (tips or xlabels)[i] else f'Punto {i + 1}')}: "
+                  + e(" · ".join(f"{nombres.corto(k)} {fmt(y)}" for y, k in sorted(vals, key=lambda x: -x[0])))
+                  + "</title></rect>" for i, vals in sorted(by_i.items()))
     leg = "".join(f"<span><i style='background:{col(k)}'></i>{e(k)}</span>" for k in series)
-    return f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img'>{grid}{zline}{lines}{xl}</svg><figcaption>{leg}</figcaption></figure>"
+    return (f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img' aria-label='{e(', '.join(series))}'>{grid}{zline}{lines}{ends_html}{hov}{xl}</svg>"
+            f"<figcaption>{leg}</figcaption></figure>")
 
 
 def resultados_html(R, autopsy, det) -> str:
@@ -1965,7 +1997,7 @@ que se jueguen a partir de ese día. Mientras, abajo está cómo habría ido des
         xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
         out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
 <p class="lead2">Repetimos cada temporada desde 2015 usando solo lo que se sabía antes de cada partido. La línea es lo ganado o perdido, en % de lo apostado.</p>
-{line_svg(series, xl, '%')}
+{line_svg(series, xl, '%', fmt=lambda v: f'{v:+.1f} %'.replace('.', ','), tips=[pd.Timestamp(m_ + '-01').strftime('%m/%Y') for m_ in months])}
 <ul class="exp">{''.join(lines_txt)}</ul>
 <p class="note">Las dos cumplen lo que prometen (aciertan lo que dicen sus porcentajes, o algo más), pero a la cuota estimada el margen de la casa se lleva la ganancia. Por eso cada tarjeta dice desde qué cuota merece la pena.</p></section>""")
     # 3. por jornada
@@ -2182,7 +2214,7 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
         top = sorted(tot, key=lambda t: -tot[t])[:6]
         n = max(len(v) for v in pts.values())
         series = {t: [(i, float(sum(pts[t][:i + 1]))) for i in range(len(pts[t]))] for t in top}
-        cols = {t: crests.color(t) if crests.color(t).lower() not in ("#e9e9e6", "#ffffff") else "#8a96a3" for t in top}
+        cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
         out.append(f"""<section><div class="sub-h"><h2>La carrera por arriba</h2></div>
 <p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 280, cols, zero=False)}</section>""")
         # 3. ataque, defensa y forma

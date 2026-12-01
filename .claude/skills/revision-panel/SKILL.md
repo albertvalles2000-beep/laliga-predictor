@@ -28,7 +28,12 @@ Después **mira las capturas** (Read de los .png) con esta lista:
       son los mismos que los de «Dónde se decide» y los de las apuestas.
 - [ ] En el móvil nada se corta ni obliga a desplazarse de lado; los botones se pueden pulsar.
 - [ ] Las barras y los gráficos tienen escala y leyenda, y el color significa lo mismo en todo el panel (gráficos:
-      skill **dataviz**).
+      skill **dataviz**). Colores ya validados con su `validate_palette.js`: local `--home` #2563b8, visitante
+      `--away` #7c3aed, empate `--draw` #6b7783 (texto blanco legible encima), «la recomendada» #2563b8 y «con más
+      cuota» #7c3aed, y la paleta `CAT` de `futbol/report.py` para varias series en orden fijo. El verde, el ámbar y el
+      rojo (`--good`, `--warn`, `--bad`) son de estado (mejor, aviso, peor) y no se usan para series. Un color nuevo
+      se valida antes de usarlo; nunca colores de club para distinguir series (dos equipos de blanco salen iguales).
+- [ ] Las líneas llevan el nombre de cada serie al final y, al pasar el ratón, los valores (`line_svg`).
 - [ ] Ningún bloque dice «pendiente» o está vacío sin explicar por qué.
 
 ## 3. Textos
