@@ -8,6 +8,13 @@ description: Protocolo para probar una idea que mejore el motor de lectura o el 
 Una idea solo entra en el motor si mejora **fuera de muestra**, en **los dos periodos** y, si aplica, en **las dos
 ligas**. Lo que no funciona también se apunta: es igual de valioso.
 
+## 0. De dónde salen las ideas
+
+Del diario de aprendizaje (`docs/diario_aprendizaje.md`, sección «Para probar»): patrones de error que se repiten dos
+semanas o más. Al terminar la prueba se apunta el resultado allí, además de en el manual:
+`python -m futbol aprender --resultado "<clave>" adoptado|descartado "<cifras de la prueba>"`.
+No se corrige a un equipo concreto con sus errores pasados: probado en las dos ligas, empeora (sección 6 del manual).
+
 ## 1. Antes de escribir código
 
 1. Lee `docs/manual_analista.md`, sección 6 («Lo que ya hemos comprobado»). Si la idea ya está ahí, no se repite
