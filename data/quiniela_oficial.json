@@ -3113,14 +3113,20 @@
     "n": 2,
     "local": "Albacete",
     "visitante": "Las Palmas",
-    "goles": null,
+    "goles": [
+     2,
+     0
+    ],
     "final": false
    },
    {
     "n": 3,
     "local": "Cartagena",
     "visitante": "Elche",
-    "goles": null,
+    "goles": [
+     1,
+     3
+    ],
     "final": false
    },
    {
@@ -3134,7 +3140,10 @@
     "n": 5,
     "local": "Numancia",
     "visitante": "Athletic Club",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
