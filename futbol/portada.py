@@ -184,12 +184,13 @@ def build() -> str:
             when = "Final · " + _day_label(ko)
             lh = la = ""
         else:
-            mid = f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if p else ""
+            mid = "<div class='hvs'>vs</div>"
             when = _day_label(ko) + f" · {ko:%H:%M}"
-            lh, la = (f"<small>Gana</small>{pct(p[0])}", f"<small>Gana</small>{pct(p[2])}") if p else ("", "")
+            lh = la = ""
         from .report import photo_hero
         hero = (f"<a class='hero-a' href='{e(_url('1', F['sid']))}' target='_top'>"
-                + photo_hero(F["home"], F["away"], f"Partido de la jornada {P1.get('md', '')}", when, mid, lh, la, big=True) + "</a>")
+                + photo_hero(F["home"], F["away"], f"Partido de la jornada {P1.get('md', '')}", when, mid, lh, la, big=True,
+                             probs=tuple(p) if (p and not sc) else None) + "</a>")
 
     # ---------- apuesta de la jornada ----------
     pk = P1.get("pick")

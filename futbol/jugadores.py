@@ -210,7 +210,7 @@ VISOR_JS = r"""
       J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
     ].filter(Boolean);
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
-      <header class="tm-h" style="--c:var(--accent)">${J.f ? `<img class="jv-f" src="${J.f}" width="72" height="72" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : ""}${cr(J.c, J.f ? 40 : 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p>${B.wiki ? `<a class="jv-w" href="${esc(B.wiki)}" target="_blank" rel="noopener">Su artículo en Wikipedia →</a>` : ""}</div></header>
+      <header class="tm-h" style="--c:var(--accent)">${J.f ? `<img class="jv-f" src="${J.f}" width="72" height="72" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : ""}${cr(J.c, J.f ? 40 : 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p></div></header>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>
         <ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul>
