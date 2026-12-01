@@ -566,6 +566,8 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
 .st-mid .hdr small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
 .st-foot { display: grid; font-size: 13px; background: var(--navy); color: #fff; }
+.day.otras { background: var(--accent); }
+.fx-o { padding: 6px 14px 0; font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface); }
 .st-foot b { color: #fff; }
 .st-foot > div { padding: 10px 12px; } .st-foot > div + div { border-left: 1px solid rgba(255,255,255,.15); }
 .st-foot small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
@@ -1943,7 +1945,7 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     n = max(len(xlabels) - 1, 1)
     X = lambda i: L + (W - L - R) * i / n
     Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
-    ticks = _ticks(lo, hi) if escudos else np.linspace(lo, hi, 5)
+    ticks = _ticks(lo, hi, 6) if escudos else np.linspace(lo, hi, 5)
     dec = 0 if hi - lo >= 5 else (1 if hi - lo >= 0.5 else (2 if hi - lo >= 0.05 else 3))   # decimales del eje según el rango
     grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/><text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>"
                    + f"{t:,.{dec}f}".replace(",", "_").replace(".", ",").replace("_", ".") + f"{unit}</text>" for t in ticks)
@@ -1989,7 +1991,7 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     leg = "".join(f"<span><i style='background:{col(k)}'></i>{e(k)}</span>" for k in series)
     if escudos:   # la leyenda va en los escudos: abajo, solo los nombres en el mismo orden de la clasificación
         from . import crests
-        leg = "".join(f"<span><i style='background:{col(k)}'></i>{crests.img(k, 14)}{e(k)}</span>"
+        leg = "".join(f"<span><i style='background:{col(k)}'></i>{e(k)}</span>"
                       for k in sorted(series, key=lambda k: -series[k][-1][1]))
     return (f"<figure class='lchart{' lc-esc' if escudos else ''}'><div class='lc-box'><svg viewBox='0 0 {W} {h}' role='img' aria-label='{e(', '.join(series))}'>"
             f"{grid}{zline}{lines}{ends_html}{hov}{xl}</svg>{capa}</div>"
@@ -3237,6 +3239,22 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
                 cur = dl
             days += x["html"]
         days += "</div>" if cur else ""
+        if m == default:   # partidos de otras jornadas que se juegan estos días (adelantados o aplazados)
+            lim = pd.Timestamp.now(tz="Europe/Madrid") + pd.Timedelta(days=10)
+            otros = []
+            for m2, J2 in JD.items():
+                if m2 == m:
+                    continue
+                for x in J2["up"]:
+                    k2 = pd.Timestamp(x["ko"])
+                    k2 = k2.tz_localize("Europe/Madrid") if k2.tzinfo is None else k2.tz_convert("Europe/Madrid")
+                    if k2 <= lim:
+                        otros.append((k2, m2, x))
+            if otros:
+                otros.sort(key=lambda t: t[0])
+                days += ("<h3 class='day otras'>También estos días · de otras jornadas</h3><div class='fxs'>"
+                         + "".join(f"<div class='fx-o'><span>{e(_day_label(k2))} · jornada {m2}</span></div>{x['html']}" for k2, m2, x in otros)
+                         + "</div>")
         ok_n = sum(1 for x in J["done"] if "hit yes" in x["html"]); tot_n = sum(1 for x in J["done"] if "class='hit" in x["html"])
         tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>

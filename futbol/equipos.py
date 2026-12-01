@@ -369,6 +369,7 @@ CSS = """
 .pl-t .pl-n a { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; } .pl-t .pl-n a:hover { text-decoration: underline; }
 .cara { width: 28px; height: 28px; border-radius: 50% !important; background: #e3e7ec center / cover no-repeat; flex: none; display: inline-block; }
 .cara:empty:not([style]) { background: #e3e7ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='11' r='5' fill='%23b6c0cb'/%3E%3Cpath d='M4 26c1-6 5-9 10-9s9 3 10 9' fill='%23b6c0cb'/%3E%3C/svg%3E") center / cover; }
+.team .cmp-grid { grid-template-columns: 1fr; max-width: 680px; }
 .eqtop { display: block; } .eqtop .an-h { margin: 0 0 6px; } .eqtop ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
 .eqtop li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
 .eqtop li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .eqtop li span, .eqtop li a { flex: 1; } .eqtop li b { font-family: var(--display); }
