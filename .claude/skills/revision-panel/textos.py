@@ -32,6 +32,8 @@ def revisar(path: str) -> int:
     frases = Counter(lineas)
     hallazgos = []
     for l in frases:
+        if l.startswith(("«", '"', "“", "'")):   # titulares y citas de prensa: no son texto nuestro
+            continue
         for pat in MULETILLAS:
             if re.search(pat, l, re.I):
                 hallazgos.append(("muletilla", pat, l))
