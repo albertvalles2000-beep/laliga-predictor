@@ -45,8 +45,15 @@ def _cargar() -> pd.DataFrame:
 
 def etapas(cl: list[dict]) -> list[dict]:
     """Temporadas seguidas en el mismo club, juntas: {club, ligas, desde, hasta, n temporadas}."""
+    # dentro de una misma temporada (fichajes a mitad), primero el club en el que ya estaba
+    orden, previo = [], None
+    for t in dict.fromkeys(c["t"] for c in cl):
+        grupo = [c for c in cl if c["t"] == t]
+        grupo.sort(key=lambda c: c["e"] != previo)
+        orden += grupo
+        previo = grupo[-1]["e"]
     out = []
-    for c in cl:
+    for c in orden:
         c = {**c, "l": {"LaLiga": "Primera"}.get(c["l"], c["l"])}
         if out and out[-1]["e"] == c["e"]:
             out[-1]["h"] = c["t"]
@@ -155,7 +162,7 @@ VISOR_JS = r"""
     const edad = B.fn ? Math.floor((Date.now() - new Date(B.fn + "T12:00:00")) / 31557600000) : null;
     const fdl = d => { const [y, m, dd] = d.split("-"); return `${+dd}/${+m}/${y}`; };
     const et = B.et || [];
-    const antes = et.filter(x => x.e !== J.e);
+    const antes = [...new Map(et.filter(x => x.e !== J.e).map(x => [x.e, x])).values()];   // sin repetir clubes
     const selA = (B.sel || []).filter(x => !/sub-\d\d/.test(x.e) && !/Euskadi|Cataluña|Galicia|Andalucía/.test(x.e));
     const resumen = [
       `${esc(J.n)} juega en el ${esc(J.e)}${J.p ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
