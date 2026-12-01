@@ -109,8 +109,17 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                     "p": POS.get(pos.mode().iloc[0]) if len(pos) else None, "tr": tray, "ul": ult}
         b = bios.get(pid)
         if b:
-            out[pid]["b"] = {k: v for k, v in {"nac": b.get("nac"), "fn": b.get("fn"), "cm": b.get("cm"), "kg": b.get("kg"),
-                                               "et": etapas(b.get("cl") or []), "sel": b.get("sel") or []}.items() if v}
+            wd = b.get("wd") or {}
+            clubes_wd = [{"e": c["e"], "c": _cid(c["e"]), **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}}
+                         for c in wd.get("cl", []) if not c.get("sel")]
+            sel_wd = [{"e": c["e"], **{k: c[k] for k in ("d", "h", "pj", "gol") if k in c}} for c in wd.get("cl", []) if c.get("sel")]
+            out[pid]["b"] = {k: v for k, v in {
+                "nac": " y ".join(wd["nac"]) if wd.get("nac") else b.get("nac"), "fn": b.get("fn"),
+                "cm": wd.get("cm") or b.get("cm"), "kg": b.get("kg"),
+                "lu": wd.get("lugar"), "pl": wd.get("pais_nac"), "wiki": wd.get("wiki"),
+                "wcl": clubes_wd,                                   # trayectoria de Wikidata (con cantera, filiales y cesiones)
+                "et": [] if clubes_wd else etapas(b.get("cl") or []),   # si no, la de ESPN
+                "wsel": sel_wd, "sel": [] if sel_wd else (b.get("sel") or [])}.items() if v}
     from pathlib import Path
     od = Path(out_dir) / "jugadores"
     od.mkdir(parents=True, exist_ok=True)
@@ -137,6 +146,7 @@ VISOR_JS = r"""
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y.slice(2)}`; };
+  const pn = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
   async function open(id, host) {
     host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
     let J;
@@ -161,19 +171,25 @@ VISOR_JS = r"""
     const B = J.b || {};
     const edad = B.fn ? Math.floor((Date.now() - new Date(B.fn + "T12:00:00")) / 31557600000) : null;
     const fdl = d => { const [y, m, dd] = d.split("-"); return `${+dd}/${+m}/${y}`; };
-    const et = B.et || [];
-    const antes = [...new Map(et.filter(x => x.e !== J.e).map(x => [x.e, x])).values()];   // sin repetir clubes
-    const selA = (B.sel || []).filter(x => !/sub-\d\d/.test(x.e) && !/Euskadi|Cataluña|Galicia|Andalucía/.test(x.e));
+    const wcl = B.wcl || [];
+    const et = wcl.length ? wcl.map(x => ({e: x.e, c: x.c, l: [], d: x.d || "", h: x.h || (x.d ? "hoy" : ""), pj: x.pj, gol: x.gol})) : (B.et || []);
+    const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const actual = x => norm(x.e).includes(norm(J.e)) || norm(J.e).includes(norm(x.e));
+    const antes = [...new Map(et.filter(x => !actual(x) && !/ B$/.test(x.e)).map(x => [x.e, x])).values()];   // sin repetir clubes ni filiales
+    const selW = (B.wsel || []).map(x => ({e: x.e, desde: x.d, h: x.h, pj: x.pj, gol: x.gol, t: []}));
+    const sels = selW.length ? selW : (B.sel || []);
+    const selA = sels.filter(x => !/sub-\d\d|olímpica/.test(x.e) && !/Euskadi|Cataluña|Galicia|Andalucía/.test(x.e));
     const resumen = [
       `${esc(J.n)} juega en el ${esc(J.e)}${J.p ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
-      (B.nac || edad) ? `${B.nac ? esc(B.nac) : ""}${B.nac && edad ? ", " : ""}${edad ? `${edad} años (nació el ${fdl(B.fn)})` : ""}${B.cm ? `, ${B.cm} cm` : ""}.` : "",
-      antes.length ? `Antes jugó en ${antes.slice(-4).map(x => esc(x.e) + (x.l[0] && !/Primera|Segunda/.test(x.l[0]) ? ` (${esc(x.l[0])})` : "")).join(", ")}.` : "",
-      selA.length ? `Internacional con ${selA.map(x => esc(x.e) + (x.t.length ? ` (${x.t.map(esc).join(", ")})` : "")).join(" y ")}.` : "",
+      (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
+      B.nac ? `Nacionalidad${/ y /.test(B.nac) ? "es" : ""}: ${esc(B.nac)}${B.cm ? ` · ${B.cm} cm` : ""}.` : "",
+      antes.length ? `Antes jugó en ${antes.slice(-5).map(x => esc(x.e) + ((x.l || [])[0] && !/Primera|Segunda/.test(x.l[0]) ? ` (${esc(x.l[0])})` : "")).join(", ")}.` : "",
+      selA.length ? `Internacional con ${selA.map(x => esc(x.e) + (x.pj ? ` (${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""})` : (x.t && x.t.length ? ` (${x.t.map(esc).join(", ")})` : ""))).join(" y ")}.` : "",
       `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
       J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
     ].filter(Boolean);
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
-      <header class="tm-h" style="--c:var(--accent)">${cr(J.c, 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p></div></header>
+      <header class="tm-h" style="--c:var(--accent)">${cr(J.c, 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p>${B.wiki ? `<a class="jv-w" href="${esc(B.wiki)}" target="_blank" rel="noopener">Su artículo en Wikipedia →</a>` : ""}</div></header>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>
         <ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul>
@@ -181,10 +197,11 @@ VISOR_JS = r"""
         ${kp("Goles", s.gol, p90(s.gol, s.min))}${kp("Asistencias", s.asi, p90(s.asi, s.min))}${kp("Tiros", s.tir, p90(s.tir, s.min))}
         ${kp("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div></section>
       ${et.length ? `<section class="axc"><header class="axc-h"><span class="axc-n">1</span><h3>De dónde viene</h3></header>
-        <ol class="jv-tl">${et.map(x => `<li><span class="jv-a">${esc(x.d)}${x.h !== x.d ? " – " + esc(x.h) : ""}</span>
-          <b>${cr(x.c, 20)}${esc(x.e)}</b><small>${x.l.map(esc).join(" · ")}${x.n > 1 ? ` · ${x.n} temporadas` : ""}</small></li>`).join("")}</ol>
-        ${(B.sel || []).length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${B.sel.map(x => `<li><b>${esc(x.e)}</b> desde ${x.desde}${x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
-        <p class="note">Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar). ESPN no publica el lugar de nacimiento.</p></section>` : ""}
+        <ol class="jv-tl">${et.map(x => `<li><span class="jv-a">${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
+          <b>${cr(x.c, 20)}${esc(x.e)}</b><small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "",
+            x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("")}</ol>
+        ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
+        <p class="note">${wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
       <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 2 : 1}</span><h3>En Primera y Segunda, temporada a temporada</h3></header>
         <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
         <th>Min.</th><th>Goles</th><th>Asist.</th><th>Tiros</th><th>Tarjetas</th></tr></thead><tbody>${filas}</tbody></table></div>

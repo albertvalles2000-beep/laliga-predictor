@@ -352,5 +352,6 @@ CSS = """
 .jv-a { font: 700 13px var(--display); color: var(--muted); } .jv-tl b { display: inline-flex; gap: 6px; align-items: center; font: 700 15px var(--display); }
 .jv-tl small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 .jv-sel { margin: 0; padding-left: 18px; font-size: 14px; } .jv-sel li { padding: 2px 0; }
+.jv-w { display: inline-block; margin-top: 6px; color: var(--sky); font-size: 13px; }
 @media (max-width: 760px) { .jv-tl li { grid-template-columns: 1fr; } .jv-tl small { grid-column: 1; } .tm-h { flex-direction: column; align-items: flex-start; } .tp-grid { grid-template-columns: 1fr; } }
 """

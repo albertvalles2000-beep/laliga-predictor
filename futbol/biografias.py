@@ -1,5 +1,5 @@
-"""De dónde viene cada jugador: nacionalidad, edad, altura, peso y su trayectoria completa (clubes y ligas de todo
-el mundo, y su selección), de la API pública de ESPN (la misma fuente que el resto de datos de jugadores, con el
+"""De dónde viene cada jugador (respaldo de Wikidata, ver futbol/wikidata.py): nacionalidad, edad, altura, peso y su
+trayectoria por clubes y ligas de todo el mundo, y su selección, de la API pública de ESPN (la misma fuente que el resto de datos de jugadores, con el
 mismo User-Agent honesto y sin prisas). ESPN no publica el lugar de nacimiento: no se muestra.
 
 Se guarda en data/jugadores_bio.json (y los nombres de equipos y ligas en data/espn_equipos.json) y solo se piden
@@ -189,5 +189,10 @@ def actualizar_actuales(pausa: float = 0.25) -> int:
                 ult = con.execute("SELECT MAX(substr(match_id, 1, 7)) FROM player_stats").fetchone()[0]
                 ids |= {str(r[0]) for r in con.execute("SELECT DISTINCT player_id FROM player_stats WHERE match_id LIKE ?", (f"{ult}%",))}
     n = actualizar(sorted(ids), pausa=pausa, verbose=False)
-    print(f"Biografías nuevas: {n}")
+    print(f"Biografías nuevas (ESPN): {n}")
+    try:   # y lo de Wikidata (lugar de nacimiento, cantera, selecciones) para los que aún no lo tengan
+        from . import wikidata
+        print(f"Emparejados en Wikidata: {wikidata.actualizar(solo_faltan=True, verbose=False)}")
+    except Exception as ex:
+        print(f"[aviso] Wikidata: {ex}")
     return n
