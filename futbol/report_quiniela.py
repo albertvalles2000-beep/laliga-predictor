@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 
+import numpy as np
 import pandas as pd
 
 from . import config, crests, quiniela
@@ -260,6 +261,10 @@ def _q_jornadas() -> list[dict]:
             return f"{config.PANEL_URLS[x.liga]}#a/{urllib.parse.quote(x.match_id)}"
         return f"{config.PANEL_URLS[x.liga]}#{slug(x.match_id)}{'-final' if x.fthg == x.fthg else ''}"
 
+    def mid_of(home, away, d):
+        g = ALL[(ALL.home == home) & (ALL.away == away) & ((ALL.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
+        return (g.iloc[0].match_id, g.iloc[0].liga) if len(g) else (None, None)
+
     def live(home, away, d):
         g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
         return [int(g.iloc[0].fthg), int(g.iloc[0].ftag)] if len(g) else None
@@ -300,11 +305,42 @@ def _q_jornadas() -> list[dict]:
             # la fuente oficial a veces deja «final» sin marcar: con marcador y la jornada de hace 3 días o más, está terminado
             viejo = (pd.Timestamp.now().normalize() - pd.Timestamp(d)).days >= 3
             fin = (bool(x.get("final")) or de_bd or (viejo and real is not None)) if j else real is not None
-            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin,
+            mid_, liga_ = mid_of(x["local"], x["visitante"], d)
+            rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin, "mid": mid_, "liga": liga_,
                          "href": href(x["local"], x["visitante"], d)})
         mk = next((k for k, v in asign.items() if v == d), None)
         out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None})
     return out
+
+
+def _lectura_partido(liga: str | None, mid: str | None) -> dict | None:
+    """Nota de la lectura del partido (motor) y veredicto de la crónica del post partido."""
+    import json as _json
+    import sqlite3
+    if not liga or not mid:
+        return None
+    out = {}
+    path = quiniela.DBS.get(liga)
+    if path and path.exists():
+        try:
+            with sqlite3.connect(path) as con:
+                ev = pd.read_sql("SELECT punto, real, ok, version FROM lectura_eval WHERE match_id=? AND tipo<>'_sin_lectura'", con, params=(mid,))
+            if not ev.empty:
+                ev = ev[ev.version == ev.version.max()]
+                out["ok"], out["n"] = int(ev.ok.sum()), len(ev)
+                out["fallados"] = [p for p, o in zip(ev.punto, ev.ok) if not o]
+        except Exception:
+            pass
+    croot = config.ROOT / "data" / ("segunda" if liga == "2" else "") / "cronicas"
+    f = croot / f"{mid}.json"
+    if f.exists():
+        try:
+            c = _json.loads(f.read_text(encoding="utf-8"))
+            out["veredicto"] = c.get("veredicto")
+            out["cronica"] = (c.get("cronica") or "").split("Comparación:")[-1].strip()[:260]
+        except Exception:
+            pass
+    return out or None
 
 
 def mia_analisis(j: dict) -> str:
@@ -357,8 +393,66 @@ def mia_analisis(j: dict) -> str:
         ps = lambda v: "M" if v >= 3 else str(v)
         real = f"{ps(pl['goles'][0])}-{ps(pl['goles'][1])}"
         li.append(f"<li><b>Pleno al 15</b>: pusiste {e(mp)} y salió {real} {'✓' if real == mp else '✗'}.</li>")
+    # ---- tus fallos, uno a uno: ¿era bueno el planteamiento?
+    fx = ""
+    for r in fallos:
+        sg = mia[r["n"] - 1]
+        pr_real = r["p"]["1X2".index(r["real"])] if r.get("p") else None
+        p_tuyo = sum(r["p"]["1X2".index(c)] for c in sg) if r.get("p") else None
+        top = "1X2"[int(np.argmax(r["p"]))] if r.get("p") else None
+        lec = _lectura_partido(r.get("liga"), r.get("mid"))
+        # tu planteamiento
+        if pr_real is not None and pr_real < 0.20:
+            tu = f"Sorpresa: el {r['real']} tenía un {pct_(pr_real)}. Cubrirlo no compensaba; no cambies el criterio por esto."
+            cls = "az"
+        elif pr_real is not None and pr_real >= 0.40:
+            tu = f"Evitable: el {r['real']} tenía un {pct_(pr_real)} y no lo cubriste" + (" (era un candidato claro a doble)." if len(sg) == 1 else ".")
+            cls = "ev"
+        elif top and top not in sg:
+            tu = f"Te separaste del análisis: tu {e(sg)} tenía un {pct_(p_tuyo)} y el análisis prefería el {top}."
+            cls = "sep"
+        else:
+            tu = "Tu signo seguía al análisis; salió lo menos probable." if p_tuyo is not None else "Sin probabilidad de este partido."
+            cls = "az"
+        # la lectura del partido
+        if lec and lec.get("n"):
+            rate = lec["ok"] / lec["n"]
+            lect = (f"Nuestra lectura se cumplió en {lec['ok']} de {lec['n']} puntos: "
+                    + ("el partido se jugó como esperábamos; lo que se torció fue el resultado." if rate >= 0.6 else
+                       "el partido tampoco se jugó como esperábamos" + (f" ({e(lec['fallados'][0])})" if lec.get("fallados") else "") + "."
+                       if rate < 0.45 else "la lectura se cumplió a medias."))
+        else:
+            lect = "Sin lectura del motor para este partido."
+        cr = f" Crónica: lectura {e(lec['veredicto'])}." if lec and lec.get("veredicto") else ""
+        link = (f"<a href='{e(r['href'])}' target='_top'>Previa, lectura y crónica →</a>" if r.get("href") else "")
+        fx += (f"<li class='qf {cls}'><b>{e(nom(r))}</b> · pusiste {e(sg)}, salió {r['real']}"
+               f"{f' ({pct_(pr_real)})' if pr_real is not None else ''}<p>{tu}</p><p class='ql'>{lect}{cr}</p>{link}</li>")
+    fallos_html = f"<h4 class='qa-h'>Tus fallos, uno a uno</h4><ul class='qfl'>{fx}</ul>" if fx else ""
+    # ---- consejos para la próxima
+    tips = []
+    cand = [r for r in filas if r.get("p") and max(r["p"]) < 0.45 and len(mia[r["n"] - 1]) == 1]
+    gast = [r for r in filas if r.get("p") and max(r["p"]) >= 0.60 and len(mia[r["n"] - 1]) > 1]
+    if cand:
+        tips.append("<b>Dobles</b>: los partidos sin favorito claro (el más probable por debajo del 45 %) son los mejores sitios para un doble; "
+                    "esta vez dejaste a signo único " + ", ".join(f"{e(nom(r))} ({pct_(max(r['p']))})" for r in cand[:4]) + ".")
+    if gast:
+        tips.append("<b>Dobles poco útiles</b>: doblar un partido con un favorito del 60 % o más aporta poco; "
+                    + ", ".join(f"{e(nom(r))} ({pct_(max(r['p']))})" for r in gast[:3]) + ".")
+    sep = [r for r in jug if r.get("p") and "1X2"[int(np.argmax(r["p"]))] not in mia[r["n"] - 1]]
+    if sep:
+        okk = sum(1 for r in sep if r in ok)
+        tips.append(f"<b>Separarte del análisis</b>: lo hiciste en {len(sep)} partido{'s' if len(sep) != 1 else ''} y acertaste {okk}. "
+                    + ("Te salió bien esta vez; mira si fue lectura o suerte en la crónica de esos partidos." if okk * 2 >= len(sep) else
+                       "Cuando te separes, que sea por un motivo concreto (bajas, once, calendario) que el análisis no tenga."))
+    sorp = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] < 0.20]
+    if sorp and len(sorp) == len(fallos):
+        tips.append("<b>Tus fallos fueron sorpresas</b>: con el mismo criterio, a la larga este boleto acierta más de lo que falla. No lo cambies por una jornada.")
+    if not tips:
+        tips.append("Mantén el criterio: esta jornada no hay un patrón claro que corregir.")
+    tips_html = "<h4 class='qa-h'>En qué fijarte la próxima</h4><ul class='qtips'>" + "".join(f"<li>{t}</li>" for t in tips) + "</ul>"
     com = (j["mia"] or {}).get("comentario")
     return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
+            + fallos_html + tips_html
             + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
 
 
@@ -466,6 +560,12 @@ def build() -> str:
 .qa-s span {{ font-size: 12.5px; color: var(--muted); }}
 .qa ul {{ margin: 0 0 6px; padding-left: 18px; display: grid; gap: 6px; }} .qa li {{ font-size: 14px; line-height: 1.5; }}
 .qa .tk-c {{ margin-top: 10px; border-top: 0; }}
+.qa-h {{ margin: 16px 0 8px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }}
+.qfl {{ list-style: none; padding: 0 !important; display: grid; gap: 8px; }}
+.qf {{ padding: 10px 12px; background: var(--surface); border-left: 4px solid #8a96a3; }} .qf.ev {{ border-left-color: var(--bad); }}
+.qf.sep {{ border-left-color: #c58a00; }} .qf.az {{ border-left-color: #8a96a3; }}
+.qf p {{ margin: 4px 0 0; font-size: 13.5px; }} .qf .ql {{ color: var(--muted); }} .qf a {{ display: inline-block; margin-top: 6px; font: 700 12.5px var(--display); color: var(--navy); }}
+.qtips li {{ font-size: 14px; }}
 .tk-c {{ padding: 12px 16px 14px; border-top: 1px dashed var(--line); background: #fffaf3; }}
 .tk-c b {{ display: block; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #a01818; margin-bottom: 4px; }}
 .tk-c p {{ margin: 0; font-size: 14px; line-height: 1.5; }}

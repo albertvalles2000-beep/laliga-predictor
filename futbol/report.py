@@ -932,6 +932,18 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
   background: var(--navy); color: #fff; font: 700 20px/44px var(--display); cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.25);
   opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
 .lab-top.on { opacity: 1; transform: none; pointer-events: auto; } .lab-top:hover { background: #1a3550; }
+.ap-list { margin: 12px 0; } .ap-list summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.ap-list table td { font-size: 13px; }
+.lt-bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--line);
+  background: linear-gradient(to top, transparent calc(60% - 1px), var(--accent) calc(60% - 1px), var(--accent) 60%, transparent 60%) no-repeat 0 18px / 100% calc(100% - 18px); }
+.lt-b { flex: 1; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.lt-b i { display: block; width: 100%; background: var(--navy); opacity: .85; } .lt-b em { position: absolute; top: -16px; font: 700 11px var(--display); font-style: normal; color: var(--muted); }
+.lt-b small { position: absolute; bottom: -18px; font-size: 10.5px; color: var(--muted); }
+.lt-t { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 44px 34px; gap: 8px; align-items: center; padding: 5px 0; font-size: 13.5px; }
+.lt-tb { height: 8px; background: #edf1f5; } .lt-tb i { display: block; height: 100%; background: var(--good); } .lt-t b { font: 700 14px var(--display); text-align: right; } .lt-t small { color: var(--muted); text-align: right; }
+.lt-ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.lt-m { display: grid; grid-template-columns: 1fr 70px 34px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); text-decoration: none; color: var(--fg); font-size: 13px; }
+.lt-mb { height: 6px; background: #edf1f5; } .lt-mb i { display: block; height: 100%; background: var(--navy); } .lt-m b { font: 700 13px var(--display); text-align: right; }
 /* Pie común y aviso legal */
 .sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .sitef p { margin: 0; }
@@ -962,6 +974,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-e { display: grid; grid-template-columns: 120px 1fr; gap: 2px 12px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
 .lx-e b { font: 700 14px var(--display); } .lx-e small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 .lx-ep { grid-row: span 2; height: 8px; background: #edf1f5; } .lx-ep i { display: block; height: 100%; background: var(--navy); }
+.ax-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 900px) { .ax-top { grid-template-columns: 1fr; } }
+.lx-prev { margin: 12px 0; } .lx-prev > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); margin-bottom: 10px; }
+.lx-cb { grid-column: 2; display: flex; height: 18px; margin-top: 4px; font: 700 11px/18px var(--display); color: #fff; }
+.lx-cb i { display: block; text-align: center; overflow: hidden; } .lx-cb .w { background: var(--good); } .lx-cb .d { background: #8a96a3; } .lx-cb .l { background: var(--bad); }
 .lx-vg { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lx-vg b { font: 700 12.5px var(--display); text-transform: uppercase; margin-right: 4px; }
 .lx-chip { padding: 4px 9px; background: #fff4d6; color: #6b4a00; font-size: 12.5px; }
 .lx-ev ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .lx-ev li { display: flex; gap: 8px; font-size: 14px; }
@@ -1766,9 +1783,33 @@ def resultados_html(R, autopsy, det) -> str:
             rows += (f"<tr><td class='l'><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i>{e(g_)}</td><td>{len(d)}</td>"
                      f"<td>{int((d.result == 'win').sum())} <span class='nd'>({f'{d.prob.sum():.1f}'.replace('.', ',')})</span></td><td>{_c(d.odds.mean())}</td>"
                      f"<td class='{'pos' if p_ >= 0 else 'neg'}'>{f'{p_:+.1f}'.replace('.', ',')}</td></tr>")
+        # lista de todas las apuestas resueltas (qué eran y cómo salieron)
+        import json as _json
+        info = MATCHES_REF["m"].set_index("match_id")
+        filas = ""
+        for x in lv.sort_values("created_at", ascending=False).itertuples():
+            try:
+                legs = _json.loads(x.legs)
+            except Exception:
+                legs = []
+            sel = "; ".join(f"{e(mk.label(l['market'], l['outcome']) if l['market'] in mk.BY_KEY else l['market'])}"
+                            + (f" <span class='nd'>({e(info.loc[l['match_id']].home)}–{e(info.loc[l['match_id']].away)})</span>"
+                               if x.ptype.startswith("combinada") and l.get("match_id") in info.index else "") for l in legs)
+            mid = x.match_id if isinstance(x.match_id, str) and x.match_id in info.index else (legs[0]["match_id"] if legs else None)
+            r_ = info.loc[mid] if mid in info.index else None
+            partido = (f"<a href='#{slug(mid)}-final'>{e(r_.home)} {int(r_.fthg)}-{int(r_.ftag)} {e(r_.away)}</a>"
+                       if r_ is not None and r_.fthg == r_.fthg and not x.ptype.startswith("combinada") else
+                       ("Varios partidos" if x.ptype.startswith("combinada") else "–"))
+            filas += (f"<tr><td class='l'>{pd.Timestamp(r_.date if r_ is not None else x.created_at):%d/%m}</td><td class='l'>{partido}</td>"
+                      f"<td class='l'>{e(_group_ptype(x.ptype))}</td><td class='l'>{sel}</td><td>{_c(x.odds)}</td><td>{pct(x.prob)}</td>"
+                      f"<td><span class='{'res-win' if x.result == 'win' else 'res-lose'}'>{'✓' if x.result == 'win' else '✗'}</span></td></tr>")
+        lista = (f"<details class='ap-list'><summary>Ver las {n} apuestas, una a una</summary><div class='tbl-wrap'><table>"
+                 "<thead><tr><th class='l'>Fecha</th><th class='l'>Partido</th><th class='l'>Tipo</th><th class='l'>Qué era</th>"
+                 f"<th>Cuota est.</th><th>Prob.</th><th></th></tr></thead><tbody>{filas}</tbody></table></div></details>")
         out.append(f"""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
-<p class="lead2">Como si se hubiera apostado 1 unidad a cada recomendación publicada. Aún son pocas: de momento pesa mucho la suerte.</p>
-<div class="np-box big4">{tiles}</div>
+<p class="lead2">Como si se hubiera apostado 1 unidad a cada recomendación publicada antes del partido: las seguras, las combinadas
+de un partido y las de varios partidos. Aún son pocas: de momento pesa mucho la suerte.</p>
+<div class="np-box big4">{tiles}</div>{lista}
 <div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
     # 2. histórico simulado
     bt = db.query("SELECT ptype, created_at, odds, prob, result, profit FROM picks WHERE kind='backtest' AND result IN ('win','lose')")
@@ -3046,9 +3087,7 @@ def match_views(res) -> tuple[str, str]:
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
-    <button type="button" data-ft="lectura" aria-selected="false">Lectura</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
-    {f'<button type="button" data-ft="onces" aria-selected="false">Onces y estilo</button>' if xi or an is not None else ''}
     {'' if config.SEGUNDA else '<button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>'}
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
   </nav>
@@ -3062,16 +3101,18 @@ def match_views(res) -> tuple[str, str]:
         <span class="pp-msg" role="status" aria-live="polite"></span>
       </div></div>"""}
   </div>
-  <div class="ftab" data-ft="lectura" hidden>{lectura_html(r.match_id)}</div>
   <div class="ftab" data-ft="analisis" hidden>
+    {(lambda LX: f"""<div class="ax-top">{LX["cruces"]}{LX["guion"]}</div>
     <div class="dgrid">
-      <div class="dcol"><div class="panel"><h3>Análisis del partido</h3>{analyst_html(doc, au)}</div></div>
-      <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}<div class="panel"><h3>Contexto</h3>{context_html(r)}</div>{news_html(r)}</div>
+      <div class="dcol">{f'<div class="panel"><h3>{e(src)}</h3>{pitch_svg(an, xi, r.home, r.away, fm_xi)}<h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div>' if xi else ''}</div>
+      <div class="dcol"><div class="panel"><h3>La previa del analista</h3>{analyst_html(doc, au)}</div></div>
     </div>
-  </div>
-  <div class="ftab" data-ft="onces" hidden>
-    {f'<div class="panel"><h3>{e(src)}</h3><div class="lineup"><div>{pitch_svg(an, xi, r.home, r.away, fm_xi)}</div><div><h4 class="an-h">Duelos por banda</h4>{duels_html(an, xi, r.home, r.away)}</div></div></div>' if xi else ''}
-    <div class="panel"><h3>Estilo de juego</h3>{style_html(an, r.home, r.away)}</div>
+    {LX["momentos"]}
+    <div class="dgrid">
+      <div class="dcol">{compare_html(r.home, r.away, r.date, lh, la)}</div>
+      <div class="dcol"><div class="panel"><h3>Contexto</h3>{context_html(r)}</div>{news_html(r)}</div>
+    </div>
+    {LX["nota"]}""")(lectura_html(r.match_id, partes=True))}
   </div>
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel"><h3>Lo más seguro</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div>
@@ -3343,7 +3384,7 @@ def cronica_html(r) -> str:
 </div>"""
 
 
-def lectura_html(match_id: str, played: bool = False) -> str:
+def lectura_html(match_id: str, played: bool = False, partes: bool = False):
     """Pestaña «Lectura»: los dos equipos por momentos del juego frente a la liga, dónde se decide, guion y qué
     vigilar (motor futbol/lectura.py). En los jugados, además, la lectura frente a lo que pasó."""
     from . import lectura as LE
@@ -3352,10 +3393,11 @@ def lectura_html(match_id: str, played: bool = False) -> str:
     except Exception as ex:
         return f"<p class='note'>Lectura no disponible ({e(str(ex))}).</p>"
     if not L:
-        return "<p class='note'>Aún no hay suficientes partidos de los dos equipos para hacer la lectura.</p>"
+        msg = "<p class='note'>Aún no hay suficientes partidos de los dos equipos para hacer la lectura.</p>"
+        return {"ev": "", "momentos": "", "cruces": "", "guion": "", "nota": msg} if partes else msg
     na, nb = L["home"], L["away"]
     KEY = {"ataque": ["posesion", "pct_largo", "tiros", "xg_tiro", "pct_centro", "pct_filtrado"],
-           "defensa": ["xg_c", "faltas_alto", "fueras_juego_provocados", "cabeza_c"],
+           "defensa": ["xg_c", "pct_faltas_alto", "fueras_juego_provocados", "cabeza_c"],
            "transicion_of": ["tiros_contra"], "transicion_def": ["tiros_contra_c"], "abp": ["xg_abp", "tiros_abp_c", "corners"]}
     MALO = {"tiros_c", "xg_c", "xg_tiro_c", "cabeza_c", "tiros_contra_c", "tiros_abp_c", "ppda"}
 
@@ -3399,8 +3441,17 @@ def lectura_html(match_id: str, played: bool = False) -> str:
                     f"<em>{fmt('x', E_['t90_emp'])}</em> · perdiendo <em>{fmt('x', E_['t90_per'])}</em></span></div>")
     cx = "".join(f"<li><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{e(c['texto'])}</li>" for c in L["cruces"])
     g = L["guion"]
+    def cond_bar(x):
+        c = x.get("cond")
+        if not c:
+            return ""
+        h = x["k"].endswith(na)
+        segs = [("gana " + (na if h else nb), c["1"] if h else c["2"], "w"), ("empate", c["X"], "d"),
+                ("remonta " + (nb if h else na), c["2"] if h else c["1"], "l")]
+        return ("<span class='lx-cb'>" + "".join(f"<i class='{k}' style='width:{100 * v:.1f}%' title='{e(t)}: {100 * v:.0f} %'>"
+                                                  f"{f'{100 * v:.0f}%' if v >= .12 else ''}</i>" for t, v, k in segs) + "</span>")
     esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * x['p']:.0f}%'></i></span><b>{e(x['k'])} · {100 * x['p']:.0f} %</b>"
-                  f"<small>{e(x['texto'])}</small></div>" for x in g["escenarios"])
+                  f"<small>{e(x['texto'])}</small>{cond_bar(x)}</div>" for x in g["escenarios"])
     arr = (f"<p class='lx-a'>Posesión esperada de {e(na)}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: {e(na)} <b>{g['tiros_a']:.1f}</b>, "
            f"{e(nb)} <b>{g['tiros_b']:.1f}</b></p>") if g["posesion_a"] == g["posesion_a"] else ""
     vig = "".join(f"<span class='lx-chip'>{e(v)}</span>" for v in L["vigilar"])
@@ -3415,13 +3466,65 @@ def lectura_html(match_id: str, played: bool = False) -> str:
                          for p in ev["puntos"])
             ev_html = (f"<div class='panel lx-ev'><h3>La lectura frente a lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}</h3>"
                        f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado.</p></div>")
-    return (f"{ev_html}<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
-            f"<div class='lx-hd'><b>{e(na)}</b><span>percentil frente a la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
-            f"{f'<h4 class=an-h>Según el marcador</h4>{est}' if est else ''}</div>"
-            + (f"<div class='panel'><h3>Dónde se decide</h3><ul class='lx-cx'>{cx}</ul></div>" if cx else "")
-            + f"<div class='panel'><h3>Guion del partido</h3>{arr}{esc}{f'<div class=lx-vg><b>Qué vigilar</b>{vig}</div>' if vig else ''}</div>"
-            + "<p class='note'>Lectura del motor con la narración jugada a jugada de los últimos partidos de cada equipo "
-              "(más peso a los recientes). Método: momentos del juego, cruces de estilos y efectos del marcador.</p>")
+    P = {"ev": ev_html,
+         "momentos": (f"<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
+                      f"<div class='lx-hd'><b>{e(na)}</b><span>percentil frente a la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
+                      f"{f'<h4 class=an-h>Según el marcador</h4>{est}' if est else ''}</div>"),
+         "cruces": (f"<div class='panel'><h3>Dónde se decide</h3><ul class='lx-cx'>{cx}</ul></div>" if cx else
+                    "<div class='panel'><h3>Dónde se decide</h3><p class='note'>Ningún choque claro: los dos equipos están cerca de la media "
+                    "de la liga en lo que produce uno y concede el otro. Partido de detalles.</p></div>"),
+         "guion": f"<div class='panel'><h3>Guion del partido</h3>{arr}{esc}{f'<div class=lx-vg><b>Qué vigilar</b>{vig}</div>' if vig else ''}</div>",
+         "nota": ("<p class='note'>Lectura del motor con la narración jugada a jugada de los últimos partidos de cada equipo "
+                  "(más peso a los recientes). Método: momentos del juego, cruces de estilos y efectos del marcador.</p>")}
+    if partes:
+        return P
+    return P["ev"] + P["momentos"] + P["cruces"] + P["guion"] + P["nota"]
+
+
+def lectura_temporada_html() -> str:
+    """Vista «Lectura»: cómo de bien leemos los partidos esta temporada (no el resultado: cómo se juegan)."""
+    from . import lectura as LE
+    m = MATCHES_REF.get("m")
+    if m is None:
+        return ""
+    season = m[m.played].season.max()
+    try:
+        D = LE.season_scores(season)
+    except Exception as ex:
+        return f"<p class='note'>No disponible ({e(str(ex))}).</p>"
+    if D is None or D.empty:
+        return "<p class='note'>Aún no hay partidos leídos esta temporada.</p>"
+    nota = D.ok.mean()
+    per = D.groupby("match_id").ok.mean()
+    tiles = (f"<div><b>{int(D.ok.sum())}<small>/{len(D)}</small></b><span>puntos de lectura cumplidos</span></div>"
+             f"<div><b>{100 * nota:.0f} %</b><span>nota de la temporada</span></div>"
+             f"<div><b>{per.size}</b><span>partidos leídos</span></div>"
+             f"<div><b>{(per >= 0.6).mean() * 100:.0f} %</b><span>partidos bien leídos (60 % o más de sus puntos)</span></div>")
+    j = D.groupby("matchday").ok.agg(["mean", "count"])
+    bars = "".join(f"<div class='lt-b' title='Jornada {int(k)}: {100 * v:.0f} % ({int(n)} puntos)'><i style='height:{100 * v:.0f}%'></i>"
+                   f"<em>{100 * v:.0f}</em><small>J{int(k)}</small></div>" for k, (v, n) in j.iterrows())
+    t = D.groupby("tipo").ok.agg(["mean", "count"]).sort_values("mean", ascending=False)
+    rows = "".join(f"<div class='lt-t'><span>{e(k.capitalize())}</span><span class='lt-tb'><i style='width:{100 * v:.0f}%'></i></span>"
+                   f"<b>{100 * v:.0f} %</b><small>{int(n)}</small></div>" for k, (v, n) in t.iterrows())
+    last = D[D.matchday == D.matchday.max()]
+    lis = ""
+    import urllib.parse
+    con_ficha = set(db.query("SELECT DISTINCT match_id FROM catalog WHERE kind='live'").match_id)
+    for mid, g in last.groupby("match_id"):
+        r = m[m.match_id == mid].iloc[0]
+        okp, n = int(g.ok.sum()), len(g)
+        hr = f"#{slug(mid)}-final" if mid in con_ficha else f"#a/{urllib.parse.quote(mid)}"
+        lis += (f"<a class='lt-m' href='{hr}'><span>{e(r.home)} {int(r.fthg)}-{int(r.ftag)} {e(r.away)}</span>"
+                f"<span class='lt-mb'><i style='width:{100 * okp / n:.0f}%'></i></span><b>{okp}/{n}</b></a>")
+    return f"""<p class="lead2">Aquí no se mide si acertamos el resultado, sino si leímos bien <b>cómo se iba a jugar</b>: posesión,
+volumen de tiros, quién iba a dominar y los cruces que señalamos antes de cada partido. Cada punto se da por cumplido si el dato real cae
+dentro del margen que dimos (pensado para cumplirse unas 6 de cada 10 veces si la lectura es buena): una nota en torno al 60-70 % es una
+lectura honesta y bien calibrada; muy por debajo, leemos mal; muy por encima, damos márgenes demasiado anchos.</p>
+<div class="np-box big4">{tiles}</div>
+<div class="dgrid"><div class="dcol"><div class="panel"><h3>Jornada a jornada</h3><div class="lt-bars">{bars}</div>
+<p class="note">La línea marca el 60 %.</p></div></div>
+<div class="dcol"><div class="panel"><h3>Qué leemos mejor y peor</h3>{rows}<p class="note">El número pequeño es cuántas veces se ha comprobado.</p></div></div></div>
+<div class="panel"><h3>La última jornada, partido a partido</h3><div class="lt-ms">{lis}</div></div>"""
 
 
 def lessons_html(r) -> str:
@@ -3540,7 +3643,6 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
-    <button type="button" data-ft="lectura" aria-selected="false">Lectura</button>
     <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
     <button type="button" data-ft="datos" aria-selected="false">Pronósticos</button>
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
@@ -3552,9 +3654,10 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
       <div class="dcol">{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 4)}</div>
     </div>
   </div>
-  <div class="ftab" data-ft="lectura" hidden>{lectura_html(r.match_id, played=bool(r.played))}</div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
+    {(lambda LX: LX["ev"] + (f"<details class='lx-prev'><summary>Ver la lectura previa completa (momentos, cruces y guion)</summary>"
+                             f"{LX['cruces']}{LX['guion']}{LX['momentos']}</details>" if LX["momentos"] else ""))(lectura_html(r.match_id, played=bool(r.played), partes=True))}
     <div class="dgrid"><div class="dcol"><div class="panel"><h3>La previa y sus previsiones</h3>{analyst_html(doc, aum)}</div></div><div class="dcol">{lessons_html(r)}</div></div>
   </div>
   <div class="ftab" data-ft="datos" hidden>
@@ -4233,7 +4336,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-modelo" data-view="modelo">Modelo</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-modelo" data-view="modelo">Modelo</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
 <div class="wrap">
 <div id="inicio">
 
@@ -4255,6 +4358,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <div class="view" data-view="resultados" hidden>
   <div class="jh"><h1>Resultados</h1></div>
   {resultados_html(_R, res.get("autopsy"), det)}
+</div>
+
+<div class="view" data-view="lectura" hidden>
+  <div class="jh"><h1>¿Leemos bien los partidos?</h1></div>
+  {lectura_temporada_html()}
 </div>
 
 <div class="view" data-view="modelo" hidden>

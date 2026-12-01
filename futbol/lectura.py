@@ -176,6 +176,13 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
                     row["ppda"] = rbox.totalPasses / row["acc_def"]
             rows.append(row)
     T = pd.DataFrame(rows)
+    # presión: de las faltas con ubicación en la narración, % en campo rival (la narración de 2026-27 da menos
+    # ubicaciones; el porcentaje no depende de cuántas se narran)
+    ub = T.faltas_alto + T.faltas_bajo
+    T["faltas_ubicadas"] = ub
+    T["pct_faltas_alto"] = np.where(ub > 0, T.faltas_alto / ub.where(ub > 0, 1), np.nan)
+    riv = T[["match_id", "team", "faltas_alto"]].rename(columns={"team": "rival", "faltas_alto": "faltas_alto_c"})
+    T = T.merge(riv, on=["match_id", "rival"], how="left")
     with db.connect() as con:
         T.to_sql("lectura_tm", con, if_exists="replace", index=False)
     return T
@@ -200,7 +207,7 @@ METRICAS = [
     ("xg_tiro_c", "calidad de lo que concede", "defensa", "concede mejores ocasiones"),
     ("cabeza_c", "remates de cabeza que concede", "defensa", "sufre más por alto"),
     ("ppda", "pases que deja dar al rival por acción defensiva (PPDA)", "defensa", "presiona menos"),
-    ("faltas_alto", "faltas en campo rival (presión alta)", "defensa", "presiona más arriba"),
+    ("pct_faltas_alto", "faltas en campo rival (presión alta, % de las ubicadas)", "defensa", "presiona más arriba"),
     ("fueras_juego_provocados", "fueras de juego que provoca (línea alta)", "defensa", "línea más alta"),
     ("tiros_contra", "tiros al contraataque", "transicion_of", "más contra"),
     ("tiros_contra_c", "tiros que concede al contraataque", "transicion_def", "sufre más a la contra"),
@@ -209,7 +216,7 @@ METRICAS = [
     ("tiros_abp_c", "tiros a balón parado que concede", "abp", "sufre más a balón parado"),
     ("corners", "córners a favor", "abp", "más córners"),
 ]
-EXTRA = ["pct_izq", "pct_der", "pct_izq_c", "pct_der_c", "tiros_cabeza", "corners_c"]
+EXTRA = ["pct_izq", "pct_der", "pct_izq_c", "pct_der_c", "tiros_cabeza", "corners_c", "faltas_alto_c", "faltas_alto"]
 MOMENTOS = {"ataque": "Ataque organizado", "defensa": "Defensa organizada", "transicion_def": "Transición ataque→defensa",
             "transicion_of": "Transición defensa→ataque", "abp": "Balón parado"}
 
@@ -300,7 +307,7 @@ def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
 
 
 POS_COEF = (51.509, 0.848, -0.887)
-DISP = {"tiros": 9.0, "faltas_alto": 5.0, "corners": 12.0}   # sobredispersión (binomial negativa): r
+DISP = {"tiros": 10.0, "corners": 8.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0}   # sobredispersión (binomial negativa): r
 
 
 def poisson_ok(real: float, mu: float, cover: float = 0.6, col: str = "") -> bool:
@@ -351,10 +358,10 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
 
     for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
         # 3. presión alta contra salida frágil
-        f = np.sqrt(P(X, "faltas_alto") * (1 - P(Y, "precision")))
-        add(f, "defensa", f"{nx} presiona arriba ({_f(X['faltas_alto'])} faltas por partido en campo rival) y la salida de {ny} es de las "
+        f = np.sqrt(P(X, "pct_faltas_alto") * (1 - P(Y, "precision")))
+        add(f, "defensa", f"{nx} presiona arriba ({_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas, en campo rival) y la salida de {ny} es de las "
                           f"menos precisas de la liga ({_f(100 * Y['precision'], 0)} % de pases buenos).",
-            f"Faltas de {nx} en campo de {ny} y pérdidas de {ny} en su salida", (nx, "faltas_alto", "poisson", X.get("faltas_alto")))
+            f"Faltas de {nx} en campo de {ny}", (nx, "pct_faltas_alto", "binom", X.get("pct_faltas_alto")))
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
         add(f, "ataque", f"{ny} tendrá el balón ({_f(Y['posesion'], 0)} % de media) pero tira poco desde dentro del área "
@@ -371,7 +378,7 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
     return out
 
 
-def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None = None) -> dict:
+def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None = None, fecha=None) -> dict:
     """Arranque, escenarios por marcador y señales en directo."""
     # posesión del local: ajuste lineal (Primera 2020-24; fuera de muestra 2024-26: error medio 6,65 puntos frente a 7,6)
     pos_a = (POS_COEF[0] + POS_COEF[1] * (A["posesion"] - 50) + POS_COEF[2] * (B["posesion"] - 50)
@@ -380,27 +387,35 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
         tir_a, tir_b = esperado(A, B, lm)["tiros"], esperado(B, A, lm)["tiros"]
     else:
         tir_a, tir_b = (A["tiros"] + B["tiros_c"]) / 2, (B["tiros"] + A["tiros_c"]) / 2
-    esc = []
+    esc, flujo_info = [], {}
     if lam:
-        lh, la = lam
-        p0 = float(np.exp(-(lh + la)))
-        pa = (1 - p0) * lh / (lh + la)
-        pb = (1 - p0) * la / (lh + la)
-        esc = [{"k": f"Se adelanta {na}", "p": pa}, {"k": f"Se adelanta {nb}", "p": pb}, {"k": "Sin goles", "p": p0}]
-    def cambio(X, Y, nx, ny):
-        a, b = X.get("t90_gan"), X.get("t90_emp")
-        c, d = Y.get("t90_per"), Y.get("t90_emp")
-        if not all(v == v and v is not None for v in (a, b, c, d)):
-            return ""
-        return (f"{nx} pasa de {_f(b)} a {_f(a)} tiros por 90 minutos cuando gana; {ny}, de {_f(d)} a {_f(c)} cuando pierde.")
-    for e in esc:
-        if e["k"].endswith(na):
-            e["texto"] = cambio(A, B, na, nb)
-        elif e["k"].endswith(nb):
-            e["texto"] = cambio(B, A, nb, na)
-        else:
-            e["texto"] = "Con 0-0, el partido sigue el guion de partida."
-    return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc}
+        # simulador minuto a minuto con el efecto del marcador (futbol/flujo.py; validado: con el primer gol y su
+        # minuto conocidos, log-loss del resultado final 0,768 frente a 0,782 sin efecto, Primera 2024-26)
+        from . import flujo
+        try:
+            Tb = team_match_table()
+            Tb = Tb[(Tb.detalle == 1) & (pd.to_datetime(Tb.date) < pd.Timestamp(fecha))] if fecha is not None else Tb[Tb.detalle == 1]
+            lh_f, la_f = flujo.factores_liga(Tb, "home"), flujo.factores_liga(Tb, "away")
+            fh = flujo.factores_equipo(Tb, na, fecha, liga=lh_f) if fecha is not None else lh_f
+            fa = flujo.factores_equipo(Tb, nb, fecha, liga=la_f) if fecha is not None else la_f
+            S = flujo.simular(lam[0], lam[1], fh, fa)
+        except Exception:
+            S, fh, fa = None, None, None
+        if S:
+            flujo_info = {"S": S, "fh": fh, "fa": fa}
+            pct_ = lambda v: f"{100 * v:.0f} %"
+            for k, nx, ny, fx, fy in (("h", na, nb, fh, fa), ("a", nb, na, fa, fh)):
+                c = S.get(f"si_{k}_primero")
+                if not c:
+                    continue
+                gana, emp, rem = (c["1"], c["X"], c["2"]) if k == "h" else (c["2"], c["X"], c["1"])
+                txt = (f"{nx} gana el {pct_(gana)} de esas veces, empate el {pct_(emp)} y {ny} remonta el {pct_(rem)}. "
+                       f"Ganando, {nx} genera un {pct_(abs(1 - fx['gan']))} {'menos' if fx['gan'] < 1 else 'más'} de peligro; "
+                       f"perdiendo, {ny} un {pct_(abs(fy['per'] - 1))} {'más' if fy['per'] > 1 else 'menos'}.")
+                esc.append({"k": f"Se adelanta {nx}", "p": S[f"primero_{k}"], "texto": txt, "cond": c})
+            esc.append({"k": "Sin goles", "p": S["sin_goles"], "texto": "El 0-0 entero; el primer gol llega antes del 30' en el "
+                        f"{pct_(S['primer_gol_antes_30'])} de los partidos simulados y en la segunda parte en el {pct_(S['primer_gol_2a_parte'])}."})
+    return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
 
 
 def lectura(match_id: str) -> dict | None:
@@ -454,7 +469,7 @@ def lectura(match_id: str) -> dict | None:
         perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X["n"]}
     lm = league_means(T, r.date)
     cx = cruces(A, B, ref, r.home, r.away, lm)
-    gu = guion(A, B, r.home, r.away, lam, lm)
+    gu = guion(A, B, r.home, r.away, lam, lm, fecha=r.date)
     gu["esperado"] = {r.home: esperado(A, B, lm), r.away: esperado(B, A, lm)}
     return {"match_id": match_id, "home": r.home, "away": r.away, "perfiles": perfiles, "cruces": cx[:4], "guion": gu,
             "vigilar": [c["vigilar"] for c in cx[:3]], "raw": {"A": A, "B": B}}
@@ -553,6 +568,16 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
             continue
         team, col, op = c["check"][:3]
         v = getattr(R[team], col, np.nan)
+        if op == "binom":
+            from scipy.stats import binom
+            p0 = c["check"][3]
+            n_ = int(getattr(R[team], "faltas_ubicadas", 0) or 0)
+            if p0 is None or p0 != p0 or v != v or n_ < 4:
+                continue
+            lo, hi = binom.ppf(0.2, n_, p0) / n_, binom.ppf(0.8, n_, p0) / n_
+            puntos.append({"punto": f"{c['vigilar']} ~{_f(100 * p0, 0)} % de sus faltas", "real": f"{_f(100 * v, 0)} %",
+                           "ok": bool(lo <= v <= hi)})
+            continue
         if op == "poisson":
             ref = c["check"][3]
             if ref is None or ref != ref or v != v:
@@ -616,3 +641,56 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
         "error_lectura": (g.real - g.lectura).abs().mean(), "error_media_propia": (g.real - g.media_propia).abs().mean(), "n": len(g)}))
     out["mejora_%"] = 100 * (1 - out.error_lectura / out.error_media_propia)
     return out.round(3)
+
+
+# ============================================================================ nota de la temporada
+LECTURA_VERSION = 4   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+
+
+def _tipo(p: dict, L: dict) -> str:
+    if p["punto"].startswith("Posesión"):
+        return "posesión"
+    if p["punto"].startswith("Tiros de"):
+        return "tiros de cada equipo"
+    if "tira más" in p["punto"]:
+        return "quién tira más"
+    mo = next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), None)
+    return "cruce: " + MOMENTOS.get(mo, "otro").lower() if mo else "cruce"
+
+
+def season_scores(season: str, verbose: bool = False) -> pd.DataFrame:
+    """Evaluación de la lectura de cada partido jugado de la temporada (guardada en lectura_eval; solo se
+    calculan los que faltan)."""
+    try:
+        have = db.query("SELECT * FROM lectura_eval WHERE season=? AND version=?", (season, LECTURA_VERSION))
+    except Exception:
+        have = pd.DataFrame()
+    m = db.load_matches()
+    T = team_match_table()
+    played = m[(m.season == season) & m.played & m.match_id.isin(set(T.match_id))].sort_values("date")
+    todo = [x for x in played.match_id if have.empty or x not in set(have.match_id)]
+    rows = []
+    for mid in todo:
+        L = lectura(mid)
+        ev = evaluate(mid, L, T) if L else None
+        r = played[played.match_id == mid].iloc[0]
+        if not ev or not ev["puntos"]:
+            rows.append({"match_id": mid, "season": season, "matchday": r.matchday, "home": r.home, "away": r.away,
+                         "tipo": "_sin_lectura", "punto": "", "real": "", "ok": np.nan, "version": LECTURA_VERSION})
+            continue
+        for p in ev["puntos"]:
+            rows.append({"match_id": mid, "season": season, "matchday": r.matchday, "home": r.home, "away": r.away,
+                         "tipo": _tipo(p, L), "punto": p["punto"], "real": p["real"], "ok": float(p["ok"]),
+                         "version": LECTURA_VERSION})
+    if rows:
+        new = pd.DataFrame(rows)
+        with db.connect() as con:
+            try:
+                con.execute("DELETE FROM lectura_eval WHERE season=? AND version<>?", (season, LECTURA_VERSION))
+            except Exception:
+                pass
+            new.to_sql("lectura_eval", con, if_exists="append", index=False)
+        have = pd.concat([have, new], ignore_index=True) if not have.empty else new
+        if verbose:
+            print(f"  evaluadas {len(todo)} lecturas nuevas")
+    return have[have.tipo != "_sin_lectura"] if not have.empty else have
