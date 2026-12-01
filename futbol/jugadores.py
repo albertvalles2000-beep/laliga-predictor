@@ -1,0 +1,157 @@
+"""Ficha de cada jugador: su trayectoria en Primera (desde 2015-16) y Segunda (desde 2021-22) (equipos, temporadas, partidos, minutos,
+goles, asistencias, tiros, tarjetas) y sus últimos partidos. Con las estadísticas de ESPN partido a partido que ya
+guarda el Laboratorio: no se descarga nada nuevo. Se escribe en reports/[segunda/]jugadores/<temporada>.json y el
+panel lo carga solo al abrir una ficha (#j/<id>)."""
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+
+import pandas as pd
+
+from . import config
+
+LIGAS = {"Primera": config.ROOT / "data" / "futbol.db", "Segunda": config.ROOT / "data" / "segunda" / "futbol.db"}
+POS = {"G": "Portero", "D": "Defensa", "CD": "Central", "CD-L": "Central", "CD-R": "Central", "LB": "Lateral izquierdo",
+       "RB": "Lateral derecho", "LWB": "Carrilero izquierdo", "RWB": "Carrilero derecho", "DM": "Mediocentro defensivo",
+       "CM": "Centrocampista", "CM-L": "Centrocampista", "CM-R": "Centrocampista", "M": "Centrocampista", "AM": "Mediapunta",
+       "AM-L": "Extremo izquierdo", "AM-R": "Extremo derecho", "LM": "Interior izquierdo", "RM": "Interior derecho", "LW": "Extremo izquierdo",
+       "RW": "Extremo derecho", "F": "Delantero", "CF-L": "Delantero", "CF-R": "Delantero", "ST": "Delantero", "LF": "Delantero",
+       "RF": "Delantero", "SUB": None}
+COLS = {"minutes": "min", "totalGoals": "gol", "goalAssists": "asi", "totalShots": "tir", "yellowCards": "am", "redCards": "ro"}
+
+
+def _cid(team: str) -> str:
+    """Clase del escudo en el panel (la misma que pone crests.img)."""
+    return hashlib.md5(team.encode()).hexdigest()[:8]
+
+
+def _cargar() -> pd.DataFrame:
+    partes = []
+    for liga, path in LIGAS.items():
+        if not path.exists():
+            continue
+        with sqlite3.connect(path) as con:
+            ps = pd.read_sql("SELECT * FROM player_stats", con)
+            m = pd.read_sql("SELECT match_id, season, date, home, away, fthg, ftag FROM matches", con)
+        partes.append(ps.merge(m, on="match_id", how="left").assign(liga=liga))
+    D = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame()
+    if not D.empty:
+        D["player_id"] = D.player_id.astype(str)
+        D["date"] = pd.to_datetime(D.date)
+    return D
+
+
+def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
+    """Escribe el JSON de los jugadores que han jugado esta temporada en `liga_actual`. Devuelve cuántos."""
+    D = _cargar()
+    if D.empty:
+        return 0
+    season = D[D.liga == liga_actual].season.max()
+    actuales = D[(D.liga == liga_actual) & (D.season == season)]
+    ids = set(actuales.player_id)
+    D = D[D.player_id.isin(ids)].copy()
+    D["tit"] = (D.starter == 1).astype(int)
+    for c in COLS:
+        D[c] = pd.to_numeric(D[c], errors="coerce").fillna(0)
+    fichas = fichas or set()
+    from .report import slug as _slug
+    out = {}
+    for pid, g in D.sort_values("date").groupby("player_id"):
+        g = g[g.minutes > 0]
+        if g.empty:
+            continue
+        pos = g[g.starter == 1].pos.dropna()
+        pos = pos[pos != "SUB"]
+        tray = []
+        for (sea, liga, team), x in g.groupby(["season", "liga", "team"], sort=False):
+            tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), "pj": len(x), "ti": int(x.tit.sum()),
+                         **{v: int(x[k].sum()) for k, v in COLS.items() if int(x[k].sum())}})
+        tray.sort(key=lambda r: (r["t"], r["e"]), reverse=True)
+        ult = []
+        for r in g.tail(6).iloc[::-1].itertuples():
+            casa = r.team == r.home
+            riv = r.away if casa else r.home
+            gf, gc = (r.fthg, r.ftag) if casa else (r.ftag, r.fthg)
+            slug = _slug(r.match_id)
+            fi = (slug + "-final") if (slug + "-final") in fichas else ""
+            ult.append({"f": f"{r.date:%Y-%m-%d}", "r": riv, "c": _cid(riv), "cs": int(casa),
+                        "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
+                        "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
+                        "am": int(r.yellowCards), "ro": int(r.redCards)})
+        ultimo = g.iloc[-1]
+        out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga,
+                    "p": POS.get(pos.mode().iloc[0]) if len(pos) else None, "tr": tray, "ul": ult}
+    from pathlib import Path
+    od = Path(out_dir) / "jugadores"
+    od.mkdir(parents=True, exist_ok=True)
+    (od / f"{season}.json").write_text(json.dumps({"temporada": season, "j": out}, ensure_ascii=False, separators=(",", ":")),
+                                       encoding="utf-8")
+    return len(out)
+
+
+def ids_por_nombre(team: str, season: str | None = None) -> dict:
+    """{nombre: id} de los jugadores de un equipo (para enlazar sus nombres a la ficha)."""
+    path = config.DB_PATH
+    with sqlite3.connect(path) as con:
+        q = pd.read_sql("SELECT DISTINCT player, player_id FROM player_stats WHERE team=?" +
+                        (" AND match_id LIKE ?" if season else ""), con, params=(team, f"{season}%") if season else (team,))
+    return {r.player: str(r.player_id) for r in q.itertuples()}
+
+
+VISOR_JS = r"""
+<script>
+(() => {
+  // Ficha de jugador: se carga jugadores/<temporada>.json solo al abrir una (#j/<id>)
+  let datos = null;
+  const cargar = () => datos = datos || fetch("jugadores/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : "";
+  const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y.slice(2)}`; };
+  async function open(id, host) {
+    host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
+    let J;
+    try { J = (await cargar()).j[id]; } catch (e) { host.innerHTML = "<p class='note'>No se pudo cargar la ficha.</p>"; return; }
+    if (!J) { host.innerHTML = "<p class='note'>No tenemos datos de este jugador.</p>"; return; }
+    const act = J.tr.filter(r => r.t === J.tr[0].t);
+    const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro"];
+    J.tr.forEach(r => K.forEach(k => { r[k] = r[k] || 0; }));
+    const LIGA = {P: "Primera", S: "Segunda"};
+    const s = act.reduce((a, r) => { for (const k of K) a[k] = (a[k] || 0) + r[k]; return a; }, {});
+    const tot = J.tr.reduce((a, r) => { for (const k of ["pj", "gol", "asi"]) a[k] = (a[k] || 0) + r[k]; return a; }, {});
+    const equipos = [...new Set(J.tr.map(r => r.e))];
+    const kp = (l, v, sub) => `<div class="kp1"><span class="kp-l">${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    const p90 = (x, m) => m >= 270 ? (90 * x / m).toFixed(2).replace(".", ",") + " por 90'" : "";
+    const filas = J.tr.map(r => `<tr><td class="l">${esc(r.t)}</td><td class="l tm-r">${cr(r.c, 18)}${esc(r.e)}</td><td class="l">${esc(LIGA[r.l] || r.l)}</td>
+      <td>${r.pj}</td><td>${r.ti}</td><td>${r.min.toLocaleString("es-ES")}</td><td><b>${r.gol}</b></td><td>${r.asi}</td><td>${r.tir}</td>
+      <td>${r.am}${r.ro ? ` · ${r.ro} R` : ""}</td></tr>`).join("");
+    const ult = J.ul.map(u => `<tr><td class="l">${fd(u.f)}</td><td class="l tm-r">${u.cs ? "vs" : "en"} ${cr(u.c, 18)}${esc(u.r)}</td>
+      <td>${u.fi ? `<a href="#${u.fi}">${esc(u.res)}</a>` : `<a href="#a/${encodeURIComponent(u.m)}">${esc(u.res)}</a>`}</td>
+      <td>${u.min}'${u.tit ? "" : " (suplente)"}</td><td>${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
+      <td>${u.am ? "🟨" : ""}${u.ro ? "🟥" : ""}</td></tr>`).join("");
+    const resumen = [
+      `${esc(J.n)} juega en el ${esc(J.e)}${J.p ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
+      `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
+      J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
+    ].filter(Boolean);
+    host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
+      <header class="tm-h" style="--c:var(--accent)">${cr(J.c, 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}</p></div></header>
+      <div class="ax">
+      <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>
+        <ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul>
+        <div class="kp-row">${kp("Partidos", s.pj, s.ti + " de titular")}${kp("Minutos", s.min.toLocaleString("es-ES"), "")}
+        ${kp("Goles", s.gol, p90(s.gol, s.min))}${kp("Asistencias", s.asi, p90(s.asi, s.min))}${kp("Tiros", s.tir, p90(s.tir, s.min))}
+        ${kp("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div></section>
+      <section class="axc"><header class="axc-h"><span class="axc-n">1</span><h3>Trayectoria</h3></header>
+        <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
+        <th>Min.</th><th>Goles</th><th>Asist.</th><th>Tiros</th><th>Tarjetas</th></tr></thead><tbody>${filas}</tbody></table></div>
+        <p class="note">Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes). Antes, o en otras ligas, no lo vemos.</p></section>
+      <section class="axc"><header class="axc-h"><span class="axc-n">2</span><h3>Últimos partidos</h3></header>
+        <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Fecha</th><th class="l">Rival</th><th>Resultado</th><th>Minutos</th><th>Gol y asist.</th><th></th></tr></thead>
+        <tbody>${ult}</tbody></table></div></section></div>`;
+  }
+  window.LabPlayer = {open};
+})();
+</script>
+"""

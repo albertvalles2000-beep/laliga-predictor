@@ -2,6 +2,7 @@
 // Uso: node revisar.js <carpeta del panel, p. ej. reports o reports/segunda> <carpeta de salida> <hash> [<hash> ...]
 //   hash: v-jornada, v-apuestas, v-equipos, t-athletic-club, p-2026-27-racing-deportivo, p-...-final
 //   Para abrir una pestaña de una ficha: p-2026-27-racing-deportivo@analisis
+//   Ficha de jugador: j/<id>; partido del archivo: a/<id del partido>
 // Salida: capturas <salida>/<hash>-escritorio.png y -movil.png, y una línea por página con los problemas.
 const { chromium } = require('playwright');
 const path = require('path');
@@ -23,10 +24,12 @@ const ROOT = path.resolve(dir);
       });
       await p.goto('http://lab.test/panel.html#' + hash);
       await p.waitForTimeout(1000);
-      if (tab) { await p.click(`#${hash} .fnav button[data-ft="${tab}"]`).catch(() => errores.push('pestaña no encontrada: ' + tab)); await p.waitForTimeout(300); }
+      if (tab) { await p.click(`#${hash.replace(/\//g, '\\/')} .fnav button[data-ft="${tab}"]`).catch(() => errores.push('pestaña no encontrada: ' + tab)); await p.waitForTimeout(300); }
       // recorrer la página para que se disparen las animaciones de entrada
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } window.scrollTo(0, 0); });
       await p.waitForTimeout(500);
+      const host = hash.startsWith('j/') ? 'jugador-ver' : hash.startsWith('a/') ? 'archivo-ver' : hash;
+      if (host !== hash) await p.waitForTimeout(1200);   // se cargan sus datos al abrirla
       const info = await p.evaluate(({ hash, tab }) => {
         const el = document.getElementById(hash);
         const vis = el && !el.hidden ? el : (document.querySelector('.view:not([hidden])') || document.body);
@@ -37,8 +40,8 @@ const ROOT = path.resolve(dir);
           .slice(0, 3).map(n => n.tagName.toLowerCase() + (n.className && typeof n.className === 'string' ? '.' + n.className.split(' ')[0] : ''));
         const vacios = [...scope.querySelectorAll('.panel, .axc')].filter(n => n.innerText.trim().length < 3).length;
         return { encontrado: !!(el && !el.hidden) || hash.startsWith('v-'), ancho: document.documentElement.scrollWidth, raros, anchos, vacios };
-      }, { hash, tab });
-      const sel = tab ? `#${hash} .ftab[data-ft="${tab}"]` : (hash.startsWith('v-') ? '.view:not([hidden])' : '#' + hash);
+      }, { hash: host, tab });
+      const sel = tab ? `#${host} .ftab[data-ft="${tab}"]` : (hash.startsWith('v-') ? '.view:not([hidden])' : '#' + host);
       const target = await p.$(sel);
       const file = path.join(out, `${raw.replace(/[@/]/g, '_')}-${nombre}.png`);
       if (target) await target.screenshot({ path: file }); else await p.screenshot({ path: file, fullPage: true });

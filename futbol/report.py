@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import b365, config, db, engine, evaluate, nombres, recap
+from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import markets as mk
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -983,6 +983,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-e b { font: 700 14px var(--display); } .lx-e small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 .lx-ep { grid-row: span 2; height: 8px; background: #edf1f5; } .lx-ep i { display: block; height: 100%; background: var(--navy); }
 /* Pestaña Análisis: capítulos a todo el ancho, de arriba abajo */
+.crl { cursor: pointer; transition: transform .12s; } .crl:hover { transform: scale(1.12); }
 .lchart .el { font: 600 12px var(--body, inherit); fill: var(--fg); } .lchart .el .ev { font-weight: 400; fill: var(--muted); }
 .lchart .hv { fill: transparent; cursor: crosshair; } .lchart .hv:hover { fill: rgba(18, 38, 58, .06); }
 .lt-b { position: relative; } .lt-b u { position: absolute; left: 2px; right: 2px; height: 2px; background: var(--fg); text-decoration: none; }
@@ -991,7 +992,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .axc .panel { border: 0; padding: 0; background: transparent; box-shadow: none; } .axc .panel > h3:first-child { display: none; }
 .axc .surp { border: 0; padding: 0; margin: 0; background: transparent; } .axc .surp > h3 { display: none; }
 .ax-surp { border-left: 4px solid var(--bad); }
-.cf .verdict { margin: 0 0 8px; } .cf-t { font-size: 15.5px; line-height: 1.6; color: var(--fg); max-width: 78ch; margin: 0 0 10px; }
+.cf .verdict { margin: 0 0 8px; } .cf-t { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 10px; }
 .ax-hero .vid { margin-top: 4px; max-width: 520px; }
 .ax-lu .lu-card { max-width: 760px; margin: 0 auto; width: 100%; }
 .ax { display: grid; gap: 14px; counter-reset: axc; }
@@ -1002,7 +1003,10 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .axc-h p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
 .ax-hero { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border-top: 4px solid var(--navy); }
 .ax-hero .axc-n { background: var(--accent); }
-.ax-plan { max-width: 80ch; } .ax-hero .ax-plan .an-h { display: none; } .ax-plan .an-p { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 6px; }
+.ax-plan { max-width: none; } .ax-hero .ax-plan .an-h { display: none; }
+.ax-bul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.ax-bul li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--fg); }
+.ax-bul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); } .ax-plan .an-p { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 6px; }
 .kp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .kp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
 .kp-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
@@ -3287,7 +3291,7 @@ def match_views(res) -> tuple[str, str]:
   </div>
   {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>Ninguna selección llega al umbral para recomendarla.</p>"}
-    <p class="note">Si te pagan menos de la cuota mínima, no merece la pena. Lo de abajo son estimaciones.</p></div>
+    </div>
     <div class="panel"><h3>Otras selecciones probables · estimaciones</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
     <div class="panel"><h3>Combinadas del partido · estimaciones, cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
@@ -3693,9 +3697,22 @@ def _previa_secciones(md: str) -> dict:
 
 
 def _cap(n, titulo: str, body: str, cls: str = "") -> str:
-    """Capítulo a todo el ancho con su número y su título."""
-    return (f"<section class='axc {cls}'><header class='axc-h'><span class='axc-n'>{n}</span><h3>{e(titulo)}</h3></header>"
+    """Capítulo a todo el ancho con su número y su título (sin número: el resumen de arriba)."""
+    num = f"<span class='axc-n'>{n}</span>" if n not in (None, "", "›") else ""
+    return (f"<section class='axc {cls}'><header class='axc-h'>{num}<h3>{e(titulo)}</h3></header>"
             f"{body}</section>")
+
+
+def _vinetas(frases: list[str]) -> str:
+    """Resumen en viñetas, una idea por línea."""
+    return "<ul class='ax-bul'>" + "".join(f"<li>{_re_bold(e(x))}</li>" for x in frases if x.strip()) + "</ul>"
+
+
+def _frases(md: str) -> list[str]:
+    """Frases de un texto en Markdown (para pasarlo a viñetas)."""
+    import re as _re
+    t = " ".join(l.strip().lstrip("-*0123456789. ") for l in (md or "").splitlines() if l.strip() and not l.startswith("#"))
+    return [x.strip() for x in _re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])", t) if x.strip()]
 
 
 def resumen_jugado_html(r, d, sc_, lu: str) -> str:
@@ -3756,8 +3773,8 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     from . import lectura as _LE
     frases = _LE.resumen(L) if L else []
     # la lectura en tres frases: la del analista si la escribió; si no, la del motor
-    plan = (_md(S["lectura"]) if S["lectura"] else f"<p class='an-p'>{e(' '.join(frases))}</p>" if frases
-            else (_md(S["plan"]) if S["plan"] else ""))
+    plan = (_vinetas(_frases(S["lectura"])) if S["lectura"] else _vinetas(frases) if frases
+            else (_vinetas(_frases(S["plan"])) if S["plan"] else ""))
     if plan or kp:
         out.append(_cap("›", "El partido en 30 segundos", (f"<div class='ax-plan'>{plan}</div>" if plan else "")
                         + (f"<div class='kp-row'>{kp}</div>" if kp else ""), "ax-hero"))
@@ -4337,6 +4354,12 @@ JS = r"""
   const show = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
+    if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
+      const v = document.getElementById("jugador-ver");
+      home.hidden = true; v.hidden = false; window.scrollTo(0, 0);
+      if (window.LabPlayer) window.LabPlayer.open(id.slice(2), v);
+      return;
+    }
     if (id.startsWith("a/")) {               // partido del archivo
       const v = document.getElementById("archivo-ver");
       home.hidden = true; v.hidden = false; window.scrollTo(0, 0);
@@ -4365,6 +4388,14 @@ JS = r"""
   };
   window.addEventListener("hashchange", show);
   show();
+  // los escudos llevan a la ficha de su equipo (si está en este panel)
+  document.querySelectorAll("[data-t]").forEach(c => { if (document.getElementById(c.dataset.t)) { c.classList.add("crl"); c.setAttribute("title", "Ver la ficha del equipo"); } });
+  document.addEventListener("click", ev => {
+    const c = ev.target.closest(".crl[data-t]");
+    if (!c) return;
+    ev.preventDefault(); ev.stopPropagation();
+    location.hash = c.dataset.t;
+  }, true);
 })();
 </script>
 <script>
@@ -4664,7 +4695,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         from . import equipos as _eq
         ids_ = set(_re.findall(r'id="(p-[^"]+)"', details_html))
         equipos_view, eq_pages = _eq.build(matches, ids_)
-        details_html += eq_pages
+        details_html += eq_pages + '<section class="detail" id="jugador-ver" hidden></section>'
+        n_j = jugadores.build("Segunda" if config.SEGUNDA else "Primera", config.REPORTS_DIR, ids_)
+        print(f"Fichas de jugador: {n_j}")
     except Exception as ex:
         print(f"[aviso] fichas de equipo: {ex}")
     _R = None
@@ -4760,7 +4793,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + JORNADAS_JS + ARCHIVE_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + jugadores.VISOR_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
