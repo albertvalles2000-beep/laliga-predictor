@@ -1,0 +1,48 @@
+---
+name: revision-panel
+description: Revisión de un panel del Laboratorio antes de publicarlo, después de cambiar su diseño, sus textos o su código (futbol/report.py, equipos.py, portada.py, report_quiniela.py, ligaf.py): capturas en ordenador y móvil, desbordes, errores, cifras coherentes y textos que no suenen a máquina. No hace falta en un refresco rutinario sin cambios de código.
+---
+
+# Revisión del panel
+
+## 1. Compilar
+
+`python -m futbol report --rapido` (y `--liga 2`, `quiniela-panel`, `ligaf` o `portada`, según lo tocado).
+
+## 2. Capturas y comprobaciones automáticas
+
+```
+node .claude/skills/revision-panel/revisar.js reports <scratchpad>/rev v-jornada v-apuestas v-resultados v-lectura v-equipos <ficha>@analisis <ficha>@apuestas <ficha-final> t-<equipo>
+```
+
+- `<ficha>`: id de una ficha por jugar (`p-<temporada>-<local>-<visitante>`); `<ficha-final>`: una jugada
+  (`…-final`). Los ids salen de `grep -o 'id="p-[^"]*"' reports/panel.html | head`.
+- Para Segunda, `reports/segunda`; para la Quiniela, `reports/quiniela` (hash vacío: `v-`).
+- Cada línea dice ✓ o ✗ con el problema: desborde en móvil (390 px), restos como «nan» o «None», bloques vacíos o
+  errores de JavaScript («claude is not defined» es normal fuera de claude.ai y no se cuenta).
+
+Después **mira las capturas** (Read de los .png) con esta lista:
+
+- [ ] Se lee de arriba abajo, sin saltar de tema, y sin huecos grandes (columnas de alturas muy distintas).
+- [ ] Las cifras coinciden entre pestañas: la posesión, los tiros y los córners de «El partido en 30 segundos»
+      son los mismos que los de «Dónde se decide» y los de las apuestas.
+- [ ] En el móvil nada se corta ni obliga a desplazarse de lado; los botones se pueden pulsar.
+- [ ] Las barras y los gráficos tienen escala y leyenda, y el color significa lo mismo en todo el panel (gráficos:
+      skill **dataviz**).
+- [ ] Ningún bloque dice «pendiente» o está vacío sin explicar por qué.
+
+## 3. Textos
+
+```
+python .claude/skills/revision-panel/textos.py reports/panel.html reports/segunda/panel.html
+```
+
+Señala muletillas, frases que hablan del proceso («no fuerzo», «el modelo no ve»…), nombres oficiales sin artículo
+(«Athletic Club presiona»), restos de datos y párrafos demasiado largos. Las reglas son las de la skill
+**previa-partido** (sección 3). Si el hallazgo está en una plantilla del código, se corrige en el código; si está en
+una previa o crónica ya guardada, se corrige en la siguiente que se escriba (no se reescriben a mano las antiguas
+salvo que el usuario lo pida).
+
+## 4. Seguir
+
+`python -m futbol comprobar` y publicar con la skill **publicar-paneles**.

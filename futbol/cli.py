@@ -484,9 +484,11 @@ def cmd_lectura(args):
     print(lectura.markdown(L))
     ev = lectura.evaluate(args.partido, L)
     if ev:
-        print(f"\nLectura frente a lo que pasó: {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}")
+        esp = sum(p.get("p", 0.6) for p in ev["puntos"])
+        print(f"\nLectura frente a lo que pasó: {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])} "
+              f"(esperábamos {esp:.1f})")
         for p_ in ev["puntos"]:
-            print(f"  {'✓' if p_['ok'] else '✗'} {p_['punto']} · real {p_['real']}")
+            print(f"  {'✓' if p_['ok'] else '✗'} {p_['punto']} · real {p_['real']} · probabilidad {100 * p_.get('p', 0.6):.0f} %")
 
 
 def cmd_lectura_backtest(args):
