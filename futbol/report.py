@@ -7,7 +7,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from . import b365, config, db, engine, evaluate, recap
+from . import b365, config, db, engine, evaluate, nombres, recap
 from . import markets as mk
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -3217,7 +3217,7 @@ def match_views(res) -> tuple[str, str]:
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
-            f"<p class='note'>Bajas que tenemos en cuenta: {e(', '.join(b['jugador'] + ' (' + b['equipo'] + ', ' + {'titular': 'titular habitual', 'clave': 'jugador clave'}.get(b['importancia'], b['importancia']) + ')' for b in bj))}</p>"
+            f"<p class='note'>Bajas: {e(', '.join(b['jugador'] + ' (' + nombres.corto(b['equipo']) + ', ' + {'titular': 'titular habitual', 'clave': 'de los más importantes'}.get(b['importancia'], b['importancia']) + ')' for b in bj))}</p>"
             if bj else "")
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
