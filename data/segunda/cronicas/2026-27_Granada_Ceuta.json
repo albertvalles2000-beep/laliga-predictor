@@ -1,5 +1,5 @@
 {
-  "cronica": "Previsión (modelo): Granada favorito (59 %), signo 1. Resultado: 3-1. Gol en el 7' y dos penaltis (60' y 90'+7'); el gol del Ceuta fue en propia puerta (Pampín, 68'). El Ceuta tuvo más balón (55 %) y córners (4 frente a 0), pero solo 2 tiros a puerta. Comparación: el signo salió.",
+  "cronica": "Previsión (modelo): favorito el Granada, signo 1. Resultado: 3-1. Gol en el 7' y dos penaltis (60' y 90'+7'); el gol del Ceuta fue en propia puerta (Pampín, 68'). El Ceuta tuvo más balón (55 %) y córners (4 frente a 0), pero solo 2 tiros a puerta. Comparación: el signo salió.",
   "veredicto": "acertada",
   "acertamos": [
     "Signo 1"
@@ -7,5 +7,5 @@
   "fallamos": [],
   "match_id": "2026-27_Granada_Ceuta",
   "created_at": "2026-11-30T09:01:11.459948+00:00",
-  "sha256": "5eb6cafab95bf8dbd5a106977512825052b4b2160d9e817c0e1d3505e5623290"
+  "sha256": "170a02b8f5ce4fa0bd5e27f205faa38ce997ee58b14b8806eebcfca447c153fd"
 }

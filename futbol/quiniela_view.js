@@ -1,7 +1,8 @@
 <script>
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const pct = p => p == null ? "–" : Math.round(100 * p) + "%";
+  const pct = p => p == null ? "–" : p >= .85 ? "casi seguro" : p >= .7 ? "muy probable" : p >= .55 ? "probable" : p >= .45 ? "igualado" : p >= .3 ? "poco probable" : p >= .15 ? "improbable" : "muy improbable";
+  const lvl = p => p == null ? "" : p >= .55 ? "alta" : p >= .3 ? "media" : "baja";
   const dataEl = document.getElementById("q-data");
   const D = dataEl ? JSON.parse(dataEl.textContent) : null;
   let db = null, assets = null;
@@ -15,7 +16,7 @@
     const pleno = {h: "", a: ""};
     const tbody = form.querySelector("tbody");
     tbody.innerHTML = D.rows.slice(0, 14).map((r, i) => `<tr><td>${r.n}</td><td class="l">${r.link ? `<a href="${esc(r.link)}" target="_top">${esc(r.local)} – ${esc(r.visitante)}</a>` : `${esc(r.local)} – ${esc(r.visitante)}`}</td>
-      ${["1", "X", "2"].map((k, j) => `<td><button type="button" class="qb" data-i="${i}" data-k="${k}" aria-pressed="false">${k}<small>${pct(r.p ? r.p[j] : null)}</small></button></td>`).join("")}
+      ${["1", "X", "2"].map((k, j) => `<td><button type="button" class="qb" data-i="${i}" data-k="${k}" aria-pressed="false">${k}<small>${lvl(r.p ? r.p[j] : null)}</small></button></td>`).join("")}
       <td class="qres" data-i="${i}"></td></tr>`).join("");
     const pl = D.rows[14];
     const plBox = form.querySelector(".q-pleno");
@@ -39,19 +40,19 @@
       const played = rows.filter(r => r.real).length;
       let html = `<div class="stat-row mini">
         <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${bets} apuesta${bets !== 1 ? "s" : ""}</span></div>
-        <div class="stat"><span class="v">${exp.toFixed(1)}</span><span class="l">aciertos esperados según el análisis</span></div>
-        <div class="stat"><span class="v">${dist ? (dist[14] < 0.0001 ? "<0,01%" : (dist[14] * 100).toFixed(dist[14] < 0.01 ? 2 : 1).replace(".", ",") + "%") : "–"}</span><span class="l">probabilidad de 14</span></div></div>`;
-      html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
+        <div class="stat"><span class="v">${Math.round(exp)}</span><span class="l">aciertos que cabe esperar según el análisis</span></div>
+        <div class="stat"><span class="v">${dist ? (dist[14] < 0.001 ? "Casi imposible" : dist[14] < 0.01 ? "Muy difícil" : "Difícil") : "–"}</span><span class="l">acertar los 14</span></div></div>`;
+      html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (signos que el análisis veía poco probables): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
         : (filled ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
       if (played) {
         const res = rows.map((r, i) => ({r, i, hit: r.real && sel[i].size ? sel[i].has(r.real) : null, preal: r.p && r.real ? r.p["1X2".indexOf(r.real)] : null}));
         const hits = res.filter(x => x.hit).length, judged = res.filter(x => x.hit !== null).length;
         const evit = res.filter(x => x.hit === false && x.preal >= 0.40), sorp = res.filter(x => x.hit === false && x.preal != null && x.preal < 0.20);
         const away = res.filter(x => x.hit !== null && ps[x.i] != null && ps[x.i] < 0.35);
-        html += `<p class="an-p"><b>${hits} aciertos de ${judged}</b> partidos jugados (esperábamos ${res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0).toFixed(1)} en esos partidos).</p>
-          <p class="an-p">Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
-          <p class="an-p">Sorpresas (el resultado tenía menos de un 20 %): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
-          <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${away.length} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${away.filter(x => x.hit).length}` : ""}.</p>`;
+        html += `<p class="an-p"><b>${hits} aciertos de ${judged}</b> partidos jugados (lo normal era acertar unos ${Math.round(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))}).</p>
+          <p class="an-p">Fallos evitables (salió algo bastante probable que no cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
+          <p class="an-p">Sorpresas (salió algo que veíamos improbable): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
+          <p class="an-p">Te separaste del análisis (signos que veía poco probables) en ${away.length} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${away.filter(x => x.hit).length}` : ""}.</p>`;
         tbody.querySelectorAll(".qres").forEach(td => { const x = res[+td.dataset.i];
           td.innerHTML = x.r.real ? `<span class="${x.hit ? "res-win" : x.hit === false ? "res-lose" : "nd"}">${x.r.real}</span>` : ""; });
         if (D.pleno_real) html += `<p class="an-p">Pleno al 15: salió <b>${esc(D.pleno_real)}</b>${pleno.h && pleno.a ? ` · tú: ${pleno.h}-${pleno.a} ${D.pleno_real === pleno.h + "-" + pleno.a ? "✓" : "✗"}` : ""}.</p>`;

@@ -1,0 +1,48 @@
+{
+  "previa": "## Planteamiento esperado\n2.º contra 4.º. El Atlético gana casi siempre (cuatro de cinco) y encaja muy poco en los 10 últimos (0,6 por partido), aunque acaba de encajar 2 en Elche. El Betis viene de perder en casa con el Rayo y su entrenador está en el foco.\n\n## Bajas\n- Atlético: Pubill (5.ª amarilla), lateral titular.\n- Betis: Lo Celso y Ceballos no llegaron al último partido; sin confirmación para este.\n\n## Claves\n1. **Favorito el Atlético.** El modelo ve probable su victoria y espera 2,1 goles locales.\n2. **El Betis marcará con frecuencia.** Es probable que marque al menos uno; que marquen los dos, también.\n3. **Córners del Atlético.** 6,3 esperados.\n\n## Dónde puede fallar\nEl Betis le ganó 0-1 en el Metropolitano el curso pasado. El modelo no ve un motivo para apartarse de sus números.",
+  "tesis": [
+    {
+      "texto": "El Atlético marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": 0.8728
+    },
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.83,
+      "p_modelo": 0.8173
+    },
+    {
+      "texto": "El Atlético hará al menos 4 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8356
+    },
+    {
+      "texto": "El Atlético sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8281
+    },
+    {
+      "texto": "No habrá más de 6 tarjetas",
+      "stat": "tarjetas_total",
+      "op": "<=",
+      "valor": 6,
+      "confianza": 0.79,
+      "p_modelo": 0.7915
+    }
+  ],
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "created_at": "2026-12-01T22:06:12.745894+00:00",
+  "sha256": "0531cf2d8d17c61c24d49bc3761e9183c0ec6606a11ea4db28bc25638be4ced8"
+}

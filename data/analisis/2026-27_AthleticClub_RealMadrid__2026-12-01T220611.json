@@ -1,0 +1,48 @@
+{
+  "previa": "## Planteamiento esperado\nEl Madrid llega tras perder 1-2 con el Alavés y con dos bajas en el centro del campo y la defensa: Bellingham (roja) y Konaté (5.ª amarilla). El Athletic viene de ganar 3-4 en Málaga, pero pierde a Ruiz de Galarreta (5.ª amarilla), su mediocentro organizador.\n\n## Bajas\n- Real Madrid: Bellingham y Konaté.\n- Athletic: Ruiz de Galarreta.\n\n## Claves\n1. **Favorito el Madrid, con bajas.** Con las bajas ya aplicadas, el modelo ve probable su victoria y espera 2,2 goles visitantes. Sin las bajas, lo vería algo más claro.\n2. **El Athletic marcará con frecuencia en casa.** Lo probable es que marque, y también que marquen los dos.\n3. **Volumen del Madrid.** 5,9 tiros a puerta y 5,8 córners esperados.\n\n## Dónde puede fallar\nLas ausencias de Bellingham y Konaté pueden pesar más de lo que recoge el modelo si obligan a improvisar en defensa. Por otro lado, el Athletic juega sin su organizador.",
+  "tesis": [
+    {
+      "texto": "El Real Madrid marcará al menos un gol",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": 0.8913
+    },
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.82,
+      "p_modelo": 0.827
+    },
+    {
+      "texto": "El Real Madrid hará al menos 4 tiros a puerta",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8424
+    },
+    {
+      "texto": "Al menos 8 córners en total",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.78,
+      "p_modelo": 0.7791
+    },
+    {
+      "texto": "El Athletic no superará el 51 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 51,
+      "confianza": 0.67,
+      "p_modelo": 0.7127
+    }
+  ],
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "created_at": "2026-12-01T22:06:11.027618+00:00",
+  "sha256": "e1b9a161a1492f41b67ae8a79231fe0e28b3be36a880ef7a5ebb62feaec4c634"
+}

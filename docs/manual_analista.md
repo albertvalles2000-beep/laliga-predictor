@@ -111,6 +111,16 @@ Después de cada partido se puntúa **la lectura**, no solo el resultado:
 - El objetivo a medio plazo: que la nota de lectura suba y que las probabilidades derivadas de la lectura
   mejoren el log-loss frente al mercado.
 - Las crónicas siguen las mismas reglas de estilo que las previas (sección 4): se cuenta el partido, no el proceso.
+- **Por qué fallamos.** Cada punto importante que falla (el resultado cuando había favorito, los puntos de la lectura
+  que veíamos probables, las tesis) lleva una causa apuntada tras mirar los hechos y la prensa (`por-explicar`,
+  `prensa`, `causa`; `futbol/fuera.py`). La categoría separa lo que no se corrige (`marcador`, `azar`, `hecho`,
+  `arbitro`) de lo que era previsible (`rotaciones`, `bajas`, `planteamiento`, `contexto`, `lectura`, `dato`). Primera
+  revisión (jornada 14, 31 fallos): 21 por el marcador, 5 azar, 2 expulsiones; solo 3 previsibles. La lectura global
+  está calibrada (65,5 % cumplido frente a 66,4 % prometido), así que esos fallos de volumen son los que ya prometíamos.
+- **Lo que dicen fuera.** Los pronósticos y argumentos de prensa y de otros modelos se apuntan antes del partido
+  (`opinion`) y `aprender` los compara con los nuestros en los mismos partidos: quién acierta más y quién tenía razón
+  cuando no coincidíamos. La prensa no manda sobre los datos: informa de lo que los datos no ven (rotaciones, ambiente,
+  entrenador en duda).
 
 ## 6. Lo que ya hemos comprobado con datos (no repetir)
 

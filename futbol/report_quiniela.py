@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, quiniela
-from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer
+from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer, nivel_p
 
 e = html.escape
 pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
@@ -127,7 +127,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
     data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<div class="panel" id="q-form"><h3>Marca tu quiniela</h3>
-<p class="note">Toca 1, X o 2 en cada partido (dos o tres signos = doble o triple). Bajo cada botón, la probabilidad del análisis. El análisis se actualiza al momento; «Guardar» la deja registrada para revisarla tras la jornada.</p>
+<p class="note">Toca 1, X o 2 en cada partido (dos o tres signos = doble o triple). Bajo cada botón, cómo lo ve el análisis (alta, media o baja). El análisis se actualiza al momento; «Guardar» la deja registrada para revisarla tras la jornada.</p>
 <div class="tbl-wrap"><table class="qform"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th>Real</th></tr></thead><tbody></tbody></table></div>
 <p class="q-pleno an-p"></p>
 <div class="gen-ctl"><button type="button" class="q-save">Guardar mi quiniela</button><span class="q-msg cb-msg" aria-live="polite"></span></div>
@@ -359,7 +359,7 @@ def mia_analisis(j: dict) -> str:
     if not mia:
         return ""
     filas = [r for r in j["filas"] if r["n"] <= 14]
-    pct_ = lambda v: f"{100 * v:.0f} %"
+    pct_ = lambda v: nivel_p(v, False)
     nom = lambda r: f"{r['n']}. {r['local']}–{r['visitante']}"
     jug = [r for r in filas if r.get("final") and r.get("real")]
     ok = [r for r in jug if r["real"] in mia[r["n"] - 1]]
@@ -377,22 +377,22 @@ def mia_analisis(j: dict) -> str:
     evitable = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] >= 0.40]
     resto = [r for r in fallos if r not in sorpresa and r not in evitable]
     stats = (f"<div class='qa-s'><div><b>{len(ok)}<small>/{len(jug)}</small></b><span>aciertos</span></div>"
-             + (f"<div><b>{str(round(esp, 1)).replace('.', ',')}</b><span>esperados según el análisis{'' if n_con_p == len(jug) else f' ({n_con_p} partidos con probabilidad)'}</span></div>" if n_con_p else "")
+             + (f"<div><b>{round(esp)}</b><span>esperados según el análisis{'' if n_con_p == len(jug) else f' ({n_con_p} partidos con probabilidad)'}</span></div>" if n_con_p else "")
              + f"<div><b>{apuestas}</b><span>apuestas ({str(f'{apuestas * 0.75:.2f}').replace('.', ',')} €)</span></div>"
              + f"<div><b>{len(dob_ok)}<small>/{len(dobles)}</small></b><span>dobles o triples que cumplieron</span></div></div>")
     li = []
     if sorpresa:
-        li.append("<li><b>Sorpresas</b> (el resultado tenía menos de un 20 %): " + "; ".join(
+        li.append("<li><b>Sorpresas</b> (salió algo que veíamos improbable): " + "; ".join(
             f"{e(nom(r))}, salió {r['real']} ({pct_(r['p']['1X2'.index(r['real'])])})" for r in sorpresa) + ".</li>")
     if evitable:
-        li.append("<li><b>Fallos evitables</b> (el resultado tenía un 40 % o más y no lo cubriste): " + "; ".join(
+        li.append("<li><b>Fallos evitables</b> (salió algo bastante probable que no cubriste): " + "; ".join(
             f"{e(nom(r))}, pusiste {e(mia[r['n'] - 1])} y salió {r['real']} ({pct_(r['p']['1X2'.index(r['real'])])})" for r in evitable) + ".</li>")
     if resto:
         li.append("<li><b>Otros fallos</b>: " + "; ".join(
             f"{e(nom(r))}, pusiste {e(mia[r['n'] - 1])} y salió {r['real']}" + (f" ({pct_(r['p']['1X2'.index(r['real'])])})" if r.get("p") else "")
             for r in resto) + ".</li>")
     if contra:
-        li.append("<li><b>Contra el análisis</b> (tu signo tenía menos de un 30 %): " + "; ".join(
+        li.append("<li><b>Contra el análisis</b> (signos que el análisis veía poco probables): " + "; ".join(
             f"{e(nom(r))} ({e(mia[r['n'] - 1])}, {pct_(sum(r['p']['1X2'.index(c)] for c in mia[r['n'] - 1]))})"
             + (" ✓" if r in ok else (" ✗" if r in jug else "")) for r in contra) + ".</li>")
     if dob_salva:
@@ -413,13 +413,13 @@ def mia_analisis(j: dict) -> str:
         lec = _lectura_partido(r.get("liga"), r.get("mid"))
         # tu planteamiento
         if pr_real is not None and pr_real < 0.20:
-            tu = f"Sorpresa: el {r['real']} tenía un {pct_(pr_real)}. Cubrirlo no compensaba; no cambies el criterio por esto."
+            tu = f"Sorpresa: el {r['real']} lo veíamos {pct_(pr_real)}. Cubrirlo no compensaba; no cambies el criterio por esto."
             cls = "az"
         elif pr_real is not None and pr_real >= 0.40:
-            tu = f"Evitable: el {r['real']} tenía un {pct_(pr_real)} y no lo cubriste" + (" (era un candidato claro a doble)." if len(sg) == 1 else ".")
+            tu = f"Evitable: el {r['real']} era {pct_(pr_real)} y no lo cubriste" + (" (era un candidato claro a doble)." if len(sg) == 1 else ".")
             cls = "ev"
         elif top and top not in sg:
-            tu = f"Te separaste del análisis: tu {e(sg)} tenía un {pct_(p_tuyo)} y el análisis prefería el {top}."
+            tu = f"Te separaste del análisis: tu {e(sg)} lo veíamos {pct_(p_tuyo)} y el análisis prefería el {top}."
             cls = "sep"
         else:
             tu = "Tu signo seguía al análisis; salió lo menos probable." if p_tuyo is not None else "Sin probabilidad de este partido."
@@ -443,11 +443,11 @@ def mia_analisis(j: dict) -> str:
     cand = [r for r in filas if r.get("p") and max(r["p"]) < 0.45 and len(mia[r["n"] - 1]) == 1]
     gast = [r for r in filas if r.get("p") and max(r["p"]) >= 0.60 and len(mia[r["n"] - 1]) > 1]
     if cand:
-        tips.append("<b>Dobles</b>: los partidos sin favorito claro (el más probable por debajo del 45 %) son los mejores sitios para un doble; "
-                    "esta vez dejaste a signo único " + ", ".join(f"{e(nom(r))} ({pct_(max(r['p']))})" for r in cand[:4]) + ".")
+        tips.append("<b>Dobles</b>: los partidos sin favorito claro son los mejores sitios para un doble; "
+                    "esta vez dejaste a signo único " + ", ".join(e(nom(r)) for r in cand[:4]) + ".")
     if gast:
-        tips.append("<b>Dobles poco útiles</b>: doblar un partido con un favorito del 60 % o más aporta poco; "
-                    + ", ".join(f"{e(nom(r))} ({pct_(max(r['p']))})" for r in gast[:3]) + ".")
+        tips.append("<b>Dobles poco útiles</b>: doblar un partido con un favorito claro aporta poco; "
+                    + ", ".join(e(nom(r)) for r in gast[:3]) + ".")
     sep = [r for r in jug if r.get("p") and "1X2"[int(np.argmax(r["p"]))] not in mia[r["n"] - 1]]
     if sep:
         okk = sum(1 for r in sep if r in ok)
@@ -512,11 +512,11 @@ def jornadas_q_html() -> str:
             if not pl and r.get("signo") and r.get("p"):
                 pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
                 ok_ = (r["real"] in r["signo"]) if r["real"] and r.get("final") else None
-                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
-                        f"<b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
+                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' title='Nuestro pronóstico'>"
+                        f"<b>{e(r['signo'])}</b><small>{e(nivel_p(pa))}</small></span>")
             elif pl and (j.get("resumen") or {}).get("pleno"):
                 cp, pp = j["resumen"]["pleno"]
-                pron = f"<span class='pr' title='El resultado más probable del Pleno'><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>"
+                pron = f"<span class='pr' title='El resultado más probable del Pleno'><b>{e(cp)}</b></span>"
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
             rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
@@ -529,10 +529,8 @@ def jornadas_q_html() -> str:
                 f"<span class='qt a'>Visitante</span><span class='pr-h'>Pronóstico</span><span class='qbx-h'>Resultado</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
         R_ = j.get("resumen")
         if R_ and R_.get("esperados") is not None:
-            doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
             resumen_html = (f"<div class='tk-pr'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
-                            f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")
-                            + (f" · 12 o más: {100 * doce:.0f} %" if doce else "")
+                            f"lo normal sería acertar unos {R_['esperados']:.0f} de {R_['n']}"
                             + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
         else:
             resumen_html = ""
@@ -644,10 +642,10 @@ def build() -> str:
 .tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
 .qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
 .qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ text-decoration: underline; }}
-.qrow {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px; }}
-.qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px 44px; }}
+.qrow {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 88px 176px; }}
+.qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 88px 176px 44px; }}
 .pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: #1d4f91; }}
-.pr small {{ font-size: 11px; color: var(--muted); }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
+.pr small {{ font-size: 10.5px; color: var(--muted); white-space: nowrap; }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
 .pr-h {{ text-align: center; }}
 .tk-pr {{ padding: 9px 18px; font-size: 14px; background: #eef4fb; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #1d4f91; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}

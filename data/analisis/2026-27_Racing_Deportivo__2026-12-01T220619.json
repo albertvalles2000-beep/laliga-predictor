@@ -1,0 +1,48 @@
+{
+  "previa": "## Planteamiento esperado\nEl Racing es el equipo en forma de la liga (cuatro victorias seguidas, +77 de Elo en cinco partidos), pero lo hace con muy poco control: concede 19,7 tiros y 8,3 córners por partido, los peores datos de la liga. El Dépor viene de recibir cinco goles del Barça y es 13.º.\n\n## Bajas\nSin sanciones. Apercibidos: Zabiri, Iñigo Vicente y Pablo Ramón (Racing); Quagliata y Amatucci (Dépor).\n\n## Claves\n1. **Partido abierto.** El modelo espera 3,4 goles y ve probable que marquen los dos: el Racing marca mucho y concede mucho, y el Dépor encaja 1,7 por partido.\n2. **El Dépor tendrá volumen.** Contra la defensa del Racing, el Dépor debería sumar córners (4,7 esperados) y tiros.\n3. **Favorito el Racing, sin margen.** La victoria local está a cara o cruz.\n\n## Dónde puede fallar\nLa racha del Racing se apoya en una eficacia alta que suele bajar. Si el Dépor mantiene a Aubameyang en buen momento, el partido puede caer de su lado.",
+  "tesis": [
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.66,
+      "p_modelo": 0.6784
+    },
+    {
+      "texto": "Habrá al menos 2 goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.85,
+      "p_modelo": 0.853
+    },
+    {
+      "texto": "El Deportivo sacará al menos 3 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7994
+    },
+    {
+      "texto": "El Deportivo hará al menos 3 tiros a puerta",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.74,
+      "p_modelo": 0.752
+    },
+    {
+      "texto": "El Racing marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": 0.8732
+    }
+  ],
+  "match_id": "2026-27_Racing_Deportivo",
+  "created_at": "2026-12-01T22:06:19.084576+00:00",
+  "sha256": "c1876f0dd59b3feaa301a949e839c39dcf0233a3544b0cfd1ae4a01830dc0e78"
+}

@@ -481,25 +481,25 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
                 if not c:
                     continue
                 gana, emp, rem = (c["1"], c["X"], c["2"]) if k == "h" else (c["2"], c["X"], c["1"])
-                diez = lambda v: f"{round(10 * v):.0f} de cada 10"
+                # las probabilidades se quedan por dentro: aquí se dicen con palabras
                 if gana >= 0.75:
-                    txt = f"Lo normal es que lo cierre: {N.el(nx)} gana {diez(gana)} veces que se adelanta."
+                    txt = f"Lo normal es que lo cierre: {N.el(nx)} casi siempre gana cuando se adelanta."
                 elif gana >= 0.55:
-                    txt = (f"Tendría mucho ganado ({N.el(nx)} gana {diez(gana)} veces), pero {N.el(ny)} "
-                           f"empata o remonta en el {pct_(emp + rem)} de los casos.")
+                    txt = (f"Tendría mucho ganado, pero {N.el(ny)} tiene margen para empatar o remontar.")
                 elif gana >= 0.45:
-                    txt = f"Ni así está hecho: {N.el(ny)} empata o remonta casi la mitad de las veces ({pct_(emp + rem)})."
+                    txt = f"Ni así está hecho: {N.el(ny)} empata o remonta casi la mitad de las veces."
                 else:
-                    txt = (f"Ni con el gol a favor sería favorito: {N.el(ny)} empata o remonta en el {pct_(emp + rem)} de los casos.")
+                    txt = (f"Ni con el gol a favor sería favorito: lo más probable es que {N.el(ny)} empate o remonte.")
                 if fx["gan"] < 0.8:
                     txt += f" Por delante, {N.el(nx)} suele echarse atrás y genera un {pct_(1 - fx['gan'])} menos de peligro."
                 if fy["per"] > 1.12:
                     txt += f" {N.el(ny, True)} aprieta cuando pierde: un {pct_(fy['per'] - 1)} más de peligro."
                 esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k})
             a30, s2 = S["primer_gol_antes_30"], S["primer_gol_2a_parte"]
-            txt0 = (f"Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el {pct_(a30)} de las simulaciones."
+            txt0 = ("Un 0-0 es poco probable. El primer gol suele llegar pronto, antes del minuto 30."
                     if a30 >= 0.55 else
-                    f"El primer gol puede tardar: en el {pct_(s2)} de las simulaciones no llega hasta la segunda parte.")
+                    ("El primer gol puede tardar: no es raro que no llegue hasta la segunda parte." if s2 >= 0.3 else
+                     "Lo normal es que haya goles; el primero, sin prisa ni urgencia: entre la media hora y el descanso."))
             esc.append({"k": "Sin goles", "p": S["sin_goles"], "texto": txt0, "lado": ""})
     return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
 
@@ -569,7 +569,8 @@ def resumen(L: dict) -> list[str]:
         c = S.get(f"si_{k}_primero") or {}
         gana = c.get("1" if k == "h" else "2", 0)
         if gana >= 0.75:
-            out.append(f"Y el primer gol pesa mucho: si lo marca {N.el(q)} ({100 * p_:.0f} % de opciones), gana {round(10 * gana):.0f} de cada 10 veces.")
+            out.append(f"Y el primer gol pesa mucho: si lo marca {N.el(q)}, lo normal es que gane"
+                       + (" casi siempre." if gana >= 0.85 else "."))
         elif gana < 0.55:
             out.append("Marque quien marque primero, el partido seguirá abierto.")
     return out

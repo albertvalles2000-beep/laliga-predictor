@@ -1,0 +1,56 @@
+{
+  "previa": "## Planteamiento esperado\nEl Barça es líder con 2,8 puntos por partido y 3,9 goles en los 10 últimos; el Celta lleva cinco jornadas sin ganar. El Barça tendrá el balón (66 % esperado) y el Celta se defenderá bajo.\n\n## Bajas\nSin sanciones de liga calculadas. Fermín López tiene dos partidos de sanción recurridos (no consta si son de liga); no lo registro.\n\n## Claves\n1. **Victoria y goles del Barça.** El modelo lo ve muy probable, con 2,9 goles locales.\n2. **Volumen local.** 7,7 tiros a puerta y 7,4 córners esperados.\n3. **Pocas tarjetas del Barça.** 1,6 de media esperada: equipo que comete pocas faltas.\n\n## Dónde puede fallar\nLección del cuaderno: con favorito muy claro, rebajar las tesis de tarjetas del equipo débil. El Celta ha marcado en los últimos enfrentamientos (cuatro de cinco), así que no descarto su gol: está a cara o cruz.",
+  "tesis": [
+    {
+      "texto": "El Barcelona marcará al menos 2 goles",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7695
+    },
+    {
+      "texto": "El Barcelona hará al menos 5 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.86,
+      "p_modelo": 0.8759
+    },
+    {
+      "texto": "El Barcelona tendrá al menos un 60 % de posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 60,
+      "confianza": 0.77,
+      "p_modelo": 0.7755
+    },
+    {
+      "texto": "El Barcelona sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.8,
+      "p_modelo": 0.8208
+    },
+    {
+      "texto": "El Celta no marcará más de 1 gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": 0.8366
+    },
+    {
+      "texto": "El Barcelona no verá más de 2 tarjetas",
+      "stat": "tarjetas_local",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.797
+    }
+  ],
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "created_at": "2026-12-01T22:06:14.322618+00:00",
+  "sha256": "40a814d14871f7a0e932a51bc154bf6396ad7dd0b54958d60e64132dc0a52840"
+}

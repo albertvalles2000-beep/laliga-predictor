@@ -30,7 +30,10 @@ La crónica tiene tres párrafos que empiezan exactamente así (el panel los sep
 **Comparación:** …
 ```
 
-- **Previsión**: lo que esperábamos, en una o dos frases (favorito con su porcentaje, tipo de partido).
+- **Previsión**: lo que esperábamos, en una o dos frases (quién era favorito y cuánto, con palabras: «favorito
+  claro», «ligero favorito», «muy igualado»; tipo de partido). Sin porcentajes de previsión en ningún párrafo: «la
+  victoria visitante la veíamos improbable», no «le dábamos un 21 %» (escala en la skill previa-partido, sección 3).
+  La estadística del partido sí lleva números (posesión 59 %, 11 tiros).
 - **Resultado**: el marcador y lo que pasó, con los hechos que cambian el partido (goles con minuto, expulsiones,
   penaltis) y la estadística principal. Las **dos primeras frases** salen en «Cómo fue» del panel: lo esencial va
   ahí.
@@ -42,6 +45,25 @@ La crónica tiene tres párrafos que empiezan exactamente así (el panel los sep
 
 **Veredicto** (sobre la lectura): `acertada` si se cumplió lo esencial de cómo se jugó; `parcial` si una parte
 importante sí y otra no; `errada` si el partido no se pareció al previsto.
+
+## 2 bis. Por qué fallamos (cada partido, siempre)
+
+Lo más importante de la crónica es entender **qué falló y por qué**. Para cada partido:
+
+1. `python -m futbol [--liga 2] por-explicar --dias 4`: por partido, el resultado si teníamos favorito y no ganó, los
+   puntos de la lectura que veíamos probables y fallaron y las tesis falladas, con su clave.
+2. Los hechos: minuto de cada gol, expulsiones y estadística (`lectura <id>`, el resumen de ESPN). Y lo que se contó
+   fuera: `python -m futbol [--liga 2] prensa "<id>" --despues 3` (crónica, contracrónica, declaraciones, polémicas);
+   si hace falta, lee una o dos crónicas con el agente web-fetch. Solo fuentes públicas, sin copiar texto.
+3. Una causa por punto, con una frase de hechos (minuto, marcador, cifra) y la fuente si la hay:
+   `python -m futbol [--liga 2] causa "<id>" --punto "<clave>" --categoria <cat> --texto "<hechos>" --fuente <enlace>`
+   Categorías: `marcador` (el que se adelanta cede el balón y el que va por detrás se vuelca), `azar` (ocasiones
+   falladas, paradas, rebotes, palos; partido parejo decidido por un gol), `hecho` (expulsión, lesión), `arbitro`,
+   `rotaciones`, `bajas`, `planteamiento`, `contexto`, `lectura` (nuestra lectura falló y el marcador no lo explica),
+   `dato`, `condiciones`. `--previsible si|no|en-parte` si no vale el de la categoría.
+4. Sin inventar: si no se sabe por qué, `azar` con «sin más datos». `lectura` y lo previsible son lo que alimenta los
+   experimentos; el azar y el marcador se apuntan para **no** corregir el motor por ellos.
+5. La causa principal del fallo va también en el párrafo **Comparación**.
 
 ## 3. Estilo
 
