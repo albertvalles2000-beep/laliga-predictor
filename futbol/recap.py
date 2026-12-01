@@ -19,27 +19,25 @@ from . import db
 from . import markets as mk
 
 # ---------------------------------------------------------------------------- la recomendación de cada partido
-# Como mucho dos por partido. En el backtest (2015-26) las «seguras» cumplen lo que dicen (77,6 % previsto, 77,9 %
-# real en 25.833) y la combinada más conservadora del partido también (59 % → 60 %). Las combinadas con más riesgo y
-# las de varios partidos se quedan como estimaciones: se enseñan, pero no son la recomendación ni cuentan en el balance.
-REC_SEGURA = (0.70, 0.90)      # banda de probabilidad de «la recomendada»
-REC_COMB_MIN = 0.55            # «con más cuota»: la combinada muy conservadora, solo si llega a esta probabilidad
+# Como mucho dos por partido (desde el 1 de diciembre de 2026):
+#   «la recomendada»: simple de mercado principal con cuota 1,50-1,80, la más probable (ptype «recomendada»).
+#     Backtest 2015-26 (4.117 partidos): 60,2 % previsto, 61,2 % real, cuota media 1,59.
+#   «con más cuota»: la combinada conservadora del partido, cuota 2,00-2,50 (ptype «partido2»).
+#     Backtest 2015-26 (4.315 partidos): 44,0 % previsto, 46,2 % real, cuota media 2,04.
+# Lo demás son estimaciones: se enseñan, pero no son la recomendación ni cuentan en el balance.
+REC_DESDE = "2026-12-01"
+REC_TIPOS = ("recomendada", "partido2")
+REC_NOMBRE = {"recomendada": "La recomendada", "partido2": "Con más cuota"}
 
 
-def es_recomendada(P: pd.DataFrame) -> pd.Series:
-    """Qué apuestas guardadas (vivo o backtest) eran la recomendación del partido: la «seguro» de más confianza
-    en la banda y la «partido1» (combinada muy conservadora) si llega al mínimo."""
+def es_recomendada(P: pd.DataFrame, desde: str | None = None) -> pd.Series:
+    """Qué apuestas guardadas eran la recomendación del partido. `desde`: en vivo, solo cuentan las publicadas con
+    este criterio (antes se recomendaban otras cosas)."""
     if P is None or P.empty:
         return pd.Series(False, index=getattr(P, "index", None), dtype=bool)
-    P = P.copy()
-    P["_trust"] = P.legs.map(lambda s: (json.loads(s)[0].get("trust", 0) if s else 0))
-    mask = pd.Series(False, index=P.index)
-    seg = P[(P.ptype == "seguro") & P.prob.between(*REC_SEGURA)]
-    if len(seg):
-        keys = ["match_id"] + (["run_id"] if "run_id" in P else [])
-        idx = seg.sort_values(["_trust", "prob"], ascending=False).groupby(keys).head(1).index
-        mask.loc[idx] = True
-    mask |= (P.ptype == "partido1") & (P.prob >= REC_COMB_MIN)
+    mask = P.ptype.isin(REC_TIPOS)
+    if desde and "created_at" in P:
+        mask &= P.created_at.astype(str) >= desde
     return mask
 
 
@@ -221,7 +219,7 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
         settled = top[top.result.isin(["win", "lose"])]
         surprise = c[c.result == "win"].nsmallest(3, "prob")
         legs = []
-        rec_ = es_recomendada(p) if not p.empty else pd.Series(dtype=bool)
+        rec_ = es_recomendada(p, REC_DESDE if kind == "live" else None) if not p.empty else pd.Series(dtype=bool)
         for q in p.itertuples():
             for l in json.loads(q.legs):
                 if l["match_id"] == mid:

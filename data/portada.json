@@ -308,16 +308,16 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_Getafe_Valencia",
-  "home": "Getafe",
-  "away": "Valencia",
-  "label": "Hándicap Valencia +1,5",
-  "prob": 0.8415669001651298,
-  "fair": 1.188259661595273,
-  "odds": 1.1585504960109727,
+  "mid": "2026-27_Villarreal_RealSociedad",
+  "home": "Villarreal",
+  "away": "Real Sociedad",
+  "label": "Empate no válido: Villarreal",
+  "prob": 0.6379379781760536,
+  "fair": 1.5675505052374028,
+  "odds": 1.5180331113444963,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-getafe-valencia"
+  "sid": "p-2026-27-villarreal-realsociedad"
  },
  "table": [
   {
@@ -498,5 +498,5 @@
    "goals": 12
   }
  ],
- "updated": "2026-12-01T10:19:51.691767+01:00"
+ "updated": "2026-12-01T10:51:34.290193+01:00"
 }

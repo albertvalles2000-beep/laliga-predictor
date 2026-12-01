@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import db
-from .recap import es_recomendada, pre_kickoff
+from .recap import REC_DESDE, es_recomendada, pre_kickoff
 
 
 def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame:
@@ -26,7 +26,7 @@ def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame
     if not picks.empty:
         picks = pre_kickoff(picks, matches)
         picks = picks[picks.run_id == picks.groupby("match_id").run_id.transform("max")]
-        picks = picks[es_recomendada(picks)]   # solo la recomendación de cada partido (como mucho dos)
+        picks = picks[es_recomendada(picks, REC_DESDE)]   # solo la recomendación de cada partido (como mucho dos)
     info = played.set_index("match_id")
     out = []
     for mid, row in p1.iterrows():
@@ -40,8 +40,8 @@ def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame
             a = autopsy[(autopsy.match_id == mid) & autopsy.estado.isin(["acierto", "fallo"])]
             rec.update(tesis_ok=int((a.estado == "acierto").sum()), tesis_n=len(a), tesis_exp=float(a.confianza.astype(float).sum()))
         g = picks[picks.match_id == mid] if not picks.empty else picks
-        for kind, pref in (("combos", "partido1"), ("seguros", "seguro")):   # «con más cuota» y «la recomendada»
-            x = g[g.ptype.str.startswith(pref) & g.result.isin(["win", "lose"])] if len(g) else g
+        for kind, pref in (("combos", "partido2"), ("seguros", "recomendada")):   # «con más cuota» y «la recomendada»
+            x = g[(g.ptype == pref) & g.result.isin(["win", "lose"])] if len(g) else g
             rec[f"{kind}_ok"] = int((x.result == "win").sum()) if len(x) else 0
             rec[f"{kind}_n"] = len(x)
             rec[f"{kind}_exp"] = float(x.prob.sum()) if len(x) else 0.0
