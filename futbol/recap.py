@@ -18,6 +18,31 @@ import pandas as pd
 from . import db
 from . import markets as mk
 
+# ---------------------------------------------------------------------------- la recomendación de cada partido
+# Como mucho dos por partido. En el backtest (2015-26) las «seguras» cumplen lo que dicen (77,6 % previsto, 77,9 %
+# real en 25.833) y la combinada más conservadora del partido también (59 % → 60 %). Las combinadas con más riesgo y
+# las de varios partidos se quedan como estimaciones: se enseñan, pero no son la recomendación ni cuentan en el balance.
+REC_SEGURA = (0.70, 0.90)      # banda de probabilidad de «la recomendada»
+REC_COMB_MIN = 0.55            # «con más cuota»: la combinada muy conservadora, solo si llega a esta probabilidad
+
+
+def es_recomendada(P: pd.DataFrame) -> pd.Series:
+    """Qué apuestas guardadas (vivo o backtest) eran la recomendación del partido: la «seguro» de más confianza
+    en la banda y la «partido1» (combinada muy conservadora) si llega al mínimo."""
+    if P is None or P.empty:
+        return pd.Series(False, index=getattr(P, "index", None), dtype=bool)
+    P = P.copy()
+    P["_trust"] = P.legs.map(lambda s: (json.loads(s)[0].get("trust", 0) if s else 0))
+    mask = pd.Series(False, index=P.index)
+    seg = P[(P.ptype == "seguro") & P.prob.between(*REC_SEGURA)]
+    if len(seg):
+        keys = ["match_id"] + (["run_id"] if "run_id" in P else [])
+        idx = seg.sort_values(["_trust", "prob"], ascending=False).groupby(keys).head(1).index
+        mask.loc[idx] = True
+    mask |= (P.ptype == "partido1") & (P.prob >= REC_COMB_MIN)
+    return mask
+
+
 
 def kickoff_utc(matches: pd.DataFrame) -> pd.Series:
     """Hora de inicio en UTC (football-data publica horas del Reino Unido)."""
@@ -196,6 +221,7 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
         settled = top[top.result.isin(["win", "lose"])]
         surprise = c[c.result == "win"].nsmallest(3, "prob")
         legs = []
+        rec_ = es_recomendada(p) if not p.empty else pd.Series(dtype=bool)
         for q in p.itertuples():
             for l in json.loads(q.legs):
                 if l["match_id"] == mid:
@@ -203,7 +229,8 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
                     legs.append({"tipo": "combinada" if q.ptype.startswith("combinada") else q.ptype,
                                  "seleccion": mk.label(l["market"], l["outcome"]) if l["market"] != "AH"
                                  else f"Hándicap asiático {l['outcome']}",
-                                 "prob": l["prob"], "cuota": l["odds"], "resultado": st})
+                                 "prob": l["prob"], "cuota": l["odds"], "resultado": st,
+                                 "recomendada": bool(rec_.get(q.Index, False))})
         out.append({
             "match_id": mid, "fecha": r.date.strftime("%d/%m"), "local": r.home, "visitante": r.away,
             "marcador": f"{int(r.fthg)}-{int(r.ftag)}",

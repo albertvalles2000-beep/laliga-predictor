@@ -281,16 +281,25 @@ def league_means(T: pd.DataFrame, before, seasons: int = 2) -> dict:
     d = pd.Timestamp(before)
     ss = sorted(T[pd.to_datetime(T.date) < d].season.unique())[-seasons:]
     g = T[T.season.isin(ss) & (pd.to_datetime(T.date) < d)]
-    return {c: float(g[c].mean()) for c in set(sum(([a, b] for a, b, _ in CANALES), [])) if c in g}
+    out = {c: float(g[c].mean()) for c in set(sum(([a, b] for a, b, _ in CANALES), [])) if c in g}
+    # factor de campo: lo que produce el de casa (o el de fuera) frente a la media. Con él, el error del cruce baja en
+    # todos los canales (tiros −5/−7 %, xG −3/−4 %, córners −2/−3 %; Primera 2024-26 y 2022-24); pesar más los partidos
+    # en el mismo campo ayuda menos y combinarlo con el factor no suma.
+    if "side" in g and len(g):
+        out["_campo"] = {s_: {f: float(g[g.side == s_][f].mean() / g[f].mean()) if g[f].mean() else 1.0
+                              for f, _, _ in CANALES if f in g} for s_ in ("home", "away")}
+    return out
 
 
 # contracción hacia la media de la liga (en «partidos equivalentes»); se ajusta con valor_lectura()
 SHRINK = {"tiros": 10, "xg": 10, "tiros_cabeza": 30, "tiros_contra": 40, "tiros_abp": 20, "corners": 20}   # ajustado con Primera 2022-24
 
 
-def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
+def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None, lado: str | None = None) -> dict:
     """Lo que esperamos de A en este partido en cada canal: lo suyo × lo que concede B / media de la liga,
-    con los dos números acercados a la media según cuántos partidos los sostienen."""
+    con los dos números acercados a la media según cuántos partidos los sostienen y, si se sabe dónde juega A
+    («home» / «away»), el factor de campo de la liga."""
+    fc = (lm.get("_campo") or {}).get(lado, {}) if lado else {}
     shrink = SHRINK if shrink is None else shrink
     out = {}
     for f, c, _ in CANALES:
@@ -302,7 +311,7 @@ def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
         na_, nb_ = A.get("n", N_PERFIL), B.get("n", N_PERFIL)
         a = (na_ * a + k * mu) / (na_ + k)
         b = (nb_ * b + k * mu) / (nb_ + k)
-        out[f] = a * b / mu
+        out[f] = a * b / mu * fc.get(f, 1.0)
     return out
 
 
@@ -336,19 +345,20 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
     P = lambda prof, col: pct(ref, col, prof.get(col, np.nan))
     out = []
     if lm:
-        for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
-            ex = esperado(X, Y, lm)
+        for X, Y, nx, ny, ld in ((A, B, na, nb, "home"), (B, A, nb, na, "away")):
+            ex = esperado(X, Y, lm, lado=ld)
             for f, c, nombre in CANALES:
                 if f in ("tiros", "xg"):
                     continue
                 mu, v = lm.get(f), ex.get(f)
                 if not (mu and v == v) or v < 0.6:
                     continue
+                mu = mu * (lm.get("_campo") or {}).get(ld, {}).get(f, 1.0)   # media de la liga en ese campo
                 ratio = v / mu
                 if ratio >= 1.3:
                     out.append({"fuerza": round(min(0.99, 0.5 + (ratio - 1) / 2), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
                                 "tiros_abp": "abp", "corners": "abp"}[f],
-                                "texto": f"{nx} debería generar {_f(v)} {nombre} (la media de la liga es {_f(mu)}): suma lo que produce "
+                                "texto": f"{nx} debería generar {_f(v)} {nombre} (la media de la liga {'en casa' if ld == 'home' else 'fuera'} es {_f(mu)}): suma lo que produce "
                                          f"({_f(X.get(f))} por partido) y lo que concede {ny} ({_f(Y.get(c))}).",
                                 "vigilar": f"{nombre.capitalize()} de {nx}", "check": (nx, f, "poisson", v)})
 
@@ -384,7 +394,7 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
     pos_a = (POS_COEF[0] + POS_COEF[1] * (A["posesion"] - 50) + POS_COEF[2] * (B["posesion"] - 50)
              if A.get("posesion") == A.get("posesion") and B.get("posesion") == B.get("posesion") else np.nan)
     if lm:
-        tir_a, tir_b = esperado(A, B, lm)["tiros"], esperado(B, A, lm)["tiros"]
+        tir_a, tir_b = esperado(A, B, lm, lado="home")["tiros"], esperado(B, A, lm, lado="away")["tiros"]
     else:
         tir_a, tir_b = (A["tiros"] + B["tiros_c"]) / 2, (B["tiros"] + A["tiros_c"]) / 2
     esc, flujo_info = [], {}
@@ -471,7 +481,7 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
     lm = league_means(T, r.date)
     cx = cruces(A, B, ref, r.home, r.away, lm)
     gu = guion(A, B, r.home, r.away, lam, lm, fecha=r.date)
-    gu["esperado"] = {r.home: esperado(A, B, lm), r.away: esperado(B, A, lm)}
+    gu["esperado"] = {r.home: esperado(A, B, lm, lado="home"), r.away: esperado(B, A, lm, lado="away")}
     # once confirmado: el xG esperado baja por los titulares habituales que no juegan
     gu["once"] = {}
     try:
@@ -653,7 +663,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
         if not A or not B:
             continue
         lm = league_means(T, r.date)
-        ex = esperado(A, B, lm, shrink)
+        ex = esperado(A, B, lm, shrink, lado=r.side)
         for f, c, nombre in CANALES:
             v = getattr(r, f)
             if v != v or ex[f] != ex[f] or A.get(f) != A.get(f):
@@ -667,7 +677,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 4   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 5   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
 
 
 def _tipo(p: dict, L: dict) -> str:
@@ -782,7 +792,7 @@ def valor_once(seasons: list[str]) -> pd.DataFrame:
         db_, _ = ajuste_once(T, tit, r.rival, r.date, xb)
         A2 = {**A, **{c: A[c] + da.get(c, 0) for c in ONCE_COLS if A.get(c) == A.get(c)}}
         B2 = {**B, **{c: B[c] + db_.get(c, 0) for c in ONCE_COLS if B.get(c) == B.get(c)}}
-        e0, e1 = esperado(A, B, lm), esperado(A2, B2, lm)
+        e0, e1 = esperado(A, B, lm, lado=r.side), esperado(A2, B2, lm, lado=r.side)
         for c in ("xg", "tiros"):
             if getattr(r, c) == getattr(r, c):
                 rows.append({"canal": c, "real": getattr(r, c), "sin_once": e0[c], "con_once": e1[c],

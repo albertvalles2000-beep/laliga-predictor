@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import db
-from .recap import pre_kickoff
+from .recap import es_recomendada, pre_kickoff
 
 
 def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame:
@@ -22,10 +22,11 @@ def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame
         return pd.DataFrame()
     cat = cat[cat.run_id == cat.groupby("match_id").run_id.transform("max")]
     p1 = cat.pivot_table(index="match_id", columns="outcome", values="prob", aggfunc="first")
-    picks = db.query("SELECT run_id, created_at, ptype, match_id, prob, result FROM picks WHERE kind='live' AND match_id IS NOT NULL")
+    picks = db.query("SELECT run_id, created_at, ptype, match_id, legs, prob, result FROM picks WHERE kind='live' AND match_id IS NOT NULL")
     if not picks.empty:
         picks = pre_kickoff(picks, matches)
         picks = picks[picks.run_id == picks.groupby("match_id").run_id.transform("max")]
+        picks = picks[es_recomendada(picks)]   # solo la recomendación de cada partido (como mucho dos)
     info = played.set_index("match_id")
     out = []
     for mid, row in p1.iterrows():
@@ -39,7 +40,7 @@ def records(matches: pd.DataFrame, autopsy: pd.DataFrame | None) -> pd.DataFrame
             a = autopsy[(autopsy.match_id == mid) & autopsy.estado.isin(["acierto", "fallo"])]
             rec.update(tesis_ok=int((a.estado == "acierto").sum()), tesis_n=len(a), tesis_exp=float(a.confianza.astype(float).sum()))
         g = picks[picks.match_id == mid] if not picks.empty else picks
-        for kind, pref in (("combos", "partido"), ("seguros", "seguro")):
+        for kind, pref in (("combos", "partido1"), ("seguros", "seguro")):   # «con más cuota» y «la recomendada»
             x = g[g.ptype.str.startswith(pref) & g.result.isin(["win", "lose"])] if len(g) else g
             rec[f"{kind}_ok"] = int((x.result == "win").sum()) if len(x) else 0
             rec[f"{kind}_n"] = len(x)

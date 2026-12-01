@@ -105,6 +105,10 @@ Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resu
 | Restar al xG del equipo parte del xG de los titulares habituales que no juegan | Mejora un 1 % fuera de muestra (2025-26) con un 30 % de su parte | Sí, solo con once confirmado |
 | Contar como baja a un titular que empieza en el banquillo | Empeora el 1X2 frente a las cuotas en Primera y Segunda (2022-26) | No |
 | Ausencias de la convocatoria sobre cuotas previas | Neutro | Se mantiene |
+| Factor de campo de la liga (lo que produce el de casa o el de fuera frente a la media) sobre el cruce | Menos error en todos los canales y en los dos periodos: tiros −4,8 % / −6,7 %, xG −3,2 % / −4,2 %, córners −1,6 % / −3,3 %, balón parado −1,1 % / −3,0 %, cabeza −1,1 % / −2,1 % (Primera 2024-26 / 2022-24) | Sí |
+| Pesar el doble los partidos jugados en el mismo campo (casa o fuera) | Ayuda (tiros −3 a −4 %), pero menos que el factor de campo, y combinado con él empeora un poco | No |
+| Ajustar cada partido del perfil por la fuerza del rival al que se enfrentó | Igual (±0,3 %): con 19 partidos los rivales ya se compensan | No |
+| Más o menos peso a lo reciente (vida media 6 o 15 partidos) o perfil más largo (30 partidos) | Igual (±0,5 %) | Se mantiene 19 partidos, vida media 10 |
 
 Si una lectura choca con estas conclusiones, se escribe por qué este partido es distinto; si no hay un motivo concreto,
 manda el dato.
@@ -112,6 +116,11 @@ manda el dato.
 ## 7. Lo que este manual NO es
 
 No es un sistema de apuestas. Las cuotas y las combinadas son una aplicación de la lectura, no su objetivo.
+Cuando se traduce a apuesta, se recomienda **como mucho dos por partido**: *la recomendada* (la selección de
+entre el 70 y el 90 % en la que más confía su historial) y, si llega al 55 %, *con más cuota* (la combinada
+más conservadora del partido). Las dos cumplen lo que prometen en el histórico (81 % previsto frente a 81 % real y
+59 % frente a 60 %, 4.315 partidos de 2015 a 2026). Todo lo demás son estimaciones: se enseñan, pero no cuentan
+en el balance.
 Y no sustituye ver los partidos: la narración jugada a jugada da cantidad y calidad de ocasiones, pero no
 ve los movimientos sin balón, las vigilancias ni las alturas exactas de las líneas; cuando una lectura
 dependa de eso, se dice.
