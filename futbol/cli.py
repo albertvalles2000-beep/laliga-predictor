@@ -397,6 +397,7 @@ def cmd_refrescar(args):
              ("Resúmenes en vídeo (canales oficiales de LaLiga)", py + ["videos"]),
              ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
              ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
+             ("Biografías de jugadores nuevos (ESPN)", py + ["biografias"]),
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
@@ -457,6 +458,12 @@ def cmd_comprobar(args):
     res = comprobar.run()
     if any(a == "error" for a, _, _ in res):
         raise SystemExit(1)
+
+
+def cmd_biografias(args):
+    """Biografía y trayectoria (ESPN) de los jugadores de esta temporada que aún no la tengan."""
+    from . import biografias
+    biografias.actualizar_actuales()
 
 
 def cmd_videos(args):
@@ -743,6 +750,7 @@ def main(argv=None):
     s = sub.add_parser("lectura", help="lectura de un partido por momentos del juego"); s.add_argument("partido"); s.set_defaults(f=cmd_lectura)
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
     s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
+    s = sub.add_parser("biografias", help="de dónde viene cada jugador nuevo (ESPN)"); s.set_defaults(f=cmd_biografias)
     s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
     s = sub.add_parser("publicado", help="marca los paneles actuales como publicados"); s.set_defaults(f=cmd_publicado)
     s = sub.add_parser("ingest-rapido", help="ingesta ligera (refresco)"); s.set_defaults(f=cmd_ingest_rapido)

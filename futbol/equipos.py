@@ -346,5 +346,11 @@ CSS = """
 .tq li a { color: var(--fg); text-decoration: none; } .tq li a:hover { color: var(--accent); text-decoration: underline; }
 .tm-t td a { display: inline-flex; gap: 6px; align-items: center; } .tm-t i.fG, .tm-t i.fE, .tm-t i.fP { font-style: normal; }
 .tm-cf { display: flex; justify-content: space-between; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-@media (max-width: 760px) { .tm-h { flex-direction: column; align-items: flex-start; } .tp-grid { grid-template-columns: 1fr; } }
+.jv-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); display: grid; gap: 10px; }
+.jv-tl li { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
+.jv-tl li::before { content: ""; position: absolute; left: -21px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
+.jv-a { font: 700 13px var(--display); color: var(--muted); } .jv-tl b { display: inline-flex; gap: 6px; align-items: center; font: 700 15px var(--display); }
+.jv-tl small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+.jv-sel { margin: 0; padding-left: 18px; font-size: 14px; } .jv-sel li { padding: 2px 0; }
+@media (max-width: 760px) { .jv-tl li { grid-template-columns: 1fr; } .jv-tl small { grid-column: 1; } .tm-h { flex-direction: column; align-items: flex-start; } .tp-grid { grid-template-columns: 1fr; } }
 """
