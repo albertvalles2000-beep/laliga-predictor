@@ -264,5 +264,26 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "La Voz de Asturias",
   "url": "https://commons.wikimedia.org/wiki/File:Carlos_Tartiere.jpg"
+ },
+ "Albacete": {
+  "file": "Estadio_Carlos_Belmonte_(2019).jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "D7ckon",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte_(2019).jpg"
+ },
+ "Andorra": {
+  "file": "Estadi_Nacional_d‘Andorra.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "Walmaul",
+  "url": "https://commons.wikimedia.org/wiki/File:Estadi_Nacional_d%E2%80%98Andorra.jpg"
+ },
+ "Celta B": {
+  "file": "Balaidos_hoy.jpg",
+  "lic": "CC BY-SA 4.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "autor": "BandidoBanderas",
+  "url": "https://commons.wikimedia.org/wiki/File:Balaidos_hoy.jpg"
  }
 }
