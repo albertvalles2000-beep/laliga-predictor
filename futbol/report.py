@@ -597,6 +597,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt th.l, .sortt td.l { text-align: left; }
 .sortt td { padding: 6px 8px; border-bottom: 1px solid #edf0f3; text-align: right; white-space: nowrap; }
 a.pl { color: inherit; text-decoration: none; font-weight: 600; } a.pl:hover { color: var(--accent); text-decoration: underline; }
+a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke: #fff; stroke-width: 1.6; } a.lu-a:hover text { text-decoration: underline; }
 .ldr li a.pl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ldr a.ldr-more { display: block; text-decoration: none; }
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
@@ -1014,10 +1015,10 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ax-hero .vid { margin-top: 4px; max-width: 520px; }
 .ax-lu .lu-card { max-width: 760px; margin: 0 auto; width: 100%; }
 .ax { display: grid; gap: 14px; counter-reset: axc; }
-.axc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; gap: 14px; min-width: 0; }
+.axc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 .axc-h { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .axc-n { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); color: #fff; font: 700 16px var(--display); }
-.axc-h h3 { margin: 0; font: 700 18px var(--display); color: var(--fg); text-transform: none; letter-spacing: 0; }
+.axc-h h3 { min-width: 0; overflow-wrap: anywhere; margin: 0; font: 700 18px var(--display); color: var(--fg); text-transform: none; letter-spacing: 0; }
 .axc-h p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
 .ax-hero { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border-top: 4px solid var(--navy); }
 .ax-hero .axc-n { background: var(--accent); }
@@ -1025,8 +1026,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ax-bul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .ax-bul li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--fg); }
 .ax-bul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); } .ax-plan .an-p { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 6px; }
-.kp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.kp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
+.kp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; }
+.kp { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
 .kp-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .kp-v { display: flex; justify-content: space-between; font: 700 20px var(--display); } .kp-v b { color: var(--fg); }
 .kp-b { display: flex; height: 8px; gap: 2px; } .kp-b i { display: block; height: 100%; } .kp-b .h { background: var(--home); } .kp-b .a { background: var(--away); }
@@ -1139,7 +1140,7 @@ def safe_card(x, home: str, away: str, mid: str = "", with_input: bool = True, h
     return (f"<{tag_} class='sc-card{' lk' if href else ''}'{hr_}>{who}<div class='sc-top'><span class='sc-cat'>{e(cat)}</span></div>"
             f"<b class='sc-sel'>{e(sel)}</b>"
             f"<div class='sc-g'><i style='width:{100 * float(x.prob):.0f}%'></i><span>{pct(x.prob)}</span></div>"
-            f"<div class='sc-q'>Juega si te pagan <b>{_c(float(x.fair))}</b> o más</div></{tag_}>")
+            f"</{tag_}>")
 
 
 def _sel_parts(market, outcome, home: str, away: str) -> tuple[str, str]:
@@ -1576,7 +1577,7 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
     pick = ""
     if top is not None and not config.SEGUNDA:
         pick = (f"<div class='pb-pick'><span>Lo más seguro en este partido</span><b>{e(_sel_label(top.market, top.outcome))}</b>"
-                f"<em>{pct(top.prob)} · juega si te pagan {_c(1 / float(top.prob))} o más</em></div>")
+                f"<em>{pct(top.prob)} de acertar</em></div>")
     return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
 <div class="pb-tiles">{t_html}</div>
 <div class="pb-foot"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
@@ -2671,12 +2672,12 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                 for t in (home, away):
                     for s_ in st.get(t, {}).get("sancionados", []):
                         if s_["titularidades"] >= 0.5:
-                            bj.append(f"<b>{e(s_['jugador'])}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
+                            bj.append(f"<b>{jl(s_['jugador'], t)}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
             except Exception:
                 pass
             for b in res.get("bajas", {}).get(mid, []):
                 if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
-                    bj.append(f"<b>{e(b['jugador'])}</b> ({e(b['equipo'])})")
+                    bj.append(f"<b>{jl(b['jugador'], b['equipo'])}</b> ({e(b['equipo'])})")
         prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
         last = meeting_link(prev_m.iloc[0] if len(prev_m) else None)
         news, lk = _headline(home, away)
@@ -2899,8 +2900,8 @@ def lineup_stadium_svg(home: str, away: str, xi: dict, names: dict, formation: d
                 name = names.get(pid, "") or ""
                 short = name.split()[-1] if len(name) > 12 and " " in name else name
                 short = short if len(short) <= 13 else short[:12] + "."
-                g.append(f"<g><title>{e(name)}</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='url(#lk-{sd}-{uid})' "
-                         f"stroke='rgba(0,0,0,.55)' stroke-width='1'/><text x='{x:.0f}' y='{y + 37:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g>")
+                g.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)} · ver su ficha</title><path d='{shirt}' transform='translate({x:.0f} {y:.0f}) scale(1.25)' fill='url(#lk-{sd}-{uid})' "
+                         f"stroke='rgba(0,0,0,.55)' stroke-width='1'/><text x='{x:.0f}' y='{y + 37:.0f}' text-anchor='middle' class='lu-n'>{e(short)}</text></g></a>")
     # solo el césped (sin gradas): ocupa menos y los nombres se leen mejor
     return base.replace('viewBox="0 0 1000 600"', 'viewBox="146 66 708 468"').replace("</svg>", "".join(g) + "</svg>")
 
@@ -3142,6 +3143,29 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
             f"<div class='np-ms'>{meters}</div>"
             + (f"<h4 class='an-h'>Cuánto esperábamos cada resultado <span class='nd'>· de la sorpresa a lo previsto</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
             + "<p class='np-foot'>La barra es lo que salió y la raya, lo que esperábamos con nuestras probabilidades. Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
+
+
+_PIDS: dict = {}
+
+
+def jl(name, team: str | None = None) -> str:
+    """El nombre de un jugador como enlace a su ficha (#j/<id>) si la tiene esta temporada; si no, solo el nombre."""
+    if not _PIDS:
+        try:
+            m = MATCHES_REF.get("m")
+            ps = db.load_table("player_stats")
+            if m is not None:
+                ps = ps[ps.match_id.isin(set(m[m.season == m[m.played].season.max()].match_id))]
+            ps = ps.dropna(subset=["player_id"])
+            _PIDS.update({(t, n): _pid(i) for t, n, i in zip(ps.team, ps.player, ps.player_id)})
+            uno = ps.groupby("player").player_id.nunique()
+            _PIDS.update({("", n): _pid(ps[ps.player == n].player_id.iloc[0]) for n in uno[uno == 1].index})
+        except Exception:
+            _PIDS["_"] = ""
+    n = str(name or "")
+    pid = _PIDS.get((team, n)) if team else None
+    pid = pid or _PIDS.get(("", n))
+    return f"<a class='pl' href='#j/{pid}'>{e(n)}</a>" if pid else e(n)
 
 
 def _pid(x) -> str:
@@ -3406,7 +3430,7 @@ def match_views(res) -> tuple[str, str]:
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
         bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
-            f"<p class='note'>Bajas: {e(', '.join(b['jugador'] + ' (' + nombres.corto(b['equipo']) + ', ' + {'titular': 'titular habitual', 'clave': 'de los más importantes'}.get(b['importancia'], b['importancia']) + ')' for b in bj))}</p>"
+            f"<p class='note'>Bajas: {', '.join(jl(b['jugador'], b['equipo']) + e(' (' + nombres.corto(b['equipo']) + ', ' + {'titular': 'titular habitual', 'clave': 'de los más importantes'}.get(b['importancia'], b['importancia']) + ')') for b in bj)}</p>"
             if bj else "")
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
@@ -3488,7 +3512,7 @@ def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
                        f"<span class='num'>{pct(l['prob'])}{_leg_x(_sel_label(l['market'], l['outcome'])) if gid else ''}</span></div>"
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
-  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar · juega si te pagan {_c(cb['fair'])} o más</span></div>
+  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar</span></div>
   {legs}{_mine(cb['prob'], False, mid, " + ".join(_sel_label(l['market'], l['outcome']) for l in cb['legs']), "crear_apuesta", STAKE_W.get(cb['perfil'], 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return ("<div class='sgp'>" + "".join(out) + "</div><p class='note'>La probabilidad de cada combinada tiene en cuenta que las selecciones "
             "de un mismo partido están relacionadas.</p>")
@@ -3939,7 +3963,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     # 2 · los onces
     baj = _md(S["bajas"]) if S["bajas"] else ""
     if not baj and bajas:
-        baj = "<ul class='an-ul'>" + "".join(f"<li>{e(b['jugador'])} ({e(b['equipo'])})</li>" for b in bajas) + "</ul>"
+        baj = "<ul class='an-ul'>" + "".join(f"<li>{jl(b['jugador'], b['equipo'])} ({e(b['equipo'])})</li>" for b in bajas) + "</ul>"
     if xi or baj:
         left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi)}</div>" if xi else ""
         right = (f"{f'<div class=ax-bajas><h4 class=an-h>Bajas</h4>{baj}</div>' if baj else ''}"
@@ -4141,7 +4165,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 from .player_markets import SHORT as lab
                 top = jp[jp.result != "void"].sort_values("prob", ascending=False).groupby("market").head(3)
                 li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
-                             f"{lab[x.market]}: {e(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
+                             f"{lab[x.market]}: {jl(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
                 body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
         sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
         _rk = ko_es.get(r.match_id, r.date)
@@ -4193,7 +4217,7 @@ def combos_html(res) -> str:
             f"<span class='num'>{pct(l['prob'])} · cuota mínima {_c(1 / l['prob'])}{_leg_x(key(l)) if gid else ''}</span></div>" for l in cb["legs"])
         tr = cb.get("tramo", ("", ""))
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{tr[0]}" data-hi="{tr[1]}" data-name="{e(cb.get("perfil", ""))}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb.get('perfil', f'Opción {i}'))} · {len(cb['legs'])} selecciones</span></div>
-  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar · juega si te pagan {_c(cb['fair'])} o más</span></div>
+  <div class="combo-head"><span class="big">{pct(cb['prob'])}</span><span class="sub">de acertar</span></div>
   
   {legs}{_mine(cb['prob'], False, "varios", " + ".join(key(l) for l in cb['legs']), "multi", STAKE_W.get(cb.get('perfil', ''), 0.5), cb['odds'])}</div>{_cb_ctl(gid)}</div>""")
     return "".join(out) or "<p class='note'>No hay combinación de selecciones seguras en el rango de cuota.</p>"
@@ -4577,7 +4601,7 @@ JS = r"""
   const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
     `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
-    <div class="combo-head"><span class="big">${pct(o.prob)}</span><span class="sub">de acertar · juega si te pagan ${(1 / o.prob).toFixed(2).replace(".", ",")} o más</span></div>
+    <div class="combo-head"><span class="big">${pct(o.prob)}</span><span class="sub">de acertar</span></div>
     ${legsHtml(o.legs)}<p class="note">Acierta aproximadamente ${Math.round(o.prob * 10)} de cada 10 veces.</p>
     `;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
@@ -5079,9 +5103,9 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None,
                 name = an.name.get(pid, str(pid)) if an is not None else str(pid)
                 short = name.split()[-1] if len(name) > 11 and " " in name else name
                 short = short if len(short) <= 13 else short[:12] + "."
-                parts.append(f"<g><title>{e(name)} · {e(str(pos or ''))}</title>"
+                parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)} · {e(str(pos or ''))} · ver su ficha</title>"
                              f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='url(#kit-{sd}-{uid})' stroke='rgba(0,0,0,.45)' stroke-width='1'/>"
-                             f"<text x='{x:.0f}' y='{y + 25:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g>")
+                             f"<text x='{x:.0f}' y='{y + 25:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g></a>")
         fm = formation.get(sd) or "–"
         ty = H - 7 if sd == "home" else 17
         parts.append(f"<text x='{m + 4}' y='{ty}' class='pf' fill='{color}'>{e(team)} · {e(str(fm))}</text>")
@@ -5124,8 +5148,8 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
         lvl = "alto" if d["riesgo_tarjeta"] > 1.5 else "medio" if d["riesgo_tarjeta"] > 0.8 else "bajo"
         bar = lambda v: f"<span class='dl-bar'><i style='width:{min(100, 100 * v / 3):.0f}%'></i></span>"
         num = lambda v: f"{v:.1f}".replace(".", ",")
-        atk = "".join(f"<li><span class='dl-n'>{e(x['jugador'])}</span>{bar(x['foulsSuffered'])}<b>{num(x['foulsSuffered'])}</b></li>" for x in d["atacantes"])
-        dfn = "".join(f"<li><span class='dl-n'>{e(x['jugador'])}<small>{('amarilla cada ' + str(max(1, round(1 / x['yellowCards']))) + ' partidos') if x['yellowCards'] else 'sin amarillas'}</small></span>"
+        atk = "".join(f"<li><span class='dl-n'>{jl(x['jugador'], atk_team)}</span>{bar(x['foulsSuffered'])}<b>{num(x['foulsSuffered'])}</b></li>" for x in d["atacantes"])
+        dfn = "".join(f"<li><span class='dl-n'>{jl(x['jugador'], def_team)}<small>{('amarilla cada ' + str(max(1, round(1 / x['yellowCards']))) + ' partidos') if x['yellowCards'] else 'sin amarillas'}</small></span>"
                       f"{bar(x['foulsCommitted'])}<b>{num(x['foulsCommitted'])}</b></li>" for x in d["defensores"])
         items.append(f"""<div class="dl-card"><div class="dl-h">{crests.img(atk_team, 22)}<b>{e(atk_team)}</b><span>ataca por la {'izquierda' if d['banda_ataque'] == 'L' else 'derecha'}</span>
   <em class="dl-r r-{lvl}">Riesgo de tarjeta {lvl}</em></div>
@@ -5148,7 +5172,7 @@ def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:
         top = g.sort_values(k, ascending=False).head(8)
         rows = "".join(
             f"<li><span class='rk'>{j}</span>{crests.img(home if r.side == 'home' else away, 20)}"
-            f"<span class='pm-n'><b>{e(r.jugador)}</b><small>{e(home if r.side == 'home' else away)}</small></span>"
+            f"<span class='pm-n'><b>{jl(r.jugador, home if r.side == 'home' else away)}</b><small>{e(home if r.side == 'home' else away)}</small></span>"
             f"<span class='pm-bar'><i style='width:{100 * getattr(r, k):.0f}%'></i></span><b class='pm-p'>{pct(getattr(r, k))}</b>"
             f"<small class='pm-q'>desde {_c(1 / max(getattr(r, k), 1e-6))}</small></li>" for j, r in enumerate(top.itertuples(), 1))
         tabs.append(f"<button type='button' data-k='{k}' aria-pressed='{'true' if i == 0 else 'false'}'>{e(lab)}</button>")

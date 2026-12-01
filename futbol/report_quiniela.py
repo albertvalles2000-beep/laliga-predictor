@@ -546,10 +546,31 @@ def jornadas_q_html() -> str:
     return nav + "".join(blocks)
 
 
+def _tablero_automatico() -> None:
+    """Si hay una lista oficial por jugar sin tablero, se monta (4 dobles): así cada quiniela tiene pronóstico, también
+    las de entre semana y las de Copa, sin esperar a la tarea de los viernes."""
+    import json as _json
+    try:
+        off = _json.loads((config.ROOT / "data" / "quiniela_oficial.json").read_text(encoding="utf-8"))
+    except Exception:
+        return
+    hoy = pd.Timestamp.today().normalize()
+    for fecha, j in off.items():
+        if fecha.startswith("_") or pd.Timestamp(fecha) < hoy - pd.Timedelta(days=1) or (quiniela.DIR / f"{fecha}.json").exists():
+            continue
+        if any(p.get("goles") for p in j.get("partidos", [])):
+            continue   # ya empezada: el pronóstico tiene que ser anterior
+        spec = {"fecha": fecha, "jornada": j.get("jornada"), "fuente": j.get("fuente"),
+                "partidos": [{"local": p["local"], "visitante": p["visitante"]} for p in j.get("partidos", [])]}
+        if len(spec["partidos"]) == 15:
+            quiniela.save(spec, 4)
+
+
 def build() -> str:
     from . import quiniela_src
     from .report import JORNADAS_JS
     quiniela_src.fetch(verbose=False)
+    _tablero_automatico()
     W = quiniela.weeks()
     cur = W[0] if W else None
     mine = ""
