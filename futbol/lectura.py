@@ -143,9 +143,21 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
                    "fueras_juego_provocados": int((ec.tipo == "Offside").sum()),
                    "amarillas": int((ea.tipo == "Yellow Card").sum()),
                    }
+            # ---- partidos sin narración detallada (Segunda desde 2024-25: solo goles): fuera las métricas de la
+            # narración; tiros y córners de la estadística básica del partido
+            detalle = (len(a) + len(c) >= 8) and (len(ea) + len(ec) >= 10)
+            row["detalle"] = int(detalle)
+            if not detalle:
+                for k in list(row):
+                    if k not in ("match_id", "season", "date", "team", "side", "rival", "detalle", "goles", "goles_c"):
+                        row[k] = np.nan
+                hs, as_, hc, ac = (getattr(r, x, np.nan) for x in ("hs", "as_", "hc", "ac"))
+                own, opp = (hs, as_) if side == "home" else (as_, hs)
+                ownc, oppc = (hc, ac) if side == "home" else (ac, hc)
+                row.update({"tiros": own, "tiros_c": opp, "corners": ownc, "corners_c": oppc})
             # ---- estado del marcador: tiros y xG por 90 ganando / empatando / perdiendo
             for st, nm in ((1, "gan"), (0, "emp"), (-1, "per")):
-                mi = mins[side][st]
+                mi = mins[side][st] if detalle else 0.0
                 aa = a[np.sign(a.estado) == st]
                 cc = c[np.sign(c.estado) == -st]
                 row[f"min_{nm}"] = mi
@@ -266,7 +278,7 @@ def league_means(T: pd.DataFrame, before, seasons: int = 2) -> dict:
 
 
 # contracción hacia la media de la liga (en «partidos equivalentes»); se ajusta con valor_lectura()
-SHRINK = {"tiros": 6, "xg": 6, "tiros_cabeza": 20, "tiros_contra": 0, "tiros_abp": 20, "corners": 10}
+SHRINK = {"tiros": 10, "xg": 10, "tiros_cabeza": 30, "tiros_contra": 40, "tiros_abp": 20, "corners": 20}   # ajustado con Primera 2022-24
 
 
 def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
@@ -287,6 +299,7 @@ def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None) -> dict:
     return out
 
 
+POS_COEF = (51.509, 0.848, -0.887)
 DISP = {"tiros": 9.0, "faltas_alto": 5.0, "corners": 12.0}   # sobredispersión (binomial negativa): r
 
 
@@ -339,8 +352,8 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
     for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
         # 3. presión alta contra salida frágil
         f = np.sqrt(P(X, "faltas_alto") * (1 - P(Y, "precision")))
-        add(f, "defensa", f"{nx} presiona arriba ({_f(X['faltas_alto'])} faltas por partido en campo rival) y {ny} sale con poca precisión "
-                          f"({_f(100 * Y['precision'], 0)} % de pases buenos).",
+        add(f, "defensa", f"{nx} presiona arriba ({_f(X['faltas_alto'])} faltas por partido en campo rival) y la salida de {ny} es de las "
+                          f"menos precisas de la liga ({_f(100 * Y['precision'], 0)} % de pases buenos).",
             f"Faltas de {nx} en campo de {ny} y pérdidas de {ny} en su salida", (nx, "faltas_alto", "poisson", X.get("faltas_alto")))
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
@@ -360,7 +373,9 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
 
 def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None = None) -> dict:
     """Arranque, escenarios por marcador y señales en directo."""
-    pos_a = (A["posesion"] + (100 - B["posesion"])) / 2 if A.get("posesion") == A.get("posesion") and B.get("posesion") == B.get("posesion") else np.nan
+    # posesión del local: ajuste lineal (Primera 2020-24; fuera de muestra 2024-26: error medio 6,65 puntos frente a 7,6)
+    pos_a = (POS_COEF[0] + POS_COEF[1] * (A["posesion"] - 50) + POS_COEF[2] * (B["posesion"] - 50)
+             if A.get("posesion") == A.get("posesion") and B.get("posesion") == B.get("posesion") else np.nan)
     if lm:
         tir_a, tir_b = esperado(A, B, lm)["tiros"], esperado(B, A, lm)["tiros"]
     else:
@@ -409,6 +424,18 @@ def lectura(match_id: str) -> dict | None:
             lam = (float(d["lh"]), float(d["la"]))
     except Exception:
         pass
+    if lam is None:   # goles esperados a partir del 1X2 y el +2,5 publicados
+        try:
+            from . import markets as mk
+            c = db.query("SELECT market, outcome, prob, created_at FROM catalog WHERE kind='live' AND match_id=? "
+                         "AND ((market='1X2') OR (market='TOT2.5' AND outcome='más'))", (match_id,))
+            if not c.empty:
+                c = c.sort_values("created_at").groupby(["market", "outcome"]).tail(1)
+                d = {(a, b): v for a, b, v in zip(c.market, c.outcome, c.prob)}
+                if all(k in d for k in (("1X2", "1"), ("1X2", "2"), ("TOT2.5", "más"))):
+                    lam = mk.fit_lambdas(d[("1X2", "1")], d[("1X2", "2")], d[("TOT2.5", "más")], (1.4, 1.1))
+        except Exception:
+            pass
     if lam is None:   # sin predicción guardada (partidos antiguos): goles esperados a partir de las cuotas
         try:
             from . import markets as mk
