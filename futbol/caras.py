@@ -52,7 +52,7 @@ def _recorte(raw: bytes):
         import numpy as np
         g = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2GRAY)
         det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-        caras = det.detectMultiScale(g, scaleFactor=1.1, minNeighbors=6, minSize=(max(24, W // 20), max(24, W // 20)))
+        caras = det.detectMultiScale(g, scaleFactor=1.08, minNeighbors=6, minSize=(28, 28))
         if len(caras):
             x, y, w, h = max(caras, key=lambda c: c[2] * c[3])
             cx, cy, lado = x + w / 2, y + h / 2.2, min(max(w, h) * 2.0, W, H)
@@ -60,11 +60,8 @@ def _recorte(raw: bytes):
             box = (int(l), int(t), int(l + lado), int(t + lado))
     except Exception:
         box = None
-    if box is None:
-        if H < W * 1.05:          # foto apaisada (de cuerpo entero o de grupo): sin cara clara, mejor no adivinar
-            return None
-        lado = W
-        box = (0, int(H * 0.04), lado, int(H * 0.04) + lado)
+    if box is None or (box[2] - box[0]) < 40:   # sin cara clara (o diminuta): mejor sin foto que una mala
+        return None
     out = io.BytesIO()
     im.crop(box).resize((LADO, LADO), Image.LANCZOS).save(out, "JPEG", quality=82, optimize=True)
     return out.getvalue()
@@ -97,7 +94,7 @@ def actualizar(pausa: float = 1.5, limite: int | None = None) -> int:
         lote = items[i:i + 40]
         try:
             r = requests.get(API, params={"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
-                                          "iiurlwidth": 320, "titles": "|".join("File:" + f for _, f in lote)}, headers=UA, timeout=40)
+                                          "iiurlwidth": 900, "titles": "|".join("File:" + f for _, f in lote)}, headers=UA, timeout=40)
             r.raise_for_status()
             pages = r.json().get("query", {}).get("pages", {})
         except Exception as ex:
