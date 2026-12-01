@@ -237,18 +237,27 @@ def _append_pending(df: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_upcoming_espn(df: pd.DataFrame, days: int = 10) -> pd.DataFrame:
-    """Próximas jornadas desde el calendario de ESPN si las fuentes anteriores no las tienen."""
+    """Próximas jornadas desde el calendario de ESPN: añade los partidos que las fuentes anteriores no tienen y pone
+    la fecha y la hora confirmadas a los que ya están (el calendario de openfootball solo da una fecha nominal de la
+    jornada, sin hora)."""
     from . import espn
     season = season_label(current_season_start())
     today = pd.Timestamp.today().normalize()
     have = set(zip(df[df.season == season].home, df[df.season == season].away))
     new = []
+    df = df.copy()
     for k in range(days + 1):
         day = today + pd.Timedelta(days=k)
         for ev in espn.events_on(day, max_age_s=6 * 3600):
-            if ev["completed"] or (ev["home"], ev["away"]) in have:
+            if ev["completed"]:
                 continue
             ko = ev["date"].tz_convert("Europe/London")       # football-data usa hora del Reino Unido
+            if (ev["home"], ev["away"]) in have:
+                idx = df.index[(df.season == season) & (df.home == ev["home"]) & (df.away == ev["away"]) & ~df.played]
+                if len(idx) and ev.get("hora_ok", True) and ev.get("status") == "STATUS_SCHEDULED":
+                    df.at[idx[0], "date"] = ko.tz_localize(None).normalize()
+                    df.at[idx[0], "time"] = f"{ko:%H:%M}"
+                continue
             new.append({"home": ev["home"], "away": ev["away"], "season": season, "played": False,
                         "date": ko.tz_localize(None).normalize(), "time": f"{ko:%H:%M}",
                         "fthg": np.nan, "ftag": np.nan, "source": "espn"})

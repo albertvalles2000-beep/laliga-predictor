@@ -120,6 +120,14 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                 "wcl": clubes_wd,                                   # trayectoria de Wikidata (con cantera, filiales y cesiones)
                 "et": [] if clubes_wd else etapas(b.get("cl") or []),   # si no, la de ESPN
                 "wsel": sel_wd, "sel": [] if sel_wd else (b.get("sel") or [])}.items() if v}
+    from . import caras          # cara del jugador (foto libre de Wikimedia Commons), si la hay
+    cred = caras.creditos()
+    for pid in out:
+        f = caras.data_uri(pid)
+        if f:
+            out[pid]["f"] = f
+            c = cred.get(pid) or {}
+            out[pid]["fc"] = " · ".join(x for x in (c.get("autor"), c.get("lic")) if x)
     from . import correcciones   # lo corregido a mano manda sobre ESPN y Wikidata
     for pid, c in correcciones.cargar().items():
         if pid in out:
@@ -151,6 +159,15 @@ VISOR_JS = r"""
   const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y.slice(2)}`; };
   const pn = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+  document.addEventListener("toggle", async ev => {
+    const d = ev.target;
+    if (!d.matches || !d.matches("details.plc") || !d.open || d.dataset.caras) return;
+    d.dataset.caras = "1";
+    try {
+      const J = (await cargar()).j;
+      d.querySelectorAll(".cara[data-p]").forEach(el => { const x = J[el.dataset.p]; if (x && x.f) { el.style.backgroundImage = `url(${x.f})`; el.title = "Foto: " + (x.fc || "Wikimedia Commons"); } });
+    } catch (e) {}
+  }, true);
   async function open(id, host) {
     host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
     let J;
@@ -193,7 +210,7 @@ VISOR_JS = r"""
       J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
     ].filter(Boolean);
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
-      <header class="tm-h" style="--c:var(--accent)">${cr(J.c, 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p>${B.wiki ? `<a class="jv-w" href="${esc(B.wiki)}" target="_blank" rel="noopener">Su artículo en Wikipedia →</a>` : ""}</div></header>
+      <header class="tm-h" style="--c:var(--accent)">${J.f ? `<img class="jv-f" src="${J.f}" width="72" height="72" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : ""}${cr(J.c, J.f ? 40 : 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p>${B.wiki ? `<a class="jv-w" href="${esc(B.wiki)}" target="_blank" rel="noopener">Su artículo en Wikipedia →</a>` : ""}</div></header>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>
         <ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul>

@@ -13,7 +13,9 @@ ligas**. Lo que no funciona también se apunta: es igual de valioso.
 1. Lee `docs/manual_analista.md`, sección 6 («Lo que ya hemos comprobado»). Si la idea ya está ahí, no se repite
    salvo que haya un motivo nuevo y concreto.
 2. Escribe la hipótesis en una frase, la **métrica** y el **umbral de adopción** *antes* de mirar resultados:
-   - recuentos (tiros, córners, cabeza, balón parado, contragolpe): error absoluto medio (MAE);
+   - recuentos (tiros, córners, cabeza, balón parado, contragolpe): error cuadrático medio (ECM) y log-verosimilitud de la
+     binomial negativa; **no** el error absoluto medio, que premia predecir la mediana (rebajar cualquier grupo un 15 % «mejora»);
+   - la verdad es siempre el recuento **oficial** del partido (`matches`: hs, as_, hc, ac), no el de la narración;
    - posesión: MAE en puntos;
    - probabilidades (1X2, más/menos, mercados): log-loss y calibración (previsto frente a real);
    - apuestas: acierto real frente a probabilidad media y rentabilidad a la cuota (real si la hay; si no, estimada);
