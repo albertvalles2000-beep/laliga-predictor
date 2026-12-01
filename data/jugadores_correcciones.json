@@ -1,0 +1,3 @@
+{
+ "_ayuda": "Viven en data/jugadores_correcciones.json, por id de ESPN del jugador (el de la ficha, #j/<id>). Campos:\n  nac, fn (AAAA-MM-DD), lugar, pais_nac, cm, wiki, pos     → sustituyen el dato\n  clubes: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]                    → sustituye la trayectoria entera\n  añadir_clubes: [...]                                      → añade etapas\n  quitar_clubes: [\"Huachipato\", ...]                        → quita etapas (basta parte del nombre)\n  selecciones: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]               → sustituye las selecciones\n  quitar_selecciones: [\"Euskadi\", ...]\n  nota: «por qué» (queda en el fichero, no en la ficha)\nSe añaden con `python -m futbol corregir-jugador <id o nombre> ...` o editando el fichero."
+}
