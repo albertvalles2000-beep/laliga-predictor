@@ -16,9 +16,7 @@ from . import nombres as N
 e = html.escape
 
 
-def tslug(team: str) -> str:
-    t = "".join(c for c in unicodedata.normalize("NFKD", team) if not unicodedata.combining(c))
-    return "t-" + re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
+from .crests import tslug  # noqa: E402,F401  (el id de la ficha lo pone también cada escudo)
 
 
 def _f(v, d=1):
@@ -188,7 +186,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         p = LE.pct(ref, col, v)
         kp += (f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{_fmt(col, v)}</b>{_bar1(col, p, mas)}"
                f"<small>{f'{rk[0]}.º de {rk[1]}' if rk else ''}</small></div>")
-    out.append(R._cap("›", "El equipo en 30 segundos", (f"<div class='ax-plan'><p class='an-p'>{e(' '.join(fr))}</p></div>" if fr else "")
+    out.append(R._cap("", "El equipo en 30 segundos", (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "")
                       + (f"<div class='kp-row'>{kp}</div>" if kp else ""), "ax-hero"))
     n = 1
     # 1 · cómo juega
@@ -218,6 +216,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     # 2 · la plantilla
     g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
+        pid = g.groupby("player").player_id.first().astype(str)
         a = g.groupby("player").agg(pj=("match_id", "nunique"), tit=("starter", "sum"), min=("minutes", "sum"),
                                     goles=("totalGoals", "sum"), asis=("goalAssists", "sum"), tiros=("totalShots", "sum"),
                                     am=("yellowCards", "sum"), ro=("redCards", "sum"))
@@ -225,11 +224,11 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             x = a[a[col] > 0].sort_values([col, "min"], ascending=[False, True]).head(k)
             if x.empty:
                 return ""
-            li = "".join(f"<li><span>{e(i)}</span><b>{int(v)}</b></li>" for i, v in x[col].items())
+            li = "".join(f"<li><a href='#j/{pid.get(i, '')}'>{e(i)}</a><b>{int(v)}</b></li>" for i, v in x[col].items())
             return f"<div class='tq'><h4 class='an-h'>{e(lab)}</h4><ol>{li}</ol></div>"
         a["tarj"] = a.am + 2 * a.ro
         once = a.sort_values(["tit", "min"], ascending=False).head(11)
-        oli = "".join(f"<li><span>{e(i)}</span><b>{int(x.tit)}</b></li>" for i, x in once.iterrows())
+        oli = "".join(f"<li><a href='#j/{pid.get(i, '')}'>{e(i)}</a><b>{int(x.tit)}</b></li>" for i, x in once.iterrows())
         out.append(R._cap(n, "La plantilla", f"<div class='tl-grid'>{top('goles', 'Goles', '')}{top('asis', 'Asistencias', '')}"
                           f"{top('tiros', 'Tiros', '')}{top('tarj', 'Tarjetas (roja = 2)', '')}"
                           f"<div class='tq'><h4 class='an-h'>Los que más salen de titular</h4><ol>{oli}</ol></div></div>")); n += 1
@@ -343,7 +342,8 @@ CSS = """
 .tl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; align-items: start; }
 .tq { display: block; } .tq .an-h { margin: 0 0 6px; } .tq ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
 .tq li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
-.tq li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .tq li span { flex: 1; } .tq li b { font-family: var(--display); }
+.tq li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .tq li span, .tq li a { flex: 1; } .tq li b { font-family: var(--display); }
+.tq li a { color: var(--fg); text-decoration: none; } .tq li a:hover { color: var(--accent); text-decoration: underline; }
 .tm-t td a { display: inline-flex; gap: 6px; align-items: center; } .tm-t i.fG, .tm-t i.fE, .tm-t i.fP { font-style: normal; }
 .tm-cf { display: flex; justify-content: space-between; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 @media (max-width: 760px) { .tm-h { flex-direction: column; align-items: flex-start; } .tp-grid { grid-template-columns: 1fr; } }

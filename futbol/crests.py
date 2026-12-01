@@ -70,19 +70,26 @@ def with_crests(page: str) -> str:
     return page.replace("</style>", css() + "</style>", 1)
 
 
+def tslug(team: str) -> str:
+    """Id de la ficha del equipo en el panel (#t-…)."""
+    import unicodedata
+    t = "".join(c for c in unicodedata.normalize("NFKD", team) if not unicodedata.combining(c))
+    return "t-" + re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
+
+
 def img(team: str, size: int = 24, cls: str = "cr") -> str:
     src = load().get(team)
     if not src:   # equipos modestos sin escudo en las fuentes: escudo genérico con iniciales
         words = [w for w in re.sub(r"^(CD|CF|UD|SD|RC|CD\.)\s+", "", team).split() if w[0].isalpha()]
         ini = "".join(w[0] for w in words[:2]).upper() or team[:2].upper()
-        return (f'<svg class="{cls}" width="{size}" height="{size}" viewBox="0 0 32 34" aria-hidden="true">'
+        return (f'<svg class="{cls}" data-t="{tslug(team)}" width="{size}" height="{size}" viewBox="0 0 32 34" aria-hidden="true">'
                 f'<path d="M16 2 L29 6 V16 C29 24 23 29 16 31 C9 29 3 24 3 16 V6 Z" fill="#1b3550" stroke="#0f1e2e" stroke-width="1"/>'
                 f'<text x="16" y="20" text-anchor="middle" font-family="Roboto Condensed, Arial" font-weight="700" font-size="11" fill="#fff">{ini}</text></svg>')
     # cada escudo se guarda una sola vez por página (en el CSS) y aquí solo se referencia: la página pesa mucho menos
     import hashlib
     cid = hashlib.md5(team.encode()).hexdigest()[:8]
     _USED[cid] = src
-    return f'<i class="{cls} crx crx-{cid}" style="--s:{size}px" aria-hidden="true"></i>'
+    return f'<i class="{cls} crx crx-{cid}" data-t="{tslug(team)}" style="--s:{size}px" aria-hidden="true"></i>'
 
 
 _COL: dict = {}
