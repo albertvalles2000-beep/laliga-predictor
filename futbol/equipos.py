@@ -252,7 +252,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                           f"<div class='eqtop'><h4 class='an-h'>Los que más salen de titular</h4><ol>{oli}</ol></div></div>{completa}")); n += 1
     # 3 · sus partidos
     rows = ""
-    m_ = pd.concat([m[m.played], m[~m.played].head(5)]).sort_values("date")   # jugados y los cinco próximos
+    m_ = m.sort_values("date")   # toda la temporada: jugados y por jugar
     for r in m_.itertuples():
         home = r.home == team
         riv = r.away if home else r.home
@@ -349,7 +349,8 @@ CSS = """
 .tm-h { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-radius: 10px;
   border-bottom: 5px solid var(--c); margin-bottom: 14px; }
 .tm-h h2 { margin: 0; font: 700 26px var(--display); color: #fff; } .tm-h p { margin: 2px 0 6px; color: var(--navy-ink); }
-.tm-h .fm i { margin-right: 3px; } .tm-nx { display: inline-block; margin-left: 10px; color: var(--sky); font-size: 13px; }
+.tm-h .fm i { margin-right: 3px; } .tm-nx { display: inline-block; margin-left: 10px; color: #fff; font-size: 13px; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.35); padding: 2px 9px; } .tm-nx:hover { background: rgba(255,255,255,.12); }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
 .kp1 b { font: 700 22px var(--display); color: var(--navy); } .kp1 small { font-size: 11.5px; color: var(--muted); }
