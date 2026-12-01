@@ -137,6 +137,9 @@ Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resu
 | Peso de la lectura en los tiros de Segunda | Con el recuento oficial, el mejor peso del modelo es 0,3-0,4 (no 0,7): error −0,9 % / −0,7 % | Sí, 0,4 en Segunda |
 | Cansancio (≤ 3,5 días de descanso, partido europeo antes o después), viajes de más de 800 km, lluvia, viento y calor frente a lo que esperamos | Nada estable en los dos periodos y las dos ligas (efectos de ±1-2 errores típicos que cambian de signo). Lo que parecía «cansancio europeo» era que el motor se quedaba corto con los equipos de arriba | No |
 | Corregir el nivel de la liga con lo real frente a lo esperado de las últimas jornadas | Esta temporada se tira más que nunca (Primera 13,7 tiros por equipo, frente a 12,5 y 11,9) y todo va algo corto. La corrección ayuda en 2026-27 (−2 %) pero empeora 2024-26 (+0,6 %); en Segunda, menos de 0,5 % | No (se vigila) |
+| Modelo de posesión propio de cada liga (reajustado con 2022-26) | Primera igual (±0,3 %); Segunda peor (+0,2 a +1,5 %). El de siempre generaliza bien | No |
+| ¿Se cumplen los cruces de «Dónde se decide»? (lo real supera lo habitual de la liga) | Córners 67 %, cabeza 54 % (prometía 63 %), balón parado 56 %, contragolpe 33 %: los de contragolpe engañaban. La probabilidad de superar lo habitual, calculada con la distribución de cada canal, está bien calibrada | Cruce solo si esa probabilidad es ≥ 0,60 (se cumplen un 63-68 %) |
+| Contracción hacia la media de los tiros a balón parado | Con k=20 exageraba los extremos (esperaba 2,3 y salían 1,8). Con k=50: error cuadrático −0,6 % / −0,8 % (2024-26 / 2022-24); cabeza, contragolpe y córners ya estaban en su mejor valor | Sí, k=50 |
 
 **Ojo con la métrica.** En recuentos sesgados hacia arriba (córners, tiros de cabeza), el error absoluto medio premia predecir la
 mediana: cualquier rebaja del 10-15 % «mejora», aunque no tenga sentido. Para lo que esperamos (una media) se usa el error

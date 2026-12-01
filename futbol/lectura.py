@@ -305,7 +305,9 @@ def league_means(T: pd.DataFrame, before, seasons: int = 2) -> dict:
 
 
 # contracción hacia la media de la liga (en «partidos equivalentes»); se ajusta con valor_lectura()
-SHRINK = {"tiros": 10, "xg": 10, "tiros_cabeza": 30, "tiros_contra": 40, "tiros_abp": 20, "corners": 20}   # ajustado con Primera 2022-24
+# ajustado con Primera 2022-24; balón parado reajustado (k=20 → 50: error cuadrático −0,6 % / −0,8 % en 2024-26 / 2022-24):
+# con 20 exageraba los extremos (esperaba 2,3 tiros a balón parado y salían 1,8)
+SHRINK = {"tiros": 10, "xg": 10, "tiros_cabeza": 30, "tiros_contra": 40, "tiros_abp": 50, "corners": 20}
 
 
 def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None, lado: str | None = None) -> dict:
@@ -376,6 +378,12 @@ def _f(v, d=1):
     return f"{v:.{d}f}".replace(".", ",") if v == v else "–"
 
 
+# Un cruce («X debería … más de lo normal») solo si es más probable que sí que que no, con margen: P(lo real supera lo
+# habitual de la liga en ese campo) ≥ 0,60. Esa probabilidad está bien calibrada (Primera 2022-26: prevista y real
+# coinciden por tramos en córners, cabeza, balón parado y contragolpe). Con la regla anterior (lo esperado ≥ 1,3 veces lo
+# habitual) los cruces de cabeza se cumplían un 54 % (prometían 63 %) y los de contragolpe un 33 %; con esta, un 63-68 %.
+P_CRUCE = 0.60
+
 # canal: (qué debería hacer, nombre, por dónde hace daño, cómo lo suele hacer)
 VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cabeza", "el juego aéreo", "Remata {x} veces por partido"),
          "tiros_contra": ("encontrar más contragolpes de lo normal", "tiros al contragolpe", "la contra", "Tira {x} veces por partido a la contra"),
@@ -400,10 +408,10 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                 if not (mu and v == v) or v < 0.6:
                     continue
                 mu = mu * (lm.get("_campo") or {}).get(ld, {}).get(f, 1.0)   # media de la liga en ese campo
-                ratio = v / mu
-                if ratio >= 1.3:
+                p_sup = float(_dist(v, f).sf(np.floor(mu)))                   # P(lo real supera lo habitual)
+                if p_sup >= P_CRUCE:
                     vb, nom, via, suele = VERBO[f]
-                    out.append({"fuerza": round(min(0.99, 0.5 + (ratio - 1) / 2), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
+                    out.append({"fuerza": round(min(0.99, p_sup), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
                                 "tiros_abp": "abp", "corners": "abp"}[f],
                                 "texto": f"{N.el(nx, True)} debería {vb}: unos {_f(v)}, cuando lo habitual para el "
                                          f"{'local' if ld == 'home' else 'visitante'} es {_f(mu)}. {suele.format(x=_f(X.get(f)))} y "
@@ -892,7 +900,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 7   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 8   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
 
 
 def _tipo(p: dict, L: dict) -> str:
