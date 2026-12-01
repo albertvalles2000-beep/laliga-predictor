@@ -225,13 +225,31 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             if x.empty:
                 return ""
             li = "".join(f"<li><a href='#j/{pid.get(i, '')}'>{e(i)}</a><b>{int(v)}</b></li>" for i, v in x[col].items())
-            return f"<div class='tq'><h4 class='an-h'>{e(lab)}</h4><ol>{li}</ol></div>"
+            return f"<div class='eqtop'><h4 class='an-h'>{e(lab)}</h4><ol>{li}</ol></div>"
         a["tarj"] = a.am + 2 * a.ro
         once = a.sort_values(["tit", "min"], ascending=False).head(11)
         oli = "".join(f"<li><a href='#j/{pid.get(i, '')}'>{e(i)}</a><b>{int(x.tit)}</b></li>" for i, x in once.iterrows())
+        # plantilla completa: todos los que han jugado esta temporada, por puesto
+        from .espn import pos_group
+        posg = g.groupby("player").pos.agg(lambda v: v.dropna().mode().iloc[0] if v.notna().any() else "")
+        a["grp"] = [pos_group(posg.get(i, "")) for i in a.index]
+        ORD = {"POR": 0, "DEF": 1, "MED": 2, "DEL": 3}
+        NOMG = {"POR": "Porteros", "DEF": "Defensas", "MED": "Centrocampistas", "DEL": "Delanteros"}
+        filas = ""
+        for gname, x in sorted(a.groupby("grp"), key=lambda kv: ORD.get(kv[0], 9)):
+            filas += f"<tr class='plg'><td class='l' colspan='8'>{e(NOMG.get(gname, 'Otros'))}</td></tr>"
+            for i, y in x.sort_values(["min", "tit"], ascending=False).iterrows():
+                pid_ = pid.get(i, "")
+                filas += (f"<tr><td class='l pl-n'><a href='#j/{pid_}'><span class='cara' data-p='{pid_}'></span>{e(i)}</a></td>"
+                          f"<td>{int(y.pj)}</td><td>{int(y.tit)}</td><td>{int(y['min'])}</td><td>{int(y.goles) or ''}</td>"
+                          f"<td>{int(y.asis) or ''}</td><td>{int(y.am) or ''}</td><td>{int(y.ro) or ''}</td></tr>")
+        completa = (f"<details class='plc'><summary>Ver la plantilla completa ({len(a)} jugadores)</summary><div class='tbl-wrap'>"
+                    f"<table class='tm-t pl-t'><thead><tr><th class='l'>Jugador</th><th>PJ</th><th>Tit.</th><th>Min.</th><th>Goles</th>"
+                    f"<th>Asist.</th><th>Amar.</th><th>Rojas</th></tr></thead><tbody>{filas}</tbody></table></div>"
+                    f"<p class='note'>Los que han jugado con el equipo esta temporada en liga. Pulsa un nombre para ver su ficha.</p></details>")
         out.append(R._cap(n, "La plantilla", f"<div class='tl-grid'>{top('goles', 'Goles', '')}{top('asis', 'Asistencias', '')}"
                           f"{top('tiros', 'Tiros', '')}{top('tarj', 'Tarjetas (roja = 2)', '')}"
-                          f"<div class='tq'><h4 class='an-h'>Los que más salen de titular</h4><ol>{oli}</ol></div></div>")); n += 1
+                          f"<div class='eqtop'><h4 class='an-h'>Los que más salen de titular</h4><ol>{oli}</ol></div></div>{completa}")); n += 1
     # 3 · sus partidos
     rows = ""
     m_ = pd.concat([m[m.played], m[~m.played].head(5)]).sort_values("date")   # jugados y los cinco próximos
@@ -245,9 +263,9 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
         else:
             res = "<span class='nd'>por jugar</span>"
-            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else ""
+            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
         md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
-        cell = (f"<a href='{hr}'>{crests.img(riv, 18)}{e(riv)}</a>" if hr else f"{crests.img(riv, 18)}{e(riv)}")
+        cell = f"<a class='rv' href='{hr}'>{crests.img(riv, 18)}<span>{e(riv)}</span></a>"
         rows += (f"<tr><td class='l'>{md}</td><td class='l'>{pd.Timestamp(r.date):%d/%m}</td><td class='l'>{'Casa' if home else 'Fuera'}</td>"
                  f"<td class='l tm-r'>{cell}</td><td>{res}</td></tr>")
     if rows:
@@ -332,6 +350,7 @@ CSS = """
   border-bottom: 5px solid var(--c); margin-bottom: 14px; }
 .tm-h h2 { margin: 0; font: 700 26px var(--display); color: #fff; } .tm-h p { margin: 2px 0 6px; color: var(--navy-ink); }
 .tm-h .fm i { margin-right: 3px; } .tm-nx { display: inline-block; margin-left: 10px; color: var(--sky); font-size: 13px; }
+.jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
 .kp1 b { font: 700 22px var(--display); color: var(--navy); } .kp1 small { font-size: 11.5px; color: var(--muted); }
 .tb { display: block; height: 8px; background: var(--surface-2); } .tb i { display: block; height: 100%; }
@@ -340,10 +359,20 @@ CSS = """
 .tp-m .an-h { margin: 6px 0; } .tp-r { display: grid; grid-template-columns: minmax(120px, 1.3fr) 1fr 58px; gap: 2px 10px; align-items: center; padding: 4px 0; }
 .tp-n { font-size: 13px; } .tp-r b { font: 700 14px var(--display); text-align: right; } .tp-r small { grid-column: 2 / -1; font-size: 11px; color: var(--muted); margin-top: -2px; }
 .tl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; align-items: start; }
-.tq { display: block; } .tq .an-h { margin: 0 0 6px; } .tq ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
-.tq li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
-.tq li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .tq li span, .tq li a { flex: 1; } .tq li b { font-family: var(--display); }
-.tq li a { color: var(--fg); text-decoration: none; } .tq li a:hover { color: var(--accent); text-decoration: underline; }
+.tm-t .rv { display: inline-flex; align-items: center; gap: 6px; color: var(--fg); text-decoration: none; }
+.tm-t .rv:hover span { text-decoration: underline; } .tm-t tr:hover .rv { color: var(--navy); }
+.plc { margin-top: 14px; border: 1px solid var(--line); background: var(--surface); }
+.plc summary { cursor: pointer; padding: 10px 14px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); list-style: none; }
+.plc summary::-webkit-details-marker { display: none; } .plc summary::after { content: " ↓"; } .plc[open] summary::after { content: " ↑"; }
+.plc .tbl-wrap, .plc .note { margin: 0 14px 10px; }
+.pl-t .plg td { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: #f3f6f9; }
+.pl-t .pl-n a { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; } .pl-t .pl-n a:hover { text-decoration: underline; }
+.cara { width: 28px; height: 28px; border-radius: 50% !important; background: #e3e7ec center / cover no-repeat; flex: none; display: inline-block; }
+.cara:empty:not([style]) { background: #e3e7ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='11' r='5' fill='%23b6c0cb'/%3E%3Cpath d='M4 26c1-6 5-9 10-9s9 3 10 9' fill='%23b6c0cb'/%3E%3C/svg%3E") center / cover; }
+.eqtop { display: block; } .eqtop .an-h { margin: 0 0 6px; } .eqtop ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.eqtop li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
+.eqtop li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .eqtop li span, .eqtop li a { flex: 1; } .eqtop li b { font-family: var(--display); }
+.eqtop li a { color: var(--fg); text-decoration: none; } .eqtop li a:hover { color: var(--accent); text-decoration: underline; }
 .tm-t td a { display: inline-flex; gap: 6px; align-items: center; } .tm-t i.fG, .tm-t i.fE, .tm-t i.fP { font-style: normal; }
 .tm-cf { display: flex; justify-content: space-between; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .jv-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); display: grid; gap: 10px; }

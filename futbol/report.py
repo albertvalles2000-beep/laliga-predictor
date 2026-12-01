@@ -418,6 +418,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .jgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
 .jmain { display: grid; gap: 14px; min-width: 0; }
 .jh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border-bottom: 2px solid var(--navy); padding-bottom: 8px; }
+.jh.jh2 { margin-top: 34px; }
 .jh h1 { margin: 0; font: 700 28px var(--display); text-transform: uppercase; color: var(--navy); }
 .jmeta { color: var(--muted); font-size: 12.5px; }
 .jh .jnav { margin-left: auto; gap: 0; }
@@ -451,6 +452,7 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .potd .pv { font-size: 14px; } .potd .pv b { font-weight: 700; }
 .potd .pp { font: 700 22px var(--display); color: var(--good); text-align: right; display: grid; line-height: 1.1; }
 .potd .pp small { font: 400 11.5px var(--body); color: var(--muted); }
+.potd .pgo { font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); white-space: nowrap; }
 .tally { margin: 0; font-size: 13px; color: var(--muted); } .tally b { color: var(--fg); }
 .day { margin: 14px 0 0 !important; padding: 7px 12px; background: var(--navy); color: #fff; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; display: flex; gap: 10px; align-items: center; }
 .day em { font-style: normal; background: var(--accent); padding: 1px 7px; font-size: 11px; }
@@ -563,7 +565,8 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-mid .hsc { font: 700 54px/1 var(--display); background: var(--navy); padding: 6px 18px; } .st-mid .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
 .st-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
 .st-mid .hdr small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
-.st-foot { display: grid; font-size: 13px; background: var(--navy); }
+.st-foot { display: grid; font-size: 13px; background: var(--navy); color: #fff; }
+.st-foot b { color: #fff; }
 .st-foot > div { padding: 10px 12px; } .st-foot > div + div { border-left: 1px solid rgba(255,255,255,.15); }
 .st-foot small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
 .st-foot a { color: #fff; } .st-foot a.hl { text-decoration: none; } .st-foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
@@ -606,7 +609,8 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .ph-t { display: grid; justify-items: center; gap: 6px; text-align: center; }
 .ph-t .cr { width: 76px; height: 76px; filter: drop-shadow(0 3px 8px rgba(0,0,0,.6)); }
 .ph-t b { font: 700 22px/1.05 var(--display); text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
-.ph-t em { font: 700 19px var(--display); font-style: normal; background: rgba(14,26,38,.82); padding: 2px 10px; }
+.ph-t em { display: grid; justify-items: center; font: 700 19px var(--display); font-style: normal; background: rgba(14,26,38,.82); padding: 4px 10px; }
+.ph-t em small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
 .ph-mid { display: grid; justify-items: center; }
 .ph-mid .hsc { font: 700 50px/1 var(--display); background: var(--navy); padding: 6px 16px; } .ph-mid .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
 .ph-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
@@ -793,6 +797,10 @@ footer, footer p, footer .note { max-width: none !important; }
 .dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; vertical-align: 0; }
 .lchart { margin: 0; background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; }
 .lchart svg { width: 100%; height: auto; display: block; }
+.lc-box { position: relative; } .lc-esc .lc-box { max-width: 900px; }
+.lc-cr { position: absolute; transform: translate(0, -50%); display: inline-flex; width: 3.2%; min-width: 16px; }
+.lc-cr .cr { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.lc-esc figcaption .cr { margin-right: 4px; vertical-align: -3px; }
 .lchart svg text { fill: var(--muted); font: 12px var(--body); }
 .lchart .g { stroke: #e3e7ec; stroke-width: 1; } .lchart .z { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .lchart figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
@@ -1143,11 +1151,43 @@ def _sel_text(market, outcome, home: str, away: str) -> str:
     import re as _re
     cat, sel = _sel_parts(market, outcome, home, away)
     if not cat:
-        return sel
+        return _natural(sel, home, away)
     if _re.match(r"(Más|Menos) de", sel):   # «Menos de 3,5 · total goles»
         c = _re.sub(r"\s[\d,]+$", "", cat)
-        return f"{sel} · {c[:1].lower() + c[1:]}"
-    return f"{cat}: {sel}"
+        return _natural(f"{sel} · {c[:1].lower() + c[1:]}", home, away)
+    return _natural(f"{cat}: {sel}", home, away)
+
+
+def _natural(t: str, home: str = "", away: str = "") -> str:
+    """La selección dicha como se diría en una conversación, no como en el boleto de una casa de apuestas."""
+    import re as _re
+    el = lambda x: nombres.el(x)
+    t = t.replace("ª parte", ".ª parte")
+    reglas = [
+        (r"^(Más|Menos) de ([\d,]+) · total goles$", lambda m: f"{m[1]} de {m[2]} goles"),
+        (r"^(Más|Menos) de ([\d,]+) · goles (\d\.ª) parte$", lambda m: f"{m[1]} de {m[2]} goles en la {m[3]} parte"),
+        (r"^(Más|Menos) de ([\d,]+) · (.+) totales$", lambda m: f"{m[1]} de {m[2]} {m[3]} en el partido"),
+        (r"^(Más|Menos) de ([\d,]+) · (.+)$", lambda m: f"{m[1]} de {m[2]} {m[3]}"),
+        (r"^Resultado final: (.+)$", lambda m: m[1]),
+        (r"^Doble oportunidad: Empate o (.+)$", lambda m: f"{m[1]} o empate"),
+        (r"^Doble oportunidad: (.+) o empate$", lambda m: f"{m[1]} o empate"),
+        (r"^Doble oportunidad: (.+) o (.+)$", lambda m: "No hay empate"),
+        (r"^No: ambos marcan(.*)$", lambda m: f"No marcan los dos{m[1]}"),
+        (r"^Ambos marcan y (más|menos) de ([\d,]+)$", lambda m: f"Marcan los dos y hay {m[1]} de {m[2]} goles"),
+        (r"^Ambos marcan(.*)$", lambda m: f"Marcan los dos{m[1]}"),
+        (r"^Goles exactos: 1 goles$", lambda m: "Exactamente 1 gol"),
+        (r"^Goles exactos: (\d) goles$", lambda m: f"Exactamente {m[1]} goles"),
+        (r"^Goles exactos: 6 o más$", lambda m: "6 goles o más"),
+        (r"^Margen de victoria: Empate$", lambda m: "Empate"),
+        (r"^Margen de victoria: (.+) por 1$", lambda m: f"Gana {el(m[1])} por un gol"),
+        (r"^Margen de victoria: (.+) por (\d)$", lambda m: f"Gana {el(m[1])} por {m[2]} goles"),
+        (r"^Margen de victoria: (.+) por 3 o más$", lambda m: f"Gana {el(m[1])} por 3 goles o más"),
+    ]
+    for pat, f in reglas:
+        m = _re.match(pat, t)
+        if m:
+            return f(m)
+    return t
 
 
 def _sel_label(market, outcome):
@@ -1666,7 +1706,7 @@ def recomendacion_html(mid: str, home: str, away: str, href: str = "", res: dict
         sel = "<i>+</i>".join(f"<span>{e(_sel_text(l['market'], l['outcome'], home, away))}</span>" for l in r["legs"])
         rows += (f"<div class='rc-r {'p' if r['tipo'] == 'La recomendada' else 'a'}'><span class='rc-t'>{e(r['tipo'])}</span>"
                  f"<b>{sel}</b><span class='rc-p'>{pct(r['prob'])}</span>"
-                 f"<span class='rc-o'>cuota {'' if r.get('real') else 'estimada '}<b>{_c(r['odds'])}</b> · merece la pena desde <b>{_c(r['fair'])}</b></span></div>")
+                 f"<span class='rc-o'>cuota {'' if r.get('real') else 'estimada '}<b>{_c(r['odds'])}</b></span></div>")
     head = (f"<a class='rc-h' href='{href}'>{e(home)} – {e(away)} <span>→</span></a>" if href else "")
     return f"<div class='rc-card'>{head}{rows}</div>"
 
@@ -1706,17 +1746,17 @@ def apuestas_html(res: dict) -> str:
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
 <section><div class="sub-h"><h2>La recomendación de cada partido</h2></div>
-<p class="note">Dos por partido como mucho. <b>La recomendada</b> es una apuesta simple de cuota 1,50-1,80 en un mercado principal
-(resultado, goles, hándicap). <b>Con más cuota</b> es una combinada del mismo partido de cuota 2,00-2,50. Solo estas cuentan en Resultados.</p>
+<p class="note">En cada partido, <b>la recomendada</b>: una apuesta sencilla de resultado, goles o hándicap que se paga entre 1,50 y 1,80.
+Y, si la hay, <b>una con más cuota</b>: dos apuestas del mismo partido juntas que se pagan entre 2,00 y 2,50. Son las que contamos en Resultados.</p>
 <div class="rc-grid">{rows or "<p class='note'>Sin recomendaciones por encima del umbral.</p>"}</div></section>
-<details class="ap-more"><summary>Más estimaciones de la jornada (no son la recomendación)</summary>
+<details class="ap-more"><summary>Otras apuestas de la jornada</summary>
 <section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no quedan combinadas: hay pocos partidos por jugar.</p>"}</section>
-<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no encontramos ninguna apuesta que pague más de lo que vale.</p>"}</section>
+<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Prob.</th><th>Valor</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no hay ninguna que se pague por encima de lo que calculamos.</p>"}</section>
 </details>
 </div>""")
     nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
            f"<select id='asel' aria-label='Jornada'>{opts}</select><button type='button' data-ad-d='1' aria-label='Siguiente'>›</button></div>")
-    return nav + "".join(blocks) + """<p class="note">Solo salen partidos que aún no se han jugado. La cuota que indicamos es la mínima para que la apuesta salga a cuenta a la larga.</p>"""
+    return nav + "".join(blocks) + """<p class="note">Solo salen partidos por jugar. La cuota es una estimación: la de tu casa de apuestas puede ser algo distinta.</p>"""
 
 
 def leaders_html(matches: pd.DataFrame) -> str:
@@ -1877,8 +1917,19 @@ def _group_ptype(t: str) -> str:
 CAT = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
 
 
+def _ticks(lo: float, hi: float, n: int = 5) -> list:
+    """Marcas redondas del eje (1, 2 o 5 por potencia de diez)."""
+    raw = (hi - lo) / max(n - 1, 1)
+    if raw <= 0:
+        return [lo]
+    mag = 10 ** np.floor(np.log10(raw))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
+    t0 = np.ceil(lo / step) * step
+    return [float(t) for t in np.arange(t0, hi + step * 1e-6, step)]
+
+
 def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: dict | None = None, zero: bool = True,
-             fmt=None, tips: list | None = None) -> str:
+             fmt=None, tips: list | None = None, escudos: bool = False) -> str:
     """Gráfico de líneas a escala: una sola escala, línea del cero, nombre de cada serie al final de su línea,
     leyenda y, al pasar el dedo o el ratón por una jornada, los valores de todas las series."""
     fmt = fmt or (lambda v: f"{v:,.0f}{unit}".replace(",", "."))
@@ -1892,8 +1943,10 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     n = max(len(xlabels) - 1, 1)
     X = lambda i: L + (W - L - R) * i / n
     Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
-    ticks = np.linspace(lo, hi, 5)
-    grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/><text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>{t:,.0f}{unit}</text>".replace(",", ".") for t in ticks)
+    ticks = _ticks(lo, hi) if escudos else np.linspace(lo, hi, 5)
+    dec = 0 if hi - lo >= 5 else (1 if hi - lo >= 0.5 else (2 if hi - lo >= 0.05 else 3))   # decimales del eje según el rango
+    grid = "".join(f"<line x1='{L}' x2='{W - R}' y1='{Y(t):.1f}' y2='{Y(t):.1f}' class='g'/><text x='{L - 6}' y='{Y(t) + 4:.1f}' text-anchor='end'>"
+                   + f"{t:,.{dec}f}".replace(",", "_").replace(".", ",").replace("_", ".") + f"{unit}</text>" for t in ticks)
     zline = f"<line x1='{L}' x2='{W - R}' y1='{Y(0):.1f}' y2='{Y(0):.1f}' class='z'/>" if zero else ""
     every = 1 if sum(1 for l in xlabels if l) <= 14 else max(1, len(xlabels) // 8)
     xl = "".join(f"<text x='{X(i):.1f}' y='{h - 8}' text-anchor='middle'>{e(str(l))}</text>" for i, l in enumerate(xlabels) if l and i % every == 0)
@@ -1906,10 +1959,23 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     for y, *_ in ends:
         y_ = max(y, placed[-1] + 17) if placed else y
         placed.append(y_)
-    ends_html = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='4' fill='{col(k)}' stroke='#fff' stroke-width='2'/>"
-                        f"<rect x='{W - R + 8}' y='{y_ - 5:.1f}' width='10' height='10' rx='2' fill='{col(k)}'/>"
-                        f"<text x='{W - R + 23}' y='{y_ + 4:.1f}' class='el'>{e(nombres.corto(k))} <tspan class='ev'>{e(fmt(val))}</tspan></text>"
-                        for (y, k, x, val), y_ in zip(ends, placed))
+    if escudos:   # escudo del equipo al final de su línea (capa HTML sobre el SVG) y su cifra
+        from . import crests
+        placed = []
+        for y, *_ in ends:
+            placed.append(max(y, placed[-1] + 22) if placed else y)
+        ends_html = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='4' fill='{col(k)}' stroke='#fff' stroke-width='2'/>"
+                            f"<line x1='{x + 5:.1f}' y1='{y:.1f}' x2='{W - R + 6}' y2='{y_:.1f}' stroke='{col(k)}' stroke-width='1' opacity='.5'/>"
+                            f"<text x='{W - R + 34}' y='{y_ + 5:.1f}' class='el'><tspan class='ev'>{e(fmt(val))}</tspan></text>"
+                            for (y, k, x, val), y_ in zip(ends, placed))
+        capa = "".join(f"<span class='lc-cr' style='left:{100 * (W - R + 8) / W:.2f}%;top:{100 * y_ / h:.2f}%' title='{e(k)}'>"
+                       f"{crests.img(k, 22)}</span>" for (y, k, x, val), y_ in zip(ends, placed))
+    else:
+        capa = ""
+        ends_html = "".join(f"<circle cx='{x:.1f}' cy='{y:.1f}' r='4' fill='{col(k)}' stroke='#fff' stroke-width='2'/>"
+                            f"<rect x='{W - R + 8}' y='{y_ - 5:.1f}' width='10' height='10' rx='2' fill='{col(k)}'/>"
+                            f"<text x='{W - R + 23}' y='{y_ + 4:.1f}' class='el'>{e(nombres.corto(k))} <tspan class='ev'>{e(fmt(val))}</tspan></text>"
+                            for (y, k, x, val), y_ in zip(ends, placed))
     # capa de lectura: una franja por punto del eje con los valores de todas las series
     by_i = {}
     for k, v in series.items():
@@ -1921,7 +1987,12 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
                   + e(" · ".join(f"{nombres.corto(k)} {fmt(y)}" for y, k in sorted(vals, key=lambda x: -x[0])))
                   + "</title></rect>" for i, vals in sorted(by_i.items()))
     leg = "".join(f"<span><i style='background:{col(k)}'></i>{e(k)}</span>" for k in series)
-    return (f"<figure class='lchart'><svg viewBox='0 0 {W} {h}' role='img' aria-label='{e(', '.join(series))}'>{grid}{zline}{lines}{ends_html}{hov}{xl}</svg>"
+    if escudos:   # la leyenda va en los escudos: abajo, solo los nombres en el mismo orden de la clasificación
+        from . import crests
+        leg = "".join(f"<span><i style='background:{col(k)}'></i>{crests.img(k, 14)}{e(k)}</span>"
+                      for k in sorted(series, key=lambda k: -series[k][-1][1]))
+    return (f"<figure class='lchart{' lc-esc' if escudos else ''}'><div class='lc-box'><svg viewBox='0 0 {W} {h}' role='img' aria-label='{e(', '.join(series))}'>"
+            f"{grid}{zline}{lines}{ends_html}{hov}{xl}</svg>{capa}</div>"
             f"<figcaption>{leg}</figcaption></figure>")
 
 
@@ -2003,7 +2074,7 @@ que se jueguen a partir de ese día. Mientras, abajo está cómo habría ido des
 <p class="lead2">Repetimos cada temporada desde 2015 usando solo lo que se sabía antes de cada partido. La línea es lo ganado o perdido, en % de lo apostado.</p>
 {line_svg(series, xl, '%', fmt=lambda v: f'{v:+.1f} %'.replace('.', ','), tips=[pd.Timestamp(m_ + '-01').strftime('%m/%Y') for m_ in months])}
 <ul class="exp">{''.join(lines_txt)}</ul>
-<p class="note">Las dos cumplen lo que prometen (aciertan lo que dicen sus porcentajes, o algo más), pero a la cuota estimada el margen de la casa se lleva la ganancia. Por eso cada tarjeta dice desde qué cuota merece la pena.</p></section>""")
+<p class="note">Las dos cumplen lo que prometen (aciertan lo que dicen sus porcentajes, o algo más), pero a la cuota estimada el margen de la casa se lleva la ganancia.</p></section>""")
     # 3. por jornada
     if R is not None and not R.empty:
         from . import jornadas
@@ -2220,7 +2291,7 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
         series = {t: [(i, float(sum(pts[t][:i + 1]))) for i in range(len(pts[t]))] for t in top}
         cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
         out.append(f"""<section><div class="sub-h"><h2>La carrera por arriba</h2></div>
-<p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 280, cols, zero=False)}</section>""")
+<p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 300, cols, zero=False, escudos=True)}</section>""")
         # 3. ataque, defensa y forma
         gf, ga, pj = {}, {}, {}
         for r in p.itertuples():
@@ -2235,7 +2306,7 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
             li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<b>{e(t)}</b><em>{fmt(val(t))}</em></li>" for i, t in enumerate(ts, 1))
             return f"<div class='box ldr'><h4>{title}</h4><ol>{li}</ol></div>"
         one = lambda v: f"{v:.1f}".replace(".", ",")
-        out.append(f"""<section><div class="sub-h"><h2>Quién marca, quién encaja y quién llega en forma</h2></div>
+        out.append(f"""<section><div class="sub-h"><h2>Goles y forma</h2></div>
 <div class="tgrid">{lst('Más goleadores (por partido)', att, lambda t: gf[t] / pj[t], one)}{lst('Menos goleados (por partido)', dfn, lambda t: ga[t] / pj[t], one)}
 {lst('En forma (puntos en los últimos 5)', hot, lambda t: form[t], str)}{lst('En crisis (puntos en los últimos 5)', cold, lambda t: form[t], str)}</div></section>""")
     return "".join(out)
@@ -2578,7 +2649,7 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
     else:
         hh = when.split(" · ")[-1] if " · " in when else "vs"
         mid_html = (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else f"<div class='hdr'>{e(hh)}</div>")
-        lh_, la_ = (pct(p[0]), pct(p[2])) if ok_p else ("", "")
+        lh_, la_ = (f"<small>Gana</small>{pct(p[0])}", f"<small>Gana</small>{pct(p[2])}") if ok_p else ("", "")
     foot_html = ""
     if foot:
         bj = []
@@ -2971,15 +3042,16 @@ def pick_of_day(prev: list) -> str:
     if config.SEGUNDA:
         x = max(up, key=lambda x: max(x[2], x[3], x[4]))
         k = int(np.argmax([x[2], x[3], x[4]]))
-        return (f"<div class='potd'><span class='pl'>Fijo de la jornada</span><span class='pv'>{e(x[0])} – {e(x[1])}: "
-                f"<b>{'1X2'[k]}</b></span><span class='pp'>{pct(max(x[2], x[3], x[4]))}</span></div>")
+        sid_ = slug(x[5]) if len(x) > 5 and x[5] else ""
+        signo = {0: f"gana {nombres.el(x[0])}", 1: "empate", 2: f"gana {nombres.el(x[1])}"}[k]
+        return (f"<a class='potd' href='#{sid_}'><span class='pl'>Fijo de la jornada</span><span class='pv'>{e(x[0])} – {e(x[1])}: "
+                f"<b>{'1X2'[k]}</b> ({e(signo)})</span><span class='pgo'>Ver el partido →</span></a>")
     b = best_bet([x[5] for x in up])
     if not b:
         return ""
-    sub = f"cuota {'' if b['real'] else 'estimada '}{_c(b['odds'])} · merece la pena desde {_c(b['fair'])}"
     return (f"<a class='potd' href='#{b['sid']}'><span class='pl'>La apuesta de la jornada</span>"
             f"<span class='pv'><b>{e(b['label'])}</b> · {e(b['home'])} – {e(b['away'])}</span>"
-            f"<span class='pp'>{pct(b['prob'])}<small>{e(sub)}</small></span></a>")
+            f"<span class='pgo'>Por qué →</span></a>")
 
 
 def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
@@ -3050,6 +3122,33 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
             + "<p class='np-foot'>La barra es lo que salió y la raya, lo que esperábamos con nuestras probabilidades. Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
 
 
+def _pid(x) -> str:
+    try:
+        return str(int(float(x)))
+    except (TypeError, ValueError):
+        return str(x)
+
+
+def jornada_actual() -> int:
+    """La jornada que se juega a continuación: la más baja que aún tenga por jugar al menos la mitad de sus partidos o
+    alguno en los próximos 3 días. Así unos aplazados sueltos de una jornada ya jugada (p. ej. tres partidos movidos a
+    un miércoles) no tapan la jornada del fin de semana, y el último partido del lunes sí sale en la suya."""
+    mds = sorted(JD)
+    if not mds:
+        return 0
+    pending = [m for m in mds if JD[m]["up"]]
+    if not pending:
+        return max(mds)
+    now = pd.Timestamp.now(tz="Europe/Madrid")
+
+    def _tz(k):
+        k = pd.Timestamp(k)
+        return k.tz_localize("Europe/Madrid") if k.tzinfo is None else k
+    cand = [m for m in pending if len(JD[m]["up"]) >= len(JD[m]["done"])
+            or min(_tz(x["ko"]) for x in JD[m]["up"]) <= now + pd.Timedelta(days=3)]
+    return min(cand or pending)
+
+
 def portada_json(md: int) -> None:
     """Resumen de la jornada para la portada común (El Laboratorio): se guarda junto a los datos de la liga."""
     import json as _json
@@ -3062,6 +3161,15 @@ def portada_json(md: int) -> None:
                     "score": list(x["score"]) if x.get("score") is not None else None,
                     "p": [float(v) for v in p] if p is not None and all(v == v for v in p) else None}
         rows = [clean(x["info"]) for x in J.get("up", []) + J.get("done", []) if x.get("info")]
+        lim = pd.Timestamp.now(tz="Europe/Madrid") + pd.Timedelta(days=10)
+        for m_, J_ in JD.items():   # partidos de otras jornadas que se juegan estos días (adelantados o aplazados)
+            if m_ == md:
+                continue
+            for x in J_.get("up", []):
+                k = pd.Timestamp(x["ko"])
+                k = k.tz_localize("Europe/Madrid") if k.tzinfo is None else k
+                if x.get("info") and k <= lim:
+                    rows.append({**clean(x["info"]), "otra": int(m_)})
         prev_done = [clean(x["info"]) for x in (JD.get(md - 1) or {}).get("done", []) if x.get("info")]
         fm = featured_match(md, J) if J else None
         pick = None
@@ -3082,16 +3190,24 @@ def portada_json(md: int) -> None:
                 d["pj"] += 1; d["dg"] += int(gf - ga); d["gf"] += int(gf); d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
                 d["form"] = (d["form"] + ("G" if gf > ga else ("E" if gf == ga else "P")))[-5:]
         table = sorted(st.values(), key=lambda d: (-d["pts"], -d["dg"], -d["gf"]))
-        scorers = []
+        scorers, assisters = [], []
         try:
             ps = db.load_table("player_stats")
             ps = ps[ps.match_id.isin(set(pl.match_id))]
-            g = ps.groupby(["player", "team"]).totalGoals.sum().sort_values(ascending=False).head(3)
-            scorers = [{"player": a, "team": b, "goals": int(v)} for (a, b), v in g.items()]
+            ps = ps.sort_values("match_id")
+            agg = ps.groupby("player_id").agg(player=("player", "last"), team=("team", "last"), goals=("totalGoals", "sum"),
+                                              assists=("goalAssists", "sum"), shots=("totalShots", "sum"), mins=("minutes", "sum"),
+                                              pj=("minutes", lambda v: int((v > 0).sum())))
+            top = agg.sort_values(["goals", "mins"], ascending=[False, True]).head(5)
+            scorers = [{"player": r.player, "team": r.team, "goals": int(r.goals), "assists": int(r.assists), "pj": int(r.pj),
+                        "shots": int(r.shots), "mpg": int(round(r.mins / r.goals)) if r.goals else None, "pid": _pid(pid)}
+                       for pid, r in top.iterrows()]
+            ta = agg.sort_values(["assists", "mins"], ascending=[False, True]).head(3)
+            assisters = [{"player": r.player, "team": r.team, "assists": int(r.assists), "pid": _pid(pid)} for pid, r in ta.iterrows()]
         except Exception:
             pass
         out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick,
-               "table": table, "scorers": scorers, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
+               "table": table, "scorers": scorers, "assisters": assisters, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
         (config.DATA_DIR / "portada.json").write_text(_json.dumps(out, ensure_ascii=False, indent=1))
     except Exception as ex:
         print(f"[portada] no se pudo guardar el resumen: {ex}")
@@ -3103,8 +3219,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     if not JD:
         return "", ""
     mds = sorted(JD)
-    pending = [m for m in mds if JD[m]["up"]]
-    default = min(pending) if pending else max(mds)
+    default = jornada_actual()
     opts = "".join(f"<option value='{m}'{' selected' if m == default else ''}>Jornada {m}</option>" for m in mds)
     portada_json(default)
     blocks = []
@@ -4180,29 +4295,14 @@ def season_svg(bt: pd.DataFrame, matches: pd.DataFrame) -> str:
     t = p.groupby(["season", "model"]).ll.mean().unstack()
     if t.empty or "blend" not in t:
         return ""
-    W, H, P = 640, 260, 46
     seasons = list(t.index)
-    lo, hi = np.nanmin(t.values) - 0.01, np.nanmax(t.values) + 0.01
-    sx = lambda i: P + i * (W - P - 20) / max(len(seasons) - 1, 1)
-    sy = lambda v: H - 34 - (v - lo) / (hi - lo) * (H - 34 - 14)
-    parts = [f"<svg viewBox='0 0 {W} {H}' width='100%' role='img' aria-label='Log-loss por temporada'>"]
-    for v in np.linspace(lo, hi, 4):
-        parts.append(f"<line x1='{P}' x2='{W - 20}' y1='{sy(v):.1f}' y2='{sy(v):.1f}' stroke='var(--line)' fill='none'/>")
-        parts.append(f"<text x='{P - 6}' y='{sy(v) + 4:.1f}' text-anchor='end'>{v:.3f}</text>")
-    for i, s in enumerate(seasons):
-        if i % 2 == 0 or i == len(seasons) - 1:
-            parts.append(f"<text x='{sx(i):.1f}' y='{H - 12}' text-anchor='middle'>{s[2:4]}/{s[5:]}</text>")
-    for model, color in (("mercado", "var(--draw)"), ("blend", "var(--accent)")):
-        if model not in t:
-            continue
-        pts = [(sx(i), sy(v)) for i, v in enumerate(t[model]) if v == v]
-        parts.append(f"<polyline points='{' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)}' fill='none' stroke='{color}' stroke-width='2.2'/>")
-        if pts:
-            parts.append(f"<circle cx='{pts[-1][0]:.1f}' cy='{pts[-1][1]:.1f}' r='4' fill='{color}'/>")
-    parts.append("</svg>")
-    legend = ("<p><span style='color:var(--accent)'>●</span> Modelo final &nbsp; "
-              "<span style='color:var(--draw)'>●</span> Mercado de apuestas (cuotas de cierre). Más bajo es mejor.</p>")
-    return "".join(parts) + legend
+    series, cols = {}, {}
+    for model, nombre, color in (("blend", "Nuestro modelo", "#2563b8"), ("mercado", "Casas de apuestas", "#6b7783")):
+        if model in t:
+            series[nombre] = [(i, float(v)) for i, v in enumerate(t[model]) if v == v]
+            cols[nombre] = color
+    labels = [f"{x[2:4]}/{x[5:]}" for x in seasons]
+    return line_svg(series, labels, "", 240, cols, zero=False, fmt=lambda v: f"{v:.3f}".replace(".", ","), tips=seasons)
 
 
 def weights_block(weights: dict) -> str:
@@ -4375,6 +4475,7 @@ JS = r"""
       home.hidden = false;
       const views = document.querySelectorAll(".view");
       let v = id.startsWith("v-") ? id.slice(2) : (window.__lastView || "jornada");
+      if (v === "modelo") v = "lectura";   // la pestaña Modelo vive ahora dentro de Lectura
       if (![...views].some(x => x.dataset.view === v)) v = "jornada";
       if (id && !id.startsWith("v-") && id !== "inicio") {      // ancla dentro de una vista
         const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
@@ -4646,6 +4747,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         if res is None:
             res = engine.predict_upcoming(days_ahead=days_ahead, store=True, lo=lo, hi=hi)
         save_snapshot(res)
+    if "target" in res and len(res["target"]):   # fecha y hora del calendario actual (la predicción pudo hacerse antes de
+        T_ = res["target"].copy()                 # que se confirmara el horario)
+        cur = matches.set_index("match_id")
+        for col in ("date", "time"):
+            if col in T_ and col in cur:
+                nuevo = T_.match_id.map(cur[col])
+                T_[col] = nuevo.where(nuevo.notna(), T_[col])
+        res["target"] = T_
     from . import analyst
     res["analyst"] = analyst.latest_pre_kickoff(matches)
     try:
@@ -4724,7 +4833,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-modelo" data-view="modelo">Modelo</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
 <div class="wrap">
 <div id="inicio">
 
@@ -4751,10 +4860,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <div class="view" data-view="lectura" hidden>
   <div class="jh"><h1>¿Leemos bien los partidos?</h1></div>
   {lectura_temporada_html()}
-</div>
-
-<div class="view" data-view="modelo" hidden>
-  <div class="jh"><h1>Modelo</h1></div>
+  <div class="jh jh2" id="porcentajes"><h1>¿Y los porcentajes?</h1></div>
   {modelo_html(groups, cal, allp, matches, bt)}
 </div>
 
@@ -4790,7 +4896,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 {details_html}
 {"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
 {site_footer("Fuentes: football-data.co.uk (resultados, estadísticas y cuotas de referencia) y openfootball (calendario). xG: Understat. "
-              "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
+              "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
 """ + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + jugadores.VISOR_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """

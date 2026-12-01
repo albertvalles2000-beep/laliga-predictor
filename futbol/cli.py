@@ -398,6 +398,7 @@ def cmd_refrescar(args):
              ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
              ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
              ("Biografías de jugadores nuevos (ESPN)", py + ["biografias"]),
+             ("Caras de jugadores nuevos (Wikimedia Commons)", py + ["caras"]),
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
@@ -464,6 +465,12 @@ def cmd_biografias(args):
     """Biografía y trayectoria (ESPN) de los jugadores de esta temporada que aún no la tengan."""
     from . import biografias
     biografias.actualizar_actuales()
+
+
+def cmd_caras(args):
+    """Caras de los jugadores nuevos: fotos libres de Wikimedia Commons (vía Wikidata), recortadas a la cara."""
+    from . import caras
+    caras.actualizar()
 
 
 def cmd_corregir_jugador(args):
@@ -788,6 +795,7 @@ def main(argv=None):
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
     s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
     s = sub.add_parser("biografias", help="de dónde viene cada jugador nuevo (ESPN)"); s.set_defaults(f=cmd_biografias)
+    s = sub.add_parser("caras", help="caras de los jugadores nuevos (fotos libres de Wikimedia Commons)"); s.set_defaults(f=cmd_caras)
     s = sub.add_parser("corregir-jugador", help="corrección a mano de la ficha de un jugador (manda sobre ESPN y Wikidata)")
     s.add_argument("jugador", help="id de ESPN (el de la ficha, #j/<id>) o parte del nombre")
     for campo, ayuda in (("nac", "nacionalidad(es), p. ej. «España y Ghana»"), ("fn", "fecha de nacimiento AAAA-MM-DD"),

@@ -132,6 +132,15 @@ Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resu
 | Mezclar lo que espera la lectura con lo que espera el modelo de mercados (tiros, córners, posesión) | Los dos aciertan parecido y se complementan. Con 70 % modelo / 30 % lectura en tiros y córners y mitad y mitad en posesión, baja el error en las dos ligas y en los dos periodos (Primera: tiros −0,3/−0,5 %, córners −0,2/−1,8 %, posesión −1,7/−2,4 %; Segunda: −0,2 a −4 %) | Sí: una sola cifra en todo el panel |
 | Corregir los goles esperados por las cuotas con el xG cruzado de la lectura | No aporta: el mejor peso es 0 (Primera, ajustado en 2022-24; en 2024-26 el log-loss del 1X2 y del más/menos 2,5 queda igual). Las cuotas ya saben lo que dice el volumen de ocasiones | No: la lectura explica cómo se juega; el goles lo pone el mercado |
 | Comprobar la presión (% de faltas en campo rival) con una binomial | La binomial prometía cumplirse un 77 % y se cumplía un 54 %: ese porcentaje varía mucho más de un partido a otro. Con una beta-binomial (concentración 6): 75,5 % previsto, 73,9 % real | Beta-binomial |
+| Tiros y córners con el recuento oficial del partido en vez del de la narración jugada a jugada | La narración de 2022-26 se deja ~20 % de los córners y ~5 % de los tiros (la de 2026-27 ya cuadra), y mezclar las dos medidas sesgaba perfiles y medias. Con el oficial, error cuadrático: Primera córners −9 % / −16,5 %, tiros −2,5 % / −1 %; Segunda −8,5 % / −0,7 % y −1,5 % / −0,3 % (2022-24 / 2024-26) | Sí |
+| Dispersión de los intervalos de tiros y córners, reajustada con el recuento oficial | Con r=10 en tiros el intervalo del 60 % prometía un 65 % y cubría un 74 %. r=15 en tiros y r=10 en córners mejoran la log-verosimilitud en 2022-24, 2024-26 y 2026-27, en las dos ligas | Sí |
+| Peso de la lectura en los tiros de Segunda | Con el recuento oficial, el mejor peso del modelo es 0,3-0,4 (no 0,7): error −0,9 % / −0,7 % | Sí, 0,4 en Segunda |
+| Cansancio (≤ 3,5 días de descanso, partido europeo antes o después), viajes de más de 800 km, lluvia, viento y calor frente a lo que esperamos | Nada estable en los dos periodos y las dos ligas (efectos de ±1-2 errores típicos que cambian de signo). Lo que parecía «cansancio europeo» era que el motor se quedaba corto con los equipos de arriba | No |
+| Corregir el nivel de la liga con lo real frente a lo esperado de las últimas jornadas | Esta temporada se tira más que nunca (Primera 13,7 tiros por equipo, frente a 12,5 y 11,9) y todo va algo corto. La corrección ayuda en 2026-27 (−2 %) pero empeora 2024-26 (+0,6 %); en Segunda, menos de 0,5 % | No (se vigila) |
+
+**Ojo con la métrica.** En recuentos sesgados hacia arriba (córners, tiros de cabeza), el error absoluto medio premia predecir la
+mediana: cualquier rebaja del 10-15 % «mejora», aunque no tenga sentido. Para lo que esperamos (una media) se usa el error
+cuadrático y, para los intervalos, la log-verosimilitud de la binomial negativa.
 
 Si una lectura choca con estas conclusiones, se escribe por qué este partido es distinto; si no hay un motivo concreto,
 manda el dato.

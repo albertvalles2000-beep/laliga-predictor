@@ -66,7 +66,8 @@ def events_on(day: pd.Timestamp, max_age_s: float | None = 1800) -> list[dict]:
         out.append({"id": e["id"], "date": pd.Timestamp(e["date"]),
                     "home": canonical(teams["home"]["team"]["displayName"]),
                     "away": canonical(teams["away"]["team"]["displayName"]),
-                    "status": e["status"]["type"]["name"], "completed": e["status"]["type"].get("completed", False)})
+                    "status": e["status"]["type"]["name"], "completed": e["status"]["type"].get("completed", False),
+                    "hora_ok": bool(c.get("timeValid", True))})
     return out
 
 

@@ -156,6 +156,18 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
                 own, opp = (hs, as_) if side == "home" else (as_, hs)
                 ownc, oppc = (hc, ac) if side == "home" else (ac, hc)
                 row.update({"tiros": own, "tiros_c": opp, "corners": ownc, "corners_c": oppc})
+            # ---- tiros y córners: recuento oficial del partido cuando lo hay. La narración de 2022-26 se deja ~20 % de
+            # los córners y ~5 % de los tiros (la de 2026-27 ya cuadra con el oficial); mezclar las dos medidas sesgaba
+            # perfiles y medias de la liga. Con el oficial, el error cuadrático frente a lo real baja en las dos ligas y
+            # en los dos periodos (Primera, córners −9 % / −16,5 %, tiros −2,5 % / −1 %; Segunda −8,5 % / −0,7 % y
+            # −1,5 % / −0,3 %; 2022-24 / 2024-26).
+            if detalle:
+                hs, as_, hc, ac = (getattr(r, x, np.nan) for x in ("hs", "as_", "hc", "ac"))
+                own, opp = (hs, as_) if side == "home" else (as_, hs)
+                ownc, oppc = (hc, ac) if side == "home" else (ac, hc)
+                for k, v in (("tiros", own), ("tiros_c", opp), ("corners", ownc), ("corners_c", oppc)):
+                    if v == v and v is not None:
+                        row[k] = float(v)
             # ---- estado del marcador: tiros y xG por 90 ganando / empatando / perdiendo
             for st, nm in ((1, "gan"), (0, "emp"), (-1, "per")):
                 mi = mins[side][st] if detalle else 0.0
@@ -317,7 +329,10 @@ def esperado(A: dict, B: dict, lm: dict, shrink: dict | None = None, lado: str |
 
 
 POS_COEF = (51.509, 0.848, -0.887)
-DISP = {"tiros": 10.0, "corners": 8.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0}   # sobredispersión (binomial negativa): r
+# sobredispersión (binomial negativa): r. Tiros y córners reajustados con el recuento oficial y lo esperado ya mezclado
+# con el modelo (log-verosimilitud mejor en 2022-24, 2024-26 y 2026-27, Primera y Segunda; con r=10 en tiros el
+# intervalo del 60 % prometía un 65 % y cubría un 74 %)
+DISP = {"tiros": 15.0, "corners": 10.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0}
 
 
 def _dist(mu: float, col: str = ""):
@@ -556,6 +571,10 @@ def resumen(L: dict) -> list[str]:
 # ajustado en 2022-24 y comprobado en 2024-26 (y al revés): tiros −0,3/−0,5 %, córners −0,2/−1,8 %, posesión −1,7/−2,4 %
 # de error medio frente a cualquiera de los dos por separado. Los dos aciertan parecido y se complementan.
 MEZCLA = {"tiros": 0.7, "corners": 0.7, "posesion": 0.5}
+# Segunda: en tiros la lectura pesa más (con el recuento oficial, mejor peso del modelo 0,3 en 2022-24 y 0,4 en
+# 2024-26; con 0,4, error cuadrático −0,9 % y −0,7 % frente a 0,7). En córners la diferencia no llega al 0,5 %.
+if config.SEGUNDA:
+    MEZCLA = {**MEZCLA, "tiros": 0.4}
 
 
 def modelo_exp(match_id: str) -> dict:
@@ -795,7 +814,8 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
         if op == "binom":   # % de faltas en campo rival: beta-binomial (varía más de un partido a otro que una binomial)
             from scipy.stats import betabinom
             p0 = c["check"][3]
-            n_ = int(getattr(R[team], "faltas_ubicadas", 0) or 0)
+            n_ = getattr(R[team], "faltas_ubicadas", 0)
+            n_ = int(n_) if n_ == n_ and n_ is not None else 0
             if p0 is None or p0 != p0 or v != v or n_ < 4:
                 continue
             Bb = betabinom(n_, max(p0, 0.01) * K_PRESION, max(1 - p0, 0.01) * K_PRESION)
@@ -872,7 +892,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 6   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 7   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
 
 
 def _tipo(p: dict, L: dict) -> str:
