@@ -3098,5 +3098,115 @@
     "final": true
    }
   ]
+ },
+ "2026-12-02": {
+  "fecha": "2026-12-02",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Real Sociedad",
+    "visitante": "Real Madrid",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Albacete",
+    "visitante": "Las Palmas",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Cartagena",
+    "visitante": "Elche",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Extremadura",
+    "visitante": "Real Betis",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Numancia",
+    "visitante": "Athletic Club",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Mirandés",
+    "visitante": "Leganés",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Almería",
+    "visitante": "Granada",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Rayo Majadahonda",
+    "visitante": "Mallorca",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Sestao",
+    "visitante": "Villarreal",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Cd Atlético Paso",
+    "visitante": "Sevilla",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Amorebieta",
+    "visitante": "Osasuna",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "R. Zaragoza",
+    "visitante": "Burgos",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Cd Coria",
+    "visitante": "Málaga",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Jaen",
+    "visitante": "Valencia",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Barcelona",
+    "visitante": "Atlético de Madrid",
+    "goles": null,
+    "final": false
+   }
+  ]
  }
 }
