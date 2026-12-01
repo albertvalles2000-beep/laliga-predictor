@@ -596,6 +596,8 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt th[aria-sort] { color: var(--navy); } .sortt th[aria-sort="descending"]::after { content: " ▾"; } .sortt th[aria-sort="ascending"]::after { content: " ▴"; }
 .sortt th.l, .sortt td.l { text-align: left; }
 .sortt td { padding: 6px 8px; border-bottom: 1px solid #edf0f3; text-align: right; white-space: nowrap; }
+a.pl { color: inherit; text-decoration: none; font-weight: 600; } a.pl:hover { color: var(--accent); text-decoration: underline; }
+.ldr li a.pl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ldr a.ldr-more { display: block; text-decoration: none; }
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
 .st-more { margin-top: 8px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); padding: 7px 14px; font: 700 12.5px var(--display); text-transform: uppercase; cursor: pointer; }
@@ -605,7 +607,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .ph-hero.lnk { cursor: pointer; } .ph-hero.lnk:hover .ph-img { filter: brightness(1.06); }
 .ph-img { position: relative; min-height: 270px; background-size: cover !important; background-position: center !important; color: #fff; display: grid; }
 .ph-hero.big .ph-img { min-height: 380px; }
-.ph-ov { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr; align-items: center; padding: 16px 20px 30px; gap: 8px; }
+.ph-ov { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr auto; align-items: center; padding: 16px 20px 30px; gap: 8px; }
 .ph-lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
 .ph-lab span { background: rgba(14,26,38,.78); padding: 4px 9px; }
 .ph-t { display: grid; justify-items: center; gap: 6px; text-align: center; }
@@ -614,6 +616,12 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .ph-t em { display: grid; justify-items: center; font: 700 19px var(--display); font-style: normal; background: rgba(14,26,38,.82); padding: 4px 10px; }
 .ph-t em small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
 .ph-mid { display: grid; justify-items: center; }
+.ph-mid .hvs { font: 700 20px var(--display); text-transform: uppercase; color: rgba(255,255,255,.85); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+.ph-pr { grid-column: 1 / -1; align-self: end; background: rgba(14,26,38,.84); padding: 10px 14px 8px; display: grid; gap: 8px; }
+.ph-bar { display: flex; gap: 3px; height: 8px; } .ph-bar i { display: block; } .ph-bar .h { background: #2563b8; } .ph-bar .d { background: #6b7783; } .ph-bar .a { background: #7c3aed; }
+.ph-pl { display: grid; grid-template-columns: 1fr 1fr 1fr; } .ph-pl span { display: grid; gap: 1px; } .ph-pl .d { text-align: center; } .ph-pl .a { text-align: right; }
+.ph-pl b { font: 700 22px/1 var(--display); color: #fff; } .ph-pl small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .06em; color: #c9d6e2; }
+.ph-pl .h small { color: #8fb4e8; } .ph-pl .a small { color: #c4a6f5; }
 .ph-mid .hsc { font: 700 50px/1 var(--display); background: var(--navy); padding: 6px 16px; } .ph-mid .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
 .ph-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
 .ph-mid .hdr small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
@@ -1771,13 +1779,15 @@ def leaders_html(matches: pd.DataFrame) -> str:
         ps = db.load_table("player_stats")
         ps = ps[ps.match_id.isin(set(played.match_id))]
         def top(col, title, unit):
-            g = ps.groupby(["player", "team"])[col].sum().sort_values(ascending=False)
-            g = g[g > 0].head(5)
+            q = ps.assign(pid=ps.player_id.fillna(ps.player)).sort_values("match_id")
+            g = q.groupby("pid").agg(player=("player", "last"), team=("team", "last"), v=(col, "sum")).sort_values("v", ascending=False)
+            g = g[g.v > 0].head(5)
             if g.empty:
                 return ""
-            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<b>{e(pl)}</b><em>{int(v)}</em></li>" for i, ((pl, t), v) in enumerate(g.items(), 1))
-            return (f"<a class='box ldr lk' href='#v-estadisticas'><h4>{title}<span>{unit}</span></h4><ol>{li}</ol>"
-                    f"<span class='ldr-more'>Todas las estadísticas →</span></a>")
+            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(x.team, 16)}<a class='pl' href='#j/{_pid(pid)}'>{e(x.player)}</a><em>{int(x.v)}</em></li>"
+                         for i, (pid, x) in enumerate(g.iterrows(), 1))
+            return (f"<div class='box ldr'><h4>{title}<span>{unit}</span></h4><ol>{li}</ol>"
+                    f"<a class='ldr-more' href='#v-estadisticas'>Todas las estadísticas →</a></div>")
         out += top("totalGoals", "Pichichi", "goles") + top("goalAssists", "Asistencias", "asist.")
     except Exception:
         pass
@@ -2180,7 +2190,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
         rows = []
         for x in agg.sort_values(["g", "a"], ascending=False).itertuples():
             tds = "".join(f"<td data-v='{getattr(x, c) or 0:.0f}'>{int(getattr(x, c) or 0)}</td>" for c, _ in cols)
-            rows.append(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<span>{e(x.player)}</span></td>"
+            rows.append(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a></td>"
                         f"<td class='l tm'>{e(x.team)}</td>{tds}</tr>")
         ths = "".join(f"<th data-k='{i + 3}'{' aria-sort=\"descending\"' if c == 'g' else ''}>{lab}</th>" for i, (c, lab) in enumerate(cols))
         teams = sorted(agg.team.unique())
@@ -2204,7 +2214,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
             ga = ga[ga.pj >= 2]
             ga["pc"] = ga.sv / (ga.sv + ga.gc).replace(0, np.nan)
             ga["g90"] = ga.gc / ga.mins * 90
-            gr = "".join(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<span>{e(x.player)}</span></td><td class='l tm'>{e(x.team)}</td>"
+            gr = "".join(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a></td><td class='l tm'>{e(x.team)}</td>"
                          f"<td data-v='{x.pj}'>{int(x.pj)}</td><td data-v='{x.sv:.0f}'>{int(x.sv)}</td><td data-v='{x.gc:.0f}'>{int(x.gc)}</td>"
                          f"<td data-v='{-x.g90:.3f}'>{num(x.g90, 2)}</td><td data-v='{(x.pc if x.pc == x.pc else 0):.3f}'>{pct(x.pc) if x.pc == x.pc else '–'}</td>"
                          f"<td data-v='{x.cs}'>{int(x.cs)}</td></tr>" for x in ga.sort_values("sv", ascending=False).itertuples())
@@ -2651,7 +2661,7 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
     else:
         hh = when.split(" · ")[-1] if " · " in when else "vs"
         mid_html = (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else f"<div class='hdr'>{e(hh)}</div>")
-        lh_, la_ = (f"<small>Gana</small>{pct(p[0])}", f"<small>Gana</small>{pct(p[2])}") if ok_p else ("", "")
+        lh_, la_ = "", ""
     foot_html = ""
     if foot:
         bj = []
@@ -2679,7 +2689,8 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
     attrs = (f' data-href="#{x["sid"]}" role="link" tabindex="0" aria-label="Ver la ficha de {e(home)} - {e(away)}"' if link else "")
     side_html = side if side is not None else ""
     return photo_hero(home, away, label, when, (f'<div class="hsc">{score[0]}<i>-</i>{score[1]}</div>' if score is not None else
-                      (f"<div class='hdr'><small>Empate</small>{pct(p[1])}</div>" if ok_p else "")), lh_, la_, side_html, attrs, link) + foot_html
+                      "<div class='hvs'>vs</div>"), lh_, la_, side_html, attrs, link,
+                      probs=tuple(p) if (score is None and ok_p) else None) + foot_html
 
 
 def _kit_defs(kh: tuple, ka: tuple, uid: str) -> str:
@@ -2998,8 +3009,16 @@ def fotos_credits() -> str:
         f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic'])})" for t, v in sorted(c.items())) + "."
 
 
+def prob_strip(home: str, away: str, p) -> str:
+    """Probabilidades del partido en una franja horizontal: barra 1-X-2 y las tres cifras a la misma altura."""
+    lab = (nombres.corto(home), "Empate", nombres.corto(away))
+    bar = "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p))
+    txt = "".join(f"<span class='{k}'><b>{100 * v:.0f} %</b><small>{e(t)}</small></span>" for k, v, t in zip(("h", "d", "a"), p, lab))
+    return f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
+
+
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
-               link: bool = False, big: bool = False) -> str:
+               link: bool = False, big: bool = False, probs=None) -> str:
     """Cabecera de partido sobre la foto real del estadio del local (o el color de su equipación si no hay foto)."""
     from . import crests, fotos
     cred = fotos.load().get(home)
@@ -3012,7 +3031,8 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
            f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
            f"<div class='ph-mid'>{mid}</div>"
-           f"<div class='ph-t'>{crests.img(away, 76)}<b>{e(away)}</b>{f'<em>{la}</em>' if la else ''}</div></div>"
+           f"<div class='ph-t'>{crests.img(away, 76)}<b>{e(away)}</b>{f'<em>{la}</em>' if la else ''}</div>"
+           f"{prob_strip(home, away, probs) if probs is not None else ''}</div>"
            f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}</div>")
     return (f"<div class='ph-hero{' lnk' if link else ''}{' big' if big else ''}{' noside' if not side else ''}'{attrs}>{img}"
             + (f"<aside class='ph-side'>{side}</aside>" if side else "") + "</div>")
