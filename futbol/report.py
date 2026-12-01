@@ -934,12 +934,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lab-top.on { opacity: 1; transform: none; pointer-events: auto; } .lab-top:hover { background: #1a3550; }
 .ap-list { margin: 12px 0; } .ap-list summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 .ap-list table td { font-size: 13px; } .ap-list table td:nth-child(4) { white-space: normal; min-width: 240px; }
-.lt-bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--line);
-  background: linear-gradient(to top, transparent calc(60% - 1px), var(--accent) calc(60% - 1px), var(--accent) 60%, transparent 60%) no-repeat 0 18px / 100% calc(100% - 18px); }
+.lt-bars { position: relative; display: flex; align-items: flex-end; gap: 6px; height: 170px; padding-top: 18px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
 .lt-b { flex: 1; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .lt-b i { display: block; width: 100%; background: var(--navy); opacity: .85; } .lt-b em { position: absolute; top: -16px; font: 700 11px var(--display); font-style: normal; color: var(--muted); }
 .lt-b small { position: absolute; bottom: -18px; font-size: 10.5px; color: var(--muted); }
-.lt-t { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 44px 34px; gap: 8px; align-items: center; padding: 5px 0; font-size: 13.5px; }
+.lt-t { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 44px 110px; gap: 8px; align-items: center; padding: 5px 0; font-size: 13.5px; }
 .lt-tb { height: 8px; background: #edf1f5; } .lt-tb i { display: block; height: 100%; background: var(--good); } .lt-t b { font: 700 14px var(--display); text-align: right; } .lt-t small { color: var(--muted); text-align: right; }
 .lt-ms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
 .lt-m { display: grid; grid-template-columns: 1fr 70px 34px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); text-decoration: none; color: var(--fg); font-size: 13px; }
@@ -984,6 +983,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-e b { font: 700 14px var(--display); } .lx-e small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 .lx-ep { grid-row: span 2; height: 8px; background: #edf1f5; } .lx-ep i { display: block; height: 100%; background: var(--navy); }
 /* Pestaña Análisis: capítulos a todo el ancho, de arriba abajo */
+.lt-b { position: relative; } .lt-b u { position: absolute; left: 2px; right: 2px; height: 2px; background: var(--fg); text-decoration: none; }
+.lt-tb { position: relative; } .lt-tb u { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--fg); text-decoration: none; }
 .axc-h { align-items: center; } .axc-h h3 { flex: 1; }
 .axc .panel { border: 0; padding: 0; background: transparent; box-shadow: none; } .axc .panel > h3:first-child { display: none; }
 .axc .surp { border: 0; padding: 0; margin: 0; background: transparent; } .axc .surp > h3 { display: none; }
@@ -3603,8 +3604,11 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
         if ev and ev["puntos"]:
             li = "".join(f"<li class='{'ok' if p['ok'] else 'ko'}'><span>{'✓' if p['ok'] else '✗'}</span>{e(p['punto'])} <small>· real: {e(p['real'])}</small></li>"
                          for p in ev["puntos"])
-            ev_html = (f"<div class='panel lx-ev'><h3>La lectura frente a lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}</h3>"
-                       f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado.</p></div>")
+            esp_ = sum(p.get("p", 0.6) for p in ev["puntos"])
+            ev_html = (f"<div class='panel lx-ev'><h3>La lectura frente a lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}"
+                       f" <span class='nd'>(esperábamos {f'{esp_:.1f}'.replace('.', ',')})</span></h3>"
+                       f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado. Lo esperado sale de nuestros propios márgenes: "
+                       f"un partido por debajo puede ser azar; muchos seguidos, no.</p></div>")
     P = {"ev": ev_html,
          "momentos": (f"<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
                       f"<div class='lx-hd'><b>{e(na)}</b><span>percentil frente a la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
@@ -3789,17 +3793,26 @@ def lectura_temporada_html() -> str:
     if D is None or D.empty:
         return "<p class='note'>Aún no hay partidos leídos esta temporada.</p>"
     nota = D.ok.mean()
-    per = D.groupby("match_id").ok.mean()
+    if "p" not in D:
+        D["p"] = np.nan
+    D["p"] = D.p.fillna(0.6)
+    esp = D.p.mean()
+    per = D.groupby("match_id").agg(ok=("ok", "mean"), p=("p", "mean"))
+    dif = 100 * (nota - esp)
     tiles = (f"<div><b>{int(D.ok.sum())}<small>/{len(D)}</small></b><span>puntos de lectura cumplidos</span></div>"
-             f"<div><b>{100 * nota:.0f} %</b><span>nota de la temporada</span></div>"
-             f"<div><b>{per.size}</b><span>partidos leídos</span></div>"
-             f"<div><b>{(per >= 0.6).mean() * 100:.0f} %</b><span>partidos bien leídos (60 % o más de sus puntos)</span></div>")
-    j = D.groupby("matchday").ok.agg(["mean", "count"])
-    bars = "".join(f"<div class='lt-b' title='Jornada {int(k)}: {100 * v:.0f} % ({int(n)} puntos)'><i style='height:{100 * v:.0f}%'></i>"
-                   f"<em>{100 * v:.0f}</em><small>J{int(k)}</small></div>" for k, (v, n) in j.iterrows())
-    t = D.groupby("tipo").ok.agg(["mean", "count"]).sort_values("mean", ascending=False)
-    rows = "".join(f"<div class='lt-t'><span>{e(k.capitalize())}</span><span class='lt-tb'><i style='width:{100 * v:.0f}%'></i></span>"
-                   f"<b>{100 * v:.0f} %</b><small>{int(n)}</small></div>" for k, (v, n) in t.iterrows())
+             f"<div><b>{100 * nota:.0f} %</b><span>nota de la temporada · esperábamos {100 * esp:.0f} %</span></div>"
+             f"<div><b class='{'pos' if dif >= 0 else 'neg'}'>{dif:+.0f}</b><span>puntos sobre lo esperado</span></div>"
+             f"<div><b>{(per.ok >= per.p).mean() * 100:.0f} %</b><span>partidos leídos igual o mejor de lo esperado</span></div>")
+    j = D.groupby("matchday").agg(v=("ok", "mean"), p=("p", "mean"), n=("ok", "count"))
+    bars = "".join(f"<div class='lt-b' title='Jornada {int(k)}: {100 * x.v:.0f} % ({int(x.n)} puntos; esperábamos {100 * x.p:.0f} %)'>"
+                   f"<i style='height:{100 * x.v:.0f}%'></i><u style='bottom:{100 * x.p:.0f}%'></u>"
+                   f"<em>{100 * x.v:.0f}</em><small>J{int(k)}</small></div>" for k, x in j.iterrows())
+    t = D.groupby("tipo").agg(v=("ok", "mean"), p=("p", "mean"), n=("ok", "count"))
+    t["d"] = t.v - t.p
+    t = t.sort_values("d", ascending=False)
+    rows = "".join(f"<div class='lt-t'><span>{e(k.capitalize())}</span><span class='lt-tb'><i style='width:{100 * x.v:.0f}%'></i>"
+                   f"<u style='left:{100 * x.p:.0f}%'></u></span><b>{100 * x.v:.0f} %</b>"
+                   f"<small>esperado {100 * x.p:.0f} % · {int(x.n)}</small></div>" for k, x in t.iterrows())
     last = D[D.matchday == D.matchday.max()]
     lis = ""
     import urllib.parse
@@ -3811,13 +3824,14 @@ def lectura_temporada_html() -> str:
         lis += (f"<a class='lt-m' href='{hr}'><span>{e(r.home)} {int(r.fthg)}-{int(r.ftag)} {e(r.away)}</span>"
                 f"<span class='lt-mb'><i style='width:{100 * okp / n:.0f}%'></i></span><b>{okp}/{n}</b></a>")
     return f"""<p class="lead2">Aquí no se mide si acertamos el resultado, sino si leímos bien <b>cómo se iba a jugar</b>: posesión,
-volumen de tiros, quién iba a dominar y los cruces que señalamos antes de cada partido. Cada punto se da por cumplido si el dato real cae
-dentro del margen que dimos (pensado para cumplirse unas 6 de cada 10 veces si la lectura es buena): una nota en torno al 60-70 % es una
-lectura honesta y bien calibrada; muy por debajo, leemos mal; muy por encima, damos márgenes demasiado anchos.</p>
+tiros de cada equipo, quién iba a tirar más y los cruces que señalamos antes de cada partido. Cada punto tiene su probabilidad de
+cumplirse según nuestros propios números (un margen pensado para 6 de cada 10 veces, que en recuentos bajos cubre algo más), así que la
+nota se compara con lo esperado: si cumplimos más de lo que esperábamos, leemos mejor de lo que creemos; si menos, nos equivocamos más
+de lo que reconocen nuestros márgenes.</p>
 <div class="np-box big4">{tiles}</div>
 <div class="dgrid"><div class="dcol"><div class="panel"><h3>Jornada a jornada</h3><div class="lt-bars">{bars}</div>
-<p class="note">La línea marca el 60 %.</p></div></div>
-<div class="dcol"><div class="panel"><h3>Qué leemos mejor y peor</h3>{rows}<p class="note">El número pequeño es cuántas veces se ha comprobado.</p></div></div></div>
+<p class="note">La raya de cada barra es lo que esperábamos esa jornada.</p></div></div>
+<div class="dcol"><div class="panel"><h3>Qué leemos mejor y peor</h3>{rows}<p class="note">La raya es lo esperado; el número pequeño, cuántas veces se ha comprobado. Arriba, lo que leemos mejor de lo que esperábamos.</p></div></div></div>
 <div class="panel"><h3>La última jornada, partido a partido</h3><div class="lt-ms">{lis}</div></div>"""
 
 
