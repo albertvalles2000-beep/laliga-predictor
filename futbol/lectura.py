@@ -418,8 +418,9 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
     return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
 
 
-def lectura(match_id: str) -> dict | None:
-    """Lectura completa de un partido (antes de que se juegue, con los datos hasta ese día)."""
+def lectura(match_id: str, once: dict | None = None) -> dict | None:
+    """Lectura completa de un partido (antes de que se juegue, con los datos hasta ese día). `once`:
+    {equipo: set(jugadores)} del once confirmado; en los ya jugados se usa el once que salió."""
     m = db.load_matches().set_index("match_id")
     if match_id not in m.index:
         return None
@@ -471,6 +472,25 @@ def lectura(match_id: str) -> dict | None:
     cx = cruces(A, B, ref, r.home, r.away, lm)
     gu = guion(A, B, r.home, r.away, lam, lm, fecha=r.date)
     gu["esperado"] = {r.home: esperado(A, B, lm), r.away: esperado(B, A, lm)}
+    # once confirmado: el xG esperado baja por los titulares habituales que no juegan
+    gu["once"] = {}
+    try:
+        if once is None and bool(r.played):
+            tit_all = _titulares()
+            once = {t: tit_all.get((match_id, t)) for t in (r.home, r.away)}
+        if once:
+            tit_all = _titulares()
+            for t in (r.home, r.away):
+                xi = once.get(t)
+                if not xi:
+                    continue
+                share, fuera = xg_ausentes(T, tit_all, t, r.date, set(xi))
+                if share > 0 and gu["esperado"][t].get("xg") == gu["esperado"][t].get("xg"):
+                    antes = gu["esperado"][t]["xg"]
+                    gu["esperado"][t]["xg"] = antes * (1 - ALFA_ONCE * share)
+                    gu["once"][t] = {"fuera": fuera, "xg_antes": antes, "xg_despues": gu["esperado"][t]["xg"]}
+    except Exception:
+        pass
     return {"match_id": match_id, "home": r.home, "away": r.away, "perfiles": perfiles, "cruces": cx[:4], "guion": gu,
             "vigilar": [c["vigilar"] for c in cx[:3]], "raw": {"A": A, "B": B}}
 
@@ -507,6 +527,9 @@ def markdown(L: dict) -> str:
         out.append(f"- {e['k']} ({_f(100 * e['p'], 0)} %): {e['texto']}")
     if L["vigilar"]:
         out.append("- Qué vigilar: " + "; ".join(L["vigilar"]) + ".")
+    for t, o in (g.get("once") or {}).items():
+        out.append(f"- Once de {t}: sin {', '.join(f'{p} ({100 * x:.0f} % del xG)' for p, x in o['fuera'][:4])}; "
+                   f"xG esperado de {_f(o['xg_antes'], 2)} a {_f(o['xg_despues'], 2)}.")
     # punto de partida de las tesis de lectura
     from scipy.stats import nbinom, poisson
     STAT = {"tiros_cabeza": "tiros_cabeza", "tiros_abp": "tiros_balon_parado", "tiros_contra": "tiros_contraataque",
@@ -694,3 +717,120 @@ def season_scores(season: str, verbose: bool = False) -> pd.DataFrame:
         if verbose:
             print(f"  evaluadas {len(todo)} lecturas nuevas")
     return have[have.tipo != "_sin_lectura"] if not have.empty else have
+
+
+# ============================================================================ perfiles según el once
+ONCE_COLS = ("xg", "tiros", "xg_c", "tiros_c", "posesion")
+K_ONCE = 6.0          # partidos «sin él» que hacen falta para fiarse a medias del efecto
+
+
+def _titulares() -> dict:
+    ps = db.load_table("player_stats")
+    ps = ps[ps.starter == 1]
+    return {k: set(g.player) for k, g in ps.groupby(["match_id", "team"])}
+
+
+def efectos_jugadores(T: pd.DataFrame, tit: dict, team: str, before, n: int = 38) -> dict:
+    """Para cada titular habitual (≥ 50 % de titularidades), cuánto cambia el juego del equipo cuando NO juega:
+    media sin él − media de todos los partidos, contraída según cuántos partidos hay sin él."""
+    g = T[(T.team == team) & (pd.to_datetime(T.date) < pd.Timestamp(before))].sort_values("date").tail(n)
+    g = g[[(mid, team) in tit for mid in g.match_id]]
+    if len(g) < 10:
+        return {}
+    starts = {}
+    for mid in g.match_id:
+        for pl in tit[(mid, team)]:
+            starts[pl] = starts.get(pl, 0) + 1
+    out = {}
+    for pl, c in starts.items():
+        rate = c / len(g)
+        if rate < 0.5:
+            continue
+        sin = g[[pl not in tit[(mid, team)] for mid in g.match_id]]
+        if len(sin) < 2:
+            continue
+        w = len(sin) / (len(sin) + K_ONCE)
+        out[pl] = {"rate": rate, "n_sin": len(sin),
+                   **{c_: float(w * (sin[c_].mean() - g[c_].mean())) for c_ in ONCE_COLS if c_ in g and sin[c_].notna().any()}}
+    return out
+
+
+def ajuste_once(T: pd.DataFrame, tit: dict, team: str, before, xi: set) -> tuple[dict, list]:
+    """Corrección del perfil por los titulares habituales que no están en el once."""
+    ef = efectos_jugadores(T, tit, team, before)
+    fuera = [pl for pl in ef if pl not in xi]
+    d = {c_: sum(ef[pl].get(c_, 0.0) for pl in fuera) for c_ in ONCE_COLS}
+    return d, fuera
+
+
+def valor_once(seasons: list[str]) -> pd.DataFrame:
+    """¿Mejora la lectura al ajustar los perfiles con el once real? Error medio con y sin ajuste."""
+    T = team_match_table()
+    tit = _titulares()
+    m = db.load_matches()
+    ids = set(m[m.season.isin(seasons) & m.played].match_id)
+    rows = []
+    for r in T[T.match_id.isin(ids) & (T.detalle == 1)].sort_values("date").itertuples():
+        xa, xb = tit.get((r.match_id, r.team)), tit.get((r.match_id, r.rival))
+        if not xa or not xb:
+            continue
+        A, B = profile(T, r.team, r.date), profile(T, r.rival, r.date)
+        if not A or not B:
+            continue
+        lm = league_means(T, r.date)
+        da, _ = ajuste_once(T, tit, r.team, r.date, xa)
+        db_, _ = ajuste_once(T, tit, r.rival, r.date, xb)
+        A2 = {**A, **{c: A[c] + da.get(c, 0) for c in ONCE_COLS if A.get(c) == A.get(c)}}
+        B2 = {**B, **{c: B[c] + db_.get(c, 0) for c in ONCE_COLS if B.get(c) == B.get(c)}}
+        e0, e1 = esperado(A, B, lm), esperado(A2, B2, lm)
+        for c in ("xg", "tiros"):
+            if getattr(r, c) == getattr(r, c):
+                rows.append({"canal": c, "real": getattr(r, c), "sin_once": e0[c], "con_once": e1[c],
+                             "cambia": abs(e1[c] - e0[c]) > 1e-9})
+        if r.posesion == r.posesion and A.get("posesion") == A.get("posesion") and B.get("posesion") == B.get("posesion"):
+            p0 = POS_COEF[0] + POS_COEF[1] * (A["posesion"] - 50) + POS_COEF[2] * (B["posesion"] - 50)
+            p1 = POS_COEF[0] + POS_COEF[1] * (A2["posesion"] - 50) + POS_COEF[2] * (B2["posesion"] - 50)
+            if r.side == "away":
+                p0, p1 = (POS_COEF[0] + POS_COEF[1] * (B["posesion"] - 50) + POS_COEF[2] * (A["posesion"] - 50),
+                          POS_COEF[0] + POS_COEF[1] * (B2["posesion"] - 50) + POS_COEF[2] * (A2["posesion"] - 50))
+                p0, p1 = 100 - p0, 100 - p1
+            rows.append({"canal": "posesion", "real": r.posesion, "sin_once": p0, "con_once": p1, "cambia": abs(p1 - p0) > 1e-9})
+    D = pd.DataFrame(rows)
+    out = D.groupby("canal").apply(lambda g: pd.Series({
+        "error_sin_once": (g.real - g.sin_once).abs().mean(), "error_con_once": (g.real - g.con_once).abs().mean(),
+        "n": len(g), "partidos_con_ajuste": int(g.cambia.sum())}))
+    out["mejora_%"] = 100 * (1 - out.error_con_once / out.error_sin_once)
+    return out.round(3)
+
+
+# ---------------------------------------------------------------------------- ajuste por once (solo xG a favor)
+ALFA_ONCE = 0.3       # parte del xG del titular ausente que NO cubre su sustituto (ajustado en 2024-25;
+                      # fuera de muestra 2025-26: error del xG esperado 0,524 frente a 0,530 sin ajuste)
+_PX: dict = {}
+
+
+def _xg_jugadores() -> pd.Series:
+    if "px" not in _PX:
+        S = db.query("SELECT match_id, team, jugador, zona, cuerpo, asistencia, situacion, resultado FROM pbp_shots")
+        S["xg"] = xg_of(S, fit_xg(S))
+        _PX["px"] = S.groupby(["match_id", "team", "jugador"]).xg.sum()
+    return _PX["px"]
+
+
+def xg_ausentes(T: pd.DataFrame, tit: dict, team: str, before, xi: set) -> tuple[float, list]:
+    """Parte del xG del equipo (últimos 38 partidos) que generan los titulares habituales (≥ 60 %) que no
+    están en el once."""
+    px = _xg_jugadores()
+    g = T[(T.team == team) & (pd.to_datetime(T.date) < pd.Timestamp(before))].sort_values("date").tail(38)
+    g = g[[(mid, team) in tit for mid in g.match_id]]
+    if len(g) < 10 or g.xg.sum() <= 0:
+        return 0.0, []
+    sh = {}
+    for mid in g.match_id:
+        for pl in tit[(mid, team)]:
+            v = sh.setdefault(pl, [0, 0.0])
+            v[0] += 1
+            v[1] += float(px.get((mid, team, pl), 0.0))
+    recientes = set().union(*[tit[(mid, team)] for mid in g.match_id.tail(8)])   # siguen en la rotación
+    fuera = [(pl, v[1] / g.xg.sum()) for pl, v in sh.items() if v[0] / len(g) >= 0.6 and pl not in xi and pl in recientes]
+    return float(sum(x for _, x in fuera)), sorted(fuera, key=lambda x: -x[1])

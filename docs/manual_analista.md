@@ -92,7 +92,24 @@ Después de cada partido se puntúa **la lectura**, no solo el resultado:
 - El objetivo a medio plazo: que la nota de lectura suba y que las probabilidades derivadas de la lectura
   mejoren el log-loss frente al mercado.
 
-## 6. Lo que este manual NO es
+## 6. Lo que ya hemos comprobado con datos (no repetir)
+
+Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resultados hasta ahora:
+
+| Idea | Resultado | Se usa |
+|---|---|---|
+| Cruzar perfiles (lo de uno × lo que concede el otro) en vez de la media de cada equipo | Mejor en tiros (4,6 %), cabeza (2,8 %), xG (2,4 %), córners y balón parado (1,5 %); igual en contraataque (Primera 2024-26) | Sí |
+| Efecto del marcador (el que pierde arriesga, el que gana se repliega) | Perdiendo ×1,20 de peligro, ganando ×0,82, medido dentro de cada partido. Con el primer gol conocido, predice mejor el resultado final (log-loss 0,768 frente a 0,782, 724 partidos) | Sí (guion) |
+| Factores del marcador propios de cada equipo frente a los de la liga | Prácticamente iguales (0,7679 frente a 0,7683): el efecto es general, no de cada equipo | Contraídos a la liga |
+| Ajustar posesión, tiros y peligro concedido según quién falta en el once (con/sin el jugador) | Empeora (5-13 %) o no cambia aunque se contraiga mucho: los partidos sin un titular se mezclan con rotaciones y contexto | No |
+| Restar al xG del equipo parte del xG de los titulares habituales que no juegan | Mejora un 1 % fuera de muestra (2025-26) con un 30 % de su parte | Sí, solo con once confirmado |
+| Contar como baja a un titular que empieza en el banquillo | Empeora el 1X2 frente a las cuotas en Primera y Segunda (2022-26) | No |
+| Ausencias de la convocatoria sobre cuotas previas | Neutro | Se mantiene |
+
+Si una lectura choca con estas conclusiones, se escribe por qué este partido es distinto; si no hay un motivo concreto,
+manda el dato.
+
+## 7. Lo que este manual NO es
 
 No es un sistema de apuestas. Las cuotas y las combinadas son una aplicación de la lectura, no su objetivo.
 Y no sustituye ver los partidos: la narración jugada a jugada da cantidad y calidad de ocasiones, pero no
