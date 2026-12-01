@@ -320,19 +320,40 @@ POS_COEF = (51.509, 0.848, -0.887)
 DISP = {"tiros": 10.0, "corners": 8.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0}   # sobredispersión (binomial negativa): r
 
 
-def poisson_ok(real: float, mu: float, cover: float = 0.6, col: str = "") -> bool:
-    """¿Cae el valor real dentro del intervalo central (60 %) esperado? Poisson, o binomial negativa en los
-    recuentos que varían más de lo que diría una Poisson (tiros, faltas, córners)."""
+def _dist(mu: float, col: str = ""):
+    """Distribución predictiva de un recuento: binomial negativa si el recuento varía más que una Poisson."""
     from scipy.stats import nbinom, poisson
+    r = DISP.get(col)
+    return nbinom(r, r / (r + mu)) if r else poisson(mu)
+
+
+def cobertura(mu: float, col: str = "", cover: float = 0.6) -> tuple[float, float, float]:
+    """Intervalo central (lo, hi) y su probabilidad exacta de contener el valor real. Con recuentos bajos, un
+    intervalo «del 60 %» de números enteros cubre más (con 0,7 de media, 0-1 cubre el 84 %): por eso cada
+    punto de la lectura lleva su probabilidad, y la nota se compara con lo esperado y no con un 60 % fijo."""
+    D = _dist(mu, col)
+    lo, hi = D.ppf((1 - cover) / 2), D.ppf(1 - (1 - cover) / 2)
+    return float(lo), float(hi), float(D.cdf(hi) - (D.cdf(lo - 1) if lo > 0 else 0.0))
+
+
+def poisson_ok(real: float, mu: float, cover: float = 0.6, col: str = "") -> bool:
+    """¿Cae el valor real dentro del intervalo central (60 %) esperado?"""
     if mu != mu or real != real or mu <= 0:
         return False
-    r = DISP.get(col)
-    if r:
-        p_ = r / (r + mu)
-        lo, hi = nbinom.ppf((1 - cover) / 2, r, p_), nbinom.ppf(1 - (1 - cover) / 2, r, p_)
-    else:
-        lo, hi = poisson.ppf((1 - cover) / 2, mu), poisson.ppf(1 - (1 - cover) / 2, mu)
+    lo, hi, _ = cobertura(mu, col, cover)
     return lo <= real <= hi
+
+
+def p_mas(mu_a: float, mu_b: float, col: str = "tiros") -> float:
+    """P(A ≥ B) con las dos distribuciones predictivas (empate cuenta como cumplido)."""
+    Da, Db = _dist(mu_a, col), _dist(mu_b, col)
+    k = np.arange(0, int(max(mu_a, mu_b) * 4 + 30))
+    return float(np.sum(Db.pmf(k) * Da.sf(k - 1)))
+
+
+POS_SD = 8.9          # error típico de la posesión prevista (mezcla con el modelo, Primera 2024-26)
+K_PRESION = 6.0       # concentración beta-binomial del % de faltas en campo rival (Primera 2023-26: la binomial
+                      # prometía cumplirse un 77 % y se cumplía un 54 %; con K=6, 75,5 % previsto y 73,9 % real)
 
 
 # ============================================================================ cruces y guion
@@ -347,7 +368,7 @@ VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cab
          "corners": ("forzar más córners de lo normal", "córners", "el balón parado", "Saca {x} por partido")}
 
 
-def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None) -> list[dict]:
+def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None, mod: dict | None = None) -> list[dict]:
     """Dónde se decide: canales en los que un equipo debería producir muy por encima de la media de la liga
     (su fuerza × la debilidad del rival) y choques de estilo. Ordenados por fuerza."""
     P = lambda prof, col: pct(ref, col, prof.get(col, np.nan))
@@ -355,6 +376,8 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
     if lm:
         for X, Y, nx, ny, ld in ((A, B, na, nb, "home"), (B, A, nb, na, "away")):
             ex = esperado(X, Y, lm, lado=ld)
+            if mod:
+                ex["corners"] = _mezcla(ex.get("corners"), mod.get("hc" if ld == "home" else "ac"), "corners")
             for f, c, nombre in CANALES:
                 if f in ("tiros", "xg"):
                     continue
@@ -484,11 +507,15 @@ def resumen(L: dict) -> list[str]:
         if xh and xa and xh == xh and xa == xa:
             hi, lo, xhi, xlo, thi, tlo = (h, a, xh, xa, th, ta) if xh >= xa else (a, h, xa, xh, ta, th)
             r = xhi / max(xlo, 0.05)
+            menos = thi < tlo - 0.5   # genera más peligro con menos tiros
             if r >= 1.4:
-                out.append(f"{N.el(hi, True)} debería generar bastante más peligro: unos {thi:.0f} tiros y {_f(xhi, 2)} de xG, "
-                           f"por {tlo:.0f} y {_f(xlo, 2)} {N.del_(lo)}.")
+                out.append(f"{N.el(hi, True)} debería generar bastante más peligro"
+                           + (f", aunque con menos tiros: {_f(xhi, 2)} de xG en {thi:.0f} tiros, por {_f(xlo, 2)} en {tlo:.0f} {N.del_(lo)}."
+                              if menos else f": unos {thi:.0f} tiros y {_f(xhi, 2)} de xG, por {tlo:.0f} y {_f(xlo, 2)} {N.del_(lo)}."))
             elif r >= 1.12:
-                out.append(f"{N.el(hi, True)} debería llegar algo más y mejor ({thi:.0f} tiros y {_f(xhi, 2)} de xG, "
+                out.append(f"{N.el(hi, True)} debería tirar menos pero con más peligro ({_f(xhi, 2)} de xG en {thi:.0f} tiros, "
+                           f"por {_f(xlo, 2)} en {tlo:.0f} {N.del_(lo)})." if menos else
+                           f"{N.el(hi, True)} debería llegar algo más y mejor ({thi:.0f} tiros y {_f(xhi, 2)} de xG, "
                            f"por {tlo:.0f} y {_f(xlo, 2)} {N.del_(lo)}).")
             else:
                 out.append(f"En ocasiones están muy parejos: unos {th:.0f} tiros {N.del_(h)} y {ta:.0f} {N.del_(a)}, con un xG casi igual "
@@ -523,6 +550,60 @@ def resumen(L: dict) -> list[str]:
         elif gana < 0.55:
             out.append("Marque quien marque primero, el partido seguirá abierto.")
     return out
+
+
+# Mezcla con el modelo de mercados (el que pone precio a tiros y córners): peso del modelo. Validado en Primera,
+# ajustado en 2022-24 y comprobado en 2024-26 (y al revés): tiros −0,3/−0,5 %, córners −0,2/−1,8 %, posesión −1,7/−2,4 %
+# de error medio frente a cualquiera de los dos por separado. Los dos aciertan parecido y se complementan.
+MEZCLA = {"tiros": 0.7, "corners": 0.7, "posesion": 0.5}
+
+
+def modelo_exp(match_id: str) -> dict:
+    """Lo que esperaba el modelo de mercados antes del partido: tiros, córners y posesión de cada lado
+    (última predicción en vivo anterior al inicio; si no la hay, la del backtest)."""
+    try:
+        q = db.query("SELECT outcome, value, run_id, created_at, kind FROM predictions WHERE match_id=? AND model='blend' "
+                     "AND market='EXP' AND outcome IN ('hs','as','hc','ac','hposs')", (match_id,))
+    except Exception:
+        return {}
+    if q.empty:
+        return {}
+    lv = q[q.kind == "live"]
+    if not lv.empty:
+        from .recap import pre_kickoff
+        lv = pre_kickoff(lv.assign(match_id=match_id), db.load_matches())
+    q = lv if not lv.empty else q[q.kind == "backtest"]
+    if q.empty:
+        return {}
+    q = q[q.run_id == q.sort_values("created_at").run_id.iloc[-1]]
+    return {k: float(v) for k, v in zip(q.outcome, q.value) if v == v}
+
+
+def _mezcla(lect, mod, col):
+    w = MEZCLA[col]
+    if mod is None or mod != mod:
+        return lect
+    if lect is None or lect != lect:
+        return mod
+    return w * mod + (1 - w) * lect
+
+
+# Parte de cada cosa que llega antes del descanso (narración jugada a jugada, Primera 2023-26)
+PRIMERA_PARTE = {"tiros": 0.451, "corners": 0.477, "tiros_cabeza": 0.441, "tiros_abp": 0.449, "tiros_contra": 0.45}
+
+
+def _vigilar(c: dict) -> str:
+    """Señal para el directo con su umbral al descanso: lo normal si la lectura va bien (≥ 50 % de que pase)."""
+    ck = c.get("check") or ()
+    if len(ck) >= 4 and ck[2] == "poisson" and ck[1] in PRIMERA_PARTE and ck[3] == ck[3]:
+        umbral = lambda D: max((k for k in range(0, 30) if D.sf(k - 1) >= 0.5), default=0)
+        k = umbral(_dist(ck[3] * PRIMERA_PARTE[ck[1]], ck[1]))
+        if k >= 1:
+            return f"{c['vigilar']}: {k} o más al descanso"
+        k = umbral(_dist(ck[3], ck[1]))   # tan pocos que al descanso no dicen nada: en el partido
+        if k >= 1:
+            return f"{c['vigilar']}: {k} o más en el partido"
+    return c["vigilar"]
 
 
 def lectura(match_id: str, once: dict | None = None) -> dict | None:
@@ -576,9 +657,19 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
         perfiles[nm]["_estado"] = {k: X.get(k) for k in ("t90_gan", "t90_emp", "t90_per", "tc90_gan", "tc90_emp", "tc90_per")}
         perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X["n"]}
     lm = league_means(T, r.date)
-    cx = cruces(A, B, ref, r.home, r.away, lm)
+    mod = modelo_exp(match_id)
+    cx = cruces(A, B, ref, r.home, r.away, lm, mod)
     gu = guion(A, B, r.home, r.away, lam, lm, fecha=r.date)
     gu["esperado"] = {r.home: esperado(A, B, lm, lado="home"), r.away: esperado(B, A, lm, lado="away")}
+    if mod:   # lo que espera el modelo de mercados, mezclado (ver MEZCLA)
+        for t, sd in ((r.home, "h"), (r.away, "a")):
+            E = gu["esperado"][t]
+            E["tiros"] = _mezcla(E.get("tiros"), mod.get(f"{sd}s"), "tiros")
+            E["corners"] = _mezcla(E.get("corners"), mod.get(f"{sd}c"), "corners")
+        gu["tiros_a"], gu["tiros_b"] = gu["esperado"][r.home]["tiros"], gu["esperado"][r.away]["tiros"]
+        if mod.get("hposs") is not None:
+            gu["posesion_a"] = _mezcla(gu["posesion_a"], mod["hposs"], "posesion")
+        gu["modelo"] = mod
     # once confirmado: el xG esperado baja por los titulares habituales que no juegan
     gu["once"] = {}
     try:
@@ -599,7 +690,7 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
     except Exception:
         pass
     return {"match_id": match_id, "home": r.home, "away": r.away, "perfiles": perfiles, "cruces": cx[:4], "guion": gu,
-            "vigilar": [c["vigilar"] for c in cx[:3]], "raw": {"A": A, "B": B}}
+            "vigilar": [_vigilar(c) for c in cx[:3]], "raw": {"A": A, "B": B}}
 
 
 def markdown(L: dict) -> str:
@@ -684,45 +775,52 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
     date = m.loc[match_id].date
     puntos = []
     g = L["guion"]
+    from scipy.stats import norm
     if g["posesion_a"] == g["posesion_a"] and R[na].posesion == R[na].posesion and R[na].posesion > 0:
         puntos.append({"punto": f"Posesión de {na} ~{_f(g['posesion_a'], 0)} % (±8)", "real": f"{_f(R[na].posesion, 0)} %",
-                       "ok": abs(R[na].posesion - g["posesion_a"]) <= 8})
+                       "ok": abs(R[na].posesion - g["posesion_a"]) <= 8, "p": float(2 * norm.cdf(8 / POS_SD) - 1)})
     for nm, esp in ((na, g["tiros_a"]), (nb, g["tiros_b"])):
-        puntos.append({"punto": f"Tiros de {nm} ~{_f(esp)}", "real": str(R[nm].tiros), "ok": poisson_ok(R[nm].tiros, esp, col="tiros")})
+        puntos.append({"punto": f"Tiros de {nm} ~{_f(esp)}", "real": str(R[nm].tiros), "ok": poisson_ok(R[nm].tiros, esp, col="tiros"),
+                       "p": cobertura(esp, "tiros")[2]})
     quien = na if g["tiros_a"] >= g["tiros_b"] else nb
     otro = nb if quien == na else na
+    ea, eb = (g["tiros_a"], g["tiros_b"]) if quien == na else (g["tiros_b"], g["tiros_a"])
     puntos.append({"punto": f"{quien} tira más que {otro}", "real": f"{R[quien].tiros}-{R[otro].tiros}",
-                   "ok": R[quien].tiros >= R[otro].tiros})
+                   "ok": R[quien].tiros >= R[otro].tiros, "p": p_mas(ea, eb)})
     for c in L["cruces"]:
         if not c.get("check"):
             continue
         team, col, op = c["check"][:3]
         v = getattr(R[team], col, np.nan)
-        if op == "binom":
-            from scipy.stats import binom
+        if op == "binom":   # % de faltas en campo rival: beta-binomial (varía más de un partido a otro que una binomial)
+            from scipy.stats import betabinom
             p0 = c["check"][3]
             n_ = int(getattr(R[team], "faltas_ubicadas", 0) or 0)
             if p0 is None or p0 != p0 or v != v or n_ < 4:
                 continue
-            lo, hi = binom.ppf(0.2, n_, p0) / n_, binom.ppf(0.8, n_, p0) / n_
+            Bb = betabinom(n_, max(p0, 0.01) * K_PRESION, max(1 - p0, 0.01) * K_PRESION)
+            lo, hi = Bb.ppf(0.2), Bb.ppf(0.8)
+            k_ = round(v * n_)
             puntos.append({"punto": f"{c['vigilar']} ~{_f(100 * p0, 0)} % de sus faltas", "real": f"{_f(100 * v, 0)} %",
-                           "ok": bool(lo <= v <= hi)})
+                           "ok": bool(lo <= k_ <= hi), "p": float(Bb.cdf(hi) - (Bb.cdf(lo - 1) if lo > 0 else 0.0))})
             continue
         if op == "poisson":
             ref = c["check"][3]
             if ref is None or ref != ref or v != v:
                 continue
             ok = poisson_ok(v, ref, col=col)
-            puntos.append({"punto": f"{c['vigilar']} ~{_f(ref)}", "real": _f(v, 0), "ok": bool(ok)})
+            puntos.append({"punto": f"{c['vigilar']} ~{_f(ref)}", "real": _f(v, 0), "ok": bool(ok), "p": cobertura(ref, col)[2]})
             continue
         ref = _team_avg(T, team, date, col)
         if ref != ref or v != v:
             continue
         ok = v >= ref if op == ">=" else v <= ref
         puntos.append({"punto": c["vigilar"], "real": f"{_f(v if not col.startswith('pct_') else 100 * v, 0 if col.startswith('pct_') else 1)}"
-                       f" (su media {_f(ref if not col.startswith('pct_') else 100 * ref, 0 if col.startswith('pct_') else 1)})", "ok": bool(ok)})
+                       f" (su media {_f(ref if not col.startswith('pct_') else 100 * ref, 0 if col.startswith('pct_') else 1)})", "ok": bool(ok),
+                       "p": 0.5})
     nota = float(np.mean([p["ok"] for p in puntos])) if puntos else np.nan
-    return {"match_id": match_id, "nota": nota, "puntos": puntos}
+    esperada = float(np.mean([p.get("p", 0.6) for p in puntos])) if puntos else np.nan
+    return {"match_id": match_id, "nota": nota, "esperada": esperada, "puntos": puntos}
 
 
 def backtest(seasons: list[str], verbose: bool = True) -> pd.DataFrame:
@@ -740,10 +838,10 @@ def backtest(seasons: list[str], verbose: bool = True) -> pd.DataFrame:
             tipo = ("posesión" if p["punto"].startswith("Posesión") else "tiros" if p["punto"].startswith("Tiros de")
                     else "quién tira más" if "tira más" in p["punto"]
                     else "cruce: " + next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), "?"))
-            rows.append({"match_id": mid, "tipo": tipo, "ok": p["ok"]})
+            rows.append({"match_id": mid, "tipo": tipo, "ok": p["ok"], "p": p.get("p", np.nan)})
     D = pd.DataFrame(rows)
     if verbose and len(D):
-        print(D.groupby("tipo").ok.agg(["mean", "count"]).round(3).to_string())
+        print(D.groupby("tipo").agg(cumplido=("ok", "mean"), esperado=("p", "mean"), n=("ok", "count")).round(3).to_string())
         print("nota media de lectura:", round(D.groupby("match_id").ok.mean().mean(), 3))
     return D
 
@@ -774,7 +872,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 5   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 6   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
 
 
 def _tipo(p: dict, L: dict) -> str:
@@ -806,17 +904,23 @@ def season_scores(season: str, verbose: bool = False) -> pd.DataFrame:
         r = played[played.match_id == mid].iloc[0]
         if not ev or not ev["puntos"]:
             rows.append({"match_id": mid, "season": season, "matchday": r.matchday, "home": r.home, "away": r.away,
-                         "tipo": "_sin_lectura", "punto": "", "real": "", "ok": np.nan, "version": LECTURA_VERSION})
+                         "tipo": "_sin_lectura", "punto": "", "real": "", "ok": np.nan, "p": np.nan, "version": LECTURA_VERSION})
             continue
         for p in ev["puntos"]:
             rows.append({"match_id": mid, "season": season, "matchday": r.matchday, "home": r.home, "away": r.away,
                          "tipo": _tipo(p, L), "punto": p["punto"], "real": p["real"], "ok": float(p["ok"]),
-                         "version": LECTURA_VERSION})
+                         "p": float(p.get("p", np.nan)), "version": LECTURA_VERSION})
     if rows:
         new = pd.DataFrame(rows)
         with db.connect() as con:
             try:
                 con.execute("DELETE FROM lectura_eval WHERE season=? AND version<>?", (season, LECTURA_VERSION))
+            except Exception:
+                pass
+            try:   # columna nueva: probabilidad de cada punto
+                cols = [x[1] for x in con.execute("PRAGMA table_info(lectura_eval)").fetchall()]
+                if cols and "p" not in cols:
+                    con.execute("ALTER TABLE lectura_eval ADD COLUMN p REAL")
             except Exception:
                 pass
             new.to_sql("lectura_eval", con, if_exists="append", index=False)

@@ -102,7 +102,10 @@ Después de cada partido se puntúa **la lectura**, no solo el resultado:
 
 - Cada afirmación del guion y cada tesis de lectura se comprueba con la estadística final y la narración
   jugada a jugada (de dónde salieron los tiros, por qué banda, en qué estado del marcador).
-- Se guarda una **nota de lectura** por partido (0-1) separada del acierto del signo.
+- Se guarda una **nota de lectura** por partido (0-1) separada del acierto del signo. Cada punto lleva además su
+  **probabilidad de cumplirse** según nuestros números (un intervalo «del 60 %» de recuentos bajos cubre más: con 0,7
+  de media, 0-1 cubre el 84 %). La nota se compara con lo esperado: por encima, leemos mejor de lo que creemos (los
+  márgenes son demasiado anchos); por debajo, nos equivocamos más de lo que reconocen nuestros números.
 - Si un tipo de afirmación falla de forma sistemática (por ejemplo, sobrestimamos el balón parado de los
   equipos pequeños), se apunta en el cuaderno y el motor lo corrige; si falla solo una vez, es ruido.
 - El objetivo a medio plazo: que la nota de lectura suba y que las probabilidades derivadas de la lectura
@@ -126,6 +129,9 @@ Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resu
 | Pesar el doble los partidos jugados en el mismo campo (casa o fuera) | Ayuda (tiros −3 a −4 %), pero menos que el factor de campo, y combinado con él empeora un poco | No |
 | Ajustar cada partido del perfil por la fuerza del rival al que se enfrentó | Igual (±0,3 %): con 19 partidos los rivales ya se compensan | No |
 | Más o menos peso a lo reciente (vida media 6 o 15 partidos) o perfil más largo (30 partidos) | Igual (±0,5 %) | Se mantiene 19 partidos, vida media 10 |
+| Mezclar lo que espera la lectura con lo que espera el modelo de mercados (tiros, córners, posesión) | Los dos aciertan parecido y se complementan. Con 70 % modelo / 30 % lectura en tiros y córners y mitad y mitad en posesión, baja el error en las dos ligas y en los dos periodos (Primera: tiros −0,3/−0,5 %, córners −0,2/−1,8 %, posesión −1,7/−2,4 %; Segunda: −0,2 a −4 %) | Sí: una sola cifra en todo el panel |
+| Corregir los goles esperados por las cuotas con el xG cruzado de la lectura | No aporta: el mejor peso es 0 (Primera, ajustado en 2022-24; en 2024-26 el log-loss del 1X2 y del más/menos 2,5 queda igual). Las cuotas ya saben lo que dice el volumen de ocasiones | No: la lectura explica cómo se juega; el goles lo pone el mercado |
+| Comprobar la presión (% de faltas en campo rival) con una binomial | La binomial prometía cumplirse un 77 % y se cumplía un 54 %: ese porcentaje varía mucho más de un partido a otro. Con una beta-binomial (concentración 6): 75,5 % previsto, 73,9 % real | Beta-binomial |
 
 Si una lectura choca con estas conclusiones, se escribe por qué este partido es distinto; si no hay un motivo concreto,
 manda el dato.
