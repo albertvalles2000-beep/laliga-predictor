@@ -291,6 +291,11 @@ def _q_jornadas() -> list[dict]:
             pr = (br or {}).get("p")
             if not pr:
                 pr = find(x["local"], x["visitante"], d)
+            if not pr and x["n"] <= 15:   # Copa u otro partido fuera de la Liga
+                try:
+                    pr = quiniela.copa_prob(x["local"], x["visitante"], d)["p"]
+                except Exception:
+                    pr = None
             signo = (br or {}).get("signo") if br else None
             if not signo and pr and x["n"] <= 14:
                 k = sorted(range(3), key=lambda i: -pr[i])
@@ -309,7 +314,12 @@ def _q_jornadas() -> list[dict]:
             rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin, "mid": mid_, "liga": liga_,
                          "href": href(x["local"], x["visitante"], d)})
         mk = next((k for k, v in asign.items() if v == d), None)
-        out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None})
+        res_ = None
+        if B is not None:
+            A_ = B.get("aciertos") or {}
+            res_ = {"apuestas": B.get("apuestas"), "dobles": B.get("dobles"), "esperados": A_.get("esperados"), "n": A_.get("n"),
+                    "al_menos": A_.get("al_menos") or {}, "pleno": (B.get("pleno") or [None])[0]}
+        out.append({"fecha": d, "filas": rows, "mia": mias.get(mk), "con_tablero": B is not None, "resumen": res_})
     return out
 
 
@@ -497,21 +507,40 @@ def jornadas_q_html() -> str:
                     mine = f"<span class='me{' y' if pok else (' n' if pok is False else '')}'>{e(mp)}</span>"
                 else:
                     mine = "<span class='me e'></span>"
+            # nuestro pronóstico: el signo (fijo o doble) y la probabilidad de acertarlo
+            pron = "<span class='pr e'></span>"
+            if not pl and r.get("signo") and r.get("p"):
+                pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
+                ok_ = (r["real"] in r["signo"]) if r["real"] and r.get("final") else None
+                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
+                        f"<b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
+            elif pl and (j.get("resumen") or {}).get("pleno"):
+                cp, pp = j["resumen"]["pleno"]
+                pron = f"<span class='pr' title='El resultado más probable del Pleno'><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>"
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
             rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
                      f"<span class='qt h'><b>{e(r['local'])}</b>{crests.img(r['local'], 22)}</span>{score}"
-                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{boxes}{mine}</{tag_}>")
+                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{pron}{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
         head = (f"<div class='tk-h'><span class='tk-logo'>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
-                f"<span class='qt a'>Visitante</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
+                f"<span class='qt a'>Visitante</span><span class='pr-h'>Pronóstico</span><span class='qbx-h'>Resultado</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
+        R_ = j.get("resumen")
+        if R_ and R_.get("esperados") is not None:
+            doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
+            resumen_html = (f"<div class='tk-pr'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
+                            f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")
+                            + (f" · 12 o más: {100 * doce:.0f} %" if doce else "")
+                            + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
+        else:
+            resumen_html = ""
         jug14 = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("final"))
         foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
 
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
-<div class="ticket">{head}{colh}{rows}{foot}</div>{mia_analisis(j)}</div>""")
+<div class="ticket">{head}{resumen_html}{colh}{rows}{foot}</div>{mia_analisis(j)}</div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
 <select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
     return nav + "".join(blocks)
@@ -594,7 +623,12 @@ def build() -> str:
 .tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
 .qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
 .qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ text-decoration: underline; }}
-.qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px 44px; }}
+.qrow {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px; }}
+.qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px 44px; }}
+.pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: #1d4f91; }}
+.pr small {{ font-size: 11px; color: var(--muted); }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
+.pr-h {{ text-align: center; }}
+.tk-pr {{ padding: 9px 18px; font-size: 14px; background: #eef4fb; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #1d4f91; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
 .qrow.qcols .qsc {{ font: inherit; color: inherit; }} .qbx-h, .me-h {{ text-align: center; }}
 .qrow.pleno {{ border-top: 2px solid var(--lae); border-bottom: 0; background: #fdf3f4; }}
@@ -613,6 +647,7 @@ def build() -> str:
 .tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}
 @media (max-width: 700px) {{ .tk-h {{ grid-template-columns: 1fr auto; }} .tk-h > span:nth-child(2) {{ grid-column: 1 / -1; grid-row: 2; }}
   .qrow, .qrow.mine {{ grid-template-columns: 28px minmax(0, 1fr) 52px minmax(0, 1fr); gap: 6px 8px; padding: 9px 10px; }}
+  .pr {{ grid-column: 2 / -1; justify-self: center; grid-template-columns: auto auto; gap: 6px; align-items: baseline; }} .pr.e {{ display: none; }}
   .qt b {{ font-size: 13.5px; }} .qt .cr {{ width: 18px; height: 18px; }} .qsc {{ font-size: 17px; }}
   .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 210px; justify-self: center; }} .me {{ grid-column: 2 / -1; width: 60px; justify-self: center; }} .qrow.qcols {{ display: none; }} }}
 @media (max-width: 600px) {{

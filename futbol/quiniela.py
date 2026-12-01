@@ -48,9 +48,30 @@ def _league_probs(liga: str) -> pd.DataFrame:
     return out.reset_index()
 
 
-def _find(probs: pd.DataFrame, home: str, away: str) -> dict | None:
-    h, a = canonical(home), canonical(away)
+def canon(name: str) -> str:
+    """Nombre canónico solo si coincide de verdad con un equipo conocido. `canonical` busca palabras clave y
+    convertiría «Rayo Majadahonda» en el Rayo Vallecano o «CD Atlético Paso» en el Atlético de Madrid."""
+    import re
+    from .teams import FD_NAMES, KNOWN, _KEYWORDS, _plain
+    n = str(name).strip()
+    if n in FD_NAMES:
+        return FD_NAMES[n]
+    p = _plain(n)
+    p2 = re.sub(r"^(cd|cf|ud|sd|rc|rcd|ad|ca|cp|club|r\.)\s+", "", p)
+    for c in KNOWN:
+        if _plain(c) in (p, p2):
+            return c
+    for kw, c in _KEYWORDS:
+        if kw in (p, p2):
+            return c
+    return n
+
+
+def _find(probs: pd.DataFrame, home: str, away: str, fecha=None) -> dict | None:
+    h, a = canon(home), canon(away)
     g = probs[(probs.home == h) & (probs.away == a)]
+    if fecha is not None and len(g):   # el mismo partido, no otro de la temporada entre los mismos equipos
+        g = g[(pd.to_datetime(g.date) - pd.Timestamp(fecha)).abs() <= pd.Timedelta(days=5)]
     if g.empty:
         return None
     g = g.sort_values("date").iloc[-1]
@@ -58,6 +79,55 @@ def _find(probs: pd.DataFrame, home: str, away: str) -> dict | None:
     tot = s.sum()
     return {"match_id": g.match_id, "liga": g.liga, "local": h, "visitante": a, "fecha": str(g.date)[:10],
             "p": [float(s[k] / tot) for k in SIGNS], "lh": float(g.lh), "la": float(g.la)}
+
+
+# Copa (o cualquier partido fuera de la Liga): regresión multinomial con la diferencia de categoría (Primera 2,
+# Segunda 1, inferior 0) y la fuerza de los equipos de Liga (puntos por partido de la temporada antes del cruce, menos
+# 1,35). Ajustada con 1.008 partidos de Copa del Rey de 2014-15 a 2026-27 (ESPN) y el resultado a los 90 minutos (si
+# hubo prórroga, empate). Validada temporada a temporada: log-loss 0,936 frente a 0,953 usando solo la categoría.
+COPA_COEF = {"1": (0.116, (0.514, 0.612, -0.501)), "2": (0.098, (-0.486, -0.431, 0.41)), "X": (-0.214, (-0.029, -0.182, 0.091))}
+NIVEL = {"1": 2, "2": 1}
+
+
+def _ppg(liga: str, team: str, fecha) -> float | None:
+    with sqlite3.connect(DBS[liga]) as con:
+        m = pd.read_sql("SELECT season, date, home, away, fthg, ftag FROM matches WHERE fthg IS NOT NULL AND (home=? OR away=?)",
+                        con, params=(team, team))
+    if m.empty:
+        return None
+    m["date"] = pd.to_datetime(m.date)
+    m = m[m.date < pd.Timestamp(fecha)]
+    cur = m[m.season == m.season.max()] if len(m) else m
+    g = cur if len(cur) >= 3 else m.sort_values("date").tail(19)
+    if len(g) < 3:
+        return None
+    pts = [3 if (r.fthg > r.ftag and r.home == team) or (r.ftag > r.fthg and r.away == team) else (1 if r.fthg == r.ftag else 0)
+           for r in g.itertuples()]
+    return float(np.mean(pts))
+
+
+def _liga_de(team: str, fecha) -> str | None:
+    """Primera («1») o Segunda («2») si el equipo juega esa liga esta temporada; si no, None (categoría inferior)."""
+    for liga in ("1", "2"):
+        with sqlite3.connect(DBS[liga]) as con:
+            s = pd.read_sql("SELECT MAX(season) s FROM matches WHERE date <= ?", con, params=(str(pd.Timestamp(fecha).date()),)).s.iloc[0]
+            n = pd.read_sql("SELECT COUNT(*) n FROM matches WHERE season=? AND (home=? OR away=?)", con, params=(s, team, team)).n.iloc[0]
+        if n:
+            return liga
+    return None
+
+
+def copa_prob(local: str, visitante: str, fecha) -> dict:
+    h, a = canon(local), canon(visitante)
+    lh, la = _liga_de(h, fecha), _liga_de(a, fecha)
+    ph = (_ppg(lh, h, fecha) if lh else None)
+    pa = (_ppg(la, a, fecha) if la else None)
+    x = (NIVEL.get(lh, 0) - NIVEL.get(la, 0), (ph - 1.35) if ph is not None else 0.0, (pa - 1.35) if pa is not None else 0.0)
+    z = {k: b + sum(c * v for c, v in zip(w, x)) for k, (b, w) in COPA_COEF.items()}
+    ex = {k: np.exp(v) for k, v in z.items()}
+    t = sum(ex.values())
+    return {"local": h, "visitante": a, "p": [float(ex[k] / t) for k in SIGNS], "copa": True,
+            "categorias": [{"1": "Primera", "2": "Segunda"}.get(lh, "inferior"), {"1": "Primera", "2": "Segunda"}.get(la, "inferior")]}
 
 
 def choose_signs(rows: list[dict], dobles: int = 4, triples: int = 0) -> None:
@@ -108,7 +178,9 @@ def build(spec: dict, dobles: int = 4, triples: int = 0) -> dict:
     probs = pd.concat([_league_probs("1"), _league_probs("2")], ignore_index=True)
     rows = []
     for i, x in enumerate(spec.get("partidos", [])[:15], 1):
-        r = _find(probs, x["local"], x["visitante"]) if not probs.empty else None
+        r = _find(probs, x["local"], x["visitante"], spec.get("fecha")) if not probs.empty else None
+        if r is None:   # fuera de la Liga (Copa): modelo de categoría y fuerza
+            r = copa_prob(x["local"], x["visitante"], spec.get("fecha") or pd.Timestamp.today())
         rows.append({"n": i, "local": x["local"], "visitante": x["visitante"], **(r or {})})
     choose_signs(rows, dobles, triples)
     ok = [r["p_acierto"] for r in rows[:14] if r.get("p_acierto")]

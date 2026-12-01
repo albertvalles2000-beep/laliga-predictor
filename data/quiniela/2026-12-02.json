@@ -1,0 +1,453 @@
+{
+ "spec": {
+  "fecha": "2026-12-02",
+  "jornada": null,
+  "fuente": null,
+  "partidos": [
+   {
+    "local": "Real Sociedad",
+    "visitante": "Real Madrid"
+   },
+   {
+    "local": "Albacete",
+    "visitante": "Las Palmas"
+   },
+   {
+    "local": "Cartagena",
+    "visitante": "Elche"
+   },
+   {
+    "local": "Extremadura",
+    "visitante": "Real Betis"
+   },
+   {
+    "local": "Numancia",
+    "visitante": "Athletic Club"
+   },
+   {
+    "local": "Mirandés",
+    "visitante": "Leganés"
+   },
+   {
+    "local": "Almería",
+    "visitante": "Granada"
+   },
+   {
+    "local": "Rayo Majadahonda",
+    "visitante": "Mallorca"
+   },
+   {
+    "local": "Sestao",
+    "visitante": "Villarreal"
+   },
+   {
+    "local": "Cd Atlético Paso",
+    "visitante": "Sevilla"
+   },
+   {
+    "local": "Amorebieta",
+    "visitante": "Osasuna"
+   },
+   {
+    "local": "R. Zaragoza",
+    "visitante": "Burgos"
+   },
+   {
+    "local": "Cd Coria",
+    "visitante": "Málaga"
+   },
+   {
+    "local": "Jaen",
+    "visitante": "Valencia"
+   },
+   {
+    "local": "Barcelona",
+    "visitante": "Atlético de Madrid"
+   }
+  ]
+ },
+ "tablero": {
+  "jornada": null,
+  "fecha": "2026-12-02",
+  "fuente": null,
+  "dobles": 4,
+  "triples": 0,
+  "apuestas": 16,
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Real Sociedad",
+    "visitante": "Real Madrid",
+    "match_id": "2026-27_RealSociedad_RealMadrid",
+    "liga": "1",
+    "fecha": "2026-12-02",
+    "p": [
+     0.19012388275130213,
+     0.18270170844392178,
+     0.6271744088047762
+    ],
+    "lh": 1.3207186804741866,
+    "la": 2.476559559350328,
+    "orden": [
+     2,
+     0,
+     1
+    ],
+    "signo": "2",
+    "p_acierto": 0.6271744088047762,
+    "tipo": "fijo"
+   },
+   {
+    "n": 2,
+    "local": "Albacete",
+    "visitante": "Las Palmas",
+    "p": [
+     0.25414476732122554,
+     0.2838948873656915,
+     0.46196034531308305
+    ],
+    "copa": true,
+    "categorias": [
+     "Segunda",
+     "Segunda"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "X2",
+    "p_acierto": 0.7458552326787746,
+    "tipo": "doble"
+   },
+   {
+    "n": 3,
+    "local": "Cartagena",
+    "visitante": "Elche",
+    "p": [
+     0.14566244079720236,
+     0.22212377079234671,
+     0.6322137884104508
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.6322137884104508,
+    "tipo": "fijo"
+   },
+   {
+    "n": 4,
+    "local": "Extremadura",
+    "visitante": "Real Betis",
+    "p": [
+     0.06137490902388001,
+     0.1841066831887063,
+     0.7545184077874137
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.7545184077874137,
+    "tipo": "fijo"
+   },
+   {
+    "n": 5,
+    "local": "Numancia",
+    "visitante": "Athletic Club",
+    "p": [
+     0.0884287058233065,
+     0.2011855089801083,
+     0.7103857851965851
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.7103857851965851,
+    "tipo": "fijo"
+   },
+   {
+    "n": 6,
+    "local": "Mirandés",
+    "visitante": "Leganés",
+    "p": [
+     0.22592137487067496,
+     0.25391181963202375,
+     0.5201668054973013
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Segunda"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "X2",
+    "p_acierto": 0.774078625129325,
+    "tipo": "doble"
+   },
+   {
+    "n": 7,
+    "local": "Almería",
+    "visitante": "Granada",
+    "p": [
+     0.4812950576415048,
+     0.2252994728096997,
+     0.2934054695487955
+    ],
+    "copa": true,
+    "categorias": [
+     "Segunda",
+     "Segunda"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7747005271903002,
+    "tipo": "doble"
+   },
+   {
+    "n": 8,
+    "local": "Rayo Majadahonda",
+    "visitante": "Mallorca",
+    "p": [
+     0.16515017239948795,
+     0.2464901078864241,
+     0.588359719714088
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Segunda"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "X2",
+    "p_acierto": 0.8348498276005121,
+    "tipo": "doble"
+   },
+   {
+    "n": 9,
+    "local": "Sestao",
+    "visitante": "Villarreal",
+    "p": [
+     0.10106476857973166,
+     0.2072041297728925,
+     0.6917311016473758
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.6917311016473758,
+    "tipo": "fijo"
+   },
+   {
+    "n": 10,
+    "local": "Cd Atlético Paso",
+    "visitante": "Sevilla",
+    "p": [
+     0.08125237994037514,
+     0.1972842982304497,
+     0.7214633218291752
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.7214633218291752,
+    "tipo": "fijo"
+   },
+   {
+    "n": 11,
+    "local": "Amorebieta",
+    "visitante": "Osasuna",
+    "p": [
+     0.1124459839094882,
+     0.21184277917577057,
+     0.6757112369147411
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.6757112369147411,
+    "tipo": "fijo"
+   },
+   {
+    "n": 12,
+    "local": "Zaragoza",
+    "visitante": "Burgos",
+    "p": [
+     0.1628166699107583,
+     0.24602295469703495,
+     0.5911603753922067
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Segunda"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.5911603753922067,
+    "tipo": "fijo"
+   },
+   {
+    "n": 13,
+    "local": "Cd Coria",
+    "visitante": "Málaga",
+    "p": [
+     0.19529132863898763,
+     0.2310700723699972,
+     0.5736385989910152
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.5736385989910152,
+    "tipo": "fijo"
+   },
+   {
+    "n": 14,
+    "local": "Jaen",
+    "visitante": "Valencia",
+    "p": [
+     0.13152666146646155,
+     0.2182680436601582,
+     0.6502052948733803
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.6502052948733803,
+    "tipo": "fijo"
+   },
+   {
+    "n": 15,
+    "local": "Barcelona",
+    "visitante": "Atlético de Madrid",
+    "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+    "liga": "1",
+    "fecha": "2026-12-02",
+    "p": [
+     0.7057334981822945,
+     0.15528649899045827,
+     0.13898000282724718
+    ],
+    "lh": 2.8150387125866527,
+    "la": 1.217728354696346,
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.7057334981822945
+   }
+  ],
+  "aciertos": {
+   "esperados": 9.757686532446032,
+   "n": 14,
+   "al_menos": {
+    "10": 0.5744862258912067,
+    "11": 0.3431626520109837,
+    "12": 0.1514164573386586,
+    "13": 0.043163410965092366,
+    "14": 0.005900721399262997
+   }
+  },
+  "faltan": [],
+  "pleno": [
+   [
+    "M-1",
+    0.1924595032191478
+   ],
+   [
+    "M-0",
+    0.1580479771838274
+   ],
+   [
+    "M-2",
+    0.11718169710036448
+   ],
+   [
+    "2-1",
+    0.08552255799546644
+   ]
+  ]
+ }
+}
