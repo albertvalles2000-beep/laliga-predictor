@@ -120,6 +120,10 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                 "wcl": clubes_wd,                                   # trayectoria de Wikidata (con cantera, filiales y cesiones)
                 "et": [] if clubes_wd else etapas(b.get("cl") or []),   # si no, la de ESPN
                 "wsel": sel_wd, "sel": [] if sel_wd else (b.get("sel") or [])}.items() if v}
+    from . import correcciones   # lo corregido a mano manda sobre ESPN y Wikidata
+    for pid, c in correcciones.cargar().items():
+        if pid in out:
+            correcciones.aplicar(out[pid], c)
     from pathlib import Path
     od = Path(out_dir) / "jugadores"
     od.mkdir(parents=True, exist_ok=True)
@@ -201,7 +205,7 @@ VISOR_JS = r"""
           <b>${cr(x.c, 20)}${esc(x.e)}</b><small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "",
             x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("")}</ol>
         ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
-        <p class="note">${wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
+        <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
       <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 2 : 1}</span><h3>En Primera y Segunda, temporada a temporada</h3></header>
         <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
         <th>Min.</th><th>Goles</th><th>Asist.</th><th>Tiros</th><th>Tarjetas</th></tr></thead><tbody>${filas}</tbody></table></div>

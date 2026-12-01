@@ -466,6 +466,43 @@ def cmd_biografias(args):
     biografias.actualizar_actuales()
 
 
+def cmd_corregir_jugador(args):
+    """Corrección a mano de la ficha de un jugador (manda sobre ESPN y Wikidata)."""
+    from . import correcciones as C
+    m = C.buscar_id(args.jugador)
+    if len(m) != 1:
+        print("Ningún jugador coincide." if not m else "Varios coinciden; usa el id:\n" + "\n".join(f"  {i} · {n} ({e})" for i, n, e in m))
+        return
+    pid, nombre, equipo = m[0]
+    todas = C.cargar()
+    if args.borrar:
+        todas.pop(pid, None)
+        C.guardar(todas)
+        print(f"Correcciones de {nombre} borradas.")
+        return
+    c = todas.get(pid, {"nombre": nombre})
+    for campo in ("nac", "fn", "lugar", "pais_nac", "cm", "wiki", "pos", "nota"):
+        v = getattr(args, campo)
+        if v not in (None, ""):
+            c[campo] = int(v) if campo == "cm" else v
+    def etapa(t):
+        p = (t.split("|") + ["", "", "", ""])[:5]
+        return {"e": p[0].strip(), "d": p[1].strip() or None, "h": p[2].strip() or None,
+                "pj": int(p[3]) if p[3].strip() else None, "gol": int(p[4]) if p[4].strip() else None}
+    if args.club:
+        c["añadir_clubes"] = c.get("añadir_clubes", []) + [etapa(t) for t in args.club]
+    if args.quitar_club:
+        c["quitar_clubes"] = sorted(set(c.get("quitar_clubes", []) + args.quitar_club))
+    if args.seleccion:
+        c["selecciones"] = [etapa(t) for t in args.seleccion]
+    if args.quitar_seleccion:
+        c["quitar_selecciones"] = sorted(set(c.get("quitar_selecciones", []) + args.quitar_seleccion))
+    todas[pid] = c
+    C.guardar(todas)
+    print(f"Guardado para {nombre} ({equipo}, id {pid}): " + json.dumps({k: v for k, v in c.items() if k != "nombre"}, ensure_ascii=False))
+    print("Se verá en la ficha al recompilar el panel.")
+
+
 def cmd_videos(args):
     """Resúmenes en vídeo nuevos de los canales oficiales de LaLiga en YouTube (feed RSS público)."""
     from . import videos
@@ -751,6 +788,18 @@ def main(argv=None):
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
     s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
     s = sub.add_parser("biografias", help="de dónde viene cada jugador nuevo (ESPN)"); s.set_defaults(f=cmd_biografias)
+    s = sub.add_parser("corregir-jugador", help="corrección a mano de la ficha de un jugador (manda sobre ESPN y Wikidata)")
+    s.add_argument("jugador", help="id de ESPN (el de la ficha, #j/<id>) o parte del nombre")
+    for campo, ayuda in (("nac", "nacionalidad(es), p. ej. «España y Ghana»"), ("fn", "fecha de nacimiento AAAA-MM-DD"),
+                         ("lugar", "lugar de nacimiento"), ("pais-nac", "país del lugar de nacimiento"), ("cm", "altura en cm"),
+                         ("wiki", "enlace a su artículo de Wikipedia"), ("pos", "puesto"), ("nota", "por qué se corrige")):
+        s.add_argument(f"--{campo}", dest=campo.replace("-", "_"), help=ayuda)
+    s.add_argument("--club", action="append", help="añade una etapa: «Equipo|desde|hasta|partidos|goles» (se puede repetir)")
+    s.add_argument("--quitar-club", action="append", help="quita las etapas de ese club (basta parte del nombre)")
+    s.add_argument("--seleccion", action="append", help="sustituye las selecciones: «Selección|desde|hasta|partidos|goles»")
+    s.add_argument("--quitar-seleccion", action="append", help="quita esa selección")
+    s.add_argument("--borrar", action="store_true", help="borra todas las correcciones de ese jugador")
+    s.set_defaults(f=cmd_corregir_jugador)
     s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
     s = sub.add_parser("publicado", help="marca los paneles actuales como publicados"); s.set_defaults(f=cmd_publicado)
     s = sub.add_parser("ingest-rapido", help="ingesta ligera (refresco)"); s.set_defaults(f=cmd_ingest_rapido)
