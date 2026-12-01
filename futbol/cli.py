@@ -467,6 +467,21 @@ def cmd_biografias(args):
     biografias.actualizar_actuales()
 
 
+def cmd_aprender(args):
+    """Diario de aprendizaje: patrones de error en lo ya comprobado (lectura y tesis), semana a semana."""
+    from . import aprendizaje as A
+    if args.resultado:
+        clave, estado, nota = args.resultado
+        A.resultado(clave, estado, nota)
+        print(f"Apuntado: {clave} → {estado}")
+        return
+    S = A.actualizar()
+    act = {k: e for k, e in S["patrones"].items() if e.get("estado") in ("nuevo", "para probar", "vigilar")}
+    print(f"Diario escrito: {A.DIARIO} · {len(act)} patrones activos")
+    for k, e in sorted(act.items(), key=lambda kv: kv[1]["estado"]):
+        print(f"  [{e['estado']}] {e['texto']}")
+
+
 def cmd_caras(args):
     """Caras de los jugadores nuevos: fotos libres de Wikimedia Commons (vía Wikidata), recortadas a la cara."""
     from . import caras
@@ -795,6 +810,9 @@ def main(argv=None):
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)
     s = sub.add_parser("videos", help="resúmenes en vídeo de los canales oficiales de LaLiga"); s.set_defaults(f=cmd_videos)
     s = sub.add_parser("biografias", help="de dónde viene cada jugador nuevo (ESPN)"); s.set_defaults(f=cmd_biografias)
+    s = sub.add_parser("aprender", help="diario de aprendizaje: patrones de error en lo ya comprobado")
+    s.add_argument("--resultado", nargs=3, metavar=("CLAVE", "ESTADO", "NOTA"), help="apunta el resultado de probar un patrón")
+    s.set_defaults(f=cmd_aprender)
     s = sub.add_parser("caras", help="caras de los jugadores nuevos (fotos libres de Wikimedia Commons)"); s.set_defaults(f=cmd_caras)
     s = sub.add_parser("corregir-jugador", help="corrección a mano de la ficha de un jugador (manda sobre ESPN y Wikidata)")
     s.add_argument("jugador", help="id de ESPN (el de la ficha, #j/<id>) o parte del nombre")

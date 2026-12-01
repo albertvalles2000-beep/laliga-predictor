@@ -13,6 +13,8 @@ partido, no cómo trabajamos.
 - `python -m futbol [--liga 2] dossier todos --dias 7` (o el que deja el prepartido) → `data/dossiers/<id>.md`.
   Léelo entero, sobre todo «Lectura por momentos del juego», «Dónde se decide», «Guion», «Números esperados por
   canal» y las probabilidades del modelo.
+- El diario de aprendizaje (`docs/diario_aprendizaje.md`): qué tipos de predicción se están cumpliendo menos (o más) de
+  lo que prometemos y qué está «para probar». Si una tesis cae en un patrón activo, ajusta su confianza en ese sentido.
 - Noticias de la semana (`data/news.json`), bajas y sanciones, y el cuaderno de lecciones (`data/cuaderno.md`, el de cada liga
   y el bloque de lecciones del dossier). Las lecciones se **aplican**; no se citan.
 - Prepartido: el once confirmado. Un titular habitual en el banquillo es **suplente**, no baja.

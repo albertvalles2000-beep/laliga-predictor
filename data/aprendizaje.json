@@ -1,0 +1,38 @@
+{
+ "patrones": {
+  "equipo|Segunda|Córdoba": {
+   "primera_vez": "2026-12-01",
+   "semanas": 1,
+   "estado": "vigilar",
+   "ultima_vez": "2026-12-01",
+   "texto": "Segunda · partidos del Córdoba: la lectura se cumple un 87 % (prometía 66 %, 60 puntos)",
+   "z": 3.4,
+   "n": 60,
+   "tipo": "equipo"
+  }
+ },
+ "semanas": [
+  {
+   "fecha": "2026-12-01",
+   "puntos": 1193,
+   "tesis": 30,
+   "lectura": {
+    "Primera": {
+     "n": 609,
+     "real": 0.6551724137931034,
+     "prev": 0.6639894832803254
+    },
+    "Segunda": {
+     "n": 584,
+     "real": 0.6472602739726028,
+     "prev": 0.6599504849172467
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7666666666666667,
+    "confianza": 0.6833333333333333
+   },
+   "patrones": 1
+  }
+ ]
+}
