@@ -5,7 +5,7 @@
   "away": "Real Betis",
   "mid": "2026-27_AtléticodeMadrid_RealBetis",
   "sid": "p-2026-27-atleticodemadrid-realbetis",
-  "ko": "2026-12-06 00:00:00",
+  "ko": "2026-12-06 21:00:00+01:00",
   "score": null,
   "p": [
    0.6014275159897143,
@@ -19,7 +19,7 @@
    "away": "Espanyol",
    "mid": "2026-27_Alavés_Espanyol",
    "sid": "p-2026-27-alaves-espanyol",
-   "ko": "2026-12-06 00:00:00",
+   "ko": "2026-12-04 21:00:00+01:00",
    "score": null,
    "p": [
     0.4777699382596467,
@@ -28,76 +28,11 @@
    ]
   },
   {
-   "home": "Athletic Club",
-   "away": "Real Madrid",
-   "mid": "2026-27_AthleticClub_RealMadrid",
-   "sid": "p-2026-27-athleticclub-realmadrid",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.16637414467466732,
-    0.1978271208349455,
-    0.6357987344903872
-   ]
-  },
-  {
-   "home": "Atlético de Madrid",
-   "away": "Real Betis",
-   "mid": "2026-27_AtléticodeMadrid_RealBetis",
-   "sid": "p-2026-27-atleticodemadrid-realbetis",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.6014275159897143,
-    0.20549610983289715,
-    0.1930763741773886
-   ]
-  },
-  {
-   "home": "Barcelona",
-   "away": "Celta de Vigo",
-   "mid": "2026-27_Barcelona_CeltadeVigo",
-   "sid": "p-2026-27-barcelona-celtadevigo",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.8083659229109402,
-    0.12334067744912539,
-    0.06829339963993442
-   ]
-  },
-  {
-   "home": "Getafe",
-   "away": "Valencia",
-   "mid": "2026-27_Getafe_Valencia",
-   "sid": "p-2026-27-getafe-valencia",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.42537473988444446,
-    0.2940979161151638,
-    0.2805273440003916
-   ]
-  },
-  {
-   "home": "Osasuna",
-   "away": "Elche",
-   "mid": "2026-27_Osasuna_Elche",
-   "sid": "p-2026-27-osasuna-elche",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.5077750816428919,
-    0.2490527018749409,
-    0.24317221648216722
-   ]
-  },
-  {
    "home": "Racing",
    "away": "Deportivo",
    "mid": "2026-27_Racing_Deportivo",
    "sid": "p-2026-27-racing-deportivo",
-   "ko": "2026-12-06 00:00:00",
+   "ko": "2026-12-05 14:00:00+01:00",
    "score": null,
    "p": [
     0.5366256955706664,
@@ -110,7 +45,7 @@
    "away": "Levante",
    "mid": "2026-27_RayoVallecano_Levante",
    "sid": "p-2026-27-rayovallecano-levante",
-   "ko": "2026-12-06 00:00:00",
+   "ko": "2026-12-05 16:15:00+01:00",
    "score": null,
    "p": [
     0.4987540858738495,
@@ -119,29 +54,94 @@
    ]
   },
   {
-   "home": "Sevilla",
-   "away": "Málaga",
-   "mid": "2026-27_Sevilla_Málaga",
-   "sid": "p-2026-27-sevilla-malaga",
-   "ko": "2026-12-06 00:00:00",
-   "score": null,
-   "p": [
-    0.6909629687817479,
-    0.1855451051217862,
-    0.12349192609646632
-   ]
-  },
-  {
    "home": "Villarreal",
    "away": "Real Sociedad",
    "mid": "2026-27_Villarreal_RealSociedad",
    "sid": "p-2026-27-villarreal-realsociedad",
-   "ko": "2026-12-06 00:00:00",
+   "ko": "2026-12-05 18:30:00+01:00",
    "score": null,
    "p": [
     0.4988281810695993,
     0.21806163273769494,
     0.2831101861927057
+   ]
+  },
+  {
+   "home": "Barcelona",
+   "away": "Celta de Vigo",
+   "mid": "2026-27_Barcelona_CeltadeVigo",
+   "sid": "p-2026-27-barcelona-celtadevigo",
+   "ko": "2026-12-05 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.8083659229109402,
+    0.12334067744912539,
+    0.06829339963993442
+   ]
+  },
+  {
+   "home": "Osasuna",
+   "away": "Elche",
+   "mid": "2026-27_Osasuna_Elche",
+   "sid": "p-2026-27-osasuna-elche",
+   "ko": "2026-12-06 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5077750816428919,
+    0.2490527018749409,
+    0.24317221648216722
+   ]
+  },
+  {
+   "home": "Athletic Club",
+   "away": "Real Madrid",
+   "mid": "2026-27_AthleticClub_RealMadrid",
+   "sid": "p-2026-27-athleticclub-realmadrid",
+   "ko": "2026-12-06 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.16637414467466732,
+    0.1978271208349455,
+    0.6357987344903872
+   ]
+  },
+  {
+   "home": "Getafe",
+   "away": "Valencia",
+   "mid": "2026-27_Getafe_Valencia",
+   "sid": "p-2026-27-getafe-valencia",
+   "ko": "2026-12-06 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.42537473988444446,
+    0.2940979161151638,
+    0.2805273440003916
+   ]
+  },
+  {
+   "home": "Atlético de Madrid",
+   "away": "Real Betis",
+   "mid": "2026-27_AtléticodeMadrid_RealBetis",
+   "sid": "p-2026-27-atleticodemadrid-realbetis",
+   "ko": "2026-12-06 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.6014275159897143,
+    0.20549610983289715,
+    0.1930763741773886
+   ]
+  },
+  {
+   "home": "Sevilla",
+   "away": "Málaga",
+   "mid": "2026-27_Sevilla_Málaga",
+   "sid": "p-2026-27-sevilla-malaga",
+   "ko": "2026-12-07 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.6909629687817479,
+    0.1855451051217862,
+    0.12349192609646632
    ]
   }
  ],
@@ -485,18 +485,73 @@
   {
    "player": "Raphinha",
    "team": "Barcelona",
-   "goals": 18
+   "goals": 18,
+   "assists": 3,
+   "pj": 13,
+   "shots": 46,
+   "mpg": 55,
+   "pid": "231050"
   },
   {
    "player": "Kylian Mbappé",
    "team": "Real Madrid",
-   "goals": 14
+   "goals": 14,
+   "assists": 3,
+   "pj": 14,
+   "shots": 73,
+   "mpg": 90,
+   "pid": "231388"
   },
   {
    "player": "Yassir Zabiri",
    "team": "Racing",
-   "goals": 12
+   "goals": 12,
+   "assists": 0,
+   "pj": 14,
+   "shots": 39,
+   "mpg": 82,
+   "pid": "390389"
+  },
+  {
+   "player": "Lamine Yamal",
+   "team": "Barcelona",
+   "goals": 11,
+   "assists": 11,
+   "pj": 14,
+   "shots": 78,
+   "mpg": 107,
+   "pid": "362150"
+  },
+  {
+   "player": "Ante Budimir",
+   "team": "Osasuna",
+   "goals": 9,
+   "assists": 0,
+   "pj": 14,
+   "shots": 38,
+   "mpg": 122,
+   "pid": "207288"
   }
  ],
- "updated": "2026-12-01T14:00:41.048670+01:00"
+ "assisters": [
+  {
+   "player": "Lamine Yamal",
+   "team": "Barcelona",
+   "assists": 11,
+   "pid": "362150"
+  },
+  {
+   "player": "Javi Hernandez",
+   "team": "Espanyol",
+   "assists": 6,
+   "pid": "367946"
+  },
+  {
+   "player": "Mariano Díaz",
+   "team": "Alavés",
+   "assists": 5,
+   "pid": "198832"
+  }
+ ],
+ "updated": "2026-12-01T15:16:16.654247+01:00"
 }
