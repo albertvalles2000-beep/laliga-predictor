@@ -432,7 +432,10 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
     }
     try:   # lectura por momentos del juego (motor futbol/lectura.py, método en docs/manual_analista.md)
         from . import lectura as _lec
-        D["lectura"] = _lec.markdown(_lec.lectura(match_id))
+        once_conf = None
+        if lu:   # once confirmado (ESPN): la lectura descuenta el xG de los titulares habituales que no juegan
+            once_conf = {t: {x["jugador"] for x in D["once"].get(t, []) if x.get("jugador")} for t in (r.home, r.away)}
+        D["lectura"] = _lec.markdown(_lec.lectura(match_id, once=once_conf))
     except Exception as ex:
         D["lectura"] = f"(lectura no disponible: {ex})"
     return D, render(D)
