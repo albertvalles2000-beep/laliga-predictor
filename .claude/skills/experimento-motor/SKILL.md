@@ -14,6 +14,10 @@ Del diario de aprendizaje (`docs/diario_aprendizaje.md`, sección «Para probar�
 semanas o más. Al terminar la prueba se apunta el resultado allí, además de en el manual:
 `python -m futbol aprender --resultado "<clave>" adoptado|descartado "<cifras de la prueba>"`.
 No se corrige a un equipo concreto con sus errores pasados: probado en las dos ligas, empeora (sección 6 del manual).
+También del diario: «Por qué fallamos» (las causas `lectura` y las previsibles que se repiten pasan a «para
+probar» cuando hay cuatro o más en cuatro semanas) y «Lo que dicen fuera» (si una fuente nos gana con claridad cuando
+discrepamos, se estudia qué información usa que no tenemos). Las causas `marcador` y `azar` no son ideas: el motor ya
+promete fallar esa parte, y la calibración global dice si lo cumple.
 
 ## 1. Antes de escribir código
 

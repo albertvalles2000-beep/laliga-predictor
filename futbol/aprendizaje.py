@@ -127,6 +127,11 @@ def actualizar(hoy: str | None = None) -> dict:
     hoy = hoy or pd.Timestamp.now(tz="Europe/Madrid").strftime("%Y-%m-%d")
     S = _cargar()
     P, res = patrones()
+    try:
+        from . import fuera
+        P += fuera.patrones()          # causas de fallo que se repiten y fuentes de fuera que nos ganan
+    except Exception as ex:
+        print("Aviso: no pude leer lo de fuera:", ex)
     vistos = set()
     for p in P:
         k = p["clave"]
@@ -178,6 +183,7 @@ def escribir(S: dict) -> None:
             t = u["tesis_resumen"]
             lin.append(f"- Tesis de las previas: se cumplen un {100 * t['acierto']:.0f} % con una confianza media del {100 * t['confianza']:.0f} %.")
         lin.append("")
+    lin += _fuera_md()
     for est in orden:
         xs = [(k, e) for k, e in pt.items() if e.get("estado") == est]
         if not xs:
@@ -191,3 +197,41 @@ def escribir(S: dict) -> None:
     txt = re.sub(r"(\d)\.(\d)", r"\1,\2", "\n".join(lin).replace("`", "§"))   # decimales con coma (no en las claves)
     txt = re.sub(r"§([^§]*)§", lambda m: "`" + m.group(1).replace(",", ".") + "`", txt)
     DIARIO.write_text(txt, encoding="utf-8")
+
+
+def _fuera_md() -> list[str]:
+    """Secciones del diario con lo que viene de fuera: por qué fallamos y qué decían otros."""
+    try:
+        from . import fuera
+        C, O = fuera.causas_resumen(), fuera.comparar()
+    except Exception:
+        return []
+    lin = []
+    if C.get("n"):
+        lin += ["## Por qué fallamos (causas apuntadas tras leer crónicas)", "",
+                f"{C['n']} fallos explicados ({C['recientes']} en las últimas cuatro semanas); "
+                f"{100 * C['previsibles']:.0f} % se podían haber visto con lo que se sabía antes del partido.", "",
+                "| Causa | Total | Últimas 4 semanas | ¿Previsible? |", "|---|---|---|---|"]
+        for t in C["tabla"]:
+            lin.append(f"| {t['descripcion'].split(':')[0]} | {t['total']} | {t['recientes']} | {'sí' if t['previsible'] else 'no'} |")
+        if C.get("lectura"):
+            lin += ["", "Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):"]
+            lin += [f"- {x['fecha']} {x['partido']}: {x['causa']}" for x in C["lectura"]]
+        lin += ["", "Últimas causas apuntadas:"] + [f"- {x['fecha']} {x['partido']} · {x['categoria']}: {x['causa']}" for x in C["ultimas"]]
+        lin.append("")
+    if O.get("fuentes"):
+        lin += ["## Lo que dicen fuera (pronósticos apuntados antes del partido)", "",
+                "| Fuente | Partidos | Aciertan el signo | Nosotros, mismos partidos | Desacuerdos: razón ellos / nosotros |",
+                "|---|---|---|---|---|"]
+        for f in O["fuentes"]:
+            lin.append(f"| {f['fuente']} | {f['n']} | {100 * f['aciertan']:.0f} % | {100 * f['nosotros']:.0f} % | "
+                       f"{f['razon_ellos']} / {f['razon_nosotros']} de {f['desacuerdos']} |")
+        if O.get("desacuerdos"):
+            lin += ["", "Últimos desacuerdos:"]
+            for x in O["desacuerdos"]:
+                arg = f" ({'; '.join(x['argumentos'])})" if x.get("argumentos") else ""
+                quien = "ellos" if x["ellos"] == x["real"] else ("nosotros" if x["nosotros"] == x["real"] else "nadie")
+                lin.append(f"- {x['fecha']} {x['partido']}: {x['fuente']} {x['ellos']}, nosotros {x['nosotros']}, salió {x['real']} "
+                           f"→ acertó {quien}{arg}")
+        lin.append("")
+    return lin

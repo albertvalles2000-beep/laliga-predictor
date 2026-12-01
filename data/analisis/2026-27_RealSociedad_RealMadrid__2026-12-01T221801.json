@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl Madrid llega a Anoeta como favorito aunque sin Bellingham ni Konaté. La Real tendrá algo menos el balón y le costará pisar el área: tira mucho desde lejos y el Madrid concede poco y casi siempre lejos de su portería. El peligro del Madrid saldrá de su volumen dentro del área y del balón parado; si marca primero, lo normal es que lo cierre.\n\n## La actualidad\nLa Real atraviesa su peor racha del curso: tres derrotas seguidas (3-2 en Santander, ante el Crystal Palace en la Europa League y 2-4 con el Sevilla en Anoeta). Encaja 2,1 goles por partido en los diez últimos y concede ocasiones muy claras. No tendrá a Aramburu, sancionado por acumulación de amarillas. Óskarsson, su delantero más goleador, no se entrenó el lunes y es duda; Zubeldia ya trabaja con el grupo.\n\nEl Madrid perdió el sábado con el Alavés (1-2) y cortó una racha de diez victorias. Bellingham cumple sanción por la roja de aquel partido, después de que el Comité desestimara el recurso, y Konaté es baja por una lesión en el sóleo. Mourinho cambia mucho el once: solo lo ha repetido una vez en Liga. El Madrid llega con un día más de descanso.\n\n## Dónde se decide\n- **El área de la Real.** El Madrid es de los que más rematan de la liga (17,7 tiros por partido, siete de cada diez desde dentro del área) y la Real concede 14,4 tiros y ocasiones de mucha calidad: 1,72 de xG en contra por partido, de lo más alto de la liga.\n- **Los tiros lejanos de la Real.** Casi cuatro de cada diez tiros de la Real salen desde fuera del área, y el Madrid apenas concede remates de cabeza ni ocasiones claras. El peligro local dependerá de los disparos de lejos y de Guedes por la izquierda, que recibe dos faltas por partido: su duelo con Trent es el de más riesgo de tarjeta.\n- **El balón parado del Madrid.** Saca 6,6 córners por partido y es de los que más peligro generan a balón parado; la Real concede cinco córners por partido.\n\n## Cómo puede ir\n- **Si marca primero el Madrid**, que es lo más probable, lo normal es que lo cierre. Por delante suele bajar el ritmo y ceder el balón, y la Real, por detrás, sube su volumen: 16,7 tiros por 90 minutos cuando va perdiendo.\n- **Si marca primero la Real**, ni así sería favorita: lo más probable es que el Madrid empate o remonte.\n- Se esperan goles: casi cuatro entre los dos, y un 0-0 es muy improbable. Un Madrid sin tiros a puerta al descanso sería la primera señal de que el partido va por otro camino.\n\n## Dónde puede fallar\n- **El once de Mourinho.** Contra el Alavés las rotaciones le salieron mal; un once con muchos suplentes rebajaría el volumen y el peligro del Madrid.\n- **Óskarsson.** Si no juega, la Real pierde a su rematador (0,54 goles por 90 minutos) y su ataque dependerá todavía más del tiro lejano.\n- **Un partido roto.** La Real generó 20 tiros ante el Sevilla pese a perder; si el partido se abre, puede haber más ocasiones locales de las que sugiere su mala racha.",
+  "tesis": [
+    {
+      "texto": "El Madrid rematará al menos 14 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.66,
+      "p_modelo": 0.6849
+    },
+    {
+      "texto": "La Real hará al menos 11 tiros",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.74,
+      "p_modelo": 0.7729
+    },
+    {
+      "texto": "La Real tendrá como mucho el 52 % del balón",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 52,
+      "confianza": 0.62,
+      "p_modelo": 0.7524
+    },
+    {
+      "texto": "Como mucho el 65 % de los tiros de la Real saldrán de dentro del área: el Madrid la obligará a tirar de lejos",
+      "stat": "pct_tiros_area_local",
+      "op": "<=",
+      "valor": 65,
+      "confianza": 0.6,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid sacará al menos 5 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.58,
+      "p_modelo": 0.5965
+    },
+    {
+      "texto": "El Madrid marcará al menos dos goles",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": 0.7079
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.68,
+      "p_modelo": 0.7071
+    }
+  ],
+  "match_id": "2026-27_RealSociedad_RealMadrid",
+  "created_at": "2026-12-01T22:18:01.430850+00:00",
+  "sha256": "6a6fe444d66409e3b54577766bb1589af02bd42db431058830f8f5a3af5938ff"
+}

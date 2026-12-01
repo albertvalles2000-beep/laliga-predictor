@@ -482,6 +482,65 @@ def cmd_aprender(args):
         print(f"  [{e['estado']}] {e['texto']}")
 
 
+def cmd_opinion(args):
+    """Apunta lo que dice un medio u otro modelo de un partido (pronóstico y argumentos, resumidos con palabras propias)."""
+    from . import fuera
+    probs = [float(x.replace(",", ".")) for x in args.probs] if args.probs else None
+    try:
+        o = fuera.opinion(args.partido, args.fuente, args.url or "", args.signo, args.marcador, probs, args.argumento, args.tipo)
+    except ValueError as ex:
+        print(ex)
+        return
+    print(f"Apuntado: {o['fuente']} · {o['partido']} · signo {o['signo'] or '—'}"
+          + ("" if o["antes_del_inicio"] else " · OJO: después del inicio, no cuenta para comparar"))
+
+
+def cmd_causa(args):
+    """Apunta por qué falló un punto de un partido ya jugado (tras leer crónicas)."""
+    from . import fuera
+    try:
+        c = fuera.causa(args.partido, args.punto, args.categoria, args.texto, args.fuente, args.previsible)
+    except ValueError as ex:
+        print(ex)
+        return
+    print(f"Apuntado: {c['partido']} · {c['clave']} → {c['categoria']} (previsible: {c['previsible']})")
+
+
+def cmd_por_explicar(args):
+    """Partidos recientes con los puntos importantes que fallaron, y cuáles tienen ya su causa apuntada."""
+    from . import fuera
+    P = fuera.por_explicar(args.dias)
+    if not P:
+        print("No hay partidos jugados en esos días.")
+        return
+    falta = 0
+    for x in P:
+        pend = [p for p in x["puntos"] if not p["hecha"]]
+        falta += len(pend)
+        estado = "sin fallos importantes" if not x["puntos"] else (f"{len(pend)} por explicar" if pend else "todo explicado")
+        print(f"{x['fecha']} {x['partido']} {x['marcador']}: {estado}")
+        for p in x["puntos"]:
+            print(f"   [{'hecho' if p['hecha'] else 'falta'}] {p['clave']} · {p['texto']}")
+    print(f"\nCategorías: " + ", ".join(fuera.CATEGORIAS) + f"\nPor explicar: {falta}")
+
+
+def cmd_prensa(args):
+    """Lo que publicó la prensa sobre un partido (feeds recogidos): previas, pronósticos, bajas, crónicas, polémicas."""
+    from . import fuera
+    try:
+        r, xs = fuera.prensa(args.partido, args.antes, args.despues)
+    except ValueError as ex:
+        print(ex)
+        return
+    print(f"{r.home} - {r.away} ({r.date:%d/%m}) · {len(xs)} piezas (primero las que nombran a los dos)")
+    for x in xs[:args.max]:
+        print(f"- [{x['momento']}] {x['fecha']} {x['fuente']}: {x['titulo']}")
+        if x["entradilla"]:
+            print(f"    {x['entradilla']}")
+        if x["enlace"]:
+            print(f"    {x['enlace']}")
+
+
 def cmd_caras(args):
     """Caras de los jugadores nuevos: fotos libres de Wikimedia Commons (vía Wikidata), recortadas a la cara."""
     from . import caras
@@ -814,6 +873,22 @@ def main(argv=None):
     s.add_argument("--resultado", nargs=3, metavar=("CLAVE", "ESTADO", "NOTA"), help="apunta el resultado de probar un patrón")
     s.set_defaults(f=cmd_aprender)
     s = sub.add_parser("caras", help="caras de los jugadores nuevos (fotos libres de Wikimedia Commons)"); s.set_defaults(f=cmd_caras)
+    s = sub.add_parser("opinion", help="apunta el pronóstico y los argumentos de un medio u otro modelo (antes del partido)")
+    s.add_argument("partido"); s.add_argument("--fuente", required=True); s.add_argument("--url")
+    s.add_argument("--signo", choices=["1", "X", "2", "x"]); s.add_argument("--marcador")
+    s.add_argument("--probs", nargs=3, metavar=("P1", "PX", "P2"), help="si la fuente publica probabilidades (suman 1)")
+    s.add_argument("--argumento", action="append", help="un argumento resumido con palabras propias (se puede repetir)")
+    s.add_argument("--tipo", default="previa", choices=["previa", "modelo", "contexto"]); s.set_defaults(f=cmd_opinion)
+    s = sub.add_parser("causa", help="apunta por qué falló un punto de un partido jugado (tras leer crónicas)")
+    s.add_argument("partido"); s.add_argument("--punto", required=True, help="clave de por-explicar: resultado, lectura|…, tesis|n")
+    s.add_argument("--categoria", required=True); s.add_argument("--texto", required=True)
+    s.add_argument("--fuente", action="append", help="URL de la crónica o dato que lo explica (se puede repetir)")
+    s.add_argument("--previsible", choices=["si", "no", "en-parte"]); s.set_defaults(f=cmd_causa)
+    s = sub.add_parser("prensa", help="titulares y entradillas de prensa sobre un partido (antes y después)")
+    s.add_argument("partido"); s.add_argument("--antes", type=int, default=4); s.add_argument("--despues", type=int, default=3)
+    s.add_argument("--max", type=int, default=25); s.set_defaults(f=cmd_prensa)
+    s = sub.add_parser("por-explicar", help="fallos importantes de los partidos recientes y si tienen causa apuntada")
+    s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_por_explicar)
     s = sub.add_parser("corregir-jugador", help="corrección a mano de la ficha de un jugador (manda sobre ESPN y Wikidata)")
     s.add_argument("jugador", help="id de ESPN (el de la ficha, #j/<id>) o parte del nombre")
     for campo, ayuda in (("nac", "nacionalidad(es), p. ej. «España y Ghana»"), ("fn", "fecha de nacimiento AAAA-MM-DD"),

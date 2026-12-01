@@ -1,0 +1,48 @@
+{
+  "previa": "## Planteamiento esperado\nPartido de mitad baja: Osasuna (11.º) no gana fuera, pero en casa es sólido; el Elche (19.º) ha sumado un punto en sus cuatro últimos y viene de perder 2-3 con el Atlético. Osasuna juega directo y con centros (21,5 por partido); el Elche quiere el balón (52 %).\n\n## Bajas\nSin sanciones. Lemar (Elche) evitó una lesión grave, pero su presencia es dudosa.\n\n## Claves\n1. **Partido equilibrado y cerrado.** El modelo ve a Osasuna favorito por la mínima y espera 2,6 goles; más de 2,5 está a cara o cruz. Los cinco últimos enfrentamientos: cuatro empates y un 2-1.\n2. **El Elche tendrá más el balón.** El modelo espera un 46 % para Osasuna.\n3. **Faltas y tarjetas.** Osasuna hace 15 faltas por partido: el modelo espera 27 faltas y 5,1 tarjetas.\n\n## Dónde puede fallar\nEl historial de empates es corto y antiguo, y el empate es improbable. No hay un motivo concreto para apartarse del modelo.",
+  "tesis": [
+    {
+      "texto": "No habrá más de 3 goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.73,
+      "p_modelo": 0.7204
+    },
+    {
+      "texto": "Al menos 24 faltas entre los dos",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 24,
+      "confianza": 0.74,
+      "p_modelo": 0.7587
+    },
+    {
+      "texto": "Osasuna no superará el 51 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 51,
+      "confianza": 0.69,
+      "p_modelo": 0.7467
+    },
+    {
+      "texto": "Al menos 4 tarjetas en total",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7281
+    },
+    {
+      "texto": "Osasuna hará al menos 3 tiros a puerta",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8558
+    }
+  ],
+  "match_id": "2026-27_Osasuna_Elche",
+  "created_at": "2026-12-01T22:06:17.485378+00:00",
+  "sha256": "aabb633f9eab74250953eb2d3d74b734143a97a911d50710b4e66b9f9da74001"
+}

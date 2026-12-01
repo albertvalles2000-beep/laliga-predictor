@@ -122,7 +122,7 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer, nivel_p, fav_txt, fuerza
     from . import crests as _cr
     import html
     e = html.escape
@@ -156,8 +156,10 @@ def build() -> str:
                 M = model(df, x.date)
                 ph, pd_, pa, lh, la = probs(M, x.home, x.away) if M else (np.nan,) * 5
                 k = int(np.argmax([ph, pd_, pa])) if M else -1
-                mid = "<span class='ox'>" + "".join(f"<span class='o{' on' if i == k else ''}'><small>{lab}</small>{pct(v) if v == v else ''}</span>"
-                                                    for i, (lab, v) in enumerate(zip("1X2", (ph, pd_, pa)))) + "</span>"
+                pp = (ph, pd_, pa)
+                fz = f" f{fuerza(pp)}" if M else ""
+                mid = (f"<span class='ox' title='{e(fav_txt(pp, x.home, x.away)) if M else ''}'>"
+                       + "".join(f"<span class='o{' on' + fz if i == k else ''}'>{lab}</span>" for i, lab in enumerate("1X2")) + "</span>")
             out += (f"<a class='fx lk{' done' if played else ''}' href='#f-{x.id}'><span class='tm'>{x.date:%H:%M}</span>"
                     f"<span class='tq h'><span class='nm'><b>{e(x.home)}</b>{form(x.home, x.date)}</span>{img(x.home, 24)}</span>"
                     f"<span class='mid'>{mid}</span>"
@@ -241,8 +243,9 @@ def build() -> str:
             when = "Final · " + when
             lh_ = la_ = ""
         else:
-            midh = f"<div class='hdr'><small>Empate</small>{pct(pd_)}</div>" if ok else f"<div class='hdr'>{x.date:%H:%M}</div>"
-            lh_, la_ = (pct(ph), pct(pa)) if ok else ("", "")
+            midh = f"<div class='hdr'>{x.date:%H:%M}</div>"
+            kf = int(np.argmax([ph, pd_, pa])) if ok else -1
+            lh_, la_ = ("Favorita" if kf == 0 else "", "Favorita" if kf == 2 else "")
         stad = (f"<div class='stad'><div class='st-field lf-bg' style='background:linear-gradient(135deg,{color(x.home)},#0e1a26 78%)'><div class='st-in'>"
                 f"<div class='st-lab'><span>Liga F</span><span>{e(when)}</span></div>"
                 f"<div class='st-t'>{img(x.home, 72)}<b>{e(x.home)}</b><em>{lh_}</em></div><div class='st-mid'>{midh}</div>"
@@ -255,13 +258,14 @@ def build() -> str:
             pb = P(lh, best[0]) * P(la, best[1])
             o25 = 1 - sum(P(lh, i) * P(la, j) for i in range(3) for j in range(3) if i + j <= 2)
             btts = (1 - P(lh, 0)) * (1 - P(la, 0))
-            lab = "Lo que daba el modelo con los datos previos al partido" if played else "Probabilidades"
-            blk = (f"<div class='panel'><h3>{lab}</h3><div class='lf-bar'><span class='h' style='width:{100 * ph:.1f}%'>{pct(ph)}</span>"
-                   f"<span class='d' style='width:{100 * pd_:.1f}%'>{pct(pd_)}</span><span class='a' style='width:{100 * pa:.1f}%'>{pct(pa)}</span></div>"
+            lab = "Cómo lo veía el modelo antes del partido" if played else "Cómo lo vemos"
+            blk = (f"<div class='panel'><h3>{lab}</h3><p class='lf-v'>{e(fav_txt((ph, pd_, pa), x.home, x.away))}</p>"
+                   f"<div class='lf-bar'><span class='h' style='width:{100 * ph:.1f}%'></span>"
+                   f"<span class='d' style='width:{100 * pd_:.1f}%'></span><span class='a' style='width:{100 * pa:.1f}%'></span></div>"
                    f"<div class='lf-leg'><span>Gana {e(x.home)}</span><span>Empate</span><span>Gana {e(x.away)}</span></div>"
                    f"<div class='lf-k'><div><b>{f'{lh:.1f}'.replace('.', ',')} – {f'{la:.1f}'.replace('.', ',')}</b><span>goles esperados</span></div>"
-                   f"<div><b>{best[0]}-{best[1]}</b><span>marcador más probable ({pct(pb)})</span></div>"
-                   f"<div><b>{pct(o25)}</b><span>más de 2,5 goles</span></div><div><b>{pct(btts)}</b><span>marcan las dos</span></div></div></div>")
+                   f"<div><b>{best[0]}-{best[1]}</b><span>marcador más probable</span></div>"
+                   f"<div><b>{nivel_p(o25)}</b><span>más de 2,5 goles</span></div><div><b>{nivel_p(btts)}</b><span>marcan las dos</span></div></div></div>")
         h2h = df[df.played & (df.date < x.date) & (((df.home == x.home) & (df.away == x.away)) | ((df.home == x.away) & (df.away == x.home)))].tail(3).iloc[::-1]
         h2 = "".join(f"<li><span>{y.date:%d/%m/%Y}</span><span class='l'>{e(y.home)} <b>{int(y.hg)}-{int(y.ag)}</b> {e(y.away)}</span></li>" for y in h2h.itertuples())
         cols = "".join(f"<div class='panel lf-tm'><h3>{img(t, 22)} {e(t)}</h3><ul class='lf-f'>{facts(t, x.date)}</ul>"
@@ -280,7 +284,8 @@ def build() -> str:
 a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:hover {{ background: #f2f6fa; }}
 .detail > .stad {{ width: 100%; }} .lf-bg {{ aspect-ratio: auto !important; min-height: 230px; }} .lf-bg .st-in {{ position: relative; inset: auto; left: 0; right: 0; padding: 18px 24px 26px; min-height: 230px; }}
 .detail {{ display: grid; gap: 14px; }} .detail[hidden] {{ display: none; }}
-.lf-bar {{ display: flex; height: 34px; font: 700 14px var(--display); color: #fff; }} .lf-bar span {{ display: grid; place-items: center; min-width: 38px; }}
+.lf-v {{ font: 700 16px var(--display); color: var(--navy); margin: 0 0 8px; }}
+.lf-bar {{ display: flex; height: 12px; gap: 2px; font: 700 14px var(--display); color: #fff; }} .lf-bar span {{ display: block; min-width: 4px; }}
 .lf-bar .h {{ background: var(--navy); }} .lf-bar .d {{ background: #8a97a5; }} .lf-bar .a {{ background: #5fb3c9; }}
 .lf-leg {{ display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }}
 .lf-k {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-top: 12px; border-top: 1px solid var(--line); }}

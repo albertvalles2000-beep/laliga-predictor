@@ -140,17 +140,16 @@ def build() -> str:
     def bar(p):
         if not p:
             return ""
-        return ("<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
-                f"<span class='pnums'><b>{pct(p[0])}</b><b>{pct(p[1])}</b><b>{pct(p[2])}</b></span>")
+        return "<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
 
     def card_up(x):
         k = x["ko"]
         when = (f"<span class='dl'>{e(_day_label(k).split(' de ')[0])}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
         p = x.get("p")
-        fav = int(np.argmax(p)) if p else -1
-        pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{pct(p[i])}</em>" if p else "")
+        from .report import fav_txt, fuerza
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
-        probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
+        v = fav_txt(p, x["home"], x["away"]) if p else ""
+        probs = f"<div class='mc-p'><span class='mc-v f{fuerza(p)}'>{e(v)}</span></div>" if v else ""
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span data-day='{k:%Y-%m-%d}'>{when}</span>{otra}</div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(x['home'])}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(x['away'])}</b></span></div>{probs}</a>")
@@ -433,14 +432,11 @@ PCSS = """
 .mc-t { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 4px; text-align: center; }
 .mc-t > span { display: grid; justify-items: center; gap: 6px; } .mc-t b { font: 700 13.5px/1.15 var(--display); text-transform: uppercase; }
 .mc-t em { font: 700 12px var(--display); font-style: normal; color: var(--muted); padding-top: 14px; }
-.mc-p { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; text-align: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 8px; }
-.mc-p span { display: grid; justify-items: center; gap: 1px; }
-.mc-p small { font: 700 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.mc-p .pc { font: 700 15px var(--display); font-style: normal; color: var(--muted); padding: 1px 7px; }
-.mc-p .pc.fav { background: var(--navy); color: #fff; }
+.mc-p { text-align: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 8px; }
+.mc-v { display: inline-block; font: 700 12.5px var(--display); color: var(--muted); padding: 2px 8px; }
+.mc-v.f2 { color: var(--navy); } .mc-v.f3 { background: var(--navy); color: #fff; }
 .mc-o { font: 700 10.5px var(--display); color: var(--muted); border: 1px solid var(--line); padding: 1px 5px; }
 .pbar { display: flex; height: 6px; gap: 2px; } .pbar i { display: block; } .pbar .h { background: var(--navy); } .pbar .d { background: #9aa6b2; } .pbar .a { background: #5fb3c9; }
-.pnums { display: flex; justify-content: space-between; font: 700 13px var(--display); color: var(--navy); margin-top: -6px; }
 .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
 .ur { display: grid; gap: 6px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .ur-m { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
