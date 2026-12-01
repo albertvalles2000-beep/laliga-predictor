@@ -273,7 +273,7 @@ def backtest(first_season: int = config.FIRST_BACKTEST_SEASON, retrain_every: in
         cat["created_at"] = start.isoformat()
         cat_hist.append(cat)
         c, safe, combo_list, vals, sgp = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
-        pr = picks.to_rows(safe, combo_list, vals, sgp)
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c))
         pr["created_at"] = start.isoformat()
         pick_rows.append(pr)
         if verbose and (i % 20 == 0 or i == len(weeks) - 1):
@@ -327,8 +327,8 @@ def rebuild_backtest_picks(lo: float = 2.0, hi: float = 4.0, verbose: bool = Tru
             rel = learning.reliability(past) if not past.empty else None
             rel_season = s_
         full = pd.concat([g, params_from_catalog(g)], ignore_index=True)
-        _, safe, combo_list, vals, sgp = make_picks(full, matches, rel, lo, hi)
-        pr = picks.to_rows(safe, combo_list, vals, sgp)
+        c_, safe, combo_list, vals, sgp = make_picks(full, matches, rel, lo, hi)
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c_))
         pr["created_at"] = g.created_at.iloc[0]
         out.append(pr)
     allp = pd.concat(out, ignore_index=True).assign(kind="backtest", run_id="backtest-rebuild")
@@ -454,6 +454,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
     cat = pd.concat([learning.apply_calibration(cat[cat.market != "_PARAM"], cal),
                      params.assign(prob=params.prob_raw)], ignore_index=True)
     c, safe, combo_list, vals, sgp = make_picks(cat, matches, rel, lo, hi, mkt_w=mkt_w, ladder=True)
+    rec = picks.recomendada(c)
     # mercados de jugador (tarjeta, gol, tiro a puerta) para los titulares (confirmados o probables)
     player_tbl = pd.DataFrame()
     try:
@@ -481,7 +482,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         db.append("catalog", cat[cat.market != "_PARAM"].assign(kind="live", run_id=run_id, created_at=created,
                                                                 result=None)[
             ["match_id", "kind", "run_id", "created_at", "market", "outcome", "prob_raw", "prob", "result"]])
-        pr = picks.to_rows(safe, combo_list, vals, sgp).assign(kind="live", run_id=run_id, created_at=created,
+        pr = picks.to_rows(safe, combo_list, vals, sgp, rec).assign(kind="live", run_id=run_id, created_at=created,
                                                           result=None, profit=np.nan)
         db.append("picks", pr[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
                                "result", "profit"]])
@@ -498,7 +499,7 @@ def predict_upcoming(days_ahead: int = 10, today: pd.Timestamp | None = None, st
         from . import seal
         seal.seal(run_id, created, cat[cat.market != "_PARAM"], pr, jp)
     return {"rows": rows, "target": target, "weights": weights, "dc": dc, "ml": ml, "catalog": c,
-            "safe": safe, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "cal": cal, "bajas": bajas_used, "auto": auto, "mkt_w": mkt_w,
+            "safe": safe, "rec": rec, "combos": combo_list, "values": vals, "sgp": sgp, "ladder": LADDER["last"], "cal": cal, "bajas": bajas_used, "auto": auto, "mkt_w": mkt_w,
             "lineups": lineup_status, "players": player_tbl,
             "last_played": last_played, "stale_count": len(stale), "run_id": run_id, "feats": feats,
             "range": (lo, hi)}

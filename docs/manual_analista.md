@@ -66,19 +66,35 @@ La lectura termina en un guion con tres capas:
 
 ## 4. Cómo se escribe una previa
 
-1. **La lectura en tres frases**: el partido que esperamos.
-2. **Planteamientos**: cada equipo en los momentos que importan para este partido (no los cinco siempre).
-3. **Dónde se decide**: los 2-3 cruces más fuertes, con números.
-4. **Guion y escenarios**.
-5. **Qué vigilar**.
-6. **Tesis comprobables** (5-8). Al menos la mitad deben ser **de lectura** (cómo se juega: posesión, de
-   dónde salen las ocasiones, balón parado, quién domina por banda, volumen según marcador) y no solo de
+La previa en Markdown, con estos títulos (el panel los coloca por su nombre):
+
+1. `## La lectura en tres frases`: el partido que esperamos. Va arriba del todo, en «El partido en 30 segundos».
+   Quién tendrá el balón y dónde se jugará, quién generará más y de qué tipo, dónde se decide y qué pasa si
+   se adelanta uno u otro. Tres o cuatro frases, sin cifras de relleno.
+2. `## La actualidad`: cómo llegan (últimos resultados, racha), bajas y sanciones, once si está confirmado.
+3. `## Dónde se decide`: los 2-3 cruces más fuertes, con números.
+4. `## Cómo puede ir`: guion y escenarios por marcador, y qué vigilar en directo.
+5. `## Dónde puede fallar`: lo que tumbaría la lectura.
+6. **Tesis comprobables** (5-8, en el JSON). Al menos la mitad deben ser **de lectura** (cómo se juega: posesión,
+   de dónde salen las ocasiones, balón parado, quién domina por banda, volumen según marcador) y no solo de
    resultado. Cada tesis con su confianza, que parte del número del modelo y solo se aparta con un motivo
    escrito.
-7. **Dónde puede fallar la lectura**.
 
-Reglas de estilo: hechos y números; sin adjetivos de relleno; nada de certezas; separar lo que es lectura
-de lo que es azar; un partido no demuestra nada.
+### Reglas de estilo
+
+Se escribe como un periodista que conoce el partido, no como un informe ni como una máquina:
+
+- Frases cortas, con sujeto y verbo. Nombres cortos y con artículo, como en la prensa: «el Athletic», «la Real»,
+  «el Dépor», «Osasuna».
+- Hechos y números, pero solo los que dicen algo. Una cifra por idea; nada de paréntesis encadenados.
+- **No se habla del proceso.** Nada de «el modelo no ve un motivo para apartarse», «no fuerzo la tesis», «no hago
+  tesis sobre el resultado», «no lo registro», «no lo descuento», «Lección del cuaderno», «sin sanciones
+  calculadas». El lector quiere el partido, no cómo trabajamos. Si algo no está confirmado, se dice como hecho:
+  «Veiga es duda».
+- Sin primera persona. «El modelo» se cita como mucho una vez por previa, con su número.
+- Sin muletillas: «no es X, es Y», «clave» repetido, «en definitiva», «cabe destacar», «sin duda», tríos de
+  adjetivos, dos puntos encadenados, guiones largos o frases que repiten lo ya dicho.
+- Nada de certezas; se separa lo que es lectura de lo que es azar; un partido no demuestra nada.
 
 ## 5. Evaluar la lectura (y aprender)
 
@@ -91,6 +107,7 @@ Después de cada partido se puntúa **la lectura**, no solo el resultado:
   equipos pequeños), se apunta en el cuaderno y el motor lo corrige; si falla solo una vez, es ruido.
 - El objetivo a medio plazo: que la nota de lectura suba y que las probabilidades derivadas de la lectura
   mejoren el log-loss frente al mercado.
+- Las crónicas siguen las mismas reglas de estilo que las previas (sección 4): se cuenta el partido, no el proceso.
 
 ## 6. Lo que ya hemos comprobado con datos (no repetir)
 
@@ -116,10 +133,11 @@ manda el dato.
 ## 7. Lo que este manual NO es
 
 No es un sistema de apuestas. Las cuotas y las combinadas son una aplicación de la lectura, no su objetivo.
-Cuando se traduce a apuesta, se recomienda **como mucho dos por partido**: *la recomendada* (la selección de
-entre el 70 y el 90 % en la que más confía su historial) y, si llega al 55 %, *con más cuota* (la combinada
-más conservadora del partido). Las dos cumplen lo que prometen en el histórico (81 % previsto frente a 81 % real y
-59 % frente a 60 %, 4.315 partidos de 2015 a 2026). Todo lo demás son estimaciones: se enseñan, pero no cuentan
+Cuando se traduce a apuesta, se recomienda **como mucho dos por partido**: *la recomendada* (una simple de mercado
+principal con cuota 1,50-1,80, la más probable) y *con más cuota* (la combinada conservadora del partido, 2,00-2,50).
+Las dos cumplen lo que prometen en el histórico de 2015 a 2026 (60,2 % previsto frente a 61,2 % real, y 44,0 % frente a
+46,2 %). Por debajo de 1,50 no se recomienda nada: se acierta mucho pero no paga. En esa banda, córners, tarjetas y
+tiros pierden un 13-16 % (la casa cobra más margen). Todo lo demás son estimaciones: se enseñan, pero no cuentan
 en el balance.
 Y no sustituye ver los partidos: la narración jugada a jugada da cantidad y calidad de ocasiones, pero no
 ve los movimientos sin balón, las vigilancias ni las alturas exactas de las líneas; cuando una lectura

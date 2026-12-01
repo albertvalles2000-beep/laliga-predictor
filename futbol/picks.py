@@ -224,7 +224,50 @@ def settle_ah(outcome: str, row, odds: float) -> float | None:
     return float(_ah_profit(np.array([d]), ln, odds)[0])
 
 
-def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sgp: dict | None = None) -> pd.DataFrame:
+# ---------------------------------------------------------------------------- la recomendada de cada partido
+# Una simple de mercado principal (resultado, doble oportunidad, goles, ambos marcan, hándicap…) con cuota entre
+# 1,50 y 1,80: la más probable. Backtest 2015-26 (4.117 partidos): 60,2 % previsto, 61,2 % real, cuota media 1,59
+# (a la cuota estimada, −2,6 %: el margen de la casa).
+# En esa banda, córners, tarjetas y tiros pierden un 13-16 % (más margen de la casa) y elegir por «menos margen»
+# aparente empeora con cuota real: se elige por probabilidad.
+REC_ODDS = (1.50, 1.80)
+
+
+def recomendada(c: pd.DataFrame) -> pd.DataFrame:
+    if c is None or c.empty:
+        return pd.DataFrame(columns=list(c.columns) if c is not None else [])
+    s = c[(c.odds >= REC_ODDS[0]) & (c.odds <= REC_ODDS[1])]
+    s = s[[a in mk.BY_KEY and mk.BY_KEY[a].tier == "main" and mk.bettable(a, b) for a, b in zip(s.market, s.outcome)]]
+    return s.sort_values("prob", ascending=False).groupby("match_id").head(1).reset_index(drop=True)
+
+
+def backfill_recomendada(verbose: bool = True) -> pd.DataFrame:
+    """Reconstruye «la recomendada» del backtest desde el catálogo guardado (para el histórico de Resultados)."""
+    from . import db, recap
+    matches = db.load_matches()
+    cat = db.query("SELECT match_id, created_at, market, outcome, prob_raw, prob FROM catalog WHERE kind='backtest' "
+                   "AND prob BETWEEN 0.45 AND 0.75")
+    cat = cat[[a in mk.BY_KEY and mk.BY_KEY[a].tier == "main" and mk.bettable(a, b) for a, b in zip(cat.market, cat.outcome)]]
+    if verbose:
+        print("candidatas:", len(cat), flush=True)
+    c = enrich(cat, matches, None)
+    rec = recomendada(c)
+    created = dict(zip(cat.match_id, cat.created_at))
+    pr = to_rows(c.iloc[0:0], [], pd.DataFrame(), None, rec)
+    pr["created_at"] = pr.match_id.map(created)
+    pr = pr.assign(kind="backtest", run_id="backtest-recomendada")
+    pr = recap.settle_picks(pr, matches)
+    db.execute_many("DELETE FROM picks WHERE kind=? AND ptype=?", [("backtest", "recomendada")])
+    db.append("picks", pr[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob", "result", "profit"]])
+    if verbose:
+        r = pr[pr.result.isin(["win", "lose"])]
+        print(f"recomendadas del backtest: {len(r)} · acierto {(r.result == 'win').mean():.3f} · prob {r.prob.mean():.3f} · "
+              f"cuota {r.odds.mean():.2f} · rentabilidad {100 * r.profit.mean():+.1f} %")
+    return pr
+
+
+def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sgp: dict | None = None,
+            rec: pd.DataFrame | None = None) -> pd.DataFrame:
     """Serializa recomendaciones para guardarlas en la tabla `picks`."""
     rows = []
     leg = lambda r: {"match_id": r["match_id"], "market": r["market"], "outcome": r["outcome"],
@@ -237,6 +280,8 @@ def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sg
     for mid, lst in (sgp or {}).items():
         for i, cmb in enumerate(lst):
             rows.append((f"partido{i + 1}", mid, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
+    for r in rec.to_dict("records") if rec is not None and not rec.empty else []:
+        rows.append(("recomendada", r["match_id"], json.dumps([leg(r)]), float(r["odds"]), float(r["prob"])))
     for r in values.to_dict("records") if not values.empty else []:
         rows.append(("valor", r["match_id"], json.dumps([{**leg({**r, "odds_src": "real"}), "ev": float(r["ev"])}]),
                      float(r["odds"]), float(r["prob"]) if r["prob"] == r["prob"] else np.nan))

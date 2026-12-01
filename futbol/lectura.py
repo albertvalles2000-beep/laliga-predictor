@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, db
+from . import nombres as N
 
 K_SHRINK = 40.0
 PEN_XG = 0.76
@@ -339,6 +340,13 @@ def _f(v, d=1):
     return f"{v:.{d}f}".replace(".", ",") if v == v else "–"
 
 
+# canal: (qué debería hacer, nombre, por dónde hace daño, cómo lo suele hacer)
+VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cabeza", "el juego aéreo", "Remata {x} veces por partido"),
+         "tiros_contra": ("encontrar más contragolpes de lo normal", "tiros al contragolpe", "la contra", "Tira {x} veces por partido a la contra"),
+         "tiros_abp": ("tirar más a balón parado de lo normal", "tiros a balón parado", "el balón parado", "Tira {x} veces por partido a balón parado"),
+         "corners": ("forzar más córners de lo normal", "córners", "el balón parado", "Saca {x} por partido")}
+
+
 def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None) -> list[dict]:
     """Dónde se decide: canales en los que un equipo debería producir muy por encima de la media de la liga
     (su fuerza × la debilidad del rival) y choques de estilo. Ordenados por fuerza."""
@@ -356,34 +364,42 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                 mu = mu * (lm.get("_campo") or {}).get(ld, {}).get(f, 1.0)   # media de la liga en ese campo
                 ratio = v / mu
                 if ratio >= 1.3:
+                    vb, nom, via, suele = VERBO[f]
                     out.append({"fuerza": round(min(0.99, 0.5 + (ratio - 1) / 2), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
                                 "tiros_abp": "abp", "corners": "abp"}[f],
-                                "texto": f"{nx} debería generar {_f(v)} {nombre} (la media de la liga {'en casa' if ld == 'home' else 'fuera'} es {_f(mu)}): suma lo que produce "
-                                         f"({_f(X.get(f))} por partido) y lo que concede {ny} ({_f(Y.get(c))}).",
-                                "vigilar": f"{nombre.capitalize()} de {nx}", "check": (nx, f, "poisson", v)})
+                                "texto": f"{N.el(nx, True)} debería {vb}: unos {_f(v)}, cuando lo habitual para el "
+                                         f"{'local' if ld == 'home' else 'visitante'} es {_f(mu)}. {suele.format(x=_f(X.get(f)))} y "
+                                         f"{N.el(ny)} concede {_f(Y.get(c))}.",
+                                "resumen": f"{via} {N.del_(nx)}", "res_n": via, "res_t": nx,
+                                "vigilar": f"{nom.capitalize()} {N.del_(nx)}", "check": (nx, f, "poisson", v)})
 
-    def add(fuerza, momento, texto, vigilar, check=None):
+    def add(fuerza, momento, texto, vigilar, check=None, resumen=""):
         if fuerza == fuerza and fuerza >= 0.55:
-            out.append({"fuerza": round(float(fuerza), 2), "momento": momento, "texto": texto, "vigilar": vigilar, "check": check})
+            out.append({"fuerza": round(float(fuerza), 2), "momento": momento, "texto": texto, "vigilar": vigilar, "check": check,
+                        "resumen": resumen})
 
     for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
         # 3. presión alta contra salida frágil
         f = np.sqrt(P(X, "pct_faltas_alto") * (1 - P(Y, "precision")))
-        add(f, "defensa", f"{nx} presiona arriba ({_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas, en campo rival) y la salida de {ny} es de las "
-                          f"menos precisas de la liga ({_f(100 * Y['precision'], 0)} % de pases buenos).",
-            f"Faltas de {nx} en campo de {ny}", (nx, "pct_faltas_alto", "binom", X.get("pct_faltas_alto")))
+        add(f, "defensa", f"{N.el(nx, True)} presiona arriba: el {_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas las hace en campo rival. "
+                          f"Y {N.al(ny)} le cuesta sacar el balón jugado: acierta el {_f(100 * Y['precision'], 0)} % de sus pases, de lo más bajo de la liga.",
+            f"Faltas {N.del_(nx)} en campo rival", (nx, "pct_faltas_alto", "binom", X.get("pct_faltas_alto")),
+            f"la presión {N.del_(nx)} sobre la salida {N.del_(ny)}")
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
-        add(f, "ataque", f"{ny} tendrá el balón ({_f(Y['posesion'], 0)} % de media) pero tira poco desde dentro del área "
-                         f"({_f(100 * Y['pct_area'], 0)} %), y {nx} suele defender atrás: partido de pocas ocasiones claras para {ny}.",
-            f"Tiros de {ny} desde fuera del área", (ny, "pct_area", "<="))
+        add(f, "ataque", f"{N.el(ny, True)} tendrá el balón ({_f(Y['posesion'], 0)} % de media), pero le cuesta pisar el área: solo el "
+                         f"{_f(100 * Y['pct_area'], 0)} % de sus tiros salen de dentro. Contra un rival que se repliega como {N.el(nx)}, "
+                         f"le costará sacar ocasiones claras.",
+            f"Tiros {N.del_(ny)} desde fuera del área", (ny, "pct_area", "<="),
+            f"la paciencia {N.del_(ny)} ante un rival replegado")
         # 6. banda contra banda (perspectiva del atacante en los dos lados)
         for lado, nombre in (("izq", "izquierda"), ("der", "derecha")):
             fb = Y.get(f"pct_{lado}_c", np.nan)   # proporción de tiros que concede por esa banda
             if X.get(f"pct_{lado}", 0) >= 0.36 and fb == fb and fb >= 0.33:
                 add(0.6 + min(0.3, (X[f"pct_{lado}"] - 0.33) + (fb - 0.30)), "ataque",
-                    f"{nx} carga su banda {nombre} ({_f(100 * X[f'pct_{lado}'], 0)} % de sus tiros) y es por donde más concede {ny} "
-                    f"({_f(100 * fb, 0)} % de los tiros que recibe).", f"Duelo de la banda {nombre} de {nx}", (nx, f"pct_{lado}", ">="))
+                    f"{N.el(nx, True)} ataca sobre todo por la {nombre} (de ahí sale el {_f(100 * X[f'pct_{lado}'], 0)} % de sus tiros), justo "
+                    f"por donde más sufre {N.el(ny)}: el {_f(100 * fb, 0)} % de los tiros que recibe.", f"La banda {nombre} {N.del_(nx)}",
+                    (nx, f"pct_{lado}", ">="), f"la banda {nombre} {N.del_(nx)}")
     out.sort(key=lambda x: -x["fuerza"])
     return out
 
@@ -419,13 +435,94 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
                 if not c:
                     continue
                 gana, emp, rem = (c["1"], c["X"], c["2"]) if k == "h" else (c["2"], c["X"], c["1"])
-                txt = (f"{nx} gana el {pct_(gana)} de esas veces, empate el {pct_(emp)} y {ny} remonta el {pct_(rem)}. "
-                       f"Ganando, {nx} genera un {pct_(abs(1 - fx['gan']))} {'menos' if fx['gan'] < 1 else 'más'} de peligro; "
-                       f"perdiendo, {ny} un {pct_(abs(fy['per'] - 1))} {'más' if fy['per'] > 1 else 'menos'}.")
-                esc.append({"k": f"Se adelanta {nx}", "p": S[f"primero_{k}"], "texto": txt, "cond": c})
-            esc.append({"k": "Sin goles", "p": S["sin_goles"], "texto": "El 0-0 entero; el primer gol llega antes del 30' en el "
-                        f"{pct_(S['primer_gol_antes_30'])} de los partidos simulados y en la segunda parte en el {pct_(S['primer_gol_2a_parte'])}."})
+                diez = lambda v: f"{round(10 * v):.0f} de cada 10"
+                if gana >= 0.75:
+                    txt = f"Lo normal es que lo cierre: {N.el(nx)} gana {diez(gana)} veces que se adelanta."
+                elif gana >= 0.55:
+                    txt = (f"Tendría mucho ganado ({N.el(nx)} gana {diez(gana)} veces), pero {N.el(ny)} "
+                           f"empata o remonta en el {pct_(emp + rem)} de los casos.")
+                elif gana >= 0.45:
+                    txt = f"Ni así está hecho: {N.el(ny)} empata o remonta casi la mitad de las veces ({pct_(emp + rem)})."
+                else:
+                    txt = (f"Ni con el gol a favor sería favorito: {N.el(ny)} empata o remonta en el {pct_(emp + rem)} de los casos.")
+                if fx["gan"] < 0.8:
+                    txt += f" Por delante, {N.el(nx)} suele echarse atrás y genera un {pct_(1 - fx['gan'])} menos de peligro."
+                if fy["per"] > 1.12:
+                    txt += f" {N.el(ny, True)} aprieta cuando pierde: un {pct_(fy['per'] - 1)} más de peligro."
+                esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k})
+            a30, s2 = S["primer_gol_antes_30"], S["primer_gol_2a_parte"]
+            txt0 = (f"Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el {pct_(a30)} de las simulaciones."
+                    if a30 >= 0.55 else
+                    f"El primer gol puede tardar: en el {pct_(s2)} de las simulaciones no llega hasta la segunda parte.")
+            esc.append({"k": "Sin goles", "p": S["sin_goles"], "texto": txt0, "lado": ""})
     return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
+
+
+def resumen(L: dict) -> list[str]:
+    """El partido en tres o cuatro frases, con los números del motor: quién tendrá el balón, quién generará más,
+    dónde se puede decidir y cuánto pesa el primer gol."""
+    h, a = L["home"], L["away"]
+    g = L["guion"]
+    E = g.get("esperado") or {}
+    S = (g.get("flujo") or {}).get("S") or {}
+    raw = L.get("raw") or {}
+    out = []
+    pa = g.get("posesion_a")
+    if pa == pa and pa is not None:
+        dueno, otro, pd_ = (h, a, pa) if pa >= 50 else (a, h, 100 - pa)
+        po = (raw.get("B" if otro == a else "A") or {}).get("posesion")
+        if pd_ >= 58:
+            out.append(f"{N.el(dueno, True)} tendrá el balón (en torno al {pd_:.0f} %) y {N.el(otro)}"
+                       + (", que juega con poco balón, esperará su momento." if po == po and po is not None and po < 46 else " tendrá que defender mucho rato."))
+        elif pd_ >= 53:
+            out.append(f"{N.el(dueno, True)} llevará algo más la iniciativa ({pd_:.0f} % de posesión esperada).")
+        else:
+            out.append("El balón estará repartido: ninguno de los dos debería dominarlo.")
+    eh, ea = E.get(h) or {}, E.get(a) or {}
+    xh, xa, th, ta = eh.get("xg"), ea.get("xg"), eh.get("tiros"), ea.get("tiros")
+    if all(v == v and v is not None for v in (th, ta)):
+        if xh and xa and xh == xh and xa == xa:
+            hi, lo, xhi, xlo, thi, tlo = (h, a, xh, xa, th, ta) if xh >= xa else (a, h, xa, xh, ta, th)
+            r = xhi / max(xlo, 0.05)
+            if r >= 1.4:
+                out.append(f"{N.el(hi, True)} debería generar bastante más peligro: unos {thi:.0f} tiros y {_f(xhi, 2)} de xG, "
+                           f"por {tlo:.0f} y {_f(xlo, 2)} {N.del_(lo)}.")
+            elif r >= 1.12:
+                out.append(f"{N.el(hi, True)} debería llegar algo más y mejor ({thi:.0f} tiros y {_f(xhi, 2)} de xG, "
+                           f"por {tlo:.0f} y {_f(xlo, 2)} {N.del_(lo)}).")
+            else:
+                out.append(f"En ocasiones están muy parejos: unos {th:.0f} tiros {N.del_(h)} y {ta:.0f} {N.del_(a)}, con un xG casi igual "
+                           f"({_f(xh, 2)} y {_f(xa, 2)}).")
+        else:
+            out.append(f"Se esperan unos {th:.0f} tiros {N.del_(h)} y {ta:.0f} {N.del_(a)}.")
+    # ¿coincide el volumen con la pegada? (el modelo de goles pesa también la calidad y el nivel de cada equipo)
+    gb = S.get("base") if S else None
+    if gb is not None and xh and xa and xh == xh and xa == xa:
+        gh_, ga_ = float(gb[0]), float(gb[1])
+        if (xh - xa) * (gh_ - ga_) < 0 and abs(gh_ - ga_) >= 0.4:
+            fav, otro = (h, a) if gh_ > ga_ else (a, h)
+            out.append(f"Pero el modelo de goles, que mira también el nivel de cada equipo, da favorito {N.al(fav)}: "
+                       f"{_f(max(gh_, ga_))} goles por {_f(min(gh_, ga_))} {N.del_(otro)}.")
+    cx = []
+    for c in L.get("cruces", []):
+        if c.get("resumen") and c["resumen"] not in [x["resumen"] for x in cx]:
+            cx.append(c)
+    if cx:
+        a0 = cx[0]
+        if len(cx) > 1 and a0.get("res_t") and a0.get("res_t") == cx[1].get("res_t"):
+            out.append(f"El partido se puede decidir en {a0['res_n']} y {cx[1]['res_n']} {N.del_(a0['res_t'])}.")
+        else:
+            out.append(f"El partido se puede decidir en {a0['resumen']}" + (f" y en {cx[1]['resumen']}." if len(cx) > 1 else "."))
+    if S:
+        ph, pa_ = S.get("primero_h", 0), S.get("primero_a", 0)
+        k, q, p_ = ("h", h, ph) if ph >= pa_ else ("a", a, pa_)
+        c = S.get(f"si_{k}_primero") or {}
+        gana = c.get("1" if k == "h" else "2", 0)
+        if gana >= 0.75:
+            out.append(f"Y el primer gol pesa mucho: si lo marca {N.el(q)} ({100 * p_:.0f} % de opciones), gana {round(10 * gana):.0f} de cada 10 veces.")
+        elif gana < 0.55:
+            out.append("Marque quien marque primero, el partido seguirá abierto.")
+    return out
 
 
 def lectura(match_id: str, once: dict | None = None) -> dict | None:

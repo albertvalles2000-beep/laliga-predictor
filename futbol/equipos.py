@@ -1,0 +1,350 @@
+"""Ficha de cada equipo: cómo va, cómo juega (frente a la liga), según el marcador, la plantilla, sus partidos,
+en casa y fuera y lo que se cuenta de él. Una sección por equipo dentro del panel (se abre con #t-<equipo>)."""
+from __future__ import annotations
+
+import html
+import re
+import unicodedata
+import urllib.parse
+
+import numpy as np
+import pandas as pd
+
+from . import config, db
+from . import nombres as N
+
+e = html.escape
+
+
+def tslug(team: str) -> str:
+    t = "".join(c for c in unicodedata.normalize("NFKD", team) if not unicodedata.combining(c))
+    return "t-" + re.sub(r"[^A-Za-z0-9]+", "-", t).strip("-").lower()
+
+
+def _f(v, d=1):
+    return f"{v:.{d}f}".replace(".", ",") if v == v and v is not None else "–"
+
+
+# métricas de la ficha (columna, nombre, momento, más es mejor)
+PERFIL = [("posesion", "Posesión", "ataque", None), ("tiros", "Tiros por partido", "ataque", True),
+          ("xg", "xG a favor", "ataque", True), ("xg_tiro", "Calidad de cada tiro (xG)", "ataque", True),
+          ("pct_area", "Tiros desde dentro del área", "ataque", None), ("pct_centro", "Ocasiones tras centro", "ataque", None),
+          ("pct_largo", "Juego directo (balón largo)", "ataque", None),
+          ("tiros_c", "Tiros que concede", "defensa", False), ("xg_c", "xG que concede", "defensa", False),
+          ("pct_faltas_alto", "Faltas en campo rival (presión)", "defensa", None),
+          ("fueras_juego_provocados", "Fueras de juego que provoca", "defensa", None),
+          ("cabeza_c", "Remates de cabeza que concede", "defensa", False),
+          ("tiros_contra", "Tiros al contragolpe", "transicion", True), ("tiros_contra_c", "Contragolpes que sufre", "transicion", False),
+          ("corners", "Córners a favor", "abp", True), ("xg_abp", "xG a balón parado", "abp", True),
+          ("tiros_abp_c", "Tiros a balón parado que concede", "abp", False)]
+MOMENTO = {"ataque": "Con balón", "defensa": "Sin balón", "transicion": "Transiciones", "abp": "Balón parado"}
+
+
+def _fmt(col, v):
+    if v is None or v != v:
+        return "–"
+    if col.startswith("pct_"):
+        return f"{100 * v:.0f} %"
+    if col == "posesion":
+        return f"{v:.0f} %"
+    return _f(v, 2) if col.startswith("xg") else _f(v, 1)
+
+
+def _rank(tab: pd.DataFrame, col: str, team: str, mas: bool | None) -> tuple[int, int] | None:
+    s = tab[col].dropna() if col in tab else pd.Series(dtype=float)
+    if team not in s.index or len(s) < 5:
+        return None
+    asc = mas is False   # «menos es mejor»: el 1.º es el que menos
+    r = s.rank(ascending=asc, method="min")
+    return int(r[team]) if mas is not None else int(s.rank(ascending=False, method="min")[team]), len(s)
+
+
+def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None) -> list[str]:
+    """El equipo en cuatro o cinco frases."""
+    out = []
+    if st:
+        cuenta = lambda k, uno, varios: (f"ningún {uno}" if k == 0 else f"1 {uno}" if k == 1 else f"{k} {varios}")
+        out.append(f"{N.el(team, True)} es {st['pos']}.º con {st['pts']} puntos en {st['pj']} partidos "
+                   f"({cuenta(st['g'], 'victoria', 'victorias').replace('ningún victoria', 'ninguna victoria')}, "
+                   f"{cuenta(st['e'], 'empate', 'empates')} y {cuenta(st['p'], 'derrota', 'derrotas').replace('ningún derrota', 'ninguna derrota')}).")
+    if form5 is not None:
+        out.append(f"En los cinco últimos ha sumado {form5} de 15 puntos.")
+    if P:
+        bits = []
+        pos = P.get("posesion")
+        if pos == pos and pos is not None:
+            bits.append(f"juega con el balón ({pos:.0f} % de posesión)" if pos >= 55 else
+                        f"juega con poco balón ({pos:.0f} %)" if pos <= 45 else f"reparte el balón ({pos:.0f} % de posesión)")
+        rk = _rank(tab, "pct_faltas_alto", team, None)
+        if rk and rk[0] <= max(3, rk[1] // 5):
+            bits.append("presiona arriba")
+        rk = _rank(tab, "pct_largo", team, None)
+        if rk and rk[0] <= max(3, rk[1] // 5):
+            bits.append("busca mucho el balón largo")
+        if bits:
+            out.append(f"{N.el(team, True)} " + (", ".join(bits[:-1]) + " y " + bits[-1] if len(bits) > 1 else bits[0]) + ".")
+        # lo mejor y lo peor frente a la liga
+        buenas = {"tiros": "Llega mucho: {v} tiros por partido, de lo más alto de la liga.",
+                  "xg_c": "Atrás concede poco: {v} de xG en contra por partido, de lo mejor de la liga.",
+                  "corners": "Saca muchos córners ({v} por partido).", "xg_abp": "Hace daño a balón parado ({v} de xG por partido).",
+                  "tiros_contra": "Sale bien a la contra ({v} tiros por partido).", "xg": "Genera mucho peligro: {v} de xG por partido.",
+                  "tiros_c": "Concede pocos tiros: {v} por partido, de lo mejor de la liga."}
+        malas = {"tiros": "Le cuesta llegar: {v} tiros por partido.", "xg_c": "Atrás concede mucho: {v} de xG en contra por partido.",
+                 "tiros_abp_c": "Sufre a balón parado ({v} tiros en contra por partido).",
+                 "cabeza_c": "Sufre por arriba ({v} remates de cabeza en contra por partido).",
+                 "tiros_contra_c": "Le hacen daño a la contra ({v} tiros en contra por partido).", "xg": "Genera poco peligro: {v} de xG por partido.",
+                 "tiros_c": "Concede muchos tiros: {v} por partido."}
+        mas_ = {c: m for c, _, _, m in PERFIL}
+
+        def mejor(dic, bueno):
+            best = None
+            for col, txt in dic.items():
+                rk = _rank(tab, col, team, mas_.get(col, True))
+                if not rk:
+                    continue
+                pos_, n = rk
+                q = pos_ if bueno else n - pos_ + 1     # 1 = lo mejor (bueno) / lo peor (malo)
+                if q <= max(3, n // 5) and (best is None or q < best[0]):
+                    best = (q, col, txt.format(v=_fmt(col, P.get(col))))
+            return best
+        b = mejor(buenas, True)
+        b2 = mejor({k: v for k, v in buenas.items() if not b or k != b[1]}, True) if b else None
+        m_ = mejor(malas, False)
+        for x in (b, b2):
+            if x and x[0] <= 2 or (x is b and x):
+                out.append(x[2])
+        if m_ and (not b or m_[1] != b[1]):
+            out.append(m_[2])
+        d = P.get("goles_vs_xg")
+        if d is not None and d == d and abs(d) >= 3:
+            out.append(f"Está marcando {'más' if d > 0 else 'menos'} de lo que genera ({'+' if d > 0 else '−'}{abs(d):.0f} goles "
+                       f"sobre su xG en los últimos {P.get('n', 19)} partidos), y eso suele {'corregirse' if d > 0 else 'acabar llegando'}.")
+        d = P.get("goles_c_vs_xg")
+        if d is not None and d == d and abs(d) >= 3:
+            out.append(f"Atrás encaja {'más' if d > 0 else 'menos'} de lo que concede ({'+' if d > 0 else '−'}{abs(d):.0f} goles frente a su xG en contra).")
+    return out
+
+
+def _bar1(col, p, mas):
+    if p != p or p is None:
+        return "<span class='tb'></span>"
+    if mas is None:
+        cls = "mid"
+    else:
+        good = p >= 0.7 if mas else p <= 0.3
+        bad = p <= 0.3 if mas else p >= 0.7
+        cls = "good" if good else ("bad" if bad else "mid")
+    return f"<span class='tb'><i class='{cls}' style='width:{max(4, 100 * p):.0f}%'></i></span>"
+
+
+def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFrame, tab: pd.DataFrame, ps: pd.DataFrame,
+              fichas: set, proximas: set, season: str) -> str:
+    from . import crests
+    from . import lectura as LE
+    from . import report as R
+    today = pd.Timestamp.today().normalize()
+    m = matches[(matches.season == season) & ((matches.home == team) | (matches.away == team))].sort_values("date")
+    pl = m[m.played]
+    # clasificación
+    S = R.season_stats(team, today + pd.Timedelta(days=1)) or {}
+    g_ = e_ = p_ = 0
+    seq = []
+    for r in pl.itertuples():
+        gf, ga = (r.fthg, r.ftag) if r.home == team else (r.ftag, r.fthg)
+        k = "G" if gf > ga else ("E" if gf == ga else "P")
+        seq.append(k)
+        g_ += k == "G"; e_ += k == "E"; p_ += k == "P"
+    st = {**S, "pj": len(pl), "g": g_, "e": e_, "p": p_} if S else {}
+    form5 = sum(3 if k == "G" else 1 if k == "E" else 0 for k in seq[-5:]) if seq else None
+    chips = "".join(f"<i class='f{k}'>{k}</i>" for k in seq[-5:])
+    P = LE.profile(T, team, today + pd.Timedelta(days=1)) or {}
+    P = {k: (v if (k not in dict((c, 1) for c, *_ in PERFIL) or k in tab.columns) else np.nan) for k, v in P.items()}
+    if not (P.get("xg") == P.get("xg") and (P.get("xg") or 0) > 0.3):   # sin xG no hay «marca más de lo que genera»
+        P.pop("goles_vs_xg", None); P.pop("goles_c_vs_xg", None)
+    # cabecera
+    nxt = m[~m.played & (m.date >= today)].head(1)
+    nx_html = ""
+    if len(nxt):
+        r = nxt.iloc[0]
+        riv = r.away if r.home == team else r.home
+        hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
+        donde = f"en casa contra {N.el(riv)}" if r.home == team else f"en el campo {N.del_(riv)}"
+        nx_html = f"<a class='tm-nx' href='{hr}'>Próximo partido: {e(donde)}, {e(R.fdate(r.date))} →</a>"
+    gf = int(sum((r.fthg if r.home == team else r.ftag) for r in pl.itertuples()))
+    gc = int(sum((r.ftag if r.home == team else r.fthg) for r in pl.itertuples()))
+    head = (f"<header class='tm-h' style='--c:{crests.color(team)}'>{crests.img(team, 72)}<div><h2>{e(team)}</h2>"
+            f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{st.get('g', 0)} G · {st.get('e', 0)} E · {st.get('p', 0)} P · "
+            f"goles {gf}-{gc}</p><span class='fm'>{chips}</span>{nx_html}</div></header>")
+    out = [head]
+    # › el equipo en 30 segundos
+    fr = _resumen(team, st, P, tab, form5)
+    kp = ""
+    for col, lab, mas in (("posesion", "Posesión", None), ("tiros", "Tiros por partido", True), ("xg", "xG a favor", True),
+                          ("xg_c", "xG en contra", False), ("corners", "Córners a favor", True)):
+        v = P.get(col)
+        if v is None or v != v:
+            continue
+        rk = _rank(tab, col, team, mas)
+        p = LE.pct(ref, col, v)
+        kp += (f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{_fmt(col, v)}</b>{_bar1(col, p, mas)}"
+               f"<small>{f'{rk[0]}.º de {rk[1]}' if rk else ''}</small></div>")
+    out.append(R._cap("›", "El equipo en 30 segundos", (f"<div class='ax-plan'><p class='an-p'>{e(' '.join(fr))}</p></div>" if fr else "")
+                      + (f"<div class='kp-row'>{kp}</div>" if kp else ""), "ax-hero"))
+    n = 1
+    # 1 · cómo juega
+    if P:
+        blocks = ""
+        for mo, tit in MOMENTO.items():
+            rows = ""
+            for col, lab, mm, mas in PERFIL:
+                if mm != mo or P.get(col) is None or P.get(col) != P.get(col):
+                    continue
+                p = LE.pct(ref, col, P[col])
+                rk = _rank(tab, col, team, mas)
+                rows += (f"<div class='tp-r'><span class='tp-n'>{e(lab)}</span>{_bar1(col, p, mas)}<b>{_fmt(col, P[col])}</b>"
+                         f"<small>{LE.nivel(p)}{f' · {rk[0]}.º' if rk else ''}</small></div>")
+            if rows:
+                blocks += f"<div class='tp-m'><h4 class='an-h'>{e(tit)}</h4>{rows}</div>"
+        out.append(R._cap(n, "Cómo juega", f"<div class='tp-grid'>{blocks}</div><p class='note'>Últimos {P.get('n', 19)} partidos, "
+                          f"con más peso a los recientes. La barra es su lugar frente a los equipos de la liga; el puesto, esta temporada.</p>")); n += 1
+        est = ""
+        for k, lab in (("gan", "Ganando"), ("emp", "Empatando"), ("per", "Perdiendo")):
+            t90, c90 = P.get(f"t90_{k}"), P.get(f"tc90_{k}")
+            if t90 == t90 and t90 is not None:
+                est += (f"<div class='es-c'><h4>{lab}</h4><b class='es-p'>{_f(t90)}</b><p>tiros por 90 minutos · concede {_f(c90)}"
+                        f" · {P.get(f'min_{k}', 0) / 90:.0f} partidos enteros en ese estado</p></div>")
+        if est:
+            out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
+    # 2 · la plantilla
+    g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
+    if not g.empty:
+        a = g.groupby("player").agg(pj=("match_id", "nunique"), tit=("starter", "sum"), min=("minutes", "sum"),
+                                    goles=("totalGoals", "sum"), asis=("goalAssists", "sum"), tiros=("totalShots", "sum"),
+                                    am=("yellowCards", "sum"), ro=("redCards", "sum"))
+        def top(col, lab, unit, k=5):
+            x = a[a[col] > 0].sort_values([col, "min"], ascending=[False, True]).head(k)
+            if x.empty:
+                return ""
+            li = "".join(f"<li><span>{e(i)}</span><b>{int(v)}</b></li>" for i, v in x[col].items())
+            return f"<div class='tq'><h4 class='an-h'>{e(lab)}</h4><ol>{li}</ol></div>"
+        a["tarj"] = a.am + 2 * a.ro
+        once = a.sort_values(["tit", "min"], ascending=False).head(11)
+        oli = "".join(f"<li><span>{e(i)}</span><b>{int(x.tit)}</b></li>" for i, x in once.iterrows())
+        out.append(R._cap(n, "La plantilla", f"<div class='tl-grid'>{top('goles', 'Goles', '')}{top('asis', 'Asistencias', '')}"
+                          f"{top('tiros', 'Tiros', '')}{top('tarj', 'Tarjetas (roja = 2)', '')}"
+                          f"<div class='tq'><h4 class='an-h'>Los que más salen de titular</h4><ol>{oli}</ol></div></div>")); n += 1
+    # 3 · sus partidos
+    rows = ""
+    m_ = pd.concat([m[m.played], m[~m.played].head(5)]).sort_values("date")   # jugados y los cinco próximos
+    for r in m_.itertuples():
+        home = r.home == team
+        riv = r.away if home else r.home
+        if r.played:
+            gf_, ga_ = (r.fthg, r.ftag) if home else (r.ftag, r.fthg)
+            k = "G" if gf_ > ga_ else ("E" if gf_ == ga_ else "P")
+            res = f"<i class='f{k}'>{k}</i> {int(r.fthg)}-{int(r.ftag)}"
+            hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
+        else:
+            res = "<span class='nd'>por jugar</span>"
+            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else ""
+        md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
+        cell = (f"<a href='{hr}'>{crests.img(riv, 18)}{e(riv)}</a>" if hr else f"{crests.img(riv, 18)}{e(riv)}")
+        rows += (f"<tr><td class='l'>{md}</td><td class='l'>{pd.Timestamp(r.date):%d/%m}</td><td class='l'>{'Casa' if home else 'Fuera'}</td>"
+                 f"<td class='l tm-r'>{cell}</td><td>{res}</td></tr>")
+    if rows:
+        out.append(R._cap(n, "Sus partidos", f"<div class='tbl-wrap'><table class='tm-t'><thead><tr><th class='l'>J</th><th class='l'>Fecha</th>"
+                          f"<th class='l'></th><th class='l'>Rival</th><th>Resultado</th></tr></thead><tbody>{rows}</tbody></table></div>")); n += 1
+    # 4 · en casa y fuera
+    def split(side):
+        x = pl[(pl.home == team)] if side == "home" else pl[(pl.away == team)]
+        if x.empty:
+            return None
+        gf_ = (x.fthg if side == "home" else x.ftag).astype(float)
+        ga_ = (x.ftag if side == "home" else x.fthg).astype(float)
+        pts = np.where(gf_ > ga_, 3, np.where(gf_ == ga_, 1, 0))
+        t_ = T[(T.team == team) & (T.season == season) & (T.side == side)]
+        return {"Puntos por partido": pts.mean(), "Goles a favor": gf_.mean(), "Goles en contra": ga_.mean(),
+                "Tiros por partido": t_.tiros.mean() if len(t_) else np.nan, "xG a favor": t_.xg.mean() if len(t_) else np.nan,
+                "n": len(x)}
+    H, A = split("home"), split("away")
+    if H and A:
+        cmp_ = ""
+        for k in ("Puntos por partido", "Goles a favor", "Goles en contra", "Tiros por partido", "xG a favor"):
+            a_, b_ = H[k], A[k]
+            if a_ != a_ or b_ != b_:
+                continue
+            low = k == "Goles en contra"
+            sa, sb = ((1 / max(a_, .01)), (1 / max(b_, .01))) if low else (a_, b_)
+            tot = (sa + sb) or 1
+            fm = (lambda v: _f(v, 2)) if k.startswith("xG") or k.startswith("Puntos") else (lambda v: _f(v, 1))
+            cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
+                     f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
+        out.append(R._cap(n, "En casa y fuera", f"<div class='tm-cf'><span>En casa · {H['n']} partidos</span><span>Fuera · {A['n']} partidos</span></div>"
+                          f"<div class='cmp-grid'>{cmp_}</div>")); n += 1
+    # 5 · en la prensa
+    pr = R.press_html(team, team, 6)
+    if pr:
+        out.append(R._cap(n, "En la prensa", pr))
+    return (f"<section class='detail team' id='{tslug(team)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
+            f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
+
+
+def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tuple[str, str]:
+    """(vista con todos los equipos, fichas de equipo). `fichas`: ids de las secciones de partido que hay en el panel."""
+    from . import crests
+    from . import lectura as LE
+    season = matches[matches.played].season.max()
+    teams = sorted(set(matches[matches.season == season].home) | set(matches[matches.season == season].away))
+    T = LE.team_match_table()
+    T["date"] = pd.to_datetime(T.date)
+    today = pd.Timestamp.today().normalize() + pd.Timedelta(days=1)
+    ref = LE.league_ref(T, today)
+    cur = T[T.season == season]
+    cols = [c for c, *_ in PERFIL if c in cur]
+    tab = cur.groupby("team")[cols].mean()
+    tab = tab[[c for c in tab.columns if (tab[c].fillna(0) != 0).sum() >= 5]]   # sin datos en la liga: fuera
+    try:
+        ids = set(matches[matches.season == season].match_id)
+        ps = db.query("SELECT * FROM player_stats")
+        ps = ps[ps.match_id.isin(ids)]
+    except Exception:
+        ps = pd.DataFrame()
+    pages = []
+    for t in teams:
+        try:
+            pages.append(team_page(t, matches, T, ref, tab, ps, fichas, proximas, season))
+        except Exception as ex:
+            print(f"[aviso] ficha de equipo {t}: {ex}")
+    from . import report as R
+    S = {t: (R.season_stats(t, today) or {}) for t in teams}
+    order = sorted(teams, key=lambda t: S[t].get("pos", 99))
+    cards = "".join(f"<a class='tm-c' href='#{tslug(t)}' style='--c:{crests.color(t)}'>{crests.img(t, 44)}<b>{e(t)}</b>"
+                    f"<small>{(str(S[t]['pos']) + '.º · ' + str(S[t]['pts']) + ' pts') if S[t] else ''}</small></a>" for t in order)
+    view = f"<p class='note'>Cómo va, cómo juega frente al resto de la liga, su plantilla y sus partidos.</p><div class='tm-grid'>{cards}</div>"
+    return view, "\n".join(pages)
+
+
+CSS = """
+.tm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.tm-c { display: grid; justify-items: center; gap: 4px; padding: 14px 10px; background: var(--surface); border: 1px solid var(--line);
+  border-top: 4px solid var(--c); border-radius: 8px; text-decoration: none; color: var(--fg); text-align: center; transition: transform .15s; }
+.tm-c:hover { transform: translateY(-2px); } .tm-c b { font: 700 14px var(--display); } .tm-c small { color: var(--muted); font-size: 12px; }
+.tm-h { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-radius: 10px;
+  border-bottom: 5px solid var(--c); margin-bottom: 14px; }
+.tm-h h2 { margin: 0; font: 700 26px var(--display); color: #fff; } .tm-h p { margin: 2px 0 6px; color: var(--navy-ink); }
+.tm-h .fm i { margin-right: 3px; } .tm-nx { display: inline-block; margin-left: 10px; color: var(--sky); font-size: 13px; }
+.kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
+.kp1 b { font: 700 22px var(--display); color: var(--navy); } .kp1 small { font-size: 11.5px; color: var(--muted); }
+.tb { display: block; height: 8px; background: var(--surface-2); } .tb i { display: block; height: 100%; }
+.tb .good { background: var(--good); } .tb .bad { background: var(--bad); } .tb .mid { background: #8a96a3; }
+.tp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; align-items: start; }
+.tp-m .an-h { margin: 6px 0; } .tp-r { display: grid; grid-template-columns: minmax(120px, 1.3fr) 1fr 58px; gap: 2px 10px; align-items: center; padding: 4px 0; }
+.tp-n { font-size: 13px; } .tp-r b { font: 700 14px var(--display); text-align: right; } .tp-r small { grid-column: 2 / -1; font-size: 11px; color: var(--muted); margin-top: -2px; }
+.tl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; align-items: start; }
+.tq { display: block; } .tq .an-h { margin: 0 0 6px; } .tq ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
+.tq li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
+.tq li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .tq li span { flex: 1; } .tq li b { font-family: var(--display); }
+.tm-t td a { display: inline-flex; gap: 6px; align-items: center; } .tm-t i.fG, .tm-t i.fE, .tm-t i.fP { font-style: normal; }
+.tm-cf { display: flex; justify-content: space-between; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+@media (max-width: 760px) { .tm-h { flex-direction: column; align-items: flex-start; } .tp-grid { grid-template-columns: 1fr; } }
+"""
