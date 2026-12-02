@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl Barça tendrá el balón, en torno al 60 %, y empujará al Atlético hacia su área: el modelo espera unos 20 tiros locales por 10 visitantes. El Atlético encaja muy poco, pero aquí le tocará defender atrás y buscar a Julián Álvarez a la espalda de una defensa que juega muy adelantada, o el balón parado. Si marca primero el Barça, lo normal es que lo cierre; si se adelanta el Atlético, el Barça aprieta todavía más.\n\n## La actualidad\nPrimero contra segundo, separados por cinco puntos. El Barça llega con cuatro victorias seguidas, la última por 1-5 en Riazor. De Jong es baja por lesión y Flick sale con Joan García; Koundé, Cubarsí, Eric García y Gerard Martín; Rodri, Pedri y Olmo; Lamine Yamal, Raphinha y Gordon. En noviembre ya ganó en el Metropolitano (1-2).\n\nEl Atlético ha ganado nueve de sus diez últimos partidos de Liga: solo perdió, precisamente, con el Barça. Viene de ganar 2-3 en Elche y tiene un día más de descanso. No está Pubill, sancionado, así que Le Normand y Hancko forman la pareja de centrales. Simeone pone arriba a Julián Álvarez y Lee Kang-In, y Baena, a una tarjeta de la suspensión, juega en la izquierda.\n\n## Dónde se decide\n- **La presión del Barça.** Tiene el 70 % del balón de media y presiona arriba como nadie: el 92 % de sus faltas las hace en campo rival. El Atlético casi no juega en largo (9 % de balones largos), así que tendrá que salir jugando ante esa presión, y ahí puede perder balones cerca de su portería.\n- **La línea adelantada del Barça.** Provoca tres fueras de juego por partido, de lo más alto de la liga. Julián Álvarez vive del desmarque: si el Atlético hace daño, será por ahí.\n- **El balón parado.** El Barça es de los que más peligro sacan a balón parado (0,38 de xG por partido) y bota 6,6 córners por partido. Con el Atlético encerrado, los córners son su mejor vía.\n- **La banda de Lamine Yamal.** Recibe casi dos faltas por partido y enfrente tendrá a Grimaldo y a Baena, apercibido: es el duelo con más riesgo de tarjeta.\n\n## Cómo puede ir\n- **Si marca primero el Barça** (72 %), lo normal es que lo cierre: gana ocho de cada diez veces que se adelanta.\n- **Si marca primero el Atlético** (27 %), ni así sería favorito: el Barça empata o remonta en tres de cada cuatro casos, y cuando va por detrás tira todavía más.\n- Se esperan goles, unos cuatro entre los dos, y un 0-0 es muy improbable. Un Barça sin tiros a puerta al descanso sería la señal de que el partido va por el camino del Atlético.\n\n## Dónde puede fallar\n- **Oblak y la defensa del Atlético**, que encaja 0,6 goles por partido en los diez últimos. Si el Barça no marca pronto, el partido se parecerá más al de noviembre (1-2) que a una goleada.\n- **La puntería del Barça**: ha marcado 16 goles más de lo que dan sus ocasiones en sus últimos 19 partidos, y ese acierto no suele durar.\n- **Sin De Jong**, el Barça pierde al que mejor saca el balón bajo presión: si el Atlético aprieta arriba, puede cortar la circulación local.",
+  "tesis": [
+    {
+      "texto": "El Barça tendrá al menos el 55 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 55,
+      "confianza": 0.76,
+      "p_modelo": 0.7606
+    },
+    {
+      "texto": "El Barça hará al menos 18 tiros",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 18,
+      "confianza": 0.68,
+      "p_modelo": 0.6813
+    },
+    {
+      "texto": "El Atlético se quedará en 11 tiros o menos",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.7,
+      "p_modelo": 0.6952
+    },
+    {
+      "texto": "El Barça sacará al menos 6 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.64,
+      "p_modelo": 0.6388
+    },
+    {
+      "texto": "El Atlético caerá al menos dos veces en fuera de juego: la línea del Barça provoca tres por partido",
+      "stat": "fueras_juego_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.58,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.75,
+      "p_modelo": 0.7457
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.7,
+      "p_modelo": 0.6958
+    }
+  ],
+  "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+  "created_at": "2026-12-02T19:54:47.628803+00:00",
+  "sha256": "23297ec57d17f754c12a12d5c94952bd5d190c2163fb4da2ffe39327ef892fc5"
+}
