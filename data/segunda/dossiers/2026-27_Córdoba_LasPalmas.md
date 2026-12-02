@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Córdoba: posesión 53.25 (49.032) · pases 383 · precisión 0.81 · centros 0.0 · juego directo 0.00 · entradas 15.8 · despejes 25.0 · faltas 17.1 · concede: tiros 12.8, córners 4.2, centros 0.0
-- Las Palmas: posesión 49.96 (49.032) · pases 438 · precisión 0.84 · centros 0.0 · juego directo 0.02 · entradas 13.0 · despejes 17.2 · faltas 10.4 · concede: tiros 12.9, córners 4.5, centros 0.0
+- Córdoba: posesión 53 % (49 %) · pases 383 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 15,8 · despejes 25,0 · faltas 17,1 · concede: tiros 12,8, córners 4,2, centros sin dato
+- Las Palmas: posesión 50 % (49 %) · pases 438 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 13,0 · despejes 17,2 · faltas 10,4 · concede: tiros 12,9, córners 4,5, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Córdoba
-- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 16,6 (muy alto)
-- **Defensa organizada**: tiros que concede 12,6 (medio); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (medio)
+- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)
+- **Defensa organizada**: tiros que concede 12,6 (medio)
 - **Balón parado**: córners a favor 7,1 (muy alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +31,0, encajados +31,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Las Palmas
-- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 10,9 (muy bajo)
-- **Defensa organizada**: tiros que concede 13,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,3 (alto)
+- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,9 (muy bajo)
+- **Defensa organizada**: tiros que concede 13,3 (medio)
 - **Balón parado**: córners a favor 4,5 (medio)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +31,0, encajados +30,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,2 · Las Palmas 10,6.
 - Marca primero el Córdoba (52 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero Las Palmas empata o remonta en el 38 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 22 % menos de peligro. Las Palmas aprieta cuando pierde: un 17 % más de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Córdoba: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %
 - Las Palmas: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Córdoba': '4-3-3', 'Las Palmas': '4-4-2'}
 - Córdoba: Percan (F), Diego Bri (RF), Eder García (RM), Isma Ruiz (CM), Daniel Budesca (RB), Adnane Ghailan (LM), Rubén González (CD-L), Iker Álvarez (G), Juan Gutiérrez (CD-R), Cristian Carracedo (RF), Álex Martín (CD-L)

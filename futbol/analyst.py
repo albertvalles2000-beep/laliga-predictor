@@ -75,7 +75,8 @@ def actual(stat: str, r, tb: pd.DataFrame | None, ps: pd.DataFrame | None):
         tm = {"posesion_local": ("home", "possessionPct"), "centros_local": ("home", "totalCrosses"),
               "centros_visitante": ("away", "totalCrosses")}
         if stat in tm and tm[stat][0] in t.index:
-            return v(t.loc[tm[stat][0], tm[stat][1]])
+            x = v(t.loc[tm[stat][0], tm[stat][1]])
+            return None if x == 0 and tm[stat][1] == "totalCrosses" else x   # ESPN deja a 0 los centros que no da
     # tesis de lectura (motor de lectura, narración jugada a jugada): <métrica>_local / <métrica>_visitante
     LECT = {"tiros_cabeza": "tiros_cabeza", "tiros_balon_parado": "tiros_abp", "tiros_contraataque": "tiros_contra",
             "xg": "xg", "pct_tiros_area": "pct_area", "faltas_campo_rival": "faltas_alto", "fueras_juego": "fueras_juego",
@@ -243,6 +244,12 @@ def latest_pre_kickoff(matches: pd.DataFrame) -> dict:
     return best
 
 
+_ESTILO_NOMBRE = {"possessionPct": "posesión", "totalPasses": "pases", "pass_acc": "precisión de pase", "totalCrosses": "centros",
+                  "long_share": "juego directo (balón largo)", "totalTackles": "entradas", "totalClearance": "despejes",
+                  "interceptions": "intercepciones", "foulsCommitted": "faltas", "wonCorners": "córners", "totalShots": "tiros",
+                  "offsides": "fueras de juego"}
+
+
 def autopsy(matches: pd.DataFrame) -> pd.DataFrame:
     """Comprueba las tesis de las previas cuyos partidos ya se jugaron."""
     ps = db.load_table("player_stats")
@@ -369,6 +376,9 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
 
     league_style = {}
     for s_ in analysis.STYLE:
+        if s_ in getattr(an, "sin_dato", set()):
+            league_style[s_] = None
+            continue
         vals = [v.get(s_) for v in an.style_for.values() if v.get(s_) is not None]
         league_style[s_] = float(np.mean(vals)) if vals else None
     style = {t: {"propio": {k: round(v, 3) for k, v in an.style_for[t].items()},
@@ -418,6 +428,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         "viaje_visitante_km": g("a_travel_km"),
         "clima": {"temperatura": g("wx_temp"), "lluvia_mm": g("wx_rain"), "viento_kmh": g("wx_wind")},
         "estilo": style, "estilo_media_liga": {k: (round(v, 3) if v else v) for k, v in league_style.items()},
+        "estilo_sin_dato": sorted(getattr(an, "sin_dato", set())),
         "once": {"fuente": xi_src,
                  r.home: [an.profile(i) for i, _ in xi["home"]], r.away: [an.profile(i) for i, _ in xi["away"]],
                  "formacion_habitual": {t: (analysis.usual_formation(an.formations[t])
@@ -468,14 +479,23 @@ def render(D: dict) -> str:
               f"## Calendario y viaje\n- {json.dumps(D['calendario'], ensure_ascii=False)} · viaje visitante {D['viaje_visitante_km']} km",
               f"## Clima\n- {D['clima']}", "", "## Estilo (media liga entre paréntesis)"]
     ls = D["estilo_media_liga"]
+    falta = set(D.get("estilo_sin_dato") or [])
+
+    def num(d, k, fmt):
+        v = d.get(k)
+        return "sin dato" if k in falta or v is None or v != v else fmt.format(v).replace(".", ",").replace("%", " %").replace("  %", " %")
     for t in (L, V):
         s = D["estilo"][t]["propio"]
         c = D["estilo"][t]["concede"]
-        lines.append(f"- {t}: posesión {s.get('possessionPct', '–'):.4} ({ls.get('possessionPct')}) · pases {s.get('totalPasses', 0):.0f} · "
-                     f"precisión {s.get('pass_acc', 0):.2f} · centros {s.get('totalCrosses', 0):.1f} · juego directo {s.get('long_share', 0):.2f} · "
-                     f"entradas {s.get('totalTackles', 0):.1f} · despejes {s.get('totalClearance', 0):.1f} · faltas {s.get('foulsCommitted', 0):.1f} "
-                     f"· concede: tiros {c.get('totalShots', 0):.1f}, córners {c.get('wonCorners', 0):.1f}, centros {c.get('totalCrosses', 0):.1f}"
+        lp = ls.get("possessionPct")
+        lines.append(f"- {t}: posesión {num(s, 'possessionPct', '{:.0f} %')}" + (f" ({lp:.0f} %)".replace(".", ",") if lp else "") +
+                     f" · pases {num(s, 'totalPasses', '{:.0f}')} · precisión {num(s, 'pass_acc', '{:.0%}')} · centros {num(s, 'totalCrosses', '{:.1f}')} "
+                     f"· juego directo {num(s, 'long_share', '{:.0%}')} · entradas {num(s, 'totalTackles', '{:.1f}')} · despejes {num(s, 'totalClearance', '{:.1f}')} "
+                     f"· faltas {num(s, 'foulsCommitted', '{:.1f}')} · concede: tiros {num(c, 'totalShots', '{:.1f}')}, córners {num(c, 'wonCorners', '{:.1f}')}, "
+                     f"centros {num(c, 'totalCrosses', '{:.1f}')}"
                      if s else f"- {t}: sin datos de estilo")
+    if falta:
+        lines.append(f"- _ESPN no da esta temporada: {', '.join(sorted(_ESTILO_NOMBRE.get(k, k) for k in falta))}. No escribas tesis sobre eso._")
     if D.get("lectura"):
         lines += ["", D["lectura"]]
     lines += ["", f"## Once ({D['once']['fuente']}) · formación habitual {D['once']['formacion_habitual']}"]

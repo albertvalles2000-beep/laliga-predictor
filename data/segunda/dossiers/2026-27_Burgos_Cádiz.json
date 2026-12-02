@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Burgos": [
@@ -1138,14 +1143,9 @@
     "fecha": "2026-11-29",
     "titular": "Cádiz - Córdoba: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
     "señales": []
-   },
-   {
-    "fecha": "2026-11-25",
-    "titular": "Así se reparte el Cádiz en los despachos: Septien y Contreras suman la mayoría",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,3 (medio)\n- **Defensa organizada**: tiros que concede 12,2 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 10,3 (medio)\n- **Balón parado**: córners a favor 4,7 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +25,0, encajados +23,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,6 (alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +24,0, encajados +28,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Burgos ~52 %; tiros esperados Burgos 15,7 · Cádiz 10,6.\n- Marca primero el Burgos (64 %): Lo normal es que lo cierre: el Burgos gana 8 de cada 10 veces que se adelanta. Por delante, el Burgos suele echarse atrás y genera un 27 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Cádiz (31 %): Ni con el gol a favor sería favorito: el Burgos empata o remonta en el 59 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 31 % menos de peligro.\n- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 6,2 · ≥4: 79 % · ≥6: 54 % · ≥8: 30 % | tiros_local: media 15,7 · ≥13: 70 % · ≥15: 55 % · ≥17: 41 %\n- Cádiz: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 12,3 (medio)\n- **Defensa organizada**: tiros que concede 12,2 (bajo)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Cádiz (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~52 %; tiros esperados Burgos 15,7 · Cádiz 10,6.\n- Marca primero el Burgos (64 %): Lo normal es que lo cierre: el Burgos gana 8 de cada 10 veces que se adelanta. Por delante, el Burgos suele echarse atrás y genera un 27 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Cádiz (31 %): Ni con el gol a favor sería favorito: el Burgos empata o remonta en el 59 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 31 % menos de peligro.\n- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 6,2 · ≥4: 79 % · ≥6: 54 % · ≥8: 30 % | tiros_local: media 15,7 · ≥13: 70 % · ≥15: 55 % · ≥17: 41 %\n- Cádiz: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 %"
 }

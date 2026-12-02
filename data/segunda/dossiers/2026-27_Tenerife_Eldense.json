@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Tenerife": [
@@ -1026,5 +1031,5 @@
   "Eldense": []
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 9,8 (muy bajo)\n- **Defensa organizada**: tiros que concede 11,7 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (alto)\n- **Balón parado**: córners a favor 4,5 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +19,0, encajados +27,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Eldense\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 11,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio)\n- **Balón parado**: córners a favor 4,6 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +24,0, encajados +30,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Tenerife ~43 %; tiros esperados Tenerife 11,5 · Eldense 11,3.\n- Marca primero el Tenerife (51 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Eldense empata o remonta en el 30 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Eldense (39 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Tenerife empata o remonta en el 45 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Tenerife aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %\n- Eldense: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); tiros por partido 9,8 (muy bajo)\n- **Defensa organizada**: tiros que concede 11,7 (bajo)\n- **Balón parado**: córners a favor 4,5 (medio)\n### Eldense\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 11,6 (bajo)\n- **Balón parado**: córners a favor 4,6 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Eldense (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Tenerife ~43 %; tiros esperados Tenerife 11,5 · Eldense 11,3.\n- Marca primero el Tenerife (51 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Eldense empata o remonta en el 30 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Eldense (39 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Tenerife empata o remonta en el 45 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Tenerife aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %\n- Eldense: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %"
 }

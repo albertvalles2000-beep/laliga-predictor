@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Sabadell: posesión 45.48 (49.032) · pases 337 · precisión 0.74 · centros 0.0 · juego directo 0.00 · entradas 15.3 · despejes 26.3 · faltas 16.9 · concede: tiros 9.9, córners 3.6, centros 0.0
-- Eibar: posesión 51.91 (49.032) · pases 458 · precisión 0.84 · centros 0.0 · juego directo 0.02 · entradas 12.1 · despejes 28.7 · faltas 11.6 · concede: tiros 14.2, córners 5.6, centros 0.0
+- Sabadell: posesión 45 % (49 %) · pases 337 · precisión 74 % · centros sin dato · juego directo sin dato · entradas 15,3 · despejes 26,3 · faltas 16,9 · concede: tiros 9,9, córners 3,6, centros sin dato
+- Eibar: posesión 52 % (49 %) · pases 458 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 12,1 · despejes 28,7 · faltas 11,6 · concede: tiros 14,2, córners 5,6, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Sabadell
-- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,7 (medio)
-- **Defensa organizada**: tiros que concede 10,6 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio)
+- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); tiros por partido 13,7 (medio)
+- **Defensa organizada**: tiros que concede 10,6 (muy bajo)
 - **Balón parado**: córners a favor 5,1 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 12 partidos: marcados +13,0, encajados +12,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Eibar
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,8 (medio)
-- **Defensa organizada**: tiros que concede 15,8 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 16,1 (muy alto)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,8 (medio)
+- **Defensa organizada**: tiros que concede 15,8 (muy alto)
 - **Balón parado**: córners a favor 3,6 (muy bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +30,0, encajados +21,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 10,9.
 - Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 53 % · ≥18: 39 %
 - Eibar: corners_visitante: media 3,6 · ≥1: 95 % · ≥2: 83 % · ≥3: 65 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sabadell': '4-4-2', 'Eibar': '4-2-3-1'}
 - Sabadell: Diego Fuoli (G), Ton Ripoll (RM), Joel Priego (CM-L), Óscar Sanz (CD-R), Ángel Baena (CF-L), Edgar González (CD), Pere Pons (CM-R), Quadri Liameed (CM-R), Gerard Fornés (CD-L), Yanis Rahmani (CF-R), Urri (CM-R)

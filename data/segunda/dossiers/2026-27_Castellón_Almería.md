@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Castellón: posesión 60.8 (49.032) · pases 533 · precisión 0.87 · centros 0.0 · juego directo 0.00 · entradas 18.0 · despejes 17.1 · faltas 12.7 · concede: tiros 8.0, córners 2.7, centros 0.0
-- Almería: posesión 54.34 (49.032) · pases 506 · precisión 0.86 · centros 0.0 · juego directo 0.02 · entradas 13.7 · despejes 26.7 · faltas 13.1 · concede: tiros 14.7, córners 6.1, centros 0.0
+- Castellón: posesión 61 % (49 %) · pases 533 · precisión 87 % · centros sin dato · juego directo sin dato · entradas 18,0 · despejes 17,1 · faltas 12,7 · concede: tiros 8,0, córners 2,7, centros sin dato
+- Almería: posesión 54 % (49 %) · pases 506 · precisión 86 % · centros sin dato · juego directo sin dato · entradas 13,7 · despejes 26,7 · faltas 13,1 · concede: tiros 14,7, córners 6,1, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Castellón
-- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 86 % (alto); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,4 (alto)
-- **Defensa organizada**: tiros que concede 9,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,8 (medio)
+- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 86 % (alto); tiros por partido 14,4 (alto)
+- **Defensa organizada**: tiros que concede 9,0 (muy bajo)
 - **Balón parado**: córners a favor 5,7 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +35,0, encajados +12,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Almería
-- **Ataque organizado**: posesión 54 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,5 (medio)
-- **Defensa organizada**: tiros que concede 14,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (alto)
+- **Ataque organizado**: posesión 54 % (alto); precisión de pase 86 % (alto); tiros por partido 12,5 (medio)
+- **Defensa organizada**: tiros que concede 14,4 (alto)
 - **Balón parado**: córners a favor 3,4 (muy bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +32,0, encajados +16,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Castellón ni de Almería (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Castellón ~53 %; tiros esperados Castellón 16,4 · Almería 9,3.
 - Marca primero el Castellón (60 %): Tendría mucho ganado (el Castellón gana 7 de cada 10 veces), pero el Almería empata o remonta en el 27 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 22 % menos de peligro. El Almería aprieta cuando pierde: un 15 % más de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Castellón: corners_local: media 6,5 · ≥4: 82 % · ≥6: 58 % · ≥8: 34 % | tiros_local: media 16,4 · ≥14: 67 % · ≥16: 53 % · ≥18: 39 %
 - Almería: corners_visitante: media 3,0 · ≥1: 93 % · ≥2: 76 % · ≥3: 54 % | tiros_visitante: media 9,3 · ≥7: 75 % · ≥9: 54 % · ≥11: 35 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Castellón': '3-4-2-1', 'Almería': '4-2-3-1'}
 - Castellón: Romain Matthys (G), Diego Hernández Barriuso (CM-L), Agustín Sienra (CD-L), Adam Jakobsen (CF-L), Jeremy Mellot (CD-R), Alberto (CD), Iñigo Córdoba (LM), Pablo Santiago (CF-R), Álvaro Martín (CM-R), Ousmane Camara (F), Matías Orozco (CF-R)

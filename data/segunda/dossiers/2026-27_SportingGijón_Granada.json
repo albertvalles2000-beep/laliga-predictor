@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Sporting Gijón": [
@@ -1158,5 +1163,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,2 (medio)\n- **Defensa organizada**: tiros que concede 12,4 (medio); pases que deja dar al rival por acción defensiva (PPDA) 14,6 (alto)\n- **Balón parado**: córners a favor 4,2 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +23,0, encajados +23,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,2 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +26,0, encajados +21,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~52 %; tiros esperados Sporting Gijón 14,2 · Granada 11,8.\n- Marca primero el Sporting (50 %): Tendría mucho ganado (el Sporting gana 6 de cada 10 veces), pero el Granada empata o remonta en el 37 % de los casos.\n- Marca primero el Granada (46 %): Ni así está hecho: el Sporting empata o remonta casi la mitad de las veces (47 %). Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 51 % · ≥16: 37 %\n- Granada: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 11,8 · ≥9: 75 % · ≥11: 58 % · ≥13: 41 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,2 (medio)\n- **Defensa organizada**: tiros que concede 12,4 (medio)\n- **Balón parado**: córners a favor 4,2 (medio)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~52 %; tiros esperados Sporting Gijón 14,2 · Granada 11,8.\n- Marca primero el Sporting (50 %): Tendría mucho ganado (el Sporting gana 6 de cada 10 veces), pero el Granada empata o remonta en el 37 % de los casos.\n- Marca primero el Granada (46 %): Ni así está hecho: el Sporting empata o remonta casi la mitad de las veces (47 %). Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 51 % · ≥16: 37 %\n- Granada: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 11,8 · ≥9: 75 % · ≥11: 58 % · ≥13: 41 %"
 }

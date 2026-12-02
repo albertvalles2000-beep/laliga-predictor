@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Sporting Gijón: posesión 49.36 (49.032) · pases 442 · precisión 0.83 · centros 0.0 · juego directo 0.02 · entradas 14.8 · despejes 18.1 · faltas 14.1 · concede: tiros 12.6, córners 4.8, centros 0.0
-- Granada: posesión 47.29 (49.032) · pases 376 · precisión 0.81 · centros 0.0 · juego directo 0.02 · entradas 18.4 · despejes 25.9 · faltas 14.2 · concede: tiros 12.2, córners 5.3, centros 0.0
+- Sporting Gijón: posesión 49 % (49 %) · pases 442 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 14,8 · despejes 18,1 · faltas 14,1 · concede: tiros 12,6, córners 4,8, centros sin dato
+- Granada: posesión 47 % (49 %) · pases 376 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 18,4 · despejes 25,9 · faltas 14,2 · concede: tiros 12,2, córners 5,3, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Sporting Gijón
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,2 (medio)
-- **Defensa organizada**: tiros que concede 12,4 (medio); pases que deja dar al rival por acción defensiva (PPDA) 14,6 (alto)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,2 (medio)
+- **Defensa organizada**: tiros que concede 12,4 (medio)
 - **Balón parado**: córners a favor 4,2 (medio)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +23,0, encajados +23,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Granada
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,3 (medio)
-- **Defensa organizada**: tiros que concede 12,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,2 (medio)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)
+- **Defensa organizada**: tiros que concede 12,8 (medio)
 - **Balón parado**: córners a favor 3,6 (muy bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +26,0, encajados +21,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Sporting Gijón ~52 %; tiros esperados Sporting Gijón 14,2 · Granada 11,8.
 - Marca primero el Sporting (50 %): Tendría mucho ganado (el Sporting gana 6 de cada 10 veces), pero el Granada empata o remonta en el 37 % de los casos.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Sporting Gijón: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 51 % · ≥16: 37 %
 - Granada: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 11,8 · ≥9: 75 % · ≥11: 58 % · ≥13: 41 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sporting Gijón': '4-4-2', 'Granada': '4-3-3'}
 - Sporting Gijón: Rubén Yáñez (G), Andrés Cuenca (LB), Àlex Corredera (CM-L), Guillermo Rosas (RB), Gaspar Campos (CF-L), Jorge (CD-L), Juan Otero (RM), Nikita Iosifov (LM), Aimar Duñabeitia (CD-R), Ignacio Martín (CM-R), César Gelabert (CF-R)

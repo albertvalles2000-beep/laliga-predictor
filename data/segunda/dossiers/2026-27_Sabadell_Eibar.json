@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Sabadell": [
@@ -975,5 +980,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 10,6 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio)\n- **Balón parado**: córners a favor 5,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 12 partidos: marcados +13,0, encajados +12,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,8 (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 16,1 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +30,0, encajados +21,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 10,9.\n- Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Eibar (44 %): Tendría mucho ganado (el Eibar gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 38 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 53 % · ≥18: 39 %\n- Eibar: corners_visitante: media 3,6 · ≥1: 95 % · ≥2: 83 % · ≥3: 65 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 10,6 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,8 (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 10,9.\n- Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Eibar (44 %): Tendría mucho ganado (el Eibar gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 38 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 53 % · ≥18: 39 %\n- Eibar: corners_visitante: media 3,6 · ≥1: 95 % · ≥2: 83 % · ≥3: 65 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %"
 }

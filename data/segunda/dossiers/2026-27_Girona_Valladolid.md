@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Girona: posesión 46.54 (49.032) · pases 410 · precisión 0.83 · centros 4.8 · juego directo 0.02 · entradas 17.2 · despejes 20.0 · faltas 11.8 · concede: tiros 15.4, córners 4.5, centros 3.4
-- Valladolid: posesión 48.39 (49.032) · pases 400 · precisión 0.82 · centros 0.0 · juego directo 0.02 · entradas 17.7 · despejes 22.9 · faltas 12.4 · concede: tiros 15.1, córners 4.9, centros 0.0
+- Girona: posesión 47 % (49 %) · pases 410 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,2 · despejes 20,0 · faltas 11,8 · concede: tiros 15,4, córners 4,5, centros sin dato
+- Valladolid: posesión 48 % (49 %) · pases 400 · precisión 82 % · centros sin dato · juego directo sin dato · entradas 17,7 · despejes 22,9 · faltas 12,4 · concede: tiros 15,1, córners 4,9, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Girona
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 2 % (muy alto); centros por partido 7,1 (muy alto); tiros por partido 14,0 (alto)
-- **Defensa organizada**: tiros que concede 13,8 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,4 (alto)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)
+- **Defensa organizada**: tiros que concede 13,8 (alto)
 - **Balón parado**: córners a favor 4,1 (bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando 15,9/14,5, perdiendo 17,2/10,9
-- **Goles frente a xG** en esos 19 partidos: marcados +26,2, encajados +16,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Valladolid
-- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,5 (medio)
-- **Defensa organizada**: tiros que concede 14,1 (alto); pases que deja dar al rival por acción defensiva (PPDA) 9,5 (medio)
+- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)
+- **Defensa organizada**: tiros que concede 14,1 (alto)
 - **Balón parado**: córners a favor 5,4 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +28,0, encajados +28,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Girona ni de Valladolid (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Girona ~52 %; tiros esperados Girona 15,7 · Valladolid 12,1.
 - Marca primero el Girona (63 %): Lo normal es que lo cierre: el Girona gana 8 de cada 10 veces que se adelanta.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Girona: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %
 - Valladolid: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Girona': '4-4-2', 'Valladolid': '4-1-3-2'}
 - Girona: Paulo Gazzaniga (G), Fran Beltrán (CM-L), Carles Pérez (RM), Álex Moreno (LB), Izan González (CM-L), David López (CD-R), Vladyslav Vanat (CF-L), Mateu Morey (RB), Alejandro Francés (LB), Unai Hernandez (LM), Abel Ruiz (CF-R)

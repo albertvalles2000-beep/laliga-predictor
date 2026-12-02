@@ -324,11 +324,31 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("wb") as fh:
             pickle.dump({"key": key, "F": F, "an": an, "PR": PR}, fh, protocol=pickle.HIGHEST_PROTOCOL)
+    an.sin_dato = sin_dato(tb, matches)
     Fp, PRp = pending_rows(an, matches, lineups, out_players)
     F_all = pd.concat([F, Fp], ignore_index=True)
     if player_rows:
         return F_all, an, pd.concat([PR, PRp], ignore_index=True)
     return F_all, an
+
+
+# de qué columna de ESPN sale cada dato de estilo
+_FUENTE = {"pass_acc": "totalPasses", "long_share": "totalLongBalls"}
+
+
+def sin_dato(tb: pd.DataFrame, matches: pd.DataFrame) -> set:
+    """Datos de estilo que ESPN no da esta temporada (los deja a 0 en casi todos los partidos: en Segunda desde 2024-25,
+    centros, balones largos e intercepciones). El modelo los sigue viendo igual; el dossier y el panel no los enseñan."""
+    try:
+        ss = matches.set_index("match_id").season
+        t = tb[tb.match_id.isin(ss.index)].copy()
+        t["season"] = t.match_id.map(ss)
+        t = t[t.season == t.season.max()]
+        if len(t) < 20:
+            return set()
+        return {s for s in STYLE if (t[_FUENTE.get(s, s)].fillna(0) == 0).mean() >= 0.9}
+    except Exception:
+        return set()
 
 
 def usual_formation(L: list):
