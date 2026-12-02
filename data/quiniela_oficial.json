@@ -3106,7 +3106,10 @@
     "n": 1,
     "local": "Real Sociedad",
     "visitante": "Real Madrid",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
