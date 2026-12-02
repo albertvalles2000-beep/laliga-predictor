@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nSegundo contra primero, y los dos quieren la pelota. El Castellón la tendrá algo más y llevará el partido al campo del Almería: rematará bastante más y sacará muchos más córners. El Almería tirará poco, pero tiene en Arribas y De la Fuente a los dos goleadores más finos del partido. Si marca primero el Almería, el Castellón empata o remonta más de la mitad de las veces.\n\n## La actualidad\nEl Almería es líder con cuatro puntos sobre el Castellón, que tiene un partido menos. Llega con cuatro victorias seguidas, todas por un gol de diferencia. Arribas, que marcó 25 goles el curso pasado, vuelve a ser su jugador decisivo. El miércoles juega la Copa ante el Granada.\n\nEl Castellón lleva cinco partidos sin perder y solo ha encajado un gol en ellos. Es la defensa menos goleada de la categoría: cinco goles en quince jornadas. Además, le ha ganado tres de los últimos cuatro duelos al Almería. Alberto está apercibido.\n\n## Dónde se decide\n- **El área del Almería.** El Castellón concede unos nueve tiros por partido, de lo menos de la liga. El Almería concede más de catorce. El volumen será local.\n- **El balón parado.** El Castellón saca casi seis córners por partido y el Almería concede seis. El líder, en cambio, es de los que menos córners fuerzan.\n- **La pegada del Almería.** Arribas y De la Fuente marcan casi medio gol por 90 minutos cada uno. Con pocas llegadas, el líder vive de su acierto.\n\n## Cómo puede ir\n- **Si marca primero el Castellón**, gana siete de cada diez veces. Por delante baja el ritmo, y el Almería solo empata o remonta en uno de cada cuatro casos.\n- **Si marca primero el Almería**, ni así sería favorito: el Castellón aprieta por detrás y empata o remonta más de la mitad de las veces.\n- El primer gol suele llegar antes de la media hora. Si el Almería no ha sacado ningún córner al descanso, el partido va por donde se espera.\n\n## Dónde puede fallar\n- **La pelota.** Los dos están acostumbrados a tenerla. Si el Almería se la disputa de tú a tú, el volumen local bajará y el partido se igualará.\n- **El acierto del Almería.** Gana con pocas ocasiones: cuatro victorias seguidas por la mínima. Puede volver a hacerlo aunque el Castellón domine.\n- **Un partido de cartas tapadas.** Primero contra segundo: es fácil que los dos arriesguen menos de lo habitual y haya menos ritmo y menos tiros.\n",
+  "tesis": [
+    {
+      "texto": "El Castellón tendrá al menos el 46 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 46,
+      "confianza": 0.79,
+      "p_modelo": 0.7926
+    },
+    {
+      "texto": "El Castellón rematará al menos 14 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.7,
+      "p_modelo": 0.6976
+    },
+    {
+      "texto": "El Almería rematará como mucho 11 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.71,
+      "p_modelo": 0.7078
+    },
+    {
+      "texto": "El Castellón sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.76,
+      "p_modelo": 0.7571
+    },
+    {
+      "texto": "El Almería sacará como mucho 3 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.66,
+      "p_modelo": 0.662
+    },
+    {
+      "texto": "El Castellón marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8244
+    }
+  ],
+  "match_id": "2026-27_Castellón_Almería",
+  "created_at": "2026-12-02T16:36:14.109599+00:00",
+  "sha256": "fca37571527de0f5d89d6d6bbf43c43bff6e505351c28c00b98a8f7e505bf97a"
+}

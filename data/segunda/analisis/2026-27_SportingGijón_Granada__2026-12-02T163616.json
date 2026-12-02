@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nPartido de balón repartido, con el Sporting algo más cerca del área rival por jugar en El Molinón. El local rematará más y sacará más córners; el Granada tirará menos, pero aprovecha mucho mejor sus llegadas y vive la mejor racha de su historia. Si se adelanta el Granada, se echará atrás y el Sporting tendrá que remontar. Si marca primero el Sporting, el Granada empata o remonta en más de un tercio de los casos.\n\n## La actualidad\nEl Sporting lleva cuatro partidos sin ganar, con tres derrotas, y se ha quedado a cuatro puntos del playoff. El domingo cayó 1-0 en Almería en un partido en el que tuvo balón y llegadas, pero no acierto. El miércoles juega la Copa en Sabadell. Gaspar Campos está apercibido.\n\nEl Granada es tercero y ha ganado cuatro de sus cinco últimos partidos. Pacheta sigue sumando récords. También juega la Copa el miércoles, en Almería, y ha dejado claro que no quiere arriesgar con lesiones. No tendrá a Rubén Alcaraz, sancionado por la quinta amarilla: fue titular en los diez últimos partidos.\n\n## Dónde se decide\n- **El volumen del Sporting.** En casa rondará los 15 tiros por los 12 del Granada. Juan Otero, con casi tres tiros por partido, es su rematador.\n- **La eficacia del Granada.** Convierte en gol casi la mitad de sus tiros a puerta; el Sporting, uno de cada cuatro. Con menos llegadas, el Granada puede hacer más daño.\n- **El balón parado.** El Sporting rondará los seis córners. El Granada es de los que menos córners fuerzan de la liga.\n\n## Cómo puede ir\n- **Si marca primero el Sporting**, gana seis de cada diez veces, pero el Granada tiene recursos para empatar o remontar.\n- **Si marca primero el Granada**, se replegará y su peligro bajará. El Sporting apretará y casi la mitad de las veces acaba empatando o remontando.\n- Un 0-0 es muy improbable y el primer gol suele llegar antes de la media hora. Un Sporting con muchos tiros pero pocos a puerta al descanso repetiría lo de Almería.\n\n## Dónde puede fallar\n- **La Copa del miércoles.** Los dos juegan entre semana. Un once con cambios o con cansancio puede alterar el ritmo del domingo.\n- **El centro del campo del Granada sin Alcaraz.** Pacheta puede cambiar el dibujo. Un Granada más replegado dejaría todavía más balón al Sporting y menos goles en el partido.\n- **La puntería del Sporting.** Si sigue sin afinar, su volumen no servirá y el Granada puede ganarlo con sus pocas llegadas.\n",
+  "tesis": [
+    {
+      "texto": "El Sporting rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.76,
+      "p_modelo": 0.758
+    },
+    {
+      "texto": "El Sporting sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.66,
+      "p_modelo": 0.6643
+    },
+    {
+      "texto": "El Granada sacará como mucho 5 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.71,
+      "p_modelo": 0.7058
+    },
+    {
+      "texto": "El Granada rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.75,
+      "p_modelo": 0.7467
+    },
+    {
+      "texto": "Juan Otero tirará al menos dos veces, aunque el Sporting juega la Copa el miércoles",
+      "stat": "jugador_tiros:Juan Otero",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": 0.7553
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.61,
+      "p_modelo": 0.607
+    }
+  ],
+  "match_id": "2026-27_SportingGijón_Granada",
+  "created_at": "2026-12-02T16:36:16.913402+00:00",
+  "sha256": "92000d6fe8b21090504d6c43778d7c32bb8b4a0928790d41b79e0277cea82343"
+}
