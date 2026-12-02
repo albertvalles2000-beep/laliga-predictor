@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-02T09:19:04.636506+01:00",
+ "hecho": "2026-12-02T09:47:20.101998+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,11 +20,6 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 12 h (límite 6 h)."
   }
  ]
 }
