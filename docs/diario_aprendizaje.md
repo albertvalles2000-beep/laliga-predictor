@@ -42,3 +42,6 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 
 ## Equipos que vigilar (suele ser ruido: no se corrige por equipo)
 - Segunda · partidos del Córdoba: la lectura se cumple un 87 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (1 semanas) · `equipo|Segunda|Córdoba`
+
+## Probados y descartados
+- lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`

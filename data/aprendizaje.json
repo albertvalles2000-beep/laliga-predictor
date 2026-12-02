@@ -9,6 +9,13 @@
    "z": 3.4,
    "n": 60,
    "tipo": "equipo"
+  },
+  "lectura|posesion-extremos": {
+   "primera_vez": "2026-12-02",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5)",
+   "probado": "2026-12-02"
   }
  },
  "semanas": [
