@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Córdoba llevará la iniciativa: es el equipo más goleador de la categoría y uno de los que más rematan y más córners sacan. Las Palmas tirará poco, pero llega en racha y le bastan pocas llegadas, con Jesé como referencia. Se esperan goles en las dos porterías. Si marca primero Las Palmas, se replegará y el Córdoba cargará con tiros y córners.\n\n## La actualidad\nLlegan empatados a puntos, a uno del playoff. El Córdoba lleva cinco partidos sin perder y ganó 1-3 en Cádiz el domingo. No tendrá a Dani Tasende, sancionado por la quinta amarilla, y tiene cinco jugadores apercibidos: Carracedo, Budesca, Bri, Juan Gutiérrez y Álex Martín.\n\nLas Palmas ha ganado cuatro de sus cinco últimos partidos. El martes jugó la Copa con rotaciones, y Recoba vio la roja por insultar a un asistente. Opoku sigue lesionado. Le espera además un viaje largo, con dos días menos de descanso que el Córdoba.\n\n## Dónde se decide\n- **El volumen del Córdoba.** Remata casi 17 veces por partido y Las Palmas concede 13. Percan, con casi tres tiros por partido, es el que más dispara.\n- **El balón parado.** El Córdoba saca siete córners por partido, de lo más alto de la liga.\n- **La pegada de Las Palmas.** Tira menos de once veces por partido, de lo más bajo de la categoría, y aun así marca 1,7 goles. Jesé y Fuster son los que más rematan.\n\n## Cómo puede ir\n- **Si marca primero el Córdoba**, gana seis de cada diez veces, aunque Las Palmas empata o remonta en casi cuatro de cada diez.\n- **Si marca primero Las Palmas**, se echará atrás y el Córdoba apretará. Casi la mitad de las veces acaba empatando o remontando.\n- El primer gol suele llegar antes de la media hora. Si Las Palmas tiene más balón de lo esperado en el primer tramo, el Córdoba no estará imponiendo su ritmo.\n\n## Dónde puede fallar\n- **El balón de Las Palmas.** Es un equipo que sabe tenerlo. Si se lo disputa al Córdoba, el volumen local bajará.\n- **Las amarillas del Córdoba.** Hace muchas faltas y tiene cinco apercibidos. Puede perder intensidad sin balón para no cargarse a nadie.\n- **La eficacia de Las Palmas.** Gana con pocos tiros. Puede volver a hacerlo aunque el Córdoba domine.\n",
+  "tesis": [
+    {
+      "texto": "El Córdoba tendrá al menos el 44 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 44,
+      "confianza": 0.78,
+      "p_modelo": 0.7819
+    },
+    {
+      "texto": "El Córdoba rematará al menos 14 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.75,
+      "p_modelo": 0.7463
+    },
+    {
+      "texto": "El Córdoba sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.69,
+      "p_modelo": 0.6866
+    },
+    {
+      "texto": "Las Palmas rematará como mucho 12 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.65,
+      "p_modelo": 0.649
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.64,
+      "p_modelo": 0.6377
+    },
+    {
+      "texto": "Habrá al menos tres goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.58,
+      "p_modelo": 0.5827
+    }
+  ],
+  "match_id": "2026-27_Córdoba_LasPalmas",
+  "created_at": "2026-12-02T16:36:20.123983+00:00",
+  "sha256": "fbb1ee9a45286a25373b205991a69221b5575f0c1a0fb9072778b30f302513c0"
+}
