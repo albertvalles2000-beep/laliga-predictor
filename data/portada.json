@@ -61,9 +61,9 @@
    "ko": "2026-12-05 18:30:00+01:00",
    "score": null,
    "p": [
-    0.4948657494246924,
-    0.21965932306088254,
-    0.2854749275144251
+    0.5076036186270225,
+    0.2159942300133412,
+    0.27640215135963625
    ]
   },
   {
@@ -100,9 +100,9 @@
    "ko": "2026-12-06 16:15:00+01:00",
    "score": null,
    "p": [
-    0.15158126418778378,
-    0.19044088369415615,
-    0.6579778521180601
+    0.1810440766777365,
+    0.20328293860067095,
+    0.6156729847215926
    ]
   },
   {
@@ -145,20 +145,6 @@
    ]
   },
   {
-   "home": "Real Sociedad",
-   "away": "Real Madrid",
-   "mid": "2026-27_RealSociedad_RealMadrid",
-   "sid": "p-2026-27-realsociedad-realmadrid",
-   "ko": "2026-12-02 19:00:00+01:00",
-   "score": null,
-   "p": [
-    0.19012688202004013,
-    0.1826987843844531,
-    0.6271743335955067
-   ],
-   "otra": 23
-  },
-  {
    "home": "Barcelona",
    "away": "Atlético de Madrid",
    "mid": "2026-27_Barcelona_AtléticodeMadrid",
@@ -166,9 +152,9 @@
    "ko": "2026-12-02 21:30:00+01:00",
    "score": null,
    "p": [
-    0.7057334326111204,
-    0.1552870851018657,
-    0.13897948228701415
+    0.6785331669559532,
+    0.16621091361835497,
+    0.1552559194256917
    ],
    "otra": 23
   },
@@ -406,17 +392,17 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_Villarreal_RealSociedad",
-  "home": "Villarreal",
-  "away": "Real Sociedad",
-  "label": "Empate no válido: Villarreal",
-  "prob": 0.6341662866605915,
-  "fair": 1.5768734810325928,
-  "odds": 1.5266312596488505,
+  "mid": "2026-27_AthleticClub_RealMadrid",
+  "home": "Athletic Club",
+  "away": "Real Madrid",
+  "label": "Hándicap Athletic Club +1,5",
+  "prob": 0.6307621468333713,
+  "fair": 1.585383658515847,
+  "odds": 1.534477797825391,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-villarreal-realsociedad",
-  "porque": "El Villarreal parte como favorito: gana en el 49 % de nuestras simulaciones y la Real Sociedad, en el 29 %. Si hay empate, se devuelve lo apostado.",
+  "sid": "p-2026-27-athleticclub-realmadrid",
+  "porque": "El Madrid parte como favorito: gana en el 62 % de nuestras simulaciones y el Athletic, en el 18 %.",
   "nivel": "Probable"
  },
  "table": [
@@ -653,5 +639,5 @@
    "pid": "198832"
   }
  ],
- "updated": "2026-12-02T19:46:18.683581+01:00"
+ "updated": "2026-12-02T20:53:43.110365+01:00"
 }
