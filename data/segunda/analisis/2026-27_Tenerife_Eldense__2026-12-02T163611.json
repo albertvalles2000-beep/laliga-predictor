@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Eldense tendrá el balón y el Tenerife le esperará atrás, como acostumbra: es de los que menos posesión y menos tiros tienen de la liga. Habrá pocas ocasiones y repartidas. El peligro local saldrá de Nacho Gil, que arranca faltas sin parar por la izquierda, y de Enric Gallego en el área. Quien se adelante se replegará, y al Tenerife eso se le da bien.\n\n## La actualidad\nEl Tenerife viene de encajar cuatro goles en Albacete después de cuatro partidos sin perder. Atraviesa un calendario muy cargado, con cinco partidos en 17 días y muchos viajes. Gallego y David Rodríguez están apercibidos.\n\nEl Eldense alterna. Ganó 3-2 al Girona el sábado y antes había perdido en Castellón. Fuera le cuesta: perdió 2-0 en sus dos últimas salidas. Jesús Clemente está a una amarilla de la sanción.\n\n## Dónde se decide\n- **Nacho Gil contra el lateral del Eldense.** Recibe casi tres faltas por partido y se mide a Serra y a Clemente. Es el duelo con más riesgo de tarjeta del partido.\n- **El balón del Eldense contra un bloque bajo.** El Eldense tiene el 53 % de la posesión en sus últimos partidos, pero el Tenerife concede pocos tiros. Tendrá la pelota y le costará encontrar remates claros.\n- **La pegada.** Los dos marcan poco. Gallego, con 0,38 goles por 90 minutos, es el delantero más fiable del partido.\n\n## Cómo puede ir\n- **Si marca primero el Tenerife**, gana siete de cada diez veces. Se cerrará y el Eldense tendrá que atacar un bloque bajo.\n- **Si marca primero el Eldense**, se echará atrás y el Tenerife apretará. Casi la mitad de las veces el local acaba empatando o remontando.\n- El primer gol puede tardar hasta la segunda parte. Un Eldense con el balón y sin tiros entre los tres palos al descanso anunciaría un marcador corto.\n\n## Dónde puede fallar\n- **El cansancio del Tenerife.** Su calendario de viajes puede obligar a rotar y quitarle intensidad sin balón, que es su fuerza.\n- **Un Tenerife más valiente en casa.** Si sale a presionar arriba, el balón se repartirá y el partido será más abierto de lo esperado.\n- **Un gol tempranero.** En un partido de pocas ocasiones, un tanto pronto abre espacios que ninguno de los dos suele conceder.\n",
+  "tesis": [
+    {
+      "texto": "El Tenerife no pasará del 48 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 48,
+      "confianza": 0.77,
+      "p_modelo": 0.7661
+    },
+    {
+      "texto": "El Eldense rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.68,
+      "p_modelo": 0.685
+    },
+    {
+      "texto": "El Tenerife rematará como mucho 13 veces",
+      "stat": "tiros_local",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.7,
+      "p_modelo": 0.6976
+    },
+    {
+      "texto": "El Tenerife sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.69,
+      "p_modelo": 0.6906
+    },
+    {
+      "texto": "Nacho Gil recibirá al menos 2 faltas",
+      "stat": "jugador_faltas_recibidas:Nacho Gil",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.63,
+      "p_modelo": 0.6274
+    }
+  ],
+  "match_id": "2026-27_Tenerife_Eldense",
+  "created_at": "2026-12-02T16:36:11.389517+00:00",
+  "sha256": "dbd154ca98000509173fb15c6252d0ed688c2b00b56efeff780fc018e64b2e06"
+}

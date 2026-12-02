@@ -345,7 +345,7 @@ def prensa(partido: str, dias_antes: int = 4, dias_despues: int = 3) -> tuple[ob
     if r is None:
         raise ValueError(f"No encuentro el partido «{partido}».")
     try:
-        N = json.loads((config.ROOT / "data" / "news.json").read_text(encoding="utf-8"))
+        N = json.loads((config.DATA_DIR / "news.json").read_text(encoding="utf-8"))
     except Exception:
         N = []
     d0 = (r.date - pd.Timedelta(days=dias_antes)).strftime("%Y-%m-%d")
