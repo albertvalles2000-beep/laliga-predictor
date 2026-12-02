@@ -3108,9 +3108,9 @@
     "visitante": "Real Madrid",
     "goles": [
      0,
-     0
+     4
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 2,
@@ -3153,28 +3153,40 @@
     "n": 6,
     "local": "Mirandés",
     "visitante": "Leganés",
-    "goles": null,
+    "goles": [
+     4,
+     3
+    ],
     "final": false
    },
    {
     "n": 7,
     "local": "Almería",
     "visitante": "Granada",
-    "goles": null,
+    "goles": [
+     0,
+     2
+    ],
     "final": false
    },
    {
     "n": 8,
     "local": "Rayo Majadahonda",
     "visitante": "Mallorca",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 9,
     "local": "Sestao",
     "visitante": "Villarreal",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
@@ -3216,7 +3228,10 @@
     "n": 15,
     "local": "Barcelona",
     "visitante": "Atlético de Madrid",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    }
   ]
