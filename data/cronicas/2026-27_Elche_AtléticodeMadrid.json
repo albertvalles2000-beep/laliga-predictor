@@ -1,8 +1,8 @@
 {
-  "cronica": "Previsión (modelo, sin previa del analista): favorito el Atlético, con más volumen visitante (17 tiros y 5,6 córners esperados) y unos 2,7 goles. Resultado: 2-3. El Atlético se puso 0-2 en siete minutos (penalti de Grimaldo y gol de Lee Kang-In); el Elche recortó y llegó al 2-3 en el 48', pero no empató. Comparación: el signo y el sentido del partido coincidieron, pero hubo más goles de lo esperado (5 frente a 2,7) y el Atlético generó menos de lo previsto (14 tiros, 4 a puerta y solo 1 córner frente a 5,6). El Elche tuvo más balón (52 %) y más tiros a puerta (5) de lo que le dábamos.",
+  "cronica": "Previsión (modelo, sin previa del analista): victoria del Atlético (61 %), con más volumen visitante (17 tiros y 5,6 córners esperados) y unos 2,7 goles. Resultado: 2-3. El Atlético se puso 0-2 en siete minutos (penalti de Grimaldo y gol de Lee Kang-In); el Elche recortó y llegó al 2-3 en el 48', pero no empató. Comparación: el signo y el sentido del partido coincidieron, pero hubo más goles de lo esperado (5 frente a 2,7) y el Atlético generó menos de lo previsto (14 tiros, 4 a puerta y solo 1 córner frente a 5,6). El Elche tuvo más balón (52 %) y más tiros a puerta (5) de lo que le dábamos.",
   "veredicto": "parcial",
   "acertamos": [
-    "Victoria del Atlético (era el favorito)",
+    "Victoria del Atlético (61 %)",
     "Tarjetas del local en línea (3 frente a 2,4)"
   ],
   "fallamos": [
@@ -12,5 +12,5 @@
   ],
   "match_id": "2026-27_Elche_AtléticodeMadrid",
   "created_at": "2026-11-30T08:59:55.346371+00:00",
-  "sha256": "5a0b597bc0af3dc125d6bece257c85861fe6e29e82772785233d3b3307476045"
+  "sha256": "2181a34ef16a7792621e23084fb2e014190d36ce756a34df256184ee40367a5a"
 }

@@ -1,12 +1,12 @@
 {
-  "cronica": "Previsión (modelo): ligero favorito el Girona, signo sugerido X2. Resultado: 3-2. El Girona marcó en el 2', pero el Eldense empató en el 9' y la expulsión de Pishchur en el 25' cambió el partido: el Eldense acabó con 30 tiros (13 a puerta) y el 67 % del balón. Comparación: el signo falló (la victoria local la veíamos improbable). La roja temprana explica buena parte de la diferencia: es un factor imprevisible antes del partido.",
+  "cronica": "Previsión (modelo): favorito el Girona (46 %), signo sugerido X2. Resultado: 3-2. El Girona marcó en el 2', pero el Eldense empató en el 9' y la expulsión de Pishchur en el 25' cambió el partido: el Eldense acabó con 30 tiros (13 a puerta) y el 67 % del balón. Comparación: el signo falló (le dábamos un 27 % al 1). La roja temprana explica buena parte de la diferencia: es un factor imprevisible antes del partido.",
   "veredicto": "errada",
   "acertamos": [],
   "fallamos": [
-    "Signo X2: ganó el Eldense (lo veíamos improbable)",
+    "Signo X2: ganó el Eldense (27 %)",
     "Roja del Girona en el 25' (imprevisible)"
   ],
   "match_id": "2026-27_Eldense_Girona",
   "created_at": "2026-11-30T09:01:10.077519+00:00",
-  "sha256": "370a1b019eee181c000129b86a47925276ebd23f454b62fd8cda48f4889ea77a"
+  "sha256": "e026ec8ece866239fcd77a838301ac461ba10748a833c656c92948f51a98fb57"
 }

@@ -1,18 +1,18 @@
 {
-  "cronica": "Previsión (con el once confirmado): ligero favorito el Espanyol y unos 2,3 goles esperados; la previa esperaba un partido trabado, de pocas ocasiones y muchas faltas. Resultado: 0-0. El Espanyol tuvo el 70 % del balón, pero solo 12 tiros (3 a puerta) frente a 11 (3 a puerta) del Getafe. Hubo 32 faltas (20 del Getafe) y 5 amarillas: Alejandro Santiago (11') y Cabrera (83') en el Espanyol; Satriano (43'), Andrés García (55') y Mangala (77') en el Getafe. Expósito y Javi Hernández no fueron titulares pero entraron en la segunda parte (62' y 74'); Azón y Francho tampoco eran bajas, como decía la previa: salieron desde el banquillo en el 70'. Comparación: el desarrollo fue el previsto (se cumplieron las 7 tesis: pocos goles, muchas faltas, al menos 2 tarjetas del Getafe, dominio del balón del Espanyol con poco remate). El signo no: el Espanyol no transformó el balón en ocasiones claras y salió el empate, que veíamos improbable. Con 3 tiros a puerta por bando, el 0-0 es coherente con el juego; un partido no basta para sacar conclusiones.",
+  "cronica": "Previsión (con el once confirmado): Espanyol favorito (49 %, empate 27 %, Getafe 23 %) y unos 2,3 goles esperados; la previa esperaba un partido trabado, de pocas ocasiones y muchas faltas. Resultado: 0-0. El Espanyol tuvo el 70 % del balón, pero solo 12 tiros (3 a puerta) frente a 11 (3 a puerta) del Getafe. Hubo 32 faltas (20 del Getafe) y 5 amarillas: Alejandro Santiago (11') y Cabrera (83') en el Espanyol; Satriano (43'), Andrés García (55') y Mangala (77') en el Getafe. Expósito y Javi Hernández no fueron titulares pero entraron en la segunda parte (62' y 74'); Azón y Francho tampoco eran bajas, como decía la previa: salieron desde el banquillo en el 70'. Comparación: el desarrollo fue el previsto (se cumplieron las 7 tesis: pocos goles, muchas faltas, al menos 2 tarjetas del Getafe, dominio del balón del Espanyol con poco remate). El signo no: el Espanyol no transformó el balón en ocasiones claras y salió el empate, al que dábamos un 27 %. Con 3 tiros a puerta por bando, el 0-0 es coherente con el juego; un partido no basta para sacar conclusiones.",
   "veredicto": "acertada",
   "acertamos": [
-    "Pocos goles: 0 (veíamos muy probable que hubiera 3 o menos)",
-    "Muchas faltas: 32 (esperábamos al menos 24)",
+    "Pocos goles: 0 (le dábamos un 81 % a 3 o menos)",
+    "Muchas faltas: 32 (al menos 24, 79 %)",
     "Getafe con al menos 2 amarillas: vio 3",
     "Posesión del Espanyol: 70 % (al menos 52 %)",
     "Tiros a puerta del Espanyol: 3 y córners: 4 (justo en los umbrales)"
   ],
   "fallamos": [
-    "Signo: ligero favorito el Espanyol, salió el empate (lo veíamos improbable)",
+    "Signo: favorito el Espanyol (49 %), salió el empate (27 %)",
     "La previa dio por bajas a Azón y Francho, que estaban en el banquillo"
   ],
   "match_id": "2026-27_Espanyol_Getafe",
   "created_at": "2026-11-30T22:18:12.941926+00:00",
-  "sha256": "58128c2723c117d7ab8f4f88993b7cbede3683c83d72f013d40a1555d25ab438"
+  "sha256": "ddf98cb9c7fe814efbf9d8cf36ecdf39ea848828a7c04de77860103dbe1a2098"
 }

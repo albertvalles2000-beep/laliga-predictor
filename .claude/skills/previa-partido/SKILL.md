@@ -60,12 +60,8 @@ Pensar con nuestros datos y, además, entender qué está pasando alrededor del 
 - Nombres cortos y con artículo: «el Athletic», «la Real», «el Dépor», «Osasuna», «el Barça». Nunca «Athletic Club
   presiona…» a palo seco.
 - Una cifra por idea; nada de paréntesis encadenados ni listas de porcentajes.
-- **Las probabilidades no se escriben en el texto** (decisión del dueño: se quedan por dentro). Nada de «el modelo
-  da un 64 %», «un 39 % a más de 2,5» o «favorito (49 %)». Se dicen con palabras de esta escala: casi seguro (85 %
-  o más), muy probable (70), probable (55), igualado o a cara o cruz (45), poco probable (30), improbable (15), muy
-  improbable. El 1X2: «favorito claro» (65 % o más), «favorito» (50), «ligero favorito» (40), «muy igualado».
-  Los números de juego sí se escriben (posesión 57 %, 2,4 goles esperados, 6 córners): son datos, no apuestas.
-  La `confianza` de cada tesis sigue siendo un número en el JSON: es interna y sirve para puntuar.
+- Si se menciona una apuesta, sin su porcentaje de acierto (se dice con palabras: «muy probable»). Las probabilidades
+  del partido sí se escriben.
 - **Prohibido hablar del proceso**: «el modelo no ve un motivo para apartarse», «no fuerzo la tesis», «no hago tesis
   sobre el resultado», «no lo registro», «no lo descuento», «Lección del cuaderno», «sin sanciones calculadas»,
   «según el dossier». Si algo no está confirmado: «Veiga es duda».

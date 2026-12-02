@@ -1,5 +1,5 @@
 {
-  "cronica": "Previsión (predicción real antes del inicio): partido muy igualado entre Cádiz y Córdoba, signo sugerido 12. Resultado: 1-3. No hay resumen de ESPN con eventos de este partido. Comparación: el signo entró en el doble (ganó el visitante). Con un reparto tan igualado, el resultado no dice mucho del modelo.",
+  "cronica": "Previsión (predicción real antes del inicio): muy igualado (38 % / 26 % / 36 %), signo sugerido 12. Resultado: 1-3. No hay resumen de ESPN con eventos de este partido. Comparación: el signo entró en el doble (ganó el visitante). Con un reparto tan igualado, el resultado no dice mucho del modelo.",
   "veredicto": "acertada",
   "acertamos": [
     "Signo 12: ganó el visitante"
@@ -7,5 +7,5 @@
   "fallamos": [],
   "match_id": "2026-27_Cádiz_Córdoba",
   "created_at": "2026-11-30T09:01:07.442956+00:00",
-  "sha256": "5e786b672680a5b3d78cc496fb63c164b40b9ade0a784790d3df948bc84ee13d"
+  "sha256": "debb4fefa1f4865a3e602e772e8b0380dce852cf8d12117a85c9e26bfd1592fe"
 }

@@ -1,8 +1,8 @@
 {
-  "cronica": "Previsión (modelo): ligero favorito el Athletic, partido de pocos goles (0,8 del local y 1,4 del visitante). Resultado: 3-4. El Athletic marcó cuatro goles entre el 27' y el 44' (Sancet, Berenguer, Nico Williams y Rincón); el Málaga hizo tres (Cajuste y dos de Adrián Niño) y apretó hasta el final. Comparación: el signo coincidió, pero el marcador fue extremo: 7 goles frente a 2,2 esperados, el mayor fallo de la jornada en goles. El Málaga hizo bastante más de lo previsto (18 tiros y 9 córners frente a 11,5 y 4,3). Hubo menos faltas de lo previsto (19 frente a 27). Fue un partido roto en la primera parte, difícil de anticipar con los datos previos.",
+  "cronica": "Previsión (modelo): ligera ventaja del Athletic (45 %), partido de pocos goles (0,8 del local y 1,4 del visitante). Resultado: 3-4. El Athletic marcó cuatro goles entre el 27' y el 44' (Sancet, Berenguer, Nico Williams y Rincón); el Málaga hizo tres (Cajuste y dos de Adrián Niño) y apretó hasta el final. Comparación: el signo coincidió, pero el marcador fue extremo: 7 goles frente a 2,2 esperados, el mayor fallo de la jornada en goles. El Málaga hizo bastante más de lo previsto (18 tiros y 9 córners frente a 11,5 y 4,3). Hubo menos faltas de lo previsto (19 frente a 27). Fue un partido roto en la primera parte, difícil de anticipar con los datos previos.",
   "veredicto": "parcial",
   "acertamos": [
-    "Victoria del Athletic (ligero favorito)",
+    "Victoria del Athletic (45 %)",
     "Tiros del Athletic en línea (15 frente a 15,1)"
   ],
   "fallamos": [
@@ -12,5 +12,5 @@
   ],
   "match_id": "2026-27_Málaga_AthleticClub",
   "created_at": "2026-11-30T08:59:59.227362+00:00",
-  "sha256": "a03ed1a6364ff52e407825a87cd8e3ea8c818155e43cc9e3af4b3f7aa9489426"
+  "sha256": "bbb160889c4869638bf3b5461445e81ad8474c86f075a1f1f808ed69497edf25"
 }
