@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Eibar tendrá algo más el balón, pero el partido se jugará cerca de su área. El Sabadell rematará más porque el Eibar es de los equipos que más tiros conceden y menos presionan de la liga. Al Sabadell le falta gol, así que se espera un partido corto en el marcador. El primero que marque tenderá a replegarse.\n\n## La actualidad\nEl Sabadell lleva cinco jornadas sin ganar y tres empates seguidos, dos de ellos sin goles. Es, con el Ceuta, el equipo que menos marca de la categoría. El miércoles juega la Copa ante el Sporting y no recupera a ninguno de sus lesionados. Urri está apercibido.\n\nEl Eibar es quinto, empatado a puntos con el cuarto y el sexto, y viene de golear al Burgos (3-0). También juega la Copa el miércoles, en el campo del Sant Andreu. Los dos llegarán con tres días de descanso. Arbilla está apercibido.\n\n## Dónde se decide\n- **El área del Eibar.** El Sabadell concede muy poco, unos diez tiros por partido. El Eibar concede casi 16. De ahí sale la ventaja local en remates.\n- **El balón parado.** El Sabadell saca cinco córners por partido y el Eibar es de los que menos fuerzan de la liga.\n- **La puntería.** El Sabadell convierte poco de lo que tira. Jon Bautista, con tres tiros por partido, es el rematador más peligroso del partido.\n\n## Cómo puede ir\n- **Si marca primero el Sabadell**, lo normal es que gane, aunque el Eibar empata o remonta en más de un tercio de los casos. Por delante, el Sabadell baja el ritmo.\n- **Si marca primero el Eibar**, el guion se invierte: se echará atrás y el Sabadell apretará con su volumen y sus córners.\n- El primer gol puede tardar hasta la segunda parte. Un Eibar sin llegadas en la primera media hora confirmaría el partido cerrado.\n\n## Dónde puede fallar\n- **La Copa del miércoles.** Si alguno de los dos sale el sábado con muchos cambios o con las piernas cargadas, el ritmo y el reparto de tiros pueden cambiar.\n- **Un gol pronto.** Con un Sabadell que marca tan poco, un tanto tempranero de cualquiera rompe el guion y abre el partido.\n- **La falta de acierto local.** Si el Sabadell sigue sin afinar, su volumen no dará goles y el Eibar puede ganarlo con pocas llegadas.\n",
+  "tesis": [
+    {
+      "texto": "El Sabadell rematará al menos 13 veces: el Eibar es de los que más tiros conceden",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.73,
+      "p_modelo": 0.7267
+    },
+    {
+      "texto": "El Sabadell sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.69,
+      "p_modelo": 0.6883
+    },
+    {
+      "texto": "El Eibar sacará como mucho 4 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.69,
+      "p_modelo": 0.6892
+    },
+    {
+      "texto": "El Eibar rematará como mucho 13 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.75,
+      "p_modelo": 0.7508
+    },
+    {
+      "texto": "El Sabadell no pasará del 50 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.8,
+      "p_modelo": 0.8177
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.61,
+      "p_modelo": 0.6124
+    }
+  ],
+  "match_id": "2026-27_Sabadell_Eibar",
+  "created_at": "2026-12-02T16:36:08.577735+00:00",
+  "sha256": "03fb6990405824eb1e3fb51940027a1c47a39b867036e1cf17a9617d280c3ff9"
+}

@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl Ceuta tendrá el balón y rematará más, pero es colista y encaja con muchísima facilidad. El Albacete le dejará la pelota, saldrá rápido y buscará a Álex Rubio. Si se adelanta, se encerrará como pocos equipos de la liga. El partido se decide en el área del Ceuta: el local pone el volumen y el Albacete, las ocasiones buenas.\n\n## La actualidad\nEl Ceuta es colista, a diez puntos de la salvación, y suma cinco derrotas seguidas con trece goles en contra. Carlos Hernández está apercibido.\n\nEl Albacete llega lanzado: cuatro victorias en sus cinco últimos partidos, la última un 4-0 al Tenerife. Tiene dos puntos de margen sobre el descenso. Jugó el martes y tendrá dos días menos de descanso que el Ceuta. Álex Rubio está apercibido.\n\nArbitra Cid Camacho, que saca casi seis tarjetas por partido.\n\n## Dónde se decide\n- **El área del Ceuta.** Encaja más de dos goles por partido y concede ocasiones de mucha calidad. Rubio, con más de tres tiros por partido, es el que más remata de los dos equipos.\n- **El balón del Ceuta contra el repliegue del Albacete.** El Albacete tiene el 43 % de la posesión en sus últimos partidos. El Ceuta tendrá la pelota y muchos tiros, buena parte de poco peligro.\n- **El balón parado.** Los dos sacan unos seis córners por partido. El Ceuta concede pocos; el Albacete, bastantes más.\n- **Las faltas.** Roberto González recibe casi cuatro faltas por partido y Kuki Zalazar, tres. Con este árbitro, habrá amarillas.\n\n## Cómo puede ir\n- **Si marca primero el Albacete**, lo más probable es que gane. Por delante se encierra y su peligro cae casi a la mitad, y el Ceuta cargará con tiros y córners.\n- **Si marca primero el Ceuta**, tendrá mucho ganado, aunque el Albacete empata o remonta en más de cuatro de cada diez casos.\n- Un 0-0 es muy improbable y el primer gol suele llegar pronto. Un Ceuta con el balón y sin pisar el área en la primera media hora anunciaría otra tarde larga.\n\n## Dónde puede fallar\n- **El cansancio del Albacete.** Tres partidos en dos semanas y menos descanso. Si rota, puede perder la pegada que le sostiene.\n- **Un gol pronto del Ceuta.** Por delante se echa atrás: el Albacete tendría el balón y más tiros de los esperados.\n- **Un cambio de plan del Ceuta.** Tras cinco derrotas, un Ceuta más replegado tendría menos pelota y menos remates de los que se le suponen.\n",
+  "tesis": [
+    {
+      "texto": "El Ceuta tendrá al menos el 48 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 48,
+      "confianza": 0.79,
+      "p_modelo": 0.7896
+    },
+    {
+      "texto": "El Ceuta rematará al menos 14 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.75,
+      "p_modelo": 0.7506
+    },
+    {
+      "texto": "El Ceuta sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.6,
+      "p_modelo": 0.6031
+    },
+    {
+      "texto": "El Albacete rematará como mucho 13 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.74,
+      "p_modelo": 0.7437
+    },
+    {
+      "texto": "Roberto González recibirá al menos 2 faltas",
+      "stat": "jugador_faltas_recibidas:Roberto González",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá al menos 5 tarjetas, con un árbitro que saca casi seis por partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.7,
+      "p_modelo": 0.6957
+    },
+    {
+      "texto": "El Albacete marcará al menos un gol ante el equipo más goleado de la liga",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7652
+    }
+  ],
+  "match_id": "2026-27_Ceuta_Albacete",
+  "created_at": "2026-12-02T16:36:15.497715+00:00",
+  "sha256": "96cff88f1d9df4ed1a7188447f9032edbf06fef4216dcfd47a95e78a22c05688"
+}

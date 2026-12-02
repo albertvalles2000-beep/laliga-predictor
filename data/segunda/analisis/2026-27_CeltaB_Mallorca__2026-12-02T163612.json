@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Mallorca tendrá el balón y el Celta B le dejará hacer: es de los equipos que menos presionan de la categoría. Los remates estarán más igualados de lo que dice la tabla, porque el filial tira bastante y al Mallorca le cuesta convertir su dominio en ocasiones. Si marca primero el Mallorca, lo normal es que lo cierre; si se adelanta el Celta B, la mitad de las veces el Mallorca empata o remonta.\n\n## La actualidad\nEl Celta B es 18.º, un punto por encima del descenso, y no ha ganado en sus cinco últimos partidos. El lunes rescató un empate en Oviedo con dos goles en el tramo final, después de ir 2-0 abajo. Óscar Marcos está apercibido.\n\nEl Mallorca es noveno, a dos puntos del playoff, pero lleva seis empates en ocho jornadas y Son Moix empieza a perder la paciencia. Encaja muy poco: es la segunda defensa de la liga. No tendrá a Arnau Puigmal, sancionado por una roja. Raíllo, Liso y Calatayud están apercibidos.\n\n## Dónde se decide\n- **El balón del Mallorca contra un Celta B que no aprieta.** El Mallorca tiene el 55 % de la posesión en sus últimos partidos, y el filial deja dar muchos pases antes de ir a robar.\n- **El área del Celta B.** Concede 14,5 tiros por partido. Fuentes es el que más remata del Mallorca y marca un gol cada dos partidos y medio.\n- **Álvaro Marín.** El delantero del filial marca más de medio gol por 90 minutos. Contra una defensa que encaja tan poco, el Celta B dependerá de su acierto.\n\n## Cómo puede ir\n- **Si marca primero el Mallorca**, gana siete de cada diez veces: se echará atrás y el Celta B cargará.\n- **Si marca primero el Celta B**, el Mallorca apretará por detrás y la mitad de las veces acaba empatando o remontando.\n- El primer gol puede tardar. Un Mallorca con mucho balón y sin tiros a puerta al descanso sería la repetición de sus últimos empates.\n\n## Dónde puede fallar\n- **La falta de gol del Mallorca.** Si su dominio vuelve a quedarse en nada, el partido se parecerá al 0-0 ante el Castellón y el filial puede sacar algo.\n- **La reacción del Celta B.** En Oviedo remontó con 19 tiros. Si el Mallorca se adelanta y se encierra, el filial puede tener más volumen del esperado.\n- **Un once distinto en el Mallorca.** Sin Puigmal, Luis García puede tocar el dibujo y cambiar el reparto del balón.\n",
+  "tesis": [
+    {
+      "texto": "El Celta B no pasará del 50 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.79,
+      "p_modelo": 0.7882
+    },
+    {
+      "texto": "El Mallorca rematará al menos 11 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.75,
+      "p_modelo": 0.7538
+    },
+    {
+      "texto": "El Mallorca sacará al menos 5 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.62,
+      "p_modelo": 0.6175
+    },
+    {
+      "texto": "El Celta B rematará al menos 10 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.78,
+      "p_modelo": 0.7753
+    },
+    {
+      "texto": "El Mallorca marcará al menos un gol",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": 0.7607
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.57,
+      "p_modelo": 0.5741
+    }
+  ],
+  "match_id": "2026-27_CeltaB_Mallorca",
+  "created_at": "2026-12-02T16:36:12.734212+00:00",
+  "sha256": "4645798fdc6de2887f590147bec33186bfc8d4fb6cbfeae0791ed1172abb8412"
+}
