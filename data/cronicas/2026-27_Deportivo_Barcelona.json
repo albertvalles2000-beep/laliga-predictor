@@ -1,8 +1,8 @@
 {
-  "cronica": "**Previsión:** favorito claro: Barça, con más de 2,5 goles muy probable, el Barça con al menos 15 tiros y el Dépor con como mucho un 38 % de posesión y al menos 4 tarjetas en el partido, con el duelo Lamine Yamal–Quagliata como principal fuente de amonestaciones.\n\n**Resultado:** 1-5 (1-2 al descanso). Goles: Lamine Yamal (2'), Aubameyang (9'), Olmo (20') y Raphinha (tres). Barça: 23 tiros, 12 a puerta, 74 % de posesión. Tarjetas: 3 (Cancelo 5', Quagliata 23', Lamine Yamal 90'+4'). Córners 4-8.\n\n**Comparación:** el resultado y el volumen ofensivo del Barça coincidieron con lo previsto, que era también lo que daba el mercado: acertar al favorito claro aporta poca información. Lamine Yamal recibió 2 faltas y vio amarilla su par, Quagliata (lo veíamos poco probable); es un solo caso y no permite concluir nada sobre ese tipo de apuesta. Las tarjetas quedaron por debajo de lo previsto (3 frente a 4 o más) y el Dépor vio 1 en lugar de 2: con el partido decidido pronto, el ritmo de amonestaciones bajó. Dos de las cuatro combinadas del partido fallaron por córners (12 frente a menos de 10,5) y por goles en la primera parte (3 frente a menos de 2,5).",
+  "cronica": "**Previsión:** Barça 79 %, más de 2,5 goles 78 %, Barça con al menos 15 tiros, Dépor con como mucho un 38 % de posesión y al menos 4 tarjetas en el partido, con el duelo Lamine Yamal–Quagliata como principal fuente de amonestaciones.\n\n**Resultado:** 1-5 (1-2 al descanso). Goles: Lamine Yamal (2'), Aubameyang (9'), Olmo (20') y Raphinha (tres). Barça: 23 tiros, 12 a puerta, 74 % de posesión. Tarjetas: 3 (Cancelo 5', Quagliata 23', Lamine Yamal 90'+4'). Córners 4-8.\n\n**Comparación:** el resultado y el volumen ofensivo del Barça coincidieron con lo previsto, que era también lo que daba el mercado (79 %): acertar al favorito claro aporta poca información. Lamine Yamal recibió 2 faltas y vio amarilla su par, Quagliata (le dábamos ~33 %); es un solo caso y no permite concluir nada sobre ese tipo de apuesta. Las tarjetas quedaron por debajo de lo previsto (3 frente a 4 o más) y el Dépor vio 1 en lugar de 2: con el partido decidido pronto, el ritmo de amonestaciones bajó. Dos de las cuatro combinadas del partido fallaron por córners (12 frente a menos de 10,5) y por goles en la primera parte (3 frente a menos de 2,5).",
   "veredicto": "acertada",
   "acertamos": [
-    "Ganador y margen: 1-5 (favorito claro: Barça).",
+    "Ganador y margen: 1-5 (Barça 79 %).",
     "Barça con al menos 15 tiros: 23.",
     "Más de 2,5 goles: 6.",
     "Posesión del Dépor por debajo del 38 %: 26 %.",
@@ -16,5 +16,5 @@
   ],
   "match_id": "2026-27_Deportivo_Barcelona",
   "created_at": "2026-11-29T18:42:34.785850+00:00",
-  "sha256": "ced95b3cd0cd2f3bd80b7e5b0d1faad1d91bef7c3e73dce507c288d3b3236260"
+  "sha256": "e6eec030a84608dfa46bb77233cad9b13ae87d8a87a00b1e484640f8d074526f"
 }

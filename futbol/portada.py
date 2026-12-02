@@ -16,6 +16,7 @@ import pandas as pd
 from . import config, crests
 
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
+FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
 e = html.escape
 TZ = "Europe/Madrid"
 LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
@@ -140,16 +141,17 @@ def build() -> str:
     def bar(p):
         if not p:
             return ""
-        return "<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
+        return ("<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
+                f"<span class='pnums'><b>{pct(p[0])}</b><b>{pct(p[1])}</b><b>{pct(p[2])}</b></span>")
 
     def card_up(x):
         k = x["ko"]
         when = (f"<span class='dl'>{e(_day_label(k).split(' de ')[0])}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
         p = x.get("p")
-        from .report import fav_txt, fuerza
+        fav = int(np.argmax(p)) if p else -1
+        pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{pct(p[i])}</em>" if p else "")
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
-        v = fav_txt(p, x["home"], x["away"]) if p else ""
-        probs = f"<div class='mc-p'><span class='mc-v f{fuerza(p)}'>{e(v)}</span></div>" if v else ""
+        probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span data-day='{k:%Y-%m-%d}'>{when}</span>{otra}</div>"
                 f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(x['home'])}</b></span><em>vs</em>"
                 f"<span>{img(x['away'], 44, x['lg'])}<b>{e(x['away'])}</b></span></div>{probs}</a>")
@@ -164,7 +166,7 @@ def build() -> str:
         if p:
             f_ = int(np.argmax(p))
             quien = (x["home"], "Empate", x["away"])[f_]
-            pron = (f"<span class='ur-p {'ok' if f_ == w else 'ko'}'>Pronóstico: {e(quien)} "
+            pron = (f"<span class='ur-p {'ok' if f_ == w else 'ko'}' title='Nuestro favorito: {e(quien)}'>"
                     f"{'✓' if f_ == w else '✗'}</span>")
         return (f"<a class='ur' href='{e(x['href'])}' target='_top'><div class='ur-m'>"
                 f"<span class='ur-t{' w' if w == 0 else ''}'>{img(x['home'], 30, x['lg'])}<b>{e(x['home'])}</b></span>"
@@ -197,12 +199,15 @@ def build() -> str:
     if pk:
         ko = next((_ts(r["ko"]) for r in P1.get("rows", []) if r.get("mid") == pk.get("mid")), None)
         cuando = (_day_label(ko) + (f" · {ko:%H:%M}" if ko.hour or ko.minute else "")) if ko is not None else ""
+        why = pk.get("porque") or ""
         pick = (f"<a class='ptpick' href='{e(_url('1', pk.get('sid', '')))}' target='_top'><span class='k'>La apuesta de la jornada</span>"
-                f"<span class='pk-teams'>{crests.img(pk['home'], 40)}<i>vs</i>{crests.img(pk['away'], 40)}</span>"
-                f"<span class='pk-m'>{e(pk['home'])} – {e(pk['away'])}</span><b class='pk-l'>{e(pk['label'])}</b>"
-                f"<span class='pk-w'>{e(cuando)}</span><span class='pk-go'>Por qué, en la ficha del partido →</span></a>")
+                f"<span class='pk-teams'>{crests.img(pk['home'], 40)}<i>vs</i>{crests.img(pk['away'], 40)}"
+                f"<span class='pk-m'>{e(pk['home'])} – {e(pk['away'])}<small>{e(cuando)}</small></span></span>"
+                f"<b class='pk-l'>{e(pk['label'])}</b>" + (f"<span class='pk-why'>{e(why)}</span>" if why else "")
+                + "<span class='pk-f'>" + (f"<span class='pk-n'>{e(pk['nivel'])}</span>" if pk.get("nivel") else "<span></span>")
+                + "<span class='pk-btn'>Ver el partido</span></span></a>")
 
-    # ---------- quiniela: boleto en miniatura ----------
+    # ---------- quiniela: la jornada en miniatura ----------
     quin = ""
     try:
         JQ = _q_jornadas()
@@ -218,7 +223,7 @@ def build() -> str:
             fecha = _day_label(pd.Timestamp(j["fecha"]))
             quin = (f"<a class='quin' href='{e(_url('q'))}' target='_top'><div class='quin-h'><b>La Quiniela</b><span>{e(fecha)}</span></div>"
                     f"<div class='quin-g'>{cells}</div><div class='quin-f'><span class='qf-n'><b>{jug}</b>/14 partidos con resultado</span>"
-                    f"<span>Ver el boleto →</span></div></a>")
+                    f"<span>Ver la quiniela →</span></div></a>")
     except Exception:
         pass
 
@@ -246,7 +251,7 @@ def build() -> str:
                  f"<span class='tl-b'>{fpend} partidos próximos</span><span class='tl-s'>Probabilidades y fichas de cada partido</span>"
                  + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "") + "</a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
-                 f"<span class='tl-b'>El boleto, en directo</span><span class='tl-s'>Resultados de la jornada, marca y sube tu quiniela</span></a>")
+                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Resultados al momento; marca y sube tu quiniela</span></a>")
 
     # ---------- clasificaciones ----------
     def table_box(lg, rows, n=6):
@@ -296,38 +301,63 @@ def build() -> str:
             mas.append(x)
         if len(mas) == 20:
             break
-    mas_html = ("<details class='nwm'><summary>Ver más noticias</summary><ul>" + "".join(
-        f"<li><a href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 20)}<span class='nwm-t'>{e(x['team'])}</span>"
-        f"<b>{e(x['title'])}</b><small>{e(x.get('source', ''))}</small></a></li>" for x in mas) + "</ul></details>") if mas else ""
+    from . import fotos as _fotos
+    _cred = _fotos.load()
+    hay_foto = lambda t: t in _cred and (OUT.parent / "fotos" / f"{_fotos.slug(t)}.jpg").exists()
+    FOTOS_USADAS.clear()
+
+    def foto(t):
+        if not hay_foto(t):
+            return ""
+        FOTOS_USADAS.add(f"{_fotos.slug(t)}.jpg")
+        return f"background-image:url('fotos/{_fotos.slug(t)}.jpg')"
+
+    def cuando_n(x):
+        try:
+            k = _ts(x.get("date"))
+            return f"<span data-rel='{k.isoformat()}'>{k:%d/%m %H:%M}</span>"
+        except Exception:
+            return ""
     press_html = "".join(
-        f"<a class='nw' style='--c:{crests.color(x['team'])}' href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 120, 'wm')}"
-        f"<span class='nw-t'>{crests.img(x['team'], 22)}{e(x['team'])}</span><b>{e(x['title'])}</b>"
-        f"<span class='nw-s'>{e(x.get('source', ''))} · Leer →</span></a>" for x in press)
+        f"<a class='nw' href='{e(x['link'])}' target='_blank' rel='noopener'>"
+        f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
+        f"<span class='nw-b'><span class='nw-t'>{e(x['team'])}</span><b>{e(x['title'])}</b>"
+        f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>" for x in press)
+    mas_html = ("<details class='nwm'><summary><span class='nwm-a'>Ver más noticias</span><span class='nwm-z'>Ver menos</span>"
+                f"<span class='nwm-c'>{len(mas)}</span></summary><ul>" + "".join(
+        f"<li><a href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 22)}"
+        f"<span class='nwm-b'><b>{e(x['title'])}</b><small>{e(x['team'])} · {e(x.get('source', ''))} · {cuando_n(x)}</small></span></a></li>"
+        for x in mas) + "</ul></details>") if mas else ""
 
     # ---------- goleadores ----------
     sc = ""
     for lg, P in (("1", P1), ("2", P2)):
-        def det(s_):
-            partes = []
-            if s_.get("pj"):
-                partes.append(f"{s_['pj']} partidos")
-            if s_.get("mpg"):
-                partes.append(f"un gol cada {s_['mpg']} min")
-            if s_.get("assists"):
-                partes.append(f"{s_['assists']} {'asistencia' if s_['assists'] == 1 else 'asistencias'}")
-            return " · ".join(partes)
-        filas = "".join(f"<a class='gs{' top' if i == 0 else ''}' href='{e(_url(lg, 'j/' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))}' target='_top'>"
-                        f"<span class='gs-n'>{i + 1}</span>{crests.img(s_['team'], 34)}"
-                        f"<span><b>{e(s_['player'])}</b><small>{e(s_['team'])}{(' · ' + e(det(s_))) if det(s_) else ''}</small></span>"
-                        f"<em>{s_['goals']}<small>goles</small></em></a>"
-                        for i, s_ in enumerate(P.get("scorers", [])[:5]))
+        S_ = P.get("scorers", [])[:5]
+        if not S_:
+            continue
+        lid = S_[0]
+        mx = max(x["goals"] for x in S_) or 1
+        det = " · ".join(p_ for p_ in (f"{lid['pj']} partidos" if lid.get("pj") else "",
+                                        f"un gol cada {lid['mpg']} min" if lid.get("mpg") else "",
+                                        (f"{lid['assists']} {'asistencia' if lid['assists'] == 1 else 'asistencias'}" if lid.get("assists") else "")) if p_)
+        href = lambda s_: e(_url(lg, 'j/' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
+        top = (f"<a class='gl' style='--c:{crests.color(lid['team'])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
+               f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
+               f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
+               f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(lid['team'])}</span><small>{e(det)}</small></span></a>")
+        resto = "".join(f"<a class='gr' href='{href(s_)}' target='_top'><span class='gr-i'>{i}</span>{crests.img(s_['team'], 26)}"
+                        f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(s_['team'])}</small></span>"
+                        f"<span class='gr-b'><i style='width:{100 * s_['goals'] / mx:.0f}%'></i></span><em>{s_['goals']}</em></a>"
+                        for i, s_ in enumerate(S_[1:], 2))
         asis = P.get("assisters") or []
-        asis_html = ("<div class='gs-as'><span>Más asistencias</span>" + "".join(
-            f"<a href='{e(_url(lg, 'j/' + a['pid']))}' target='_top'>{crests.img(a['team'], 18)}{e(a['player'])} <b>{a['assists']}</b></a>"
-            for a in asis) + "</div>") if asis else ""
-        if filas:
-            sc += (f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><div class='gsl'>{filas}</div>{asis_html}"
-                   f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas →</a></div>")
+        mxa = max([a["assists"] for a in asis] or [1]) or 1
+        asis_html = ("<div class='ga'><h4>Más asistencias</h4>" + "".join(
+            f"<a class='gr' href='{e(_url(lg, 'j/' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
+            f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(a['team'])}</small></span>"
+            f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
+            for i, a in enumerate(asis, 1)) + "</div>") if asis else ""
+        sc += (f"<div class='gsb' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
+               f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
     def por_liga(grupos, render, cls):
         out_ = ""
@@ -340,6 +370,31 @@ def build() -> str:
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
     today_lbl = f"{_day_label(now)}"
+    # ---------- cabecera: tres cifras de la semana ----------
+    sem = sum(1 for x in up if x["ko"] <= now + pd.Timedelta(days=7))
+    adir = config.ROOT / "data" / "analisis"
+    n_prev = sum(1 for x in up if x["lg"] == "1" and x.get("mid") and any(adir.glob(f"{x['mid']}__*.json")))
+    lect = None
+    try:
+        from .lectura import LECTURA_VERSION
+        oks = []
+        for path in (config.ROOT / "data" / "futbol.db", config.ROOT / "data" / "segunda" / "futbol.db"):
+            with sqlite3.connect(path) as con:
+                oks.append(pd.read_sql("SELECT ok FROM lectura_eval WHERE version = ? AND ok IS NOT NULL AND season = "
+                                       "(SELECT MAX(season) FROM matches WHERE fthg IS NOT NULL)", con, params=(LECTURA_VERSION,)))
+        o = pd.concat(oks)
+        lect = float(o.ok.mean()) if len(o) >= 50 else None
+    except Exception:
+        pass
+    cifras = [(str(sem), "partidos en los próximos siete días")]
+    if n_prev:
+        cifras.append((str(n_prev), "previas del analista ya escritas"))
+    if lect is not None:
+        cifras.append((f"{100 * lect:.0f} %", "de lo que leímos antes de cada partido se cumplió"))
+    mast = (f"<section class='mast'>{PITCH_SVG}<div class='mast-txt'><span class='mast-k' data-today>{e(today_lbl)}</span>"
+            f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
+            f"<p class='mast-s'>Leemos los partidos de LaLiga antes de que se jueguen y después comprobamos qué acertamos y por qué.</p></div>"
+            f"<div class='mast-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></section>")
     page = f"""<meta charset="utf-8"><title>El Laboratorio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -349,12 +404,14 @@ def build() -> str:
 </style>
 {appbar_html("h")}
 <div class="wrap pt">
-  <div class="pt-date" data-today>{e(today_lbl)}</div>
+  {mast}
+  <div class="pt-top">
   <section class="pt-hero">
     <div class="pt-hl">{hero}</div>
     <div class="pt-hr">{pick}{quin}</div>
   </section>
   <section class="tiles">{''.join(tiles)}</section>
+  </div>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
@@ -363,7 +420,7 @@ def build() -> str:
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
-{RELDATE_JS}{CRL_JS}"""
+{RELDATE_JS}{CRL_JS}{REL_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
     from . import fotos
@@ -382,9 +439,41 @@ document.addEventListener("click", ev => {
 }, true);
 </script>"""
 
+# líneas de medio campo, de fondo en la cabecera
+PITCH_SVG = ("<svg class='mast-pitch' viewBox='0 0 420 240' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2'>"
+             "<rect x='10' y='10' width='400' height='220'/><line x1='210' y1='10' x2='210' y2='230'/><circle cx='210' cy='120' r='46'/>"
+             "<circle cx='210' cy='120' r='3' fill='currentColor'/><rect x='10' y='62' width='64' height='116'/><rect x='10' y='94' width='22' height='52'/>"
+             "<rect x='346' y='62' width='64' height='116'/><rect x='388' y='94' width='22' height='52'/>"
+             "<path d='M74 92 A30 30 0 0 1 74 148'/><path d='M346 92 A30 30 0 0 0 346 148'/></g></svg>")
+
+# «hace 3 h», «ayer»… en las noticias
+REL_JS = """
+<script>
+(() => {
+  const now = Date.now();
+  document.querySelectorAll("[data-rel]").forEach(el => {
+    const t = Date.parse(el.dataset.rel); if (isNaN(t)) return;
+    const h = Math.round((now - t) / 3.6e6);
+    el.textContent = h < 1 ? "hace un momento" : h < 24 ? `hace ${h} h` : h < 48 ? "ayer" : `hace ${Math.round(h / 24)} días`;
+  });
+})();
+</script>"""
+
 PCSS = """
-.pt { display: grid; gap: 26px; padding-top: 18px; }
-.pt-date { font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: -14px; }
+.pt { display: grid; gap: 34px; padding-top: 18px; }
+.pt-top { display: grid; gap: 14px; }
+/* cabecera: el nombre, una línea de qué hacemos y tres cifras de la semana */
+.mast { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end;
+  padding: 26px 30px; background: linear-gradient(115deg, var(--navy) 0%, #183650 60%, #1d4a6b 100%); color: #fff; }
+.mast-pitch { position: absolute; right: -40px; top: 50%; width: 520px; height: auto; transform: translateY(-50%); color: rgba(255,255,255,.09); pointer-events: none; }
+.mast-txt, .mast-n { position: relative; }
+.mast-k { font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
+.mast-t { margin: 4px 0 6px; font: 700 50px/0.95 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.mast-t b { color: var(--sky); }
+.mast-s { margin: 0; max-width: 54ch; font-size: 15px; line-height: 1.45; color: #d4e0ea; }
+.mast-n { display: flex; gap: 0; }
+.mast-n div { display: grid; gap: 2px; width: 150px; padding: 2px 18px; border-left: 1px solid rgba(255,255,255,.22); }
+.mast-n b { font: 700 38px/1 var(--display); } .mast-n span { font-size: 12.5px; line-height: 1.3; color: #c9d6e2; }
 .pt-h { margin: 0 0 12px; font: 700 24px var(--display); color: var(--navy); text-transform: uppercase; letter-spacing: .01em; display: flex; align-items: center; gap: 12px; }
 .pt-h::after { content: ""; flex: 1; height: 3px; background: var(--navy); }
 .pt-hero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 16px; align-items: stretch; }
@@ -394,8 +483,14 @@ PCSS = """
 .ptpick { position: relative; display: grid; gap: 6px; padding: 18px 20px; background: var(--navy); color: #fff; text-decoration: none; overflow: hidden; }
 .ptpick .k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
 .pk-teams { display: flex; align-items: center; gap: 10px; } .pk-teams i { font: 700 13px var(--display); font-style: normal; color: var(--sky); }
+.pk-teams .pk-m { display: grid; margin-left: 6px; font-size: 13.5px; color: #c9d6e2; } .pk-m small { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--sky); }
+.pk-why { font-size: 14px; line-height: 1.45; color: #dbe5ee; }
+.pk-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.18); }
+.pk-n { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--navy); background: var(--sky); padding: 4px 9px; }
+.pk-btn { font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #fff; border: 1.5px solid rgba(255,255,255,.7); padding: 7px 14px; transition: background .15s, color .15s; }
+.ptpick:hover .pk-btn { background: #fff; color: var(--navy); }
 .pk-teams .cr { filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
-.pk-m { font-size: 14px; color: #c9d6e2; } .pk-l { font: 700 26px/1.1 var(--display); }
+.pk-l { font: 700 26px/1.1 var(--display); }
 .pk-w { font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #c9d6e2; }
 .pk-go { margin-top: 4px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--sky); }
 .pk-p { font: 700 40px/1 var(--display); color: #fff; } .pk-p small { display: block; font: 400 12.5px var(--body); color: #c9d6e2; margin-top: 4px; }
@@ -413,12 +508,11 @@ PCSS = """
 .quin-f { display: flex; justify-content: space-between; gap: 8px; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .quin-f b { color: var(--navy); font: 700 15px var(--display); margin-right: 2px; } .quin-f .qf-n { font: 400 13px var(--body); color: var(--muted); text-transform: none; } .quin-f span:last-child { font: 700 12.5px var(--display); text-transform: uppercase; color: #d50f25; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.tile { position: relative; overflow: hidden; display: grid; align-content: end; gap: 4px; min-height: 170px; padding: 16px 18px; background: var(--c); color: #fff; text-decoration: none; }
+.tile { position: relative; overflow: hidden; display: grid; align-content: start; gap: 4px; padding: 16px 18px; background: var(--c); color: #fff; text-decoration: none; }
 .tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.10), transparent 55%); }
 .tile .wm { position: absolute; right: -26px; top: -18px; width: 150px; height: 150px; opacity: .22; filter: grayscale(.2); }
-.tiles .tile { padding-top: 84px; }
-.tile .tl-logo { position: absolute; top: 18px; left: 18px; width: auto; height: 50px; }
-.tile .tl-logo2 { height: 40px; top: 22px; }
+.tile .tl-logo { position: absolute; top: 14px; right: 16px; width: auto; height: 34px; }
+.tile .tl-logo2 { height: 26px; top: 18px; }
 .tile .wq { font: 700 92px/1 var(--display); opacity: .2; width: auto; height: auto; right: -6px; top: -4px; letter-spacing: -.04em; }
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
@@ -432,16 +526,20 @@ PCSS = """
 .mc-t { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 4px; text-align: center; }
 .mc-t > span { display: grid; justify-items: center; gap: 6px; } .mc-t b { font: 700 13.5px/1.15 var(--display); text-transform: uppercase; }
 .mc-t em { font: 700 12px var(--display); font-style: normal; color: var(--muted); padding-top: 14px; }
-.mc-p { text-align: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 8px; }
-.mc-v { display: inline-block; font: 700 12.5px var(--display); color: var(--muted); padding: 2px 8px; }
-.mc-v.f2 { color: var(--navy); } .mc-v.f3 { background: var(--navy); color: #fff; }
+.mc-p { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; text-align: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 8px; }
+.mc-p span { display: grid; justify-items: center; gap: 1px; }
+.mc-p small { font: 700 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.mc-p .pc { font: 700 15px var(--display); font-style: normal; color: var(--muted); padding: 1px 7px; }
+.mc-p .pc.fav { background: var(--navy); color: #fff; }
 .mc-o { font: 700 10.5px var(--display); color: var(--muted); border: 1px solid var(--line); padding: 1px 5px; }
 .pbar { display: flex; height: 6px; gap: 2px; } .pbar i { display: block; } .pbar .h { background: var(--navy); } .pbar .d { background: #9aa6b2; } .pbar .a { background: #5fb3c9; }
+.pnums { display: flex; justify-content: space-between; font: 700 13px var(--display); color: var(--navy); margin-top: -6px; }
 .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
 .ur { display: grid; gap: 6px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .ur-m { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
 .ur-f { display: flex; justify-content: space-between; gap: 8px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 1px solid #edf0f3; padding-top: 5px; }
-.ur-p.ok { color: var(--good); } .ur-p.ko { color: var(--bad); }
+.ur-p { display: inline-grid; place-items: center; width: 16px; height: 16px; font: 700 10px/1 var(--body); color: #fff; cursor: help; }
+.ur-p.ok { background: var(--good); } .ur-p.ko { background: #b9c2cb; }
 .ur:hover { border-color: var(--navy); }
 .ur-t { display: flex; align-items: center; gap: 7px; min-width: 0; } .ur-t.a { justify-content: flex-end; text-align: right; }
 .ur-t b { font: 500 13.5px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); } .ur-t.w b { color: var(--fg); font-weight: 700; }
@@ -459,40 +557,68 @@ PCSS = """
 .tb .pb { height: 6px; background: #edf0f3; } .tb .pb i { display: block; height: 100%; background: var(--c); }
 .tb .more { display: block; text-decoration: none; padding: 9px 14px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--c); }
 .tb:hover { border-color: var(--c); }
-.nws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.nw { position: relative; overflow: hidden; display: grid; align-content: space-between; gap: 10px; min-height: 180px; padding: 14px 16px; background: var(--c); color: #fff; text-decoration: none; }
-.nw::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)); }
-.nw .wm { position: absolute; right: -24px; bottom: -20px; width: 120px; height: 120px; opacity: .25; }
-.nw > * { position: relative; } .nw .wm { position: absolute; }
-.nw-t { display: flex; align-items: center; gap: 7px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; }
-.nw b { font: 700 19px/1.15 var(--display); } .nw-s { font: 700 12px var(--display); text-transform: uppercase; color: rgba(255,255,255,.85); }
-.nw:hover::before { background: linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.65)); }
-.nwm { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); }
-.nwm summary { cursor: pointer; padding: 10px 14px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); list-style: none; }
-.nwm summary::-webkit-details-marker { display: none; } .nwm summary::after { content: " ↓"; } .nwm[open] summary::after { content: " ↑"; }
-.nwm ul { list-style: none; margin: 0; padding: 0 14px 8px; }
-.nwm li a { display: grid; grid-template-columns: 20px 130px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid #edf0f3; color: var(--fg); text-decoration: none; font-size: 14px; }
-.nwm li a:hover b { text-decoration: underline; } .nwm-t { font: 700 12px var(--display); text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nwm b { font-weight: 500; } .nwm small { color: var(--muted); font-size: 12px; white-space: nowrap; }
-@media (max-width: 560px) { .nwm li a { grid-template-columns: 20px minmax(0, 1fr); } .nwm-t, .nwm small { display: none; } }
-.gss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .gsl { display: grid; gap: 8px; }
+.nws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.nw { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }
+.nw-img { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; background-color: var(--c); background-size: cover; background-position: center;
+  background-image: linear-gradient(135deg, var(--c), #0e1a26); transition: transform .3s; }
+.nw-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,32,0) 35%, rgba(10,20,32,.7)); }
+.nw-img .cr { position: absolute; left: 12px; bottom: 10px; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
+.nw-b { display: grid; align-content: start; gap: 6px; padding: 12px 14px 14px; }
+.nw-t { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.nw b { font: 700 17px/1.2 var(--display); color: var(--navy); }
+.nw-s { margin-top: auto; font-size: 12.5px; color: var(--muted); }
+.nw:hover { border-color: var(--navy); } .nw:hover b { text-decoration: underline; } .nw:hover .nw-img { transform: scale(1.03); }
+.nwm { margin-top: 14px; }
+.nwm summary { display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 11px 16px;
+  border: 1.5px solid var(--navy); color: var(--navy); font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .05em; transition: background .15s, color .15s; }
+.nwm summary::-webkit-details-marker { display: none; }
+.nwm summary:hover { background: var(--navy); color: #fff; }
+.nwm summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.nwm-c { font: 700 12px var(--display); padding: 2px 7px; background: var(--navy); color: #fff; } .nwm summary:hover .nwm-c { background: #fff; color: var(--navy); }
+.nwm-z, .nwm[open] .nwm-a, .nwm[open] .nwm-c { display: none; } .nwm[open] .nwm-z { display: inline; }
+.nwm ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.nwm li a { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.nwm-b { display: grid; gap: 2px; min-width: 0; } .nwm-b b { font: 500 14.5px/1.35 var(--body); } .nwm-b small { font-size: 12px; color: var(--muted); }
+.nwm li a:hover b { text-decoration: underline; }
+@media (max-width: 700px) { .nwm ul { grid-template-columns: 1fr; } }
+.gss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .lgb { margin-bottom: 14px; min-width: 0; } .pt > section { min-width: 0; } .lgb > h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font: 700 14px var(--display);
   text-transform: uppercase; letter-spacing: .06em; color: var(--fg); } .lgb > h3::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
 .crl { display: inline-flex; cursor: pointer; transition: transform .12s; } .crl:hover { transform: scale(1.1); }
-.gs { display: grid; grid-template-columns: 18px 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
-.gs:hover b { text-decoration: underline; } .gs-n { font: 700 13px var(--display); color: var(--muted); } .gs.top .gs-n { color: var(--sky); }
-.gs em small { display: block; font: 700 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: center; margin-top: -4px; }
-.gs.top em small { color: #c9d6e2; }
-.gs-as { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font-size: 13.5px; }
-.gs-as > span { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.gs-as a { display: inline-flex; align-items: center; gap: 5px; color: var(--fg); text-decoration: none; } .gs-as a:hover { text-decoration: underline; }
-.gs-as b { font: 700 15px var(--display); color: var(--navy); }
-.gs-more { display: inline-block; margin-top: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--c); text-decoration: none; }
-.gs span { display: grid; min-width: 0; } .gs b { font: 700 16px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gs small { font-size: 12px; color: var(--muted); }
-.gs em { font: 700 30px/1 var(--display); font-style: normal; color: var(--navy); } .gs.top { background: var(--navy); color: #fff; } .gs.top em { color: #fff; } .gs.top small { color: #c9d6e2; }
-@media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, 1fr); } .tbs, .gss { grid-template-columns: 1fr; } }
+.gsb { display: grid; align-content: start; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--lc); min-width: 0; }
+.gsb > h3 { margin: 0; padding: 10px 16px; font: 700 18px var(--display); text-transform: uppercase; color: var(--lc); }
+.gl { position: relative; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding: 18px 20px;
+  background: linear-gradient(120deg, var(--c), #0e1a26 120%); background: linear-gradient(120deg, color-mix(in srgb, var(--c) 72%, #0e1a26), #0e1a26 125%); color: #fff; text-decoration: none; }
+.gl .wm { position: absolute; right: -28px; top: 50%; width: 150px; height: 150px; transform: translateY(-50%); opacity: .22; }
+.gl-n { position: relative; display: grid; justify-items: center; font: 700 64px/0.9 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.3); }
+.gl-n small { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .1em; opacity: .85; margin-top: 4px; }
+.gl-p { position: relative; display: grid; gap: 3px; min-width: 0; }
+.gl-k { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+.gl-p b { font: 700 26px/1.05 var(--display); text-transform: uppercase; }
+.gl-t { display: flex; align-items: center; gap: 7px; font: 700 14px var(--display); }
+.gl-p small { font-size: 12.5px; opacity: .85; }
+.gl:hover b { text-decoration: underline; }
+.grl, .ga { display: grid; padding: 4px 16px 8px; }
+.ga h4 { margin: 8px 0 2px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.gr { display: grid; grid-template-columns: 18px 26px minmax(0, 1fr) minmax(60px, 34%) 26px; gap: 10px; align-items: center; padding: 8px 0;
+  border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none; }
+.gr:last-child { border-bottom: 0; }
+.gr-i { font: 700 13px var(--display); color: var(--muted); } .gr-p { display: grid; min-width: 0; }
+.gr-p b { font: 700 15px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gr-p small { font-size: 12px; color: var(--muted); }
+.gr-b { height: 8px; background: #edf0f3; } .gr-b i { display: block; height: 100%; background: var(--lc); } .gr-b.a i { background: #5fb3c9; }
+.gr em { font: 700 20px var(--display); font-style: normal; color: var(--navy); text-align: right; }
+.gr:hover b { text-decoration: underline; }
+.gs-more { display: block; margin: 0 16px 14px; padding: 9px 12px; text-align: center; border: 1.5px solid var(--lc); color: var(--lc);
+  font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; transition: background .15s, color .15s; }
+.gs-more:hover { background: var(--lc); color: #fff; }
+@media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
+  .mast { grid-template-columns: 1fr; } .mast-n div:first-child { border-left: 0; padding-left: 0; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .tiles .tile { padding-top: 62px; } .tile .tl-logo { height: 36px; top: 12px; left: 12px; } .tile .tl-logo2 { height: 28px; top: 16px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { min-height: 130px; padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
-  .nws { grid-template-columns: 1fr; } .nw { min-height: 130px; } .rgrid { grid-template-columns: 1fr; }
+@media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
+  .nws { grid-template-columns: 1fr; } .nw { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; } .nw b { font-size: 15.5px; }
+  .rgrid { grid-template-columns: 1fr; }
+  .mast { padding: 20px 18px; gap: 16px; } .mast-t { font-size: 36px; } .mast-s { font-size: 14px; } .mast-pitch { width: 360px; right: -120px; }
+  .mast-n div { width: auto; flex: 1; padding: 0 10px; } .mast-n b { font-size: 26px; } .mast-n span { font-size: 11.5px; }
+  .gl { padding: 14px 16px; gap: 14px; } .gl-n { font-size: 48px; } .gl-p b { font-size: 21px; } .gr { grid-template-columns: 18px 24px minmax(0, 1fr) 54px 24px; gap: 8px; }
   .pt-h { font-size: 20px; } .hero-st .st-t .cr { width: 50px; height: 50px; } .hero-st .st-t b { font-size: 16px; } }
 """

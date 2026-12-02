@@ -373,7 +373,9 @@
   "odds": 1.5281169143633218,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-villarreal-realsociedad"
+  "sid": "p-2026-27-villarreal-realsociedad",
+  "porque": "El Villarreal parte como favorito: gana en el 49 % de nuestras simulaciones y la Real Sociedad, en el 29 %. Si hay empate, se devuelve lo apostado.",
+  "nivel": "Probable"
  },
  "table": [
   {
@@ -609,5 +611,5 @@
    "pid": "198832"
   }
  ],
- "updated": "2026-12-01T23:19:47.306609+01:00"
+ "updated": "2026-12-02T09:17:21.207939+01:00"
 }

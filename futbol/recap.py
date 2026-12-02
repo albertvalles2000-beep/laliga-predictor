@@ -238,7 +238,7 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
             "prob_marcador_real": d.get(("MARCADOR", f"{int(r.fthg)}-{int(r.ftag)}"), np.nan),
             "seguros_cumplidos": int((settled.result == "win").sum()), "seguros_total": int(len(settled)),
             "seguros_esperado": float(settled.prob.sum()),
-            "sorpresas": [mk.label(a, b) + f" (lo veíamos {'muy improbable' if v < .15 else 'improbable'})" for a, b, v in
+            "sorpresas": [mk.label(a, b) + f" ({100 * v:.0f}%)" for a, b, v in
                           zip(surprise.market, surprise.outcome, surprise.prob)],
             "recomendaciones": legs,
         })

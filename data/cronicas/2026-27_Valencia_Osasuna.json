@@ -1,5 +1,5 @@
 {
-  "cronica": "**Previsión:** ligero favorito el Valencia en un partido de la zona baja, con muchas faltas (al menos 25), al menos 4 tarjetas, poco gol (no más de 3), Osasuna con al menos 16 centros, Budimir con al menos un tiro a puerta y el Valencia con como mucho un 52 % de posesión.\n\n**Resultado:** 1-1 (0-0 al descanso). Goles: Rubén García (63', había entrado en el 58') y Hugo Duro (74', había entrado en el 68'). Tiros 13-13, a puerta 3-5, posesión 55 %-45 %, faltas 27, tarjetas 5 (3-2), córners 6-5, centros de Osasuna 20.\n\n**Comparación:** se cumplieron las tesis de faltas, tarjetas, centros, goles totales y tiros a puerta del Valencia (5 de 7). El empate lo veíamos improbable. Fallaron la posesión (el Valencia tuvo el 55 % con un umbral del 52 %; umbral demasiado ajustado, apuntado en el cuaderno) y Budimir (un tiro, fuera; lo consigue en el 64 % de sus titularidades, así que es un resultado normal dentro de lo esperable). Los dos goles los marcaron suplentes, algo que el análisis previo no consideraba.",
+  "cronica": "**Previsión:** partido igualado de la zona baja (Valencia 48 %, empate 25 %, Osasuna 26 %), con muchas faltas (al menos 25), al menos 4 tarjetas, poco gol (no más de 3), Osasuna con al menos 16 centros, Budimir con al menos un tiro a puerta y el Valencia con como mucho un 52 % de posesión.\n\n**Resultado:** 1-1 (0-0 al descanso). Goles: Rubén García (63', había entrado en el 58') y Hugo Duro (74', había entrado en el 68'). Tiros 13-13, a puerta 3-5, posesión 55 %-45 %, faltas 27, tarjetas 5 (3-2), córners 6-5, centros de Osasuna 20.\n\n**Comparación:** se cumplieron las tesis de faltas, tarjetas, centros, goles totales y tiros a puerta del Valencia (5 de 7). El empate tenía un 25 %. Fallaron la posesión (el Valencia tuvo el 55 % con un umbral del 52 %; umbral demasiado ajustado, apuntado en el cuaderno) y Budimir (un tiro, fuera; lo consigue en el 64 % de sus titularidades, así que es un resultado normal dentro de lo esperable). Los dos goles los marcaron suplentes, algo que el análisis previo no consideraba.",
   "veredicto": "parcial",
   "acertamos": [
     "Al menos 25 faltas: 27.",
@@ -11,9 +11,9 @@
   "fallamos": [
     "Valencia con como mucho un 52 % de posesión: 55 %.",
     "Budimir con al menos un tiro a puerta: 0.",
-    "1X2: ligero favorito el Valencia; acabó en empate."
+    "Favorito del 1X2 (Valencia 48 %): acabó en empate."
   ],
   "match_id": "2026-27_Valencia_Osasuna",
   "created_at": "2026-11-29T18:42:36.533605+00:00",
-  "sha256": "d130e4d8cd56775ccb08925966689c421abddb8e0902611b9e4cdcbd14772010"
+  "sha256": "016cc310c2231b25135894b1d474074cda9b5ab2356f6b3b0b84004739f1c386"
 }

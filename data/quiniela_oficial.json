@@ -3124,10 +3124,10 @@
     "local": "Cartagena",
     "visitante": "Elche",
     "goles": [
-     3,
+     4,
      3
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 4,
