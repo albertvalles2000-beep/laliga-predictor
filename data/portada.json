@@ -227,6 +227,20 @@
     0.7100375984681322
    ],
    "otra": 16
+  },
+  {
+   "home": "Real Betis",
+   "away": "Racing",
+   "mid": "2026-27_RealBetis_Racing",
+   "sid": "p-2026-27-realbetis-racing",
+   "ko": "2026-12-12 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.6944336319360543,
+    0.17044124820868617,
+    0.13512511985525924
+   ],
+   "otra": 16
   }
  ],
  "prev": [
@@ -415,20 +429,20 @@
    "form": "PGGGG"
   },
   {
+   "team": "Real Madrid",
+   "pj": 15,
+   "pts": 36,
+   "dg": 25,
+   "gf": 38,
+   "form": "GGGPG"
+  },
+  {
    "team": "Atlético de Madrid",
    "pj": 14,
    "pts": 34,
    "dg": 17,
    "gf": 29,
    "form": "GGPGG"
-  },
-  {
-   "team": "Real Madrid",
-   "pj": 14,
-   "pts": 33,
-   "dg": 21,
-   "gf": 34,
-   "form": "GGGGP"
   },
   {
    "team": "Real Betis",
@@ -448,11 +462,11 @@
   },
   {
    "team": "Real Sociedad",
-   "pj": 14,
+   "pj": 15,
    "pts": 22,
-   "dg": -2,
+   "dg": -6,
    "gf": 25,
-   "form": "GPGPP"
+   "form": "PGPPP"
   },
   {
    "team": "Racing",
@@ -639,5 +653,5 @@
    "pid": "198832"
   }
  ],
- "updated": "2026-12-02T20:56:55.972180+01:00"
+ "updated": "2026-12-02T21:46:03.244997+01:00"
 }
