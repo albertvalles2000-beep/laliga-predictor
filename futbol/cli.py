@@ -398,7 +398,7 @@ def cmd_refrescar(args):
              ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
              ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
              ("Biografías de jugadores nuevos (ESPN)", py + ["biografias"]),
-             ("Caras de jugadores nuevos (Wikimedia Commons)", py + ["caras"]),
+             ("Caras de jugadores nuevos (Wikimedia Commons)", py + ["caras", "--segundos", "60"]),
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
@@ -544,7 +544,7 @@ def cmd_prensa(args):
 def cmd_caras(args):
     """Caras de los jugadores nuevos: fotos libres de Wikimedia Commons (vía Wikidata), recortadas a la cara."""
     from . import caras
-    caras.actualizar()
+    caras.actualizar(presupuesto=getattr(args, "segundos", None))
 
 
 def cmd_corregir_jugador(args):
@@ -872,7 +872,8 @@ def main(argv=None):
     s = sub.add_parser("aprender", help="diario de aprendizaje: patrones de error en lo ya comprobado")
     s.add_argument("--resultado", nargs=3, metavar=("CLAVE", "ESTADO", "NOTA"), help="apunta el resultado de probar un patrón")
     s.set_defaults(f=cmd_aprender)
-    s = sub.add_parser("caras", help="caras de los jugadores nuevos (fotos libres de Wikimedia Commons)"); s.set_defaults(f=cmd_caras)
+    s = sub.add_parser("caras", help="caras de los jugadores nuevos (fotos libres de Wikimedia Commons)")
+    s.add_argument("--segundos", type=float, default=None, help="tiempo máximo (lo que falte, en la pasada siguiente)"); s.set_defaults(f=cmd_caras)
     s = sub.add_parser("opinion", help="apunta el pronóstico y los argumentos de un medio u otro modelo (antes del partido)")
     s.add_argument("partido"); s.add_argument("--fuente", required=True); s.add_argument("--url")
     s.add_argument("--signo", choices=["1", "X", "2", "x"]); s.add_argument("--marcador")

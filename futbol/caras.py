@@ -67,8 +67,13 @@ def _recorte(raw: bytes):
     return out.getvalue()
 
 
-def actualizar(pausa: float = 1.5, limite: int | None = None) -> int:
-    """Baja las caras que faltan de los jugadores con ficha en Wikidata. Devuelve cuántas nuevas."""
+def actualizar(pausa: float = 1.5, limite: int | None = None, presupuesto: float | None = None) -> int:
+    """Baja las caras que faltan de los jugadores con ficha en Wikidata. Devuelve cuántas nuevas.
+    `presupuesto`: segundos como mucho (el refresco no puede esperar a Commons cuando limita el ritmo); lo que falte se
+    sigue en la pasada siguiente. Un jugador solo queda «sin foto» si no la tiene en Wikidata o no es libre; si Commons
+    no responde, no se marca y se reintenta otro día."""
+    t0 = time.time()
+    agotado = lambda: presupuesto is not None and time.time() - t0 > presupuesto
     from . import wikidata as W
     DIR.mkdir(parents=True, exist_ok=True)
     bio = json.loads((config.ROOT / "data" / "jugadores_bio.json").read_text(encoding="utf-8"))
@@ -81,6 +86,8 @@ def actualizar(pausa: float = 1.5, limite: int | None = None) -> int:
     qs = sorted(q2pid)
     imgs, consultados = {}, set()
     for i in range(0, len(qs), 150):
+        if agotado():
+            break
         vals = " ".join("wd:" + q for q in qs[i:i + 150])
         r = W._q(f"SELECT ?p ?img WHERE {{ VALUES ?p {{ {vals} }} ?p wdt:P18 ?img }}")
         if r is not None:
@@ -90,7 +97,11 @@ def actualizar(pausa: float = 1.5, limite: int | None = None) -> int:
         time.sleep(W.PAUSA)
     items = list(imgs.items())[:limite] if limite else list(imgs.items())
     nuevas = 0
+    parar = False
     for i in range(0, len(items), 40):
+        if parar or agotado():
+            print("[caras] tiempo agotado o Commons limitando el ritmo; se sigue en el próximo refresco")
+            break
         lote = items[i:i + 40]
         try:
             r = requests.get(API, params={"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
@@ -116,8 +127,16 @@ def actualizar(pausa: float = 1.5, limite: int | None = None) -> int:
                     cred[pid] = {"sin": 1}
                 continue
             try:
-                raw = requests.get(d["thumb"], headers=UA, timeout=40).content
-                cara = _recorte(raw)
+                rr = requests.get(d["thumb"], headers=UA, timeout=40)
+            except Exception:
+                rr = None
+            if rr is None or rr.status_code != 200:     # 429 u otro fallo de red: no se marca, se reintenta otro día
+                parar = rr is not None and rr.status_code == 429
+                if parar:
+                    break
+                continue
+            try:
+                cara = _recorte(rr.content)
             except Exception:
                 cara = None
             for pid in q2pid[q]:
