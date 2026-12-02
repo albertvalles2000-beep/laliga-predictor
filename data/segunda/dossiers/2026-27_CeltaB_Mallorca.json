@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Celta B": [
@@ -955,5 +960,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,6 (medio)\n- **Defensa organizada**: tiros que concede 14,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 19,4 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 15 partidos: marcados +21,0, encajados +28,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Mallorca\n- **Ataque organizado**: posesión 55 % (muy alto); precisión de pase 85 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 11,1 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,3 (medio)\n- **Balón parado**: córners a favor 5,7 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 12 partidos: marcados +18,0, encajados +9,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Celta B ~45 %; tiros esperados Celta B 12,9 · Mallorca 13,3.\n- Marca primero el Celta B (35 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (50 %). Por delante, el Celta B suele echarse atrás y genera un 22 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Mallorca (57 %): Tendría mucho ganado (el Mallorca gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 28 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 31 % menos de peligro. El Celta B aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Celta B: corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %\n- Mallorca: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 53 % · ≥15: 37 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 12,6 (medio)\n- **Defensa organizada**: tiros que concede 14,5 (alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Mallorca\n- **Ataque organizado**: posesión 55 % (muy alto); precisión de pase 85 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 11,1 (bajo)\n- **Balón parado**: córners a favor 5,7 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Celta B ni de Mallorca (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Celta B ~45 %; tiros esperados Celta B 12,9 · Mallorca 13,3.\n- Marca primero el Celta B (35 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (50 %). Por delante, el Celta B suele echarse atrás y genera un 22 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Mallorca (57 %): Tendría mucho ganado (el Mallorca gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 28 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 31 % menos de peligro. El Celta B aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Celta B: corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %\n- Mallorca: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 53 % · ≥15: 37 %"
 }

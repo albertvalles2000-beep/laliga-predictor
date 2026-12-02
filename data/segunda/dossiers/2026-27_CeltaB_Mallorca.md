@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Celta B: posesión 47.61 (49.032) · pases 412 · precisión 0.84 · centros 0.0 · juego directo 0.00 · entradas 15.6 · despejes 27.0 · faltas 13.5 · concede: tiros 14.1, córners 6.4, centros 0.0
-- Mallorca: posesión 49.07 (49.032) · pases 407 · precisión 0.81 · centros 0.0 · juego directo 0.00 · entradas 15.6 · despejes 21.5 · faltas 13.0 · concede: tiros 12.1, córners 4.3, centros 0.0
+- Celta B: posesión 48 % (49 %) · pases 412 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 27,0 · faltas 13,5 · concede: tiros 14,1, córners 6,4, centros sin dato
+- Mallorca: posesión 49 % (49 %) · pases 407 · precisión 82 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 21,5 · faltas 13,0 · concede: tiros 12,1, córners 4,3, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Celta B
-- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,6 (medio)
-- **Defensa organizada**: tiros que concede 14,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 19,4 (muy alto)
+- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 12,6 (medio)
+- **Defensa organizada**: tiros que concede 14,5 (alto)
 - **Balón parado**: córners a favor 4,1 (bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 15 partidos: marcados +21,0, encajados +28,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Mallorca
-- **Ataque organizado**: posesión 55 % (muy alto); precisión de pase 85 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,2 (alto)
-- **Defensa organizada**: tiros que concede 11,1 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,3 (medio)
+- **Ataque organizado**: posesión 55 % (muy alto); precisión de pase 85 % (medio); tiros por partido 14,2 (alto)
+- **Defensa organizada**: tiros que concede 11,1 (bajo)
 - **Balón parado**: córners a favor 5,7 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 12 partidos: marcados +18,0, encajados +9,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Celta B ni de Mallorca (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Celta B ~45 %; tiros esperados Celta B 12,9 · Mallorca 13,3.
 - Marca primero el Celta B (35 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (50 %). Por delante, el Celta B suele echarse atrás y genera un 22 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Celta B: corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %
 - Mallorca: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 53 % · ≥15: 37 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Celta B': '3-4-3', 'Mallorca': '4-4-2'}
 - Celta B: Coke Carrillo (G), Alvaro Marin (F), Adrià Capdevila (CM-R), Óscar Marcos (CF-L), Ángel Arcos (CF-L), Enrique Ribes (CD), Joel Lopez Salguero (CD-L), Frank Germain Jonathan Miller (RM), Anxo Rodríguez (CD-R), Pablo Meixús (CM-L), Aldrine Kibet (CF-R)

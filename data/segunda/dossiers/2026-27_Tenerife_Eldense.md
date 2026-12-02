@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Tenerife: posesión 44.45 (49.032) · pases 333 · precisión 0.77 · centros 0.0 · juego directo 0.03 · entradas 14.6 · despejes 21.6 · faltas 14.2 · concede: tiros 12.1, córners 4.1, centros 0.0
-- Eldense: posesión 55.79 (49.032) · pases 478 · precisión 0.83 · centros 0.0 · juego directo 0.04 · entradas 14.6 · despejes 21.0 · faltas 14.4 · concede: tiros 11.2, córners 5.2, centros 0.0
+- Tenerife: posesión 44 % (49 %) · pases 333 · precisión 77 % · centros sin dato · juego directo sin dato · entradas 14,6 · despejes 21,6 · faltas 14,2 · concede: tiros 12,1, córners 4,1, centros sin dato
+- Eldense: posesión 56 % (49 %) · pases 478 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 14,6 · despejes 21,0 · faltas 14,4 · concede: tiros 11,2, córners 5,2, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Tenerife
-- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 9,8 (muy bajo)
-- **Defensa organizada**: tiros que concede 11,7 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (alto)
+- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); tiros por partido 9,8 (muy bajo)
+- **Defensa organizada**: tiros que concede 11,7 (bajo)
 - **Balón parado**: córners a favor 4,5 (medio)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +19,0, encajados +27,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Eldense
-- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,5 (medio)
-- **Defensa organizada**: tiros que concede 11,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio)
+- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 13,5 (medio)
+- **Defensa organizada**: tiros que concede 11,6 (bajo)
 - **Balón parado**: córners a favor 4,6 (medio)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +24,0, encajados +30,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Eldense (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Tenerife ~43 %; tiros esperados Tenerife 11,5 · Eldense 11,3.
 - Marca primero el Tenerife (51 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Eldense empata o remonta en el 30 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 22 % menos de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Tenerife: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %
 - Eldense: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Tenerife': '4-4-2', 'Eldense': '4-4-2'}
 - Tenerife: David Rodríguez Ramos (LB), Anthony Landázuri (CD-L), Enric Gallego (CF-L), Dani Martín (G), Nacho Gil (LM), Christian Gomis (CF-R), Jesús Álvarez (CM-L), Neal Viereck (CD-R), Fabricio (CM-R), César Álvarez (RB), Noel López (RM)

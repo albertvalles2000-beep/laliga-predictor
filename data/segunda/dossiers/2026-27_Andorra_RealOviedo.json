@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Andorra": [
@@ -1124,5 +1129,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Andorra\n- **Ataque organizado**: posesión 60 % (muy alto); precisión de pase 85 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 15,8 (muy alto)\n- **Defensa organizada**: tiros que concede 10,2 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 7,5 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +29,0, encajados +36,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 13,9 (alto); pases que deja dar al rival por acción defensiva (PPDA) 8,4 (medio)\n- **Balón parado**: córners a favor 5,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +28,0, encajados +26,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Andorra ~56 %; tiros esperados Andorra 17,2 · Real Oviedo 10,5.\n- Marca primero el Andorra (52 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Oviedo empata o remonta en el 39 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Oviedo aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Oviedo (45 %): Ni así está hecho: el Andorra empata o remonta casi la mitad de las veces (46 %). Por delante, el Oviedo suele echarse atrás y genera un 24 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Andorra: corners_local: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %\n- Real Oviedo: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Andorra\n- **Ataque organizado**: posesión 60 % (muy alto); precisión de pase 85 % (medio); tiros por partido 15,8 (muy alto)\n- **Defensa organizada**: tiros que concede 10,2 (muy bajo)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 13,9 (alto)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Andorra ni de Real Oviedo (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Andorra ~56 %; tiros esperados Andorra 17,2 · Real Oviedo 10,5.\n- Marca primero el Andorra (52 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Oviedo empata o remonta en el 39 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Oviedo aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Oviedo (45 %): Ni así está hecho: el Andorra empata o remonta casi la mitad de las veces (46 %). Por delante, el Oviedo suele echarse atrás y genera un 24 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Andorra: corners_local: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %\n- Real Oviedo: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 %"
 }

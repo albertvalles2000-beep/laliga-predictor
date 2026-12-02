@@ -18,6 +18,11 @@ partido, no cómo trabajamos.
 - Noticias de la semana (`data/news.json`), bajas y sanciones, y el cuaderno de lecciones (`data/cuaderno.md`, el de cada liga
   y el bloque de lecciones del dossier). Las lecciones se **aplican**; no se citan.
 - Prepartido: el once confirmado. Un titular habitual en el banquillo es **suplente**, no baja.
+- **Segunda: lo que no hay.** ESPN no da narración jugada a jugada en Segunda desde 2024-25, ni centros, balones largos
+  o intercepciones. El dossier lo marca («sin dato» y una nota en cursiva). Sin eso no hay xG, tiros según el marcador,
+  cabeza, contras, tiros a balón parado ni cruces de narración: ni frases ni tesis sobre ellos. En Segunda la lectura
+  se apoya en posesión, pases, precisión, tiros, tiros a puerta y córners (`posesion_local` sí; `centros_*` y las
+  stats de narración, no).
 
 ### Lo que dicen fuera (antes de escribir)
 

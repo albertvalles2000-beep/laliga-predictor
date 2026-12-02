@@ -1,0 +1,1133 @@
+{
+ "partido": {
+  "id": "2026-27_Granada_Tenerife",
+  "local": "Granada",
+  "visitante": "Tenerife",
+  "fecha": "2026-12-09",
+  "hora_uk": "20:00",
+  "jornada": 16.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.5350227443696134,
+   0.25217552305689545,
+   0.21280173257349128
+  ],
+  "mas_2_5": 0.465892128966971,
+  "ambos_marcan": 0.503148533914218,
+  "corners_esperados": [
+   5.991691647989525,
+   4.201599722260472
+  ],
+  "tarjetas_esperadas": [
+   2.236557774619708,
+   3.234098866675861
+  ],
+  "faltas_esperadas_total": 26.698020646007613,
+  "tiros_esperados": [
+   14.894370185859156,
+   9.23899865353371
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.5296412395381708,
+   0.2640299279475843,
+   0.20632883251424497
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Granada": [
+   "23/10 vs Valladolid 2-1 G",
+   "01/11 en Eldense 2-0 G",
+   "15/11 vs Las Palmas 1-0 G",
+   "21/11 en Sabadell 1-1 E",
+   "29/11 vs Ceuta 3-1 G"
+  ],
+  "Tenerife": [
+   "25/10 en Sabadell 1-1 E",
+   "02/11 vs Andorra 2-2 E",
+   "15/11 vs Ceuta 2-0 G",
+   "21/11 vs Mallorca 0-0 E",
+   "28/11 en Albacete 0-4 P"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1492.6490295192186,
+   1389.2406143785493
+  ],
+  "tendencia_elo_5": [
+   54.437787816468244,
+   -9.471505647104777
+  ],
+  "posicion": [
+   3.0,
+   15.0
+  ],
+  "puntos_por_partido": [
+   2.0,
+   1.2666666666666666
+  ],
+  "goles_favor_10": [
+   1.9,
+   1.0
+  ],
+  "goles_contra_10": [
+   1.1,
+   1.8
+  ],
+  "tiros_puerta_10": [
+   4.3,
+   3.1
+  ],
+  "xg_5": [
+   1.582,
+   0.9899999999999999
+  ],
+  "xg_contra_5": [
+   0.9019999999999999,
+   1.0299999999999998
+  ],
+  "eficacia_10": [
+   0.4418604651162791,
+   0.3225806451612903
+  ]
+ },
+ "motivacion": {
+  "Granada": {
+   "puntos_sobre_ascenso_directo": -4.0,
+   "puntos_sobre_playoff": 3.0,
+   "puntos_sobre_descenso": 16.0,
+   "jornadas_restantes": 27.0
+  },
+  "Tenerife": {
+   "puntos_sobre_ascenso_directo": -15.0,
+   "puntos_sobre_playoff": -8.0,
+   "puntos_sobre_descenso": 5.0,
+   "jornadas_restantes": 27.0
+  }
+ },
+ "calendario": {
+  "Granada": {
+   "dias_descanso": 10.291666666666666,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 0.0
+  },
+  "Tenerife": {
+   "dias_descanso": 11.197916666666666,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 1768.668168671387
+  }
+ },
+ "viaje_visitante_km": 1526.1140212403488,
+ "clima": {
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
+ },
+ "estilo": {
+  "Granada": {
+   "propio": {
+    "possessionPct": 47.286,
+    "totalPasses": 376.175,
+    "pass_acc": 0.806,
+    "totalCrosses": 0.0,
+    "long_share": 0.022,
+    "totalTackles": 18.424,
+    "totalClearance": 25.933,
+    "interceptions": 0.0,
+    "foulsCommitted": 14.158,
+    "wonCorners": 2.788,
+    "totalShots": 13.053,
+    "offsides": 1.76
+   },
+   "concede": {
+    "possessionPct": 52.714,
+    "totalPasses": 422.483,
+    "pass_acc": 0.825,
+    "totalCrosses": 0.0,
+    "long_share": 0.026,
+    "totalTackles": 13.454,
+    "totalClearance": 20.526,
+    "interceptions": 0.0,
+    "foulsCommitted": 16.057,
+    "wonCorners": 5.293,
+    "totalShots": 12.242,
+    "offsides": 1.519
+   }
+  },
+  "Tenerife": {
+   "propio": {
+    "possessionPct": 44.448,
+    "totalPasses": 333.251,
+    "pass_acc": 0.773,
+    "totalCrosses": 0.001,
+    "long_share": 0.031,
+    "totalTackles": 14.573,
+    "totalClearance": 21.566,
+    "interceptions": 0.0,
+    "foulsCommitted": 14.231,
+    "wonCorners": 5.717,
+    "totalShots": 9.974,
+    "offsides": 3.216
+   },
+   "concede": {
+    "possessionPct": 55.552,
+    "totalPasses": 432.252,
+    "pass_acc": 0.826,
+    "totalCrosses": 0.001,
+    "long_share": 0.03,
+    "totalTackles": 13.259,
+    "totalClearance": 21.293,
+    "interceptions": 0.0,
+    "foulsCommitted": 13.355,
+    "wonCorners": 4.078,
+    "totalShots": 12.138,
+    "offsides": 0.943
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.032,
+  "totalPasses": 298.665,
+  "pass_acc": 0.802,
+  "totalCrosses": null,
+  "long_share": null,
+  "totalTackles": 11.67,
+  "totalClearance": 15.427,
+  "interceptions": null,
+  "foulsCommitted": 13.414,
+  "wonCorners": 4.703,
+  "totalShots": 12.506,
+  "offsides": 1.471
+ },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Granada": [
+   {
+    "jugador": "Manu Lama",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3498,
+    "foulsCommitted": 0.968,
+    "foulsSuffered": 1.346,
+    "yellowCards": 0.187,
+    "totalShots": 0.576,
+    "shotsOnTarget": 0.138,
+    "totalGoals": 0.089,
+    "goalAssists": 0.069
+   },
+   {
+    "jugador": "Gerard Gumbau",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1274,
+    "foulsCommitted": 1.775,
+    "foulsSuffered": 0.823,
+    "yellowCards": 0.207,
+    "totalShots": 1.504,
+    "shotsOnTarget": 0.396,
+    "totalGoals": 0.128,
+    "goalAssists": 0.169
+   },
+   {
+    "jugador": "Sergio Rodelas",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 1504,
+    "foulsCommitted": 1.319,
+    "foulsSuffered": 1.327,
+    "yellowCards": 0.274,
+    "totalShots": 2.226,
+    "shotsOnTarget": 0.633,
+    "totalGoals": 0.125,
+    "goalAssists": 0.239
+   },
+   {
+    "jugador": "Juanjo",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1005,
+    "foulsCommitted": 1.122,
+    "foulsSuffered": 0.429,
+    "yellowCards": 0.294,
+    "totalShots": 0.33,
+    "shotsOnTarget": 0.042,
+    "totalGoals": 0.011,
+    "goalAssists": 0.014
+   },
+   {
+    "jugador": "Sergio López",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1065,
+    "foulsCommitted": 0.796,
+    "foulsSuffered": 0.507,
+    "yellowCards": 0.221,
+    "totalShots": 0.522,
+    "shotsOnTarget": 0.091,
+    "totalGoals": 0.011,
+    "goalAssists": 0.063
+   },
+   {
+    "jugador": "Pedro Alemañ",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2497,
+    "foulsCommitted": 1.18,
+    "foulsSuffered": 1.659,
+    "yellowCards": 0.168,
+    "totalShots": 1.17,
+    "shotsOnTarget": 0.395,
+    "totalGoals": 0.211,
+    "goalAssists": 0.118
+   },
+   {
+    "jugador": "Jorge Pascual Medina",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3243,
+    "foulsCommitted": 1.651,
+    "foulsSuffered": 2.144,
+    "yellowCards": 0.209,
+    "totalShots": 2.868,
+    "shotsOnTarget": 1.053,
+    "totalGoals": 0.354,
+    "goalAssists": 0.093
+   },
+   {
+    "jugador": "Alberto Flores",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 683,
+    "foulsCommitted": 0.007,
+    "foulsSuffered": 0.054,
+    "yellowCards": 0.024,
+    "totalShots": 0.002,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
+   },
+   {
+    "jugador": "Diego Pampín",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4306,
+    "foulsCommitted": 0.679,
+    "foulsSuffered": 1.333,
+    "yellowCards": 0.128,
+    "totalShots": 0.77,
+    "shotsOnTarget": 0.175,
+    "totalGoals": 0.023,
+    "goalAssists": 0.067
+   },
+   {
+    "jugador": "José Arnaiz",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 4167,
+    "foulsCommitted": 0.841,
+    "foulsSuffered": 1.809,
+    "yellowCards": 0.137,
+    "totalShots": 2.299,
+    "shotsOnTarget": 0.945,
+    "totalGoals": 0.295,
+    "goalAssists": 0.084
+   },
+   {
+    "jugador": "Baila Diallo",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 2277,
+    "foulsCommitted": 1.008,
+    "foulsSuffered": 1.312,
+    "yellowCards": 0.198,
+    "totalShots": 0.636,
+    "shotsOnTarget": 0.139,
+    "totalGoals": 0.006,
+    "goalAssists": 0.039
+   }
+  ],
+  "Tenerife": [
+   {
+    "jugador": "David Rodríguez Ramos",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 2723,
+    "foulsCommitted": 1.406,
+    "foulsSuffered": 1.037,
+    "yellowCards": 0.34,
+    "totalShots": 0.453,
+    "shotsOnTarget": 0.053,
+    "totalGoals": 0.02,
+    "goalAssists": 0.006
+   },
+   {
+    "jugador": "Anthony Landázuri",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1773,
+    "foulsCommitted": 0.868,
+    "foulsSuffered": 0.964,
+    "yellowCards": 0.185,
+    "totalShots": 0.391,
+    "shotsOnTarget": 0.095,
+    "totalGoals": 0.036,
+    "goalAssists": 0.04
+   },
+   {
+    "jugador": "Enric Gallego",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4066,
+    "foulsCommitted": 3.415,
+    "foulsSuffered": 1.034,
+    "yellowCards": 0.339,
+    "totalShots": 2.581,
+    "shotsOnTarget": 0.818,
+    "totalGoals": 0.376,
+    "goalAssists": 0.072
+   },
+   {
+    "jugador": "Dani Martín",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 4195,
+    "foulsCommitted": 0.028,
+    "foulsSuffered": 0.145,
+    "yellowCards": 0.08,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Nacho Gil",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1667,
+    "foulsCommitted": 1.547,
+    "foulsSuffered": 2.812,
+    "yellowCards": 0.134,
+    "totalShots": 1.307,
+    "shotsOnTarget": 0.412,
+    "totalGoals": 0.133,
+    "goalAssists": 0.211
+   },
+   {
+    "jugador": "Christian Gomis",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 612,
+    "foulsCommitted": 1.864,
+    "foulsSuffered": 1.56,
+    "yellowCards": 0.085,
+    "totalShots": 1.613,
+    "shotsOnTarget": 0.797,
+    "totalGoals": 0.27,
+    "goalAssists": 0.05
+   },
+   {
+    "jugador": "Jesús Álvarez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2353,
+    "foulsCommitted": 1.185,
+    "foulsSuffered": 1.154,
+    "yellowCards": 0.285,
+    "totalShots": 0.906,
+    "shotsOnTarget": 0.205,
+    "totalGoals": 0.045,
+    "goalAssists": 0.015
+   },
+   {
+    "jugador": "Neal Viereck",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 557,
+    "foulsCommitted": 1.262,
+    "foulsSuffered": 0.365,
+    "yellowCards": 0.278,
+    "totalShots": 0.41,
+    "shotsOnTarget": 0.232,
+    "totalGoals": 0.103,
+    "goalAssists": 0.02
+   },
+   {
+    "jugador": "Fabricio",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 696,
+    "foulsCommitted": 1.781,
+    "foulsSuffered": 0.694,
+    "yellowCards": 0.315,
+    "totalShots": 1.06,
+    "shotsOnTarget": 0.505,
+    "totalGoals": 0.108,
+    "goalAssists": 0.183
+   },
+   {
+    "jugador": "César Álvarez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1317,
+    "foulsCommitted": 0.71,
+    "foulsSuffered": 0.838,
+    "yellowCards": 0.159,
+    "totalShots": 0.589,
+    "shotsOnTarget": 0.035,
+    "totalGoals": 0.009,
+    "goalAssists": 0.012
+   },
+   {
+    "jugador": "Noel López",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 480,
+    "foulsCommitted": 0.956,
+    "foulsSuffered": 1.501,
+    "yellowCards": 0.124,
+    "totalShots": 1.24,
+    "shotsOnTarget": 0.46,
+    "totalGoals": 0.051,
+    "goalAssists": 0.045
+   }
+  ],
+  "formacion_habitual": {
+   "Granada": "4-3-3",
+   "Tenerife": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Nacho Gil",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1667,
+     "foulsCommitted": 1.547,
+     "foulsSuffered": 2.812,
+     "yellowCards": 0.134,
+     "totalShots": 1.307,
+     "shotsOnTarget": 0.412,
+     "totalGoals": 0.133,
+     "goalAssists": 0.211
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Sergio López",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1065,
+     "foulsCommitted": 0.796,
+     "foulsSuffered": 0.507,
+     "yellowCards": 0.221,
+     "totalShots": 0.522,
+     "shotsOnTarget": 0.091,
+     "totalGoals": 0.011,
+     "goalAssists": 0.063
+    },
+    {
+     "jugador": "Pedro Alemañ",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2497,
+     "foulsCommitted": 1.18,
+     "foulsSuffered": 1.659,
+     "yellowCards": 0.168,
+     "totalShots": 1.17,
+     "shotsOnTarget": 0.395,
+     "totalGoals": 0.211,
+     "goalAssists": 0.118
+    },
+    {
+     "jugador": "Diego Pampín",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 4306,
+     "foulsCommitted": 0.679,
+     "foulsSuffered": 1.333,
+     "yellowCards": 0.128,
+     "totalShots": 0.77,
+     "shotsOnTarget": 0.175,
+     "totalGoals": 0.023,
+     "goalAssists": 0.067
+    }
+   ],
+   "intensidad_faltas": 7.466,
+   "riesgo_tarjeta": 1.455
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Sergio Rodelas",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1504,
+     "foulsCommitted": 1.319,
+     "foulsSuffered": 1.327,
+     "yellowCards": 0.274,
+     "totalShots": 2.226,
+     "shotsOnTarget": 0.633,
+     "totalGoals": 0.125,
+     "goalAssists": 0.239
+    },
+    {
+     "jugador": "Pedro Alemañ",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2497,
+     "foulsCommitted": 1.18,
+     "foulsSuffered": 1.659,
+     "yellowCards": 0.168,
+     "totalShots": 1.17,
+     "shotsOnTarget": 0.395,
+     "totalGoals": 0.211,
+     "goalAssists": 0.118
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "David Rodríguez Ramos",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2723,
+     "foulsCommitted": 1.406,
+     "foulsSuffered": 1.037,
+     "yellowCards": 0.34,
+     "totalShots": 0.453,
+     "shotsOnTarget": 0.053,
+     "totalGoals": 0.02,
+     "goalAssists": 0.006
+    },
+    {
+     "jugador": "Nacho Gil",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1667,
+     "foulsCommitted": 1.547,
+     "foulsSuffered": 2.812,
+     "yellowCards": 0.134,
+     "totalShots": 1.307,
+     "shotsOnTarget": 0.412,
+     "totalGoals": 0.133,
+     "goalAssists": 0.211
+    }
+   ],
+   "intensidad_faltas": 8.817,
+   "riesgo_tarjeta": 1.417
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Gerard Gumbau",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1274,
+     "foulsCommitted": 1.775,
+     "foulsSuffered": 0.823,
+     "yellowCards": 0.207,
+     "totalShots": 1.504,
+     "shotsOnTarget": 0.396,
+     "totalGoals": 0.128,
+     "goalAssists": 0.169
+    },
+    {
+     "jugador": "José Arnaiz",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4167,
+     "foulsCommitted": 0.841,
+     "foulsSuffered": 1.809,
+     "yellowCards": 0.137,
+     "totalShots": 2.299,
+     "shotsOnTarget": 0.945,
+     "totalGoals": 0.295,
+     "goalAssists": 0.084
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "César Álvarez",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1317,
+     "foulsCommitted": 0.71,
+     "foulsSuffered": 0.838,
+     "yellowCards": 0.159,
+     "totalShots": 0.589,
+     "shotsOnTarget": 0.035,
+     "totalGoals": 0.009,
+     "goalAssists": 0.012
+    },
+    {
+     "jugador": "Noel López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 480,
+     "foulsCommitted": 0.956,
+     "foulsSuffered": 1.501,
+     "yellowCards": 0.124,
+     "totalShots": 1.24,
+     "shotsOnTarget": 0.46,
+     "totalGoals": 0.051,
+     "goalAssists": 0.045
+    }
+   ],
+   "intensidad_faltas": 4.383,
+   "riesgo_tarjeta": 0.744
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Noel López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 480,
+     "foulsCommitted": 0.956,
+     "foulsSuffered": 1.501,
+     "yellowCards": 0.124,
+     "totalShots": 1.24,
+     "shotsOnTarget": 0.46,
+     "totalGoals": 0.051,
+     "goalAssists": 0.045
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Gerard Gumbau",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1274,
+     "foulsCommitted": 1.775,
+     "foulsSuffered": 0.823,
+     "yellowCards": 0.207,
+     "totalShots": 1.504,
+     "shotsOnTarget": 0.396,
+     "totalGoals": 0.128,
+     "goalAssists": 0.169
+    },
+    {
+     "jugador": "Baila Diallo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2277,
+     "foulsCommitted": 1.008,
+     "foulsSuffered": 1.312,
+     "yellowCards": 0.198,
+     "totalShots": 0.636,
+     "shotsOnTarget": 0.139,
+     "totalGoals": 0.006,
+     "goalAssists": 0.039
+    }
+   ],
+   "intensidad_faltas": 4.176,
+   "riesgo_tarjeta": 0.606
+  }
+ ],
+ "jugadores_clave": {
+  "Granada": {
+   "amenaza": [
+    {
+     "jugador": "Jorge Pascual Medina",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3243,
+     "foulsCommitted": 1.651,
+     "foulsSuffered": 2.144,
+     "yellowCards": 0.209,
+     "totalShots": 2.868,
+     "shotsOnTarget": 1.053,
+     "totalGoals": 0.354,
+     "goalAssists": 0.093
+    },
+    {
+     "jugador": "José Arnaiz",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4167,
+     "foulsCommitted": 0.841,
+     "foulsSuffered": 1.809,
+     "yellowCards": 0.137,
+     "totalShots": 2.299,
+     "shotsOnTarget": 0.945,
+     "totalGoals": 0.295,
+     "goalAssists": 0.084
+    },
+    {
+     "jugador": "Sergio Rodelas",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1504,
+     "foulsCommitted": 1.319,
+     "foulsSuffered": 1.327,
+     "yellowCards": 0.274,
+     "totalShots": 2.226,
+     "shotsOnTarget": 0.633,
+     "totalGoals": 0.125,
+     "goalAssists": 0.239
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Jorge Pascual Medina",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 3243,
+     "foulsCommitted": 1.651,
+     "foulsSuffered": 2.144,
+     "yellowCards": 0.209,
+     "totalShots": 2.868,
+     "shotsOnTarget": 1.053,
+     "totalGoals": 0.354,
+     "goalAssists": 0.093
+    },
+    {
+     "jugador": "José Arnaiz",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4167,
+     "foulsCommitted": 0.841,
+     "foulsSuffered": 1.809,
+     "yellowCards": 0.137,
+     "totalShots": 2.299,
+     "shotsOnTarget": 0.945,
+     "totalGoals": 0.295,
+     "goalAssists": 0.084
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Juanjo",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 1005,
+     "foulsCommitted": 1.122,
+     "foulsSuffered": 0.429,
+     "yellowCards": 0.294,
+     "totalShots": 0.33,
+     "shotsOnTarget": 0.042,
+     "totalGoals": 0.011,
+     "goalAssists": 0.014
+    },
+    {
+     "jugador": "Sergio Rodelas",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1504,
+     "foulsCommitted": 1.319,
+     "foulsSuffered": 1.327,
+     "yellowCards": 0.274,
+     "totalShots": 2.226,
+     "shotsOnTarget": 0.633,
+     "totalGoals": 0.125,
+     "goalAssists": 0.239
+    },
+    {
+     "jugador": "Sergio López",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1065,
+     "foulsCommitted": 0.796,
+     "foulsSuffered": 0.507,
+     "yellowCards": 0.221,
+     "totalShots": 0.522,
+     "shotsOnTarget": 0.091,
+     "totalGoals": 0.011,
+     "goalAssists": 0.063
+    }
+   ]
+  },
+  "Tenerife": {
+   "amenaza": [
+    {
+     "jugador": "Enric Gallego",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4066,
+     "foulsCommitted": 3.415,
+     "foulsSuffered": 1.034,
+     "yellowCards": 0.339,
+     "totalShots": 2.581,
+     "shotsOnTarget": 0.818,
+     "totalGoals": 0.376,
+     "goalAssists": 0.072
+    },
+    {
+     "jugador": "Christian Gomis",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 612,
+     "foulsCommitted": 1.864,
+     "foulsSuffered": 1.56,
+     "yellowCards": 0.085,
+     "totalShots": 1.613,
+     "shotsOnTarget": 0.797,
+     "totalGoals": 0.27,
+     "goalAssists": 0.05
+    },
+    {
+     "jugador": "Nacho Gil",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1667,
+     "foulsCommitted": 1.547,
+     "foulsSuffered": 2.812,
+     "yellowCards": 0.134,
+     "totalShots": 1.307,
+     "shotsOnTarget": 0.412,
+     "totalGoals": 0.133,
+     "goalAssists": 0.211
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Nacho Gil",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1667,
+     "foulsCommitted": 1.547,
+     "foulsSuffered": 2.812,
+     "yellowCards": 0.134,
+     "totalShots": 1.307,
+     "shotsOnTarget": 0.412,
+     "totalGoals": 0.133,
+     "goalAssists": 0.211
+    },
+    {
+     "jugador": "Christian Gomis",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 612,
+     "foulsCommitted": 1.864,
+     "foulsSuffered": 1.56,
+     "yellowCards": 0.085,
+     "totalShots": 1.613,
+     "shotsOnTarget": 0.797,
+     "totalGoals": 0.27,
+     "goalAssists": 0.05
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "David Rodríguez Ramos",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2723,
+     "foulsCommitted": 1.406,
+     "foulsSuffered": 1.037,
+     "yellowCards": 0.34,
+     "totalShots": 0.453,
+     "shotsOnTarget": 0.053,
+     "totalGoals": 0.02,
+     "goalAssists": 0.006
+    },
+    {
+     "jugador": "Enric Gallego",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4066,
+     "foulsCommitted": 3.415,
+     "foulsSuffered": 1.034,
+     "yellowCards": 0.339,
+     "totalShots": 2.581,
+     "shotsOnTarget": 0.818,
+     "totalGoals": 0.376,
+     "goalAssists": 0.072
+    },
+    {
+     "jugador": "Fabricio",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 696,
+     "foulsCommitted": 1.781,
+     "foulsSuffered": 0.694,
+     "yellowCards": 0.315,
+     "totalShots": 1.06,
+     "shotsOnTarget": 0.505,
+     "totalGoals": 0.108,
+     "goalAssists": 0.183
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 14.9 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%",
+  "- tiros_visitante: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 44% · ≥11: 33% · ≥12: 24%",
+  "- tiros_puerta_local: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%",
+  "- tiros_puerta_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%",
+  "- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 27%",
+  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%",
+  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%",
+  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
+  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
+  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 17%",
+  "- posesion_local: media 57.5 · ≥47: 93% · ≥52: 78% · ≥57: 55% · ≥62: 30% · ≥67: 12% · ≥72: 3%",
+  "- ambos_marcan: 50%",
+  "- resultado: 1 54% · X 25% · 2 21%"
+ ],
+ "sanciones": {
+  "Granada": {
+   "sancionados": [
+    {
+     "jugador": "Rubén Alcaraz",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 1.0,
+     "pos": "CM"
+    }
+   ],
+   "apercibidos": []
+  },
+  "Tenerife": {
+   "sancionados": [],
+   "apercibidos": [
+    {
+     "jugador": "David Rodríguez Ramos",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
+    {
+     "jugador": "Enric Gallego",
+     "amarillas": 4,
+     "titularidades": 1.0
+    }
+   ]
+  }
+ },
+ "cara_a_cara": [
+  "2022-10-16 Tenerife 2-0 Granada",
+  "2023-02-10 Granada 2-0 Tenerife",
+  "2024-10-19 Granada 4-0 Tenerife",
+  "2025-03-28 Tenerife 2-1 Granada"
+ ],
+ "noticias": {
+  "Granada": [
+   {
+    "fecha": "2026-12-01",
+    "titular": "Pacheta sigue triturando registros",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-01",
+    "titular": "Samu celebra sus 'Bodas de Oro' con el Oporto: \"Se puede ver que he progresado mucho\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "Pampín pide \"aprovechar el momento\" pero con \"los pies en el suelo\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-29",
+    "titular": "Granada - Ceuta: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-28",
+    "titular": "Nómadas a la fuerza",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-26",
+    "titular": "Kader, ‘fichaje’ antes de Navidad",
+    "señales": []
+   }
+  ],
+  "Tenerife": []
+ },
+ "lecciones_cuaderno": [],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Tenerife\n- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); tiros por partido 9,8 (muy bajo)\n- **Defensa organizada**: tiros que concede 11,7 (bajo)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~57 %; tiros esperados Granada 14,2 · Tenerife 9,5.\n- Marca primero el Granada (64 %): Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Tenerife aprieta cuando pierde: un 23 % más de peligro.\n- Marca primero el Tenerife (30 %): Ni con el gol a favor sería favorito: el Granada empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 27 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 %\n- Tenerife: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 %"
+}

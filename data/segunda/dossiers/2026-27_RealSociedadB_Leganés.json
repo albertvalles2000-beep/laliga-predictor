@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Real Sociedad B": [
@@ -1076,5 +1081,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,7 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,5 (alto)\n- **Balón parado**: córners a favor 5,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +24,0, encajados +36,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Leganés\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 11,9 (bajo)\n- **Defensa organizada**: tiros que concede 17,9 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 9,9 (medio)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +19,0, encajados +35,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~49 %; tiros esperados Real Sociedad B 17,6 · Leganés 11,4.\n- Marca primero la Sanse (48 %): Tendría mucho ganado (la Sanse gana 6 de cada 10 veces), pero el Leganés empata o remonta en el 36 % de los casos.\n- Marca primero el Leganés (46 %): Ni así está hecho: la Sanse empata o remonta casi la mitad de las veces (46 %). Por delante, el Leganés suele echarse atrás y genera un 35 % menos de peligro. La Sanse aprieta cuando pierde: un 30 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,6 · ≥3: 86 % · ≥5: 61 % · ≥7: 34 % | tiros_local: media 17,6 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 %\n- Leganés: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,2 (alto)\n### Leganés\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); tiros por partido 11,9 (bajo)\n- **Defensa organizada**: tiros que concede 17,9 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~49 %; tiros esperados Real Sociedad B 17,6 · Leganés 11,4.\n- Marca primero la Sanse (48 %): Tendría mucho ganado (la Sanse gana 6 de cada 10 veces), pero el Leganés empata o remonta en el 36 % de los casos.\n- Marca primero el Leganés (46 %): Ni así está hecho: la Sanse empata o remonta casi la mitad de las veces (46 %). Por delante, el Leganés suele echarse atrás y genera un 35 % menos de peligro. La Sanse aprieta cuando pierde: un 30 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,6 · ≥3: 86 % · ≥5: 61 % · ≥7: 34 % | tiros_local: media 17,6 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 %\n- Leganés: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %"
 }

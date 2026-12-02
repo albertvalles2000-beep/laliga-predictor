@@ -178,15 +178,21 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
                 row[f"xg_{nm}"] = aa.xg.sum()
                 row[f"tiros_c_{nm}"] = len(cc)
             # ---- estadística de equipo (ESPN)
+            # ESPN deja a 0 lo que no da: en Segunda desde 2024-25 faltan centros, balones largos e intercepciones (y en
+            # 2024-26 también pases, entradas y despejes). Un 0 en esos recuentos es dato que falta, no un 0 de verdad.
             if box is not None:
+                nz = lambda v: float(v) if v == v and v else np.nan
+                pases, largos = nz(box.totalPasses), nz(box.totalLongBalls)
+                ent, inter = nz(box.totalTackles), nz(box.interceptions)
                 row.update({"posesion": box.possessionPct if box.possessionPct and box.possessionPct > 0 else np.nan,
-                            "pases": box.totalPasses if box.totalPasses else np.nan,
-                            "precision": (box.accuratePasses / box.totalPasses) if box.totalPasses else np.nan,
-                            "pct_largo": (box.totalLongBalls / box.totalPasses) if box.totalPasses else np.nan,
-                            "centros": box.totalCrosses, "despejes": box.totalClearance,
-                            "acc_def": (box.totalTackles or 0) + (box.interceptions or 0) + (box.foulsCommitted or 0)})
-                if rbox is not None and row["acc_def"]:
-                    row["ppda"] = rbox.totalPasses / row["acc_def"]
+                            "pases": pases,
+                            "precision": (box.accuratePasses / pases) if pases == pases else np.nan,
+                            "pct_largo": largos / pases,
+                            "centros": nz(box.totalCrosses), "despejes": nz(box.totalClearance),
+                            "acc_def": ent + inter + (box.foulsCommitted or 0)})
+                rp = nz(rbox.totalPasses) if rbox is not None else np.nan
+                if row["acc_def"] == row["acc_def"] and row["acc_def"] and rp == rp:
+                    row["ppda"] = rp / row["acc_def"]
             rows.append(row)
     T = pd.DataFrame(rows)
     # presión: de las faltas con ubicación en la narración, % en campo rival (la narración de 2026-27 da menos
@@ -256,8 +262,11 @@ def profile(T: pd.DataFrame, team: str, before, n: int = N_PERFIL) -> dict | Non
         out[f"t90_{nm}"] = 90 * g[f"tiros_{nm}"].sum() / mi if mi >= 60 else np.nan
         out[f"tc90_{nm}"] = 90 * g[f"tiros_c_{nm}"].sum() / mi if mi >= 60 else np.nan
         out[f"min_{nm}"] = mi
-    out["goles_vs_xg"] = float(g.goles.sum() - g.xg.sum())
-    out["goles_c_vs_xg"] = float(g.goles_c.sum() - g.xg_c.sum())
+    # goles frente a xG solo con los partidos que tienen narración (sin ella no hay xG: sumar sus goles inflaba la cifra)
+    ok = g.xg.notna() & g.xg_c.notna()
+    out["n_xg"] = int(ok.sum())
+    out["goles_vs_xg"] = float(g.goles[ok].sum() - g.xg[ok].sum()) if ok.sum() >= 5 else np.nan
+    out["goles_c_vs_xg"] = float(g.goles_c[ok].sum() - g.xg_c[ok].sum()) if ok.sum() >= 5 else np.nan
     return out
 
 
@@ -682,7 +691,7 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
         perfiles[nm] = {mo: [{"col": col, "nombre": nombre, "valor": X.get(col), "pct": pct(ref, col, X.get(col, np.nan)),
                               "mas": mas} for col, nombre, mom, mas in METRICAS if mom == mo] for mo in MOMENTOS}
         perfiles[nm]["_estado"] = {k: X.get(k) for k in ("t90_gan", "t90_emp", "t90_per", "tc90_gan", "tc90_emp", "tc90_per")}
-        perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X["n"]}
+        perfiles[nm]["_suerte"] = {"goles_vs_xg": X["goles_vs_xg"], "goles_c_vs_xg": X["goles_c_vs_xg"], "n": X.get("n_xg", X["n"])}
     lm = league_means(T, r.date)
     mod = modelo_exp(match_id)
     cx = cruces(A, B, ref, r.home, r.away, lm, mod)
@@ -726,6 +735,8 @@ def markdown(L: dict) -> str:
         return ""
     na, nb = L["home"], L["away"]
     out = ["## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)"]
+    # equipos sin narración en sus últimos partidos (menos de 5 con ella: Segunda desde 2024-25)
+    sin = [nm for nm in (na, nb) if L["perfiles"][nm]["_suerte"]["goles_vs_xg"] != L["perfiles"][nm]["_suerte"]["goles_vs_xg"]]
     for nm in (na, nb):
         P = L["perfiles"][nm]
         out.append(f"### {nm}")
@@ -737,14 +748,27 @@ def markdown(L: dict) -> str:
                             f" ({nivel(x['pct'])})" for x in items)
             out.append(f"- **{titulo}**: {txt}")
         e = P["_estado"]
-        out.append(f"- **Según el marcador** (tiros por 90 / concedidos por 90): ganando {_f(e['t90_gan'])}/{_f(e['tc90_gan'])}, "
-                   f"empatando {_f(e['t90_emp'])}/{_f(e['tc90_emp'])}, perdiendo {_f(e['t90_per'])}/{_f(e['tc90_per'])}")
+        if nm not in sin and any(v == v and v is not None for v in e.values()):
+            out.append(f"- **Según el marcador** (tiros por 90 / concedidos por 90): ganando {_f(e['t90_gan'])}/{_f(e['tc90_gan'])}, "
+                       f"empatando {_f(e['t90_emp'])}/{_f(e['tc90_emp'])}, perdiendo {_f(e['t90_per'])}/{_f(e['tc90_per'])}")
         s = P["_suerte"]
-        out.append(f"- **Goles frente a xG** en esos {s['n']} partidos: marcados {s['goles_vs_xg']:+.1f}, encajados {s['goles_c_vs_xg']:+.1f} "
-                   "(positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)".replace(".", ",", 2))
+        if s["goles_vs_xg"] == s["goles_vs_xg"]:
+            sg = lambda v: ("+" if v > 0.05 else "−" if v < -0.05 else "") + _f(abs(v))
+            out.append(f"- **Goles frente a xG** en sus {s['n']} partidos con narración: marcados {sg(s['goles_vs_xg'])}, "
+                       f"encajados {sg(s['goles_c_vs_xg'])} (positivo en marcados = definición por encima de lo normal; "
+                       "en encajados = recibe más de lo que concede)")
+    if sin:
+        out.append(f"- _Sin narración jugada a jugada en los últimos partidos de {' ni de '.join(sin)} (ESPN no la da en Segunda desde 2024-25), "
+                   "y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras "
+                   "ni tiros a balón parado. "
+                   "La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._")
     if L["cruces"]:
         out.append("### Dónde se decide (cruces)")
         out += [f"- [{MOMENTOS[c['momento']]}] {c['texto']} (fuerza {_f(c['fuerza'], 2)})" for c in L["cruces"]]
+    elif sin:
+        out.append("### Dónde se decide (cruces)")
+        out.append("- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden "
+                   "calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.")
     g = L["guion"]
     out.append("### Guion")
     out.append(f"- Arranque: posesión esperada de {na} ~{_f(g['posesion_a'], 0)} %; tiros esperados {na} {_f(g['tiros_a'])} · {nb} {_f(g['tiros_b'])}.")
@@ -774,7 +798,8 @@ def markdown(L: dict) -> str:
         if ex.get("xg") == ex.get("xg"):
             parts.append(f"xg_{suf}: {_f(ex.get('xg'), 2)}")
         out.append(f"- {nm}: " + " | ".join(parts))
-    out.append("- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.")
+    if not sin:   # salen de la narración: sin ella no se pueden comprobar
+        out.append("- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.")
     return "\n".join(out)
 
 

@@ -3865,7 +3865,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
             if col not in ha:
                 continue
             x, y = ha[col], aw[col]
-            if x["valor"] != x["valor"] and y["valor"] != y["valor"]:
+            if x["pct"] != x["pct"] and y["pct"] != y["pct"]:   # sin referencia de la liga (Segunda: balón largo)
                 continue
             rows += (f"<div class='lx-r'><span class='lx-v'>{fmt(col, x['valor'])}<small>{LE.nivel(x['pct'])}</small></span>{bar(col, x['pct'], 'h')}"
                      f"<span class='lx-n'>{e(x['nombre'])}</span>{bar(col, y['pct'], 'a')}"
@@ -3875,7 +3875,8 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
     est = ""
     for nm in (na, nb):
         E_ = L["perfiles"][nm]["_estado"]
-        if all(E_.get(k) == E_.get(k) for k in ("t90_gan", "t90_emp", "t90_per")):
+        sx = L["perfiles"][nm]["_suerte"]["goles_vs_xg"]   # NaN: sin narración en sus últimos partidos (Segunda)
+        if sx == sx and all(E_.get(k) == E_.get(k) for k in ("t90_gan", "t90_emp", "t90_per")):
             est += (f"<div class='lx-st'><b>{e(nm)}</b><span>tiros por 90 min: ganando <em>{fmt('x', E_['t90_gan'])}</em> · empatando "
                     f"<em>{fmt('x', E_['t90_emp'])}</em> · perdiendo <em>{fmt('x', E_['t90_per'])}</em></span></div>")
     cx = "".join(f"<li><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span>{e(c['texto'])}</li>" for c in L["cruces"])
@@ -5209,6 +5210,8 @@ def style_html(an, home: str, away: str) -> str:
         return "<p class='note'>Sin datos de estilo suficientes.</p>"
     rows = []
     for k, lab, fmt in STYLE_ROWS:
+        if k in getattr(an, "sin_dato", set()):   # ESPN no lo da esta temporada (Segunda: centros, balón largo)
+            continue
         a, b = an.style_for[home].get(k), an.style_for[away].get(k)
         lg = [v.get(k) for v in an.style_for.values() if v.get(k) is not None]
         if a is None or b is None or not lg:

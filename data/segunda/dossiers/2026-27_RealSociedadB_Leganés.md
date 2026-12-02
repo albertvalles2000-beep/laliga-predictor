@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Real Sociedad B: posesión 49.0 (49.032) · pases 398 · precisión 0.81 · centros 0.0 · juego directo 0.02 · entradas 14.3 · despejes 24.8 · faltas 16.2 · concede: tiros 14.1, córners 4.6, centros 0.0
-- Leganés: posesión 52.27 (49.032) · pases 418 · precisión 0.83 · centros 0.0 · juego directo 0.03 · entradas 15.8 · despejes 24.8 · faltas 14.1 · concede: tiros 16.9, córners 6.8, centros 0.0
+- Real Sociedad B: posesión 49 % (49 %) · pases 398 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 14,3 · despejes 24,8 · faltas 16,2 · concede: tiros 14,1, córners 4,6, centros sin dato
+- Leganés: posesión 52 % (49 %) · pases 418 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 15,8 · despejes 24,8 · faltas 14,1 · concede: tiros 16,9, córners 6,8, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Real Sociedad B
-- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,1 (alto)
-- **Defensa organizada**: tiros que concede 13,7 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,5 (alto)
+- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); tiros por partido 14,1 (alto)
+- **Defensa organizada**: tiros que concede 13,7 (alto)
 - **Balón parado**: córners a favor 5,2 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +24,0, encajados +36,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Leganés
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 11,9 (bajo)
-- **Defensa organizada**: tiros que concede 17,9 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 9,9 (medio)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); tiros por partido 11,9 (bajo)
+- **Defensa organizada**: tiros que concede 17,9 (muy alto)
 - **Balón parado**: córners a favor 4,1 (bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +19,0, encajados +35,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Real Sociedad B ~49 %; tiros esperados Real Sociedad B 17,6 · Leganés 11,4.
 - Marca primero la Sanse (48 %): Tendría mucho ganado (la Sanse gana 6 de cada 10 veces), pero el Leganés empata o remonta en el 36 % de los casos.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Real Sociedad B: corners_local: media 5,6 · ≥3: 86 % · ≥5: 61 % · ≥7: 34 % | tiros_local: media 17,6 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 %
 - Leganés: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Sociedad B': '4-4-2', 'Leganés': '4-4-2'}
 - Real Sociedad B: Daniel Díaz (RM), Tomás Carbonell (CM-R), Jon Balda (LB), Kazunari Kita (CD-L), Iker Calderon (CD-L), Gorka Gorosabel (CF-R), Ibai Aguirre (CM-L), Alex Marchal (LM), Luken Beitia (CD-R), Iñaki Rupérez (RB), Aitor Fraga (G)

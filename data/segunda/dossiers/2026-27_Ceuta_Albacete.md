@@ -21,22 +21,22 @@
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Ceuta: posesión 52.22 (49.032) · pases 411 · precisión 0.83 · centros 0.0 · juego directo 0.00 · entradas 17.0 · despejes 17.2 · faltas 14.7 · concede: tiros 13.5, córners 3.4, centros 0.0
-- Albacete: posesión 44.62 (49.032) · pases 339 · precisión 0.74 · centros 0.0 · juego directo 0.02 · entradas 15.7 · despejes 23.2 · faltas 13.1 · concede: tiros 14.0, córners 5.9, centros 0.0
+- Ceuta: posesión 52 % (49 %) · pases 411 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,0 · despejes 17,2 · faltas 14,7 · concede: tiros 13,5, córners 3,4, centros sin dato
+- Albacete: posesión 45 % (49 %) · pases 339 · precisión 74 % · centros sin dato · juego directo sin dato · entradas 15,7 · despejes 23,2 · faltas 13,1 · concede: tiros 14,0, córners 5,9, centros sin dato
+- _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Ceuta
-- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 14,9 (alto)
-- **Defensa organizada**: tiros que concede 12,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 10,2 (medio)
+- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 14,9 (alto)
+- **Defensa organizada**: tiros que concede 12,9 (medio)
 - **Balón parado**: córners a favor 6,3 (muy alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +14,0, encajados +40,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Albacete
-- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 75 % (muy bajo); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 12,9 (medio)
-- **Defensa organizada**: tiros que concede 14,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (alto)
+- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 75 % (muy bajo); tiros por partido 12,9 (medio)
+- **Defensa organizada**: tiros que concede 14,4 (alto)
 - **Balón parado**: córners a favor 5,8 (muy alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–
-- **Goles frente a xG** en esos 19 partidos: marcados +22,0, encajados +27,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Albacete (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
+### Dónde se decide (cruces)
+- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Ceuta ~57 %; tiros esperados Ceuta 17,0 · Albacete 11,4.
 - Marca primero el Ceuta (41 %): Tendría mucho ganado (el Ceuta gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 44 % de los casos. Por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro.
@@ -45,7 +45,6 @@
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Ceuta: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 36 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %
 - Albacete: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %
-- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Ceuta': '4-2-3-1', 'Albacete': '4-4-2'}
 - Ceuta: Kuki Zalazar (AM), Carlos Hernández (CD-R), Marino Illescas (LM), Yann Bodiger (CD-L), Guillermo (G), Alejandro Meléndez (RM), Matos (LB), Edgar Sevikyan (AM-R), Jordi Escobar (F), Alex Petxarromán (RB), Cedric Teguia (AM-L)

@@ -211,16 +211,21 @@
   "possessionPct": 49.032,
   "totalPasses": 298.665,
   "pass_acc": 0.802,
-  "totalCrosses": 3.752,
-  "long_share": 0.075,
+  "totalCrosses": null,
+  "long_share": null,
   "totalTackles": 11.67,
   "totalClearance": 15.427,
-  "interceptions": 1.745,
+  "interceptions": null,
   "foulsCommitted": 13.414,
   "wonCorners": 4.703,
   "totalShots": 12.506,
   "offsides": 1.471
  },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Córdoba": [
@@ -1122,5 +1127,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +31,0, encajados +31,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 0 % (muy bajo); centros por partido 0,0 (muy bajo); tiros por partido 10,9 (muy bajo)\n- **Defensa organizada**: tiros que concede 13,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,3 (alto)\n- **Balón parado**: córners a favor 4,5 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando –/–, empatando –/–, perdiendo –/–\n- **Goles frente a xG** en esos 19 partidos: marcados +31,0, encajados +30,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,2 · Las Palmas 10,6.\n- Marca primero el Córdoba (52 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero Las Palmas empata o remonta en el 38 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 22 % menos de peligro. Las Palmas aprieta cuando pierde: un 17 % más de peligro.\n- Marca primero Las Palmas (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (48 %). Por delante, Las Palmas suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %\n- Las Palmas: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,9 (muy bajo)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,2 · Las Palmas 10,6.\n- Marca primero el Córdoba (52 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero Las Palmas empata o remonta en el 38 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 22 % menos de peligro. Las Palmas aprieta cuando pierde: un 17 % más de peligro.\n- Marca primero Las Palmas (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (48 %). Por delante, Las Palmas suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %\n- Las Palmas: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %"
 }
