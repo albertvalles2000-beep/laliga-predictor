@@ -145,20 +145,6 @@
    ]
   },
   {
-   "home": "Barcelona",
-   "away": "Atlético de Madrid",
-   "mid": "2026-27_Barcelona_AtléticodeMadrid",
-   "sid": "p-2026-27-barcelona-atleticodemadrid",
-   "ko": "2026-12-02 21:30:00+01:00",
-   "score": null,
-   "p": [
-    0.6785331669559532,
-    0.16621091361835497,
-    0.1552559194256917
-   ],
-   "otra": 23
-  },
-  {
    "home": "Rayo Vallecano",
    "away": "Athletic Club",
    "mid": "2026-27_RayoVallecano_AthleticClub",
@@ -422,11 +408,11 @@
  "table": [
   {
    "team": "Barcelona",
-   "pj": 14,
-   "pts": 39,
-   "dg": 40,
-   "gf": 56,
-   "form": "PGGGG"
+   "pj": 15,
+   "pts": 42,
+   "dg": 41,
+   "gf": 58,
+   "form": "GGGGG"
   },
   {
    "team": "Real Madrid",
@@ -438,11 +424,11 @@
   },
   {
    "team": "Atlético de Madrid",
-   "pj": 14,
+   "pj": 15,
    "pts": 34,
-   "dg": 17,
-   "gf": 29,
-   "form": "GGPGG"
+   "dg": 16,
+   "gf": 30,
+   "form": "GPGGP"
   },
   {
    "team": "Real Betis",
@@ -597,9 +583,9 @@
    "team": "Real Madrid",
    "goals": 14,
    "assists": 3,
-   "pj": 14,
-   "shots": 73,
-   "mpg": 90,
+   "pj": 15,
+   "shots": 77,
+   "mpg": 96,
    "pid": "231388"
   },
   {
@@ -647,11 +633,11 @@
    "pid": "367946"
   },
   {
-   "player": "Mariano Díaz",
-   "team": "Alavés",
-   "assists": 5,
-   "pid": "198832"
+   "player": "Arda Güler",
+   "team": "Real Madrid",
+   "assists": 6,
+   "pid": "310452"
   }
  ],
- "updated": "2026-12-02T21:46:03.244997+01:00"
+ "updated": "2026-12-02T23:50:20.449080+01:00"
 }
