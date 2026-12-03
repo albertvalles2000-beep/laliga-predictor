@@ -428,6 +428,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ab-sub .tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-left: -13px; }
 .ab-sub .tabs a { padding: 0 13px; font-size: 13.5px; border-bottom-width: 3px; }
 .ab-sub .tabs a[aria-current="page"] { background: transparent; border-bottom-color: #fff; }
+.ab-sub .tabs a.tab-int { color: #f5c26b; } .ab-sub .tabs a.tab-int[aria-current="page"] { border-bottom-color: #f5c26b; }
+.int-note { border-left: 3px solid #f5c26b; padding-left: 10px; }
 @media (max-width: 760px) {
   .appbar { position: static; }
   .ab-top .ab-in { flex-wrap: wrap; gap: 0; min-height: 0; }
@@ -2120,30 +2122,7 @@ pocas y pesa mucho la suerte.</p>
         out.append("""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
 <p class="lead2">El 1 de diciembre cambiamos el criterio: ahora recomendamos como mucho dos apuestas por partido, <b>la recomendada</b>
 (simple, cuota 1,50-1,80) y <b>con más cuota</b> (combinada del partido, 2,00-2,50). El balance empieza a contar con los partidos
-que se jueguen a partir de ese día. Mientras, abajo está cómo habría ido desde 2015.</p></section>""")
-    # 2. histórico simulado
-    bt = db.query("SELECT ptype, match_id, legs, created_at, odds, prob, result, profit FROM picks WHERE kind='backtest' AND result IN ('win','lose') "
-                  "AND ptype IN ('recomendada', 'partido2')")
-    if not bt.empty:
-        bt["g"] = bt.ptype.map(recap.REC_NOMBRE)
-        bt["m"] = bt.created_at.str[:7]
-        months = sorted(bt.m.unique())
-        series = {}
-        lines_txt = []
-        for g_, d in bt.groupby("g"):
-            per = d.groupby("m").profit.sum().reindex(months, fill_value=0).cumsum()
-            nb = len(d)
-            series[g_] = [(i, float(v) / nb * 100) for i, v in enumerate(per.values)]   # % de lo apostado
-            acc = (d.result == "win").mean()
-            roi = d.profit.sum() / nb
-            lines_txt.append(f"<li><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i><b>{e(g_)}</b>: aciertan el {100 * acc:.0f} % "
-                             f"con cuota media {_c(d.odds.mean())}; a la larga, {"ganan" if roi > 0 else "pierden"} un {f"{abs(100 * roi):.1f}".replace(".", ",")} % de lo apostado.</li>")
-        xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
-        out.append(f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde 2015</h2></div>
-<p class="lead2">Repetimos cada temporada desde 2015 usando solo lo que se sabía antes de cada partido. La línea es lo ganado o perdido, en % de lo apostado.</p>
-{line_svg(series, xl, '%', fmt=lambda v: f'{v:+.1f} %'.replace('.', ','), tips=[pd.Timestamp(m_ + '-01').strftime('%m/%Y') for m_ in months])}
-<ul class="exp">{''.join(lines_txt)}</ul>
-<p class="note">Las dos cumplen lo que prometen (aciertan lo que dicen sus porcentajes, o algo más), pero a la cuota estimada el margen de la casa se lleva la ganancia.</p></section>""")
+que se jueguen a partir de ese día.</p></section>""")
     # 3. por jornada
     if R is not None and not R.empty:
         from . import jornadas
@@ -2178,6 +2157,34 @@ que se jueguen a partir de ese día. Mientras, abajo está cómo habría ido des
 <p class="lead2">Si una previsión va con «70 % de confianza», debería cumplirse 7 de cada 10 veces. La barra es lo que se cumplió y la raya, la confianza que pusimos.</p><div class="cal">{rows}</div></section>""")
     out.append(f"<details class='panel'><summary>Partido a partido: todo lo que recomendamos y si salió</summary>{recap_html(det)}</details>")
     return "".join(out)
+
+
+def historico_html() -> str:
+    """Pestaña Interno: cómo habrían ido las apuestas recomendadas desde la primera temporada probada (simulación)."""
+    bt = db.query("SELECT ptype, match_id, legs, created_at, odds, prob, result, profit FROM picks WHERE kind='backtest' AND result IN ('win','lose') "
+                  "AND ptype IN ('recomendada', 'partido2')")
+    if not bt.empty:
+        bt["g"] = bt.ptype.map(recap.REC_NOMBRE)
+        bt["m"] = bt.created_at.str[:7]
+        months = sorted(bt.m.unique())
+        series = {}
+        lines_txt = []
+        for g_, d in bt.groupby("g"):
+            per = d.groupby("m").profit.sum().reindex(months, fill_value=0).cumsum()
+            nb = len(d)
+            series[g_] = [(i, float(v) / nb * 100) for i, v in enumerate(per.values)]   # % de lo apostado
+            acc = (d.result == "win").mean()
+            roi = d.profit.sum() / nb
+            lines_txt.append(f"<li><i class='dot' style='background:{PALETTE.get(g_, '#555')}'></i><b>{e(g_)}</b>: aciertan el {100 * acc:.0f} % "
+                             f"con cuota media {_c(d.odds.mean())}; a la larga, {"ganan" if roi > 0 else "pierden"} un {f"{abs(100 * roi):.1f}".replace(".", ",")} % de lo apostado.</li>")
+        desde = months[0][:4]
+        xl = [f"{int(m_[:4])}" if m_.endswith("-08") else "" for m_ in months]
+        return (f"""<section><div class="sub-h"><h2>Si se hubiera seguido desde {desde}</h2></div>
+<p class="lead2">Repetimos cada temporada desde {desde} usando solo lo que se sabía antes de cada partido. La línea es lo ganado o perdido, en % de lo apostado.</p>
+{line_svg(series, xl, '%', fmt=lambda v: f'{v:+.1f} %'.replace('.', ','), tips=[pd.Timestamp(m_ + '-01').strftime('%m/%Y') for m_ in months])}
+<ul class="exp">{''.join(lines_txt)}</ul>
+<p class="note">{"Las dos cumplen" if len(series) > 1 else "Cumple"} lo que prometen (aciertan lo que dicen sus porcentajes, o algo más), pero a la cuota estimada el margen de la casa se lleva la ganancia.</p></section>""")
+    return ""
 
 
 def hbars_html(items: list, fmt, title_l: str = "", note: str = "") -> str:
@@ -4986,7 +4993,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>')}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
 <div class="wrap">
 <div id="inicio">
 
@@ -5031,6 +5038,12 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <div class="jh"><h1>Equipos</h1></div>
   {equipos_view}
 </div>
+
+{f"""<div class="view" data-view="interno" hidden>
+  <div class="jh"><h1>Interno</h1></div>
+  <p class="note int-note">Solo para nosotros: pruebas con temporadas pasadas y cifras de trabajo. No sale en la versión pública.</p>
+  {historico_html()}
+</div>""" if config.INTERNO else ""}
 
 <div class="view" data-view="archivo" hidden>
   <div class="pagehead"><div><span class="eyebrow">Desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}</span><h1>Archivo</h1></div></div>
