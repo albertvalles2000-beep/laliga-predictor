@@ -522,7 +522,13 @@ def simulate_season(n_sims: int = 10000, seed: int = 0) -> pd.DataFrame:
         pts[h] += 3 if r.fthg > r.ftag else 1 if r.fthg == r.ftag else 0
         pts[a] += 3 if r.ftag > r.fthg else 1 if r.fthg == r.ftag else 0
         gd[h] += r.fthg - r.ftag; gd[a] += r.ftag - r.fthg
-    rem = s[~s.played]
+    rem = s[~s.played][["home", "away"]]
+    # La base solo trae el calendario que ya se conoce (en Segunda, las dos próximas jornadas): los cruces de ida y
+    # vuelta que faltan se añaden para simular la temporada entera (cada equipo recibe una vez a cada rival).
+    hay = set(zip(s.home, s.away))
+    falta = [(h, a_) for h in teams for a_ in teams if h != a_ and (h, a_) not in hay]
+    if falta:
+        rem = pd.concat([rem, pd.DataFrame(falta, columns=["home", "away"])], ignore_index=True)
     lam = np.array([dc.lambdas(r.home, r.away) for r in rem.itertuples()]).reshape(-1, 2)
     hi = rem.home.map(idx).to_numpy(); ai = rem.away.map(idx).to_numpy()
     HG = rng.poisson(lam[:, 0], size=(n_sims, len(rem)))
@@ -540,5 +546,6 @@ def simulate_season(n_sims: int = 10000, seed: int = 0) -> pd.DataFrame:
     return pd.DataFrame({
         "equipo": teams, "puntos_actuales": pts.astype(int), "puntos_esperados": P.mean(0).round(1),
         "campeon": (pos == 1).mean(0), "top4": (pos <= 4).mean(0), "top6": (pos <= 6).mean(0),
-        "descenso": (pos > n - 3).mean(0), "posicion_media": pos.mean(0).round(1),
+        "zona1": (pos <= config.ZONES[0] + 1).mean(0), "zona2": (pos <= config.ZONES[1] + 1).mean(0),
+        "descenso": (pos > n - config.ZONES[2]).mean(0), "posicion_media": pos.mean(0).round(1),
     }).sort_values("puntos_esperados", ascending=False).reset_index(drop=True)
