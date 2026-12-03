@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl Elche tendrá algo más el balón, pero el partido se jugará más cerca del área ilicitana: Osasuna llegará más, con unos 15 tiros por 10, a base de centros y de Budimir. El Elche defiende con la línea muy adelantada y le cuesta pisar el área rival, así que buena parte de sus remates saldrán desde fuera. Osasuna es favorito con un 49 % de opciones; si marca primero gana siete de cada diez veces, y si se adelanta el Elche, Osasuna empata o remonta casi la mitad de las veces.\n\n## La actualidad\nOsasuna es duodécimo, con 16 puntos y cuatro por encima del descenso. Ha ganado uno de sus cinco últimos partidos (1-0 al Málaga) y viene de empatar en Mestalla (1-1). Juega la Copa este jueves por la noche en Amorebieta, así que llegará al domingo con menos de tres días de descanso. Arrasate tendrá que decidir cuántos titulares deja en Pamplona.\n\nEl Elche es penúltimo, con 11 puntos, y no gana desde finales de octubre. El martes cayó en Cartagena, en la prórroga (4-3), después de ir ganando 0-3 con un once de suplentes. Anselmi habló de un partido «vergonzoso». La parte buena para él es que sus titulares no juegan desde el sábado 28. Lemar, que no fue titular ante el Atlético, es duda. Villar y Redondo están a una amarilla de la suspensión, igual que Barja en Osasuna.\n\n## Dónde se decide\n- **Los centros de Osasuna.** Es de los equipos que más centran, 21 por partido, y el 36 % de sus ocasiones nacen de un centro. Budimir suma 0,57 goles por 90 minutos. Se esperan unos 2,6 remates de cabeza de Osasuna.\n- **La línea del Elche.** Provoca 3,6 fueras de juego por partido, de lo más alto de la liga. Osasuna juega en largo más que casi nadie (17 % de balones largos) y buscará la espalda de los centrales. Ahí puede encontrar ocasiones, y también caer muchas veces en fuera de juego.\n- **Un Elche con balón y sin área.** Su posesión ronda el 52 %, pero solo el 63 % de sus tiros salen de dentro del área. Contra un Osasuna replegado, la pelota le servirá de poco si no encuentra a Fer Niño cerca de la portería.\n\n## Cómo puede ir\n- **Si marca primero Osasuna** (60 %), suele echarse atrás y su peligro baja una cuarta parte. El Elche, por detrás, aprieta un 21 % más.\n- **Si marca primero el Elche** (34 %), Osasuna empata o remonta en el 51 % de los casos. En casa y por detrás, Osasuna acumula centros y córners.\n- El 0-0 final es improbable (6 %), aunque en una de cada cuatro simulaciones el primer gol no llega hasta la segunda parte.\n- Qué vigilar: los tiros lejanos del Elche y cuántas veces cae Osasuna en fuera de juego en la primera media hora. Si Osasuna apenas bota córners en la primera parte, el partido va por el camino del Elche.\n\n## Dónde puede fallar\n- **La Copa del jueves.** Si Arrasate no rota en Amorebieta, o el partido se va a la prórroga, Osasuna llegará cargado al domingo a mediodía, frente a un Elche cuyos titulares llevan ocho días sin competir.\n- **La reacción del Elche.** La eliminación en Cartagena puede hundirlo o servir de sacudida. Un Elche que salga a presionar arriba (el 78 % de sus faltas las hace en campo rival) puede incomodar la salida de Osasuna, que acierta solo el 79 % de sus pases.\n- **La puntería de Osasuna.** Ha marcado 5,6 goles menos de lo que dan sus ocasiones en sus últimos 19 partidos. Si sigue así, el volumen de tiros no se traducirá en goles.",
+  "tesis": [
+    {
+      "texto": "Osasuna rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna caerá al menos dos veces en fuera de juego: el Elche adelanta la línea como pocos (3,6 fueras de juego provocados por partido)",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.65,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Elche tendrá más el balón: Osasuna no pasará del 51 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 51,
+      "confianza": 0.7,
+      "p_modelo": 0.7653
+    },
+    {
+      "texto": "Osasuna tendrá al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna hará al menos 13 tiros, aunque si se adelanta pronto su volumen baja",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.62,
+      "p_modelo": 0.7087
+    },
+    {
+      "texto": "Osasuna marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7943
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.72,
+      "p_modelo": 0.7413
+    }
+  ],
+  "match_id": "2026-27_Osasuna_Elche",
+  "created_at": "2026-12-03T08:59:38.130734+00:00",
+  "sha256": "549f5b280066665f72d9da4ab9ff9feee599904a50c3d0839af9edd255e81b61"
+}

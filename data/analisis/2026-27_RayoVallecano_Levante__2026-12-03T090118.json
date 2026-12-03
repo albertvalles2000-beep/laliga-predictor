@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Rayo tendrá el balón, en torno al 57 %, y apretará la salida del Levante con su presión alta. Le costará pisar el área: casi la mitad de sus tiros llegan desde fuera, y el Levante se repliega y deja tocar. El Levante buscará los centros desde las bandas y el balón parado, ahora sin sus dos laterales titulares. Si marca primero el Rayo, el Levante aprieta y se abre; si se adelanta el Levante, el Rayo empata o remonta la mitad de las veces.\n\n## La actualidad\nLos dos cayeron el martes en Copa ante equipos de categorías inferiores. El Rayo perdió en los penaltis en el Nou Sardenya tras un 4-4 con el Europa, después de ir ganando 1-3, y con Cárdenas en la portería. El Levante cayó 2-0 en Antequera, y Luís Castro restó importancia a la eliminación.\n\nEl Rayo es decimocuarto, a tres puntos del descenso, y viene de ganar 0-1 en el campo del Betis. Camello, su delantero titular, está sancionado por ciclo de amarillas. Nteka, el relevo natural, acabó la Copa con calambres y es duda; Alemão o De Frutos de nueve son las alternativas. Luiz Felipe y Batalla son baja de larga duración. Audero vuelve a la portería. Unai López está a una amarilla de la sanción.\n\nEl Levante es decimoctavo, en puestos de descenso, y suma cinco jornadas sin ganar. Manu Sánchez, con el cruzado roto, Toljan y Oriol Rey son baja. Iván Romero, su delantero más peligroso, y Ratkov se perdieron la Copa por molestias y son duda. Ryan, que no viajó a Antequera, apunta a volver a la portería. De la Fuente y Requena están apercibidos.\n\n## Dónde se decide\n- **Posesión sin área.** El Rayo tendrá la pelota, pero solo el 53 % de sus tiros salen de dentro del área, de los registros más bajos de la liga. Contra un Levante que se repliega y deja tocar, le costará generar ocasiones claras.\n- **La presión del Rayo.** El 83 % de sus faltas las comete en campo rival, de lo más alto de Primera. El Levante no sale limpio desde atrás y llega sin su lateral izquierdo titular.\n- **Los centros visitantes.** El Levante es de los equipos que más centran (21 por partido) y un 27 % de sus ocasiones nacen así. El Rayo concede 2,4 cabezazos por partido. Sin Toljan ni Manu Sánchez, ese canal pierde fuerza.\n\n## Cómo puede ir\nEl Rayo tirará más, unos 17 disparos por 12 del Levante. Las probabilidades dan un 48 % al Rayo, un 26 % al empate y un 26 % al Levante. Más de 2,5 goles, un 46 %.\n- **Marca primero el Rayo (57 %).** Gana 7 de cada 10 veces que se adelanta. El Levante aprieta cuando pierde, con un 26 % más de peligro, y el partido se abre.\n- **Marca primero el Levante (35 %).** El Rayo empata o remonta la mitad de las veces y aprieta un 25 % más.\n- **Sin goles al descanso.** En más de uno de cada cuatro casos el primer gol llega en la segunda parte.\n- **Qué vigilar.** Los tiros lejanos del Rayo y sus faltas en campo rival. Si el Rayo acumula disparos desde fuera sin pisar el área, el partido va hacia el empate.\n\n## Dónde puede fallar\n- **El nueve del Rayo.** Sin Camello y con Nteka tocado, un once sin delantero puede reducir aún más la presencia en el área.\n- **La resaca de la Copa.** El Rayo vivió un partido de ocho goles y penaltis, y llega con la moral tocada. Si no presiona con la intensidad de siempre, el Levante tendrá más balón.\n- **Iván Romero.** Si se recupera, el Levante gana profundidad y faltas a favor: es el jugador del Levante que más faltas recibe.\n- **El Rayo encaja poco para lo que concede.** Recibe tres goles menos de lo que dicen sus ocasiones en contra. Si esa racha se corta, el Levante puede llevarse algo.",
+  "tesis": [
+    {
+      "texto": "El Rayo sacará como mucho el 62 % de sus tiros desde dentro del área",
+      "stat": "pct_tiros_area_local",
+      "op": "<=",
+      "valor": 62,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo sacará al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante rematará de cabeza al menos una vez, aunque sin sus dos laterales titulares centrará menos",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante no sacará ni un tiro al contraataque",
+      "stat": "tiros_contraataque_visitante",
+      "op": "<=",
+      "valor": 0,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo sacará al menos cinco córners, aunque si se adelanta pronto bajará ese volumen",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.63,
+      "p_modelo": 0.6976
+    },
+    {
+      "texto": "El Levante no marcará más de un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.73,
+      "p_modelo": 0.7254
+    }
+  ],
+  "match_id": "2026-27_RayoVallecano_Levante",
+  "created_at": "2026-12-03T09:01:18.795216+00:00",
+  "sha256": "65c1a28c65c4d3ab624941129bd129421cab74d230fa9cbdd197305779c96894"
+}

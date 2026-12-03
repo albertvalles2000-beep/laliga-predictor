@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Racing tendrá algo más el balón y buscará el área por dentro, con Canales y Zabiri, pero deja muchos espacios atrás. El Dépor vivirá de los costados: centros, córners y remates de cabeza contra una de las defensas que más cabezazos concede de la liga. Se espera un partido abierto, con goles en las dos áreas. Si marca primero el Racing, se echa atrás y el Dépor carga el área; si se adelanta el Dépor, el Racing empata o remonta casi seis de cada diez veces.\n\n## La actualidad\nEl Racing es séptimo y llega con tres victorias seguidas en liga, la última 1-3 en Valencia ante el Levante. El martes cayó 3-1 en Reus en Copa, y José Alberto admitió que su equipo estuvo muy por debajo de su nivel. Zabiri, su goleador, se retiró del entrenamiento del miércoles con un golpe en el tobillo y es duda, aunque se espera que llegue. Mantilla, con el cruzado roto, y Maguette Gueye son baja. Andrés Martín y Pablo García, lesionado en Reus, son duda y tienen muy difícil jugar. Íñigo Vicente, Pablo Ramón y Zabiri están a una amarilla de la sanción.\n\nEl Dépor es decimotercero, a tres puntos del descenso, y viene de encajar ocho goles en dos jornadas: 1-3 en Vitoria y 1-5 ante el Barça. El miércoles sobrevivió en Portugalete (2-3) con un larguero en el último córner y ha preparado el partido concentrado fuera de A Coruña. Llega con menos de tres días de descanso. Noé Carrillo es baja y Bright Ede, lesionado en el bíceps femoral, es duda. Aubameyang, que marcó al Barça, apunta a formar pareja con Nsongo. Quagliata y Amatucci están apercibidos.\n\n## Dónde se decide\n- **El Dépor por arriba.** Remata de cabeza tres veces por partido y el Racing concede 3,5 cabezazos, de los registros más altos de la liga. Se le esperan unos 2,5, cuando lo normal para un visitante es 1,8.\n- **El balón parado visitante.** El Dépor saca 5,3 córners y 1,6 tiros a balón parado por partido. El Racing concede 2,4 remates de estrategia, también de lo más alto de Primera.\n- **La espalda del Racing.** Concede casi 19 tiros y 2,3 goles esperados por partido. Por delante es todavía más frágil: deja tirar más de 22 veces por 90 minutos cuando gana. El Dépor, en cambio, casi no corre al contraataque (0,1 por partido): su peligro llega en ataque estático.\n\n## Cómo puede ir\nEl Racing tendrá el 54 % del balón y unos 17 tiros, por 12 del Dépor. Las probabilidades dan un 54 % al Racing, un 21 % al empate y un 25 % al Dépor. Más de 2,5 goles, un 68 %, y que marquen los dos, un 69 %.\n- **Marca primero el Racing (63 %).** Gana 7 de cada 10 veces que se adelanta, pero se repliega, genera un 26 % menos de peligro y el Dépor aprieta un 24 % más. Ese es el guion de los centros y los córners visitantes.\n- **Marca primero el Dépor (34 %).** Se mete atrás y el Racing empata o remonta en el 58 % de los casos.\n- **El 0-0 es casi imposible (2 %).** El primer gol suele llegar antes del minuto 30.\n- **Qué vigilar.** Si el Dépor no ha rematado de cabeza al descanso, su vía principal de gol no está funcionando.\n\n## Dónde puede fallar\n- **El cansancio del Dépor.** Jugó el miércoles y viaja con menos de tres días de descanso. Si Hidalgo rota a los laterales, llegarán menos centros.\n- **Zabiri.** Si no juega, el Racing pierde a un delantero que marca 0,8 goles por 90 minutos y el partido se cierra un poco.\n- **La puntería gallega.** El Dépor ha marcado tres goles menos de lo que valen sus ocasiones. Puede rematar mucho y no marcar.\n- **La reacción del Racing.** Tras la derrota en Reus, José Alberto puede plantear un partido más cuidadoso, con menos espacios atrás.",
+  "tesis": [
+    {
+      "texto": "El Dépor rematará de cabeza al menos dos veces",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor sacará al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor no sacará ni un tiro al contraataque",
+      "stat": "tiros_contraataque_visitante",
+      "op": "<=",
+      "valor": 0,
+      "confianza": 0.67,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor tirará al menos tres veces entre palos ante una defensa que concede mucho, aunque llega cansado de la Copa",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.7,
+      "p_modelo": 0.7316
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.67,
+      "p_modelo": 0.6859
+    },
+    {
+      "texto": "Habrá al menos tres goles en El Sardinero",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.65,
+      "p_modelo": 0.6686
+    }
+  ],
+  "match_id": "2026-27_Racing_Deportivo",
+  "created_at": "2026-12-03T09:01:17.629965+00:00",
+  "sha256": "6c16898f58f475ae233ece3f0ae7cc52f9cc82789abba0fcd8fc091a1b19509e"
+}

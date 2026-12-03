@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl balón estará repartido, pero el partido se jugará en campo del Málaga: el Sevilla, que suele vivir sin pelota, llegará mucho más, con unos 19 tiros por 9. El Málaga es de los equipos que más ocasiones conceden y casi no sale a la contra, así que le costará aliviar la presión. El Sevilla gana en el 68 % de los casos; si marca primero lo cierra ocho de cada diez veces, aunque por delante suele echarse atrás y deja crecer al rival.\n\n## La actualidad\nEl Sevilla es quinto, con 22 puntos, tras ganar en Anoeta (2-4). Este jueves juega la Copa en La Palma, sobre césped artificial, con descanso para Fofana, Vargas y Guridi. Carmona, Alfon y Miguel Sierra están lesionados. Después del Málaga le espera el Elche el viernes: dos partidos en cuatro días. Agoumé, Juan Iglesias y Castrín están a una amarilla de la suspensión.\n\nEl Málaga es último, con 5 puntos, y aún no ha ganado en la Liga. Perdió 3-4 con el Athletic y el club ha cambiado de director deportivo esta semana. Corona ha respaldado a Funes, que se juega mucho en Nervión. El jueves visita al Coria en la Copa con varios canteranos en el once. Adrián Niño, con 0,69 goles por 90 minutos, es casi todo su gol.\n\n## Dónde se decide\n- **El volumen del Sevilla.** El Málaga concede 15,9 tiros y 1,77 de xG por partido, de lo peor de la liga. Se esperan unos 19 remates sevillistas y más de seis córners.\n- **El juego aéreo.** El Málaga concede 2,4 remates de cabeza por partido. En Anoeta, Vargas marcó de cabeza a centro de Juan Iglesias, y el Sevilla debería rematar unas 2,4 veces de cabeza.\n- **La salida del Málaga.** Es de los que más tiros conceden tras perder el balón (1,0 al contraataque por partido) y de los que menos hacen al contraataque (0,1). Si arriesga, el Sevilla correrá; si no arriesga, tendrá poco con lo que hacer daño.\n\n## Cómo puede ir\n- **Si marca primero el Sevilla** (74 %), suele cerrar el partido, aunque por delante genera un 21 % menos de peligro. El Málaga, por detrás, aprieta un 25 % más.\n- **Si marca primero el Málaga** (22 %), el Sevilla empata o remonta en el 70 % de los casos.\n- El primer gol llega antes del minuto 30 en el 58 % de las simulaciones y el 0-0 es muy improbable (4 %).\n- Qué vigilar: los córners del Sevilla en la primera media hora y si el Málaga consigue sacar el balón desde atrás sin perderlo.\n\n## Dónde puede fallar\n- **Las rotaciones.** El Sevilla juega tres partidos en ocho días y el viernes visita Elche. García Plaza puede repartir minutos el lunes.\n- **La falta de calidad del Sevilla.** Sus ocasiones valen poco: 0,09 de xG por tiro, de lo más bajo de la liga. Mucho volumen no garantiza goles.\n- **Un Málaga sin nada que perder.** Sin victorias y con el entrenador en el aire, puede salir a por todas. Ante el Athletic ya marcó tres goles el sábado pasado.",
+  "tesis": [
+    {
+      "texto": "El Sevilla rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.63,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla tendrá al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla tendrá al menos el 45 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.72,
+      "p_modelo": 0.7667
+    },
+    {
+      "texto": "El Málaga no rematará más de dos veces de cabeza",
+      "stat": "tiros_cabeza_visitante",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla hará al menos 17 tiros",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 17,
+      "confianza": 0.67,
+      "p_modelo": 0.7142
+    },
+    {
+      "texto": "Gana el Sevilla",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.66,
+      "p_modelo": 0.6787
+    }
+  ],
+  "match_id": "2026-27_Sevilla_Málaga",
+  "created_at": "2026-12-03T09:02:05.531231+00:00",
+  "sha256": "93455a4898e564228d8edadc786fc9009a25599824c415122ab911a8b70eeb37"
+}
