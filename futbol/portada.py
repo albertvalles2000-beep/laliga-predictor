@@ -370,28 +370,38 @@ def build() -> str:
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
     today_lbl = f"{_day_label(now)}"
-    # ---------- cabecera: cómo han salido las apuestas recomendadas ----------
-    def _sum(tipo):
-        n = w = 0
-        for P in (P1, P2):
-            x = ((P.get("apuestas") or {}).get("prueba") or {}).get(tipo) or {}
-            n += x.get("n", 0); w += x.get("w", 0)
-        return n, w
+    # ---------- cabecera: lo que guarda la plataforma (y el acierto de las recomendadas cuando haya bastantes) ----------
     miles = lambda v: f"{v:,}".replace(",", ".")
+    n_par = n_jug = n_pron = 0
+    jugadores = set()
+    for path in (config.ROOT / "data" / "futbol.db", config.ROOT / "data" / "segunda" / "futbol.db"):
+        if not path.exists():
+            continue
+        try:
+            with sqlite3.connect(path) as con:
+                n_par += con.execute("SELECT COUNT(*) FROM matches WHERE fthg IS NOT NULL").fetchone()[0]
+                n_jug += con.execute("SELECT COUNT(*) FROM pbp_events").fetchone()[0]
+                jugadores |= {r[0] for r in con.execute("SELECT DISTINCT player_id FROM player_stats")}
+                ult = con.execute("SELECT match_id, run_id FROM catalog WHERE kind='live' ORDER BY rowid DESC LIMIT 1").fetchone()
+                if ult:
+                    n_pron = max(n_pron, con.execute("SELECT COUNT(DISTINCT market || '|' || outcome) FROM catalog WHERE kind='live' "
+                                                     "AND match_id = ? AND run_id = ?", ult).fetchone()[0])
+        except Exception:
+            pass
     cifras = []
-    for tipo, txt in (("recomendada", "acierto de la recomendada en temporadas pasadas"),
-                      ("partido2", "acierto de la de más cuota en temporadas pasadas")):
-        n, w = _sum(tipo)
-        if n >= 200:
-            cifras.append((f"{100 * w / n:.0f} %", f"{txt} ({miles(n)} partidos)"))
     vn = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("n", 0) for P in (P1, P2))
     vw = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("w", 0) for P in (P1, P2))
-    from .recap import REC_DESDE
-    desde = _day_label(pd.Timestamp(REC_DESDE)).split(" ", 1)[-1]
-    if vn >= 30:
-        cifras.append((f"{100 * vw / vn:.0f} %", f"acertadas de verdad desde el {desde} ({vw} de {vn})"))
-    else:
-        cifras.append((f"{vw}<small>/{vn}</small>", f"apuestas recomendadas acertadas de verdad desde el {desde}"))
+    if vn >= 30:   # con menos, un porcentaje dice más de la suerte que del método
+        cifras.append((f"{100 * vw / vn:.0f} %", f"de acierto en las apuestas recomendadas ({vw} de {vn})"))
+    if n_par:
+        cifras.append((miles(n_par), "partidos de Primera y Segunda en nuestra base"))
+    if n_jug:
+        cifras.append((miles(n_jug), "jugadas registradas una a una"))
+    if jugadores:
+        cifras.append((miles(len(jugadores)), "jugadores con su ficha y sus números"))
+    if n_pron:
+        cifras.append((str(n_pron), "pronósticos calculados para cada partido"))
+    cifras = cifras[:4]
     mast = (f"<section class='mast'><div class='mast-txt'><span class='mast-k'><i class='mast-dot'></i><span data-today>{e(today_lbl)}</span></span>"
             f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
             f"<p class='mast-s'>Leemos los partidos de LaLiga antes de que se jueguen y después comprobamos qué acertamos y por qué.</p></div>"
@@ -486,7 +496,8 @@ PCSS = """
   color: rgba(255,255,255,.055); pointer-events: none; }
 .stage-in { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: grid; gap: 22px; padding-block: 34px 0;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+.mast { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t t" "s n"; column-gap: 28px; align-items: end; }
+.mast-txt { display: contents; } .mast-k { grid-area: k; justify-self: start; } .mast-t { grid-area: t; } .mast-s { grid-area: s; align-self: start; } .mast-n { grid-area: n; }
 .mast-k { display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
 .mast-dot { width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: pulso 2.2s infinite; }
 @keyframes pulso { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
@@ -494,9 +505,9 @@ PCSS = """
 .mast-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
 .mast-s { margin: 0; max-width: 50ch; font-size: 16px; line-height: 1.45; color: #c6d4e1; }
 .mast-n { display: flex; gap: 10px; }
-.mast-n div { display: grid; align-content: start; gap: 6px; width: 172px; padding: 14px 16px 16px; background: rgba(255,255,255,.06);
+.mast-n div { display: grid; align-content: start; gap: 6px; width: 150px; padding: 13px 14px 15px; background: rgba(255,255,255,.06);
   border-top: 3px solid var(--sky); backdrop-filter: blur(4px); }
-.mast-n b { font: 700 46px/1 var(--display); letter-spacing: -.01em; } .mast-n b small { font-size: .55em; color: var(--sky); margin-left: 2px; } .mast-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
+.mast-n b { font: 700 36px/1 var(--display); letter-spacing: -.01em; } .mast-n b small { font-size: .55em; color: var(--sky); margin-left: 2px; } .mast-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
 .stage .ph-hero { border-color: rgba(255,255,255,.10); box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
 .stage .ptpick { background: linear-gradient(160deg, #1d4466, #14304a); border: 1px solid rgba(140,196,245,.22); }
 .stage .ptpick:hover { background: linear-gradient(160deg, #22507a, #173857); }
@@ -658,13 +669,13 @@ PCSS = """
   font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; text-decoration: none; transition: background .15s, color .15s; }
 .gs-more:hover { background: var(--lc); color: #fff; }
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
-  .mast { grid-template-columns: 1fr; } .mast-n div { flex: 1; width: auto; } }
+  .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
   .nws { grid-template-columns: 1fr; } .nw { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; } .nw b { font-size: 15.5px; }
   .rgrid { grid-template-columns: 1fr; }
   .stage-in { padding-top: 24px; gap: 18px; } .mast-t b { display: block; } .mast { gap: 18px; } .mast-t { font-size: 52px; } .mast-s { font-size: 14.5px; } .stage .mast-pitch { width: 700px; transform: translateX(-40%) rotate(-6deg); }
-  .mast-n { gap: 6px; } .mast-n div { padding: 10px 10px 12px; } .mast-n b { font-size: 30px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }
+  .mast-n { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mast-n div { padding: 10px 12px 12px; } .mast-n b { font-size: 28px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }
   .gl { padding: 14px 16px; gap: 14px; } .gl-n { font-size: 48px; } .gl-p b { font-size: 21px; } .gr { grid-template-columns: 18px 24px minmax(0, 1fr) 54px 24px; gap: 8px; }
   .pt-h { font-size: 24px; } .pt-h::before { height: 21px; width: 7px; } .hero-st .st-t .cr { width: 50px; height: 50px; } .hero-st .st-t b { font-size: 16px; } }
 """
