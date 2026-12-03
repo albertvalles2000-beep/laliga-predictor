@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.3616556899182268,
-   0.28829586743758273,
-   0.35004844264419044
+   0.3627137402389943,
+   0.289418319334326,
+   0.3478679404266799
   ],
-  "mas_2_5": 0.40087480999550634,
-  "ambos_marcan": 0.48645768233460596,
+  "mas_2_5": 0.39676896756508956,
+  "ambos_marcan": 0.4832029371318442,
   "corners_esperados": [
-   5.98499921373971,
-   3.6681847129074776
+   5.97394025051862,
+   3.761830375800023
   ],
   "tarjetas_esperadas": [
-   2.994709206975548,
-   3.1357877270173193
+   2.8525802373950384,
+   2.9421858541262487
   ],
-  "faltas_esperadas_total": 27.954024778080434,
+  "faltas_esperadas_total": 28.22470762243022,
   "tiros_esperados": [
-   15.453051340041007,
-   11.050597455910205
+   15.377686587293926,
+   11.19775582093961
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.35535480274548453,
-   0.3013108292388748,
-   0.3433343680156407
+   0.3476011094929058,
+   0.3202379591702888,
+   0.33216093133680547
   ]
  },
  "mercado": {
@@ -125,25 +125,25 @@
  },
  "calendario": {
   "Sabadell": {
-   "dias_descanso": 7.822916666666667,
-   "viene_de_europa": false,
-   "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 511.4173004231747
-  },
-  "Eibar": {
-   "dias_descanso": 6.90625,
+   "dias_descanso": 2.84375,
    "viene_de_europa": false,
    "juega_europa_despues": false,
    "partidos_14_dias": 2.0,
-   "km_14_dias": 453.6624083562778
+   "km_14_dias": 511.4173004231747
+  },
+  "Eibar": {
+   "dias_descanso": 2.8854166666666665,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 883.6692894470698
   }
  },
  "viaje_visitante_km": 418.2219792385826,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 13.6,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 2.2
  },
  "estilo": {
   "Sabadell": {
@@ -896,21 +896,21 @@
  "prob_modelo": [
   "- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
   "- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 24% · ≥21: 14%",
-  "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%",
-  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 57% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
-  "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
-  "- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 27%",
-  "- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 49% · ≥5: 31% · ≥6: 18%",
-  "- corners_total: media 9.7 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 28%",
-  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
-  "- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%",
-  "- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 41% · ≥8: 27% · ≥9: 17%",
-  "- faltas_total: media 28.0 · ≥23: 85% · ≥25: 74% · ≥27: 60% · ≥29: 45% · ≥31: 31% · ≥33: 19%",
-  "- posesion_local: media 43.6 · ≥33: 93% · ≥38: 79% · ≥43: 56% · ≥48: 30% · ≥53: 12% · ≥58: 3%",
-  "- ambos_marcan: 49%",
+  "- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 13%",
+  "- tiros_visitante: media 11.2 · ≥9: 74% · ≥10: 65% · ≥11: 54% · ≥12: 44% · ≥13: 35% · ≥14: 26%",
+  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 39% · ≥7: 25% · ≥8: 14%",
+  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 19%",
+  "- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 26%",
+  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 51% · ≥5: 33% · ≥6: 19%",
+  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 29%",
+  "- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
+  "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
+  "- faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%",
+  "- posesion_local: media 44.2 · ≥34: 92% · ≥39: 77% · ≥44: 54% · ≥49: 29% · ≥54: 11% · ≥59: 3%",
+  "- ambos_marcan: 48%",
   "- resultado: 1 36% · X 29% · 2 35%"
  ],
  "sanciones": {
@@ -947,6 +947,16 @@
    },
    {
     "fecha": "2026-12-02",
+    "titular": "Sabadell - Sporting, en imágenes",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "0-3: El Sabadell se enfría y se despide de la Copa",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-02",
     "titular": "El Sabadell busca otra noche de Copa para el recuerdo",
     "señales": []
    },
@@ -959,19 +969,14 @@
     "fecha": "2026-11-30",
     "titular": "Gioacchini renovará con el Sabadell esta semana",
     "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "Relevo en la dirección general del CE Sabadell",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "Semana exigente para el Sabadell con dos grandes retos en la Nova Creu Alta",
-    "señales": []
    }
   ],
   "Eibar": [
+   {
+    "fecha": "2026-12-02",
+    "titular": "3-0: El Sant Andreu, a dieciseisavos por la puerta grande tras golear al Eibar",
+    "señales": []
+   },
    {
     "fecha": "2026-12-02",
     "titular": "El Sant Andreu recibe al Eibar mirando a la siguiente ronda",
@@ -980,5 +985,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 10,6 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,8 (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 10,9.\n- Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Eibar (44 %): Tendría mucho ganado (el Eibar gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 38 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 53 % · ≥18: 39 %\n- Eibar: corners_visitante: media 3,6 · ≥1: 95 % · ≥2: 83 % · ≥3: 65 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 72 % (muy bajo); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 10,6 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,8 (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 11,0.\n- Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Eibar (44 %): Tendría mucho ganado (el Eibar gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 38 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %\n- Eibar: corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 11,0 · ≥8: 78 % · ≥10: 60 % · ≥12: 41 %"
 }

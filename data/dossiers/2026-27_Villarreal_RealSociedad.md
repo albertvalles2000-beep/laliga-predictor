@@ -1,78 +1,112 @@
-# Villarreal - Real Sociedad · 2026-12-06 · jornada 15
+# Villarreal - Real Sociedad · 2026-12-05 · jornada 15
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 50% / 22% / 28% · solo modelo (sin cuotas): 48% / 24% / 29%
-- +2,5: 67% · ambos marcan: 69%
-- Córners esperados [6.619521831423486, 4.401464342587725] · tarjetas [2.0979493350939653, 2.5816721317007576] · faltas totales 24.780132429072435 · tiros [16.647414914922745, 13.418765658928299]
+- 1X2 final: 52% / 22% / 26% · solo modelo (sin cuotas): 51% / 24% / 25%
+- +2,5: 67% · ambos marcan: 68%
+- Córners esperados [6.890449803824547, 4.381283010069143] · tarjetas [2.050748674930626, 2.5028651226975183] · faltas totales 24.233201449991775 · tiros [17.54250646403405, 12.325613717990306]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Villarreal: 24/10 en Valencia 2-1 G | 30/10 vs Espanyol 0-1 P | 08/11 vs Getafe 2-0 G | 22/11 en Barcelona 2-3 P | 29/11 en Celta de Vigo 2-1 G
-- Real Sociedad: 25/10 vs Levante 2-1 G | 01/11 en Athletic Club 1-2 P | 08/11 vs Rayo Vallecano 1-0 G | 22/11 en Racing 2-3 P | 29/11 vs Sevilla 2-4 P
-- Elo [1544.577628510623, 1469.0027849218332] (tendencia [15.408457833797911, -37.3545596623419]) · posición [10.0, 6.0] · ppg [1.2857142857142858, 1.5714285714285714]
-- Goles a favor/contra (10): [1.5, 2.2] / [1.1, 2.1] · tiros a puerta [5.1, 5.5] · xG 5 [1.2249999999999999, 2.17] / contra [1.3475000000000001, 1.9875] · eficacia [0.29411764705882354, 0.4]
+- Real Sociedad: 01/11 en Athletic Club 1-2 P | 08/11 vs Rayo Vallecano 1-0 G | 22/11 en Racing 2-3 P | 29/11 vs Sevilla 2-4 P | 02/12 vs Real Madrid 0-4 P
+- Elo [1544.577628510623, 1454.6866298938446] (tendencia [15.408457833797911, -63.961110917036876]) · posición [10.0, 6.0] · ppg [1.2857142857142858, 1.4666666666666666]
+- Goles a favor/contra (10): [1.5, 1.9] / [1.1, 2.3] · tiros a puerta [5.1, 5.2] · xG 5 [1.194, 1.9425] / contra [1.254, 2.1875] · eficacia [0.29411764705882354, 0.36538461538461536]
 
 ## Qué se juegan
-- {"Villarreal": {"puntos_sobre_Champions": -9.0, "puntos_sobre_Europa": -2.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 24.0}, "Real Sociedad": {"puntos_sobre_Champions": -5.0, "puntos_sobre_Europa": 2.0, "puntos_sobre_descenso": 10.0, "jornadas_restantes": 24.0}}
+- {"Villarreal": {"puntos_sobre_Champions": -9.0, "puntos_sobre_Europa": -2.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 24.0}, "Real Sociedad": {"puntos_sobre_Champions": -5.0, "puntos_sobre_Europa": 2.0, "puntos_sobre_descenso": 10.0, "jornadas_restantes": 23.0}}
 ## Calendario y viaje
-- {"Villarreal": {"dias_descanso": 7.145833333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2530.472077597191}, "Real Sociedad": {"dias_descanso": 7.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 921.8012868377082}} · viaje visitante 673.0915355035431 km
+- {"Villarreal": {"dias_descanso": 2.8958333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 4.0, "km_14_dias": 4000.788920640224}, "Real Sociedad": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 4.0, "km_14_dias": 1070.643819610019}} · viaje visitante 673.0915355035431 km
 ## Clima
-- {'temperatura': 9.4, 'lluvia_mm': 0.0, 'viento_kmh': 5.8}
+- {'temperatura': 11.1, 'lluvia_mm': 0.0, 'viento_kmh': 8.7}
 
 ## Estilo (media liga entre paréntesis)
-- Villarreal: posesión 53.2 (49.102) · pases 490 · precisión 0.85 · centros 13.3 · juego directo 0.10 · entradas 18.0 · despejes 23.3 · faltas 12.5 · concede: tiros 12.8, córners 5.1, centros 15.5
-- Real Sociedad: posesión 57.32 (49.102) · pases 562 · precisión 0.87 · centros 17.9 · juego directo 0.09 · entradas 20.5 · despejes 18.1 · faltas 11.0 · concede: tiros 12.9, córners 5.0, centros 14.2
+- Villarreal: posesión 53 % (49 %) · pases 490 · precisión 85 % · centros 13,3 · juego directo 10 % · entradas 18,0 · despejes 23,3 · faltas 12,5 · concede: tiros 12,8, córners 5,1, centros 15,5
+- Real Sociedad: posesión 55 % (49 %) · pases 539 · precisión 87 % · centros 15,8 · juego directo 9 % · entradas 20,6 · despejes 18,4 · faltas 10,9 · concede: tiros 13,4, córners 6,2, centros 14,7
+
+## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
+### Villarreal
+- **Ataque organizado**: posesión 56 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,8 (bajo); tiros por partido 14,1 (alto); xG por partido 1,78 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (alto)
+- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,29 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 1,7 (medio)
+- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (bajo)
+- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)
+- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 6,2 (alto)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,7/17,1, empatando 15,8/9,8, perdiendo 13,5/10,9
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +2,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+### Real Sociedad
+- **Ataque organizado**: posesión 53 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,4 (alto); xG por partido 1,50 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 41 % (alto)
+- **Defensa organizada**: tiros que concede 14,4 (alto); xG que concede 1,79 (muy alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)
+- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (muy alto)
+- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)
+- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,12 (muy bajo); tiros a balón parado que concede 1,8 (alto); córners a favor 6,2 (alto)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,0/18,3, empatando 12,9/13,6, perdiendo 16,8/11,2
+- **Goles frente a xG** en sus 19 partidos con narración: marcados +3,4, encajados +3,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+### Dónde se decide (cruces)
+- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,8, cuando lo habitual para el local es 5,5. Saca 6,2 por partido y la Real Sociedad concede 5,4. (fuerza 0,61)
+### Guion
+- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,2 · Real Sociedad 12,4.
+- Marca primero el Villarreal (58 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero la Real Sociedad empata o remonta en el 29 % de los casos.
+- Marca primero la Real Sociedad (39 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 56 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 30 % menos de peligro.
+- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.
+- Qué vigilar: Córners del Villarreal: 3 o más al descanso.
+### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
+- Villarreal: tiros_cabeza_local: media 2,0 · ≥1: 82 % · ≥2: 55 % · ≥3: 31 % | tiros_balon_parado_local: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 26 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,8 · ≥4: 84 % · ≥6: 61 % · ≥8: 37 % | tiros_local: media 17,2 · ≥15: 65 % · ≥17: 51 % · ≥19: 38 % | xg_local: 2,19
+- Real Sociedad: tiros_cabeza_visitante: media 1,4 · ≥1: 71 % · ≥2: 39 % · ≥3: 17 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 % | xg_visitante: 1,23
+- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Villarreal': '4-4-2', 'Real Sociedad': '4-4-2'}
 - Villarreal: Renato Veiga (CD-L), Péter Gulácsi (G), Pape Gueye (LM), Tajon Buchanan (RF), Santi Comesaña (RM), Alberto Moleiro (RCF), Georges Mikautadze (F), Alex Freeman (RB), Carlos Macià (CM), Tani Oluwaseyi (LF), Carlos Romero (LB)
-- Real Sociedad: Álex Remiro (G), Carlos Soler (LM), Luka Sucic (AM), Sergio Gómez (LB), Jon Martín (CD-R), Orri Óskarsson (F), Gonçalo Guedes (AM-L), Mamadou Sarr (CD-L), Mikel Oyarzabal (CF-R), Jon Gorrotxategi (RM), Ander Barrenetxea (AM-L)
+- Real Sociedad: Álex Remiro (G), Carlos Soler (LM), Luka Sucic (AM), Jon Martín (CD-R), Mamadou Sarr (CD-L), Sergio Gómez (LB), Mikel Oyarzabal (F), Orri Óskarsson (F), Gonçalo Guedes (AM-L), Jon Aramburu (RB), Jon Gorrotxategi (RM)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Villarreal · sancionados: ninguno · apercibidos: Santi Comesaña (4 am.)
-- Real Sociedad · sancionados: Jon Aramburu (ciclo de amarillas (5.ª), titular 80% de los últimos 10) · apercibidos: Yangel Herrera (4 am.)
+- Real Sociedad · sancionados: ninguno · apercibidos: Yangel Herrera (4 am.), Igor Zubeldia (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Real Sociedad por banda L: Carlos Soler 1.1 rec, Gonçalo Guedes 2.0 rec, Ander Barrenetxea 1.3 rec  VS  Santi Comesaña 1.7 com / 0.28 am, Alex Freeman 0.8 com / 0.19 am (riesgo tarjeta 2.117)
-- Atacan Villarreal por banda R: Tajon Buchanan 2.1 rec, Santi Comesaña 1.1 rec  VS  Carlos Soler 0.9 com / 0.13 am, Sergio Gómez 1.0 com / 0.15 am (riesgo tarjeta 0.934)
-- Atacan Villarreal por banda L: Pape Gueye 2.3 rec, Tani Oluwaseyi 1.0 rec  VS  Jon Gorrotxategi 1.3 com / 0.19 am (riesgo tarjeta 0.628)
+- Atacan Villarreal por banda L: Pape Gueye 2.3 rec, Tani Oluwaseyi 1.0 rec  VS  Jon Aramburu 2.2 com / 0.36 am, Jon Gorrotxategi 1.3 com / 0.19 am (riesgo tarjeta 1.849)
+- Atacan Real Sociedad por banda L: Carlos Soler 1.1 rec, Gonçalo Guedes 2.0 rec  VS  Santi Comesaña 1.7 com / 0.28 am, Alex Freeman 0.8 com / 0.19 am (riesgo tarjeta 1.478)
+- Atacan Villarreal por banda R: Tajon Buchanan 2.1 rec, Santi Comesaña 1.1 rec  VS  Carlos Soler 1.0 com / 0.13 am, Sergio Gómez 1.0 com / 0.15 am (riesgo tarjeta 0.924)
 - Atacan Real Sociedad por banda R: Jon Gorrotxategi 1.1 rec  VS  Pape Gueye 1.5 com / 0.27 am, Carlos Romero 1.0 com / 0.18 am (riesgo tarjeta 0.508)
 
 ## Jugadores clave
 - Villarreal · amenaza: Georges Mikautadze (2.8 tiros, 0.52 goles/90), Tajon Buchanan (2.0 tiros, 0.29 goles/90), Alberto Moleiro (2.0 tiros, 0.26 goles/90) · provocan faltas: Pape Gueye (2.3), Tajon Buchanan (2.1) · tarjetas: Carlos Macià (0.37), Tajon Buchanan (0.34), Santi Comesaña (0.28)
-- Real Sociedad · amenaza: Orri Óskarsson (2.7 tiros, 0.54 goles/90), Mikel Oyarzabal (2.3 tiros, 0.40 goles/90), Gonçalo Guedes (2.5 tiros, 0.34 goles/90) · provocan faltas: Gonçalo Guedes (2.0), Ander Barrenetxea (1.3) · tarjetas: Mamadou Sarr (0.33), Ander Barrenetxea (0.23), Orri Óskarsson (0.22)
+- Real Sociedad · amenaza: Orri Óskarsson (2.7 tiros, 0.54 goles/90), Gonçalo Guedes (2.5 tiros, 0.33 goles/90), Mikel Oyarzabal (2.3 tiros, 0.39 goles/90) · provocan faltas: Gonçalo Guedes (2.0), Jon Aramburu (1.5) · tarjetas: Jon Aramburu (0.36), Mamadou Sarr (0.31), Jon Martín (0.23)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
-- goles_visitante: media 1.4 · ≥1: 77% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 66% · ≥4: 45% · ≥5: 26% · ≥6: 13%
-- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%
-- tiros_local: media 16.6 · ≥12: 85% · ≥14: 72% · ≥16: 57% · ≥18: 41% · ≥20: 27% · ≥22: 16%
-- tiros_visitante: media 13.4 · ≥9: 86% · ≥11: 72% · ≥13: 55% · ≥15: 38% · ≥17: 24% · ≥19: 14%
-- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 21%
-- tiros_puerta_visitante: media 4.3 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 15%
-- corners_local: media 6.6 · ≥4: 85% · ≥5: 74% · ≥6: 61% · ≥7: 48% · ≥8: 35% · ≥9: 25%
-- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%
-- corners_total: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 52% · ≥12: 42% · ≥13: 33% · ≥14: 25%
-- tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%
-- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%
-- faltas_total: media 24.8 · ≥20: 84% · ≥22: 72% · ≥24: 58% · ≥26: 43% · ≥28: 30% · ≥30: 19%
-- posesion_local: media 52.9 · ≥42: 92% · ≥47: 78% · ≥52: 57% · ≥57: 33% · ≥62: 15% · ≥67: 5%
-- ambos_marcan: 69%
-- resultado: 1 50% · X 22% · 2 28%
+- goles_local: media 2.0 · ≥1: 87% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%
+- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- tiros_local: media 17.5 · ≥13: 84% · ≥15: 71% · ≥17: 55% · ≥19: 40% · ≥21: 27% · ≥23: 17%
+- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 73% · ≥12: 55% · ≥14: 37% · ≥16: 22% · ≥18: 12%
+- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 20%
+- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 37% · ≥6: 22%
+- corners_local: media 6.9 · ≥4: 87% · ≥5: 77% · ≥6: 64% · ≥7: 51% · ≥8: 39% · ≥9: 28%
+- corners_visitante: media 4.4 · ≥2: 90% · ≥3: 77% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%
+- corners_total: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%
+- tarjetas_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%
+- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%
+- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%
+- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%
+- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%
+- ambos_marcan: 68%
+- resultado: 1 52% · X 22% · 2 26%
 
 ## Cara a cara
 - 2024-02-23 Real Sociedad 1-3 Villarreal | 2025-01-13 Real Sociedad 1-0 Villarreal | 2025-04-20 Villarreal 2-2 Real Sociedad | 2025-11-30 Real Sociedad 2-3 Villarreal | 2026-03-20 Villarreal 3-1 Real Sociedad
 
 ## Noticias de la semana
+- Villarreal 2026-12-02 ['rotaciones'] 1-2: Ayoze Pérez guía al Villarreal en Sestao
+- Villarreal 2026-11-30 ['lesión'] Renato Veiga esquiva la bala
 - Villarreal 2026-11-29 ['lesión'] Iñigo pierde a su intocable Renato Veiga
 - Villarreal 2026-11-28 ['regreso'] Celta - Villarreal | A remontar el vuelo: previa, análisis, pronóstico y predicción
 - Villarreal 2026-11-27 ['lesión'] Cheick sube al primer equipo mientras el Villarreal medita sobre fichar un mediocentro
-- Villarreal 2026-11-23 ['crisis'] José Luis Sánchez estalla por la polémica del Barcelona-Villarreal: "Es una norma que aplican cuando les interesa"
-- Villarreal 2026-11-29 [] Iñigo: “Ahora estamos ganando sin jugar bien”
-- Real Sociedad 2026-11-29 [] Real Sociedad vs. Sevilla - Game Highlights
+- Real Sociedad 2026-11-30 ['regreso', 'rotaciones'] El Real Madrid vuelve al trabajo para preparar el duelo ante la Real Sociedad
+- Real Sociedad 2026-11-30 ['regreso', 'rotaciones'] El Real Madrid vuelve al trabajo para prerar el duelo ante la Real Sociedad
+- Real Sociedad 2026-12-02 [] Real Madrid hit four goals past Real Sociedad
+- Real Sociedad 2026-12-02 [] Moreno: Güler is crucial to Real Madrid's long term future
+- Real Sociedad 2026-12-02 [] Güler orchestrates four-goal second half in runaway Real Madrid win
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
@@ -81,3 +115,4 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.
 - Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.
 - Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.
+- 2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».

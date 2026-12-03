@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Dábamos al Madrid un 63 % de ganar en Anoeta, con más balón (la Real en torno al 48 %) y más remate (unos 16 tiros por 14). Esperábamos que el Madrid marcara dos y que la Real, en mala racha pero con Oyarzabal, también viera puerta.\n\n**Resultado:** El Madrid ganó 0-4 con todos los goles en la segunda parte: Camavinga (51'), Rüdiger de cabeza tras un servicio de Güler (65'), Güler de falta directa (71') y Vinícius (76'). Tiró 16 veces por 8 de la Real, con 9 a puerta, tuvo el 56 % del balón y sacó 12 córners por 4.\n\n**Comparación:** El reparto del partido fue el previsto: balón y tiros del Madrid, y su cuota de goles se cumplió con creces, dos de ellos a balón parado. Falló la Real: se quedó en 8 tiros cuando le dábamos 11 como mínimo, y ya con 0-0 al descanso apenas había generado. El 0-4 llegó en 25 minutos y no explica por sí solo ese bajo volumen. Con la portería a cero del Madrid cayó también el «marcan los dos».",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Más tiros del Madrid (16-8) y al menos 14 remates",
+    "La Real por debajo del 52 % de posesión (44 %)",
+    "El Madrid con al menos 5 córners (12)",
+    "El Madrid marca al menos dos goles (4)"
+  ],
+  "fallamos": [
+    "La Real se quedó en 8 tiros (esperábamos 11 o más)",
+    "No marcaron los dos: la Real no vio puerta"
+  ],
+  "match_id": "2026-27_RealSociedad_RealMadrid",
+  "created_at": "2026-12-03T08:50:07.320509+00:00",
+  "sha256": "6c91788a5386c191b3914126a1541113f764f03d068fc0509dd81ec0ad73543d"
+}

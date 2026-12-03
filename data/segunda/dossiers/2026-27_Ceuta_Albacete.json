@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.32904866295529644,
-   0.25623966327592657,
-   0.414711673768777
+   0.33080612415773125,
+   0.25392135942909405,
+   0.41527251641317475
   ],
-  "mas_2_5": 0.5260221827277854,
-  "ambos_marcan": 0.5816855816128558,
+  "mas_2_5": 0.5371206129631352,
+  "ambos_marcan": 0.590205128201103,
   "corners_esperados": [
-   5.367526671823571,
-   4.367478070249893
+   5.638955739916336,
+   4.341668543499963
   ],
   "tarjetas_esperadas": [
-   2.842887130632802,
-   3.0168356365066358
+   3.017492993010675,
+   2.9089412775795846
   ],
-  "faltas_esperadas_total": 28.466006362746835,
+  "faltas_esperadas_total": 28.342601471012884,
   "tiros_esperados": [
-   16.962079208499834,
-   11.13305243751569
+   17.242691158113647,
+   11.285078424499106
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.3393725264079823,
-   0.23620231820253812,
-   0.4244251553894795
+   0.3311949011916639,
+   0.253288454587546,
+   0.41551664422079004
   ]
  },
  "mercado": {
@@ -125,10 +125,10 @@
  },
  "calendario": {
   "Ceuta": {
-   "dias_descanso": 7.1875,
+   "dias_descanso": 4.0,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
+   "partidos_14_dias": 3.0,
    "km_14_dias": 210.47868983981866
   },
   "Albacete": {
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 461.15191792558244,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 15.8,
+  "lluvia_mm": 0.2,
+  "viento_kmh": 9.4
  },
  "estilo": {
   "Ceuta": {
@@ -960,24 +960,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.4 · ≥1: 77% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 17.0 · ≥12: 87% · ≥14: 75% · ≥16: 60% · ≥18: 43% · ≥20: 29% · ≥22: 17%",
-  "- tiros_visitante: media 11.1 · ≥9: 74% · ≥10: 64% · ≥11: 54% · ≥12: 43% · ≥13: 34% · ≥14: 26%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
-  "- tiros_puerta_visitante: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 40% · ≥6: 24% · ≥7: 13%",
-  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
-  "- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 79% · ≥4: 61% · ≥5: 44% · ≥6: 28% · ≥7: 17%",
-  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 28%",
-  "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
-  "- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 53% · ≥7: 37% · ≥8: 24%",
-  "- faltas_total: media 28.5 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
-  "- posesion_local: media 53.6 · ≥43: 93% · ≥48: 79% · ≥53: 56% · ≥58: 30% · ≥63: 12% · ≥68: 3%",
-  "- ambos_marcan: 58%",
-  "- resultado: 1 33% · X 26% · 2 41%"
+  "- goles_local: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 17.2 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 38% · ≥21: 24% · ≥23: 14%",
+  "- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%",
+  "- tiros_puerta_local: media 5.0 · ≥2: 96% · ≥3: 88% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%",
+  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
+  "- corners_local: media 5.6 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 48% · ≥7: 34% · ≥8: 22%",
+  "- corners_visitante: media 4.3 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 43% · ≥6: 28% · ≥7: 17%",
+  "- corners_total: media 10.0 · ≥7: 85% · ≥8: 75% · ≥9: 65% · ≥10: 53% · ≥11: 41% · ≥12: 31%",
+  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%",
+  "- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 54% · ≥7: 38% · ≥8: 25%",
+  "- faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%",
+  "- posesion_local: media 54.4 · ≥44: 92% · ≥49: 78% · ≥54: 55% · ≥59: 29% · ≥64: 12% · ≥69: 3%",
+  "- ambos_marcan: 59%",
+  "- resultado: 1 33% · X 25% · 2 42%"
  ],
  "sanciones": {
   "Ceuta": {
@@ -1010,5 +1010,5 @@
   "Albacete": []
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 14,9 (alto)\n- **Defensa organizada**: tiros que concede 12,9 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Albacete\n- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 75 % (muy bajo); tiros por partido 12,9 (medio)\n- **Defensa organizada**: tiros que concede 14,4 (alto)\n- **Balón parado**: córners a favor 5,8 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Albacete (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~57 %; tiros esperados Ceuta 17,0 · Albacete 11,4.\n- Marca primero el Ceuta (41 %): Tendría mucho ganado (el Ceuta gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 44 % de los casos. Por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Albacete (55 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Ceuta empata o remonta en el 37 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 44 % menos de peligro. El Ceuta aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 36 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %\n- Albacete: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 14,9 (alto)\n- **Defensa organizada**: tiros que concede 12,9 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Albacete\n- **Ataque organizado**: posesión 43 % (muy bajo); precisión de pase 75 % (muy bajo); tiros por partido 12,9 (medio)\n- **Defensa organizada**: tiros que concede 14,4 (alto)\n- **Balón parado**: córners a favor 5,8 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Albacete (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~57 %; tiros esperados Ceuta 17,1 · Albacete 11,4.\n- Marca primero el Ceuta (41 %): Tendría mucho ganado (el Ceuta gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 44 % de los casos. Por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro.\n- Marca primero el Albacete (55 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Ceuta empata o remonta en el 37 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 44 % menos de peligro. El Ceuta aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 17,1 · ≥15: 64 % · ≥17: 50 % · ≥19: 38 %\n- Albacete: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 11,4 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %"
 }

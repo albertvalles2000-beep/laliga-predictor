@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 57% / 22% / 20% · solo modelo (sin cuotas): 56% / 25% / 19%
-- +2,5: 57% · ambos marcan: 57%
-- Córners esperados [5.294271106995858, 3.9743326605827365] · tarjetas [2.464433553020025, 3.3201752627419068] · faltas totales 27.41305958392305 · tiros [15.077807443485003, 11.648177059080785]
+- 1X2 final: 59% / 21% / 20% · solo modelo (sin cuotas): 58% / 23% / 19%
+- +2,5: 61% · ambos marcan: 61%
+- Córners esperados [4.983536100777923, 4.047402105539348] · tarjetas [2.5929307618634683, 3.193878950635068] · faltas totales 27.139833264588194 · tiros [15.51173828744446, 11.935112244201742]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Girona": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 0.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 26.0}, "Valladolid": {"puntos_sobre_ascenso_directo": -12.0, "puntos_sobre_playoff": -5.0, "puntos_sobre_descenso": 8.0, "jornadas_restantes": 26.0}}
 ## Calendario y viaje
-- {"Girona": {"dias_descanso": 5.0625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 763.5381704605645}, "Valladolid": {"dias_descanso": 8.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 626.3840860984176 km
+- {"Girona": {"dias_descanso": 5.0625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 763.5381704605645}, "Valladolid": {"dias_descanso": 4.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 9146.528143817844}} · viaje visitante 626.3840860984176 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 6.8, 'lluvia_mm': 0.0, 'viento_kmh': 0.4}
 
 ## Estilo (media liga entre paréntesis)
 - Girona: posesión 47 % (49 %) · pases 410 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,2 · despejes 20,0 · faltas 11,8 · concede: tiros 15,4, córners 4,5, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Girona ~52 %; tiros esperados Girona 15,7 · Valladolid 12,1.
-- Marca primero el Girona (63 %): Lo normal es que lo cierre: el Girona gana 8 de cada 10 veces que se adelanta.
-- Marca primero el Valladolid (32 %): Ni con el gol a favor sería favorito: el Girona empata o remonta en el 61 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 31 % menos de peligro. El Girona aprieta cuando pierde: un 21 % más de peligro.
-- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.
+- Arranque: posesión esperada de Girona ~52 %; tiros esperados Girona 15,9 · Valladolid 12,2.
+- Marca primero el Girona (64 %): Lo normal es que lo cierre: el Girona gana 8 de cada 10 veces que se adelanta.
+- Marca primero el Valladolid (32 %): Ni con el gol a favor sería favorito: el Girona empata o remonta en el 63 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 31 % menos de peligro. El Girona aprieta cuando pierde: un 21 % más de peligro.
+- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Girona: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %
-- Valladolid: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %
+- Girona: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 15,9 · ≥13: 70 % · ≥15: 56 % · ≥17: 42 %
+- Valladolid: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Girona': '4-4-2', 'Valladolid': '4-1-3-2'}
 - Girona: Paulo Gazzaniga (G), Fran Beltrán (CM-L), Carles Pérez (RM), Álex Moreno (LB), Izan González (CM-L), David López (CD-R), Vladyslav Vanat (CF-L), Mateu Morey (RB), Alejandro Francés (LB), Unai Hernandez (LM), Abel Ruiz (CF-R)
@@ -66,24 +66,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%
-- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.1 · ≥11: 85% · ≥13: 70% · ≥15: 53% · ≥17: 36% · ≥19: 22% · ≥21: 12%
-- tiros_visitante: media 11.6 · ≥9: 78% · ≥10: 69% · ≥11: 59% · ≥12: 49% · ≥13: 39% · ≥14: 30%
-- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 32% · ≥8: 20%
-- tiros_puerta_visitante: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 30% · ≥7: 17%
-- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
-- corners_visitante: media 4.0 · ≥1: 97% · ≥2: 89% · ≥3: 73% · ≥4: 55% · ≥5: 37% · ≥6: 22%
-- corners_total: media 9.3 · ≥7: 79% · ≥8: 69% · ≥9: 57% · ≥10: 44% · ≥11: 33% · ≥12: 24%
-- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 71% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%
-- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%
+- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%
+- tiros_visitante: media 11.9 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 51% · ≥13: 42% · ≥14: 33%
+- tiros_puerta_local: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%
+- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%
+- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 23% · ≥7: 13%
+- corners_total: media 9.0 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 21%
+- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 10%
 - tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%
-- faltas_total: media 27.4 · ≥23: 83% · ≥25: 70% · ≥27: 56% · ≥29: 41% · ≥31: 27% · ≥33: 16%
+- faltas_total: media 27.1 · ≥23: 81% · ≥25: 69% · ≥27: 54% · ≥29: 39% · ≥31: 25% · ≥33: 15%
 - posesion_local: media 52.0 · ≥42: 92% · ≥47: 77% · ≥52: 53% · ≥57: 28% · ≥62: 11% · ≥67: 3%
-- ambos_marcan: 57%
-- resultado: 1 57% · X 22% · 2 20%
+- ambos_marcan: 61%
+- resultado: 1 59% · X 21% · 2 20%
 
 ## Cara a cara
 - 2021-09-18 Girona 1-0 Valladolid | 2022-02-12 Valladolid 2-2 Girona
@@ -95,6 +95,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Girona 2026-12-01 [] La Copa, una oportunidad para que el Girona se quite la espina
 - Girona 2026-11-29 [] Así termina la jornada en Segunda Federación (g. 2). El Manresa se impone al Girona B
 - Valladolid 2026-11-26 ['crisis'] La paradoja de la 'Hypertensión': los tres equipos con mejor puntería no están entre los primeros
+- Valladolid 2026-12-02 [] Juanje clasifica en la prórroga al Zamora en el duelo regional a costa del Pucela
 - Valladolid 2026-11-28 [] Valladolid - Real Sociedad B: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
 - Valladolid 2026-11-28 [] Nómadas a la fuerza
 - Valladolid 2026-11-26 [] Fran Escribá asume que no habrá refuerzos en el mercado invernal

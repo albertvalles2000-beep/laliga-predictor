@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5350227443696134,
-   0.25217552305689545,
-   0.21280173257349128
+   0.5545405721149504,
+   0.24539922784518953,
+   0.20006020003986008
   ],
-  "mas_2_5": 0.465892128966971,
-  "ambos_marcan": 0.503148533914218,
+  "mas_2_5": 0.47764258480473915,
+  "ambos_marcan": 0.5047660565651854,
   "corners_esperados": [
-   5.991691647989525,
-   4.201599722260472
+   5.823010848456503,
+   4.232524175116025
   ],
   "tarjetas_esperadas": [
-   2.236557774619708,
-   3.234098866675861
+   2.2574107919264956,
+   3.252917026186677
   ],
-  "faltas_esperadas_total": 26.698020646007613,
+  "faltas_esperadas_total": 26.507776038437587,
   "tiros_esperados": [
-   14.894370185859156,
-   9.23899865353371
+   14.862252016285662,
+   9.259678470376324
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5296412395381708,
-   0.2640299279475843,
-   0.20632883251424497
+   0.5522967364851319,
+   0.2503484231055353,
+   0.19735484040933293
   ]
  },
  "mercado": {
@@ -125,25 +125,25 @@
  },
  "calendario": {
   "Granada": {
-   "dias_descanso": 10.291666666666666,
+   "dias_descanso": 7.041666666666667,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 0.0
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 109.01816376162668
   },
   "Tenerife": {
-   "dias_descanso": 11.197916666666666,
+   "dias_descanso": 7.041666666666667,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 1768.668168671387
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 3579.720273938639
   }
  },
  "viaje_visitante_km": 1526.1140212403488,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 6.8,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 3.1
  },
  "estilo": {
   "Granada": {
@@ -1040,24 +1040,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 14.9 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%",
-  "- tiros_visitante: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 44% · ≥11: 33% · ≥12: 24%",
-  "- tiros_puerta_local: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%",
-  "- tiros_puerta_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%",
-  "- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 27%",
-  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%",
-  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%",
-  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
-  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
-  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 17%",
-  "- posesion_local: media 57.5 · ≥47: 93% · ≥52: 78% · ≥57: 55% · ≥62: 30% · ≥67: 12% · ≥72: 3%",
+  "- goles_local: media 1.6 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 8% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 14.9 · ≥10: 89% · ≥12: 76% · ≥14: 60% · ≥16: 42% · ≥18: 26% · ≥20: 15%",
+  "- tiros_visitante: media 9.3 · ≥7: 78% · ≥8: 67% · ≥9: 56% · ≥10: 44% · ≥11: 34% · ≥12: 24%",
+  "- tiros_puerta_local: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%",
+  "- corners_local: media 5.8 · ≥3: 91% · ≥4: 81% · ≥5: 67% · ≥6: 51% · ≥7: 37% · ≥8: 25%",
+  "- corners_visitante: media 4.2 · ≥2: 91% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%",
+  "- corners_total: media 10.1 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 42% · ≥12: 32% · ≥13: 23%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
+  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 19%",
+  "- faltas_total: media 26.5 · ≥22: 83% · ≥24: 71% · ≥26: 57% · ≥28: 41% · ≥30: 27% · ≥32: 17%",
+  "- posesion_local: media 57.4 · ≥47: 92% · ≥52: 78% · ≥57: 55% · ≥62: 30% · ≥67: 12% · ≥72: 3%",
   "- ambos_marcan: 50%",
-  "- resultado: 1 54% · X 25% · 2 21%"
+  "- resultado: 1 55% · X 25% · 2 20%"
  ],
  "sanciones": {
   "Granada": {
@@ -1096,6 +1096,13 @@
  "noticias": {
   "Granada": [
    {
+    "fecha": "2026-12-02",
+    "titular": "La Copa sigue viva para el Granada tras cargarse al líder de Segunda a domicilio",
+    "señales": [
+     "rotaciones"
+    ]
+   },
+   {
     "fecha": "2026-12-01",
     "titular": "Pacheta sigue triturando registros",
     "señales": []
@@ -1119,15 +1126,10 @@
     "fecha": "2026-11-28",
     "titular": "Nómadas a la fuerza",
     "señales": []
-   },
-   {
-    "fecha": "2026-11-26",
-    "titular": "Kader, ‘fichaje’ antes de Navidad",
-    "señales": []
    }
   ],
   "Tenerife": []
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Tenerife\n- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); tiros por partido 9,8 (muy bajo)\n- **Defensa organizada**: tiros que concede 11,7 (bajo)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~57 %; tiros esperados Granada 14,2 · Tenerife 9,5.\n- Marca primero el Granada (64 %): Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Tenerife aprieta cuando pierde: un 23 % más de peligro.\n- Marca primero el Tenerife (30 %): Ni con el gol a favor sería favorito: el Granada empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 27 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 %\n- Tenerife: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Tenerife\n- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 76 % (muy bajo); tiros por partido 9,8 (muy bajo)\n- **Defensa organizada**: tiros que concede 11,7 (bajo)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~57 %; tiros esperados Granada 14,2 · Tenerife 9,5.\n- Marca primero el Granada (66 %): Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Tenerife aprieta cuando pierde: un 23 % más de peligro.\n- Marca primero el Tenerife (28 %): Ni con el gol a favor sería favorito: el Granada empata o remonta en el 59 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 27 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 %\n- Tenerife: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 %"
 }

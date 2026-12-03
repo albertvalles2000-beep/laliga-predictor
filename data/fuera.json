@@ -474,6 +474,73 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-01T22:09:02+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealSociedad_RealMadrid",
+   "partido": "Real Sociedad - Real Madrid",
+   "fecha": "2026-12-02",
+   "marcador": "0-4",
+   "clave": "lectura|Tiros de Real Sociedad ~14,2",
+   "categoria": "lectura",
+   "causa": "La Real se quedó en 8 tiros; con 0-0 hasta el 51' ya generaba poco, así que el marcador no lo explica: llegaba con tres derrotas seguidas y el Madrid le quitó el balón (56 %).",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-madrid/20261202/1004258481/madrid-evita-pintxazo-goleada-tardia-real-sociedad.html"
+   ],
+   "registrado": "2026-12-03T08:50:10+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealSociedad_RealMadrid",
+   "partido": "Real Sociedad - Real Madrid",
+   "fecha": "2026-12-02",
+   "marcador": "0-4",
+   "clave": "tesis|2",
+   "categoria": "lectura",
+   "causa": "8 tiros de la Real frente a los 11 mínimos; 0-0 hasta el 51', así que no fue efecto del marcador.",
+   "previsible": "si",
+   "fuentes": [],
+   "registrado": "2026-12-03T08:50:11+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealSociedad_RealMadrid",
+   "partido": "Real Sociedad - Real Madrid",
+   "fecha": "2026-12-02",
+   "marcador": "0-4",
+   "clave": "tesis|7",
+   "categoria": "lectura",
+   "causa": "La Real no marcó: 8 tiros y 3 a puerta; el Madrid dejó la portería a cero.",
+   "previsible": "en-parte",
+   "fuentes": [],
+   "registrado": "2026-12-03T08:50:12+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+   "partido": "Barcelona - Atlético de Madrid",
+   "fecha": "2026-12-02",
+   "marcador": "2-1",
+   "clave": "tesis|2",
+   "categoria": "marcador",
+   "causa": "1-0 de penalti en el 27' y 2-0 en el 50': el Barça gestionó la ventaja y se quedó en 13 tiros.",
+   "previsible": "en-parte",
+   "fuentes": [],
+   "registrado": "2026-12-03T08:50:13+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+   "partido": "Barcelona - Atlético de Madrid",
+   "fecha": "2026-12-02",
+   "marcador": "2-1",
+   "clave": "tesis|4",
+   "categoria": "marcador",
+   "causa": "Con ventaja desde el 27' el Barça atacó menos: 5 córners; el Atlético, por detrás, sacó 7.",
+   "previsible": "en-parte",
+   "fuentes": [],
+   "registrado": "2026-12-03T08:50:15+00:00"
   }
  ]
 }

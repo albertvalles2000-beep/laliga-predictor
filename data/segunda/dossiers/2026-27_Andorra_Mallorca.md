@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 32% / 26% / 42% · solo modelo (sin cuotas): 32% / 27% / 41%
-- +2,5: 50% · ambos marcan: 56%
-- Córners esperados [5.418267021027702, 4.178971721931437] · tarjetas [3.3627376408790863, 3.1003725027773594] · faltas totales 28.180778664268242 · tiros [14.867235939740485, 12.450758653750073]
+- 1X2 final: 33% / 26% / 41% · solo modelo (sin cuotas): 32% / 28% / 40%
+- +2,5: 49% · ambos marcan: 55%
+- Córners esperados [5.238753100938717, 4.163702297348493] · tarjetas [3.5777115752851945, 2.9319017659124076] · faltas totales 27.92806118195257 · tiros [13.935237411977274, 12.515858488912674]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Andorra": {"puntos_sobre_ascenso_directo": -23.0, "puntos_sobre_playoff": -16.0, "puntos_sobre_descenso": -3.0, "jornadas_restantes": 27.0}, "Mallorca": {"puntos_sobre_ascenso_directo": -9.0, "puntos_sobre_playoff": -2.0, "puntos_sobre_descenso": 11.0, "jornadas_restantes": 27.0}}
 ## Calendario y viaje
-- {"Andorra": {"dias_descanso": 8.041666666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2876.516408999865}, "Mallorca": {"dias_descanso": 10.197916666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 340.1733386374693 km
+- {"Andorra": {"dias_descanso": 8.041666666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2876.516408999865}, "Mallorca": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 549.1971741934101}} · viaje visitante 340.1733386374693 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 1.9, 'lluvia_mm': 0.9000000000000001, 'viento_kmh': 5.7}
 
 ## Estilo (media liga entre paréntesis)
 - Andorra: posesión 57 % (49 %) · pases 461 · precisión 85 % · centros sin dato · juego directo sin dato · entradas 13,3 · despejes 15,3 · faltas 15,5 · concede: tiros 10,6, córners 2,9, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Andorra ~53 %; tiros esperados Andorra 15,0 · Mallorca 11,2.
-- Marca primero el Andorra (43 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 45 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
+- Arranque: posesión esperada de Andorra ~55 %; tiros esperados Andorra 14,7 · Mallorca 11,3.
+- Marca primero el Andorra (43 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 44 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
 - Marca primero el Mallorca (51 %): Tendría mucho ganado (el Mallorca gana 6 de cada 10 veces), pero el Andorra empata o remonta en el 35 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Andorra: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 15,0 · ≥13: 65 % · ≥15: 50 % · ≥17: 36 %
-- Mallorca: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 54 % · ≥6: 25 % | tiros_visitante: media 11,2 · ≥9: 71 % · ≥11: 53 % · ≥13: 35 %
+- Andorra: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %
+- Mallorca: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,3 · ≥9: 71 % · ≥11: 53 % · ≥13: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Andorra': '4-3-3', 'Mallorca': '4-4-2'}
 - Andorra: Thomas Carrique (RF), Marc Domenech (RM), Moró Sidibe (LF), Efe Akman (CM), Marc Bombardó (CD-L), Diego Alende (CD-L), Lautaro De León (F), Pau López (G), Lautaro Spatz (CD-R), Marti Vila Garcia (LB), Sergio Molina (RM)
@@ -67,23 +67,23 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 14.9 · ≥10: 89% · ≥12: 76% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%
-- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%
-- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 20%
-- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 54% · ≥5: 34% · ≥6: 19%
-- corners_local: media 5.4 · ≥3: 89% · ≥4: 76% · ≥5: 61% · ≥6: 45% · ≥7: 31% · ≥8: 20%
-- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 15%
-- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%
-- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%
-- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%
-- tarjetas_total: media 6.5 · ≥4: 89% · ≥5: 77% · ≥6: 63% · ≥7: 47% · ≥8: 32% · ≥9: 20%
-- faltas_total: media 28.2 · ≥24: 81% · ≥26: 68% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%
-- posesion_local: media 51.3 · ≥41: 92% · ≥46: 78% · ≥51: 54% · ≥56: 29% · ≥61: 11% · ≥66: 3%
-- ambos_marcan: 56%
-- resultado: 1 32% · X 26% · 2 42%
+- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.9 · ≥9: 91% · ≥11: 78% · ≥13: 61% · ≥15: 42% · ≥17: 26% · ≥19: 15%
+- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 38% · ≥16: 23% · ≥18: 12%
+- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 47% · ≥6: 30% · ≥7: 17%
+- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 31% · ≥6: 17%
+- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 18%
+- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 14%
+- corners_total: media 9.4 · ≥7: 80% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%
+- tarjetas_local: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%
+- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
+- tarjetas_total: media 6.5 · ≥4: 89% · ≥5: 78% · ≥6: 63% · ≥7: 47% · ≥8: 33% · ≥9: 21%
+- faltas_total: media 27.9 · ≥23: 85% · ≥25: 74% · ≥27: 60% · ≥29: 44% · ≥31: 30% · ≥33: 19%
+- posesion_local: media 54.1 · ≥44: 92% · ≥49: 77% · ≥54: 53% · ≥59: 28% · ≥64: 11% · ≥69: 3%
+- ambos_marcan: 55%
+- resultado: 1 33% · X 26% · 2 41%
 
 ## Cara a cara
 - 
@@ -91,6 +91,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 ## Noticias de la semana
 - Andorra 2026-12-01 ['regreso'] El Andorra busca en la Copa un remedio a sus males
 - Andorra 2026-12-01 [] 1-2: El Andorra se cura las heridas en El Toralín
+- Mallorca 2026-12-03 [] Palhinha, ídolo en Brasil e histórico fichaje del Mallorca, muere con 58 años en un accidente de tráfico
+- Mallorca 2026-12-02 [] El Mallorca se la pega en el Cerro del Espino
+- Mallorca 2026-12-02 [] Muere Palhinha, ex del Mallorca e internacional con Brasil, en accidente de tráfico
 - Mallorca 2026-12-01 [] Son Moix pierde la paciencia
 - Mallorca 2026-11-29 [] Mallorca - Castellón: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
-- Mallorca 2026-11-27 [] Luis García se siente fuerte y optimista pese a todo

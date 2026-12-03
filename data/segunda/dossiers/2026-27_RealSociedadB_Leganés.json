@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4092598085127712,
-   0.25415745475858936,
-   0.33658273672863925
+   0.4340081369310952,
+   0.2554403191644353,
+   0.3105515439044696
   ],
-  "mas_2_5": 0.5372072789508239,
-  "ambos_marcan": 0.5907783617585406,
+  "mas_2_5": 0.523583661749768,
+  "ambos_marcan": 0.577468935809524,
   "corners_esperados": [
-   5.405413999422148,
-   4.0472345340651685
+   5.365259016245406,
+   4.171180372798546
   ],
   "tarjetas_esperadas": [
-   3.616572183973452,
-   3.0980002372774957
+   3.048765092713254,
+   2.932486485560035
   ],
-  "faltas_esperadas_total": 28.60836645743134,
+  "faltas_esperadas_total": 27.577012992875982,
   "tiros_esperados": [
-   15.421152612497464,
-   11.446485464166512
+   15.921952055684125,
+   11.299170031686653
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.3955170326140864,
-   0.28211709198805723,
-   0.3223658753978564
+   0.4129828648603745,
+   0.2741037050127784,
+   0.3129134301268471
   ]
  },
  "mercado": {
@@ -132,18 +132,18 @@
    "km_14_dias": 291.1142608268022
   },
   "Leganés": {
-   "dias_descanso": 7.729166666666667,
+   "dias_descanso": 2.75,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 0.0
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 271.0086923321629
   }
  },
  "viaje_visitante_km": 363.5450025284437,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 14.2,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 2.4
  },
  "estilo": {
   "Real Sociedad B": {
@@ -1012,24 +1012,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 14%",
-  "- tiros_visitante: media 11.4 · ≥9: 76% · ≥10: 67% · ≥11: 57% · ≥12: 47% · ≥13: 37% · ≥14: 28%",
+  "- goles_local: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.9 · ≥11: 88% · ≥13: 76% · ≥15: 60% · ≥17: 43% · ≥19: 28% · ≥21: 16%",
+  "- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 66% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%",
   "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%",
   "- tiros_puerta_visitante: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
-  "- corners_local: media 5.4 · ≥3: 89% · ≥4: 76% · ≥5: 61% · ≥6: 45% · ≥7: 31% · ≥8: 19%",
-  "- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 23% · ≥7: 13%",
-  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 59% · ≥10: 47% · ≥11: 35% · ≥12: 26%",
-  "- tarjetas_local: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%",
-  "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 82% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- tarjetas_total: media 6.7 · ≥4: 90% · ≥5: 80% · ≥6: 66% · ≥7: 51% · ≥8: 36% · ≥9: 23%",
-  "- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%",
-  "- posesion_local: media 47.4 · ≥37: 92% · ≥42: 78% · ≥47: 55% · ≥52: 30% · ≥57: 12% · ≥62: 3%",
-  "- ambos_marcan: 59%",
-  "- resultado: 1 41% · X 25% · 2 34%"
+  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
+  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 15%",
+  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%",
+  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
+  "- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%",
+  "- faltas_total: media 27.6 · ≥23: 83% · ≥25: 71% · ≥27: 57% · ≥29: 42% · ≥31: 28% · ≥33: 17%",
+  "- posesion_local: media 47.8 · ≥37: 93% · ≥42: 80% · ≥47: 57% · ≥52: 31% · ≥57: 13% · ≥62: 4%",
+  "- ambos_marcan: 58%",
+  "- resultado: 1 43% · X 26% · 2 31%"
  ],
  "sanciones": {
   "Real Sociedad B": {
@@ -1074,6 +1074,11 @@
   "Real Sociedad B": [],
   "Leganés": [
    {
+    "fecha": "2026-12-02",
+    "titular": "Otra noche histórica de Copa para el Mirandés",
+    "señales": []
+   },
+   {
     "fecha": "2026-11-26",
     "titular": "Carrión no baja el listón pese a la racha: \"Tenemos que seguir elevando el nivel\"",
     "señales": []
@@ -1081,5 +1086,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,2 (alto)\n### Leganés\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); tiros por partido 11,9 (bajo)\n- **Defensa organizada**: tiros que concede 17,9 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~49 %; tiros esperados Real Sociedad B 17,6 · Leganés 11,4.\n- Marca primero la Sanse (48 %): Tendría mucho ganado (la Sanse gana 6 de cada 10 veces), pero el Leganés empata o remonta en el 36 % de los casos.\n- Marca primero el Leganés (46 %): Ni así está hecho: la Sanse empata o remonta casi la mitad de las veces (46 %). Por delante, el Leganés suele echarse atrás y genera un 35 % menos de peligro. La Sanse aprieta cuando pierde: un 30 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,6 · ≥3: 86 % · ≥5: 61 % · ≥7: 34 % | tiros_local: media 17,6 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 %\n- Leganés: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 80 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,2 (alto)\n### Leganés\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (bajo); tiros por partido 11,9 (bajo)\n- **Defensa organizada**: tiros que concede 17,9 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~49 %; tiros esperados Real Sociedad B 17,8 · Leganés 11,3.\n- Marca primero la Sanse (50 %): Tendría mucho ganado (la Sanse gana 7 de cada 10 veces), pero el Leganés empata o remonta en el 34 % de los casos.\n- Marca primero el Leganés (44 %): Ni así está hecho: la Sanse empata o remonta casi la mitad de las veces (49 %). Por delante, el Leganés suele echarse atrás y genera un 35 % menos de peligro. La Sanse aprieta cuando pierde: un 30 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 17,8 · ≥15: 68 % · ≥17: 55 % · ≥19: 42 %\n- Leganés: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %"
 }

@@ -2,9 +2,9 @@
 Árbitro: Carlos Muñiz Muñoz (4.0 tarjetas y 26.0 faltas por partido, 48% victorias locales, 43 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 53% / 24% / 22% · solo modelo (sin cuotas): 54% / 23% / 23%
-- +2,5: 51% · ambos marcan: 54%
-- Córners esperados [5.930730843396481, 3.113150945562841] · tarjetas [2.033897013524736, 3.3789658117622907] · faltas totales 26.80344619761582 · tiros [16.012506388484624, 9.989490342714099]
+- 1X2 final: 54% / 25% / 21% · solo modelo (sin cuotas): 55% / 22% / 22%
+- +2,5: 48% · ambos marcan: 51%
+- Córners esperados [5.656619498582867, 3.1807260749529833] · tarjetas [2.204892603048348, 3.2330686480512916] · faltas totales 27.47550224908441 · tiros [16.006693872219664, 10.413507086747234]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Castellón": {"puntos_sobre_ascenso_directo": 0.0, "puntos_sobre_playoff": 7.0, "puntos_sobre_descenso": 20.0, "jornadas_restantes": 27.0}, "Eibar": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 0.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 27.0}}
 ## Calendario y viaje
-- {"Castellón": {"dias_descanso": 10.197916666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 235.28702500282913}, "Eibar": {"dias_descanso": 11.104166666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 408.7774833455342 km
+- {"Castellón": {"dias_descanso": 7.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 9091.319823611087}, "Eibar": {"dias_descanso": 7.083333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 430.006881090792}} · viaje visitante 408.7774833455342 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 8.2, 'lluvia_mm': 0.0, 'viento_kmh': 6.2}
 
 ## Estilo (media liga entre paréntesis)
 - Castellón: posesión 61 % (49 %) · pases 533 · precisión 87 % · centros sin dato · juego directo sin dato · entradas 18,0 · despejes 17,1 · faltas 12,7 · concede: tiros 8,0, córners 2,7, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Castellón ~58 %; tiros esperados Castellón 17,0 · Eibar 9,8.
-- Marca primero el Castellón (62 %): Tendría mucho ganado (el Castellón gana 7 de cada 10 veces), pero el Eibar empata o remonta en el 25 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.
-- Marca primero el Eibar (32 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 57 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Castellón aprieta cuando pierde: un 21 % más de peligro.
-- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Castellón ~59 %; tiros esperados Castellón 17,0 · Eibar 9,9.
+- Marca primero el Castellón (63 %): Lo normal es que lo cierre: el Castellón gana 8 de cada 10 veces que se adelanta. Por delante, el Castellón suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Eibar (31 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 57 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Castellón aprieta cuando pierde: un 21 % más de peligro.
+- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Castellón: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 29 % | tiros_local: media 17,0 · ≥15: 64 % · ≥17: 50 % · ≥19: 37 %
-- Eibar: corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 78 % · ≥3: 57 % | tiros_visitante: media 9,8 · ≥7: 78 % · ≥9: 59 % · ≥11: 39 %
+- Castellón: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 17,0 · ≥15: 64 % · ≥17: 50 % · ≥19: 37 %
+- Eibar: corners_visitante: media 3,2 · ≥1: 94 % · ≥2: 78 % · ≥3: 58 % | tiros_visitante: media 9,9 · ≥7: 80 % · ≥9: 60 % · ≥11: 41 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Castellón': '3-4-2-1', 'Eibar': '4-2-3-1'}
 - Castellón: Romain Matthys (G), Diego Hernández Barriuso (CM-L), Agustín Sienra (CD-L), Adam Jakobsen (CF-L), Jeremy Mellot (CD-R), Alberto (CD), Iñigo Córdoba (LM), Pablo Santiago (CF-R), Álvaro Martín (CM-R), Ousmane Camara (F), Matías Orozco (CF-R)
@@ -64,27 +64,28 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 16.0 · ≥12: 83% · ≥14: 69% · ≥16: 52% · ≥18: 36% · ≥20: 22% · ≥22: 13%
-- tiros_visitante: media 10.0 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 52% · ≥11: 41% · ≥12: 32%
-- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%
-- tiros_puerta_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%
-- corners_local: media 5.9 · ≥3: 92% · ≥4: 82% · ≥5: 68% · ≥6: 53% · ≥7: 38% · ≥8: 26%
-- corners_visitante: media 3.1 · ≥1: 95% · ≥2: 80% · ≥3: 59% · ≥4: 38% · ≥5: 21% · ≥6: 11%
-- corners_total: media 9.0 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%
-- tarjetas_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%
-- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%
+- goles_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 23% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 16.0 · ≥12: 83% · ≥14: 69% · ≥16: 52% · ≥18: 35% · ≥20: 22% · ≥22: 13%
+- tiros_visitante: media 10.4 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%
+- tiros_puerta_local: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 44% · ≥7: 29% · ≥8: 17%
+- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 39% · ≥5: 22% · ≥6: 10%
+- corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 49% · ≥7: 34% · ≥8: 22%
+- corners_visitante: media 3.2 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 39% · ≥5: 22% · ≥6: 12%
+- corners_total: media 8.8 · ≥6: 85% · ≥7: 76% · ≥8: 64% · ≥9: 51% · ≥10: 39% · ≥11: 29%
+- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 3%
+- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 40% · ≥5: 23% · ≥6: 11%
 - tarjetas_total: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%
-- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 43% · ≥30: 29% · ≥32: 18%
-- posesion_local: media 56.1 · ≥46: 92% · ≥51: 77% · ≥56: 53% · ≥61: 28% · ≥66: 11% · ≥71: 3%
-- ambos_marcan: 54%
-- resultado: 1 53% · X 24% · 2 22%
+- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 27% · ≥33: 17%
+- posesion_local: media 58.2 · ≥48: 92% · ≥53: 77% · ≥58: 53% · ≥63: 28% · ≥68: 11% · ≥73: 3%
+- ambos_marcan: 51%
+- resultado: 1 54% · X 25% · 2 21%
 
 ## Cara a cara
 - 2024-08-17 Eibar 1-0 Castellón | 2025-02-15 Castellón 2-0 Eibar | 2025-10-12 Eibar 0-0 Castellón | 2026-05-31 Castellón 2-1 Eibar
 
 ## Noticias de la semana
+- Eibar 2026-12-02 [] 3-0: El Sant Andreu, a dieciseisavos por la puerta grande tras golear al Eibar
 - Eibar 2026-12-02 [] El Sant Andreu recibe al Eibar mirando a la siguiente ronda

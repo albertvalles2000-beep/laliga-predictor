@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 43% / 29% / 29% · solo modelo (sin cuotas): 43% / 28% / 29%
+- 1X2 final: 42% / 29% / 29% · solo modelo (sin cuotas): 42% / 28% / 29%
 - +2,5: 39% · ambos marcan: 47%
-- Córners esperados [4.838172971756202, 4.6618778371171] · tarjetas [2.7091067971974465, 3.222984919054508] · faltas totales 28.148611901902974 · tiros [11.699320507264087, 11.645293112108506]
+- Córners esperados [4.5710238368193625, 4.584027315825225] · tarjetas [2.633016619905149, 3.2435734452144938] · faltas totales 27.820646458533968 · tiros [11.667589801587749, 11.72186016429118]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Tenerife": {"puntos_sobre_ascenso_directo": -15.0, "puntos_sobre_playoff": -8.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 27.0}, "Eldense": {"puntos_sobre_ascenso_directo": -14.0, "puntos_sobre_playoff": -7.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 26.0}}
 ## Calendario y viaje
-- {"Tenerife": {"dias_descanso": 7.197916666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1768.668168671387}, "Eldense": {"dias_descanso": 7.197916666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 1811.0521052672518 km
+- {"Tenerife": {"dias_descanso": 3.0416666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 3579.720273938639}, "Eldense": {"dias_descanso": 3.0416666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 0.0}} · viaje visitante 1811.0521052672518 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 19.7, 'lluvia_mm': 0.0, 'viento_kmh': 4.2}
 
 ## Estilo (media liga entre paréntesis)
 - Tenerife: posesión 44 % (49 %) · pases 333 · precisión 77 % · centros sin dato · juego directo sin dato · entradas 14,6 · despejes 21,6 · faltas 14,2 · concede: tiros 12,1, córners 4,1, centros sin dato
@@ -39,12 +39,12 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Tenerife ~43 %; tiros esperados Tenerife 11,5 · Eldense 11,3.
-- Marca primero el Tenerife (51 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Eldense empata o remonta en el 30 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 22 % menos de peligro.
-- Marca primero el Eldense (39 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Tenerife empata o remonta en el 45 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Tenerife aprieta cuando pierde: un 25 % más de peligro.
+- Marca primero el Tenerife (50 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Eldense empata o remonta en el 30 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 22 % menos de peligro.
+- Marca primero el Eldense (40 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Tenerife empata o remonta en el 44 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Tenerife aprieta cuando pierde: un 25 % más de peligro.
 - Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Tenerife: corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %
-- Eldense: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %
+- Tenerife: corners_local: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 35 % | tiros_local: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %
+- Eldense: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 11,3 · ≥9: 72 % · ≥11: 54 % · ≥13: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Tenerife': '4-4-2', 'Eldense': '4-4-2'}
 - Tenerife: David Rodríguez Ramos (LB), Anthony Landázuri (CD-L), Enric Gallego (CF-L), Dani Martín (G), Nacho Gil (LM), Christian Gomis (CF-R), Jesús Álvarez (CM-L), Neal Viereck (CD-R), Fabricio (CM-R), César Álvarez (RB), Noel López (RM)
@@ -66,23 +66,23 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.0 · ≥1: 61% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%
 - goles_1a_parte: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 11.7 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 49% · ≥13: 39% · ≥14: 30%
-- tiros_visitante: media 11.6 · ≥9: 78% · ≥10: 68% · ≥11: 59% · ≥12: 48% · ≥13: 39% · ≥14: 30%
-- tiros_puerta_local: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 40% · ≥6: 24% · ≥7: 13%
-- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 31% · ≥6: 17%
-- corners_local: media 4.8 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 52% · ≥6: 36% · ≥7: 23%
-- corners_visitante: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 21%
-- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 59% · ≥10: 47% · ≥11: 36% · ≥12: 26%
-- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
-- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%
-- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 71% · ≥6: 54% · ≥7: 38% · ≥8: 25%
-- faltas_total: media 28.1 · ≥24: 81% · ≥26: 68% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%
-- posesion_local: media 43.0 · ≥32: 93% · ≥37: 80% · ≥42: 58% · ≥47: 32% · ≥52: 13% · ≥57: 4%
+- tiros_local: media 11.7 · ≥9: 79% · ≥10: 70% · ≥11: 59% · ≥12: 49% · ≥13: 39% · ≥14: 30%
+- tiros_visitante: media 11.7 · ≥9: 78% · ≥10: 69% · ≥11: 59% · ≥12: 49% · ≥13: 40% · ≥14: 31%
+- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 23% · ≥7: 12%
+- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
+- corners_local: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 31% · ≥7: 19%
+- corners_visitante: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 32% · ≥7: 20%
+- corners_total: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 32% · ≥12: 23%
+- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
+- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 53% · ≥7: 37% · ≥8: 24%
+- faltas_total: media 27.8 · ≥23: 84% · ≥25: 73% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%
+- posesion_local: media 41.8 · ≥31: 93% · ≥36: 80% · ≥41: 57% · ≥46: 31% · ≥51: 13% · ≥56: 4%
 - ambos_marcan: 47%
-- resultado: 1 43% · X 29% · 2 29%
+- resultado: 1 42% · X 29% · 2 29%
 
 ## Cara a cara
 - 2023-12-02 Eldense 0-3 Tenerife | 2024-02-19 Tenerife 1-0 Eldense | 2024-08-19 Eldense 2-1 Tenerife | 2025-01-25 Tenerife 0-1 Eldense

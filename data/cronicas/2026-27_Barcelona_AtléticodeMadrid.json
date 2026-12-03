@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Dábamos al Barça un 68 % de ganar al Atlético, con mucho balón (en torno al 62 %), cerca de 20 tiros y un Atlético contenido en unos 10. Esperábamos al menos dos goles del Barça y que marcaran los dos.\n\n**Resultado:** El Barça ganó 2-1. Raphinha abrió de penalti (27') y Lamine Yamal hizo el 2-0 nada más empezar la segunda parte (50'); Jonathan David recortó en el 88'. El Barça tuvo el 57 % del balón y tiró 13 veces, 7 a puerta; el Atlético remató 10 y sacó 7 córners por 5 del Barça.\n\n**Comparación:** Se cumplió lo esencial: el balón fue del Barça, el Atlético se quedó en 10 tiros, el Barça marcó dos y el Atlético acabó viendo puerta. Lo que no salió fue el volumen del Barça, 13 tiros en lugar de 18 o más, y sus córners (5). Ir por delante desde el minuto 27, y con 2-0 desde el 50, le llevó a gestionar más que a insistir, y eso le restó remates y córners; el Atlético, obligado a ir arriba, sacó más córners que él.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Barça con al menos el 55 % del balón (57 %)",
+    "Atlético en 11 tiros o menos (10)",
+    "Barça marca al menos dos (2)",
+    "Marcan los dos (2-1)"
+  ],
+  "fallamos": [
+    "Barça en 13 tiros (esperábamos 18 o más)",
+    "Barça con 5 córners (esperábamos 6 o más)"
+  ],
+  "match_id": "2026-27_Barcelona_AtléticodeMadrid",
+  "created_at": "2026-12-03T08:50:08.980124+00:00",
+  "sha256": "2c7d4aa975bd7002570db6f1e0f1924547d9ef52919fad2579f29f4201ddca51"
+}

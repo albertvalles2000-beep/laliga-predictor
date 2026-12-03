@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 42% / 24% / 34% · solo modelo (sin cuotas): 43% / 23% / 34%
-- +2,5: 60% · ambos marcan: 64%
-- Córners esperados [5.972238530570925, 3.8781415619427984] · tarjetas [3.2026203298363054, 2.851095819366147] · faltas totales 26.5313284840819 · tiros [16.89258051478202, 11.258243622889255]
+- 1X2 final: 43% / 24% / 33% · solo modelo (sin cuotas): 45% / 22% / 32%
+- +2,5: 62% · ambos marcan: 65%
+- Córners esperados [5.520366756064772, 4.176527740600159] · tarjetas [3.425213290273472, 2.910000753983031] · faltas totales 26.908507963692035 · tiros [16.47820372701925, 11.228277025205479]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Córdoba": {"dias_descanso": 8.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 198.3200946289417}, "Las Palmas": {"dias_descanso": 5.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1741.4454134909327}} · viaje visitante 1471.0137144958587 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 16.6, 'lluvia_mm': 0.0, 'viento_kmh': 8.3}
 
 ## Estilo (media liga entre paréntesis)
 - Córdoba: posesión 53 % (49 %) · pases 383 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 15,8 · despejes 25,0 · faltas 17,1 · concede: tiros 12,8, córners 4,2, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,2 · Las Palmas 10,6.
+- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,0 · Las Palmas 10,6.
 - Marca primero el Córdoba (52 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero Las Palmas empata o remonta en el 38 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 22 % menos de peligro. Las Palmas aprieta cuando pierde: un 17 % más de peligro.
-- Marca primero Las Palmas (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (48 %). Por delante, Las Palmas suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.
+- Marca primero Las Palmas (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (49 %). Por delante, Las Palmas suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.
+- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Córdoba: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %
-- Las Palmas: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %
+- Córdoba: corners_local: media 5,8 · ≥3: 88 % · ≥5: 63 % · ≥7: 37 % | tiros_local: media 17,0 · ≥15: 63 % · ≥17: 50 % · ≥19: 37 %
+- Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 54 % · ≥6: 25 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Córdoba': '4-3-3', 'Las Palmas': '4-4-2'}
 - Córdoba: Percan (F), Diego Bri (RF), Eder García (RM), Isma Ruiz (CM), Daniel Budesca (RB), Adnane Ghailan (LM), Rubén González (CD-L), Iker Álvarez (G), Juan Gutiérrez (CD-R), Cristian Carracedo (RF), Álex Martín (CD-L)
@@ -66,24 +66,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 6% · ≥5: 1% · ≥6: 0%
-- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 16.9 · ≥12: 87% · ≥14: 75% · ≥16: 59% · ≥18: 43% · ≥20: 28% · ≥22: 17%
-- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%
-- tiros_puerta_local: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 20%
-- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 36% · ≥6: 21%
-- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 26%
-- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 53% · ≥5: 35% · ≥6: 21%
-- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%
-- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%
-- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
-- faltas_total: media 26.5 · ≥22: 84% · ≥24: 71% · ≥26: 57% · ≥28: 41% · ≥30: 27% · ≥32: 17%
-- posesion_local: media 49.4 · ≥39: 92% · ≥44: 78% · ≥49: 55% · ≥54: 30% · ≥59: 12% · ≥64: 3%
-- ambos_marcan: 64%
-- resultado: 1 42% · X 24% · 2 34%
+- goles_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 16.5 · ≥12: 85% · ≥14: 72% · ≥16: 56% · ≥18: 39% · ≥20: 25% · ≥22: 15%
+- tiros_visitante: media 11.2 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 44% · ≥13: 35% · ≥14: 26%
+- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%
+- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 36% · ≥6: 21%
+- corners_local: media 5.5 · ≥3: 89% · ≥4: 78% · ≥5: 62% · ≥6: 47% · ≥7: 32% · ≥8: 21%
+- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 15%
+- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 61% · ≥10: 50% · ≥11: 38% · ≥12: 28%
+- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%
+- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%
+- tarjetas_total: media 6.3 · ≥4: 88% · ≥5: 76% · ≥6: 61% · ≥7: 45% · ≥8: 30% · ≥9: 19%
+- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 60% · ≥28: 44% · ≥30: 30% · ≥32: 19%
+- posesion_local: media 49.3 · ≥39: 92% · ≥44: 78% · ≥49: 54% · ≥54: 29% · ≥59: 11% · ≥64: 3%
+- ambos_marcan: 65%
+- resultado: 1 43% · X 24% · 2 33%
 
 ## Cara a cara
 - 2025-08-25 Córdoba 1-3 Las Palmas | 2026-01-24 Las Palmas 1-2 Córdoba

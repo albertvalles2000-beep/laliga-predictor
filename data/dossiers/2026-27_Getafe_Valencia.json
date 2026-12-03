@@ -4,7 +4,7 @@
   "local": "Getafe",
   "visitante": "Valencia",
   "fecha": "2026-12-06",
-  "hora_uk": null,
+  "hora_uk": "17:30",
   "jornada": 15.0,
   "estadio": null,
   "arbitro": null,
@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4253747398938769,
-   0.2940979161120287,
-   0.2805273439940944
+   0.4308334966010142,
+   0.3060350891061374,
+   0.2631314142928483
   ],
-  "mas_2_5": 0.3449563210017021,
-  "ambos_marcan": 0.4428194292896747,
+  "mas_2_5": 0.3022109039461178,
+  "ambos_marcan": 0.40273524661962984,
   "corners_esperados": [
-   4.828571655096116,
-   4.290290541800191
+   4.924000330189633,
+   4.18055508580091
   ],
   "tarjetas_esperadas": [
-   2.4908182468224647,
-   3.1505901441964936
+   2.5327582095202863,
+   3.0696736680974364
   ],
-  "faltas_esperadas_total": 27.828889756154943,
+  "faltas_esperadas_total": 28.109677123264465,
   "tiros_esperados": [
-   14.487900401340925,
-   10.829844970186022
+   14.346128425690305,
+   10.692224364195006
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.41281934299958256,
-   0.29233418080576695,
-   0.29484647619465043
+   0.40714129141292077,
+   0.3138480414018103,
+   0.27901066718526907
   ]
  },
  "mercado": {
@@ -53,11 +53,11 @@
  },
  "forma": {
   "Getafe": [
-   "19/10 vs Rayo Vallecano 1-1 E",
    "25/10 en Athletic Club 0-4 P",
    "01/11 vs Sevilla 3-1 G",
    "08/11 en Villarreal 0-2 P",
-   "22/11 vs Atlético de Madrid 0-3 P"
+   "22/11 vs Atlético de Madrid 0-3 P",
+   "30/11 en Espanyol 0-0 E"
   ],
   "Valencia": [
    "24/10 vs Villarreal 1-2 P",
@@ -69,52 +69,52 @@
  },
  "nivel": {
   "elo": [
-   1422.9456593322127,
+   1425.3172849157029,
    1459.8954238046979
   ],
   "tendencia_elo_5": [
-   -28.62525245272377,
+   -25.932922915219706,
    12.275726745120437
   ],
   "posicion": [
-   18.0,
+   17.0,
    16.0
   ],
   "puntos_por_partido": [
-   0.9230769230769231,
+   0.9285714285714286,
    0.9285714285714286
   ],
   "goles_favor_10": [
-   0.7,
+   0.6,
    0.9
   ],
   "goles_contra_10": [
-   1.7,
+   1.6,
    1.2
   ],
   "tiros_puerta_10": [
-   2.8,
+   2.9,
    2.8
   ],
   "xg_5": [
-   0.788,
-   0.7175
+   0.748,
+   0.6900000000000001
   ],
   "xg_contra_5": [
-   2.02,
-   1.4575
+   1.8699999999999999,
+   1.3539999999999999
   ],
   "eficacia_10": [
-   0.25,
+   0.20689655172413793,
    0.32142857142857145
   ]
  },
  "motivacion": {
   "Getafe": {
-   "puntos_sobre_Champions": -15.0,
-   "puntos_sobre_Europa": -8.0,
-   "puntos_sobre_descenso": 0.0,
-   "jornadas_restantes": 25.0
+   "puntos_sobre_Champions": -14.0,
+   "puntos_sobre_Europa": -7.0,
+   "puntos_sobre_descenso": 1.0,
+   "jornadas_restantes": 24.0
   },
   "Valencia": {
    "puntos_sobre_Champions": -14.0,
@@ -125,14 +125,14 @@
  },
  "calendario": {
   "Getafe": {
-   "dias_descanso": 10.135416666666666,
+   "dias_descanso": 5.895833333333333,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 4023.9441369473466
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 4533.848222537777
   },
   "Valencia": {
-   "dias_descanso": 7.333333333333333,
+   "dias_descanso": 7.1875,
    "viene_de_europa": false,
    "juega_europa_despues": false,
    "partidos_14_dias": 1.0,
@@ -141,39 +141,39 @@
  },
  "viaje_visitante_km": 300.6505719732723,
  "clima": {
-  "temperatura": 7.2,
+  "temperatura": 9.8,
   "lluvia_mm": 0.0,
-  "viento_kmh": 2.2
+  "viento_kmh": 8.2
  },
  "estilo": {
   "Getafe": {
    "propio": {
-    "possessionPct": 34.863,
-    "totalPasses": 282.856,
-    "pass_acc": 0.705,
-    "totalCrosses": 16.254,
-    "long_share": 0.227,
-    "totalTackles": 14.956,
-    "totalClearance": 27.885,
-    "foulsCommitted": 14.007,
-    "wonCorners": 3.6,
-    "totalShots": 10.143,
-    "offsides": 1.005,
-    "interceptions": 9.845
+    "possessionPct": 33.97,
+    "totalPasses": 280.542,
+    "pass_acc": 0.702,
+    "totalCrosses": 15.308,
+    "long_share": 0.226,
+    "totalTackles": 15.144,
+    "totalClearance": 29.345,
+    "foulsCommitted": 15.085,
+    "wonCorners": 3.492,
+    "totalShots": 10.297,
+    "offsides": 2.084,
+    "interceptions": 9.693
    },
    "concede": {
-    "possessionPct": 65.137,
-    "totalPasses": 565.164,
-    "pass_acc": 0.846,
-    "totalCrosses": 16.921,
-    "long_share": 0.109,
-    "totalTackles": 19.598,
-    "totalClearance": 25.881,
-    "foulsCommitted": 11.743,
-    "wonCorners": 5.899,
-    "totalShots": 16.58,
-    "offsides": 1.735,
-    "interceptions": 7.26
+    "possessionPct": 66.03,
+    "totalPasses": 576.115,
+    "pass_acc": 0.848,
+    "totalCrosses": 18.375,
+    "long_share": 0.106,
+    "totalTackles": 18.41,
+    "totalClearance": 24.462,
+    "foulsCommitted": 11.79,
+    "wonCorners": 5.557,
+    "totalShots": 15.756,
+    "offsides": 1.603,
+    "interceptions": 7.213
    }
   },
   "Valencia": {
@@ -208,19 +208,20 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.102,
-  "totalPasses": 437.469,
+  "possessionPct": 48.968,
+  "totalPasses": 436.87,
   "pass_acc": 0.817,
-  "totalCrosses": 18.031,
-  "long_share": 0.134,
-  "totalTackles": 16.732,
-  "totalClearance": 22.433,
-  "interceptions": 8.657,
-  "foulsCommitted": 12.381,
-  "wonCorners": 4.829,
-  "totalShots": 13.112,
-  "offsides": 1.862
+  "totalCrosses": 17.914,
+  "long_share": 0.133,
+  "totalTackles": 16.758,
+  "totalClearance": 22.437,
+  "interceptions": 8.708,
+  "foulsCommitted": 12.39,
+  "wonCorners": 4.841,
+  "totalShots": 12.973,
+  "offsides": 1.894
  },
+ "estilo_sin_dato": [],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Getafe": [
@@ -229,10 +230,10 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 5951,
+    "minutos_ponderados": 5952,
     "foulsCommitted": 0.006,
-    "foulsSuffered": 0.102,
-    "yellowCards": 0.049,
+    "foulsSuffered": 0.101,
+    "yellowCards": 0.048,
     "totalShots": 0.0,
     "shotsOnTarget": 0.0,
     "totalGoals": 0.0,
@@ -240,143 +241,143 @@
    },
    {
     "jugador": "Martín Satriano",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 2063,
-    "foulsCommitted": 1.389,
-    "foulsSuffered": 1.949,
-    "yellowCards": 0.172,
-    "totalShots": 1.936,
-    "shotsOnTarget": 0.654,
-    "totalGoals": 0.277,
-    "goalAssists": 0.113
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2122,
+    "foulsCommitted": 1.384,
+    "foulsSuffered": 1.907,
+    "yellowCards": 0.189,
+    "totalShots": 2.206,
+    "shotsOnTarget": 0.724,
+    "totalGoals": 0.304,
+    "goalAssists": 0.114
    },
    {
     "jugador": "Ramón Terrats",
-    "pos": "RM",
+    "pos": "CM-R",
     "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 2682,
-    "foulsCommitted": 1.249,
+    "banda": "C",
+    "minutos_ponderados": 2732,
+    "foulsCommitted": 1.271,
     "foulsSuffered": 1.94,
-    "yellowCards": 0.209,
-    "totalShots": 1.592,
-    "shotsOnTarget": 0.457,
-    "totalGoals": 0.122,
-    "goalAssists": 0.1
+    "yellowCards": 0.203,
+    "totalShots": 1.546,
+    "shotsOnTarget": 0.444,
+    "totalGoals": 0.118,
+    "goalAssists": 0.097
    },
    {
     "jugador": "Johan Mojica",
-    "pos": "LM",
-    "grupo": "MED",
+    "pos": "LB",
+    "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 4847,
-    "foulsCommitted": 0.867,
-    "foulsSuffered": 1.125,
-    "yellowCards": 0.227,
-    "totalShots": 0.655,
-    "shotsOnTarget": 0.094,
-    "totalGoals": 0.019,
-    "goalAssists": 0.091
+    "minutos_ponderados": 4864,
+    "foulsCommitted": 0.819,
+    "foulsSuffered": 1.083,
+    "yellowCards": 0.222,
+    "totalShots": 0.586,
+    "shotsOnTarget": 0.073,
+    "totalGoals": 0.013,
+    "goalAssists": 0.084
+   },
+   {
+    "jugador": "Djené",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 5315,
+    "foulsCommitted": 1.309,
+    "foulsSuffered": 0.949,
+    "yellowCards": 0.343,
+    "totalShots": 0.166,
+    "shotsOnTarget": 0.015,
+    "totalGoals": 0.003,
+    "goalAssists": 0.009
    },
    {
     "jugador": "Nemanja Gudelj",
-    "pos": "DM",
-    "grupo": "MED",
+    "pos": "CD",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4623,
-    "foulsCommitted": 1.468,
-    "foulsSuffered": 0.556,
-    "yellowCards": 0.343,
-    "totalShots": 1.074,
-    "shotsOnTarget": 0.214,
-    "totalGoals": 0.055,
-    "goalAssists": 0.026
+    "minutos_ponderados": 4644,
+    "foulsCommitted": 1.442,
+    "foulsSuffered": 0.506,
+    "yellowCards": 0.335,
+    "totalShots": 0.994,
+    "shotsOnTarget": 0.189,
+    "totalGoals": 0.048,
+    "goalAssists": 0.02
    },
    {
     "jugador": "Enes Ünal",
     "pos": "CF-R",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 4727,
-    "foulsCommitted": 1.774,
-    "foulsSuffered": 2.09,
-    "yellowCards": 0.213,
-    "totalShots": 2.313,
-    "shotsOnTarget": 0.782,
-    "totalGoals": 0.363,
-    "goalAssists": 0.099
+    "minutos_ponderados": 4726,
+    "foulsCommitted": 1.767,
+    "foulsSuffered": 2.096,
+    "yellowCards": 0.211,
+    "totalShots": 2.299,
+    "shotsOnTarget": 0.789,
+    "totalGoals": 0.358,
+    "goalAssists": 0.098
    },
    {
     "jugador": "Andrés García",
     "pos": "RB",
     "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 813,
-    "foulsCommitted": 0.936,
-    "foulsSuffered": 0.553,
-    "yellowCards": 0.084,
-    "totalShots": 0.694,
-    "shotsOnTarget": 0.181,
-    "totalGoals": 0.013,
-    "goalAssists": 0.086
+    "minutos_ponderados": 891,
+    "foulsCommitted": 1.008,
+    "foulsSuffered": 0.517,
+    "yellowCards": 0.147,
+    "totalShots": 0.713,
+    "shotsOnTarget": 0.169,
+    "totalGoals": 0.012,
+    "goalAssists": 0.08
    },
    {
     "jugador": "Mario Martín",
     "pos": "CM-L",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 2761,
-    "foulsCommitted": 2.686,
-    "foulsSuffered": 1.693,
-    "yellowCards": 0.431,
-    "totalShots": 1.207,
-    "shotsOnTarget": 0.371,
-    "totalGoals": 0.047,
-    "goalAssists": 0.047
-   },
-   {
-    "jugador": "Francho Serrano",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 600,
-    "foulsCommitted": 1.187,
-    "foulsSuffered": 0.945,
-    "yellowCards": 0.268,
-    "totalShots": 0.909,
-    "shotsOnTarget": 0.236,
-    "totalGoals": 0.045,
-    "goalAssists": 0.126
+    "minutos_ponderados": 2789,
+    "foulsCommitted": 2.681,
+    "foulsSuffered": 1.656,
+    "yellowCards": 0.421,
+    "totalShots": 1.209,
+    "shotsOnTarget": 0.363,
+    "totalGoals": 0.046,
+    "goalAssists": 0.046
    },
    {
     "jugador": "Zaid Romero",
-    "pos": "LB",
+    "pos": "CD-L",
     "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 1688,
-    "foulsCommitted": 0.801,
-    "foulsSuffered": 0.825,
-    "yellowCards": 0.149,
-    "totalShots": 0.523,
-    "shotsOnTarget": 0.101,
-    "totalGoals": 0.044,
+    "banda": "C",
+    "minutos_ponderados": 1753,
+    "foulsCommitted": 0.81,
+    "foulsSuffered": 0.832,
+    "yellowCards": 0.143,
+    "totalShots": 0.543,
+    "shotsOnTarget": 0.138,
+    "totalGoals": 0.042,
     "goalAssists": 0.01
    },
    {
     "jugador": "Orel Mangala",
-    "pos": "CM-R",
+    "pos": "CM",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 726,
-    "foulsCommitted": 1.79,
-    "foulsSuffered": 1.053,
-    "yellowCards": 0.166,
-    "totalShots": 0.808,
-    "shotsOnTarget": 0.217,
-    "totalGoals": 0.115,
-    "goalAssists": 0.041
+    "minutos_ponderados": 805,
+    "foulsCommitted": 1.803,
+    "foulsSuffered": 1.051,
+    "yellowCards": 0.226,
+    "totalShots": 0.896,
+    "shotsOnTarget": 0.274,
+    "totalGoals": 0.106,
+    "goalAssists": 0.038
    }
   ],
   "Valencia": [
@@ -542,124 +543,6 @@
  },
  "duelos_banda": [
   {
-   "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Ramón Terrats",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2682,
-     "foulsCommitted": 1.249,
-     "foulsSuffered": 1.94,
-     "yellowCards": 0.209,
-     "totalShots": 1.592,
-     "shotsOnTarget": 0.457,
-     "totalGoals": 0.122,
-     "goalAssists": 0.1
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "José Gayà",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5262,
-     "foulsCommitted": 1.075,
-     "foulsSuffered": 0.841,
-     "yellowCards": 0.203,
-     "totalShots": 0.568,
-     "shotsOnTarget": 0.154,
-     "totalGoals": 0.027,
-     "goalAssists": 0.074
-    },
-    {
-     "jugador": "Pablo Maffeo",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5087,
-     "foulsCommitted": 1.069,
-     "foulsSuffered": 1.128,
-     "yellowCards": 0.305,
-     "totalShots": 0.423,
-     "shotsOnTarget": 0.099,
-     "totalGoals": 0.026,
-     "goalAssists": 0.078
-    },
-    {
-     "jugador": "Luis Rioja",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4474,
-     "foulsCommitted": 0.571,
-     "foulsSuffered": 0.986,
-     "yellowCards": 0.14,
-     "totalShots": 1.232,
-     "shotsOnTarget": 0.306,
-     "totalGoals": 0.125,
-     "goalAssists": 0.127
-    }
-   ],
-   "intensidad_faltas": 5.267,
-   "riesgo_tarjeta": 1.257
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Martín Satriano",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2063,
-     "foulsCommitted": 1.389,
-     "foulsSuffered": 1.949,
-     "yellowCards": 0.172,
-     "totalShots": 1.936,
-     "shotsOnTarget": 0.654,
-     "totalGoals": 0.277,
-     "goalAssists": 0.113
-    },
-    {
-     "jugador": "Johan Mojica",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4847,
-     "foulsCommitted": 0.867,
-     "foulsSuffered": 1.125,
-     "yellowCards": 0.227,
-     "totalShots": 0.655,
-     "shotsOnTarget": 0.094,
-     "totalGoals": 0.019,
-     "goalAssists": 0.091
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Arnau Martínez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 4261,
-     "foulsCommitted": 0.854,
-     "foulsSuffered": 1.138,
-     "yellowCards": 0.196,
-     "totalShots": 0.602,
-     "shotsOnTarget": 0.146,
-     "totalGoals": 0.055,
-     "goalAssists": 0.088
-    }
-   ],
-   "intensidad_faltas": 2.624,
-   "riesgo_tarjeta": 0.603
-  },
-  {
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
@@ -680,36 +563,22 @@
    ],
    "defensores": [
     {
-     "jugador": "Ramón Terrats",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2682,
-     "foulsCommitted": 1.249,
-     "foulsSuffered": 1.94,
-     "yellowCards": 0.209,
-     "totalShots": 1.592,
-     "shotsOnTarget": 0.457,
-     "totalGoals": 0.122,
-     "goalAssists": 0.1
-    },
-    {
      "jugador": "Andrés García",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 813,
-     "foulsCommitted": 0.936,
-     "foulsSuffered": 0.553,
-     "yellowCards": 0.084,
-     "totalShots": 0.694,
-     "shotsOnTarget": 0.181,
-     "totalGoals": 0.013,
-     "goalAssists": 0.086
+     "minutos_ponderados": 891,
+     "foulsCommitted": 1.008,
+     "foulsSuffered": 0.517,
+     "yellowCards": 0.147,
+     "totalShots": 0.713,
+     "shotsOnTarget": 0.169,
+     "totalGoals": 0.012,
+     "goalAssists": 0.08
     }
    ],
-   "intensidad_faltas": 2.154,
-   "riesgo_tarjeta": 0.289
+   "intensidad_faltas": 0.994,
+   "riesgo_tarjeta": 0.145
   }
  ],
  "jugadores_clave": {
@@ -720,42 +589,42 @@
      "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 4727,
-     "foulsCommitted": 1.774,
-     "foulsSuffered": 2.09,
-     "yellowCards": 0.213,
-     "totalShots": 2.313,
-     "shotsOnTarget": 0.782,
-     "totalGoals": 0.363,
-     "goalAssists": 0.099
+     "minutos_ponderados": 4726,
+     "foulsCommitted": 1.767,
+     "foulsSuffered": 2.096,
+     "yellowCards": 0.211,
+     "totalShots": 2.299,
+     "shotsOnTarget": 0.789,
+     "totalGoals": 0.358,
+     "goalAssists": 0.098
     },
     {
      "jugador": "Martín Satriano",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2063,
-     "foulsCommitted": 1.389,
-     "foulsSuffered": 1.949,
-     "yellowCards": 0.172,
-     "totalShots": 1.936,
-     "shotsOnTarget": 0.654,
-     "totalGoals": 0.277,
-     "goalAssists": 0.113
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2122,
+     "foulsCommitted": 1.384,
+     "foulsSuffered": 1.907,
+     "yellowCards": 0.189,
+     "totalShots": 2.206,
+     "shotsOnTarget": 0.724,
+     "totalGoals": 0.304,
+     "goalAssists": 0.114
     },
     {
      "jugador": "Ramón Terrats",
-     "pos": "RM",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2682,
-     "foulsCommitted": 1.249,
+     "banda": "C",
+     "minutos_ponderados": 2732,
+     "foulsCommitted": 1.271,
      "foulsSuffered": 1.94,
-     "yellowCards": 0.209,
-     "totalShots": 1.592,
-     "shotsOnTarget": 0.457,
-     "totalGoals": 0.122,
-     "goalAssists": 0.1
+     "yellowCards": 0.203,
+     "totalShots": 1.546,
+     "shotsOnTarget": 0.444,
+     "totalGoals": 0.118,
+     "goalAssists": 0.097
     }
    ],
    "provocan_faltas": [
@@ -764,28 +633,28 @@
      "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 4727,
-     "foulsCommitted": 1.774,
-     "foulsSuffered": 2.09,
-     "yellowCards": 0.213,
-     "totalShots": 2.313,
-     "shotsOnTarget": 0.782,
-     "totalGoals": 0.363,
-     "goalAssists": 0.099
+     "minutos_ponderados": 4726,
+     "foulsCommitted": 1.767,
+     "foulsSuffered": 2.096,
+     "yellowCards": 0.211,
+     "totalShots": 2.299,
+     "shotsOnTarget": 0.789,
+     "totalGoals": 0.358,
+     "goalAssists": 0.098
     },
     {
-     "jugador": "Martín Satriano",
-     "pos": "LM",
+     "jugador": "Ramón Terrats",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2063,
-     "foulsCommitted": 1.389,
-     "foulsSuffered": 1.949,
-     "yellowCards": 0.172,
-     "totalShots": 1.936,
-     "shotsOnTarget": 0.654,
-     "totalGoals": 0.277,
-     "goalAssists": 0.113
+     "banda": "C",
+     "minutos_ponderados": 2732,
+     "foulsCommitted": 1.271,
+     "foulsSuffered": 1.94,
+     "yellowCards": 0.203,
+     "totalShots": 1.546,
+     "shotsOnTarget": 0.444,
+     "totalGoals": 0.118,
+     "goalAssists": 0.097
     }
    ],
    "candidatos_tarjeta": [
@@ -794,42 +663,42 @@
      "pos": "CM-L",
      "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 2761,
-     "foulsCommitted": 2.686,
-     "foulsSuffered": 1.693,
-     "yellowCards": 0.431,
-     "totalShots": 1.207,
-     "shotsOnTarget": 0.371,
-     "totalGoals": 0.047,
-     "goalAssists": 0.047
+     "minutos_ponderados": 2789,
+     "foulsCommitted": 2.681,
+     "foulsSuffered": 1.656,
+     "yellowCards": 0.421,
+     "totalShots": 1.209,
+     "shotsOnTarget": 0.363,
+     "totalGoals": 0.046,
+     "goalAssists": 0.046
+    },
+    {
+     "jugador": "Djené",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 5315,
+     "foulsCommitted": 1.309,
+     "foulsSuffered": 0.949,
+     "yellowCards": 0.343,
+     "totalShots": 0.166,
+     "shotsOnTarget": 0.015,
+     "totalGoals": 0.003,
+     "goalAssists": 0.009
     },
     {
      "jugador": "Nemanja Gudelj",
-     "pos": "DM",
-     "grupo": "MED",
+     "pos": "CD",
+     "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 4623,
-     "foulsCommitted": 1.468,
-     "foulsSuffered": 0.556,
-     "yellowCards": 0.343,
-     "totalShots": 1.074,
-     "shotsOnTarget": 0.214,
-     "totalGoals": 0.055,
-     "goalAssists": 0.026
-    },
-    {
-     "jugador": "Francho Serrano",
-     "pos": "CM-L",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 600,
-     "foulsCommitted": 1.187,
-     "foulsSuffered": 0.945,
-     "yellowCards": 0.268,
-     "totalShots": 0.909,
-     "shotsOnTarget": 0.236,
-     "totalGoals": 0.045,
-     "goalAssists": 0.126
+     "minutos_ponderados": 4644,
+     "foulsCommitted": 1.442,
+     "foulsSuffered": 0.506,
+     "yellowCards": 0.335,
+     "totalShots": 0.994,
+     "shotsOnTarget": 0.189,
+     "totalGoals": 0.048,
+     "goalAssists": 0.02
     }
    ]
   },
@@ -955,45 +824,38 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 23% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
-  "- goles_1a_parte: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 14.5 · ≥10: 87% · ≥12: 73% · ≥14: 56% · ≥16: 39% · ≥18: 24% · ≥20: 14%",
-  "- tiros_visitante: media 10.8 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 50% · ≥12: 40% · ≥13: 31%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 49% · ≥5: 30% · ≥6: 16%",
-  "- corners_local: media 4.8 · ≥2: 93% · ≥3: 82% · ≥4: 68% · ≥5: 51% · ≥6: 36% · ≥7: 23%",
-  "- corners_visitante: media 4.3 · ≥2: 90% · ≥3: 76% · ≥4: 59% · ≥5: 42% · ≥6: 28% · ≥7: 17%",
-  "- corners_total: media 9.1 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 32% · ≥12: 23%",
-  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%",
-  "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
-  "- faltas_total: media 27.8 · ≥23: 82% · ≥25: 71% · ≥27: 58% · ≥29: 44% · ≥31: 31% · ≥33: 21%",
+  "- goles_local: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 0.8 · ≥1: 56% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 14.3 · ≥10: 86% · ≥12: 72% · ≥14: 55% · ≥16: 37% · ≥18: 23% · ≥20: 13%",
+  "- tiros_visitante: media 10.7 · ≥8: 78% · ≥9: 69% · ≥10: 59% · ≥11: 49% · ≥12: 39% · ≥13: 30%",
+  "- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 66% · ≥5: 47% · ≥6: 31% · ≥7: 18%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 50% · ≥5: 31% · ≥6: 17%",
+  "- corners_local: media 4.9 · ≥2: 94% · ≥3: 83% · ≥4: 69% · ≥5: 53% · ≥6: 37% · ≥7: 24%",
+  "- corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 57% · ≥5: 40% · ≥6: 26% · ≥7: 16%",
+  "- corners_total: media 9.1 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 42% · ≥11: 32% · ≥12: 23%",
+  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 20%",
+  "- faltas_total: media 28.1 · ≥24: 78% · ≥26: 66% · ≥28: 53% · ≥30: 39% · ≥32: 27% · ≥34: 18%",
   "- posesion_local: media 45.0 · ≥35: 90% · ≥40: 75% · ≥45: 53% · ≥50: 29% · ≥55: 13% · ≥60: 4%",
-  "- ambos_marcan: 44%",
-  "- resultado: 1 43% · X 29% · 2 28%"
+  "- ambos_marcan: 40%",
+  "- resultado: 1 43% · X 31% · 2 26%"
  ],
  "sanciones": {
   "Getafe": {
-   "sancionados": [
-    {
-     "jugador": "Djené",
-     "motivo": "roja (al menos 1 partido)",
-     "titularidades": 1.0,
-     "pos": "CD-R"
-    }
-   ],
+   "sancionados": [],
    "apercibidos": [
     {
-     "jugador": "Ramón Terrats",
+     "jugador": "Mario Martín",
      "amarillas": 4,
      "titularidades": 0.9
     },
     {
-     "jugador": "Mario Martín",
+     "jugador": "Ramón Terrats",
      "amarillas": 4,
-     "titularidades": 0.8888888888888888
+     "titularidades": 0.9
     }
    ]
   },
@@ -1039,27 +901,41 @@
     ]
    },
    {
-    "fecha": "2026-11-30",
-    "titular": "Las reacciones de Dani Carvajal y Marcos Llorente a la victoria del PP y la salida de Pedro Sánchez",
+    "fecha": "2026-12-02",
+    "titular": "El metro de Madrid homenajea al Getafe con una de sus estaciones",
     "señales": []
    },
    {
-    "fecha": "2026-11-30",
-    "titular": "Espanyol - Getafe: Choque de estilos y estados",
+    "fecha": "2026-12-02",
+    "titular": "El Ávila mide su ilusión a un Getafe en horas bajas",
     "señales": []
    },
    {
-    "fecha": "2026-11-29",
-    "titular": "Bordalás: “Nuestro pensamiento es darle la vuelta a la situación”",
+    "fecha": "2026-12-02",
+    "titular": "Bordalás: “Creerte que eres superior sin demostrarlo en el campo es un error”",
     "señales": []
    },
    {
-    "fecha": "2026-11-27",
-    "titular": "Roberto Gómez, tras el tropiezo de los españoles en Europa: \"Eso habla de la debilidad de LaLiga\"",
+    "fecha": "2026-12-02",
+    "titular": "Los Espartales - Coliseum ya es una realidad",
     "señales": []
    }
   ],
   "Valencia": [
+   {
+    "fecha": "2026-12-03",
+    "titular": "El Valencia busca romper la maldición de La Victoria casi 80 años después",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "El Valencia más raquítico de la historia",
+    "señales": [
+     "lesión"
+    ]
+   },
    {
     "fecha": "2026-11-28",
     "titular": "Sato vuelve a quedarse fuera de una convocatoria de Javier Aguirre",
@@ -1068,32 +944,18 @@
     ]
    },
    {
-    "fecha": "2026-11-26",
-    "titular": "Sadiq sobre Aguirre: \"Me dijo vas a salir, vas a marcar y vas a venir a abrazarme...\"",
-    "señales": [
-     "entrenador"
-    ]
-   },
-   {
-    "fecha": "2026-11-24",
-    "titular": "El Levante blinda el acceso al derbi y premia a sus aficionados con descuentos de hasta el 35 %",
-    "señales": [
-     "rotaciones"
-    ]
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Arrasate, sobre el gol anulado a Osasuna: \"Es mano, por centímetros; mala suerte\"",
+    "fecha": "2026-12-03",
+    "titular": "Real Jaén – Valencia | Moha Keita: \"De niño jugaba en la calle y regateaba entre piedras\"",
     "señales": []
    },
    {
-    "fecha": "2026-11-29",
-    "titular": "Hugo Duro se pone serio tras la peineta a Aguirre: \"Daré todo en los ratitos que me dé el míster\"",
+    "fecha": "2026-12-02",
+    "titular": "Compra tus entradas para el Valencia CF vs RCD Espanyol",
     "señales": []
    },
    {
-    "fecha": "2026-11-29",
-    "titular": "Aguirre: \"Hugo me dijo 'sácame y meto un gol y lo celebró con una peineta' y lo hizo\"",
+    "fecha": "2026-12-02",
+    "titular": "Javier Aguirre advierte del potencial del Jaén tras las sorpresas del martes: \"Me pone mucho la Copa, vamos prevenidos\"",
     "señales": []
    }
   ]
@@ -1104,6 +966,8 @@
   "2026-11-29 · Celta de Vigo - Villarreal: Tesis de volumen (tiros, córners, posesión) de un equipo en partidos igualados: no pasar de ~60 % de confianza. Dependen del marcador: si ese equipo se adelanta pronto, juega por detrás del balón y su volumen cae (Villarreal, 0-1 de penalti en el 3': 5 tiros y 2 córners frente a 11 y 4 esperados).",
   "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
-  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas."
- ]
+  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
+  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Getafe\n- **Ataque organizado**: posesión 37 % (muy bajo); precisión de pase 71 % (muy bajo); juego directo (balón largo) 22 % (muy alto); centros por partido 16,8 (medio); tiros por partido 10,4 (bajo); xG por partido 0,85 (muy bajo); calidad de sus ocasiones (xG por tiro) 0,08 (muy bajo); tiros desde dentro del área 54 % (muy bajo); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 45 % (muy alto)\n- **Defensa organizada**: tiros que concede 14,8 (alto); xG que concede 1,63 (alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 14,2 (muy alto); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 1,8 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,8 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)\n- **Balón parado**: tiros a balón parado 1,7 (alto); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 1,8 (alto); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,4/11,7, empatando 11,5/12,5, perdiendo 8,5/14,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −5,1, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Valencia\n- **Ataque organizado**: posesión 43 % (bajo); precisión de pase 80 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 15,0 (bajo); tiros por partido 10,5 (bajo); xG por partido 1,04 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 63 % (medio); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 37 % (medio)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,51 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,2 (alto); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 2,2 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,4 (medio); xG a balón parado 0,13 (bajo); tiros a balón parado que concede 2,2 (muy alto); córners a favor 4,1 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,0/18,0, empatando 9,7/13,1, perdiendo 13,6/15,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,9, encajados −3,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Getafe ~46 %; tiros esperados Getafe 14,3 · Valencia 10,8.\n- Marca primero el Getafe (51 %): Tendría mucho ganado (el Getafe gana 7 de cada 10 veces), pero el Valencia empata o remonta en el 27 % de los casos. El Valencia aprieta cuando pierde: un 16 % más de peligro.\n- Marca primero el Valencia (35 %): Tendría mucho ganado (el Valencia gana 6 de cada 10 veces), pero el Getafe empata o remonta en el 42 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 35 % menos de peligro. El Getafe aprieta cuando pierde: un 17 % más de peligro.\n- Sin goles (14 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Getafe: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 67 % · ≥3: 45 % | tiros_balon_parado_local: media 1,9 · ≥1: 82 % · ≥2: 53 % · ≥3: 29 % | tiros_contraataque_local: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 68 % · ≥6: 38 % | tiros_local: media 14,3 · ≥12: 68 % · ≥14: 53 % · ≥16: 38 % | xg_local: 1,22\n- Valencia: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 25 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 74 % · ≥2: 41 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,14\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
 }

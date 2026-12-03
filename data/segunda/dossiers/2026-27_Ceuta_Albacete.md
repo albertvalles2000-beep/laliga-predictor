@@ -2,9 +2,9 @@
 Árbitro: Germán Cid Camacho (5.7 tarjetas y 26.2 faltas por partido, 62% victorias locales, 67 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 33% / 26% / 41% · solo modelo (sin cuotas): 34% / 24% / 42%
-- +2,5: 53% · ambos marcan: 58%
-- Córners esperados [5.367526671823571, 4.367478070249893] · tarjetas [2.842887130632802, 3.0168356365066358] · faltas totales 28.466006362746835 · tiros [16.962079208499834, 11.13305243751569]
+- 1X2 final: 33% / 25% / 42% · solo modelo (sin cuotas): 33% / 25% / 42%
+- +2,5: 54% · ambos marcan: 59%
+- Córners esperados [5.638955739916336, 4.341668543499963] · tarjetas [3.017492993010675, 2.9089412775795846] · faltas totales 28.342601471012884 · tiros [17.242691158113647, 11.285078424499106]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Ceuta": {"puntos_sobre_ascenso_directo": -29.0, "puntos_sobre_playoff": -22.0, "puntos_sobre_descenso": -9.0, "jornadas_restantes": 26.0}, "Albacete": {"puntos_sobre_ascenso_directo": -18.0, "puntos_sobre_playoff": -11.0, "puntos_sobre_descenso": 2.0, "jornadas_restantes": 26.0}}
 ## Calendario y viaje
-- {"Ceuta": {"dias_descanso": 7.1875, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 210.47868983981866}, "Albacete": {"dias_descanso": 4.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 403.3577415939118}} · viaje visitante 461.15191792558244 km
+- {"Ceuta": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 210.47868983981866}, "Albacete": {"dias_descanso": 4.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 403.3577415939118}} · viaje visitante 461.15191792558244 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 15.8, 'lluvia_mm': 0.2, 'viento_kmh': 9.4}
 
 ## Estilo (media liga entre paréntesis)
 - Ceuta: posesión 52 % (49 %) · pases 411 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,0 · despejes 17,2 · faltas 14,7 · concede: tiros 13,5, córners 3,4, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Ceuta ~57 %; tiros esperados Ceuta 17,0 · Albacete 11,4.
+- Arranque: posesión esperada de Ceuta ~57 %; tiros esperados Ceuta 17,1 · Albacete 11,4.
 - Marca primero el Ceuta (41 %): Tendría mucho ganado (el Ceuta gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 44 % de los casos. Por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro.
 - Marca primero el Albacete (55 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Ceuta empata o remonta en el 37 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 44 % menos de peligro. El Ceuta aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Ceuta: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 36 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %
-- Albacete: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 11,4 · ≥9: 72 % · ≥11: 54 % · ≥13: 37 %
+- Ceuta: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 17,1 · ≥15: 64 % · ≥17: 50 % · ≥19: 38 %
+- Albacete: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 11,4 · ≥9: 73 % · ≥11: 55 % · ≥13: 37 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Ceuta': '4-2-3-1', 'Albacete': '4-4-2'}
 - Ceuta: Kuki Zalazar (AM), Carlos Hernández (CD-R), Marino Illescas (LM), Yann Bodiger (CD-L), Guillermo (G), Alejandro Meléndez (RM), Matos (LB), Edgar Sevikyan (AM-R), Jordi Escobar (F), Alex Petxarromán (RB), Cedric Teguia (AM-L)
@@ -65,24 +65,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.4 · ≥1: 77% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.0 · ≥12: 87% · ≥14: 75% · ≥16: 60% · ≥18: 43% · ≥20: 29% · ≥22: 17%
-- tiros_visitante: media 11.1 · ≥9: 74% · ≥10: 64% · ≥11: 54% · ≥12: 43% · ≥13: 34% · ≥14: 26%
-- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%
-- tiros_puerta_visitante: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 40% · ≥6: 24% · ≥7: 13%
-- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
-- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 79% · ≥4: 61% · ≥5: 44% · ≥6: 28% · ≥7: 17%
-- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 28%
-- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 53% · ≥7: 37% · ≥8: 24%
-- faltas_total: media 28.5 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%
-- posesion_local: media 53.6 · ≥43: 93% · ≥48: 79% · ≥53: 56% · ≥58: 30% · ≥63: 12% · ≥68: 3%
-- ambos_marcan: 58%
-- resultado: 1 33% · X 26% · 2 41%
+- goles_local: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 17.2 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 38% · ≥21: 24% · ≥23: 14%
+- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%
+- tiros_puerta_local: media 5.0 · ≥2: 96% · ≥3: 88% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%
+- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
+- corners_local: media 5.6 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 48% · ≥7: 34% · ≥8: 22%
+- corners_visitante: media 4.3 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 43% · ≥6: 28% · ≥7: 17%
+- corners_total: media 10.0 · ≥7: 85% · ≥8: 75% · ≥9: 65% · ≥10: 53% · ≥11: 41% · ≥12: 31%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
+- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%
+- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 54% · ≥7: 38% · ≥8: 25%
+- faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%
+- posesion_local: media 54.4 · ≥44: 92% · ≥49: 78% · ≥54: 55% · ≥59: 29% · ≥64: 12% · ≥69: 3%
+- ambos_marcan: 59%
+- resultado: 1 33% · X 25% · 2 42%
 
 ## Cara a cara
 - 2025-10-12 Albacete 0-0 Ceuta | 2026-05-30 Ceuta 1-0 Albacete
