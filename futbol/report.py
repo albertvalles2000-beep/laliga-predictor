@@ -5178,13 +5178,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         pass
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", "Una apuesta recomendada para cada partido y lo más seguro de cada uno, con su cuota estimada.", c_a)
     c_t = []
+    _pv = lambda v: ("&gt;99" if v >= 0.995 else f"{100 * v:.0f}") + "<small>%</small>"   # nunca un 100 % que no es seguro
     if sim is not None and not sim.empty:
         S_ = sim.sort_values("campeon", ascending=False)
-        c_t.append((f"{100 * S_.campeon.iloc[0]:.0f}<small>%</small>", f"{S_.equipo.iloc[0]}, campeón"))
+        c_t.append((_pv(S_.campeon.iloc[0]), f"{S_.equipo.iloc[0]}, campeón"))
         if S_.campeon.iloc[1] >= 0.005:
-            c_t.append((f"{100 * S_.campeon.iloc[1]:.0f}<small>%</small>", f"{S_.equipo.iloc[1]}, campeón"))
+            c_t.append((_pv(S_.campeon.iloc[1]), f"{S_.equipo.iloc[1]}, campeón"))
         D_ = sim.sort_values("descenso", ascending=False)
-        c_t.append((f"{100 * D_.descenso.iloc[0]:.0f}<small>%</small>", f"{D_.equipo.iloc[0]}, descenso"))
+        c_t.append((_pv(D_.descenso.iloc[0]), f"{D_.equipo.iloc[0]}, descenso"))
     st_temporada = vstage(temp_n, "La <b>temporada</b>", "Cómo puede acabar la liga, la carrera por arriba y quién llega en mejor forma.", c_t)
     st_est = vstage(temp_n, "Las <b>estadísticas</b>", "Todo lo que ha pasado esta temporada: jugadores, porteros y equipos, para ordenar y filtrar.",
                     est_cifras(matches), wide=True)
