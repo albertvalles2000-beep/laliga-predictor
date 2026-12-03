@@ -4699,7 +4699,7 @@ JS = r"""
       home.hidden = false;
       const views = document.querySelectorAll(".view");
       let v = id.startsWith("v-") ? id.slice(2) : (window.__lastView || "jornada");
-      if (["modelo", "lectura", "resultados"].includes(v)) v = "interno";   // Resultados y Lectura viven ahora en Interno
+      if (["modelo", "lectura", "resultados", "archivo"].includes(v)) v = "interno";   // Resultados, Lectura y Archivo viven ahora en Interno
       if (![...views].some(x => x.dataset.view === v)) v = "jornada";
       if (id && !id.startsWith("v-") && id !== "inicio") {      // ancla dentro de una vista
         const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
@@ -5057,7 +5057,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
 <div class="wrap">
 <div id="inicio">
 
@@ -5095,8 +5095,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 {f"""<div class="view" data-view="interno" hidden>
   <div class="jh"><h1>Interno</h1></div>
-  <p class="note int-note">Solo para nosotros: resultados, lectura, porcentajes y pruebas con temporadas pasadas. No sale en la versión pública.</p>
-  <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a></nav>
+  <p class="note int-note">Solo para nosotros: resultados, lectura, porcentajes, pruebas con temporadas pasadas y el archivo. No sale en la versión pública.</p>
+  <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a><a href="#int-archivo">Archivo</a></nav>
   <div class="jh jh2" id="int-resultados"><h1>Resultados</h1></div>
   {resultados_html(_R, res.get("autopsy"), det)}
   <div class="jh jh2" id="int-lectura"><h1>¿Leemos bien los partidos?</h1></div>
@@ -5105,10 +5105,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {modelo_html(groups, cal, allp, matches, bt)}
   <div class="jh jh2" id="int-historico"><h1>Temporadas pasadas</h1></div>
   {historico_html()}
-</div>""" if config.INTERNO else ""}
-
-<div class="view" data-view="archivo" hidden>
-  <div class="pagehead"><div><span class="eyebrow">Desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}</span><h1>Archivo</h1></div></div>
+  <div class="jh jh2" id="int-archivo"><h1>Archivo desde {config.FIRST_BACKTEST_SEASON}-{(config.FIRST_BACKTEST_SEASON + 1) % 100:02d}</h1></div>
   <section id="archivo-sec">
     <p class="note">Cualquier partido: cómo esperábamos que fuera, cómo fue y cada pronóstico con acierto o fallo.
     Los anteriores a la era en vivo son simulaciones con la información previa a cada partido.</p>
@@ -5118,7 +5115,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     </div>
     <div id="arch-list" class="mlist"></div>
   </section>
-</div>
+</div>""" if config.INTERNO else ""}
+
 
 </div>
 {details_html}
