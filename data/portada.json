@@ -227,6 +227,34 @@
     0.12864244681976447
    ],
    "otra": 16
+  },
+  {
+   "home": "Atlético de Madrid",
+   "away": "Valencia",
+   "mid": "2026-27_AtléticodeMadrid_Valencia",
+   "sid": "p-2026-27-atleticodemadrid-valencia",
+   "ko": "2026-12-13 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.7485994570665611,
+    0.1665169102795755,
+    0.08488363265386334
+   ],
+   "otra": 16
+  },
+  {
+   "home": "Deportivo",
+   "away": "Athletic Club",
+   "mid": "2026-27_Deportivo_AthleticClub",
+   "sid": "p-2026-27-deportivo-athleticclub",
+   "ko": "2026-12-13 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.33479412452470286,
+    0.26149394806299553,
+    0.4037119274123015
+   ],
+   "otra": 16
   }
  ],
  "prev": [
@@ -404,6 +432,22 @@
   "sid": "p-2026-27-athleticclub-realmadrid",
   "porque": "El Madrid parte como favorito: gana en el 64 % de nuestras simulaciones y el Athletic, en el 16 %.",
   "nivel": "Probable"
+ },
+ "apuestas": {
+  "vivo": {
+   "n": 2,
+   "w": 1
+  },
+  "prueba": {
+   "partido2": {
+    "n": 4315,
+    "w": 1992
+   },
+   "recomendada": {
+    "n": 4117,
+    "w": 2519
+   }
+  }
  },
  "table": [
   {
@@ -639,21 +683,5 @@
    "pid": "310452"
   }
  ],
- "updated": "2026-12-03T10:13:32.295229+01:00",
- "apuestas": {
-  "vivo": {
-   "n": 2,
-   "w": 1
-  },
-  "prueba": {
-   "partido2": {
-    "n": 4315,
-    "w": 1992
-   },
-   "recomendada": {
-    "n": 4117,
-    "w": 2519
-   }
-  }
- }
+ "updated": "2026-12-03T17:52:23.206139+01:00"
 }
