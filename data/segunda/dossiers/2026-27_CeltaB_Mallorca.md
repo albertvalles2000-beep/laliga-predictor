@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 25% / 27% / 48% · solo modelo (sin cuotas): 25% / 27% / 48%
-- +2,5: 44% · ambos marcan: 50%
-- Córners esperados [4.958722502724794, 5.4985070131160425] · tarjetas [3.0003713866239443, 3.002028806970804] · faltas totales 29.038808219500336 · tiros [12.68051084663685, 13.70732169186427]
+- 1X2 final: 28% / 28% / 44% · solo modelo (sin cuotas): 26% / 31% / 44%
+- +2,5: 40% · ambos marcan: 48%
+- Córners esperados [4.900860103955001, 5.033740095137989] · tarjetas [3.0486971088266293, 3.0987193825334467] · faltas totales 29.114285616138275 · tiros [12.85023528275528, 12.955146944368531]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Celta B": {"puntos_sobre_ascenso_directo": -19.0, "puntos_sobre_playoff": -12.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 26.0}, "Mallorca": {"puntos_sobre_ascenso_directo": -9.0, "puntos_sobre_playoff": -2.0, "puntos_sobre_descenso": 11.0, "jornadas_restantes": 27.0}}
 ## Calendario y viaje
-- {"Celta B": {"dias_descanso": 5.729166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 266.1611687800351}, "Mallorca": {"dias_descanso": 6.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 999.7600172876511 km
+- {"Celta B": {"dias_descanso": 5.729166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 266.1611687800351}, "Mallorca": {"dias_descanso": 3.7083333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 549.1971741934101}} · viaje visitante 999.7600172876511 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 15.5, 'lluvia_mm': 0.0, 'viento_kmh': 2.7}
 
 ## Estilo (media liga entre paréntesis)
 - Celta B: posesión 48 % (49 %) · pases 412 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 27,0 · faltas 13,5 · concede: tiros 14,1, córners 6,4, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Celta B ~45 %; tiros esperados Celta B 12,9 · Mallorca 13,3.
-- Marca primero el Celta B (35 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (50 %). Por delante, el Celta B suele echarse atrás y genera un 22 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Mallorca (57 %): Tendría mucho ganado (el Mallorca gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 28 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 31 % menos de peligro. El Celta B aprieta cuando pierde: un 21 % más de peligro.
-- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Celta B ~47 %; tiros esperados Celta B 13,0 · Mallorca 13,0.
+- Marca primero el Celta B (38 %): Ni así está hecho: el Mallorca empata o remonta casi la mitad de las veces (45 %). Por delante, el Celta B suele echarse atrás y genera un 22 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Mallorca (53 %): Tendría mucho ganado (el Mallorca gana 7 de cada 10 veces), pero el Celta B empata o remonta en el 30 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 31 % menos de peligro. El Celta B aprieta cuando pierde: un 21 % más de peligro.
+- Sin goles (9 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Celta B: corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %
-- Mallorca: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 53 % · ≥15: 37 %
+- Celta B: corners_local: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 13,0 · ≥10: 75 % · ≥12: 59 % · ≥14: 42 %
+- Mallorca: corners_visitante: media 5,1 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_visitante: media 13,0 · ≥10: 75 % · ≥12: 59 % · ≥14: 42 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Celta B': '3-4-3', 'Mallorca': '4-4-2'}
 - Celta B: Coke Carrillo (G), Alvaro Marin (F), Adrià Capdevila (CM-R), Óscar Marcos (CF-L), Ángel Arcos (CF-L), Enrique Ribes (CD), Joel Lopez Salguero (CD-L), Frank Germain Jonathan Miller (RM), Anxo Rodríguez (CD-R), Pablo Meixús (CM-L), Aldrine Kibet (CF-R)
@@ -64,29 +64,31 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.0 · ≥1: 61% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%
-- goles_1a_parte: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 12.7 · ≥8: 91% · ≥10: 78% · ≥12: 59% · ≥14: 40% · ≥16: 23% · ≥18: 12%
-- tiros_visitante: media 13.7 · ≥9: 89% · ≥11: 75% · ≥13: 58% · ≥15: 40% · ≥17: 25% · ≥19: 14%
-- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
-- tiros_puerta_visitante: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 72% · ≥5: 54% · ≥6: 36% · ≥7: 22%
-- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%
-- corners_visitante: media 5.5 · ≥3: 89% · ≥4: 77% · ≥5: 62% · ≥6: 46% · ≥7: 32% · ≥8: 21%
-- corners_total: media 10.5 · ≥8: 79% · ≥9: 69% · ≥10: 58% · ≥11: 47% · ≥12: 36% · ≥13: 27%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%
-- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
-- tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 55% · ≥7: 39% · ≥8: 26% · ≥9: 15%
-- faltas_total: media 29.0 · ≥25: 80% · ≥27: 67% · ≥29: 53% · ≥31: 38% · ≥33: 25% · ≥35: 16%
-- posesion_local: media 44.4 · ≥34: 92% · ≥39: 78% · ≥44: 55% · ≥49: 30% · ≥54: 12% · ≥59: 3%
-- ambos_marcan: 50%
-- resultado: 1 25% · X 27% · 2 48%
+- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.2 · ≥1: 89% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- tiros_local: media 12.9 · ≥8: 91% · ≥10: 79% · ≥12: 61% · ≥14: 41% · ≥16: 25% · ≥18: 13%
+- tiros_visitante: media 13.0 · ≥8: 91% · ≥10: 78% · ≥12: 61% · ≥14: 42% · ≥16: 26% · ≥18: 14%
+- tiros_puerta_local: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%
+- tiros_puerta_visitante: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%
+- corners_local: media 4.9 · ≥2: 94% · ≥3: 85% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 24%
+- corners_visitante: media 5.0 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 16%
+- corners_total: media 9.9 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 52% · ≥11: 41% · ≥12: 31%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%
+- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 82% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 42% · ≥8: 28% · ≥9: 17%
+- faltas_total: media 29.1 · ≥25: 80% · ≥27: 68% · ≥29: 53% · ≥31: 39% · ≥33: 26% · ≥35: 16%
+- posesion_local: media 48.2 · ≥38: 92% · ≥43: 77% · ≥48: 54% · ≥53: 29% · ≥58: 11% · ≥63: 3%
+- ambos_marcan: 48%
+- resultado: 1 28% · X 28% · 2 44%
 
 ## Cara a cara
 - 
 
 ## Noticias de la semana
+- Mallorca 2026-12-03 [] Palhinha, ídolo en Brasil e histórico fichaje del Mallorca, muere con 58 años en un accidente de tráfico
+- Mallorca 2026-12-02 [] El Mallorca se la pega en el Cerro del Espino
+- Mallorca 2026-12-02 [] Muere Palhinha, ex del Mallorca e internacional con Brasil, en accidente de tráfico
 - Mallorca 2026-12-01 [] Son Moix pierde la paciencia
 - Mallorca 2026-11-29 [] Mallorca - Castellón: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
-- Mallorca 2026-11-27 [] Luis García se siente fuerte y optimista pese a todo

@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 36% / 29% / 35% · solo modelo (sin cuotas): 36% / 30% / 34%
-- +2,5: 40% · ambos marcan: 49%
-- Córners esperados [5.98499921373971, 3.6681847129074776] · tarjetas [2.994709206975548, 3.1357877270173193] · faltas totales 27.954024778080434 · tiros [15.453051340041007, 11.050597455910205]
+- 1X2 final: 36% / 29% / 35% · solo modelo (sin cuotas): 35% / 32% / 33%
+- +2,5: 40% · ambos marcan: 48%
+- Córners esperados [5.97394025051862, 3.761830375800023] · tarjetas [2.8525802373950384, 2.9421858541262487] · faltas totales 28.22470762243022 · tiros [15.377686587293926, 11.19775582093961]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Sabadell": {"puntos_sobre_ascenso_directo": -14.0, "puntos_sobre_playoff": -7.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 26.0}, "Eibar": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 0.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 27.0}}
 ## Calendario y viaje
-- {"Sabadell": {"dias_descanso": 7.822916666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 511.4173004231747}, "Eibar": {"dias_descanso": 6.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 453.6624083562778}} · viaje visitante 418.2219792385826 km
+- {"Sabadell": {"dias_descanso": 2.84375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 511.4173004231747}, "Eibar": {"dias_descanso": 2.8854166666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 883.6692894470698}} · viaje visitante 418.2219792385826 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 13.6, 'lluvia_mm': 0.0, 'viento_kmh': 2.2}
 
 ## Estilo (media liga entre paréntesis)
 - Sabadell: posesión 45 % (49 %) · pases 337 · precisión 74 % · centros sin dato · juego directo sin dato · entradas 15,3 · despejes 26,3 · faltas 16,9 · concede: tiros 9,9, córners 3,6, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 10,9.
+- Arranque: posesión esperada de Sabadell ~47 %; tiros esperados Sabadell 16,4 · Eibar 11,0.
 - Marca primero el Sabadell (46 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Eibar empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 22 % menos de peligro. El Eibar aprieta cuando pierde: un 21 % más de peligro.
 - Marca primero el Eibar (44 %): Tendría mucho ganado (el Eibar gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 38 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 22 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.
-- Sin goles (10 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.
+- Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 53 % · ≥18: 39 %
-- Eibar: corners_visitante: media 3,6 · ≥1: 95 % · ≥2: 83 % · ≥3: 65 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %
+- Sabadell: corners_local: media 6,0 · ≥4: 78 % · ≥6: 52 % · ≥8: 28 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %
+- Eibar: corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 11,0 · ≥8: 78 % · ≥10: 60 % · ≥12: 41 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sabadell': '4-4-2', 'Eibar': '4-2-3-1'}
 - Sabadell: Diego Fuoli (G), Ton Ripoll (RM), Joel Priego (CM-L), Óscar Sanz (CD-R), Ángel Baena (CF-L), Edgar González (CD), Pere Pons (CM-R), Quadri Liameed (CM-R), Gerard Fornés (CD-L), Yanis Rahmani (CF-R), Urri (CM-R)
@@ -66,21 +66,21 @@
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 19% · ≥5: 8% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 24% · ≥21: 14%
-- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%
-- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 57% · ≥6: 40% · ≥7: 25% · ≥8: 14%
-- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
-- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 27%
-- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 49% · ≥5: 31% · ≥6: 18%
-- corners_total: media 9.7 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 28%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%
-- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
-- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 41% · ≥8: 27% · ≥9: 17%
-- faltas_total: media 28.0 · ≥23: 85% · ≥25: 74% · ≥27: 60% · ≥29: 45% · ≥31: 31% · ≥33: 19%
-- posesion_local: media 43.6 · ≥33: 93% · ≥38: 79% · ≥43: 56% · ≥48: 30% · ≥53: 12% · ≥58: 3%
-- ambos_marcan: 49%
+- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 13%
+- tiros_visitante: media 11.2 · ≥9: 74% · ≥10: 65% · ≥11: 54% · ≥12: 44% · ≥13: 35% · ≥14: 26%
+- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 39% · ≥7: 25% · ≥8: 14%
+- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 19%
+- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 26%
+- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 51% · ≥5: 33% · ≥6: 19%
+- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 29%
+- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%
+- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%
+- faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%
+- posesion_local: media 44.2 · ≥34: 92% · ≥39: 77% · ≥44: 54% · ≥49: 29% · ≥54: 11% · ≥59: 3%
+- ambos_marcan: 48%
 - resultado: 1 36% · X 29% · 2 35%
 
 ## Cara a cara
@@ -88,8 +88,9 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 
 ## Noticias de la semana
 - Sabadell 2026-12-01 ['regreso'] El Sabadell no recupera efectivos para recibir al Sporting
+- Sabadell 2026-12-02 [] Sabadell - Sporting, en imágenes
+- Sabadell 2026-12-02 [] 0-3: El Sabadell se enfría y se despide de la Copa
 - Sabadell 2026-12-02 [] El Sabadell busca otra noche de Copa para el recuerdo
 - Sabadell 2026-12-01 [] El Sporting espera un Sabadell "sumamente exigente" en la Nova Creu Alta
-- Sabadell 2026-11-30 [] Gioacchini renovará con el Sabadell esta semana
-- Sabadell 2026-11-30 [] Relevo en la dirección general del CE Sabadell
+- Eibar 2026-12-02 [] 3-0: El Sant Andreu, a dieciseisavos por la puerta grande tras golear al Eibar
 - Eibar 2026-12-02 [] El Sant Andreu recibe al Eibar mirando a la siguiente ronda

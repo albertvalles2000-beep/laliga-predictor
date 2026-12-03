@@ -4,7 +4,7 @@
   "local": "Atlético de Madrid",
   "visitante": "Real Betis",
   "fecha": "2026-12-06",
-  "hora_uk": null,
+  "hora_uk": "20:00",
   "jornada": 15.0,
   "estadio": null,
   "arbitro": null,
@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.601427515995231,
-   0.20549610983309627,
-   0.19307637417167253
+   0.6016173992220952,
+   0.20938709462244612,
+   0.18899550615545854
   ],
-  "mas_2_5": 0.6293467283303219,
-  "ambos_marcan": 0.6223449849177468,
+  "mas_2_5": 0.6034157484247081,
+  "ambos_marcan": 0.5995962297539963,
   "corners_esperados": [
-   6.348199768841293,
-   3.633981193655076
+   6.86233091153207,
+   3.9197967814664683
   ],
   "tarjetas_esperadas": [
-   2.2924436071160197,
-   2.4946242523507824
+   2.2033893610676456,
+   2.3988959746828113
   ],
-  "faltas_esperadas_total": 24.28445286801682,
+  "faltas_esperadas_total": 24.072948807430727,
   "tiros_esperados": [
-   17.273299875768426,
-   11.649461512593719
+   17.245277562360478,
+   12.244350821839289
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.6223414099205624,
-   0.18891232794447255,
-   0.18874626213496515
+   0.6125207109415483,
+   0.1839207543699286,
+   0.2035585346885232
   ]
  },
  "mercado": {
@@ -53,11 +53,11 @@
  },
  "forma": {
   "Atlético de Madrid": [
-   "24/10 vs Deportivo 1-0 G",
    "31/10 en Levante 2-0 G",
    "08/11 vs Barcelona 1-2 P",
    "22/11 en Getafe 3-0 G",
-   "28/11 en Elche 3-2 G"
+   "28/11 en Elche 3-2 G",
+   "02/12 en Barcelona 1-2 P"
   ],
   "Real Betis": [
    "25/10 en Celta de Vigo 0-0 E",
@@ -69,27 +69,27 @@
  },
  "nivel": {
   "elo": [
-   1662.9916397503835,
+   1654.8465456218344,
    1584.2588298405715
   ],
   "tendencia_elo_5": [
-   29.98568654852079,
+   16.586267539646087,
    -10.231091211406465
   ],
   "posicion": [
-   2.0,
+   3.0,
    4.0
   ],
   "puntos_por_partido": [
-   2.4285714285714284,
+   2.2666666666666666,
    1.9285714285714286
   ],
   "goles_favor_10": [
-   2.2,
+   2.0,
    1.6
   ],
   "goles_contra_10": [
-   0.6,
+   0.8,
    1.2
   ],
   "tiros_puerta_10": [
@@ -97,15 +97,15 @@
    6.1
   ],
   "xg_5": [
-   1.98,
-   1.3375000000000001
+   2.2075,
+   1.2120000000000002
   ],
   "xg_contra_5": [
-   1.295,
-   1.27
+   1.08,
+   1.214
   ],
   "eficacia_10": [
-   0.3384615384615385,
+   0.3076923076923077,
    0.26229508196721313
   ]
  },
@@ -114,7 +114,7 @@
    "puntos_sobre_Champions": 7.0,
    "puntos_sobre_Europa": 14.0,
    "puntos_sobre_descenso": 22.0,
-   "jornadas_restantes": 24.0
+   "jornadas_restantes": 23.0
   },
   "Real Betis": {
    "puntos_sobre_Champions": 0.0,
@@ -125,55 +125,55 @@
  },
  "calendario": {
   "Atlético de Madrid": {
-   "dias_descanso": 8.145833333333334,
+   "dias_descanso": 3.9791666666666665,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
-   "km_14_dias": 352.1112187921257
+   "partidos_14_dias": 4.0,
+   "km_14_dias": 868.9383615468015
   },
   "Real Betis": {
-   "dias_descanso": 8.333333333333334,
+   "dias_descanso": 5.0,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
-   "km_14_dias": 2218.8022004288955
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 2368.3112832440115
   }
  },
  "viaje_visitante_km": 390.34745025931863,
  "clima": {
-  "temperatura": 7.3,
+  "temperatura": 7.2,
   "lluvia_mm": 0.0,
-  "viento_kmh": 3.1
+  "viento_kmh": 8.5
  },
  "estilo": {
   "Atlético de Madrid": {
    "propio": {
-    "possessionPct": 55.538,
-    "totalPasses": 578.25,
-    "pass_acc": 0.876,
-    "totalCrosses": 11.771,
-    "long_share": 0.091,
-    "totalTackles": 18.948,
-    "totalClearance": 17.915,
-    "foulsCommitted": 11.572,
-    "wonCorners": 4.925,
-    "totalShots": 15.849,
-    "offsides": 2.819,
-    "interceptions": 9.149
+    "possessionPct": 53.299,
+    "totalPasses": 556.785,
+    "pass_acc": 0.868,
+    "totalCrosses": 11.992,
+    "long_share": 0.096,
+    "totalTackles": 20.758,
+    "totalClearance": 17.03,
+    "foulsCommitted": 11.469,
+    "wonCorners": 5.298,
+    "totalShots": 14.796,
+    "offsides": 2.851,
+    "interceptions": 10.202
    },
    "concede": {
-    "possessionPct": 44.462,
-    "totalPasses": 461.553,
-    "pass_acc": 0.837,
-    "totalCrosses": 14.805,
-    "long_share": 0.108,
-    "totalTackles": 15.517,
-    "totalClearance": 16.905,
-    "foulsCommitted": 11.296,
-    "wonCorners": 3.394,
-    "totalShots": 12.64,
-    "offsides": 0.595,
-    "interceptions": 9.321
+    "possessionPct": 46.701,
+    "totalPasses": 490.073,
+    "pass_acc": 0.846,
+    "totalCrosses": 13.04,
+    "long_share": 0.098,
+    "totalTackles": 15.604,
+    "totalClearance": 19.622,
+    "foulsCommitted": 11.063,
+    "wonCorners": 3.683,
+    "totalShots": 12.705,
+    "offsides": 0.668,
+    "interceptions": 8.723
    }
   },
   "Real Betis": {
@@ -208,19 +208,20 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.102,
-  "totalPasses": 437.469,
+  "possessionPct": 48.968,
+  "totalPasses": 436.87,
   "pass_acc": 0.817,
-  "totalCrosses": 18.031,
-  "long_share": 0.134,
-  "totalTackles": 16.732,
-  "totalClearance": 22.433,
-  "interceptions": 8.657,
-  "foulsCommitted": 12.381,
-  "wonCorners": 4.829,
-  "totalShots": 13.112,
-  "offsides": 1.862
+  "totalCrosses": 17.914,
+  "long_share": 0.133,
+  "totalTackles": 16.758,
+  "totalClearance": 22.437,
+  "interceptions": 8.708,
+  "foulsCommitted": 12.39,
+  "wonCorners": 4.841,
+  "totalShots": 12.973,
+  "offsides": 1.894
  },
+ "estilo_sin_dato": [],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Atlético de Madrid": [
@@ -231,7 +232,7 @@
     "banda": "C",
     "minutos_ponderados": 5982,
     "foulsCommitted": 0.002,
-    "foulsSuffered": 0.091,
+    "foulsSuffered": 0.09,
     "yellowCards": 0.01,
     "totalShots": 0.002,
     "shotsOnTarget": 0.001,
@@ -243,140 +244,140 @@
     "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 2616,
-    "foulsCommitted": 0.522,
-    "foulsSuffered": 0.295,
-    "yellowCards": 0.103,
-    "totalShots": 0.84,
-    "shotsOnTarget": 0.166,
+    "minutos_ponderados": 2667,
+    "foulsCommitted": 0.508,
+    "foulsSuffered": 0.317,
+    "yellowCards": 0.101,
+    "totalShots": 0.815,
+    "shotsOnTarget": 0.161,
     "totalGoals": 0.005,
-    "goalAssists": 0.091
+    "goalAssists": 0.088
    },
    {
     "jugador": "Marcos Llorente",
     "pos": "RB",
     "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 4926,
-    "foulsCommitted": 1.12,
-    "foulsSuffered": 0.664,
-    "yellowCards": 0.175,
-    "totalShots": 0.748,
-    "shotsOnTarget": 0.322,
-    "totalGoals": 0.055,
-    "goalAssists": 0.128
+    "minutos_ponderados": 4942,
+    "foulsCommitted": 1.102,
+    "foulsSuffered": 0.653,
+    "yellowCards": 0.173,
+    "totalShots": 0.735,
+    "shotsOnTarget": 0.316,
+    "totalGoals": 0.054,
+    "goalAssists": 0.126
    },
    {
     "jugador": "Giuliano Simeone",
     "pos": "RM",
     "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 3279,
-    "foulsCommitted": 1.091,
-    "foulsSuffered": 1.688,
-    "yellowCards": 0.149,
-    "totalShots": 1.376,
-    "shotsOnTarget": 0.457,
-    "totalGoals": 0.189,
-    "goalAssists": 0.217
+    "minutos_ponderados": 3320,
+    "foulsCommitted": 1.137,
+    "foulsSuffered": 1.695,
+    "yellowCards": 0.146,
+    "totalShots": 1.367,
+    "shotsOnTarget": 0.47,
+    "totalGoals": 0.184,
+    "goalAssists": 0.211
    },
    {
     "jugador": "Alejandro Grimaldo",
     "pos": "LB",
     "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 1024,
-    "foulsCommitted": 0.955,
-    "foulsSuffered": 0.586,
-    "yellowCards": 0.133,
-    "totalShots": 1.266,
-    "shotsOnTarget": 0.654,
-    "totalGoals": 0.354,
-    "goalAssists": 0.126
+    "minutos_ponderados": 1086,
+    "foulsCommitted": 0.966,
+    "foulsSuffered": 0.616,
+    "yellowCards": 0.127,
+    "totalShots": 1.2,
+    "shotsOnTarget": 0.619,
+    "totalGoals": 0.335,
+    "goalAssists": 0.119
    },
    {
     "jugador": "Álex Baena",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 4008,
-    "foulsCommitted": 1.674,
-    "foulsSuffered": 1.708,
-    "yellowCards": 0.337,
-    "totalShots": 2.243,
-    "shotsOnTarget": 0.699,
-    "totalGoals": 0.231,
-    "goalAssists": 0.293
+    "minutos_ponderados": 4020,
+    "foulsCommitted": 1.646,
+    "foulsSuffered": 1.68,
+    "yellowCards": 0.332,
+    "totalShots": 2.225,
+    "shotsOnTarget": 0.687,
+    "totalGoals": 0.227,
+    "goalAssists": 0.288
    },
    {
     "jugador": "Pablo Barrios",
     "pos": "CM-R",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 3659,
-    "foulsCommitted": 0.96,
-    "foulsSuffered": 1.244,
-    "yellowCards": 0.121,
-    "totalShots": 1.12,
-    "shotsOnTarget": 0.333,
+    "minutos_ponderados": 3657,
+    "foulsCommitted": 0.948,
+    "foulsSuffered": 1.228,
+    "yellowCards": 0.12,
+    "totalShots": 1.106,
+    "shotsOnTarget": 0.329,
     "totalGoals": 0.037,
-    "goalAssists": 0.102
+    "goalAssists": 0.101
    },
    {
     "jugador": "Lee Kang-In",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 3480,
-    "foulsCommitted": 1.49,
-    "foulsSuffered": 2.015,
-    "yellowCards": 0.226,
-    "totalShots": 2.047,
-    "shotsOnTarget": 0.632,
-    "totalGoals": 0.204,
-    "goalAssists": 0.159
-   },
-   {
-    "jugador": "Julián Álvarez",
     "pos": "CF-R",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2967,
-    "foulsCommitted": 0.829,
-    "foulsSuffered": 0.785,
-    "yellowCards": 0.114,
-    "totalShots": 2.863,
-    "shotsOnTarget": 1.342,
-    "totalGoals": 0.43,
-    "goalAssists": 0.243
+    "minutos_ponderados": 3481,
+    "foulsCommitted": 1.492,
+    "foulsSuffered": 2.01,
+    "yellowCards": 0.222,
+    "totalShots": 2.02,
+    "shotsOnTarget": 0.624,
+    "totalGoals": 0.202,
+    "goalAssists": 0.156
    },
    {
-    "jugador": "Morten Hjulmand",
-    "pos": "CM-L",
-    "grupo": "MED",
+    "jugador": "Julián Álvarez",
+    "pos": "CF-L",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 623,
-    "foulsCommitted": 1.0,
-    "foulsSuffered": 1.61,
-    "yellowCards": 0.34,
-    "totalShots": 1.121,
-    "shotsOnTarget": 0.156,
-    "totalGoals": 0.044,
-    "goalAssists": 0.045
+    "minutos_ponderados": 3012,
+    "foulsCommitted": 0.808,
+    "foulsSuffered": 0.766,
+    "yellowCards": 0.111,
+    "totalShots": 2.866,
+    "shotsOnTarget": 1.333,
+    "totalGoals": 0.419,
+    "goalAssists": 0.263
+   },
+   {
+    "jugador": "Marc Pubill",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3068,
+    "foulsCommitted": 1.09,
+    "foulsSuffered": 1.145,
+    "yellowCards": 0.227,
+    "totalShots": 0.742,
+    "shotsOnTarget": 0.202,
+    "totalGoals": 0.062,
+    "goalAssists": 0.079
    },
    {
     "jugador": "Koke",
-    "pos": "DM",
+    "pos": "CM-L",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4458,
-    "foulsCommitted": 0.881,
-    "foulsSuffered": 0.996,
-    "yellowCards": 0.177,
-    "totalShots": 0.544,
-    "shotsOnTarget": 0.17,
-    "totalGoals": 0.048,
-    "goalAssists": 0.076
+    "minutos_ponderados": 4464,
+    "foulsCommitted": 0.905,
+    "foulsSuffered": 1.0,
+    "yellowCards": 0.175,
+    "totalShots": 0.537,
+    "shotsOnTarget": 0.168,
+    "totalGoals": 0.047,
+    "goalAssists": 0.075
    }
   ],
   "Real Betis": [
@@ -471,7 +472,7 @@
     "banda": "C",
     "minutos_ponderados": 3858,
     "foulsCommitted": 1.249,
-    "foulsSuffered": 2.675,
+    "foulsSuffered": 2.674,
     "yellowCards": 0.259,
     "totalShots": 2.211,
     "shotsOnTarget": 0.875,
@@ -580,32 +581,32 @@
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 1024,
-     "foulsCommitted": 0.955,
-     "foulsSuffered": 0.586,
-     "yellowCards": 0.133,
-     "totalShots": 1.266,
-     "shotsOnTarget": 0.654,
-     "totalGoals": 0.354,
-     "goalAssists": 0.126
+     "minutos_ponderados": 1086,
+     "foulsCommitted": 0.966,
+     "foulsSuffered": 0.616,
+     "yellowCards": 0.127,
+     "totalShots": 1.2,
+     "shotsOnTarget": 0.619,
+     "totalGoals": 0.335,
+     "goalAssists": 0.119
     },
     {
      "jugador": "Álex Baena",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4008,
-     "foulsCommitted": 1.674,
-     "foulsSuffered": 1.708,
-     "yellowCards": 0.337,
-     "totalShots": 2.243,
-     "shotsOnTarget": 0.699,
-     "totalGoals": 0.231,
-     "goalAssists": 0.293
+     "minutos_ponderados": 4020,
+     "foulsCommitted": 1.646,
+     "foulsSuffered": 1.68,
+     "yellowCards": 0.332,
+     "totalShots": 2.225,
+     "shotsOnTarget": 0.687,
+     "totalGoals": 0.227,
+     "goalAssists": 0.288
     }
    ],
-   "intensidad_faltas": 7.032,
-   "riesgo_tarjeta": 1.259
+   "intensidad_faltas": 6.989,
+   "riesgo_tarjeta": 1.227
   },
   {
    "atacan": "away",
@@ -646,32 +647,32 @@
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 4926,
-     "foulsCommitted": 1.12,
-     "foulsSuffered": 0.664,
-     "yellowCards": 0.175,
-     "totalShots": 0.748,
-     "shotsOnTarget": 0.322,
-     "totalGoals": 0.055,
-     "goalAssists": 0.128
+     "minutos_ponderados": 4942,
+     "foulsCommitted": 1.102,
+     "foulsSuffered": 0.653,
+     "yellowCards": 0.173,
+     "totalShots": 0.735,
+     "shotsOnTarget": 0.316,
+     "totalGoals": 0.054,
+     "goalAssists": 0.126
     },
     {
      "jugador": "Giuliano Simeone",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 3279,
-     "foulsCommitted": 1.091,
-     "foulsSuffered": 1.688,
-     "yellowCards": 0.149,
-     "totalShots": 1.376,
-     "shotsOnTarget": 0.457,
-     "totalGoals": 0.189,
-     "goalAssists": 0.217
+     "minutos_ponderados": 3320,
+     "foulsCommitted": 1.137,
+     "foulsSuffered": 1.695,
+     "yellowCards": 0.146,
+     "totalShots": 1.367,
+     "shotsOnTarget": 0.47,
+     "totalGoals": 0.184,
+     "goalAssists": 0.211
     }
    ],
-   "intensidad_faltas": 6.885,
-   "riesgo_tarjeta": 1.011
+   "intensidad_faltas": 6.971,
+   "riesgo_tarjeta": 0.991
   },
   {
    "atacan": "home",
@@ -682,14 +683,14 @@
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 3279,
-     "foulsCommitted": 1.091,
-     "foulsSuffered": 1.688,
-     "yellowCards": 0.149,
-     "totalShots": 1.376,
-     "shotsOnTarget": 0.457,
-     "totalGoals": 0.189,
-     "goalAssists": 0.217
+     "minutos_ponderados": 3320,
+     "foulsCommitted": 1.137,
+     "foulsSuffered": 1.695,
+     "yellowCards": 0.146,
+     "totalShots": 1.367,
+     "shotsOnTarget": 0.47,
+     "totalGoals": 0.184,
+     "goalAssists": 0.211
     }
    ],
    "defensores": [
@@ -722,8 +723,8 @@
      "goalAssists": 0.099
     }
    ],
-   "intensidad_faltas": 4.369,
-   "riesgo_tarjeta": 0.43
+   "intensidad_faltas": 4.387,
+   "riesgo_tarjeta": 0.432
   },
   {
    "atacan": "home",
@@ -734,14 +735,14 @@
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4008,
-     "foulsCommitted": 1.674,
-     "foulsSuffered": 1.708,
-     "yellowCards": 0.337,
-     "totalShots": 2.243,
-     "shotsOnTarget": 0.699,
-     "totalGoals": 0.231,
-     "goalAssists": 0.293
+     "minutos_ponderados": 4020,
+     "foulsCommitted": 1.646,
+     "foulsSuffered": 1.68,
+     "yellowCards": 0.332,
+     "totalShots": 2.225,
+     "shotsOnTarget": 0.687,
+     "totalGoals": 0.227,
+     "goalAssists": 0.288
     }
    ],
    "defensores": [
@@ -774,8 +775,8 @@
      "goalAssists": 0.111
     }
    ],
-   "intensidad_faltas": 3.265,
-   "riesgo_tarjeta": 0.428
+   "intensidad_faltas": 3.211,
+   "riesgo_tarjeta": 0.421
   }
  ],
  "jugadores_clave": {
@@ -783,119 +784,119 @@
    "amenaza": [
     {
      "jugador": "Julián Álvarez",
-     "pos": "CF-R",
+     "pos": "CF-L",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2967,
-     "foulsCommitted": 0.829,
-     "foulsSuffered": 0.785,
-     "yellowCards": 0.114,
-     "totalShots": 2.863,
-     "shotsOnTarget": 1.342,
-     "totalGoals": 0.43,
-     "goalAssists": 0.243
+     "minutos_ponderados": 3012,
+     "foulsCommitted": 0.808,
+     "foulsSuffered": 0.766,
+     "yellowCards": 0.111,
+     "totalShots": 2.866,
+     "shotsOnTarget": 1.333,
+     "totalGoals": 0.419,
+     "goalAssists": 0.263
     },
     {
      "jugador": "Álex Baena",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4008,
-     "foulsCommitted": 1.674,
-     "foulsSuffered": 1.708,
-     "yellowCards": 0.337,
-     "totalShots": 2.243,
-     "shotsOnTarget": 0.699,
-     "totalGoals": 0.231,
-     "goalAssists": 0.293
+     "minutos_ponderados": 4020,
+     "foulsCommitted": 1.646,
+     "foulsSuffered": 1.68,
+     "yellowCards": 0.332,
+     "totalShots": 2.225,
+     "shotsOnTarget": 0.687,
+     "totalGoals": 0.227,
+     "goalAssists": 0.288
     },
     {
      "jugador": "Lee Kang-In",
-     "pos": "CF-L",
+     "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 3480,
-     "foulsCommitted": 1.49,
-     "foulsSuffered": 2.015,
-     "yellowCards": 0.226,
-     "totalShots": 2.047,
-     "shotsOnTarget": 0.632,
-     "totalGoals": 0.204,
-     "goalAssists": 0.159
+     "minutos_ponderados": 3481,
+     "foulsCommitted": 1.492,
+     "foulsSuffered": 2.01,
+     "yellowCards": 0.222,
+     "totalShots": 2.02,
+     "shotsOnTarget": 0.624,
+     "totalGoals": 0.202,
+     "goalAssists": 0.156
     }
    ],
    "provocan_faltas": [
     {
      "jugador": "Lee Kang-In",
-     "pos": "CF-L",
+     "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 3480,
-     "foulsCommitted": 1.49,
-     "foulsSuffered": 2.015,
-     "yellowCards": 0.226,
-     "totalShots": 2.047,
-     "shotsOnTarget": 0.632,
-     "totalGoals": 0.204,
-     "goalAssists": 0.159
+     "minutos_ponderados": 3481,
+     "foulsCommitted": 1.492,
+     "foulsSuffered": 2.01,
+     "yellowCards": 0.222,
+     "totalShots": 2.02,
+     "shotsOnTarget": 0.624,
+     "totalGoals": 0.202,
+     "goalAssists": 0.156
     },
     {
-     "jugador": "Álex Baena",
-     "pos": "LM",
+     "jugador": "Giuliano Simeone",
+     "pos": "RM",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4008,
-     "foulsCommitted": 1.674,
-     "foulsSuffered": 1.708,
-     "yellowCards": 0.337,
-     "totalShots": 2.243,
-     "shotsOnTarget": 0.699,
-     "totalGoals": 0.231,
-     "goalAssists": 0.293
+     "banda": "R",
+     "minutos_ponderados": 3320,
+     "foulsCommitted": 1.137,
+     "foulsSuffered": 1.695,
+     "yellowCards": 0.146,
+     "totalShots": 1.367,
+     "shotsOnTarget": 0.47,
+     "totalGoals": 0.184,
+     "goalAssists": 0.211
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Morten Hjulmand",
-     "pos": "CM-L",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 623,
-     "foulsCommitted": 1.0,
-     "foulsSuffered": 1.61,
-     "yellowCards": 0.34,
-     "totalShots": 1.121,
-     "shotsOnTarget": 0.156,
-     "totalGoals": 0.044,
-     "goalAssists": 0.045
-    },
-    {
      "jugador": "Álex Baena",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4008,
-     "foulsCommitted": 1.674,
-     "foulsSuffered": 1.708,
-     "yellowCards": 0.337,
-     "totalShots": 2.243,
-     "shotsOnTarget": 0.699,
-     "totalGoals": 0.231,
-     "goalAssists": 0.293
+     "minutos_ponderados": 4020,
+     "foulsCommitted": 1.646,
+     "foulsSuffered": 1.68,
+     "yellowCards": 0.332,
+     "totalShots": 2.225,
+     "shotsOnTarget": 0.687,
+     "totalGoals": 0.227,
+     "goalAssists": 0.288
+    },
+    {
+     "jugador": "Marc Pubill",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 3068,
+     "foulsCommitted": 1.09,
+     "foulsSuffered": 1.145,
+     "yellowCards": 0.227,
+     "totalShots": 0.742,
+     "shotsOnTarget": 0.202,
+     "totalGoals": 0.062,
+     "goalAssists": 0.079
     },
     {
      "jugador": "Lee Kang-In",
-     "pos": "CF-L",
+     "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 3480,
-     "foulsCommitted": 1.49,
-     "foulsSuffered": 2.015,
-     "yellowCards": 0.226,
-     "totalShots": 2.047,
-     "shotsOnTarget": 0.632,
-     "totalGoals": 0.204,
-     "goalAssists": 0.159
+     "minutos_ponderados": 3481,
+     "foulsCommitted": 1.492,
+     "foulsSuffered": 2.01,
+     "yellowCards": 0.222,
+     "totalShots": 2.02,
+     "shotsOnTarget": 0.624,
+     "totalGoals": 0.202,
+     "goalAssists": 0.156
     }
    ]
   },
@@ -952,7 +953,7 @@
      "banda": "C",
      "minutos_ponderados": 3858,
      "foulsCommitted": 1.249,
-     "foulsSuffered": 2.675,
+     "foulsSuffered": 2.674,
      "yellowCards": 0.259,
      "totalShots": 2.211,
      "shotsOnTarget": 0.875,
@@ -982,7 +983,7 @@
      "banda": "C",
      "minutos_ponderados": 3858,
      "foulsCommitted": 1.249,
-     "foulsSuffered": 2.675,
+     "foulsSuffered": 2.674,
      "yellowCards": 0.259,
      "totalShots": 2.211,
      "shotsOnTarget": 0.875,
@@ -1021,35 +1022,28 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
-  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%",
-  "- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 17.3 · ≥13: 82% · ≥15: 69% · ≥17: 53% · ≥19: 38% · ≥21: 25% · ≥23: 15%",
-  "- tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 39% · ≥14: 31%",
-  "- tiros_puerta_local: media 6.2 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 42% · ≥8: 29% · ≥9: 18%",
-  "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 21%",
-  "- corners_local: media 6.3 · ≥4: 83% · ≥5: 71% · ≥6: 58% · ≥7: 44% · ≥8: 32% · ≥9: 22%",
-  "- corners_visitante: media 3.6 · ≥1: 96% · ≥2: 85% · ≥3: 67% · ≥4: 48% · ≥5: 31% · ≥6: 18%",
-  "- corners_total: media 10.0 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 52% · ≥11: 41% · ≥12: 32%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
-  "- faltas_total: media 24.3 · ≥20: 81% · ≥22: 69% · ≥24: 54% · ≥26: 39% · ≥28: 27% · ≥30: 16%",
-  "- posesion_local: media 56.0 · ≥46: 90% · ≥51: 75% · ≥56: 53% · ≥61: 30% · ≥66: 13% · ≥71: 4%",
-  "- ambos_marcan: 62%",
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 61% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- goles_visitante: media 1.1 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- goles_1a_parte: media 1.4 · ≥1: 74% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 17.2 · ≥13: 82% · ≥15: 69% · ≥17: 53% · ≥19: 38% · ≥21: 25% · ≥23: 15%",
+  "- tiros_visitante: media 12.2 · ≥8: 87% · ≥10: 72% · ≥12: 54% · ≥14: 36% · ≥16: 21% · ≥18: 12%",
+  "- tiros_puerta_local: media 6.0 · ≥4: 84% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 26% · ≥9: 16%",
+  "- tiros_puerta_visitante: media 4.2 · ≥2: 91% · ≥3: 78% · ≥4: 59% · ≥5: 41% · ≥6: 25% · ≥7: 14%",
+  "- corners_local: media 6.9 · ≥4: 87% · ≥5: 77% · ≥6: 64% · ≥7: 51% · ≥8: 38% · ≥9: 27%",
+  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 53% · ≥5: 36% · ≥6: 22%",
+  "- corners_total: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 31%",
+  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 84% · ≥4: 67% · ≥5: 49% · ≥6: 31% · ≥7: 18%",
+  "- faltas_total: media 24.1 · ≥20: 80% · ≥22: 67% · ≥24: 53% · ≥26: 38% · ≥28: 25% · ≥30: 15%",
+  "- posesion_local: media 55.5 · ≥45: 91% · ≥50: 77% · ≥55: 55% · ≥60: 31% · ≥65: 14% · ≥70: 5%",
+  "- ambos_marcan: 60%",
   "- resultado: 1 60% · X 21% · 2 19%"
  ],
  "sanciones": {
   "Atlético de Madrid": {
-   "sancionados": [
-    {
-     "jugador": "Marc Pubill",
-     "motivo": "ciclo de amarillas (5.ª)",
-     "titularidades": 0.9,
-     "pos": "CD-R"
-    }
-   ],
+   "sancionados": [],
    "apercibidos": [
     {
      "jugador": "Álex Baena",
@@ -1073,61 +1067,92 @@
  "noticias": {
   "Atlético de Madrid": [
    {
-    "fecha": "2026-11-28",
-    "titular": "Atlético Madrid overcome Elche for ninth win in 10 La Liga games",
-    "señales": []
+    "fecha": "2026-12-02",
+    "titular": "Una novedad para recibir al Atlético",
+    "señales": [
+     "lesión",
+     "regreso"
+    ]
    },
    {
-    "fecha": "2026-11-28",
-    "titular": "Elche vs. Atletico Madrid - Game Highlights",
-    "señales": []
+    "fecha": "2026-12-01",
+    "titular": "La fórmula Flick ante el Atleti se ha visto en dos partidos",
+    "señales": [
+     "lesión",
+     "sanción"
+    ]
    },
    {
-    "fecha": "2026-11-23",
-    "titular": "Diego Simeone takes LaLiga win record with 345th Atlético Madrid victory",
-    "señales": []
+    "fecha": "2026-12-02",
+    "titular": "Lamine Yamal es demasiado para un Atlético que sigue echando de menos a Griezmann en estos partidos",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "El 1x1 del Barça ante el Atlético al descanso",
+    "señales": [
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-12-01",
+    "titular": "Frenkie de Jong injury a 'bitter pill to swallow' for Barcelona - Hansi Flick",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "El Barça amplía su ventaja en la Liga y ahora va a por el Atlético",
+    "señales": [
+     "regreso"
+    ]
    }
   ],
   "Real Betis": [
+   {
+    "fecha": "2026-12-02",
+    "titular": "Lo Celso, baja hasta 2027",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "La carta de Junior al beticismo tras su polémica celebración en la Copa",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
+    "fecha": "2026-12-01",
+    "titular": "La UEFA sanciona al Betis",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-12-01",
+    "titular": "El Betis se juega el pase en Almendralejo con un once renovado",
+    "señales": [
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "Dani Ceballos, principal novedad en la lista del Betis para la Copa del Rey",
+    "señales": [
+     "lesión"
+    ]
+   },
    {
     "fecha": "2026-11-28",
     "titular": "Pellegrini, señalado por su inmovilismo tras la derrota del Betis: \"Yo no lo entiendo teniendo lo que tiene en el banquillo\"",
     "señales": [
      "entrenador"
     ]
-   },
-   {
-    "fecha": "2026-11-27",
-    "titular": "Lo Celso y Dani Ceballos no llegan a tiempo al partido frente al Rayo",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-11-25",
-    "titular": "Cucho regresa por la puerta grande",
-    "señales": [
-     "regreso"
-    ]
-   },
-   {
-    "fecha": "2026-11-24",
-    "titular": "Cucho Hernández: \"Queremos pasar entre los ocho primeros\"",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-11-23",
-    "titular": "Facundo Bernal: \"Es un orgullo para mí representar este escudo\"",
-    "señales": [
-     "regreso"
-    ]
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Jornada de reflexión para el Betis",
-    "señales": []
    }
   ]
  },
@@ -1137,6 +1162,8 @@
   "2026-11-29 · Celta de Vigo - Villarreal: Tesis de volumen (tiros, córners, posesión) de un equipo en partidos igualados: no pasar de ~60 % de confianza. Dependen del marcador: si ese equipo se adelanta pronto, juega por detrás del balón y su volumen cae (Villarreal, 0-1 de penalti en el 3': 5 tiros y 2 córners frente a 11 y 4 esperados).",
   "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
-  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas."
- ]
+  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
+  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Atlético de Madrid\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,1 (bajo); tiros por partido 15,5 (alto); xG por partido 1,74 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 13 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 12,5 (medio); xG que concede 1,34 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 76 % (medio); fueras de juego que provoca (línea alta) 0,8 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,28 (alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 5,7 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 15,2/15,3, empatando 15,4/10,2, perdiendo 11,9/7,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +1,2, encajados −4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Betis\n- **Ataque organizado**: posesión 52 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,0 (medio); tiros por partido 15,3 (alto); xG por partido 1,60 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 57 % (bajo); ocasiones tras centro 19 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 43 % (muy alto)\n- **Defensa organizada**: tiros que concede 15,0 (alto); xG que concede 1,56 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 65 % (muy bajo); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,32 (muy alto); tiros a balón parado que concede 2,0 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 13,5/14,6, empatando 16,0/13,4, perdiendo 11,5/15,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −6,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Atlético de Madrid ~55 %; tiros esperados Atlético de Madrid 17,5 · Real Betis 12,4.\n- Marca primero el Atlético (67 %): Lo normal es que lo cierre: el Atlético gana 8 de cada 10 veces que se adelanta. El Betis aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Betis (30 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 61 % de los casos.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 67 % · ≥3: 44 % | tiros_balon_parado_local: media 1,9 · ≥1: 82 % · ≥2: 54 % · ≥3: 30 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,7 · ≥4: 83 % · ≥6: 60 % · ≥8: 36 % | tiros_local: media 17,5 · ≥15: 66 % · ≥17: 53 % · ≥19: 40 % | xg_local: 1,96\n- Real Betis: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 25 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 38 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 37 % | xg_visitante: 1,31\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
 }

@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 41% / 24% / 35% · solo modelo (sin cuotas): 42% / 22% / 36%
-- +2,5: 62% · ambos marcan: 66%
-- Córners esperados [5.702100782012019, 3.8498025786484735] · tarjetas [3.0821766289834214, 3.23135398038553] · faltas totales 27.86512090473096 · tiros [17.141528367472255, 11.030789839592806]
+- 1X2 final: 45% / 23% / 31% · solo modelo (sin cuotas): 43% / 22% / 35%
+- +2,5: 63% · ambos marcan: 66%
+- Córners esperados [5.741855710714987, 3.9056818400278615] · tarjetas [3.137730085205726, 3.2941582283729387] · faltas totales 27.492496267319048 · tiros [17.120149391615275, 12.455298947711357]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Andorra": {"dias_descanso": 3.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2876.516408999865}, "Real Oviedo": {"dias_descanso": 4.916666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 10212.180417586478}} · viaje visitante 606.8915964631892 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 7.0, 'lluvia_mm': 0.1, 'viento_kmh': 1.1}
 
 ## Estilo (media liga entre paréntesis)
 - Andorra: posesión 57 % (49 %) · pases 461 · precisión 85 % · centros sin dato · juego directo sin dato · entradas 13,3 · despejes 15,3 · faltas 15,5 · concede: tiros 10,6, córners 2,9, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Andorra ~56 %; tiros esperados Andorra 17,2 · Real Oviedo 10,5.
-- Marca primero el Andorra (52 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Oviedo empata o remonta en el 39 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Oviedo aprieta cuando pierde: un 19 % más de peligro.
-- Marca primero el Oviedo (45 %): Ni así está hecho: el Andorra empata o remonta casi la mitad de las veces (46 %). Por delante, el Oviedo suele echarse atrás y genera un 24 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
+- Arranque: posesión esperada de Andorra ~56 %; tiros esperados Andorra 17,2 · Real Oviedo 11,1.
+- Marca primero el Andorra (55 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Oviedo empata o remonta en el 36 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 21 % menos de peligro. El Oviedo aprieta cuando pierde: un 19 % más de peligro.
+- Marca primero el Oviedo (42 %): Ni así está hecho: el Andorra empata o remonta casi la mitad de las veces (50 %). Por delante, el Oviedo suele echarse atrás y genera un 24 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.
+- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Andorra: corners_local: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_local: media 17,2 · ≥15: 64 % · ≥17: 51 % · ≥19: 38 %
-- Real Oviedo: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 %
+- Real Oviedo: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Andorra': '4-3-3', 'Real Oviedo': '4-2-3-1'}
 - Andorra: Thomas Carrique (RF), Marc Domenech (RM), Moró Sidibe (LF), Efe Akman (CM), Marc Bombardó (CD-L), Diego Alende (CD-L), Lautaro De León (F), Pau López (G), Lautaro Spatz (CD-R), Marti Vila Garcia (LB), Sergio Molina (RM)
@@ -66,24 +66,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.6 · ≥1: 80% · ≥2: 49% · ≥3: 23% · ≥4: 8% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 21% · ≥6: 10%
-- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.1 · ≥13: 83% · ≥15: 69% · ≥17: 53% · ≥19: 37% · ≥21: 24% · ≥23: 14%
-- tiros_visitante: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%
-- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 46% · ≥7: 31% · ≥8: 19%
-- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
-- corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 65% · ≥6: 49% · ≥7: 35% · ≥8: 23%
-- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 52% · ≥5: 34% · ≥6: 20%
-- corners_total: media 9.6 · ≥7: 82% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%
-- tarjetas_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
-- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 40% · ≥5: 22% · ≥6: 11%
-- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 30% · ≥9: 19%
-- faltas_total: media 27.9 · ≥23: 85% · ≥25: 73% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%
-- posesion_local: media 53.9 · ≥43: 93% · ≥48: 80% · ≥53: 57% · ≥58: 32% · ≥63: 13% · ≥68: 4%
+- goles_local: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%
+- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 17.1 · ≥13: 82% · ≥15: 69% · ≥17: 53% · ≥19: 37% · ≥21: 24% · ≥23: 14%
+- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%
+- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 32% · ≥8: 20%
+- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- corners_local: media 5.7 · ≥3: 91% · ≥4: 80% · ≥5: 66% · ≥6: 50% · ≥7: 36% · ≥8: 24%
+- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 53% · ≥5: 35% · ≥6: 21%
+- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 28%
+- tarjetas_local: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%
+- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 32% · ≥9: 20%
+- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%
+- posesion_local: media 53.3 · ≥43: 92% · ≥48: 78% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%
 - ambos_marcan: 66%
-- resultado: 1 41% · X 24% · 2 35%
+- resultado: 1 45% · X 23% · 2 31%
 
 ## Cara a cara
 - 2022-08-15 Real Oviedo 0-1 Andorra | 2023-01-07 Andorra 3-1 Real Oviedo | 2023-09-18 Andorra 1-0 Real Oviedo | 2024-05-26 Real Oviedo 3-0 Andorra
@@ -93,6 +93,6 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Andorra 2026-12-01 [] 1-2: El Andorra se cura las heridas en El Toralín
 - Real Oviedo 2026-11-28 ['regreso'] Raúl tira de experiencia para aliviar la sequía goleadora del Oviedo: “Yo estuve cuatro o cinco meses sin marcar un gol”
 - Real Oviedo 2026-11-26 ['entrenador'] Enzo Pérez: “Nos tenemos que adaptar a la forma de juego del nuevo míster”
-- Real Oviedo 2026-11-25 ['entrenador'] Martín Peláez, sobre Raúl: “Confiamos a muerte en él y vamos para adelante”
 - Real Oviedo 2026-12-02 [] Villahermosa, sobre el Oviedo de Raúl: “Nos estamos adaptando a la idea del míster”
 - Real Oviedo 2026-12-01 [] Aarón Escandell respalda a Raúl: “Estamos muy contentos con el míster”
+- Real Oviedo 2026-11-30 [] El Oviedo de Raúl González sigue sin ganar

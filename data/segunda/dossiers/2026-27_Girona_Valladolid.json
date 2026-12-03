@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5720071258117898,
-   0.22449819395881082,
-   0.20349468022939934
+   0.5853023155181369,
+   0.21369161644273071,
+   0.20100606803913235
   ],
-  "mas_2_5": 0.5684573011205625,
-  "ambos_marcan": 0.5734928136958792,
+  "mas_2_5": 0.614650815720841,
+  "ambos_marcan": 0.6060082097740819,
   "corners_esperados": [
-   5.294271106995858,
-   3.9743326605827365
+   4.983536100777923,
+   4.047402105539348
   ],
   "tarjetas_esperadas": [
-   2.464433553020025,
-   3.3201752627419068
+   2.5929307618634683,
+   3.193878950635068
   ],
-  "faltas_esperadas_total": 27.41305958392305,
+  "faltas_esperadas_total": 27.139833264588194,
   "tiros_esperados": [
-   15.077807443485003,
-   11.648177059080785
+   15.51173828744446,
+   11.935112244201742
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.559172914921058,
-   0.25336358927355856,
-   0.18746349580538343
+   0.5758589676113046,
+   0.23473060583260724,
+   0.18941042655608814
   ]
  },
  "mercado": {
@@ -132,18 +132,18 @@
    "km_14_dias": 763.5381704605645
   },
   "Valladolid": {
-   "dias_descanso": 8.0,
+   "dias_descanso": 4.041666666666667,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 1.0,
-   "km_14_dias": 0.0
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 9146.528143817844
   }
  },
  "viaje_visitante_km": 626.3840860984176,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 6.8,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 0.4
  },
  "estilo": {
   "Girona": {
@@ -998,24 +998,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
-  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.1 · ≥11: 85% · ≥13: 70% · ≥15: 53% · ≥17: 36% · ≥19: 22% · ≥21: 12%",
-  "- tiros_visitante: media 11.6 · ≥9: 78% · ≥10: 69% · ≥11: 59% · ≥12: 49% · ≥13: 39% · ≥14: 30%",
-  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 32% · ≥8: 20%",
-  "- tiros_puerta_visitante: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 30% · ≥7: 17%",
-  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
-  "- corners_visitante: media 4.0 · ≥1: 97% · ≥2: 89% · ≥3: 73% · ≥4: 55% · ≥5: 37% · ≥6: 22%",
-  "- corners_total: media 9.3 · ≥7: 79% · ≥8: 69% · ≥9: 57% · ≥10: 44% · ≥11: 33% · ≥12: 24%",
-  "- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 71% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
+  "- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%",
+  "- tiros_visitante: media 11.9 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 51% · ≥13: 42% · ≥14: 33%",
+  "- tiros_puerta_local: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%",
+  "- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
+  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%",
+  "- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 23% · ≥7: 13%",
+  "- corners_total: media 9.0 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 21%",
+  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 10%",
   "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
-  "- faltas_total: media 27.4 · ≥23: 83% · ≥25: 70% · ≥27: 56% · ≥29: 41% · ≥31: 27% · ≥33: 16%",
+  "- faltas_total: media 27.1 · ≥23: 81% · ≥25: 69% · ≥27: 54% · ≥29: 39% · ≥31: 25% · ≥33: 15%",
   "- posesion_local: media 52.0 · ≥42: 92% · ≥47: 77% · ≥52: 53% · ≥57: 28% · ≥62: 11% · ≥67: 3%",
-  "- ambos_marcan: 57%",
-  "- resultado: 1 57% · X 22% · 2 20%"
+  "- ambos_marcan: 61%",
+  "- resultado: 1 59% · X 21% · 2 20%"
  ],
  "sanciones": {
   "Girona": {
@@ -1091,6 +1091,11 @@
     ]
    },
    {
+    "fecha": "2026-12-02",
+    "titular": "Juanje clasifica en la prórroga al Zamora en el duelo regional a costa del Pucela",
+    "señales": []
+   },
+   {
     "fecha": "2026-11-28",
     "titular": "Valladolid - Real Sociedad B: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
     "señales": []
@@ -1108,5 +1113,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,8 (alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Valladolid\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Girona ni de Valladolid (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Girona ~52 %; tiros esperados Girona 15,7 · Valladolid 12,1.\n- Marca primero el Girona (63 %): Lo normal es que lo cierre: el Girona gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Valladolid (32 %): Ni con el gol a favor sería favorito: el Girona empata o remonta en el 61 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 31 % menos de peligro. El Girona aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Girona: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %\n- Valladolid: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,8 (alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Valladolid\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Girona ni de Valladolid (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Girona ~52 %; tiros esperados Girona 15,9 · Valladolid 12,2.\n- Marca primero el Girona (64 %): Lo normal es que lo cierre: el Girona gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Valladolid (32 %): Ni con el gol a favor sería favorito: el Girona empata o remonta en el 63 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 31 % menos de peligro. El Girona aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Girona: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 15,9 · ≥13: 70 % · ≥15: 56 % · ≥17: 42 %\n- Valladolid: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 %"
 }

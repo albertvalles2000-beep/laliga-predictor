@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 54% / 25% / 21% · solo modelo (sin cuotas): 53% / 26% / 21%
-- +2,5: 47% · ambos marcan: 50%
-- Córners esperados [5.991691647989525, 4.201599722260472] · tarjetas [2.236557774619708, 3.234098866675861] · faltas totales 26.698020646007613 · tiros [14.894370185859156, 9.23899865353371]
+- 1X2 final: 55% / 25% / 20% · solo modelo (sin cuotas): 55% / 25% / 20%
+- +2,5: 48% · ambos marcan: 50%
+- Córners esperados [5.823010848456503, 4.232524175116025] · tarjetas [2.2574107919264956, 3.252917026186677] · faltas totales 26.507776038437587 · tiros [14.862252016285662, 9.259678470376324]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Granada": {"puntos_sobre_ascenso_directo": -4.0, "puntos_sobre_playoff": 3.0, "puntos_sobre_descenso": 16.0, "jornadas_restantes": 27.0}, "Tenerife": {"puntos_sobre_ascenso_directo": -15.0, "puntos_sobre_playoff": -8.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 27.0}}
 ## Calendario y viaje
-- {"Granada": {"dias_descanso": 10.291666666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}, "Tenerife": {"dias_descanso": 11.197916666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 1768.668168671387}} · viaje visitante 1526.1140212403488 km
+- {"Granada": {"dias_descanso": 7.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 109.01816376162668}, "Tenerife": {"dias_descanso": 7.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 3579.720273938639}} · viaje visitante 1526.1140212403488 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 6.8, 'lluvia_mm': 0.0, 'viento_kmh': 3.1}
 
 ## Estilo (media liga entre paréntesis)
 - Granada: posesión 47 % (49 %) · pases 376 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 18,4 · despejes 25,9 · faltas 14,2 · concede: tiros 12,2, córners 5,3, centros sin dato
@@ -39,11 +39,11 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Granada ~57 %; tiros esperados Granada 14,2 · Tenerife 9,5.
-- Marca primero el Granada (64 %): Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Tenerife aprieta cuando pierde: un 23 % más de peligro.
-- Marca primero el Tenerife (30 %): Ni con el gol a favor sería favorito: el Granada empata o remonta en el 56 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 27 % menos de peligro.
-- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
+- Marca primero el Granada (66 %): Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Tenerife aprieta cuando pierde: un 23 % más de peligro.
+- Marca primero el Tenerife (28 %): Ni con el gol a favor sería favorito: el Granada empata o remonta en el 59 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 27 % menos de peligro.
+- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Granada: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 %
+- Granada: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 %
 - Tenerife: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Granada': '4-3-3', 'Tenerife': '4-4-2'}
@@ -66,31 +66,31 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 14.9 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%
-- tiros_visitante: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 44% · ≥11: 33% · ≥12: 24%
-- tiros_puerta_local: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%
-- tiros_puerta_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
-- corners_local: media 6.0 · ≥3: 92% · ≥4: 82% · ≥5: 69% · ≥6: 54% · ≥7: 39% · ≥8: 27%
-- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%
-- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%
-- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
-- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
-- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%
-- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 17%
-- posesion_local: media 57.5 · ≥47: 93% · ≥52: 78% · ≥57: 55% · ≥62: 30% · ≥67: 12% · ≥72: 3%
+- goles_local: media 1.6 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 8% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 14.9 · ≥10: 89% · ≥12: 76% · ≥14: 60% · ≥16: 42% · ≥18: 26% · ≥20: 15%
+- tiros_visitante: media 9.3 · ≥7: 78% · ≥8: 67% · ≥9: 56% · ≥10: 44% · ≥11: 34% · ≥12: 24%
+- tiros_puerta_local: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%
+- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%
+- corners_local: media 5.8 · ≥3: 91% · ≥4: 81% · ≥5: 67% · ≥6: 51% · ≥7: 37% · ≥8: 25%
+- corners_visitante: media 4.2 · ≥2: 91% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%
+- corners_total: media 10.1 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 42% · ≥12: 32% · ≥13: 23%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
+- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 19%
+- faltas_total: media 26.5 · ≥22: 83% · ≥24: 71% · ≥26: 57% · ≥28: 41% · ≥30: 27% · ≥32: 17%
+- posesion_local: media 57.4 · ≥47: 92% · ≥52: 78% · ≥57: 55% · ≥62: 30% · ≥67: 12% · ≥72: 3%
 - ambos_marcan: 50%
-- resultado: 1 54% · X 25% · 2 21%
+- resultado: 1 55% · X 25% · 2 20%
 
 ## Cara a cara
 - 2022-10-16 Tenerife 2-0 Granada | 2023-02-10 Granada 2-0 Tenerife | 2024-10-19 Granada 4-0 Tenerife | 2025-03-28 Tenerife 2-1 Granada
 
 ## Noticias de la semana
+- Granada 2026-12-02 ['rotaciones'] La Copa sigue viva para el Granada tras cargarse al líder de Segunda a domicilio
 - Granada 2026-12-01 [] Pacheta sigue triturando registros
 - Granada 2026-12-01 [] Samu celebra sus 'Bodas de Oro' con el Oporto: "Se puede ver que he progresado mucho"
 - Granada 2026-11-30 [] Pampín pide "aprovechar el momento" pero con "los pies en el suelo"
 - Granada 2026-11-29 [] Granada - Ceuta: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
-- Granada 2026-11-28 [] Nómadas a la fuerza

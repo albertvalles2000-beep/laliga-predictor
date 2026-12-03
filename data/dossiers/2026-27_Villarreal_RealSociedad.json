@@ -3,8 +3,8 @@
   "id": "2026-27_Villarreal_RealSociedad",
   "local": "Villarreal",
   "visitante": "Real Sociedad",
-  "fecha": "2026-12-06",
-  "hora_uk": null,
+  "fecha": "2026-12-05",
+  "hora_uk": "17:30",
   "jornada": 15.0,
   "estadio": null,
   "arbitro": null,
@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4988281810735889,
-   0.21806163273864046,
-   0.28311018618777034
+   0.5204736218690141,
+   0.21634321531726078,
+   0.26318316281372506
   ],
-  "mas_2_5": 0.6736645142636126,
-  "ambos_marcan": 0.6943599908125736,
+  "mas_2_5": 0.6656834215618441,
+  "ambos_marcan": 0.6818856574041996,
   "corners_esperados": [
-   6.619521831423486,
-   4.401464342587725
+   6.890449803824547,
+   4.381283010069143
   ],
   "tarjetas_esperadas": [
-   2.0979493350939653,
-   2.5816721317007576
+   2.050748674930626,
+   2.5028651226975183
   ],
-  "faltas_esperadas_total": 24.780132429072435,
+  "faltas_esperadas_total": 24.233201449991775,
   "tiros_esperados": [
-   16.647414914922745,
-   13.418765658928299
+   17.54250646403405,
+   12.325613717990306
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.47903960452845146,
-   0.23570460492445502,
-   0.2852557905470936
+   0.508683531920443,
+   0.24116210413478664,
+   0.2501543639447704
   ]
  },
  "mercado": {
@@ -60,21 +60,21 @@
    "29/11 en Celta de Vigo 2-1 G"
   ],
   "Real Sociedad": [
-   "25/10 vs Levante 2-1 G",
    "01/11 en Athletic Club 1-2 P",
    "08/11 vs Rayo Vallecano 1-0 G",
    "22/11 en Racing 2-3 P",
-   "29/11 vs Sevilla 2-4 P"
+   "29/11 vs Sevilla 2-4 P",
+   "02/12 vs Real Madrid 0-4 P"
   ]
  },
  "nivel": {
   "elo": [
    1544.577628510623,
-   1469.0027849218332
+   1454.6866298938446
   ],
   "tendencia_elo_5": [
    15.408457833797911,
-   -37.3545596623419
+   -63.961110917036876
   ],
   "posicion": [
    10.0,
@@ -82,31 +82,31 @@
   ],
   "puntos_por_partido": [
    1.2857142857142858,
-   1.5714285714285714
+   1.4666666666666666
   ],
   "goles_favor_10": [
    1.5,
-   2.2
+   1.9
   ],
   "goles_contra_10": [
    1.1,
-   2.1
+   2.3
   ],
   "tiros_puerta_10": [
    5.1,
-   5.5
+   5.2
   ],
   "xg_5": [
-   1.2249999999999999,
-   2.17
+   1.194,
+   1.9425
   ],
   "xg_contra_5": [
-   1.3475000000000001,
-   1.9875
+   1.254,
+   2.1875
   ],
   "eficacia_10": [
    0.29411764705882354,
-   0.4
+   0.36538461538461536
   ]
  },
  "motivacion": {
@@ -120,30 +120,30 @@
    "puntos_sobre_Champions": -5.0,
    "puntos_sobre_Europa": 2.0,
    "puntos_sobre_descenso": 10.0,
-   "jornadas_restantes": 24.0
+   "jornadas_restantes": 23.0
   }
  },
  "calendario": {
   "Villarreal": {
-   "dias_descanso": 7.145833333333333,
+   "dias_descanso": 2.8958333333333335,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
-   "km_14_dias": 2530.472077597191
+   "partidos_14_dias": 4.0,
+   "km_14_dias": 4000.788920640224
   },
   "Real Sociedad": {
-   "dias_descanso": 7.041666666666667,
+   "dias_descanso": 2.9791666666666665,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
-   "km_14_dias": 921.8012868377082
+   "partidos_14_dias": 4.0,
+   "km_14_dias": 1070.643819610019
   }
  },
  "viaje_visitante_km": 673.0915355035431,
  "clima": {
-  "temperatura": 9.4,
+  "temperatura": 11.1,
   "lluvia_mm": 0.0,
-  "viento_kmh": 5.8
+  "viento_kmh": 8.7
  },
  "estilo": {
   "Villarreal": {
@@ -178,49 +178,50 @@
   },
   "Real Sociedad": {
    "propio": {
-    "possessionPct": 57.318,
-    "totalPasses": 561.959,
-    "pass_acc": 0.869,
-    "totalCrosses": 17.898,
-    "long_share": 0.087,
-    "totalTackles": 20.463,
-    "totalClearance": 18.1,
-    "foulsCommitted": 11.047,
-    "wonCorners": 6.598,
-    "totalShots": 18.352,
-    "offsides": 1.583,
-    "interceptions": 8.095
+    "possessionPct": 54.867,
+    "totalPasses": 539.286,
+    "pass_acc": 0.87,
+    "totalCrosses": 15.756,
+    "long_share": 0.086,
+    "totalTackles": 20.56,
+    "totalClearance": 18.442,
+    "foulsCommitted": 10.859,
+    "wonCorners": 6.131,
+    "totalShots": 16.489,
+    "offsides": 1.658,
+    "interceptions": 8.798
    },
    "concede": {
-    "possessionPct": 42.682,
-    "totalPasses": 407.077,
-    "pass_acc": 0.812,
-    "totalCrosses": 14.206,
-    "long_share": 0.134,
-    "totalTackles": 18.306,
-    "totalClearance": 19.736,
-    "foulsCommitted": 10.743,
-    "wonCorners": 4.96,
-    "totalShots": 12.867,
-    "offsides": 1.276,
-    "interceptions": 9.961
+    "possessionPct": 45.133,
+    "totalPasses": 433.883,
+    "pass_acc": 0.829,
+    "totalCrosses": 14.709,
+    "long_share": 0.127,
+    "totalTackles": 17.531,
+    "totalClearance": 17.443,
+    "foulsCommitted": 10.429,
+    "wonCorners": 6.227,
+    "totalShots": 13.431,
+    "offsides": 1.766,
+    "interceptions": 10.508
    }
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.102,
-  "totalPasses": 437.469,
+  "possessionPct": 48.968,
+  "totalPasses": 436.87,
   "pass_acc": 0.817,
-  "totalCrosses": 18.031,
-  "long_share": 0.134,
-  "totalTackles": 16.732,
-  "totalClearance": 22.433,
-  "interceptions": 8.657,
-  "foulsCommitted": 12.381,
-  "wonCorners": 4.829,
-  "totalShots": 13.112,
-  "offsides": 1.862
+  "totalCrosses": 17.914,
+  "long_share": 0.133,
+  "totalTackles": 16.758,
+  "totalClearance": 22.437,
+  "interceptions": 8.708,
+  "foulsCommitted": 12.39,
+  "wonCorners": 4.841,
+  "totalShots": 12.973,
+  "offsides": 1.894
  },
+ "estilo_sin_dato": [],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Villarreal": [
@@ -343,7 +344,7 @@
     "banda": "C",
     "minutos_ponderados": 524,
     "foulsCommitted": 1.554,
-    "foulsSuffered": 1.121,
+    "foulsSuffered": 1.12,
     "yellowCards": 0.373,
     "totalShots": 0.889,
     "shotsOnTarget": 0.172,
@@ -385,9 +386,9 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 5867,
+    "minutos_ponderados": 5869,
     "foulsCommitted": 0.015,
-    "foulsSuffered": 0.154,
+    "foulsSuffered": 0.152,
     "yellowCards": 0.037,
     "totalShots": 0.001,
     "shotsOnTarget": 0.0,
@@ -399,56 +400,84 @@
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 4885,
-    "foulsCommitted": 0.94,
-    "foulsSuffered": 1.148,
-    "yellowCards": 0.134,
-    "totalShots": 1.301,
-    "shotsOnTarget": 0.556,
-    "totalGoals": 0.197,
-    "goalAssists": 0.165
+    "minutos_ponderados": 4901,
+    "foulsCommitted": 0.958,
+    "foulsSuffered": 1.129,
+    "yellowCards": 0.132,
+    "totalShots": 1.279,
+    "shotsOnTarget": 0.547,
+    "totalGoals": 0.194,
+    "goalAssists": 0.162
    },
    {
     "jugador": "Luka Sucic",
     "pos": "AM",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 2532,
-    "foulsCommitted": 0.78,
-    "foulsSuffered": 0.664,
-    "yellowCards": 0.174,
-    "totalShots": 2.118,
-    "shotsOnTarget": 0.696,
-    "totalGoals": 0.233,
-    "goalAssists": 0.051
-   },
-   {
-    "jugador": "Sergio Gómez",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3876,
-    "foulsCommitted": 1.048,
-    "foulsSuffered": 0.565,
-    "yellowCards": 0.153,
-    "totalShots": 0.509,
-    "shotsOnTarget": 0.131,
-    "totalGoals": 0.021,
-    "goalAssists": 0.157
+    "minutos_ponderados": 2584,
+    "foulsCommitted": 0.788,
+    "foulsSuffered": 0.646,
+    "yellowCards": 0.169,
+    "totalShots": 2.053,
+    "shotsOnTarget": 0.674,
+    "totalGoals": 0.226,
+    "goalAssists": 0.049
    },
    {
     "jugador": "Jon Martín",
     "pos": "CD-R",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 2983,
-    "foulsCommitted": 1.079,
-    "foulsSuffered": 0.545,
-    "yellowCards": 0.215,
-    "totalShots": 0.641,
-    "shotsOnTarget": 0.189,
-    "totalGoals": 0.071,
-    "goalAssists": 0.044
+    "minutos_ponderados": 3029,
+    "foulsCommitted": 1.077,
+    "foulsSuffered": 0.531,
+    "yellowCards": 0.235,
+    "totalShots": 0.624,
+    "shotsOnTarget": 0.184,
+    "totalGoals": 0.069,
+    "goalAssists": 0.043
+   },
+   {
+    "jugador": "Mamadou Sarr",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 735,
+    "foulsCommitted": 0.987,
+    "foulsSuffered": 0.941,
+    "yellowCards": 0.307,
+    "totalShots": 0.408,
+    "shotsOnTarget": 0.05,
+    "totalGoals": 0.014,
+    "goalAssists": 0.018
+   },
+   {
+    "jugador": "Sergio Gómez",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 3849,
+    "foulsCommitted": 1.04,
+    "foulsSuffered": 0.562,
+    "yellowCards": 0.152,
+    "totalShots": 0.505,
+    "shotsOnTarget": 0.13,
+    "totalGoals": 0.021,
+    "goalAssists": 0.156
+   },
+   {
+    "jugador": "Mikel Oyarzabal",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4754,
+    "foulsCommitted": 0.855,
+    "foulsSuffered": 1.281,
+    "yellowCards": 0.127,
+    "totalShots": 2.315,
+    "shotsOnTarget": 1.009,
+    "totalGoals": 0.392,
+    "goalAssists": 0.177
    },
    {
     "jugador": "Orri Óskarsson",
@@ -469,42 +498,28 @@
     "pos": "AM-L",
     "grupo": "DEL",
     "banda": "L",
-    "minutos_ponderados": 3973,
-    "foulsCommitted": 0.972,
-    "foulsSuffered": 2.005,
+    "minutos_ponderados": 3945,
+    "foulsCommitted": 0.965,
+    "foulsSuffered": 2.011,
     "yellowCards": 0.109,
-    "totalShots": 2.499,
-    "shotsOnTarget": 0.852,
-    "totalGoals": 0.335,
-    "goalAssists": 0.184
+    "totalShots": 2.501,
+    "shotsOnTarget": 0.866,
+    "totalGoals": 0.332,
+    "goalAssists": 0.183
    },
    {
-    "jugador": "Mamadou Sarr",
-    "pos": "CD-L",
+    "jugador": "Jon Aramburu",
+    "pos": "RB",
     "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 655,
-    "foulsCommitted": 0.985,
-    "foulsSuffered": 1.02,
-    "yellowCards": 0.333,
-    "totalShots": 0.441,
-    "shotsOnTarget": 0.054,
-    "totalGoals": 0.015,
-    "goalAssists": 0.02
-   },
-   {
-    "jugador": "Mikel Oyarzabal",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 4746,
-    "foulsCommitted": 0.85,
-    "foulsSuffered": 1.3,
-    "yellowCards": 0.129,
-    "totalShots": 2.316,
-    "shotsOnTarget": 1.007,
-    "totalGoals": 0.398,
-    "goalAssists": 0.18
+    "banda": "R",
+    "minutos_ponderados": 3660,
+    "foulsCommitted": 2.214,
+    "foulsSuffered": 1.475,
+    "yellowCards": 0.365,
+    "totalShots": 0.57,
+    "shotsOnTarget": 0.138,
+    "totalGoals": 0.027,
+    "goalAssists": 0.014
    },
    {
     "jugador": "Jon Gorrotxategi",
@@ -514,25 +529,11 @@
     "minutos_ponderados": 2047,
     "foulsCommitted": 1.297,
     "foulsSuffered": 1.115,
-    "yellowCards": 0.188,
+    "yellowCards": 0.187,
     "totalShots": 0.668,
     "shotsOnTarget": 0.09,
     "totalGoals": 0.042,
     "goalAssists": 0.13
-   },
-   {
-    "jugador": "Ander Barrenetxea",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 3146,
-    "foulsCommitted": 1.883,
-    "foulsSuffered": 1.345,
-    "yellowCards": 0.227,
-    "totalShots": 1.889,
-    "shotsOnTarget": 0.637,
-    "totalGoals": 0.196,
-    "goalAssists": 0.197
    }
   ],
   "formacion_habitual": {
@@ -542,6 +543,72 @@
  },
  "duelos_banda": [
   {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Pape Gueye",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3565,
+     "foulsCommitted": 1.459,
+     "foulsSuffered": 2.309,
+     "yellowCards": 0.273,
+     "totalShots": 1.891,
+     "shotsOnTarget": 0.572,
+     "totalGoals": 0.194,
+     "goalAssists": 0.053
+    },
+    {
+     "jugador": "Tani Oluwaseyi",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 1018,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 1.039,
+     "yellowCards": 0.104,
+     "totalShots": 2.013,
+     "shotsOnTarget": 0.788,
+     "totalGoals": 0.237,
+     "goalAssists": 0.13
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Jon Aramburu",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 3660,
+     "foulsCommitted": 2.214,
+     "foulsSuffered": 1.475,
+     "yellowCards": 0.365,
+     "totalShots": 0.57,
+     "shotsOnTarget": 0.138,
+     "totalGoals": 0.027,
+     "goalAssists": 0.014
+    },
+    {
+     "jugador": "Jon Gorrotxategi",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2047,
+     "foulsCommitted": 1.297,
+     "foulsSuffered": 1.115,
+     "yellowCards": 0.187,
+     "totalShots": 0.668,
+     "shotsOnTarget": 0.09,
+     "totalGoals": 0.042,
+     "goalAssists": 0.13
+    }
+   ],
+   "intensidad_faltas": 11.755,
+   "riesgo_tarjeta": 1.849
+  },
+  {
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
@@ -550,42 +617,28 @@
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4885,
-     "foulsCommitted": 0.94,
-     "foulsSuffered": 1.148,
-     "yellowCards": 0.134,
-     "totalShots": 1.301,
-     "shotsOnTarget": 0.556,
-     "totalGoals": 0.197,
-     "goalAssists": 0.165
+     "minutos_ponderados": 4901,
+     "foulsCommitted": 0.958,
+     "foulsSuffered": 1.129,
+     "yellowCards": 0.132,
+     "totalShots": 1.279,
+     "shotsOnTarget": 0.547,
+     "totalGoals": 0.194,
+     "goalAssists": 0.162
     },
     {
      "jugador": "Gonçalo Guedes",
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 3973,
-     "foulsCommitted": 0.972,
-     "foulsSuffered": 2.005,
+     "minutos_ponderados": 3945,
+     "foulsCommitted": 0.965,
+     "foulsSuffered": 2.011,
      "yellowCards": 0.109,
-     "totalShots": 2.499,
-     "shotsOnTarget": 0.852,
-     "totalGoals": 0.335,
-     "goalAssists": 0.184
-    },
-    {
-     "jugador": "Ander Barrenetxea",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 3146,
-     "foulsCommitted": 1.883,
-     "foulsSuffered": 1.345,
-     "yellowCards": 0.227,
-     "totalShots": 1.889,
-     "shotsOnTarget": 0.637,
-     "totalGoals": 0.196,
-     "goalAssists": 0.197
+     "totalShots": 2.501,
+     "shotsOnTarget": 0.866,
+     "totalGoals": 0.332,
+     "goalAssists": 0.183
     }
    ],
    "defensores": [
@@ -618,8 +671,8 @@
      "goalAssists": 0.015
     }
    ],
-   "intensidad_faltas": 11.461,
-   "riesgo_tarjeta": 2.117
+   "intensidad_faltas": 8.001,
+   "riesgo_tarjeta": 1.478
   },
   {
    "atacan": "home",
@@ -660,84 +713,32 @@
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4885,
-     "foulsCommitted": 0.94,
-     "foulsSuffered": 1.148,
-     "yellowCards": 0.134,
-     "totalShots": 1.301,
-     "shotsOnTarget": 0.556,
-     "totalGoals": 0.197,
-     "goalAssists": 0.165
+     "minutos_ponderados": 4901,
+     "foulsCommitted": 0.958,
+     "foulsSuffered": 1.129,
+     "yellowCards": 0.132,
+     "totalShots": 1.279,
+     "shotsOnTarget": 0.547,
+     "totalGoals": 0.194,
+     "goalAssists": 0.162
     },
     {
      "jugador": "Sergio Gómez",
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 3876,
-     "foulsCommitted": 1.048,
-     "foulsSuffered": 0.565,
-     "yellowCards": 0.153,
-     "totalShots": 0.509,
-     "shotsOnTarget": 0.131,
+     "minutos_ponderados": 3849,
+     "foulsCommitted": 1.04,
+     "foulsSuffered": 0.562,
+     "yellowCards": 0.152,
+     "totalShots": 0.505,
+     "shotsOnTarget": 0.13,
      "totalGoals": 0.021,
-     "goalAssists": 0.157
+     "goalAssists": 0.156
     }
    ],
-   "intensidad_faltas": 6.452,
-   "riesgo_tarjeta": 0.934
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Pape Gueye",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3565,
-     "foulsCommitted": 1.459,
-     "foulsSuffered": 2.309,
-     "yellowCards": 0.273,
-     "totalShots": 1.891,
-     "shotsOnTarget": 0.572,
-     "totalGoals": 0.194,
-     "goalAssists": 0.053
-    },
-    {
-     "jugador": "Tani Oluwaseyi",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1018,
-     "foulsCommitted": 1.241,
-     "foulsSuffered": 1.039,
-     "yellowCards": 0.104,
-     "totalShots": 2.013,
-     "shotsOnTarget": 0.788,
-     "totalGoals": 0.237,
-     "goalAssists": 0.13
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Jon Gorrotxategi",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2047,
-     "foulsCommitted": 1.297,
-     "foulsSuffered": 1.115,
-     "yellowCards": 0.188,
-     "totalShots": 0.668,
-     "shotsOnTarget": 0.09,
-     "totalGoals": 0.042,
-     "goalAssists": 0.13
-    }
-   ],
-   "intensidad_faltas": 4.342,
-   "riesgo_tarjeta": 0.628
+   "intensidad_faltas": 6.488,
+   "riesgo_tarjeta": 0.924
   },
   {
    "atacan": "away",
@@ -751,7 +752,7 @@
      "minutos_ponderados": 2047,
      "foulsCommitted": 1.297,
      "foulsSuffered": 1.115,
-     "yellowCards": 0.188,
+     "yellowCards": 0.187,
      "totalShots": 0.668,
      "shotsOnTarget": 0.09,
      "totalGoals": 0.042,
@@ -876,7 +877,7 @@
      "banda": "C",
      "minutos_ponderados": 524,
      "foulsCommitted": 1.554,
-     "foulsSuffered": 1.121,
+     "foulsSuffered": 1.12,
      "yellowCards": 0.373,
      "totalShots": 0.889,
      "shotsOnTarget": 0.172,
@@ -930,32 +931,32 @@
      "goalAssists": 0.028
     },
     {
-     "jugador": "Mikel Oyarzabal",
-     "pos": "CF-R",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 4746,
-     "foulsCommitted": 0.85,
-     "foulsSuffered": 1.3,
-     "yellowCards": 0.129,
-     "totalShots": 2.316,
-     "shotsOnTarget": 1.007,
-     "totalGoals": 0.398,
-     "goalAssists": 0.18
-    },
-    {
      "jugador": "Gonçalo Guedes",
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 3973,
-     "foulsCommitted": 0.972,
-     "foulsSuffered": 2.005,
+     "minutos_ponderados": 3945,
+     "foulsCommitted": 0.965,
+     "foulsSuffered": 2.011,
      "yellowCards": 0.109,
-     "totalShots": 2.499,
-     "shotsOnTarget": 0.852,
-     "totalGoals": 0.335,
-     "goalAssists": 0.184
+     "totalShots": 2.501,
+     "shotsOnTarget": 0.866,
+     "totalGoals": 0.332,
+     "goalAssists": 0.183
+    },
+    {
+     "jugador": "Mikel Oyarzabal",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4754,
+     "foulsCommitted": 0.855,
+     "foulsSuffered": 1.281,
+     "yellowCards": 0.127,
+     "totalShots": 2.315,
+     "shotsOnTarget": 1.009,
+     "totalGoals": 0.392,
+     "goalAssists": 0.177
     }
    ],
    "provocan_faltas": [
@@ -964,95 +965,95 @@
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 3973,
-     "foulsCommitted": 0.972,
-     "foulsSuffered": 2.005,
+     "minutos_ponderados": 3945,
+     "foulsCommitted": 0.965,
+     "foulsSuffered": 2.011,
      "yellowCards": 0.109,
-     "totalShots": 2.499,
-     "shotsOnTarget": 0.852,
-     "totalGoals": 0.335,
-     "goalAssists": 0.184
+     "totalShots": 2.501,
+     "shotsOnTarget": 0.866,
+     "totalGoals": 0.332,
+     "goalAssists": 0.183
     },
     {
-     "jugador": "Ander Barrenetxea",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 3146,
-     "foulsCommitted": 1.883,
-     "foulsSuffered": 1.345,
-     "yellowCards": 0.227,
-     "totalShots": 1.889,
-     "shotsOnTarget": 0.637,
-     "totalGoals": 0.196,
-     "goalAssists": 0.197
+     "jugador": "Jon Aramburu",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 3660,
+     "foulsCommitted": 2.214,
+     "foulsSuffered": 1.475,
+     "yellowCards": 0.365,
+     "totalShots": 0.57,
+     "shotsOnTarget": 0.138,
+     "totalGoals": 0.027,
+     "goalAssists": 0.014
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Jon Aramburu",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 3660,
+     "foulsCommitted": 2.214,
+     "foulsSuffered": 1.475,
+     "yellowCards": 0.365,
+     "totalShots": 0.57,
+     "shotsOnTarget": 0.138,
+     "totalGoals": 0.027,
+     "goalAssists": 0.014
+    },
     {
      "jugador": "Mamadou Sarr",
      "pos": "CD-L",
      "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 655,
-     "foulsCommitted": 0.985,
-     "foulsSuffered": 1.02,
-     "yellowCards": 0.333,
-     "totalShots": 0.441,
-     "shotsOnTarget": 0.054,
-     "totalGoals": 0.015,
-     "goalAssists": 0.02
+     "minutos_ponderados": 735,
+     "foulsCommitted": 0.987,
+     "foulsSuffered": 0.941,
+     "yellowCards": 0.307,
+     "totalShots": 0.408,
+     "shotsOnTarget": 0.05,
+     "totalGoals": 0.014,
+     "goalAssists": 0.018
     },
     {
-     "jugador": "Ander Barrenetxea",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 3146,
-     "foulsCommitted": 1.883,
-     "foulsSuffered": 1.345,
-     "yellowCards": 0.227,
-     "totalShots": 1.889,
-     "shotsOnTarget": 0.637,
-     "totalGoals": 0.196,
-     "goalAssists": 0.197
-    },
-    {
-     "jugador": "Orri Óskarsson",
-     "pos": "F",
-     "grupo": "DEL",
+     "jugador": "Jon Martín",
+     "pos": "CD-R",
+     "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 1788,
-     "foulsCommitted": 1.326,
-     "foulsSuffered": 0.864,
-     "yellowCards": 0.216,
-     "totalShots": 2.703,
-     "shotsOnTarget": 1.203,
-     "totalGoals": 0.544,
-     "goalAssists": 0.028
+     "minutos_ponderados": 3029,
+     "foulsCommitted": 1.077,
+     "foulsSuffered": 0.531,
+     "yellowCards": 0.235,
+     "totalShots": 0.624,
+     "shotsOnTarget": 0.184,
+     "totalGoals": 0.069,
+     "goalAssists": 0.043
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- goles_visitante: media 1.4 · ≥1: 77% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 66% · ≥4: 45% · ≥5: 26% · ≥6: 13%",
-  "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 16.6 · ≥12: 85% · ≥14: 72% · ≥16: 57% · ≥18: 41% · ≥20: 27% · ≥22: 16%",
-  "- tiros_visitante: media 13.4 · ≥9: 86% · ≥11: 72% · ≥13: 55% · ≥15: 38% · ≥17: 24% · ≥19: 14%",
-  "- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 21%",
-  "- tiros_puerta_visitante: media 4.3 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 15%",
-  "- corners_local: media 6.6 · ≥4: 85% · ≥5: 74% · ≥6: 61% · ≥7: 48% · ≥8: 35% · ≥9: 25%",
-  "- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%",
-  "- corners_total: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 52% · ≥12: 42% · ≥13: 33% · ≥14: 25%",
-  "- tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%",
-  "- faltas_total: media 24.8 · ≥20: 84% · ≥22: 72% · ≥24: 58% · ≥26: 43% · ≥28: 30% · ≥30: 19%",
-  "- posesion_local: media 52.9 · ≥42: 92% · ≥47: 78% · ≥52: 57% · ≥57: 33% · ≥62: 15% · ≥67: 5%",
-  "- ambos_marcan: 69%",
-  "- resultado: 1 50% · X 22% · 2 28%"
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%",
+  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 17.5 · ≥13: 84% · ≥15: 71% · ≥17: 55% · ≥19: 40% · ≥21: 27% · ≥23: 17%",
+  "- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 73% · ≥12: 55% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
+  "- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 20%",
+  "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 37% · ≥6: 22%",
+  "- corners_local: media 6.9 · ≥4: 87% · ≥5: 77% · ≥6: 64% · ≥7: 51% · ≥8: 39% · ≥9: 28%",
+  "- corners_visitante: media 4.4 · ≥2: 90% · ≥3: 77% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%",
+  "- corners_total: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%",
+  "- tarjetas_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
+  "- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%",
+  "- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%",
+  "- ambos_marcan: 68%",
+  "- resultado: 1 52% · X 22% · 2 26%"
  ],
  "sanciones": {
   "Villarreal": {
@@ -1066,19 +1067,17 @@
    ]
   },
   "Real Sociedad": {
-   "sancionados": [
-    {
-     "jugador": "Jon Aramburu",
-     "motivo": "ciclo de amarillas (5.ª)",
-     "titularidades": 0.8,
-     "pos": "RB"
-    }
-   ],
+   "sancionados": [],
    "apercibidos": [
     {
      "jugador": "Yangel Herrera",
      "amarillas": 4,
      "titularidades": 0.6666666666666666
+    },
+    {
+     "jugador": "Igor Zubeldia",
+     "amarillas": 4,
+     "titularidades": 0.6
     }
    ]
   }
@@ -1092,6 +1091,20 @@
  ],
  "noticias": {
   "Villarreal": [
+   {
+    "fecha": "2026-12-02",
+    "titular": "1-2: Ayoze Pérez guía al Villarreal en Sestao",
+    "señales": [
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "Renato Veiga esquiva la bala",
+    "señales": [
+     "lesión"
+    ]
+   },
    {
     "fecha": "2026-11-29",
     "titular": "Iñigo pierde a su intocable Renato Veiga",
@@ -1114,27 +1127,46 @@
     ]
    },
    {
-    "fecha": "2026-11-23",
-    "titular": "José Luis Sánchez estalla por la polémica del Barcelona-Villarreal: \"Es una norma que aplican cuando les interesa\"",
-    "señales": [
-     "crisis"
-    ]
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Iñigo: “Ahora estamos ganando sin jugar bien”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Celta Vigo vs. Villarreal - Game Highlights",
+    "fecha": "2026-12-02",
+    "titular": "Sestao River - Villarreal, en directo | Copa del Rey",
     "señales": []
    }
   ],
   "Real Sociedad": [
    {
-    "fecha": "2026-11-29",
-    "titular": "Real Sociedad vs. Sevilla - Game Highlights",
+    "fecha": "2026-11-30",
+    "titular": "El Real Madrid vuelve al trabajo para preparar el duelo ante la Real Sociedad",
+    "señales": [
+     "regreso",
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "El Real Madrid vuelve al trabajo para prerar el duelo ante la Real Sociedad",
+    "señales": [
+     "regreso",
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "Real Madrid hit four goals past Real Sociedad",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "Moreno: Güler is crucial to Real Madrid's long term future",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "Güler orchestrates four-goal second half in runaway Real Madrid win",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-02",
+    "titular": "El 1x1 de la Real Sociedad ante el Real Madrid",
     "señales": []
    }
   ]
@@ -1145,6 +1177,8 @@
   "2026-11-29 · Celta de Vigo - Villarreal: Tesis de volumen (tiros, córners, posesión) de un equipo en partidos igualados: no pasar de ~60 % de confianza. Dependen del marcador: si ese equipo se adelanta pronto, juega por detrás del balón y su volumen cae (Villarreal, 0-1 de penalti en el 3': 5 tiros y 2 córners frente a 11 y 4 esperados).",
   "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
-  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas."
- ]
+  "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
+  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Villarreal\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,8 (bajo); tiros por partido 14,1 (alto); xG por partido 1,78 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (alto)\n- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,29 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 1,7 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,7/17,1, empatando 15,8/9,8, perdiendo 13,5/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +2,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,4 (alto); xG por partido 1,50 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (alto); xG que concede 1,79 (muy alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,12 (muy bajo); tiros a balón parado que concede 1,8 (alto); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,0/18,3, empatando 12,9/13,6, perdiendo 16,8/11,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +3,4, encajados +3,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,8, cuando lo habitual para el local es 5,5. Saca 6,2 por partido y la Real Sociedad concede 5,4. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,2 · Real Sociedad 12,4.\n- Marca primero el Villarreal (58 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero la Real Sociedad empata o remonta en el 29 % de los casos.\n- Marca primero la Real Sociedad (39 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 56 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 30 % menos de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar: Córners del Villarreal: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Villarreal: tiros_cabeza_local: media 2,0 · ≥1: 82 % · ≥2: 55 % · ≥3: 31 % | tiros_balon_parado_local: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 26 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,8 · ≥4: 84 % · ≥6: 61 % · ≥8: 37 % | tiros_local: media 17,2 · ≥15: 65 % · ≥17: 51 % · ≥19: 38 % | xg_local: 2,19\n- Real Sociedad: tiros_cabeza_visitante: media 1,4 · ≥1: 71 % · ≥2: 39 % · ≥3: 17 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 % | xg_visitante: 1,23\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
 }
