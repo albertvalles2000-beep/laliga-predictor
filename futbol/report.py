@@ -430,6 +430,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ab-sub .tabs a[aria-current="page"] { background: transparent; border-bottom-color: #fff; }
 .ab-sub .tabs a.tab-int { color: #f5c26b; } .ab-sub .tabs a.tab-int[aria-current="page"] { border-bottom-color: #f5c26b; }
 .int-note { border-left: 3px solid #f5c26b; padding-left: 10px; }
+.int-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; } .int-nav a { padding: 6px 10px; border: 1px solid var(--line-2); background: var(--surface); font: 700 12.5px var(--display); text-transform: uppercase; color: var(--navy); text-decoration: none; } .int-nav a:hover { border-color: var(--navy); }
 @media (max-width: 760px) {
   .appbar { position: static; }
   .ab-top .ab-in { flex-wrap: wrap; gap: 0; min-height: 0; }
@@ -1024,6 +1025,25 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
+.apks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.apk { display: grid; justify-items: center; gap: 5px; padding: 10px 8px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid transparent;
+  font: inherit; color: var(--fg); cursor: pointer; text-align: center; transition: border-color .15s, background .15s; }
+.apk:hover { border-color: var(--navy); }
+.apk[aria-pressed="true"] { border-top-color: var(--accent); border-color: var(--navy); background: #f2f7fd; }
+.apk-c { display: flex; align-items: center; gap: 6px; } .apk-c i { font-style: normal; color: var(--muted); }
+.apk-n { font: 700 12.5px/1.2 var(--display); text-transform: uppercase; color: var(--navy); min-width: 0; overflow-wrap: anywhere; }
+.apk small { font: 500 11.5px var(--display); text-transform: uppercase; color: var(--muted); }
+.apm { display: grid; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
+.apm-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.apm-t b { display: block; font: 700 20px/1.15 var(--display); text-transform: uppercase; color: var(--navy); } .apm-t small { font: 500 12.5px var(--display); text-transform: uppercase; color: var(--muted); }
+.apm-go { font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.apm .rc-card { border: 0; }
+.apm-s h3 { margin: 4px 0 6px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.apm-s ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.apm-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: baseline; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; }
+.apm-s li span { font: 700 14px var(--display); color: var(--navy); } .apm-s li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 560px) { .apks { grid-template-columns: 1fr 1fr; } .apm-h { grid-template-columns: auto minmax(0, 1fr) auto; } .apm-go { grid-column: 1 / -1; }
+  .apm-t b { font-size: 16px; } .apm-s li { grid-template-columns: minmax(0, 1fr) auto; } .apm-s li em { grid-column: 1 / -1; } }
 .ap-more { margin-top: 18px; } .ap-more > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 /* Pie común y aviso legal */
 .sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
@@ -1781,8 +1801,8 @@ def recomendacion_html(mid: str, home: str, away: str, href: str = "", res: dict
 
 
 def apuestas_html(res: dict) -> str:
-    """Apuestas por jornada, solo con partidos que aún no se han jugado: la apuesta de la jornada, lo más seguro de
-    cada partido, las combinadas de varios partidos (todas sus selecciones por jugar) y las simples con valor."""
+    """Apuestas por jornada, solo con partidos por jugar: la apuesta de la jornada y, arriba, todos los partidos para
+    elegir uno; de cada partido, su recomendación y lo más seguro. Debajo, las combinadas de varios y las simples con valor."""
     from . import crests
     t = res["target"].copy()
     if t.empty:
@@ -1791,14 +1811,48 @@ def apuestas_html(res: dict) -> str:
     pend = set(t.match_id)
     info = t.set_index("match_id")
     safe = res["safe"]
+    ko = {}
+    for J_ in JD.values():
+        for x in J_.get("up", []) + J_.get("done", []):
+            i_ = x.get("info") or {}
+            if i_.get("mid") and x.get("ko") is not None:
+                ko[i_["mid"]] = pd.Timestamp(x["ko"])
+    try:
+        cur = jornada_actual()
+    except Exception:
+        cur = None
     mds = sorted(int(x) for x in t.md.dropna().unique())
+    if cur is not None:   # la jornada en curso primero; las anteriores (partidos aplazados) al final
+        mds = [m for m in mds if m >= cur] + [m for m in mds if m < cur]
     blocks, opts = [], ""
     for i, m in enumerate(mds):
-        tm = t[t.md == m].sort_values(["date", "time"], na_position="last")
+        tm = t[t.md == m].copy()
+        tm["k"] = tm.match_id.map(ko)
+        tm = tm.sort_values(["k", "date", "time"], na_position="last")
         ids = set(tm.match_id)
-        opts += f"<option value='a{m}'{' selected' if i == 0 else ''}>Jornada {m}</option>"
-        # la recomendación de cada partido (como mucho dos)
-        rows = "".join(recomendacion_html(r.match_id, r.home, r.away, f"#{slug(r.match_id)}", res) for r in tm.itertuples())
+        aplazado = cur is not None and m < cur
+        opts += f"<option value='a{m}'{' selected' if i == 0 else ''}>Jornada {m}{' · aplazado' if aplazado else ''}</option>"
+        chips, panels = "", ""
+        for k, r in enumerate(tm.itertuples()):
+            sid_ = slug(r.match_id)
+            kk = ko.get(r.match_id)
+            when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
+            on = k == 0
+            chips += (f"<button type='button' class='apk' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
+                      f"<span class='apk-c'>{crests.img(r.home, 30)}<i>–</i>{crests.img(r.away, 30)}</span>"
+                      f"<span class='apk-n'>{e(r.home)}<br>{e(r.away)}</span><small>{e(when)}</small></button>")
+            recs = recomendadas(r.match_id, res)
+            usadas = {(l["market"], l["outcome"]) for x in recs for l in x["legs"]}
+            sf = safe[(safe.match_id == r.match_id)] if safe is not None and not safe.empty else pd.DataFrame()
+            sf = sf[[(a_, b_) not in usadas for a_, b_ in zip(sf.market, sf.outcome)]].sort_values("prob", ascending=False).head(5) if len(sf) else sf
+            seg = "".join(f"<li><b>{e(_sel_text(x.market, x.outcome, r.home, r.away))}</b><span>{nivel_p(x.prob)}</span>"
+                          f"<em>cuota estimada {_c(x.odds)}</em></li>" for x in sf.itertuples())
+            panels += (f"<div class='apm' data-m='{sid_}'{'' if on else ' hidden'}>"
+                       f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{e(r.home)} – {e(r.away)}</b><small>{e(when)}</small></div>"
+                       f"{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}'>Ver el partido →</a></div>"
+                       + (recomendacion_html(r.match_id, r.home, r.away, "", res) or "<p class='note'>En este partido ninguna apuesta llega al listón de la recomendada.</p>")
+                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg else "")
+                       + "</div>")
         # combinadas cuyas selecciones son todas de esta jornada y están por jugar
         cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
         cb_html = ""
@@ -1814,10 +1868,11 @@ def apuestas_html(res: dict) -> str:
         J = JD.get(m, {})
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
-<section><div class="sub-h"><h2>La recomendación de cada partido</h2></div>
+<section><div class="sub-h"><h2>Elige un partido</h2></div>
+<div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
+{panels}
 <p class="note">En cada partido, <b>la recomendada</b>: una apuesta sencilla de resultado, goles o hándicap que se paga entre 1,50 y 1,80.
-Y, si la hay, <b>una con más cuota</b>: dos apuestas del mismo partido juntas que se pagan entre 2,00 y 2,50. Son las que contamos en Resultados.</p>
-<div class="rc-grid">{rows or "<p class='note'>Sin recomendaciones por encima del umbral.</p>"}</div></section>
+Y, si la hay, <b>una con más cuota</b>: dos apuestas del mismo partido juntas que se pagan entre 2,00 y 2,50.</p></section>
 <details class="ap-more"><summary>Otras apuestas de la jornada</summary>
 <section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no quedan combinadas: hay pocos partidos por jugar.</p>"}</section>
 <section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Probabilidad</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no hay ninguna que se pague por encima de lo que calculamos.</p>"}</section>
@@ -4521,6 +4576,15 @@ JORNADAS_JS = r"""
   sel.addEventListener("change", () => show(sel.value));
   document.querySelectorAll("[data-ad-d]").forEach(b => b.addEventListener("click", () => {
     const i = sel.selectedIndex + Number(b.dataset.adD); if (i >= 0 && i < sel.options.length) show(sel.options[i].value); }));
+  document.addEventListener("click", ev => {   // elegir partido dentro de la jornada
+    const b = ev.target.closest(".apk"); if (!b) return;
+    const box = b.closest(".ad");
+    box.querySelectorAll(".apk").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    box.querySelectorAll(".apm").forEach(x => { x.hidden = x.dataset.m !== b.dataset.m; });
+    const p = box.querySelector(".apm:not([hidden])");
+    if (p && p.getBoundingClientRect().top > innerHeight * 0.6)
+      p.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+  });
 })();
 </script>
 <script>
@@ -4635,7 +4699,7 @@ JS = r"""
       home.hidden = false;
       const views = document.querySelectorAll(".view");
       let v = id.startsWith("v-") ? id.slice(2) : (window.__lastView || "jornada");
-      if (v === "modelo") v = "lectura";   // la pestaña Modelo vive ahora dentro de Lectura
+      if (["modelo", "lectura", "resultados"].includes(v)) v = "interno";   // Resultados y Lectura viven ahora en Interno
       if (![...views].some(x => x.dataset.view === v)) v = "jornada";
       if (id && !id.startsWith("v-") && id !== "inicio") {      // ancla dentro de una vista
         const el = document.getElementById(id); const host = el && el.closest(".view"); if (host) v = host.dataset.view;
@@ -4993,7 +5057,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-resultados" data-view="resultados">Resultados</a><a href="#v-lectura" data-view="lectura">Lectura</a><a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a><a href="#v-archivo" data-view="archivo">Archivo</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
 <div class="wrap">
 <div id="inicio">
 
@@ -5012,17 +5076,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {apuestas_html(res)}
 </div>"""}
 
-<div class="view" data-view="resultados" hidden>
-  <div class="jh"><h1>Resultados</h1></div>
-  {resultados_html(_R, res.get("autopsy"), det)}
-</div>
 
-<div class="view" data-view="lectura" hidden>
-  <div class="jh"><h1>¿Leemos bien los partidos?</h1></div>
-  {lectura_temporada_html()}
-  <div class="jh jh2" id="porcentajes"><h1>¿Y los porcentajes?</h1></div>
-  {modelo_html(groups, cal, allp, matches, bt)}
-</div>
 
 <div class="view" data-view="temporada" hidden>
   <div class="jh"><h1>Temporada</h1></div>
@@ -5041,7 +5095,15 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 {f"""<div class="view" data-view="interno" hidden>
   <div class="jh"><h1>Interno</h1></div>
-  <p class="note int-note">Solo para nosotros: pruebas con temporadas pasadas y cifras de trabajo. No sale en la versión pública.</p>
+  <p class="note int-note">Solo para nosotros: resultados, lectura, porcentajes y pruebas con temporadas pasadas. No sale en la versión pública.</p>
+  <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a></nav>
+  <div class="jh jh2" id="int-resultados"><h1>Resultados</h1></div>
+  {resultados_html(_R, res.get("autopsy"), det)}
+  <div class="jh jh2" id="int-lectura"><h1>¿Leemos bien los partidos?</h1></div>
+  {lectura_temporada_html()}
+  <div class="jh jh2" id="porcentajes"><h1>¿Y los porcentajes?</h1></div>
+  {modelo_html(groups, cal, allp, matches, bt)}
+  <div class="jh jh2" id="int-historico"><h1>Temporadas pasadas</h1></div>
   {historico_html()}
 </div>""" if config.INTERNO else ""}
 
