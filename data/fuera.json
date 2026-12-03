@@ -170,6 +170,74 @@
    ],
    "registrado": "2026-12-03T09:03:07+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "fuente": "Mundo Deportivo",
+   "url": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261203/1004258436/dos-titulares-numancia-once-minutos-athletic-liga.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "El Athletic rotó el once entero en Copa y llega con los titulares descansados"
+   ],
+   "registrado": "2026-12-03T09:03:48+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Sevilla_Málaga",
+   "partido": "Sevilla - Málaga",
+   "fecha": "2026-12-07",
+   "fuente": "Mundo Deportivo",
+   "url": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258299/sevilla-dara-descanso-tres-titulares-copa.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "El Sevilla da descanso a tres titulares en la Copa del jueves"
+   ],
+   "registrado": "2026-12-03T09:03:49+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "fuente": "Mundo Deportivo",
+   "url": "https://www.mundodeportivo.com/futbol/elche-cf/20261201/1004258116/cartagena-levanta-0-3-echa-elche-copa.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "El Elche cayó en Copa ante el Cartagena tras ir 0-3 arriba, con un once de suplentes"
+   ],
+   "registrado": "2026-12-03T09:03:50+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+   "partido": "Atlético de Madrid - Real Betis",
+   "fecha": "2026-12-06",
+   "fuente": "Mundo Deportivo",
+   "url": "https://www.mundodeportivo.com/futbol/copa-del-rey/20261201/1004258104/1-3-junior-deossa-sacan-betis-apuro-almendralejo.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "El Betis pasó en Copa con diez cambios en el once"
+   ],
+   "registrado": "2026-12-03T09:03:51+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [

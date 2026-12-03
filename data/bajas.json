@@ -173,5 +173,96 @@
     "pos": "MED",
     "importancia": "titular",
     "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Vivian",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Endrick",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Rodrygo",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Raúl Asencio",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Cuti Romero",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Alexander Sørloth",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Ademola Lookman",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Betis",
+    "jugador": "Giovani Lo Celso",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Sergi Canós",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Jesús Vázquez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Carmona",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Alfon",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Miguel Sierra",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
   }
 ]
