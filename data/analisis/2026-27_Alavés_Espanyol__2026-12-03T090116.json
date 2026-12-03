@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Alavés cederá el balón y buscará al Espanyol en largo, con centros al área y salidas rápidas tras robo. El Espanyol tendrá algo más la pelota, pero llega poco y sus tiros son de los más flojos de la liga. El partido se decide por arriba, en el área perica, donde el Alavés remata mucho de cabeza y el Espanyol sufre. Si marca primero el Alavés, se repliega y espera la contra; si se adelanta el Espanyol, también se encierra, y el Alavés empata o remonta la mitad de las veces.\n\n## La actualidad\nEl Alavés llega lanzado. Ganó 3-1 al Dépor y 1-2 en el Bernabéu, y el martes pasó la eliminatoria de Copa en Torrelavega con Adrián en la portería. Sivera vuelve al once. Es noveno con 19 puntos. Garcés y Mikel Rodríguez, con el cruzado roto, y Hugo Novoa, lesionado, son baja. Protesoni es duda. Boyé y Ángel Pérez están disponibles, y Quique Sánchez Flores apunta a repetir la defensa de cinco que le funcionó en Madrid. Abde Rebbach está a una amarilla de la sanción.\n\nEl Espanyol encadena cuatro partidos sin encajar y sigue invicto con Eder Sarabia, pero empata demasiado: 0-0 con el Dépor y con el Getafe, los dos en casa. Fuera ganó en Villarreal y en San Mamés, ambos por 1-0. Tiene un día más de descanso que el Alavés. Calatrava es baja. Urko González de Zárate y Kike García son duda. Riedel vuelve tras cumplir sanción y Fortuño, el mejor del equipo ante el Getafe, sigue en la portería.\n\n## Dónde se decide\n- **El juego aéreo.** Un cuarto de las ocasiones del Alavés nace de un centro, con Toni Martínez y Boyé en el área. El Espanyol concede 2,4 remates de cabeza por partido, de lo más alto de la liga. Se esperan casi tres cabezazos locales.\n- **La transición.** El Alavés saca un tiro al contraataque por partido, de los registros más altos de Primera, y casi no concede en esa fase (0,2). El Espanyol apenas corre: se le esperan 0,3 contras.\n- **La puntería del Espanyol.** Cada tiro perico vale 0,09 goles de media, de lo más bajo de la liga, y el balón parado no le ayuda: saca 3,6 córners por partido. Se le esperan unos 10 tiros y menos de un gol esperado.\n\n## Cómo puede ir\nEl Alavés tendrá menos balón, en torno al 45 %, pero más disparos: unos 15 frente a 10. Las probabilidades quedan en 48 % para el Alavés, 28 % para el empate y 24 % para el Espanyol. Más de 2,5 goles, solo un 38 %.\n- **Marca primero el Alavés (56 %).** Gana 7 de cada 10 veces que se adelanta. Con ventaja genera un 22 % menos de peligro y el Espanyol, que perdiendo tira el doble que empatado, cargará el área.\n- **Marca primero el Espanyol (33 %).** Se encerrará como ante el Athletic. Por delante tira muy poco, unos 6 disparos por 90 minutos, y el Alavés empata o remonta la mitad de las veces.\n- **Sin goles al descanso.** Es un guion posible: en casi tres de cada diez casos el primer gol no llega hasta la segunda parte.\n- **Qué vigilar.** Si el Alavés no ha rematado de cabeza al descanso, su plan no funciona. Si el Espanyol pasa la media hora sin tirar a puerta, el partido va hacia el marcador corto.\n\n## Dónde puede fallar\n- **Fortuño.** El Espanyol encaja casi seis goles menos de los que dicen las ocasiones que concede. Si mantiene ese nivel, el Alavés puede dominar el área y no marcar.\n- **Un gol tempranero local.** Con ventaja, el Alavés se mete atrás y su volumen de tiros y centros cae.\n- **El desgaste.** El Alavés juega su tercer partido en una semana y el Espanyol llega con uno más de descanso. Si el Alavés baja el ritmo en el último cuarto de hora, el Espanyol tendrá más balón del previsto.\n- **El oficio perico fuera.** Ganó en Villarreal y en Bilbao por la mínima. Un 0-1 a balón parado entra en lo posible.",
+  "tesis": [
+    {
+      "texto": "El Alavés rematará de cabeza al menos dos veces",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Espanyol no sacará ni un tiro al contraataque",
+      "stat": "tiros_contraataque_visitante",
+      "op": "<=",
+      "valor": 0,
+      "confianza": 0.69,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Espanyol rematará como mucho una vez a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.65,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés tirará al menos 13 veces, aunque un gol tempranero suyo bajaría ese volumen",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.63,
+      "p_modelo": 0.7075
+    },
+    {
+      "texto": "Habrá como mucho dos goles en Mendizorroza",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.61,
+      "p_modelo": 0.6147
+    },
+    {
+      "texto": "El Espanyol no marcará más de un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": 0.7819
+    }
+  ],
+  "match_id": "2026-27_Alavés_Espanyol",
+  "created_at": "2026-12-03T09:01:16.387012+00:00",
+  "sha256": "70dc0904b0adeab0c851e6deed10271c24d7a24354e5f473d7c5242336111cd8"
+}

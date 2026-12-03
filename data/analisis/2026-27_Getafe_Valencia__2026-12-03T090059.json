@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nDos equipos que viven sin balón se reparten la pelota y el partido será de duelos, faltas y balones al área. El Getafe tirará más, unos 14 remates por 11, pero muchos desde lejos; su mejor vía será el balón parado y el juego aéreo ante un Valencia que sufre en esas acciones. Se esperan pocos goles, unos dos entre los dos. El Getafe gana en el 43 % de los casos y el empate, con un 31 %, está muy presente; si se adelanta el Valencia, se echa atrás y su peligro cae un tercio.\n\n## La actualidad\nEmpatados a 13 puntos, decimoséptimo y decimosexto, uno por encima del descenso. El Getafe sumó en Cornellà (0-0) su primer punto fuera de casa y cortó cuatro derrotas seguidas, pero lleva cinco partidos sin marcar y aún no ha hecho un gol a domicilio en la Liga. Este jueves juega la Copa en Ávila y el jueves siguiente recibe al Escaldes en la Conference. Djené, expulsado ante el Atlético, ya cumplió su sanción. Carvajal, que se perdió los dos últimos partidos de Liga, es duda.\n\nEl Valencia lleva 10 goles en 14 jornadas, la cifra más baja de su historia, pero fuera de Mestalla rinde mejor: ganó por 0-1 en Elche y ante el Rayo. Ha ganado los tres últimos duelos ante el Getafe. Este jueves juega la Copa en Jaén con un once de suplentes. Guido Rodríguez cumple sanción por acumulación de amarillas y Canós y Jesús Vázquez están lesionados. Dimitrievski no viajó a Jaén y es duda; Maffeo, a una amarilla de la suspensión.\n\n## Dónde se decide\n- **El balón parado del Getafe.** Remata 1,7 veces por partido a balón parado y el Valencia concede 2,2, de lo peor de la liga. Se esperan unos 1,9 remates así del Getafe.\n- **El juego aéreo.** El Valencia concede 2,4 remates de cabeza por partido. Satriano y Ünal viven del balón largo (el Getafe juega en largo el 22 % de las veces) y se esperan unos 2,6 cabezazos azulones.\n- **La contra del Valencia.** Es de los que más tiros hace al contraataque (0,7 por partido) y el Getafe es de los que más concede en esa transición (0,8). Con Danjuma y Sadiq, es su vía más directa al gol.\n\n## Cómo puede ir\n- **Si marca primero el Getafe** (51 %), tendría mucho ganado: gana siete de cada diez veces. El Valencia, por detrás, aprieta un 16 % más.\n- **Si marca primero el Valencia** (35 %), suele cerrarse y el Getafe empata o remonta en el 42 % de los casos.\n- El 0-0 final tiene un 14 % y en el 30 % de las simulaciones el primer gol llega en la segunda parte. Un descanso sin goles encaja con el guion.\n- Qué vigilar: los córners y las faltas laterales del Getafe en la primera media hora, y las contras de Danjuma.\n\n## Dónde puede fallar\n- **La Copa del jueves.** Los dos juegan esa noche ante rivales modestos. Una prórroga o un susto cambiaría los onces del domingo.\n- **La sequía del Getafe.** Remata mucho pero lejos: solo el 54 % de sus tiros salen de dentro del área. Si no aparece el balón parado, puede volver a quedarse sin gol.\n- **Un gol tempranero.** Con dos equipos que se repliegan cuando ganan, el que marque primero puede encerrarse y dejar el partido con muy poco fútbol.",
+  "tesis": [
+    {
+      "texto": "El Getafe rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Getafe tendrá al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Valencia caerá al menos dos veces en fuera de juego",
+      "stat": "fueras_juego_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Getafe no pasará del 50 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.7,
+      "p_modelo": 0.746
+    },
+    {
+      "texto": "Habrá dos goles o menos",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.69,
+      "p_modelo": 0.6855
+    },
+    {
+      "texto": "No marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 0,
+      "confianza": 0.6,
+      "p_modelo": 0.5973
+    },
+    {
+      "texto": "Habrá al menos cinco tarjetas",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.64,
+      "p_modelo": 0.6582
+    }
+  ],
+  "match_id": "2026-27_Getafe_Valencia",
+  "created_at": "2026-12-03T09:00:59.189597+00:00",
+  "sha256": "0bb6f662e95a51b61d23cec4f8f9fee2c79cd75aacdb6521d69e8b342addc620"
+}

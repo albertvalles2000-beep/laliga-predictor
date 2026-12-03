@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nDos equipos que presionan arriba y quieren el balón: se lo repartirán, con algo más para el Rayo, y el partido tendrá muchas faltas lejos de las porterías. El Rayo tirará algo más, unos 15 remates por 13, pero casi la mitad desde fuera del área; el Athletic tendrá menos tiros y de más calidad, con el balón parado como arma. El Rayo gana en el 43 % de los casos y el Athletic en el 32 %; si se adelanta el Athletic, se echa atrás y el Rayo empata o remonta casi la mitad de las veces.\n\n## La actualidad\nEs el partido aplazado de la jornada 8 y llega en mitad de una semana cargada para los dos. El Rayo juega el sábado ante el Levante y el Athletic recibe al Madrid el domingo por la tarde, así que llegará al miércoles con unos tres días de descanso y un viaje.\n\nEl Rayo es decimocuarto, con 15 puntos, y ganó en el campo del Betis (0-1) el sábado pasado. El martes cayó en la Copa ante el Europa, en los penaltis tras un 4-4. Camello, sancionado por acumulación de amarillas, cumple ante el Levante y estará disponible. Unai López está a una amarilla de la suspensión: si la ve el sábado, se pierde este partido.\n\nEl Athletic es octavo, con 19 puntos y este partido pendiente. Ganó 3-4 en Málaga y el martes pasó la ronda de Copa con suplentes. Ruiz de Galarreta cumple sanción ante el Madrid y vuelve para este partido; Vivian está lesionado. Gerenabarrena está a una amarilla: si la ve el domingo, no jugará.\n\n## Dónde se decide\n- **La presión del Rayo.** El 83 % de sus faltas las hace en campo rival, de los registros más altos de la liga. El Athletic acierta el 83 % de sus pases y tendrá que salir rápido de esa presión.\n- **La presión del Athletic.** También aprieta arriba (78 % de sus faltas en campo rival) contra un Rayo que acierta el 83 % de sus pases. El balón pasará mucho rato en el medio.\n- **El balón parado del Athletic.** Es de los que más peligro sacan de las jugadas a balón parado (0,39 de xG por partido) y el Rayo concede 2,4 remates de cabeza por partido.\n- **El Rayo, lejos del área.** Solo el 53 % de sus tiros salen de dentro del área, de lo más bajo de la liga. El Athletic concede poco y de poca calidad (1,03 de xG por partido).\n\n## Cómo puede ir\n- **Si marca primero el Rayo** (52 %), tendría mucho ganado: gana siete de cada diez veces. El Athletic, por detrás, aprieta un 19 % más.\n- **Si marca primero el Athletic** (41 %), el Rayo empata o remonta en el 47 % de los casos y por detrás aprieta un 25 % más.\n- El 0-0 final tiene un 6 % y en una de cada cuatro simulaciones el primer gol no llega hasta la segunda parte.\n- Qué vigilar: las faltas de los dos en campo rival y los remates lejanos del Rayo en la primera media hora.\n\n## Dónde puede fallar\n- **El calendario.** El Athletic juega su segundo partido en cuatro días, después de recibir al Madrid. Terzic puede rotar, y su segunda unidad ya demostró en Soria que hay distancia con los titulares.\n- **Lo que pase el fin de semana.** Una amarilla de Gerenabarrena o de Unai López, o una lesión, cambia los onces.\n- **La línea del Athletic.** Provoca tres fueras de juego por partido. Si el Rayo encuentra a De Frutos a la espalda, los tiros lejanos dejarán de ser su única vía.",
+  "tesis": [
+    {
+      "texto": "No más del 60 % de los tiros del Rayo saldrán de dentro del área",
+      "stat": "pct_tiros_area_local",
+      "op": "<=",
+      "valor": 60,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo caerá al menos dos veces en fuera de juego ante la línea adelantada del Athletic",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.63,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.58,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic tendrá al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.74,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.74,
+      "p_modelo": 0.7581
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.58,
+      "p_modelo": 0.5842
+    },
+    {
+      "texto": "Habrá al menos 9 córners entre los dos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.64,
+      "p_modelo": 0.6602
+    }
+  ],
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "created_at": "2026-12-03T09:02:42.522875+00:00",
+  "sha256": "c5c006f0bc3c6911616f0bd28c8abc6e89b88f2cef5e17d466f74e7c3a3f1634"
+}

@@ -55,6 +55,121 @@
    ],
    "registrado": "2026-12-02T16:22:41+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "fuente": "The Football Faithful",
+   "url": "https://thefootballfaithful.com/deportivo-alaves-vs-espanyol-prediction-odds-04-12-2026/",
+   "tipo": "previa",
+   "signo": "1",
+   "marcador": "1-0",
+   "probs": null,
+   "argumentos": [
+    "El Alavés está por encima en la tabla y ganó los dos últimos duelos",
+    "Mejor racha reciente del Alavés"
+   ],
+   "registrado": "2026-12-03T09:03:00+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Racing_Deportivo",
+   "partido": "Racing - Deportivo",
+   "fecha": "2026-12-05",
+   "fuente": "Statz",
+   "url": "https://statz.ai/news/19732596-racing-vs-deportivo-predictions-betting-tips",
+   "tipo": "modelo",
+   "signo": "X",
+   "marcador": "1-1",
+   "probs": [
+    0.43,
+    0.25,
+    0.32
+   ],
+   "argumentos": [
+    "Partido igualado con goles de los dos"
+   ],
+   "registrado": "2026-12-03T09:03:01+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Levante",
+   "partido": "Rayo Vallecano - Levante",
+   "fecha": "2026-12-05",
+   "fuente": "Statz",
+   "url": "https://statz.ai/news/19732595-rayo-vs-levante-predictions-betting-tips",
+   "tipo": "modelo",
+   "signo": "X",
+   "marcador": "1-1",
+   "probs": [
+    0.49,
+    0.26,
+    0.25
+   ],
+   "argumentos": [
+    "Rayo ligeramente favorito"
+   ],
+   "registrado": "2026-12-03T09:03:02+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Villarreal_RealSociedad",
+   "partido": "Villarreal - Real Sociedad",
+   "fecha": "2026-12-05",
+   "fuente": "Statz",
+   "url": "https://statz.ai/news/19732593-villarreal-vs-sociedad-predictions-betting-tips",
+   "tipo": "modelo",
+   "signo": "1",
+   "marcador": "2-1",
+   "probs": [
+    0.61,
+    0.2,
+    0.19
+   ],
+   "argumentos": [
+    "Victoria local como lo más probable"
+   ],
+   "registrado": "2026-12-03T09:03:04+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Villarreal_RealSociedad",
+   "partido": "Villarreal - Real Sociedad",
+   "fecha": "2026-12-05",
+   "fuente": "Forebet",
+   "url": "https://www.forebet.com/en/football/matches/villarreal-real-sociedad-2495306",
+   "tipo": "previa",
+   "signo": "1",
+   "marcador": "2-1",
+   "probs": null,
+   "argumentos": [
+    "La Real llega con tres derrotas seguidas"
+   ],
+   "registrado": "2026-12-03T09:03:05+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_CeltadeVigo",
+   "partido": "Barcelona - Celta de Vigo",
+   "fecha": "2026-12-05",
+   "fuente": "Statz",
+   "url": "https://statz.ai/news/19732599-barcelona-vs-celta-predictions-betting-tips",
+   "tipo": "previa",
+   "signo": "1",
+   "marcador": "3-0",
+   "probs": null,
+   "argumentos": [
+    "Barça muy favorito en casa"
+   ],
+   "registrado": "2026-12-03T09:03:07+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [

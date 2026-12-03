@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl balón estará repartido, con algo más para el Madrid, y el partido se jugará en campo del Athletic más de lo que suele pasar en San Mamés. El Madrid tirará más, unos 15 remates por 13, casi siempre desde dentro del área, y le sacará partido a los córners. El Athletic defiende con la línea alta y obligará a Mbappé y Vinícius a medir bien los desmarques. El Madrid gana en el 66 % de los casos; si marca primero lo cierra ocho de cada diez veces, y si se adelanta el Athletic, el Madrid empata o remonta en el 68 %.\n\n## La actualidad\nEl Madrid llega con la goleada de Anoeta (0-4) del miércoles, que borró la derrota ante el Alavés (1-2). Los cuatro goles llegaron en la segunda parte, entre el 51' y el 76', y dos fueron a balón parado: Rüdiger de cabeza y Güler de falta. Es segundo, a seis puntos del Barça. Bellingham vuelve tras cumplir su partido de sanción. Endrick, Rodrygo y Asencio siguen lesionados y Konaté, con molestias en el sóleo, es duda. El miércoles juega en Londres ante el Arsenal, y Mourinho rota mucho: solo ha repetido once una vez en la Liga.\n\nEl Athletic es octavo, con 19 puntos y un partido menos. Ganó 3-4 en Málaga y el martes pasó la ronda de Copa en Soria sin sus titulares: Terzic cambió el once entero. Llega más descansado que el Madrid. Ruiz de Galarreta cumple sanción por acumulación de amarillas y Vivian vuelve a estar lesionado. Las dudas de Terzic están en el central que acompañe a Laporte, Yeray o Paredes, y en el doble pivote. Gerenabarrena está a una amarilla de la suspensión, y el miércoles el Athletic visita al Rayo.\n\n## Dónde se decide\n- **La presión del Madrid.** El 81 % de sus faltas las hace en campo rival, de los registros más altos de la liga. El Athletic acierta el 83 % de sus pases y no tendrá a Galarreta en la base. Si no sale limpio, el Madrid robará cerca de Unai Simón.\n- **Los córners del Madrid.** Bota 7,1 por partido y aquí se esperan unos seis, cuando lo normal para un visitante es 4,3. Con Rüdiger, Huijsen y Tchouaméni, el Madrid está entre los equipos que más peligro sacan a balón parado, igual que el Athletic.\n- **La línea del Athletic.** Provoca tres fueras de juego por partido y el Madrid cae en casi tres. Es el duelo de Mbappé, que tira casi cinco veces por partido, con la espalda de la defensa rojiblanca.\n\n## Cómo puede ir\n- **Si marca primero el Madrid** (70 %), lo normal es que lo cierre. El Athletic, por detrás, aprieta un 18 % más y acumula centros.\n- **Si marca primero el Athletic** (27 %), ni así sería favorito. Por delante suele echarse atrás y genera un 23 % menos de peligro.\n- El primer gol llega antes del minuto 30 en el 60 % de las simulaciones y el 0-0 es casi descartable (3 %).\n- Qué vigilar: las faltas del Madrid en campo rival y sus córners. Con tres o más córners del Madrid al descanso, el partido va por donde se espera.\n\n## Dónde puede fallar\n- **Las rotaciones del Madrid.** Con el Arsenal el miércoles, Mourinho puede dar descanso a varios titulares. Un Madrid con cambios en el medio pierde parte de esa presión arriba.\n- **La frescura del Athletic.** Sus titulares no juegan desde el sábado, y el Madrid viene de jugar el miércoles. San Mamés, con un Athletic intenso en la primera media hora, puede igualar el partido.\n- **Las ocasiones del Athletic.** Ha marcado 3,8 goles menos de lo que dan sus ocasiones y ha encajado 8,1 más de lo que concede. Si esa racha cambia, el partido queda más abierto de lo que dicen los números.",
+  "tesis": [
+    {
+      "texto": "El Madrid caerá al menos dos veces en fuera de juego ante la línea adelantada del Athletic",
+      "stat": "fueras_juego_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.72,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic no pasará del 53 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 53,
+      "confianza": 0.72,
+      "p_modelo": 0.7754
+    },
+    {
+      "texto": "Al menos el 60 % de los tiros del Madrid saldrán de dentro del área",
+      "stat": "pct_tiros_area_visitante",
+      "op": ">=",
+      "valor": 60,
+      "confianza": 0.74,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.6,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid sacará al menos 5 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.67,
+      "p_modelo": 0.6909
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.58,
+      "p_modelo": 0.5861
+    },
+    {
+      "texto": "Gana el Madrid, aunque la visita al Arsenal del miércoles puede traer rotaciones",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "2",
+      "confianza": 0.62,
+      "p_modelo": 0.6616
+    }
+  ],
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "created_at": "2026-12-03T09:00:18.661740+00:00",
+  "sha256": "2180ef2cbb84c0b4a29b2efd918ba9c0a8d8afd7bbe2d1992d0a2bdc191a08d4"
+}

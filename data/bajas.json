@@ -1,1 +1,177 @@
-[]
+[
+  {
+    "equipo": "Alavés",
+    "jugador": "Facundo Garcés",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Mikel Rodríguez",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Hugo Novoa",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Álex Calatrava",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Álvaro Mantilla",
+    "pos": "DEF",
+    "importancia": "clave",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Maguette Gueye",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Deportivo",
+    "jugador": "Noé Carrillo",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Rayo Vallecano",
+    "jugador": "Luiz Felipe",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Rayo Vallecano",
+    "jugador": "Augusto Batalla",
+    "pos": "POR",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Manu Sánchez",
+    "pos": "DEF",
+    "importancia": "clave",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Jeremy Toljan",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Oriol Rey",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Alassane Diatta",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Nathan Saliba",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Juan Foyth",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Ilias Akhomach",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Ander Barrenetxea",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Yangel Herrera",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Álvaro Odriozola",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Frenkie de Jong",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Xavi Espart",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Roony Bardghji",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Somuah",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Hugo González",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Miguel Román",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-03"
+  }
+]
