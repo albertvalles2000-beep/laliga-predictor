@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-02T23:52:23.991834+01:00",
+ "hecho": "2026-12-03T10:15:11.354122+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,12 +14,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 17 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 21 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 24 partidos (última predicción)."
   }
  ]
 }
