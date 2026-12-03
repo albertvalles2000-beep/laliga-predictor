@@ -3338,7 +3338,11 @@ def portada_json(md: int) -> None:
             assisters = [{"player": r.player, "team": r.team, "assists": int(r.assists), "pid": _pid(pid)} for pid, r in ta.iterrows()]
         except Exception:
             pass
-        out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick,
+        try:
+            apuestas = recap.rec_balance(m)
+        except Exception:
+            apuestas = None
+        out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick, "apuestas": apuestas,
                "table": table, "scorers": scorers, "assisters": assisters, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
         (config.DATA_DIR / "portada.json").write_text(_json.dumps(out, ensure_ascii=False, indent=1))
     except Exception as ex:

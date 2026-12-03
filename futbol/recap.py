@@ -42,6 +42,20 @@ def es_recomendada(P: pd.DataFrame, desde: str | None = None) -> pd.Series:
 
 
 
+def rec_balance(matches: pd.DataFrame) -> dict:
+    """Aciertos de las apuestas recomendadas, para la portada: en vivo (publicadas antes del partido, desde REC_DESDE)
+    y en la prueba con temporadas pasadas, por tipo."""
+    out = {"vivo": {"n": 0, "w": 0}, "prueba": {}}
+    lv = valid_live_picks(matches)
+    if not lv.empty:
+        d = lv[es_recomendada(lv, REC_DESDE) & lv.result.isin(["win", "lose"])]
+        out["vivo"] = {"n": int(len(d)), "w": int((d.result == "win").sum())}
+    bt = db.query("SELECT ptype, result FROM picks WHERE kind='backtest' AND result IN ('win','lose') AND ptype IN ('recomendada', 'partido2')")
+    for t, g in bt.groupby("ptype"):
+        out["prueba"][t] = {"n": int(len(g)), "w": int((g.result == "win").sum())}
+    return out
+
+
 def kickoff_utc(matches: pd.DataFrame) -> pd.Series:
     """Hora de inicio en UTC (football-data publica horas del Reino Unido)."""
     t = matches.time.fillna("21:00").astype(str).str.slice(0, 5)
