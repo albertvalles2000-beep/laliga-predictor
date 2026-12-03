@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Castellón tendrá el balón, cerca del 59 %, y llevará el partido al campo del Eibar. Rematará bastante más, unos 16 tiros por 10 del visitante, porque el Eibar es de los equipos que más tiros conceden de la liga. El Castellón es favorito, con un 54 % de victoria por un 21 % del Eibar y un 25 % de empate. Si se adelanta el local, lo normal es que lo cierre; si marca primero el Eibar, el Castellón empata o remonta más de la mitad de las veces.\n\n## La actualidad\nEs el partido de la jornada 13 que se aplazó en noviembre, a petición del Castellón, tras la muerte de Jesús de Miguel, delantero del Tenerife. El Castellón es segundo y lleva cinco partidos de Liga sin perder, con un solo gol encajado. El último, 0-0 en Son Moix. Es la defensa menos goleada de la categoría. El fin de semana recibe al líder, el Almería. Alberto está apercibido.\n\nEl Eibar es quinto y llega de golear al Burgos (3-0), pero el miércoles quedó fuera de la Copa con un 3-0 en el campo del Sant Andreu, de Primera Federación. El fin de semana visita al Sabadell. Arbilla está a una amarilla de la sanción. En los dos últimos precedentes en Castalia ganó el Castellón, 2-0 y 2-1.\n\n## Dónde se decide\n- **El área del Eibar.** Concede casi 16 tiros por partido, de lo más alto de la liga. El Castellón remata más de 14 y tiene el 58 % de la posesión en sus últimos partidos. El volumen será local.\n- **El balón parado.** El Castellón saca casi seis córners por partido y el Eibar es de los que menos fuerza, con 3,6. Los córners deberían caer del lado local.\n- **La puerta del Castellón.** Concede nueve tiros por partido y 0,3 goles en sus diez últimos. Jon Bautista, con tres remates por partido, es la principal amenaza del Eibar. En el Castellón, Ousmane Camara es el que más tira y más marca.\n\n## Cómo puede ir\n- **Si marca primero el Castellón** (63 %), gana ocho de cada diez veces. Por delante baja el ritmo, y el Eibar, que aprieta cuando pierde, tendrá más balón del esperado.\n- **Si marca primero el Eibar** (31 %), ni así sería favorito: el Castellón empata o remonta en el 57 % de los casos.\n- Un 0-0 es muy improbable (7 %), pero en uno de cada cuatro partidos así el primer gol espera a la segunda parte.\n- Qué vigilar: si al descanso el Castellón no ha llegado a siete remates, el Eibar estará cerrando mejor de lo que suele. Un Eibar sin córners en la primera parte confirmaría el guion.\n- Pita Muñiz Muñoz, que saca cuatro tarjetas por partido, en la media de la categoría.\n\n## Dónde puede fallar\n- **El fin de semana.** El Castellón recibe al líder y el Eibar viaja a Sabadell, con solo tres o cuatro días de margen hasta el miércoles. Un duelo exigente ante el Almería puede pasar factura física. Una lesión, una expulsión o la quinta amarilla de Alberto o de Arbilla cambiarían el once.\n- **La reacción del Eibar.** Tras el golpe de la Copa puede cambiar el plan y protegerse más, con menos balón y menos tiros concedidos.\n- **El acierto del Castellón.** Convierte casi la mitad de sus tiros a puerta. Esa eficacia es difícil de sostener, y un día sin puntería deja el partido abierto para el Eibar.",
+  "tesis": [
+    {
+      "texto": "El Castellón tendrá al menos el 53 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 53,
+      "confianza": 0.76,
+      "p_modelo": 0.7713
+    },
+    {
+      "texto": "El Castellón rematará al menos 14 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 14,
+      "confianza": 0.67,
+      "p_modelo": 0.6861
+    },
+    {
+      "texto": "El Eibar rematará como mucho 12 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.72,
+      "p_modelo": 0.7295
+    },
+    {
+      "texto": "El Castellón sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.64,
+      "p_modelo": 0.6442
+    },
+    {
+      "texto": "El Eibar sacará como mucho 3 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.6,
+      "p_modelo": 0.6096
+    },
+    {
+      "texto": "El Castellón marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.79,
+      "p_modelo": 0.8035
+    }
+  ],
+  "match_id": "2026-27_Castellón_Eibar",
+  "created_at": "2026-12-03T08:57:01.057096+00:00",
+  "sha256": "6861e71576f9b3aacca53d62b8daad0d46733bfbc3291f0f7eee7d733e65c4a5"
+}

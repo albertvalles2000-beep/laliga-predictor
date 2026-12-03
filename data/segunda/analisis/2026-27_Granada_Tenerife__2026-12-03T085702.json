@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Granada tendrá más el balón de lo que acostumbra, cerca del 57 %, porque el Tenerife apenas lo quiere. El local rematará unas 15 veces por nueve del Tenerife, que es de los equipos que menos tiran de la liga. El Granada es favorito, con un 55 % de victoria por un 20 % del Tenerife y un 25 % de empate. Si se adelanta el Granada, gana ocho de cada diez veces; si marca primero el Tenerife, el Granada empata o remonta en el 59 % de los casos.\n\n## La actualidad\nEs el partido de la jornada 13 que se aplazó en noviembre tras la muerte de Jesús de Miguel, delantero del Tenerife. El Granada es tercero y ha ganado cuatro de sus cinco últimos partidos de Liga. Con Pacheta vive la mejor racha de su historia en el fútbol profesional. El miércoles eliminó de la Copa al líder, el Almería, en su campo y con rotaciones, con un doblete de José Arnaiz. Arriba lo sostienen Pascual y Alemañ. El fin de semana visita al Sporting, donde Rubén Alcaraz cumple su ciclo de amarillas.\n\nEl Tenerife es 15.º, cinco puntos por encima del descenso. Encajó cuatro goles en Albacete después de cuatro partidos sin perder. Encadena un calendario muy cargado, con cinco partidos en 17 días y pocas noches en la isla, y para este partido viaja más de 1.500 kilómetros. El fin de semana recibe al Eldense. Gallego y David Rodríguez están apercibidos.\n\n## Dónde se decide\n- **El balón.** El Tenerife tiene el 44 % de la posesión y un 76 % de precisión en el pase, de lo más bajo de la liga. El Granada, que suele repartirla, tendrá que llevar la iniciativa.\n- **El bloque del Tenerife.** Concede menos de 12 tiros por partido. El Granada remata 13 y aprovecha muy bien sus llegadas: casi la mitad de sus tiros a puerta acaban en gol.\n- **Nacho Gil por la izquierda.** Recibe casi tres faltas por partido y se mide a Sergio López y Alemañ. Es el duelo con más riesgo de tarjeta del partido. Arriba, Enric Gallego es el delantero más fiable del Tenerife.\n\n## Cómo puede ir\n- **Si marca primero el Granada** (66 %), lo normal es que lo cierre. Por delante se echa atrás y reduce su peligro en un tercio, y el Tenerife aprieta.\n- **Si marca primero el Tenerife** (28 %), se replegará, y aun así el Granada empata o remonta más de la mitad de las veces.\n- Un 0-0 es muy improbable (6 %), aunque en uno de cada cuatro partidos así el primer gol espera a la segunda parte.\n- Qué vigilar: si el Granada no pasa del 50 % de posesión en la primera media hora, el partido será más igualado de lo esperado. Un Tenerife con menos de cuatro remates al descanso confirmaría la lectura.\n\n## Dónde puede fallar\n- **El fin de semana.** El Granada juega en Gijón y el Tenerife recibe al Eldense, con tres o cuatro días de margen hasta el miércoles. Una lesión, una expulsión o la quinta amarilla de Gallego o de David Rodríguez cambiarían el once.\n- **El cansancio del Tenerife.** Su calendario y los viajes pueden obligar a rotar y quitarle intensidad sin balón, que es lo que mejor hace.\n- **Un Granada fiel a su estilo.** Si vuelve a ceder la pelota como suele, su volumen de tiros y córners bajará y el partido se cerrará. Además, es de los que menos córners sacan de la liga.\n- **Las rotaciones de Pacheta.** Ya rotó en la Copa. Con tres partidos en una semana, puede volver a hacerlo.",
+  "tesis": [
+    {
+      "texto": "El Granada tendrá al menos el 52 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.75,
+      "p_modelo": 0.7821
+    },
+    {
+      "texto": "El Granada rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.71,
+      "p_modelo": 0.7639
+    },
+    {
+      "texto": "El Tenerife rematará como mucho 11 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.73,
+      "p_modelo": 0.7556
+    },
+    {
+      "texto": "El Granada sacará al menos 5 córners, aunque es de los que menos sacan de la liga",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.6,
+      "p_modelo": 0.6666
+    },
+    {
+      "texto": "Nacho Gil recibirá al menos 2 faltas, si el calendario no obliga a dosificarle",
+      "stat": "jugador_faltas_recibidas:Nacho Gil",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Tenerife marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7805
+    }
+  ],
+  "match_id": "2026-27_Granada_Tenerife",
+  "created_at": "2026-12-03T08:57:02.287845+00:00",
+  "sha256": "6b66157825b66680aed6e69799c7970310d93b9109f4e99bb6866e84789fb4b9"
+}
