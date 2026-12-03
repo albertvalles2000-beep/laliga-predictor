@@ -2502,12 +2502,12 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
             a = min(1.0, float(v))
             return (f"<td class='pc {kind}{' lt' if a < 0.45 else ''}' style='--a:{a:.2f}'>{'' if v < 0.005 else (f'{100 * v:.0f}%' if v < 0.995 else '✓')}</td>")
         rows = "".join(f"<tr><td class='n'>{i}</td><td class='tn'>{crests.img(r.equipo, 18)}<span>{e(r.equipo)}</span></td><td>{r.puntos_actuales}</td>"
-                       f"<td><b>{r.puntos_esperados:.0f}</b></td>{cell(r.campeon, 'c')}{cell(r.top4, 't')}{cell(r.descenso, 'd')}</tr>"
+                       f"<td><b>{r.puntos_esperados:.0f}</b></td>{cell(r.campeon, 'c')}{cell(r.zona1, 't')}{cell(r.descenso, 'd')}</tr>"
                        for i, r in enumerate(S.itertuples(), 1))
-        top_lab = "Ascenso" if config.SEGUNDA else "Top 4"
+        top_lab = "Ascenso directo" if config.SEGUNDA else "Top 4"
         out.append(f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>
 <p class="lead2">Jugamos el resto del calendario 10.000 veces con las probabilidades de cada partido. «Puntos al final» es la media; las
-columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue campeón, quedó entre los cuatro primeros o descendió.</p>
+columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue campeón, {"quedó entre los dos primeros (sube directo)" if config.SEGUNDA else "quedó entre los cuatro primeros"} o descendió.</p>
 <div class="tbl-wrap"><table class="proj"><thead><tr><th>#</th><th class="l">Equipo</th><th>Puntos ahora</th><th>Puntos al final</th><th>Campeón</th><th>{top_lab}</th><th>Descenso</th></tr></thead>
 <tbody>{rows}</tbody></table></div></section>""")
     # 2. evolución de puntos
