@@ -370,27 +370,28 @@ def build() -> str:
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
     today_lbl = f"{_day_label(now)}"
-    # ---------- cabecera: tres cifras de la semana ----------
-    sem = sum(1 for x in up if x["ko"] <= now + pd.Timedelta(days=7))
-    adir = config.ROOT / "data" / "analisis"
-    n_prev = sum(1 for x in up if x["lg"] == "1" and x.get("mid") and any(adir.glob(f"{x['mid']}__*.json")))
-    lect = None
-    try:
-        from .lectura import LECTURA_VERSION
-        oks = []
-        for path in (config.ROOT / "data" / "futbol.db", config.ROOT / "data" / "segunda" / "futbol.db"):
-            with sqlite3.connect(path) as con:
-                oks.append(pd.read_sql("SELECT ok FROM lectura_eval WHERE version = ? AND ok IS NOT NULL AND season = "
-                                       "(SELECT MAX(season) FROM matches WHERE fthg IS NOT NULL)", con, params=(LECTURA_VERSION,)))
-        o = pd.concat(oks)
-        lect = float(o.ok.mean()) if len(o) >= 50 else None
-    except Exception:
-        pass
-    cifras = [(str(sem), "partidos en los próximos siete días")]
-    if n_prev:
-        cifras.append((str(n_prev), "previas del analista ya escritas"))
-    if lect is not None:
-        cifras.append((f"{100 * lect:.0f} %", "de lo que leímos antes de cada partido se cumplió"))
+    # ---------- cabecera: cómo han salido las apuestas recomendadas ----------
+    def _sum(tipo):
+        n = w = 0
+        for P in (P1, P2):
+            x = ((P.get("apuestas") or {}).get("prueba") or {}).get(tipo) or {}
+            n += x.get("n", 0); w += x.get("w", 0)
+        return n, w
+    miles = lambda v: f"{v:,}".replace(",", ".")
+    cifras = []
+    for tipo, txt in (("recomendada", "acierto de la recomendada en temporadas pasadas"),
+                      ("partido2", "acierto de la de más cuota en temporadas pasadas")):
+        n, w = _sum(tipo)
+        if n >= 200:
+            cifras.append((f"{100 * w / n:.0f} %", f"{txt} ({miles(n)} partidos)"))
+    vn = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("n", 0) for P in (P1, P2))
+    vw = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("w", 0) for P in (P1, P2))
+    from .recap import REC_DESDE
+    desde = _day_label(pd.Timestamp(REC_DESDE)).split(" ", 1)[-1]
+    if vn >= 30:
+        cifras.append((f"{100 * vw / vn:.0f} %", f"acertadas de verdad desde el {desde} ({vw} de {vn})"))
+    else:
+        cifras.append((f"{vw}<small>/{vn}</small>", f"apuestas recomendadas acertadas de verdad desde el {desde}"))
     mast = (f"<section class='mast'><div class='mast-txt'><span class='mast-k'><i class='mast-dot'></i><span data-today>{e(today_lbl)}</span></span>"
             f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
             f"<p class='mast-s'>Leemos los partidos de LaLiga antes de que se jueguen y después comprobamos qué acertamos y por qué.</p></div>"
@@ -493,9 +494,9 @@ PCSS = """
 .mast-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
 .mast-s { margin: 0; max-width: 50ch; font-size: 16px; line-height: 1.45; color: #c6d4e1; }
 .mast-n { display: flex; gap: 10px; }
-.mast-n div { display: grid; align-content: start; gap: 6px; width: 158px; padding: 14px 16px 16px; background: rgba(255,255,255,.06);
+.mast-n div { display: grid; align-content: start; gap: 6px; width: 172px; padding: 14px 16px 16px; background: rgba(255,255,255,.06);
   border-top: 3px solid var(--sky); backdrop-filter: blur(4px); }
-.mast-n b { font: 700 46px/1 var(--display); letter-spacing: -.01em; } .mast-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
+.mast-n b { font: 700 46px/1 var(--display); letter-spacing: -.01em; } .mast-n b small { font-size: .55em; color: var(--sky); margin-left: 2px; } .mast-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
 .stage .ph-hero { border-color: rgba(255,255,255,.10); box-shadow: 0 24px 48px -20px rgba(0,0,0,.6); }
 .stage .ptpick { background: linear-gradient(160deg, #1d4466, #14304a); border: 1px solid rgba(140,196,245,.22); }
 .stage .ptpick:hover { background: linear-gradient(160deg, #22507a, #173857); }
