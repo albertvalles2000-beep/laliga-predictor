@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl Andorra querrá el balón, como casi siempre, y el Mallorca tendrá que aceptar un partido con menos posesión de la que acostumbra. El local rematará algo más, pero su problema está atrás: concede pocos tiros y encaja muchos goles. El Mallorca parte como favorito, con un 41 % de victoria por un 33 % del Andorra y un 26 % de empate. Quien marque primero tenderá a echarse atrás, y el Mallorca aprieta más que su rival cuando va perdiendo.\n\n## La actualidad\nEs el partido de la jornada 13 que se aplazó en noviembre tras la muerte de Jesús de Miguel, delantero del Tenerife. El Andorra es penúltimo y ha perdido cuatro de sus cinco últimos partidos de Liga, el último por 4-1 en Las Palmas. En la Copa ganó en El Toralín a la Ponferradina, aunque necesitó la prórroga. Antes de este partido recibe al Oviedo el fin de semana. No tiene sancionados ni apercibidos de peso.\n\nEl Mallorca es noveno, a dos puntos del playoff. Suma seis empates en ocho jornadas y viene de dos 0-0 seguidos, ante el Tenerife y el Castellón. El miércoles cayó en la Copa ante el Rayo Majadahonda en los penaltis, tras 120 minutos. El fin de semana visita al Celta B, donde Arnau Puigmal cumple sanción por una roja. Raíllo, Liso y Calatayud están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **El balón.** El Andorra tiene el 60 % de la posesión en sus últimos partidos y el Mallorca, el 55 %. En casa, el local debería quedarse con algo más de la mitad, alrededor del 54 %.\n- **Lo poco que concede el Andorra.** Permite unos diez tiros por partido, de lo menos de la liga, pero ha encajado 2,1 goles por partido en sus diez últimos. Al Andorra le hacen daño con muy poco.\n- **La puntería del Mallorca.** Es una de las defensas más sólidas de la categoría, con 0,8 goles encajados por partido, pero arriba le cuesta. Fuentes, con 2,5 remates por partido, es su referencia. En el Andorra, Lautaro De León es el que más tira.\n- **La banda derecha del Andorra.** Carrique, Domenech y Molina atacan contra Liso y Alberto Moreno. Es el duelo con más faltas y más riesgo de tarjeta del partido, y Liso está apercibido.\n\n## Cómo puede ir\n- **Si marca primero el Andorra**, gana seis de cada diez veces, pero el Mallorca empata o remonta en el 44 % de los casos. Por delante, el Andorra reduce su peligro en torno a una quinta parte.\n- **Si marca primero el Mallorca**, que es lo más probable (51 %), también gana seis de cada diez veces. Se echará atrás y el Andorra cargará con su posesión.\n- Un 0-0 es muy improbable, aunque en uno de cada cuatro partidos así el primer gol espera a la segunda parte.\n- Qué vigilar: si al descanso el Andorra no llega a seis remates, su dominio con la pelota no estará haciendo daño. Un Mallorca con más balón que el local en la primera media hora apuntaría a otro partido cerrado como sus últimos empates.\n\n## Dónde puede fallar\n- **El fin de semana.** Los dos juegan entre el sábado y el domingo y llegan con tres o cuatro días de descanso. El Mallorca arrastra además los 120 minutos de Copa. Una lesión, una expulsión o la quinta amarilla de Raíllo, Liso o Calatayud cambiarían el once.\n- **Las rotaciones.** Con tres partidos en nueve días, cualquiera de los dos puede dar descanso a titulares, y el reparto del balón y de los tiros puede variar.\n- **La sequía del Mallorca.** Si su dominio vuelve a quedarse en nada, el partido se parecerá a los dos últimos 0-0 y el Andorra puede sacar algo.\n- **El estado anímico del Andorra.** Una nueva derrota ante el Oviedo puede llevarle a protegerse más y a ceder la iniciativa.",
+  "tesis": [
+    {
+      "texto": "El Andorra tendrá al menos el 49 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.76,
+      "p_modelo": 0.7712
+    },
+    {
+      "texto": "El Andorra rematará al menos 12 veces, aunque si se adelanta bajará el ritmo",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.68,
+      "p_modelo": 0.6978
+    },
+    {
+      "texto": "El Andorra sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.72,
+      "p_modelo": 0.7426
+    },
+    {
+      "texto": "El Mallorca rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.72,
+      "p_modelo": 0.7536
+    },
+    {
+      "texto": "El Mallorca marcará al menos un gol: el Andorra encaja más de dos por partido",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.74,
+      "p_modelo": 0.7467
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.71,
+      "p_modelo": 0.7266
+    }
+  ],
+  "match_id": "2026-27_Andorra_Mallorca",
+  "created_at": "2026-12-03T08:56:59.739496+00:00",
+  "sha256": "cd7fa2b7af2468414525efff5d3a2fcdc683a443a9659e8fd79941ccc5e6d650"
+}
