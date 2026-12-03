@@ -3202,19 +3202,19 @@
     "visitante": "Osasuna",
     "goles": [
      0,
-     1
+     3
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 12,
     "local": "R. Zaragoza",
     "visitante": "Burgos",
     "goles": [
-     3,
+     5,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 13,
@@ -3222,9 +3222,9 @@
     "visitante": "Málaga",
     "goles": [
      0,
-     0
+     2
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 14,
@@ -3232,7 +3232,7 @@
     "visitante": "Valencia",
     "goles": [
      0,
-     0
+     2
     ],
     "final": false
    },

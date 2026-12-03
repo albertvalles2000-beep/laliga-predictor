@@ -337,7 +337,7 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     order = sorted(teams, key=lambda t: S[t].get("pos", 99))
     cards = "".join(f"<a class='tm-c' href='#{tslug(t)}' style='--c:{crests.color(t)}'>{crests.img(t, 44)}<b>{e(t)}</b>"
                     f"<small>{(str(S[t]['pos']) + '.º · ' + str(S[t]['pts']) + ' pts') if S[t] else ''}</small></a>" for t in order)
-    view = f"<p class='note'>Cómo va, cómo juega frente al resto de la liga, su plantilla y sus partidos.</p><div class='tm-grid'>{cards}</div>"
+    view = f"<div class='tm-grid'>{cards}</div>"
     return view, "\n".join(pages)
 
 

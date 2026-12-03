@@ -1156,6 +1156,64 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 """
 
 
+# Cabecera de cada pestaña: la misma franja oscura con el campo dibujado que la portada, a todo lo ancho.
+VCSS = """
+body { overflow-x: clip; }
+.vst { position: relative; overflow: hidden; color: #fff; margin: -32px calc(50% - 50vw) 0; padding-inline: calc(50vw - 50%);
+  background: radial-gradient(ellipse 55% 75% at 8% -25%, rgba(140,196,245,.30), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 96% 0%, rgba(140,196,245,.16), transparent 70%), linear-gradient(180deg, #0b1825 0%, #10273b 100%); }
+.vst::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--sky), rgba(140,196,245,.15) 60%, transparent); }
+.vst-pitch { position: absolute; right: -140px; top: -80px; width: 820px; max-width: none; height: auto; transform: rotate(-6deg); color: rgba(255,255,255,.06); pointer-events: none; }
+.vst-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k x" "t t" "s n";
+  column-gap: 28px; align-items: end; padding-block: 30px 30px; }
+.vst-k { grid-area: k; justify-self: start; display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
+.vst-dot { flex: none; width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: vpulso 2.2s infinite; }
+@keyframes vpulso { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+.vst-x { grid-area: x; justify-self: end; align-self: center; }
+.vst-t { grid-area: t; margin: 8px 0 12px; font: 700 clamp(40px, 6vw, 70px)/.92 var(--display); text-transform: uppercase; letter-spacing: -.02em; color: #fff; }
+.vst-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
+.vst-s { grid-area: s; align-self: start; margin: 0; max-width: 56ch; font-size: 15.5px; line-height: 1.45; color: #c6d4e1; }
+.vst-n { grid-area: n; display: flex; gap: 10px; }
+.vst-n div { display: grid; align-content: start; gap: 6px; width: 156px; padding: 13px 14px 15px; background: rgba(255,255,255,.06); border-top: 3px solid var(--sky); }
+.vst-n b { font: 700 32px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 2px; }
+.vst-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
+.vst-w .vst-in { grid-template-areas: "k x" "t t" "s s" "n n"; } .vst-w .vst-n { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.vst-w .vst-n div { width: auto; }
+.vst .jnav button, .vst .jnav select { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+.vst .jnav button:hover:not(:disabled) { background: rgba(255,255,255,.16); } .vst .jnav select option { color: #14202b; background: #fff; }
+.vst-q { background: radial-gradient(ellipse 55% 75% at 8% -25%, rgba(255,120,130,.32), transparent 70%), linear-gradient(180deg, #5a0912 0%, #8c1020 100%); }
+.vst-q::after { background: linear-gradient(90deg, #ffd0d5, rgba(255,208,213,.2) 60%, transparent); } .vst-q .vst-k { color: #ffd0d5; } .vst-q .vst-t b { background-image: linear-gradient(90deg, #ffc2c9, #fff 60%, #ffc2c9); }
+.vst-q .vst-s { color: #f6d9dc; } .vst-q .vst-n div { border-top-color: #ffd0d5; } .vst-q .vst-n span { color: #f1cfd3; }
+/* títulos de sección con la barra inclinada de la portada */
+.sub-h h2, .view > section > .sec-head h2 { display: flex; align-items: center; gap: 10px; }
+.sub-h h2::before, .view > section > .sec-head h2::before { content: ""; flex: none; width: 7px; height: 18px; background: var(--accent); transform: skewX(-16deg); }
+@media (max-width: 760px) {
+  .vst-in, .vst-w .vst-in { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "x" "n"; padding-block: 24px 24px; }
+  .vst-x { justify-self: start; margin-top: 16px; } .vst-t { font-size: 46px; } .vst-s { font-size: 14.5px; }
+  .vst-n, .vst-w .vst-n { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .vst-n div { width: auto; padding: 10px 12px 12px; }
+  .vst-n b { font-size: 26px; } .vst-n span { font-size: 11.5px; } .vst-pitch { width: 560px; right: -200px; } }
+@media (prefers-reduced-motion: reduce) { .vst-dot { animation: none; } }
+"""
+CSS += VCSS
+
+VST_PITCH = ("<svg class='vst-pitch' viewBox='0 0 420 240' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2'>"
+             "<rect x='10' y='10' width='400' height='220'/><line x1='210' y1='10' x2='210' y2='230'/><circle cx='210' cy='120' r='46'/>"
+             "<circle cx='210' cy='120' r='3' fill='currentColor'/><rect x='10' y='62' width='64' height='116'/><rect x='10' y='94' width='22' height='52'/>"
+             "<rect x='346' y='62' width='64' height='116'/><rect x='388' y='94' width='22' height='52'/>"
+             "<path d='M74 92 A30 30 0 0 1 74 148'/><path d='M346 92 A30 30 0 0 0 346 148'/></g></svg>")
+
+
+def vstage(kicker: str, title: str, lede: str, cifras=(), extra: str = "", wide: bool = False, cls: str = "", tid: str = "") -> str:
+    """Franja de cabecera de una pestaña. `title` admite <b> para la palabra destacada; `cifras` son (valor, texto)."""
+    n = "".join(f"<div><b>{v}</b><span>{html.escape(t)}</span></div>" for v, t in cifras if v not in (None, ""))
+    return (f"<header class='vst{' vst-w' if wide else ''}{(' ' + cls) if cls else ''}'>{VST_PITCH}<div class='vst-in'>"
+            f"<span class='vst-k'><i class='vst-dot'></i>{html.escape(kicker)}</span>"
+            + (f"<div class='vst-x'>{extra}</div>" if extra else "")
+            + f"<h1 class='vst-t'{f' id={chr(34)}{tid}{chr(34)}' if tid else ''}>{title}</h1><p class='vst-s'>{html.escape(lede)}</p>"
+            + (f"<div class='vst-n'>{n}</div>" if n else "") + "</div></header>")
+
+
+
 def team_named(t: str, home: str, away: str) -> str:
     """Cambia «local»/«visitante» por el nombre de cada equipo en un texto."""
     import re as _re
@@ -2269,6 +2327,49 @@ def modelo_html(groups, cal, allp, matches, bt) -> str:
     return "".join(out)
 
 
+def est_cifras(matches: pd.DataFrame) -> list:
+    """Las cifras de la temporada que encabezan Estadísticas."""
+    season = matches[matches.played].season.max()
+    pl = matches[matches.played & (matches.season == season)]
+    if pl.empty:
+        return []
+    n = len(pl)
+    gl = int(pl.fthg.sum() + pl.ftag.sum())
+    hw, dd, aw = (pl.fthg > pl.ftag).mean(), (pl.fthg == pl.ftag).mean(), (pl.fthg < pl.ftag).mean()
+    cards = (pl[["hy", "ay", "hr", "ar"]].fillna(0).sum(axis=1)).mean()
+    o25 = ((pl.fthg + pl.ftag) > 2.5).mean()
+    btts = ((pl.fthg > 0) & (pl.ftag > 0)).mean()
+    return [(f"{n}", "partidos jugados"), (f"{gl}", f"goles · {gl / n:.2f} por partido".replace(".", ",")),
+            (pct(hw), f"ganan los locales · empates {pct(dd)} · visitantes {pct(aw)}"), (pct(o25), "partidos con más de 2,5 goles"),
+            (pct(btts), "partidos en que marcan los dos"), (f"{cards:.1f}".replace(".", ","), "tarjetas por partido")]
+
+
+def liga_cifras(matches: pd.DataFrame) -> dict:
+    """Líder, máximo goleador, mejor ataque y partidos jugados de la temporada en curso (para las cabeceras)."""
+    season = matches[matches.played].season.max()
+    pl = matches[matches.played & (matches.season == season)]
+    allm = matches[matches.season == season]
+    out = {"jugados": len(pl), "total": len(allm), "equipos": len(set(allm.home) | set(allm.away))}
+    pts, gf = {}, {}
+    for r in pl.itertuples():
+        for t, a_, b_ in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            pts[t] = pts.get(t, 0) + (3 if a_ > b_ else (1 if a_ == b_ else 0)); gf[t] = gf.get(t, 0) + int(a_)
+    if pts:
+        lid = max(pts, key=lambda t: pts[t]); out["lider"] = (lid, pts[lid])
+        at = max(gf, key=lambda t: gf[t]); out["ataque"] = (at, gf[at])
+    try:
+        ps = db.load_table("player_stats")
+        ps = ps[ps.match_id.isin(set(pl.match_id))]
+        out["usados"] = int(ps[ps.minutes.fillna(0) > 0].assign(pid=ps.player_id.fillna(ps.player)).pid.nunique())
+        g = ps.assign(pid=ps.player_id.fillna(ps.player)).sort_values("match_id").groupby("pid").agg(player=("player", "last"), v=("totalGoals", "sum"))
+        g = g.sort_values("v", ascending=False)
+        if len(g) and g.v.iloc[0] > 0:
+            out["pichichi"] = (g.player.iloc[0], int(g.v.iloc[0]))
+    except Exception:
+        pass
+    return out
+
+
 def estadisticas_html(matches: pd.DataFrame) -> str:
     """Todas las estadísticas de la temporada: liga, jugadores (ordenables y filtrables), porteros y equipos."""
     from . import crests
@@ -2285,7 +2386,6 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
     kp = [(f"{n}", "partidos jugados"), (f"{gl}", f"goles · {gl / n:.2f} por partido".replace(".", ",")),
           (pct(hw), f"ganan los locales · empates {pct(dd)} · visitantes {pct(aw)}"), (pct(o25), "partidos con más de 2,5 goles"),
           (pct(btts), "partidos en que marcan los dos"), (f"{cards:.1f}".replace(".", ","), "tarjetas por partido")]
-    kpis = "".join(f"<div><b>{a}</b><span>{e(b)}</span></div>" for a, b in kp)
     def num(v, d=0):
         return "–" if v != v else (f"{v:.{d}f}".replace(".", ","))
     # jugadores
@@ -2386,7 +2486,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
 <div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. En negrita, el mejor de cada columna (salvo tarjetas y faltas).</p></section>"""
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
-    return f"<div class='st-kpis'>{kpis}</div>{nav}{ptab}{gtab}{ttab}"
+    return f"{nav}{ptab}{gtab}{ttab}"
 
 
 def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
@@ -4653,7 +4753,7 @@ document.addEventListener("keydown", ev => {
   const show = v => {
     blocks.forEach(b => { b.hidden = b.dataset.jd !== v; });
     sel.value = v;
-    const t = document.getElementById("jtitle"); if (t) t.textContent = "Jornada " + v;
+    const t = document.getElementById("jtitle"); if (t) t.innerHTML = "Jornada <b>" + (parseInt(v, 10) || "") + "</b>";
     const i = sel.selectedIndex;
     btn(-1).disabled = i <= 0; btn(1).disabled = i >= sel.options.length - 1;
   };
@@ -5050,6 +5150,50 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         print(f"[aviso] archivo no actualizado: {ex}")
     switch = league_switch(config.LIGA)
     from .equipos import CSS as _eq_css
+    # cabeceras de las pestañas
+    LC = liga_cifras(matches)
+    liga_n = "Segunda División" if config.SEGUNDA else "Primera División"
+    temp_n = f"{liga_n} · {matches[matches.played].season.max()}"
+    c_j = []
+    if LC.get("lider"):
+        c_j.append((str(LC["lider"][1]), f"puntos del {LC['lider'][0]}, líder"))
+    if LC.get("pichichi"):
+        c_j.append((str(LC["pichichi"][1]), f"goles de {LC['pichichi'][0]}, máximo goleador"))
+    if LC.get("total"):
+        c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados de la temporada"))
+    jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
+    st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", "Probabilidades de cada partido, bajas, lo que dice la prensa y cómo llegan los dos equipos.",
+                        c_j, extra=jn, tid="jtitle")
+    try:
+        cur_md = jornada_actual()
+    except Exception:
+        cur_md = md
+    c_a = [(str(int((pd.to_numeric(target.matchday, errors="coerce") == cur_md).sum())), "partidos por jugar en la jornada"),
+           (str(n_sel), "mercados calculados en cada partido")]
+    try:
+        vv = recap.rec_balance(matches)["vivo"]
+        if vv["n"] >= 30:
+            c_a.insert(0, (f"{round(100 * vv['w'] / vv['n'])}<small>%</small>", "de acierto en las apuestas recomendadas"))
+    except Exception:
+        pass
+    st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", "Una apuesta recomendada para cada partido y lo más seguro de cada uno, con su cuota estimada.", c_a)
+    c_t = []
+    if sim is not None and not sim.empty:
+        S_ = sim.sort_values("campeon", ascending=False)
+        c_t.append((f"{100 * S_.campeon.iloc[0]:.0f}<small>%</small>", f"{S_.equipo.iloc[0]}, campeón"))
+        if S_.campeon.iloc[1] >= 0.005:
+            c_t.append((f"{100 * S_.campeon.iloc[1]:.0f}<small>%</small>", f"{S_.equipo.iloc[1]}, campeón"))
+        D_ = sim.sort_values("descenso", ascending=False)
+        c_t.append((f"{100 * D_.descenso.iloc[0]:.0f}<small>%</small>", f"{D_.equipo.iloc[0]}, descenso"))
+    st_temporada = vstage(temp_n, "La <b>temporada</b>", "Cómo puede acabar la liga, la carrera por arriba y quién llega en mejor forma.", c_t)
+    st_est = vstage(temp_n, "Las <b>estadísticas</b>", "Todo lo que ha pasado esta temporada: jugadores, porteros y equipos, para ordenar y filtrar.",
+                    est_cifras(matches), wide=True)
+    c_e = [(str(LC.get("equipos", "")), "equipos en la liga")]
+    if LC.get("usados"):
+        c_e.append((str(LC["usados"]), "jugadores han jugado esta temporada"))
+    if LC.get("ataque"):
+        c_e.append((str(LC["ataque"][1]), f"goles del {LC['ataque'][0]}, mejor ataque"))
+    st_equipos = vstage(temp_n, "Los <b>equipos</b>", "Cómo va cada uno, cómo juega frente al resto de la liga, su plantilla y sus partidos.", c_e)
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5062,9 +5206,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <div id="inicio">
 
 <div class="view" data-view="jornada">
+  {st_jornada}
   <div class="jgrid"><div class="jmain">
-  <div class="jh"><h1 id="jtitle">Jornada {md}</h1>
-    {(jnav_html.split("<!--JBLOCKS-->")[0]) if "<!--JBLOCKS-->" in jnav_html else ''}</div>
   {('<p class="note">El tablero de la quiniela (15 partidos, dobles y Pleno al 15) y el análisis de tu quiniela están en <b>Quiniela</b>.</p>') if config.SEGUNDA else ''}
   <section id="jornadas">{jnav_html.split("<!--JBLOCKS-->")[-1]}</section>
   </div>
@@ -5072,24 +5215,24 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 </div>
 
 {'' if config.SEGUNDA else f"""<div class="view" data-view="apuestas" hidden>
-  <div class="jh"><h1>Apuestas</h1></div>
+  {st_apuestas}
   {apuestas_html(res)}
 </div>"""}
 
 
 
 <div class="view" data-view="temporada" hidden>
-  <div class="jh"><h1>Temporada</h1></div>
+  {st_temporada}
   {temporada_html(matches, sim)}
 </div>
 
 <div class="view" data-view="estadisticas" hidden>
-  <div class="jh"><h1>Estadísticas</h1></div>
+  {st_est}
   {estadisticas_html(matches)}
 </div>
 
 <div class="view" data-view="equipos" hidden>
-  <div class="jh"><h1>Equipos</h1></div>
+  {st_equipos}
   {equipos_view}
 </div>
 

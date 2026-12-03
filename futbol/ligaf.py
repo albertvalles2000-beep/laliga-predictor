@@ -122,7 +122,7 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer, vstage
     from . import crests as _cr
     import html
     e = html.escape
@@ -271,6 +271,15 @@ def build() -> str:
                 + (f"<div class='panel'><h3>Últimos enfrentamientos</h3><ul class='lf-r'>{h2}</ul></div>" if h2 else "") + "</section>")
 
     fichas = "".join(ficha(x, False) for x in nxt.itertuples()) + "".join(ficha(x, True) for x in lst.itertuples())
+    cif = []
+    if st:
+        top_ = min(st, key=lambda x: int(next((q["displayValue"] for q in x["stats"] if q["name"] == "rank"), 99)))
+        S1 = {q["name"]: q.get("displayValue") for q in top_["stats"]}
+        cif.append((str(S1.get("points")), f"puntos del {top_['team']['displayName']}, líder"))
+    if len(done):
+        cif.append((str(len(done)), "partidos jugados esta temporada"))
+        cif.append((f"{(done.hg.sum() + done.ag.sum()) / len(done):.1f}".replace(".", ","), "goles por partido"))
+    st_html = vstage(f"Liga F · {(now.year if now.month >= 8 else now.year - 1)}-{(now.year + (1 if now.month >= 8 else 0)) % 100:02d}", "Liga <b>F</b>", "Las probabilidades de cada partido de la próxima jornada, cómo acabó la última y la clasificación.", cif)
     page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -294,8 +303,8 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 </style>
 {appbar_html("f")}
 <div class="wrap"><div id="inicio"><div class="view">
+{st_html}
 <div class="jgrid"><div class="jmain">
-  <div class="jh"><h1>Liga F</h1></div>
   {('<div class="sub-h"><h2>Próxima jornada</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
   {('<div class="sub-h"><h2>Última jornada</h2></div>' + rows(lst, True)) if len(lst) else ''}
   <p class="note">Probabilidades con un modelo sencillo de goles (ataque y defensa recientes de cada equipo y ventaja de jugar en casa). Datos: ESPN.</p>

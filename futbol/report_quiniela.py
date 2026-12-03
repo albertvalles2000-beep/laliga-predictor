@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, quiniela
-from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer
+from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer, vstage
 
 e = html.escape
 pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
@@ -682,7 +682,7 @@ def build() -> str:
 </style>
 {appbar_html("q")}
 <div class="wrap"><div id="inicio"><div class="view">
-<div class="jh"><h1>Quiniela</h1></div>
+{vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", "Nuestro pronóstico para cada partido, cómo va la jornada mientras se juega y el análisis de tu propia quiniela.", cls="vst-q")}
 {body}
 {site_footer("Fuentes: combinacionganadora.com (boleto y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
              "La quiniela es un juego de Loterías y Apuestas del Estado.")}
