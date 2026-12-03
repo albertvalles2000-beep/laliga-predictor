@@ -3200,28 +3200,40 @@
     "n": 11,
     "local": "Amorebieta",
     "visitante": "Osasuna",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
     "n": 12,
     "local": "R. Zaragoza",
     "visitante": "Burgos",
-    "goles": null,
+    "goles": [
+     3,
+     0
+    ],
     "final": false
    },
    {
     "n": 13,
     "local": "Cd Coria",
     "visitante": "Málaga",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 14,
     "local": "Jaen",
     "visitante": "Valencia",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
