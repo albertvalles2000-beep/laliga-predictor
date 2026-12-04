@@ -97,6 +97,7 @@
     const pulsado = () => { try { const t = Number(localStorage.getItem(KEY)) || 0; return Date.now() - t < 20 * 60 * 1000 ? t : 0; } catch (_) { return 0; } };
     function render() {
       const all = [...items.fotos.map(d => ({...d, kind: "foto"})), ...items.textos.map(d => ({...d, kind: "texto"}))]
+        .filter(d => !(D && D.fecha) || d.fecha === D.fecha)   // solo lo subido para la jornada en juego
         .sort((a, b) => String(b.t || "").localeCompare(String(a.t || ""))).slice(0, 5);
       pendientes = all.filter(d => !d.estado).length;
       list.textContent = "";

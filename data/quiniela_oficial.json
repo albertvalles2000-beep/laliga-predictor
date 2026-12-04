@@ -3253,5 +3253,115 @@
     "final": true
    }
   ]
+ },
+ "2026-12-06": {
+  "fecha": "2026-12-06",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Racing",
+    "visitante": "Deportivo",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Rayo Vallecano",
+    "visitante": "Levante",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Villarreal",
+    "visitante": "Real Sociedad",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Barcelona",
+    "visitante": "Celta de Vigo",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Osasuna",
+    "visitante": "Elche",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Athletic Club",
+    "visitante": "Real Madrid",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Getafe",
+    "visitante": "Valencia",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Atlético de Madrid",
+    "visitante": "Real Betis",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Burgos",
+    "visitante": "Cádiz",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Castellón",
+    "visitante": "Almería",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Ceuta",
+    "visitante": "Albacete",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Córdoba",
+    "visitante": "Las Palmas",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Sabadell",
+    "visitante": "Eibar",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Sporting Gijón",
+    "visitante": "Granada",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Sevilla",
+    "visitante": "Málaga",
+    "goles": null,
+    "final": false
+   }
+  ]
  }
 }
