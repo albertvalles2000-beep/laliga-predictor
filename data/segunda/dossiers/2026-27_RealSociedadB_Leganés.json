@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 363.5450025284437,
  "clima": {
-  "temperatura": 14.2,
+  "temperatura": 12.5,
   "lluvia_mm": 0.0,
-  "viento_kmh": 2.4
+  "viento_kmh": 2.8
  },
  "estilo": {
   "Real Sociedad B": {
@@ -1074,13 +1074,13 @@
   "Real Sociedad B": [],
   "Leganés": [
    {
-    "fecha": "2026-12-02",
-    "titular": "Otra noche histórica de Copa para el Mirandés",
+    "fecha": "2026-12-04",
+    "titular": "Ojalá más jugadores como Álvaro Morata: el último detalle que nadie conocía",
     "señales": []
    },
    {
-    "fecha": "2026-11-26",
-    "titular": "Carrión no baja el listón pese a la racha: \"Tenemos que seguir elevando el nivel\"",
+    "fecha": "2026-12-02",
+    "titular": "Otra noche histórica de Copa para el Mirandés",
     "señales": []
    }
   ]

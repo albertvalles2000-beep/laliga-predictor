@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Córdoba": {"dias_descanso": 8.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 198.3200946289417}, "Las Palmas": {"dias_descanso": 5.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1741.4454134909327}} · viaje visitante 1471.0137144958587 km
 ## Clima
-- {'temperatura': 16.6, 'lluvia_mm': 0.0, 'viento_kmh': 8.3}
+- {'temperatura': 16.7, 'lluvia_mm': 0.0, 'viento_kmh': 7.4}
 
 ## Estilo (media liga entre paréntesis)
 - Córdoba: posesión 53 % (49 %) · pases 383 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 15,8 · despejes 25,0 · faltas 17,1 · concede: tiros 12,8, córners 4,2, centros sin dato
@@ -81,7 +81,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%
 - tarjetas_total: media 6.3 · ≥4: 88% · ≥5: 76% · ≥6: 61% · ≥7: 45% · ≥8: 30% · ≥9: 19%
 - faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 60% · ≥28: 44% · ≥30: 30% · ≥32: 19%
-- posesion_local: media 49.3 · ≥39: 92% · ≥44: 78% · ≥49: 54% · ≥54: 29% · ≥59: 11% · ≥64: 3%
+- posesion_local: media 49.4 · ≥39: 92% · ≥44: 78% · ≥49: 55% · ≥54: 30% · ≥59: 12% · ≥64: 3%
 - ambos_marcan: 65%
 - resultado: 1 43% · X 24% · 2 33%
 
@@ -93,4 +93,4 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Las Palmas 2026-12-02 ['sanción'] Recoba fue expulsado por insultar al árbitro asistente
 - Las Palmas 2026-11-30 ['rotaciones'] Albert Sánchez hará rotaciones, pero avisa: "No vamos a tirar la Copa"
 - Las Palmas 2026-11-28 ['crisis'] "No es bronca, es darles soluciones"
-- Las Palmas 2026-11-26 ['entrenador'] Las Palmas, sin miedo a la palabra ascenso
+- Las Palmas 2026-12-03 [] La UD Las Palmas renueva al joven extremo grancanario Rafa Cruz hasta 2031

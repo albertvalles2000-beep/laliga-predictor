@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 1471.0137144958587,
  "clima": {
-  "temperatura": 16.6,
+  "temperatura": 16.7,
   "lluvia_mm": 0.0,
-  "viento_kmh": 8.3
+  "viento_kmh": 7.4
  },
  "estilo": {
   "Córdoba": {
@@ -1013,7 +1013,7 @@
   "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%",
   "- tarjetas_total: media 6.3 · ≥4: 88% · ≥5: 76% · ≥6: 61% · ≥7: 45% · ≥8: 30% · ≥9: 19%",
   "- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 60% · ≥28: 44% · ≥30: 30% · ≥32: 19%",
-  "- posesion_local: media 49.3 · ≥39: 92% · ≥44: 78% · ≥49: 54% · ≥54: 29% · ≥59: 11% · ≥64: 3%",
+  "- posesion_local: media 49.4 · ≥39: 92% · ≥44: 78% · ≥49: 55% · ≥54: 30% · ≥59: 12% · ≥64: 3%",
   "- ambos_marcan: 65%",
   "- resultado: 1 43% · X 24% · 2 33%"
  ],
@@ -1113,15 +1113,13 @@
     ]
    },
    {
-    "fecha": "2026-11-26",
-    "titular": "Las Palmas, sin miedo a la palabra ascenso",
-    "señales": [
-     "entrenador"
-    ]
+    "fecha": "2026-12-03",
+    "titular": "La UD Las Palmas renueva al joven extremo grancanario Rafa Cruz hasta 2031",
+    "señales": []
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "La UD Las Palmas renueva el contrato del lateral izquierdo Adrián Rodríguez",
+    "fecha": "2026-12-03",
+    "titular": "Las Palmas se mudará dos años a Maspalomas",
     "señales": []
    }
   ]

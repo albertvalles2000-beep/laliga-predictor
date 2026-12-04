@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 626.3840860984176,
  "clima": {
-  "temperatura": 6.8,
+  "temperatura": 6.9,
   "lluvia_mm": 0.0,
-  "viento_kmh": 0.4
+  "viento_kmh": 2.6
  },
  "estilo": {
   "Girona": {
@@ -1084,13 +1084,6 @@
   ],
   "Valladolid": [
    {
-    "fecha": "2026-11-26",
-    "titular": "La paradoja de la 'Hypertensión': los tres equipos con mejor puntería no están entre los primeros",
-    "señales": [
-     "crisis"
-    ]
-   },
-   {
     "fecha": "2026-12-02",
     "titular": "Juanje clasifica en la prórroga al Zamora en el duelo regional a costa del Pucela",
     "señales": []
@@ -1103,11 +1096,6 @@
    {
     "fecha": "2026-11-28",
     "titular": "Nómadas a la fuerza",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-26",
-    "titular": "Fran Escribá asume que no habrá refuerzos en el mercado invernal",
     "señales": []
    }
   ]

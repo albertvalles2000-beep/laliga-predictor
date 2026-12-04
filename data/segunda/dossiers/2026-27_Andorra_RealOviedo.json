@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 606.8915964631892,
  "clima": {
-  "temperatura": 7.0,
-  "lluvia_mm": 0.1,
-  "viento_kmh": 1.1
+  "temperatura": 6.8,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 4.6
  },
  "estilo": {
   "Andorra": {
@@ -1098,13 +1098,6 @@
     ]
    },
    {
-    "fecha": "2026-11-26",
-    "titular": "Enzo Pérez: “Nos tenemos que adaptar a la forma de juego del nuevo míster”",
-    "señales": [
-     "entrenador"
-    ]
-   },
-   {
     "fecha": "2026-12-02",
     "titular": "Villahermosa, sobre el Oviedo de Raúl: “Nos estamos adaptando a la idea del míster”",
     "señales": []
@@ -1122,6 +1115,11 @@
    {
     "fecha": "2026-11-30",
     "titular": "Real Oviedo - Celta de Vigo B, en directo",
+    "señales": []
+   },
+   {
+    "fecha": "2026-11-30",
+    "titular": "Real Oviedo - Celta de Vigo B, en directo | LaLiga Hypermotion: Segunda división",
     "señales": []
    }
   ]

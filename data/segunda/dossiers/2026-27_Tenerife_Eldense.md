@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Tenerife": {"dias_descanso": 3.0416666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 3579.720273938639}, "Eldense": {"dias_descanso": 3.0416666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 0.0}} · viaje visitante 1811.0521052672518 km
 ## Clima
-- {'temperatura': 19.7, 'lluvia_mm': 0.0, 'viento_kmh': 4.2}
+- {'temperatura': 19.4, 'lluvia_mm': 0.0, 'viento_kmh': 4.6}
 
 ## Estilo (media liga entre paréntesis)
 - Tenerife: posesión 44 % (49 %) · pases 333 · precisión 77 % · centros sin dato · juego directo sin dato · entradas 14,6 · despejes 21,6 · faltas 14,2 · concede: tiros 12,1, córners 4,1, centros sin dato

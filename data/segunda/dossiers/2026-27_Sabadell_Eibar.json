@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 418.2219792385826,
  "clima": {
-  "temperatura": 13.6,
+  "temperatura": 13.7,
   "lluvia_mm": 0.0,
-  "viento_kmh": 2.2
+  "viento_kmh": 2.3
  },
  "estilo": {
   "Sabadell": {
@@ -946,6 +946,16 @@
     ]
    },
    {
+    "fecha": "2026-12-03",
+    "titular": "El Sabadell acaba con la imbatibilidad de más de seis meses en la Nova Creu Alta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "El Sabadell necesita gol y el mercado de invierno apunta a ser clave",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-02",
     "titular": "Sabadell - Sporting, en imágenes",
     "señales": []
@@ -958,16 +968,6 @@
    {
     "fecha": "2026-12-02",
     "titular": "El Sabadell busca otra noche de Copa para el recuerdo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-01",
-    "titular": "El Sporting espera un Sabadell \"sumamente exigente\" en la Nova Creu Alta",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "Gioacchini renovará con el Sabadell esta semana",
     "señales": []
    }
   ],

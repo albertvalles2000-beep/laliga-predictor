@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Castellón": {"dias_descanso": 3.84375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 9091.319823611087}, "Almería": {"dias_descanso": 3.84375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 277.0174172832149}} · viaje visitante 408.12209924788397 km
 ## Clima
-- {'temperatura': 13.2, 'lluvia_mm': 3.0, 'viento_kmh': 14.1}
+- {'temperatura': 12.4, 'lluvia_mm': 6.1, 'viento_kmh': 12.4}
 
 ## Estilo (media liga entre paréntesis)
 - Castellón: posesión 61 % (49 %) · pases 533 · precisión 87 % · centros sin dato · juego directo sin dato · entradas 18,0 · despejes 17,1 · faltas 12,7 · concede: tiros 8,0, córners 2,7, centros sin dato
