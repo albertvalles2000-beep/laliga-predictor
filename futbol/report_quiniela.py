@@ -113,6 +113,7 @@ def upcoming_html() -> str:
             "dos ligas con su 1X2 y un signo sugerido (fijo si el favorito pasa del 50 %, si no doble).</p></div>" + "".join(out) + "</section>")
 
 
+PRECIO_APUESTA = 0.75   # euros por apuesta de La Quiniela
 QJS = (config.ROOT / "futbol" / "quiniela_view.js").read_text(encoding="utf-8")
 
 
@@ -133,6 +134,29 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
 <div class="gen-ctl"><button type="button" class="q-save">Guardar mi quiniela</button><span class="q-msg cb-msg" aria-live="polite"></span></div>
 <div class="q-out"></div></div>
 <script type="application/json" id="q-data">{data}</script>"""
+
+
+def plan_html(B: dict) -> str:
+    """Repartidor de dobles y triples: eliges cuántos y la página dice en qué partidos ponerlos (se calcula en el navegador)."""
+    return f"""<div class="panel" id="q-plan" data-d="{B.get('dobles', 4)}" data-t="{B.get('triples', 0)}" data-precio="{PRECIO_APUESTA}">
+<div class="qp-ctl">
+<div class="stp" data-k="d"><span>Dobles</span><button type="button" data-v="-1" aria-label="Un doble menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un doble más">+</button></div>
+<div class="stp" data-k="t"><span>Triples</span><button type="button" data-v="-1" aria-label="Un triple menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un triple más">+</button></div>
+<div class="qp-cost"></div></div>
+<div class="qp-sum"></div>
+<p class="qp-alt an-p" hidden></p>
+<div class="qp-list"></div>
+<div class="gen-ctl"><button type="button" class="q-use">Pasar este reparto a «Marca tu quiniela»</button></div>
+<details class="qp-why"><summary>Cómo se reparten</summary>
+<p>Cada partido se cubre con un signo (fijo), con dos (doble) o con los tres (triple). Con los dobles y triples que elijas, la página busca
+el reparto que más probabilidad da de acertar los 14, probando todas las combinaciones.</p>
+<ul><li><b>El doble</b> va donde el segundo signo pesa más frente al primero. Un 1 al 45 % con la X al 32 % sube mucho con el doble;
+un 1 al 80 % apenas gana nada.</li>
+<li><b>El triple</b> va al partido más abierto, aquel en el que el signo que dejaría fuera un doble todavía tiene bastante probabilidad.</li>
+<li><b>El precio</b>: cada doble multiplica las apuestas por 2 y cada triple por 3. Un triple cuesta lo que un doble y medio, así que solo
+compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro reparto, la página lo avisa.</li></ul>
+<p>Las probabilidades son las de los análisis de Primera y Segunda. Acertar los 14 sigue siendo poco probable con cualquier reparto.</p></details>
+</div>"""
 
 
 def upload_html() -> str:
@@ -234,10 +258,10 @@ def _q_jornadas() -> list[dict]:
     for liga, path in quiniela.DBS.items():
         if path.exists():
             with sqlite3.connect(path) as con:
-                q_ = pd.read_sql("SELECT match_id, home, away, date, fthg, ftag FROM matches WHERE date >= '2026-08-01'", con)
+                q_ = pd.read_sql("SELECT match_id, home, away, date, time, fthg, ftag FROM matches WHERE date >= '2026-08-01'", con)
                 q_["liga"] = liga
                 R.append(q_)
-    ALL = pd.concat(R, ignore_index=True) if R else pd.DataFrame(columns=["match_id", "home", "away", "date", "fthg", "ftag", "liga"])
+    ALL = pd.concat(R, ignore_index=True) if R else pd.DataFrame(columns=["match_id", "home", "away", "date", "time", "fthg", "ftag", "liga"])
     ALL["date"] = pd.to_datetime(ALL.date)
     RR = ALL[ALL.fthg.notna()]
 
@@ -264,6 +288,17 @@ def _q_jornadas() -> list[dict]:
     def mid_of(home, away, d):
         g = ALL[(ALL.home == home) & (ALL.away == away) & ((ALL.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
         return (g.iloc[0].match_id, g.iloc[0].liga) if len(g) else (None, None)
+
+    def ko_of(home, away, d):
+        """Hora de inicio (hora de Madrid, ISO con zona) para la cuenta atrás."""
+        import re as _re
+        g = ALL[(ALL.home == home) & (ALL.away == away) & ((ALL.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
+        if not len(g):
+            return None
+        t = str(g.iloc[0].time or "")[:5]
+        if not _re.fullmatch(r"\d\d:\d\d", t):
+            return None
+        return pd.Timestamp(f"{g.iloc[0].date:%Y-%m-%d} {t}").tz_localize("Europe/Madrid").isoformat()
 
     def live(home, away, d):
         g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
@@ -312,7 +347,7 @@ def _q_jornadas() -> list[dict]:
             fin = (bool(x.get("final")) or de_bd or (viejo and real is not None)) if j else real is not None
             mid_, liga_ = mid_of(x["local"], x["visitante"], d)
             rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin, "mid": mid_, "liga": liga_,
-                         "href": href(x["local"], x["visitante"], d)})
+                         "href": href(x["local"], x["visitante"], d), "ko": ko_of(x["local"], x["visitante"], d)})
         mk = next((k for k, v in asign.items() if v == d), None)
         res_ = None
         if B is not None:
@@ -512,7 +547,7 @@ def jornadas_q_html() -> str:
             if not pl and r.get("signo") and r.get("p"):
                 pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
                 ok_ = (r["real"] in r["signo"]) if r["real"] and r.get("final") else None
-                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
+                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' data-n='{r['n']}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
                         f"<b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
             elif pl and (j.get("resumen") or {}).get("pleno"):
                 cp, pp = j["resumen"]["pleno"]
@@ -527,10 +562,20 @@ def jornadas_q_html() -> str:
                 f"<span class='tk-st'>{e(state)}</span></div>")
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
                 f"<span class='qt a'>Visitante</span><span class='pr-h'>Pronóstico</span><span class='qbx-h'>Resultado</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
+        kos = sorted(((r["ko"], r) for r in j["filas"] if r.get("ko")), key=lambda x: x[0])
+        cuenta = ""
+        if kos and jug == 0 and pd.Timestamp(kos[0][0]) > pd.Timestamp.now(tz="Europe/Madrid"):
+            k0, r0 = kos[0]
+            t0 = pd.Timestamp(k0)
+            dia = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"][t0.weekday()]
+            cuenta = (f"<div class='qcd' data-ko='{k0}'><div class='qcd-t'><b>Empieza en</b><span>Primer partido: {e(r0['local'])} – {e(r0['visitante'])}, "
+                      f"{dia} {t0.day} a las {t0:%H:%M}</span></div><div class='qcd-n' aria-live='off'>"
+                      + "".join(f"<div><b data-u='{u}'>–</b><span>{l}</span></div>" for u, l in (("d", "días"), ("h", "horas"), ("m", "min"), ("s", "seg")))
+                      + "</div></div>")
         R_ = j.get("resumen")
         if R_ and R_.get("esperados") is not None:
             doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
-            resumen_html = (f"<div class='tk-pr'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
+            resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
                             f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")
                             + (f" · 12 o más: {100 * doce:.0f} %" if doce else "")
                             + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
@@ -540,7 +585,7 @@ def jornadas_q_html() -> str:
         foot = (f"<div class='tk-f'>Tu quiniela: <b>{my_ok}</b> aciertos de {jug14} jugados</div>" if mia else "")
 
         blocks.append(f"""<div class="jd" data-jd="{j['fecha']}"{'' if j['fecha'] == default else ' hidden'}>
-<div class="ticket">{head}{resumen_html}{colh}{rows}{foot}</div>{mia_analisis(j)}</div>""")
+<div class="ticket">{head}{cuenta}{resumen_html}{colh}{rows}{foot}</div>{mia_analisis(j)}</div>""")
     nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada"><button type="button" data-d="1" aria-label="Jornada anterior">‹</button>
 <select id="jsel" aria-label="Jornada">{opts}</select><button type="button" data-d="-1" aria-label="Jornada siguiente">›</button></div>"""
     return nav + "".join(blocks)
@@ -576,7 +621,9 @@ def build() -> str:
     mine = ""
     if cur and pd.Timestamp(cur["fecha"]) >= pd.Timestamp.today().normalize() - pd.Timedelta(days=1):
         B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
-        mine = f"<section><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>"
+        mine = (f"<section id='reparto'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
+                f"mira en qué partidos ponerlos.</p></div>{plan_html(B)}</section>"
+                f"<section><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
             f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")
     page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
@@ -638,6 +685,32 @@ def build() -> str:
 .qtab2 .qm {{ text-align: center; font: 700 14px var(--display); }} .qtab2 .qm.y {{ color: var(--good); }} .qtab2 .qm.n {{ color: var(--bad); text-decoration: line-through; }}
 .qtab2 tr.pleno td {{ border-top: 2px solid var(--navy); }}
 .jh .jnav {{ margin-left: auto; }}
+.qcd {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; padding: 12px 18px; background: #fff5f6; border-bottom: 1px solid #f3d3d7; }}
+.qcd-t {{ display: grid; gap: 2px; min-width: 0; }} .qcd-t b {{ font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: #a01818; }}
+.qcd-t span {{ font-size: 14px; }}
+.qcd-n {{ display: flex; gap: 6px; }} .qcd-n div {{ display: grid; justify-items: center; min-width: 54px; padding: 6px 4px 5px; background: #d50f25; color: #fff; }}
+.qcd-n b {{ font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; }} .qcd-n span {{ font: 700 10px var(--display); text-transform: uppercase; letter-spacing: .06em; opacity: .85; }}
+#q-plan {{ border-top: 4px solid #d50f25; }}
+.qp-ctl {{ display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 12px; }}
+.stp {{ display: inline-flex; align-items: center; gap: 8px; }} .stp > span {{ font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
+.stp button {{ width: 40px; height: 40px; border: 1.5px solid #d50f25; background: #fff; color: #d50f25; font: 700 20px/1 var(--display); cursor: pointer; }}
+.stp button:disabled {{ opacity: .35; cursor: default; }} .stp b {{ min-width: 30px; text-align: center; font: 700 26px/1 var(--display); color: var(--navy); }}
+.qp-cost {{ margin-left: auto; font-size: 14px; color: var(--muted); }} .qp-cost b {{ font: 700 22px var(--display); color: var(--navy); }}
+.qp-sum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 10px; }}
+.qp-sum div {{ padding: 10px 14px; display: grid; background: var(--surface); }}
+.qp-sum b {{ font: 700 26px/1.1 var(--display); color: var(--navy); }} .qp-sum span {{ font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
+.qp-alt {{ padding: 8px 12px; background: #fff8e6; border-left: 4px solid #c58a00; }}
+.qp-list {{ display: grid; border: 1px solid var(--line); margin-bottom: 12px; }}
+.qp-r {{ display: grid; grid-template-columns: 30px minmax(0, 1.1fr) 64px minmax(0, 1.4fr); gap: 10px; align-items: center; padding: 7px 12px; border-bottom: 1px solid #edf0f3; }}
+.qp-r:last-child {{ border-bottom: 0; }} .qp-r .qn {{ font-size: 14px; }} .qp-r .pt {{ font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
+.qp-r .why {{ font-size: 13px; color: var(--muted); }}
+.sg {{ font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); }}
+.sg.doble {{ background: #1d4f91; border-color: #1d4f91; color: #fff; }} .sg.triple {{ background: #d50f25; border-color: #d50f25; color: #fff; }}
+.qp-r.doble, .qp-r.triple {{ background: #f6f8fb; }}
+.qp-why summary {{ cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }}
+.qp-why p, .qp-why li {{ font-size: 14px; line-height: 1.55; }} .qp-why ul {{ padding-left: 18px; display: grid; gap: 6px; }}
+@media (max-width: 600px) {{ .qp-r {{ grid-template-columns: 26px minmax(0, 1fr) 56px; }} .qp-r .why {{ grid-column: 2 / -1; }}
+  .qp-cost {{ margin-left: 0; width: 100%; }} .qcd-n div {{ min-width: 46px; }} .qcd-n b {{ font-size: 20px; }} }}
 .ticket {{ --lae: #d50f25; background: var(--surface); border: 1px solid var(--line); border-top: 0; max-width: 900px; margin-top: 12px; }}
 .tk-h {{ display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; background: var(--lae); color: #fff; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
 .tk-logo {{ font: 700 22px/1 var(--display); letter-spacing: .02em; padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}

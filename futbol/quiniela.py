@@ -139,15 +139,31 @@ def choose_signs(rows: list[dict], dobles: int = 4, triples: int = 0) -> None:
             r["signo"] = SIGNS[order[0]]
             r["p_acierto"] = r["p"][order[0]]
     cand = [r for r in rows[:14] if r.get("p")]
-    gain2 = sorted(cand, key=lambda r: -(np.log(r["p"][r["orden"][0]] + r["p"][r["orden"][1]]) - np.log(r["p"][r["orden"][0]])))
-    for r in gain2[:triples]:
-        r["signo"], r["p_acierto"], r["tipo"] = "1X2", 1.0, "triple"
-    rest = [r for r in gain2 if r.get("tipo") != "triple"]
-    for r in rest[:dobles]:
-        a, b = sorted(r["orden"][:2])
-        r["signo"] = SIGNS[a] + SIGNS[b]
-        r["p_acierto"] = r["p"][a] + r["p"][b]
-        r["tipo"] = "doble"
+    # Reparto óptimo (programación dinámica): con exactamente `dobles` dobles y `triples` triples, el que maximiza
+    # la probabilidad de acertar los 14 (suma de log de lo que cubre cada partido). Es lo mismo que hace la página.
+    dobles, triples = min(dobles, len(cand)), min(triples, max(0, len(cand) - dobles))
+    opts = []
+    for r in cand:
+        o = r["orden"]
+        opts.append({"fijo": r["p"][o[0]], "doble": r["p"][o[0]] + r["p"][o[1]], "triple": 1.0})
+    f = {(0, 0): (0.0, [])}
+    for op in opts:
+        g = {}
+        for (d, t), (v, path) in f.items():
+            for k, dd, tt in (("fijo", 0, 0), ("doble", 1, 0), ("triple", 0, 1)):
+                x, y = d + dd, t + tt
+                if x > dobles or y > triples:
+                    continue
+                nv = v + np.log(max(op[k], 1e-12))
+                if (x, y) not in g or nv > g[(x, y)][0] + 1e-12:
+                    g[(x, y)] = (nv, path + [k])
+        f = g
+    for r, k in zip(cand, f[(dobles, triples)][1]):
+        if k == "triple":
+            r["signo"], r["p_acierto"], r["tipo"] = "1X2", 1.0, "triple"
+        elif k == "doble":
+            a, b = sorted(r["orden"][:2])
+            r["signo"], r["p_acierto"], r["tipo"] = SIGNS[a] + SIGNS[b], r["p"][a] + r["p"][b], "doble"
     for r in cand:
         r.setdefault("tipo", "fijo")
 
