@@ -543,9 +543,14 @@ def simulate_season(n_sims: int = 10000, seed: int = 0) -> pd.DataFrame:
     rows_ = np.arange(n_sims)[:, None]
     pos[rows_, order] = np.arange(len(teams))[None, :] + 1
     n = len(teams)
+    # Plazas de ascenso y de playoff: los filiales no pueden subir, así que se cuentan solo los equipos que sí pueden
+    # (si el Sanse acaba 2.º, el ascenso directo es para el 3.º). La posición en la tabla (campeón, descenso) no cambia.
+    el = np.array([not (config.SEGUNDA and config.es_filial(t)) for t in teams])
+    epos = np.empty_like(order)
+    epos[rows_, order] = np.where(el[order], np.cumsum(el[order], axis=1), 10 ** 6)
     return pd.DataFrame({
         "equipo": teams, "puntos_actuales": pts.astype(int), "puntos_esperados": P.mean(0).round(1),
         "campeon": (pos == 1).mean(0), "top4": (pos <= 4).mean(0), "top6": (pos <= 6).mean(0),
-        "zona1": (pos <= config.ZONES[0] + 1).mean(0), "zona2": (pos <= config.ZONES[1] + 1).mean(0),
+        "zona1": (epos <= config.ZONES[0] + 1).mean(0), "zona2": (epos <= config.ZONES[1] + 1).mean(0),
         "descenso": (pos > n - config.ZONES[2]).mean(0), "posicion_media": pos.mean(0).round(1),
     }).sort_values("puntos_esperados", ascending=False).reset_index(drop=True)
