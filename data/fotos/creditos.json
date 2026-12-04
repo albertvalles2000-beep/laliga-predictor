@@ -285,5 +285,12 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "BandidoBanderas",
   "url": "https://commons.wikimedia.org/wiki/File:Balaidos_hoy.jpg"
+ },
+ "Sabadell": {
+  "file": "Nova_Creu_Alta.jpg",
+  "lic": "CC BY-SA 3.0",
+  "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "autor": "Cristian Garcia",
+  "url": "https://commons.wikimedia.org/wiki/File:Nova_Creu_Alta.jpg"
  }
 }
