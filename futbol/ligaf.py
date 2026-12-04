@@ -279,7 +279,7 @@ def build() -> str:
     if len(done):
         cif.append((str(len(done)), "partidos jugados esta temporada"))
         cif.append((f"{(done.hg.sum() + done.ag.sum()) / len(done):.1f}".replace(".", ","), "goles por partido"))
-    st_html = vstage(f"Liga F · {(now.year if now.month >= 8 else now.year - 1)}-{(now.year + (1 if now.month >= 8 else 0)) % 100:02d}", "Liga <b>F</b>", "Las probabilidades de cada partido de la próxima jornada, cómo acabó la última y la clasificación.", cif)
+    st_html = vstage(f"Liga F · {(now.year if now.month >= 8 else now.year - 1)}-{(now.year + (1 if now.month >= 8 else 0)) % 100:02d}", "Liga <b>F</b>", cif)
     page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">

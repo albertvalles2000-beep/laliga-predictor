@@ -1160,38 +1160,37 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 VCSS = """
 body { overflow-x: clip; }
 .vst { position: relative; overflow: hidden; color: #fff; margin: -32px calc(50% - 50vw) 0; padding-inline: calc(50vw - 50%);
-  background: radial-gradient(ellipse 55% 75% at 8% -25%, rgba(140,196,245,.30), transparent 70%),
-    radial-gradient(ellipse 40% 60% at 96% 0%, rgba(140,196,245,.16), transparent 70%), linear-gradient(180deg, #0b1825 0%, #10273b 100%); }
+  background: radial-gradient(ellipse 50% 120% at 6% -40%, rgba(140,196,245,.26), transparent 70%), linear-gradient(180deg, #0b1825 0%, #10273b 100%); }
 .vst::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--sky), rgba(140,196,245,.15) 60%, transparent); }
-.vst-pitch { position: absolute; right: -140px; top: -80px; width: 820px; max-width: none; height: auto; transform: rotate(-6deg); color: rgba(255,255,255,.06); pointer-events: none; }
-.vst-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k x" "t t" "s n";
-  column-gap: 28px; align-items: end; padding-block: 30px 30px; }
-.vst-k { grid-area: k; justify-self: start; display: inline-flex; align-items: center; gap: 9px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
-.vst-dot { flex: none; width: 8px; height: 8px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: vpulso 2.2s infinite; }
-@keyframes vpulso { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
-.vst-x { grid-area: x; justify-self: end; align-self: center; }
-.vst-t { grid-area: t; margin: 8px 0 12px; font: 700 clamp(40px, 6vw, 70px)/.92 var(--display); text-transform: uppercase; letter-spacing: -.02em; color: #fff; }
+.vst-pitch { position: absolute; right: -60px; top: -150px; width: 560px; max-width: none; height: auto; transform: rotate(-6deg); color: rgba(255,255,255,.05); pointer-events: none; }
+.vst-in { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k x" "t n";
+  column-gap: 32px; row-gap: 2px; align-items: center; padding-block: 16px 18px; }
+.vst-k { grid-area: k; justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
+.vst-dot { flex: none; width: 7px; height: 7px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: vpulso 2.2s infinite; }
+@keyframes vpulso { 70% { box-shadow: 0 0 0 7px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+.vst-x { grid-area: x; justify-self: end; }
+.vst-t { grid-area: t; margin: 0; font: 700 clamp(30px, 4vw, 42px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .vst-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
-.vst-s { grid-area: s; align-self: start; margin: 0; max-width: 56ch; font-size: 15.5px; line-height: 1.45; color: #c6d4e1; }
-.vst-n { grid-area: n; display: flex; gap: 10px; }
-.vst-n div { display: grid; align-content: start; gap: 6px; width: 156px; padding: 13px 14px 15px; background: rgba(255,255,255,.06); border-top: 3px solid var(--sky); }
-.vst-n b { font: 700 32px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 2px; }
-.vst-n span { font-size: 12.5px; line-height: 1.3; color: #b9c9d8; }
-.vst-w .vst-in { grid-template-areas: "k x" "t t" "s s" "n n"; } .vst-w .vst-n { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-.vst-w .vst-n div { width: auto; }
-.vst .jnav button, .vst .jnav select { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
+.vst-n { grid-area: n; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; }
+.vst-n div { display: flex; align-items: center; gap: 9px; padding: 2px 18px; border-left: 1px solid rgba(140,196,245,.25); }
+.vst-n div:first-child { border-left: 0; padding-left: 0; } .vst-n div:last-child { padding-right: 0; }
+.vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .6em; color: var(--sky); margin-left: 1px; }
+.vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 13ch; }
+.vst-w .vst-in { grid-template-areas: "k x" "t t" "n n"; } .vst-w .vst-n { justify-self: start; justify-content: flex-start; margin-top: 12px; row-gap: 10px; }
+.vst .jnav button, .vst .jnav select { height: 30px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
 .vst .jnav button:hover:not(:disabled) { background: rgba(255,255,255,.16); } .vst .jnav select option { color: #14202b; background: #fff; }
-.vst-q { background: radial-gradient(ellipse 55% 75% at 8% -25%, rgba(255,120,130,.32), transparent 70%), linear-gradient(180deg, #5a0912 0%, #8c1020 100%); }
+.vst-q { background: radial-gradient(ellipse 50% 120% at 6% -40%, rgba(255,120,130,.30), transparent 70%), linear-gradient(180deg, #5a0912 0%, #8c1020 100%); }
 .vst-q::after { background: linear-gradient(90deg, #ffd0d5, rgba(255,208,213,.2) 60%, transparent); } .vst-q .vst-k { color: #ffd0d5; } .vst-q .vst-t b { background-image: linear-gradient(90deg, #ffc2c9, #fff 60%, #ffc2c9); }
-.vst-q .vst-s { color: #f6d9dc; } .vst-q .vst-n div { border-top-color: #ffd0d5; } .vst-q .vst-n span { color: #f1cfd3; }
 /* títulos de sección con la barra inclinada de la portada */
 .sub-h h2, .view > section > .sec-head h2 { display: flex; align-items: center; gap: 10px; }
 .sub-h h2::before, .view > section > .sec-head h2::before { content: ""; flex: none; width: 7px; height: 18px; background: var(--accent); transform: skewX(-16deg); }
-@media (max-width: 760px) {
-  .vst-in, .vst-w .vst-in { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "x" "n"; padding-block: 24px 24px; }
-  .vst-x { justify-self: start; margin-top: 16px; } .vst-t { font-size: 46px; } .vst-s { font-size: 14.5px; }
-  .vst-n, .vst-w .vst-n { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .vst-n div { width: auto; padding: 10px 12px 12px; }
-  .vst-n b { font-size: 26px; } .vst-n span { font-size: 11.5px; } .vst-pitch { width: 560px; right: -200px; } }
+@media (max-width: 860px) {
+  .vst-in, .vst-w .vst-in { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t x" "n n"; padding-block: 14px 16px; }
+  .vst-x { align-self: center; } .vst-t { font-size: 32px; }
+  .vst-n, .vst-w .vst-n { justify-self: stretch; justify-content: flex-start; margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .vst-n div, .vst-n div:first-child, .vst-n div:last-child { padding: 0 0 0 10px; border-left: 2px solid rgba(140,196,245,.35); }
+  .vst-n b { font-size: 22px; } .vst-n span { font-size: 11.5px; max-width: none; } .vst-pitch { width: 420px; right: -160px; } }
+@media (max-width: 420px) { .vst-t { font-size: 28px; } .vst .jnav select { max-width: 120px; } }
 @media (prefers-reduced-motion: reduce) { .vst-dot { animation: none; } }
 """
 CSS += VCSS
@@ -1203,13 +1202,13 @@ VST_PITCH = ("<svg class='vst-pitch' viewBox='0 0 420 240' aria-hidden='true'><g
              "<path d='M74 92 A30 30 0 0 1 74 148'/><path d='M346 92 A30 30 0 0 0 346 148'/></g></svg>")
 
 
-def vstage(kicker: str, title: str, lede: str, cifras=(), extra: str = "", wide: bool = False, cls: str = "", tid: str = "") -> str:
+def vstage(kicker: str, title: str, cifras=(), extra: str = "", wide: bool = False, cls: str = "", tid: str = "") -> str:
     """Franja de cabecera de una pestaña. `title` admite <b> para la palabra destacada; `cifras` son (valor, texto)."""
     n = "".join(f"<div><b>{v}</b><span>{html.escape(t)}</span></div>" for v, t in cifras if v not in (None, ""))
     return (f"<header class='vst{' vst-w' if wide else ''}{(' ' + cls) if cls else ''}'>{VST_PITCH}<div class='vst-in'>"
             f"<span class='vst-k'><i class='vst-dot'></i>{html.escape(kicker)}</span>"
             + (f"<div class='vst-x'>{extra}</div>" if extra else "")
-            + f"<h1 class='vst-t'{f' id={chr(34)}{tid}{chr(34)}' if tid else ''}>{title}</h1><p class='vst-s'>{html.escape(lede)}</p>"
+            + f"<h1 class='vst-t'{f' id={chr(34)}{tid}{chr(34)}' if tid else ''}>{title}</h1>"
             + (f"<div class='vst-n'>{n}</div>" if n else "") + "</div></header>")
 
 
@@ -5162,8 +5161,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if LC.get("total"):
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados de la temporada"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
-    st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", "Probabilidades de cada partido, bajas, lo que dice la prensa y cómo llegan los dos equipos.",
-                        c_j, extra=jn, tid="jtitle")
+    st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", c_j, extra=jn, tid="jtitle")
     try:
         cur_md = jornada_actual()
     except Exception:
@@ -5176,7 +5174,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
             c_a.insert(0, (f"{round(100 * vv['w'] / vv['n'])}<small>%</small>", "de acierto en las apuestas recomendadas"))
     except Exception:
         pass
-    st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", "Una apuesta recomendada para cada partido y lo más seguro de cada uno, con su cuota estimada.", c_a)
+    st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a)
     c_t = []
     _pv = lambda v: ("&gt;99" if v >= 0.995 else f"{100 * v:.0f}") + "<small>%</small>"   # nunca un 100 % que no es seguro
     if sim is not None and not sim.empty:
@@ -5186,15 +5184,14 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
             c_t.append((_pv(S_.campeon.iloc[1]), f"{S_.equipo.iloc[1]}, campeón"))
         D_ = sim.sort_values("descenso", ascending=False)
         c_t.append((_pv(D_.descenso.iloc[0]), f"{D_.equipo.iloc[0]}, descenso"))
-    st_temporada = vstage(temp_n, "La <b>temporada</b>", "Cómo puede acabar la liga, la carrera por arriba y quién llega en mejor forma.", c_t)
-    st_est = vstage(temp_n, "Las <b>estadísticas</b>", "Todo lo que ha pasado esta temporada: jugadores, porteros y equipos, para ordenar y filtrar.",
-                    est_cifras(matches), wide=True)
+    st_temporada = vstage(temp_n, "La <b>temporada</b>", c_t)
+    st_est = vstage(temp_n, "Las <b>estadísticas</b>", est_cifras(matches), wide=True)
     c_e = [(str(LC.get("equipos", "")), "equipos en la liga")]
     if LC.get("usados"):
         c_e.append((str(LC["usados"]), "jugadores han jugado esta temporada"))
     if LC.get("ataque"):
         c_e.append((str(LC["ataque"][1]), f"goles del {LC['ataque'][0]}, mejor ataque"))
-    st_equipos = vstage(temp_n, "Los <b>equipos</b>", "Cómo va cada uno, cómo juega frente al resto de la liga, su plantilla y sus partidos.", c_e)
+    st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
