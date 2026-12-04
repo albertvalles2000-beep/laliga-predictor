@@ -168,6 +168,20 @@ VISOR_JS = r"""
       d.querySelectorAll(".cara[data-p]").forEach(el => { const x = J[el.dataset.p]; if (x && x.f) { el.style.backgroundImage = `url(${x.f})`; el.title = "Foto: " + (x.fc || "Wikimedia Commons"); } });
     } catch (e) {}
   }, true);
+  // fichas de equipo: las caras de la plantilla se cargan al abrir el equipo
+  async function carasEquipo() {
+    const id = (location.hash || "").slice(1);
+    if (!id.startsWith("t-")) return;
+    const sec = document.getElementById(id);
+    if (!sec || sec.dataset.caras) return;
+    sec.dataset.caras = "1";
+    try {
+      const J = (await cargar()).j;
+      sec.querySelectorAll(".cara[data-p]").forEach(el => { const x = J[el.dataset.p]; if (x && x.f) { el.style.backgroundImage = `url(${x.f})`; el.title = "Foto: " + (x.fc || "Wikimedia Commons"); } });
+    } catch (e) {}
+  }
+  window.addEventListener("hashchange", carasEquipo);
+  setTimeout(carasEquipo, 400);
   async function open(id, host) {
     host.innerHTML = "<p class='note'>Cargando la ficha…</p>";
     let J;
