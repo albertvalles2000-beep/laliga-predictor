@@ -1,33 +1,5 @@
 [
   {
-    "equipo": "Alavés",
-    "jugador": "Facundo Garcés",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Alavés",
-    "jugador": "Mikel Rodríguez",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Alavés",
-    "jugador": "Hugo Novoa",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Espanyol",
-    "jugador": "Álex Calatrava",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
     "equipo": "Racing",
     "jugador": "Álvaro Mantilla",
     "pos": "DEF",
