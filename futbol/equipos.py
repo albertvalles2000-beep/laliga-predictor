@@ -150,8 +150,11 @@ def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
                 else "En puestos de descenso" if pos > n_eq - z2 else "")
         if config.SEGUNDA and config.es_filial(team) and zona and "descenso" not in zona:
             zona = ""   # los filiales no pueden subir
+        pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
+        rec = (f"<ul class='cp-l cp-rec'><li><span>{pl_(st.get('g', 0), 'victoria', 'victorias')}</span></li><li><span>{pl_(st.get('e', 0), 'empate', 'empates')}</span></li>"
+               f"<li><span>{pl_(st.get('p', 0), 'derrota', 'derrotas')}</span></li></ul>")
         cards.append(("Liga", f"{pos}.º de {n_eq}", f"{st.get('pts', 0)} puntos en {st.get('pj', 0)} partidos" + (f" · {zona}" if zona else ""),
-                      None, ""))
+                      None, rec))
     try:
         from . import todas
         C = todas.competiciones(team)
@@ -425,7 +428,7 @@ CSS = """
 .ld-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
 .ld { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); color: var(--fg); text-decoration: none; }
 .ld:hover .ld-t b { text-decoration: underline; }
-.ld-n { display: grid; justify-items: center; min-width: 52px; padding-right: 12px; border-right: 1px solid var(--line); }
+.ld-n { display: grid; justify-items: center; width: 72px; flex: none; box-sizing: border-box; padding-right: 12px; border-right: 1px solid var(--line); }
 .ld-n b { font: 700 32px/1 var(--display); color: var(--navy); } .ld-n small { font-size: 11px; color: var(--muted); }
 .flag { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-size: 18px; line-height: 1; flex: none; width: 24px; text-align: center; }
 .ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; }
@@ -444,8 +447,10 @@ CSS = """
 .cp-e { font: 700 20px var(--display); color: var(--navy); } .cp.cp-no .cp-e { color: var(--bad); } .cp.cp-si .cp-e { color: var(--good); }
 .cp-d { font-size: 13px; color: var(--fg); }
 .cp-l { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
-.cp-l li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: 12.5px; padding: 3px 6px; border-left: 3px solid #9aa6b2; background: #f6f8fa; }
+.cp-l li { margin: 0 !important; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: 12.5px; padding: 3px 6px; border-left: 3px solid #9aa6b2; background: #f6f8fa; }
 .cp-l li.cp-G { border-left-color: var(--good); } .cp-l li.cp-P { border-left-color: var(--bad); }
+.cp-rec { grid-template-columns: repeat(3, 1fr); } .cp-rec li { display: block; text-align: center; font: 700 13px var(--display); }
+.cp-rec li:nth-child(1) { border-left-color: var(--good); } .cp-rec li:nth-child(3) { border-left-color: var(--bad); }
 .cp-l .cp-v { color: var(--navy); display: inline-flex; } .cp-l .cp-r { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp-l b { font: 700 13px var(--display); white-space: nowrap; } .cp-l small { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .tm-v { color: var(--navy); white-space: nowrap; } .tm-v .ico { margin-right: 6px; } .tm-v span { font-size: 13px; color: var(--muted); }

@@ -1233,7 +1233,7 @@ CSS += """
 .es-pp.on { border-color: var(--navy); box-shadow: inset 0 3px 0 var(--navy); }
 .es-e { margin: 0 0 6px; font-size: 14px; }
 .es-cp { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
-.es-cp li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 5px 8px; border-left: 3px solid var(--navy); background: #f6f8fa; font-size: 13px; }
+.es-cp li { margin: 0 !important; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 5px 8px; border-left: 3px solid var(--navy); background: #f6f8fa; font-size: 13px; }
 .es-cp li.si { border-left-color: var(--good); } .es-cp li.no { border-left-color: var(--bad); }
 .es-cp span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); align-self: center; }
 .es-cp b { font: 700 14px var(--display); } .es-cp small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
