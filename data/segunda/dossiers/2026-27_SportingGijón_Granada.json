@@ -16,18 +16,18 @@
  },
  "modelo": {
   "1X2": [
-   0.4546245467065108,
-   0.25095259977124224,
-   0.29442285352224706
+   0.4547738919687529,
+   0.25069127686887294,
+   0.29453483116237406
   ],
-  "mas_2_5": 0.5357343122477066,
-  "ambos_marcan": 0.5835266060269354,
+  "mas_2_5": 0.5369410835480267,
+  "ambos_marcan": 0.5844421732576988,
   "corners_esperados": [
-   5.69201582702935,
+   5.6875426102013105,
    3.8521416982742815
   ],
   "tarjetas_esperadas": [
-   2.825242409840982,
+   2.823735970695158,
    2.8581238135385787
   ],
   "faltas_esperadas_total": 25.5487738376841,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 726.90339354828,
  "clima": {
-  "temperatura": 11.3,
+  "temperatura": 11.2,
   "lluvia_mm": 0.0,
-  "viento_kmh": 12.8
+  "viento_kmh": 13.7
  },
  "estilo": {
   "Sporting Gijón": {
@@ -1042,15 +1042,15 @@
  "prob_modelo": [
   "- goles_local: media 1.6 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
   "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 15.3 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 13%",
   "- tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 38% · ≥14: 30%",
   "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
   "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
   "- corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 65% · ≥6: 49% · ≥7: 35% · ≥8: 23%",
   "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 52% · ≥5: 34% · ≥6: 20%",
-  "- corners_total: media 9.5 · ≥7: 82% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 27%",
+  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%",
   "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 31% · ≥5: 16% · ≥6: 7%",
   "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
   "- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
@@ -1111,6 +1111,16 @@
     ]
    },
    {
+    "fecha": "2026-12-03",
+    "titular": "El Sporting se refugia en la Copa",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "Una racha de récord a prueba en Lisboa: el Barça visita al Sporting en la Champions de balonmano",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-02",
     "titular": "Sabadell - Sporting, en imágenes",
     "señales": []
@@ -1118,16 +1128,6 @@
    {
     "fecha": "2026-12-01",
     "titular": "El Sporting espera un Sabadell \"sumamente exigente\" en la Nova Creu Alta",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Gabri Veiga y Samu dan el triunfo al Porto ante el Sporting",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "El Almería vence al Sporting y es más líder",
     "señales": []
    }
   ],
@@ -1167,5 +1167,5 @@
   ]
  },
  "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,2 (medio)\n- **Defensa organizada**: tiros que concede 12,4 (medio)\n- **Balón parado**: córners a favor 4,2 (medio)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~51 %; tiros esperados Sporting Gijón 14,4 · Granada 11,5.\n- Marca primero el Sporting (54 %): Tendría mucho ganado (el Sporting gana 7 de cada 10 veces), pero el Granada empata o remonta en el 32 % de los casos.\n- Marca primero el Granada (41 %): Ni así está hecho: el Sporting empata o remonta casi la mitad de las veces (50 %). Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.\n- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,5 · ≥3: 86 % · ≥5: 59 % · ≥7: 33 % | tiros_local: media 14,4 · ≥12: 69 % · ≥14: 53 % · ≥16: 38 %\n- Granada: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 69 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 38 %"
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 12,2 (medio)\n- **Defensa organizada**: tiros que concede 12,4 (medio)\n- **Balón parado**: córners a favor 4,2 (medio)\n### Granada\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 81 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 12,8 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~51 %; tiros esperados Sporting Gijón 14,4 · Granada 11,5.\n- Marca primero el Sporting (54 %): Tendría mucho ganado (el Sporting gana 7 de cada 10 veces), pero el Granada empata o remonta en el 33 % de los casos.\n- Marca primero el Granada (41 %): Ni así está hecho: el Sporting empata o remonta casi la mitad de las veces (50 %). Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.\n- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,5 · ≥3: 86 % · ≥5: 59 % · ≥7: 33 % | tiros_local: media 14,4 · ≥12: 69 % · ≥14: 53 % · ≥16: 38 %\n- Granada: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 69 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 38 %"
 }

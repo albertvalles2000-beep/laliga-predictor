@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Girona": {"dias_descanso": 5.0625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 763.5381704605645}, "Valladolid": {"dias_descanso": 4.041666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 9146.528143817844}} · viaje visitante 626.3840860984176 km
 ## Clima
-- {'temperatura': 6.8, 'lluvia_mm': 0.0, 'viento_kmh': 0.4}
+- {'temperatura': 6.9, 'lluvia_mm': 0.0, 'viento_kmh': 2.6}
 
 ## Estilo (media liga entre paréntesis)
 - Girona: posesión 47 % (49 %) · pases 410 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,2 · despejes 20,0 · faltas 11,8 · concede: tiros 15,4, córners 4,5, centros sin dato
@@ -94,8 +94,6 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Girona 2026-12-01 [] Pyshchur rescata al Girona sobre la bocina en El Alcoraz
 - Girona 2026-12-01 [] La Copa, una oportunidad para que el Girona se quite la espina
 - Girona 2026-11-29 [] Así termina la jornada en Segunda Federación (g. 2). El Manresa se impone al Girona B
-- Valladolid 2026-11-26 ['crisis'] La paradoja de la 'Hypertensión': los tres equipos con mejor puntería no están entre los primeros
 - Valladolid 2026-12-02 [] Juanje clasifica en la prórroga al Zamora en el duelo regional a costa del Pucela
 - Valladolid 2026-11-28 [] Valladolid - Real Sociedad B: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
 - Valladolid 2026-11-28 [] Nómadas a la fuerza
-- Valladolid 2026-11-26 [] Fran Escribá asume que no habrá refuerzos en el mercado invernal

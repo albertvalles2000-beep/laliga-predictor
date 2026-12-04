@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 45% / 25% / 29% · solo modelo (sin cuotas): 43% / 25% / 32%
 - +2,5: 54% · ambos marcan: 58%
-- Córners esperados [5.69201582702935, 3.8521416982742815] · tarjetas [2.825242409840982, 2.8581238135385787] · faltas totales 25.5487738376841 · tiros [15.34493348214426, 11.583865519966112]
+- Córners esperados [5.6875426102013105, 3.8521416982742815] · tarjetas [2.823735970695158, 2.8581238135385787] · faltas totales 25.5487738376841 · tiros [15.34493348214426, 11.583865519966112]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Sporting Gijón": {"dias_descanso": 3.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1466.475131405121}, "Granada": {"dias_descanso": 3.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 109.01816376162668}} · viaje visitante 726.90339354828 km
 ## Clima
-- {'temperatura': 11.3, 'lluvia_mm': 0.0, 'viento_kmh': 12.8}
+- {'temperatura': 11.2, 'lluvia_mm': 0.0, 'viento_kmh': 13.7}
 
 ## Estilo (media liga entre paréntesis)
 - Sporting Gijón: posesión 49 % (49 %) · pases 442 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 14,8 · despejes 18,1 · faltas 14,1 · concede: tiros 12,6, córners 4,8, centros sin dato
@@ -39,7 +39,7 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Sporting Gijón ~51 %; tiros esperados Sporting Gijón 14,4 · Granada 11,5.
-- Marca primero el Sporting (54 %): Tendría mucho ganado (el Sporting gana 7 de cada 10 veces), pero el Granada empata o remonta en el 32 % de los casos.
+- Marca primero el Sporting (54 %): Tendría mucho ganado (el Sporting gana 7 de cada 10 veces), pero el Granada empata o remonta en el 33 % de los casos.
 - Marca primero el Granada (41 %): Ni así está hecho: el Sporting empata o remonta casi la mitad de las veces (50 %). Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.
 - Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -68,15 +68,15 @@
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%
 - goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 15.3 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 13%
 - tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 38% · ≥14: 30%
 - tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
 - tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
 - corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 65% · ≥6: 49% · ≥7: 35% · ≥8: 23%
 - corners_visitante: media 3.9 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 52% · ≥5: 34% · ≥6: 20%
-- corners_total: media 9.5 · ≥7: 82% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 27%
+- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%
 - tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 31% · ≥5: 16% · ≥6: 7%
 - tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
 - tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%
@@ -91,9 +91,9 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 ## Noticias de la semana
 - Sporting Gijón 2026-12-02 ['regreso'] El Sporting recupera la sonrisa con una goleada copera en Sabadell
 - Sporting Gijón 2026-12-01 ['regreso'] El Sabadell no recupera efectivos para recibir al Sporting
+- Sporting Gijón 2026-12-03 [] El Sporting se refugia en la Copa
+- Sporting Gijón 2026-12-03 [] Una racha de récord a prueba en Lisboa: el Barça visita al Sporting en la Champions de balonmano
 - Sporting Gijón 2026-12-02 [] Sabadell - Sporting, en imágenes
-- Sporting Gijón 2026-12-01 [] El Sporting espera un Sabadell "sumamente exigente" en la Nova Creu Alta
-- Sporting Gijón 2026-11-29 [] Gabri Veiga y Samu dan el triunfo al Porto ante el Sporting
 - Granada 2026-12-02 ['rotaciones'] La Copa sigue viva para el Granada tras cargarse al líder de Segunda a domicilio
 - Granada 2026-12-01 [] Pacheta sigue triturando registros
 - Granada 2026-12-01 [] Samu celebra sus 'Bodas de Oro' con el Oporto: "Se puede ver que he progresado mucho"

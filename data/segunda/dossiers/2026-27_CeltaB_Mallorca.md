@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Celta B": {"dias_descanso": 5.729166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 266.1611687800351}, "Mallorca": {"dias_descanso": 3.7083333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 549.1971741934101}} · viaje visitante 999.7600172876511 km
 ## Clima
-- {'temperatura': 15.5, 'lluvia_mm': 0.0, 'viento_kmh': 2.7}
+- {'temperatura': 16.0, 'lluvia_mm': 0.0, 'viento_kmh': 3.2}
 
 ## Estilo (media liga entre paréntesis)
 - Celta B: posesión 48 % (49 %) · pases 412 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 27,0 · faltas 13,5 · concede: tiros 14,1, córners 6,4, centros sin dato

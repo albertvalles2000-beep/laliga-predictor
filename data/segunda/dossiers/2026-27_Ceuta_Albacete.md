@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 33% / 25% / 42% · solo modelo (sin cuotas): 33% / 25% / 42%
 - +2,5: 54% · ambos marcan: 59%
-- Córners esperados [5.638955739916336, 4.341668543499963] · tarjetas [3.017492993010675, 2.9089412775795846] · faltas totales 28.342601471012884 · tiros [17.242691158113647, 11.285078424499106]
+- Córners esperados [5.638955739916336, 4.341668543499963] · tarjetas [3.019102799881464, 2.9089412775795846] · faltas totales 28.342601471012884 · tiros [17.21413355976286, 11.285078424499106]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Ceuta": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 210.47868983981866}, "Albacete": {"dias_descanso": 4.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 403.3577415939118}} · viaje visitante 461.15191792558244 km
 ## Clima
-- {'temperatura': 15.8, 'lluvia_mm': 0.2, 'viento_kmh': 9.4}
+- {'temperatura': 15.6, 'lluvia_mm': 0.20000000000000007, 'viento_kmh': 8.1}
 
 ## Estilo (media liga entre paréntesis)
 - Ceuta: posesión 52 % (49 %) · pases 411 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 17,0 · despejes 17,2 · faltas 14,7 · concede: tiros 13,5, córners 3,4, centros sin dato
@@ -69,16 +69,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
 - goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
 - goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.2 · ≥13: 83% · ≥15: 69% · ≥17: 54% · ≥19: 38% · ≥21: 24% · ≥23: 14%
+- tiros_local: media 17.2 · ≥13: 83% · ≥15: 69% · ≥17: 53% · ≥19: 38% · ≥21: 24% · ≥23: 14%
 - tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%
-- tiros_puerta_local: media 5.0 · ≥2: 96% · ≥3: 88% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%
+- tiros_puerta_local: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 13%
 - tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
 - corners_local: media 5.6 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 48% · ≥7: 34% · ≥8: 22%
 - corners_visitante: media 4.3 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 43% · ≥6: 28% · ≥7: 17%
 - corners_total: media 10.0 · ≥7: 85% · ≥8: 75% · ≥9: 65% · ≥10: 53% · ≥11: 41% · ≥12: 31%
 - tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
 - tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%
-- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 54% · ≥7: 38% · ≥8: 25%
+- tarjetas_total: media 5.9 · ≥3: 93% · ≥4: 84% · ≥5: 71% · ≥6: 54% · ≥7: 38% · ≥8: 25%
 - faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%
 - posesion_local: media 54.4 · ≥44: 92% · ≥49: 78% · ≥54: 55% · ≥59: 29% · ≥64: 12% · ≥69: 3%
 - ambos_marcan: 59%
@@ -88,3 +88,4 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2025-10-12 Albacete 0-0 Ceuta | 2026-05-30 Ceuta 1-0 Albacete
 
 ## Noticias de la semana
+- Ceuta 2026-12-03 ['sanción'] Durísima sanción al presidente del Ceuta

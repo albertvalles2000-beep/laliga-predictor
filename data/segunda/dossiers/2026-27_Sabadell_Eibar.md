@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Sabadell": {"dias_descanso": 2.84375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 511.4173004231747}, "Eibar": {"dias_descanso": 2.8854166666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 883.6692894470698}} · viaje visitante 418.2219792385826 km
 ## Clima
-- {'temperatura': 13.6, 'lluvia_mm': 0.0, 'viento_kmh': 2.2}
+- {'temperatura': 13.7, 'lluvia_mm': 0.0, 'viento_kmh': 2.3}
 
 ## Estilo (media liga entre paréntesis)
 - Sabadell: posesión 45 % (49 %) · pases 337 · precisión 74 % · centros sin dato · juego directo sin dato · entradas 15,3 · despejes 26,3 · faltas 16,9 · concede: tiros 9,9, córners 3,6, centros sin dato
@@ -88,9 +88,9 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 
 ## Noticias de la semana
 - Sabadell 2026-12-01 ['regreso'] El Sabadell no recupera efectivos para recibir al Sporting
+- Sabadell 2026-12-03 [] El Sabadell acaba con la imbatibilidad de más de seis meses en la Nova Creu Alta
+- Sabadell 2026-12-03 [] El Sabadell necesita gol y el mercado de invierno apunta a ser clave
 - Sabadell 2026-12-02 [] Sabadell - Sporting, en imágenes
 - Sabadell 2026-12-02 [] 0-3: El Sabadell se enfría y se despide de la Copa
-- Sabadell 2026-12-02 [] El Sabadell busca otra noche de Copa para el recuerdo
-- Sabadell 2026-12-01 [] El Sporting espera un Sabadell "sumamente exigente" en la Nova Creu Alta
 - Eibar 2026-12-02 [] 3-0: El Sant Andreu, a dieciseisavos por la puerta grande tras golear al Eibar
 - Eibar 2026-12-02 [] El Sant Andreu recibe al Eibar mirando a la siguiente ronda

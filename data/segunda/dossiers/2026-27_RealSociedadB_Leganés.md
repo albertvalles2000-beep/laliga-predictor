@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Real Sociedad B": {"dias_descanso": 6.708333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 291.1142608268022}, "Leganés": {"dias_descanso": 2.75, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 271.0086923321629}} · viaje visitante 363.5450025284437 km
 ## Clima
-- {'temperatura': 14.2, 'lluvia_mm': 0.0, 'viento_kmh': 2.4}
+- {'temperatura': 12.5, 'lluvia_mm': 0.0, 'viento_kmh': 2.8}
 
 ## Estilo (media liga entre paréntesis)
 - Real Sociedad B: posesión 49 % (49 %) · pases 398 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 14,3 · despejes 24,8 · faltas 16,2 · concede: tiros 14,1, córners 4,6, centros sin dato
@@ -89,5 +89,5 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2021-08-14 Real Sociedad B 1-0 Leganés | 2022-01-08 Leganés 1-1 Real Sociedad B | 2025-11-08 Real Sociedad B 2-1 Leganés | 2026-01-24 Leganés 2-0 Real Sociedad B
 
 ## Noticias de la semana
+- Leganés 2026-12-04 [] Ojalá más jugadores como Álvaro Morata: el último detalle que nadie conocía
 - Leganés 2026-12-02 [] Otra noche histórica de Copa para el Mirandés
-- Leganés 2026-11-26 [] Carrión no baja el listón pese a la racha: "Tenemos que seguir elevando el nivel"

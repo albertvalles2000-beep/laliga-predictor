@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Andorra": {"dias_descanso": 3.9375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2876.516408999865}, "Real Oviedo": {"dias_descanso": 4.916666666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 10212.180417586478}} · viaje visitante 606.8915964631892 km
 ## Clima
-- {'temperatura': 7.0, 'lluvia_mm': 0.1, 'viento_kmh': 1.1}
+- {'temperatura': 6.8, 'lluvia_mm': 0.0, 'viento_kmh': 4.6}
 
 ## Estilo (media liga entre paréntesis)
 - Andorra: posesión 57 % (49 %) · pases 461 · precisión 85 % · centros sin dato · juego directo sin dato · entradas 13,3 · despejes 15,3 · faltas 15,5 · concede: tiros 10,6, córners 2,9, centros sin dato
@@ -92,7 +92,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Andorra 2026-12-01 ['regreso'] El Andorra busca en la Copa un remedio a sus males
 - Andorra 2026-12-01 [] 1-2: El Andorra se cura las heridas en El Toralín
 - Real Oviedo 2026-11-28 ['regreso'] Raúl tira de experiencia para aliviar la sequía goleadora del Oviedo: “Yo estuve cuatro o cinco meses sin marcar un gol”
-- Real Oviedo 2026-11-26 ['entrenador'] Enzo Pérez: “Nos tenemos que adaptar a la forma de juego del nuevo míster”
 - Real Oviedo 2026-12-02 [] Villahermosa, sobre el Oviedo de Raúl: “Nos estamos adaptando a la idea del míster”
 - Real Oviedo 2026-12-01 [] Aarón Escandell respalda a Raúl: “Estamos muy contentos con el míster”
 - Real Oviedo 2026-11-30 [] El Oviedo de Raúl González sigue sin ganar
+- Real Oviedo 2026-11-30 [] Real Oviedo - Celta de Vigo B, en directo

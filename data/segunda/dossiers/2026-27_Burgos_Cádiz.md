@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 57% / 23% / 21% · solo modelo (sin cuotas): 57% / 24% / 19%
 - +2,5: 57% · ambos marcan: 58%
-- Córners esperados [6.158544213814067, 4.041608382265689] · tarjetas [2.6123595928281635, 2.7517519624845654] · faltas totales 26.391632112439197 · tiros [15.604170998194247, 11.638433603754871]
+- Córners esperados [6.158544213814067, 4.041608382265689] · tarjetas [2.620747255498615, 2.7517519624845654] · faltas totales 26.391632112439197 · tiros [15.634862159866213, 11.638433603754871]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -16,9 +16,9 @@
 ## Qué se juegan
 - {"Burgos": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 0.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 26.0}, "Cádiz": {"puntos_sobre_ascenso_directo": -20.0, "puntos_sobre_playoff": -13.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 26.0}}
 ## Calendario y viaje
-- {"Burgos": {"dias_descanso": 8.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 137.443974382668}, "Cádiz": {"dias_descanso": 4.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 112.15441848454152}} · viaje visitante 683.54639066488 km
+- {"Burgos": {"dias_descanso": 3.8020833333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 382.94813244854754}, "Cádiz": {"dias_descanso": 4.90625, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 112.15441848454152}} · viaje visitante 683.54639066488 km
 ## Clima
-- {'temperatura': 9.8, 'lluvia_mm': 0.0, 'viento_kmh': 4.7}
+- {'temperatura': 8.8, 'lluvia_mm': 0.0, 'viento_kmh': 5.1}
 
 ## Estilo (media liga entre paréntesis)
 - Burgos: posesión 46 % (49 %) · pases 380 · precisión 77 % · centros sin dato · juego directo sin dato · entradas 19,0 · despejes 20,1 · faltas 14,1 · concede: tiros 13,4, córners 4,7, centros sin dato
@@ -70,16 +70,16 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
 - goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.6 · ≥11: 87% · ≥13: 74% · ≥15: 57% · ≥17: 40% · ≥19: 25% · ≥21: 15%
+- tiros_local: media 15.6 · ≥11: 87% · ≥13: 74% · ≥15: 57% · ≥17: 40% · ≥19: 26% · ≥21: 15%
 - tiros_visitante: media 11.6 · ≥9: 78% · ≥10: 68% · ≥11: 59% · ≥12: 48% · ≥13: 39% · ≥14: 30%
-- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 77% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%
+- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%
 - tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%
 - corners_local: media 6.2 · ≥4: 84% · ≥5: 71% · ≥6: 56% · ≥7: 42% · ≥8: 29% · ≥9: 19%
 - corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 23% · ≥7: 13%
 - corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%
-- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%
+- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
 - tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%
-- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%
+- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 18%
 - faltas_total: media 26.4 · ≥22: 83% · ≥24: 71% · ≥26: 56% · ≥28: 40% · ≥30: 27% · ≥32: 16%
 - posesion_local: media 53.8 · ≥43: 93% · ≥48: 80% · ≥53: 57% · ≥58: 31% · ≥63: 13% · ≥68: 4%
 - ambos_marcan: 58%
@@ -89,7 +89,10 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - 2024-12-19 Cádiz 1-1 Burgos | 2025-04-19 Burgos 2-2 Cádiz | 2025-10-20 Cádiz 1-3 Burgos | 2026-02-14 Burgos 1-1 Cádiz
 
 ## Noticias de la semana
-- Cádiz 2026-11-26 ['lesión'] El Cádiz busca su once
+- Burgos 2026-12-04 [] El Real Ávila tumba al Getafe y el Zaragoza le endosa una manita al Burgos en la Copa
+- Burgos 2026-12-03 [] 5-0: El Zaragoza arrolla al Burgos
+- Cádiz 2026-12-03 [] De José González a Raúl Martínez: los 10 debutantes más jóvenes de la historia del Cádiz
+- Cádiz 2026-12-03 [] Hallan un migrante escondido en los bajos del autobús del Cádiz en Ceuta
 - Cádiz 2026-12-02 [] Un gol en la prórroga culmina la remontada del Cádiz en Ceuta
 - Cádiz 2026-11-30 [] El Cádiz piensa en Juan Carlos Cordero
 - Cádiz 2026-11-29 [] Cádiz - Córdoba: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion
