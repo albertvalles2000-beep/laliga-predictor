@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.4801034673488189,
-   0.27812304447912367,
-   0.24177348817205738
+   0.4725204043209554,
+   0.28127907834463306,
+   0.2462005173344116
   ],
-  "mas_2_5": 0.37680025627071934,
-  "ambos_marcan": 0.4570723828644664,
+  "mas_2_5": 0.3691129871892151,
+  "ambos_marcan": 0.45262097682588465,
   "corners_esperados": [
    5.313686309092979,
    4.158990791583807
@@ -43,12 +43,12 @@
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.93,
+   3.38,
+   3.98
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
+  "cuota_mas_2_5": 2.12,
+  "linea_handicap_asiatico": -0.5,
   "movimiento": null
  },
  "forma": {
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 426.2845650468746,
  "clima": {
-  "temperatura": 4.7,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 0.7
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Alavés": {
@@ -223,7 +223,7 @@
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Alavés": [
    {
     "jugador": "Antonio Sivera",
@@ -268,32 +268,18 @@
     "goalAssists": 0.013
    },
    {
-    "jugador": "Ángel Pérez",
-    "pos": "RB",
+    "jugador": "Jonny",
+    "pos": "CD-L",
     "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1801,
-    "foulsCommitted": 1.098,
-    "foulsSuffered": 1.192,
-    "yellowCards": 0.246,
-    "totalShots": 1.212,
-    "shotsOnTarget": 0.515,
-    "totalGoals": 0.115,
-    "goalAssists": 0.243
-   },
-   {
-    "jugador": "Pablo Ibáñez",
-    "pos": "CM-R",
-    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 3363,
-    "foulsCommitted": 1.631,
-    "foulsSuffered": 2.166,
-    "yellowCards": 0.269,
-    "totalShots": 1.668,
-    "shotsOnTarget": 0.383,
-    "totalGoals": 0.062,
-    "goalAssists": 0.055
+    "minutos_ponderados": 5011,
+    "foulsCommitted": 1.098,
+    "foulsSuffered": 0.825,
+    "yellowCards": 0.229,
+    "totalShots": 0.367,
+    "shotsOnTarget": 0.113,
+    "totalGoals": 0.02,
+    "goalAssists": 0.03
    },
    {
     "jugador": "Abde Rebbach",
@@ -324,6 +310,48 @@
     "goalAssists": 0.08
    },
    {
+    "jugador": "Denis Suárez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3393,
+    "foulsCommitted": 1.249,
+    "foulsSuffered": 1.481,
+    "yellowCards": 0.216,
+    "totalShots": 0.726,
+    "shotsOnTarget": 0.282,
+    "totalGoals": 0.089,
+    "goalAssists": 0.136
+   },
+   {
+    "jugador": "Pablo Ibáñez",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3363,
+    "foulsCommitted": 1.631,
+    "foulsSuffered": 2.166,
+    "yellowCards": 0.269,
+    "totalShots": 1.668,
+    "shotsOnTarget": 0.383,
+    "totalGoals": 0.062,
+    "goalAssists": 0.055
+   },
+   {
+    "jugador": "Ángel Pérez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1801,
+    "foulsCommitted": 1.098,
+    "foulsSuffered": 1.192,
+    "yellowCards": 0.246,
+    "totalShots": 1.212,
+    "shotsOnTarget": 0.515,
+    "totalGoals": 0.115,
+    "goalAssists": 0.243
+   },
+   {
     "jugador": "Lucas Boyé",
     "pos": "CF-L",
     "grupo": "DEL",
@@ -338,20 +366,6 @@
     "goalAssists": 0.094
    },
    {
-    "jugador": "Jonny",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 5011,
-    "foulsCommitted": 1.098,
-    "foulsSuffered": 0.825,
-    "yellowCards": 0.229,
-    "totalShots": 0.367,
-    "shotsOnTarget": 0.113,
-    "totalGoals": 0.02,
-    "goalAssists": 0.03
-   },
-   {
     "jugador": "Toni Martínez",
     "pos": "CF-R",
     "grupo": "DEL",
@@ -364,50 +378,36 @@
     "shotsOnTarget": 1.043,
     "totalGoals": 0.373,
     "goalAssists": 0.078
-   },
-   {
-    "jugador": "Denis Suárez",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 3393,
-    "foulsCommitted": 1.249,
-    "foulsSuffered": 1.481,
-    "yellowCards": 0.216,
-    "totalShots": 0.726,
-    "shotsOnTarget": 0.282,
-    "totalGoals": 0.089,
-    "goalAssists": 0.136
    }
   ],
   "Espanyol": [
    {
-    "jugador": "Roberto Fernández",
-    "pos": "CF-R",
-    "grupo": "DEL",
+    "jugador": "Ángel Fortuño",
+    "pos": "G",
+    "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 3178,
-    "foulsCommitted": 1.648,
-    "foulsSuffered": 1.518,
-    "yellowCards": 0.103,
-    "totalShots": 2.083,
-    "shotsOnTarget": 0.853,
-    "totalGoals": 0.356,
-    "goalAssists": 0.06
+    "minutos_ponderados": 683,
+    "foulsCommitted": 0.007,
+    "foulsSuffered": 0.125,
+    "yellowCards": 0.025,
+    "totalShots": 0.002,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
    },
    {
-    "jugador": "Leandro Cabrera",
-    "pos": "CD",
+    "jugador": "Vanja Drkusic",
+    "pos": "CD-R",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 5703,
-    "foulsCommitted": 0.996,
-    "foulsSuffered": 0.393,
-    "yellowCards": 0.167,
-    "totalShots": 0.809,
-    "shotsOnTarget": 0.227,
-    "totalGoals": 0.074,
-    "goalAssists": 0.021
+    "minutos_ponderados": 351,
+    "foulsCommitted": 1.038,
+    "foulsSuffered": 0.873,
+    "yellowCards": 0.133,
+    "totalShots": 0.28,
+    "shotsOnTarget": 0.074,
+    "totalGoals": 0.02,
+    "goalAssists": 0.027
    },
    {
     "jugador": "Omar El Hilali",
@@ -424,18 +424,46 @@
     "goalAssists": 0.058
    },
    {
-    "jugador": "Ángel Fortuño",
-    "pos": "G",
-    "grupo": "POR",
+    "jugador": "Clemens Riedel",
+    "pos": "CD-R",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 683,
-    "foulsCommitted": 0.007,
-    "foulsSuffered": 0.125,
-    "yellowCards": 0.025,
-    "totalShots": 0.002,
-    "shotsOnTarget": 0.001,
-    "totalGoals": 0.0,
-    "goalAssists": 0.001
+    "minutos_ponderados": 1659,
+    "foulsCommitted": 1.55,
+    "foulsSuffered": 0.53,
+    "yellowCards": 0.416,
+    "totalShots": 0.272,
+    "shotsOnTarget": 0.135,
+    "totalGoals": 0.008,
+    "goalAssists": 0.039
+   },
+   {
+    "jugador": "Alejandro Santiago",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 304,
+    "foulsCommitted": 1.472,
+    "foulsSuffered": 1.054,
+    "yellowCards": 0.377,
+    "totalShots": 0.763,
+    "shotsOnTarget": 0.312,
+    "totalGoals": 0.021,
+    "goalAssists": 0.029
+   },
+   {
+    "jugador": "Tyrhys Dolan",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2211,
+    "foulsCommitted": 1.437,
+    "foulsSuffered": 1.558,
+    "yellowCards": 0.162,
+    "totalShots": 1.195,
+    "shotsOnTarget": 0.365,
+    "totalGoals": 0.098,
+    "goalAssists": 0.164
    },
    {
     "jugador": "Edu Expósito",
@@ -452,48 +480,6 @@
     "goalAssists": 0.121
    },
    {
-    "jugador": "Roger Hinojo",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 779,
-    "foulsCommitted": 1.299,
-    "foulsSuffered": 0.709,
-    "yellowCards": 0.427,
-    "totalShots": 0.249,
-    "shotsOnTarget": 0.048,
-    "totalGoals": 0.013,
-    "goalAssists": 0.018
-   },
-   {
-    "jugador": "Pol Lozano",
-    "pos": "CM",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 2903,
-    "foulsCommitted": 2.307,
-    "foulsSuffered": 0.982,
-    "yellowCards": 0.427,
-    "totalShots": 0.666,
-    "shotsOnTarget": 0.214,
-    "totalGoals": 0.051,
-    "goalAssists": 0.048
-   },
-   {
-    "jugador": "Quilindschy Hartman",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 559,
-    "foulsCommitted": 0.988,
-    "foulsSuffered": 0.357,
-    "yellowCards": 0.106,
-    "totalShots": 0.307,
-    "shotsOnTarget": 0.059,
-    "totalGoals": 0.016,
-    "goalAssists": 0.022
-   },
-   {
     "jugador": "Javi Hernandez",
     "pos": "AM",
     "grupo": "MED",
@@ -508,32 +494,46 @@
     "goalAssists": 0.404
    },
    {
-    "jugador": "Bryan Zaragoza",
-    "pos": "CM-L",
+    "jugador": "Gabriel Moscardo",
+    "pos": "LM",
     "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 2984,
-    "foulsCommitted": 0.838,
-    "foulsSuffered": 1.843,
-    "yellowCards": 0.207,
-    "totalShots": 1.812,
-    "shotsOnTarget": 0.783,
-    "totalGoals": 0.129,
-    "goalAssists": 0.16
+    "banda": "L",
+    "minutos_ponderados": 214,
+    "foulsCommitted": 1.391,
+    "foulsSuffered": 1.255,
+    "yellowCards": 0.43,
+    "totalShots": 1.185,
+    "shotsOnTarget": 0.374,
+    "totalGoals": 0.072,
+    "goalAssists": 0.072
    },
    {
-    "jugador": "Alejandro Santiago",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 304,
-    "foulsCommitted": 1.472,
-    "foulsSuffered": 1.054,
-    "yellowCards": 0.377,
-    "totalShots": 0.763,
-    "shotsOnTarget": 0.312,
-    "totalGoals": 0.021,
-    "goalAssists": 0.029
+    "jugador": "Pere Milla",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2990,
+    "foulsCommitted": 1.101,
+    "foulsSuffered": 1.96,
+    "yellowCards": 0.279,
+    "totalShots": 2.12,
+    "shotsOnTarget": 0.731,
+    "totalGoals": 0.301,
+    "goalAssists": 0.075
+   },
+   {
+    "jugador": "Roberto Fernández",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3178,
+    "foulsCommitted": 1.648,
+    "foulsSuffered": 1.518,
+    "yellowCards": 0.103,
+    "totalShots": 2.083,
+    "shotsOnTarget": 0.853,
+    "totalGoals": 0.356,
+    "goalAssists": 0.06
    }
   ],
   "formacion_habitual": {
@@ -541,7 +541,84 @@
    "Espanyol": "4-2-3-1"
   }
  },
- "duelos_banda": [],
+ "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Tyrhys Dolan",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2211,
+     "foulsCommitted": 1.437,
+     "foulsSuffered": 1.558,
+     "yellowCards": 0.162,
+     "totalShots": 1.195,
+     "shotsOnTarget": 0.365,
+     "totalGoals": 0.098,
+     "goalAssists": 0.164
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Abde Rebbach",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2379,
+     "foulsCommitted": 1.763,
+     "foulsSuffered": 1.322,
+     "yellowCards": 0.351,
+     "totalShots": 1.388,
+     "shotsOnTarget": 0.441,
+     "totalGoals": 0.041,
+     "goalAssists": 0.104
+    }
+   ],
+   "intensidad_faltas": 2.747,
+   "riesgo_tarjeta": 0.548
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Gabriel Moscardo",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 214,
+     "foulsCommitted": 1.391,
+     "foulsSuffered": 1.255,
+     "yellowCards": 0.43,
+     "totalShots": 1.185,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.072,
+     "goalAssists": 0.072
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Ángel Pérez",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1801,
+     "foulsCommitted": 1.098,
+     "foulsSuffered": 1.192,
+     "yellowCards": 0.246,
+     "totalShots": 1.212,
+     "shotsOnTarget": 0.515,
+     "totalGoals": 0.115,
+     "goalAssists": 0.243
+    }
+   ],
+   "intensidad_faltas": 1.377,
+   "riesgo_tarjeta": 0.309
+  }
+ ],
  "jugadores_clave": {
   "Alavés": {
    "amenaza": [
@@ -680,18 +757,18 @@
      "goalAssists": 0.06
     },
     {
-     "jugador": "Bryan Zaragoza",
-     "pos": "CM-L",
-     "grupo": "MED",
+     "jugador": "Pere Milla",
+     "pos": "CF-R",
+     "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2984,
-     "foulsCommitted": 0.838,
-     "foulsSuffered": 1.843,
-     "yellowCards": 0.207,
-     "totalShots": 1.812,
-     "shotsOnTarget": 0.783,
-     "totalGoals": 0.129,
-     "goalAssists": 0.16
+     "minutos_ponderados": 2990,
+     "foulsCommitted": 1.101,
+     "foulsSuffered": 1.96,
+     "yellowCards": 0.279,
+     "totalShots": 2.12,
+     "shotsOnTarget": 0.731,
+     "totalGoals": 0.301,
+     "goalAssists": 0.075
     },
     {
      "jugador": "Edu Expósito",
@@ -710,18 +787,18 @@
    ],
    "provocan_faltas": [
     {
-     "jugador": "Bryan Zaragoza",
-     "pos": "CM-L",
-     "grupo": "MED",
+     "jugador": "Pere Milla",
+     "pos": "CF-R",
+     "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2984,
-     "foulsCommitted": 0.838,
-     "foulsSuffered": 1.843,
-     "yellowCards": 0.207,
-     "totalShots": 1.812,
-     "shotsOnTarget": 0.783,
-     "totalGoals": 0.129,
-     "goalAssists": 0.16
+     "minutos_ponderados": 2990,
+     "foulsCommitted": 1.101,
+     "foulsSuffered": 1.96,
+     "yellowCards": 0.279,
+     "totalShots": 2.12,
+     "shotsOnTarget": 0.731,
+     "totalGoals": 0.301,
+     "goalAssists": 0.075
     },
     {
      "jugador": "Javi Hernandez",
@@ -740,32 +817,32 @@
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Roger Hinojo",
-     "pos": "LB",
-     "grupo": "DEF",
+     "jugador": "Gabriel Moscardo",
+     "pos": "LM",
+     "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 779,
-     "foulsCommitted": 1.299,
-     "foulsSuffered": 0.709,
-     "yellowCards": 0.427,
-     "totalShots": 0.249,
-     "shotsOnTarget": 0.048,
-     "totalGoals": 0.013,
-     "goalAssists": 0.018
+     "minutos_ponderados": 214,
+     "foulsCommitted": 1.391,
+     "foulsSuffered": 1.255,
+     "yellowCards": 0.43,
+     "totalShots": 1.185,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.072,
+     "goalAssists": 0.072
     },
     {
-     "jugador": "Pol Lozano",
-     "pos": "CM",
-     "grupo": "MED",
+     "jugador": "Clemens Riedel",
+     "pos": "CD-R",
+     "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 2903,
-     "foulsCommitted": 2.307,
-     "foulsSuffered": 0.982,
-     "yellowCards": 0.427,
-     "totalShots": 0.666,
-     "shotsOnTarget": 0.214,
-     "totalGoals": 0.051,
-     "goalAssists": 0.048
+     "minutos_ponderados": 1659,
+     "foulsCommitted": 1.55,
+     "foulsSuffered": 0.53,
+     "yellowCards": 0.416,
+     "totalShots": 0.272,
+     "shotsOnTarget": 0.135,
+     "totalGoals": 0.008,
+     "goalAssists": 0.039
     },
     {
      "jugador": "Alejandro Santiago",
@@ -785,10 +862,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
   "- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 3%",
+  "- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 15.3 · ≥11: 85% · ≥13: 71% · ≥15: 54% · ≥17: 37% · ≥19: 24% · ≥21: 14%",
   "- tiros_visitante: media 10.0 · ≥8: 73% · ≥9: 63% · ≥10: 52% · ≥11: 42% · ≥12: 32% · ≥13: 24%",
   "- tiros_puerta_local: media 5.1 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
@@ -801,8 +878,8 @@
   "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
   "- faltas_total: media 28.1 · ≥24: 78% · ≥26: 66% · ≥28: 53% · ≥30: 39% · ≥32: 27% · ≥34: 18%",
   "- posesion_local: media 46.2 · ≥36: 90% · ≥41: 75% · ≥46: 53% · ≥51: 30% · ≥56: 13% · ≥61: 4%",
-  "- ambos_marcan: 46%",
-  "- resultado: 1 48% · X 28% · 2 24%"
+  "- ambos_marcan: 45%",
+  "- resultado: 1 47% · X 28% · 2 25%"
  ],
  "sanciones": {
   "Alavés": {
@@ -830,11 +907,10 @@
  "noticias": {
   "Alavés": [
    {
-    "fecha": "2026-11-27",
-    "titular": "Mendy vuelve a la vida... en un escenario complicado",
+    "fecha": "2026-12-03",
+    "titular": "Quique: \"Nosotros somos gente noble y no tenemos que defendernos de nada\"",
     "señales": [
-     "lesión",
-     "regreso"
+     "crisis"
     ]
    },
    {
@@ -845,29 +921,47 @@
     ]
    },
    {
-    "fecha": "2026-11-27",
-    "titular": "Mariano, el renacido",
-    "señales": [
-     "regreso"
-    ]
+    "fecha": "2026-12-03",
+    "titular": "Alavés - Espanyol| El efecto Sarabia, a prueba en Vitoria: previa, análisis, pronóstico y predicción",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "Guevara será intervenido de una fractura facial",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "Hernández Hernández pitará el Alavés-Espanyol, con malos precedentes para los pericos",
+    "señales": []
    },
    {
     "fecha": "2026-12-02",
     "titular": "Álvaro Benito evidencia los \"condicionantes\" del \"accidente\" de la última derrota del Madrid",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-01",
-    "titular": "El Alavés no falla",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-01",
-    "titular": "Gimnástica Torrelavega - Alavés, en directo | Copa del Rey",
-    "señales": []
    }
   ],
   "Espanyol": [
+   {
+    "fecha": "2026-12-03",
+    "titular": "Alavés - Espanyol| El efecto Sarabia, a prueba en Vitoria: previa, análisis, pronóstico y predicción",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "Eder Sarabia: \"El Alavés es uno de los equipos más en forma\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "Hernández Hernández pitará el Alavés-Espanyol, con malos precedentes para los pericos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "En su peor momento, Pochettino recuerda su 'milagro' con el Espanyol",
+    "señales": []
+   },
    {
     "fecha": "2026-12-01",
     "titular": "El Manchester City encuentra acomodo con el Espanyol",
@@ -876,26 +970,6 @@
    {
     "fecha": "2026-12-01",
     "titular": "Fortuño hace la parada de LaLiga",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "Sarabia: “Hemos sido superiores y hemos estado cerca de ganar”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "El Espanyol sigue sin poder ganar en casa",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "Espanyol vs. Getafe - Game Highlights",
-    "señales": []
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "0-0: Fortuño salva un punto para un Espanyol congelado",
     "señales": []
    }
   ]
@@ -909,5 +983,5 @@
   "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 39 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 19 % (muy alto); centros por partido 17,3 (medio); tiros por partido 12,3 (medio); xG por partido 1,38 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 62 % (medio); ocasiones tras centro 25 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 38 % (alto)\n- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,32 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,0 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 1,7 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,2 (muy bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,2 (bajo); xG a balón parado 0,18 (medio); tiros a balón parado que concede 1,2 (bajo); córners a favor 4,2 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/12,0, empatando 10,9/12,0, perdiendo 15,2/9,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +0,7, encajados +1,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Espanyol\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 80 % (bajo); juego directo (balón largo) 14 % (medio); centros por partido 17,5 (medio); tiros por partido 11,2 (bajo); xG por partido 1,01 (bajo); calidad de sus ocasiones (xG por tiro) 0,09 (muy bajo); tiros desde dentro del área 66 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 34 % (medio)\n- **Defensa organizada**: tiros que concede 13,9 (medio); xG que concede 1,33 (medio); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 11,1 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,1 (muy bajo); xG a balón parado 0,13 (bajo); tiros a balón parado que concede 1,5 (medio); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,5/14,7, empatando 9,8/13,8, perdiendo 20,5/11,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −5,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Alavés ~45 %; tiros esperados Alavés 15,1 · Espanyol 10,1.\n- Marca primero el Alavés (56 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Espanyol empata o remonta en el 26 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 22 % menos de peligro. El Espanyol aprieta cuando pierde: un 23 % más de peligro.\n- Marca primero el Espanyol (33 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (50 %). Por delante, el Espanyol suele echarse atrás y genera un 28 % menos de peligro. El Alavés aprieta cuando pierde: un 27 % más de peligro.\n- Sin goles (11 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 70 % · ≥3: 48 % | tiros_balon_parado_local: media 1,5 · ≥1: 76 % · ≥2: 44 % · ≥3: 21 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 % | xg_local: 1,50\n- Espanyol: tiros_cabeza_visitante: media 1,9 · ≥1: 80 % · ≥2: 52 % · ≥3: 29 % | tiros_balon_parado_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 13 % | tiros_contraataque_visitante: media 0,3 · ≥1: 29 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,1 · ≥8: 72 % · ≥10: 52 % · ≥12: 34 % | xg_visitante: 0,97\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 39 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 19 % (muy alto); centros por partido 17,3 (medio); tiros por partido 12,3 (medio); xG por partido 1,38 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 62 % (medio); ocasiones tras centro 25 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 38 % (alto)\n- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,32 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,0 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 1,7 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,2 (muy bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,2 (bajo); xG a balón parado 0,18 (medio); tiros a balón parado que concede 1,2 (bajo); córners a favor 4,2 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/12,0, empatando 10,9/12,0, perdiendo 15,2/9,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +0,7, encajados +1,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Espanyol\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 80 % (bajo); juego directo (balón largo) 14 % (medio); centros por partido 17,5 (medio); tiros por partido 11,2 (bajo); xG por partido 1,01 (bajo); calidad de sus ocasiones (xG por tiro) 0,09 (muy bajo); tiros desde dentro del área 66 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 34 % (medio)\n- **Defensa organizada**: tiros que concede 13,9 (medio); xG que concede 1,33 (medio); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 11,1 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,1 (muy bajo); xG a balón parado 0,13 (bajo); tiros a balón parado que concede 1,5 (medio); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,5/14,7, empatando 9,8/13,8, perdiendo 20,5/11,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −5,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Alavés ~45 %; tiros esperados Alavés 15,1 · Espanyol 10,1.\n- Marca primero el Alavés (55 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Espanyol empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 22 % menos de peligro. El Espanyol aprieta cuando pierde: un 23 % más de peligro.\n- Marca primero el Espanyol (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (50 %). Por delante, el Espanyol suele echarse atrás y genera un 28 % menos de peligro. El Alavés aprieta cuando pierde: un 27 % más de peligro.\n- Sin goles (11 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n- Once de Espanyol: sin Leandro Cabrera (8 % del xG), Urko Gonzalez (1 % del xG), Marko Dmitrovic (0 % del xG); xG esperado de 0,97 a 0,95.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 70 % · ≥3: 48 % | tiros_balon_parado_local: media 1,5 · ≥1: 76 % · ≥2: 44 % · ≥3: 21 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 % | xg_local: 1,50\n- Espanyol: tiros_cabeza_visitante: media 1,9 · ≥1: 80 % · ≥2: 52 % · ≥3: 29 % | tiros_balon_parado_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 13 % | tiros_contraataque_visitante: media 0,3 · ≥1: 29 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,1 · ≥8: 72 % · ≥10: 52 % · ≥12: 34 % | xg_visitante: 0,95\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
 }
