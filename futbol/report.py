@@ -1196,6 +1196,22 @@ body { overflow-x: clip; }
 CSS += VCSS
 CSS += """
 .fh-t .fm { align-items: center; } .fh-t .fm i { opacity: .55; } .fh-t .fm i.ult { opacity: 1; width: 20px; font-size: 12px; line-height: 20px; }
+.fh-t .fh-co, .fh-t .fh-co b { text-transform: none; letter-spacing: 0; } .fh-t .fh-co { display: block; font-size: 12.5px; opacity: .9; margin: 1px 0 2px; } .fh-t .fh-co b { font-weight: 600; }
+.h2x-b { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 620px; }
+.h2x-s { display: flex; align-items: center; gap: 8px; } .h2x-s.x { flex-direction: column; gap: 0; } .h2x-s.a { justify-content: flex-end; }
+.h2x-s b { font: 700 30px/1 var(--display); color: var(--navy); } .h2x-s span { font: 600 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.h2x-bar { display: flex; height: 8px; max-width: 620px; margin: 10px 0 4px; background: var(--line); } .h2x-bar i { display: block; }
+.h2x-bar .h { background: var(--navy); } .h2x-bar .x { background: #9aa6b2; } .h2x-bar .a { background: #c58a00; }
+.h2x-n { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+.h2x-l { list-style: none; margin: 0; padding: 0; max-width: 620px; display: grid; }
+.h2x-l li { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px minmax(0, 1fr); gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid #edf0f3; }
+.h2x-d { font-size: 12px; color: var(--muted); }
+.h2x-t { display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.h2x-t.h { justify-content: flex-end; text-align: right; } .h2x-t.w { color: var(--fg); font-weight: 700; }
+.h2x-sc { text-align: center; font: 700 16px var(--display); color: var(--navy); background: var(--surface); border: 1px solid var(--line); padding: 3px 0; }
+.h2x-sc i { font-style: normal; padding: 0 3px; color: var(--muted); }
+.h2x-cr { display: inline-block; margin-top: 10px; font: 700 13px var(--display); color: var(--navy); text-decoration: none; } .h2x-cr:hover { text-decoration: underline; }
+@media (max-width: 600px) { .h2x-l li { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); } .h2x-d { display: none; } .h2x-s b { font-size: 24px; } }
 .fm-u { font: 600 10.5px var(--display); font-style: normal; color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
 .ico { width: 14px; height: 14px; vertical-align: -2px; }
 .estado .es-g { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
@@ -1516,9 +1532,43 @@ def form_html(matches: pd.DataFrame, r, solo_h2h: bool = False) -> str:
     pm = last_meeting(r.home, r.away, r.match_id)
     last = f"<p class='fm-last'>Último: {meeting_link(pm)}</p>" if pm is not None else ""
     if solo_h2h:
-        return f"<div class='panel'><h3>Cara a cara</h3><h4 class='an-h'>Enfrentamientos directos (liga)</h4>{h2h}{last}</div>"
+        return h2h_html(pl, r)
     return (f"<div class='panel'><h3>Últimos resultados y cara a cara</h3><div class='fgrid'>{team_block(r.home)}{team_block(r.away)}</div>"
             f"<h4 class='an-h'>Enfrentamientos directos (liga)</h4>{h2h}{last}</div>")
+
+
+def h2h_html(pl: pd.DataFrame, r, n: int = 6) -> str:
+    """Cara a cara: balance de victorias con una barra y los últimos enfrentamientos, cada uno con su marcador."""
+    from . import crests
+    H, A = r.home, r.away
+    g = pl[((pl.home == H) & (pl.away == A)) | ((pl.home == A) & (pl.away == H))].sort_values("date")
+    if g.empty:
+        return f"<div class='panel h2x'><h3>Cara a cara</h3><p class='note'>No se han enfrentado en liga en las temporadas de la base.</p></div>"
+    gan = lambda x: x.home if x.fthg > x.ftag else (x.away if x.ftag > x.fthg else None)
+    wh = sum(gan(x) == H for x in g.itertuples()); wa = sum(gan(x) == A for x in g.itertuples()); de = len(g) - wh - wa
+    w = lambda k: f"flex:{k}"
+    bal = (f"<div class='h2x-b'><div class='h2x-s h'>{crests.img(H, 30)}<b>{wh}</b><span>{'victoria' if wh == 1 else 'victorias'}</span></div>"
+           f"<div class='h2x-s x'><b>{de}</b><span>{'empate' if de == 1 else 'empates'}</span></div>"
+           f"<div class='h2x-s a'><span>{'victoria' if wa == 1 else 'victorias'}</span><b>{wa}</b>{crests.img(A, 30)}</div></div>"
+           f"<div class='h2x-bar' aria-hidden='true'><i class='h' style='{w(wh)}'></i><i class='x' style='{w(de)}'></i><i class='a' style='{w(wa)}'></i></div>"
+           f"<p class='h2x-n'>{len(g)} partidos de liga desde {g.iloc[0].date:%Y}</p>")
+    rows = []
+    for x in g.iloc[::-1].head(n).itertuples():
+        wn = gan(x)
+        rows.append(f"<li><span class='h2x-d'>{x.date:%d/%m/%y}</span>"
+                    f"<span class='h2x-t h{' w' if wn == x.home else ''}'>{e(x.home)}{crests.img(x.home, 20)}</span>"
+                    f"<span class='h2x-sc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</span>"
+                    f"<span class='h2x-t a{' w' if wn == x.away else ''}'>{crests.img(x.away, 20)}{e(x.away)}</span></li>")
+    pm = last_meeting(H, A, r.match_id)
+    cr = ""
+    if pm is not None:
+        lk = meeting_link(pm)
+        if "href=" in lk:
+            import re as _re
+            href = _re.search(r"href='([^']+)'", lk).group(1)
+            tgt = " target='_blank' rel='noopener'" if href.startswith("http") else ""
+            cr = f"<a class='h2x-cr' href='{href}'{tgt}>Crónica del último enfrentamiento →</a>"
+    return f"<div class='panel h2x'><h3>Cara a cara</h3>{bal}<ul class='h2x-l'>{''.join(rows)}</ul>{cr}</div>"
 
 
 def context_html(r) -> str:
@@ -2832,7 +2882,7 @@ def estado_html(home: str, away: str, before) -> str:
                if li else "")
         return (f"<div class='es-t'><h4><a href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
                 f"<span class='es-tag'>{ICO_CASA + ' juega en casa' if venue == 'home' else ICO_AVION + ' juega fuera'}</span></h4>"
-                f"{coach}<div class='es-ps'>{pos}</div>{emp}{fr_html}{ult}</div>")
+                f"<div class='es-ps'>{pos}</div>{emp}{fr_html}{ult}</div>")
     return f"<div class='panel estado'><h3>Cómo llegan</h3><div class='es-g'>{col(home, 'home')}{col(away, 'away')}</div></div>"
 
 
@@ -2844,7 +2894,7 @@ def bajas_cols(bj: list, home: str, away: str) -> str:
     imp = {"titular": "titular habitual", "clave": "de los más importantes", "rotacion": "de rotación", "rotación": "de rotación", "suplente": "suplente"}
     def col(t):
         L = [b for b in bj if b.get("equipo") == t]
-        body = "".join(f"<li>{jl(b['jugador'], b['equipo'])}<small>{e(imp.get(b.get('importancia'), b.get('importancia') or ''))}</small></li>" for b in L)
+        body = "".join(f"<li>{jl(b['jugador'], b['equipo'])}</li>" for b in L)
         return f"<div><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=note>Sin bajas confirmadas</p>'}</div>"
     return f"<div class='bj2'><h4 class='an-h'>Bajas</h4><div class='bj2-g'>{col(home)}{col(away)}</div></div>"
 
@@ -3206,7 +3256,7 @@ def _form_chips(team: str, before) -> tuple[str, dict]:
         verb = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[x]
         tit = f"{verb} {gf}-{ga} {'contra el' if casa else 'en el campo del'} {r.away if casa else r.home} ({r.date:%d/%m})"
         out.append(f"<i class='f{x}{' ult' if i == len(g) - 1 else ''}' title='{e(tit)}'>{x}</i>")
-    chips = "".join(out) + ("<em class='fm-u'>← último</em>" if out else "")
+    chips = "".join(out)
     return chips, season_stats(team, kn)
 
 
@@ -3311,7 +3361,13 @@ def ficha_header(home: str, away: str, center: str, top: str, sub: str, before, 
         chips, S = _form_chips(t, before)
         info = f"{S['pos']}.º · {S['pts']} pts" if S else ""
         from .equipos import tslug
-        return (f"<div class='fh-t {side}'>{crests.img(t, 56)}<div><a class='fh-n' href='#{tslug(t)}'><b>{e(t)}</b></a><small>{info}</small>"
+        try:
+            from . import entrenadores
+            co = (entrenadores.cargar().get(t) or {}).get("entrenador")
+        except Exception:
+            co = None
+        coach = f"<small class='fh-co'>Entrenador: <b>{e(co)}</b></small>" if co else ""
+        return (f"<div class='fh-t {side}'>{crests.img(t, 56)}<div><a class='fh-n' href='#{tslug(t)}'><b>{e(t)}</b></a>{coach}<small>{info}</small>"
                 f"<span class='fm'>{chips}</span></div></div>")
     bar = ""
     if p is not None and all(v == v for v in p):
