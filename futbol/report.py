@@ -1164,7 +1164,7 @@ body { overflow-x: clip; }
 .vst::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--sky), rgba(140,196,245,.15) 60%, transparent); }
 .vst-pitch { position: absolute; right: -60px; top: -150px; width: 560px; max-width: none; height: auto; transform: rotate(-6deg); color: rgba(255,255,255,.05); pointer-events: none; }
 .vst-in { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k x" "t n";
-  column-gap: 32px; row-gap: 2px; align-items: center; padding-block: 16px 18px; }
+  column-gap: 32px; row-gap: 4px; align-items: center; padding-block: 20px 22px; }
 .vst-k { grid-area: k; justify-self: start; display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .14em; color: var(--sky); }
 .vst-dot { flex: none; width: 7px; height: 7px; border-radius: 50% !important; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: vpulso 2.2s infinite; }
 @keyframes vpulso { 70% { box-shadow: 0 0 0 7px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
@@ -1174,8 +1174,8 @@ body { overflow-x: clip; }
 .vst-n { grid-area: n; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .vst-n div { display: flex; align-items: center; gap: 9px; padding: 2px 18px; border-left: 1px solid rgba(140,196,245,.25); }
 .vst-n div:first-child { border-left: 0; padding-left: 0; } .vst-n div:last-child { padding-right: 0; }
-.vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .6em; color: var(--sky); margin-left: 1px; }
-.vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 13ch; }
+.vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 3px; letter-spacing: .02em; }
+.vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 17ch; }
 .vst-w .vst-in { grid-template-areas: "k x" "t t" "n n"; } .vst-w .vst-n { justify-self: start; justify-content: flex-start; margin-top: 12px; row-gap: 10px; }
 .vst .jnav button, .vst .jnav select { height: 30px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
 .vst .jnav button:hover:not(:disabled) { background: rgba(255,255,255,.16); } .vst .jnav select option { color: #14202b; background: #fff; }
@@ -5155,11 +5155,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     temp_n = f"{liga_n} · {matches[matches.played].season.max()}"
     c_j = []
     if LC.get("lider"):
-        c_j.append((str(LC["lider"][1]), f"puntos del {LC['lider'][0]}, líder"))
+        c_j.append((f"{LC['lider'][1]}<small>pts</small>", f"{LC['lider'][0]}, líder"))
     if LC.get("pichichi"):
-        c_j.append((str(LC["pichichi"][1]), f"goles de {LC['pichichi'][0]}, máximo goleador"))
+        c_j.append((f"{LC['pichichi'][1]}<small>goles</small>", f"{LC['pichichi'][0]}, máximo goleador"))
     if LC.get("total"):
-        c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados de la temporada"))
+        c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
     st_jornada = vstage(temp_n, f"Jornada <b>{md}</b>", c_j, extra=jn, tid="jtitle")
     try:
@@ -5190,7 +5190,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if LC.get("usados"):
         c_e.append((str(LC["usados"]), "jugadores han jugado esta temporada"))
     if LC.get("ataque"):
-        c_e.append((str(LC["ataque"][1]), f"goles del {LC['ataque'][0]}, mejor ataque"))
+        c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">

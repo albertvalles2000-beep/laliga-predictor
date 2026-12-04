@@ -275,7 +275,7 @@ def build() -> str:
     if st:
         top_ = min(st, key=lambda x: int(next((q["displayValue"] for q in x["stats"] if q["name"] == "rank"), 99)))
         S1 = {q["name"]: q.get("displayValue") for q in top_["stats"]}
-        cif.append((str(S1.get("points")), f"puntos del {top_['team']['displayName']}, líder"))
+        cif.append((f"{S1.get('points')}<small>pts</small>", f"{top_['team']['displayName']}, líder"))
     if len(done):
         cif.append((str(len(done)), "partidos jugados esta temporada"))
         cif.append((f"{(done.hg.sum() + done.ag.sum()) / len(done):.1f}".replace(".", ","), "goles por partido"))
