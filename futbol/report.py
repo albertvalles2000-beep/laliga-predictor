@@ -1194,6 +1194,52 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .vst-dot { animation: none; } }
 """
 CSS += VCSS
+CSS += """
+.fh-t .fm { align-items: center; } .fh-t .fm i { opacity: .55; } .fh-t .fm i.ult { opacity: 1; width: 20px; font-size: 12px; line-height: 20px; }
+.fm-u { font: 600 10.5px var(--display); font-style: normal; color: var(--muted); margin-left: 4px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+.ico { width: 14px; height: 14px; vertical-align: -2px; }
+.estado .es-g { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.es-t { min-width: 0; } .es-t h4 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; font: 700 17px var(--display); }
+.es-t h4 a { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); text-decoration: none; }
+.es-tag { margin-left: auto; display: inline-flex; gap: 5px; align-items: center; font: 600 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.es-co { margin: 0 0 10px; font-size: 14px; } .es-co span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-right: 6px; }
+.es-ps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.es-pp { display: grid; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); min-width: 0; }
+.es-pp b { font: 700 22px/1 var(--display); color: var(--navy); } .es-pp span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 3px; }
+.es-pp small { font-size: 12px; color: var(--fg); margin-top: 2px; }
+.es-pp.on { border-color: var(--navy); box-shadow: inset 0 3px 0 var(--navy); }
+.es-e { margin: 0 0 6px; font-size: 14px; }
+.es-f { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 4px; } .es-f li { font-size: 14px; line-height: 1.45; }
+.es-t h5 { margin: 12px 0 6px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
+.es-t h5 small { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
+.es-l { list-style: none; margin: 0; padding: 0; display: grid; }
+.es-l li { display: grid; grid-template-columns: 22px 18px 74px minmax(0, 1fr) auto 40px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #edf0f3; font-size: 13.5px; }
+.es-l li.otra { background: #fbf8ef; }
+.es-l .fr { width: 20px; height: 20px; display: grid; place-items: center; font: 700 11px var(--display); color: #fff; }
+.ek-v { color: var(--navy); display: grid; place-items: center; }
+.ek-c { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.es-l li.otra .ek-c { color: #8a5a00; }
+.ek-r { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ek-s { font: 700 14px var(--display); white-space: nowrap; } .ek-s small { font-weight: 500; color: var(--muted); }
+.ek-d { font-size: 12px; color: var(--muted); text-align: right; }
+.bj2 { margin-top: 12px; } .bj2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.bj2 h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 700 13px var(--display); color: var(--navy); }
+.bj2 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; } .bj2 li { font-size: 14px; font-weight: 600; display: grid; }
+.bj2 li small { font-weight: 400; }
+.bj2 li small { color: var(--muted); font-size: 12px; }
+.cl-tabs { display: inline-flex; border: 1px solid var(--navy); margin-bottom: 10px; max-width: 100%; }
+.cl-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.cl-tabs button + button { border-left: 1px solid var(--line); } .cl-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.cl-t td, .cl-t th { text-align: center; padding: 6px 8px; } .cl-t td.l, .cl-t th.l { text-align: left; }
+.cl-t tr.me td { background: #e6eef8; font-weight: 700; }
+.cl-ley .lz { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; } .cl-ley .lz:first-child { margin-left: 0; }
+.cl-ley .z1 { background: var(--good); } .cl-ley .z2 { background: #3a7bd5; } .cl-ley .z3 { background: var(--bad); } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+.cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #3a7bd5; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+.ftab[data-ft="clasif"] > .panel, .ftab > .estado { min-width: 0; }
+@media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
+  .cl-t td, .cl-t th { padding: 6px 5px; } }
+@media (max-width: 760px) { .estado .es-g, .bj2-g { grid-template-columns: 1fr; } .es-l li { grid-template-columns: 22px 18px 62px minmax(0, 1fr) auto; } .ek-d { display: none; } }
+"""
 
 VST_PITCH = ("<svg class='vst-pitch' viewBox='0 0 420 240' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2'>"
              "<rect x='10' y='10' width='400' height='220'/><line x1='210' y1='10' x2='210' y2='230'/><circle cx='210' cy='120' r='46'/>"
@@ -1433,7 +1479,7 @@ def _num(v):
 MATCHES_REF: dict = {"m": None}   # partidos de la liga para las fichas (lo fija build_report)
 
 
-def form_html(matches: pd.DataFrame, r) -> str:
+def form_html(matches: pd.DataFrame, r, solo_h2h: bool = False) -> str:
     """Últimos 5 resultados de cada equipo en liga y últimos 5 enfrentamientos directos (antes del partido)."""
     pl = matches[matches.played & (matches.date < r.date)]
     if pl.empty:
@@ -1469,6 +1515,8 @@ def form_html(matches: pd.DataFrame, r) -> str:
         h2h = (f"<p class='note'>{e(r.home)} {w[r.home]} · empates {w['E']} · {e(r.away)} {w[r.away]}</p><ul class='flist h2h'>{rows}</ul>")
     pm = last_meeting(r.home, r.away, r.match_id)
     last = f"<p class='fm-last'>Último: {meeting_link(pm)}</p>" if pm is not None else ""
+    if solo_h2h:
+        return f"<div class='panel'><h3>Cara a cara</h3><h4 class='an-h'>Enfrentamientos directos (liga)</h4>{h2h}{last}</div>"
     return (f"<div class='panel'><h3>Últimos resultados y cara a cara</h3><div class='fgrid'>{team_block(r.home)}{team_block(r.away)}</div>"
             f"<h4 class='an-h'>Enfrentamientos directos (liga)</h4>{h2h}{last}</div>")
 
@@ -2630,6 +2678,218 @@ def facts_html(home: str, away: str, before) -> str:
     return f"<div class='panel facts2'><h3>Lo que hay que saber</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
 
 
+ICO_CASA = ('<svg class="ico" viewBox="0 0 16 16" aria-label="en casa" role="img"><path d="M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z" '
+            'fill="currentColor"/></svg>')
+ICO_AVION = ('<svg class="ico" viewBox="0 0 16 16" aria-label="fuera" role="img"><path d="M15 8.6v-1.3L9.4 4.2V1.6C9.4.9 8.8.4 8 .4s-1.4.5-1.4 1.2v2.6'
+             'L1 7.3v1.3l5.6-1.6v3.5L5 11.6v1.1l3-.8 3 .8v-1.1l-1.6-1.1V7z" fill="currentColor"/></svg>')
+
+
+def _tablas(before) -> dict:
+    """Clasificación general, en casa y fuera de la temporada en curso antes de una fecha."""
+    m = MATCHES_REF.get("m")
+    key = ("tablas", str(pd.Timestamp(before).normalize()))
+    if key in MATCHES_REF:
+        return MATCHES_REF[key]
+    if m is None:
+        return {}
+    kn = pd.Timestamp(before)
+    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
+    season = m[m.date <= kn].season.max()
+    p = m[m.played & (m.season == season) & (m.date < kn)]
+    teams = sorted(set(m[m.season == season].home) | set(m[m.season == season].away))
+    out = {}
+    for k in ("general", "casa", "fuera"):
+        st = {t: {"pj": 0, "g": 0, "e": 0, "p": 0, "gf": 0, "gc": 0, "pts": 0} for t in teams}
+        for r in p.itertuples():
+            for t, gf, ga, es_casa in ((r.home, r.fthg, r.ftag, True), (r.away, r.ftag, r.fthg, False)):
+                if (k == "casa" and not es_casa) or (k == "fuera" and es_casa):
+                    continue
+                d = st[t]; d["pj"] += 1; d["gf"] += int(gf); d["gc"] += int(ga)
+                if gf > ga: d["g"] += 1; d["pts"] += 3
+                elif gf == ga: d["e"] += 1; d["pts"] += 1
+                else: d["p"] += 1
+        order = sorted(teams, key=lambda t: (-st[t]["pts"], -(st[t]["gf"] - st[t]["gc"]), -st[t]["gf"], t))
+        out[k] = [{"t": t, "pos": i + 1, **st[t]} for i, t in enumerate(order)]
+    MATCHES_REF[key] = out
+    return out
+
+
+def _pos(T: dict, k: str, team: str) -> dict | None:
+    return next((x for x in T.get(k, []) if x["t"] == team), None)
+
+
+def estado_frases(team: str, T: dict, venue: str) -> list[str]:
+    """Rasgos del equipo en frases cortas: cómo le va en casa, fuera, si empata mucho... (los más claros primero)."""
+    g, c, f = _pos(T, "general", team), _pos(T, "casa", team), _pos(T, "fuera", team)
+    if not g or g["pj"] < 3:
+        return []
+    out = []
+    pl = lambda n, a, b: f"{n} {a if n == 1 else b}"
+    n = len(T["general"])
+    if c and c["pj"] >= 3:
+        if c["p"] == 0:
+            out.append((3 if venue == "home" else 1, f"No ha perdido en casa: {pl(c['g'], 'victoria', 'victorias')} y {pl(c['e'], 'empate', 'empates')} en {c['pj']} partidos"))
+        elif c["g"] / c["pj"] >= 0.6:
+            out.append((2.5 if venue == "home" else 1, f"Fuerte en casa: gana {c['g']} de {c['pj']}"))
+        elif c["g"] <= 1 and c["pj"] >= 4:
+            out.append((2.5 if venue == "home" else 1, f"Le cuesta en casa: {pl(c['g'], 'victoria', 'victorias')} en {c['pj']} partidos"))
+        if c["pos"] <= 3:
+            out.append((2 if venue == "home" else .5, f"Es de los mejores en casa: {c['pos']}.º en la tabla de casa"))
+        elif c["pos"] >= n - 2:
+            out.append((2 if venue == "home" else .5, f"Es de los peores en casa: {c['pos']}.º en la tabla de casa"))
+    if f and f["pj"] >= 3:
+        if f["g"] == 0:
+            out.append((3 if venue == "away" else 1, f"No ha ganado fuera: {pl(f['e'], 'empate', 'empates')} y {pl(f['p'], 'derrota', 'derrotas')} en {f['pj']} partidos"))
+        elif f["p"] == 0:
+            out.append((3 if venue == "away" else 1, f"No ha perdido fuera: {pl(f['g'], 'victoria', 'victorias')} y {pl(f['e'], 'empate', 'empates')} en {f['pj']} partidos"))
+        elif f["g"] / f["pj"] <= 0.2:
+            out.append((2.5 if venue == "away" else 1, f"Le cuesta fuera: {pl(f['g'], 'victoria', 'victorias')} en {f['pj']} partidos"))
+        elif f["g"] / f["pj"] >= 0.5:
+            out.append((2.5 if venue == "away" else 1, f"Gana a menudo fuera: {f['g']} de {f['pj']}"))
+        if f["pos"] <= 3:
+            out.append((2 if venue == "away" else .5, f"Es de los mejores fuera: {f['pos']}.º en la tabla de fuera"))
+        elif f["pos"] >= n - 2:
+            out.append((2 if venue == "away" else .5, f"Es de los peores fuera: {f['pos']}.º en la tabla de fuera"))
+    emp = sorted(T["general"], key=lambda x: -x["e"])
+    if g["e"] >= 4 and g["e"] / g["pj"] >= 0.35:
+        top = " (nadie empata más)" if emp[0]["t"] == team and (len(emp) < 2 or emp[1]["e"] < g["e"]) else ""
+        out.append((2.4, f"Empata mucho: {g['e']} empates en {g['pj']} partidos{top}"))
+    elif g["pj"] >= 8 and g["e"] / g["pj"] <= 0.1:
+        out.append((1.6, f"Casi nunca empata: {pl(g['e'], 'empate', 'empates')} en {g['pj']} partidos"))
+    gpp = (g["gf"] + g["gc"]) / g["pj"]
+    if gpp >= 3.1:
+        out.append((1.4, f"Sus partidos tienen muchos goles: {gpp:.1f} por partido".replace(".", ",")))
+    elif gpp <= 2.0:
+        out.append((1.4, f"Sus partidos tienen pocos goles: {gpp:.1f} por partido".replace(".", ",")))
+    return [t for _, t in sorted(out, key=lambda x: -x[0])[:4]]
+
+
+def _ultimos_todas(team: str, before, n: int = 6) -> list[dict]:
+    """Últimos partidos en todas las competiciones (liga de nuestra base; Copa y Europa de ESPN)."""
+    m = MATCHES_REF.get("m")
+    kn = pd.Timestamp(before)
+    kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
+    rows = []
+    if m is not None:
+        season = m[m.date <= kn].season.max()
+        for r in m[m.played & (m.season == season) & (m.date < kn) & ((m.home == team) | (m.away == team))].itertuples():
+            casa = r.home == team
+            rows.append({"date": pd.Timestamp(r.date), "comp": "Liga", "home": casa, "rival": r.away if casa else r.home,
+                         "gf": int(r.fthg if casa else r.ftag), "ga": int(r.ftag if casa else r.fthg), "pf": None, "pa": None})
+    try:
+        from . import todas
+        x = todas.partidos(team)
+        for r in x[(x.comp != "Liga") & (x.date < kn)].itertuples():
+            pf = None if r.pf is None or r.pf != r.pf else int(r.pf)
+            pa = None if r.pa is None or r.pa != r.pa else int(r.pa)
+            rows.append({"date": r.date.normalize(), "comp": r.comp, "home": bool(r.home), "rival": r.rival, "gf": r.gf, "ga": r.ga, "pf": pf, "pa": pa})
+    except Exception:
+        pass
+    return sorted(rows, key=lambda x: x["date"], reverse=True)[:n]
+
+
+def estado_html(home: str, away: str, before) -> str:
+    """Cómo llegan los dos equipos, para decidir un signo: entrenador, puesto general / en casa / fuera, rasgos y los
+    últimos partidos en todas las competiciones con casa o avión."""
+    from . import crests
+    from .equipos import tslug
+    try:
+        from . import entrenadores
+        ENT = entrenadores.cargar()
+    except Exception:
+        ENT = {}
+    T = _tablas(before)
+    if not T:
+        return ""
+    MES = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."]
+
+    def col(team, venue):
+        g, c, f = _pos(T, "general", team), _pos(T, "casa", team), _pos(T, "fuera", team)
+        en = ENT.get(team) or {}
+        desde = ""
+        if en.get("desde"):
+            d = pd.Timestamp(en["desde"])
+            desde = f" · desde {MES[d.month - 1]} {d.year}"
+        coach = f"<p class='es-co'><span>Entrenador</span><b>{e(en['entrenador'])}</b>{e(desde)}</p>" if en.get("entrenador") else ""
+        rec = lambda x: f"{x['g']}G {x['e']}E {x['p']}P · {x['gf']}-{x['gc']}" if x and x["pj"] else "sin partidos"
+        pos = "".join(f"<div class='es-pp{' on' if k == hl else ''}'><b>{x['pos']}.º</b><span>{lab}</span><small>{rec(x)}</small></div>"
+                      for k, lab, x, hl in (("g", "General", g, ""), ("c", "En casa", c, "c" if venue == "home" else ""),
+                                            ("f", "Fuera", f, "f" if venue == "away" else "")) if x)
+        emp = f"<p class='es-e'>Empates: <b>{g['e']}</b> de {g['pj']}</p>" if g and g["pj"] else ""
+        fr = estado_frases(team, T, venue)
+        fr_html = f"<ul class='es-f'>{''.join(f'<li>{e(x)}</li>' for x in fr)}</ul>" if fr else ""
+        L = _ultimos_todas(team, before)
+        li = []
+        for x in L:
+            res = "G" if x["gf"] > x["ga"] or (x["gf"] == x["ga"] and x["pf"] is not None and x["pf"] > (x["pa"] or 0)) else (
+                "P" if x["gf"] < x["ga"] or (x["pf"] is not None and x["pf"] < (x["pa"] or 0)) else "E")
+            pen = f" <small>({x['pf']}-{x['pa']} pen.)</small>" if x["pf"] is not None and x["pa"] is not None else ""
+            li.append(f"<li class='{'' if x['comp'] == 'Liga' else 'otra'}'><span class='fr fr-{res}'>{res}</span>"
+                      f"<span class='ek-v' title='{'En casa' if x['home'] else 'Fuera'}'>{ICO_CASA if x['home'] else ICO_AVION}</span>"
+                      f"<span class='ek-c'>{e(x['comp'])}</span><span class='ek-r'>{crests.img(x['rival'], 16)}{e(x['rival'])}</span>"
+                      f"<span class='ek-s'>{x['gf']}-{x['ga']}{pen}</span><span class='ek-d'>{x['date']:%d/%m}</span></li>")
+        ult = (f"<h5>Últimos partidos <small>· todas las competiciones · el más reciente arriba</small></h5><ul class='es-l'>{''.join(li)}</ul>"
+               if li else "")
+        return (f"<div class='es-t'><h4><a href='#{tslug(team)}'>{crests.img(team, 24)}{e(team)}</a>"
+                f"<span class='es-tag'>{ICO_CASA + ' juega en casa' if venue == 'home' else ICO_AVION + ' juega fuera'}</span></h4>"
+                f"{coach}<div class='es-ps'>{pos}</div>{emp}{fr_html}{ult}</div>")
+    return f"<div class='panel estado'><h3>Cómo llegan</h3><div class='es-g'>{col(home, 'home')}{col(away, 'away')}</div></div>"
+
+
+def bajas_cols(bj: list, home: str, away: str) -> str:
+    """Bajas confirmadas en dos columnas, una por equipo."""
+    if not bj:
+        return ""
+    from . import crests
+    imp = {"titular": "titular habitual", "clave": "de los más importantes", "rotacion": "de rotación", "rotación": "de rotación", "suplente": "suplente"}
+    def col(t):
+        L = [b for b in bj if b.get("equipo") == t]
+        body = "".join(f"<li>{jl(b['jugador'], b['equipo'])}<small>{e(imp.get(b.get('importancia'), b.get('importancia') or ''))}</small></li>" for b in L)
+        return f"<div><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=note>Sin bajas confirmadas</p>'}</div>"
+    return f"<div class='bj2'><h4 class='an-h'>Bajas</h4><div class='bj2-g'>{col(home)}{col(away)}</div></div>"
+
+
+def clasif_tab(home: str, away: str) -> str:
+    return (f"<div class='panel'><h3>Clasificación</h3><div class='cl-tabs' role='group' aria-label='Tabla'>"
+            f"<button type='button' data-k='general' aria-pressed='true'>General</button><button type='button' data-k='casa' aria-pressed='false'>En casa</button>"
+            f"<button type='button' data-k='fuera' aria-pressed='false'>Fuera</button></div>"
+            f"<div class='clasif' data-h='{e(home)}' data-a='{e(away)}'></div>"
+            f"<p class='note cl-ley'></p><p class='note'>Clasificación de hoy. En la tabla «En casa» solo cuentan los partidos jugados en su estadio; "
+            f"en «Fuera», los jugados en el campo del rival.</p></div>")
+
+
+def clasif_data_js() -> str:
+    """Las tres tablas (general, casa, fuera) una sola vez por página; la pestaña Clasificación de cada partido las pinta."""
+    import json as _json
+    import json
+    T = _tablas(pd.Timestamp.today())
+    if not T:
+        return ""
+    z1, z2, z3 = config.ZONES
+    data = _json.dumps({k: [[x["t"], x["pj"], x["g"], x["e"], x["p"], x["gf"], x["gc"], x["pts"]] for x in v] for k, v in T.items()},
+                       ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<script type="application/json" id="clasif-data">{data}</script>
+<script>
+(function () {{
+  const el = document.getElementById("clasif-data"); if (!el) return;
+  const D = JSON.parse(el.textContent), Z = [{z1}, {z2}, {z3}], N = {json.dumps([x[:1].upper() + x[1:] for x in config.ZONE_NAMES], ensure_ascii=False)};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]));
+  function draw(box, k) {{
+    const h = box.dataset.h, a = box.dataset.a, n = D[k].length;
+    const zona = i => k !== "general" ? "" : i < Z[0] + 1 ? "z1" : i < Z[1] + 1 ? "z2" : i >= n - Z[2] ? "z3" : "";
+    const ley = box.parentElement.querySelector(".cl-ley");
+    if (ley) ley.innerHTML = k === "general" ? `<span class="lz z1"></span>${{N[0]}} <span class="lz z2"></span>${{N[1]}} <span class="lz z3"></span>${{N[2]}}` : "";
+    box.innerHTML = `<div class="tbl-wrap"><table class="cl-t"><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr></thead><tbody>` +
+      D[k].map((r, i) => `<tr class="${{zona(i)}}${{r[0] === h || r[0] === a ? " me" : ""}}"><td>${{i + 1}}</td><td class="l">${{esc(r[0])}}</td><td>${{r[1]}}</td><td>${{r[2]}}</td><td>${{r[3]}}</td><td>${{r[4]}}</td><td>${{r[5]}}</td><td>${{r[6]}}</td><td>${{r[5] - r[6] > 0 ? "+" : ""}}${{r[5] - r[6]}}</td><td><b>${{r[7]}}</b></td></tr>`).join("") +
+      `</tbody></table></div>`;
+  }}
+  window.LabClasif = box => {{ box.dataset.done = "1"; draw(box, "general");
+    box.parentElement.querySelectorAll(".cl-tabs button").forEach(b => b.addEventListener("click", () => {{
+      box.parentElement.querySelectorAll(".cl-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(box, b.dataset.k); }})); }};
+}})();
+</script>"""
+
+
 def _league_teams() -> list[str]:
     m = MATCHES_REF.get("m")
     if m is None:
@@ -2938,8 +3198,15 @@ def _form_chips(team: str, before) -> tuple[str, dict]:
     kn = pd.Timestamp(before)
     kn = (kn.tz_convert("Europe/Madrid").tz_localize(None) if kn.tzinfo else kn).normalize()
     g = m[m.played & ((m.home == team) | (m.away == team)) & (m.date < kn)].sort_values("date").tail(5)
-    chips = "".join(f"<i class='f{x}'>{x}</i>" for x in (("G" if (r.fthg > r.ftag if r.home == team else r.ftag > r.fthg) else
-                                                          ("E" if r.fthg == r.ftag else "P")) for r in g.itertuples()))
+    out = []
+    for i, r in enumerate(g.itertuples()):
+        casa = r.home == team
+        gf, ga = (int(r.fthg), int(r.ftag)) if casa else (int(r.ftag), int(r.fthg))
+        x = "G" if gf > ga else ("E" if gf == ga else "P")
+        verb = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[x]
+        tit = f"{verb} {gf}-{ga} {'contra el' if casa else 'en el campo del'} {r.away if casa else r.home} ({r.date:%d/%m})"
+        out.append(f"<i class='f{x}{' ult' if i == len(g) - 1 else ''}' title='{e(tit)}'>{x}</i>")
+    chips = "".join(out) + ("<em class='fm-u'>← último</em>" if out else "")
     return chips, season_stats(team, kn)
 
 
@@ -3680,9 +3947,7 @@ def match_views(res) -> tuple[str, str]:
             fm_xi = {}
         au = res.get("autopsy")
         au = au[au.match_id == r.match_id] if au is not None and not au.empty else None
-        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + (
-            f"<p class='note'>Bajas: {', '.join(jl(b['jugador'], b['equipo']) + e(' (' + nombres.corto(b['equipo']) + ', ' + {'titular': 'titular habitual', 'clave': 'de los más importantes'}.get(b['importancia'], b['importancia']) + ')') for b in bj)}</p>"
-            if bj else "")
+        bj_html = (f"<p class='note'>Alineaciones: {e(lu_status)}.</p>" if lu_status else "") + bajas_cols(bj, r.home, r.away)
         picks_html = "".join(safe_card(x, r.home, r.away, r.match_id) for x in sp.itertuples())
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
@@ -3703,10 +3968,13 @@ def match_views(res) -> tuple[str, str]:
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
     {'' if config.SEGUNDA else '<button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>'}
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
+    <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
+  <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
   <div class="ftab" data-ft="resumen">
-    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{llegan_html(r.home, r.away, r.date)}{press_html(r.home, r.away, 3)}</div></div>
-    {form_html(MATCHES_REF.get("m"), r) if MATCHES_REF.get("m") is not None else ''}
+    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}</div></div>
+    {estado_html(r.home, r.away, r.date)}
+    {form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}
     {'' if config.SEGUNDA else f"""<div class="panel pp-panel"><div class="pp">
         <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
         <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
@@ -4437,6 +4705,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
     <button type="button" data-ft="datos" aria-selected="false">Pronósticos</button>
     {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
+    <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="resumen">
     {resumen_jugado_html(r, d, sc_, _lu)}
@@ -4452,6 +4721,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {combos_played_html(r.match_id, matches) if not config.SEGUNDA else ''}
   </div>
   {f'<div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div>' if r.played else ''}
+  <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""", r.home, r.away))
     return "\n".join(rows), "\n".join(details)
@@ -4703,6 +4973,8 @@ document.addEventListener("click", ev => {
   const d = b.closest(".detail");
   d.querySelectorAll(".fnav button").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
   d.querySelectorAll(".ftab").forEach(t => { t.hidden = t.dataset.ft !== b.dataset.ft; });
+  const cl = d.querySelector(".ftab:not([hidden]) .clasif:not([data-done])");
+  if (cl && window.LabClasif) window.LabClasif(cl);
   const emb = d.querySelector(".ftab:not([hidden]) .arch-embed");
   if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
 });
@@ -5266,7 +5538,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + jugadores.VISOR_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + jugadores.VISOR_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"

@@ -1,0 +1,242 @@
+{
+ "Alavés": {
+  "entrenador": "Quique Sánchez Flores",
+  "desde": "2026-03-03",
+  "qid": "Q223620",
+  "club": "Deportivo Alavés"
+ },
+ "Albacete": {
+  "entrenador": "Alberto González Fernández",
+  "desde": "2024-03-27",
+  "qid": "Q576285",
+  "club": "Albacete Balompié"
+ },
+ "Almería": {
+  "entrenador": "Francisco Javier García Pimienta",
+  "desde": "2026-01-01",
+  "qid": "Q10407",
+  "club": "Unión Deportiva Almería"
+ },
+ "Andorra": {
+  "entrenador": "Carles Manso",
+  "desde": "2026-01-01",
+  "qid": "Q1386854",
+  "club": "Futbol Club Andorra"
+ },
+ "Athletic Club": {
+  "entrenador": "Edin Terzić",
+  "desde": "2026-05-01",
+  "qid": "Q8687",
+  "club": "Athletic Club"
+ },
+ "Atlético de Madrid": {
+  "entrenador": "Diego Simeone",
+  "desde": "2011-12-23",
+  "qid": "Q8701",
+  "club": "Atlético de Madrid"
+ },
+ "Barcelona": {
+  "entrenador": "Hansi Flick",
+  "desde": "2024-07-01",
+  "qid": "Q7156",
+  "club": "Fútbol Club Barcelona"
+ },
+ "Burgos": {
+  "entrenador": "Sergio Francisco Ramos",
+  "desde": "2026-01-01",
+  "qid": "Q852079",
+  "club": "Burgos Club de Fútbol"
+ },
+ "Castellón": {
+  "entrenador": "Johan Plat",
+  "desde": "2025-01-20",
+  "qid": "Q743557",
+  "club": "Club Deportivo Castellón"
+ },
+ "Celta B": {
+  "entrenador": "Alfredo Álvarez Paredes",
+  "desde": "2024-01-01",
+  "qid": "Q2311865",
+  "club": "Real Club Celta de Vigo \"B\""
+ },
+ "Celta de Vigo": {
+  "entrenador": "Claudio Giráldez González",
+  "desde": "2024-03-12",
+  "qid": "Q8749",
+  "club": "Real Club Celta de Vigo"
+ },
+ "Cádiz": {
+  "entrenador": "Albert Celades",
+  "desde": "2026-08-12",
+  "qid": "Q460448",
+  "club": "Cádiz Club de Fútbol"
+ },
+ "Córdoba": {
+  "entrenador": "Iván Ania",
+  "desde": "2023-07-01",
+  "qid": "Q10499",
+  "club": "Córdoba Club de Fútbol"
+ },
+ "Deportivo": {
+  "entrenador": "Antonio Hidalgo Morilla",
+  "desde": "2025-06-10",
+  "qid": "Q8760",
+  "club": "Real Club Deportivo de A Coruña"
+ },
+ "Eibar": {
+  "entrenador": "Beñat San José",
+  "desde": "2025-02-16",
+  "qid": "Q770740",
+  "club": "Sociedad Deportiva Eibar"
+ },
+ "Elche": {
+  "entrenador": "Martín Anselmi",
+  "desde": "2026-06-13",
+  "qid": "Q10512",
+  "club": "Elche Club de Fútbol"
+ },
+ "Eldense": {
+  "entrenador": "José Luis Oltra",
+  "desde": "2025-01-20",
+  "qid": "Q600232",
+  "club": "Club Deportivo Eldense"
+ },
+ "Espanyol": {
+  "entrenador": "Eder Sarabia",
+  "desde": "2026-10-28",
+  "qid": "Q8780",
+  "club": "Real Club Deportivo Espanyol de Barcelona"
+ },
+ "Getafe": {
+  "entrenador": "José Bordalás",
+  "desde": "2023-04-29",
+  "qid": "Q8806",
+  "club": "Getafe Club de Fútbol"
+ },
+ "Girona": {
+  "entrenador": "Quique Álvarez",
+  "desde": "2026-07-01",
+  "qid": "Q11945",
+  "club": "Girona Fútbol Club"
+ },
+ "Granada": {
+  "entrenador": "José Rojo Martín",
+  "desde": "2025-05-14",
+  "qid": "Q8812",
+  "club": "Granada Club de Fútbol"
+ },
+ "Las Palmas": {
+  "entrenador": "Luis García Fernández",
+  "desde": "2025-07-01",
+  "qid": "Q11979",
+  "club": "Unión Deportiva Las Palmas"
+ },
+ "Leganés": {
+  "entrenador": "Carlos Martínez Fernández",
+  "desde": null,
+  "qid": "Q9196665",
+  "club": "CD Leganés B"
+ },
+ "Levante": {
+  "entrenador": "Luís Castro",
+  "desde": "2025-12-20",
+  "qid": "Q8823",
+  "club": "Levante Unión Deportiva"
+ },
+ "Mallorca": {
+  "entrenador": "Luis García Fernández",
+  "desde": "2026-06-01",
+  "qid": "Q8835",
+  "club": "Real Club Deportivo Mallorca"
+ },
+ "Málaga": {
+  "entrenador": "Juan Francisco Funes Arjona",
+  "desde": "2025-11-01",
+  "qid": "Q8857",
+  "club": "Málaga Club de Fútbol"
+ },
+ "Osasuna": {
+  "entrenador": "Jagoba Arrasate",
+  "desde": "2026-10-12",
+  "qid": "Q10286",
+  "club": "Club Atlético Osasuna"
+ },
+ "Racing": {
+  "entrenador": "José Alberto López Menéndez",
+  "desde": "2022-12-13",
+  "qid": "Q12236",
+  "club": "Racing de Santander"
+ },
+ "Rayo Vallecano": {
+  "entrenador": "Beñat San José",
+  "desde": "2026-06-18",
+  "qid": "Q10300",
+  "club": "Rayo Vallecano"
+ },
+ "Real Betis": {
+  "entrenador": "Manuel Pellegrini",
+  "desde": "2020-08-01",
+  "qid": "Q8723",
+  "club": "Real Betis Balompié"
+ },
+ "Real Madrid": {
+  "entrenador": "José Mourinho",
+  "desde": "2026-01-01",
+  "qid": "Q8682",
+  "club": "Real Madrid Club de Fútbol"
+ },
+ "Real Oviedo": {
+  "entrenador": "Raúl González Blanco",
+  "desde": "2026-11-09",
+  "qid": "Q271574",
+  "club": "Real Oviedo"
+ },
+ "Real Sociedad": {
+  "entrenador": "Pellegrino Matarazzo",
+  "desde": "2025-12-20",
+  "qid": "Q10315",
+  "club": "Real Sociedad de Fútbol"
+ },
+ "Sabadell": {
+  "entrenador": "Ferran Costa Pinazo",
+  "desde": null,
+  "qid": "Q12260",
+  "club": "Centre d'Esports Sabadell Futbol Club"
+ },
+ "Sevilla": {
+  "entrenador": "Luis García Plaza",
+  "desde": "2026-03-25",
+  "qid": "Q10329",
+  "club": "Sevilla Fútbol Club"
+ },
+ "Sporting Gijón": {
+  "entrenador": "Borja Jiménez Sáez",
+  "desde": "2025-10-08",
+  "qid": "Q12278",
+  "club": "Real Sporting de Gijón"
+ },
+ "Tenerife": {
+  "entrenador": "Álvaro Cervera",
+  "desde": "2024-12-23",
+  "qid": "Q216661",
+  "club": "Club Deportivo Tenerife"
+ },
+ "Valencia": {
+  "entrenador": "Javier Aguirre",
+  "desde": "2026-09-23",
+  "qid": "Q10333",
+  "club": "Valencia Club de Fútbol"
+ },
+ "Valladolid": {
+  "entrenador": "Fran Escribá",
+  "desde": "2026-02-16",
+  "qid": "Q10319",
+  "club": "Real Valladolid Club de Fútbol"
+ },
+ "Villarreal": {
+  "entrenador": "Iñigo Pérez",
+  "desde": "2026-06-01",
+  "qid": "Q12297",
+  "club": "Villarreal Club de Fútbol"
+ }
+}
