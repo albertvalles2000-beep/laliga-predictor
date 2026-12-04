@@ -77,7 +77,7 @@
     }).join("") || `<p class="note">Ninguno en este filtro.</p>`;
     return {head: `<div class="stat-row mini">
         <div class="stat"><span class="v">${ok}/${valid.length}</span><span class="l">pronósticos acertados · esperábamos ${exp.toFixed(0)}</span></div>
-        <div class="stat"><span class="v">${rok}/${rng.filter(x => x.h !== 2).length}</span><span class="l">estadísticas dentro del rango «casi seguro»</span></div></div>`, body, n: items.length};
+        <div class="stat"><span class="v">${rok}/${rng.filter(x => x.h !== 2).length}</span><span class="l">estadísticas dentro del margen amplio</span></div></div>`, body, n: items.length};
   }
 
   function render(el, mid, m, info, sel, opts = {}, pn = null) {
@@ -122,7 +122,7 @@
           <div class="pf pq-f" role="group" aria-label="Filtrar pronósticos">${[["all", "Todos"], ["ok", "Acertados"], ["ko", "Fallados"]].map(([k, l], i) =>
             `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
           <div class="pql">${P.body("all")}</div>
-          <p class="note">Una predicción por estadística (su rango) y por mercado (su opción más probable). «Casi seguro» es el rango con ~80-90 % de probabilidad; «lo normal», el 50 % central.</p></div>` : ""; })()}
+          <p class="note">Una predicción por estadística (su rango) y por mercado (su opción más probable). El «margen amplio» es el rango con ~80-90 % de probabilidad; «lo normal», el 50 % central.</p></div>` : ""; })()}
         <details class="panel"><summary>Las ${valid.length} selecciones sueltas (cada línea por separado)</summary>
           <div class="stat-row mini">
             <div class="stat"><span class="v">${probOk}/${prob.length}</span><span class="l">de lo que dábamos como probable (≥50%) se cumplió · esperábamos ${expOk.toFixed(0)}</span></div>

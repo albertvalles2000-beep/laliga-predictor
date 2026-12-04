@@ -167,7 +167,11 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         riv = r.away if r.home == team else r.home
         hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
         casa = r.home == team
-        hora = f", {str(r.time)[:5]}" if isinstance(r.time, str) and r.time[:2].isdigit() else ""
+        hora = ""
+        if isinstance(r.time, str) and r.time[:2].isdigit():   # hora peninsular, como en la ficha del partido
+            from .recap import kickoff_utc
+            k_ = kickoff_utc(nxt).dt.tz_convert("Europe/Madrid").iloc[0]
+            hora = f", {k_:%H:%M}" if k_ is not pd.NaT else ""
         nx_html = (f"<a class='tm-nx' href='{hr}'><span class='tm-nx-l'>Próximo partido</span>"
                    f"<span class='tm-nx-m'>{crests.img(riv, 34)}<b>{e(riv)}</b></span>"
                    f"<span class='tm-nx-d'>{R.ICO_CASA if casa else R.ICO_AVION} {'En casa' if casa else 'Fuera'} · {e(R._day_label(pd.Timestamp(r.date)))}{hora}</span>"
