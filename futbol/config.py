@@ -47,6 +47,13 @@ FIRST_BACKTEST_SEASON = 2022 if SEGUNDA else 2015
 ZONES = (1, 5, 4) if SEGUNDA else (3, 6, 3)
 ZONE_NAMES = ("ascenso directo", "playoff", "descenso") if SEGUNDA else ("Champions", "Europa", "descenso")
 
+
+def es_filial(equipo: str) -> bool:
+    """Filiales (Real Sociedad B, Celta B, Castilla...): juegan en Segunda pero no pueden subir a la categoría de su
+    primer equipo, así que su plaza de ascenso o de playoff pasa al siguiente de la tabla."""
+    import re as _re
+    return bool(_re.search(r"( B| C)$|Castilla|Bilbao Athletic|Atl[eè]tic$|Madrile[ñn]o", str(equipo).strip()))
+
 # --- Modelos -----------------------------------------------------------------
 ELO_K = 20.0
 ELO_HOME_ADV = 65.0
