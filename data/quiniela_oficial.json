@@ -3136,7 +3136,10 @@
     "n": 4,
     "local": "Extremadura",
     "visitante": "Real Betis",
-    "goles": null,
+    "goles": [
+     1,
+     3
+    ],
     "final": false
    },
    {
@@ -3193,7 +3196,10 @@
     "n": 10,
     "local": "Cd Atlético Paso",
     "visitante": "Sevilla",
-    "goles": null,
+    "goles": [
+     1,
+     8
+    ],
     "final": false
    },
    {
