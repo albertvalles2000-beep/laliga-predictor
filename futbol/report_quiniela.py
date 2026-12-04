@@ -501,6 +501,15 @@ def mia_analisis(j: dict) -> str:
             + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
 
 
+# Sello propio de la pestaña (no es el logo oficial del juego): un boleto con su rejilla 1 X 2 en el trazo del logo del Laboratorio.
+_Q_ICON = ('<svg class="qs-i" viewBox="0 0 22 26" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6">'
+           '<path d="M1 1h20v24H1z"/><path d="M1 7h20" stroke-dasharray="2 1.6"/></g><g fill="currentColor">'
+           + "".join(f'<rect x="{3.5 + 5.5 * c}" y="{10 + 4 * r}" width="4" height="2.6" opacity="{1 if (r, c) in ((0, 0), (1, 1), (2, 0), (2, 2), (3, 2)) else .35}"/>'
+                     for r in range(4) for c in range(3))
+           + '<rect x="3.5" y="3" width="15" height="2"/></g></svg>')
+Q_SEAL = f"<span class='qseal'>{_Q_ICON}<span><b>Quiniela</b><small>del Laboratorio</small></span></span>"
+
+
 def jornadas_q_html() -> str:
     """Cada jornada como el boleto oficial: 15 partidos, el resultado y el signo marcado en rojo según se
     juegan; si subiste tu quiniela, tu columna al lado."""
@@ -558,7 +567,7 @@ def jornadas_q_html() -> str:
                      f"<span class='qt h'><b>{e(r['local'])}</b>{crests.img(r['local'], 22)}</span>{score}"
                      f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{pron}{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
-        head = (f"<div class='tk-h'><span class='tk-logo'>La Quiniela</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
+        head = (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
                 f"<span class='qt a'>Visitante</span><span class='pr-h'>Pronóstico</span><span class='qbx-h'>Resultado</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
@@ -713,7 +722,11 @@ def build() -> str:
   .qp-cost {{ margin-left: 0; width: 100%; }} .qcd-n div {{ min-width: 46px; }} .qcd-n b {{ font-size: 20px; }} }}
 .ticket {{ --lae: #d50f25; background: var(--surface); border: 1px solid var(--line); border-top: 0; max-width: 900px; margin-top: 12px; }}
 .tk-h {{ display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; background: var(--lae); color: #fff; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
-.tk-logo {{ font: 700 22px/1 var(--display); letter-spacing: .02em; padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}
+.tk-logo {{ padding-right: 14px; border-right: 1px solid rgba(255,255,255,.4); }}
+.qseal {{ display: inline-flex; align-items: center; gap: 9px; text-transform: none; letter-spacing: 0; }}
+.qseal .qs-i {{ width: 22px; height: 26px; flex: none; }}
+.qseal > span {{ display: grid; line-height: 1; }} .qseal b {{ font: 700 21px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; }}
+.qseal small {{ font: 500 11px/1.2 var(--display); text-transform: uppercase; letter-spacing: .12em; opacity: .85; margin-top: 2px; }}
 .tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
 .qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
 .qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ text-decoration: underline; }}
@@ -739,7 +752,7 @@ def build() -> str:
 .me {{ font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
 .me.y {{ border-color: var(--good); color: var(--good); }} .me.n {{ border-color: var(--line-2); color: var(--muted); text-decoration: line-through; }} .me.e {{ border: 0; }}
 .tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}
-@media (max-width: 700px) {{ .tk-h {{ grid-template-columns: 1fr auto; }} .tk-h > span:nth-child(2) {{ grid-column: 1 / -1; grid-row: 2; }}
+@media (max-width: 700px) {{ .tk-h {{ grid-template-columns: 1fr auto; }} .tk-logo {{ border-right: 0; padding-right: 0; }} .tk-h > span:nth-child(2) {{ grid-column: 1 / -1; grid-row: 2; }}
   .qrow, .qrow.mine {{ grid-template-columns: 28px minmax(0, 1fr) 52px minmax(0, 1fr); gap: 6px 8px; padding: 9px 10px; }}
   .pr {{ grid-column: 2 / -1; justify-self: center; grid-template-columns: auto auto; gap: 6px; align-items: baseline; }} .pr.e {{ display: none; }}
   .qt b {{ font-size: 13.5px; }} .qt .cr {{ width: 18px; height: 18px; }} .qsc {{ font-size: 17px; }}
