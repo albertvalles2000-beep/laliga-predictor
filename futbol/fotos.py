@@ -63,7 +63,7 @@ STADIUM = {
     "Mallorca": ("Estadio de Son Moix", "Estadi Mallorca Son Moix"),
     "Real Oviedo": ("Estadio Carlos Tartiere", "Estadio Carlos Tartiere"),
     "Real Sociedad B": ("Instalaciones de Zubieta", "Zubieta Facilities"),
-    "Sabadell": ("Estadio de la Nova Creu Alta", "Nova Creu Alta"),
+    "Sabadell": ("Nova Creu Alta", "Nova Creu Alta"),
     "Sporting Gijón": ("Estadio El Molinón", "El Molinón"),
     "Tenerife": ("Estadio Heliodoro Rodríguez López", "Estadio Heliodoro Rodríguez López"),
     "Valladolid": ("Estadio José Zorrilla", "Estadio José Zorrilla"),
