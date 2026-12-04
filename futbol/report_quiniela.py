@@ -682,7 +682,7 @@ def build() -> str:
 </style>
 {appbar_html("q")}
 <div class="wrap"><div id="inicio"><div class="view">
-{vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", "Nuestro pronóstico para cada partido, cómo va la jornada mientras se juega y el análisis de tu propia quiniela.", cls="vst-q")}
+{vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", cls="vst-q")}
 {body}
 {site_footer("Fuentes: combinacionganadora.com (boleto y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
              "La quiniela es un juego de Loterías y Apuestas del Estado.")}
