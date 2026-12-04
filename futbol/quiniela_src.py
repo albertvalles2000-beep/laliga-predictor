@@ -80,17 +80,31 @@ def fetch(verbose: bool = True) -> list[dict]:
     today = _dt.date.today()
     sunday = today - _dt.timedelta(days=(today.weekday() + 1) % 7)
     urls = [URL, "https://www.combinacionganadora.com/quiniela/", f"{URL}{sunday:%Y-%m-%d}/"]
-    new, errs = [], []
-    for u in urls:
+    new, errs, vistas = [], [], set()
+    ua = {"User-Agent": "LaboratorioLaLiga/1.0 (proyecto independiente de analisis de futbol; consultas por lotes)"}
+    n_base, i = len(urls), 0
+    while i < len(urls):
+        u = urls[i]; i += 1
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "laliga-predictor (uso personal; panel de la quiniela)"})
-            new += parse(urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace"))
+            page = urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=30).read().decode("utf-8", "replace")
+            new += parse(page)
+            if i <= n_base:   # solo desde las páginas base; las de cada fecha no se siguen
+                vistas |= set(re.findall(r"/quiniela/resultados/(\d{4}-\d{2}-\d{2})/", page))
         except Exception as ex:
             errs.append(f"{u}: {ex}")
+        if i == n_base:
+            # el selector de fechas ya trae la próxima jornada (la del domingo mientras se juega la del miércoles). Se leen
+            # las de la última semana que falten y solo la PRÓXIMA por jugar: más adelante la página trae cruces de relleno.
+            fechas = sorted(f for f in vistas if f not in saved and _dt.date.fromisoformat(f) >= today - _dt.timedelta(days=7))
+            pasadas = [f for f in fechas if _dt.date.fromisoformat(f) < today]
+            futuras = [f for f in fechas if _dt.date.fromisoformat(f) >= today][:1]
+            urls += [f"{URL}{f}/" for f in pasadas + futuras if f"{URL}{f}/" not in urls]
     if not new:
         if verbose:
             print(f"[quiniela] no se pudo leer la lista oficial: {errs}")
         return sorted(saved.values(), key=lambda j: j["fecha"])
+    # fuera las jornadas sin cruces de verdad (la página pone «?» mientras no se conocen)
+    new = [j for j in new if j.get("partidos") and not any("?" in (x["local"] + x["visitante"]) for x in j["partidos"])]
     for j in new:
         old = saved.get(j["fecha"])
         # no perder resultados ya guardados si una página trae la jornada con menos datos
