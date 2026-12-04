@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Alavés",
-   "away": "Espanyol",
-   "mid": "2026-27_Alavés_Espanyol",
-   "sid": "p-2026-27-alaves-espanyol",
-   "ko": "2026-12-04 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.4725204043209554,
-    0.28127907834463306,
-    0.2462005173344116
-   ]
-  },
-  {
    "home": "Racing",
    "away": "Deportivo",
    "mid": "2026-27_Racing_Deportivo",
@@ -150,8 +137,15 @@
    "mid": "2026-27_Alavés_Espanyol",
    "sid": "p-2026-27-alaves-espanyol-final",
    "ko": "2026-12-04 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    2
+   ],
+   "p": [
+    0.4725204043209554,
+    0.28127907834463306,
+    0.2462005173344116
+   ]
   },
   {
    "home": "Rayo Vallecano",
@@ -486,7 +480,7 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 2,
+   "n": 3,
    "w": 1
   },
   "prueba": {
@@ -550,6 +544,14 @@
    "form": "PGPPP"
   },
   {
+   "team": "Alavés",
+   "pj": 15,
+   "pts": 20,
+   "dg": 1,
+   "gf": 22,
+   "form": "PEGGE"
+  },
+  {
    "team": "Racing",
    "pj": 14,
    "pts": 20,
@@ -566,14 +568,6 @@
    "form": "GGEPG"
   },
   {
-   "team": "Alavés",
-   "pj": 14,
-   "pts": 19,
-   "dg": 1,
-   "gf": 20,
-   "form": "EPEGG"
-  },
-  {
    "team": "Villarreal",
    "pj": 14,
    "pts": 18,
@@ -583,11 +577,11 @@
   },
   {
    "team": "Espanyol",
-   "pj": 14,
-   "pts": 16,
+   "pj": 15,
+   "pts": 17,
    "dg": 0,
-   "gf": 14,
-   "form": "PGEGE"
+   "gf": 16,
+   "form": "GEGEE"
   },
   {
    "team": "Osasuna",
@@ -724,7 +718,7 @@
   {
    "player": "Javi Hernandez",
    "team": "Espanyol",
-   "assists": 6,
+   "assists": 7,
    "pid": "367946"
   },
   {
@@ -734,5 +728,5 @@
    "pid": "310452"
   }
  ],
- "updated": "2026-12-04T21:46:49.626240+01:00"
+ "updated": "2026-12-04T23:35:46.651161+01:00"
 }

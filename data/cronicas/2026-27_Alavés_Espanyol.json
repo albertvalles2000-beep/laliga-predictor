@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Alavés era favorito (47 %, por un 28 % del empate) en un partido de pocos goles, con menos balón que el Espanyol y buscando el área perica por arriba y a balón parado.\n\n**Resultado:** 2-2 en Mendizorroza, con un penalti en cada extremo del partido. Boyé lo transformó en el 11' y Toni Martínez empató en el 90+4, después de la roja a El Hilali. Entre medias, Riedel empató de cabeza en el 43' tras un córner y Roberto Fernández puso el 1-2 en el 76'. Antes del descanso le anularon a Roberto otro gol por mano, detectada por el chip del balón. El Alavés tuvo el 44 % del balón y tiró 19 veces, 5 entre los tres palos. El Espanyol tiró 15 veces, 4 a puerta.\n\n**Comparación:** Se cumplió cómo atacaba el Alavés: menos balón, mucho volumen (19 tiros), tres cabezazos y ocasiones a balón parado. Falló el Espanyol que esperábamos (unos 10 tiros y poca llegada): al ir por detrás desde el minuto 11 se volcó, como hace cuando pierde, y llegó a 15 tiros. Los goles se fueron a cuatro con dos penaltis, uno de ellos en el añadido, y el único contragolpe perico fue un cabezazo alto de Roberto en el 45'. Las lesiones de Boyé (20') y Moscardo (33') no cambiaron el guion. La lectura del partido aguantó; el marcador lo movieron los penaltis.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Alavés con menos balón (44 %)",
+    "Volumen del Alavés: 19 tiros",
+    "Remates de cabeza (3) y balón parado del Alavés",
+    "El Alavés tira más que el Espanyol"
+  ],
+  "fallamos": [
+    "Pocos goles: hubo cuatro, dos de penalti",
+    "El Espanyol por debajo de tres tiros a puerta: hizo cuatro",
+    "Ningún contragolpe del Espanyol: tuvo uno, en el 45'"
+  ],
+  "match_id": "2026-27_Alavés_Espanyol",
+  "created_at": "2026-12-04T22:28:58.782018+00:00",
+  "sha256": "4de0baf25298a308a5a35861fb36928aa705bdcd2deb7cc00def10d70a91bffe"
+}

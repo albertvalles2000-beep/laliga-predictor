@@ -724,6 +724,66 @@
    "previsible": "en-parte",
    "fuentes": [],
    "registrado": "2026-12-03T08:50:15+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "resultado",
+   "categoria": "hecho",
+   "causa": "El Espanyol remontó el penalti de Boyé (11') con un cabezazo de Riedel en un córner (43') y un gol de Roberto Fernández tras centro (76'). El Alavés empató con otro penalti, de Toni Martínez en el 90+4, después de la roja a El Hilali.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-04T22:26:18+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "tesis|7",
+   "categoria": "hecho",
+   "causa": "Dos de los cuatro goles fueron de penalti (11' y 90+4'); sin ellos habría sido 0-2. El tercero llegó a balón parado.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-04T22:26:19+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "tesis|6",
+   "categoria": "marcador",
+   "causa": "El Espanyol fue por detrás desde el minuto 11 y apretó, como hace cuando pierde: acabó con 15 tiros y 4 a puerta, uno más del límite.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-04T22:26:21+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "Un único tiro al contragolpe, en el 45' con 1-1: un cabezazo alto de Roberto Fernández tras centro de Santiago. El límite era cero y bastó una jugada aislada.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-04T22:26:32+00:00"
   }
  ]
 }
