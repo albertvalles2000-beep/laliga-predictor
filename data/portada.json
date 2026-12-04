@@ -145,6 +145,15 @@
    ]
   },
   {
+   "home": "Alavés",
+   "away": "Espanyol",
+   "mid": "2026-27_Alavés_Espanyol",
+   "sid": "p-2026-27-alaves-espanyol-final",
+   "ko": "2026-12-04 21:00:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
    "home": "Rayo Vallecano",
    "away": "Athletic Club",
    "mid": "2026-27_RayoVallecano_AthleticClub",
@@ -281,6 +290,20 @@
     0.8025050856555762,
     0.13331380900799325,
     0.0641811053364302
+   ],
+   "otra": 16
+  },
+  {
+   "home": "Espanyol",
+   "away": "Celta de Vigo",
+   "mid": "2026-27_Espanyol_CeltadeVigo",
+   "sid": "p-2026-27-espanyol-celtadevigo",
+   "ko": "2026-12-14 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.4001610583765399,
+    0.2986738957186711,
+    0.30116504590478893
    ],
    "otra": 16
   }
@@ -711,5 +734,5 @@
    "pid": "310452"
   }
  ],
- "updated": "2026-12-04T20:49:06.636784+01:00"
+ "updated": "2026-12-04T21:46:49.626240+01:00"
 }
