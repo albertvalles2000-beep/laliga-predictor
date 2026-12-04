@@ -3363,5 +3363,115 @@
     "final": false
    }
   ]
+ },
+ "2026-12-09": {
+  "fecha": "2026-12-09",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Villarreal B",
+    "visitante": "Sabah",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Manchester City",
+    "visitante": "Leipzig",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Roma Femenino",
+    "visitante": "Sporting Gijón",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Aston Villa",
+    "visitante": "PSG",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Nápoles",
+    "visitante": "Brujas",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Betis B",
+    "visitante": "Como",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "B. Dortmund",
+    "visitante": "Inter De Milán",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "PSV",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Liverpool",
+    "visitante": "Porto",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Lens",
+    "visitante": "Bodoglimt",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Arsenal",
+    "visitante": "Real Madrid C",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Olympique de Marsella",
+    "visitante": "Celta de Vigo",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Real Sociedad",
+    "visitante": "1",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Getafe B",
+    "visitante": "Athletic de Bilbao Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Barcelona B",
+    "visitante": "Manchester City",
+    "goles": null,
+    "final": false
+   }
+  ]
  }
 }

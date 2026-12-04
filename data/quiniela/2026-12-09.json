@@ -1,0 +1,435 @@
+{
+ "spec": {
+  "fecha": "2026-12-09",
+  "jornada": null,
+  "fuente": null,
+  "partidos": [
+   {
+    "local": "Villarreal B",
+    "visitante": "Sabah"
+   },
+   {
+    "local": "Manchester City",
+    "visitante": "Leipzig"
+   },
+   {
+    "local": "Roma Femenino",
+    "visitante": "Sporting Gijón"
+   },
+   {
+    "local": "Aston Villa",
+    "visitante": "PSG"
+   },
+   {
+    "local": "Nápoles",
+    "visitante": "Brujas"
+   },
+   {
+    "local": "Betis B",
+    "visitante": "Como"
+   },
+   {
+    "local": "B. Dortmund",
+    "visitante": "Inter De Milán"
+   },
+   {
+    "local": "PSV",
+    "visitante": "Atlético Madrid Femenino"
+   },
+   {
+    "local": "Liverpool",
+    "visitante": "Porto"
+   },
+   {
+    "local": "Lens",
+    "visitante": "Bodoglimt"
+   },
+   {
+    "local": "Arsenal",
+    "visitante": "Real Madrid C"
+   },
+   {
+    "local": "Olympique de Marsella",
+    "visitante": "Celta de Vigo"
+   },
+   {
+    "local": "Real Sociedad",
+    "visitante": "1"
+   },
+   {
+    "local": "Getafe B",
+    "visitante": "Athletic de Bilbao Femenino"
+   },
+   {
+    "local": "Barcelona B",
+    "visitante": "Manchester City"
+   }
+  ]
+ },
+ "tablero": {
+  "jornada": null,
+  "fecha": "2026-12-09",
+  "fuente": null,
+  "dobles": 4,
+  "triples": 0,
+  "apuestas": 16,
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Villarreal B",
+    "visitante": "Sabah",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 2,
+    "local": "Manchester City",
+    "visitante": "Leipzig",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 3,
+    "local": "Roma Femenino",
+    "visitante": "Sporting Gijón",
+    "p": [
+     0.1925117380896148,
+     0.25087558249259173,
+     0.5566126794177935
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Segunda"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.5566126794177935,
+    "tipo": "fijo"
+   },
+   {
+    "n": 4,
+    "local": "Aston Villa",
+    "visitante": "PSG",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 5,
+    "local": "Nápoles",
+    "visitante": "Brujas",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 6,
+    "local": "Betis B",
+    "visitante": "Como",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 7,
+    "local": "B. Dortmund",
+    "visitante": "Inter De Milán",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 8,
+    "local": "PSV",
+    "visitante": "Atlético Madrid Femenino",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056,
+    "tipo": "fijo"
+   },
+   {
+    "n": 9,
+    "local": "Liverpool",
+    "visitante": "Porto",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7338388848298145,
+    "tipo": "doble"
+   },
+   {
+    "n": 10,
+    "local": "Lens",
+    "visitante": "Bodoglimt",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7338388848298145,
+    "tipo": "doble"
+   },
+   {
+    "n": 11,
+    "local": "Arsenal",
+    "visitante": "Real Madrid C",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7338388848298145,
+    "tipo": "doble"
+   },
+   {
+    "n": 12,
+    "local": "Olympique de Marsella",
+    "visitante": "Celta de Vigo",
+    "p": [
+     0.13152666146646155,
+     0.2182680436601582,
+     0.6502052948733803
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "Primera"
+    ],
+    "orden": [
+     2,
+     1,
+     0
+    ],
+    "signo": "2",
+    "p_acierto": 0.6502052948733803,
+    "tipo": "fijo"
+   },
+   {
+    "n": 13,
+    "local": "Real Sociedad",
+    "visitante": "1",
+    "p": [
+     0.7468794251972249,
+     0.1652187621078129,
+     0.08790181269496221
+    ],
+    "copa": true,
+    "categorias": [
+     "Primera",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1",
+    "p_acierto": 0.7468794251972249,
+    "tipo": "fijo"
+   },
+   {
+    "n": 14,
+    "local": "Getafe B",
+    "visitante": "Athletic de Bilbao Femenino",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "12",
+    "p_acierto": 0.7338388848298145,
+    "tipo": "doble"
+   },
+   {
+    "n": 15,
+    "local": "Barcelona B",
+    "visitante": "Manchester City",
+    "p": [
+     0.3702216282381056,
+     0.2661611151701855,
+     0.36361725659170885
+    ],
+    "copa": true,
+    "categorias": [
+     "inferior",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     2,
+     1
+    ],
+    "signo": "1",
+    "p_acierto": 0.3702216282381056
+   }
+  ],
+  "aciertos": {
+   "esperados": 7.480604336474396,
+   "n": 14,
+   "al_menos": {
+    "10": 0.12319160450271809,
+    "11": 0.0397534924624694,
+    "12": 0.008825468933605814,
+    "13": 0.0011980444139620288,
+    "14": 7.472905330238174e-05
+   }
+  },
+  "faltan": []
+ }
+}
