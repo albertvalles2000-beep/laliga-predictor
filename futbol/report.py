@@ -1232,6 +1232,11 @@ CSS += """
 .es-pp small { font-size: 12px; color: var(--fg); margin-top: 2px; }
 .es-pp.on { border-color: var(--navy); box-shadow: inset 0 3px 0 var(--navy); }
 .es-e { margin: 0 0 6px; font-size: 14px; }
+.es-cp { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.es-cp li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; padding: 5px 8px; border-left: 3px solid var(--navy); background: #f6f8fa; font-size: 13px; }
+.es-cp li.si { border-left-color: var(--good); } .es-cp li.no { border-left-color: var(--bad); }
+.es-cp span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); align-self: center; }
+.es-cp b { font: 700 14px var(--display); } .es-cp small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
 .es-f { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 4px; } .es-f li { font-size: 14px; line-height: 1.45; }
 .es-t h5 { margin: 12px 0 6px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }
 .es-t h5 small { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
@@ -2873,6 +2878,13 @@ def estado_html(home: str, away: str, before) -> str:
                       for k, lab, x, hl in (("g", "General", g, ""), ("c", "En casa", c, "c" if venue == "home" else ""),
                                             ("f", "Fuera", f, "f" if venue == "away" else "")) if x)
         emp = f"<p class='es-e'>Empates: <b>{g['e']}</b> de {g['pj']}</p>" if g and g["pj"] else ""
+        try:
+            from . import todas
+            cps = "".join(f"<li class='{'si' if c['ok'] is True else 'no' if c['ok'] is False else ''}'><span>{e({'Copa': 'Copa del Rey'}.get(c['comp'], c['comp']))}</span>"
+                          f"<b>{e(c['estado'])}</b><small>{e(c['detalle'])}</small></li>" for c in todas.competiciones(team) if c["estado"])
+        except Exception:
+            cps = ""
+        emp += f"<ul class='es-cp'>{cps}</ul>" if cps else ""
         fr = estado_frases(team, T, venue)
         fr_html = f"<ul class='es-f'>{''.join(f'<li>{e(x)}</li>' for x in fr)}</ul>" if fr else ""
         L = _ultimos_todas(team, before)
@@ -5526,10 +5538,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if LC.get("ataque"):
         c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
+    from .banderas import font_link
+    _flag_font = font_link()
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+{_flag_font}
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>

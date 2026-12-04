@@ -3,6 +3,8 @@ curso, desde los calendarios públicos de ESPN (los mismos que ya usa context.py
 partido: ver lo que ha hecho un equipo también en Copa y en Europa, en casa o fuera."""
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 from . import config
@@ -73,9 +75,123 @@ def partidos(team: str) -> pd.DataFrame:
             except (TypeError, ValueError):
                 continue
             pf, pa = sc(me[0], "shootoutScore"), sc(op[0], "shootoutScore")
+            st = ev.get("seasonType")
+            nota = " ".join(n.get("headline") or "" for n in comp.get("notes") or [])
             rows.append({"date": pd.Timestamp(ev["date"]).tz_convert("Europe/Madrid").tz_localize(None), "comp": c,
                          "home": me[0].get("homeAway") == "home", "rival": canonical(op[0]["team"]["displayName"]),
-                         "gf": gf, "ga": ga, "pf": int(pf) if pf is not None else None, "pa": int(pa) if pa is not None else None})
-    df = pd.DataFrame(rows, columns=["date", "comp", "home", "rival", "gf", "ga", "pf", "pa"])
+                         "gf": gf, "ga": ga, "pf": int(pf) if pf is not None else None, "pa": int(pa) if pa is not None else None,
+                         "ronda": (st.get("name") if isinstance(st, dict) else "") or "", "nota": nota.strip(),
+                         "yo": me[0]["team"].get("displayName") or ""})
+    df = pd.DataFrame(rows, columns=["date", "comp", "home", "rival", "gf", "ga", "pf", "pa", "ronda", "nota", "yo"])
     _CACHE[team] = df.sort_values("date").reset_index(drop=True)
     return _CACHE[team]
+
+
+# ----------------------------------------------------------------------------
+# Cómo va en cada competición (para la ficha del equipo y la del partido)
+RONDA = {"first round": "primera ronda", "second round": "segunda ronda", "third round": "tercera ronda",
+         "round of 32": "dieciseisavos", "round of 16": "octavos", "quarterfinals": "cuartos", "semifinals": "semifinales",
+         "final": "final", "league phase": "fase liga", "knockout round playoffs": "play-off", "knockout phase playoffs": "play-off",
+         "playoff round": "previa", "qualifying": "previa"}
+SIGUIENTE = {"primera ronda": "segunda ronda", "segunda ronda": "dieciseisavos", "tercera ronda": "dieciseisavos",
+             "dieciseisavos": "octavos", "octavos": "cuartos", "cuartos": "semifinales", "semifinales": "la final", "play-off": "octavos"}
+EURO = {"Champions": "uefa.champions", "Europa League": "uefa.europa", "Conference": "uefa.europa.conf"}
+EURO_PJ = {"Champions": 8, "Europa League": 8, "Conference": 6}
+
+
+def ronda_es(r: str) -> str:
+    r = (r or "").strip().lower()
+    for k, v in RONDA.items():
+        if r.startswith(k):
+            return v
+    return r
+
+
+def ganador(x) -> str | None:
+    """'yo', 'rival' o None (ida, o empate sin desempate) de un partido de eliminatoria."""
+    nota = (x.nota or "").lower()
+    if "1st leg" in nota:
+        return None
+    if "aggregate" in nota or "advance" in nota:
+        yo = (x.yo or "").lower()
+        trozo = nota.split(" - ")[-1]
+        palabras = [w for w in re.split(r"\W+", yo) if len(w) > 3]
+        return "yo" if any(w in trozo for w in palabras) else "rival"
+    if x.gf != x.ga:
+        return "yo" if x.gf > x.ga else "rival"
+    if x.pf is not None and x.pf == x.pf and x.pa is not None and x.pa == x.pa:
+        return "yo" if x.pf > x.pa else "rival"
+    return None
+
+
+def tabla_europa(comp: str) -> dict:
+    """Clasificación de la fase liga (ESPN): equipo → puesto, puntos, partidos, ganados, empatados, perdidos y zona."""
+    lg = EURO.get(comp)
+    if not lg:
+        return {}
+    y = _season_start()
+    d = _get(f"https://site.api.espn.com/apis/v2/sports/soccer/{lg}/standings?season={y}", f"espn_st_{lg}_{y}.json", 6 * 3600)
+    out = {}
+    for ch in (d or {}).get("children") or []:
+        es = (ch.get("standings") or {}).get("entries") or []
+        for e_ in es:
+            s = {x["name"]: x.get("value") for x in e_.get("stats", [])}
+            out[canonical(e_["team"]["displayName"])] = {
+                "pos": int(s.get("rank") or 0), "n": len(es), "pts": int(s.get("points") or 0), "pj": int(s.get("gamesPlayed") or 0),
+                "g": int(s.get("wins") or 0), "e": int(s.get("ties") or 0), "p": int(s.get("losses") or 0),
+                "gf": int(s.get("pointsFor") or 0), "gc": int(s.get("pointsAgainst") or 0),
+                "zona": ((e_.get("note") or {}).get("description") or "").lower()}
+    return out
+
+
+def _zona(z: str, cerrada: bool) -> str:
+    if "round of 16" in z:
+        return "Clasificado para octavos" if cerrada else "En puestos de octavos"
+    if "playoff" in z:
+        return "Jugará el play-off" if cerrada else "En puestos de play-off"
+    if "eliminat" in z:
+        return "Eliminado" if cerrada else "Fuera de los puestos que siguen"
+    return ""
+
+
+def competiciones(team: str) -> list[dict]:
+    """Copa y Europa de la temporada: [{comp, estado, detalle, ok (True sigue / False fuera / None en juego), partidos}]."""
+    try:
+        x = partidos(team)
+    except Exception:
+        return []
+    out = []
+    for comp in ("Copa", "Supercopa", "Champions", "Europa League", "Conference", "Supercopa de Europa", "Mundial de Clubes"):
+        y = x[x.comp == comp]
+        tab = tabla_europa(comp).get(team) if comp in EURO else None
+        if y.empty and not tab:
+            continue
+        ult = y.iloc[-1] if len(y) else None
+        r = ronda_es(ult.ronda) if ult is not None else ""
+        estado, detalle, ok = "", "", None
+        if comp in EURO and (ult is None or r in ("fase liga", "")):
+            if tab:
+                cerrada = tab["pj"] >= EURO_PJ[comp]
+                estado = f"{tab['pos']}.º de {tab['n']}"
+                z = _zona(tab["zona"], cerrada)
+                detalle = (f"{tab['pts']} puntos en {tab['pj']} partidos" + (f" · {z}" if z else "")
+                           + ("" if cerrada else f" · le quedan {EURO_PJ[comp] - tab['pj']}"))
+                ok = (False if "eliminat" in tab["zona"] else True) if cerrada else None
+        elif ult is not None:
+            g = ganador(ult)
+            pen = f", {int(ult.pf)}-{int(ult.pa)} en los penaltis" if ult.pf == ult.pf and ult.pf is not None and ult.gf == ult.ga else ""
+            marc = f"{ult.gf}-{ult.ga}{pen}"
+            if "1st leg" in (ult.nota or "").lower():
+                estado, detalle = f"Ida de {r}", f"{marc} ante {ult.rival}"
+            elif g == "yo":
+                sig = SIGUIENTE.get(r, "")
+                estado = "Campeón" if r == "final" else (f"Sigue: a {sig}" if sig else "Sigue vivo")
+                detalle, ok = f"Pasó la {r} ante {ult.rival} ({marc})" if r and not r.startswith("la ") else f"Ganó a {ult.rival} ({marc})", True
+            elif g == "rival":
+                estado = "Subcampeón" if r == "final" else "Eliminado"
+                detalle, ok = f"Cayó en {('la ' + r) if r in ('final', 'primera ronda', 'segunda ronda', 'tercera ronda', 'previa') else r} ante {ult.rival} ({marc})", False
+            else:
+                estado, detalle = r.capitalize(), f"{marc} ante {ult.rival}"
+        out.append({"comp": comp, "estado": estado, "detalle": detalle, "ok": ok,
+                    "partidos": [dict(r_._asdict()) for r_ in y.itertuples(index=False)]})
+    return out
