@@ -1,0 +1,64 @@
+{
+  "previa": "## La lectura en tres frases\nEl Alavés de Quique dejará el balón al Espanyol y buscará el área con centros y los dos puntas, Boyé y Toni Martínez. El Espanyol tendrá algo más la pelota, pero llega poco: su mejor arma esta temporada ha sido no encajar. El partido se decide por arriba en el área perica; si marca primero el Alavés se repliega, y si se adelanta el Espanyol, el Alavés aprieta y empata o remonta la mitad de las veces.\n\n## La actualidad\nEl Alavés llega en su mejor momento. Ganó 3-1 al Dépor y luego 1-2 en el Bernabéu, y es noveno. Pierde a Guevara, que se opera de una fractura en la cara. Sale con su 5-3-2 de siempre: Sivera; Tenaglia, Koski y Jonny atrás, Ángel Pérez y Rebbach por fuera, Blanco, Denis Suárez y Pablo Ibáñez en medio, y Boyé con Toni Martínez arriba.\n\nEl Espanyol de Sarabia no ha perdido desde que llegó: ganó en Villarreal y en San Mamés, y empató a cero con el Dépor y el Getafe. Suma cuatro partidos seguidos sin encajar, aunque en casa sigue sin ganar desde agosto. Cabrera y Urko no salen de inicio y Fortuño sigue en la portería. Arriba juegan Pere Milla y Roberto Fernández, con Dolan y Moscardo por las bandas.\n\nPita Hernández Hernández, con malos precedentes para los pericos.\n\n## Dónde se decide\nEn el juego aéreo. El Alavés es de los equipos que más rematan de cabeza, con casi tres por partido, y el Espanyol concede muchos remates de cabeza sin Cabrera, su central más fuerte por arriba.\n\nEn la portería del Espanyol. Ha encajado casi seis goles menos de lo que han valido las ocasiones que le hicieron. Fortuño está parando mucho, y eso rara vez dura todo el año.\n\nEn la banda de Rebbach. Dolan le encara por su lado y Rebbach va con cuatro amarillas, a una de la sanción. Tendrá que medir cada entrada.\n\n## Cómo puede ir\nEl Alavés es favorito: el modelo le da un 47 %, por un 28 % del empate y un 25 % del Espanyol. Se esperan pocos goles, unos dos entre los dos.\n\nSi marca primero el Alavés, lo normal es que gane: se echa atrás y el Espanyol no tiene contragolpe para hacerle daño. Si se adelanta el Espanyol, se encierra como hizo en Villarreal y San Mamés, y el Alavés carga el área con centros. Al descanso hay que mirar los remates de cabeza del Alavés: con tres o más, la lectura va por buen camino.\n\n## Dónde puede fallar\nSi Fortuño vuelve a parar todo, el Espanyol puede sacar otro 0-0 o ganar con un gol aislado, como en sus dos últimas salidas. También si el Alavés acusa el esfuerzo del Bernabéu: juega con tres días de descanso, uno menos que el Espanyol.",
+  "tesis": [
+    {
+      "texto": "El Alavés rematará al menos dos veces de cabeza: es de los que más lo hacen y el Espanyol juega sin Cabrera.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés tendrá menos balón que el Espanyol o, como mucho, la mitad.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.7,
+      "p_modelo": 0.7001
+    },
+    {
+      "texto": "El Espanyol no sacará ningún tiro al contragolpe: el Alavés casi no concede contras.",
+      "stat": "tiros_contraataque_visitante",
+      "op": "<=",
+      "valor": 0,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés sacará al menos un tiro de una jugada a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés tirará al menos 13 veces.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.71,
+      "p_modelo": 0.7075
+    },
+    {
+      "texto": "El Espanyol no pasará de tres tiros a puerta.",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.65,
+      "p_modelo": 0.6485
+    },
+    {
+      "texto": "No habrá más de dos goles en el partido.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": 0.622
+    }
+  ],
+  "match_id": "2026-27_Alavés_Espanyol",
+  "created_at": "2026-12-04T19:47:11.857567+00:00",
+  "sha256": "c02f451e258ecf831de6f4f216fa33232f1166c43e163f00e3fc049d6918cfb2"
+}
