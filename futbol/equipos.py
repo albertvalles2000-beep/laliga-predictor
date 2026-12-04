@@ -12,6 +12,7 @@ import pandas as pd
 
 from . import config, db
 from . import nombres as N
+from . import banderas as B
 
 e = html.escape
 
@@ -135,6 +136,48 @@ def _bar1(col, p, mas):
     return f"<span class='tb'><i class='{cls}' style='width:{max(4, 100 * p):.0f}%'></i></span>"
 
 
+def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
+    """Tarjetas de Liga, Copa y Europa: en qué puesto va, si sigue vivo y sus partidos."""
+    from . import crests
+    from . import report as R
+    cards = []
+    if st and st.get("pos"):
+        n_eq = len(set(m.home) | set(m.away)) if len(m) else 0
+        n_eq = max(n_eq, 20 if not config.SEGUNDA else 22)
+        z0, z1, z2 = config.ZONES
+        pos = int(st["pos"])
+        zona = (f"En puestos de {config.ZONE_NAMES[0]}" if pos <= z0 else f"En puestos de {config.ZONE_NAMES[1]}" if pos <= z0 + z1
+                else "En puestos de descenso" if pos > n_eq - z2 else "")
+        if config.SEGUNDA and config.es_filial(team) and zona and "descenso" not in zona:
+            zona = ""   # los filiales no pueden subir
+        cards.append(("Liga", f"{pos}.º de {n_eq}", f"{st.get('pts', 0)} puntos en {st.get('pj', 0)} partidos" + (f" · {zona}" if zona else ""),
+                      None, ""))
+    try:
+        from . import todas
+        C = todas.competiciones(team)
+    except Exception:
+        C = []
+    nombre = {"Copa": "Copa del Rey", "Champions": "Champions League"}
+    if not any(c["comp"] == "Copa" for c in C) and not config.SEGUNDA:
+        cards.append(("Copa del Rey", "Aún no ha debutado", "Los equipos de la Supercopa entran más tarde.", None, ""))
+    for c in C:
+        ps_ = ""
+        for x in c["partidos"][-5:][::-1]:
+            g = todas.ganador(pd.Series(x)) if c["comp"] not in ("Champions", "Europa League", "Conference") or "league" not in str(x.get("ronda", "")).lower() else None
+            k = ("G" if x["gf"] > x["ga"] else "P" if x["gf"] < x["ga"] else ("G" if g == "yo" else "P" if g == "rival" else "E"))
+            pen = f" ({int(x['pf'])}-{int(x['pa'])} pen.)" if x.get("pf") == x.get("pf") and x.get("pf") is not None and x["gf"] == x["ga"] else ""
+            rd = todas.ronda_es(x.get("ronda", ""))
+            ps_ += (f"<li class='cp-{k}'><span class='cp-v'>{R.ICO_CASA if x['home'] else R.ICO_AVION}</span>"
+                    f"<span class='cp-r'>{crests.img(x['rival'], 16)}{e(x['rival'])}</span><b>{x['gf']}-{x['ga']}{pen}</b>"
+                    f"<small>{e(rd.capitalize()) if rd and rd != 'fase liga' else pd.Timestamp(x['date']).strftime('%d/%m')}</small></li>")
+        cards.append((nombre.get(c["comp"], c["comp"]), c["estado"], c["detalle"], c["ok"], f"<ul class='cp-l'>{ps_}</ul>" if ps_ else ""))
+    if not cards:
+        return ""
+    html_ = "".join(f"<div class='cp{' cp-si' if ok is True else ' cp-no' if ok is False else ''}'><span class='cp-c'>{e(t)}</span>"
+                    f"<b class='cp-e'>{e(es_)}</b><span class='cp-d'>{e(d)}</span>{ps_}</div>" for t, es_, d, ok, ps_ in cards)
+    return f"<div class='cp-g'>{html_}</div>"
+
+
 def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFrame, tab: pd.DataFrame, ps: pd.DataFrame,
               fichas: set, proximas: set, season: str) -> str:
     from . import crests
@@ -192,6 +235,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
             f"<span class='fm'>{chips}</span></div>{nx_html}</header>")
     out = [head]
+    # › cómo va en cada competición: liga, copa y europa
+    out.append(comp_html(team, m, st))
     # › el equipo en 30 segundos
     fr = _resumen(team, st, P, tab, form5)
     kp = ""
@@ -245,8 +290,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                 return ""
             i, v = x.index[0], int(x[col].iloc[0])
             otros = ", ".join(f"{j} {int(w)}" for j, w in x[col].iloc[1:3].items())
-            return (f"<a class='ld' href='#j/{pid.get(i, '')}'><span class='cara big' data-p='{pid.get(i, '')}'></span>"
-                    f"<span class='ld-t'><small>{e(lab)}</small><b>{e(i)}</b><em>{v} {e(unidad)}</em>"
+            return (f"<a class='ld' href='#j/{pid.get(i, '')}'><span class='ld-n'><b>{v}</b><small>{e(unidad)}</small></span>"
+                    f"<span class='ld-t'><small>{e(lab)}</small><b>{B.span(pid.get(i, ''))}{e(i)}</b>"
                     + (f"<span class='ld-o'>Después: {e(otros)}</span>" if otros else "") + "</span></a>")
         lideres = (lider("goles", "Máximo goleador", "goles") + lider("asis", "Más asistencias", "asistencias")
                    + lider("tiros", "Más tiros", "tiros") + lider("tarj", "Más tarjetas", "tarjetas"))
@@ -262,7 +307,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                 pid_ = pid.get(i, "")
                 extra = " · ".join(t for t in [f"{int(y.goles)} {'gol' if int(y.goles) == 1 else 'goles'}" if y.goles else "",
                                                f"{int(y.asis)} asist." if y.asis else ""] if t)
-                cards += (f"<a class='pj' href='#j/{pid_}'><span class='cara' data-p='{pid_}'></span><span class='pj-t'><b>{e(i)}</b>"
+                cards += (f"<a class='pj' href='#j/{pid_}'>{B.span(pid_)}<span class='pj-t'><b>{e(i)}</b>"
                           f"<small>{int(y.pj)} {'partido' if int(y.pj) == 1 else 'partidos'} · {int(y.tit)} de titular{(' · ' + extra) if extra else ''}</small></span></a>")
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
         out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}"
@@ -379,15 +424,30 @@ CSS = """
 .tm-nx-d { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .tm-nx-go { font: 700 12.5px var(--display); color: var(--sky, #9cc8ff); }
 .ld-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
 .ld { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); color: var(--fg); text-decoration: none; }
-.ld:hover b { text-decoration: underline; } .cara.big { width: 52px; height: 52px; }
+.ld:hover .ld-t b { text-decoration: underline; }
+.ld-n { display: grid; justify-items: center; min-width: 52px; padding-right: 12px; border-right: 1px solid var(--line); }
+.ld-n b { font: 700 32px/1 var(--display); color: var(--navy); } .ld-n small { font-size: 11px; color: var(--muted); }
+.flag { font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif; font-size: 18px; line-height: 1; flex: none; width: 24px; text-align: center; }
+.ld-t .flag { font-size: 15px; width: auto; margin-right: 6px; }
 .ld-t { display: grid; min-width: 0; } .ld-t small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .ld-t b { font: 700 16px var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ld-t em { font: 700 14px var(--display); font-style: normal; color: var(--navy); }
 .ld-o { font-size: 12px; color: var(--muted); }
 .pl-gh { margin: 16px 0 8px; }
 .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
 .pj { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; }
-.pj:hover { border-color: var(--navy); } .pj .cara { width: 36px; height: 36px; }
+.pj:hover { border-color: var(--navy); }
 .pj-t { display: grid; min-width: 0; } .pj-t b { font: 600 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pj-t small { font-size: 12px; color: var(--muted); }
+.cp-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.cp { background: var(--card, #fff); border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 12px 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.cp.cp-si { border-top-color: var(--good); } .cp.cp-no { border-top-color: var(--bad); }
+.cp-c { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cp-e { font: 700 20px var(--display); color: var(--navy); } .cp.cp-no .cp-e { color: var(--bad); } .cp.cp-si .cp-e { color: var(--good); }
+.cp-d { font-size: 13px; color: var(--fg); }
+.cp-l { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; }
+.cp-l li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; gap: 6px; align-items: center; font-size: 12.5px; padding: 3px 6px; border-left: 3px solid #9aa6b2; background: #f6f8fa; }
+.cp-l li.cp-G { border-left-color: var(--good); } .cp-l li.cp-P { border-left-color: var(--bad); }
+.cp-l .cp-v { color: var(--navy); display: inline-flex; } .cp-l .cp-r { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cp-l b { font: 700 13px var(--display); white-space: nowrap; } .cp-l small { color: var(--muted); font-size: 11px; white-space: nowrap; }
 .tm-v { color: var(--navy); white-space: nowrap; } .tm-v .ico { margin-right: 6px; } .tm-v span { font-size: 13px; color: var(--muted); }
 .tm-res { text-align: right; white-space: nowrap; }
 .rs { display: inline-block; min-width: 72px; text-align: center; padding: 3px 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .03em; }
