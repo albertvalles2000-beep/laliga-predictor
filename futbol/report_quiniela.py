@@ -155,7 +155,7 @@ un 1 al 80 % apenas gana nada.</li>
 <li><b>El triple</b> va al partido más abierto, aquel en el que el signo que dejaría fuera un doble todavía tiene bastante probabilidad.</li>
 <li><b>El precio</b>: cada doble multiplica las apuestas por 2 y cada triple por 3. Un triple cuesta lo que un doble y medio, así que solo
 compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro reparto, la página lo avisa.</li></ul>
-<p>Las probabilidades son las de los análisis de Primera y Segunda. Acertar los 14 sigue siendo poco probable con cualquier reparto.</p></details>
+<p>Las probabilidades son las de los análisis de Primera y Segunda. Acertar los 14 sigue siendo difícil con cualquier reparto.</p></details>
 </div>"""
 
 

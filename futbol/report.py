@@ -34,7 +34,11 @@ NIVELES = ((0.85, "casi seguro"), (0.70, "muy probable"), (0.55, "probable"), (0
 
 
 def nivel_p(p, mayus: bool = True) -> str:
-    """Probabilidad dicha con palabras (85 %+ casi seguro, 70 %+ muy probable, 55 %+ probable, 45-55 % igualado…)."""
+    """Ya no se dice con palabras lo probable de una apuesta: todo lo que se recomienda es probable. Devuelve vacío."""
+    return ""
+
+
+def _nivel_p_palabras(p, mayus: bool = True) -> str:
     if p is None or p != p:
         return "–"
     t = next(t for lim, t in NIVELES if p >= lim)
@@ -1195,7 +1199,10 @@ body { overflow-x: clip; }
 """
 CSS += VCSS
 CSS += """
-.fh-t .fm { align-items: center; } .fh-t .fm i { opacity: .55; } .fh-t .fm i.ult { opacity: 1; width: 20px; font-size: 12px; line-height: 20px; }
+.fh-t .fm { align-items: center; gap: 3px; }
+.fh-t .fm i { display: inline-grid; place-items: center; width: 17px; height: 17px; font: 700 10.5px/1 var(--display); opacity: .45; }
+.fh-t .fm i.ult { opacity: 1; width: 22px; height: 22px; font-size: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.combo-head .big:empty, .rc-p:empty, .pb-pick em:empty, .ab-ch em:empty, .sc-g span:empty { display: none; }
 .fh-t .fh-co, .fh-t .fh-co b { text-transform: none; letter-spacing: 0; } .fh-t .fh-co { display: block; font-size: 12.5px; opacity: .9; margin: 1px 0 2px; } .fh-t .fh-co b { font-weight: 600; }
 .h2x-b { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 620px; }
 .h2x-s { display: flex; align-items: center; gap: 8px; } .h2x-s.x { flex-direction: column; gap: 0; } .h2x-s.a { justify-content: flex-end; }
@@ -1437,7 +1444,7 @@ def ranges_html(ps: list[dict]) -> str:
             d0, d1 = max(0, x["lo"] - span * .35), x["hi"] + span * .35
             P = lambda v: 100 * (v - d0) / (d1 - d0)
             rows.append(
-                f"<div class='rg-r' title='Lo normal: {x['lo50']}–{x['hi50']} · casi seguro: {x['lo']}–{x['hi']} ({pct(x['prob'])})'>"
+                f"<div class='rg-r' title='Lo normal: {x['lo50']}–{x['hi50']} · margen amplio: {x['lo']}–{x['hi']} ({pct(x['prob'])})'>"
                 f"<span class='rg-n'>{e(x['nombre'])}</span>"
                 f"<span class='rg-t'><i class='rg-w' style='left:{P(x['lo']):.1f}%;width:{P(x['hi']) - P(x['lo']):.1f}%'></i>"
                 f"<i class='rg-c' style='left:{P(x['lo50']):.1f}%;width:{max(P(x['hi50']) - P(x['lo50']), 1.5):.1f}%'></i>"
@@ -1447,7 +1454,7 @@ def ranges_html(ps: list[dict]) -> str:
         cards.append(f"<div class='rg-card'><h4 class='an-h'>{e(gname)}</h4>{''.join(rows)}</div>")
     return (f"<div class='rg-grid'>{''.join(cards)}</div>"
             "<p class='note rg-leg'><i class='lg-m'></i>lo más probable (la cifra de la derecha) · <i class='lg-c'></i>lo normal (la mitad de las veces) · "
-            "<i class='lg-w'></i>casi seguro (los números de los extremos)</p>")
+            "<i class='lg-w'></i>margen amplio (los números de los extremos)</p>")
 
 
 def condensed_html(ps: list[dict]) -> str:
@@ -2019,7 +2026,7 @@ def apuestas_html(res: dict) -> str:
         v = res["values"]
         v = v[v.match_id.isin(ids)] if not v.empty else v
         v_html = "".join(f"<tr><td class='l'>{e(info.loc[r.match_id].home)} – {e(info.loc[r.match_id].away)}</td><td class='l'>{e(r.label)}</td>"
-                         f"<td>{r.odds:.2f}</td><td>{nivel_p(r.prob)}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
+                         f"<td>{r.odds:.2f}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
         J = JD.get(m, {})
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
@@ -2030,7 +2037,7 @@ def apuestas_html(res: dict) -> str:
 Y, si la hay, <b>una con más cuota</b>: dos apuestas del mismo partido juntas que se pagan entre 2,00 y 2,50.</p></section>
 <details class="ap-more"><summary>Otras apuestas de la jornada</summary>
 <section><div class="sub-h"><h2>Combinadas de varios partidos</h2></div>{('<div class="ab-cs">' + cb_html + '</div>') if cb_html else "<p class='note'>Esta jornada no quedan combinadas: hay pocos partidos por jugar.</p>"}</section>
-<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th><th>Probabilidad</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no hay ninguna que se pague por encima de lo que calculamos.</p>"}</section>
+<section><div class="sub-h"><h2>Simples con valor</h2></div>{('<div class="tbl-wrap"><table><thead><tr><th class="l">Partido</th><th class="l">Apuesta</th><th>Cuota</th></tr></thead><tbody>' + v_html + '</tbody></table></div>') if v_html else "<p class='note'>Esta jornada no hay ninguna que se pague por encima de lo que calculamos.</p>"}</section>
 </details>
 </div>""")
     nav = (f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-ad-d='-1' aria-label='Anterior'>‹</button>"
@@ -3241,7 +3248,7 @@ def stadium_name(team: str) -> str:
     return fotos.name(team)
 
 
-def _form_chips(team: str, before) -> tuple[str, dict]:
+def _form_chips(team: str, before, side: str = "a") -> tuple[str, dict]:
     m = MATCHES_REF.get("m")
     if m is None:
         return "", {}
@@ -3256,7 +3263,7 @@ def _form_chips(team: str, before) -> tuple[str, dict]:
         verb = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[x]
         tit = f"{verb} {gf}-{ga} {'contra el' if casa else 'en el campo del'} {r.away if casa else r.home} ({r.date:%d/%m})"
         out.append(f"<i class='f{x}{' ult' if i == len(g) - 1 else ''}' title='{e(tit)}'>{x}</i>")
-    chips = "".join(out)
+    chips = "".join(out[::-1] if side == "h" else out)   # el más reciente, junto al escudo
     return chips, season_stats(team, kn)
 
 
@@ -3358,7 +3365,7 @@ def ficha_header(home: str, away: str, center: str, top: str, sub: str, before, 
     from . import crests
 
     def team(t, side):
-        chips, S = _form_chips(t, before)
+        chips, S = _form_chips(t, before, side)
         info = f"{S['pos']}.º · {S['pts']} pts" if S else ""
         from .equipos import tslug
         try:
@@ -4704,7 +4711,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                         f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p>")
             li_ = lambda l: (f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
                              f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
-                             f"<span class='nd'>({e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower() if l.get('recomendada') else _tipo(l['tipo']))}, {nivel_p(l['prob'], False)})</span></li>")
+                             f"<span class='nd'>({e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower() if l.get('recomendada') else _tipo(l['tipo']))})</span></li>")
             rec_ = "".join(li_(l) for l in d["recomendaciones"] if l.get("recomendada"))
             otras = [l for l in d["recomendaciones"] if not l.get("recomendada")]
             if rec_:
@@ -4807,11 +4814,10 @@ def values_html(res) -> str:
         return "<p class='note'>Ahora mismo el modelo no ve ventaja suficiente sobre las cuotas en ese rango.</p>"
     info = res["target"].set_index("match_id")
     rows = ["<div class='tbl-wrap'><table><thead><tr><th class='l'>Partido</th><th class='l'>Apuesta</th><th>Cuota</th>"
-            "<th>Prob. modelo</th><th>Valor esperado</th></tr></thead><tbody>"]
+            "</tr></thead><tbody>"]
     for r in v.sort_values("ev", ascending=False).itertuples():
         t = info.loc[r.match_id]
-        rows.append(f"<tr><td class='l'>{e(t.home)} – {e(t.away)}</td><td class='l'>{e(r.label)}</td><td>{r.odds:.2f}</td>"
-                    f"<td>{nivel_p(r.prob) if r.prob == r.prob else '–'}</td></tr>")
+        rows.append(f"<tr><td class='l'>{e(t.home)} – {e(t.away)}</td><td class='l'>{e(r.label)}</td><td>{r.odds:.2f}</td></tr>")
     rows.append("</tbody></table></div>")
     return "".join(rows)
 
@@ -5184,7 +5190,7 @@ JS = r"""
   });
   const LAD = {};
   document.querySelectorAll('script[id^="lad-"]').forEach(sc => { try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
-  const pct = p => p >= .85 ? "Casi seguro" : p >= .7 ? "Muy probable" : p >= .55 ? "Probable" : p >= .45 ? "Igualado" : p >= .3 ? "Poco probable" : p >= .15 ? "Improbable" : "Muy improbable";
+  const pct = p => "";   // sin palabras de probabilidad: todo lo que se recomienda ya es probable
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const keyset = o => o.legs.map(l => l[0]).sort().join("|");
   const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
