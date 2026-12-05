@@ -5,3 +5,5 @@ data/*.db
 reports/
 data/segunda/raw/
 data/segunda/*.db
+data/revisiones/*paquete.md
+data/segunda/revisiones/*paquete.md

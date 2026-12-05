@@ -36,6 +36,7 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
 
 `python -m futbol [--liga 2] revisiones`: afirmaciones comprobadas, cuántas paró el revisor antes de publicar y
 cuántos errores llegaron a publicarse, con revisión y sin ella. Sale también en el diario de aprendizaje.
+Las crónicas tienen su propio revisor (skill **revisor-cronica**).
 
 ## Para el revisor
 

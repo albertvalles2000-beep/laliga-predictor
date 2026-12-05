@@ -211,7 +211,7 @@ def save(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
 CRONICAS = config.DATA_DIR / "cronicas"
 
 
-def save_cronica(match_id: str, doc: dict) -> str:
+def save_cronica(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
     """Crónica posterior al partido: cómo pensábamos que sería y cómo fue (lectura global). Tono objetivo:
     hechos y números frente a lo esperado, sin autoelogios; separar lo que fue razonamiento de lo que fue azar.
     {"cronica": markdown, "veredicto": "acertada|parcial|errada", "acertamos": [...], "fallamos": [...]}"""
@@ -229,8 +229,15 @@ def save_cronica(match_id: str, doc: dict) -> str:
         errs.append("el partido aún no tiene resultado")
     if errs:
         raise ValueError("; ".join(errs))
+    from . import revision
+    ok, motivo = revision.vigente(match_id, doc, "cronica")
+    if not ok and not sin_revision:
+        raise ValueError("No se guarda sin revisión independiente. " + motivo)
     CRONICAS.mkdir(parents=True, exist_ok=True)
+    marca = {"revision": revision.huella_cronica(doc)} if ok else {"sin_revision": sin_revision}
+    print(motivo if ok else f"[aviso] Guardada SIN revisión: {sin_revision}")
     doc = {k: doc[k] for k in ("cronica", "veredicto", "acertamos", "fallamos") if k in doc}
+    doc.update(marca)
     doc.update(match_id=match_id, created_at=pd.Timestamp.now(tz="UTC").isoformat())
     doc["sha256"] = hashlib.sha256(json.dumps(doc, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
     path = CRONICAS / f"{match_id}.json"

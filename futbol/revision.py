@@ -23,7 +23,7 @@ from . import config, db
 DIR = config.DATA_DIR / "revisiones"
 ESTADOS = {"ok", "falso", "sin_fuente", "opinion"}
 TIPOS = {"baja", "once", "resultado", "racha", "clasificacion", "estadistica", "entrenador", "arbitro", "sancion",
-         "declaracion", "calendario", "otro"}
+         "declaracion", "calendario", "otro", "gol", "tarjeta", "cambio", "prevision", "tesis"}
 
 
 def huella(doc: dict) -> str:
@@ -229,6 +229,136 @@ def paquete(match_id: str, doc: dict) -> str:
     return str(path)
 
 
+def huella_cronica(doc: dict) -> str:
+    """Huella del texto de la crónica que se publica."""
+    base = {k: doc.get(k) for k in ("cronica", "veredicto", "acertamos", "fallamos")}
+    return hashlib.sha256(json.dumps(base, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+_SIN_INTERES = ("Delay", "Kickoff", "Halftime", "Start 2nd Half", "End Regular Time", "First Half", "Second Half")
+
+
+def _n(x, fmt="{:.0f}"):
+    return "sin dato" if x is None or x != x else fmt.format(float(x))
+
+
+def paquete_cronica(match_id: str, doc: dict) -> str:
+    """Paquete para revisar una crónica: el texto y los hechos del partido (marcador, cronología, estadística oficial,
+    onces) y lo que decíamos antes (probabilidades, previa y tesis con su resultado, lectura punto por punto)."""
+    from . import analyst, convocatoria as C, espn
+    m, r = _partido(match_id)
+    if not bool(r.played):
+        raise ValueError("El partido aún no tiene resultado.")
+    L, V = r.home, r.away
+    out = [f"# Paquete de revisión de la crónica · {L} - {V} · {r.date:%d/%m/%Y}", "",
+           "Solo esto y las fuentes enlazadas. No tienes el razonamiento de quien escribió la crónica.", "",
+           "## 1. Texto a revisar", "", doc.get("cronica", ""), "", f"**Veredicto sobre la lectura:** {doc.get('veredicto')}", "",
+           "### Acertamos"] + [f"- {x}" for x in doc.get("acertamos", [])] + ["", "### Fallamos"] + [f"- {x}" for x in doc.get("fallamos", [])]
+    out += ["", "## 2. Hechos del partido", "",
+            f"- Marcador final: {L} {_n(r.fthg)} - {_n(r.ftag)} {V} · al descanso {_n(r.hthg)}-{_n(r.htag)} · jornada {_n(r.matchday)}"]
+    ev = None
+    try:
+        ev = C._event(L, V, r.date)
+        d = espn.summary(ev["id"], final=True) if ev else None
+        out += ["", "### Cronología (ESPN, en inglés; el minuto es el de ESPN)"]
+        for k in (d or {}).get("keyEvents", []):
+            tipo = (k.get("type") or {}).get("text", "")
+            if any(x in tipo for x in _SIN_INTERES):
+                continue
+            quien = ", ".join((p.get("athlete") or {}).get("displayName", "") for p in k.get("participants", []))
+            out.append(f"- {(k.get('clock') or {}).get('displayValue', '')} · {tipo} · {(k.get('team') or {}).get('displayName', '')} · "
+                       f"{(k.get('text') or quien)[:200]}")
+        if not d:
+            out.append("(sin resumen definitivo de ESPN)")
+    except Exception as ex:
+        out.append(f"(cronología no disponible: {ex})")
+    out += ["", f"### Estadística oficial del partido ({L} / {V})",
+            f"- Tiros: {_n(r.hs)} / {_n(r.as_)} · a puerta: {_n(r.hst)} / {_n(r.ast)} · córners: {_n(r.hc)} / {_n(r.ac)}",
+            f"- Faltas: {_n(r.hf)} / {_n(r.af)} · amarillas: {_n(r.hy)} / {_n(r.ay)} · rojas: {_n(r.hr)} / {_n(r.ar)}",
+            f"- Posesión del local: {_n(r.get('hposs'))} % · fueras de juego: {_n(r.get('hoff'))} / {_n(r.get('aoff'))} · "
+            f"paradas: {_n(r.get('hsav'))} / {_n(r.get('asav'))} · xG: {_n(r.get('hxg'), '{:.2f}')} / {_n(r.get('axg'), '{:.2f}')}"]
+    try:
+        tb = db.load_table("team_box")
+        tb = tb[tb.match_id == match_id].set_index("team")
+        nombres = {"totalPasses": "pases", "accuratePasses": "pases buenos", "totalCrosses": "centros", "totalLongBalls": "balones largos",
+                   "totalTackles": "entradas", "interceptions": "intercepciones", "totalClearance": "despejes", "blockedShots": "tiros bloqueados"}
+        if L in tb.index and V in tb.index:
+            out.append("- " + " · ".join(f"{n}: {_n(tb.loc[L].get(c))} / {_n(tb.loc[V].get(c))}" for c, n in nombres.items()))
+            out.append(f"- Sistemas: {tb.loc[L].get('formation')} / {tb.loc[V].get('formation')}")
+    except Exception:
+        pass
+    try:
+        conv = C.oficial(L, V, r.date)
+        if conv:
+            out += ["", "### Onces y banquillo (ESPN)"]
+            for t in (L, V):
+                out.append(f"- **{t}** · once: {', '.join(conv[t]['once'])} · banquillo: {', '.join(conv[t]['banquillo'])}")
+    except Exception:
+        pass
+    out += ["", "## 3. Lo que decíamos antes del partido"]
+    try:
+        from . import fuera
+        p = fuera._nuestro_1x2(fuera._liga(), [match_id]).get(match_id)
+        if p:
+            out.append(f"- Probabilidades publicadas: {L} {100 * p[0]:.0f} % · empate {100 * p[1]:.0f} % · {V} {100 * p[2]:.0f} %")
+    except Exception:
+        pass
+    try:
+        prev = analyst.latest_pre_kickoff(m).get(match_id)
+        if prev:
+            out += ["", f"### Previa publicada (sellada {prev['created_at'][:16]})", "", prev.get("previa", ""), "", "### Tesis y cómo quedaron"]
+            au = analyst.autopsy(m)
+            au = au[au.match_id == match_id] if len(au) else au
+            for x in au.itertuples():
+                out.append(f"{x.n}. [{x.estado}] {x.tesis} (`{x.stat} {x.op} {x.valor}`, confianza {x.confianza:.2f}) · real: {x.real}")
+        else:
+            out.append("- No había previa sellada antes del inicio.")
+    except Exception as ex:
+        out.append(f"(previa no disponible: {ex})")
+    try:
+        from . import lectura
+        Le = lectura.lectura(match_id)
+        e = lectura.evaluate(match_id, Le) if Le else None
+        if e:
+            esp = sum(p_.get("p", 0.6) for p_ in e["puntos"])
+            out += ["", f"### Lectura punto por punto: se cumplieron {sum(p_['ok'] for p_ in e['puntos'])} de {len(e['puntos'])} "
+                        f"(se esperaban {esp:.1f})"]
+            out += [f"- {'✓' if p_['ok'] else '✗'} {p_['punto']} · real {p_['real']} · probabilidad {100 * p_.get('p', 0.6):.0f} %" for p_ in e["puntos"]]
+    except Exception as ex:
+        out.append(f"(lectura no disponible: {ex})")
+    try:
+        from . import fuera
+        cs = [c for c in fuera.cargar()["causas"] if c.get("match_id") == match_id]
+        if cs:
+            out += ["", "### Causas apuntadas de los fallos"]
+            out += [f"- {c['clave']} · {c['categoria']}: {c['causa']} — {' '.join(c.get('fuentes') or [])}" for c in cs]
+    except Exception:
+        pass
+    try:
+        te = _tabla_espn()
+        if te:
+            out += ["", "## 4. Clasificación oficial ahora (ESPN; puede incluir partidos posteriores)"]
+            out += [f"- {t}: {te[t][0]}.º · {te[t][1]} pts en {te[t][2]}" for t in (L, V) if t in te]
+    except Exception:
+        pass
+    try:
+        from . import fuera
+        _, P = fuera.prensa(match_id, 0, 3)
+        out += ["", "## 5. Prensa del día del partido y posteriores (titular, entradilla y enlace)"]
+        for x in [x for x in P if x["momento"] != "antes"][:30]:
+            out.append(f"- {x['fecha']} · {x['fuente']} · {x['titulo']} — {x['entradilla'][:220]} — {x['enlace']}")
+    except Exception as ex:
+        out.append(f"(prensa no disponible: {ex})")
+    if ev:
+        pbp = config.DATA_DIR / "raw" / "espn_pbp" / f"{ev['id']}.json"
+        out += ["", "## 6. Narración completa jugada a jugada (para un detalle concreto: un remate, un contragolpe)",
+                f"{pbp}" + ("" if pbp.exists() else " (no existe: en Segunda no hay narración)")]
+    DIR.mkdir(parents=True, exist_ok=True)
+    path = DIR / f"{match_id}__cronica_paquete.md"
+    path.write_text("\n".join(out), encoding="utf-8")
+    return str(path)
+
+
 def validar(v: dict) -> list[str]:
     errs = []
     af = v.get("afirmaciones")
@@ -244,13 +374,18 @@ def validar(v: dict) -> list[str]:
     return errs
 
 
-def guardar(match_id: str, veredicto: dict, doc: dict) -> str:
+def huella_de(doc: dict, clase: str = "previa") -> str:
+    return huella_cronica(doc) if clase == "cronica" else huella(doc)
+
+
+def guardar(match_id: str, veredicto: dict, doc: dict, clase: str = "previa") -> str:
     errs = validar(veredicto)
     if errs:
         raise ValueError("; ".join(errs))
-    v = {**veredicto, "match_id": match_id, "huella": huella(doc), "hecha": pd.Timestamp.now(tz="UTC").isoformat()}
+    v = {**veredicto, "match_id": match_id, "clase": clase, "huella": huella_de(doc, clase),
+         "hecha": pd.Timestamp.now(tz="UTC").isoformat()}
     DIR.mkdir(parents=True, exist_ok=True)
-    path = DIR / f"{match_id}__{v['hecha'][:19].replace(':', '')}.json"
+    path = DIR / f"{match_id}__{'cronica_' if clase == 'cronica' else ''}{v['hecha'][:19].replace(':', '')}.json"
     path.write_text(json.dumps(v, ensure_ascii=False, indent=2), encoding="utf-8")
     return str(path)
 
@@ -259,9 +394,9 @@ def bloqueantes(v: dict) -> list[dict]:
     return [a for a in v.get("afirmaciones", []) if a.get("estado") in ("falso", "sin_fuente")]
 
 
-def vigente(match_id: str, doc: dict) -> tuple[bool, str]:
+def vigente(match_id: str, doc: dict, clase: str = "previa") -> tuple[bool, str]:
     """¿Hay una revisión de este texto exacto sin afirmaciones falsas ni sin fuente?"""
-    h = huella(doc)
+    h = huella_de(doc, clase)
     revs = []
     for f in sorted(DIR.glob(f"{match_id}__*.json")):
         try:
@@ -271,6 +406,10 @@ def vigente(match_id: str, doc: dict) -> tuple[bool, str]:
         if v.get("huella") == h:
             revs.append(v)
     if not revs:
+        if clase == "cronica":
+            return False, ("No hay revisión de este texto. Prepara el paquete con `revisar-cronica`, pasa la revisión con un "
+                           "agente nuevo (skill revisor-cronica) y guárdala con `revision-cronica`. Cualquier cambio en el "
+                           "texto pide revisarlo otra vez.")
         return False, ("No hay revisión de este texto. Prepara el paquete con `revisar`, pasa la revisión con un agente "
                        "nuevo (skill revisor-previa) y guárdala con `revision`. Cualquier cambio en el texto pide revisarlo otra vez.")
     b = bloqueantes(revs[-1])
@@ -314,7 +453,7 @@ def escape(match_id: str, texto: str, tipo: str = "otro", fuente: str = "") -> d
     return e
 
 
-def _a_posteriori(d: dict, r) -> list[str] | None:
+def _a_posteriori(d: dict, r, guardar: bool = True) -> list[str] | None:
     """Con el partido jugado: bajas que daba la previa a jugadores que estaban en la lista oficial (once o banquillo).
     None si no hay lista con la que comparar. Se calcula una vez por previa."""
     cache = _leer(POSTERIORI, {})
@@ -333,13 +472,14 @@ def _a_posteriori(d: dict, r) -> list[str] | None:
     for e in errores:
         uno.setdefault(e.split(" (")[0], e)
     errores = list(uno.values())
-    cache = _leer(POSTERIORI, {})
-    cache[k] = errores
-    _escribir(POSTERIORI, cache)
+    if guardar:
+        cache = _leer(POSTERIORI, {})
+        cache[k] = errores
+        _escribir(POSTERIORI, cache)
     return errores
 
 
-def balance() -> dict:
+def balance(guardar: bool = True) -> dict:
     """Cifras del revisor en esta liga. Tres grupos de previas publicadas (la última anterior al inicio de cada
     partido jugado): «revisada» (con revisión limpia de su texto), «sin_revision» (sellada con prisa, sin revisar) y
     «anterior» (de antes de que existiera el revisor: la referencia con la que comparar)."""
@@ -356,7 +496,7 @@ def balance() -> dict:
                 pend[g] += 1
             continue
         r = jug.loc[mid]
-        errs = _a_posteriori(d, r)
+        errs = _a_posteriori(d, r, guardar)
         man = [f"{e['texto']} ({e['tipo']})" for e in esc if e["match_id"] == mid]
         G[g]["previas"] += 1
         if errs is None:
@@ -367,10 +507,16 @@ def balance() -> dict:
             G[g]["errores"] += len(todos)
             G[g]["detalle"].append({"partido": f"{r.home} - {r.away}", "fecha": str(r.date)[:10], "errores": todos})
     rondas, afirm, falsas, sin_fuente, cazadas = 0, 0, 0, 0, []
+    cron = {"rondas": 0, "afirmaciones": 0, "paradas": 0}
     partidos = set()
     for f in sorted(DIR.glob("*__*.json")):
         v = _leer(f, {})
         if "afirmaciones" not in v:
+            continue
+        if v.get("clase") == "cronica":
+            cron["rondas"] += 1
+            cron["afirmaciones"] += len(v["afirmaciones"])
+            cron["paradas"] += len(bloqueantes(v))
             continue
         rondas += 1
         partidos.add(v.get("match_id"))
@@ -381,7 +527,7 @@ def balance() -> dict:
             cazadas.append({"partido": v.get("match_id"), "estado": a["estado"], "tipo": a.get("tipo", "otro"), "texto": a["texto"]})
     B = {"hecho": pd.Timestamp.now(tz="UTC").isoformat()[:19], "grupos": G, "pendientes": pend,
          "revisor": {"rondas": rondas, "partidos": len(partidos), "afirmaciones": afirm, "falsas": falsas,
-                     "sin_fuente": sin_fuente, "cazadas": cazadas[-15:]}}
+                     "sin_fuente": sin_fuente, "cazadas": cazadas[-15:]}, "cronicas": cron}
     return B
 
 
@@ -404,6 +550,9 @@ def balance_md(B: dict, liga: str = "") -> list[str]:
                    "sin fuente paradas antes de publicar.")
     else:
         lin.append("El revisor aún no ha pasado ninguna revisión en esta liga.")
+    c = B.get("cronicas") or {}
+    if c.get("rondas"):
+        lin.append(f"Crónicas: {c['rondas']} revisiones, {c['afirmaciones']} afirmaciones comprobadas y {c['paradas']} paradas antes de publicar.")
     lin += ["", "Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):",
             grupo("revisada", "Con revisión"), grupo("sin_revision", "Selladas sin revisión por falta de tiempo"),
             grupo("anterior", "Antes del revisor (referencia)")]

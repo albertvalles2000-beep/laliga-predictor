@@ -70,6 +70,9 @@ Sin inventar datos: si falta algo, no se rellena.
 
 ## 4. Guardar y aprender
 
+- **Antes de guardar, revisión independiente** (skill **revisor-cronica**): `revisar-cronica` prepara el paquete, un
+  agente nuevo comprueba cada hecho (goles y minutos, expulsiones, cifras, lo que decía la previa) y
+  `revision-cronica` guarda su veredicto. `cronica` no guarda sin una revisión limpia del texto exacto.
 - `python -m futbol [--liga 2] cronica "<Local - Visitante>" <fichero.json>`.
 - Si la previa daba como hecho algo que resultó falso (un resultado, un entrenador, un jugador que «no jugaba» y
   jugó), se apunta: `python -m futbol [--liga 2] escape "<Local - Visitante>" "<qué estaba mal>" --tipo <tipo>`. Las
@@ -84,3 +87,4 @@ Sin inventar datos: si falta algo, no se rellena.
 - Cambiar la previa o sus tesis después del partido, ni puntuarlas con manga ancha.
 - Sacar una lección de un partido suelto que fue azar.
 - Copiar texto de una crónica de prensa.
+- Guardar la crónica sin revisión independiente, o revisarla uno mismo.
