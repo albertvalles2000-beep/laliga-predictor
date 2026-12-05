@@ -637,6 +637,31 @@ def r_bajas(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev:
         _aviso(out, "comprobar", "baja", frase, "«Sigue lesionado»: una baja antigua puede haber vuelto. Comprueba que no esté en la última convocatoria y que su baja tenga fuente reciente.")
 
 
+def r_sanciones(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev: str = ""):
+    """Sanción dada como hecho. La del dossier sale de contar las tarjetas de ESPN y no es la oficial: el 5/12/2026 dimos
+    por sancionado a Lachhab (Oviedo, «quinta amarilla») y estuvo en el banquillo."""
+    fp = _plano(frase)
+    if not re.search(r"\b(sancionad[oa]s?|por sancion|cumplen? (ciclo|sancion|un partido)|quinta amarilla|"
+                     r"acumulacion de (amarillas|tarjetas)|ciclo de amarillas)\b", fp):
+        return
+    try:
+        from . import bajas
+        confirmadas = [b["jugador"] for b in bajas.load() if b.get("fuente") and b.get("equipo") in (D.L, D.V)]
+    except Exception:
+        confirmadas = []
+    calc = [x.get("jugador", "") for v in (D.dossier()[0].get("sanciones") or {}).values() for x in v.get("sancionados", [])]
+    dicho = False
+    for j in calc:
+        if _nombra(fp, j) and not any(_nombra(_plano(j), c) or _nombra(_plano(c), j) for c in confirmadas):
+            _aviso(out, "error", "sancion", frase, f"La sanción de {j} sale de contar tarjetas en el dossier, no de una fuente: puede estar "
+                   "recurrida o mal contada. Confírmala con la prensa o la lista de convocados y regístrala con `bajas add … --fuente`; "
+                   "si no hay fuente, escribe que está apercibido o pendiente de confirmación, o quita la frase.")
+            dicho = True
+    if not dicho and not any(_nombra(fp, c) for c in confirmadas):
+        _aviso(out, "comprobar", "sancion", frase, "Sanción dada como hecho: comprueba en la prensa o en la lista de convocados que es oficial "
+               "y para este partido (las de Copa no cuentan en Liga, y al revés).")
+
+
 def r_superlativos(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev: str = ""):
     fp = _plano(frase)
     m = re.search(r"\b(como pocos\b|el que (mas|menos) \w+ de (la liga|la categoria|primera|segunda|los dos)|"
@@ -647,7 +672,7 @@ def r_superlativos(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list
         _aviso(out, "comprobar", "comparacion", frase, "Compara con un partido concreto: comprueba en los hechos (posesión, tiros, a puerta) que aquel partido fue como dices.")
 
 
-REGLAS = [r_rachas, r_ultimo, r_descanso, r_calendario, r_clasificacion, r_jugadores, r_guion, r_bajas, r_superlativos]
+REGLAS = [r_rachas, r_ultimo, r_descanso, r_calendario, r_clasificacion, r_jugadores, r_guion, r_bajas, r_sanciones, r_superlativos]
 
 
 def comprobar(match_id: str, doc: dict, ahora: pd.Timestamp | None = None) -> list[dict]:

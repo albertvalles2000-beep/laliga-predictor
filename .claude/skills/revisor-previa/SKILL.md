@@ -16,12 +16,15 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
    `revisar` pasa antes el **comprobador automático** (`futbol/hechos.py`; a solas, `python -m futbol hechos "<id>"
    <previa.json>`): compara con los datos las frases de forma conocida (rachas, último resultado, días de descanso,
    Copa o Europa ya jugada escrita en futuro, puesto y distancias de la tabla oficial, cifras por 90', frases del
-   guion, bajas registradas dadas como duda). Con algo «con el dato en contra» no prepara el paquete: se corrige y
+   guion, bajas registradas dadas como duda, sanciones que solo salen del recuento de tarjetas). Con algo «con el dato en contra» no prepara el paquete: se corrige y
    se vuelve a lanzar, sin gastar una vuelta del revisor. Si el comprobador se equivoca (no entiende el texto),
    `--con-avisos` prepara el paquete igualmente y el revisor ve los avisos en la sección 4. Lo «para comprobar» no
    bloquea: es un recordatorio de mirar la fuente. Medido con las 15 previas del 5/12/2026: habría avisado de 65 de
    los 84 errores que paró el revisor (53 con el dato en contra) y dio 13 avisos sobre los textos ya limpios; las
    reglas se escribieron mirando esos mismos errores, así que la cifra real será menor. No sustituye al revisor.
+   Una sanción calculada no es una fuente: el 5/12/2026 una previa revisada dio por sancionado a Lachhab (quinta
+   amarilla según el recuento) y estuvo en el banquillo. Se confirma en la prensa o la lista y se registra con
+   `bajas add … --fuente`; sin fuente, no se escribe.
 2. Lanza un agente nuevo (herramienta Agent, `subagent_type: general-purpose`) con este encargo, sin añadir tu
    opinión ni lo que crees que está bien o mal:
    > Eres el revisor de hechos del Laboratorio LaLiga. Lee /home/user/laliga-predictor/.claude/skills/revisor-previa/SKILL.md
