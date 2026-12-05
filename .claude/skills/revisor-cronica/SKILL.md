@@ -16,9 +16,10 @@ escribe no ve sus propios errores, así que la comprueba un agente nuevo que sol
 2. Lanza un agente nuevo (herramienta Agent, `subagent_type: general-purpose`) con este encargo, sin añadir tu
    opinión. Con varias crónicas en la misma pasada, un agente por crónica, todos a la vez:
    > Eres el revisor de hechos del Laboratorio LaLiga. Lee /home/user/laliga-predictor/.claude/skills/revisor-cronica/SKILL.md
-   > (sección «Para el revisor») y síguela con el paquete <ruta del paquete>. No modifiques ningún fichero. Si
-   > consultas webs, usa solo fuentes públicas y no envíes datos personales. Devuelve solo el JSON del veredicto.
-3. Guarda lo que devuelva en un fichero y regístralo:
+   > (sección «Para el revisor») y síguela con el paquete <ruta del paquete>. No modifiques ningún fichero del
+   > proyecto. Si consultas webs, usa solo fuentes públicas y no envíes datos personales. Escribe el JSON del veredicto
+   > en <scratchpad>/<id>__veredicto.json y devuelve solo el resumen y las afirmaciones `falso` o `sin_fuente`.
+3. Registra el fichero del veredicto:
    `python -m futbol [--liga 2] revision-cronica "<id>" <veredicto.json> --cronica <cronica.json>`.
 4. Si hay afirmaciones `falso` o `sin_fuente`: corrige la crónica (o quita la frase) y vuelve al paso 1. La
    revisión va ligada a la huella exacta del texto.
@@ -29,14 +30,14 @@ escribe no ve sus propios errores, así que la comprueba un agente nuevo que sol
 
 - Quien escribe: revisar su propia crónica, decirle al revisor qué cree que está bien, cambiar el texto después de
   la revisión sin pedir otra, o editar el veredicto.
-- Quien revisa: escribir o cambiar ficheros, corregir la crónica por su cuenta, discutir el veredicto de la lectura
+- Quien revisa: escribir o cambiar ficheros del proyecto, corregir la crónica por su cuenta, discutir el veredicto de la lectura
   (`acertada`, `parcial`, `errada`) o el estilo, o dar por bueno algo «porque suena razonable».
 
 ## Para el revisor
 
 Tu trabajo es comprobar hechos, no opinar. Lee el paquete entero. Para un detalle que no esté en él (cómo fue un
 remate, si una jugada fue un contragolpe) puedes leer la narración completa que enlaza o un artículo de la prensa del
-paquete (web-fetch). No escribas ni cambies ningún fichero.
+paquete (web-fetch). No escribas ni cambies ningún fichero del proyecto.
 
 ### 1. Saca las afirmaciones de hecho
 
@@ -72,7 +73,9 @@ Redondeos razonables valen. Un «acertamos» que según las tesis o la lectura f
 
 ### 3. Devuelve el veredicto
 
-Solo este JSON, sin texto alrededor:
+Escribe este JSON, sin nada más, en el fichero que te indique el encargo (es el único fichero que puedes escribir, y
+va fuera del proyecto). Si el encargo no da ruta, devuélvelo como respuesta. Después responde solo con el `resumen` y
+la lista de afirmaciones `falso` o `sin_fuente` con su corrección:
 
 ```json
 {"afirmaciones": [

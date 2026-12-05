@@ -65,8 +65,12 @@ def _rss(team: str, slug: str) -> list[dict]:
 
 
 # Canales generales (no por equipo): cada noticia se asigna a los equipos que nombra el titular
-GENERAL = [("AS", "https://as.com/rss/futbol/primera.xml"), ("AS", "https://as.com/rss/futbol/segunda.xml"),
-           ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol"), ("Relevo", "https://www.relevo.com/rss/")]
+# AS: los canales as.com/rss/futbol/*.xml dejaron de actualizarse en 2022; los vivos son los de feeds.as.com.
+# Sport (sport.es) rechaza a los clientes que no son un navegador (406): no se lee, porque no falseamos el navegador.
+GENERAL = [("AS", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/subsection/primera/"),
+           ("AS", "https://feeds.as.com/mrss-s/pages/as/site/as.com/section/futbol/subsection/segunda/"),
+           ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol"),
+           ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/laliga"), ("Relevo", "https://www.relevo.com/rss/")]
 NICK = {"Barcelona": ["Barcelona", "Barça", "Barca"], "Atlético de Madrid": ["Atlético de Madrid", "Atlético", "Atleti"],
         "Real Madrid": ["Real Madrid"], "Athletic Club": ["Athletic"], "Real Sociedad": ["Real Sociedad"],
         "Real Betis": ["Betis"], "Celta de Vigo": ["Celta"], "Rayo Vallecano": ["Rayo"], "Deportivo": ["Deportivo", "Dépor"],
@@ -82,7 +86,9 @@ def _items(xml: str) -> list[dict]:
             date = parsedate_to_datetime(g("pubDate")).astimezone(tz=None).replace(tzinfo=None)
         except (TypeError, ValueError):
             continue
-        out.append({"date": date.isoformat(timespec="minutes"), "title": g("title"), "summary": g("description")[:300], "link": g("link")})
+        cats = " | ".join(html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", c)).strip() for c in re.findall(r"<category[^>]*>(.*?)</category>", it, re.S))
+        out.append({"date": date.isoformat(timespec="minutes"), "title": g("title"), "summary": g("description")[:300], "link": g("link"),
+                    "cats": cats})
     return out
 
 
@@ -92,10 +98,49 @@ def _general(teams: list[str]) -> list[dict]:
     out = []
     for source, url in GENERAL:
         for x in _items(_get(url)):
+            cats = x.pop("cats", "")
             for t, rx in pats.items():
-                if rx.search(x["title"]):
+                if rx.search(x["title"]) or rx.search(cats):      # el titular o las etiquetas de equipo del medio
                     out.append({**x, "team": t, "source": source})
     return out
+
+
+MEDIOS = ("marca.com", "as.com", "mundodeportivo.com", "relevo.com", "espn.com", "sport.es")
+
+
+def articulo(url: str, max_chars: int = 7000) -> dict:
+    """Texto de un artículo público de prensa (para leerlo entero y sacar ideas con palabras propias; nunca se copia).
+    Solo medios de la lista, con nuestro User-Agent de siempre. {"titulo", "texto", "url"} o {"error"}."""
+    from urllib.parse import urlparse
+    host = (urlparse(url).hostname or "").lower()
+    if not any(host == m or host.endswith("." + m) for m in MEDIOS):
+        return {"error": f"medio fuera de la lista ({host})", "url": url}
+    try:
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=25)
+    except requests.RequestException as ex:
+        return {"error": str(ex)[:120], "url": url}
+    if r.status_code != 200:
+        return {"error": f"el medio responde {r.status_code} (no se insiste ni se falsea el navegador)", "url": url}
+    x = r.content.decode(r.encoding or "utf-8", errors="replace") if (r.encoding or "").lower() not in ("utf-8", "") else r.content.decode("utf-8", errors="replace")
+    limpio = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()
+    tit = limpio((re.search(r"<h1[^>]*>(.*?)</h1>", x, re.S) or [None, ""])[1])
+    texto = ""
+    for blob in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', x, re.S):
+        try:
+            d = json.loads(blob)
+        except ValueError:
+            continue
+        for o in (d if isinstance(d, list) else [d]):
+            if isinstance(o, dict) and isinstance(o.get("articleBody"), str) and len(o["articleBody"]) > len(texto):
+                texto = limpio(o["articleBody"])
+    if len(texto) < 400:
+        cuerpo = (re.search(r"<article[^>]*>(.*?)</article>", x, re.S) or [None, x])[1]
+        cuerpo = re.sub(r"<(script|style|figure|aside|nav|footer|form)[^>]*>.*?</\1>", " ", cuerpo, flags=re.S)
+        ps = [limpio(p_) for p_ in re.findall(r"<p[^>]*>(.*?)</p>", cuerpo, re.S)]
+        texto = "\n".join(p_ for p_ in ps if len(p_) > 60)
+    if len(texto) < 200:
+        return {"error": "no se pudo sacar el texto (página de directo, vídeo o muro de pago)", "url": url, "titulo": tit}
+    return {"titulo": tit, "texto": texto[:max_chars], "url": url}
 
 
 def _espn() -> list[dict]:
