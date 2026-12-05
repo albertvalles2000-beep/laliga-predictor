@@ -997,6 +997,19 @@
     "https://www.mundodeportivo.com/futbol/andorra/20261205/1004259616/andorra-resucita-costa-oviedo-raul.html"
    ],
    "registrado": "2026-12-05T22:20:46+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_CeltadeVigo",
+   "partido": "Barcelona - Celta de Vigo",
+   "fecha": "2026-12-05",
+   "marcador": "4-1",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "El Barça tiró 21 veces, lo previsto, pero solo 1 remate fue bloqueado y Radu hizo 2 paradas; el resto se fue fuera o fue gol. Sus 2 córners llegaron seguidos en el 45'+2', con 1-0. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-05T22:23:19+00:00"
   }
  ]
 }
