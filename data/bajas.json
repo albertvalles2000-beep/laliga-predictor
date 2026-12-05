@@ -62,78 +62,6 @@
     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html"
   },
   {
-    "equipo": "Barcelona",
-    "jugador": "Lamine Yamal",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Frenkie de Jong",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Xavi Espart",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Roony Bardghji",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Andreas Christensen",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Marc Bernal",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Barcelona",
-    "jugador": "Hamza Abdelkarim",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
-  },
-  {
-    "equipo": "Celta de Vigo",
-    "jugador": "Hugo González",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
-  },
-  {
-    "equipo": "Celta de Vigo",
-    "jugador": "Miguel Román",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
-  },
-  {
     "equipo": "Atlético de Madrid",
     "jugador": "Alexander Sørloth",
     "pos": "DEL",
@@ -148,13 +76,5 @@
     "importancia": "titular",
     "desde": "2026-12-05",
     "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261204/1004259112/atletico-vuelve-entrenamientos-derrota-camp-nou.html"
-  },
-  {
-    "equipo": "Celta de Vigo",
-    "jugador": "Abdoulaye Faye",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
   }
 ]
