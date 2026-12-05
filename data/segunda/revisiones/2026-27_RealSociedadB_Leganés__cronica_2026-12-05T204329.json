@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sanse era favorito corto, con un 43 % por el 31 % del Leganés",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Sociedad B 43 % · empate 26 % · Leganés 31 %"
+    },
+    {
+      "texto": "Se esperaba el balón repartido, más remate local y goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El balón estará repartido», «el volumen será local», «Se esperan goles en las dos porterías»; lectura: posesión ~49 %, tiros 17,2 / 11,3"
+    },
+    {
+      "texto": "2-0 para el Sanse",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Real Sociedad B 2 - 0 Leganés"
+    },
+    {
+      "texto": "Los dos goles llegaron antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-0; cronología: goles en el 20' y el 41'"
+    },
+    {
+      "texto": "Gol de Soroeta en el 20'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Goal, Javier Soroeta"
+    },
+    {
+      "texto": "Gol de Carrera en el 41'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 41' Goal, Gorka Carrera (AS lo sitúa en el 40', diferencia de un minuto)"
+    },
+    {
+      "texto": "El Leganés perdió a Morata por lesión en el 20', con 0-0",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Substitution, Gharbi por Morata (seg. 1145), anterior al gol (seg. 1183); AS (El Sanse vuelve a sonreír en Zubieta...): Morata «se tiró al suelo por molestias físicas y pidió el cambio»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «pidió el cambio por lesión»"
+    },
+    {
+      "texto": "El Leganés acabó sin un tiro a puerta en seis remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 6, a puerta 4 / 0; Mundo Deportivo (2-0: El Sanse sale del descenso...): «no hizo ni un solo tiro a portería»"
+    },
+    {
+      "texto": "El primer gol llegó en la jugada siguiente al cambio",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (El Sanse vuelve a sonreír en Zubieta...): «En la siguiente jugada se adelantó el Sanse»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «en la siguiente jugada llegó el 1-0»"
+    },
+    {
+      "texto": "Ignasi Miquel perdió el balón en la salida",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (El Sanse vuelve a sonreír en Zubieta...): «Ignasi Miquel regaló el balón en la salida»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «Golpeó mal» en salida de balón"
+    },
+    {
+      "texto": "El disparo de Soroeta se desvió en el propio central (Ignasi Miquel)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (El Sanse vuelve a sonreír en Zubieta...): «el disparo del delantero se coló tras tocar en el propio defensor»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «pegando el chut en el pie del propio Ignasi»; alineación ESPN: Ignasi Miquel CD-L (central)"
+    },
+    {
+      "texto": "El segundo gol fue un cabezazo de Carrera",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (2-0: El Sanse sale del descenso...): «para que Gorka Carrera cabecease a gol»"
+    },
+    {
+      "texto": "El centro del segundo gol fue de Astiazarán desde la línea de fondo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (El Sanse vuelve a sonreír en Zubieta...): «Astiazaran dejó todo para llegar a línea de fondo y poner un gran centro desde la derecha»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «Llegó al límite a línea de fondo»"
+    },
+    {
+      "texto": "El Sanse remató 15 veces, cuatro a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 6, a puerta 4 / 0"
+    },
+    {
+      "texto": "Marvel fue expulsado en el 89' por doble amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 84' Yellow Card Marvel, 89' Red Card Marvel; Mundo Deportivo (2-0: El Sanse sale del descenso...): «viendo dos amarillas en pocos minutos»"
+    },
+    {
+      "texto": "El volumen fue local, como se esperaba: 15 remates del Sanse por 6 del Leganés",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 6; previa: «el volumen será local»; lectura: ✓ Real Sociedad B tira más que Leganés"
+    },
+    {
+      "texto": "No marcaron los dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] «Marcarán los dos», real 0; marcador 2-0"
+    },
+    {
+      "texto": "No marcaron los dos porque el Leganés se quedó sin Morata y no probó al portero",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Explicación causal; los hechos en que se apoya (cambio en el 20', 0 tiros a puerta) están comprobados aparte"
+    },
+    {
+      "texto": "El Leganés se quedó sin Morata a los 20 minutos",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Substitution, Gharbi por Morata"
+    },
+    {
+      "texto": "El Leganés no probó al portero en toda la tarde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta del Leganés 0; AS (El Sanse vuelve a sonreír en Zubieta...): «sin probar a Fraga»"
+    },
+    {
+      "texto": "Tampoco hubo reparto del balón: el Sanse tuvo el 35 %, lejos del 49 % previsto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 35 %; lectura punto por punto: ✗ posesión ~49 % (±8), real 35 %"
+    },
+    {
+      "texto": "Con 2-0 al descanso el Sanse se replegó en la segunda parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-0; Mundo Deportivo (2-0: El Sanse sale del descenso...): «se acomodaron atrás para sufrir menos e incluso poder salir a la contra»"
+    },
+    {
+      "texto": "El Leganés acabó con 554 pases por 302",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: pases 302 / 554"
+    },
+    {
+      "texto": "Ese dominio no le dio remate",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; apoyada en 6 tiros y 0 a puerta del Leganés"
+    },
+    {
+      "texto": "La mejor ocasión del Leganés fue un tiro de Millán al lateral de la red",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (El Sanse vuelve a sonreír en Zubieta...): minuto 58, Millán «tuvo una ocasión clarísima... golpeando en el lateral de la red»; Mundo Deportivo (2-0: El Sanse sale del descenso...): «la única buena acción fue un tiro fuera de Millán»"
+    },
+    {
+      "texto": "Se cumplió que al Sanse le bastaba con marcar primero para tener mucho ganado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «Si marca primero el Sanse, tendrá mucho ganado»; cronología: el Sanse marcó primero (20') y ganó 2-0"
+    },
+    {
+      "texto": "El signo fue el 1, el más probable de la previsión",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 2-0 (victoria local); probabilidades publicadas: 43 % / 26 % / 31 %"
+    },
+    {
+      "texto": "El partido quedó resuelto en la primera parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-0, igual que el final"
+    },
+    {
+      "texto": "Acertamos: el Sanse remató más que el Leganés (15 a 6)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Real Sociedad B tira más que Leganés, real 15-6"
+    },
+    {
+      "texto": "Acertamos: el Sanse pasó de 13 remates y llegó a 5 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] tiros_local >= 13, real 15; tesis 2 [acierto] corners_local >= 5, real 5"
+    },
+    {
+      "texto": "Acertamos: el Leganés se quedó por debajo de 13 remates y de 5 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] tiros_visitante <= 13, real 6; tesis 4 [acierto] corners_visitante <= 5, real 4; estadística oficial: córners 5 / 4"
+    },
+    {
+      "texto": "Acertamos: hubo al menos dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] goles_total >= 2, real 2"
+    },
+    {
+      "texto": "Acertamos: signo 1, el más probable (43 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Sociedad B 43 %; marcador 2-0"
+    },
+    {
+      "texto": "Fallamos: no marcaron los dos; el Leganés no tiró a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] ambos_marcan, real 0; estadística oficial: tiros a puerta 4 / 0"
+    },
+    {
+      "texto": "Fallamos: posesión del Sanse, 35 % frente al 49 % previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ posesión ~49 %, real 35 %"
+    },
+    {
+      "texto": "Fallamos: el Leganés remató 6 veces, lejos de las 11 esperadas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ tiros de Leganés ~11,3, real 6 (redondeo razonable)"
+    }
+  ],
+  "resumen": "36 afirmaciones revisadas: 34 ok, 2 opinión, 0 falsas y 0 sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_RealSociedadB_Leganés",
+  "clase": "cronica",
+  "huella": "0705ac83d02b49f6aafda3bfc17e1a7775871e53418d02ef25884bd0e704370b",
+  "hecha": "2026-12-05T20:43:29.872084+00:00"
+}

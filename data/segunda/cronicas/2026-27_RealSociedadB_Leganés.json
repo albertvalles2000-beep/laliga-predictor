@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Sanse era favorito corto, con un 43 % por el 31 % del Leganés. Se esperaba el balón repartido, más remate local y goles en las dos porterías.\n\n**Resultado:** 2-0 para el Sanse, con los dos goles antes del descanso: Soroeta en el 20' y Carrera en el 41'. El Leganés perdió a Morata por lesión en el 20', con 0-0, y acabó sin un tiro a puerta en seis remates. El primer gol llegó en la jugada siguiente al cambio: Ignasi Miquel perdió el balón en la salida y el disparo de Soroeta se desvió en el propio central. El segundo fue un cabezazo de Carrera a centro de Astiazarán desde la línea de fondo. El Sanse remató 15 veces, cuatro a puerta. Marvel fue expulsado en el 89' por doble amarilla.\n\n**Comparación:** El volumen fue local, como se esperaba: 15 remates del Sanse por 6 del Leganés. No marcaron los dos, porque el Leganés se quedó sin Morata a los 20 minutos y no probó al portero en toda la tarde. Tampoco hubo reparto del balón. El Sanse tuvo el 35 %, lejos del 49 % previsto: con 2-0 al descanso se replegó en la segunda parte y el Leganés acabó con 554 pases por 302. Ese dominio no le dio remate, y su mejor ocasión fue un tiro de Millán al lateral de la red. Se cumplió que al Sanse le bastaba con marcar primero para tener mucho ganado. El signo fue el 1, el más probable de la previsión, y quedó resuelto en la primera parte.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Sanse remató más que el Leganés (15 a 6)",
+    "El Sanse pasó de 13 remates y llegó a 5 córners",
+    "El Leganés se quedó por debajo de 13 remates y de 5 córners",
+    "Hubo al menos dos goles",
+    "Signo 1, el más probable (43 %)"
+  ],
+  "fallamos": [
+    "No marcaron los dos: el Leganés no tiró a puerta",
+    "Posesión del Sanse: 35 % frente al 49 % previsto",
+    "El Leganés remató 6 veces, lejos de las 11 esperadas"
+  ],
+  "revision": "0705ac83d02b49f6aafda3bfc17e1a7775871e53418d02ef25884bd0e704370b",
+  "match_id": "2026-27_RealSociedadB_Leganés",
+  "created_at": "2026-12-05T20:43:31.721231+00:00",
+  "sha256": "62331303e26f5431904b2661dd0aa4a6b5acdc269d40a6ebf8a8cebf5bbc27f2"
+}
