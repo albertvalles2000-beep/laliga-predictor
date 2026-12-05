@@ -429,6 +429,16 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         }
     h2h = played[((played.home == r.home) & (played.away == r.away)) | ((played.home == r.away) & (played.away == r.home))]
     h2h = [f"{x.date:%Y-%m-%d} {x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}" for x in h2h.sort_values("date").tail(5).itertuples()]
+    # la base solo tiene la Liga regular: se añaden los cruces de esta temporada en Copa o Europa y se avisa del resto
+    try:
+        from . import todas
+        tp = todas.partidos(r.home)
+        for x in tp[(tp.rival == r.away) & (tp.comp != "Liga")].itertuples():
+            h2h.append(f"{x.date:%Y-%m-%d} {x.comp}: " + (f"{r.home} {x.gf}-{x.ga} {r.away}" if x.home else f"{r.away} {x.ga}-{x.gf} {r.home}"))
+    except Exception:
+        pass
+    h2h.append("(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; "
+               "no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)")
     g = lambda c: (None if pd.isna(r.get(c)) else float(r.get(c)))
     nw = {t: [{"fecha": x.date[:10], "titular": x.title, "señales": x.signals} for x in news.week(t, pd.Timestamp.now()).itertuples()]
           for t in (r.home, r.away)}
@@ -557,11 +567,12 @@ def render(D: dict) -> str:
         f = ", ".join(f"{x['jugador']} {x['foulsCommitted']:.1f} com / {x['yellowCards']:.2f} am" for x in d["defensores"])
         lines.append(f"- Atacan {L if d['atacan'] == 'home' else V} por banda {d['banda_ataque']}: {a}  VS  {f} "
                      f"(riesgo tarjeta {d['riesgo_tarjeta']})")
-    lines += ["", "## Jugadores clave"]
+    lines += ["", "## Jugadores clave",
+              "*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*"]
     for t, k in D["jugadores_clave"].items():
-        lines.append(f"- {t} · amenaza: " + ", ".join(f"{x['jugador']} ({x['totalShots']:.1f} tiros, {x['totalGoals']:.2f} goles/90)" for x in k["amenaza"])
-                     + " · provocan faltas: " + ", ".join(f"{x['jugador']} ({x['foulsSuffered']:.1f})" for x in k["provocan_faltas"])
-                     + " · tarjetas: " + ", ".join(f"{x['jugador']} ({x['yellowCards']:.2f})" for x in k["candidatos_tarjeta"]))
+        lines.append(f"- {t} · amenaza: " + ", ".join(f"{x['jugador']} ({x['totalShots']:.1f} tiros/90, {x['totalGoals']:.2f} goles/90)" for x in k["amenaza"])
+                     + " · provocan faltas: " + ", ".join(f"{x['jugador']} ({x['foulsSuffered']:.1f} faltas recibidas/90)" for x in k["provocan_faltas"])
+                     + " · tarjetas: " + ", ".join(f"{x['jugador']} ({x['yellowCards']:.2f} amarillas/90)" for x in k["candidatos_tarjeta"]))
     if D.get("prob_modelo"):
         lines += ["", "## Probabilidades del modelo (punto de partida de las tesis)",
                   "La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo "

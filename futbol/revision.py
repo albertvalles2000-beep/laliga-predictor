@@ -136,7 +136,7 @@ def _tabla_espn() -> dict:
     return out
 
 
-def paquete(match_id: str, doc: dict) -> str:
+def paquete(match_id: str, doc: dict, avisos: list | None = None) -> str:
     from . import convocatoria as C
     m, r = _partido(match_id)
     L, V = r.home, r.away
@@ -180,8 +180,13 @@ def paquete(match_id: str, doc: dict) -> str:
                 out.append(f"- {t}: {x.pos}.º · {x.pts} pts en {x.pj} ({x.g}G {x.e}E {x.p}P) · goles {int(x.gf)}-{int(x.gc)} · "
                            f"puntos en casa {x.pts_casa}, fuera {x.pts_fuera}")
         n = len(cl)
-        zona = cl[cl.pos.isin([1, 2, 4, 6, n - 3, n - 2])][["pos", "equipo", "pts"]]
-        out.append("- Referencias: " + ", ".join(f"{p}.º {e} {pt}" for p, e, pt in zona.itertuples(index=False)))
+        te = _tabla_espn()
+        if len(te) == n:   # las referencias, de la oficial: la calculada se queda atrás mientras se juega la jornada
+            por = {v[0]: (t, v[1]) for t, v in te.items()}
+            out.append("- Referencias (oficial, ahora): " + ", ".join(f"{p}.º {por[p][0]} {por[p][1]}" for p in (1, 2, 4, 6, n - 3, n - 2) if p in por))
+        else:
+            zona = cl[cl.pos.isin([1, 2, 4, 6, n - 3, n - 2])][["pos", "equipo", "pts"]]
+            out.append("- Referencias (calculada): " + ", ".join(f"{p}.º {e} {pt}" for p, e, pt in zona.itertuples(index=False)))
     except Exception as ex:
         out.append(f"(clasificación no disponible: {ex})")
     try:
@@ -225,6 +230,12 @@ def paquete(match_id: str, doc: dict) -> str:
     dossier = config.DATA_DIR / "dossiers" / f"{match_id}.md"
     out += ["", "## 3. Dossier completo del motor (estadística, estilo, árbitro, lectura)",
             f"{dossier}" + ("" if dossier.exists() else " (no existe: genera con `dossier`)")]
+    if avisos is not None:
+        from . import hechos
+        out += ["", "## 4. Avisos del comprobador automático",
+                "Un programa que busca frases con forma conocida (rachas, descanso, calendario, clasificación, cifras por 90', "
+                "guion) y las compara con los datos. No entiende el texto y puede equivocarse: comprueba tú cada aviso, y no "
+                "des por bueno lo que no avisa."] + hechos.markdown(avisos)
     DIR.mkdir(parents=True, exist_ok=True)
     path = DIR / f"{match_id}__paquete.md"
     path.write_text("\n".join(out), encoding="utf-8")

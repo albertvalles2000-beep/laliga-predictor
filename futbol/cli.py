@@ -443,15 +443,44 @@ def cmd_refrescar(args):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
 
 
-def cmd_revisar(args):
-    """Prepara el paquete para la revisión independiente de una previa (skill revisor-previa)."""
-    from . import revision
+def cmd_hechos(args):
+    """Comprobador automático de hechos de una previa (rachas, descanso, calendario, clasificación, guion…)."""
+    from . import hechos
     _, r = _find_match(args.partido)
     if r is None:
         print("No encuentro un partido pendiente con ese nombre.")
         return
     doc = json.loads(open(args.fichero, encoding="utf-8").read())
-    path = revision.paquete(r.match_id, doc)
+    av = hechos.comprobar(r.match_id, doc)
+    if getattr(args, "json", False):
+        print(json.dumps(av, ensure_ascii=False, indent=1))
+    else:
+        print("\n".join(hechos.markdown(av)))
+    if any(a["nivel"] == "error" for a in av):
+        raise SystemExit(3)
+
+
+def cmd_revisar(args):
+    """Prepara el paquete para la revisión independiente de una previa (skill revisor-previa). Antes pasa el
+    comprobador automático: si encuentra algo con el dato en contra, no prepara el paquete (se corrige primero, sin
+    gastar una vuelta del revisor) salvo con --con-avisos."""
+    from . import hechos, revision
+    _, r = _find_match(args.partido)
+    if r is None:
+        print("No encuentro un partido pendiente con ese nombre.")
+        return
+    doc = json.loads(open(args.fichero, encoding="utf-8").read())
+    try:
+        av = hechos.comprobar(r.match_id, doc)
+    except Exception as ex:
+        av = []
+        print(f"(el comprobador automático no ha podido ejecutarse: {ex})")
+    print("Comprobador automático:\n" + "\n".join(hechos.markdown(av)) + "\n")
+    if any(a["nivel"] == "error" for a in av) and not getattr(args, "con_avisos", False):
+        print("No preparo el paquete: corrige lo marcado «con el dato en contra» y vuelve a lanzar `revisar`. Si el comprobador "
+              "se equivoca (no entiende el texto, solo busca frases con forma conocida), repite con --con-avisos y el revisor lo verá.")
+        raise SystemExit(3)
+    path = revision.paquete(r.match_id, doc, avisos=av)
     print(f"Paquete del revisor: {path}\nHuella del texto: {revision.huella(doc)[:12]}\n"
           "Siguiente: lanza un agente nuevo con la skill revisor-previa sobre ese paquete y guarda su veredicto con "
           f"`revision \"{r.match_id}\" <veredicto.json> --previa {args.fichero}`.")
@@ -1107,7 +1136,11 @@ def main(argv=None):
     s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero")
     s.add_argument("--sin-revision", help="solo si el partido está a punto de empezar: motivo (queda escrito en la previa)")
     s.set_defaults(f=cmd_analisis)
-    s = sub.add_parser("revisar"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar)
+    s = sub.add_parser("revisar"); s.add_argument("partido"); s.add_argument("fichero")
+    s.add_argument("--con-avisos", dest="con_avisos", action="store_true", help="prepara el paquete aunque el comprobador automático marque algo")
+    s.set_defaults(f=cmd_revisar)
+    s = sub.add_parser("hechos", help="comprobador automático de hechos de una previa (antes del revisor)")
+    s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_hechos)
     s = sub.add_parser("revision"); s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--previa", required=True)
     s.set_defaults(f=cmd_revision)
     s = sub.add_parser("articulo", help="lee uno o varios artículos públicos de prensa por su enlace")
