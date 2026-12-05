@@ -370,7 +370,7 @@ def cmd_analisis(args):
         return
     doc = json.loads(open(args.fichero, encoding="utf-8").read())
     try:
-        path = analyst.save(r.match_id, doc)
+        path = analyst.save(r.match_id, doc, sin_revision=args.sin_revision)
     except ValueError as ex:
         print(str(ex))
         raise SystemExit(1)
@@ -441,6 +441,40 @@ def cmd_refrescar(args):
             print("\n".join(lines))
     if fallos or any(a == "error" for a, _, _ in res):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
+
+
+def cmd_revisar(args):
+    """Prepara el paquete para la revisión independiente de una previa (skill revisor-previa)."""
+    from . import revision
+    _, r = _find_match(args.partido)
+    if r is None:
+        print("No encuentro un partido pendiente con ese nombre.")
+        return
+    doc = json.loads(open(args.fichero, encoding="utf-8").read())
+    path = revision.paquete(r.match_id, doc)
+    print(f"Paquete del revisor: {path}\nHuella del texto: {revision.huella(doc)[:12]}\n"
+          "Siguiente: lanza un agente nuevo con la skill revisor-previa sobre ese paquete y guarda su veredicto con "
+          f"`revision \"{r.match_id}\" <veredicto.json> --previa {args.fichero}`.")
+
+
+def cmd_revision(args):
+    """Guarda el veredicto del revisor ligado al texto exacto de la previa."""
+    from . import revision
+    _, r = _find_match(args.partido)
+    if r is None:
+        print("No encuentro un partido pendiente con ese nombre.")
+        return
+    doc = json.loads(open(args.previa, encoding="utf-8").read())
+    v = json.loads(open(args.fichero, encoding="utf-8").read())
+    try:
+        path = revision.guardar(r.match_id, v, doc)
+    except ValueError as ex:
+        print("Veredicto no válido: " + str(ex))
+        raise SystemExit(1)
+    ok, motivo = revision.vigente(r.match_id, doc)
+    print(f"Revisión guardada: {path}\n{motivo}")
+    if not ok:
+        raise SystemExit(2)
 
 
 def cmd_convocatoria(args):
@@ -962,7 +996,12 @@ def main(argv=None):
     s.add_argument("archivo", nargs="?"); s.set_defaults(f=cmd_cuotas_b365)
     s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')
     s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_dossier)
-    s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_analisis)
+    s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero")
+    s.add_argument("--sin-revision", help="solo si el partido está a punto de empezar: motivo (queda escrito en la previa)")
+    s.set_defaults(f=cmd_analisis)
+    s = sub.add_parser("revisar"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar)
+    s = sub.add_parser("revision"); s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--previa", required=True)
+    s.set_defaults(f=cmd_revision)
     s = sub.add_parser("convocatoria"); s.add_argument("partido", nargs="?"); s.add_argument("--horas", type=float, default=3.0)
     s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_convocatoria)
     s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)

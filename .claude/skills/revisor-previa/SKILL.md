@@ -1,0 +1,84 @@
+---
+name: revisor-previa
+description: Revisión independiente de los hechos de una previa del Laboratorio antes de sellarla. La hace SIEMPRE un agente nuevo que no ha escrito la previa, a partir del paquete de `python -m futbol revisar`. Úsala en cada previa nueva o re-sellada (actualización, prepartido, previas a mano) antes de `analisis`.
+---
+
+# Revisor de previas
+
+Quien escribe una previa no la puede revisar: da por bueno lo que ya cree. Por eso la revisión la hace un agente
+nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara dado por baja (jugó), Morata «sancionado»
+(era titular), Moleiro y Ayoze «bajas» (estaban en el banquillo).
+
+## Para quien escribe la previa (el que lanza la revisión)
+
+1. Guarda la previa en un JSON y prepara el paquete:
+   `python -m futbol [--liga 2] revisar "<id>" <previa.json>` → `data/[segunda/]revisiones/<id>__paquete.md`.
+2. Lanza un agente nuevo (herramienta Agent, `subagent_type: general-purpose`) con este encargo, sin añadir tu
+   opinión ni lo que crees que está bien o mal:
+   > Eres el revisor de hechos del Laboratorio LaLiga. Lee /home/user/laliga-predictor/.claude/skills/revisor-previa/SKILL.md
+   > (sección «Para el revisor») y síguela con el paquete <ruta del paquete>. Devuelve solo el JSON del veredicto.
+3. Guarda lo que devuelva en un fichero y regístralo:
+   `python -m futbol [--liga 2] revision "<id>" <veredicto.json> --previa <previa.json>`.
+4. Si hay afirmaciones `falso` o `sin_fuente`: corrige la previa (o quita la frase), y vuelve al paso 1. Cualquier
+   cambio de texto pide revisión nueva: la revisión va ligada a la huella exacta del texto.
+5. `analisis` solo sella con una revisión limpia de ese texto. Si el partido está a punto de empezar y no da tiempo,
+   `--sin-revision "<motivo>"` (queda escrito en la previa); la comprobación de bajas contra la lista oficial se hace
+   igualmente.
+
+## Para el revisor
+
+Tu trabajo es comprobar hechos, no opinar sobre la lectura ni el estilo. Lee el paquete entero; si hace falta, el
+dossier completo que enlaza. Puedes abrir los enlaces de prensa del paquete (web-fetch) y buscar en fuentes públicas
+para confirmar algo concreto. No escribas ni cambies ningún fichero.
+
+### 1. Saca las afirmaciones de hecho
+
+Recorre la previa y las tesis frase a frase y apunta **cada** afirmación comprobable, una por línea:
+- **baja / once / sanción**: quién no juega, quién es duda, quién vuelve, quién es titular o suplente, quién está
+  apercibido o sancionado.
+- **resultado / racha / calendario**: marcadores, rivales, «X partidos sin perder», «no gana en casa desde…», días de
+  descanso, si jugó Copa o Europa entre semana.
+- **clasificación**: puesto, puntos, distancia a una zona.
+- **estadística**: cifras («casi 18 tiros por partido», «tres cabezazos por partido», «encaja 2,3 goles»).
+- **entrenador / árbitro / declaración**: quién entrena, desde cuándo, quién pita y sus precedentes, qué dijo alguien.
+Las tesis son predicciones: no se comprueban como hechos, pero sí el dato en que se apoyan («…: el Espanyol juega sin
+Cabrera» es una afirmación de baja). Las opiniones y lecturas («el partido se decide por arriba») van como `opinion`.
+
+### 2. Contrasta cada una
+
+Fuentes, de más a menos fiable:
+1. **Lista oficial** del partido (sección «Convocatoria y bajas», si ya salió): manda sobre todo lo demás.
+2. **Hechos de referencia** del paquete: resultados en todas las competiciones, clasificación, entrenadores,
+   sanciones calculadas, bajas registradas con fuente.
+3. **Dossier** del motor (estadística y estilo).
+4. **Prensa**: el titular o el artículo enlazado. Un titular de lesión u operación **no** confirma una baja
+   («será intervenido» ≠ «no juega»); hace falta parte o lista del club, el entrenador en rueda de prensa o la lista
+   oficial. Las sanciones calculadas también pueden fallar (ciclos que se reinician, recursos): si la prensa dice otra
+   cosa, márcalo.
+
+Estados:
+- `ok`: una fuente lo confirma. Pon cuál (sección del paquete o enlace).
+- `falso`: una fuente lo contradice. Pon la fuente y la corrección.
+- `sin_fuente`: no encuentras nada que lo confirme. Para bajas, dudas y sanciones esto bloquea igual que `falso`.
+- `opinion`: lectura o valoración, no un hecho.
+
+Redondeos razonables valen («casi 18» con 17,6 es `ok`; «casi 18» con 15 es `falso`). Una cifra del dossier
+contada de otra forma (últimos 5 frente a temporada) se marca `falso` con la corrección si cambia el sentido.
+
+### 3. Devuelve el veredicto
+
+Solo este JSON, sin texto alrededor:
+
+```json
+{"afirmaciones": [
+  {"texto": "Pierde a Guevara, que se opera de una fractura en la cara", "tipo": "baja", "estado": "sin_fuente",
+   "fuente": "Marca 03/12: «será intervenido»; no hay lista ni parte que diga que no juega",
+   "correccion": "Quitarlo o decir que su presencia es duda tras el golpe en la cara"},
+  {"texto": "Ganó 3-1 al Dépor y 1-2 en el Bernabéu", "tipo": "resultado", "estado": "ok",
+   "fuente": "Hechos de referencia: 21/11 3-1 al Deportivo; 28/11 2-1 en el Bernabéu"}
+ ],
+ "resumen": "<una frase: cuántas comprobadas y qué hay que corregir>"}
+```
+
+`tipo`: baja, once, resultado, racha, clasificacion, estadistica, entrenador, arbitro, sancion, declaracion,
+calendario, otro. Si dudas entre `ok` y `sin_fuente`, es `sin_fuente`.

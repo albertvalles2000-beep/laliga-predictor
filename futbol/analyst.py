@@ -171,13 +171,23 @@ def comprobar_bajas(match_id: str, doc: dict) -> list[str]:
     return errores
 
 
-def save(match_id: str, doc: dict) -> str:
+def save(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
     errs = validate(doc)
     if errs:
         raise ValueError("; ".join(errs))
     errs = comprobar_bajas(match_id, doc)
     if errs:
         raise ValueError("No se sella: la previa da bajas que no están confirmadas.\n- " + "\n- ".join(errs))
+    from . import revision
+    ok, motivo = revision.vigente(match_id, doc)
+    if not ok and not sin_revision:
+        raise ValueError("No se sella sin revisión independiente. " + motivo)
+    if ok:
+        print(motivo)
+        doc = {**doc, "revision": revision.huella(doc)}
+    else:
+        print(f"[aviso] Sellada SIN revisión: {sin_revision}")
+        doc = {**doc, "sin_revision": sin_revision}
     try:   # probabilidad del modelo de cada tesis (para comparar después analista frente a modelo)
         from . import thesis_model
         Dm = thesis_model.dists(match_id)

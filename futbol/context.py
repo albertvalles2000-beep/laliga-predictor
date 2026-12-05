@@ -119,6 +119,47 @@ def espn_team_ids(years: range) -> dict[str, str]:
     return ids
 
 
+FIXTURE_LIGAS = {"esp.1": "LALIGA", "esp.2": "LALIGA 2", "esp.copa_del_rey": "Copa del Rey",
+                 "uefa.champions": "UEFA Champions League", "uefa.europa": "UEFA Europa League",
+                 "uefa.europa.conf": "UEFA Conference League"}
+
+
+def _fixtures_pendientes(teams_ids: dict[str, str], rows: list[dict], current_start: int) -> list[dict]:
+    """Partidos aún por jugar de la temporada en curso. El calendario `all/teams/.../schedule` solo trae los jugados:
+    sin esto, antes de un partido «juega en Europa después» y «días hasta el siguiente» salían siempre vacíos (en el
+    entrenamiento, con partidos ya jugados, sí estaban: sesgo entre entrenar y predecir)."""
+    desde = pd.Timestamp(f"{current_start}-07-01")
+    jugadas = {}
+    for r in rows:
+        if r["date"] >= desde:
+            jugadas.setdefault(r["team"], set()).add(r["competition"])
+    out = []
+    now = pd.Timestamp.now(tz="UTC").tz_convert(None)
+    for team, tid in teams_ids.items():
+        comps = " ".join(jugadas.get(team, set())).lower()
+        ligas = [config.ESPN_LEAGUE] + [lg for lg, clave in (("esp.copa_del_rey", "copa del rey"), ("uefa.champions", "champions"),
+                                                            ("uefa.europa", "europa league"), ("uefa.europa.conf", "conference"))
+                                        if clave in comps]
+        for lg in dict.fromkeys(ligas):
+            d = _get(f"{ESPN}/{lg}/teams/{tid}/schedule?fixture=true", f"espn_fix_{lg}_{tid}.json", 6 * 3600, pause=0.2)
+            for e in (d or {}).get("events", []):
+                comp = e["competitions"][0]
+                if ((comp.get("status") or {}).get("type") or {}).get("completed"):
+                    continue
+                fecha = pd.Timestamp(e["date"]).tz_convert(None)
+                if fecha < now - pd.Timedelta(hours=6):
+                    continue
+                me = [c for c in comp["competitors"] if c["team"]["id"] == tid]
+                op = [c for c in comp["competitors"] if c["team"]["id"] != tid]
+                if not me or not op:
+                    continue
+                v = comp.get("venue") or {}
+                out.append({"team": team, "date": fecha, "competition": FIXTURE_LIGAS.get(lg, lg),
+                            "home": me[0].get("homeAway") == "home", "opponent": canonical(op[0]["team"]["displayName"]),
+                            "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")})
+    return out
+
+
 def espn_schedules(teams_ids: dict[str, str], seasons: range, current_start: int) -> pd.DataFrame:
     rows = []
     for team, tid in teams_ids.items():
@@ -136,6 +177,7 @@ def espn_schedules(teams_ids: dict[str, str], seasons: range, current_start: int
                 rows.append({"team": team, "date": pd.Timestamp(e["date"]).tz_convert(None), "competition": lg,
                              "home": me[0].get("homeAway") == "home", "opponent": canonical(op[0]["team"]["displayName"]),
                              "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")})
+    rows += _fixtures_pendientes(teams_ids, rows, current_start)
     df = pd.DataFrame(rows).drop_duplicates(["team", "date"])
     df["official"] = df.competition.isin(OFFICIAL) | df.competition.str.contains("LALIGA|Champions|Europa|Conference|Copa del Rey|Supercopa", case=False, regex=True)
     df["euro"] = df.competition.isin(EURO) | df.competition.str.contains("Champions|Europa|Conference|Super Cup|Club World", case=False, regex=True)
