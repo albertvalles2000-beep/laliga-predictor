@@ -189,7 +189,9 @@ def paquete(match_id: str, doc: dict) -> str:
         out += ["", "### Entrenadores"]
         for t in (L, V):
             e = entrenadores.de(t) or {}
-            out.append(f"- {t}: {e.get('entrenador', 'sin dato')}" + (f" (desde {e['desde']})" if e.get("desde") else ""))
+            est = {"confirmado": "confirmado por la prensa reciente", "prensa": f"según la prensa ({e.get('fuente')}); Wikidata daba a {e.get('antes') or 'nadie'}",
+                   "sin confirmar": "SIN CONFIRMAR: Wikidata lo da, la prensa reciente no lo nombra; compruébalo antes de darlo por bueno"}.get(e.get("estado"), "")
+            out.append(f"- {t}: {e.get('entrenador', 'sin dato')}" + (f" (desde {e['desde']})" if e.get("desde") else "") + (f" — {est}" if est else ""))
     except Exception:
         pass
     try:
