@@ -119,6 +119,13 @@ def espn_team_ids(years: range) -> dict[str, str]:
     return ids
 
 
+def _rival(op: dict, teams_ids: dict[str, str]) -> str:
+    """Rival por id de ESPN (equipo de la liga) o, si no lo es, su nombre de ESPN tal cual: `canonical` confunde a los
+    rivales de Copa y Europa («Atlético Paso» → Atlético de Madrid, «Sporting CP» → Sporting Gijón)."""
+    t = (op or {}).get("team") or {}
+    return {v: k for k, v in teams_ids.items()}.get(t.get("id")) or (t.get("displayName") or "").strip()
+
+
 FIXTURE_LIGAS = {"esp.1": "LALIGA", "esp.2": "LALIGA 2", "esp.copa_del_rey": "Copa del Rey",
                  "uefa.champions": "UEFA Champions League", "uefa.europa": "UEFA Europa League",
                  "uefa.europa.conf": "UEFA Conference League"}
@@ -155,7 +162,7 @@ def _fixtures_pendientes(teams_ids: dict[str, str], rows: list[dict], current_st
                     continue
                 v = comp.get("venue") or {}
                 out.append({"team": team, "date": fecha, "competition": FIXTURE_LIGAS.get(lg, lg),
-                            "home": me[0].get("homeAway") == "home", "opponent": canonical(op[0]["team"]["displayName"]),
+                            "home": me[0].get("homeAway") == "home", "opponent": _rival(op[0], teams_ids),
                             "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")})
     return out
 
@@ -175,7 +182,7 @@ def espn_schedules(teams_ids: dict[str, str], seasons: range, current_start: int
                     continue
                 v = comp.get("venue") or {}
                 rows.append({"team": team, "date": pd.Timestamp(e["date"]).tz_convert(None), "competition": lg,
-                             "home": me[0].get("homeAway") == "home", "opponent": canonical(op[0]["team"]["displayName"]),
+                             "home": me[0].get("homeAway") == "home", "opponent": _rival(op[0], teams_ids),
                              "city": (v.get("address") or {}).get("city"), "country": (v.get("address") or {}).get("country")})
     rows += _fixtures_pendientes(teams_ids, rows, current_start)
     df = pd.DataFrame(rows).drop_duplicates(["team", "date"])

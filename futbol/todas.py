@@ -43,6 +43,16 @@ def ids() -> dict[str, str]:
     return out
 
 
+def rival(op: dict) -> str:
+    """Nombre del rival de un partido de ESPN. Si es un equipo de Primera o Segunda (por su id), el nombre del
+    laboratorio; si no, el de ESPN tal cual. `canonical` busca por trozos del nombre y confundía a los rivales de Copa
+    y de Europa: «Atlético Paso» salía como Atlético de Madrid, «UD Castellonense» como Castellón, «Rayo Majadahonda»
+    como Rayo Vallecano y «Sporting CP» como Sporting Gijón."""
+    t = (op or {}).get("team") or {}
+    por_id = {v: k for k, v in ids().items()}
+    return por_id.get(t.get("id")) or (t.get("displayName") or "").strip()
+
+
 def _comp(name: str) -> str | None:
     for k, v in COMP:
         if k.lower() in (name or "").lower():
@@ -78,7 +88,7 @@ def partidos(team: str) -> pd.DataFrame:
             st = ev.get("seasonType")
             nota = " ".join(n.get("headline") or "" for n in comp.get("notes") or [])
             rows.append({"date": pd.Timestamp(ev["date"]).tz_convert("Europe/Madrid").tz_localize(None), "comp": c,
-                         "home": me[0].get("homeAway") == "home", "rival": canonical(op[0]["team"]["displayName"]),
+                         "home": me[0].get("homeAway") == "home", "rival": rival(op[0]),
                          "gf": gf, "ga": ga, "pf": int(pf) if pf is not None else None, "pa": int(pa) if pa is not None else None,
                          "ronda": (st.get("name") if isinstance(st, dict) else "") or "", "nota": nota.strip(),
                          "yo": me[0]["team"].get("displayName") or ""})
