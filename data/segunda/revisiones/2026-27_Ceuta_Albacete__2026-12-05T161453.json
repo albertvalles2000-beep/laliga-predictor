@@ -1,0 +1,237 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Ceuta tendrá el balón y rematará más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; coherente con el dossier (posesión esperada ~57 %, tiros esperados 17,1 frente a 11,4)"
+    },
+    {
+      "texto": "El Ceuta es colista",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 17:15 (hora peninsular), ya con el Real Sociedad B 2-0 Leganés de hoy: Ceuta 22.º con 5 puntos en 16; el 21.º, Andorra, tiene 11"
+    },
+    {
+      "texto": "El Ceuta encaja con muchísima facilidad / Encaja más de dos goles por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN: 38 goles en contra en 16 partidos (2,4 por partido); dossier: 2,2 en los últimos 10"
+    },
+    {
+      "texto": "El Albacete le dejará la pelota, saldrá rápido y buscará a Álex Rubio",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si se adelanta, [el Albacete] se encierra: su peligro cae casi a la mitad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): «por delante, el Albacete suele echarse atrás y genera un 44 % menos de peligro»"
+    },
+    {
+      "texto": "El partido se decide en el área del Ceuta: el local pone el volumen y el Albacete, las ocasiones buenas",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Ceuta está a más de diez puntos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 17:15 (hora peninsular), ya con el Real Sociedad B 2-0 Leganés de hoy: el 18.º (último puesto de permanencia) es ahora el Real Sociedad B con 16 puntos; el Ceuta tiene 5, a 11. Las «Referencias» del paquete (19.º Cádiz 14, 20.º Real Sociedad B 13) se han quedado viejas"
+    },
+    {
+      "texto": "El Ceuta suma ocho derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (10/10 a 29/11, ocho derrotas de Liga) y base de datos del proyecto (último punto: 1-1 en Castellón el 04/10); El Gol Digital 02/12: «ya acumula ocho derrotas consecutivas»"
+    },
+    {
+      "texto": "Con trece goles en contra en las cinco últimas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-2, 0-3, 0-2, 2-3 y 1-3 (2+3+2+3+3 = 13)"
+    },
+    {
+      "texto": "El miércoles [el Ceuta] cayó también en la Copa ante el Cádiz, en la prórroga (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) Copa, en casa ante el Cádiz 1-2, con gol del Cádiz en el 119'; lo confirma El Gol Digital"
+    },
+    {
+      "texto": "Carlos Hernández está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Carlos Hernández (4); la base de datos da cuatro amarillas en Liga (05/09, 20/09, 04/10, 01/11) y ninguna prensa lo contradice"
+    },
+    {
+      "texto": "El Albacete llega lanzado: cuatro victorias en sus cinco últimos partidos de Liga, la última un 4-0 al Tenerife",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Sabadell 2-1, Leganés 1-3, Celta B 1-0, Burgos 1-0 (derrota) y Tenerife 4-0 el 28/11"
+    },
+    {
+      "texto": "El martes [el Albacete] eliminó a Las Palmas en la Copa (2-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 (martes) Copa, segunda ronda, Albacete 2-1 Las Palmas; su siguiente partido de Copa es Castellón-Albacete el 16/12"
+    },
+    {
+      "texto": "[El Albacete] sigue justo por encima del descenso, con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 17:15 (hora peninsular), ya con el Real Sociedad B 2-0 Leganés de hoy: Albacete 17.º con 16 puntos; 18.º Real Sociedad B con 16 (un partido más) y 19.º Celta B con 15, a un punto. Aviso: el Celta B-Mallorca se juega el domingo a las 14:00, antes del Ceuta-Albacete; si el Celta B puntúa, el Albacete puede saltar al campo empatado a puntos con el descenso"
+    },
+    {
+      "texto": "Los dos jugaron Copa entre semana: el Albacete el martes y el Ceuta el miércoles, con prórroga",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Albacete-Las Palmas y 02/12 Ceuta-Cádiz (gol en el 119'); dossier: descanso Ceuta 4,0 días, Albacete 4,9"
+    },
+    {
+      "texto": "Álex Rubio está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Álex Rubio (4); la base de datos da cuatro amarillas en Liga (22/08, 29/08, 31/10, 07/11) y ninguna prensa lo contradice"
+    },
+    {
+      "texto": "Arbitra Cid Camacho, que saca casi seis tarjetas por partido",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Dossier: árbitro Germán Cid Camacho, 5,7 tarjetas por partido en 67 partidos. ESPN aún no publica árbitro para el partido y no he encontrado la designación en prensa: la única fuente es el dossier"
+    },
+    {
+      "texto": "[El Ceuta] concede ocasiones de mucha calidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG en contra 2,17 por partido en los últimos 5 con unos 13 tiros concedidos (≈0,17 por tiro)"
+    },
+    {
+      "texto": "Rubio, con más de tres tiros por cada 90 minutos, es la referencia del Albacete en el remate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Álex Rubio 3,2 tiros por 90' (tasa ponderada), primero en amenaza del Albacete. En bruto esta temporada lleva 2,8 por 90' (23 tiros en 728 minutos)"
+    },
+    {
+      "texto": "El Albacete tiene el 43 % de la posesión en sus últimos partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 43 % (muy bajo); base de datos: 43,8 % en los últimos 5"
+    },
+    {
+      "texto": "El Ceuta tendrá la pelota y muchos tiros, buena parte de poco peligro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyo en el dossier: 14,9 tiros por partido para 1,38 de xG"
+    },
+    {
+      "texto": "Los dos sacan unos seis córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor Ceuta 6,3, Albacete 5,8"
+    },
+    {
+      "texto": "El Ceuta concede pocos [córners]; el Albacete, bastantes más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: concede córners Ceuta 3,4, Albacete 5,9"
+    },
+    {
+      "texto": "Roberto González recibe casi cuatro faltas por cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Roberto González 3,8 (por 90'); base de datos esta temporada: 20 en 443 minutos (4,1 por 90')"
+    },
+    {
+      "texto": "Kuki Zalazar [recibe] tres [faltas] por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Kuki Zalazar 3,0. Esta temporada son algo más: 58 en 16 partidos (3,6 por partido), siempre titular; «más de tres» sería más exacto, pero no cambia el sentido"
+    },
+    {
+      "texto": "Con este árbitro, habrá amarillas",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si marca primero el Albacete, lo más probable es que gane; por delante se encierra y su peligro cae casi a la mitad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): el Albacete gana 6 de cada 10 veces si marca primero; por delante genera un 44 % menos de peligro"
+    },
+    {
+      "texto": "El Ceuta cargará con tiros y córners [si va por detrás]",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: el Ceuta aprieta cuando pierde, un 21 % más de peligro"
+    },
+    {
+      "texto": "Si marca primero el Ceuta, tendrá mucho ganado, aunque el Albacete empata o remonta en más de cuatro de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): el Albacete empata o remonta en el 44 % de los casos"
+    },
+    {
+      "texto": "Un 0-0 es muy improbable y el primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): sin goles 5 %; primer gol antes del minuto 30 en el 56 % de las simulaciones"
+    },
+    {
+      "texto": "Un Ceuta con el balón y sin pisar el área en la primera media hora anunciaría otra tarde larga",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Los dos llevan tres partidos en dos semanas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Ceuta 23/11, 29/11 y 02/12; Albacete 22/11, 28/11 y 01/12. Dossier: partidos_14_dias 3 y 3"
+    },
+    {
+      "texto": "Si el Albacete rota, puede perder la pegada que le sostiene",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Un gol pronto del Ceuta: por delante se echa atrás; el Albacete tendría el balón y más tiros de los esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro. La consecuencia es lectura"
+    },
+    {
+      "texto": "Tras ocho derrotas seguidas en Liga [del Ceuta]",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mismo dato que arriba: ocho derrotas de Liga del 10/10 al 29/11"
+    },
+    {
+      "texto": "Un Ceuta más replegado tendría menos pelota y menos remates de los que se le suponen",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Tesis 6: un árbitro que saca casi seis [tarjetas] por partido",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Dossier: Cid Camacho 5,7 tarjetas por partido"
+    },
+    {
+      "texto": "Tesis 7: el Ceuta es el equipo más goleado de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 17:15 (hora peninsular), ya con el Real Sociedad B 2-0 Leganés de hoy: Ceuta 38 goles en contra; los siguientes, Andorra 31 y Real Sociedad B 30"
+    },
+    {
+      "texto": "Tesis 1-5 (posesión, tiros y córners del Ceuta, tiros del Albacete, faltas recibidas por Roberto González)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de apoyo en el enunciado; no se comprueban como hechos"
+    }
+  ],
+  "resumen": "39 afirmaciones: 29 ok, 10 de opinión, 0 falsas y 0 sin fuente. Nada que corregir. La clasificación está comprobada con la tabla de ESPN del 05/12 a las 17:15: el Ceuta queda a 11 puntos de la permanencia y el Albacete, 17.º con 16, a un punto del descenso.",
+  "match_id": "2026-27_Ceuta_Albacete",
+  "clase": "previa",
+  "huella": "32dfba27c793ce30036cff39c357eafa82b7a0fa43a4e803e2d280110c82a99e",
+  "hecha": "2026-12-05T16:14:53.510276+00:00"
+}

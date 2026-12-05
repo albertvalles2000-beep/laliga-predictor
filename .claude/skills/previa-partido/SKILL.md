@@ -80,7 +80,15 @@ Pensar con nuestros datos y, además, entender qué está pasando alrededor del 
 
 - **La lectura en tres frases** va arriba del todo («El partido en 30 segundos»). Quién tendrá el balón y dónde se
   jugará; quién generará más peligro y de qué tipo; dónde se decide; qué pasa si se adelanta uno u otro.
-- **La actualidad**: cómo llegan (resultados, racha), bajas y sanciones, once si está confirmado.
+- **La actualidad**: cómo llegan (resultados, racha), bajas y sanciones, once si está confirmado. Tres errores que
+  el revisor encontró en casi todas las previas del 5/12 y que se evitan al escribir:
+  - **Rachas con la competición dicha.** «Cuatro de sus cinco últimos partidos de Liga»: si no se dice, cuenta todo
+    (Copa y Europa incluidas) y el último partido es el último de verdad, no el de Liga.
+  - **Nada en futuro que se juegue antes del partido.** Si hay Copa o Europa entre el sellado y el partido, la previa
+    se re-sella después con el resultado, el descanso real y quién jugó. Los días de descanso salen del dossier.
+  - **Clasificación que no caduque.** Si hay partidos de la jornada antes del nuestro, no se da el puesto exacto ni
+    la distancia en puntos que dependan de ellos: «en puestos de descenso, con 14 puntos», «en la pelea por el playoff».
+  - **Por partido o por 90 minutos.** Las cifras de «Jugadores clave» del dossier son por 90 minutos: se escriben así.
 - **Dónde se decide**: los 2-3 cruces más fuertes del dossier, con su número.
 - **Cómo puede ir**: escenarios por marcador y qué vigilar en directo (con umbral al descanso si lo da el dossier).
 - **Dónde puede fallar**: lo que tumbaría la lectura, en concreto.

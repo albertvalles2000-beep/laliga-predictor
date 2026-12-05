@@ -1,0 +1,282 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal tendrá algo más el balón, en torno al 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada ~54 %; modelo 53,8"
+    },
+    {
+      "texto": "Hará daño por dentro y a balón parado; el partido se decide en los córners y el balón parado del Villarreal y en si la Real aguanta las transiciones",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "La Real también quiere la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 55 % temporada, 53 % últimos (alto)"
+    },
+    {
+      "texto": "La Real llega en plena caída y concede ocasiones de mucha calidad, sobre todo cuando pierde el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: calidad de lo que concede 0,13 (muy alto); tiros que concede al contraataque 0,7 (muy alto); Elo tendencia −64"
+    },
+    {
+      "texto": "Si se adelanta la Real, se repliega y el Villarreal empata o remonta en más de la mitad de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 56 %; por delante la Real genera un 30 % menos"
+    },
+    {
+      "texto": "La Real suma cuatro derrotas seguidas contando la Europa League, las tres últimas de liga ante el Racing, el Sevilla y el Real Madrid",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 Racing 2-3, 26/11 Crystal Palace 1-2, 29/11 Sevilla 2-4, 02/12 Real Madrid 0-4"
+    },
+    {
+      "texto": "0-4 el miércoles en Anoeta, con los cuatro goles en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: goles en 51', 65', 71' y 76'; 02/12/2026 fue miércoles"
+    },
+    {
+      "texto": "Ya ha encajado más goles que el colista",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 02/12: 31 encajados; el colista Málaga 28 (con un partido menos)"
+    },
+    {
+      "texto": "Matarazzo dice no estar preocupado y lo llama el partido más importante de la temporada",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 02/12 (rueda de prensa tras el Madrid): «No, no estoy preocupado… el del Villarreal será el más importante de la temporada»"
+    },
+    {
+      "texto": "Oyarzabal salió en su defensa",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 03/12: Oyarzabal pide seguir confiando en Matarazzo y en su estilo"
+    },
+    {
+      "texto": "Barrenetxea, Yangel Herrera y Odriozola son baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 04/12 (convocatoria de la Real para Villarreal): «Las únicas bajas serán las de Odriozola, Barrenetxea y Yangel Herrera, por lesión»"
+    },
+    {
+      "texto": "Rupérez y Folgado son duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Mundo Deportivo 04/12 (convocatoria de la Real para Villarreal) y Marca 04/12: la lista ya está dada. Folgado va convocado como tercer portero (viene del Sanse); Rupérez no está en la lista ni figura entre las bajas del primer equipo (las únicas son Odriozola, Barrenetxea y Herrera). Ninguna fuente los da como duda",
+      "correccion": "Quitar la frase. Si se quiere, decir que Matarazzo completa la lista de 24 con tres del Sanse: Dani Díaz, Lebarbier y el portero Folgado"
+    },
+    {
+      "texto": "Óskarsson y Héctor Fort deberían estar disponibles",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 04/12 (convocatoria de la Real para Villarreal) y Marca 04/12: los dos en la lista; Óskarsson vuelve tras perderse el Madrid por lesión (apunta a suplente). Fort fue titular ante el Madrid. Se puede afirmar sin condicional: están convocados"
+    },
+    {
+      "texto": "Zubeldia se ha recuperado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 30/11 y 01/12: baja por enfermedad ante el Sevilla, volvió a entrenar; jugó 31' ante el Madrid y está en la lista (MD 04/12)"
+    },
+    {
+      "texto": "Aramburu vuelve tras cumplir sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca y Mundo Deportivo 04/12: baja ante el Madrid por acumulación de amarillas, vuelve a la lista y apunta a titular"
+    },
+    {
+      "texto": "La Real juega con menos de tres días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 2,98 días (jugó el miércoles 02/12). Ojo: el Villarreal tampoco llega a tres (2,90; jugó en Sestao el miércoles)"
+    },
+    {
+      "texto": "El Villarreal ganó 1-2 en Balaídos el domingo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 (domingo) Celta 1-2 Villarreal"
+    },
+    {
+      "texto": "Pasó la Copa el miércoles en Sestao (1-2) con un once de rotación: Luiz Júnior en la portería y doblete de Ayoze",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y Mundo Deportivo 02/12: goles de Ayoze 29' y 45'; solo repitieron Costa y Comesaña; Luiz Júnior bajo palos"
+    },
+    {
+      "texto": "Gulácsi vuelve",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): titular en las diez últimas jornadas de liga, también en Vigo; descansó en Copa. Iñigo 04/12: «todos están disponibles». Es once probable, no confirmado"
+    },
+    {
+      "texto": "Diatta y Saliba son baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 24/11 (Saliba operado del tobillo el 25/11), Marca 27/11 («las lesiones de Saliba y Diatta») y previa de Marca 04/12: «Iñigo no recupera a ninguno de los lesionados». No hay lista oficial del Villarreal"
+    },
+    {
+      "texto": "Foyth y Akhomach aún no están listos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Iñigo Pérez, Marca 04/12: «Juan e Ilias empiezan a formar parte del trabajo con el grupo, pero todavía no estarán disponibles para mañana»"
+    },
+    {
+      "texto": "Renato Veiga es duda tras una hiperextensión de rodilla sin lesión grave",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "El diagnóstico es correcto (Marca 30/11: hiperextensión de la rodilla derecha, sin lesión grave), pero no es duda: Marca 30/11 «no estará presente… ante la Real Sociedad»; Iñigo 04/12, preguntado por si recupera a alguien: «Con Renato hay que esperar un poco más… todavía tiene un poco de inflamación»; previa de Marca 04/12: «Iñigo no recupera a ninguno de los lesionados». El once probable del dossier aún lo incluye",
+      "correccion": "Escribir que Renato Veiga es baja (hiperextensión de rodilla sin lesión grave, aún con inflamación) y revisar el once probable: el Villarreal juega sin su central zurdo"
+    },
+    {
+      "texto": "Pau Navarro vuelve de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): roja en Barcelona el 22/11; no jugó en Vigo el 29/11"
+    },
+    {
+      "texto": "Comesaña está a una amarilla del ciclo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Santi Comesaña apercibido (4 amarillas)"
+    },
+    {
+      "texto": "El Villarreal saca 6,2 córners por partido y la Real concede 5,4; se le esperan unos 6,8, cuando lo normal para un local es 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado (en la media de temporada la Real concede 6,2; el 5,4 es el dato del cruce)"
+    },
+    {
+      "texto": "El balón parado del Villarreal vale 0,30 goles esperados por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,30 (alto)"
+    },
+    {
+      "texto": "La Real concede 1,8 remates a balón parado por partido y en ataque apenas saca rédito de ellos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado que concede 1,8 (alto); xG propio a balón parado 0,12 (muy bajo)"
+    },
+    {
+      "texto": "Cada tiro que permite la Real vale 0,13 goles, de lo más alto de Primera, y concede 0,7 contras por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: calidad de lo que concede 0,13 (muy alto); tiros que concede al contraataque 0,7 (muy alto)"
+    },
+    {
+      "texto": "El Villarreal, con 0,13 por tiro, es de los que mejor aprovecha sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier: 0,13 es la calidad de las ocasiones que genera (xG por tiro, muy alto), no el acierto. En acierto está por debajo: goles frente a xG −1,8 y eficacia 0,29 (Real 0,37)",
+      "correccion": "«El Villarreal genera ocasiones de mucha calidad (0,13 por tiro, de lo más alto), aunque marca menos de lo que valen (−1,8 goles frente a xG)»"
+    },
+    {
+      "texto": "El Villarreal tirará unas 17 veces y la Real unas 12",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 17,2-17,5 y 12,3-12,4"
+    },
+    {
+      "texto": "52 % Villarreal, 22 % empate, 26 % Real; más de 2,5 goles 67 %; marcan los dos 68 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado"
+    },
+    {
+      "texto": "Marca primero el Villarreal (58 %): gana 7 de cada 10 veces; la Real empata o remonta en el 29 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Marca primero la Real (39 %): se echa atrás y genera un 30 % menos de peligro; el Villarreal empata o remonta en el 56 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 es casi imposible (2 %); el primer gol suele llegar antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 2 %; antes del 30' en el 62 % de las simulaciones"
+    },
+    {
+      "texto": "Si el Villarreal llega al descanso con tres o más córners, su plan funciona",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, qué vigilar: córners del Villarreal, 3 o más al descanso"
+    },
+    {
+      "texto": "Los tiros lejanos de la Real son cuatro de cada diez de los suyos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 41 %"
+    },
+    {
+      "texto": "Un equipo herido, con el entrenador señalado, puede salir con un plan más conservador",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "La Real jugó el miércoles con sus titulares y el Villarreal rotó en la Copa",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "La Real también rotó. Marca 02/12: seis novedades en el once ante el Madrid (Fort, Aihen, Turrientes, Ochieng, Marín, Oyarzabal), «siguiendo con las rotaciones». Base de datos (ESPN): Sergio Gómez, Guedes y Zubeldia jugaron 31' de suplentes; Gorrotxategi y Kubo no jugaron; Aramburu sancionado y Óskarsson lesionado. Lo del Villarreal sí es cierto",
+      "correccion": "«Los dos jugaron el miércoles y los dos rotaron: la Real hizo seis cambios ante el Madrid y recupera frescos a Aramburu, Sergio Gómez, Gorrotxategi y Guedes; el Villarreal solo repitió a Costa y Comesaña en Sestao». Tal como está, el argumento de que la Real llega más cargada no se sostiene"
+    },
+    {
+      "texto": "La Real marca más de lo que valen sus ocasiones (Oyarzabal y Óskarsson)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG marcados +3,4; Óskarsson 0,54 y Oyarzabal 0,39 goles/90. Ojo: Oyarzabal no marca desde el 18/10 (MD 05/12) y Óskarsson apunta a suplente"
+    },
+    {
+      "texto": "Veiga. Si no llega, el Villarreal pierde a su central zurdo y la salida de balón se resiente",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Veiga es central zurdo (dossier: CD-L) y el jugador con más minutos (Marca 29/11), pero la prensa lo da por baja, no por duda (ver la afirmación de la actualidad)",
+      "correccion": "Reescribir sin condicional: el Villarreal juega sin Veiga, su central zurdo y el jugador con más minutos"
+    },
+    {
+      "texto": "Tesis 1: el Villarreal sacará al menos un remate a balón parado (0,77)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_balon_parado_local ≥1: 80 %"
+    },
+    {
+      "texto": "Tesis 2: la Real rematará de cabeza como mucho una vez (0,60)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_visitante ≥2: 39 %"
+    },
+    {
+      "texto": "Tesis 3: al menos 1,5 xG del Villarreal ante una defensa que concede ocasiones de mucha calidad (0,62)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xg_local 2,19; calidad de lo que concede la Real 0,13 (muy alto)"
+    },
+    {
+      "texto": "Tesis 4: al menos seis córners del Villarreal, aunque si se adelanta pronto bajará ese volumen (0,60)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: corners_local ≥6: 61-64 %; lección del cuaderno 29/11"
+    },
+    {
+      "texto": "Tesis 5 y 6: marcarán los dos (0,66) y habrá al menos tres goles en La Cerámica (0,64)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 68 %; goles_total ≥3: 66 %"
+    }
+  ],
+  "resumen": "45 afirmaciones: 37 ok, 3 opinión, 5 falsas y 0 sin fuente. Hay que corregir: Rupérez y Folgado no son duda (Folgado va convocado y Rupérez no está en la lista ya publicada); Renato Veiga es baja, no duda (dos frases); la Real no jugó el miércoles con sus titulares (hizo seis cambios); y el 0,13 por tiro del Villarreal es calidad de ocasión, no acierto (marca 1,8 goles menos de lo que generan).",
+  "match_id": "2026-27_Villarreal_RealSociedad",
+  "clase": "previa",
+  "huella": "ad3e202afbfb3a7fd817dd0cda2897cef79f1ada99bafd734e1522864d92493c",
+  "hecha": "2026-12-05T16:05:41.134345+00:00"
+}

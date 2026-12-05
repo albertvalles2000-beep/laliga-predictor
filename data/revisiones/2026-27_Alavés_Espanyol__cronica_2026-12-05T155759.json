@@ -1,0 +1,231 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Alavés era favorito (47 %, por un 28 % del empate)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Alavés 47 % · empate 28 % · Espanyol 25 %"
+    },
+    {
+      "texto": "Esperábamos un partido de pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «Se esperan pocos goles, unos dos entre los dos»; tesis 7 (goles_total <= 2)"
+    },
+    {
+      "texto": "Esperábamos al Alavés con menos balón que el Espanyol",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «dejará el balón al Espanyol»; tesis 2 (posesion_local <= 50); lectura: posesión de Alavés ~45 %"
+    },
+    {
+      "texto": "Esperábamos al Alavés buscando el área perica por arriba y a balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El partido se decide por arriba en el área perica», «buscará el área con centros»; tesis 1 (remates de cabeza) y tesis 4 (tiro a balón parado)"
+    },
+    {
+      "texto": "2-2 en Mendizorroza",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Alavés 2 - 2 Espanyol; Mundo Deportivo («Alavés - Espanyol, en imágenes»): Estadio de Mendizorroza"
+    },
+    {
+      "texto": "Hubo un penalti en cada extremo del partido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 11' Penalty - Scored (Boyé) y 90'+4' Penalty - Scored (Toni Martínez)"
+    },
+    {
+      "texto": "Boyé transformó el penalti en el 11'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 11' Penalty - Scored, Lucas Boyé, Alaves 1, Espanyol 0"
+    },
+    {
+      "texto": "Toni Martínez empató (de penalti) en el 90+4",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+4' Penalty - Scored, Toni Martínez, Alaves 2, Espanyol 2"
+    },
+    {
+      "texto": "El penalti del empate llegó después de la roja a El Hilali",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+3' Red Card, Omar El Hilali; el penalti se transforma en el 90'+4'. Narración: 90'+2' «Penalty conceded by Omar El Hilali»"
+    },
+    {
+      "texto": "Riedel empató de cabeza en el 43' tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 43' Goal - Header, Clemens Riedel, «following a corner», Alaves 1, Espanyol 1"
+    },
+    {
+      "texto": "Roberto Fernández puso el 1-2 en el 76'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 76' Goal, Roberto Fernández, Alaves 1, Espanyol 2"
+    },
+    {
+      "texto": "Antes del descanso le anularon a Roberto otro gol por mano, detectada por el chip del balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Marca 04/12: «El chip del balón conectado detecta la mano de Roberto y anula su gol contra el Alavés — El Espanyol se marchó molesto a los vestuarios después de que el 1-2 no subiera al marcador»; narración: 45' «Handball by Roberto Fernández (Espanyol)»"
+    },
+    {
+      "texto": "El Alavés tuvo el 44 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 44 %"
+    },
+    {
+      "texto": "El Alavés tiró 19 veces, 5 entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 15 · a puerta 5 / 4"
+    },
+    {
+      "texto": "El Espanyol tiró 15 veces, 4 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 15 · a puerta 5 / 4"
+    },
+    {
+      "texto": "Se cumplió cómo atacaba el Alavés: menos balón y mucho volumen (19 tiros)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 44; tesis 5 [acierto] real 19; lectura: ✓ posesión y ✓ tiros de Alavés"
+    },
+    {
+      "texto": "El Alavés remató tres veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 3.0; narración: cabezazos de Denis Suárez (81'), Guevara (90'+2') y Mariano Díaz (90'+11')"
+    },
+    {
+      "texto": "El Alavés tuvo ocasiones a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 1.0; narración: Blanco 45'+3' «following a corner» y Guevara 90'+2' «following a set piece situation»"
+    },
+    {
+      "texto": "Del Espanyol esperábamos unos 10 tiros y poca llegada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros de Espanyol ~10,1; previa: «tendrá algo más la pelota, pero llega poco»"
+    },
+    {
+      "texto": "Falló la lectura del Espanyol: tiró 15 veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Tiros de Espanyol ~10,1 · real 15.0"
+    },
+    {
+      "texto": "El marcador no explica los 15 tiros del Espanyol",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en el reparto de tiros por marcador, comprobado aparte"
+    },
+    {
+      "texto": "Solo cuatro de los tiros del Espanyol llegaron mientras perdía",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración jugada a jugada, con 1-0 (11'-43'): Santiago 18', Pere Milla 34', Javi Hernández 43' y el gol de Riedel 43'"
+    },
+    {
+      "texto": "Nueve tiros del Espanyol fueron con empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: uno con 0-0 (Javi Hernández 4') y ocho con 1-1 (Roberto 45', Dolan 45'+5', Riedel 56', Roberto 59', Milla 61', Santiago 61', Javi Hernández 62' y el gol de Roberto 76'); los dos restantes, con 1-2 (83' y 89')"
+    },
+    {
+      "texto": "Los goles se fueron a cuatro con dos penaltis, uno de ellos en el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Marcador 2-2; cronología: penaltis en 11' y 90'+4'"
+    },
+    {
+      "texto": "El único contragolpe perico fue un cabezazo alto de Roberto en el 45'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 3: real 1.0; narración: 45' «Roberto Fernández (Espanyol) header from the centre of the box is just a bit too high. Assisted by Alejandro Santiago with a cross following a fast break», único «fast break» del partido. Aviso: en la narración ese remate va un segundo antes de la mano de Roberto (45'), la del gol anulado; puede ser la misma jugada"
+    },
+    {
+      "texto": "Lesión de Boyé (20')",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Mariano Díaz replaces Lucas Boyé because of an injury"
+    },
+    {
+      "texto": "Lesión de Moscardo (33')",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 33' Pol Lozano replaces Gabriel Moscardo because of an injury; Marca: «Moscardo se marcha entre lágrimas»"
+    },
+    {
+      "texto": "Las lesiones no cambiaron el guion",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "La lectura del Alavés aguantó y la del Espanyol se quedó corta; el marcador lo movieron los penaltis",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; los hechos en que se apoya (tesis del Alavés cumplidas, 15 tiros del Espanyol, dos goles de penalti) están comprobados aparte"
+    },
+    {
+      "texto": "Acertamos: el Alavés con menos balón (44 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 44.0; lectura ✓ posesión de Alavés"
+    },
+    {
+      "texto": "Acertamos: volumen del Alavés, 19 tiros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] real 19.0; lectura ✓ tiros de Alavés"
+    },
+    {
+      "texto": "Acertamos: remates de cabeza (3) y balón parado del Alavés",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 3.0 y tesis 4 [acierto] real 1.0"
+    },
+    {
+      "texto": "Acertamos: el Alavés tira más que el Espanyol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Alavés tira más que Espanyol · real 19-15"
+    },
+    {
+      "texto": "Fallamos: pocos goles; hubo cuatro, dos de penalti",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo] goles_total <= 2 · real 4.0; cronología: penaltis en 11' y 90'+4'"
+    },
+    {
+      "texto": "Fallamos: unos 10 tiros del Espanyol; fueron 15",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Tiros de Espanyol ~10,1 · real 15.0"
+    },
+    {
+      "texto": "Fallamos: el Espanyol no pasaría de tres tiros a puerta; hizo cuatro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] tiros_puerta_visitante <= 3 · real 4.0; estadística oficial: a puerta 5 / 4"
+    },
+    {
+      "texto": "Fallamos: ningún contragolpe del Espanyol; tuvo uno, en el 45'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo] tiros_contraataque_visitante <= 0 · real 1.0; narración: 45' «following a fast break»"
+    }
+  ],
+  "resumen": "37 afirmaciones: 34 comprobadas y 3 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir. Aviso que no bloquea: el «cabezazo alto» de Roberto al contragolpe (45') aparece en la narración un segundo antes de su mano, la del gol anulado, y puede ser la misma jugada.",
+  "match_id": "2026-27_Alavés_Espanyol",
+  "clase": "cronica",
+  "huella": "df57ce28d472243b20e113287464a2ce3f53720d2ddc276af1a6095f8749c1ce",
+  "hecha": "2026-12-05T15:57:59.220552+00:00"
+}

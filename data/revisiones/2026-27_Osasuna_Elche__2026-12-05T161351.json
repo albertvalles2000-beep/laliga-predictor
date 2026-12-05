@@ -1,0 +1,353 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Elche tendrá algo más el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada de Osasuna ~46 % (posesion_local media 45,5); Elche 52 % de media"
+    },
+    {
+      "texto": "Osasuna llegará más, con unos 15 tiros por 10",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 15,3 / 10,3 (guion 15,1 / 10,4)"
+    },
+    {
+      "texto": "a base de centros y de Budimir",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (apoyada en centros 21,3 y Budimir 0,57 goles/90 del dossier)"
+    },
+    {
+      "texto": "El Elche defiende con la línea muy adelantada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,6 (muy alto)"
+    },
+    {
+      "texto": "le cuesta pisar el área rival, así que buena parte de sus remates saldrán desde fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 63 % de tiros desde dentro del área, 37 % desde fuera (alto); cruce «le cuesta pisar el área»"
+    },
+    {
+      "texto": "Osasuna es favorito con un 49 % de opciones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 49 / 25 / 26"
+    },
+    {
+      "texto": "si marca primero gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Osasuna gana 7 de cada 10 veces»"
+    },
+    {
+      "texto": "si se adelanta el Elche, Osasuna empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «empata o remonta casi la mitad de las veces (51 %)»"
+    },
+    {
+      "texto": "Osasuna es duodécimo",
+      "tipo": "clasificacion",
+      "estado": "falso",
+      "fuente": "Clasificación oficial del paquete (manda sobre la calculada): Osasuna 13.º con 16 pts en 14. Confirmado en ESPN el 05/12: 12.º Espanyol 17 (15 partidos), 13.º Osasuna 16",
+      "correccion": "Osasuna es decimotercero, con 16 puntos"
+    },
+    {
+      "texto": "[Osasuna] con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 16 pts en 14"
+    },
+    {
+      "texto": "cuatro por encima del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 18.º Levante 12 pts; dossier: puntos_sobre_descenso 4. ESPN 05/12 lo mantiene"
+    },
+    {
+      "texto": "Ha ganado uno de sus cinco últimos partidos (1-0 al Málaga)",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia (todas las competiciones): sus cinco últimos son 02/11 Deportivo 1-2 P, 07/11 Athletic 1-1 E, 22/11 Málaga 1-0 G, 29/11 Valencia 1-1 E y 03/12 Copa Amorebieta 0-3 G: dos victorias. Solo vale si se cuenta la Liga (P, P, E, G, E)",
+      "correccion": "«Ha ganado uno de sus cinco últimos partidos de Liga (1-0 al Málaga)»; añadir que el jueves ganó 0-3 en Amorebieta en Copa"
+    },
+    {
+      "texto": "viene de empatar en Mestalla (1-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 Liga, fuera ante Valencia 1-1. Nota: es su último partido de Liga; el último jugado es ya la Copa del 03/12"
+    },
+    {
+      "texto": "Juega la Copa este jueves por la noche en Amorebieta",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: 03/12 Copa, fuera ante Amorebieta 3-0 G; Mundo Deportivo 03/12 «0-3: Osasuna no se 'despeina' ante el Amorebieta». El partido ya se jugó",
+      "correccion": "«Jugó la Copa el jueves por la noche en Amorebieta y ganó 0-3 (Del Castillo, Torró y Raúl García)», en pasado"
+    },
+    {
+      "texto": "llegará al domingo con menos de tres días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "ESPN, ficha del Amorebieta 0-3 Osasuna del 03/12 (site.api.espn.com, evento 401936418; inicio 20:00Z = 21:00 hora española); el Osasuna-Elche es el domingo 06/12 a las 14:00 (próximos partidos del paquete): unas 65 horas entre un inicio y otro"
+    },
+    {
+      "texto": "Arrasate tendrá que decidir cuántos titulares deja en Pamplona",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "ESPN, ficha del Amorebieta 0-3 Osasuna del 03/12 (site.api.espn.com, evento 401936418; inicio 20:00Z = 21:00 hora española): la decisión ya está tomada. Del once habitual solo fue titular Catena; Rubén García y Dubasin entraron en el 65'; Budimir, Moro, Moncayola, Moi Gómez, Aimar y Sergio Herrera se quedaron en el banquillo sin jugar. Barja fue titular y jugó 65'",
+      "correccion": "Contarlo en pasado: Arrasate rotó casi todo el once en Amorebieta (solo repitió Catena; Budimir, Moro y Moncayola no jugaron)"
+    },
+    {
+      "texto": "Arrasate [es el entrenador de Osasuna]",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Jagoba Arrasate, desde 12/10/2026"
+    },
+    {
+      "texto": "El Elche es penúltimo, con 11 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 19.º, 11 pts en 14 (ESPN 05/12 igual)"
+    },
+    {
+      "texto": "no gana desde finales de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: últimas victorias 24/10 (0-3 al Rayo) y 27/10 (Copa); después P, P, E, P y P en Copa"
+    },
+    {
+      "texto": "El martes cayó en Cartagena, en la prórroga (4-3), después de ir ganando 0-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa en Cartagena 3-4; goles 9', 35', 40' del Elche y 4-3 en el 108'; Mundo Deportivo 01/12"
+    },
+    {
+      "texto": "con un once de suplentes",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, ficha del Cartagena 4-3 Elche del 01/12 (site.api.espn.com, evento 401936408): titulares Iturbe, Bigas, Lomónaco, Josan, Barzic, Aguado, Morente, Houary, Ponce, Diangana y Buonanotte; ninguno fue titular ante el Atlético el 28/11 (ESPN 401882793)"
+    },
+    {
+      "texto": "Anselmi habló de un partido «vergonzoso»",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 01/12: Anselmi: «El partido termina siendo vergonzoso»; Mundo Deportivo 02/12: «vergonzoso y decepcionante»"
+    },
+    {
+      "texto": "La parte buena para él es que sus titulares no juegan desde el sábado 28",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "ESPN, ficha del Cartagena 4-3 Elche del 01/12 (site.api.espn.com, evento 401936408): tres titulares del 28/11 ante el Atlético jugaron en Cartagena: Cepeda entró en el 75', Gonzalo Villar en el 81' y Morcillo en el 92', y los tres jugaron la prórroga. Los otros ocho (Dituro, Chust, Redondo, Revivo, Sangaré, Neto, Fer Niño, Valera) no jugaron. El 28/11 sí fue sábado",
+      "correccion": "«la mayoría de sus titulares no juega desde el sábado 28; Cepeda, Villar y Morcillo entraron en Cartagena y jugaron la prórroga»"
+    },
+    {
+      "texto": "Lemar, que no fue titular ante el Atlético",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, ficha del Elche 2-3 Atlético (401882793): Lemar no está ni entre los suplentes; Alicante Plaza 26/11: «causará baja» por una sobrecarga en el bíceps femoral. Nota: no es que fuera suplente, se perdió el partido (y el de Cartagena) por lesión; sería más exacto decirlo así"
+    },
+    {
+      "texto": "Lemar […] es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Rueda de prensa de Anselmi del 04/12: «Thomas, veremos si puede estar, aunque sea en la convocatoria» (Alicante Plaza 04/12: «continúa siendo duda para la visita a El Sadar»; Comuniate y Jornada Perfecta 04/12)"
+    },
+    {
+      "texto": "Villar y Redondo están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: apercibidos Gonzalo Villar (4) y Federico Redondo (4); la prensa consultada no dice otra cosa"
+    },
+    {
+      "texto": "igual que Barja en Osasuna",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: apercibido Enrique Barja (4)"
+    },
+    {
+      "texto": "[Osasuna] Es de los equipos que más centran, 21 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros por partido 21,3 (muy alto); estilo 21,5"
+    },
+    {
+      "texto": "el 36 % de sus ocasiones nacen de un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 36 % (muy alto)"
+    },
+    {
+      "texto": "Budimir suma 0,57 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Ante Budimir 0,57 goles/90"
+    },
+    {
+      "texto": "Se esperan unos 2,6 remates de cabeza de Osasuna",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local media 2,6"
+    },
+    {
+      "texto": "[El Elche] Provoca 3,6 fueras de juego por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,6 (muy alto)"
+    },
+    {
+      "texto": "Osasuna juega en largo más que casi nadie (17 % de balones largos)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: juego directo 17 % (muy alto)"
+    },
+    {
+      "texto": "buscará la espalda de los centrales. Ahí puede encontrar ocasiones, y también caer muchas veces en fuera de juego",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "[Elche] Su posesión ronda el 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 52 %"
+    },
+    {
+      "texto": "solo el 63 % de sus tiros salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 63 %"
+    },
+    {
+      "texto": "Contra un Osasuna replegado, la pelota le servirá de poco si no encuentra a Fer Niño cerca de la portería",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (Fer Niño es el delantero del once probable del dossier y fue titular el 28/11)"
+    },
+    {
+      "texto": "Si marca primero Osasuna (60 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero Osasuna 60 %"
+    },
+    {
+      "texto": "suele echarse atrás y su peligro baja una cuarta parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «genera un 27 % menos de peligro» (redondeo razonable)"
+    },
+    {
+      "texto": "El Elche, por detrás, aprieta un 21 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «un 21 % más de peligro»"
+    },
+    {
+      "texto": "Si marca primero el Elche (34 %), Osasuna empata o remonta en el 51 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 34 % y 51 %"
+    },
+    {
+      "texto": "En casa y por detrás, Osasuna acumula centros y córners",
+      "tipo": "estadistica",
+      "estado": "sin_fuente",
+      "fuente": "El dossier solo da tiros según el marcador (perdiendo 13,8 por 90, empatando 9,9); no hay centros ni córners por marcador ni por casa/fuera",
+      "correccion": "Quitarlo o decir lo que sí está: «por detrás, Osasuna tira más (13,8 tiros por 90 frente a 9,9 con empate)»"
+    },
+    {
+      "texto": "El 0-0 final es improbable (6 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %"
+    },
+    {
+      "texto": "en una de cada cuatro simulaciones el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 25 %"
+    },
+    {
+      "texto": "Qué vigilar: los tiros lejanos del Elche y cuántas veces cae Osasuna en fuera de juego en la primera media hora. Si Osasuna apenas bota córners en la primera parte, el partido va por el camino del Elche",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "La Copa del jueves. Si Arrasate no rota en Amorebieta, o el partido se va a la prórroga, Osasuna llegará cargado al domingo a mediodía",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "ESPN, ficha del Amorebieta 0-3 Osasuna del 03/12 (site.api.espn.com, evento 401936418; inicio 20:00Z = 21:00 hora española): el partido ya se jugó, acabó 0-3 en 90 minutos (sin prórroga) y Arrasate rotó: solo Catena repitió del once habitual; Rubén García y Dubasin jugaron 25 minutos; Budimir, Moro y Moncayola no jugaron",
+      "correccion": "Reescribir en pasado: Osasuna resolvió en 90 minutos y con rotaciones; el riesgo que queda es el descanso corto (jueves 21:00 – domingo 14:00) de los que jugaron (Catena, Barja 65')"
+    },
+    {
+      "texto": "frente a un Elche cuyos titulares llevan ocho días sin competir",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "ESPN, ficha del Cartagena 4-3 Elche del 01/12 (site.api.espn.com, evento 401936408): Cepeda (desde el 75'), Villar (desde el 81') y Morcillo (desde el 92') jugaron en Cartagena, prórroga incluida. La cuenta de ocho días (28/11 a 06/12) sí vale para los otros ocho titulares",
+      "correccion": "«un Elche con ocho de sus titulares sin competir desde hace ocho días» o «la mayoría de sus titulares»"
+    },
+    {
+      "texto": "La eliminación en Cartagena",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 01/12: «echa al Elche de la Copa»; Relevo 02/12"
+    },
+    {
+      "texto": "el 78 % de sus faltas las hace en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 78 % (alto)"
+    },
+    {
+      "texto": "Osasuna, que acierta solo el 79 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 79 % (bajo)"
+    },
+    {
+      "texto": "[Osasuna] Ha marcado 5,6 goles menos de lo que dan sus ocasiones en sus últimos 19 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG en sus 19 partidos con narración: marcados −5,6"
+    },
+    {
+      "texto": "La eliminación en Cartagena puede hundirlo o servir de sacudida […] Si sigue así, el volumen de tiros no se traducirá en goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 2: el Elche adelanta la línea como pocos (3,6 fueras de juego provocados por partido)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,6 (muy alto)"
+    },
+    {
+      "texto": "Tesis 3: El Elche tendrá más el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 45,5"
+    },
+    {
+      "texto": "Tesis 5: si se adelanta pronto su volumen baja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante Osasuna se echa atrás y genera un 27 % menos de peligro; tiros ganando 11,3 por 90 frente a 12,1 de media"
+    },
+    {
+      "texto": "Tesis 1, 4, 6 y 7 (cabezazos, balón parado, gol de Osasuna, dos goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de hecho añadido; parten de los números del dossier (68 %, 79 %, 79 %, 74 %)"
+    }
+  ],
+  "resumen": "50 afirmaciones de hecho comprobadas (42 ok, 7 falsas, 1 sin fuente; 6 opiniones aparte): hay que corregir el puesto de Osasuna (13.º, no 12.º), pasar a pasado todo lo de la Copa de Osasuna (ya jugó el jueves: 0-3 en Amorebieta, sin prórroga y con rotaciones, así que ya no vale «una victoria en cinco partidos» ni el riesgo «si no rota»), matizar que tres titulares del Elche (Cepeda, Villar y Morcillo) sí jugaron en Cartagena, y quitar o apoyar en datos «acumula centros y córners»; fuera del texto, la prensa del 04/12 da a Moi Gómez baja en Osasuna (ya hay lista de 22) y a Buonanotte sancionado en el Elche.",
+  "match_id": "2026-27_Osasuna_Elche",
+  "clase": "previa",
+  "huella": "f2bf0c95601a929f9e30055494299866fb491c8655a229ec3515556d588d1d0c",
+  "hecha": "2026-12-05T16:13:51.379820+00:00"
+}

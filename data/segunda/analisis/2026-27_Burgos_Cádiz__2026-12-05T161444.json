@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nNinguno de los dos vive de tener el balón, pero el Burgos lo tendrá algo más por jugar en casa. Llevará el partido al área del Cádiz, que es de las que más tiros conceden de la liga. El local rematará bastante más y le sacará ventaja a balón parado; el Cádiz dependerá de Izeta y de lo poco que llegue. Si marca primero el Burgos, lo normal es que lo cierre.\n\n## La actualidad\nEl Burgos suma 27 puntos, en la pelea por el playoff, y viene de dos golpes seguidos: 3-0 en Eibar en la Liga y 5-0 en Zaragoza en la Copa el jueves. En casa solo ha cedido un empate en sus tres últimos partidos, ante el Castellón. Llega con cuatro días de descanso. No tendrá a Vilarrasa, sancionado por una roja; Luengo, Dadie, Galdames y Gragera están apercibidos.\n\nEl Cádiz está en puestos de descenso, con 14 puntos, y ha perdido tres de sus cinco últimos partidos de Liga. El miércoles pasó la ronda de Copa en Ceuta tras una prórroga (1-2). Zárate, García Pascual y Damián Rodríguez están apercibidos.\n\n## Dónde se decide\n- **El área del Cádiz.** Concede casi 16 tiros por partido, de lo peor de la liga. El Burgos rondará los 16 remates.\n- **El balón parado.** El Burgos sacará unos seis córners. El Cádiz es de los que menos fuerzan de la categoría.\n- **Alex Fores contra Izeta.** Fores remata casi tres veces por partido y marca casi medio gol por 90 minutos. Izeta es la principal amenaza del Cádiz.\n\n## Cómo puede ir\n- **Si marca primero el Burgos**, gana ocho de cada diez veces. Por delante baja el ritmo y el Cádiz apretará algo más.\n- **Si marca primero el Cádiz**, ni así sería favorito: se encierra y el Burgos empata o remonta más de la mitad de las veces.\n- El primer gol suele llegar pronto: antes de la media hora en más de la mitad de las simulaciones. Si el Burgos no ha sacado un córner en la primera media hora, no estará encerrando al Cádiz.\n\n## Dónde puede fallar\n- **Los golpes de la semana.** El Burgos encajó tres goles en Eibar y cinco en Zaragoza. Si repite esa fragilidad, el Cádiz puede castigarle con muy poco.\n- **Un Cádiz que se cierre.** Si espera atrás y saca el partido del área, el volumen local quedará en tiros de lejos.\n- **Un partido lento.** Los dos tienen poca posesión. Si el partido se embarra, el volumen local se quedará lejos de lo esperado.\n",
+  "tesis": [
+    {
+      "texto": "El Burgos tendrá al menos el 47 % del balón, aunque ninguno de los dos vive de tenerlo",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.72,
+      "p_modelo": 0.8325
+    },
+    {
+      "texto": "El Burgos rematará al menos 13 veces ante un Cádiz que concede casi 16 tiros por partido",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.74,
+      "p_modelo": 0.7387
+    },
+    {
+      "texto": "El Burgos sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.73,
+      "p_modelo": 0.6963
+    },
+    {
+      "texto": "El Cádiz sacará como mucho 4 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.66,
+      "p_modelo": 0.6099
+    },
+    {
+      "texto": "El Cádiz rematará como mucho 12 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.65,
+      "p_modelo": 0.6122
+    },
+    {
+      "texto": "Ganará el Burgos",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.56,
+      "p_modelo": 0.5677
+    }
+  ],
+  "revision": "addc4033afd2887ee38c47cdae5cb40ed240c432f34a9edcccc747c0b4c27f53",
+  "match_id": "2026-27_Burgos_Cádiz",
+  "created_at": "2026-12-05T16:14:44.345388+00:00",
+  "sha256": "f2af0aaf9658ea9fcd0464e4114232150d7f303727a5d23f8387aaa18e3b088f"
+}

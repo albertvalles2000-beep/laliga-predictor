@@ -1,0 +1,293 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dos equipos que viven sin balón se reparten la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión Getafe 34 % y Valencia 42 % (media liga 49 %)"
+    },
+    {
+      "texto": "el partido será de duelos, faltas y balones al área",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Getafe tirará más, unos 14 remates por 11",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 14,3 y 10,7"
+    },
+    {
+      "texto": "pero muchos desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera del área 45 % (muy alto)"
+    },
+    {
+      "texto": "su mejor vía será el balón parado y el juego aéreo ante un Valencia que sufre en esas acciones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Valencia concede 2,2 tiros a balón parado (muy alto) y 2,4 remates de cabeza (alto)"
+    },
+    {
+      "texto": "Se esperan pocos goles, unos dos entre los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total media 2,0"
+    },
+    {
+      "texto": "El Getafe gana en el 43 % de los casos y el empate, con un 31 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 43 / 31 / 26"
+    },
+    {
+      "texto": "si se adelanta el Valencia, se echa atrás y su peligro cae un tercio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Valencia genera un 35 % menos de peligro"
+    },
+    {
+      "texto": "Empatados a 13 puntos, decimoséptimo y decimosexto, uno por encima del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Valencia 16.º y Getafe 17.º con 13; Levante 18.º con 12 (ojo: el Levante juega el 05/12 en Vallecas, antes de este partido; si puntúa cambia la distancia)"
+    },
+    {
+      "texto": "El Getafe sumó en Cornellà (0-0) su primer punto fuera de casa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30/11 fuera ante Espanyol 0-0; puntos fuera 1"
+    },
+    {
+      "texto": "y cortó cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (todas las competiciones): 05/11 Brighton 0-1, 08/11 Villarreal 0-2, 22/11 Atlético 0-3, 26/11 Iberia 0-1"
+    },
+    {
+      "texto": "pero lleva cinco partidos sin marcar",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: desde el 3-1 al Sevilla (01/11) no marca en Brighton 0-1, Villarreal 0-2, Atlético 0-3, Iberia 0-1, Espanyol 0-0 y Real Ávila 0-1 (03/12); Mundo Deportivo 05/12: «Desde entonces han disputado seis encuentros»",
+      "correccion": "Son seis partidos oficiales sin marcar (tres de ellos de Liga), contando la derrota de Copa en Ávila"
+    },
+    {
+      "texto": "y aún no ha hecho un gol a domicilio en la Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de resultados: fuera en Liga 0-3, 0-1, 0-1, 0-3, 0-4, 0-2 y 0-0 (los 8 goles, todos en casa)"
+    },
+    {
+      "texto": "Este jueves juega la Copa en Ávila",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: 03/12 Copa, fuera ante Real Ávila 0-1 P; Marca 03/12 «La Copa condena a otro Primera»",
+      "correccion": "El partido ya se jugó: el Getafe perdió 0-1 en Ávila (gol de Ndiaye, 53') y quedó eliminado de la Copa"
+    },
+    {
+      "texto": "y el jueves siguiente recibe al Escaldes en la Conference",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: jueves 10/12 Getafe - Inter d'Escaldes (al reescribir, decir «el jueves 10»)"
+    },
+    {
+      "texto": "Djené, expulsado ante el Atlético, ya cumplió su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Base de datos: roja el 22/11 ante el Atlético y no jugó el 30/11 en Cornellà; sanciones calculadas: Getafe sin sancionados; FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275): «recupera a Dakonam Djené después de que cumpliera sanción ante el Espanyol»"
+    },
+    {
+      "texto": "Carvajal, que se perdió los dos últimos partidos de Liga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Base de datos: no jugó ante Atlético (22/11) ni Espanyol (30/11); Marca 22/11 y 29/11"
+    },
+    {
+      "texto": "Carvajal [...] es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "El Gol Digital 02/12 (Bordalás: «Sufrió una nueva lesión más abajo que le ha impedido volver con el equipo en los plazos que pensábamos»); FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275): baja, «continúa en readaptación»; Comuniate, previa J15: baja. No hay convocatoria oficial todavía",
+      "correccion": "No es duda: recayó (nueva lesión muscular en la misma pierna) y sigue en readaptación; se le da por baja. Escribir que no se le espera, o quitarlo"
+    },
+    {
+      "texto": "El Valencia lleva 10 goles en 14 jornadas, la cifra más baja de su historia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marca 30/11 «El Valencia más raquítico de la historia»; clasificación calculada: goles 10-21"
+    },
+    {
+      "texto": "fuera de Mestalla rinde mejor: ganó por 0-1 en Elche y ante el Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 en Elche 1-0 G, 21/11 en Vallecas 1-0 G; puntos en casa 3, fuera 10"
+    },
+    {
+      "texto": "Ha ganado los tres últimos duelos ante el Getafe",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 3-0 (10/05/2025), 3-0 (29/08/2025) y 0-1 en Getafe (18/01/2026)"
+    },
+    {
+      "texto": "Este jueves juega la Copa en Jaén con un once de suplentes",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: 03/12 Copa, fuera ante Real Jaén 2-0 G; Mundo Deportivo 03/12 «0-2: Elliot desatasca al Valencia en La Victoria»",
+      "correccion": "El partido ya se jugó: el Valencia ganó 0-2 en Jaén y pasó de ronda. Lo de «once de suplentes» no se puede confirmar con el paquete (solo consta que Aguirre descartó a Dimitrievski, Guido y Copete; Rioja dio una asistencia)"
+    },
+    {
+      "texto": "Guido Rodríguez cumple sanción por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas (5.ª amarilla el 29/11 ante Osasuna); Jornada Perfecta 01/12, sancionados J15; FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275)"
+    },
+    {
+      "texto": "Canós y Jesús Vázquez están lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "El Gol Digital 28/11 (Aguirre: «Sergi Canós está en la última etapa [...] y Jesús Vázquez también lesionado»); FutbolFantasy 05/12 (entrenamiento del Valencia, noticia 156421): Vázquez al margen por el aductor, Canós con trabajo parcial tras el cruzado; FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275): Vázquez «tiene difícil llegar»"
+    },
+    {
+      "texto": "Dimitrievski no viajó a Jaén",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 02/12: Aguirre «descarta a Dimitrievski, Guido y Copete» para la eliminatoria (descarte del técnico, no lesión)"
+    },
+    {
+      "texto": "Dimitrievski [...] es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "FutbolFantasy 05/12 (entrenamiento del Valencia, noticia 156421): se entrenó con el grupo; FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275): «Después de las rotaciones en La Victoria» apunta a recuperar la portería; Comuniate, previa J15: vuelve bajo palos tras descansar en Copa. Ninguna fuente habla de lesión ni de duda",
+      "correccion": "No es duda: descansó en la Copa por decisión de Aguirre y se le espera titular. Quitar «es duda»"
+    },
+    {
+      "texto": "Maffeo, a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Pablo Maffeo apercibido (4); Jornada Perfecta 01/12, lista de apercibidos"
+    },
+    {
+      "texto": "Remata 1,7 veces por partido a balón parado y el Valencia concede 2,2, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, balón parado: Getafe 1,7 (alto); Valencia concede 2,2 (muy alto)"
+    },
+    {
+      "texto": "Se esperan unos 1,9 remates así del Getafe",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_balon_parado_local media 1,9"
+    },
+    {
+      "texto": "El Valencia concede 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto)"
+    },
+    {
+      "texto": "Satriano y Ünal viven del balón largo (el Getafe juega en largo el 22 % de las veces)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: juego directo 22 % (muy alto); ambos en el once probable del dossier y de FutbolFantasy 04/12 (previa Getafe-Valencia, noticia 156275)"
+    },
+    {
+      "texto": "se esperan unos 2,6 cabezazos azulones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local media 2,6"
+    },
+    {
+      "texto": "Es de los que más tiros hace al contraataque (0,7 por partido) y el Getafe es de los que más concede en esa transición (0,8)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Valencia 0,7 (alto); Getafe concede 0,8 (muy alto)"
+    },
+    {
+      "texto": "Con Danjuma y Sadiq, es su vía más directa al gol",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable y jugadores clave; FutbolFantasy 05/12 (entrenamiento del Valencia, noticia 156421): Sadiq entrena con normalidad tras sus molestias y Danjuma está en el grupo (la valoración es opinión)"
+    },
+    {
+      "texto": "Si marca primero el Getafe (51 %), [...] gana siete de cada diez veces. El Valencia, por detrás, aprieta un 16 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si marca primero el Valencia (35 %), suele cerrarse y el Getafe empata o remonta en el 42 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 final tiene un 14 % y en el 30 % de las simulaciones el primer gol llega en la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 14 %; en el 30 % el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Un descanso sin goles encaja con el guion",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Qué vigilar: los córners y las faltas laterales del Getafe en la primera media hora, y las contras de Danjuma",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "La Copa del jueves. Los dos juegan esa noche ante rivales modestos. Una prórroga o un susto cambiaría los onces del domingo",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: los dos partidos se jugaron el 03/12 y acabaron en 90 minutos (Real Ávila 1-0 Getafe; Real Jaén 0-2 Valencia)",
+      "correccion": "El riesgo ya no existe tal como está escrito: no hubo prórroga; el Getafe cayó eliminado 0-1 y el Valencia ganó 0-2. Reescribir con lo que pasó (según FutbolFantasy 05/12 (entrenamiento del Valencia, noticia 156421), Dieng se retiró lesionado en Jaén) o quitar el punto"
+    },
+    {
+      "texto": "La sequía del Getafe. Remata mucho pero lejos",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier: tiros por partido 10,4 (bajo); base de datos: 10,5 tiros por partido en Liga, 19.º de 20",
+      "correccion": "El Getafe remata poco (unos 10 tiros por partido, de los que menos) y además lejos; los 14 son lo que se espera en este partido, no su media"
+    },
+    {
+      "texto": "solo el 54 % de sus tiros salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 54 % (muy bajo)"
+    },
+    {
+      "texto": "Si no aparece el balón parado, puede volver a quedarse sin gol",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Con dos equipos que se repliegan cuando ganan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: Getafe 7,4 tiros/90 ganando frente a 11,5 empatando; Valencia 7,0 frente a 9,7"
+    },
+    {
+      "texto": "el que marque primero puede encerrarse y dejar el partido con muy poco fútbol",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Tesis 1, 2, 4, 5, 6 y 7 (cabezazos ≥2, balón parado ≥1, posesión ≤50, goles ≤2, no marcan los dos, tarjetas ≥5)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 67 %, 82 %, 71 %, 69 %, 60 % y 66 %; las confianzas escritas parten de esos números y ninguna se apoya en una baja"
+    },
+    {
+      "texto": "Tesis 3: el Valencia caerá al menos dos veces en fuera de juego",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción sin dato de hecho; el dossier solo da los fueras de juego que provoca el Getafe (1,8, medio)"
+    }
+  ],
+  "resumen": "47 afirmaciones comprobadas: 7 falsas y 0 sin fuente. La previa está escrita como si la Copa del jueves no se hubiera jugado (Getafe eliminado 0-1 en Ávila, Valencia 0-2 en Jaén; tres frases que corregir) y por eso la racha es de seis partidos sin marcar, no cinco; además Carvajal no es duda sino baja por recaída, Dimitrievski no es duda (descansó en Copa y entrena) y el Getafe no «remata mucho» (10,4 tiros, de los que menos). No se afirma en la previa, pero las fuentes dan también como bajas a Dieng y Diego López (Valencia) y a Juanmi y Uche (Getafe), y a Mario Martín como duda.",
+  "match_id": "2026-27_Getafe_Valencia",
+  "clase": "previa",
+  "huella": "d7db476e801ac228166583bf7669937ac72c5dc6d17a65aeded7ee51fafa0658",
+  "hecha": "2026-12-05T16:12:50.480685+00:00"
+}

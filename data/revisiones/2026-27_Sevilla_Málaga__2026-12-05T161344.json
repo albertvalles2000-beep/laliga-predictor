@@ -1,0 +1,255 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El balón estará repartido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Sevilla ~49 % (guion) / 50,5 % (modelo)"
+    },
+    {
+      "texto": "El Sevilla, que suele vivir sin pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión 44 % (bajo; media liga 49 %)"
+    },
+    {
+      "texto": "Llegará mucho más, con unos 19 tiros por 9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 19,1-9,4 (guion) / 19,9-9,1 (modelo)"
+    },
+    {
+      "texto": "El Málaga es de los equipos que más ocasiones conceden y casi no sale a la contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 15,9 tiros y 1,77 xG (muy alto); tiros al contraataque 0,1 (muy bajo)"
+    },
+    {
+      "texto": "El Sevilla gana en el 68 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 68/19/13"
+    },
+    {
+      "texto": "Si marca primero lo cierra ocho de cada diez veces, aunque por delante suele echarse atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: gana 8 de cada 10 veces que se adelanta; por delante genera un 21 % menos de peligro"
+    },
+    {
+      "texto": "El Sevilla es quinto, con 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: 5.º, 22 pts en 14"
+    },
+    {
+      "texto": "Tras ganar en Anoeta (2-4)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 fuera ante Real Sociedad 4-2 G; MD 30/11 «triunfo por 2-4 en Anoeta»"
+    },
+    {
+      "texto": "El jueves goleó al Atlético Paso en la Copa (1-8), en La Palma",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 03/12 Copa, fuera, 8-1 G (ESPN lo lista como «Atlético de Madrid», pero la narración de goles y el sumario son del Atlético Paso, Campo Municipal de El Paso); MD 03/12 «1-8: El Sevilla se da un festín en La Palma ante el Atlético Paso». El 03/12/2026 fue jueves"
+    },
+    {
+      "texto": "Carmona está lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 17/11: «Carmona sufre una fractura de tibia y peroné» (en el entrenamiento); fuera de las convocatorias del 21/11, 29/11 y 03/12 (ESPN). En bajas.json consta sin fuente"
+    },
+    {
+      "texto": "Alfon está lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comuniate (ficha Sevilla-Málaga J15) y asesoriasfantasy.com (30/11): rotura del ligamento cruzado anterior de la rodilla derecha, lesión del 12/11; fuera de las convocatorias del 21/11, 29/11 y 03/12 (ESPN). Son webs de fantasy, no parte del club; no hay titular de prensa en el paquete y en bajas.json consta sin fuente"
+    },
+    {
+      "texto": "Miguel Sierra está lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comuniate y asesoriasfantasy.com: luxación acromioclavicular del hombro derecho (12/10, operado el 17/10), baja hasta mediados de enero; sin convocatoria desde el 18/10, tampoco en Copa el 03/12 (ESPN). El Gol Digital 12/11 decía que quería reaparecer justo ante el Málaga, sin parte del club que lo respalde: no escribir más que «lesionado» hasta ver la lista"
+    },
+    {
+      "texto": "Después del Málaga le espera el Elche el viernes: dos partidos en cuatro días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: lun 07/12 21:00 Sevilla-Málaga; vie 11/12 21:00 Elche-Sevilla"
+    },
+    {
+      "texto": "Agoumé, Juan Iglesias y Castrín están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibidos Juan Iglesias (4), Agoumé (4), Castrín (4); el recuento de amarillas de liga en ESPN coincide (la 4.ª de Castrín, el 29/11 en Anoeta)"
+    },
+    {
+      "texto": "El Málaga es último, con 5 puntos, y aún no ha ganado en la Liga",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º, 5 pts en 14 (0G 5E 9P)"
+    },
+    {
+      "texto": "Perdió 3-4 con el Athletic",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 en casa ante Athletic Club 3-4 P"
+    },
+    {
+      "texto": "El club ha cambiado de director deportivo esta semana",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 29/11: «Corona sustituye a Loren Juarros y firma con el Málaga hasta 2029»; MD 30/11: presentación de Corona (lunes). Matiz: firmó el domingo 29/11 y fue presentado el lunes 30/11"
+    },
+    {
+      "texto": "Corona ha respaldado a Funes",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "El Gol Digital 02/12, sobre la presentación de Corona: «Confianza absoluta» en el entrenador; Marca 02/12 «Funes y Corona ya planifican el futuro malaguista»"
+    },
+    {
+      "texto": "Funes, que se juega mucho en Nervión",
+      "tipo": "entrenador",
+      "estado": "opinion",
+      "fuente": "Lectura. Entrenador correcto (Hechos de referencia: Funes, desde 2025-11-01)"
+    },
+    {
+      "texto": "El jueves ganó al Coria en la Copa (0-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 03/12 Copa, fuera ante Coria 2-0 G; MD 03/12 «0-2: Victoria balsámica del Málaga ante un Coria que planta cara»"
+    },
+    {
+      "texto": "Con varios canteranos en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN 03/12, once del Málaga en Coria: Carlos López, Galilea, Salinas, Berrocal, Izan Merino, Dani Lorenzo, Dotor, Óscar González, Juani, Jauregui, Juan Cruz. Canteranos con fuente: Juani (MD 04/12: «La Academia sigue dando frutos… otro joven valor») e Izan Merino (El Español 02/06/2025: canterano con ficha del primer equipo); Marca 03/12: Herrero, Murillo y Joaquín Muñoz no viajaron"
+    },
+    {
+      "texto": "Y dos goles de Juani",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN 03/12: 48' y 87' Juani; MD 03/12 «dos tantos de Juani Fernández en la reanudación»"
+    },
+    {
+      "texto": "Adrián Niño, con 0,69 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Adrián Niño 3,3 tiros y 0,69 goles/90"
+    },
+    {
+      "texto": "Adrián Niño es casi todo su gol",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (el siguiente del Málaga en el dossier, Joaquín Muñoz, está en 0,14 goles/90)"
+    },
+    {
+      "texto": "El Málaga concede 15,9 tiros y 1,77 de xG por partido, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Málaga: 15,9 (muy alto) y 1,77 (muy alto)"
+    },
+    {
+      "texto": "Se esperan unos 19 remates sevillistas y más de seis córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local 19,1 / 19,9; corners_local 6,2 / 6,7"
+    },
+    {
+      "texto": "El Málaga concede 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto)"
+    },
+    {
+      "texto": "En Anoeta, Vargas marcó de cabeza a centro de Juan Iglesias",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN 29/11: 37' Rubén Vargas, header, assisted by Juan Iglesias; Marca 29/11 «tras cabecear un centro de Juan Iglesias»"
+    },
+    {
+      "texto": "El Sevilla debería rematar unas 2,4 veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local media 2,4"
+    },
+    {
+      "texto": "El Málaga es de los que más tiros conceden tras perder el balón (1,0 al contraataque por partido) y de los que menos hacen al contraataque (0,1)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, transiciones del Málaga: concede 1,0 (muy alto); hace 0,1 (muy bajo)"
+    },
+    {
+      "texto": "Si marca primero el Sevilla (74 %), por delante genera un 21 % menos de peligro; el Málaga, por detrás, aprieta un 25 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si marca primero el Málaga (22 %), el Sevilla empata o remonta en el 70 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El primer gol llega antes del minuto 30 en el 58 % de las simulaciones y el 0-0 es muy improbable (4 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 4 %; antes del 30' en el 58 %"
+    },
+    {
+      "texto": "Qué vigilar: los córners del Sevilla en la primera media hora y la salida de balón del Málaga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Sevilla juega tres partidos en ocho días y el viernes visita Elche",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 03/12 Copa, 07/12 Málaga, 11/12 Elche-Sevilla (también 07/12, 11/12 y 15/12 en Cartagena): ocho días entre el primero y el tercero"
+    },
+    {
+      "texto": "García Plaza puede repartir minutos el lunes",
+      "tipo": "entrenador",
+      "estado": "opinion",
+      "fuente": "Lectura. Entrenador correcto (Hechos de referencia: Luis García Plaza); el partido es el lunes 07/12"
+    },
+    {
+      "texto": "Sus ocasiones valen poco: 0,09 de xG por tiro, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Sevilla: xG por tiro 0,09 (muy bajo)"
+    },
+    {
+      "texto": "Sin victorias en Liga y necesitado de puntos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º, 5 pts en 14 (0G 5E 9P); a 7 puntos de la salvación (dossier, «Qué se juegan»)"
+    },
+    {
+      "texto": "Puede salir a por todas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Ante el Athletic ya marcó tres goles el sábado pasado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: sábado 28/11, Málaga 3-4 Athletic Club (Cajuste y dos de Adrián Niño)"
+    },
+    {
+      "texto": "Tesis 1-6 (remates de cabeza, balón parado, posesión, tiros, victoria del Sevilla)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no se apoyan en ninguna baja ni dato de actualidad. Las confianzas parten de los números del dossier"
+    }
+  ],
+  "resumen": "41 afirmaciones: 35 ok, 0 falsas, 0 sin fuente y 6 opiniones. No hay nada que corregir: las tres frases cambiadas (1-8 al Atlético Paso, 0-2 al Coria con dos goles de Juani, «sin victorias en Liga») coinciden con los hechos de referencia.",
+  "match_id": "2026-27_Sevilla_Málaga",
+  "clase": "previa",
+  "huella": "ed8a051546ba224467530848ac26481a9468164639610e4527ec930257787fb3",
+  "hecha": "2026-12-05T16:13:44.679847+00:00"
+}

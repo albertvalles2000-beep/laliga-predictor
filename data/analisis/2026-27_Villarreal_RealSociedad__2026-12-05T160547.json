@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Villarreal tendrá algo más el balón, en torno al 53 %, y hará daño por dentro y a balón parado. La Real también quiere la pelota, pero llega en plena caída y concede ocasiones de mucha calidad, sobre todo cuando pierde el balón. El partido se decide en los córners y las jugadas a balón parado del Villarreal, y en si la Real aguanta las transiciones. Si marca primero el Villarreal, tiene mucho ganado; si se adelanta la Real, se repliega y el Villarreal empata o remonta en más de la mitad de los casos.\n\n## La actualidad\nLa Real llega en su peor momento del curso. Suma cuatro derrotas seguidas contando la Europa League, las tres últimas de liga ante el Racing, el Sevilla y el Real Madrid (0-4 el miércoles en Anoeta, con los cuatro goles en la segunda parte). Ya ha encajado más goles que el colista. Matarazzo dice no estar preocupado y lo llama el partido más importante de la temporada; Oyarzabal salió en su defensa. Barrenetxea, Yangel Herrera y Odriozola son baja. Óskarsson y Héctor Fort deberían estar disponibles, Zubeldia se ha recuperado y Aramburu vuelve tras cumplir sanción. Juega con menos de tres días de descanso.\n\nEl Villarreal ganó 1-2 en Balaídos el domingo y pasó la Copa el miércoles en Sestao (1-2) con un once de rotación: Luiz Júnior en la portería y doblete de Ayoze. Gulácsi vuelve. Diatta y Saliba son baja, y Foyth y Akhomach aún no están listos. Renato Veiga es baja por una hiperextensión de rodilla, sin lesión grave pero todavía con inflamación. Pau Navarro vuelve de sanción. Comesaña está a una amarilla del ciclo.\n\n## Dónde se decide\n- **Los córners del Villarreal.** Saca 6,2 por partido y la Real concede 5,4. Se le esperan unos 6,9, cuando lo normal para un local es 5,5.\n- **El balón parado.** El balón parado del Villarreal vale 0,30 goles esperados por partido, de lo más alto de la liga. La Real concede 1,8 remates a balón parado por partido y en ataque apenas saca rédito de ellos.\n- **La calidad de lo que concede la Real.** Cada tiro que permite vale 0,13 goles, de lo más alto de Primera, y concede 0,7 contras por partido. El Villarreal también genera ocasiones de mucha calidad, 0,13 por tiro, aunque marca algo menos de lo que valen.\n\n## Cómo puede ir\nEl Villarreal tirará unas 17 veces y la Real unas 12. Las probabilidades dan un 53 % al Villarreal, un 21 % al empate y un 26 % a la Real. Más de 2,5 goles, un 68 %, y que marquen los dos, un 69 %.\n- **Marca primero el Villarreal (59 %).** Gana 7 de cada 10 veces que se adelanta, aunque la Real empata o remonta en el 28 % de los casos.\n- **Marca primero la Real (39 %).** Se echa atrás y genera un 30 % menos de peligro. El Villarreal empata o remonta en el 57 % de los casos.\n- **El 0-0 es casi imposible (2 %).** El primer gol suele llegar antes del minuto 30.\n- **Qué vigilar.** Si el Villarreal llega al descanso con tres o más córners, su plan funciona. Los tiros lejanos de la Real (cuatro de cada diez de los suyos) dicen si está encontrando el área o no.\n\n## Dónde puede fallar\n- **La reacción de la Real.** Un equipo herido, con el entrenador señalado, puede salir con un plan más conservador del habitual y cerrar el partido.\n- **Las piernas.** Los dos jugaron el miércoles y los dos rotaron: la Real hizo seis cambios ante el Madrid y el Villarreal solo repitió a dos titulares en Sestao. Ninguno llega a tres días de descanso, y el que acuse antes el cansancio puede abrir el marcador más de lo previsto.\n- **Oyarzabal y Óskarsson.** La Real marca más de lo que valen sus ocasiones. Con poco, puede llevarse algo.\n- **Sin Veiga.** El Villarreal juega sin su central zurdo, el jugador con más minutos de la plantilla, y la salida de balón se resiente.",
+  "tesis": [
+    {
+      "texto": "El Villarreal sacará al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "La Real rematará de cabeza como mucho una vez",
+      "stat": "tiros_cabeza_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.6,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal generará al menos 1,5 goles esperados ante una defensa que concede ocasiones de mucha calidad",
+      "stat": "xg_local",
+      "op": ">=",
+      "valor": 1.5,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal sacará al menos seis córners, aunque si se adelanta pronto bajará ese volumen",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.6,
+      "p_modelo": 0.6545
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.66,
+      "p_modelo": 0.692
+    },
+    {
+      "texto": "Habrá al menos tres goles en La Cerámica",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.64,
+      "p_modelo": 0.6729
+    }
+  ],
+  "revision": "ad3e202afbfb3a7fd817dd0cda2897cef79f1ada99bafd734e1522864d92493c",
+  "match_id": "2026-27_Villarreal_RealSociedad",
+  "created_at": "2026-12-05T16:05:47.311310+00:00",
+  "sha256": "4febf41af7afc1c67050e00118acc3735724db93a65cba6812c0ba7fc49d2caf"
+}

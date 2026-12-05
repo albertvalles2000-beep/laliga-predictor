@@ -1,0 +1,197 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Córdoba llevará la iniciativa",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (dossier: posesión esperada ~52 %, tiros esperados 17,0 frente a 10,6)"
+    },
+    {
+      "texto": "Es el equipo más goleador de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 31 goles en 16 partidos; base de resultados 2026-27: Almería 30, Girona 28"
+    },
+    {
+      "texto": "Uno de los que más rematan y más córners sacan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros 16,6 (muy alto), córners a favor 7,1 (muy alto)"
+    },
+    {
+      "texto": "Las Palmas tirará poco, pero llega en racha",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Dossier: tiros 10,9 (muy bajo); 'Cómo llegan': G G P G G en Liga. Ojo: su último partido (Copa, 01/12) fue derrota"
+    },
+    {
+      "texto": "Le bastan pocas llegadas, con Jesé como referencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Jesé 2,3 tiros y 0,38 goles/90, primera amenaza de Las Palmas; eficacia 0,38"
+    },
+    {
+      "texto": "Se esperan goles en las dos porterías",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 65 %, +2,5 62 %"
+    },
+    {
+      "texto": "Si marca primero Las Palmas, se replegará y el Córdoba cargará con tiros y córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el guion del dossier (Las Palmas por delante genera un 29 % menos de peligro; el Córdoba un 21 % más)"
+    },
+    {
+      "texto": "Llegan empatados a puntos, a uno del playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Córdoba 7.º y Las Palmas 8.º con 26 puntos; 6.º Burgos 27"
+    },
+    {
+      "texto": "El Córdoba lleva cinco partidos sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 31/10 E, 07/11 G, 14/11 E, 22/11 G, 29/11 G desde la derrota de Copa del 27/10 (en Liga son siete)"
+    },
+    {
+      "texto": "Ganó 1-3 en Cádiz el domingo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 (domingo) Liga, fuera ante Cádiz 3-1 G"
+    },
+    {
+      "texto": "No tendrá a Dani Tasende, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del Comité de Disciplina del 01-12-2026, jornada 16: 'Esmoris Tasende, Daniel (Córdoba CF): 1 partido de suspensión por acumulación de amonestaciones' (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf); coincide con las sanciones calculadas"
+    },
+    {
+      "texto": "Tiene cinco jugadores apercibidos: Carracedo, Budesca, Bri, Juan Gutiérrez y Álex Martín",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: los cinco con 4 amarillas; la tarjeta de Bri en Cádiz figura en el acta de la RFEF de la jornada 16"
+    },
+    {
+      "texto": "Las Palmas ha ganado cuatro de sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia (todas las competiciones): 09/11 G, 15/11 P, 22/11 G, 28/11 G, 01/12 Copa P en Albacete (1-2): tres de los cinco últimos. Cuatro de cinco solo vale en Liga (02/11 G, 09/11 G, 15/11 P, 22/11 G, 28/11 G)",
+      "correccion": "Escribir «ha ganado cuatro de sus cinco últimos partidos de Liga» y, si se quiere, que el martes cayó eliminado en la Copa (1-2 en Albacete)"
+    },
+    {
+      "texto": "El martes jugó la Copa con rotaciones",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 (martes) Copa, fuera ante Albacete 1-2; alineación de ESPN del 01/12: solo Bonfanti y Adrián Rodríguez repiten del once del 28/11; Marca 30/11 «Albert Sánchez hará rotaciones»"
+    },
+    {
+      "texto": "Recoba vio la roja por insultar a un asistente",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 02/12: «Recoba fue expulsado por insultar al árbitro asistente»; Marca 04/12: seis partidos de sanción"
+    },
+    {
+      "texto": "Opoku sigue lesionado",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "La única fuente es Marca 28/11 («se pierde otro partido por lesión», referido al Las Palmas-Andorra de ese día; El Gol Digital 28/11: «molestia en la rodilla»). Después, ESPN lo da en el banquillo de Las Palmas en la Copa del 01/12 en Albacete (suplente sin minutos). No hay parte, rueda de prensa ni lista que lo dé de baja para el 07/12, y no figura en las bajas registradas",
+      "correccion": "Quitar la frase. La baja con fuente de Las Palmas es Recoba: seis partidos de sanción que cumple en Liga (Marca 04/12)"
+    },
+    {
+      "texto": "Le espera un viaje largo, con dos días menos de descanso que el Córdoba",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, calendario y viaje: descanso 8,0 días frente a 5,9; viaje visitante 1.471 km. Hechos: Córdoba jugó el 29/11, Las Palmas el 01/12"
+    },
+    {
+      "texto": "El Córdoba remata casi 17 veces por partido y Las Palmas concede 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 16,6 (últimos partidos; 15,9 en la temporada); Las Palmas concede 12,9-13,3"
+    },
+    {
+      "texto": "Percan, con casi tres tiros por partido, es el que más dispara",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Percan 2,9 tiros/90, primero del Córdoba"
+    },
+    {
+      "texto": "El Córdoba saca siete córners por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 7,1 (muy alto) en los últimos partidos; 6,4 en la temporada, la cifra más alta de la categoría junto al Ceuta"
+    },
+    {
+      "texto": "Las Palmas tira menos de once veces por partido, de lo más bajo de la categoría, y aun así marca 1,7 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros 10,9 (muy bajo); goles a favor 1,7 en los últimos 10 (1,56 en la temporada: 25 en 16)"
+    },
+    {
+      "texto": "Jesé y Fuster son los que más rematan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Jesé 2,3 y Manu Fuster 2,1 tiros/90"
+    },
+    {
+      "texto": "Si marca primero el Córdoba, gana seis de cada diez veces, aunque Las Palmas empata o remonta en casi cuatro de cada diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Córdoba gana 6 de cada 10; Las Palmas empata o remonta en el 38 %"
+    },
+    {
+      "texto": "Si marca primero Las Palmas, se echará atrás y el Córdoba apretará; casi la mitad de las veces acaba empatando o remontando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Córdoba empata o remonta el 49 %; Las Palmas por delante genera un 29 % menos de peligro y el Córdoba un 21 % más"
+    },
+    {
+      "texto": "El primer gol suele llegar antes de la media hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: antes del minuto 30 en el 59 % de las simulaciones"
+    },
+    {
+      "texto": "Si Las Palmas tiene más balón de lo esperado en el primer tramo, el Córdoba no estará imponiendo su ritmo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Las Palmas es un equipo que sabe tener el balón; si se lo disputa al Córdoba, el volumen local bajará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: Las Palmas 438 pases, 84 % de precisión, posesión 50 % (media liga 49 %); lo demás es lectura"
+    },
+    {
+      "texto": "El Córdoba hace muchas faltas y tiene cinco apercibidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: 17,1 faltas por partido (Las Palmas 10,4); sanciones calculadas: cinco apercibidos"
+    },
+    {
+      "texto": "Puede perder intensidad sin balón para no cargarse a nadie",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Las Palmas gana con pocos tiros; puede volver a hacerlo aunque el Córdoba domine",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 10,9 tiros por partido y cuatro victorias en los cinco últimos de Liga; eficacia 0,38"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión ≥44 %, tiros del Córdoba ≥14, córners del Córdoba ≥5, tiros de Las Palmas ≤12, marcan los dos, al menos tres goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no se apoyan en bajas ni en hechos distintos de los ya comprobados (probabilidades del modelo en el dossier)"
+    }
+  ],
+  "resumen": "31 afirmaciones: 24 ok, 2 falsas, 0 sin fuente y 5 opiniones. Hay que quitar «Opoku sigue lesionado» (estuvo en el banquillo en la Copa el 01/12 y no hay fuente que lo dé de baja) y precisar que Las Palmas ha ganado cuatro de sus cinco últimos partidos de Liga (con la derrota de Copa del martes son tres de cinco); la sanción de Tasende la confirma la RFEF.",
+  "match_id": "2026-27_Córdoba_LasPalmas",
+  "clase": "previa",
+  "huella": "5ff0f632f83b038c8a43749474f1cac796c5e76fbde3c9318be0c40dfeafba18",
+  "hecha": "2026-12-05T16:15:17.455570+00:00"
+}
