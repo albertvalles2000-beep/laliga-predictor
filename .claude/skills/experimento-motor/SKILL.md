@@ -70,3 +70,12 @@ Segunda: el mismo código con `LIGA=2` en el entorno (base de datos aparte; sin 
 3. Nueva fila en la tabla de la sección 6 del manual (también si no se adopta).
 4. Revisa el panel con la skill **revision-panel** y publica con **publicar-paneles**.
 5. Commit con la lista explícita de ficheros y un mensaje que diga la cifra.
+
+## 6. Lo que no se hace nunca
+
+- Fijar el umbral de adopción después de ver los resultados.
+- Usar información posterior al partido para predecirlo.
+- Adoptar algo que mejora en un periodo y empeora en el otro, o que solo mejora el error absoluto de un recuento.
+- Corregir a un equipo concreto con sus errores pasados.
+- Callar una prueba que salió mal: se apunta igual en el manual y en el diario.
+- Repetir una prueba de la sección 6 del manual sin un motivo nuevo.

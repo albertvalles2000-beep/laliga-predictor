@@ -71,5 +71,16 @@ Sin inventar datos: si falta algo, no se rellena.
 ## 4. Guardar y aprender
 
 - `python -m futbol [--liga 2] cronica "<Local - Visitante>" <fichero.json>`.
+- Si la previa daba como hecho algo que resultó falso (un resultado, un entrenador, un jugador que «no jugaba» y
+  jugó), se apunta: `python -m futbol [--liga 2] escape "<Local - Visitante>" "<qué estaba mal>" --tipo <tipo>`. Las
+  bajas dadas a convocados se cuentan solas; `python -m futbol [--liga 2] revisiones` enseña el balance del revisor.
 - Lección al cuaderno solo si es útil y accionable, y si el fallo fue de razonamiento y no de azar:
   `python -m futbol [--liga 2] leccion "<lección concreta>" --partido "<Local - Visitante>"`.
+
+## 5. Lo que no se hace nunca
+
+- Escribir la crónica de un partido sin el resumen definitivo (si parece de mitad de partido, se vuelve a ingerir).
+- Inventar el porqué de un fallo: si no se sabe, `azar` con «sin más datos».
+- Cambiar la previa o sus tesis después del partido, ni puntuarlas con manga ancha.
+- Sacar una lección de un partido suelto que fue azar.
+- Copiar texto de una crónica de prensa.

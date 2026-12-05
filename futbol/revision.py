@@ -279,3 +279,143 @@ def vigente(match_id: str, doc: dict) -> tuple[bool, str]:
             f"[{a['estado']}] {a['texto']}" + (f" → {a['correccion']}" if a.get("correccion") else "") for a in b)
     n = len(revs[-1]["afirmaciones"])
     return True, f"Revisada: {n} afirmaciones comprobadas, ninguna falsa ni sin fuente."
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# ¿Sirve el revisor? Errores de hecho que caza antes de publicar frente a los que llegan a publicarse.
+
+ESCAPES = DIR / "escapes.json"
+POSTERIORI = DIR / "a_posteriori.json"
+
+
+def _leer(path, vacio):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return vacio
+
+
+def _escribir(path, obj) -> None:
+    DIR.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def escape(match_id: str, texto: str, tipo: str = "otro", fuente: str = "") -> dict:
+    """Apunta un error de hecho de una previa YA publicada que se descubre después (al escribir la crónica, porque lo
+    dice un lector, porque la prensa lo desmiente). Las bajas dadas a convocados se cuentan solas con la lista oficial."""
+    if tipo not in TIPOS:
+        raise ValueError("tipo desconocido; vale: " + ", ".join(sorted(TIPOS)))
+    _partido(match_id)
+    xs = _leer(ESCAPES, [])
+    e = {"match_id": match_id, "texto": texto.strip(), "tipo": tipo, "fuente": fuente,
+         "apuntado": pd.Timestamp.now(tz="UTC").isoformat()[:19]}
+    xs.append(e)
+    _escribir(ESCAPES, xs)
+    return e
+
+
+def _a_posteriori(d: dict, r) -> list[str] | None:
+    """Con el partido jugado: bajas que daba la previa a jugadores que estaban en la lista oficial (once o banquillo).
+    None si no hay lista con la que comparar. Se calcula una vez por previa."""
+    cache = _leer(POSTERIORI, {})
+    k = d.get("sha256") or huella(d)
+    if k in cache:
+        return cache[k]
+    from . import convocatoria
+    try:
+        if not convocatoria.oficial(r.home, r.away, r.date):
+            return None
+        texto = d.get("previa", "") + "\n" + "\n".join(t.get("texto", "") for t in d.get("tesis", []))
+        errores, _ = convocatoria.comprobar_previa(r.home, r.away, r.date, texto)
+    except Exception:
+        return None
+    uno = {}                                   # un error por jugador, aunque la previa lo repita en varias frases
+    for e in errores:
+        uno.setdefault(e.split(" (")[0], e)
+    errores = list(uno.values())
+    cache = _leer(POSTERIORI, {})
+    cache[k] = errores
+    _escribir(POSTERIORI, cache)
+    return errores
+
+
+def balance() -> dict:
+    """Cifras del revisor en esta liga. Tres grupos de previas publicadas (la última anterior al inicio de cada
+    partido jugado): «revisada» (con revisión limpia de su texto), «sin_revision» (sellada con prisa, sin revisar) y
+    «anterior» (de antes de que existiera el revisor: la referencia con la que comparar)."""
+    from . import analyst
+    m = db.load_matches()
+    jug = m[m.played == True].set_index("match_id")   # noqa: E712
+    esc = _leer(ESCAPES, [])
+    G = {g: {"previas": 0, "con_error": 0, "errores": 0, "sin_lista": 0, "detalle": []} for g in ("revisada", "sin_revision", "anterior")}
+    pend = {"revisada": 0, "sin_revision": 0}
+    for mid, d in analyst.latest_pre_kickoff(m).items():
+        g = "revisada" if d.get("revision") else ("sin_revision" if d.get("sin_revision") else "anterior")
+        if mid not in jug.index:
+            if g in pend:
+                pend[g] += 1
+            continue
+        r = jug.loc[mid]
+        errs = _a_posteriori(d, r)
+        man = [f"{e['texto']} ({e['tipo']})" for e in esc if e["match_id"] == mid]
+        G[g]["previas"] += 1
+        if errs is None:
+            G[g]["sin_lista"] += 1
+        todos = (errs or []) + man
+        if todos:
+            G[g]["con_error"] += 1
+            G[g]["errores"] += len(todos)
+            G[g]["detalle"].append({"partido": f"{r.home} - {r.away}", "fecha": str(r.date)[:10], "errores": todos})
+    rondas, afirm, falsas, sin_fuente, cazadas = 0, 0, 0, 0, []
+    partidos = set()
+    for f in sorted(DIR.glob("*__*.json")):
+        v = _leer(f, {})
+        if "afirmaciones" not in v:
+            continue
+        rondas += 1
+        partidos.add(v.get("match_id"))
+        afirm += len(v["afirmaciones"])
+        for a in bloqueantes(v):
+            falsas += a["estado"] == "falso"
+            sin_fuente += a["estado"] == "sin_fuente"
+            cazadas.append({"partido": v.get("match_id"), "estado": a["estado"], "tipo": a.get("tipo", "otro"), "texto": a["texto"]})
+    B = {"hecho": pd.Timestamp.now(tz="UTC").isoformat()[:19], "grupos": G, "pendientes": pend,
+         "revisor": {"rondas": rondas, "partidos": len(partidos), "afirmaciones": afirm, "falsas": falsas,
+                     "sin_fuente": sin_fuente, "cazadas": cazadas[-15:]}}
+    return B
+
+
+def balance_md(B: dict, liga: str = "") -> list[str]:
+    """El balance en frases (para la consola y el diario de aprendizaje)."""
+    R, G = B["revisor"], B["grupos"]
+
+    def grupo(g, nombre):
+        x = G[g]
+        if not x["previas"]:
+            return f"- {nombre}: ninguna jugada todavía."
+        s = f"- {nombre}: {x['errores']} errores publicados en {x['con_error']} de {x['previas']} previas"
+        if x["sin_lista"]:
+            s += f" ({x['sin_lista']} sin lista oficial con la que comparar)"
+        return s + "."
+    lin = [f"### {liga}" if liga else "", ""]
+    if R["rondas"]:
+        lin.append(f"Revisiones pasadas: {R['rondas']} (partidos: {R['partidos']}). {R['afirmaciones']} afirmaciones "
+                   f"comprobadas ({R['afirmaciones'] / R['rondas']:.0f} por revisión), {R['falsas']} falsas y {R['sin_fuente']} "
+                   "sin fuente paradas antes de publicar.")
+    else:
+        lin.append("El revisor aún no ha pasado ninguna revisión en esta liga.")
+    lin += ["", "Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):",
+            grupo("revisada", "Con revisión"), grupo("sin_revision", "Selladas sin revisión por falta de tiempo"),
+            grupo("anterior", "Antes del revisor (referencia)")]
+    p = B["pendientes"]
+    if p["revisada"] or p["sin_revision"]:
+        lin.append(f"- Por jugar: {p['revisada']} revisadas y {p['sin_revision']} sin revisar.")
+    det = [(g, d) for g in ("revisada", "sin_revision", "anterior") for d in G[g]["detalle"]]
+    if det:
+        lin += ["", "Detalle:"]
+        for g, d in det[-12:]:
+            for e in d["errores"]:
+                lin.append(f"- {d['fecha']} {d['partido']} [{g.replace('_', ' ')}]: {e[:200]}")
+    if R["cazadas"]:
+        lin += ["", "Lo último que paró el revisor:"] + [f"- {c['partido']} · {c['estado']} ({c['tipo']}): {c['texto'][:160]}" for c in R["cazadas"][-8:]]
+    return [x for i, x in enumerate(lin) if x or i]

@@ -477,6 +477,42 @@ def cmd_revision(args):
         raise SystemExit(2)
 
 
+def _buscar_jugado(m, q: str):
+    """Partido por id exacto o por nombre («Local - Visitante» o un equipo): el último ya empezado."""
+    q = q.lower().strip()
+    hit = m[m.match_id.str.lower() == q]
+    if hit.empty:
+        m2 = m[m.date <= pd.Timestamp.today().normalize()].sort_values("date", ascending=False)
+        hit = m2[m2.apply(lambda r: q in f"{r.home} - {r.away}".lower() or q == r.home.lower() or q == r.away.lower(), axis=1)]
+    return None if hit.empty else hit.iloc[0]
+
+
+def cmd_revisiones(args):
+    """¿Sirve el revisor? Errores que para antes de publicar y errores que llegan a publicarse."""
+    from . import revision
+    B = revision.balance()
+    if args.json:
+        print(json.dumps(B, ensure_ascii=False))
+        return
+    print("\n".join(revision.balance_md(B, config.LEAGUE_SHORT)))
+
+
+def cmd_escape(args):
+    """Apunta un error de hecho de una previa ya publicada que se descubre después."""
+    from . import revision
+    m = db.load_matches()
+    r = _buscar_jugado(m, args.partido)
+    if r is None:
+        print("No encuentro ese partido.")
+        raise SystemExit(1)
+    try:
+        e = revision.escape(r.match_id, args.texto, args.tipo, args.fuente or "")
+    except ValueError as ex:
+        print(ex)
+        raise SystemExit(1)
+    print(f"Apuntado: {e['match_id']} · {e['tipo']} · {e['texto']}")
+
+
 def cmd_convocatoria(args):
     """Convocatoria y bajas: con un partido, lista oficial, bajas registradas y prensa; sin él, revisa los partidos
     que empiezan pronto (lista oficial frente a bajas registradas y previa publicada)."""
@@ -1002,6 +1038,11 @@ def main(argv=None):
     s = sub.add_parser("revisar"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar)
     s = sub.add_parser("revision"); s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--previa", required=True)
     s.set_defaults(f=cmd_revision)
+    s = sub.add_parser("revisiones", help="balance del revisor: errores parados y errores publicados")
+    s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_revisiones)
+    s = sub.add_parser("escape", help="error de hecho de una previa ya publicada, descubierto después")
+    s.add_argument("partido"); s.add_argument("texto"); s.add_argument("--tipo", default="otro"); s.add_argument("--fuente")
+    s.set_defaults(f=cmd_escape)
     s = sub.add_parser("convocatoria"); s.add_argument("partido", nargs="?"); s.add_argument("--horas", type=float, default=3.0)
     s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_convocatoria)
     s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)

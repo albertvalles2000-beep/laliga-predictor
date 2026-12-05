@@ -123,3 +123,17 @@ texto exacto (o, con el partido a punto de empezar, `--sin-revision "<motivo>"`)
 
 `python -m futbol [--liga 2] analisis "<id>" <fichero.json>`. Si avisa de una confianza muy lejos del modelo, o se
 corrige o se escribe el motivo en la tesis.
+
+## 6. Lo que no se hace nunca
+
+- Dar por baja, duda o sancionado a alguien sin fuente registrada. Si no está confirmado, no se escribe.
+- Escribir un enlace de memoria: se copia tal cual de la noticia.
+- Sellar sin revisión independiente, salvo con el partido a punto de empezar (`--sin-revision` con su motivo).
+- Tocar a mano una previa ya sellada. Si hay un error se re-sella antes del inicio; después, se apunta
+  (`python -m futbol [--liga 2] escape "<id>" "<qué estaba mal>" --tipo baja`) y no se cambia.
+- Guardar una previa con el partido empezado: solo cuentan las de antes del inicio.
+- Copiar texto de un medio o citarlo como autoridad.
+- Rellenar un dato que falta (en Segunda, sobre todo) con una suposición.
+
+Al terminar, lo que se haya escrito sin poder comprobarlo va a la lista «Lo que no he podido comprobar» del resumen
+(skill **publicar-paneles**, sección 4).
