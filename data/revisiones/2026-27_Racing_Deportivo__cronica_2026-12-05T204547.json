@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Racing era favorito (52 %, por un 27 % del Dépor)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Racing 52 % · empate 21 % · Deportivo 27 %"
+    },
+    {
+      "texto": "Se esperaba un partido abierto, con goles en las dos áreas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «Se espera un partido abierto, con goles en las dos áreas»"
+    },
+    {
+      "texto": "Se esperaba al Racing con algo más de balón y más tiros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: Racing 54 % del balón y unos 17 tiros, por 12 del Dépor"
+    },
+    {
+      "texto": "Se esperaba al Dépor llegando por los costados, con centros, córners y remates de cabeza",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Dépor vivirá de los costados: centros, córners y remates de cabeza»"
+    },
+    {
+      "texto": "1-2 en El Sardinero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Racing 1 - 2 Deportivo; Mundo Deportivo: «1-2: Aubameyang y el Dépor asaltan El Sardinero»"
+    },
+    {
+      "texto": "Remontada del Dépor",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 26' 1-0 (Canales), 38' 1-1 (Quagliata), 47' 1-2 (Aubameyang)"
+    },
+    {
+      "texto": "Canales adelantó al Racing en el 26' con un zurdazo desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 26' Goal, Sergio Canales, «left footed shot from outside the box»"
+    },
+    {
+      "texto": "Quagliata empató en el 38' con otro disparo lejano",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 38' Goal, Giacomo Quagliata, «left footed shot from outside the box»"
+    },
+    {
+      "texto": "Aubameyang hizo el 1-2 en el 47', a la salida de un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 47' Goal - Volley, Aubameyang, «from very close range ... following a corner»"
+    },
+    {
+      "texto": "Los seis primeros tiros del partido fueron del Dépor, tres de ellos de Mella",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: Mella 4', Mella 7', Soriano 8', Nsongo 8', Mella 15', Nsongo 16'; el primer tiro del Racing es de Canales en el 19'"
+    },
+    {
+      "texto": "Con el 1-0, Leo Román paró a Iván Martín en el 33' y a Pablo Ramón en el 35'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 33' «Attempt saved. Iván Martín ... saved by Leo Román»; 35' «Attempt saved. Pablo Ramón ... saved by Leo Román»; el empate llega en el 38'"
+    },
+    {
+      "texto": "Tras el 1-2 el Racing tiró 13 veces y el Dépor, dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración tras el 47': Racing 13 remates (Luque 53', Prati 54', P. Ramón 54', I. Martín 66', Zabiri 71', Almeida 80', Belocian 80', Villalibre 83', Canales 83', Zabiri 85', Zabiri 90+2', Almeida 90+6', Canales 90+6'); Dépor 2 (Mella 62', Giménez 79')"
+    },
+    {
+      "texto": "Leo Román paró los remates de Luque, Zabiri y Almeida",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 53' Luque, 71' Zabiri y 80' Almeida, los tres «saved ... by Leo Román»"
+    },
+    {
+      "texto": "Zabiri cabeceó alto en el 85' un centro de Aarón Martín",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 85' «Yassir Zabiri header from the centre of the box is too high. Assisted by Aarón Martín with a cross»"
+    },
+    {
+      "texto": "Pablo Ramón se retiró lesionado en el 59'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 59' «Hugo Pérez replaces Pablo Ramón because of an injury»; AS: «Pablo Ramón ... también terminó lesionado»"
+    },
+    {
+      "texto": "El Racing acabó con el 56 % del balón y 21 tiros, 6 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 56 %, tiros 21 / 13, a puerta 6 / 5"
+    },
+    {
+      "texto": "El Dépor tiró 13 veces, 5 a puerta, y sacó 11 córners por 7 del Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 21 / 13, a puerta 6 / 5, córners 7 / 11"
+    },
+    {
+      "texto": "El partido se pareció al previsto, con el Racing por delante en balón (56 %) y en tiros (21 por 13)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión ~54 % real 56 % ✓; Racing tira más que Deportivo real 21-13 ✓"
+    },
+    {
+      "texto": "Falló el ganador",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Racing 52 %; marcador final 1-2 para el Deportivo"
+    },
+    {
+      "texto": "Lo explica el acierto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; coincide con la causa apuntada (resultado · azar)"
+    },
+    {
+      "texto": "El Racing sacó un gol de 21 tiros y Leo Román hizo cinco paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 21, paradas 3 / 5 (5 del portero del Deportivo); narración: paradas a I. Martín, P. Ramón, Luque, Zabiri y Almeida"
+    },
+    {
+      "texto": "El Dépor marcó dos con cinco tiros a puerta, uno de ellos desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 6 / 5; cronología: Quagliata 38' «from outside the box», Aubameyang 47' «from very close range»"
+    },
+    {
+      "texto": "El Dépor atacó por donde se preveía, con dos cabezazos, cuatro remates a balón parado, ningún contragolpe",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 (real 2.0), 2 (real 4.0) y 3 (real 0.0), las tres [acierto]; narración: cabezazos de Nsongo 8' y Giménez 79'; remates tras córner de Soriano 8', Nsongo 8', Aubameyang 47' y Giménez 79'; ningún «fast break» del Dépor"
+    },
+    {
+      "texto": "El gol del triunfo llegó en un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 47' Aubameyang «following a corner»"
+    },
+    {
+      "texto": "Marcaron los dos y hubo tres goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto]; marcador 1-2"
+    },
+    {
+      "texto": "Se esperaba al Racing replegado con ventaja",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Racing, se echa atrás»; «Marca primero el Racing (63 %) ... se repliega, genera un 26 % menos de peligro»"
+    },
+    {
+      "texto": "Entre el 26' y el 38' el Racing tiró cuatro veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración tras el 1-0: Zabiri 29', Zabiri 30', Iván Martín 33', Pablo Ramón 35'"
+    },
+    {
+      "texto": "El Dépor empató en su segundo remate de ese tramo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: Soriano 37' (fuera) y Quagliata 38' (gol) son los dos únicos remates del Dépor entre el 26' y el 38'"
+    },
+    {
+      "texto": "No se vio al Racing replegado con ventaja",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en los cuatro tiros del Racing entre el 26' y el 38'"
+    },
+    {
+      "texto": "Con el 1-2, el Dépor solo tiró dos veces más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración tras el 47': Mella 62' (parada) y Giménez 79' (cabezazo alto)"
+    },
+    {
+      "texto": "En línea con lo que se esperaba del Dépor por delante",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Marca primero el Dépor (34 %). Se mete atrás»"
+    },
+    {
+      "texto": "José Alberto atribuyó la derrota a la falta de acierto",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca: José Alberto: «La contundencia ha determinado el resultado» — «El técnico del Racing lamentó la falta de acierto de los suyos ante el Dépor»"
+    },
+    {
+      "texto": "La victoria del Dépor tenía un 27 % de probabilidad",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Deportivo 27 %"
+    },
+    {
+      "texto": "Acertamos: el Racing con algo más de balón: 56 %, por el 54 % esperado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Posesión de Racing ~54 % · real 56 %"
+    },
+    {
+      "texto": "Acertamos: el Racing tira más que el Dépor: 21 por 13",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Racing tira más que Deportivo · real 21-13"
+    },
+    {
+      "texto": "Acertamos: unos 12 tiros del Dépor: fueron 13",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «por 12 del Dépor»; lectura punto por punto: ✓ Tiros de Deportivo ~12,5 · real 13"
+    },
+    {
+      "texto": "Acertamos: dos cabezazos del Dépor y cuatro remates a balón parado, uno de ellos gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 2.0 y tesis 2 [acierto] real 4.0; el gol de Aubameyang (47') llega «following a corner»"
+    },
+    {
+      "texto": "Acertamos: ningún contragolpe del Dépor",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] · real 0.0"
+    },
+    {
+      "texto": "Acertamos: al menos tres tiros a puerta del Dépor: fueron cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] · real 5.0; estadística oficial a puerta 6 / 5"
+    },
+    {
+      "texto": "Acertamos: marcan los dos y hay tres goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto]; marcador 1-2"
+    },
+    {
+      "texto": "Fallamos: el Racing favorito (52 %): ganó el Dépor 1-2",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Racing 52 %; marcador final 1-2; causas apuntadas de los fallos: resultado"
+    },
+    {
+      "texto": "Fallamos: el Racing replegado con ventaja: entre el 26' y el 38' tiró cuatro veces",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Racing, se echa atrás»; narración: Zabiri 29' y 30', Iván Martín 33', Pablo Ramón 35'"
+    }
+  ],
+  "resumen": "42 afirmaciones revisadas: 40 comprobadas como ok y 2 valoraciones (opinion); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Racing_Deportivo",
+  "clase": "cronica",
+  "huella": "1583f95b385327cde34c105e6d99afc51cb500774d81b3d2d604044600804048",
+  "hecha": "2026-12-05T20:45:47.737994+00:00"
+}

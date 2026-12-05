@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Racing era favorito (52 %, por un 27 % del Dépor) en un partido abierto, con goles en las dos áreas. Se esperaba al Racing con algo más de balón y más tiros, y al Dépor llegando por los costados, con centros, córners y remates de cabeza.\n\n**Resultado:** 1-2 en El Sardinero, con remontada del Dépor. Canales adelantó al Racing en el 26' con un zurdazo desde fuera del área, Quagliata empató en el 38' con otro disparo lejano y Aubameyang hizo el 1-2 en el 47', a la salida de un córner. Los seis primeros tiros del partido fueron del Dépor, tres de ellos de Mella. Con el 1-0, Leo Román paró a Iván Martín en el 33' y a Pablo Ramón en el 35'. Tras el 1-2 el Racing tiró 13 veces y el Dépor, dos. Leo Román paró los remates de Luque, Zabiri y Almeida, y Zabiri cabeceó alto en el 85' un centro de Aarón Martín. Pablo Ramón se retiró lesionado en el 59'. El Racing acabó con el 56 % del balón y 21 tiros, 6 a puerta. El Dépor tiró 13 veces, 5 a puerta, y sacó 11 córners por 7 del Racing.\n\n**Comparación:** El partido se pareció al previsto, con el Racing por delante en balón (56 %) y en tiros (21 por 13). Falló el ganador, y lo explica el acierto: el Racing sacó un gol de 21 tiros y Leo Román hizo cinco paradas, mientras el Dépor marcó dos con cinco tiros a puerta, uno de ellos desde lejos. El Dépor atacó por donde se preveía, con dos cabezazos, cuatro remates a balón parado, ningún contragolpe y el gol del triunfo en un córner. Marcaron los dos y hubo tres goles. Lo que no se vio fue al Racing replegado con ventaja: entre el 26' y el 38' tiró cuatro veces y el Dépor empató en su segundo remate de ese tramo. Con el 1-2, el Dépor solo tiró dos veces más, en línea con lo que se esperaba de él por delante. José Alberto atribuyó la derrota a la falta de acierto. La victoria del Dépor tenía un 27 % de probabilidad.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Racing con algo más de balón: 56 %, por el 54 % esperado",
+    "El Racing tira más que el Dépor: 21 por 13",
+    "Unos 12 tiros del Dépor: fueron 13",
+    "Dos cabezazos del Dépor y cuatro remates a balón parado, uno de ellos gol",
+    "Ningún contragolpe del Dépor",
+    "Al menos tres tiros a puerta del Dépor: fueron cinco",
+    "Marcan los dos y hay tres goles"
+  ],
+  "fallamos": [
+    "El Racing favorito (52 %): ganó el Dépor 1-2",
+    "El Racing replegado con ventaja: entre el 26' y el 38' tiró cuatro veces"
+  ],
+  "revision": "1583f95b385327cde34c105e6d99afc51cb500774d81b3d2d604044600804048",
+  "match_id": "2026-27_Racing_Deportivo",
+  "created_at": "2026-12-05T20:45:50.323329+00:00",
+  "sha256": "2d45f043b4d13ad66aa9c7d411399eb6b4bb0b866d946afe1db27f98a66979d2"
+}
