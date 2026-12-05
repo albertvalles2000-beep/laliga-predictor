@@ -180,9 +180,22 @@ def freshness(out: list) -> None:
         out.append(("error", "Primera", "El panel no enseña la última predicción guardada: hay que regenerarlo con `report` (sin --rapido)."))
 
 
+def convocatorias(out: list) -> None:
+    """Partidos que empiezan pronto con la lista oficial publicada: previa y bajas frente a ella (futbol/convocatoria.py)."""
+    import subprocess
+    import sys
+    for liga in ("1", "2"):
+        r = subprocess.run([sys.executable, "-m", "futbol", "--liga", liga, "convocatoria", "--json"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=600)
+        try:
+            out.extend(tuple(x) for x in json.loads(r.stdout.strip().splitlines()[-1]))
+        except (ValueError, IndexError):
+            out.append(("aviso", "Convocatorias", f"No se pudo revisar la liga {liga}: {(r.stderr or r.stdout)[-200:]}"))
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, convocatorias):
         try:
             f(out)
         except Exception as ex:

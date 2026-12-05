@@ -250,15 +250,15 @@ def cmd_mercados(args):
 
 def cmd_bajas(args):
     if args.accion == "add":
-        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia)
-        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}). "
+        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente)
+        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, fuente: {b.get('fuente') or 'ninguna'}). "
               f"Ejecuta `prepartido` o `predict` para recalcular.")
     elif args.accion == "list":
         items = bajas.load()
         if not items:
             print("No hay bajas registradas.")
         for b in items:
-            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}")
+            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}  {b.get('fuente', '')}")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -369,7 +369,11 @@ def cmd_analisis(args):
         print("No encuentro un partido pendiente con ese nombre.")
         return
     doc = json.loads(open(args.fichero, encoding="utf-8").read())
-    path = analyst.save(r.match_id, doc)
+    try:
+        path = analyst.save(r.match_id, doc)
+    except ValueError as ex:
+        print(str(ex))
+        raise SystemExit(1)
     print(f"Previa de {r.home} - {r.away} guardada y sellada: {path} ({len(doc.get('tesis', []))} tesis)")
 
 
@@ -437,6 +441,36 @@ def cmd_refrescar(args):
             print("\n".join(lines))
     if fallos or any(a == "error" for a, _, _ in res):
         print("HAY ERRORES: corrígelos antes de republicar lo afectado.")
+
+
+def cmd_convocatoria(args):
+    """Convocatoria y bajas: con un partido, lista oficial, bajas registradas y prensa; sin él, revisa los partidos
+    que empiezan pronto (lista oficial frente a bajas registradas y previa publicada)."""
+    from . import convocatoria as C
+    if args.partido:
+        _, r = _find_match(args.partido)
+        if r is None:
+            print("No encuentro un partido pendiente con ese nombre.")
+            return
+        print("\n".join(C.markdown(C.resumen(r.home, r.away, r.date), r.home, r.away)))
+        doc = C.ultima_previa(r.match_id)
+        if doc:
+            errs, avs = C.comprobar_previa(r.home, r.away, r.date, doc.get("previa", "") + "\n" + "\n".join(
+                t.get("texto", "") for t in doc.get("tesis", [])))
+            print("\nÚltima previa sellada: " + ("sin problemas con las bajas" if not errs else ""))
+            for e in errs:
+                print("  ✗ " + e)
+            for a in avs:
+                print("  ! " + a)
+        return
+    res = C.revisar_proximos(args.horas)
+    if args.json:
+        print(json.dumps(res, ensure_ascii=False))
+        return
+    for a, b, c in res:
+        print(f"{ {'error': '✗', 'aviso': '!', 'ok': '✓'}[a] } [{b}] {c}")
+    if not res:
+        print("Ningún partido con la lista oficial publicada en las próximas horas.")
 
 
 def cmd_publicado(args):
@@ -858,6 +892,7 @@ def main(argv=None):
     s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
+    s.add_argument("--fuente", help="enlace o fuente que confirma la baja (parte médico, lista del club, rueda de prensa)")
     s.set_defaults(f=cmd_bajas)
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
@@ -928,6 +963,8 @@ def main(argv=None):
     s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')
     s.add_argument("--dias", type=int, default=10); s.set_defaults(f=cmd_dossier)
     s = sub.add_parser("analisis"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_analisis)
+    s = sub.add_parser("convocatoria"); s.add_argument("partido", nargs="?"); s.add_argument("--horas", type=float, default=3.0)
+    s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_convocatoria)
     s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)
     s = sub.add_parser("leccion"); s.add_argument("texto"); s.add_argument("--partido"); s.set_defaults(f=cmd_leccion)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)

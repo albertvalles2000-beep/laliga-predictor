@@ -18,6 +18,28 @@ partido, no cómo trabajamos.
 - Noticias de la semana (`data/news.json`), bajas y sanciones, y el cuaderno de lecciones (`data/cuaderno.md`, el de cada liga
   y el bloque de lecciones del dossier). Las lecciones se **aplican**; no se citan.
 - Prepartido: el once confirmado. Un titular habitual en el banquillo es **suplente**, no baja.
+
+### Bajas y convocatoria (antes de nombrar a nadie como baja)
+
+Dar por baja a quien juega es el peor error de una previa (Guevara, Alavés-Espanyol 4/12: la prensa decía «será
+intervenido de una fractura facial» y salió en el 67'). Reglas:
+
+1. `python -m futbol [--liga 2] convocatoria "<id>"`: lista oficial (ESPN, once + banquillo, desde ~1 h antes), bajas
+   registradas con su fuente y titulares de prensa sobre lista, lesiones y descartes. Es la sección «Convocatoria y
+   bajas» del dossier.
+2. **Con lista oficial**: manda sobre todo. Quien está en ella (once o banquillo) **no es baja**; si está en el
+   banquillo es suplente. Las bajas registradas que salgan en la lista se quitan de `bajas`.
+3. **Sin lista oficial**: solo es baja lo confirmado por el club (parte médico, convocatoria publicada) o por el
+   entrenador en rueda de prensa, o un sancionado. Lee la convocatoria del club en la prensa del día anterior
+   («convocatoria», «lista», «citados»; web-fetch si hace falta) y comprueba cada nombre. Una noticia de lesión u
+   operación **no** es una baja: «será operado», «tiene molestias», «se retiró tocado» = duda como mucho, y si no
+   está claro, no se escribe.
+4. Cada baja que vaya en la previa se registra antes con su fuente, copiando el enlace tal cual de la noticia (nunca
+   uno escrito de memoria): `python -m futbol [--liga 2] bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace>`.
+5. `analisis` **no sella** si la previa da por baja a un convocado o a alguien sin baja confirmada (lo comprueba
+   `futbol/convocatoria.py`); «sin X» con X en el banquillo es un aviso: escribe «X empieza en el banquillo».
+6. En el prepartido, con la lista oficial, se repasa la previa entera nombre por nombre; el refresco avisa
+   («Convocatorias» en las comprobaciones) si la previa publicada choca con la lista, y entonces se re-sella antes del inicio.
 - **Segunda: lo que no hay.** ESPN no da narración jugada a jugada en Segunda desde 2024-25, ni centros, balones largos
   o intercepciones. El dossier lo marca («sin dato» y una nota en cursiva). Sin eso no hay xG, tiros según el marcador,
   cabeza, contras, tiros a balón parado ni cruces de narración: ni frases ni tesis sobre ellos. En Segunda la lectura
