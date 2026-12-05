@@ -152,11 +152,15 @@ def parse_summary(d: dict, match_id: str) -> tuple[list[dict], list[dict]]:
     return players, teams
 
 
-def collect(first_season: int | None = None, verbose: bool = True, workers: int = 6) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Descarga (con caché) los resúmenes de todos los partidos jugados desde `first_season`."""
+def collect(first_season: int | None = None, verbose: bool = True, workers: int = 6,
+            matches: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Descarga (con caché) los resúmenes de todos los partidos jugados desde `first_season`.
+
+    `matches`: la tabla de partidos recién construida. La ingesta la pasa porque todavía no la ha guardado: con la de la
+    base, los partidos que acaban de terminar se quedaban sin estadística ni narración hasta la ingesta siguiente."""
     from concurrent.futures import ThreadPoolExecutor
     first_season = config.FIRST_PLAYER_SEASON if first_season is None else first_season
-    m = db.load_matches()
+    m = db.load_matches() if matches is None else matches
     m = m[m.played & (m.season.str[:4].astype(int) >= first_season)]
     key = {(r.date.strftime("%Y%m%d"), r.home, r.away): r.match_id for r in m.itertuples()}
     today = pd.Timestamp.today().normalize()
