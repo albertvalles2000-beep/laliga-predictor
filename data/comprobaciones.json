@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-05T10:22:04.082391+01:00",
+ "hecho": "2026-12-05T13:50:02.968567+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -23,8 +23,23 @@
   },
   {
    "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 11 h (límite 6 h)."
+   "donde": "Primera · Racing - Deportivo",
+   "texto": "Pablo García está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera · Racing - Deportivo",
+   "texto": "Andrés Martín está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda · Real Sociedad B - Leganés",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Álvaro Morata (Leganés) es TITULAR en la lista oficial y la previa lo da por ausente: «No tendrá a Morata, sancionado por la quinta amarilla.»"
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda · Real Sociedad B - Leganés",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Álvaro Morata (Leganés) es TITULAR en la lista oficial y la previa lo da por ausente: «- **El Leganés sin Morata.** Su ausencia puede llevar a Carrión a un once más prudente, con menos goles de los esperados.»"
   }
  ]
 }

@@ -96,6 +96,16 @@ def _claves(nombre: str) -> list[str]:
     return [k for k in out if len(k) >= 4]
 
 
+def mismo(a: str, b: str) -> bool:
+    """¿El mismo jugador? Nombre completo igual, o uno contenido en el otro («Vivian» / «Dani Vivian»). «Pablo García» no
+    es «Pablo Ramon» ni «Andrés Martín» es «Iván Martín»."""
+    pa, pb = set(_plain(a).split()), set(_plain(b).split())
+    if not pa or not pb:
+        return False
+    corto, largo = (pa, pb) if len(pa) <= len(pb) else (pb, pa)
+    return corto <= largo and (len(corto) > 1 or max(len(x) for x in corto) >= 4)
+
+
 def _indice(nombres: dict[str, str]) -> dict[str, set[str]]:
     """clave → nombres completos (para descartar claves ambiguas)."""
     idx: dict[str, set[str]] = {}
@@ -221,7 +231,7 @@ def comprobar_previa(home: str, away: str, date: pd.Timestamp, texto: str) -> tu
                 vistos.add((n, f))
                 t = equipo_de[n]
                 cita = f.strip()[:140]
-                confirmada = any(set(_claves(n)) & set(_claves(c)) for c in conf[t])
+                confirmada = any(mismo(n, c) for c in conf[t])
                 if conv:
                     if n in conv[t]["once"]:
                         errores.append(f"{n} ({t}) es TITULAR en la lista oficial y la previa lo da por ausente: «{cita}»")
@@ -270,7 +280,7 @@ def markdown(R: dict, home: str, away: str) -> list[str]:
         if R["oficial"]:
             todos = set(R["oficial"][t]["once"]) | set(R["oficial"][t]["banquillo"])
             for b in rg:
-                if any(_plain(b["jugador"]).split()[-1] == _plain(n).split()[-1] for n in todos):
+                if any(mismo(b["jugador"], n) for n in todos):
                     out.append(f"  ⚠ {b['jugador']} está en la lista oficial: NO es baja (`bajas` desactualizadas).")
         for p in R["prensa"][t]:
             out.append(f"  · prensa {p['fecha']} {p['medio']}: {p['titular']} — {p['enlace']}")
@@ -303,7 +313,7 @@ def revisar_proximos(horas: float = 3.0) -> list[tuple[str, str, str]]:
         for t in (r.home, r.away):
             todos = conv[t]["once"] + conv[t]["banquillo"]
             for b in registradas(t):
-                if any(set(_claves(b["jugador"])) & set(_claves(n)) for n in todos):
+                if any(mismo(b["jugador"], n) for n in todos):
                     out.append(("aviso", donde, f"{b['jugador']} está registrado como baja pero entra en la lista oficial: "
                                                f"quítalo de `bajas` y vuelve a calcular."))
         doc = ultima_previa(r.match_id)
