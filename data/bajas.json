@@ -1,89 +1,5 @@
 [
   {
-    "equipo": "Rayo Vallecano",
-    "jugador": "Luiz Felipe",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Rayo Vallecano",
-    "jugador": "Augusto Batalla",
-    "pos": "POR",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Levante",
-    "jugador": "Manu Sánchez",
-    "pos": "DEF",
-    "importancia": "clave",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Levante",
-    "jugador": "Jeremy Toljan",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Levante",
-    "jugador": "Oriol Rey",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Villarreal",
-    "jugador": "Alassane Diatta",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Villarreal",
-    "jugador": "Nathan Saliba",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Villarreal",
-    "jugador": "Juan Foyth",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Villarreal",
-    "jugador": "Ilias Akhomach",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Real Sociedad",
-    "jugador": "Ander Barrenetxea",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Real Sociedad",
-    "jugador": "Yangel Herrera",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Real Sociedad",
-    "jugador": "Álvaro Odriozola",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
     "equipo": "Athletic Club",
     "jugador": "Vivian",
     "pos": "DEF",
@@ -104,7 +20,8 @@
     "jugador": "Giovani Lo Celso",
     "pos": "MED",
     "importancia": "titular",
-    "desde": "2026-12-03"
+    "desde": "2026-12-03",
+    "fuente": "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html"
   },
   {
     "equipo": "Valencia",
@@ -125,29 +42,24 @@
     "jugador": "Carmona",
     "pos": "DEF",
     "importancia": "rotacion",
-    "desde": "2026-12-03"
+    "desde": "2026-12-03",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html"
   },
   {
     "equipo": "Sevilla",
     "jugador": "Alfon",
     "pos": "DEL",
     "importancia": "rotacion",
-    "desde": "2026-12-03"
+    "desde": "2026-12-03",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html"
   },
   {
     "equipo": "Sevilla",
     "jugador": "Miguel Sierra",
     "pos": "MED",
     "importancia": "rotacion",
-    "desde": "2026-12-03"
-  },
-  {
-    "equipo": "Villarreal",
-    "jugador": "Renato Veiga",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.marca.com/futbol/villarreal/2026/11/30/renato-veiga-esquiva-bala.html"
+    "desde": "2026-12-03",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html"
   },
   {
     "equipo": "Barcelona",
