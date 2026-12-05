@@ -178,5 +178,45 @@
   "away": "Leganés",
   "hg": 2,
   "ag": 0
+ },
+ {
+  "id": "WeOwVQOG8Os",
+  "liga": 1,
+  "title": "VILLARREAL CF 3 - 1 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-05T19:38:36+00:00",
+  "home": "Villarreal",
+  "away": "Real Sociedad",
+  "hg": 3,
+  "ag": 1
+ },
+ {
+  "id": "nVIz5gIplm0",
+  "liga": 1,
+  "title": "RAYO VALLECANO 2 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-05T17:22:00+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Levante",
+  "hg": 2,
+  "ag": 1
+ },
+ {
+  "id": "D2uIuqYvvTw",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 0 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-05T19:45:22+00:00",
+  "home": "Andorra",
+  "away": "Real Oviedo",
+  "hg": 1,
+  "ag": 0
+ },
+ {
+  "id": "XJYQI5dqxx0",
+  "liga": 2,
+  "title": "CE SABADELL 0 - 0 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-05T17:38:48+00:00",
+  "home": "Sabadell",
+  "away": "Eibar",
+  "hg": 0,
+  "ag": 0
  }
 ]

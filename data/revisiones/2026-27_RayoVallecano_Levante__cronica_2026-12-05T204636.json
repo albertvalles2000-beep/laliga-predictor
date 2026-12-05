@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Rayo era favorito (52 %, por un 25 % del empate)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Rayo 52 % · empate 25 % · Levante 24 % (el texto de la previa sellada el 03/12 decía 48/26/26; la crónica usa las publicadas)"
+    },
+    {
+      "texto": "Se esperaba el balón del Rayo en torno al 57 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Rayo tendrá el balón, en torno al 57 %»; lectura punto por punto: posesión ~57 %"
+    },
+    {
+      "texto": "Se esperaban unos 17 tiros del Rayo por 12 del Levante",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «unos 17 disparos por 12 del Levante»; lectura: ~17,4 y ~12,2"
+    },
+    {
+      "texto": "Se esperaba que al Rayo le costara pisar el área y que el Levante buscara los centros y el balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «Le costará pisar el área»; «El Levante buscará los centros desde las bandas y el balón parado»"
+    },
+    {
+      "texto": "2-1 para el Rayo, en Vallecas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Rayo Vallecano 2 - 1 Levante; MD: «se dieron cita en Vallecas»"
+    },
+    {
+      "texto": "Hubo mucha niebla en Vallecas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: «espesa niebla»; MD: «las tinieblas de Vallecas»; Marca: se pudo haber suspendido por la niebla"
+    },
+    {
+      "texto": "De Frutos marcó en el 24' a pase de Ratiu",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 24' Goal, Jorge de Frutos, «Assisted by Andrei Ratiu»"
+    },
+    {
+      "texto": "Álvaro García hizo el segundo en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 57' Goal, Rayo Vallecano 2, Levante 0, Álvaro García"
+    },
+    {
+      "texto": "Etta Eyong recortó de cabeza en el 79', tras un centro de De la Fuente",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 79' Goal - Header, Karl Etta Eyong, «Assisted by Adrián de la Fuente with a cross»"
+    },
+    {
+      "texto": "El Rayo tiró 24 veces, 7 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 24 / 14 · a puerta 7 / 4"
+    },
+    {
+      "texto": "El Rayo tuvo el 45 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 45 %"
+    },
+    {
+      "texto": "El Rayo sacó 10 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 10 / 6"
+    },
+    {
+      "texto": "El Levante tiró 14 veces, 4 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 24 / 14 · a puerta 7 / 4"
+    },
+    {
+      "texto": "Ryan hizo cinco paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 3 / 5; narración: cinco «saved by Mathew Ryan» (27', 69', 73', 90', 90+4')"
+    },
+    {
+      "texto": "Fran Pérez mandó un tiro al palo en el 90+3'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 90'+3' Shot Hit Woodwork, Fran Pérez «hits the left post»; AS: «Fran Pérez le sacó astillas al palo»"
+    },
+    {
+      "texto": "Se cumplió el lado del Levante: 14 tiros, tres remates de cabeza, ningún contragolpe y un solo gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ tiros de Levante (14); tesis 3 [acierto] real 3; tesis 4 [acierto] real 0; tesis 6 [acierto] real 1"
+    },
+    {
+      "texto": "El gol del Levante nació de un centro",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 79' «Assisted by Adrián de la Fuente with a cross»"
+    },
+    {
+      "texto": "Falló cómo jugó el Rayo: tuvo el 45 % del balón, doce puntos menos de lo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ posesión ~57 % · real 45 % (57 − 45 = 12)"
+    },
+    {
+      "texto": "Aun así el Rayo tiró 24 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 24 / 14"
+    },
+    {
+      "texto": "El Rayo jugó con ventaja desde el 24'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 1-0 en el 24'; el Levante no llegó a empatar (2-0 en el 57', 2-1 en el 79')"
+    },
+    {
+      "texto": "Dos de los remates del Rayo llegaron al contragolpe",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 55' Pedro Díaz «following a fast break» y 90'+3' Fran Pérez «following a fast break»"
+    },
+    {
+      "texto": "La tesis del área falló por un tiro: 15 de 24 salieron de dentro, el 62,5 %, con el tope en el 62 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] `pct_tiros_area_local <= 62.0` · real 62,5; narración: 15 de los 24 tiros del Rayo desde dentro del área (14 de 24 habría sido el 58,3 %)"
+    },
+    {
+      "texto": "El reparto cambió con el 2-0",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el recuento de la narración (6 de 13 antes, 9 de 11 después)"
+    },
+    {
+      "texto": "En el momento del 2-0 el Rayo llevaba 6 de 13 tiros desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: hasta el gol del 57' incluido, 13 tiros del Rayo, 6 desde dentro (11', 20', 24', 49', 55', 57')"
+    },
+    {
+      "texto": "Después del 2-0 fueron 9 de 11 desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 11 tiros del Rayo del 64' al 90+4'; solo dos desde fuera (64' Tsitaishvili, 69' Isi)"
+    },
+    {
+      "texto": "Ratkov y Etta Eyong entraron en el Levante en el 64'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 64' Ratkov por Iván Romero y Etta Eyong por Víctor García"
+    },
+    {
+      "texto": "El Levante buscó el área con Ratkov y Etta Eyong",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; MD: «los cambios de Luis Castro... hicieron efecto»"
+    },
+    {
+      "texto": "Cuatro de esos remates fueron desde muy cerca entre el 73' y el 76' tras dos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: córners del 72' y del 75'; 73' Lejeune (cabeza, área pequeña, «following a corner»), 73' Ciss («very close range»), 73' Nteka («very close range... following a corner»), 76' Ciss («very close range... following a corner»)"
+    },
+    {
+      "texto": "Sin Camello",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Previa: Camello sancionado por ciclo de amarillas; no figura ni en el once ni en el banquillo de ESPN; MD: «con Sergio Camello sancionado»"
+    },
+    {
+      "texto": "Isi jugó de falso nueve",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS, rueda de prensa de San José: «Isi, de 9: Queríamos mantener a De Frutos por la derecha... también jugamos con ese falso nueve»"
+    },
+    {
+      "texto": "La presencia en el área no bajó",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en el 62,5 % de tiros desde dentro del área frente a su media del 53 %"
+    },
+    {
+      "texto": "El balón parado del Rayo dio 10 córners y seis remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 5 real 10 y tesis 2 real 6; narración: seis tiros del Rayo «following a corner» (20', 50', 64', 73', 73', 76')"
+    },
+    {
+      "texto": "Veredicto sobre la lectura: parcial",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración de la lectura; no se revisa"
+    },
+    {
+      "texto": "Acertamos: el Rayo tira más que el Levante, 24 a 14",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ Rayo Vallecano tira más que Levante · real 24-14"
+    },
+    {
+      "texto": "Acertamos: tiros del Levante, 14 por unos 12 previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ Tiros de Levante ~12,2 · real 14"
+    },
+    {
+      "texto": "Acertamos: el Levante remata de cabeza (3) y marca así su gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] real 3; cronología: 79' Goal - Header"
+    },
+    {
+      "texto": "Acertamos: ningún contragolpe del Levante",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 0; ningún tiro del Levante «following a fast break» en la narración"
+    },
+    {
+      "texto": "Acertamos: el Levante no pasa de un gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] real 1"
+    },
+    {
+      "texto": "Acertamos: córners (10) y remates a balón parado (6) del Rayo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] real 10; tesis 2 [acierto] real 6"
+    },
+    {
+      "texto": "Fallamos: posesión del Rayo en torno al 57 %, tuvo el 45 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ posesión ~57 % · real 45 %"
+    },
+    {
+      "texto": "Fallamos: unos 17 tiros del Rayo, fueron 24",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ tiros de Rayo Vallecano ~17,4 · real 24"
+    },
+    {
+      "texto": "Fallamos: como mucho el 62 % de los tiros del Rayo desde dentro del área, fue el 62,5 % (15 de 24)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] real 62,5"
+    }
+  ],
+  "resumen": "42 afirmaciones: 38 comprobadas (ok), 4 de opinión, 0 falsas o sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_RayoVallecano_Levante",
+  "clase": "cronica",
+  "huella": "bee448003142c4385401721476b9ffd3946c9a107175d6e4066eefda7e0ef538",
+  "hecha": "2026-12-05T20:46:36.185159+00:00"
+}

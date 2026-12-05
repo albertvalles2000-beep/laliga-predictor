@@ -1,0 +1,249 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal era favorito (53 %, por un 26 % de la Real)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Villarreal 53 % · empate 21 % · Real Sociedad 26 %"
+    },
+    {
+      "texto": "Se esperaba un partido con goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: más de 2,5 goles 68 %, marcan los dos 69 %, 0-0 casi imposible (2 %)"
+    },
+    {
+      "texto": "Se esperaba el balón repartido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Villarreal tendrá algo más el balón, en torno al 53 %»; lectura: posesión ~53 %"
+    },
+    {
+      "texto": "Se esperaba que el Villarreal tirara más, unas 17 veces por 12",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Villarreal tirará unas 17 veces y la Real unas 12»; lectura ~17,3 / ~12,1"
+    },
+    {
+      "texto": "Se esperaba que hiciera daño en los córners, a balón parado y en las transiciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El partido se decide en los córners y las jugadas a balón parado del Villarreal, y en si la Real aguanta las transiciones»; la Real concede 0,7 contras por partido"
+    },
+    {
+      "texto": "3-1 en La Cerámica",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Villarreal 3 - 1 Real Sociedad; Marca y Mundo Deportivo sitúan el partido en La Cerámica"
+    },
+    {
+      "texto": "Los cuatro goles llegaron tras el descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 0-0; goles en 57', 67', 78' y 89'"
+    },
+    {
+      "texto": "Romero abrió el marcador en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 57' Goal, Villarreal 1-0, Carlos Romero"
+    },
+    {
+      "texto": "El 1-0 llegó después de un robo cerca del círculo central",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Directo de AS: «Robó casi en el círculo central, progresó en conducción hasta pisar el área»; Mundo Deportivo: Romero cazó un pase horizontal de Turrientes y avanzó sin oposición"
+    },
+    {
+      "texto": "Mikautadze hizo el 2-0 a la contra en el 67', a pase de Moleiro",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 67' Goal, Mikautadze, «Assisted by Alberto Moleiro following a fast break»"
+    },
+    {
+      "texto": "Sucic recortó en el 78' con un tiro raso desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 78' Goal, Sucic, «left footed shot from outside the box to the bottom left corner»; Mundo Deportivo: «tiro raso perfecto» desde la frontal"
+    },
+    {
+      "texto": "Ayoze cerró el partido en el 89', tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 89' Goal, Ayoze Pérez, «from very close range... Assisted by Pape Gueye following a corner»"
+    },
+    {
+      "texto": "El 3-1 de Ayoze fue en el segundo palo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Directo de AS: «rematando al segundo palo tras un pase de la muerte de Pape Gueye»; Mundo Deportivo: empujó «en el segundo palo»"
+    },
+    {
+      "texto": "Ayoze marcó cuatro minutos después de entrar",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 85' Ayoze Pérez replaces Tani Oluwaseyi; gol en el 89'"
+    },
+    {
+      "texto": "La Real avisó primero, con un tiro de Sucic en el 4'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 4' Shot Off Target, Sucic, desde fuera del área; es el primer tiro del partido"
+    },
+    {
+      "texto": "Dos remates bloqueados a Oyarzabal en el 11'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 11' dos «Attempt blocked. Mikel Oyarzabal»"
+    },
+    {
+      "texto": "Desde ahí mandó el Villarreal",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en los 12 tiros locales entre el 12' y el descanso"
+    },
+    {
+      "texto": "El Villarreal se fue al descanso con 12 tiros por 4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 12 tiros del Villarreal y 4 de la Real en la primera parte (contados jugada a jugada)"
+    },
+    {
+      "texto": "El Villarreal acabó con el 51 % del balón, 19 tiros, 7 a puerta, y 8 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 51 %, tiros 19, a puerta 7, córners 8"
+    },
+    {
+      "texto": "La Real tiró 12 veces y solo 2 entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 12, a puerta 7 / 2"
+    },
+    {
+      "texto": "Matarazzo dijo tras el partido que hubo un penalti sobre Oyarzabal en el primer minuto que no se pitó",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 05/12 20:02: Matarazzo: «hoy en el primer minuto hubo un penalti sobre Oyarzabal que no pitaron»"
+    },
+    {
+      "texto": "El partido se pareció al previsto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; lectura punto por punto 5 de 5"
+    },
+    {
+      "texto": "Balón repartido (51 %), más volumen del Villarreal y 8 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión 51 % ✓, 19-12 tiros ✓, córners 8 ✓"
+    },
+    {
+      "texto": "Cinco de los 8 córners del Villarreal llegaron antes del descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: córners del Villarreal en 6', 11', 15', 27' y 42' (5) y en 51', 87' y 88' (3)"
+    },
+    {
+      "texto": "Las transiciones y el balón parado pesaron como se esperaba: el 2-0 llegó a la contra y el 3-1, tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: 67' «following a fast break»; 89' «following a corner»"
+    },
+    {
+      "texto": "La Real tiró lo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: tiros de la Real ~12,1 · real 12 ✓"
+    },
+    {
+      "texto": "La mitad de los tiros de la Real fueron desde fuera del área, gol incluido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 6 de 12 «from outside the box» (Sucic 4', Oyarzabal 29', Guedes 49', Turrientes 64', Guedes 72', Sucic 78' gol)"
+    },
+    {
+      "texto": "Siete de los 12 tiros de la Real llegaron cuando ya perdía",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tras el 1-0 del 57', tiros de la Real en 63', 64', 72', 77', 78', 82' y 90+3' (7)"
+    },
+    {
+      "texto": "Marcaron los dos y hubo cuatro goles, también dentro de lo esperado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 (ambos marcan) y 6 (al menos tres goles): acierto, real 4"
+    },
+    {
+      "texto": "No se cumplió el gol temprano: se esperaba antes de la media hora y llegó en el 57'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol suele llegar antes del minuto 30»; cronología: primer gol en el 57'"
+    },
+    {
+      "texto": "El primer gol llegó después de 12 tiros locales sin premio en la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 12 tiros del Villarreal antes del descanso, 0-0"
+    },
+    {
+      "texto": "Acertamos · Balón repartido: 51 % del Villarreal",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ posesión ~53 % (±8) · real 51 %"
+    },
+    {
+      "texto": "Acertamos · Volumen: 19 tiros del Villarreal y 12 de la Real",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ Villarreal tira más · real 19-12"
+    },
+    {
+      "texto": "Acertamos · Córners del Villarreal: 8, cinco antes del descanso",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4: acierto, real 8; narración: 5 córners en la primera parte"
+    },
+    {
+      "texto": "Acertamos · Balón parado del Villarreal: tres remates y el 3-1 tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1: acierto, real 3,0; narración: remates «following a corner» en 15', 28' y 89' (gol)"
+    },
+    {
+      "texto": "Acertamos · Transiciones: el 2-0 llegó a la contra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: 67' «following a fast break»"
+    },
+    {
+      "texto": "Acertamos · El Villarreal generó 2,2 goles esperados",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3: acierto, real 2,2468"
+    },
+    {
+      "texto": "Acertamos · La Real remató de cabeza una sola vez",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2: acierto, real 1,0; narración: único cabezazo, Óskarsson 90+3'"
+    },
+    {
+      "texto": "Acertamos · Marcaron los dos y hubo cuatro goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6: acierto; marcador 3-1"
+    },
+    {
+      "texto": "Fallamos · El primer gol antes de la media hora: llegó en el 57'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol suele llegar antes del minuto 30»; cronología: primer gol 57'"
+    }
+  ],
+  "resumen": "40 afirmaciones revisadas: 38 ok, 2 opinión, 0 falsas y 0 sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Villarreal_RealSociedad",
+  "clase": "cronica",
+  "huella": "53f233ad1829d8aadd7cebcaeb2cc137db7556a825ff96e2ec7c433c188c7e2f",
+  "hecha": "2026-12-05T20:46:14.219322+00:00"
+}

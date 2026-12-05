@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Rayo era favorito (52 %, por un 25 % del empate), con el balón en torno al 57 % y unos 17 tiros por 12 del Levante. Se esperaba que le costara pisar el área y que el Levante buscara los centros y el balón parado.\n\n**Resultado:** 2-1 para el Rayo, con mucha niebla en Vallecas. De Frutos marcó en el 24' a pase de Ratiu, Álvaro García hizo el segundo en el 57' y Etta Eyong recortó de cabeza en el 79', tras un centro de De la Fuente. El Rayo tiró 24 veces, 7 a puerta, con el 45 % del balón y 10 córners. El Levante tiró 14 veces, 4 a puerta. Ryan hizo cinco paradas y Fran Pérez mandó un tiro al palo en el 90+3'.\n\n**Comparación:** Se cumplió el lado del Levante: 14 tiros, tres remates de cabeza, ningún contragolpe y un solo gol, nacido de un centro. Falló cómo jugó el Rayo, que tuvo el 45 % del balón, doce puntos menos de lo previsto, y aun así tiró 24 veces. Jugó con ventaja desde el 24' y dos de sus remates llegaron al contragolpe. La tesis del área falló por un tiro: 15 de 24 salieron de dentro, el 62,5 %, con el tope en el 62 %. El reparto cambió con el 2-0. En ese momento llevaba 6 de 13; después, con el Levante buscando el área con Ratkov y Etta Eyong desde el 64', fueron 9 de 11, cuatro de ellos desde muy cerca entre el 73' y el 76' tras dos córners. Sin Camello, Isi jugó de falso nueve y la presencia en el área no bajó. El balón parado del Rayo dio 10 córners y seis remates.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Rayo tira más que el Levante: 24 a 14",
+    "Tiros del Levante: 14, por unos 12 previstos",
+    "El Levante remata de cabeza (3) y marca así su gol",
+    "Ningún contragolpe del Levante",
+    "El Levante no pasa de un gol",
+    "Córners (10) y remates a balón parado (6) del Rayo"
+  ],
+  "fallamos": [
+    "Posesión del Rayo en torno al 57 %: tuvo el 45 %",
+    "Unos 17 tiros del Rayo: fueron 24",
+    "Como mucho el 62 % de los tiros del Rayo desde dentro del área: fue el 62,5 % (15 de 24)"
+  ],
+  "revision": "bee448003142c4385401721476b9ffd3946c9a107175d6e4066eefda7e0ef538",
+  "match_id": "2026-27_RayoVallecano_Levante",
+  "created_at": "2026-12-05T20:46:38.716245+00:00",
+  "sha256": "2c765abf50d0aebd4d1758167573f40d7941550545be5e2383c669b04a0a6f18"
+}
