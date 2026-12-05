@@ -117,5 +117,9 @@ JSON `{"previa": "<markdown>", "tesis": [{"texto", "stat", "op", "valor", "confi
 
 ## 5. Guardar
 
+**Antes de sellar, revisión independiente** (skill **revisor-previa**): `revisar` prepara el paquete, un agente nuevo
+comprueba cada afirmación de hecho y `revision` guarda su veredicto. `analisis` no sella sin una revisión limpia del
+texto exacto (o, con el partido a punto de empezar, `--sin-revision "<motivo>"`).
+
 `python -m futbol [--liga 2] analisis "<id>" <fichero.json>`. Si avisa de una confianza muy lejos del modelo, o se
 corrige o se escribe el motivo en la tesis.
