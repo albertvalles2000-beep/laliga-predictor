@@ -487,6 +487,12 @@ def _buscar_jugado(m, q: str):
     return None if hit.empty else hit.iloc[0]
 
 
+def cmd_semana(args):
+    """Datos para el resumen semanal (skill resumen-semanal)."""
+    from . import semana
+    print(semana.markdown(semana.resumen(args.dias), comunes=not config.SEGUNDA))
+
+
 def cmd_revisiones(args):
     """¿Sirve el revisor? Errores que para antes de publicar y errores que llegan a publicarse."""
     from . import revision
@@ -778,8 +784,56 @@ def cmd_cronica(args):
         return
     r = hit.iloc[0]
     doc = json.loads(open(args.fichero, encoding="utf-8").read())
-    path = analyst.save_cronica(r.match_id, doc)
+    try:
+        path = analyst.save_cronica(r.match_id, doc, sin_revision=args.sin_revision)
+    except ValueError as ex:
+        print(ex)
+        raise SystemExit(1)
     print(f"Crónica de {r.home} - {r.away} guardada y sellada: {path}")
+
+
+def _jugado(q: str):
+    """Partido jugado por nombre o id (el más reciente), como en `cronica`."""
+    m = db.load_matches()
+    m = m[m.played].sort_values("date", ascending=False)
+    q = q.lower()
+    hit = m[m.match_id.str.lower().str.contains(q.replace(" ", ""), regex=False) |
+            m.apply(lambda r: q in f"{r.home} - {r.away}".lower() or q in r.home.lower() or q in r.away.lower(), axis=1)]
+    return None if hit.empty else hit.iloc[0]
+
+
+def cmd_revisar_cronica(args):
+    """Prepara el paquete para la revisión independiente de una crónica (skill revisor-cronica)."""
+    from . import revision
+    r = _jugado(args.partido)
+    if r is None:
+        print("No encuentro un partido jugado con ese nombre.")
+        raise SystemExit(1)
+    doc = json.loads(open(args.fichero, encoding="utf-8").read())
+    path = revision.paquete_cronica(r.match_id, doc)
+    print(f"Paquete del revisor: {path}\nHuella del texto: {revision.huella_cronica(doc)[:12]}\n"
+          "Siguiente: lanza un agente nuevo con la skill revisor-cronica sobre ese paquete y guarda su veredicto con "
+          f"`revision-cronica \"{r.match_id}\" <veredicto.json> --cronica {args.fichero}`.")
+
+
+def cmd_revision_cronica(args):
+    """Guarda el veredicto del revisor ligado al texto exacto de la crónica."""
+    from . import revision
+    r = _jugado(args.partido)
+    if r is None:
+        print("No encuentro un partido jugado con ese nombre.")
+        raise SystemExit(1)
+    doc = json.loads(open(args.cronica, encoding="utf-8").read())
+    v = json.loads(open(args.fichero, encoding="utf-8").read())
+    try:
+        path = revision.guardar(r.match_id, v, doc, "cronica")
+    except ValueError as ex:
+        print("Veredicto no válido: " + str(ex))
+        raise SystemExit(1)
+    ok, motivo = revision.vigente(r.match_id, doc, "cronica")
+    print(f"Revisión guardada: {path}\n{motivo}")
+    if not ok:
+        raise SystemExit(2)
 
 
 def cmd_quiniela(args):
@@ -1016,7 +1070,13 @@ def main(argv=None):
     s = sub.add_parser("pendientes", help="partidos terminados sin crónica (para el post partido automático)")
     s.add_argument("--dias", type=int, default=1); s.set_defaults(f=cmd_pendientes)
     s = sub.add_parser("cronica", help="crónica posterior: cómo pensábamos que sería el partido y cómo fue")
-    s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_cronica)
+    s.add_argument("partido"); s.add_argument("fichero")
+    s.add_argument("--sin-revision", help="solo si no se puede pasar la revisión: motivo (queda escrito en la crónica)")
+    s.set_defaults(f=cmd_cronica)
+    s = sub.add_parser("revisar-cronica", help="paquete para la revisión independiente de una crónica")
+    s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar_cronica)
+    s = sub.add_parser("revision-cronica", help="guarda el veredicto del revisor de una crónica")
+    s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--cronica", required=True); s.set_defaults(f=cmd_revision_cronica)
     s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")
     s.add_argument("fichero"); s.add_argument("--dobles", type=int, default=4); s.set_defaults(f=cmd_quiniela)
     s = sub.add_parser("quiniela-mia", help="guarda tu quiniela (JSON con columnas de 14 signos y pleno) y la analiza")
@@ -1038,6 +1098,8 @@ def main(argv=None):
     s = sub.add_parser("revisar"); s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar)
     s = sub.add_parser("revision"); s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--previa", required=True)
     s.set_defaults(f=cmd_revision)
+    s = sub.add_parser("semana", help="datos del resumen semanal: aciertos, errores, revisor y pendientes")
+    s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_semana)
     s = sub.add_parser("revisiones", help="balance del revisor: errores parados y errores publicados")
     s.add_argument("--json", action="store_true"); s.set_defaults(f=cmd_revisiones)
     s = sub.add_parser("escape", help="error de hecho de una previa ya publicada, descubierto después")
