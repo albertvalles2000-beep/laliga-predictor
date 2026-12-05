@@ -51,3 +51,11 @@ salvo que el usuario lo pida).
 ## 4. Seguir
 
 `python -m futbol comprobar` y publicar con la skill **publicar-paneles**.
+
+## 5. Lo que no se hace nunca
+
+- Dar el panel por revisado sin mirar las capturas de móvil y ordenador.
+- Reescribir a mano una previa o una crónica ya guardada para arreglar un texto.
+- Enseñar en páginas públicas estadísticas de temporadas pasadas o el nombre de una casa de apuestas.
+- Dejar pasar una muletilla o una frase sobre el proceso que señale `textos.py`.
+- Usar un color nuevo sin validarlo, o colores de club para distinguir series.

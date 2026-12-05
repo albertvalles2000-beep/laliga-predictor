@@ -57,3 +57,18 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 3. Memoria: `python -c "import sys; sys.path.insert(0,'.'); from futbol.cli import persist; persist('<motivo>')"`.
 4. Resumen en una o dos líneas: qué se republicó y cualquier error o aviso abierto (los «lejos del mercado» van con
    el partido y las cifras).
+5. El resumen termina **siempre** con «Lo que no he podido comprobar»: cada cosa que se ha dado por buena sin
+   verificarla en esta pasada, una por línea y con el motivo. Por ejemplo: un resultado que la fuente aún no traía,
+   una previa sellada con `--sin-revision`, una baja con una sola fuente de prensa, una foto de boleto que se leía
+   mal, un panel que no se abrió después de publicar, un aviso de `comprobar` que se dejó pasar. Si no hay nada,
+   «Nada: todo comprobado». No se rellena con cosas que sí se comprobaron.
+
+## 5. Lo que no se hace nunca
+
+- Publicar un panel con errores de `comprobar` que dependan de nosotros, o con probabilidades incoherentes.
+- Pasar `capabilities` al publicar, o publicar sin `url` (crearía un artifact nuevo).
+- `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables.
+- Inventar un resultado que la fuente no trae, o completar un dato a ojo.
+- Cambiar tareas programadas, compartir un panel, enviar nada fuera o gastar créditos sin que el usuario lo pida.
+- Saltarse una acción bloqueada o denegada por otro camino.
+- Decir en el resumen que algo está comprobado si no se ha comprobado.

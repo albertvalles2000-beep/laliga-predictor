@@ -25,6 +25,18 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
    `--sin-revision "<motivo>"` (queda escrito en la previa); la comprobación de bajas contra la lista oficial se hace
    igualmente.
 
+## Lo que no se hace nunca
+
+- Quien escribe: revisar su propia previa, contarle al revisor lo que cree que está bien, cambiar una coma después
+  de la revisión sin pedir otra, o editar el veredicto.
+- Quien revisa: escribir o cambiar ficheros, corregir la previa por su cuenta, valorar el estilo o la lectura, dar
+  por bueno algo «porque suena razonable» o enviar datos personales a una web.
+
+## ¿Compensa?
+
+`python -m futbol [--liga 2] revisiones`: afirmaciones comprobadas, cuántas paró el revisor antes de publicar y
+cuántos errores llegaron a publicarse, con revisión y sin ella. Sale también en el diario de aprendizaje.
+
 ## Para el revisor
 
 Tu trabajo es comprobar hechos, no opinar sobre la lectura ni el estilo. Lee el paquete entero; si hace falta, el

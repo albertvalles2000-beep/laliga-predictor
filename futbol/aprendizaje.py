@@ -184,6 +184,7 @@ def escribir(S: dict) -> None:
             lin.append(f"- Tesis de las previas: se cumplen un {100 * t['acierto']:.0f} % con una confianza media del {100 * t['confianza']:.0f} %.")
         lin.append("")
     lin += _fuera_md()
+    lin += _revisor_md()
     for est in orden:
         xs = [(k, e) for k, e in pt.items() if e.get("estado") == est]
         if not xs:
@@ -197,6 +198,26 @@ def escribir(S: dict) -> None:
     txt = re.sub(r"(\d)\.(\d)", r"\1,\2", "\n".join(lin).replace("`", "§"))   # decimales con coma (no en las claves)
     txt = re.sub(r"§([^§]*)§", lambda m: "`" + m.group(1).replace(",", ".") + "`", txt)
     DIARIO.write_text(txt, encoding="utf-8")
+
+
+def _revisor_md() -> list[str]:
+    """Balance del revisor de previas en las dos ligas (futbol/revision.py): errores parados y errores publicados."""
+    import subprocess
+    import sys
+    from . import revision
+    lin = []
+    for n, liga in (("1", "Primera"), ("2", "Segunda")):
+        try:
+            r = subprocess.run([sys.executable, "-m", "futbol", "--liga", n, "revisiones", "--json"], cwd=config.ROOT,
+                               capture_output=True, text=True, timeout=900)
+            lin += revision.balance_md(json.loads(r.stdout.strip().splitlines()[-1]), liga) + [""]
+        except Exception:
+            continue
+    if not lin:
+        return []
+    return ["## Revisor de previas (¿compensa?)", "",
+            "Cada previa pasa por un agente que no la ha escrito y comprueba sus hechos antes de sellarla. Aquí se ve si",
+            "sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las previas de antes del revisor.", ""] + lin
 
 
 def _fuera_md() -> list[str]:
