@@ -1,10 +1,15 @@
 """Entrenador actual de cada equipo de Primera y Segunda, desde Wikidata (CC0): la declaración «entrenador» (P286) del
 club que no tiene fecha de fin; si hay varias, la que empezó más tarde. Se guarda en data/entrenadores.json.
-data/entrenadores_correcciones.json (equipo → nombre) manda sobre lo descargado, para un cambio de banquillo que
-Wikidata aún no recoja."""
+
+Wikidata tarda en recoger los cambios de banquillo (el 5/12/2026 daba mal seis de Segunda: Cádiz, Las Palmas, Sporting,
+Leganés, Castellón y Albacete), así que cada vez que se carga se contrasta con la prensa ya descargada (`prensa()`):
+los titulares que dicen «entrenador del X» o «técnico del X» con un nombre. Si la prensa reciente nombra a otro, manda
+la prensa (con su enlace); si nombra al mismo, queda confirmado; si no dice nada, queda «sin confirmar».
+data/entrenadores_correcciones.json (equipo → nombre) manda sobre todo lo demás."""
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 
 import pandas as pd
@@ -93,6 +98,177 @@ def actualizar(verbose: bool = True) -> dict:
     return out
 
 
+# ----------------------------------------------------------------------------
+# Contraste con la prensa
+_NOMBRE = r"[A-ZÁÉÍÓÚÑ][\wáéíóúñüç'’-]+(?:\s+(?:de\s+|del\s+|la\s+)?[A-ZÁÉÍÓÚÑ‘'’][\wáéíóúñüç'’-]+){0,3}"
+_CARGO = r"(?<!ex )(?<!ex-)(?<!segundo )(?<!\bex)\b(?:nuevo\s+)?(?:entrenador|t[eé]cnico)(?:\s+(?:del|de la|de los|de)\s+)"
+_NO_ES = r"(?!\s+(?:B\b|Fortuna|Promesas|Atl[eè]tic\b|Castilla|Mestalla|femenin|Femenin|juvenil|Juvenil|sub-?\d))"
+_PRE = r"(?:U\.?D\.? |C\.?D\.? |S\.?D\.? |R\.?C\.?D\.? |R\.?C\.? |Real |Club |C\.?F\.? )?"
+ALIAS = {"Real Sociedad": ["Real Sociedad", r"Real(?!\s+[A-ZÁÉÍÓÚ])"], "Deportivo": ["Deportivo", "Dépor", "Depor"],
+         "Sporting Gijón": ["Sporting de Gijón", "Sporting"], "Celta de Vigo": ["Celta de Vigo", "Celta"],
+         "Celta B": ["Celta Fortuna", "Celta B"], "Real Sociedad B": ["Real Sociedad B", "Sanse"],
+         "Atlético de Madrid": ["Atlético de Madrid", "Atlético", "Atleti"], "Athletic Club": ["Athletic Club", "Athletic"],
+         "Barcelona": ["Barcelona", "Barça"], "Real Madrid": ["Real Madrid", "Madrid"], "Rayo Vallecano": ["Rayo Vallecano", "Rayo"],
+         "Real Betis": ["Real Betis", "Betis"], "Real Oviedo": ["Real Oviedo", "Oviedo"], "Leganés": ["Leganés", "Lega"]}
+# gentilicios que solo señalan a un equipo («el técnico pepinero»); los ambiguos (rojiblanco, amarillo, blanquiazul) no están
+GENT = {"Leganés": ["pepinero"], "Getafe": ["azulón", "getafense"], "Málaga": ["malaguista"], "Cádiz": ["cadista"],
+        "Sporting Gijón": ["sportinguista"], "Racing": ["racinguista"], "Real Oviedo": ["oviedista", "carbayón"],
+        "Sevilla": ["sevillista"], "Real Betis": ["bético", "verdiblanco"], "Valencia": ["valencianista", "che"],
+        "Celta de Vigo": ["celeste", "celtiña"], "Real Sociedad": ["txuri-urdin", "txuri urdin", "donostiarra"], "Eibar": ["armero"],
+        "Valladolid": ["blanquivioleta", "pucelano"], "Elche": ["franjiverde", "ilicitano"], "Levante": ["granota", "levantinista"],
+        "Espanyol": ["perico", "espanyolista"], "Osasuna": ["rojillo", "osasunista"], "Alavés": ["babazorro", "albiazul"],
+        "Villarreal": ["groguet"], "Mallorca": ["bermellón", "mallorquinista"], "Granada": ["nazarí", "granadinista"],
+        "Córdoba": ["blanquiverde", "cordobesista"], "Sabadell": ["arlequinado"], "Deportivo": ["deportivista", "blanquiazul coruñés"],
+        "Barcelona": ["azulgrana", "culé", "blaugrana"], "Real Madrid": ["madridista", "merengue"], "Atlético de Madrid": ["colchonero"],
+        "Rayo Vallecano": ["rayista", "franjirrojo"], "Tenerife": ["chicharrero", "tinerfeñista"], "Las Palmas": ["grancanario"],
+        "Burgos": ["burgalés", "blanquinegro"], "Castellón": ["albinegro", "orellut"], "Ceuta": ["caballa", "ceutí"],
+        "Athletic Club": ["athleticzale"], "Girona": ["gironí"], "Almería": ["almeriensista", "indálico"], "Albacete": ["albaceteño"],
+        "Eldense": ["eldense"], "Andorra": ["andorrano", "tricolor"]}
+_NO_NOMBRE = {"el", "la", "los", "las", "un", "una", "su", "que", "y", "ya", "oficial", "tras", "sin", "con", "nuevo", "como", "al", "es", "será", "sera"}
+
+
+def _alias(team: str) -> list[str]:
+    return ALIAS.get(team) or [re.escape(team)]
+
+
+def _limpio(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).replace("\xa0", " ").strip()
+
+
+def _votos(team: str, items: list[dict]) -> list[tuple[str, str, str]]:
+    """(nombre, fecha, enlace) de cada noticia que nombra al entrenador de `team` de forma explícita."""
+    filial = team.endswith(" B")
+    eq = r"(?:" + "|".join(_alias(team)) + r")\b" + ("" if filial else _NO_ES)
+    cargo_eq = _CARGO + _PRE + eq
+    if GENT.get(team):
+        cargo_eq = r"(?:" + cargo_eq + r"|(?<!ex )(?<!segundo )\b(?:nuevo\s+)?(?:entrenador|t[eé]cnico)\s+(?:" + "|".join(GENT[team]) + r")\b)"
+    pats = [re.compile(r"(" + _NOMBRE + r")\s*,?\s+" + cargo_eq),                      # «Nico Larcamón, entrenador del Sporting»
+            re.compile(cargo_eq + r"\s*,\s*(" + _NOMBRE + r")")]                      # «El entrenador de Osasuna, Jagoba Arrasate»
+    tit = re.compile(r"^(" + _NOMBRE + r")\s*(?:,[^:]{0,60})?:\s")                    # «Larcamón: "…"» + «El técnico del Sporting…»
+    hay = re.compile(cargo_eq)
+    out = []
+    for x in items:
+        t, r = _limpio(x.get("title")), _limpio(x.get("summary"))
+        txt = t + " . " + r
+        if not hay.search(txt):
+            continue
+        def vale(n_: str | None) -> str | None:
+            n_ = (n_ or "").strip(" ‘'’\"“”.,")
+            toks = _norm(n_)
+            return n_ if toks and len(n_) >= 4 and not (set(re.split(r"\W+", n_.lower())) & _NO_NOMBRE) else None
+
+        nombre = None
+        for p in pats:
+            for m in p.finditer(txt):
+                nombre = nombre or vale(m.group(1))
+        if not nombre:
+            m = tit.match(t)
+            # solo si el resumen EMPIEZA por el cargo: «El técnico del Valencia valora…»
+            if m and re.match(r"^(?:El|La)\s+" + cargo_eq, r):
+                nombre = vale(m.group(1))
+        if not nombre:
+            continue
+        out.append((nombre, (x.get("date") or "")[:10], x.get("link") or ""))
+    return out
+
+
+def prensa(dias: int = 45, hoy: str | None = None) -> dict:
+    """Equipo → {nombre, votos, ultima, fuente} con el entrenador que la prensa de los últimos `dias` días nombra más
+    (se agrupa por apellido: «Larcamón» y «Nico Larcamón» son el mismo; se enseña la forma más larga)."""
+    items = []
+    for f in (config.ROOT / "data" / "news.json", config.ROOT / "data" / "segunda" / "news.json"):
+        try:
+            items += json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    hoy = hoy or pd.Timestamp.now().strftime("%Y-%m-%d")
+    lim = (pd.Timestamp(hoy) - pd.Timedelta(days=dias)).strftime("%Y-%m-%d")
+    vistos, rec = set(), []
+    for x in items:
+        k = (x.get("link") or x.get("title"))
+        if k in vistos or not (lim <= (x.get("date") or "")[:10] <= hoy):
+            continue
+        vistos.add(k)
+        rec.append(x)
+    out = {}
+    for t in _equipos():
+        g: dict[str, list] = {}
+        for nombre, fecha, link in sorted(_votos(t, rec), key=lambda v: -len(v[0])):
+            toks = set(_norm(nombre))
+            k = next((a for a in g if toks & set(a.split())), " ".join(sorted(toks)))   # «Raúl» y «Raúl González Blanco», el mismo
+            g.setdefault(k, []).append((nombre, fecha, link))
+        if not g:
+            continue
+        # el más nombrado; a igualdad, el más reciente
+        k = max(g, key=lambda a: (len(g[a]), max(v[1] for v in g[a])))
+        vs = sorted(g[k], key=lambda v: v[1])
+        # un relevo: si otro nombre aparece DESPUÉS del último voto del más nombrado y con 2 o más noticias, manda el nuevo
+        for a, va in g.items():
+            if a != k and len(va) >= 2 and min(v[1] for v in va) > vs[-1][1]:
+                k, vs = a, sorted(va, key=lambda v: v[1])
+        out[t] = {"nombre": max((v[0] for v in vs), key=len), "votos": len(vs), "ultima": vs[-1][1], "fuente": vs[-1][2],
+                  "otros": {max((v[0] for v in va), key=len): len(va) for a, va in g.items() if a != k}}
+    return out
+
+
+_COMUN = {"garcia", "fernandez", "gonzalez", "martinez", "lopez", "sanchez", "perez", "rodriguez", "gomez", "jose", "luis", "juan",
+          "francisco", "javier", "carlos", "alberto", "antonio", "manuel", "sergio", "martin", "ramos", "alvarez", "jimenez"}
+
+
+def _nombrado(team: str, nombre: str, hoy: str | None = None, dias: int = 30) -> int:
+    """Noticias recientes del equipo que citan el apellido del entrenador (sin contar nombres y apellidos muy comunes)."""
+    toks = [x for x in _norm(nombre) if len(x) >= 5 and x not in _COMUN]
+    if not toks:
+        return 0
+    hoy = hoy or pd.Timestamp.now().strftime("%Y-%m-%d")
+    lim = (pd.Timestamp(hoy) - pd.Timedelta(days=dias)).strftime("%Y-%m-%d")
+    n, vistos = 0, set()
+    for f in (config.ROOT / "data" / "news.json", config.ROOT / "data" / "segunda" / "news.json"):
+        try:
+            items = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for x in items:
+            if x.get("team") != team or not (lim <= (x.get("date") or "")[:10] <= hoy) or x.get("link") in vistos:
+                continue
+            vistos.add(x.get("link"))
+            if set(_norm(_limpio(x.get("title")) + " " + _limpio(x.get("summary")))) & set(toks):
+                n += 1
+    return n
+
+
+def contrastar(d: dict, hoy: str | None = None) -> dict:
+    """Añade a cada equipo `estado`: «confirmado» (la prensa nombra al mismo), «prensa» (la prensa nombra a otro: se
+    cambia el nombre y se guarda el enlace) o «sin confirmar» (la prensa no dice nada; además, si el mismo entrenador
+    figura en dos clubes, el de fecha más antigua se quita)."""
+    try:
+        pr = prensa(hoy=hoy)
+    except Exception:
+        pr = {}
+    out = {t: dict(e) for t, e in d.items()}
+    for t in set(out) | set(pr):
+        e, p = out.get(t), pr.get(t)
+        if p and e and set(_norm(p["nombre"])) & set(_norm(e["entrenador"])):
+            e.update(estado="confirmado", fuente=p["fuente"], visto=p["ultima"])
+        elif p and (p["votos"] >= 2 or not e or not any(set(_norm(o)) & set(_norm(e["entrenador"])) for o in p["otros"])):
+            # la prensa nombra a otro y a nuestro entrenador no lo nombra nadie (con un solo titular basta: dice «técnico del X»)
+            out[t] = {"entrenador": p["nombre"], "desde": None, "estado": "prensa", "fuente": p["fuente"], "visto": p["ultima"],
+                      "antes": (e or {}).get("entrenador")}
+        elif e:
+            e["estado"] = "confirmado" if _nombrado(t, e["entrenador"], hoy) >= 3 else "sin confirmar"
+    # el mismo nombre en dos banquillos: el que no está confirmado (o el más antiguo) sobra
+    por = {}
+    for t, e in out.items():
+        por.setdefault(e["entrenador"], []).append(t)
+    for nombre, ts in por.items():
+        if len(ts) > 1:
+            ts.sort(key=lambda t: (out[t].get("estado") in ("confirmado", "prensa"), out[t].get("desde") or ""), reverse=True)
+            for t in ts[1:]:
+                if out[t].get("estado") == "sin confirmar":
+                    out.pop(t)
+    return out
+
+
 _MEM: dict | None = None
 
 
@@ -111,6 +287,7 @@ def cargar() -> dict:
         d = json.loads(OUT.read_text(encoding="utf-8"))
     except Exception:
         d = {}
+    d = contrastar(d)
     try:
         for t, n in json.loads(FIX.read_text(encoding="utf-8")).items():
             d[t] = {**d.get(t, {}), "entrenador": n, "desde": None, "corregido": True} if isinstance(n, str) else {**d.get(t, {}), **n}
