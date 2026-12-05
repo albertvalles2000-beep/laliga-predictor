@@ -1,0 +1,56 @@
+{
+  "previa": "## La lectura en tres frases\nEl balón estará repartido, pero el partido se jugará más cerca del área del Leganés. El Sanse remata mucho y el Leganés es de los equipos que más tiros conceden de la categoría, así que el volumen será local. El Leganés tirará menos y dependerá de Millán y Morata. Si se adelanta, se echará atrás; si marca primero el Sanse, tampoco estará cerrado, porque los dos encajan con facilidad.\n\n## La actualidad\nEl Sanse es 20.º, a dos puntos de la salvación, y llega de dos derrotas: 0-3 en casa con el Cádiz y 1-3 en Valladolid. Encaja 2,3 goles por partido en los diez últimos. Daniel Díaz, Rupérez y Lebarbier están apercibidos.\n\nEl Leganés llega mejor: dos victorias y un empate en sus tres últimos partidos, con cinco puntos de margen sobre el descenso. Carrión pide no bajar el listón. Morata es titular junto a Millán.\n\n## Dónde se decide\n- **El área del Leganés.** Concede casi 18 tiros por partido, de lo peor de la liga, y el Sanse es de los que más disparan. Lo normal es que el local pase de 15 remates.\n- **El balón parado del Sanse.** Saca más de cinco córners por partido y el Leganés concede casi siete.\n- **La banda izquierda del Leganés.** Por ahí ataca Sancris, con Gharbi en el banquillo, contra Rupérez. Es el duelo con más riesgo de tarjeta del partido, y Rupérez está a una amarilla de la sanción.\n\n## Cómo puede ir\n- **Si marca primero el Sanse**, tendrá mucho ganado, pero el Leganés empata o remonta en más de un tercio de los casos.\n- **Si marca primero el Leganés**, se replegará y su peligro caerá. El Sanse apretará por detrás y casi la mitad de las veces acaba empatando o remontando.\n- Se esperan goles en las dos porterías. Si el Sanse no pisa el área en la primera media hora, el Leganés habrá conseguido cerrar su punto débil.\n\n## Dónde puede fallar\n- **La pegada del Leganés.** Tira poco, pero tiene a Morata y a Millán, que marca un gol cada dos partidos y medio. Con pocas llegadas puede llevarse el partido aunque el volumen sea local.\n- **El ánimo del Sanse.** Dos derrotas seguidas con siete goles en contra. Si encaja pronto, el filial puede partirse y dejar espacios.\n",
+  "tesis": [
+    {
+      "texto": "El Sanse rematará al menos 13 veces ante un Leganés que concede casi 18 tiros por partido",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.72,
+      "p_modelo": 0.7574
+    },
+    {
+      "texto": "El Sanse sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.61,
+      "p_modelo": 0.6022
+    },
+    {
+      "texto": "El Leganés rematará como mucho 13 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.72,
+      "p_modelo": 0.7295
+    },
+    {
+      "texto": "El Leganés sacará como mucho 5 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.77,
+      "p_modelo": 0.7475
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.76,
+      "p_modelo": 0.7524
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.59,
+      "p_modelo": 0.5785
+    }
+  ],
+  "match_id": "2026-27_RealSociedadB_Leganés",
+  "created_at": "2026-12-05T12:50:54.189713+00:00",
+  "sha256": "4946095819bd24cdc088b227d057434f538ad804404b0f5be16753de71eca3eb"
+}
