@@ -70,8 +70,12 @@ def _state_minutes(goals: pd.DataFrame, end: float = 94.0) -> dict:
     return out
 
 
-# Partidos sin tiros en la narración (los 0-0 de Segunda desde 2024-25) también en la tabla. Ver la prueba en el manual.
-SIN_TIROS = False
+# Partidos sin tiros en la narración también en la tabla, con la estadística oficial del partido. En Segunda la narración
+# solo trae los goles desde 2024-25 y los 0-0 se quedaban fuera (99 partidos, el 8-9 %): los perfiles salían inflados
+# (Mallorca, 5/12/2026: tres 0-0 de sus ocho últimos partidos sin contar). Prueba de 5/12/2026 sobre los mismos partidos,
+# verdad oficial: ECM de tiros −0,90 % (2024-25) y −1,73 % (2025-26), córners −0,26 % y −0,19 %, MAE de posesión −0,52 %
+# y −0,32 %; en 2026-27, −0,21 %, −0,03 % y −0,36 %. Primera no cambia (su narración es completa).
+SIN_TIROS = True
 
 
 def team_match_table(force: bool = False, sin_tiros: bool = SIN_TIROS, guardar: bool = True) -> pd.DataFrame:
@@ -942,7 +946,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 8   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 9   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
 
 
 def _tipo(p: dict, L: dict) -> str:
