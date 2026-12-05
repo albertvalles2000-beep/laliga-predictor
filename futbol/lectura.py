@@ -70,8 +70,14 @@ def _state_minutes(goals: pd.DataFrame, end: float = 94.0) -> dict:
     return out
 
 
-def team_match_table(force: bool = False) -> pd.DataFrame:
-    """Una fila por equipo y partido con las métricas de los momentos del juego (cacheada en la base)."""
+# Partidos sin tiros en la narración (los 0-0 de Segunda desde 2024-25) también en la tabla. Ver la prueba en el manual.
+SIN_TIROS = False
+
+
+def team_match_table(force: bool = False, sin_tiros: bool = SIN_TIROS, guardar: bool = True) -> pd.DataFrame:
+    """Una fila por equipo y partido con las métricas de los momentos del juego (cacheada en la base).
+    `sin_tiros`: incluye también los partidos sin ningún tiro en la narración pero con estadística del partido (los 0-0
+    de Segunda desde 2024-25, donde la narración solo trae los goles). `guardar=False` no toca la caché (experimentos)."""
     if not force:
         try:
             T = db.query("SELECT * FROM lectura_tm")
@@ -92,7 +98,13 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
     sby = dict(tuple(S.groupby("match_id")))
     eby = dict(tuple(E.groupby("match_id")))
     tbi = {(r.match_id, r.side): r for r in tb.itertuples()} if tb is not None else {}
-    for mid, s in sby.items():
+    mids = list(sby)
+    if sin_tiros and tb is not None:
+        jugados = set(m.index[m.played == 1]) if "played" in m.columns else set(m.index)
+        mids += sorted((set(tb.match_id) & jugados) - set(sby))
+    vacio = S.iloc[0:0]
+    for mid in mids:
+        s = sby.get(mid, vacio)
         if mid not in m.index:
             continue
         r = m.loc[mid]
@@ -156,6 +168,10 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
                 own, opp = (hs, as_) if side == "home" else (as_, hs)
                 ownc, oppc = (hc, ac) if side == "home" else (ac, hc)
                 row.update({"tiros": own, "tiros_c": opp, "corners": ownc, "corners_c": oppc})
+                # sin narración los goles salen del marcador oficial (un partido sin tiros narrados no es un 0-0)
+                gh_, ga_ = getattr(r, "fthg", np.nan), getattr(r, "ftag", np.nan)
+                if gh_ == gh_ and ga_ == ga_:
+                    row["goles"], row["goles_c"] = (int(gh_), int(ga_)) if side == "home" else (int(ga_), int(gh_))
             # ---- tiros y córners: recuento oficial del partido cuando lo hay. La narración de 2022-26 se deja ~20 % de
             # los córners y ~5 % de los tiros (la de 2026-27 ya cuadra con el oficial); mezclar las dos medidas sesgaba
             # perfiles y medias de la liga. Con el oficial, el error cuadrático frente a lo real baja en las dos ligas y
@@ -202,8 +218,9 @@ def team_match_table(force: bool = False) -> pd.DataFrame:
     T["pct_faltas_alto"] = np.where(ub > 0, T.faltas_alto / ub.where(ub > 0, 1), np.nan)
     riv = T[["match_id", "team", "faltas_alto"]].rename(columns={"team": "rival", "faltas_alto": "faltas_alto_c"})
     T = T.merge(riv, on=["match_id", "rival"], how="left")
-    with db.connect() as con:
-        T.to_sql("lectura_tm", con, if_exists="replace", index=False)
+    if guardar:
+        with db.connect() as con:
+            T.to_sql("lectura_tm", con, if_exists="replace", index=False)
     return T
 
 

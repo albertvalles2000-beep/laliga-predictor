@@ -270,9 +270,12 @@ def markdown(R: dict, home: str, away: str) -> list[str]:
             out.append(f"- {t} · once: {', '.join(R['oficial'][t]['once'])}")
             out.append(f"  banquillo: {', '.join(R['oficial'][t]['banquillo']) or '—'}")
     else:
-        out.append("**La convocatoria oficial aún no ha salido.** Solo cuentan como bajas las registradas con fuente "
-                   "(abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo "
-                   "confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.")
+        out.append("**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele "
+                   "publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», "
+                   "«convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo "
+                   "registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u "
+                   "operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la "
+                   "lista; si no está claro, no lo escribas.")
     for t in (home, away):
         rg = R["registradas"][t]
         out.append(f"- Bajas registradas de {t}: " + (", ".join(
