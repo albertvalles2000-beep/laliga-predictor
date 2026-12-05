@@ -761,21 +761,6 @@
    "partido": "Alavés - Espanyol",
    "fecha": "2026-12-04",
    "marcador": "2-2",
-   "clave": "tesis|6",
-   "categoria": "marcador",
-   "causa": "El Espanyol fue por detrás desde el minuto 11 y apretó, como hace cuando pierde: acabó con 15 tiros y 4 a puerta, uno más del límite.",
-   "previsible": "no",
-   "fuentes": [
-    "https://www.espn.com/soccer/match/_/gameId/401882786"
-   ],
-   "registrado": "2026-12-04T22:26:21+00:00"
-  },
-  {
-   "liga": "Primera",
-   "match_id": "2026-27_Alavés_Espanyol",
-   "partido": "Alavés - Espanyol",
-   "fecha": "2026-12-04",
-   "marcador": "2-2",
    "clave": "tesis|3",
    "categoria": "azar",
    "causa": "Un único tiro al contragolpe, en el 45' con 1-1: un cabezazo alto de Roberto Fernández tras centro de Santiago. El límite era cero y bastó una jugada aislada.",
@@ -784,6 +769,36 @@
     "https://www.espn.com/soccer/match/_/gameId/401882786"
    ],
    "registrado": "2026-12-04T22:26:32+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "lectura|Tiros de Espanyol ~10,1",
+   "categoria": "lectura",
+   "causa": "El Espanyol tiró 15 veces y el marcador no lo explica: solo 4 tiros llegaron mientras perdía (del 11' al 43'), 9 con empate y 2 con ventaja. Tiró más de lo previsto todo el partido.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-05T15:56:55+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Alavés_Espanyol",
+   "partido": "Alavés - Espanyol",
+   "fecha": "2026-12-04",
+   "marcador": "2-2",
+   "clave": "tesis|6",
+   "categoria": "lectura",
+   "causa": "Cuatro tiros a puerta, uno más del límite: dos mientras perdía y dos con empate. No fue el marcador: el Espanyol tiró 15 veces por las 10 previstas.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882786"
+   ],
+   "registrado": "2026-12-05T15:56:57+00:00"
   }
  ]
 }

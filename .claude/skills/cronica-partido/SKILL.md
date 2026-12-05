@@ -50,8 +50,11 @@ Lo más importante de la crónica es entender **qué falló y por qué**. Para c
 1. `python -m futbol [--liga 2] por-explicar --dias 4`: por partido, el resultado si teníamos favorito y no ganó, los
    puntos de la lectura que veíamos probables y fallaron y las tesis falladas, con su clave.
 2. Los hechos: minuto de cada gol, expulsiones y estadística (`lectura <id>`, el resumen de ESPN). Y lo que se contó
-   fuera: `python -m futbol [--liga 2] prensa "<id>" --despues 3` (crónica, contracrónica, declaraciones, polémicas);
-   si hace falta, lee una o dos crónicas con el agente web-fetch. Solo fuentes públicas, sin copiar texto.
+   fuera: `python -m futbol [--liga 2] prensa "<id>" --despues 3` (crónica, contracrónica, declaraciones, polémicas).
+   **Lee enteras dos crónicas de medios distintos** (Marca, AS, Mundo Deportivo) con
+   `python -m futbol articulo <enlace> <enlace>`: dan lo que los datos no traen (un gol anulado, un cambio de sistema,
+   por qué se rompió el partido, lo que dijo el entrenador) y sirven para contrastar nuestra lectura. Se toman ideas
+   y hechos, con palabras propias; nunca una frase copiada. Solo fuentes públicas; si un medio no responde, no se insiste.
 3. Una causa por punto, con una frase de hechos (minuto, marcador, cifra) y la fuente si la hay:
    `python -m futbol [--liga 2] causa "<id>" --punto "<clave>" --categoria <cat> --texto "<hechos>" --fuente <enlace>`
    Categorías: `marcador` (el que se adelanta cede el balón y el que va por detrás se vuelca), `azar` (ocasiones

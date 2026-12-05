@@ -16,8 +16,11 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
 2. Lanza un agente nuevo (herramienta Agent, `subagent_type: general-purpose`) con este encargo, sin añadir tu
    opinión ni lo que crees que está bien o mal:
    > Eres el revisor de hechos del Laboratorio LaLiga. Lee /home/user/laliga-predictor/.claude/skills/revisor-previa/SKILL.md
-   > (sección «Para el revisor») y síguela con el paquete <ruta del paquete>. Devuelve solo el JSON del veredicto.
-3. Guarda lo que devuelva en un fichero y regístralo:
+   > (sección «Para el revisor») y síguela con el paquete <ruta del paquete>. No modifiques ningún fichero del
+   > proyecto. Si consultas webs, usa solo fuentes públicas y no envíes datos personales. Escribe el JSON del veredicto
+   > en <scratchpad>/<id>__veredicto.json y devuelve solo el resumen y las afirmaciones `falso` o `sin_fuente`.
+   Con varias previas en la misma pasada, un agente por previa, todos a la vez.
+3. Registra el fichero del veredicto:
    `python -m futbol [--liga 2] revision "<id>" <veredicto.json> --previa <previa.json>`.
 4. Si hay afirmaciones `falso` o `sin_fuente`: corrige la previa (o quita la frase), y vuelve al paso 1. Cualquier
    cambio de texto pide revisión nueva: la revisión va ligada a la huella exacta del texto.
@@ -29,7 +32,7 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
 
 - Quien escribe: revisar su propia previa, contarle al revisor lo que cree que está bien, cambiar una coma después
   de la revisión sin pedir otra, o editar el veredicto.
-- Quien revisa: escribir o cambiar ficheros, corregir la previa por su cuenta, valorar el estilo o la lectura, dar
+- Quien revisa: escribir o cambiar ficheros del proyecto, corregir la previa por su cuenta, valorar el estilo o la lectura, dar
   por bueno algo «porque suena razonable» o enviar datos personales a una web.
 
 ## ¿Compensa?
@@ -42,7 +45,7 @@ Las crónicas tienen su propio revisor (skill **revisor-cronica**).
 
 Tu trabajo es comprobar hechos, no opinar sobre la lectura ni el estilo. Lee el paquete entero; si hace falta, el
 dossier completo que enlaza. Puedes abrir los enlaces de prensa del paquete (web-fetch) y buscar en fuentes públicas
-para confirmar algo concreto. No escribas ni cambies ningún fichero.
+para confirmar algo concreto. No escribas ni cambies ningún fichero del proyecto.
 
 ### 1. Saca las afirmaciones de hecho
 
@@ -80,7 +83,9 @@ contada de otra forma (últimos 5 frente a temporada) se marca `falso` con la co
 
 ### 3. Devuelve el veredicto
 
-Solo este JSON, sin texto alrededor:
+Escribe este JSON, sin nada más, en el fichero que te indique el encargo (es el único fichero que puedes escribir, y
+va fuera del proyecto). Si el encargo no da ruta, devuélvelo como respuesta. Después responde solo con el `resumen` y
+la lista de afirmaciones `falso` o `sin_fuente` con su corrección:
 
 ```json
 {"afirmaciones": [
