@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Andorra tendrá el balón, como casi siempre, y el Oviedo esperará para salir. El local rematará mucho más, pero encaja con facilidad las pocas ocasiones que concede. El Oviedo buscará a Isfan y a Chaira. Se esperan goles en las dos porterías, y el que se adelante tenderá a replegarse.\n\n## La actualidad\nEl Andorra es penúltimo, a cuatro puntos de la salvación con un partido menos, y ha perdido cuatro de sus cinco últimos partidos de Liga. El último, 4-1 en Las Palmas. El martes se dio un respiro en la Copa: ganó en El Toralín a la Ponferradina, pero necesitó la prórroga. Llega con cuatro días de descanso.\n\nEl Oviedo no ha ganado desde que llegó Raúl González: dos derrotas y un empate. El lunes dejó escapar un 2-0 ante el Celta B en el tramo final. Los jugadores hablan de adaptarse a la presión que pide el nuevo técnico. No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.\n\n## Dónde se decide\n- **El balón del Andorra contra el bloque del Oviedo.** El Andorra tiene el 60 % de la posesión en sus últimos partidos y es de los que más rematan. El Oviedo concede bastante, así que el volumen será local.\n- **Lo poco que concede el Andorra.** Permite unos diez tiros por partido, de lo mejor de la liga, pero encaja más de dos goles por partido. Le hacen daño con muy poco.\n- **La banda derecha del Andorra.** Carrique, Domenech y Molina atacan contra Samu Rodríguez y Enzo Pérez. Es el duelo con más faltas y más riesgo de tarjeta del partido, y Samu está a una amarilla de la sanción.\n\n## Cómo puede ir\n- **Si marca primero el Andorra**, gana seis de cada diez veces, pero el Oviedo empata o remonta en casi cuatro de cada diez.\n- **Si marca primero el Oviedo**, se echará atrás y el Andorra cargará. Casi la mitad de las veces acaba empatando o remontando.\n- Un 0-0 es muy improbable y el primer gol suele llegar pronto. Si el Andorra pierde chispa en la segunda parte por la prórroga del martes, el Oviedo tendrá espacios para correr.\n\n## Dónde puede fallar\n- **El cansancio del Andorra.** Jugó 120 minutos el martes. Si Manso rota, puede perder parte de su dominio con la pelota.\n- **La presión del nuevo Oviedo.** Si adelanta líneas, el Andorra tendrá menos tiempo con el balón y el partido será de ida y vuelta.\n- **La puntería del Oviedo.** Raúl habló de la sequía de sus delanteros antes del partido con el Celta B, y el lunes Isfan marcó los dos goles. Si vuelve a faltar acierto, habrá menos goles de los esperados.\n",
+  "tesis": [
+    {
+      "texto": "El Andorra tendrá al menos el 48 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 48,
+      "confianza": 0.8,
+      "p_modelo": 0.7776
+    },
+    {
+      "texto": "El Andorra rematará al menos 15 veces, aunque llega con la prórroga del martes en las piernas",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.65,
+      "p_modelo": 0.6865
+    },
+    {
+      "texto": "El Andorra sacará al menos 5 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.65,
+      "p_modelo": 0.6558
+    },
+    {
+      "texto": "El Oviedo rematará como mucho 12 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.67,
+      "p_modelo": 0.5332
+    },
+    {
+      "texto": "El Oviedo sacará como mucho 4 córners",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.66,
+      "p_modelo": 0.6463
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.66,
+      "p_modelo": 0.6592
+    }
+  ],
+  "revision": "8548b0debb04f3671f5c143fecee4e2fb7373eb450a4e6a2570833ddbda71cd7",
+  "match_id": "2026-27_Andorra_RealOviedo",
+  "created_at": "2026-12-05T15:59:36.754489+00:00",
+  "sha256": "ae5626b3baa2728f8c0ed022d126534c050d382bd8f38e6cfc42bb3b8165d38e"
+}

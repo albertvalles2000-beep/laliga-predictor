@@ -1,0 +1,193 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Girona tendrá algo más el balón y rematará más: unos 16 tiros por 12 del Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Girona ~52 %; tiros esperados Girona 15,9 · Valladolid 12,2"
+    },
+    {
+      "texto": "El Valladolid llega en buena racha",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: en Liga, 3 victorias, 1 empate y 1 derrota en los cinco últimos (Leganés 4-3, Sporting 1-2, Castellón 0-1, Celta B 1-1, Real Sociedad B 3-1). Ojo: solo vale para la Liga; el 02/12 cayó eliminado de la Copa en Zamora (0-1 en la prórroga)"
+    },
+    {
+      "texto": "El Valladolid tira mucho entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, «Cómo llegan»: 6,7 tiros a puerta por partido en los 10 últimos (Girona 4,1)"
+    },
+    {
+      "texto": "El Girona concede bastante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 13,8 tiros en los últimos partidos (percentil alto) y 15,4 en la temporada"
+    },
+    {
+      "texto": "Se espera un partido abierto, con goles en las dos áreas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; coherente con el dossier (+2,5: 61 %, ambos marcan: 61 %)"
+    },
+    {
+      "texto": "Si el Girona se adelanta, lo normal es que gane / Si marca primero el Girona, gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Girona gana 8 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "El Girona salvó el martes la Copa en Huesca (2-3) con un gol de Pishchur en el 94'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 (martes) Copa, fuera ante Huesca 3-2 G; goles: 90'+4' Pyshchur. Marca 01/12: «Un gol del ucraniano en el minuto 94 clasifica a los catalanes»"
+    },
+    {
+      "texto": "Tres días antes había firmado uno de sus peores partidos del curso, la derrota 3-2 en Elda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga, fuera ante Eldense 2-3 P (tres días antes del 01/12). Mundo Deportivo 01/12: «una de sus actuaciones más pobres de la temporada frente al Eldense»"
+    },
+    {
+      "texto": "El Girona es cuarto, empatado a puntos con el quinto y el sexto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Girona 4.º con 27 pts en 16. Referencias: 4.º Girona 27, 6.º Burgos 27 (el 5.º queda por fuerza en 27). Dossier: 0 puntos sobre el playoff"
+    },
+    {
+      "texto": "En Liga no tendrá a Pishchur, que cumple sanción por una roja",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Oleksandr Pishchur, roja (al menos 1 partido). Datos de ESPN del Eldense 3-2 Girona (28/11, último partido de Liga): tarjeta roja a Pishchur en el 25'. Jugar la Copa el 01/12 no lo contradice (la sanción es de Liga). No he podido abrir la resolución de Competición ni encontrar noticia de recurso; la convocatoria oficial aún no ha salido"
+    },
+    {
+      "texto": "El Valladolid ha ganado tres de sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia (todas las competiciones): los cinco últimos son Sporting 1-2 G, Castellón 0-1 P, Celta B 1-1 E, Real Sociedad B 3-1 G y Zamora 0-1 P (Copa, 02/12): 2 victorias. Tres de cinco solo sale contando la Liga",
+      "correccion": "«Ha ganado tres de sus cinco últimos partidos de Liga», y decir que el miércoles cayó eliminado de la Copa en Zamora (0-1 en la prórroga)"
+    },
+    {
+      "texto": "El Valladolid marca 2,3 goles por partido en los diez últimos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, «Cómo llegan»: goles a favor (10): Valladolid 2,3"
+    },
+    {
+      "texto": "El Valladolid llega con ocho días de descanso, tres más que el Girona",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: 02/12 Copa, segunda ronda, fuera ante Zamora CF 0-1 P, con gol en el 104' (prórroga). Marca 02/12: «Juanje clasifica en la prórroga al Zamora… a costa del Pucela». Dossier, calendario: días de descanso Girona 5,1 · Valladolid 4,0. Los ocho días salen de contar desde el 28/11 y olvidar la Copa",
+      "correccion": "El Valladolid llega con cuatro días de descanso, uno menos que el Girona (cinco), y con una prórroga el miércoles en Zamora, donde cayó eliminado de la Copa (0-1)"
+    },
+    {
+      "texto": "Ponceau está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibidos del Valladolid: Julien Ponceau (4 amarillas) y Mathis Lachuer (4)"
+    },
+    {
+      "texto": "El Girona tira 14 veces por partido y el Valladolid concede otras tantas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos (últimos partidos): tiros por partido del Girona 14,0; tiros que concede el Valladolid 14,1"
+    },
+    {
+      "texto": "Vanat, con 0,61 goles por 90 minutos, es el rematador más peligroso del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Vladyslav Vanat 2,3 tiros y 0,61 goles/90, la cifra de gol más alta de los dos equipos (el siguiente, Arnun, 0,38)"
+    },
+    {
+      "texto": "El Valladolid tira casi siete veces a puerta por partido en los diez últimos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a puerta (10): Valladolid 6,7"
+    },
+    {
+      "texto": "El Girona concede casi 14 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede el Girona 13,8 (últimos partidos)"
+    },
+    {
+      "texto": "Unai Hernández recibe casi dos faltas por partido y se mide a Iván Alejo, de los que más amarillas ven en el Valladolid",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, duelos por banda: Unai Hernandez 1,9 faltas recibidas por 90' frente a Iván Alejo (lateral derecho), 2,1 cometidas y 0,40 amarillas por 90' (la cifra más alta del Valladolid, igualado con Ojeda). El emparejamiento sale del once probable: aún no hay alineación oficial"
+    },
+    {
+      "texto": "Si marca primero el Valladolid, se echará atrás y el Girona cargará. Más de la mitad de las veces acaba empatando o remontando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Girona empata o remonta en el 63 % de los casos; por delante el Valladolid genera un 31 % menos de peligro y el Girona un 21 % más cuando pierde"
+    },
+    {
+      "texto": "Un 0-0 es muy improbable y el primer gol suele llegar antes de la media hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 4 %; primer gol antes del minuto 30 en el 59 % de las simulaciones"
+    },
+    {
+      "texto": "Si el Valladolid llega con facilidad en el primer cuarto de hora, el partido será de ida y vuelta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Girona jugó un partido exigente el martes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa en Huesca, 2-3 resuelto en el 90'+4'"
+    },
+    {
+      "texto": "Si Quique Álvarez rota, puede perder volumen",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, entrenadores: Girona, Quique Álvarez (desde 2026-07-01). La consecuencia de rotar es lectura"
+    },
+    {
+      "texto": "El Valladolid llega más fresco",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia y dossier: el Valladolid jugó el miércoles 02/12 en Zamora con prórroga (4,0 días de descanso); el Girona jugó el martes 01/12 sin prórroga (5,1 días). Además el dossier da al Valladolid 9.147 km de viaje en 14 días por 764 del Girona",
+      "correccion": "Quitar «llega más fresco»: descansa un día menos que el Girona y viene de jugar 120 minutos. Todo el punto «El cansancio del Girona» hay que rehacerlo: el cansancio de Copa pesa al menos igual en el Valladolid"
+    },
+    {
+      "texto": "El Valladolid llega en mejor dinámica",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (Liga, cinco últimos): Valladolid 3G 1E 1P, Girona 2G 3P. Dossier: tendencia de Elo Girona -24,9 · Valladolid +41,3. Solo en Liga: en Copa el Girona pasó y el Valladolid cayó ante el Zamora"
+    },
+    {
+      "texto": "Si gana el centro del campo, el balón y los tiros se repartirán",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Girona ha perdido tres de sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia (todas las competiciones): los cinco últimos son Almería 0-1 P, Oviedo 1-2 G, Eibar 2-1 G, Eldense 3-2 P y Huesca 2-3 G (Copa, que la propia previa cuenta): 2 derrotas. Tres de cinco solo sale en Liga (Real Sociedad B 1-0, Almería 0-1, Eldense 3-2)",
+      "correccion": "«Ha perdido tres de sus cinco últimos partidos de Liga»"
+    },
+    {
+      "texto": "El Valladolid tiene pegada para ganar con menos tiros",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dossier da 2,3 goles por partido en los diez últimos y eficacia 0,34 (Girona 0,39)"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión del Girona ≥47 %, tiros del Girona ≥13, tiros del Valladolid ≥10, córners del Valladolid ≥3, tiros a puerta del Valladolid ≥4, marcan los dos, gana el Girona)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones, no hechos; no se apoyan en ninguna baja ni dato escrito en la tesis. Las confianzas están cerca de las del modelo en el dossier (77 %, 70-73 %, 70-71 %, 74 %, 64 %, 61 %, 59 %)"
+    }
+  ],
+  "resumen": "30 afirmaciones: 21 ok, 4 falso, 0 sin_fuente y 5 de opinión. Hay que corregir el descanso del Valladolid (jugó Copa el miércoles 02/12 en Zamora y perdió 0-1 en la prórroga: llega con 4 días, uno menos que el Girona, no con 8 y tres más), quitar «llega más fresco» y poner «de Liga» en las dos rachas de cinco partidos (Valladolid 3 victorias, Girona 3 derrotas), que con la Copa no salen.",
+  "match_id": "2026-27_Girona_Valladolid",
+  "clase": "previa",
+  "huella": "739ebadc24edfcb148dee38d44e17f7326952e4395bd417f95b42292d2f90a65",
+  "hecha": "2026-12-05T16:15:36.704651+00:00"
+}

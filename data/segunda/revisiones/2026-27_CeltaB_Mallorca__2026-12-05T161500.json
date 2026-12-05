@@ -1,0 +1,209 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Celta B […] es de los equipos que menos presionan de la categoría",
+      "tipo": "estadistica",
+      "estado": "sin_fuente",
+      "fuente": "Ni el paquete ni el dossier dan un dato de presión: el dossier dice que la presión «no se puede calcular» en Segunda (ESPN no da intercepciones ni narración) y el PPDA del motor está vacío para los 22 equipos. Entradas del Celta B en el dossier: 15,6, las mismas que el Mallorca.",
+      "correccion": "Quitarlo o apoyarlo en lo que sí hay: con las estadísticas de equipo de ESPN (futbol.db), sus rivales dan 16,0 pases por cada entrada o falta del filial, el tercer valor más alto de la liga (solo Eibar y Las Palmas dejan más). Es una aproximación sin intercepciones, no una medida de presión."
+    },
+    {
+      "texto": "Los remates estarán más igualados de lo que dice la tabla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion y Probabilidades: tiros esperados Celta B 13,0 · Mallorca 13,0"
+    },
+    {
+      "texto": "el filial tira bastante",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier, Lectura por momentos: tiros por partido del Celta B 12,6, percentil «medio». En la temporada 12,1 por partido, 16.º de 22 (tabla matches de futbol.db, ESPN).",
+      "correccion": "El filial remata lo normal (12,6 por partido, en la media de la liga). Lo que sí hace es tirar mucho a puerta: 5,1 por partido, quinto de la categoría."
+    },
+    {
+      "texto": "al Mallorca le cuesta convertir su dominio en ocasiones",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Lectura. A favor: dossier, tiros a puerta 3,5 en los últimos 10 (5,1 el Celta B) y 3,9 en la temporada, cuarto peor de la liga. En contra: el dossier le da 14,2 tiros por partido («alto»), cifra que no cuenta sus dos últimos partidos (10 y 6 tiros)."
+    },
+    {
+      "texto": "Si marca primero el Mallorca, lo normal es que lo cierre / gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «el Mallorca gana 7 de cada 10 veces»"
+    },
+    {
+      "texto": "si se adelanta el Celta B, la mitad de las veces el Mallorca empata o remonta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «empata o remonta casi la mitad de las veces (45 %)»"
+    },
+    {
+      "texto": "El Celta B es 18.º, un punto por encima del descenso",
+      "tipo": "clasificacion",
+      "estado": "falso",
+      "fuente": "Paquete, clasificación oficial (manda sobre la calculada): Celta B 19.º con 15 puntos en 16. Confirmado en la clasificación oficial de ESPN consultada el 05/12 a las 16:00 UTC (https://site.api.espn.com/apis/v2/sports/soccer/esp.2/standings): la Real Sociedad B ganó hoy al Leganés y es 18.ª con 16; Albacete 17.º con 16; Celta B 19.º con 15; Cádiz 20.º con 14. En Segunda bajan cuatro (19.º a 22.º).",
+      "correccion": "El Celta B es 19.º, en puestos de descenso, a un punto de la salvación (Albacete y Real Sociedad B, 16). La tesis de fondo (se juega no caer) se mantiene, pero ya está dentro."
+    },
+    {
+      "texto": "no ha ganado en sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 4-1 a la Real Sociedad B del 10/10 lleva E-P-E-P-P-E-E. Son siete sin ganar, no solo cinco (se queda corto, no es falso)."
+    },
+    {
+      "texto": "El lunes rescató un empate en Oviedo con dos goles en el tramo final, después de ir 2-0 abajo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30/11 (lunes) Real Oviedo 2-2 Celta B; goles del Oviedo 22' y 67', del Celta B 75' (penalti, Álvaro Marín) y 89' (Olmedo)"
+    },
+    {
+      "texto": "Óscar Marcos está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Óscar Marcos, 4 amarillas. RFEF, acuerdos del Comité de Disciplina 01/12/2026, Segunda jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): no fue amonestado en la jornada 16 y no hay ningún jugador del Celta Fortuna suspendido."
+    },
+    {
+      "texto": "El Mallorca es noveno, a dos puntos del playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Mallorca 9.º con 25 en 15; 6.º Burgos con 27 (clasificación oficial de ESPN consultada el 05/12 a las 16:00 UTC (https://site.api.espn.com/apis/v2/sports/soccer/esp.2/standings)). Los partidos que quedan antes del domingo a mediodía no cambian el corte del sexto."
+    },
+    {
+      "texto": "lleva seis empates en ocho jornadas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: E-G-E-E-G-E-E-E desde el 04/10; Marca 01/12: «6 empates en las últimas 8 jornadas»"
+    },
+    {
+      "texto": "Son Moix empieza a perder la paciencia",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 01/12: «Son Moix pierde la paciencia» (solo titular y entradilla; el artículo no se pudo abrir)"
+    },
+    {
+      "texto": "Encaja muy poco: es la segunda defensa de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación: 10 goles encajados en 15 partidos; solo el Castellón (5) ha encajado menos; tercero el Almería (13). clasificación oficial de ESPN consultada el 05/12 a las 16:00 UTC (https://site.api.espn.com/apis/v2/sports/soccer/esp.2/standings)"
+    },
+    {
+      "texto": "No tendrá a Arnau Puigmal, sancionado por una roja",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del Comité de Disciplina 01/12/2026, Segunda jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): «Puigmal Martínez, Arnau (RCD Mallorca): 1 partido de suspensión por doble amonestación y consiguiente expulsión». La cumple en el siguiente partido de liga, este. Precisión: fue doble amarilla (23' y 41' ante el Castellón, El Gol Digital 29/11), no roja directa."
+    },
+    {
+      "texto": "Raíllo, Liso y Calatayud están apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Raíllo, Liso y Calatayud con 4 amarillas. RFEF, acuerdos del Comité de Disciplina 01/12/2026, Segunda jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): Liso y Calatayud amonestados en la jornada 16 y ningún jugador del Mallorca suspendido por acumulación."
+    },
+    {
+      "texto": "El Mallorca tiene el 55 % de la posesión en sus últimos partidos",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "El 55 % sale del dossier (Lectura por momentos), pero ese perfil no cuenta los dos últimos partidos del Mallorca: 54,5 % en Tenerife (21/11) y 24,6 % ante el Castellón (29/11, con diez desde el 41'); tampoco el de Girona (44,7 %). El mismo dossier da 49 % en la sección Estilo. Con los 15 partidos (tabla matches de futbol.db, ESPN): 52 % en la temporada, 49 % en los cinco últimos.",
+      "correccion": "El Mallorca tiene en torno al 52 % de posesión en la temporada (sexto de la liga); en los cinco últimos baja al 49 % por el partido con diez ante el Castellón. Sigue siendo más balón que el Celta B (48 %), pero no un 55 %."
+    },
+    {
+      "texto": "el filial deja dar muchos pases antes de ir a robar",
+      "tipo": "estadistica",
+      "estado": "sin_fuente",
+      "fuente": "Misma afirmación de presión que la primera: no hay dato en el paquete ni en el dossier (PPDA vacío en Segunda).",
+      "correccion": "Quitarlo o escribir el dato aproximado: sus rivales dan 16 pases por cada entrada o falta del filial, el tercer valor más alto de la liga (sin intercepciones)."
+    },
+    {
+      "texto": "[El Celta B] concede 14,5 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Lectura por momentos: tiros que concede 14,5 («alto»); 14,8 en la temporada"
+    },
+    {
+      "texto": "Fuentes es el que más remata del Mallorca",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier, Jugadores clave: Álex Sala 2,6 tiros, Fuentes 2,5. En la temporada (player_stats, ESPN): Álex Sala 38 tiros, Fuentes 30, Pablo Torre 24.",
+      "correccion": "El que más remata es Álex Sala; Fuentes es el segundo y el máximo goleador (7 goles)."
+    },
+    {
+      "texto": "[Fuentes] marca un gol cada dos partidos y medio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 0,43 goles por 90' (uno cada 2,3 partidos). En la temporada lleva 7 en 15 partidos, algo mejor: uno cada dos. Redondeo aceptable, tirando a corto."
+    },
+    {
+      "texto": "Álvaro Marín. El delantero del filial marca más de medio gol por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Álvaro Marín 0,55 goles/90 (9 goles en la temporada)"
+    },
+    {
+      "texto": "Contra una defensa que encaja tan poco, el Celta B dependerá de su acierto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "[Con el Mallorca por delante] se echará atrás y el Celta B cargará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: por delante el Mallorca genera un 31 % menos de peligro; el Celta B, un 21 % más cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Celta B, el Mallorca apretará por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: el Mallorca genera un 18 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "El primer gol puede tardar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: en el 28 % de las simulaciones no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Un Mallorca con mucho balón y sin tiros a puerta al descanso sería la repetición de sus últimos empates",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "No hay estadística al descanso en el paquete ni en el dossier. A partido completo (matches y team_box de futbol.db, ESPN), ningún empate reciente junta las dos cosas: Castellón 0-0, 24,6 % de posesión y 0 tiros a puerta (con diez desde el 41'); Tenerife 0-0, 54,5 % y 2 a puerta de 10 tiros; Córdoba 3-3, 56,9 % y 7 a puerta; Leganés 1-1, 47,6 % y 3 a puerta.",
+      "correccion": "Quitar la comparación o dejarla en lo que sí pasó: dos 0-0 seguidos (Tenerife y Castellón) con 2 tiros a puerta entre los dos partidos."
+    },
+    {
+      "texto": "Si su dominio vuelve a quedarse en nada, el partido se parecerá al 0-0 ante el Castellón",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "El 0-0 es cierto (hechos de referencia, 29/11), pero el Mallorca no dominó: 24,6 % de posesión, 6 tiros por 15 del Castellón y ninguno a puerta, con diez desde el 41' por la expulsión de Puigmal (team_box y matches de futbol.db, ESPN; El Gol Digital 29/11: «49 minutos con diez»).",
+      "correccion": "El ejemplo de dominio sin gol es el 0-0 en Tenerife del 21/11 (54,5 % de posesión, 10 tiros, 2 a puerta). Ante el Castellón el Mallorca aguantó con diez."
+    },
+    {
+      "texto": "En Oviedo remontó con 19 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "matches y team_box de futbol.db (ESPN): Real Oviedo 9 tiros, Celta B 19 (10 a puerta). «Remontó» vale como levantar el 2-0 para empatar, no ganó."
+    },
+    {
+      "texto": "Sin Puigmal, Luis García puede tocar el dibujo",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: Luis García Fernández (desde 01/06/2026). Puigmal fue titular en los tres últimos partidos de liga. Lo de tocar el dibujo es lectura."
+    },
+    {
+      "texto": "El Mallorca tendrá el balón y el Celta B le dejará hacer / el partido se decide en el área del Celta B",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1 a 6 (posesión, tiros, córners y goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no citan hechos propios más allá de los ya revisados"
+    }
+  ],
+  "resumen": "32 afirmaciones: 20 ok, 6 falsas, 2 sin fuente y 4 de opinión. Hay que corregir la clasificación del Celta B (es 19.º y está en descenso, a un punto de la salvación, tras ganar hoy la Real Sociedad B), el 0-0 ante el Castellón como ejemplo de dominio (el Mallorca tuvo el 25 % del balón y jugó con diez), la «repetición de sus últimos empates», el 55 % de posesión (no cuenta los dos últimos partidos; son 52 % en la temporada y 49 % en los cinco últimos), que Fuentes sea el que más remata (es Álex Sala) y que el filial «tira bastante» (está en la media); las dos frases sobre la presión del Celta B no tienen dato detrás. Bajas y sanciones, bien: la suspensión de Puigmal está confirmada por la RFEF (un partido, por doble amarilla).",
+  "match_id": "2026-27_CeltaB_Mallorca",
+  "clase": "previa",
+  "huella": "518e68ecb56076926cd8c9b781556f8436e328b4558e9133d8f175b8e2d5fdd3",
+  "hecha": "2026-12-05T16:15:00.249401+00:00"
+}

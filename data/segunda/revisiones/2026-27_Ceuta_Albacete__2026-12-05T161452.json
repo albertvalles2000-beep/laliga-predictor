@@ -1,0 +1,245 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Ceuta tendrá el balón y rematará más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; coherente con el dossier (posesión esperada ~57 %, tiros esperados 17,1 frente a 11,4)"
+    },
+    {
+      "texto": "El Ceuta es colista",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Ceuta 22.º con 5 puntos en 16"
+    },
+    {
+      "texto": "El Ceuta encaja con muchísima facilidad / Encaja más de dos goles por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 38 goles en contra en 16 partidos (2,4 por partido); dossier: 2,2 en los últimos 10"
+    },
+    {
+      "texto": "El Albacete le dejará la pelota, saldrá rápido y buscará a Álex Rubio",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si se adelanta, [el Albacete] se encerrará como pocos equipos de la liga",
+      "tipo": "estadistica",
+      "estado": "sin_fuente",
+      "fuente": "Dossier (Guion): «por delante, el Albacete suele echarse atrás y genera un 44 % menos de peligro». Eso confirma que se encierra, pero ni el paquete ni el dossier comparan esa cifra con el resto de la liga (solo se da la del Ceuta, 22 %)",
+      "correccion": "Quitar «como pocos equipos de la liga» y dejar el dato: «Si se adelanta, se encierra: su peligro cae casi a la mitad»"
+    },
+    {
+      "texto": "El partido se decide en el área del Ceuta: el local pone el volumen y el Albacete, las ocasiones buenas",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Ceuta está a diez puntos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Ceuta 5 puntos; el 18.º (último puesto de permanencia) es el Celta B con 15 según los resultados de la base de datos del proyecto, coherente con el paquete (17.º Albacete 16, 19.º Cádiz 14). El dossier da -9 porque mide contra el 19.º"
+    },
+    {
+      "texto": "El Ceuta suma cinco derrotas seguidas con trece goles en contra",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: perdió también el 10/10 (Sabadell 1-2), 18/10 (Oviedo 1-2) y 25/10 (Cádiz 1-3), y el 02/12 en Copa (Cádiz 1-2). Base de datos: su último punto en Liga fue el 1-1 de Castellón del 04/10. El Gol Digital (02/12): «ya acumula ocho derrotas consecutivas». Cinco derrotas y trece goles son solo las cinco últimas jornadas",
+      "correccion": "«Suma ocho derrotas seguidas en Liga (veinte goles en contra, trece en las cinco últimas) y el miércoles cayó también en Copa»"
+    },
+    {
+      "texto": "Carlos Hernández está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Carlos Hernández (4); la base de datos da cuatro amarillas en Liga (05/09, 20/09, 04/10, 01/11) y ninguna prensa lo contradice"
+    },
+    {
+      "texto": "El Albacete llega lanzado: cuatro victorias en sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: en Liga Sabadell 2-1, Leganés 1-3, Celta B 1-0, Burgos 1-0 (derrota), Tenerife 4-0; contando la Copa también son cuatro de cinco"
+    },
+    {
+      "texto": "La última [victoria/partido del Albacete] un 4-0 al Tenerife",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: el 4-0 al Tenerife (28/11) fue su último partido de Liga, pero después jugó y ganó el 01/12 en Copa (2-1 a Las Palmas). La frase no dice «de Liga»",
+      "correccion": "«Cuatro victorias en sus cinco últimos partidos de Liga, la última un 4-0 al Tenerife, y el martes eliminó a Las Palmas en Copa (2-1)»"
+    },
+    {
+      "texto": "El Albacete tiene dos puntos de margen sobre el descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete: Albacete 17.º con 16 puntos, 19.º Cádiz 14; dossier: puntos_sobre_descenso 2"
+    },
+    {
+      "texto": "El Albacete jugó el martes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 (martes) Copa, Albacete 2-1 Las Palmas"
+    },
+    {
+      "texto": "[El Albacete] tendrá dos días menos de descanso que el Ceuta",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: el Ceuta jugó después, el miércoles 02/12 en Copa ante el Cádiz (1-2, con gol en el 119': hubo prórroga; lo confirma El Gol Digital). Dossier: días de descanso Ceuta 4,0, Albacete 4,9. Es el Albacete el que descansa un día más",
+      "correccion": "«Los dos jugaron Copa entre semana: el Albacete el martes y el Ceuta el miércoles, con prórroga. El Albacete llega con un día más de descanso»"
+    },
+    {
+      "texto": "Álex Rubio está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Álex Rubio (4); la base de datos da cuatro amarillas en Liga (22/08, 29/08, 31/10, 07/11) y ninguna prensa lo contradice"
+    },
+    {
+      "texto": "Arbitra Cid Camacho, que saca casi seis tarjetas por partido",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Dossier: árbitro Germán Cid Camacho, 5,7 tarjetas por partido en 67 partidos (ponderado; 5,9-6,0 en las dos últimas temporadas). No he encontrado la designación en prensa: la fuente es el dossier"
+    },
+    {
+      "texto": "[El Ceuta] concede ocasiones de mucha calidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG en contra 2,17 por partido en los últimos 5 con unos 13 tiros concedidos (≈0,17 por tiro)"
+    },
+    {
+      "texto": "Rubio, con más de tres tiros por partido, es el que más remata de los dos equipos",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "El 3,2 del dossier es por 90 minutos y ponderado, no por partido. Base de datos del proyecto, Liga 2026-27: Rubio suma 23 tiros en 14 partidos y 728 minutos (1,6 por partido; 2,8 por 90') y solo ha sido titular en 8. El que más remata de los dos equipos es Kuki Zalazar (46 tiros, 2,9 por partido); por 90' esta temporada lo superan Jordi Escobar (3,7) y Roberto González (3,3)",
+      "correccion": "«Rubio, con más de tres tiros por cada 90 minutos, es la referencia del Albacete en el remate» (sin «el que más remata de los dos equipos»; ese es Zalazar)"
+    },
+    {
+      "texto": "El Albacete tiene el 43 % de la posesión en sus últimos partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 43 % (muy bajo); base de datos: 43,8 % en los últimos 5"
+    },
+    {
+      "texto": "El Ceuta tendrá la pelota y muchos tiros, buena parte de poco peligro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyo en el dossier: 14,9 tiros por partido para 1,38 de xG"
+    },
+    {
+      "texto": "Los dos sacan unos seis córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor Ceuta 6,3, Albacete 5,8"
+    },
+    {
+      "texto": "El Ceuta concede pocos [córners]; el Albacete, bastantes más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: concede córners Ceuta 3,4, Albacete 5,9"
+    },
+    {
+      "texto": "Roberto González recibe casi cuatro faltas por partido",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "El 3,8 del dossier es por 90 minutos. Base de datos del proyecto, Liga 2026-27: 20 faltas recibidas en 10 partidos y 443 minutos (2,0 por partido; 2,7 en sus seis titularidades; 4,1 por 90'). No ha jugado más de 67 minutos en ningún partido",
+      "correccion": "«Roberto González recibe casi cuatro faltas por cada 90 minutos (entre dos y tres por partido, porque no suele acabarlos)»"
+    },
+    {
+      "texto": "Kuki Zalazar [recibe] tres [faltas por partido]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Kuki Zalazar 3,0; base de datos esta temporada: 58 en 16 partidos (3,6 por partido), siempre titular"
+    },
+    {
+      "texto": "Con este árbitro, habrá amarillas",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si marca primero el Albacete, lo más probable es que gane; por delante se encierra y su peligro cae casi a la mitad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): el Albacete gana 6 de cada 10 veces si marca primero; por delante genera un 44 % menos de peligro"
+    },
+    {
+      "texto": "El Ceuta cargará con tiros y córners [si va por detrás]",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: el Ceuta aprieta cuando pierde, un 21 % más de peligro"
+    },
+    {
+      "texto": "Si marca primero el Ceuta, tendrá mucho ganado, aunque el Albacete empata o remonta en más de cuatro de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): el Albacete empata o remonta en el 44 % de los casos"
+    },
+    {
+      "texto": "Un 0-0 es muy improbable y el primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): sin goles 5 %; primer gol antes del minuto 30 en el 56 % de las simulaciones"
+    },
+    {
+      "texto": "Un Ceuta con el balón y sin pisar el área en la primera media hora anunciaría otra tarde larga",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El cansancio del Albacete: tres partidos en dos semanas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11, 28/11 y 01/12; dossier: partidos_14_dias 3. Ojo: el Ceuta lleva los mismos (23/11, 29/11 y 02/12 con prórroga)"
+    },
+    {
+      "texto": "[El Albacete llega con] menos descanso",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Dossier: días de descanso Ceuta 4,0, Albacete 4,9. El Ceuta jugó el miércoles 02/12 en Copa, con prórroga; el Albacete, el martes 01/12",
+      "correccion": "Quitar «y menos descanso». El cansancio es parejo o mayor en el Ceuta: tres partidos en dos semanas cada uno y el Ceuta con un día menos y 120 minutos el miércoles"
+    },
+    {
+      "texto": "Si rota, [el Albacete] puede perder la pegada que le sostiene",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Un gol pronto del Ceuta: por delante se echa atrás; el Albacete tendría el balón y más tiros de los esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Guion): por delante, el Ceuta suele echarse atrás y genera un 22 % menos de peligro. La consecuencia es lectura"
+    },
+    {
+      "texto": "Tras cinco derrotas [del Ceuta]",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Mismo dato que arriba: son ocho derrotas seguidas en Liga (desde el 10/10) y seis en todas las competiciones desde que ganó en Copa al Poblense el 29/10",
+      "correccion": "«Tras ocho derrotas seguidas en Liga»"
+    },
+    {
+      "texto": "Un Ceuta más replegado tendría menos pelota y menos remates de los que se le suponen",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Tesis 6: un árbitro que saca casi seis [tarjetas] por partido",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Dossier: Cid Camacho 5,7 tarjetas por partido"
+    },
+    {
+      "texto": "Tesis 7: el Ceuta es el equipo más goleado de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Ceuta 38 goles en contra; el siguiente, según los resultados de la base de datos, es el Andorra con 31"
+    },
+    {
+      "texto": "Tesis 1-5 (posesión, tiros y córners del Ceuta, tiros del Albacete, faltas recibidas por Roberto González)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de apoyo en el enunciado; no se comprueban como hechos"
+    }
+  ],
+  "resumen": "39 afirmaciones: 21 ok, 10 de opinión, 7 falsas y 1 sin fuente. Hay que corregir el descanso (el Ceuta jugó Copa el miércoles con prórroga: es el Albacete el que descansa un día más, no dos menos), la racha del Ceuta (ocho derrotas seguidas en Liga, no cinco), aclarar que el 4-0 al Tenerife es el último partido de Liga del Albacete, pasar a «por 90 minutos» las cifras de Rubio y Roberto González (y quitar que Rubio es el que más remata de los dos equipos) y quitar «como pocos equipos de la liga». Ninguna baja ni sanción en cuestión.",
+  "match_id": "2026-27_Ceuta_Albacete",
+  "clase": "previa",
+  "huella": "32dfba27c793ce30036cff39c357eafa82b7a0fa43a4e803e2d280110c82a99e",
+  "hecha": "2026-12-05T16:14:52.084669+00:00"
+}

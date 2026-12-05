@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.5204736218690141,
-   0.21634321531726078,
-   0.26318316281372506
+   0.5328543476830447,
+   0.21156185169455957,
+   0.2555838006223957
   ],
-  "mas_2_5": 0.6656834215618441,
-  "ambos_marcan": 0.6818856574041996,
+  "mas_2_5": 0.682834384506409,
+  "ambos_marcan": 0.6919515610866384,
   "corners_esperados": [
-   6.890449803824547,
-   4.381283010069143
+   6.994526473615924,
+   4.259913858535046
   ],
   "tarjetas_esperadas": [
-   2.050748674930626,
-   2.5028651226975183
+   2.0356065606923317,
+   2.344021053939232
   ],
-  "faltas_esperadas_total": 24.233201449991775,
+  "faltas_esperadas_total": 22.45856047459908,
   "tiros_esperados": [
-   17.54250646403405,
-   12.325613717990306
+   17.683134576227914,
+   11.936066495279741
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.508683531920443,
-   0.24116210413478664,
-   0.2501543639447704
+   0.5231683695175081,
+   0.2269966607556943,
+   0.24983496972679767
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.77,
+   4.18,
+   3.83
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.38,
+  "linea_handicap_asiatico": -0.5,
+  "movimiento": {
+   "desde": "2026-12-04T16:38",
+   "hasta": "2026-12-05T12:39",
+   "cuota_local": [
+    1.77,
+    1.77
+   ],
+   "cuota_empate": [
+    4.18,
+    4.18
+   ],
+   "cuota_visitante": [
+    3.83,
+    3.83
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Villarreal": [
@@ -98,11 +114,11 @@
   ],
   "xg_5": [
    1.194,
-   1.9425
+   1.6039999999999999
   ],
   "xg_contra_5": [
    1.254,
-   2.1875
+   2.072
   ],
   "eficacia_10": [
    0.29411764705882354,
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 673.0915355035431,
  "clima": {
-  "temperatura": 11.1,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 8.7
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Villarreal": {
@@ -208,37 +224,23 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 48.968,
-  "totalPasses": 436.87,
+  "possessionPct": 49.032,
+  "totalPasses": 436.931,
   "pass_acc": 0.817,
-  "totalCrosses": 17.914,
+  "totalCrosses": 18.072,
   "long_share": 0.133,
-  "totalTackles": 16.758,
-  "totalClearance": 22.437,
-  "interceptions": 8.708,
-  "foulsCommitted": 12.39,
-  "wonCorners": 4.841,
-  "totalShots": 12.973,
+  "totalTackles": 16.736,
+  "totalClearance": 22.528,
+  "interceptions": 8.702,
+  "foulsCommitted": 12.38,
+  "wonCorners": 4.886,
+  "totalShots": 13.036,
   "offsides": 1.894
  },
  "estilo_sin_dato": [],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Villarreal": [
-   {
-    "jugador": "Renato Veiga",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 2677,
-    "foulsCommitted": 0.924,
-    "foulsSuffered": 0.251,
-    "yellowCards": 0.267,
-    "totalShots": 0.359,
-    "shotsOnTarget": 0.071,
-    "totalGoals": 0.005,
-    "goalAssists": 0.033
-   },
    {
     "jugador": "Péter Gulácsi",
     "pos": "G",
@@ -276,7 +278,7 @@
     "foulsCommitted": 1.208,
     "foulsSuffered": 2.122,
     "yellowCards": 0.343,
-    "totalShots": 1.959,
+    "totalShots": 1.96,
     "shotsOnTarget": 0.698,
     "totalGoals": 0.292,
     "goalAssists": 0.082
@@ -344,9 +346,9 @@
     "banda": "C",
     "minutos_ponderados": 524,
     "foulsCommitted": 1.554,
-    "foulsSuffered": 1.12,
+    "foulsSuffered": 1.121,
     "yellowCards": 0.373,
-    "totalShots": 0.889,
+    "totalShots": 0.89,
     "shotsOnTarget": 0.172,
     "totalGoals": 0.049,
     "goalAssists": 0.049
@@ -378,6 +380,20 @@
     "shotsOnTarget": 0.285,
     "totalGoals": 0.121,
     "goalAssists": 0.053
+   },
+   {
+    "jugador": "Pau Navarro",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2495,
+    "foulsCommitted": 1.243,
+    "foulsSuffered": 0.563,
+    "yellowCards": 0.172,
+    "totalShots": 0.14,
+    "shotsOnTarget": 0.067,
+    "totalGoals": 0.006,
+    "goalAssists": 0.007
    }
   ],
   "Real Sociedad": [
@@ -529,7 +545,7 @@
     "minutos_ponderados": 2047,
     "foulsCommitted": 1.297,
     "foulsSuffered": 1.115,
-    "yellowCards": 0.187,
+    "yellowCards": 0.188,
     "totalShots": 0.668,
     "shotsOnTarget": 0.09,
     "totalGoals": 0.042,
@@ -598,14 +614,14 @@
      "minutos_ponderados": 2047,
      "foulsCommitted": 1.297,
      "foulsSuffered": 1.115,
-     "yellowCards": 0.187,
+     "yellowCards": 0.188,
      "totalShots": 0.668,
      "shotsOnTarget": 0.09,
      "totalGoals": 0.042,
      "goalAssists": 0.13
     }
    ],
-   "intensidad_faltas": 11.755,
+   "intensidad_faltas": 11.754,
    "riesgo_tarjeta": 1.849
   },
   {
@@ -687,7 +703,7 @@
      "foulsCommitted": 1.208,
      "foulsSuffered": 2.122,
      "yellowCards": 0.343,
-     "totalShots": 1.959,
+     "totalShots": 1.96,
      "shotsOnTarget": 0.698,
      "totalGoals": 0.292,
      "goalAssists": 0.082
@@ -752,7 +768,7 @@
      "minutos_ponderados": 2047,
      "foulsCommitted": 1.297,
      "foulsSuffered": 1.115,
-     "yellowCards": 0.187,
+     "yellowCards": 0.188,
      "totalShots": 0.668,
      "shotsOnTarget": 0.09,
      "totalGoals": 0.042,
@@ -819,7 +835,7 @@
      "foulsCommitted": 1.208,
      "foulsSuffered": 2.122,
      "yellowCards": 0.343,
-     "totalShots": 1.959,
+     "totalShots": 1.96,
      "shotsOnTarget": 0.698,
      "totalGoals": 0.292,
      "goalAssists": 0.082
@@ -863,7 +879,7 @@
      "foulsCommitted": 1.208,
      "foulsSuffered": 2.122,
      "yellowCards": 0.343,
-     "totalShots": 1.959,
+     "totalShots": 1.96,
      "shotsOnTarget": 0.698,
      "totalGoals": 0.292,
      "goalAssists": 0.082
@@ -877,9 +893,9 @@
      "banda": "C",
      "minutos_ponderados": 524,
      "foulsCommitted": 1.554,
-     "foulsSuffered": 1.12,
+     "foulsSuffered": 1.121,
      "yellowCards": 0.373,
-     "totalShots": 0.889,
+     "totalShots": 0.89,
      "shotsOnTarget": 0.172,
      "totalGoals": 0.049,
      "goalAssists": 0.049
@@ -893,7 +909,7 @@
      "foulsCommitted": 1.208,
      "foulsSuffered": 2.122,
      "yellowCards": 0.343,
-     "totalShots": 1.959,
+     "totalShots": 1.96,
      "shotsOnTarget": 0.698,
      "totalGoals": 0.292,
      "goalAssists": 0.082
@@ -1036,24 +1052,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%",
-  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 17.5 · ≥13: 84% · ≥15: 71% · ≥17: 55% · ≥19: 40% · ≥21: 27% · ≥23: 17%",
-  "- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 73% · ≥12: 55% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
-  "- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 20%",
-  "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 37% · ≥6: 22%",
-  "- corners_local: media 6.9 · ≥4: 87% · ≥5: 77% · ≥6: 64% · ≥7: 51% · ≥8: 39% · ≥9: 28%",
-  "- corners_visitante: media 4.4 · ≥2: 90% · ≥3: 77% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%",
+  "- goles_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
+  "- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
+  "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 45% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 17.7 · ≥13: 84% · ≥15: 72% · ≥17: 57% · ≥19: 41% · ≥21: 28% · ≥23: 17%",
+  "- tiros_visitante: media 11.9 · ≥9: 78% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 42% · ≥14: 33%",
+  "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 50% · ≥7: 35% · ≥8: 22%",
+  "- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%",
+  "- corners_local: media 7.0 · ≥4: 88% · ≥5: 78% · ≥6: 65% · ≥7: 52% · ≥8: 40% · ≥9: 29%",
+  "- corners_visitante: media 4.3 · ≥2: 90% · ≥3: 76% · ≥4: 59% · ≥5: 41% · ≥6: 27% · ≥7: 16%",
   "- corners_total: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%",
-  "- tarjetas_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
-  "- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%",
-  "- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%",
-  "- ambos_marcan: 68%",
-  "- resultado: 1 52% · X 22% · 2 26%"
+  "- tarjetas_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%",
+  "- faltas_total: media 22.5 · ≥18: 83% · ≥20: 71% · ≥22: 56% · ≥24: 40% · ≥26: 27% · ≥28: 16%",
+  "- posesion_local: media 53.6 · ≥43: 91% · ≥48: 77% · ≥53: 55% · ≥58: 32% · ≥63: 14% · ≥68: 5%",
+  "- ambos_marcan: 69%",
+  "- resultado: 1 53% · X 21% · 2 26%"
  ],
  "sanciones": {
   "Villarreal": {
@@ -1092,6 +1108,14 @@
  "noticias": {
   "Villarreal": [
    {
+    "fecha": "2026-12-04",
+    "titular": "Aramburu vuelve a una lista esta vez parece que sí con Óskarsson para visitar al Villarreal",
+    "señales": [
+     "sanción",
+     "regreso"
+    ]
+   },
+   {
     "fecha": "2026-12-02",
     "titular": "1-2: Ayoze Pérez guía al Villarreal en Sestao",
     "señales": [
@@ -1120,15 +1144,8 @@
     ]
    },
    {
-    "fecha": "2026-11-27",
-    "titular": "Cheick sube al primer equipo mientras el Villarreal medita sobre fichar un mediocentro",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-02",
-    "titular": "Sestao River - Villarreal, en directo | Copa del Rey",
+    "fecha": "2026-12-05",
+    "titular": "La Real Sociedad, a hacer borrón y cuenta nueva ante un Villarreal al alza",
     "señales": []
    }
   ],
@@ -1150,23 +1167,25 @@
     ]
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "Real Madrid hit four goals past Real Sociedad",
+    "fecha": "2026-12-03",
+    "titular": "El árbitro denuncia el retraso de la Real Sociedad y Real Madrid y puede haber sanción a los entrenadores",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-12-05",
+    "titular": "Real Sociedad B - Leganés, en directo | LaLiga Hypermotion: Primera división",
     "señales": []
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "Moreno: Güler is crucial to Real Madrid's long term future",
+    "fecha": "2026-12-05",
+    "titular": "La Real Sociedad, a hacer borrón y cuenta nueva ante un Villarreal al alza",
     "señales": []
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "Güler orchestrates four-goal second half in runaway Real Madrid win",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-02",
-    "titular": "El 1x1 de la Real Sociedad ante el Real Madrid",
+    "fecha": "2026-12-04",
+    "titular": "La convocatoria de la Real Sociedad para Villarreal con dos novedades",
     "señales": []
    }
   ]
@@ -1178,7 +1197,122 @@
   "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
   "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
-  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
+  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
+  "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Villarreal\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,8 (bajo); tiros por partido 14,1 (alto); xG por partido 1,78 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (alto)\n- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,29 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 1,7 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,7/17,1, empatando 15,8/9,8, perdiendo 13,5/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +2,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,4 (alto); xG por partido 1,50 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (alto); xG que concede 1,79 (muy alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,12 (muy bajo); tiros a balón parado que concede 1,8 (alto); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,0/18,3, empatando 12,9/13,6, perdiendo 16,8/11,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +3,4, encajados +3,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,8, cuando lo habitual para el local es 5,5. Saca 6,2 por partido y la Real Sociedad concede 5,4. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,2 · Real Sociedad 12,4.\n- Marca primero el Villarreal (58 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero la Real Sociedad empata o remonta en el 29 % de los casos.\n- Marca primero la Real Sociedad (39 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 56 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 30 % menos de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar: Córners del Villarreal: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Villarreal: tiros_cabeza_local: media 2,0 · ≥1: 82 % · ≥2: 55 % · ≥3: 31 % | tiros_balon_parado_local: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 26 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,8 · ≥4: 84 % · ≥6: 61 % · ≥8: 37 % | tiros_local: media 17,2 · ≥15: 65 % · ≥17: 51 % · ≥19: 38 % | xg_local: 2,19\n- Real Sociedad: tiros_cabeza_visitante: media 1,4 · ≥1: 71 % · ≥2: 39 % · ≥3: 17 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 % | xg_visitante: 1,23\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Villarreal\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,8 (bajo); tiros por partido 14,1 (alto); xG por partido 1,78 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (alto)\n- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,29 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 1,7 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,7/17,1, empatando 15,8/9,8, perdiendo 13,5/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +2,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,4 (alto); xG por partido 1,50 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (alto); xG que concede 1,79 (muy alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,12 (muy bajo); tiros a balón parado que concede 1,8 (alto); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,0/18,3, empatando 12,9/13,6, perdiendo 16,8/11,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +3,4, encajados +3,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,9, cuando lo habitual para el local es 5,5. Saca 6,2 por partido y la Real Sociedad concede 5,4. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Villarreal ~53 %; tiros esperados Villarreal 17,3 · Real Sociedad 12,1.\n- Marca primero el Villarreal (59 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero la Real Sociedad empata o remonta en el 28 % de los casos.\n- Marca primero la Real Sociedad (39 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 57 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 30 % menos de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 63 % de las simulaciones.\n- Qué vigilar: Córners del Villarreal: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Villarreal: tiros_cabeza_local: media 2,0 · ≥1: 82 % · ≥2: 55 % · ≥3: 31 % | tiros_balon_parado_local: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 26 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,9 · ≥4: 84 % · ≥6: 62 % · ≥8: 38 % | tiros_local: media 17,3 · ≥15: 65 % · ≥17: 52 % · ≥19: 39 % | xg_local: 2,19\n- Real Sociedad: tiros_cabeza_visitante: media 1,4 · ≥1: 71 % · ≥2: 39 % · ≥3: 17 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 52 % · ≥14: 35 % | xg_visitante: 1,23\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Villarreal": [
+    {
+     "equipo": "Villarreal",
+     "jugador": "Alassane Diatta",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Villarreal",
+     "jugador": "Nathan Saliba",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Villarreal",
+     "jugador": "Juan Foyth",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Villarreal",
+     "jugador": "Ilias Akhomach",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Villarreal",
+     "jugador": "Renato Veiga",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/villarreal/2026/11/30/renato-veiga-esquiva-bala.html"
+    }
+   ],
+   "Real Sociedad": [
+    {
+     "equipo": "Real Sociedad",
+     "jugador": "Ander Barrenetxea",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Real Sociedad",
+     "jugador": "Yangel Herrera",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-03"
+    },
+    {
+     "equipo": "Real Sociedad",
+     "jugador": "Álvaro Odriozola",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-03"
+    }
+   ]
+  },
+  "prensa": {
+   "Villarreal": [
+    {
+     "fecha": "2026-12-04T16:56",
+     "medio": "Mundo Deportivo",
+     "titular": "La convocatoria de la Real Sociedad para Villarreal con dos novedades",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261204/1004259243/convocatoria-real-sociedad-villarreal-dos-novedades.html"
+    },
+    {
+     "fecha": "2026-12-04T16:23",
+     "medio": "Marca",
+     "titular": "Aramburu vuelve a una lista esta vez parece que sí con Óskarsson para visitar al Villarreal",
+     "enlace": "https://www.marca.com/futbol/real-sociedad/2026/12/04/aramburu-vuelve-lista-vez-parece-oskarsson-visitar-villarreal.html"
+    }
+   ],
+   "Real Sociedad": [
+    {
+     "fecha": "2026-12-04T16:56",
+     "medio": "Mundo Deportivo",
+     "titular": "La convocatoria de la Real Sociedad para Villarreal con dos novedades",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261204/1004259243/convocatoria-real-sociedad-villarreal-dos-novedades.html"
+    },
+    {
+     "fecha": "2026-12-03T09:24",
+     "medio": "Mundo Deportivo",
+     "titular": "Alex Lebarbier debutó con la Real Sociedad en su undécima convocatoria",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261203/1004258564/buena-nueva-debutante-alex-lebarbier-tanta-amargura-realista.html"
+    },
+    {
+     "fecha": "2026-12-03T08:35",
+     "medio": "Mundo Deportivo",
+     "titular": "El árbitro denuncia el retraso de la Real Sociedad y Real Madrid y puede haber sanción a los entrenadores",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261203/1004258655/arbitro-denuncia-retraso-real-sociedad-real-madrid-haber-sancion-entrenadores.html"
+    },
+    {
+     "fecha": "2026-12-02T20:14",
+     "medio": "Mundo Deportivo",
+     "titular": "La Real Sociedad, más goles en contra que el colista",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261202/1004258492/real-sociedad-goles-colista.html"
+    },
+    {
+     "fecha": "2026-12-01T20:05",
+     "medio": "Mundo Deportivo",
+     "titular": "Error, según el CTA, al anular el gol del sevillista Juan Iglesias ante la Real Sociedad",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261201/1004258076/error-cta-anular-gol-sevillista-juan-iglesias-real-sociedad.html"
+    }
+   ]
+  }
+ }
 }

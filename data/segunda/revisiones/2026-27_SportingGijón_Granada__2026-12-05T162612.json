@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido de balón repartido, con el Sporting algo más cerca del área rival por jugar en El Molinón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Sporting ~51 %; tiros esperados 15,3 por 11,6. El Sporting es local"
+    },
+    {
+      "texto": "El local rematará más y sacará más córners; el Granada tirará menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: tiros 15,3 / 11,6; córners 5,7 / 3,9"
+    },
+    {
+      "texto": "El Granada aprovecha mucho mejor sus llegadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, «Cómo llegan»: eficacia 0,25 (Sporting) y 0,44 (Granada)"
+    },
+    {
+      "texto": "El Granada vive la mejor racha de su historia",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Marca 01/12 (artículo leído): nueve partidos sin perder entre Liga y Copa, la mejor racha del Granada en el fútbol profesional. AS 05/12 (rueda de prensa de Pacheta, https://as.com/futbol/pacheta-ahora-parece-que-todo-lo-que-dije-al-llegar-cobra-valor-f202612-n/): «racha histórica de diez partidos sin perder». Mundo Deportivo 05/12: nueve victorias y un empate en los diez últimos partidos oficiales. Resultados del paquete: invicto desde el 04/10"
+    },
+    {
+      "texto": "Si se adelanta el Granada, se echará atrás y el Sporting tendrá que remontar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro»"
+    },
+    {
+      "texto": "Si marca primero el Sporting, el Granada empata o remonta en un tercio de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Granada empata o remonta en el 33 % de los casos»"
+    },
+    {
+      "texto": "El Sporting lleva cuatro jornadas de Liga sin ganar, con tres derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/11 P 1-2 Valladolid, 14/11 E 2-2 Real Sociedad B, 22/11 P 0-2 Las Palmas, 29/11 P 0-1 Almería; última victoria en Liga el 01/11 en Ceuta. Marca 03/12: «cuatro jornadas sin ganar en Segunda»"
+    },
+    {
+      "texto": "El Sporting se ha quedado a cuatro puntos del playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 16:25 UTC (ya incluye el Real Sociedad B 2-0 Leganés de hoy): Sporting 10.º con 23 pts en 16; el 6.º es el Burgos con 27 (4.º Girona 27, 5.º Eibar 27). No depende de lo que falta por jugarse antes del partido: ya hay seis equipos con 27 o más y solo Eibar y Mallorca pueden pasar de 27 antes del domingo a las 18:30, así que el sexto seguirá en 27"
+    },
+    {
+      "texto": "El domingo cayó 1-0 en Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 (domingo) Liga, fuera ante Almería 0-1 P"
+    },
+    {
+      "texto": "El partido de Almería fue igualado en llegadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística de ESPN del partido (base del motor): tiros 9 del Almería por 8 del Sporting, 3 a puerta cada uno"
+    },
+    {
+      "texto": "El miércoles el Sporting se desquitó en la Copa con un 0-3 en Sabadell",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) Copa, fuera ante Sabadell 3-0 G. Marca 02/12: «goleada copera en Sabadell»"
+    },
+    {
+      "texto": "Gaspar Campos está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas (paquete y dossier): Gaspar Campos 4 amarillas de Liga (08/11, 14/11, 22/11 y 29/11 según ESPN). La amarilla que vio el 02/12 en Sabadell es de Copa y no cuenta para el ciclo de Liga. Sin confirmación de prensa"
+    },
+    {
+      "texto": "El Granada está en la zona alta, con 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Tabla de ESPN consultada el 05/12 a las 16:25 UTC: Granada 3.º con 30 pts en 15 (9G 3E 3P); no juega antes del domingo, así que los 30 puntos no cambian. El Sabadell-Eibar iba 0-0 en el minuto 53: si el Eibar gana, el Granada sería cuarto, que sigue siendo zona alta (puesto de playoff). La frase ya no depende de ese partido"
+    },
+    {
+      "texto": "El Granada ha ganado cuatro de sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Eldense 0-2 G, Las Palmas 1-0 G, Sabadell 1-1 E, Ceuta 3-1 G, Almería 0-2 G (Copa); solo en Liga también son 4 de 5"
+    },
+    {
+      "texto": "Pacheta sigue sumando récords (Pacheta entrena al Granada)",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: José Rojo Martín «Pacheta», desde 2025-05-14. Marca 01/12 «Pacheta sigue triturando registros»"
+    },
+    {
+      "texto": "El miércoles el Granada ganó 0-2 en Almería en la Copa, con rotaciones y dos goles de Arnáiz",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa, fuera ante Almería 2-0 G; goles de José Arnáiz en el 22' y el 27'. Marca 02/12 (artículo leído): doblete de Arnáiz antes del descanso y rotaciones de Pacheta que funcionaron. Alineación de ESPN: Lizoain, Dembelé, Gimber, Hormigo, Dylan, Marqués y Jiménez Gambin de inicio; Flores, Lama, Juanjo, Pampín, Gumbau y Pascual en el banquillo"
+    },
+    {
+      "texto": "El Granada no tendrá a Rubén Alcaraz, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 05/12 (rueda de prensa de Pacheta, https://as.com/futbol/pacheta-ahora-parece-que-todo-lo-que-dije-al-llegar-cobra-valor-f202612-n/): Pacheta confirma que Rubén Alcaraz será baja junto a Pau Casadesús y Pampín, y habla de las alternativas «para suplir a Alcaraz». Sanciones calculadas: ciclo de amarillas (5.ª, vista el 29/11 ante el Ceuta). El Gol Digital 02/12: «no podrá estar el domingo en Gijón por sanción». Falta la lista oficial"
+    },
+    {
+      "texto": "Alcaraz fue titular en los diez últimos partidos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, sanciones: «titular 100% de los últimos 10»; ESPN: titular en las 15 jornadas de Liga y en la Copa del 02/12"
+    },
+    {
+      "texto": "En casa el Sporting rondará los 15 tiros por los 12 del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: tiros_local 15,3; tiros_visitante 11,6"
+    },
+    {
+      "texto": "Juan Otero, con casi tres tiros por partido, es su rematador",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Juan Otero 2,7 tiros/90, primera amenaza del Sporting"
+    },
+    {
+      "texto": "El Granada convierte en gol casi la mitad de sus tiros a puerta; el Sporting, uno de cada cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: eficacia 0,25 (Sporting) y 0,44 (Granada) en los últimos 10. «Casi la mitad» con un 44 % es un redondeo generoso que no cambia el sentido"
+    },
+    {
+      "texto": "El Sporting rondará los seis córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: corners_local media 5,7"
+    },
+    {
+      "texto": "El Granada es de los que menos córners fuerzan de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura: Granada córners a favor 3,6 (muy bajo)"
+    },
+    {
+      "texto": "Si marca primero el Sporting, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Marca primero el Sporting (54 %): … el Sporting gana 7 de cada 10 veces»"
+    },
+    {
+      "texto": "Si marca primero el Granada, se replegará y su peligro bajará; el Sporting apretará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Granada genera un 37 % menos de peligro por delante; el Sporting, un 19 % más cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Granada, el Sporting acaba empatando o remontando casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Sporting empata o remonta casi la mitad de las veces (50 %)»"
+    },
+    {
+      "texto": "Un 0-0 es muy improbable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: sin goles 5 %; goles_total ≥1: 94 %"
+    },
+    {
+      "texto": "El primer gol puede tardar: en una de cada cuatro simulaciones no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion «Sin goles»: «El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte»"
+    },
+    {
+      "texto": "Un Sporting con muchos tiros pero pocos a puerta al descanso iría por mal camino",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Los dos jugaron entre semana y llegan con menos de cuatro días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: los dos jugaron la Copa el miércoles 02/12 (ESPN: ambos partidos a las 20:00, hora peninsular). Dossier: 3,94 días de descanso para los dos"
+    },
+    {
+      "texto": "El centro del campo del Granada sin Alcaraz",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 05/12 (rueda de prensa de Pacheta, https://as.com/futbol/pacheta-ahora-parece-que-todo-lo-que-dije-al-llegar-cobra-valor-f202612-n/): Alcaraz baja confirmada por el entrenador; sanción calculada (5.ª amarilla)"
+    },
+    {
+      "texto": "Pacheta puede cambiar el dibujo; un Granada más replegado dejaría más balón al Sporting y menos goles",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura. AS 05/12 (rueda de prensa de Pacheta, https://as.com/futbol/pacheta-ahora-parece-que-todo-lo-que-dije-al-llegar-cobra-valor-f202612-n/): para suplir a Alcaraz cita a Maza, Hormigo, Dylan o Alemañ"
+    },
+    {
+      "texto": "Si la puntería del Sporting sigue sin afinar, su volumen no servirá",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en la eficacia 0,25 del dossier"
+    },
+    {
+      "texto": "Tesis 5: el Sporting jugó la Copa el miércoles (y puede dosificar a Juan Otero)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa en Sabadell. Otero salió desde el banquillo y marcó el 0-2 en el 70' (ESPN). «Puede dosificarlo» es lectura"
+    },
+    {
+      "texto": "Tesis 1-4 y 6: tiros y córners de cada equipo y ambos marcan",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicciones; los datos en que se apoyan (tiros 15,3/11,6, córners 5,7/3,9, ambos marcan 58 %) están en el dossier"
+    }
+  ],
+  "resumen": "35 afirmaciones: 31 ok, 0 falsas, 0 sin fuente y 4 de opinión; no hay nada que corregir. La frase nueva («zona alta, con 30 puntos») es correcta y ya no depende del Sabadell-Eibar: el Granada tiene 30 puntos y será tercero o cuarto. La baja de Alcaraz queda además confirmada por Pacheta en rueda de prensa (AS 05/12). Fuera del texto: Pacheta anunció también la baja de Pampín, que el dossier pone en el once probable.",
+  "match_id": "2026-27_SportingGijón_Granada",
+  "clase": "previa",
+  "huella": "42690a2f1c30222b91c5b9947ddd3c6f34ec7458b97f749c4bada89b0f128fbf",
+  "hecha": "2026-12-05T16:26:12.537432+00:00"
+}

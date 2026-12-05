@@ -1,0 +1,196 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Andorra tendrá el balón, como casi siempre, y el Oviedo esperará para salir",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: Andorra posesión 57 % en la temporada (media liga 49 %), 60 % en los últimos partidos; posesión esperada ~56 %"
+    },
+    {
+      "texto": "El local rematará mucho más, pero encaja con facilidad las pocas ocasiones que concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados Andorra 17,2 · Oviedo 11,1; Andorra concede 10,2-10,6 tiros y encaja 2,1 goles por partido"
+    },
+    {
+      "texto": "El Oviedo buscará a Isfan y a Chaira",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Isfan 2,5 tiros/90 y Chaira 2,4 tiros/90, las dos mayores amenazas del Oviedo; ambos en el once probable"
+    },
+    {
+      "texto": "Se esperan goles en las dos porterías, y el que se adelante tenderá a replegarse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 66 %; Guion: por delante el Andorra genera un 21 % menos de peligro y el Oviedo un 24 % menos"
+    },
+    {
+      "texto": "El Andorra es penúltimo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Andorra 21.º de 22, 11 pts en 15"
+    },
+    {
+      "texto": "a cuatro puntos de la salvación con un partido menos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Resultados de la temporada (base de datos del proyecto): el 18.º es el Celta B con 15 pts en 16 partidos; Andorra 11 en 15 (tiene aplazado el Andorra-Mallorca, 09/12). Nota: el dossier da -3 en «puntos sobre descenso» porque mide contra el 19.º (Cádiz, 14); la distancia al último puesto de salvación es de 4"
+    },
+    {
+      "texto": "ha perdido cuatro de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 26/10 Burgos 2-3 P, 02/11 Tenerife 2-2 E, 14/11 Almería 1-2 P, 20/11 Leganés 1-3 P, 28/11 Las Palmas 1-4 P"
+    },
+    {
+      "texto": "El último, 4-1 en Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga, fuera ante Las Palmas 1-4"
+    },
+    {
+      "texto": "El martes se dio un respiro en la Copa: ganó en El Toralín a la Ponferradina, pero necesitó la prórroga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 (martes) Copa, Ponferradina 1-2 Andorra, goles en el 92', 99' y 113'; Mundo Deportivo 01/12: «1-2: El Andorra se cura las heridas en El Toralín… necesitaron la prórroga»"
+    },
+    {
+      "texto": "Llega con cuatro días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, Calendario: Andorra 3,94 días de descanso (01/12 a 05/12)"
+    },
+    {
+      "texto": "El Oviedo no ha ganado desde que llegó Raúl González: dos derrotas y un empate",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Raúl González desde 09/11; 14/11 Girona 1-2 P, 22/11 Córdoba 0-3 P, 30/11 Celta B 2-2 E. Marca 04/12: «sigue sin ganar tras tres partidos»"
+    },
+    {
+      "texto": "El lunes dejó escapar un 2-0 ante el Celta B en el tramo final",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30/11 (lunes) Oviedo 2-2 Celta B, Isfan 22' y 67', Celta B 75' (penalti) y 89'; Mundo Deportivo 30/11"
+    },
+    {
+      "texto": "Los jugadores hablan de adaptarse a la presión que pide el nuevo técnico",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 02/12, Villahermosa: «Nos estamos adaptando a la idea del míster»; la entradilla dice que explica el ajuste en la presión. Solo consta un jugador (Villahermosa); el artículo completo no se pudo abrir"
+    },
+    {
+      "texto": "No tendrá a Lachhab, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Youness Lachhab, ciclo de amarillas (5.ª). Comprobado en las tarjetas de liga del proyecto: amarillas el 15/08, 29/08, 13/09, 07/11 y 30/11 (la quinta, en el último partido de Liga). Es un cálculo: no hay lista oficial ni prensa que lo confirme, y tampoco que lo contradiga"
+    },
+    {
+      "texto": "Samu Rodríguez está apercibido / está a una amarilla de la sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Samu Rodríguez 4 amarillas (29/08, 27/09, 02/10 y 22/11 en las tarjetas de liga del proyecto)"
+    },
+    {
+      "texto": "El Andorra tiene el 60 % de la posesión en sus últimos partidos y es de los que más rematan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Lectura por momentos: posesión 60 % (muy alto), tiros por partido 15,8 (muy alto)"
+    },
+    {
+      "texto": "El Oviedo concede bastante, así que el volumen será local",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Oviedo concede 13,9 tiros en los últimos partidos (alto) y 15,3 en la temporada"
+    },
+    {
+      "texto": "Permite unos diez tiros por partido, de lo mejor de la liga, pero encaja más de dos goles por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 10,2 (muy bajo), 10,6 en la temporada; goles en contra 2,1 en los últimos 10 y 31 en 15 partidos (2,07)"
+    },
+    {
+      "texto": "Le hacen daño con muy poco",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de las dos cifras anteriores"
+    },
+    {
+      "texto": "La banda derecha del Andorra. Carrique, Domenech y Molina atacan contra Samu Rodríguez y Enzo Pérez",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, Duelos por banda (con el once probable, aún sin alineación oficial): banda R del Andorra, Carrique, Domenech y Molina contra Samu Rodríguez, Enzo Pérez Miranda y Alberto Reina"
+    },
+    {
+      "texto": "Es el duelo con más faltas y más riesgo de tarjeta del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Duelos por banda: riesgo de tarjeta 2,561, el mayor de los cuatro (1,67, 0,507 y 0,494 los demás)"
+    },
+    {
+      "texto": "Si marca primero el Andorra, gana seis de cada diez veces, pero el Oviedo empata o remonta en casi cuatro de cada diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: el Andorra gana 6 de cada 10; el Oviedo empata o remonta en el 36 %"
+    },
+    {
+      "texto": "Si marca primero el Oviedo, se echará atrás y el Andorra cargará. Casi la mitad de las veces acaba empatando o remontando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: por delante el Oviedo genera un 24 % menos de peligro, el Andorra un 14 % más cuando pierde; empata o remonta el 50 %"
+    },
+    {
+      "texto": "Un 0-0 es muy improbable y el primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 3 %; primer gol antes del minuto 30 en el 59 % de las simulaciones"
+    },
+    {
+      "texto": "Si el Andorra pierde chispa en la segunda parte por la prórroga del martes, el Oviedo tendrá espacios para correr",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; la prórroga del martes está comprobada"
+    },
+    {
+      "texto": "El cansancio del Andorra. Jugó 120 minutos el martes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa en Ponferrada con prórroga (goles en el 92', 99' y 113')"
+    },
+    {
+      "texto": "Si Manso rota, puede perder parte de su dominio con la pelota",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Entrenadores: Andorra, Carles Manso. El resto de la frase es lectura"
+    },
+    {
+      "texto": "La presión del nuevo Oviedo. Si adelanta líneas, el Andorra tendrá menos tiempo con el balón y el partido será de ida y vuelta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Raúl la ha reconocido (la sequía goleadora)",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 28/11: «Raúl tira de experiencia para aliviar la sequía goleadora del Oviedo: “Yo estuve cuatro o cinco meses sin marcar un gol”. El entrenador azul confía en sus delanteros». La declaración es anterior al partido con el Celta B"
+    },
+    {
+      "texto": "La sequía de los delanteros del Oviedo (presentada como actual). Si no aciertan, habrá menos goles de los esperados",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia, goles de los dos últimos partidos: el 30/11, después de la declaración de Raúl (28/11), Isfan, delantero, marcó los dos goles del Oviedo ante el Celta B (22' y 67'). La sequía era cierta hasta entonces (los goles de noviembre anteriores fueron de Pedrola, Chaira y Reina), pero el último partido la cortó",
+      "correccion": "Quitar el punto o ponerlo al día: «Raúl habló de la sequía de sus delanteros antes del Celta B; Isfan la cortó el lunes con dos goles. Si vuelve a fallar la puntería, habrá menos goles de los esperados»"
+    },
+    {
+      "texto": "Tesis 2: el Andorra llega con la prórroga del martes en las piernas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa con prórroga"
+    }
+  ],
+  "resumen": "31 afirmaciones: 27 ok, 3 opinión y 1 falsa; hay que corregir o quitar «la sequía de los delanteros del Oviedo» como algo actual, porque Isfan marcó dos goles el lunes, después de la declaración de Raúl. La sanción de Lachhab sale del cálculo de tarjetas (quinta amarilla el 30/11), sin lista oficial ni prensa que la confirme o la contradiga.",
+  "match_id": "2026-27_Andorra_RealOviedo",
+  "clase": "previa",
+  "huella": "8548b0debb04f3671f5c143fecee4e2fb7373eb450a4e6a2570833ddbda71cd7",
+  "hecha": "2026-12-05T15:59:28.189872+00:00"
+}

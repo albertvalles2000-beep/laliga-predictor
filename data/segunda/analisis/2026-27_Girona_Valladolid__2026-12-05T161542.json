@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Girona tendrá algo más el balón y rematará más: unos 16 tiros por 12 del Valladolid. El Valladolid llega en buena racha, tira mucho entre los tres palos y encontrará espacios, porque el Girona concede bastante. Se espera un partido abierto, con goles en las dos áreas. Si el Girona se adelanta, lo normal es que gane.\n\n## La actualidad\nEl Girona salvó el martes la Copa en Huesca (2-3) con un gol de Pishchur en el 94'. Tres días antes había firmado uno de sus peores partidos del curso, la derrota 3-2 en Elda. Suma 27 puntos, en la pelea por el playoff. En Liga no tendrá a Pishchur, que cumple sanción por una roja.\n\nEl Valladolid ha ganado tres de sus cinco últimos partidos de Liga y marca 2,3 goles por partido en los diez últimos. El miércoles cayó eliminado de la Copa en Zamora (1-0) en la prórroga, así que llega con cuatro días de descanso, uno menos que el Girona. Ponceau está apercibido.\n\n## Dónde se decide\n- **El área del Valladolid.** El Girona tira 14 veces por partido y el Valladolid concede otras tantas. Vanat, con 0,61 goles por 90 minutos, es el rematador más peligroso del partido.\n- **La puntería del Valladolid.** Tira casi siete veces a puerta por partido en los diez últimos. Contra un Girona que concede casi 14 tiros, tendrá ocasiones.\n- **La banda izquierda del Girona.** Unai Hernández recibe casi dos faltas por partido y se mide a Iván Alejo, de los que más amarillas ven en el Valladolid.\n\n## Cómo puede ir\n- **Si marca primero el Girona**, gana ocho de cada diez veces.\n- **Si marca primero el Valladolid**, se echará atrás y el Girona cargará. Más de la mitad de las veces acaba empatando o remontando.\n- Un 0-0 es muy improbable y el primer gol suele llegar antes de la media hora. Si el Valladolid llega con facilidad en el primer cuarto de hora, el partido será de ida y vuelta.\n\n## Dónde puede fallar\n- **El cansancio.** Los dos jugaron la Copa entre semana, el Valladolid con prórroga. Si Quique Álvarez rota, el Girona puede perder volumen.\n- **La forma del Valladolid.** Llega en mejor dinámica en la Liga. Si gana el centro del campo, el balón y los tiros se repartirán.\n- **La defensa del Girona.** Ha perdido tres de sus cinco últimos partidos de Liga y concede mucho. El Valladolid tiene pegada para ganar con menos tiros.\n",
+  "tesis": [
+    {
+      "texto": "El Girona tendrá al menos el 47 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.77,
+      "p_modelo": 0.7664
+    },
+    {
+      "texto": "El Girona rematará al menos 13 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.7,
+      "p_modelo": 0.7304
+    },
+    {
+      "texto": "El Valladolid rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.69,
+      "p_modelo": 0.7095
+    },
+    {
+      "texto": "El Valladolid sacará al menos 3 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.73,
+      "p_modelo": 0.7448
+    },
+    {
+      "texto": "El Valladolid tirará al menos 4 veces a puerta",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.66,
+      "p_modelo": 0.641
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.57,
+      "p_modelo": 0.606
+    },
+    {
+      "texto": "Ganará el Girona",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.57,
+      "p_modelo": 0.5851
+    }
+  ],
+  "revision": "739ebadc24edfcb148dee38d44e17f7326952e4395bd417f95b42292d2f90a65",
+  "match_id": "2026-27_Girona_Valladolid",
+  "created_at": "2026-12-05T16:15:42.529523+00:00",
+  "sha256": "7ad2f2b843c39f3a604b1baa0177f4bfb8f962b42395b9f9ce4ee36bb0f0314c"
+}

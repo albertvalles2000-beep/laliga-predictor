@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.7981012625113706,
-   0.12985690748095888,
-   0.07204183000767045
+   0.792397758130116,
+   0.12728985611215027,
+   0.08031238575773388
   ],
-  "mas_2_5": 0.6902423271748807,
-  "ambos_marcan": 0.5145322314668628,
+  "mas_2_5": 0.7427364608349788,
+  "ambos_marcan": 0.579376615764643,
   "corners_esperados": [
-   7.407925568483778,
-   3.1140703447545532
+   7.641740583660433,
+   3.087202086616699
   ],
   "tarjetas_esperadas": [
-   1.7164274548264935,
-   2.232539345957025
+   1.6721978077775121,
+   2.044377232591459
   ],
-  "faltas_esperadas_total": 24.118843848518907,
+  "faltas_esperadas_total": 22.05670070652491,
   "tiros_esperados": [
-   21.316898413839308,
-   7.432175769367302
+   21.131981713049132,
+   7.503372681679744
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.8057192585020334,
-   0.11125845657527633,
-   0.08302228492269023
+   0.8194999964826704,
+   0.10154064189188415,
+   0.07895936162544545
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.15,
+   8.47,
+   13.31
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.22,
+  "linea_handicap_asiatico": -2.25,
+  "movimiento": {
+   "desde": "2026-12-04T16:38",
+   "hasta": "2026-12-05T12:39",
+   "cuota_local": [
+    1.15,
+    1.15
+   ],
+   "cuota_empate": [
+    8.47,
+    8.47
+   ],
+   "cuota_visitante": [
+    13.31,
+    13.31
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Barcelona": [
@@ -97,11 +113,11 @@
    3.9
   ],
   "xg_5": [
-   2.76,
+   2.7199999999999998,
    1.54
   ],
   "xg_contra_5": [
-   0.99,
+   0.906,
    1.4700000000000002
   ],
   "eficacia_10": [
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 906.1028002886026,
  "clima": {
-  "temperatura": 11.2,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 4.6
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Barcelona": {
@@ -208,37 +224,23 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 48.968,
-  "totalPasses": 436.87,
+  "possessionPct": 49.032,
+  "totalPasses": 436.931,
   "pass_acc": 0.817,
-  "totalCrosses": 17.914,
+  "totalCrosses": 18.072,
   "long_share": 0.133,
-  "totalTackles": 16.758,
-  "totalClearance": 22.437,
-  "interceptions": 8.708,
-  "foulsCommitted": 12.39,
-  "wonCorners": 4.841,
-  "totalShots": 12.973,
+  "totalTackles": 16.736,
+  "totalClearance": 22.528,
+  "interceptions": 8.702,
+  "foulsCommitted": 12.38,
+  "wonCorners": 4.886,
+  "totalShots": 13.036,
   "offsides": 1.894
  },
  "estilo_sin_dato": [],
  "once": {
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Barcelona": [
-   {
-    "jugador": "Lamine Yamal",
-    "pos": "AM-R",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 4321,
-    "foulsCommitted": 1.093,
-    "foulsSuffered": 1.939,
-    "yellowCards": 0.139,
-    "totalShots": 4.382,
-    "shotsOnTarget": 1.394,
-    "totalGoals": 0.527,
-    "goalAssists": 0.453
-   },
    {
     "jugador": "Joan García",
     "pos": "G",
@@ -330,7 +332,7 @@
     "banda": "L",
     "minutos_ponderados": 796,
     "foulsCommitted": 1.095,
-    "foulsSuffered": 1.188,
+    "foulsSuffered": 1.187,
     "yellowCards": 0.134,
     "totalShots": 2.811,
     "shotsOnTarget": 1.456,
@@ -378,6 +380,20 @@
     "shotsOnTarget": 0.258,
     "totalGoals": 0.078,
     "goalAssists": 0.082
+   },
+   {
+    "jugador": "Dani Olmo",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2358,
+    "foulsCommitted": 1.195,
+    "foulsSuffered": 1.842,
+    "yellowCards": 0.112,
+    "totalShots": 2.812,
+    "shotsOnTarget": 0.923,
+    "totalGoals": 0.352,
+    "goalAssists": 0.348
    }
   ],
   "Celta de Vigo": [
@@ -415,7 +431,7 @@
     "grupo": "DEF",
     "banda": "C",
     "minutos_ponderados": 4190,
-    "foulsCommitted": 0.964,
+    "foulsCommitted": 0.963,
     "foulsSuffered": 0.782,
     "yellowCards": 0.24,
     "totalShots": 0.792,
@@ -544,72 +560,6 @@
  "duelos_banda": [
   {
    "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Lamine Yamal",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4321,
-     "foulsCommitted": 1.093,
-     "foulsSuffered": 1.939,
-     "yellowCards": 0.139,
-     "totalShots": 4.382,
-     "shotsOnTarget": 1.394,
-     "totalGoals": 0.527,
-     "goalAssists": 0.453
-    },
-    {
-     "jugador": "Fermín López",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2983,
-     "foulsCommitted": 1.902,
-     "foulsSuffered": 1.211,
-     "yellowCards": 0.216,
-     "totalShots": 2.867,
-     "shotsOnTarget": 1.205,
-     "totalGoals": 0.446,
-     "goalAssists": 0.357
-    },
-    {
-     "jugador": "Rodri",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 4019,
-     "foulsCommitted": 1.79,
-     "foulsSuffered": 1.205,
-     "yellowCards": 0.178,
-     "totalShots": 0.898,
-     "shotsOnTarget": 0.258,
-     "totalGoals": 0.078,
-     "goalAssists": 0.082
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Javi Galán",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4628,
-     "foulsCommitted": 1.537,
-     "foulsSuffered": 1.887,
-     "yellowCards": 0.229,
-     "totalShots": 0.43,
-     "shotsOnTarget": 0.087,
-     "totalGoals": 0.011,
-     "goalAssists": 0.075
-    }
-   ],
-   "intensidad_faltas": 6.694,
-   "riesgo_tarjeta": 0.996
-  },
-  {
-   "atacan": "home",
    "banda_ataque": "L",
    "atacantes": [
     {
@@ -633,7 +583,7 @@
      "banda": "L",
      "minutos_ponderados": 796,
      "foulsCommitted": 1.095,
-     "foulsSuffered": 1.188,
+     "foulsSuffered": 1.187,
      "yellowCards": 0.134,
      "totalShots": 2.811,
      "shotsOnTarget": 1.456,
@@ -777,6 +727,58 @@
    ],
    "intensidad_faltas": 3.492,
    "riesgo_tarjeta": 0.684
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2983,
+     "foulsCommitted": 1.902,
+     "foulsSuffered": 1.211,
+     "yellowCards": 0.216,
+     "totalShots": 2.867,
+     "shotsOnTarget": 1.205,
+     "totalGoals": 0.446,
+     "goalAssists": 0.357
+    },
+    {
+     "jugador": "Rodri",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 4019,
+     "foulsCommitted": 1.79,
+     "foulsSuffered": 1.205,
+     "yellowCards": 0.178,
+     "totalShots": 0.898,
+     "shotsOnTarget": 0.258,
+     "totalGoals": 0.078,
+     "goalAssists": 0.082
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Galán",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4628,
+     "foulsCommitted": 1.537,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.229,
+     "totalShots": 0.43,
+     "shotsOnTarget": 0.087,
+     "totalGoals": 0.011,
+     "goalAssists": 0.075
+    }
+   ],
+   "intensidad_faltas": 3.714,
+   "riesgo_tarjeta": 0.552
   }
  ],
  "jugadores_clave": {
@@ -797,20 +799,6 @@
      "goalAssists": 0.258
     },
     {
-     "jugador": "Lamine Yamal",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4321,
-     "foulsCommitted": 1.093,
-     "foulsSuffered": 1.939,
-     "yellowCards": 0.139,
-     "totalShots": 4.382,
-     "shotsOnTarget": 1.394,
-     "totalGoals": 0.527,
-     "goalAssists": 0.453
-    },
-    {
      "jugador": "Fermín López",
      "pos": "RM",
      "grupo": "MED",
@@ -823,22 +811,36 @@
      "shotsOnTarget": 1.205,
      "totalGoals": 0.446,
      "goalAssists": 0.357
+    },
+    {
+     "jugador": "Dani Olmo",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2358,
+     "foulsCommitted": 1.195,
+     "foulsSuffered": 1.842,
+     "yellowCards": 0.112,
+     "totalShots": 2.812,
+     "shotsOnTarget": 0.923,
+     "totalGoals": 0.352,
+     "goalAssists": 0.348
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Lamine Yamal",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4321,
-     "foulsCommitted": 1.093,
-     "foulsSuffered": 1.939,
-     "yellowCards": 0.139,
-     "totalShots": 4.382,
-     "shotsOnTarget": 1.394,
-     "totalGoals": 0.527,
-     "goalAssists": 0.453
+     "jugador": "Dani Olmo",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2358,
+     "foulsCommitted": 1.195,
+     "foulsSuffered": 1.842,
+     "yellowCards": 0.112,
+     "totalShots": 2.812,
+     "shotsOnTarget": 0.923,
+     "totalGoals": 0.352,
+     "goalAssists": 0.348
     },
     {
      "jugador": "Pedri",
@@ -1022,24 +1024,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 28% · ≥6: 14%",
-  "- goles_1a_parte: media 1.6 · ≥1: 79% · ≥2: 46% · ≥3: 21% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
-  "- tiros_local: media 21.3 · ≥17: 79% · ≥19: 67% · ≥21: 53% · ≥23: 40% · ≥25: 28% · ≥27: 19%",
-  "- tiros_visitante: media 7.4 · ≥5: 83% · ≥6: 71% · ≥7: 59% · ≥8: 46% · ≥9: 34% · ≥10: 24%",
-  "- tiros_puerta_local: media 7.9 · ≥5: 88% · ≥6: 78% · ≥7: 66% · ≥8: 52% · ≥9: 39% · ≥10: 27%",
-  "- tiros_puerta_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 6%",
-  "- corners_local: media 7.4 · ≥5: 81% · ≥6: 70% · ≥7: 57% · ≥8: 45% · ≥9: 34% · ≥10: 24%",
-  "- corners_visitante: media 3.1 · ≥1: 94% · ≥2: 79% · ≥3: 58% · ≥4: 38% · ≥5: 22% · ≥6: 12%",
-  "- corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 28%",
-  "- tarjetas_local: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 36% · ≥6: 21%",
-  "- faltas_total: media 24.1 · ≥20: 80% · ≥22: 68% · ≥24: 53% · ≥26: 38% · ≥28: 25% · ≥30: 16%",
-  "- posesion_local: media 65.7 · ≥55: 91% · ≥60: 77% · ≥65: 56% · ≥70: 32% · ≥75: 14% · ≥80: 5%",
-  "- ambos_marcan: 51%",
-  "- resultado: 1 80% · X 13% · 2 7%"
+  "- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
+  "- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 18%",
+  "- goles_1a_parte: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- tiros_local: media 21.1 · ≥17: 78% · ≥19: 65% · ≥21: 52% · ≥23: 38% · ≥25: 27% · ≥27: 18%",
+  "- tiros_visitante: media 7.5 · ≥5: 83% · ≥6: 72% · ≥7: 59% · ≥8: 47% · ≥9: 35% · ≥10: 25%",
+  "- tiros_puerta_local: media 7.8 · ≥5: 88% · ≥6: 77% · ≥7: 65% · ≥8: 51% · ≥9: 38% · ≥10: 26%",
+  "- tiros_puerta_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- corners_local: media 7.6 · ≥5: 83% · ≥6: 72% · ≥7: 60% · ≥8: 48% · ≥9: 36% · ≥10: 27%",
+  "- corners_visitante: media 3.1 · ≥1: 94% · ≥2: 78% · ≥3: 57% · ≥4: 37% · ≥5: 21% · ≥6: 11%",
+  "- corners_total: media 10.7 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 39% · ≥13: 30%",
+  "- tarjetas_local: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.0 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- tarjetas_total: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
+  "- faltas_total: media 22.1 · ≥18: 81% · ≥20: 68% · ≥22: 53% · ≥24: 37% · ≥26: 24% · ≥28: 14%",
+  "- posesion_local: media 65.6 · ≥55: 91% · ≥60: 77% · ≥65: 55% · ≥70: 32% · ≥75: 14% · ≥80: 5%",
+  "- ambos_marcan: 58%",
+  "- resultado: 1 79% · X 13% · 2 8%"
  ],
  "sanciones": {
   "Barcelona": {
@@ -1083,29 +1085,29 @@
     ]
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "Lamine Yamal injury scare follows Barcelona masterclass vs. Atlético Madrid",
+    "fecha": "2026-12-04",
+    "titular": "Carles Planas ve al Barça \"candidato a todo\" y espera un equipo \"autoritario\" ante el Celta",
     "señales": [
      "lesión"
     ]
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "El 1x1 del Barça ante el Atlético al descanso",
-    "señales": [
-     "rotaciones"
-    ]
-   },
-   {
-    "fecha": "2026-12-01",
-    "titular": "Frenkie de Jong injury a 'bitter pill to swallow' for Barcelona - Hansi Flick",
+    "fecha": "2026-12-04",
+    "titular": "Fermín y Olmo sólo han coincidido una vez en el once del Barça 2026-27",
     "señales": [
      "lesión"
     ]
    },
    {
-    "fecha": "2026-12-01",
-    "titular": "El Barça hace oficial la lesión de De Jong",
+    "fecha": "2026-12-04",
+    "titular": "Lamine Yamal injury absence 'not easy' for Barcelona - Hansi Flick",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "Confirmado: ni Christensen ni Bernal en el entrenamiento del Barça",
     "señales": [
      "lesión"
     ]
@@ -1113,44 +1115,47 @@
   ],
   "Celta de Vigo": [
    {
-    "fecha": "2026-11-30",
-    "titular": "El Celta reacciona tras la sanción de la UEFA al Marsella",
+    "fecha": "2026-12-05",
+    "titular": "El posible once de Flick ante el Celta",
     "señales": [
-     "sanción"
+     "lesión",
+     "rotaciones"
     ]
    },
    {
-    "fecha": "2026-11-30",
-    "titular": "El Olympique de Marsella-Celta se disputará a puerta cerrada",
-    "señales": [
-     "sanción"
-    ]
-   },
-   {
-    "fecha": "2026-11-30",
-    "titular": "El Celta de Giráldez, frente a su primera gran crisis",
-    "señales": [
-     "crisis"
-    ]
-   },
-   {
-    "fecha": "2026-11-28",
-    "titular": "Celta - Villarreal | A remontar el vuelo: previa, análisis, pronóstico y predicción",
+    "fecha": "2026-12-05",
+    "titular": "Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas",
     "señales": [
      "regreso"
     ]
    },
    {
-    "fecha": "2026-11-27",
-    "titular": "Starfelt recibe el alta médica",
+    "fecha": "2026-12-05",
+    "titular": "Barcelona vs Celta de Vigo: El descanso justo",
     "señales": [
-     "regreso"
+     "rotaciones"
     ]
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "El Arosa tumba al Celta en el 94 y Arnaiz decide el derbi andaluz con un golazo",
-    "señales": []
+    "fecha": "2026-12-04",
+    "titular": "Faye único descarte técnico para viajar a Barcelona",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "Carles Planas ve al Barça \"candidato a todo\" y espera un equipo \"autoritario\" ante el Celta",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "Hansi Flick: \"Lamine es joven y aún no interpreta bien sus sensaciones con las lesiones\"",
+    "señales": [
+     "lesión"
+    ]
    }
   ]
  },
@@ -1161,7 +1166,199 @@
   "Probadas para estadísticas secundarias: cruce de estilos, árbitro x tipo de partido, once frente al habitual (tiros, faltas, tarjetas), cansancio combinado y dominio esperado.",
   "Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.",
   "Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.",
-  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera»."
+  "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
+  "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,4 (muy bajo); tiros por partido 19,3 (muy alto); xG por partido 2,50 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 30 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,86 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,3 (muy bajo); faltas en campo rival (presión alta, % de las ubicadas) 91 % (muy alto); fueras de juego que provoca (línea alta) 3,0 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,4 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,1/7,4, empatando 17,8/9,3, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +14,7, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Celta de Vigo\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,6 (bajo); xG por partido 1,10 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,44 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,5 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta, % de las ubicadas) 81 % (muy alto); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,09 (muy bajo); tiros a balón parado que concede 1,4 (medio); córners a favor 3,0 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,7/18,8, empatando 10,1/11,8, perdiendo 11,1/9,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +0,9, encajados −8,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 7,0, cuando lo habitual para el local es 5,5. Saca 6,4 por partido y el Celta concede 4,3. (fuerza 0,63)\n### Guion\n- Arranque: posesión esperada de Barcelona ~67 %; tiros esperados Barcelona 20,9 · Celta de Vigo 7,4.\n- Marca primero el Barça (81 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta. El Celta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta (17 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 83 % de los casos. El Barça aprieta cuando pierde: un 16 % más de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 65 % de las simulaciones.\n- Qué vigilar: Córners del Barça: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 42 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 2 % | corners_local: media 7,0 · ≥4: 85 % · ≥6: 63 % · ≥8: 40 % | tiros_local: media 20,9 · ≥18: 66 % · ≥20: 54 % · ≥22: 43 % | xg_local: 2,42\n- Celta de Vigo: tiros_cabeza_visitante: media 1,2 · ≥1: 66 % · ≥2: 32 % · ≥3: 13 % | tiros_balon_parado_visitante: media 1,1 · ≥1: 65 % · ≥2: 30 % · ≥3: 11 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 77 % · ≥3: 56 % | tiros_visitante: media 7,4 · ≥5: 81 % · ≥7: 57 % · ≥9: 34 % | xg_visitante: 0,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>."
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,4 (muy bajo); tiros por partido 19,3 (muy alto); xG por partido 2,50 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 30 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,86 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,3 (muy bajo); faltas en campo rival (presión alta, % de las ubicadas) 91 % (muy alto); fueras de juego que provoca (línea alta) 3,0 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,4 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,1/7,4, empatando 17,8/9,3, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +14,7, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Celta de Vigo\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,6 (bajo); xG por partido 1,10 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,44 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,5 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta, % de las ubicadas) 81 % (muy alto); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,09 (muy bajo); tiros a balón parado que concede 1,4 (medio); córners a favor 3,0 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,7/18,8, empatando 10,1/11,8, perdiendo 11,1/9,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +0,9, encajados −8,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 7,1, cuando lo habitual para el local es 5,5. Saca 6,4 por partido y el Celta concede 4,3. (fuerza 0,65)\n### Guion\n- Arranque: posesión esperada de Barcelona ~67 %; tiros esperados Barcelona 20,8 · Celta de Vigo 7,5.\n- Marca primero el Barça (80 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta. El Celta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta (19 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 83 % de los casos. El Barça aprieta cuando pierde: un 16 % más de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 68 % de las simulaciones.\n- Qué vigilar: Córners del Barça: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 42 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 46 % · ≥2: 13 % · ≥3: 2 % | corners_local: media 7,1 · ≥5: 76 % · ≥7: 53 % · ≥9: 31 % | tiros_local: media 20,8 · ≥18: 65 % · ≥20: 54 % · ≥22: 42 % | xg_local: 2,42\n- Celta de Vigo: tiros_cabeza_visitante: media 1,2 · ≥1: 66 % · ≥2: 32 % · ≥3: 13 % | tiros_balon_parado_visitante: media 1,1 · ≥1: 65 % · ≥2: 30 % · ≥3: 11 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 77 % · ≥3: 56 % | tiros_visitante: media 7,5 · ≥5: 81 % · ≥7: 58 % · ≥9: 35 % | xg_visitante: 0,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Barcelona": [
+    {
+     "equipo": "Barcelona",
+     "jugador": "Lamine Yamal",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Frenkie de Jong",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Xavi Espart",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Roony Bardghji",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Andreas Christensen",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Marc Bernal",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Hamza Abdelkarim",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    }
+   ],
+   "Celta de Vigo": [
+    {
+     "equipo": "Celta de Vigo",
+     "jugador": "Hugo González",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
+    },
+    {
+     "equipo": "Celta de Vigo",
+     "jugador": "Miguel Román",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
+    },
+    {
+     "equipo": "Celta de Vigo",
+     "jugador": "Abdoulaye Faye",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-05",
+     "fuente": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
+    }
+   ]
+  },
+  "prensa": {
+   "Barcelona": [
+    {
+     "fecha": "2026-12-05T05:30",
+     "medio": "Mundo Deportivo",
+     "titular": "El Barça trabaja la finalización y mejora la definición con un cuarto portero",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261205/1004259345/barca-trabaja-finalizacion-mejora-definicion-cuarto-portero.html"
+    },
+    {
+     "fecha": "2026-12-04T14:03",
+     "medio": "Mundo Deportivo",
+     "titular": "Carles Planas ve al Barça \"candidato a todo\" y espera un equipo \"autoritario\" ante el Celta",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261204/1004259182/carles-planas.html"
+    },
+    {
+     "fecha": "2026-12-04T13:56",
+     "medio": "Mundo Deportivo",
+     "titular": "Fermín y Olmo sólo han coincidido una vez en el once del Barça 2026-27",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261204/1004259097/fermin-olmo-han-coincidido-vez-once-barca-2026-27.html"
+    },
+    {
+     "fecha": "2026-12-04T10:56",
+     "medio": "Mundo Deportivo",
+     "titular": "Confirmado: ni Christensen ni Bernal en el entrenamiento del Barça",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261204/1004259106/flick-mima-goren.html"
+    },
+    {
+     "fecha": "2026-12-04T03:55",
+     "medio": "Mundo Deportivo",
+     "titular": "Vuelve el Barça de los cuatro centrales",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261204/1004258889/vuelve-barca-cuatro-centrales.html"
+    },
+    {
+     "fecha": "2026-12-03T18:42",
+     "medio": "Mundo Deportivo",
+     "titular": "Así le ha ido al Barça cuando no ha jugado Lamine",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258901/asi-le-ido-barca-no-jugado-lamine.html"
+    },
+    {
+     "fecha": "2026-12-03T16:17",
+     "medio": "Mundo Deportivo",
+     "titular": "'Barça Team': \"El FC Barcelona no tiene rival en la Liga\" y lesión de Lamine",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258794/barca-team-barca-no-rival-liga.html"
+    },
+    {
+     "fecha": "2026-12-03T14:20",
+     "medio": "Mundo Deportivo",
+     "titular": "Todo lo que se pierde Lamine con el Barça por la lesión",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html"
+    }
+   ],
+   "Celta de Vigo": [
+    {
+     "fecha": "2026-12-05T12:28",
+     "medio": "Marca",
+     "titular": "Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas",
+     "enlace": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html"
+    },
+    {
+     "fecha": "2026-12-05T02:35",
+     "medio": "Mundo Deportivo",
+     "titular": "El posible once de Flick ante el Celta",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261205/1004259314/posible-once-flick-celta.html"
+    },
+    {
+     "fecha": "2026-12-04T15:43",
+     "medio": "Marca",
+     "titular": "Faye único descarte técnico para viajar a Barcelona",
+     "enlace": "https://www.marca.com/futbol/celta/2026/12/04/faye-unico-descarte-tecnico-viajar-barcelona.html"
+    },
+    {
+     "fecha": "2026-12-04T14:03",
+     "medio": "Mundo Deportivo",
+     "titular": "Carles Planas ve al Barça \"candidato a todo\" y espera un equipo \"autoritario\" ante el Celta",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261204/1004259182/carles-planas.html"
+    },
+    {
+     "fecha": "2026-12-04T12:54",
+     "medio": "Marca",
+     "titular": "Hansi Flick: \"Lamine es joven y aún no interpreta bien sus sensaciones con las lesiones\"",
+     "enlace": "https://www.marca.com/futbol/barcelona/2026/12/04/hansi-flick-lamine-joven-aun-interpreta-bien-sensaciones-lesiones.html"
+    },
+    {
+     "fecha": "2026-12-03T13:59",
+     "medio": "Mundo Deportivo",
+     "titular": "Christensen, descartado para el Barça-Celta",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258809/preocupacion-christensen-cara-barca-celta.html"
+    },
+    {
+     "fecha": "2026-12-01T21:34",
+     "medio": "Marca",
+     "titular": "Iago Aspas, Marcos Alonso, Pablo Durán y Javi Rueda descansan en Copa",
+     "enlace": "https://www.marca.com/futbol/celta/2026/12/01/iago-aspas-marcos-alonso-pablo-duran-javi-rueda-descansan-copa.html"
+    },
+    {
+     "fecha": "2026-12-01T10:21",
+     "medio": "Marca",
+     "titular": "El Celta espera los goles de Borja Iglesias",
+     "enlace": "https://www.marca.com/futbol/celta/2026/12/01/celta-espera-goles-borja-iglesias.html"
+    }
+   ]
+  }
+ }
 }

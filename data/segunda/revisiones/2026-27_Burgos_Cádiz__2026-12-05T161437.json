@@ -1,0 +1,231 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Ninguno de los dos vive de tener el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: Burgos 46 % de posesión, Cádiz 44 % (media de la liga 49 %)"
+    },
+    {
+      "texto": "el Burgos lo tendrá algo más por jugar en casa",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; el dossier espera ~53-54 % de posesión local"
+    },
+    {
+      "texto": "Llevará el partido al área del Cádiz, que es de las que más tiros conceden de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Cádiz concede 15,6 tiros por partido (percentil «muy alto»)"
+    },
+    {
+      "texto": "El local rematará bastante más y le sacará ventaja a balón parado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; el dossier espera tiros 15,6 frente a 11,6 y córners 6,2 frente a 4,0"
+    },
+    {
+      "texto": "el Cádiz dependerá de Izeta y de lo poco que llegue",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; Izeta es la primera amenaza del Cádiz en el dossier"
+    },
+    {
+      "texto": "Si marca primero el Burgos, lo normal es que lo cierre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «Lo normal es que lo cierre: el Burgos gana 8 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "El Burgos es sexto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete (ESPN): Burgos 6.º, 27 pts en 16; confirmado en ESPN el 05/12 a las 16:00 UTC"
+    },
+    {
+      "texto": "empatado a puntos con el cuarto y el quinto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "ESPN 05/12 16:00 UTC: 4.º Girona 27, 5.º Eibar 27 (un partido menos), 6.º Burgos 27. Aviso: caduca enseguida; el Eibar jugaba en Sabadell en ese momento (0-0 al descanso) y Girona y Mallorca juegan el domingo, antes del Burgos-Cádiz"
+    },
+    {
+      "texto": "viene de perder 3-0 en Eibar",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: el último partido del Burgos es el 0-5 en Zaragoza en la segunda ronda de Copa (03/12; Relevo y Mundo Deportivo en el paquete). El 3-0 en Eibar (28/11) es su último partido de liga",
+      "correccion": "«Viene de caer 5-0 en Zaragoza en la Copa el jueves y de perder 3-0 en Eibar en su último partido de liga»"
+    },
+    {
+      "texto": "En casa solo ha cedido un empate en sus tres últimos partidos, ante el Castellón",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 Castellón 1-1, 07/11 Celta B 2-1, 22/11 Albacete 1-0 (los dos de Copa fueron fuera)"
+    },
+    {
+      "texto": "Llega con nueve días de descanso",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: jugó la Copa el jueves 03/12 en Zaragoza (0-5). Dossier, Calendario: dias_descanso 3,8",
+      "correccion": "Llega con cuatro días de descanso, tras jugar el jueves en Zaragoza en la Copa (los nueve días son desde su último partido de liga)"
+    },
+    {
+      "texto": "No tendrá a Vilarrasa, sancionado por una roja",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Ignasi Vilarrasa, roja (al menos 1 partido). ESPN: roja directa en el 49' del Eibar-Burgos del 28/11 (El Gol Digital lo recoge); FutbolFantasy lo da como «Sancionado · Roja directa». No he encontrado la resolución del Comité ni un recurso"
+    },
+    {
+      "texto": "Luengo, Dadie, Galdames y Gragera están apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Oier Luengo (4), Alberto Dadie (4), Pablo Galdames (4), José Gragera (4)"
+    },
+    {
+      "texto": "El Cádiz es 19.º",
+      "tipo": "clasificacion",
+      "estado": "falso",
+      "fuente": "Clasificación oficial del paquete (ESPN, manda sobre la calculada): Cádiz 20.º, 14 pts en 16. ESPN 05/12 16:00 UTC: 18.º Real Sociedad B 16 (ganó hoy 2-0 al Leganés), 19.º Celta B 15, 20.º Cádiz 14",
+      "correccion": "El Cádiz es 20.º (y volver a mirarlo antes de sellar: la jornada 17 está en juego)"
+    },
+    {
+      "texto": "a un punto de la salvación",
+      "tipo": "clasificacion",
+      "estado": "falso",
+      "fuente": "ESPN 05/12 16:00 UTC: el 18.º (último puesto de salvación) es la Real Sociedad B con 16 puntos, los mismos que el Albacete (17.º); el Cádiz tiene 14",
+      "correccion": "A dos puntos de la salvación"
+    },
+    {
+      "texto": "ha perdido tres de sus cinco últimos partidos",
+      "tipo": "racha",
+      "estado": "falso",
+      "fuente": "Hechos de referencia, todas las competiciones: 07/11 Oviedo P, 15/11 Eibar E, 21/11 Real Sociedad B G, 29/11 Córdoba P, 02/12 Ceuta (Copa) G tras prórroga: dos derrotas en los cinco últimos. Tres de cinco solo si se cuenta la liga (Mallorca P, Oviedo P, Eibar E, Real Sociedad B G, Córdoba P)",
+      "correccion": "«Ha perdido tres de sus cinco últimos partidos de liga» (entre semana pasó de ronda en la Copa, 1-2 en Ceuta tras prórroga)"
+    },
+    {
+      "texto": "Zárate, García Pascual y Damián Rodríguez están apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete: Dilan Zárate (4), García Pascual (4), Damián Rodríguez (4). También lo está Sergio Arribas (4), que el texto no cita"
+    },
+    {
+      "texto": "Concede casi 16 tiros por partido, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Cádiz concede 15,6 tiros (muy alto)"
+    },
+    {
+      "texto": "El Burgos rondará los 16 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados del local 15,6-15,7"
+    },
+    {
+      "texto": "El Burgos sacará unos seis córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados del local 6,2"
+    },
+    {
+      "texto": "El Cádiz es de los que menos fuerzan de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Balón parado: córners a favor del Cádiz 3,6 (muy bajo)"
+    },
+    {
+      "texto": "Fores remata casi tres veces por partido y marca casi medio gol por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Alex Fores 2,9 tiros y 0,45 goles/90"
+    },
+    {
+      "texto": "Izeta es la principal amenaza del Cádiz",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Urko Izeta, primero del Cádiz (2,4 tiros, 0,42 goles/90)"
+    },
+    {
+      "texto": "Si marca primero el Burgos, gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «el Burgos gana 8 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "Por delante baja el ritmo y el Cádiz apretará algo más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: por delante el Burgos genera un 27 % menos de peligro; el Cádiz, un 18 % más cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Cádiz, ni así sería favorito: se encierra y el Burgos empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: el Burgos empata o remonta en el 61 % de los casos; por delante el Cádiz genera un 31 % menos de peligro"
+    },
+    {
+      "texto": "El primer gol puede tardar hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "El dossier dice lo contrario. Guion: «El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones». Probabilidades: gol en la primera parte, 71 %",
+      "correccion": "Quitar la frase o darle la vuelta: «El primer gol suele llegar pronto: antes de la media hora en más de la mitad de las simulaciones»"
+    },
+    {
+      "texto": "Si el Burgos no ha sacado un córner en la primera media hora, no estará encerrando al Cádiz",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El golpe de Eibar. El Burgos encajó tres goles el sábado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 (sábado) Eibar 3-0 Burgos. Aviso: ese sábado es el de hace nueve días; el golpe más reciente es el 0-5 del jueves 03/12 en Zaragoza (Copa), y leído el lunes «el sábado» parece el 05/12. Conviene poner la fecha y citar la Copa al rehacer el párrafo"
+    },
+    {
+      "texto": "Si repite esa fragilidad, el Cádiz puede castigarle con muy poco",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Un Cádiz que se cierre. Si espera atrás y saca el partido del área, el volumen local quedará en tiros de lejos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Los dos tienen poca posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: Burgos 46 %, Cádiz 44 % (media 49 %)"
+    },
+    {
+      "texto": "Si el partido se embarra, el volumen local se quedará lejos de lo esperado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1: El Burgos tendrá al menos el 47 % del balón, aunque ninguno de los dos vive de tenerlo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; el dato de apoyo (posesión baja de los dos, 46 % y 44 %) está en el dossier"
+    },
+    {
+      "texto": "Tesis 2: El Burgos rematará al menos 13 veces ante un Cádiz que concede casi 16 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; el dato de apoyo (15,6 tiros concedidos) está en el dossier"
+    },
+    {
+      "texto": "Tesis 3 a 6: córners del Burgos (al menos 5), córners del Cádiz (como mucho 4), tiros del Cádiz (como mucho 12) y victoria del Burgos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de hecho añadido"
+    }
+  ],
+  "resumen": "36 afirmaciones: 22 ok, 8 opinión y 6 falsas, ninguna sin fuente. Hay que corregir dos cosas: el texto olvida la Copa de entre semana (el Burgos viene del 0-5 en Zaragoza del jueves, con cuatro días de descanso y no nueve; el Cádiz ha perdido tres de sus cinco últimos partidos de liga, no de los cinco últimos) y la clasificación del Cádiz está vieja (es 20.º y está a dos puntos de la salvación tras ganar hoy la Real Sociedad B); además, «el primer gol puede tardar hasta la segunda parte» contradice al dossier, que lo espera pronto.",
+  "match_id": "2026-27_Burgos_Cádiz",
+  "clase": "previa",
+  "huella": "addc4033afd2887ee38c47cdae5cb40ed240c432f34a9edcccc747c0b4c27f53",
+  "hecha": "2026-12-05T16:14:37.770225+00:00"
+}

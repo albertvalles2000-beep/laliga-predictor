@@ -1,0 +1,341 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético tendrá el balón, en torno al 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion y modelo: posesión esperada ~55 % (posesion_local media 55,5)"
+    },
+    {
+      "texto": "Se esperan unos 17 tiros locales por 12 visitantes y casi siete córners rojiblancos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Modelo y mercado: tiros 17,2 / 12,2; córners locales 6,86"
+    },
+    {
+      "texto": "Su peligro vendrá del balón parado y de los pases a la espalda para Julián Álvarez",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en dossier (tiros a balón parado 2,0 alto; ocasiones tras pase filtrado 6 % muy alto)"
+    },
+    {
+      "texto": "Un Betis que adelanta la línea y concede mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis defensa: provoca 2,6 fueras de juego (alto); concede 15,0 tiros y 1,56 xG (alto)"
+    },
+    {
+      "texto": "El Betis buscará la contra y el disparo lejano",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en dossier (0,9 tiros al contraataque, muy alto; 43 % de tiros desde fuera, muy alto)"
+    },
+    {
+      "texto": "El Atlético gana en el 60 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, 1X2 final: 60 % / 21 % / 19 %"
+    },
+    {
+      "texto": "Si marca primero lo cierra ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «el Atlético gana 8 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "Si se adelanta el Betis, el Atlético empata o remonta en el 61 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «empata o remonta en el 61 % de los casos»"
+    },
+    {
+      "texto": "El Atlético perdió el miércoles en el Camp Nou (2-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Liga, fuera ante Barcelona 1-2 P (el 02/12/2026 fue miércoles)"
+    },
+    {
+      "texto": "Se ha quedado a ocho puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 42, Atlético 34; Marca 05/12 «el Barça se ha escapado a ocho»"
+    },
+    {
+      "texto": "Es tercero, con 34",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial (ESPN): Atlético 3.º, 34 pts en 15"
+    },
+    {
+      "texto": "Antes había ganado en Getafe y en Elche",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 en Getafe 3-0; 28/11 en Elche 3-2 (entre medias, 25/11 Champions 2-0 al Viking)"
+    },
+    {
+      "texto": "Cuti Romero sigue lesionado",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Simeone en rueda de prensa 05/12 (Marca: «El Cuti ya hizo contacto con el equipo. Mañana nos va a acompañar»; Mundo Deportivo 05/12: «Hoy ya estuvo con el grupo... Mañana nos va a acompañar y después decidiremos si puede entrar o no»). El paquete ya lo recoge: MD 05/12 «Por fin vuelve el Cuti Romero»",
+      "correccion": "Cuti Romero ya no es baja: se entrenó con el grupo y Simeone dijo que entrará en la convocatoria; es duda para jugar (no compite desde el 17/10) y difícilmente titular. Los lesionados son solo Sorloth y Lookman"
+    },
+    {
+      "texto": "Sorloth sigue lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (último entrenamiento): «dos únicas bajas de Sorloth y Lookman. Ninguno de los dos estará listo para el choque»; Marca 04/12: «no estarán hasta el 2027»; MD 04/12; fuera de la lista oficial del 02/12 por lesión (MD 02/12). La convocatoria oficial del Atlético para este partido aún no ha salido"
+    },
+    {
+      "texto": "Lookman sigue lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12 y 04/12 (igual que Sorloth); MD 05/12: esguince de rodilla de alto grado, Simeone espera recuperarlo hacia el 10 de enero; fuera de la lista oficial del 02/12 (MD 02/12)"
+    },
+    {
+      "texto": "Pubill ya cumplió su sanción y vuelve a estar disponible",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "MD 02/12: lista del Camp Nou sin «el sancionado Pubill»; MD 05/12: «Marc Pubill también disponible tras cumplir sanción»; Marca 05/12: volverá a la lista. Sanciones calculadas: ningún sancionado"
+    },
+    {
+      "texto": "Baena está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Sanciones calculadas: apercibido Álex Baena (4 amarillas); ninguna noticia lo contradice"
+    },
+    {
+      "texto": "El miércoles [el Atlético] visita al PSV en la Champions",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: 09/12 21:00 Champions PSV Eindhoven - Atlético Madrid"
+    },
+    {
+      "texto": "El Betis es cuarto, con 27 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial (ESPN): Real Betis 4.º, 27 pts en 14"
+    },
+    {
+      "texto": "Viene de perder en casa con el Rayo (0-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga, en casa ante Rayo Vallecano 0-1 P (último partido de liga; después jugó la Copa, como dice la frase siguiente)"
+    },
+    {
+      "texto": "El martes pasó la ronda de Copa en Almendralejo (1-3)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa, segunda ronda, fuera ante CD Extremadura 3-1 G (martes); MD 03/12"
+    },
+    {
+      "texto": "[Jugó la Copa] con diez cambios",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineaciones ESPN del proyecto (espn_sumall_401882796 y 401936406): del once ante el Rayo solo repitió Junior Firpo en Almendralejo"
+    },
+    {
+      "texto": "Isco y Abde llegan descansados [no jugaron la Copa]",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN de Extremadura-Betis (01/12): Isco y Abde, suplentes sin jugar. Ambos están en la lista oficial del Betis (Marca 05/12)"
+    },
+    {
+      "texto": "Antony llega descansado [tras las rotaciones de la Copa]",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "Narración y alineación ESPN de Extremadura-Betis (01/12): «62' Substitution, Real Betis. Antony replaces José Antonio Morante»; jugó la última media hora. El jueves trabajó al margen para gestionar cargas y el viernes volvió al grupo (MD 03/12 y 04/12, Marca 04/12). Está en la lista oficial (Marca 05/12)",
+      "correccion": "Antony no descansó en la Copa: entró en el minuto 62 en Almendralejo. Decir «Isco y Abde llegan descansados; Antony jugó la última media hora» o quitar a Antony de la frase"
+    },
+    {
+      "texto": "Lo Celso está lesionado en la rodilla y no volverá hasta 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Betis (Marca 05/12): fuera Lo Celso, distensión de ligamento, 4-5 semanas, «no podrá volver a competir hasta principios de 2027»; Marca 02/12 «baja hasta 2027»; MD 04/12 lesión de rodilla"
+    },
+    {
+      "texto": "[El Betis] también juega Champions el miércoles, ante el Como",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: 09/12 18:45 Champions Real Betis - Como"
+    },
+    {
+      "texto": "[El Atlético] bota 5,7 córners por partido y el Betis concede 5,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Atlético córners a favor 5,7; Betis concede córners 5,3"
+    },
+    {
+      "texto": "Se esperan casi siete [córners del Atlético]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados 6,86 (modelo 6,9; lectura 6,7)"
+    },
+    {
+      "texto": "El Betis concede dos remates a balón parado por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis balón parado: tiros a balón parado que concede 2,0 (alto)"
+    },
+    {
+      "texto": "El Betis concede 2,4 remates de cabeza por partido, de los más altos de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto); en los tiros de 2026-27 del proyecto es el 3.º que más concede (2,43)"
+    },
+    {
+      "texto": "Se esperan unos 2,5 cabezazos del Atlético",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Números esperados: tiros_cabeza_local media 2,5"
+    },
+    {
+      "texto": "[El Betis] provoca 2,6 fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis defensa: fueras de juego que provoca 2,6 (alto)"
+    },
+    {
+      "texto": "El Atlético cae en dos y medio [fueras de juego por partido]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "No está en el dossier; comprobado en la narración del proyecto (data/store/pbp_events): 37 fueras de juego en 15 partidos de liga 2026-27 = 2,47"
+    },
+    {
+      "texto": "Julián vive del desmarque al espacio: ahí está la ocasión clara, y también el fuera de juego",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "[El Betis] es de los equipos que más tiros hacen al contraataque (0,9 por partido)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis transición defensa→ataque: 0,9 (muy alto)"
+    },
+    {
+      "texto": "Con el Atlético volcado, Abde y Antony tendrán metros para correr",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; Abde y Antony están en la lista oficial del Betis (Marca 05/12)"
+    },
+    {
+      "texto": "Si marca primero el Atlético (67 %), lo normal es que gane",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: marca primero el Atlético 67 %"
+    },
+    {
+      "texto": "El Betis, por detrás, aprieta un 19 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «El Betis aprieta cuando pierde: un 19 % más de peligro»"
+    },
+    {
+      "texto": "Si marca primero el Betis (30 %), ni así sería favorito",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: marca primero el Betis 30 %; «ni con el gol a favor sería favorito»"
+    },
+    {
+      "texto": "Le tocará defender un asedio largo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El primer gol llega antes del minuto 30 en el 58 % de las simulaciones y el 0-0 es muy improbable (4 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 4 %; antes del minuto 30 en el 58 %"
+    },
+    {
+      "texto": "El Betis lanza el 43 % de sus tiros desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis ataque: tiros desde fuera 43 % (muy alto)"
+    },
+    {
+      "texto": "El Atlético jugó el miércoles en Barcelona y vuelve a jugar el miércoles en Eindhoven",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 en Barcelona; próximos: 09/12 PSV Eindhoven - Atlético"
+    },
+    {
+      "texto": "Simeone puede dosificar a algún titular",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Betis llega más fresco tras rotar en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, Calendario: descanso Betis 5,0 días frente a 4,0 del Atlético; diez cambios en la Copa (alineaciones ESPN). Matiz: Antony, Fornals, Cucho y Roca sí tuvieron minutos de suplentes"
+    },
+    {
+      "texto": "Ocho puntos con el líder pesan. Un Atlético espeso en la salida puede dejar el partido abierto para las contras verdiblancas",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura (los ocho puntos, comprobados arriba)"
+    },
+    {
+      "texto": "El Betis ganó en el Metropolitano en febrero (0-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, Cara a cara: 2026-02-08 Atlético de Madrid 0-1 Real Betis; MD 05/12 (gol de Antony)"
+    },
+    {
+      "texto": "En sus últimos 19 partidos [el Betis] ha encajado 6,6 goles menos de lo que dan las ocasiones que concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Betis, Goles frente a xG en sus 19 partidos con narración: encajados −6,6"
+    },
+    {
+      "texto": "Si mantiene ese nivel, el volumen del Atlético puede quedarse en nada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1: el Atlético rematará al menos dos veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; dato de apoyo en dossier: tiros_cabeza_local ≥2: 67 %"
+    },
+    {
+      "texto": "Tesis 2: el Atlético caerá al menos dos veces en fuera de juego ante la línea adelantada del Betis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; datos de apoyo: Betis provoca 2,6 (dossier) y el Atlético cae en 2,47 por partido (narración del proyecto)"
+    },
+    {
+      "texto": "Tesis 3: el Atlético tendrá al menos el 50 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; dossier: posesion_local ≥50: 77 %"
+    },
+    {
+      "texto": "Tesis 4: no más del 65 % de los tiros del Betis saldrán de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; dossier: tiros del Betis desde dentro del área 57 %"
+    },
+    {
+      "texto": "Tesis 5: el Atlético sacará al menos 6 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; dossier: corners_local ≥6: 64 % (modelo) / 60 % (lectura)"
+    },
+    {
+      "texto": "Tesis 6: gana el Atlético",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; dossier: 1X2 60 % / 21 % / 19 %"
+    }
+  ],
+  "resumen": "55 afirmaciones revisadas: 45 ok, 8 opiniones, 2 falsas y 0 sin fuente. Hay que corregir dos: Cuti Romero ya no está lesionado (Simeone dijo el 05/12 que entra en la convocatoria; es duda para jugar) y Antony no llega descansado de la Copa (jugó desde el minuto 62 en Almendralejo).",
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "clase": "previa",
+  "huella": "e5fe19c9bb1cff76a3c4bf52e9ffa9322075e6006ea62216724c55408f49a680",
+  "hecha": "2026-12-05T16:13:34.480528+00:00"
+}

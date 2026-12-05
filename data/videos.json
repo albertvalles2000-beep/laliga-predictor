@@ -158,5 +158,25 @@
   "away": "Espanyol",
   "hg": 2,
   "ag": 2
+ },
+ {
+  "id": "Mih4pstpJcw",
+  "liga": 1,
+  "title": "R. RACING CLUB 1 - 2 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-05T15:09:24+00:00",
+  "home": "Racing",
+  "away": "Deportivo",
+  "hg": 1,
+  "ag": 2
+ },
+ {
+  "id": "u7tniGJOJJo",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 2 - 0 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-05T15:19:50+00:00",
+  "home": "Real Sociedad B",
+  "away": "Leganés",
+  "hg": 2,
+  "ag": 0
  }
 ]

@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Barça tendrá el balón, en torno a dos tercios del partido, y jugará en campo del Celta, que defiende lejos de su área y deja tocar. Generará mucho más y de más calidad: unos 21 tiros frente a 7 u 8, la mayoría dentro del área, con el balón parado como vía extra. El partido se decide en si el Barça, cansado tras el Atlético y sin Lamine Yamal, convierte pronto su dominio en goles. Si marca primero, lo normal es que gane; si se adelanta el Celta, el Barça empata o remonta en más de ocho de cada diez casos.\n\n## La actualidad\nEl Barça es líder con 42 puntos y seis de ventaja, y suma siete victorias seguidas. El miércoles ganó 2-1 al Atlético en un partido de mucho desgaste. Lamine Yamal se lesionó en el bíceps femoral de la pierna derecha y no volverá hasta 2027. Tampoco están Christensen, Bernal, Abdelkarim, De Jong, Xavi Espart ni Bardghji, todos lesionados. Koundé pidió el cambio ante el Atlético con molestias, pero entra en la lista. Fermín vuelve tras cumplir dos partidos de sanción. El martes llega el Manchester City en la Champions.\n\nEl Celta vive su primera gran crisis con Giráldez. Lleva cinco jornadas sin ganar, es decimoquinto a un punto del descenso y el miércoles cayó en Copa ante el Arosa, de Segunda Federación, con un gol en el añadido. Giráldez admitió que no había excusa. Aspas, Marcos Alonso, Durán y Javi Rueda descansaron en ese partido. Hugo González y Miguel Román son baja por lesión y Faye se queda fuera por decisión técnica. Borja Iglesias ya tiene el alta y Yoel Lago vuelve tras su sanción. Radu regresa a la portería.\n\n## Dónde se decide\n- **Los córners del Barça.** Saca 6,4 por partido y se le esperan unos 7, cuando lo normal para un local es 5,5. Su balón parado vale 0,39 goles esperados por partido, de lo más alto de la liga.\n- **El Celta por arriba.** Concede 2,5 remates de cabeza por partido, de lo más alto de Primera. En ataque apenas tiene balón parado: 3 córners por partido.\n- **La línea alta del Barça.** Provoca tres fueras de juego por partido y el Celta cae en ellos con frecuencia. Cada contra visitante tendrá que salir muy medida.\n\n## Cómo puede ir\nLas probabilidades dan un 79 % al Barça, un 13 % al empate y un 8 % al Celta. Más de 2,5 goles, un 74 %, y que marque el Celta, un 58 %.\n- **Marca primero el Barça (80 %).** Gana 9 de cada 10 veces que se adelanta. Con ventaja sigue tirando mucho, unos 17 tiros por 90 minutos, y el partido puede irse a una goleada.\n- **Marca primero el Celta (19 %).** El Barça empata o remonta en el 83 % de los casos y aprieta un 16 % más.\n- **El primer gol suele llegar pronto.** Antes del minuto 30 en el 67 % de los casos; el 0-0 final apenas llega al 2 %.\n- **Qué vigilar.** Si el Barça no suma tres córners al descanso, el Celta está defendiendo mejor de lo previsto.\n\n## Dónde puede fallar\n- **El desgaste y la Champions.** El Barça jugó un partido muy exigente el miércoles y recibe al City tres días después, el martes. Sin Lamine Yamal, y si además Flick dosifica a Pedri o Raphinha, baja el volumen de ocasiones.\n- **El Celta dolido.** Tras la eliminación, Giráldez puede cerrar más atrás de lo habitual y dejar el partido en pocos goles durante mucho rato.\n- **La pegada del Barça.** Marca casi 15 goles más de lo que valen sus ocasiones. Si un día no entra, el Celta aguanta.\n- **Las tarjetas del Celta.** Con un marcador roto pronto, el partido pierde tensión y el Celta verá menos amarillas de las que dicen sus faltas.",
+  "tesis": [
+    {
+      "texto": "El Barça tendrá al menos el 60 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 60,
+      "confianza": 0.75,
+      "p_modelo": 0.7703
+    },
+    {
+      "texto": "El Barça sacará al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Celta rematará de cabeza como mucho una vez",
+      "stat": "tiros_cabeza_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.67,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Celta caerá al menos dos veces en fuera de juego ante la línea alta azulgrana",
+      "stat": "fueras_juego_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "Al menos el 60 % de los tiros del Barça saldrán desde dentro del área",
+      "stat": "pct_tiros_area_local",
+      "op": ">=",
+      "valor": 60,
+      "confianza": 0.72,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça sacará al menos seis córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.68,
+      "p_modelo": 0.7212
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles, aunque la baja de Lamine Yamal y la visita del City el martes pueden restarle pegada",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.73,
+      "p_modelo": 0.7904
+    }
+  ],
+  "revision": "a904747d7c2d4d40ea1df0735a08b934030d577768920e94603468c145d84154",
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "created_at": "2026-12-05T16:10:36.039280+00:00",
+  "sha256": "7e6943555927418f4c33503c746b738a68f81394dab224e7fa9d38531bfa4c97"
+}

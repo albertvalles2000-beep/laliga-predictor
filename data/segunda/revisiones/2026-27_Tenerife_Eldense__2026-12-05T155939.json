@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Tenerife es de los que menos posesión y menos tiros tienen de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 44 % (media liga 49 %, «muy bajo»); tiros por partido 9,8 («muy bajo»)"
+    },
+    {
+      "texto": "El Eldense tendrá el balón y el Tenerife le esperará atrás; habrá pocas ocasiones y repartidas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (se apoya en el guion del dossier: posesión esperada del Tenerife ~43 %)"
+    },
+    {
+      "texto": "Nacho Gil arranca faltas sin parar por la izquierda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Nacho Gil (LM) 2,8 faltas recibidas por 90'; primero del Tenerife en «provocan faltas»"
+    },
+    {
+      "texto": "El peligro local saldrá de Nacho Gil y de Enric Gallego en el área (se da por hecho que juegan)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: ambos en el once probable (no hay alineación oficial); Diario de Avisos 02/12: Cervera no los puso de inicio en la Copa para tenerlos el sábado. https://diariodeavisos.elespanol.com/2026/12/el-cd-tenerife-busca-en-la-copa-recuperar-su-competitividad/"
+    },
+    {
+      "texto": "Quien se adelante se replegará, y al Tenerife eso se le da bien",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el guion del dossier dice que ambos se echan atrás por delante y que el Tenerife gana 7 de cada 10 si marca primero"
+    },
+    {
+      "texto": "El Tenerife encajó cuatro goles en Albacete en su último partido de liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga, Albacete 4-0 Tenerife; es su último partido de liga (después solo jugó la Copa el 02/12)"
+    },
+    {
+      "texto": "…después de seis jornadas sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: tras el 2-3 en Córdoba del 05/10, seis partidos de liga seguidos sin perder: Girona 1-1, Celta B 1-1, Sabadell 1-1, Andorra 2-2, Ceuta 2-0 y Mallorca 0-0"
+    },
+    {
+      "texto": "El miércoles ganó 1-2 en Elda, al propio Eldense, en la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) Copa, segunda ronda, Eldense 1-2 Tenerife (goles de Marc Mateu y Noel López). El Gol Digital: https://www.elgoldigital.com/futbol/copa-del-rey/eldense-tenerife-resultado-noel-lopez-copa-del-rey/"
+    },
+    {
+      "texto": "Atraviesa un calendario muy cargado, con cinco partidos en 17 días y muchos viajes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 18/11 Badajoz (Copa), 21/11 Mallorca, 28/11 Albacete, 02/12 Eldense (Copa) y 05/12 Eldense: cinco partidos del 18/11 al 05/12 (17 días), tres de ellos fuera; después, 09/12 Granada y 13/12 Valladolid, también fuera. Dossier: 3.580 km en 14 días"
+    },
+    {
+      "texto": "Gallego y David Rodríguez están apercibidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: David Rodríguez Ramos (4 amarillas), Enric Gallego (4). Ninguna noticia lo contradice"
+    },
+    {
+      "texto": "El Eldense alterna",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: en liga P-P-G-P-G en los cinco últimos (Granada, Las Palmas, Sabadell, Castellón, Girona)"
+    },
+    {
+      "texto": "Ganó 3-2 al Girona el sábado y antes había perdido en Castellón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 (sábado) Eldense 3-2 Girona; 21/11 Castellón 2-0 Eldense"
+    },
+    {
+      "texto": "El miércoles cayó 1-2 en casa ante el Tenerife en la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) Copa, segunda ronda, en casa ante Tenerife 1-2 P. El Gol Digital: https://www.elgoldigital.com/futbol/copa-del-rey/eldense-tenerife-resultado-noel-lopez-copa-del-rey/"
+    },
+    {
+      "texto": "Fuera le cuesta: perdió 2-0 en sus dos últimas salidas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: sus dos últimos partidos fuera, 21/11 en Castellón 0-2 y 09/11 en Las Palmas 0-2 (también 0-2 en Albacete el 25/10; la Copa del 02/12 fue en casa); 6 puntos fuera por 14 en casa"
+    },
+    {
+      "texto": "Jesús Clemente está a una amarilla de la sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Jesus Clemente, apercibido (4 amarillas)"
+    },
+    {
+      "texto": "Nacho Gil recibe casi tres faltas por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, duelos por banda: 2,8 faltas recibidas por 90'"
+    },
+    {
+      "texto": "Nacho Gil se mide a Serra y a Clemente",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: banda izquierda del Tenerife contra Álex Serra (RB) y Jesus Clemente (RB), los dos en el once probable (no oficial)"
+    },
+    {
+      "texto": "Es el duelo con más riesgo de tarjeta del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: riesgo de tarjeta 2,936, el más alto de los tres duelos (2,033 y 0,359 los otros)"
+    },
+    {
+      "texto": "El Eldense tiene el 53 % de la posesión en sus últimos partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 53 % (alto); 56 % en la temporada"
+    },
+    {
+      "texto": "El Tenerife concede pocos tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 11,7 en los últimos partidos («bajo»), 12,1 en la temporada"
+    },
+    {
+      "texto": "Los dos marcan poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Tenerife 17 goles en 15 partidos, Eldense 18 en 16 (1,13 por partido cada uno); dossier: xG de los últimos cinco 0,99 y 0,89"
+    },
+    {
+      "texto": "Gallego, con 0,38 goles por 90 minutos, es el delantero más fiable del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Enric Gallego 0,38 goles/90, el más alto de los listados (Gomis 0,27; Olabarrieta 0,17)"
+    },
+    {
+      "texto": "Si marca primero el Tenerife, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Tenerife gana 7 de cada 10 veces»"
+    },
+    {
+      "texto": "Si marca primero el Eldense, se echará atrás y el Tenerife apretará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Eldense genera un 35 % menos de peligro; el Tenerife, un 25 % más cuando pierde"
+    },
+    {
+      "texto": "Casi la mitad de las veces el local acaba empatando o remontando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Tenerife empata o remonta en el 44 % de los casos"
+    },
+    {
+      "texto": "El primer gol puede tardar hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: en el 29 % de las simulaciones no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Un Eldense con el balón y sin tiros entre los tres palos al descanso anunciaría un marcador corto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El calendario de viajes del Tenerife puede obligar a rotar y quitarle intensidad sin balón, que es su fuerza",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; la carga de partidos y viajes está comprobada arriba"
+    },
+    {
+      "texto": "Un Tenerife más valiente en casa haría el partido más abierto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Un gol tempranero abre espacios que ninguno de los dos suele conceder",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; ambos conceden pocos tiros según el dossier (11,7 y 11,6, «bajo»)"
+    },
+    {
+      "texto": "Tesis 1: el Tenerife no pasará del 48 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión del Tenerife 44 %; posesion_local media 41,8"
+    },
+    {
+      "texto": "Tesis 2: el Eldense rematará al menos 10 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_visitante media 11,7, ≥10 en el 69 %; el Eldense tira 13,5 por partido"
+    },
+    {
+      "texto": "Tesis 3: el Tenerife rematará como mucho 13 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local media 11,7, ≥14 en el 30 %; el Tenerife tira 9,8 por partido"
+    },
+    {
+      "texto": "Tesis 4: el Tenerife sacará al menos 4 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: corners_local media 4,6, ≥4 en el 65 %; córners a favor 4,5"
+    },
+    {
+      "texto": "Tesis 5: Nacho Gil recibirá al menos 2 faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,8 faltas recibidas por 90' y titular en el once probable; depende de que juegue (sin alineación oficial todavía)"
+    },
+    {
+      "texto": "Tesis 6: habrá como mucho dos goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total media 2,2, ≥3 en el 37 %"
+    }
+  ],
+  "resumen": "36 afirmaciones del texto nuevo: 30 ok y 6 de opinión; ninguna falsa ni sin fuente. Las cuatro frases nuevas (0-4 en Albacete como último partido de liga, seis jornadas sin perder antes, y el 1-2 de Copa del miércoles en Elda contado desde los dos lados) cuadran con los hechos de referencia; nada que corregir.",
+  "match_id": "2026-27_Tenerife_Eldense",
+  "clase": "previa",
+  "huella": "bd628164d013cc089d4183ecd8558463ee75eb0f53040ea40deb74694f679db3",
+  "hecha": "2026-12-05T15:59:39.500709+00:00"
+}

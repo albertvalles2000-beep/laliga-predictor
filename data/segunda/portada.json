@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Real Sociedad B",
-   "away": "Leganés",
-   "mid": "2026-27_RealSociedadB_Leganés",
-   "sid": "p-2026-27-realsociedadb-leganes",
-   "ko": "2026-12-05 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.43352795766823676,
-    0.2552150435571648,
-    0.3112569987745983
-   ]
-  },
-  {
    "home": "Sabadell",
    "away": "Eibar",
    "mid": "2026-27_Sabadell_Eibar",
@@ -298,6 +285,31 @@
     0.44029349486947567,
     0.24333345356221164,
     0.3163730515683127
+   ]
+  },
+  {
+   "home": "Sabadell",
+   "away": "Eibar",
+   "mid": "2026-27_Sabadell_Eibar",
+   "sid": "p-2026-27-sabadell-eibar-final",
+   "ko": "2026-12-05 16:15:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
+   "home": "Real Sociedad B",
+   "away": "Leganés",
+   "mid": "2026-27_RealSociedadB_Leganés",
+   "sid": "p-2026-27-realsociedadb-leganes-final",
+   "ko": "2026-12-05 14:00:00+01:00",
+   "score": [
+    2,
+    0
+   ],
+   "p": [
+    0.43352795766823676,
+    0.2552150435571648,
+    0.3112569987745983
    ]
   },
   {
@@ -647,11 +659,11 @@
   },
   {
    "team": "Leganés",
-   "pj": 16,
+   "pj": 17,
    "pts": 19,
-   "dg": -8,
+   "dg": -10,
    "gf": 17,
-   "form": "PPGGE"
+   "form": "PGGEP"
   },
   {
    "team": "Albacete",
@@ -660,6 +672,14 @@
    "dg": -7,
    "gf": 18,
    "form": "GGGPG"
+  },
+  {
+   "team": "Real Sociedad B",
+   "pj": 17,
+   "pts": 16,
+   "dg": -10,
+   "gf": 20,
+   "form": "EEPPG"
   },
   {
    "team": "Celta B",
@@ -676,14 +696,6 @@
    "dg": -1,
    "gf": 21,
    "form": "PPEGP"
-  },
-  {
-   "team": "Real Sociedad B",
-   "pj": 16,
-   "pts": 13,
-   "dg": -12,
-   "gf": 18,
-   "form": "GEEPP"
   },
   {
    "team": "Andorra",
@@ -774,5 +786,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-05T13:52:08.521333+01:00"
+ "updated": "2026-12-05T17:27:05.350504+01:00"
 }

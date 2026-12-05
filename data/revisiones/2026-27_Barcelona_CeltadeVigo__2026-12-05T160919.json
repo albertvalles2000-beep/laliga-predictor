@@ -1,0 +1,298 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça tendrá el balón, en torno a dos tercios del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada ~67 %; modelo posesion_local media 65,6"
+    },
+    {
+      "texto": "El Celta defiende lejos de su área y deja tocar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Celta defensa organizada: PPDA 16,0 (muy alto), faltas en campo rival 81 % (muy alto)"
+    },
+    {
+      "texto": "Unos 21 tiros frente a 7 u 8",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 21,1 / 7,5 (guion 20,8 / 7,5)"
+    },
+    {
+      "texto": "La mayoría de los tiros del Barça, dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 69 %"
+    },
+    {
+      "texto": "Con el balón parado como vía extra",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Barça llega cansado tras el Atlético y sin Lamine Yamal",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Lamine Yamal, lesionado, fuera de la lista; Marca 05/12 «El descanso justo»: «sus hombres acabaron muy cansados el encuentro contra el Atlético»"
+    },
+    {
+      "texto": "El partido se decide en si el Barça convierte pronto su dominio en goles",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si marca primero, lo normal es que gane; si se adelanta el Celta, el Barça empata o remonta en más de ocho de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 9 de cada 10 veces que se adelanta; empata o remonta en el 83 %"
+    },
+    {
+      "texto": "El Barça es líder con 42 puntos y seis de ventaja",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 1.º, 42 pts en 15; 2.º Real Madrid 36"
+    },
+    {
+      "texto": "Suma siete victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 1-2 ante el Madrid (25/10) gana a Alavés, Aston Villa, Atlético, Villarreal, Sabah, Deportivo y Atlético (todas las competiciones)"
+    },
+    {
+      "texto": "El miércoles ganó 2-1 al Atlético en un partido de mucho desgaste",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Barcelona 2-1 Atlético; Mundo Deportivo 05/12: «un partido que requirió un gran desgaste»"
+    },
+    {
+      "texto": "Lamine Yamal se lesionó en el bíceps femoral de la pierna derecha y no volverá hasta 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): «arrastra una dolencia en el bíceps femoral de la pierna derecha y ya no jugará más en 2026»; MD 03/12: vuelta a los entrenamientos al inicio de 2027"
+    },
+    {
+      "texto": "Tampoco están Christensen, Bernal, Abdelkarim, De Jong, Xavi Espart ni Bardghji, todos lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (lista oficial): «Hansi Flick no puede disponer de los lesionados Lamine Yamal, Christensen, Roony, Xavi Espart, Frenkie de Jong, Marc Bernal y Hamza Abdelkarim»; ninguno figura entre los 22 convocados. Bajas registradas con fuente en el paquete"
+    },
+    {
+      "texto": "Koundé pidió el cambio ante el Atlético con molestias, pero entra en la lista",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "MD 05/12 «El posible once de Flick»: «Koundé pidiese el cambio en el tramo final contra los colchoneros»; Marca 05/12: «acabó con algunas molestias… aunque está disponible»; Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Koundé, convocado"
+    },
+    {
+      "texto": "Fermín vuelve tras cumplir dos partidos de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): «recupera a Fermín López tras cumplir el castigo de dos encuentros» por la roja ante el Villarreal"
+    },
+    {
+      "texto": "El martes llega el Manchester City en la Champions",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): Tue 08/12 21:00 Champions: Barcelona - Manchester City"
+    },
+    {
+      "texto": "El Celta vive su primera gran crisis con Giráldez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 30/11: «El Celta de Giráldez, frente a su primera gran crisis»; entrenador desde 2024-03-12"
+    },
+    {
+      "texto": "Lleva cinco jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Betis, 0-3 Rayo, 0-0 Levante, 1-2 Madrid, 1-2 Villarreal; última victoria liguera 18/10 (2-1 al Alavés, base de datos del motor)"
+    },
+    {
+      "texto": "Es decimoquinto a un punto del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 15.º, 13 pts; 18.º Levante 12"
+    },
+    {
+      "texto": "El miércoles cayó en Copa ante el Arosa, de Segunda Federación, con un gol en el añadido",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Arosa 1-0 Celta, gol de Lucas Castro en el 90'+4; Relevo 03/12: «cae en el descuento ante un Segunda Federación»"
+    },
+    {
+      "texto": "Giráldez admitió que no había excusa",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 02/12: Giráldez: «No hay ninguna explicación ni excusa que valga para quedar eliminados»"
+    },
+    {
+      "texto": "Aspas, Marcos Alonso, Durán y Javi Rueda descansaron en ese partido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 01/12: «Iago Aspas, Marcos Alonso, Pablo Durán y Javi Rueda descansan en Copa»"
+    },
+    {
+      "texto": "Hugo González y Miguel Román son baja por lesión",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 04/12 «Faye único descarte técnico para viajar a Barcelona»: «Por lesión, son baja, Miguel Román y Hugo González»; Marca 05/12 lo repite. Bajas registradas con fuente en el paquete"
+    },
+    {
+      "texto": "Faye se queda fuera por decisión técnica",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 04/12: «Faye es el único futbolista de la primera plantilla que no estará este sábado en el Camp Nou por decisión técnica»"
+    },
+    {
+      "texto": "Borja Iglesias ya tiene el alta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 28/11: «Borja Iglesias y Starfelt entran en la convocatoria»; Marca 01/12: reapareció el 29/11 ante el Villarreal; suplente en Copa el 02/12 (ESPN)"
+    },
+    {
+      "texto": "Yoel Lago vuelve tras su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 04/12: «con respecto al partido ante el Villarreal, vuelve Yoel Lago, cumplida sanción»"
+    },
+    {
+      "texto": "Radu regresa a la portería",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: Bayindir fue titular en Copa el 02/12 y Radu no estuvo en la lista; Marca 04/12 y dossier, once probable del Celta: Radu. Es once probable, no confirmado"
+    },
+    {
+      "texto": "El Barça saca 6,4 córners por partido y se le esperan unos 7, cuando lo normal para un local es 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: «unos 7,1, cuando lo habitual para el local es 5,5. Saca 6,4» (el modelo general da 7,6)"
+    },
+    {
+      "texto": "Su balón parado vale 0,39 goles esperados por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,39 (muy alto)"
+    },
+    {
+      "texto": "El Celta concede 2,5 remates de cabeza por partido, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,5 (muy alto)"
+    },
+    {
+      "texto": "En ataque el Celta apenas tiene balón parado: 3 córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 3,0 (muy bajo); tiros a balón parado 0,9 (muy bajo)"
+    },
+    {
+      "texto": "El Barça provoca tres fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,0 (muy alto)"
+    },
+    {
+      "texto": "El Celta cae en fuera de juego con frecuencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del motor (team_box 2026-27): 3,1 fueras de juego por partido, el que más de Primera. El dossier no trae la cifra"
+    },
+    {
+      "texto": "Cada contra visitante tendrá que salir muy medida",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Probabilidades: 79 % Barça, 13 % empate, 8 % Celta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 79 % / 13 % / 8 %"
+    },
+    {
+      "texto": "Más de 2,5 goles, un 74 %, y que marque el Celta, un 58 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 74 %; goles_visitante ≥1 58 %"
+    },
+    {
+      "texto": "Marca primero el Barça (80 %): gana 9 de cada 10 veces que se adelanta; con ventaja tira unos 17 tiros por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion (80 %) y «según el marcador»: ganando 17,1 tiros por 90"
+    },
+    {
+      "texto": "El partido puede irse a una goleada",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Marca primero el Celta (19 %): el Barça empata o remonta en el 83 % de los casos y aprieta un 16 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "El primer gol llega antes del minuto 30 en el 67 % de los casos; el 0-0 final apenas llega al 2 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 2 %; antes del 30 en el 67 % de las simulaciones"
+    },
+    {
+      "texto": "Qué vigilar: si el Barça no suma tres córners al descanso, el Celta está defendiendo mejor de lo previsto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier, Guion: «Córners del Barça: 3 o más al descanso»"
+    },
+    {
+      "texto": "El Barça jugó un partido muy exigente el miércoles y recibe al City tres días después, el martes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) ante el Atlético; próximos partidos: Barcelona - Manchester City el martes 08/12, tres días después del sábado 05/12"
+    },
+    {
+      "texto": "Sin Lamine Yamal, y si además Flick dosifica a Pedri o Raphinha, baja el volumen de ocasiones",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Lamine baja; Pedri y Raphinha convocados. Flick (Marca 04/12) sobre Pedri: «Hay que cuidarlo… tal vez salga de inicio, y luego lo cambie» y «haremos algunas rotaciones, es posible». Lo de Raphinha es un condicional, no un anuncio"
+    },
+    {
+      "texto": "Tras la eliminación, Giráldez puede cerrar más atrás de lo habitual y dejar el partido en pocos goles",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Barça marca casi 15 goles más de lo que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados +14,7 en 19 partidos"
+    },
+    {
+      "texto": "Con un marcador roto pronto, el Celta verá menos amarillas de las que dicen sus faltas",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lección del cuaderno 29/11 (Deportivo - Barcelona)"
+    },
+    {
+      "texto": "Tesis 4: «ante la línea alta azulgrana»",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca el Barça 3,0 (muy alto)"
+    },
+    {
+      "texto": "Tesis 7: «la baja de Lamine Yamal y la visita del City el martes pueden restarle pegada»",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Lamine Yamal baja; próximos partidos: City el martes 08/12"
+    },
+    {
+      "texto": "Tesis 1, 2, 3, 5 y 6 (posesión, balón parado, cabezazos del Celta, tiros en el área, córners)",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicciones; los umbrales coinciden con las cifras del dossier ya comprobadas"
+    }
+  ],
+  "resumen": "49 afirmaciones: 41 ok, 0 falsas, 0 sin fuente y 8 opiniones. Nada que corregir: las bajas y vueltas del Barça coinciden con la lista oficial de hoy, las del Celta con Marca 04/12 y 05/12 (su convocatoria oficial no la he encontrado publicada), y las cifras con el dossier recalculado.",
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "clase": "previa",
+  "huella": "a904747d7c2d4d40ea1df0735a08b934030d577768920e94603468c145d84154",
+  "hecha": "2026-12-05T16:09:19.915662+00:00"
+}

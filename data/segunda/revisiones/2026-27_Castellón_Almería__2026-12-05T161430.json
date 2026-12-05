@@ -1,0 +1,201 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Segundo contra primero",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial (ESPN): Almería 1.º con 38 pts, Castellón 2.º con 34"
+    },
+    {
+      "texto": "Los dos quieren la pelota / los dos están acostumbrados a tenerla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: posesión Castellón 61 %, Almería 54 % (media de la liga 49 %)"
+    },
+    {
+      "texto": "El Castellón la tendrá algo más y llevará el partido al campo del Almería: rematará bastante más y sacará muchos más córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; coherente con el dossier (posesión esperada ~54 %, tiros 16,3 frente a 9,7, córners 6,2 frente a 3,1)"
+    },
+    {
+      "texto": "El Almería tirará poco, pero tiene en Arribas y De la Fuente a los dos goleadores más finos del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Arribas 0,49 goles/90 y De la Fuente 0,41; el mejor del Castellón es Camara con 0,39"
+    },
+    {
+      "texto": "Si marca primero el Almería, el Castellón empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: empata o remonta el 54 %"
+    },
+    {
+      "texto": "El Almería es líder con cuatro puntos sobre el Castellón, que tiene un partido menos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Almería 38 pts en 16 partidos, Castellón 34 en 15"
+    },
+    {
+      "texto": "[El Almería] lleva cuatro victorias seguidas en Liga, todas por un gol de diferencia",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/11 1-0 en Girona, 14/11 2-1 al Andorra, 23/11 3-2 en Ceuta, 29/11 1-0 al Sporting; antes, 31/10 1-1 en Eibar"
+    },
+    {
+      "texto": "Arribas, que marcó 25 goles el curso pasado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marca 30/11 (paquete): «Con sus 25 goles, Sergio Arribas lideró al Almería hasta la final del playoff»; FotMob: 25 goles en LaLiga2 2025-26"
+    },
+    {
+      "texto": "[Arribas] vuelve a ser su jugador decisivo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Relevo 01/12 (paquete): «Sergio Arribas, el futbolista más decisivo que explica el momento del Almería»"
+    },
+    {
+      "texto": "El miércoles [el Almería] quedó eliminado de la Copa al perder en casa con el Granada (0-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) Copa, segunda ronda, en casa ante Granada 0-2; Marca 02/12: «La Copa sigue viva para el Granada tras cargarse al líder de Segunda a domicilio». No hay más Copa en sus próximos partidos"
+    },
+    {
+      "texto": "El Castellón lleva seis jornadas sin perder y solo ha encajado un gol en ellas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 0-1 en Andorra (11/10), 3-0 Las Palmas, 4-0 Sporting, 1-1 Burgos, 1-0 Valladolid, 2-0 Eldense y 0-0 Mallorca: seis jornadas, un gol en contra"
+    },
+    {
+      "texto": "Es la defensa menos goleada de la categoría: cinco goles en quince jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 26-5 en 15 partidos; con los resultados de la temporada (football-data del proyecto) el siguiente es el Mallorca con 10"
+    },
+    {
+      "texto": "Le ganó al Almería tres de sus cuatro últimos duelos de liga regular",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, Cara a cara: 16/09/2024 Almería 2-5 Castellón, 18/04/2025 Castellón 4-1 Almería, 26/10/2025 Almería 1-0 Castellón, 02/04/2026 Castellón 2-0 Almería"
+    },
+    {
+      "texto": "El Almería lo eliminó en la semifinal del playoff de junio",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "okdiario 06/06/2026: ida Castellón 1-1 Almería en Castalia; comuniate 09/06/2026: vuelta Almería 3-2 Castellón, global 4-3 y el Almería a la final; Marca 30/11 (paquete) sitúa al Almería en la final del playoff"
+    },
+    {
+      "texto": "Alberto está apercibido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Sanciones calculadas: Castellón · apercibidos: Alberto (4 amarillas). Es un cálculo con las tarjetas de liga; no he encontrado prensa que lo confirme ni que lo contradiga"
+    },
+    {
+      "texto": "El Castellón concede unos nueve tiros por partido, de lo menos de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 9,0 (muy bajo); con los resultados de la temporada, 9,1, el que menos de los 22"
+    },
+    {
+      "texto": "El Almería concede más de catorce [tiros]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 14,4 (alto); 14,7 en Estilo"
+    },
+    {
+      "texto": "El Castellón saca casi seis córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Lectura por momentos: córners a favor 5,7 (alto). Es la media ponderada de sus últimos 19 partidos; la media simple de esta temporada es 5,1"
+    },
+    {
+      "texto": "El Almería concede seis [córners]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: concede 6,1 córners; 5,9 con los resultados de la temporada"
+    },
+    {
+      "texto": "El líder es de los que menos córners fuerzan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 3,4 (muy bajo); 3,5 esta temporada, el segundo que menos"
+    },
+    {
+      "texto": "Arribas marca casi medio gol por 90 minutos y De la Fuente, unos 0,4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: Arribas 0,49 goles/90, De la Fuente 0,41"
+    },
+    {
+      "texto": "Con pocas llegadas, el líder vive de su acierto / Gana con pocas ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados del Almería 9,7 y eficacia 0,44; en sus cuatro victorias seguidas de Liga remató 12, 5, 14 y 9 veces y recibió 16, 16, 18 y 8 tiros (football-data del proyecto). Ojo: en la temporada su volumen de tiro es «medio» (12,5)"
+    },
+    {
+      "texto": "Si marca primero el Castellón, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «el Castellón gana 7 de cada 10 veces»"
+    },
+    {
+      "texto": "Por delante [el Castellón] baja el ritmo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: por delante genera un 22 % menos de peligro"
+    },
+    {
+      "texto": "El Almería solo empata o remonta en uno de cada cuatro casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 25 %"
+    },
+    {
+      "texto": "Si marca primero el Almería, ni así lo tendría hecho: el Castellón aprieta por detrás y empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «Ni así está hecho: el Castellón empata o remonta casi la mitad de las veces (54 %). El Castellón aprieta cuando pierde: un 21 % más de peligro»"
+    },
+    {
+      "texto": "El primer gol puede tardar: en una de cada cuatro simulaciones no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte»"
+    },
+    {
+      "texto": "Si el Almería no ha sacado ningún córner al descanso, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Señal de seguimiento, no un hecho"
+    },
+    {
+      "texto": "Si el Almería se la disputa de tú a tú, el volumen local bajará y el partido se igualará",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "[Almería] cuatro victorias seguidas en Liga por la mínima. Puede volver a hacerlo aunque el Castellón domine",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-0, 2-1, 3-2 y 1-0 en las cuatro últimas jornadas"
+    },
+    {
+      "texto": "Primero contra segundo: es fácil que los dos arriesguen menos de lo habitual y haya menos ritmo y menos tiros",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "El dato (1.º contra 2.º) es correcto; el resto es lectura"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión del Castellón ≥46 %, tiros ≥14, tiros del Almería ≤11, córners del Castellón ≥5, córners del Almería ≤3, el Castellón marca)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no se apoyan en ninguna baja ni hecho añadido. Los umbrales salen de las probabilidades del dossier"
+    }
+  ],
+  "resumen": "32 afirmaciones: 27 ok, 5 de opinión, 0 falsas y 0 sin fuente. Nada que corregir: las siete correcciones de la primera vuelta están bien aplicadas y no hay bajas ni sanciones mal dadas.",
+  "match_id": "2026-27_Castellón_Almería",
+  "clase": "previa",
+  "huella": "af033f5b2871aa46e3a268a1a236c17a1e8da574f20c0e42958cd4e28e541ee3",
+  "hecha": "2026-12-05T16:14:30.231179+00:00"
+}

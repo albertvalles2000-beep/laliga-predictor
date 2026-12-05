@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Atlético tendrá el balón, en torno al 54 %, y empujará al Betis hacia su área: se esperan unos 17 tiros locales por 12 visitantes y casi siete córners rojiblancos. Su peligro vendrá del balón parado y de los pases a la espalda para Julián Álvarez, ante un Betis que adelanta la línea y concede mucho. El Betis buscará la contra y el disparo lejano. El Atlético gana en el 57 % de los casos; si marca primero lo cierra ocho de cada diez veces, y si se adelanta el Betis, el Atlético empata o remonta en el 58 %.\n\n## La actualidad\nEl Atlético perdió el miércoles en el Camp Nou (2-1) y se ha quedado a ocho puntos del Barça. Es tercero, con 34. Antes había ganado en Getafe y en Elche. Sorloth y Lookman siguen lesionados. Cuti Romero, que no juega desde octubre, ha vuelto a entrenarse con el grupo y Simeone lo lleva con el equipo. Pubill ya cumplió su sanción y vuelve a estar disponible. Baena está a una amarilla de la suspensión. El miércoles visita al PSV en la Champions.\n\nEl Betis es cuarto, con 27 puntos, y viene de perder en casa con el Rayo (0-1). El martes pasó la ronda de Copa en Almendralejo (1-3) con diez cambios: Isco y Abde no jugaron y Antony solo la última media hora. Lo Celso está lesionado en la rodilla y no volverá hasta 2027. También juega Champions el miércoles, ante el Como.\n\n## Dónde se decide\n- **Los córners del Atlético.** Bota 5,7 por partido y el Betis concede 5,5. Se esperan casi siete, y el Betis concede dos remates a balón parado por partido.\n- **El juego aéreo.** El Betis concede 2,4 remates de cabeza por partido, de los más altos de la liga. Se esperan unos 2,5 cabezazos del Atlético.\n- **La línea del Betis.** Provoca 2,6 fueras de juego por partido y el Atlético cae en dos y medio. Julián vive del desmarque al espacio: ahí está la ocasión clara, y también el fuera de juego.\n- **La contra del Betis.** Es de los equipos que más tiros hacen al contraataque (0,9 por partido). Con el Atlético volcado, Abde y Antony tendrán metros para correr.\n\n## Cómo puede ir\n- **Si marca primero el Atlético** (64 %), lo normal es que gane. El Betis, por detrás, aprieta un 19 % más.\n- **Si marca primero el Betis** (32 %), ni así sería favorito. Le tocará defender un asedio largo.\n- El primer gol llega antes del minuto 30 en el 57 % de las simulaciones y el 0-0 es muy improbable (4 %).\n- Qué vigilar: los córners del Atlético en la primera parte y los disparos lejanos del Betis, que lanza el 43 % de sus tiros desde fuera del área.\n\n## Dónde puede fallar\n- **El cansancio y la Champions.** El Atlético jugó el miércoles en Barcelona y vuelve a jugar el miércoles en Eindhoven. Simeone puede dosificar a algún titular. El Betis llega más fresco tras rotar en la Copa.\n- **El golpe del Camp Nou.** Ocho puntos con el líder pesan. Un Atlético espeso en la salida puede dejar el partido abierto para las contras verdiblancas.\n- **El precedente.** El Betis ganó en el Metropolitano en febrero (0-1). En sus últimos 19 partidos ha encajado 6,6 goles menos de lo que dan las ocasiones que concede; si mantiene ese nivel, el volumen del Atlético puede quedarse en nada.",
+  "tesis": [
+    {
+      "texto": "El Atlético rematará al menos dos veces de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético caerá al menos dos veces en fuera de juego ante la línea adelantada del Betis",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético tendrá al menos el 50 % del balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 50,
+      "confianza": 0.75,
+      "p_modelo": 0.7355
+    },
+    {
+      "texto": "No más del 65 % de los tiros del Betis saldrán de dentro del área",
+      "stat": "pct_tiros_area_visitante",
+      "op": "<=",
+      "valor": 65,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético sacará al menos 6 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.63,
+      "p_modelo": 0.6526
+    },
+    {
+      "texto": "Gana el Atlético",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.58,
+      "p_modelo": 0.5677
+    }
+  ],
+  "revision": "e5fe19c9bb1cff76a3c4bf52e9ffa9322075e6006ea62216724c55408f49a680",
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "created_at": "2026-12-05T16:13:41.352374+00:00",
+  "sha256": "b1cc505cf4a3f73875e7e0462ee0afc687a75476c4ba3f7f33dd6f37333c5abd"
+}

@@ -1,0 +1,357 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça tendrá el balón, en torno a dos tercios del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada ~67 %; modelo posesion_local media 65,7"
+    },
+    {
+      "texto": "El Celta defiende lejos de su área y deja tocar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Celta defensa organizada: PPDA 16,0 (muy alto), faltas en campo rival 81 % (muy alto)"
+    },
+    {
+      "texto": "Unos 21 tiros frente a 7",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 21,3 / 7,4 (guion 20,9 / 7,4)"
+    },
+    {
+      "texto": "La mayoría de los tiros del Barça, dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 69 %"
+    },
+    {
+      "texto": "Con el balón parado como vía extra",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El partido se decide en si el Barça, cansado tras el Atlético, convierte pronto su dominio en goles",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si marca primero, lo normal es que gane; si se adelanta el Celta, el Barça empata o remonta en más de ocho de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 9 de cada 10 veces que se adelanta; empata o remonta en el 83 %"
+    },
+    {
+      "texto": "El Barça es líder con 42 puntos y seis de ventaja",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 1.º, 42 pts en 15; 2.º Real Madrid 36"
+    },
+    {
+      "texto": "Suma siete victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 1-2 ante el Madrid (25/10) gana a Alavés, Aston Villa, Atlético, Villarreal, Sabah, Deportivo y Atlético (todas las competiciones)"
+    },
+    {
+      "texto": "El miércoles ganó 2-1 al Atlético en un partido de mucho desgaste",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Barcelona 2-1 Atlético; Mundo Deportivo 05/12: «un partido que requirió un gran desgaste»"
+    },
+    {
+      "texto": "Lamine Yamal se marchó con molestias en la parte posterior del muslo; Flick lo atribuyó al cansancio y descartó una lesión",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 03/12 «Todo lo que se pierde Lamine…»: «tocándose el isquiotibial… Flick dijo que se trataba solo de cansancio y no de una lesión»"
+    },
+    {
+      "texto": "Lamine Yamal es duda hasta las pruebas del jueves",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»). Las pruebas del jueves 03/12 confirmaron una lesión en el bíceps femoral de la pierna derecha; Flick (Marca 04/12): «unas tres semanas fuera, hasta finales de año»",
+      "correccion": "Lamine Yamal es baja: lesión en el bíceps femoral derecho, no está en la lista y no vuelve hasta 2027"
+    },
+    {
+      "texto": "Koundé acabó con calambres y también es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Koundé está convocado. Marca 05/12 «El descanso justo»: «acabó con algunas molestias… aunque está disponible para esta noche». Ninguna fuente habla de calambres (MD 1x1: «unas molestias»; MD 05/12: «pidió el cambio en el tramo final»)",
+      "correccion": "Koundé pidió el cambio ante el Atlético por molestias, pero entra en la lista y está disponible; puede descansar por rotación"
+    },
+    {
+      "texto": "Bernal es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Marc Bernal figura entre los lesionados. Flick (Marca 04/12): «problemas en los músculos de la cadera, tal vez esté contra el City»",
+      "correccion": "Bernal es baja (problemas musculares en la cadera)"
+    },
+    {
+      "texto": "Abdelkarim es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Marca 05/12 (lista oficial): «Hansi Flick no puede disponer de los lesionados Lamine Yamal, Christensen, Roony, Xavi Espart, Frenkie de Jong, Marc Bernal y Hamza Abdelkarim»; no está entre los convocados",
+      "correccion": "Abdelkarim es baja por lesión"
+    },
+    {
+      "texto": "De Jong, lesionado en el gemelo, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»); comunicado médico del club (MD 01/12): lesión en el gemelo interno de la pierna izquierda"
+    },
+    {
+      "texto": "Xavi Espart y Bardghji son baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»); MD 04/12: «ausencias ya asumidas junto a Xavi Espart, Frenkie de Jong y la de larga duración de Roony Bardghji»"
+    },
+    {
+      "texto": "Fermín vuelve tras cumplir dos partidos de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): «recupera a Fermín López tras cumplir el castigo de dos encuentros» por la roja ante el Villarreal"
+    },
+    {
+      "texto": "Balde está disponible",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Alejandro Balde, convocado"
+    },
+    {
+      "texto": "Christensen está disponible",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Christensen, lesionado (patología muscular), fuera de la lista y no se le espera hasta 2027; MD 03/12 «Christensen, descartado para el Barça-Celta»; Flick (Marca 04/12): «juega dos partidos, y vuelve a estar fuera»",
+      "correccion": "Christensen es baja por lesión muscular; la pareja de centrales prevista es Cubarsí-Eric García"
+    },
+    {
+      "texto": "El miércoles llega el Manchester City en la Champions",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Próximos partidos (ESPN): Tue 08/12 21:00 Champions: Barcelona - Manchester City; MD 05/12: «el martes (21 h.)»",
+      "correccion": "El City visita el Camp Nou el martes 8 de diciembre"
+    },
+    {
+      "texto": "Lamine Yamal está a una amarilla de la sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibido, Lamine Yamal (4). Dato cierto pero sin efecto en este partido: es baja"
+    },
+    {
+      "texto": "El Celta vive su primera gran crisis con Giráldez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 30/11: «El Celta de Giráldez, frente a su primera gran crisis»; entrenador desde 2024-03-12"
+    },
+    {
+      "texto": "Lleva cinco jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Betis, 0-3 Rayo, 0-0 Levante, 1-2 Madrid, 1-2 Villarreal; última victoria liguera 18/10 (2-1 al Alavés, base de datos del motor)"
+    },
+    {
+      "texto": "Es decimoquinto a un punto del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 15.º, 13 pts; 18.º Levante 12"
+    },
+    {
+      "texto": "El miércoles cayó en Copa ante el Arosa, de Segunda Federación, con un gol en el añadido",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Arosa 1-0 Celta, gol de Lucas Castro en el 90'+4; Relevo 03/12: «cae en el descuento ante un Segunda Federación»"
+    },
+    {
+      "texto": "Giráldez admitió que no había excusa",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 02/12: Giráldez: «No hay ninguna explicación ni excusa que valga para quedar eliminados»"
+    },
+    {
+      "texto": "Aspas, Marcos Alonso, Durán y Javi Rueda descansaron en ese partido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 01/12: «Iago Aspas, Marcos Alonso, Pablo Durán y Javi Rueda descansan en Copa»"
+    },
+    {
+      "texto": "Somuah es baja",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "En el paquete figura como baja registrada «sin fuente». Marca 04/12 («Faye único descarte técnico») y Marca 05/12 solo citan como bajas a Miguel Román y Hugo González (lesión) y a Faye (decisión técnica). Somuah aparece en los datos de ESPN como jugador del filial (Celta Fortuna); no hay parte ni lista que lo dé como baja del primer equipo",
+      "correccion": "Quitar a Somuah. Las bajas confirmadas del Celta son Miguel Román y Hugo González por lesión y Faye por decisión técnica"
+    },
+    {
+      "texto": "Hugo González y Miguel Román son baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 04/12: «Por lesión, son baja, Miguel Román y Hugo González»; Marca 05/12 lo repite"
+    },
+    {
+      "texto": "Bajcetic es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Ninguna noticia del paquete ni de la prensa consultada (Marca 01/12, 04/12 y 05/12; Mundo Deportivo) lo menciona. Marca 04/12: solo Faye, Miguel Román y Hugo González se quedan fuera del viaje. Tampoco consta en la base del motor con minutos en el Celta esta temporada",
+      "correccion": "Quitar la frase"
+    },
+    {
+      "texto": "Aspas arrastra molestias",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Ninguna fuente habla de molestias. Marca 01/12: no fue a la Copa «por descanso»; Marca 04/12 lo pone en el once probable y no lo cita entre las bajas; Marca 05/12: «Iago Aspas se despedirá del feudo azulgrana»",
+      "correccion": "Quitar «arrastra molestias»; como mucho, «Aspas descansó en Copa y apunta al once»"
+    },
+    {
+      "texto": "Borja Iglesias ya tiene el alta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 28/11: «Borja Iglesias y Starfelt entran en la convocatoria»; Marca 01/12: reapareció el 29/11 ante el Villarreal (últimos 10 minutos); suplente en Copa el 02/12"
+    },
+    {
+      "texto": "Yoel Lago vuelve tras su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 04/12: «con respecto al partido ante el Villarreal, vuelve Yoel Lago, cumplida sanción»"
+    },
+    {
+      "texto": "Radu regresa a la portería",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: Bayindir fue titular en Copa el 02/12 y Radu no estuvo en la lista; Marca 04/12, once probable del Celta: Radu. Es once probable, no confirmado"
+    },
+    {
+      "texto": "El Barça saca 6,4 córners por partido y se le esperan unos 7, cuando lo normal para un local es 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: «unos 7,0, cuando lo habitual para el local es 5,5. Saca 6,4»"
+    },
+    {
+      "texto": "Su balón parado vale 0,39 goles esperados por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,39 (muy alto)"
+    },
+    {
+      "texto": "El Celta concede 2,5 remates de cabeza por partido, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,5 (muy alto)"
+    },
+    {
+      "texto": "En ataque el Celta apenas tiene balón parado: 3 córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 3,0 (muy bajo); tiros a balón parado 0,9 (muy bajo)"
+    },
+    {
+      "texto": "El Barça provoca tres fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,0 (muy alto)"
+    },
+    {
+      "texto": "El Celta cae en fuera de juego con frecuencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del motor (team_box 2026-27): 3,1 fueras de juego por partido, el que más de Primera. El dossier no trae la cifra"
+    },
+    {
+      "texto": "Cada contra visitante tendrá que salir muy medida",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Probabilidades: 80 % Barça, 13 % empate, 7 % Celta; más de 2,5 goles, 69 %; que marque el Celta, 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 80/13/7; +2,5 69 %; goles_visitante ≥1 52 %"
+    },
+    {
+      "texto": "Marca primero el Barça (81 %): gana 9 de cada 10 veces que se adelanta; con ventaja tira unos 17 tiros por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion y «según el marcador»: ganando 17,1 tiros por 90"
+    },
+    {
+      "texto": "El partido puede irse a una goleada",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Marca primero el Celta (17 %): el Barça empata o remonta en el 83 % de los casos y aprieta un 16 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "El primer gol llega antes del minuto 30 en el 65 % de los casos; el 0-0 final apenas llega al 2 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 2 %; antes del 30 en el 65 % de las simulaciones"
+    },
+    {
+      "texto": "Qué vigilar: si el Barça no suma tres córners al descanso, el Celta está defendiendo mejor de lo previsto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier, Guion: «Córners del Barça: 3 o más al descanso»"
+    },
+    {
+      "texto": "El Barça jugó un partido muy exigente el miércoles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles) ante el Atlético; dossier: 2,98 días de descanso"
+    },
+    {
+      "texto": "Recibe al City cuatro días después",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Próximos partidos (ESPN): Barcelona - Manchester City el martes 08/12, tres días después del Barça-Celta del sábado 05/12 (seis después del Atlético)",
+      "correccion": "«recibe al City tres días después, el martes»"
+    },
+    {
+      "texto": "Si Flick reserva a Lamine Yamal, Pedri o Raphinha, baja el volumen de ocasiones",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "Lista oficial del Barça (Marca 05/12 12:28 «Lista del Barça vs el Celta: vuelven Fermín y Bisiwu y Lamine y Christensen, bajas»; Mundo Deportivo 05/12 13:01 «La lista de convocados del Barcelona ante el Celta»): Lamine Yamal no es una posible rotación, es baja por lesión. Pedri y Raphinha están convocados; Flick (Marca 04/12) avisó de que dosificará a Pedri y de «algunas rotaciones»",
+      "correccion": "«Sin Lamine Yamal, lesionado, y si además Flick dosifica a Pedri o Raphinha, baja el volumen de ocasiones». Ojo: el once probable y las cifras del dossier (tiros, xG) cuentan a Lamine como titular"
+    },
+    {
+      "texto": "Tras la eliminación, Giráldez puede cerrar más atrás de lo habitual y dejar el partido en pocos goles",
+      "tipo": "opinion",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Barça marca casi 15 goles más de lo que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados +14,7 en 19 partidos"
+    },
+    {
+      "texto": "Con un marcador roto pronto, el Celta verá menos amarillas de las que dicen sus faltas",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lección del cuaderno 29/11 (Deportivo - Barcelona)"
+    },
+    {
+      "texto": "Tesis 4: «ante la línea alta azulgrana»",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca el Barça 3,0 (muy alto)"
+    },
+    {
+      "texto": "Tesis 7: «el desgaste ante el Atlético y la visita del City pueden traer rotaciones»",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Flick (Marca 04/12): «Haremos algunas rotaciones, es posible… hay que pensar también en el City»; City el martes 08/12"
+    },
+    {
+      "texto": "Tesis 1, 2, 3, 5 y 6 (posesión, balón parado, cabezazos del Celta, tiros en el área, córners)",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicciones; los umbrales coinciden con las cifras del dossier ya comprobadas"
+    }
+  ],
+  "resumen": "57 afirmaciones: 38 ok, 8 falsas, 3 sin fuente y 8 opiniones. La actualidad del Barça está desfasada respecto a la lista oficial de hoy: Lamine Yamal, Christensen, Bernal y Abdelkarim son baja (no duda ni disponibles) y Koundé está convocado; el City llega el martes 8, tres días después, no el miércoles; y en el Celta no hay fuente para la baja de Somuah, la duda de Bajcetic ni las molestias de Aspas.",
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "clase": "previa",
+  "huella": "a904747d7c2d4d40ea1df0735a08b934030d577768920e94603468c145d84154",
+  "hecha": "2026-12-05T16:09:18.294016+00:00"
+}
