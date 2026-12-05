@@ -1,0 +1,23 @@
+[
+ {
+  "match_id": "2026-27_Andorra_RealOviedo",
+  "texto": "La previa daba a Lachhab sancionado por la quinta amarilla (recuento propio de tarjetas, sin fuente) y estuvo en el banquillo del Oviedo.",
+  "tipo": "sancion",
+  "fuente": "",
+  "apuntado": "2026-12-05T20:43:40"
+ },
+ {
+  "match_id": "2026-27_Sabadell_Eibar",
+  "texto": "La previa decía que el Sabadell llevaba cinco jornadas sin ganar y tres empates seguidos: eran siete jornadas y dos empates (la jornada 14 perdió 2-0 en Elda).",
+  "tipo": "racha",
+  "fuente": "",
+  "apuntado": "2026-12-05T20:43:42"
+ },
+ {
+  "match_id": "2026-27_Sabadell_Eibar",
+  "texto": "La previa, sellada el 2/12 y no vuelta a sellar, decía que el Sabadell no recuperaba lesionados: Urri y Quadri volvieron (Quadri titular, Urri entró en el 62').",
+  "tipo": "baja",
+  "fuente": "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261205/1004259561/sabadell-vuelve-quedarse-premio.html",
+  "apuntado": "2026-12-05T20:43:44"
+ }
+]

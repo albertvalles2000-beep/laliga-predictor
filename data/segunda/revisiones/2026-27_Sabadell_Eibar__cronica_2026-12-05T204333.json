@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido sin favorito: Sabadell 36 %, empate 29 %, Eibar 35 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Sabadell 36 % · empate 29 % · Eibar 35 %"
+    },
+    {
+      "texto": "Se esperaba a un Sabadell con más remates y córners cerca del área del Eibar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Sabadell rematará más», «el partido se jugará cerca de su área», balón parado (córners) a favor del Sabadell; tesis 1-4"
+    },
+    {
+      "texto": "Se esperaba el balón algo más para los visitantes",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Eibar tendrá algo más el balón»; lectura: posesión del Sabadell ~46 %"
+    },
+    {
+      "texto": "Se esperaban pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «se espera un partido corto en el marcador»; tesis 6 (como mucho dos goles)"
+    },
+    {
+      "texto": "0-0 en la Nova Creu Alta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Sabadell 0 - 0 Eibar; Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio» sitúa el partido en la Nova Creu Alta"
+    },
+    {
+      "texto": "El Sabadell remató 14 veces por 7 del Eibar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 7"
+    },
+    {
+      "texto": "El Sabadell sacó 10 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 10 / 3"
+    },
+    {
+      "texto": "El Sabadell solo puso dos tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta 2 / 2"
+    },
+    {
+      "texto": "Las ocasiones más claras fueron del Eibar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Respeto excesivo entre Sabadell y Eibar»: «los arlequinados pusieron el ímpetu y los armeros las ocasiones más claras»"
+    },
+    {
+      "texto": "Fuoli le ganó un mano a mano a Martón en la primera parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio»: «Fuoli evitó el gol en un mano a mano ante Martón» en los primeros compases; AS lo confirma"
+    },
+    {
+      "texto": "Fuoli le ganó otro mano a mano a Bautista",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Respeto excesivo entre Sabadell y Eibar»: Bautista, «casi de la misma forma que Martón en el primer acto», estuvo solo para definir y Fuoli lo paró a un cuarto de hora del final"
+    },
+    {
+      "texto": "Bautista había entrado en el 73",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 73' Substitution, Jon Bautista (por Javier Martón)"
+    },
+    {
+      "texto": "Elgezabal sacó bajo palos un remate del Sabadell",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Respeto excesivo entre Sabadell y Eibar»: «Unai Elgezabal repelió otro disparo bajo palos»; Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio»: acción «que tuvo que salvar Elgezabal»"
+    },
+    {
+      "texto": "Urri había entrado en el 62",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 62' Substitution, Urri (por Yanis Rahmani)"
+    },
+    {
+      "texto": "Urri vio la roja directa en el 90+4",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+4' Red Card, Urri; AS: «expulsado por roja directa»"
+    },
+    {
+      "texto": "La roja a Urri fue por una entrada por detrás",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio»: «por una entrada por detrás sobre Magunazelaia»; AS: «una entrada de Urri por detrás»"
+    },
+    {
+      "texto": "Salieron cinco de las seis tesis y falló la de la posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron: 1, 2, 3, 4 y 6 acierto; 5 (posesión) fallo"
+    },
+    {
+      "texto": "El Sabadell tuvo el 63 % del balón cuando no se le esperaba por encima del 50 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 63 %; tesis 5: posesion_local <= 50, real 63"
+    },
+    {
+      "texto": "El Eibar se replegó cerca de su área y esperó para salir a la contra",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, «Respeto excesivo entre Sabadell y Eibar»: plan de partido «para lanzar al contragolpe» y «defensa cerca de su área»; Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio»: «un Eibar muy replegado»"
+    },
+    {
+      "texto": "El Sabadell tuvo más balón porque el Eibar se replegó",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación causal; los hechos en que se apoya están comprobados aparte"
+    },
+    {
+      "texto": "El marcador no se movió en todo el partido",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-0, descanso 0-0; cronología sin goles"
+    },
+    {
+      "texto": "El Sabadell dio 487 pases por 296 del Eibar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: pases 487 / 296"
+    },
+    {
+      "texto": "Lo demás se pareció a lo previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Sabadell remató el doble",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 7"
+    },
+    {
+      "texto": "Los córners fueron 10 a 3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 10 / 3"
+    },
+    {
+      "texto": "Al equipo local le volvió a faltar puntería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 2 tiros a puerta de 14 y ningún gol; Mundo Deportivo, «0-0: El Sabadell vuelve a quedarse sin premio»: «volvió a evidenciar sus dificultades para encontrar el gol»; la previa ya lo apuntaba"
+    },
+    {
+      "texto": "En la quiniela salió la X, que con un 29 % era el signo menos probable de los tres",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 0-0; probabilidades publicadas: 36 % / 29 % / 35 %"
+    },
+    {
+      "texto": "El Sabadell no acertó con su volumen",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en 14 tiros y 0 goles (estadística oficial)"
+    },
+    {
+      "texto": "El Eibar no convirtió ninguna de sus llegadas ante Fuoli",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 0-0; Diego Fuoli, portero titular del Sabadell (once ESPN); paradas 2"
+    },
+    {
+      "texto": "Acertamos: el Sabadell remató más que el Eibar, 14 tiros por 7",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 4 [acierto]; lectura: ✓ Sabadell tira más que Eibar (14-7)"
+    },
+    {
+      "texto": "Acertamos: córners, 10 del Sabadell y 3 del Eibar",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 10 y tesis 3 [acierto] real 3"
+    },
+    {
+      "texto": "Acertamos: partido corto de goles, 0-0",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: como mucho dos goles, real 0"
+    },
+    {
+      "texto": "Hubo dos tiros a puerta por equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta 2 / 2"
+    },
+    {
+      "texto": "Fallamos: posesión del Sabadell, 63 % cuando no se le esperaba por encima del 50 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] real 63; lectura: ✗ posesión ~46 %, real 63 %"
+    },
+    {
+      "texto": "Fallamos: el empate era el signo menos probable (29 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 29 %, por debajo de 36 % y 35 %; resultado 0-0"
+    }
+  ],
+  "resumen": "35 afirmaciones revisadas: 32 ok y 3 opinión; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Sabadell_Eibar",
+  "clase": "cronica",
+  "huella": "c7873c912e5455d734b17746eca7e7e375faeb256064be938d5b58f70c5dc891",
+  "hecha": "2026-12-05T20:43:33.556229+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Andorra era favorito con un 45 %, por un 32 % del Oviedo. Se esperaba que tuviera el balón, con una posesión cercana al 56 %, que rematara bastante más y que marcaran los dos.\n\n**Resultado:** El Andorra ganó 1-0 con un gol de Hugo López en el minuto 23, un disparo desde la frontal a la escuadra tras una pérdida del Oviedo en el centro del campo. Remató 18 veces por 9 del Oviedo, que solo tiró dos a puerta, y Escandell hizo siete paradas. El Oviedo hizo un triple cambio antes de la hora de juego y ganó terreno. Pau López detuvo un remate de Chaira en el segundo palo. Ya al final, Escandell le paró un contragolpe a Schneider y el Andorra remató al palo en el córner siguiente.\n\n**Comparación:** Se cumplió el reparto de remates y falló el del balón. El Andorra tiró el doble que el Oviedo, pero solo tuvo el 38 % de la posesión. El marcador lo explica en parte: iba por delante desde el minuto 23, hizo en el 62 un cambio para proteger la ventaja y acabó defendiendo cerca de su área, como se preveía del equipo que se adelantara. El Oviedo, obligado a atacar, dio 476 pases por 297 y sacó ocho córners, el doble del tope previsto. No marcaron los dos, que se veía probable. El Oviedo remató nueve veces, dentro de lo esperado, pero solo dos entre los palos, y su falta de puntería ya figuraba entre los riesgos de la previa. En la quiniela salió el 1, el signo más probable. El Andorra lo ganó con ocho tiros a puerta por dos del rival, aunque con un solo gol de margen.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Signo 1 (45 %): ganó el Andorra",
+    "El Andorra remató 18 veces (se esperaban al menos 15) y tiró el doble que el Oviedo",
+    "El Oviedo se quedó en 9 remates (tope previsto, 12)",
+    "El Andorra sacó 7 córners (se esperaban al menos 5)",
+    "El equipo que se adelantó cedió el balón y se replegó"
+  ],
+  "fallamos": [
+    "Posesión del Andorra: 38 % (se esperaba al menos el 48 %)",
+    "Córners del Oviedo: 8 (se esperaban 4 como mucho)",
+    "Marcarán los dos: el Oviedo no marcó, con 2 tiros a puerta"
+  ],
+  "revision": "c8cce433f2d7d2a4f572a30cc86e42fdafe430cb34c768987eda5ee55a917642",
+  "match_id": "2026-27_Andorra_RealOviedo",
+  "created_at": "2026-12-05T20:43:38.832897+00:00",
+  "sha256": "7ec1380f001ac5e7b6deb5e38b1d914b31874dae165928dccd1f70bbff10c830"
+}

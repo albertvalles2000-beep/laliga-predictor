@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Partido sin favorito: Sabadell 36 %, empate 29 %, Eibar 35 %. Se esperaba a un Sabadell con más remates y córners cerca del área del Eibar, el balón algo más para los visitantes y pocos goles.\n\n**Resultado:** 0-0 en la Nova Creu Alta. El Sabadell remató 14 veces por 7 del Eibar y sacó 10 córners, pero solo puso dos tiros a puerta. Las ocasiones más claras fueron del Eibar. Fuoli le ganó un mano a mano a Martón en la primera parte y otro a Bautista, que había entrado en el 73. Elgezabal sacó bajo palos un remate del Sabadell. Urri, que había entrado en el 62, vio la roja directa en el 90+4 por una entrada por detrás.\n\n**Comparación:** Salieron cinco de las seis tesis y falló la de la posesión. El Sabadell tuvo el 63 % del balón cuando no se le esperaba por encima del 50 %, porque el Eibar se replegó cerca de su área y esperó para salir a la contra, y el marcador no se movió en todo el partido. El Sabadell dio 487 pases por 296 del Eibar. Lo demás se pareció a lo previsto: el Sabadell remató el doble, los córners fueron 10 a 3 y al equipo local le volvió a faltar puntería. En la quiniela salió la X, que con un 29 % era el signo menos probable de los tres. El Sabadell no acertó con su volumen y el Eibar no convirtió ninguna de sus llegadas ante Fuoli.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Sabadell remató más que el Eibar: 14 tiros por 7",
+    "Córners: 10 del Sabadell y 3 del Eibar",
+    "Partido corto de goles: 0-0, con dos tiros a puerta por equipo"
+  ],
+  "fallamos": [
+    "Posesión del Sabadell: 63 % cuando no se le esperaba por encima del 50 %",
+    "El empate era el signo menos probable (29 %)"
+  ],
+  "revision": "c7873c912e5455d734b17746eca7e7e375faeb256064be938d5b58f70c5dc891",
+  "match_id": "2026-27_Sabadell_Eibar",
+  "created_at": "2026-12-05T20:43:35.320089+00:00",
+  "sha256": "7fdea0dbea02db4a057a01eb4b0bddaefa0a27bc60c600150ab6a37c59813601"
+}

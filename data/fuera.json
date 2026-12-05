@@ -799,6 +799,114 @@
     "https://www.espn.com/soccer/match/_/gameId/401882786"
    ],
    "registrado": "2026-12-05T15:56:57+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Leganés",
+   "partido": "Real Sociedad B - Leganés",
+   "fecha": "2026-12-05",
+   "marcador": "2-0",
+   "clave": "tesis|6",
+   "categoria": "hecho",
+   "causa": "Morata se retiró lesionado en el 20' con 0-0 y el Sanse marcó en la jugada siguiente; con 2-0 al descanso, el Leganés acabó sin tiros a puerta en 6 remates.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/el-sanse-vuelve-a-sonreir-en-zubieta-y-mete-en-apuros-al-leganes-f202612-n/",
+    "https://www.mundodeportivo.com/futbol/real-sociedad/20261205/1004259516/2-0-sanse-sale-descenso-solida-necesaria-victoria-sobre-leganes.html"
+   ],
+   "registrado": "2026-12-05T20:40:33+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_RealOviedo",
+   "partido": "Andorra - Real Oviedo",
+   "fecha": "2026-12-05",
+   "marcador": "1-0",
+   "clave": "tesis|1",
+   "categoria": "marcador",
+   "causa": "El Andorra marcó en el 23' y jugó el resto por delante: cambio para proteger el 1-0 en el 62' y tramo final defendiendo su área. El Oviedo dio 476 pases por 297 y el Andorra acabó con el 38 % del balón.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/andorra/20261205/1004259616/andorra-resucita-costa-oviedo-raul.html"
+   ],
+   "registrado": "2026-12-05T20:40:43+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_RealOviedo",
+   "partido": "Andorra - Real Oviedo",
+   "fecha": "2026-12-05",
+   "marcador": "1-0",
+   "clave": "tesis|5",
+   "categoria": "marcador",
+   "causa": "El Oviedo fue por detrás desde el 23' y se volcó tras el triple cambio del 58'-59': sacó 8 córners con solo 9 remates y 2 a puerta, y el Andorra hizo 25 despejes.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/andorra/20261205/1004259616/andorra-resucita-costa-oviedo-raul.html"
+   ],
+   "registrado": "2026-12-05T20:40:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_RealOviedo",
+   "partido": "Andorra - Real Oviedo",
+   "fecha": "2026-12-05",
+   "marcador": "1-0",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "El Oviedo remató 9 veces, dentro de lo previsto, pero solo 2 a puerta y Pau López paró las dos. El Andorra marcó 1 de sus 8 tiros a puerta (7 paradas de Escandell y un palo): partido decidido por un gol.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/el-oviedo-de-raul-no-tiene-remedio-f202612-n/"
+   ],
+   "registrado": "2026-12-05T20:40:46+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Sabadell_Eibar",
+   "partido": "Sabadell - Eibar",
+   "fecha": "2026-12-05",
+   "marcador": "0-0",
+   "clave": "tesis|5",
+   "categoria": "planteamiento",
+   "causa": "Con 0-0 todo el partido, el Eibar se replegó cerca de su área y buscó el contragolpe; el Sabadell dio 487 pases por 296 y tuvo el 63 % del balón.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/respeto-excesivo-entre-sabadell-y-eibar-f202612-n/",
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261205/1004259561/sabadell-vuelve-quedarse-premio.html"
+   ],
+   "registrado": "2026-12-05T20:40:56+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Racing_Deportivo",
+   "partido": "Racing - Deportivo",
+   "fecha": "2026-12-05",
+   "marcador": "1-2",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Racing tiró 21 veces (6 a puerta) y marcó un gol; Leo Román hizo 5 paradas. El Dépor marcó dos goles con 5 tiros a puerta: un disparo lejano de Quagliata (38') y un remate de Aubameyang tras un córner (47'). Con 1-2 el Racing tiró 13 veces sin marcar.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261205/1004259489/racing-depor.html",
+    "https://www.mundodeportivo.com/futbol/20261205/1004259531/jose-alberto-hemos-tenido-ocasiones-claras-deportivo.html"
+   ],
+   "registrado": "2026-12-05T20:43:28+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Levante",
+   "partido": "Rayo Vallecano - Levante",
+   "fecha": "2026-12-05",
+   "marcador": "2-1",
+   "clave": "tesis|1",
+   "categoria": "marcador",
+   "causa": "Falló por un tiro: 15 de 24 desde dentro del área (62,5 %, tope 62 %). Con el 2-0 del 57' el Rayo llevaba 6 de 13; después fueron 9 de 11, cuatro desde muy cerca entre el 73' y el 76' tras dos córners, con el Levante ya con Ratkov y Etta Eyong (64').",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/de-frutos-se-alia-con-la-niebla-para-impulsar-al-rayo-f202612-n/"
+   ],
+   "registrado": "2026-12-05T20:44:06+00:00"
   }
  ]
 }
