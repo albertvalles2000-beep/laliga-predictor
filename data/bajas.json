@@ -236,5 +236,21 @@
     "pos": "MED",
     "importancia": "rotacion",
     "desde": "2026-12-03"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Pablo García",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-05",
+    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Andrés Martín",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-05",
+    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html"
   }
 ]

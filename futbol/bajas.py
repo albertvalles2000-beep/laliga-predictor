@@ -45,12 +45,14 @@ def save(items: list[dict]) -> None:
     PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def add(team: str, player: str, pos: str, importance: str) -> dict:
+def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
     if (pos, importance) not in IMPACT:
         raise ValueError("posición: POR/DEF/MED/DEL; importancia: clave/titular/rotacion")
     item = {"equipo": canonical(team), "jugador": player, "pos": pos, "importancia": importance,
             "desde": pd.Timestamp.today().strftime("%Y-%m-%d")}
+    if fuente:
+        item["fuente"] = fuente
     items = load() + [item]
     save(items)
     return item

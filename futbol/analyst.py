@@ -155,10 +155,29 @@ def _model_table(match_id: str) -> list[str]:
         return []
 
 
+def comprobar_bajas(match_id: str, doc: dict) -> list[str]:
+    """Bajas de la previa frente a la convocatoria oficial y las bajas registradas (futbol/convocatoria.py).
+    Devuelve los errores; los avisos se imprimen."""
+    from . import convocatoria
+    m = db.load_matches()
+    r = m[m.match_id == match_id]
+    if r.empty:
+        return []
+    r = r.iloc[0]
+    texto = doc.get("previa", "") + "\n" + "\n".join(t.get("texto", "") for t in doc.get("tesis", []))
+    errores, avisos = convocatoria.comprobar_previa(r.home, r.away, r.date, texto)
+    for a in avisos:
+        print("[aviso] " + a)
+    return errores
+
+
 def save(match_id: str, doc: dict) -> str:
     errs = validate(doc)
     if errs:
         raise ValueError("; ".join(errs))
+    errs = comprobar_bajas(match_id, doc)
+    if errs:
+        raise ValueError("No se sella: la previa da bajas que no están confirmadas.\n- " + "\n- ".join(errs))
     try:   # probabilidad del modelo de cada tesis (para comparar después analista frente a modelo)
         from . import thesis_model
         Dm = thesis_model.dists(match_id)
@@ -449,6 +468,11 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
         D["lectura"] = _lec.markdown(_lec.lectura(match_id, once=once_conf))
     except Exception as ex:
         D["lectura"] = f"(lectura no disponible: {ex})"
+    try:
+        from . import convocatoria
+        D["convocatoria"] = convocatoria.resumen(r.home, r.away, r.date)
+    except Exception as ex:
+        D["convocatoria"] = {"error": str(ex)}
     return D, render(D)
 
 
@@ -501,6 +525,9 @@ def render(D: dict) -> str:
     lines += ["", f"## Once ({D['once']['fuente']}) · formación habitual {D['once']['formacion_habitual']}"]
     for t in (L, V):
         lines.append(f"- {t}: " + ", ".join(f"{x['jugador']} ({x['pos']})" for x in D["once"][t]))
+    if D.get("convocatoria") and "error" not in D["convocatoria"]:
+        from . import convocatoria
+        lines += convocatoria.markdown(D["convocatoria"], L, V)
     if D.get("sanciones"):
         lines += ["", "## Sanciones y apercibidos (calculado con las tarjetas de liga)"]
         for t, v in D["sanciones"].items():
