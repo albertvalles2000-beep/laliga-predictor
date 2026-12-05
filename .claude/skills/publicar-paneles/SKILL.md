@@ -45,6 +45,9 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 - Si la salida lista «Fotos nuevas», se republica cada panel que nombra (aunque no haya cambiado) añadiendo a sus
   `files` las entradas `fotos/<equipo>.jpg` que indica. Los ficheros ya publicados se conservan.
 - Si la respuesta es «Repeat the identical Artifact call once now», se repite la misma llamada una vez.
+- Si la respuesta es «Nothing was published… not read as published or listed by you in this session» (pasa con los
+  `files` de Primera y Segunda cuando la sesión se ha reiniciado), se listan los ficheros publicados
+  (`action: "list"`, `scope: "files"`, con la `url`) y se repite la llamada. No se usa `overwrite_unread`.
 - Avisos que ya se conocen y **no** se arreglan declarando capacidades: Segunda «refers to the db capability» y
   Quiniela «refers to the mcp capability» (el botón queda oculto sin ella).
 

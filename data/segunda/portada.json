@@ -15,32 +15,6 @@
  },
  "rows": [
   {
-   "home": "Sabadell",
-   "away": "Eibar",
-   "mid": "2026-27_Sabadell_Eibar",
-   "sid": "p-2026-27-sabadell-eibar",
-   "ko": "2026-12-05 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.36148081900988427,
-    0.28941660170600475,
-    0.349102579284111
-   ]
-  },
-  {
-   "home": "Andorra",
-   "away": "Real Oviedo",
-   "mid": "2026-27_Andorra_RealOviedo",
-   "sid": "p-2026-27-andorra-realoviedo",
-   "ko": "2026-12-05 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.4520207846579269,
-    0.2322425577795104,
-    0.31573665756256286
-   ]
-  },
-  {
    "home": "Tenerife",
    "away": "Eldense",
    "mid": "2026-27_Tenerife_Eldense",
@@ -288,13 +262,45 @@
    ]
   },
   {
+   "home": "Tenerife",
+   "away": "Eldense",
+   "mid": "2026-27_Tenerife_Eldense",
+   "sid": "p-2026-27-tenerife-eldense-final",
+   "ko": "2026-12-05 21:00:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
+   "home": "Andorra",
+   "away": "Real Oviedo",
+   "mid": "2026-27_Andorra_RealOviedo",
+   "sid": "p-2026-27-andorra-realoviedo-final",
+   "ko": "2026-12-05 18:30:00+01:00",
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.4520207846579269,
+    0.2322425577795104,
+    0.31573665756256286
+   ]
+  },
+  {
    "home": "Sabadell",
    "away": "Eibar",
    "mid": "2026-27_Sabadell_Eibar",
    "sid": "p-2026-27-sabadell-eibar-final",
    "ko": "2026-12-05 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    0
+   ],
+   "p": [
+    0.36148081900988427,
+    0.28941660170600475,
+    0.349102579284111
+   ]
   },
   {
    "home": "Real Sociedad B",
@@ -526,8 +532,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 0,
-   "w": 0
+   "n": 3,
+   "w": 1
   },
   "prueba": {
    "partido2": {
@@ -562,20 +568,20 @@
    "form": "GGGEG"
   },
   {
+   "team": "Eibar",
+   "pj": 16,
+   "pts": 28,
+   "dg": 9,
+   "gf": 26,
+   "form": "EEPGE"
+  },
+  {
    "team": "Girona",
    "pj": 16,
    "pts": 27,
    "dg": 11,
    "gf": 28,
    "form": "PPGGP"
-  },
-  {
-   "team": "Eibar",
-   "pj": 15,
-   "pts": 27,
-   "dg": 9,
-   "gf": 26,
-   "form": "PEEPG"
   },
   {
    "team": "Burgos",
@@ -627,19 +633,19 @@
   },
   {
    "team": "Real Oviedo",
-   "pj": 16,
+   "pj": 17,
    "pts": 22,
-   "dg": -1,
+   "dg": -2,
    "gf": 22,
-   "form": "PGPPE"
+   "form": "GPPEP"
   },
   {
    "team": "Sabadell",
-   "pj": 16,
-   "pts": 20,
+   "pj": 17,
+   "pts": 21,
    "dg": -1,
    "gf": 13,
-   "form": "PEPEE"
+   "form": "EPEEE"
   },
   {
    "team": "Eldense",
@@ -699,11 +705,11 @@
   },
   {
    "team": "Andorra",
-   "pj": 15,
-   "pts": 11,
-   "dg": -11,
-   "gf": 20,
-   "form": "PEPPP"
+   "pj": 16,
+   "pts": 14,
+   "dg": -10,
+   "gf": 21,
+   "form": "EPPPG"
   },
   {
    "team": "Ceuta",
@@ -786,5 +792,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-05T17:27:05.350504+01:00"
+ "updated": "2026-12-05T21:59:49.794781+01:00"
 }

@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Villarreal era favorito (53 %, por un 26 % de la Real) en un partido con goles y el balón repartido. Se esperaba que tirara más, unas 17 veces por 12, y que hiciera daño en los córners, a balón parado y en las transiciones.\n\n**Resultado:** 3-1 en La Cerámica, con los cuatro goles tras el descanso. Romero abrió el marcador en el 57' después de un robo cerca del círculo central y Mikautadze hizo el 2-0 a la contra en el 67', a pase de Moleiro. Sucic recortó en el 78' con un tiro raso desde fuera del área y Ayoze cerró el partido en el 89', en el segundo palo y tras un córner, cuatro minutos después de entrar. La Real avisó primero, con un tiro de Sucic en el 4' y dos remates bloqueados a Oyarzabal en el 11'. Desde ahí mandó el Villarreal, que se fue al descanso con 12 tiros por 4. Acabó con el 51 % del balón, 19 tiros, 7 a puerta, y 8 córners. La Real tiró 12 veces y solo 2 entre los tres palos. Matarazzo dijo tras el partido que hubo un penalti sobre Oyarzabal en el primer minuto que no se pitó.\n\n**Comparación:** El partido se pareció al previsto: balón repartido (51 %), más volumen del Villarreal y 8 córners, cinco de ellos antes del descanso. Las transiciones y el balón parado pesaron como se esperaba: el 2-0 llegó a la contra y el 3-1, tras un córner. La Real tiró lo previsto, pero la mitad de las veces desde fuera del área, gol incluido, y siete de sus 12 tiros llegaron cuando ya perdía. Marcaron los dos y hubo cuatro goles, también dentro de lo esperado. No se cumplió el gol temprano. Se esperaba antes de la media hora y llegó en el 57', después de 12 tiros locales sin premio en la primera parte.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Balón repartido: 51 % del Villarreal",
+    "Volumen: 19 tiros del Villarreal y 12 de la Real",
+    "Córners del Villarreal: 8, cinco antes del descanso",
+    "Balón parado del Villarreal: tres remates y el 3-1 tras un córner",
+    "Transiciones: el 2-0 llegó a la contra",
+    "El Villarreal generó 2,2 goles esperados",
+    "La Real remató de cabeza una sola vez",
+    "Marcaron los dos y hubo cuatro goles"
+  ],
+  "fallamos": [
+    "El primer gol antes de la media hora: llegó en el 57'"
+  ],
+  "revision": "53f233ad1829d8aadd7cebcaeb2cc137db7556a825ff96e2ec7c433c188c7e2f",
+  "match_id": "2026-27_Villarreal_RealSociedad",
+  "created_at": "2026-12-05T20:46:16.398349+00:00",
+  "sha256": "09508840bb8d5e4374fc55dcde058396b9d7a55d8790ad3afb805360598fa34d"
+}

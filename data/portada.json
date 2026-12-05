@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Villarreal",
-   "away": "Real Sociedad",
-   "mid": "2026-27_Villarreal_RealSociedad",
-   "sid": "p-2026-27-villarreal-realsociedad",
-   "ko": "2026-12-05 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5328543476830447,
-    0.21156185169455957,
-    0.2555838006223957
-   ]
-  },
-  {
    "home": "Barcelona",
    "away": "Celta de Vigo",
    "mid": "2026-27_Barcelona_CeltadeVigo",
@@ -106,13 +93,45 @@
    ]
   },
   {
+   "home": "Barcelona",
+   "away": "Celta de Vigo",
+   "mid": "2026-27_Barcelona_CeltadeVigo",
+   "sid": "p-2026-27-barcelona-celtadevigo-final",
+   "ko": "2026-12-05 21:00:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
+   "home": "Villarreal",
+   "away": "Real Sociedad",
+   "mid": "2026-27_Villarreal_RealSociedad",
+   "sid": "p-2026-27-villarreal-realsociedad-final",
+   "ko": "2026-12-05 18:30:00+01:00",
+   "score": [
+    3,
+    1
+   ],
+   "p": [
+    0.5328543476830447,
+    0.21156185169455957,
+    0.2555838006223957
+   ]
+  },
+  {
    "home": "Rayo Vallecano",
    "away": "Levante",
    "mid": "2026-27_RayoVallecano_Levante",
    "sid": "p-2026-27-rayovallecano-levante-final",
    "ko": "2026-12-05 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    1
+   ],
+   "p": [
+    0.5168164972434075,
+    0.24551146668015997,
+    0.23767203607643264
+   ]
   },
   {
    "home": "Racing",
@@ -479,8 +498,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 3,
-   "w": 1
+   "n": 6,
+   "w": 2
   },
   "prueba": {
    "partido2": {
@@ -536,11 +555,19 @@
   },
   {
    "team": "Real Sociedad",
-   "pj": 15,
+   "pj": 16,
    "pts": 22,
-   "dg": -6,
-   "gf": 25,
-   "form": "PGPPP"
+   "dg": -8,
+   "gf": 26,
+   "form": "GPPPP"
+  },
+  {
+   "team": "Villarreal",
+   "pj": 15,
+   "pts": 21,
+   "dg": 4,
+   "gf": 24,
+   "form": "PGPGG"
   },
   {
    "team": "Alavés",
@@ -567,20 +594,20 @@
    "form": "GGEPG"
   },
   {
-   "team": "Villarreal",
-   "pj": 14,
-   "pts": 18,
-   "dg": 2,
-   "gf": 21,
-   "form": "GPGPG"
-  },
-  {
    "team": "Deportivo",
    "pj": 15,
    "pts": 18,
    "dg": -4,
    "gf": 19,
    "form": "GEPPG"
+  },
+  {
+   "team": "Rayo Vallecano",
+   "pj": 14,
+   "pts": 18,
+   "dg": -5,
+   "gf": 18,
+   "form": "GPPGG"
   },
   {
    "team": "Espanyol",
@@ -597,14 +624,6 @@
    "dg": -10,
    "gf": 14,
    "form": "PPEGE"
-  },
-  {
-   "team": "Rayo Vallecano",
-   "pj": 13,
-   "pts": 15,
-   "dg": -6,
-   "gf": 16,
-   "form": "PGPPG"
   },
   {
    "team": "Celta de Vigo",
@@ -632,11 +651,11 @@
   },
   {
    "team": "Levante",
-   "pj": 14,
+   "pj": 15,
    "pts": 12,
-   "dg": -7,
-   "gf": 18,
-   "form": "PPEEP"
+   "dg": -8,
+   "gf": 19,
+   "form": "PEEPP"
   },
   {
    "team": "Elche",
@@ -681,9 +700,9 @@
    "team": "Racing",
    "goals": 12,
    "assists": 0,
-   "pj": 14,
-   "shots": 39,
-   "mpg": 82,
+   "pj": 15,
+   "shots": 44,
+   "mpg": 89,
    "pid": "390389"
   },
   {
@@ -721,11 +740,11 @@
    "pid": "367946"
   },
   {
-   "player": "Arda Güler",
-   "team": "Real Madrid",
+   "player": "Alberto Moleiro",
+   "team": "Villarreal",
    "assists": 6,
-   "pid": "310452"
+   "pid": "307390"
   }
  ],
- "updated": "2026-12-05T17:22:38.004800+01:00"
+ "updated": "2026-12-05T21:58:35.110693+01:00"
 }
