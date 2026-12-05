@@ -1,0 +1,260 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El balón estará repartido, con algo más para el Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades: posesion_local media 47,2 %; guion: posesión esperada del Athletic ~48 %"
+    },
+    {
+      "texto": "El partido se jugará en campo del Athletic más de lo que suele pasar en San Mamés",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del autor"
+    },
+    {
+      "texto": "El Madrid tirará más, unos 15 remates por 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_visitante media 15,6 y tiros_local media 13,1"
+    },
+    {
+      "texto": "Los tiros del Madrid saldrán casi siempre desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Madrid: tiros desde dentro del área 70 % (muy alto)"
+    },
+    {
+      "texto": "Le sacará partido a los córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del autor (apoyada en 7,1 córners por partido del Madrid)"
+    },
+    {
+      "texto": "El Athletic defiende con la línea alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,2 (muy alto)"
+    },
+    {
+      "texto": "El Madrid gana en el 66 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 15/19/66"
+    },
+    {
+      "texto": "Si marca primero, el Madrid lo cierra ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Madrid gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "Si se adelanta el Athletic, el Madrid empata o remonta en el 68 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Madrid empata o remonta en el 68 % de los casos"
+    },
+    {
+      "texto": "El Madrid llega con la goleada de Anoeta (0-4) del miércoles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 (miércoles), fuera ante la Real Sociedad, 4-0 G; narración: Real Sociedad 0, Real Madrid 4"
+    },
+    {
+      "texto": "Esa goleada borró la derrota ante el Alavés (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11, en casa ante el Alavés, 1-2 P"
+    },
+    {
+      "texto": "Los cuatro goles llegaron en la segunda parte, entre el 51' y el 76'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles de los dos últimos partidos (ESPN): 51' Camavinga, 65' Rüdiger, 71' Güler, 76' Vinícius"
+    },
+    {
+      "texto": "Dos fueron a balón parado: Rüdiger de cabeza y Güler de falta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Rüdiger «header… Assisted by Arda Güler», Güler «from a free kick»; pbp_shots: cabeza tras córner (córner del Madrid en el 63,7')"
+    },
+    {
+      "texto": "Es segundo, a seis puntos del Barça",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Real Madrid 2.º con 36 pts; referencias: Barcelona 1.º con 42"
+    },
+    {
+      "texto": "Bellingham vuelve tras cumplir su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 02/12 «Bellingham se queda fuera» (Apelación confirma el partido, que cumplió en Anoeta); Sanciones: Real Madrid sin sancionados"
+    },
+    {
+      "texto": "Rodrygo sigue recuperándose de su lesión",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas: Rodrygo (Marca 02/12 «Rodrygo cambia el chip»: paso adelante en su recuperación)"
+    },
+    {
+      "texto": "Konaté, con una sobrecarga en el sóleo, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 01/12 «Konaté, baja para Anoeta... y duda para Bilbao»: sobrecarga en el sóleo de la pierna derecha; no hay noticia posterior que cambie su estado"
+    },
+    {
+      "texto": "El miércoles el Madrid juega en Londres ante el Arsenal",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 09/12, Champions, Arsenal - Real Madrid"
+    },
+    {
+      "texto": "El Athletic es noveno, con 19 puntos y un partido menos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 9.º, 19 pts en 13 partidos; en la base, casi todos los equipos han jugado 14 (Athletic y Rayo, 13)"
+    },
+    {
+      "texto": "El Athletic ganó 3-4 en Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11, fuera ante el Málaga, 4-3 G; narración: Málaga 3, Athletic 4"
+    },
+    {
+      "texto": "El martes pasó la ronda de Copa en Soria sin sus titulares: Terzic cambió el once entero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: martes 01/12, Copa, fuera ante el Numancia, 2-0 G; dossier: «El Athletic tira de rotación total hoy frente al Numancia»; Marca 01/12; bilbaohiria 04/12"
+    },
+    {
+      "texto": "El Athletic llega más descansado que el Madrid",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso 4,8 frente a 3,9; sus titulares no jugaron en Copa"
+    },
+    {
+      "texto": "Ruiz de Galarreta cumple sanción por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: 5.ª amarilla; Terzic en rueda de prensa del 05/12 (bilbaohiria.com)"
+    },
+    {
+      "texto": "Vivian sigue de baja por su lesión en el sóleo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas: Vivian (Marca 03/12); Terzic 05/12: «Vivian está fuera»; lesión en el sóleo (comuniate.com, 17/11)"
+    },
+    {
+      "texto": "Gerenabarrena está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Gerenabarrena apercibido (4 amarillas)"
+    },
+    {
+      "texto": "El miércoles el Athletic visita al Rayo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 09/12, Rayo Vallecano - Athletic Club"
+    },
+    {
+      "texto": "El 81 % de las faltas del Madrid son en campo rival, de los registros más altos de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 81 % (muy alto)"
+    },
+    {
+      "texto": "El Athletic acierta el 83 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Athletic: precisión de pase 83 %"
+    },
+    {
+      "texto": "El Athletic no tendrá a Galarreta en la base",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas y Terzic, 05/12 (bilbaohiria.com)"
+    },
+    {
+      "texto": "El Madrid bota 7,1 córners por partido y aquí se esperan unos seis, cuando lo normal para un visitante es 4,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 7,1; cruce: unos 5,9 frente a 4,3; corners_visitante media 6,2"
+    },
+    {
+      "texto": "Con Rüdiger, Huijsen y Tchouaméni, el Madrid está entre los equipos que más peligro sacan a balón parado, igual que el Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,34 del Madrid y 0,39 del Athletic, los dos «muy alto»; los nombres son lectura del autor"
+    },
+    {
+      "texto": "El Athletic provoca tres fueras de juego por partido, de los que más de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,2 fueras de juego provocados (muy alto)"
+    },
+    {
+      "texto": "Mbappé tira casi cinco veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Mbappé, 4,8 tiros"
+    },
+    {
+      "texto": "Si marca primero el Madrid (70 %); el Athletic, por detrás, aprieta un 18 % más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Madrid 70 %; el Athletic, un 18 % más de peligro"
+    },
+    {
+      "texto": "Si marca primero el Athletic (27 %), ni así sería favorito; por delante genera un 23 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 27 %; el Madrid empata o remonta en el 68 %; el Athletic, un 23 % menos de peligro"
+    },
+    {
+      "texto": "El primer gol llega antes del minuto 30 en el 60 % de las simulaciones y el 0-0 es casi descartable (3 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 3 %; primer gol antes del 30' en el 60 %"
+    },
+    {
+      "texto": "Con tres o más córners del Madrid al descanso, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, «Qué vigilar»"
+    },
+    {
+      "texto": "Mourinho puede dar descanso a varios titulares con el Arsenal el miércoles",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: José Mourinho; próximos partidos: Arsenal - Real Madrid el 09/12; las rotaciones son una hipótesis"
+    },
+    {
+      "texto": "Los titulares del Athletic no juegan desde el sábado y el Madrid viene de jugar el miércoles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga - Athletic el sábado 28/11 (rotación total en Copa el 01/12); Real Sociedad - Real Madrid el miércoles 02/12"
+    },
+    {
+      "texto": "El Athletic ha marcado 3,8 goles menos de lo que dan sus ocasiones y ha encajado 8,1 más de lo que concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, goles frente a xG (19 partidos): marcados −3,8, encajados +8,1"
+    },
+    {
+      "texto": "Tesis 1: la línea adelantada del Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego provocados 3,2 (muy alto)"
+    },
+    {
+      "texto": "Tesis 7: la visita al Arsenal del miércoles puede traer rotaciones",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 09/12, Arsenal - Real Madrid"
+    }
+  ],
+  "resumen": "42 afirmaciones revisadas: 38 confirmadas y 4 de opinión, sin ninguna falsa ni sin fuente. Las bajas de Vivian y la sanción de Galarreta las confirmó Terzic en la rueda de prensa del 05/12.",
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "huella": "3a782090ad391daecde5610b7c0e4b7e606bbb955a639d35fa05b716e5d53dae",
+  "hecha": "2026-12-05T15:23:17.482636+00:00"
+}

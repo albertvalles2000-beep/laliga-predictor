@@ -3261,14 +3261,20 @@
     "n": 1,
     "local": "Racing",
     "visitante": "Deportivo",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
    },
    {
     "n": 2,
     "local": "Rayo Vallecano",
     "visitante": "Levante",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
@@ -3345,7 +3351,10 @@
     "n": 13,
     "local": "Sabadell",
     "visitante": "Eibar",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {

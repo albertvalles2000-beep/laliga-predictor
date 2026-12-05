@@ -132,6 +132,24 @@
    ]
   },
   {
+   "home": "Rayo Vallecano",
+   "away": "Levante",
+   "mid": "2026-27_RayoVallecano_Levante",
+   "sid": "p-2026-27-rayovallecano-levante-final",
+   "ko": "2026-12-05 16:15:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
+   "home": "Racing",
+   "away": "Deportivo",
+   "mid": "2026-27_Racing_Deportivo",
+   "sid": "p-2026-27-racing-deportivo-final",
+   "ko": "2026-12-05 14:00:00+01:00",
+   "score": null,
+   "p": null
+  },
+  {
    "home": "Alavés",
    "away": "Espanyol",
    "mid": "2026-27_Alavés_Espanyol",
@@ -728,5 +746,5 @@
    "pid": "310452"
   }
  ],
- "updated": "2026-12-05T13:47:40.342231+01:00"
+ "updated": "2026-12-05T16:25:50.957119+01:00"
 }
