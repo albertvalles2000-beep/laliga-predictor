@@ -907,6 +907,96 @@
     "https://as.com/futbol/primera/de-frutos-se-alia-con-la-niebla-para-impulsar-al-rayo-f202612-n/"
    ],
    "registrado": "2026-12-05T20:44:06+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Levante",
+   "partido": "Rayo Vallecano - Levante",
+   "fecha": "2026-12-05",
+   "marcador": "2-1",
+   "clave": "lectura|Tiros de Rayo Vallecano ~17,4",
+   "categoria": "lectura",
+   "causa": "El Rayo tiró 24 veces con el 45 % del balón: 13 antes del 2-0 (57') y 11 después, seis de ellas a balón parado tras 10 córners. Iba por delante desde el 24', así que el marcador no explica el volumen.",
+   "previsible": "si",
+   "fuentes": [
+    "https://as.com/futbol/primera/de-frutos-se-alia-con-la-niebla-para-impulsar-al-rayo-f202612-n/"
+   ],
+   "registrado": "2026-12-05T22:20:37+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_Levante",
+   "partido": "Rayo Vallecano - Levante",
+   "fecha": "2026-12-05",
+   "marcador": "2-1",
+   "clave": "lectura|Posesión de Rayo Vallecano ~57 % (±8)",
+   "categoria": "marcador",
+   "causa": "El Rayo marcó en el 24' y jugó el resto por delante (2-0 en el 57'): acabó con el 45 % del balón y sacó dos remates al contragolpe. No hay posesión por tramos para medir cuánto se debe al marcador.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/rayo-vallecano/20261205/1004259545/rayo-mueve-mejor-levante-tinieblas-vallecas.html"
+   ],
+   "registrado": "2026-12-05T22:20:39+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Leganés",
+   "partido": "Real Sociedad B - Leganés",
+   "fecha": "2026-12-05",
+   "marcador": "2-0",
+   "clave": "lectura|Tiros de Leganés ~11,3",
+   "categoria": "hecho",
+   "causa": "Morata se retiró lesionado en el 20' con 0-0 y el Leganés acabó con 6 remates y ninguno a puerta, pese a dar 554 pases por 302.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/el-sanse-vuelve-a-sonreir-en-zubieta-y-mete-en-apuros-al-leganes-f202612-n/"
+   ],
+   "registrado": "2026-12-05T22:20:41+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Leganés",
+   "partido": "Real Sociedad B - Leganés",
+   "fecha": "2026-12-05",
+   "marcador": "2-0",
+   "clave": "lectura|Posesión de Real Sociedad B ~49 % (±8)",
+   "categoria": "marcador",
+   "causa": "El Sanse ganaba 2-0 al descanso (goles en el 20' y el 41') y se replegó en la segunda parte: 35 % del balón y 302 pases por 554 del Leganés.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-sociedad/20261205/1004259516/2-0-sanse-sale-descenso-solida-necesaria-victoria-sobre-leganes.html"
+   ],
+   "registrado": "2026-12-05T22:20:43+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Sabadell_Eibar",
+   "partido": "Sabadell - Eibar",
+   "fecha": "2026-12-05",
+   "marcador": "0-0",
+   "clave": "lectura|Posesión de Sabadell ~46 % (±8)",
+   "categoria": "planteamiento",
+   "causa": "Con 0-0 todo el partido, el Eibar se replegó cerca de su área y buscó el contragolpe; el Sabadell dio 487 pases por 296 y tuvo el 63 % del balón.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261205/1004259561/sabadell-vuelve-quedarse-premio.html"
+   ],
+   "registrado": "2026-12-05T22:20:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_RealOviedo",
+   "partido": "Andorra - Real Oviedo",
+   "fecha": "2026-12-05",
+   "marcador": "1-0",
+   "clave": "lectura|Posesión de Andorra ~56 % (±8)",
+   "categoria": "marcador",
+   "causa": "El Andorra marcó en el 23' y jugó el resto por delante: cambio para proteger el 1-0 en el 62' y tramo final defendiendo su área. El Oviedo dio 476 pases por 297 y el Andorra acabó con el 38 % del balón.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/andorra/20261205/1004259616/andorra-resucita-costa-oviedo-raul.html"
+   ],
+   "registrado": "2026-12-05T22:20:46+00:00"
   }
  ]
 }
