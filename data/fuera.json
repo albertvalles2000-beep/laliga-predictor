@@ -1406,6 +1406,169 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-06T22:38:27+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Granada",
+   "partido": "Sporting Gijón - Granada",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Sporting remató 19 veces y 6 a puerta sin marcar: Alberto Flores hizo seis paradas y Jorge Sáenz dio en el larguero en el 25'. La roja a Guillamón llegó en el 90+5 y no influyó.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/alberto-mantiene-vivo-al-granada-y-evita-la-derrota-en-el-molinon-quini-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:38:55+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Granada",
+   "partido": "Sporting Gijón - Granada",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Tiros de Granada ~11,5",
+   "categoria": "planteamiento",
+   "causa": "El Granada salió a dejar su portería a cero y se replegó cerca de su área con 0-0 todo el partido: 4 remates, ninguno a puerta, y 33 despejes. Su único acercamiento fue una falta de Gumbau antes del descanso.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/alberto-mantiene-vivo-al-granada-y-evita-la-derrota-en-el-molinon-quini-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:38:57+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Granada",
+   "partido": "Sporting Gijón - Granada",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|4",
+   "categoria": "planteamiento",
+   "causa": "El Granada renunció al ataque para proteger el empate y remató 4 veces cuando se le pedían al menos 10; en el último cuarto de hora se metió en su área y solo tuvo algún amago de contra.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261206/1004259995/0-0-sporting-insiste-no-pasa-empate-granada.html"
+   ],
+   "registrado": "2026-12-06T22:38:58+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Granada",
+   "partido": "Sporting Gijón - Granada",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|6",
+   "categoria": "planteamiento",
+   "causa": "No marcó ninguno: el Granada, replegado todo el partido, acabó sin un tiro a puerta en 4 remates, y el Sporting no convirtió ninguno de sus 6 tiros a puerta ante Alberto Flores.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/alberto-mantiene-vivo-al-granada-y-evita-la-derrota-en-el-molinon-quini-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:00+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Ceuta tira tanto o más que Albacete",
+   "categoria": "lectura",
+   "causa": "Con 0-0 todo el partido, el Albacete mandó en la primera parte (cinco de las siete paradas de Pedro López llegaron antes del descanso) y el Ceuta no remató hasta cerca del 39; acabó 7-13 en tiros y 1-7 a puerta.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:07+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Tiros de Ceuta ~17,1",
+   "categoria": "lectura",
+   "causa": "Siete remates y uno a puerta con 0-0 todo el partido, sin Escobar (lesionado, su delantero con más tiros por partido) y con un 73 % de acierto en el pase frente al 82 % habitual; en Granada, la jornada anterior y también sin él, ya se había quedado en 8.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:09+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Posesión de Ceuta ~56 % (±8)",
+   "categoria": "lectura",
+   "causa": "El Albacete, con 3-4-2-1 y marcas casi al hombre según Lobera, tuvo el 55,5 % con 0-0 todo el partido; con ese dibujo ya había tenido el 51 % ante el Celta B y el 60 % en Burgos, aunque su media rondaba el 44 %.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/sergio-lobera-punto-a-punto-no-nos-da-y-mas-en-casa-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:10+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|1",
+   "categoria": "lectura",
+   "causa": "El Ceuta tuvo el 44,5 % sin que nadie fuera por delante: el Albacete no se replegó y dio 423 pases por 327 del Ceuta; la previa contaba el riesgo de menos balón solo como un repliegue local.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/sergio-lobera-punto-a-punto-no-nos-da-y-mas-en-casa-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:11+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|2",
+   "categoria": "lectura",
+   "causa": "Siete remates con 0-0 todo el partido: el primero, un cabezazo de Lapeña cerca del 39, y solo uno a puerta, el de Anuar en el 67; Sadik, el nueve sin el lesionado Escobar, tiró dos veces y ninguna entre los tres palos.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:13+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "Jugó 60 minutos, como en sus tres titularidades anteriores (entre 59 y 63), y recibió una falta; el Ceuta hizo 18 y cuatro fueron sobre Neva; sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-06T22:39:14+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "El Albacete remató 13 veces y 7 a puerta, todas paradas por Pedro López, y Roberto González falló un mano a mano en el 36.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:39:15+00:00"
   }
  ]
 }
