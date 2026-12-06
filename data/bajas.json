@@ -1,21 +1,5 @@
 [
   {
-    "equipo": "Athletic Club",
-    "jugador": "Vivian",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03",
-    "fuente": "https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html"
-  },
-  {
-    "equipo": "Real Madrid",
-    "jugador": "Rodrygo",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-03",
-    "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html"
-  },
-  {
     "equipo": "Real Betis",
     "jugador": "Giovani Lo Celso",
     "pos": "MED",
