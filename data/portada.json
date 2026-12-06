@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Osasuna",
-   "away": "Elche",
-   "mid": "2026-27_Osasuna_Elche",
-   "sid": "p-2026-27-osasuna-elche",
-   "ko": "2026-12-06 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.4717447490656686,
-    0.26308437515847216,
-    0.2651708757758592
-   ]
-  },
-  {
    "home": "Athletic Club",
    "away": "Real Madrid",
    "mid": "2026-27_AthleticClub_RealMadrid",
@@ -77,6 +64,22 @@
     0.6500287114246863,
     0.20669471460076277,
     0.143276573974551
+   ]
+  },
+  {
+   "home": "Osasuna",
+   "away": "Elche",
+   "mid": "2026-27_Osasuna_Elche",
+   "sid": "p-2026-27-osasuna-elche-final",
+   "ko": "2026-12-06 14:00:00+01:00",
+   "score": [
+    2,
+    0
+   ],
+   "p": [
+    0.4717447490656686,
+    0.26308437515847216,
+    0.2651708757758592
    ]
   },
   {
@@ -477,17 +480,17 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_Osasuna_Elche",
-  "home": "Osasuna",
-  "away": "Elche",
-  "label": "Empate no válido: Osasuna",
-  "prob": 0.6401611435055625,
-  "fair": 1.5621066822705567,
-  "odds": 1.5130114586433352,
+  "mid": "2026-27_AthleticClub_RealMadrid",
+  "home": "Athletic Club",
+  "away": "Real Madrid",
+  "label": "Hándicap Athletic Club +1,5",
+  "prob": 0.634084327213401,
+  "fair": 1.5770773019965372,
+  "odds": 1.5268192085847732,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-osasuna-elche",
-  "porque": "Osasuna parte como favorito: gana en el 47 % de nuestras simulaciones y el Elche, en el 27 %. Si hay empate, se devuelve lo apostado.",
+  "sid": "p-2026-27-athleticclub-realmadrid",
+  "porque": "El Madrid parte como favorito: gana en el 61 % de nuestras simulaciones y el Athletic, en el 19 %.",
   "nivel": ""
  },
  "apuestas": {
@@ -509,7 +512,7 @@
    "md": 15,
    "n": 10,
    "w": 4,
-   "pend": 5
+   "pend": 4
   }
  },
  "table": [
@@ -594,6 +597,14 @@
    "form": "GGEPG"
   },
   {
+   "team": "Osasuna",
+   "pj": 15,
+   "pts": 19,
+   "dg": -8,
+   "gf": 16,
+   "form": "PEGEG"
+  },
+  {
    "team": "Deportivo",
    "pj": 15,
    "pts": 18,
@@ -616,14 +627,6 @@
    "dg": 0,
    "gf": 16,
    "form": "GEGEE"
-  },
-  {
-   "team": "Osasuna",
-   "pj": 14,
-   "pts": 16,
-   "dg": -10,
-   "gf": 14,
-   "form": "PPEGE"
   },
   {
    "team": "Celta de Vigo",
@@ -659,11 +662,11 @@
   },
   {
    "team": "Elche",
-   "pj": 14,
+   "pj": 15,
    "pts": 11,
-   "dg": -7,
+   "dg": -9,
    "gf": 17,
-   "form": "GPPEP"
+   "form": "PPEPP"
   },
   {
    "team": "Málaga",
@@ -718,11 +721,11 @@
   {
    "player": "Ante Budimir",
    "team": "Osasuna",
-   "goals": 9,
+   "goals": 10,
    "assists": 0,
-   "pj": 14,
-   "shots": 38,
-   "mpg": 122,
+   "pj": 15,
+   "shots": 40,
+   "mpg": 118,
    "pid": "207288"
   }
  ],
@@ -746,5 +749,5 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-06T15:43:44.343983+01:00"
+ "updated": "2026-12-06T16:34:53.872400+01:00"
 }

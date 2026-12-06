@@ -14,7 +14,7 @@ import urllib.parse
 import numpy as np
 import pandas as pd
 
-from . import config, crests
+from . import config, crests, nombres
 
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
 FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
@@ -130,6 +130,7 @@ def build() -> str:
         except Exception:
             p = None
         done.append({"lg": "f", "home": x.home, "away": x.away, "ko": x.date, "score": [int(x.hg), int(x.ag)], "p": p, "href": _url("f", f"f-{x.id}")})
+    up_todos = list(up)
     up = sorted([x for x in up if x["ko"] >= now - pd.Timedelta(hours=2)], key=lambda x: x["ko"])
     done = sorted(done, key=lambda x: x["ko"], reverse=True)
     up_lg = {lg: [x for x in up if x["lg"] == lg][:8] for lg in ("1", "2", "f")}
@@ -373,6 +374,27 @@ def build() -> str:
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
+    # ---------- hoy: los partidos del día; el navegador decide cuáles son «hoy» al abrir la página ----------
+    def hoy_item(x):
+        k, g = x["ko"], x.get("score")
+        centro = (f"<b class='hy-s'>{g[0]}<i>-</i>{g[1]}</b>" if g else
+                  f"<span class='hy-c'><b class='hy-h'>{k:%H:%M}</b><em class='hy-e live' hidden></em></span>")
+        ko = "" if g else f" data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}'"
+        return (f"<a class='hy' href='{e(x['href'])}' target='_top' data-hoy='{k:%Y-%m-%d}'{ko}>"
+                f"<span class='hy-l'>{ {'1': '1.ª', '2': '2.ª', 'f': 'F'}[x['lg']] }</span>"
+                f"<span class='hy-t'><span class='hy-n'>{e(nombres.corto(x['home']))}</span>{crests.img(x['home'], 22)}</span>{centro}"
+                f"<span class='hy-t hy-a'>{crests.img(x['away'], 22)}<span class='hy-n'>{e(nombres.corto(x['away']))}</span></span></a>")
+    d0 = now.normalize()
+    hoy_xs, vistos = [], set()
+    for x in sorted(up_todos + done, key=lambda x: x["ko"]):
+        clave = (x["lg"], x["home"], x["away"], f"{x['ko']:%Y-%m-%d}")
+        if abs((x["ko"].normalize() - d0).days) > 1 or not (x["ko"].hour or x["ko"].minute) or clave in vistos:
+            continue
+        vistos.add(clave)
+        hoy_xs.append(x)
+    hoy_html = (f"<section class='hoy' id='hoy' hidden><h2 class='hoy-h'>Hoy</h2><div class='hys'>{''.join(hoy_item(x) for x in hoy_xs)}</div></section>"
+                if hoy_xs else "")
+
     # ---------- las crónicas: la primera frase del resultado de cada crónica propia ----------
     def entradilla(lg, mid):
         f = config.ROOT / "data" / ("segunda/cronicas" if lg == "2" else "cronicas") / f"{mid}.json"
@@ -467,6 +489,7 @@ def build() -> str:
 {ticker}
 <div class="stage">{PITCH_SVG}<div class="stage-in">
   {mast}
+  {hoy_html}
   <div class="pt-top">
   <section class="pt-hero">
     <div class="pt-hl">{hero}</div>
@@ -490,7 +513,7 @@ def build() -> str:
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
-{RELDATE_JS}{CRL_JS}{REL_JS}"""
+{RELDATE_JS}{CRL_JS}{REL_JS}{HOY_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
     from . import fotos
@@ -515,6 +538,24 @@ PITCH_SVG = ("<svg class='mast-pitch' viewBox='0 0 420 240' aria-hidden='true'><
              "<circle cx='210' cy='120' r='3' fill='currentColor'/><rect x='10' y='62' width='64' height='116'/><rect x='10' y='94' width='22' height='52'/>"
              "<rect x='346' y='62' width='64' height='116'/><rect x='388' y='94' width='22' height='52'/>"
              "<path d='M74 92 A30 30 0 0 1 74 148'/><path d='M346 92 A30 30 0 0 0 346 148'/></g></svg>")
+
+# la banda «Hoy»: solo los partidos del día en que se abre la página, con «En juego» si ya han empezado
+HOY_JS = """
+<script>
+(() => {
+  const d = new Date(), now = Date.now();
+  const today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  let n = 0;
+  document.querySelectorAll("[data-hoy]").forEach(a => {
+    const on = a.dataset.hoy === today; a.hidden = !on; if (!on) return; n++;
+    const t = Date.parse(a.dataset.ko || ""), em = a.querySelector(".live");
+    if (!em || isNaN(t) || now < t) return;
+    const juego = now < t + 135 * 60000;
+    em.textContent = juego ? "En juego" : "Falta el resultado"; em.hidden = false; a.classList.toggle("on", juego);
+  });
+  const s = document.getElementById("hoy"); if (s) s.hidden = !n;
+})();
+</script>"""
 
 # «hace 3 h», «ayer»… en las noticias
 REL_JS = """
@@ -620,6 +661,23 @@ PCSS = """
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
 .tl-a { position: relative; font-size: 13px; opacity: .92; }
+.hoy { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; background: rgba(255,255,255,.05); border: 1px solid rgba(140,196,245,.18); }
+.hoy-h { margin: 0; display: flex; align-items: center; padding: 0 16px; background: var(--sky); color: #07111b; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .1em; }
+.hys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; }
+.hy { display: grid; grid-template-columns: 24px minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; gap: 8px; min-height: 42px; padding: 5px 12px; color: #fff; text-decoration: none;
+  border-top: 1px solid rgba(255,255,255,.08); border-left: 1px solid rgba(255,255,255,.08); margin: -1px 0 0 -1px; font: 500 13px var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.hy:hover { background: rgba(255,255,255,.07); }
+.hy-l { font: 700 10.5px var(--display); color: var(--sky); border: 1px solid rgba(140,196,245,.4); text-align: center; padding: 1px 0; letter-spacing: 0; text-transform: none; }
+.hy-t { display: flex; align-items: center; justify-content: flex-end; gap: 7px; min-width: 0; } .hy-a { justify-content: flex-start; }
+.hy-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hy-t img, .hy-t svg { flex: none; }
+.hy-s, .hy-h { text-align: center; font: 700 15px var(--display); background: rgba(255,255,255,.10); padding: 2px 0; } .hy-s i { font-style: normal; margin: 0 3px; color: var(--sky); }
+.hy-h { background: none; color: #dbe7f2; font-weight: 500; }
+.hy-c { display: grid; justify-items: center; gap: 1px; } .hy-c .hy-h { padding: 0; line-height: 1.1; }
+.hy-e { font: 700 9.5px/1.1 var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: #9fb2c4; text-align: center; }
+.hy.on .hy-e { color: #ffd24a; } .hy.on .hy-h { color: #ffd24a; }
+@media (max-width: 1000px) { .hys { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .hoy { grid-template-columns: 1fr; } .hoy-h { padding: 7px 12px; font-size: 12.5px; } .hys { grid-template-columns: 1fr; } .hy { padding: 5px 10px; font-size: 13px; } }
 .krs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .krm { margin-top: 8px; } .krm .krs { margin-top: 8px; }
 .kr { display: grid; gap: 8px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0; }
