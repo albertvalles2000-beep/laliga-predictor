@@ -3312,8 +3312,8 @@
     "local": "Athletic Club",
     "visitante": "Real Madrid",
     "goles": [
-     0,
-     0
+     1,
+     1
     ],
     "final": false
    },
@@ -3343,7 +3343,7 @@
     "local": "Castellón",
     "visitante": "Almería",
     "goles": [
-     0,
+     1,
      0
     ],
     "final": false
