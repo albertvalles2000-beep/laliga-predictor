@@ -231,6 +231,15 @@ TEAM_CITY = {
 }
 
 
+PAIS_ISO = {"spain": "ES", "españa": "ES", "andorra": "AD", "england": "GB", "scotland": "GB", "wales": "GB", "northern ireland": "GB",
+            "germany": "DE", "france": "FR", "italy": "IT", "portugal": "PT", "netherlands": "NL", "belgium": "BE", "switzerland": "CH",
+            "austria": "AT", "greece": "GR", "turkey": "TR", "türkiye": "TR", "denmark": "DK", "sweden": "SE", "norway": "NO",
+            "poland": "PL", "czechia": "CZ", "czech republic": "CZ", "croatia": "HR", "serbia": "RS", "ukraine": "UA", "russia": "RU",
+            "romania": "RO", "hungary": "HU", "bulgaria": "BG", "cyprus": "CY", "israel": "IL", "azerbaijan": "AZ", "kazakhstan": "KZ",
+            "slovakia": "SK", "slovenia": "SI", "ireland": "IE", "republic of ireland": "IE", "finland": "FI", "monaco": "MC",
+            "usa": "US", "united states": "US", "saudi arabia": "SA", "morocco": "MA"}
+
+
 def geocode(city, country=None) -> tuple[float, float] | None:
     if not isinstance(city, str) or not city.strip():
         return None
@@ -240,8 +249,15 @@ def geocode(city, country=None) -> tuple[float, float] | None:
              f"geo_{key}.json", None, pause=0.2)
     res = (d or {}).get("results") or []
     if country:
-        pref = [r for r in res if (r.get("country") or "").lower().startswith(country.lower()[:4])]
-        res = pref or res
+        code = PAIS_ISO.get(country.strip().lower())
+        if code:
+            # ESPN da el país en inglés («Spain») y el buscador responde en español: se compara el código del país.
+            # Antes no coincidía nunca y Córdoba, León, Mérida, Cartagena o Zamora salían en América (6/12/2026).
+            ok = {code, "AD"} if code == "ES" else {code}
+            res = [r for r in res if r.get("country_code") in ok]      # sin coincidencia: desconocida, no otro continente
+        else:
+            pref = [r for r in res if (r.get("country") or "").lower().startswith(country.lower()[:4])]
+            res = pref or res
     if not res:
         return None
     return float(res[0]["latitude"]), float(res[0]["longitude"])
