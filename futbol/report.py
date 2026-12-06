@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -684,11 +685,11 @@ a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
 .st-more { margin-top: 8px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); padding: 7px 14px; font: 700 12.5px var(--display); text-transform: uppercase; cursor: pointer; }
-@media (max-width: 960px) { .st-kpis div + div { border-left: 0; border-top: 1px solid var(--line); } .sortt td.tm, .sortt th:nth-child(3) { display: none; } }
+@media (max-width: 960px) { .st-kpis div + div { border-left: 0; border-top: 1px solid var(--line); } .sortt td.tm, .sortt:has(td.tm) th:nth-child(3) { display: none; } }
 .ph-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; background: var(--surface); border: 1px solid var(--line); }
 .ph-hero.noside { grid-template-columns: 1fr; }
 .ph-hero.lnk { cursor: pointer; } .ph-hero.lnk:hover .ph-img { filter: brightness(1.06); }
-.ph-img { position: relative; min-height: 270px; background-size: cover !important; background-position: center !important; color: #fff; display: grid; }
+.ph-img { position: relative; min-height: 270px; background-size: var(--bs, cover) !important; background-position: var(--bp, center) !important; color: #fff; display: grid; }
 .ph-hero.big .ph-img { min-height: 380px; }
 .ph-ov { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr auto; align-items: center; padding: 16px 20px 30px; gap: 8px; }
 .ph-lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
@@ -3788,7 +3789,7 @@ combinacionganadora.com (quiniela). Noticias: titular y enlace a cada medio; el 
 de LaLiga en YouTube. {MARCAS} Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.</p></div>
 <div><h4>Privacidad</h4><p>Estas páginas no usan cookies propias, analítica ni publicidad, y no piden datos personales. Están alojadas en
 claude.ai (Anthropic), que trata los datos de acceso según su propia política de privacidad. Si en la Quiniela guardas tus signos o subes la
-foto o el texto de un boleto, se guarda en la propia página para analizarlo y lo puede ver quien tenga acceso a ella: no incluyas datos
+foto o el texto de tu quiniela, se guarda en la propia página para analizarlo y lo puede ver quien tenga acceso a ella: no incluyas datos
 personales. Para borrar algo, {borrar}.</p></div>
 <div class="lg-anx"><h4>Anexo: créditos de esta página</h4>{anexo}</div>
 <p class="lg-d">Última revisión: {LEGAL_REVISION}.</p></div></details>"""
@@ -3811,17 +3812,17 @@ DYN_JS = r"""<script>
       el.style.transition = "width .8s cubic-bezier(.22,.8,.24,1)";
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.width = el.dataset.w; }));
     } else if (el.dataset.n) {
-      const fin = el.dataset.n, [ent, dec = ""] = fin.split(","), tgt = parseFloat(ent + "." + (dec || "0")), d = dec.length;
+      const fin = el.dataset.n, mil = fin.includes("."), [ent, dec = ""] = fin.replace(/\./g, "").split(","), tgt = parseFloat(ent + "." + (dec || "0")), d = dec.length;
       const suf = el.dataset.s || "", t0 = performance.now(), T = 700;
       const step = t => { const k = Math.min(1, (t - t0) / T), v = tgt * (1 - Math.pow(1 - k, 3));
-        el.textContent = (d ? v.toFixed(d).replace(".", ",") : Math.round(v)) + suf; if (k < 1) requestAnimationFrame(step); else el.textContent = fin + suf; };
+        el.textContent = (d ? v.toFixed(d).replace(".", ",") : mil ? String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ".") : Math.round(v)) + suf; if (k < 1) requestAnimationFrame(step); else el.textContent = fin + suf; };
       requestAnimationFrame(step);
     }
   }), {threshold: 0.2});
   bars.forEach(el => { el.dataset.w = el.style.width; el.style.width = "0"; io.observe(el); });
-  document.querySelectorAll(".stat .v, .qa-s b, .np-m b, .pk-p, .tl-b, .hdr").forEach(el => {
+  document.querySelectorAll(".stat .v, .qa-s b, .np-m b, .pk-p, .tl-b, .hdr, .mast-n b").forEach(el => {
     if (el.children.length) return;
-    const m = (el.textContent || "").trim().match(/^(\d{1,4}(?:,\d{1,2})?)(\s?%)?$/);
+    const m = (el.textContent || "").trim().match(/^(\d{1,3}(?:\.\d{3})+|\d{1,4}(?:,\d{1,2})?)(\s?%)?$/);
     if (!m || m[1] === "0") return;
     el.dataset.n = m[1]; el.dataset.s = m[2] || ""; io.observe(el);
   });
@@ -3844,7 +3845,7 @@ def fotos_credits() -> str:
     if not c:
         return ""
     return "Fotos de estadios (Wikimedia Commons): " + "; ".join(
-        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic'])})" for t, v in sorted(c.items())) + "."
+        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic']).replace('.', '&#46;')})" for t, v in sorted(c.items())) + "."
 
 
 def prob_strip(home: str, away: str, p) -> str:
@@ -3855,13 +3856,18 @@ def prob_strip(home: str, away: str, p) -> str:
     return f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
 
 
+# Fotos que necesitan otro encuadre: la del Metropolitano enseña el videomarcador con «2 FINAL 0» de otro partido y, sobre
+# un partido sin jugar, parecía el resultado. Se amplía y se ancla abajo para dejarlo fuera.
+ENCUADRE = {"Atlético de Madrid": "--bs:auto, 150% auto;--bp:center, center 90%;"}
+
+
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
                link: bool = False, big: bool = False, probs=None) -> str:
     """Cabecera de partido sobre la foto real del estadio del local (o el color de su equipación si no hay foto)."""
     from . import crests, fotos
     cred = fotos.load().get(home)
     kb = crests.kit(home)[0]
-    bg = (f"background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
+    bg = (f"{ENCUADRE.get(home, '')}background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
           else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
     credit = (f"<a class='ph-cred' href='{e(cred['url'])}' target='_blank' rel='noopener'>Foto: {e(cred['autor'])} · {e(cred['lic'])}</a>" if cred else "")
     st = fotos.name(home)
@@ -3892,6 +3898,9 @@ def best_bet(match_ids: list) -> dict | None:
             "porque": _porque_apuesta(l["market"], l["outcome"], h, a, cm), "nivel": nivel_p(x["prob"])}
 
 
+_re_hcp = re.compile(r"HCP_([LV])([+-])(\d)\.5$")
+
+
 def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
     """Una frase corta con el motivo de la apuesta de la jornada (el usuario no quiere más explicación, 6/12/2026)."""
     if cm is None or not len(cm):
@@ -3899,11 +3908,26 @@ def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
     d = {(m, o): v for m, o, v in zip(cm.market, cm.outcome, cm.prob)}
     p1, px, p2 = (float(d.get(("1X2", k), np.nan)) for k in ("1", "X", "2"))
     El = lambda t: nombres.el(t, True)
+    Al = lambda t: (lambda x: x[:1].upper() + x[1:])(nombres.al(t))
     fam = market.split("_")[0] if not market.startswith(("L_TOT", "V_TOT")) else "TOT"
     if market in ("1X2", "DOBLE", "DNB", "MARGEN") or fam in ("HCP", "GANA", "WTN", "CS"):
         if p1 != p1:
             return ""
         fav, pf = (h, p1) if p1 >= p2 else (a, p2)
+        # si la apuesta va con el que no es favorito (hándicap a favor o doble oportunidad), el motivo habla de él:
+        # «El Sevilla gana en el 65 %» debajo de «Hándicap Málaga +1,5» parecía decir lo contrario
+        otro = a if fav == h else h
+        mm = _re_hcp.match(market)
+        if mm:
+            eq = h if mm.group(1) == "L" else a
+            rival = a if eq == h else h
+            # «+1,5 sí» protege a ese equipo; «-1,5 no» protege a su rival; en los dos casos le vale perder por n
+            protegido = eq if (mm.group(2), outcome) == ("+", "sí") else rival if (mm.group(2), outcome) == ("-", "no") else None
+            if protegido == otro:
+                n = int(mm.group(3))
+                return f"{Al(otro)} le vale perder por {('un gol', 'dos goles', 'tres goles')[min(n, 3) - 1]}."
+        if market == "DOBLE" and ((outcome == "1X" and otro == h) or (outcome == "X2" and otro == a)):
+            return f"{Al(otro)} le vale el empate."
         return f"{El(fav)} gana en el {100 * pf:.0f}\u00a0% de nuestras simulaciones."
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"
@@ -3966,27 +3990,14 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
         head = "Los favoritos no perdonan"
     else:
         head = "Jornada sin sobresaltos"
-    if seg_all and fav_d > -1:
-        head += " y pleno en las apuestas seguras"
-    elif seg_all:
-        head += ", pero las apuestas seguras salieron todas"
+    # sin recuentos nuestros en las páginas públicas (6/12/2026): ni «n de m» de aciertos ni cómo salieron las apuestas;
+    # el balance completo de cada jornada se sigue en Interno
     lead = []
     if held:
         lead.append(f"{' y '.join(held[:2])} cumpli{'eron' if len(held[:2]) > 1 else 'ó'} como favorito")
     if fell:
         lead.append(f"{', '.join(fell[:-1]) + ' y ' + fell[-1] if len(fell) > 1 else fell[0]} se dej{'aron' if len(fell) > 1 else 'ó'} los puntos que le{'s' if len(fell) > 1 else ''} dábamos")
     lead = ("; ".join(lead) + ". ") if lead else ""
-    lead += f"De nuestras {S['tesis_n']} previsiones concretas (goles, tarjetas, córners…), se cumplieron {S['tesis_ok']}." if S["tesis_n"] else ""
-    nums = [("Ganó el favorito", S["fav_ok"], S["partidos"], S["fav_exp"]), ("Previsiones concretas", S["tesis_ok"], S["tesis_n"], S["tesis_exp"]),
-            ("La recomendada", S["seguros_ok"], S["seguros_n"], S["seguros_exp"]), ("Con más cuota", S["combos_ok"], S["combos_n"], S["combos_exp"])]
-    meters = ""
-    for lab, ok, n, ex in nums:
-        if not n:
-            continue
-        st = "up" if ok - ex >= 1 else ("down" if ex - ok >= 1 else "eq")
-        meters += (f"<div class='np-m'><span>{e(lab)}</span><b>{ok}<small>/{n}</small></b>"
-                   f"<div class='mb {st}'><span style='width:{100 * ok / n:.0f}%'></span><em style='left:{min(100, 100 * ex / n):.0f}%'></em></div>"
-                   f"<small>esperábamos {str(round(ex, 1)).replace('.', ',')}</small></div>")
     from . import crests
     chips = []
     for x in J.get("done", []):
@@ -4001,9 +4012,8 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
                           f"<span class='np-cb'><i style='width:{100 * pr:.0f}%'></i></span><small>le dábamos un {pct(pr)}</small></a>"))
     chips_html = "".join(c for _, c in sorted(chips, key=lambda t: t[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
-            f"<div class='np-ms'>{meters}</div>"
             + (f"<h4 class='an-h'>Cuánto esperábamos cada resultado <span class='nd'>· de la sorpresa a lo previsto</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
-            + "<p class='np-foot'>La barra es lo que salió y la raya, lo que esperábamos con nuestras probabilidades. Solo cuentan los pronósticos publicados antes de cada partido.</p></article>")
+            + "</article>")
 
 
 _PIDS: dict = {}
@@ -4976,7 +4986,8 @@ de lo que reconocen nuestros márgenes.</p>
 def lessons_html(r) -> str:
     from . import analyst
     tag = f"{r.home} - {r.away}"
-    ls = [l.split(": ", 1)[1] if ": " in l else l for l in analyst.lessons(200) if tag in l.split(": ", 1)[0]]
+    # las lecciones de método («[interno]»: cómo sellamos, cómo revisamos) se leen antes de cada previa pero no se publican
+    ls = [l.split(": ", 1)[1] if ": " in l else l for l in analyst.lessons(200) if tag in l.split(": ", 1)[0] and "[interno]" not in l]
     if not ls:
         return ""
     return ("<div class='panel'><h3>Lo que hemos aprendido</h3><ul class='news'>"
@@ -5332,7 +5343,7 @@ RELDATE_JS = r"""<script>
   document.querySelectorAll("a.fx[data-ko]").forEach(a => {
     const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
     if (!em || isNaN(t) || now < t) return;
-    em.textContent = now < t + 135 * 60000 ? "En juego" : "Falta el resultado";
+    em.textContent = now < t + 135 * 60000 ? "En juego" : "Terminado";
     em.hidden = false;
   });
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -5845,12 +5856,6 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         pd.to_numeric(target.matchday, errors="coerce"))   # la jornada de hoy (en Segunda se reestima al ingerir)
     c_a = [(str(int((_md_hoy == cur_md).sum())), "partidos por jugar en la jornada"),
            (str(n_sel), "mercados calculados en cada partido")]
-    try:
-        vv = recap.rec_balance(matches)["vivo"]
-        if vv["n"] >= 30:
-            c_a.insert(0, (f"{round(100 * vv['w'] / vv['n'])}<small>%</small>", "de acierto en las apuestas recomendadas"))
-    except Exception:
-        pass
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a)
     c_t = []
     _pv = lambda v: ("&gt;99" if v >= 0.995 else f"{100 * v:.0f}") + "<small>%</small>"   # nunca un 100 % que no es seguro

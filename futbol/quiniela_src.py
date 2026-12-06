@@ -95,16 +95,20 @@ def fetch(verbose: bool = True) -> list[dict]:
         if i == n_base:
             # el selector de fechas ya trae la próxima jornada (la del domingo mientras se juega la del miércoles). Se leen
             # las de la última semana que falten y solo la PRÓXIMA por jugar: más adelante la página trae cruces de relleno.
-            fechas = sorted(f for f in vistas if f not in saved and _dt.date.fromisoformat(f) >= today - _dt.timedelta(days=7))
-            pasadas = [f for f in fechas if _dt.date.fromisoformat(f) < today]
-            futuras = [f for f in fechas if _dt.date.fromisoformat(f) >= today][:1]
+            # La próxima se elige entre TODAS las fechas, guardadas o no, y se vuelve a leer siempre: el 4/12 la del 6 ya
+            # estaba guardada, «la próxima sin guardar» resultó ser la del 9 y se guardó con cruces de relleno
+            # («Roma Femenino – Sporting Gijón», «Real Sociedad – 1»), que luego nunca se volvían a leer.
+            recientes = sorted(f for f in vistas if _dt.date.fromisoformat(f) >= today - _dt.timedelta(days=7))
+            pasadas = [f for f in recientes if _dt.date.fromisoformat(f) < today and f not in saved]
+            futuras = [f for f in recientes if _dt.date.fromisoformat(f) >= today][:1]
             urls += [f"{URL}{f}/" for f in pasadas + futuras if f"{URL}{f}/" not in urls]
     if not new:
         if verbose:
             print(f"[quiniela] no se pudo leer la lista oficial: {errs}")
         return sorted(saved.values(), key=lambda j: j["fecha"])
     # fuera las jornadas sin cruces de verdad (la página pone «?» mientras no se conocen)
-    new = [j for j in new if j.get("partidos") and not any("?" in (x["local"] + x["visitante"]) for x in j["partidos"])]
+    new = [j for j in new if j.get("partidos") and not any("?" in (x["local"] + x["visitante"]) for x in j["partidos"])
+           and not _relleno(j["partidos"])]
     for j in new:
         old = saved.get(j["fecha"])
         # no perder resultados ya guardados si una página trae la jornada con menos datos
@@ -118,9 +122,34 @@ def fetch(verbose: bool = True) -> list[dict]:
     return sorted(saved.values(), key=lambda j: j["fecha"])
 
 
+def _relleno(partidos: list[dict]) -> bool:
+    """Cruces de relleno de una jornada sin publicar: un equipo repetido o un «equipo» que es un número."""
+    eq = [x[k] for x in partidos for k in ("local", "visitante")]
+    return len(set(eq)) < len(eq) or any(str(t).strip().isdigit() for t in eq)
+
+
+# Clubes que solo salen en noches europeas: si la jornada trae tres o más, un «Sporting» contra un rival de fuera es el
+# de Portugal, no el de Gijón (salía «Sporting Gijón 3-1 Galatasaray» con el escudo del de Gijón).
+EUROPEOS = {"PSG", "Liverpool", "Arsenal", "Manchester City", "Manch. United", "B. Dortmund", "Bayern", "Inter De Milán", "Juventus",
+            "Milan", "Nápoles", "Roma", "Porto", "Benfica", "PSV", "Ajax", "Galatasaray", "Chelsea", "Tottenham", "Aston Villa",
+            "Leipzig", "Brujas", "Lens", "Marseille", "Olympique de Marsella", "Newcastle", "Leverkusen", "Atalanta", "Celtic", "Feyenoord"}
+
+
+def _sporting(partidos: list[dict]) -> None:
+    from .teams import KNOWN
+    eq = {x[k] for x in partidos for k in ("local", "visitante")}
+    if len(eq & EUROPEOS) < 3:
+        return
+    for x in partidos:
+        for yo, rival in (("local", "visitante"), ("visitante", "local")):
+            if x[yo] == "Sporting Gijón" and x[rival] not in KNOWN:
+                x[yo] = "Sporting"
+
+
 def load() -> dict:
     d = json.loads(OUT.read_text()) if OUT.exists() else {}
     for j in d.values():
         for x in j["partidos"]:
             x["local"], x["visitante"] = ALIAS.get(x["local"], x["local"]), ALIAS.get(x["visitante"], x["visitante"])
+        _sporting(j["partidos"])
     return d

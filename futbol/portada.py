@@ -80,6 +80,16 @@ def _ligaf():
     return ligaf, df, cr, st
 
 
+def _fondo_oscuro(c: str, alt: str) -> str:
+    """El color del club si aguanta texto blanco encima; si es claro (Tenerife, Madrid…), el de la liga."""
+    try:
+        r, g, b = (int(c.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        lin = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        return c if 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) < 0.35 else alt
+    except Exception:
+        return alt
+
+
 def build() -> str:
     from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, site_footer, es_decimals
     from .report_quiniela import _q_jornadas
@@ -163,6 +173,8 @@ def build() -> str:
         w = 0 if g[0] > g[1] else (2 if g[1] > g[0] else 1)
         k = x["ko"]
         dia = _day_label(k).split(" de ")[0]
+        if (now - k).days > 6:      # «Lunes 23» sin mes confunde cuando el partido es de hace semanas
+            dia = f"{k.day} de {_day_label(k).split(' de ')[-1]}"
         p = x.get("p")
         pron = ""
         if p:
@@ -224,7 +236,7 @@ def build() -> str:
                           + "".join(f"<i class='{'on' if r['real'] == k else ''}'>{k}</i>" for k in "1X2") + "</span>")
             fecha = _day_label(pd.Timestamp(j["fecha"]))
             quin = (f"<a class='quin' href='{e(_url('q'))}' target='_top'><div class='quin-h'><b>La Quiniela</b><span>{e(fecha)}</span></div>"
-                    f"<div class='quin-g'>{cells}</div><div class='quin-f'><span class='qf-n'><b>{jug}</b>/14 partidos con resultado</span>"
+                    f"<div class='quin-g'>{cells}</div><div class='quin-f'><span class='qf-n'>{('<b>' + str(jug) + '</b> de 14 partidos terminados') if jug else 'Los 14 partidos, por jugar'}</span>"
                     f"<span>Ver la quiniela →</span></div></a>")
     except Exception:
         pass
@@ -234,29 +246,27 @@ def build() -> str:
         t = (P.get("table") or [None])[0]
         return t
     tiles = []
-    for lg, P, hook in (("1", P1, "Jornada {md} · apuestas, fichas y estadísticas"), ("2", P2, "Jornada {md} · pronósticos para la quiniela")):
+    for lg, P, hook in (("1", P1, "Jornada {md} · apuestas, fichas y estadísticas"), ("2", P2, "Jornada {md} · fichas, apuestas y clasificación")):
         t = lead(P)
         pend = sum(1 for r in P.get("rows", []) if not r.get("score") and not r.get("otra"))
         sub = hook.format(md=P.get("md", ""))
         big = f"{pend} por jugar" if pend else "Jornada terminada"
         lo = league_logo(lg)
         wm = f"<img class='tl-logo tl-logo{lg}' src='{lo}' alt='{LOGOS[lg][1]}'>" if lo else ""
-        aj = (P.get("apuestas") or {}).get("jornada") or {}
-        bal = (f"<span class='tl-a'>Apuestas recomendadas de la jornada {aj['md']}: {'van' if aj.get('pend') else 'salieron'} "
-               f"<b>{aj['w']} de {aj['n']}</b></span>") if aj.get("n") else ""
+        bal = ""   # el recuento de apuestas no va en las páginas públicas (6/12/2026); se sigue en Interno
         tiles.append(f"<a class='tile' style='--c:{LG[lg][1]}' href='{e(_url(lg))}' target='_top'>{wm}<span class='tl-n'>{LG[lg][0]}</span>"
                      f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>{bal}"
                      + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "") + "</a>")
     fl = sorted(fst, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99)))
     ftop = fl[0]["team"]["displayName"] if fl else ""
     fpts = next((s["displayValue"] for s in fl[0]["stats"] if s["name"] == "points"), "") if fl else ""
-    fpend = sum(1 for x in up if x["lg"] == "f")
+    fpend = len(up_lg.get("f") or [])
     wmf = "<span class='wm wq'>F</span>"
     tiles.append(f"<a class='tile' style='--c:{LG['f'][1]}' href='{e(_url('f'))}' target='_top'>{wmf}<span class='tl-n'>Liga F</span>"
-                 f"<span class='tl-b'>{fpend} partidos próximos</span><span class='tl-s'>Probabilidades y fichas de cada partido</span>"
+                 f"<span class='tl-b'>{fpend} por jugar</span><span class='tl-s'>Quién llega mejor a cada partido</span>"
                  + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "") + "</a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
-                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Resultados al momento; marca y sube tu quiniela</span></a>")
+                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span></a>")
 
     # ---------- clasificaciones ----------
     def table_box(lg, rows, n=6):
@@ -292,9 +302,9 @@ def build() -> str:
     cand.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     seen, press = set(), []
     for x in cand:
-        if x["team"] in seen:
+        if x["team"] in seen or x["title"] in seen:
             continue
-        seen.add(x["team"])
+        seen.update((x["team"], x["title"]))
         press.append(x)
         if len(press) == 4:
             break
@@ -346,7 +356,7 @@ def build() -> str:
                                         f"un gol cada {lid['mpg']} min" if lid.get("mpg") else "",
                                         (f"{lid['assists']} {'asistencia' if lid['assists'] == 1 else 'asistencias'}" if lid.get("assists") else "")) if p_)
         href = lambda s_: e(_url(lg, 'j/' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
-        top = (f"<a class='gl' style='--c:{crests.color(lid['team'])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
+        top = (f"<a class='gl' style='--c:{_fondo_oscuro(crests.color(lid['team']), LG[lg][1])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
                f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(lid['team'])}</span><small>{e(det)}</small></span></a>")
@@ -369,8 +379,12 @@ def build() -> str:
         for lg in ("1", "2", "f"):
             xs = grupos.get(lg) or []
             if xs:
-                out_ += (f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>"
-                         f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div></div>")
+                caja = f"<div class='{cls}'>{''.join(render(x) for x in xs)}</div>"
+                if cls == "strip":   # con ratón no hay forma de arrastrar la fila: flechas para llegar a todos los partidos
+                    caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
+                            + caja.replace("<div class='strip'>", "<div class='strip' tabindex='0'>", 1)
+                            + "<button type='button' class='st-b n' aria-label='Más partidos' hidden>›</button></div>")
+                out_ += f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{caja}</div>"
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
@@ -480,22 +494,19 @@ def build() -> str:
         except Exception:
             pass
     cifras = []
-    vn = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("n", 0) for P in (P1, P2))
-    vw = sum(((P.get("apuestas") or {}).get("vivo") or {}).get("w", 0) for P in (P1, P2))
-    if vn >= 30:   # con menos, un porcentaje dice más de la suerte que del método
-        cifras.append((f"{100 * vw / vn:.0f} %", f"de acierto en las apuestas recomendadas ({vw} de {vn})"))
+    # el porcentaje de acierto de las apuestas no va en la portada (6/12/2026): el balance completo se sigue en Interno
     if n_par:
-        cifras.append((miles(n_par), "partidos de Primera y Segunda en nuestra base"))
+        cifras.append((miles(n_par), "partidos analizados"))
     if n_jug:
-        cifras.append((miles(n_jug), "jugadas registradas una a una"))
+        cifras.append((miles(n_jug), "jugadas estudiadas"))
     if jugadores:
-        cifras.append((miles(len(jugadores)), "jugadores con su ficha y sus números"))
+        cifras.append((miles(len(jugadores)), "jugadores con ficha"))
     if n_pron:
-        cifras.append((str(n_pron), "pronósticos calculados para cada partido"))
+        cifras.append((str(n_pron), "pronósticos en cada partido"))
     cifras = cifras[:4]
     mast = (f"<section class='mast'><div class='mast-txt'><span class='mast-k'><i class='mast-dot'></i><span data-today>{e(today_lbl)}</span></span>"
             f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
-            f"<p class='mast-s'>Leemos los partidos de LaLiga antes de que se jueguen y después comprobamos qué acertamos y por qué.</p></div>"
+            f"<p class='mast-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='mast-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></section>")
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
@@ -528,9 +539,9 @@ def build() -> str:
 </div></div>
 <div class="wrap pt">
   <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
-    <div><b class="n">1</b><h3>Antes del partido</h3><p>Leemos cada partido con los datos de los dos equipos: cómo juegan, quién falta y qué suele pasar cuando se cruzan dos estilos así.</p></div>
-    <div><b class="n">2</b><h3>Dos apuestas por partido</h3><p>Proponemos como mucho dos: una sencilla y otra con más cuota. Cada una va con su motivo.</p></div>
-    <div><b class="n">3</b><h3>Después, las cuentas</h3><p>Cuando acaba, comparamos lo que dijimos con lo que pasó y lo dejamos a la vista, también cuando fallamos.</p></div>
+    <div><b class="n">1</b><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div>
+    <div><b class="n">2</b><h3>Dos apuestas por partido</h3><p>Como mucho dos, una sencilla y otra con más cuota, y cada una con su motivo.</p></div>
+    <div><b class="n">3</b><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div>
   </div></section>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
@@ -581,10 +592,20 @@ HOY_JS = """
     const t = Date.parse(a.dataset.ko || ""), em = a.querySelector(".live");
     if (!em || isNaN(t) || now < t) return;
     const juego = now < t + 135 * 60000;
-    em.textContent = juego ? "En juego" : "Falta el resultado"; em.hidden = false; a.classList.toggle("on", juego);
+    em.textContent = juego ? "En juego" : "Terminado"; em.hidden = false; a.classList.toggle("on", juego);
   });
   const s = document.getElementById("hoy"); if (s) s.hidden = !n;
 })();
+// flechas de «Próximos partidos»: con ratón la fila no se puede arrastrar
+document.querySelectorAll(".stw").forEach(w => {
+  const st = w.querySelector(".strip"), p = w.querySelector(".st-b.p"), n = w.querySelector(".st-b.n");
+  if (!st || !p || !n) return;
+  const ver = () => { p.hidden = st.scrollLeft < 8; n.hidden = st.scrollLeft + st.clientWidth > st.scrollWidth - 8; };
+  const ir = d => st.scrollBy({left: d * Math.max(232, st.clientWidth - 232), behavior: "smooth"});
+  p.addEventListener("click", () => ir(-1)); n.addEventListener("click", () => ir(1));
+  st.addEventListener("keydown", ev => { if (ev.key === "ArrowRight") { ir(1); ev.preventDefault(); } if (ev.key === "ArrowLeft") { ir(-1); ev.preventDefault(); } });
+  st.addEventListener("scroll", ver, {passive: true}); window.addEventListener("resize", ver); ver();
+});
 </script>"""
 
 # «hace 3 h», «ayer»… en las noticias
@@ -736,6 +757,11 @@ PCSS = """
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .mc { scroll-snap-align: start; display: grid; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .mc { transition: transform .16s, box-shadow .16s, border-color .16s; }
+.stw { position: relative; min-width: 0; } .strip { scrollbar-width: thin; }
+.st-b { position: absolute; top: calc(50% - 22px); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+  color: var(--fg); font: 700 22px/1 var(--display); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center; padding: 0 0 3px; transition: transform .15s, background .15s; }
+.st-b.p { left: -12px; } .st-b.n { right: -12px; } .st-b:hover { transform: scale(1.08); background: var(--c, var(--fg)); color: #fff; }
+@media (hover: none) { .st-b { display: none; } }
 .mc:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 10px 22px -14px rgba(18,38,58,.5); }
 .mc-top { display: flex; justify-content: space-between; align-items: center; font: 700 12px var(--display); text-transform: uppercase; color: var(--muted); }
 .lgt { background: var(--c); color: #fff; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .05em; padding: 2px 6px; }
