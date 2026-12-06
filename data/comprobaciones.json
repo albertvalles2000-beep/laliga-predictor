@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T12:04:46.287453+01:00",
+ "hecho": "2026-12-06T13:43:23.284739+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,6 +20,16 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 25 partidos (última predicción)."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Osasuna - Elche",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Celta B - Mallorca",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   }
  ]
 }

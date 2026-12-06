@@ -1956,6 +1956,8 @@ def recomendadas(mid: str, res: dict | None = None) -> list[dict]:
 
 
 es_recomendada = recap.es_recomendada
+REC_NOTA = ("En cada partido, «la recomendada»: una apuesta sencilla de resultado, goles o hándicap que se paga entre 1,50 y 1,80. "
+            "Y «con más cuota»: dos apuestas del mismo partido juntas que se pagan entre 2,00 y 2,50.")
 _LV: dict = {}
 
 
@@ -2027,6 +2029,9 @@ def apuestas_html(res: dict) -> str:
     if t.empty:
         return "<p class='note'>No hay partidos pendientes.</p>"
     t["md"] = pd.to_numeric(t.matchday, errors="coerce")
+    M_ = MATCHES_REF.get("m")
+    if M_ is not None:   # la jornada de hoy manda sobre la que tenía la predicción guardada (en Segunda se reestima al ingerir)
+        t["md"] = t.match_id.map(dict(zip(M_.match_id, pd.to_numeric(M_.matchday, errors="coerce")))).fillna(t.md)
     pend = set(t.match_id)
     info = t.set_index("match_id")
     safe = res["safe"]
@@ -2070,7 +2075,7 @@ def apuestas_html(res: dict) -> str:
                        f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{e(r.home)} – {e(r.away)}</b><small>{e(when)}</small></div>"
                        f"{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}'>Ver el partido →</a></div>"
                        + (recomendacion_html(r.match_id, r.home, r.away, "", res) or "<p class='note'>En este partido ninguna apuesta llega al listón de la recomendada.</p>")
-                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg else "")
+                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg and not config.SEGUNDA else "")
                        + "</div>")
         # combinadas cuyas selecciones son todas de esta jornada y están por jugar
         cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
@@ -2085,6 +2090,14 @@ def apuestas_html(res: dict) -> str:
         v_html = "".join(f"<tr><td class='l'>{e(info.loc[r.match_id].home)} – {e(info.loc[r.match_id].away)}</td><td class='l'>{e(r.label)}</td>"
                          f"<td>{r.odds:.2f}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
         J = JD.get(m, {})
+        if config.SEGUNDA:   # en Segunda solo las dos recomendaciones de cada partido (sin cuotas reales no hay «con valor»)
+            blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
+<section><div class="sub-h"><h2>Elige un partido</h2></div>
+<div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
+{panels}
+<p class="note">{REC_NOTA}</p></section>
+</div>""")
+            continue
         blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
 {pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
 <section><div class="sub-h"><h2>Elige un partido</h2></div>
@@ -2387,8 +2400,8 @@ def resultados_html(R, autopsy, det) -> str:
                  "<thead><tr><th class='l'>Fecha</th><th class='l'>Partido</th><th class='l'>Tipo</th><th class='l'>Qué era</th>"
                  f"<th>Cuota est.</th><th>Prob.</th><th></th></tr></thead><tbody>{filas}</tbody></table></div></details>")
         out.append(f"""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
-<p class="lead2">Una unidad a cada recomendación publicada antes del partido: <b>la recomendada</b> (simple, cuota 1,50-1,80) y
-<b>con más cuota</b> (combinada del partido, 2,00-2,50). Contamos desde el 1 de diciembre, cuando cambiamos a este criterio. Aún son
+<p class="lead2">Una unidad a cada recomendación {"calculada" if config.SEGUNDA else "publicada"} antes del partido: <b>la recomendada</b> (simple, cuota 1,50-1,80) y
+<b>con más cuota</b> (combinada del partido, 2,00-2,50). Contamos desde el 1 de diciembre, cuando cambiamos a este criterio{"; en el panel de Segunda se enseñan desde el 6 de diciembre" if config.SEGUNDA else ""}. Aún son
 pocas y pesa mucho la suerte.</p>
 <div class="np-box big4">{tiles}</div>{lista}
 <div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
@@ -4094,7 +4107,7 @@ def match_views(res) -> tuple[str, str]:
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
-    {'' if config.SEGUNDA else '<button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>'}
+    <button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>
     {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
@@ -4113,7 +4126,10 @@ def match_views(res) -> tuple[str, str]:
   <div class="ftab" data-ft="analisis" hidden>
     {analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj)}
   </div>
-  {'' if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
+  {f"""<div class="ftab" data-ft="apuestas" hidden>
+    <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>Ninguna selección llega al umbral para recomendarla.</p>"}
+    <p class="note">{REC_NOTA}</p></div>
+  </div>""" if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>Ninguna selección llega al umbral para recomendarla.</p>"}
     </div>
     <div class="panel"><h3>Otras selecciones probables · estimaciones</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
@@ -4351,7 +4367,7 @@ def combos_interno_html(matches: pd.DataFrame) -> str:
                   f"<span class='ci-k'>{marks}</span><span class='ci-n'>{int((d.result == 'win').sum())} de {len(d)}</span></summary>"
                   f"{combos_played_html(mid, matches, d)}</details>")
     return f"""<section id="int-combinadas"><div class="sub-h"><h2>Las cuatro combinadas de cada partido</h2></div>
-<p class="lead2">En cada partido calculamos cuatro combinadas, de la muy conservadora a la ambiciosa. {"En Segunda no publicamos apuestas: se calculan igual para seguirlas aquí." if config.SEGUNDA else "Solo la conservadora se publica como recomendación («con más cuota»); las otras tres son estimaciones."}
+<p class="lead2">En cada partido calculamos cuatro combinadas, de la muy conservadora a la ambiciosa. Solo la conservadora se publica como recomendación («con más cuota»); las otras tres son estimaciones.
 Aquí se ve si cada nivel acierta lo que promete. En la ficha del partido no salen.</p>
 <div class="tbl-wrap"><table><thead><tr><th class="l">Nivel</th><th>Combinadas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="note">Partido a partido, en el orden muy conservadora, conservadora, equilibrada y ambiciosa. Pulsa un partido para ver sus selecciones.</p>
@@ -4878,7 +4894,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="resumen">
-    {resumen_jugado_html(r, d, sc_, _lu, "" if config.SEGUNDA else rec_card)}
+    {resumen_jugado_html(r, d, sc_, _lu, rec_card)}
   </div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
@@ -5606,7 +5622,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         cur_md = jornada_actual()
     except Exception:
         cur_md = md
-    c_a = [(str(int((pd.to_numeric(target.matchday, errors="coerce") == cur_md).sum())), "partidos por jugar en la jornada"),
+    _md_hoy = target.match_id.map(dict(zip(matches.match_id, pd.to_numeric(matches.matchday, errors="coerce")))).fillna(
+        pd.to_numeric(target.matchday, errors="coerce"))   # la jornada de hoy (en Segunda se reestima al ingerir)
+    c_a = [(str(int((_md_hoy == cur_md).sum())), "partidos por jugar en la jornada"),
            (str(n_sel), "mercados calculados en cada partido")]
     try:
         vv = recap.rec_balance(matches)["vivo"]
@@ -5642,7 +5660,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a>' + ('' if config.SEGUNDA else '<a href="#v-apuestas" data-view="apuestas">Apuestas</a>') + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
 <div class="wrap">
 <div id="inicio">
 
@@ -5655,10 +5673,10 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   <aside class="jside">{standings_html(matches)}{leaders_html(matches)}</aside></div>
 </div>
 
-{'' if config.SEGUNDA else f"""<div class="view" data-view="apuestas" hidden>
+<div class="view" data-view="apuestas" hidden>
   {st_apuestas}
   {apuestas_html(res)}
-</div>"""}
+</div>
 
 
 
