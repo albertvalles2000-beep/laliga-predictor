@@ -1,0 +1,25 @@
+{
+  "cronica": "**Previsión:** Se esperaba un partido cerrado entre dos equipos que viven sin balón, con la pelota repartida, muchas faltas y pocos goles, unos dos. El Getafe era favorito corto (42 %, con un 30 % para el empate) y debía tirar más, unas 14 veces por 11, muchas desde lejos y con el balón parado y el juego aéreo como mejores vías. La contra de Danjuma era el camino más directo del Valencia.\n\n**Resultado:** 0-3 en el Coliseum, con los tres goles entre el 65' y el 78'. Pepelu marcó de penalti en el 65', tras una mano de Zaid Romero revisada por el VAR, y Danjuma hizo el 0-2 en el 68' y el 0-3 en el 78', este a la contra y los dos a pase de Javi Guerra. Hasta el 0-1 el Getafe había rematado 13 veces por una del Valencia, 12 por una al descanso. Dimitrievski paró un cabezazo de Mario Martín en el 29', un tiro de Ünal en el 37' y otro de Gudelj en el 57', y Satriano mandó alto el rechace de la segunda. El Getafe acabó con el 60 % del balón, 19 tiros, 4 a puerta, y 6 córners. El Valencia tiró 5 veces, 3 a puerta, y despejó 52 balones. Boselli fue expulsado en el 90'+2 por doble amarilla. El Getafe suma siete partidos oficiales sin marcar.\n\n**Comparación:** El Getafe atacó como se esperaba, con más remates que el Valencia y la mayoría desde fuera del área. Fallaron el reparto del balón y el marcador: el Valencia esperó atrás, dejó al Getafe el 60 % de la posesión cuando se esperaba cerca del 46 % y ganó con tres goles en sus tres tiros a puerta. Ese plan de espera explica también sus pocos remates, uno solo antes del penalti, y su 69 % de acierto en el pase. Del ataque del Getafe se cumplió casi todo. Once de sus 19 tiros salieron de fuera del área, remató tres veces de cabeza y una a balón parado, tras un córner en el 8'. Su sequía, señalada como riesgo, continuó. También encajaron el descanso sin goles, los cuatro fueras de juego del Valencia y la contra de Danjuma, autor del 0-3 al contraataque. No se cumplieron los pocos goles. El penalti abrió un partido que iba 0-0 en el 65' y, con el Getafe volcado, llegaron dos más en 13 minutos. La victoria del Valencia era el resultado menos probable de los tres. Hubo cuatro amarillas entre el 54' y el 58' y la roja a Boselli por la segunda, que en el recuento suman cuatro tarjetas, una menos de las previstas.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Getafe tiró más que el Valencia: 19 remates por 5",
+    "Muchos tiros lejanos del Getafe: 11 de 19 desde fuera del área",
+    "Juego aéreo del Getafe: tres remates de cabeza",
+    "Un remate del Getafe a balón parado, tras un córner en el 8'",
+    "El Valencia cayó cuatro veces en fuera de juego",
+    "La contra del Valencia: el 0-3 de Danjuma llegó al contraataque",
+    "Descanso sin goles y no marcaron los dos",
+    "La sequía del Getafe, señalada como riesgo: siete partidos oficiales sin marcar"
+  ],
+  "fallamos": [
+    "Posesión del Getafe: 60 % con cerca del 46 % esperado y el tope en el 50 %",
+    "Tiros del Valencia: 5 con unos 11 esperados",
+    "Pocos goles: hubo tres con dos o menos previstos",
+    "Tarjetas: cuatro en el recuento con al menos cinco previstas",
+    "El Getafe era favorito (42 %) y perdió 0-3"
+  ],
+  "revision": "f0448d0eb109fc69a6b48c8ec55a90e0b50a4de3d4da4531704debbe3b82f3dc",
+  "match_id": "2026-27_Getafe_Valencia",
+  "created_at": "2026-12-06T22:38:20.583601+00:00",
+  "sha256": "5d36e370c7a90a6c331467f5c0f70a7d977222f6856cbaaa42d13da9e3f0d743"
+}

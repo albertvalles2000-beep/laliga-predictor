@@ -1,0 +1,363 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Se esperaba un partido cerrado entre dos equipos que viven sin balón, con la pelota repartida, muchas faltas y pocos goles, unos dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: se reparten la pelota, duelos y faltas, pocos goles, unos dos"
+    },
+    {
+      "texto": "El Getafe era favorito corto (42 %, con un 30 % para el empate)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Getafe 42 % · empate 30 % · Valencia 28 % (el texto de la previa redondea a 43 % y 31 %)"
+    },
+    {
+      "texto": "El Getafe debía tirar más, unas 14 veces por 11, muchas desde lejos, con el balón parado y el juego aéreo como mejores vías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «unos 14 remates por 11, pero muchos desde lejos; su mejor vía será el balón parado y el juego aéreo»; lectura: tiros ~14,3 y ~10,8"
+    },
+    {
+      "texto": "La contra de Danjuma era el camino más directo del Valencia",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La contra del Valencia»: con Danjuma y Sadiq, su vía más directa al gol; «Qué vigilar: las contras de Danjuma»"
+    },
+    {
+      "texto": "0-3 en el Coliseum",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Getafe 0 - 3 Valencia; el Getafe es local y la prensa sitúa el partido en el Coliseum (AS, MD)"
+    },
+    {
+      "texto": "Los tres goles llegaron entre el 65' y el 78'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles en el 65', 68' y 78'"
+    },
+    {
+      "texto": "Pepelu marcó de penalti en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 65' Penalty - Scored, Pepelu"
+    },
+    {
+      "texto": "El penalti vino de una mano de Zaid Romero revisada por el VAR",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «0-3: Danjuma remata el plan de Aguirre en el Coliseum»: un centro de Ugrinic dio en el brazo de Romero y el VAR decretó penalti; Zaid Romero en el once del Getafe"
+    },
+    {
+      "texto": "Danjuma hizo el 0-2 en el 68' a pase de Javi Guerra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 68' Goal, Danjuma, «Assisted by Javi Guerra»"
+    },
+    {
+      "texto": "Danjuma hizo el 0-3 en el 78', a la contra y a pase de Javi Guerra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 78' Goal, Danjuma, «Assisted by Javi Guerra following a fast break»"
+    },
+    {
+      "texto": "Hasta el 0-1 el Getafe había rematado 13 veces por una del Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración jugada a jugada: 13 remates del Getafe antes del 65' (12 en la primera parte y el de Gudelj en el 57') y uno del Valencia (Arnau Martínez, 16')"
+    },
+    {
+      "texto": "12 remates por uno al descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 12 remates del Getafe y 1 del Valencia en la primera parte; Mundo Deportivo, «0-3: Danjuma remata el plan de Aguirre en el Coliseum»: «12 remates del Getafe y 1 del Valencia»"
+    },
+    {
+      "texto": "Dimitrievski paró un cabezazo de Mario Martín en el 29'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 29' Attempt saved, Mario Martín header, saved by Dimitrievski"
+    },
+    {
+      "texto": "Dimitrievski paró un tiro de Ünal en el 37'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 37' Attempt saved, Enes Ünal, saved by Dimitrievski"
+    },
+    {
+      "texto": "Dimitrievski paró un tiro de Gudelj en el 57'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 57' Attempt saved, Gudelj from outside the box, saved by Dimitrievski"
+    },
+    {
+      "texto": "Satriano mandó alto el rechace de la parada a Ünal",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 37' Satriano «from the centre of the box is too high», justo tras la parada a Ünal; Mundo Deportivo, «0-3: Danjuma remata el plan de Aguirre en el Coliseum»: Dimitrievski rechazó el remate de Ünal y, en el rechace, Satriano no encontró portería"
+    },
+    {
+      "texto": "El Getafe acabó con el 60 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 60 %"
+    },
+    {
+      "texto": "El Getafe hizo 19 tiros, 4 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 5 · a puerta 4 / 3"
+    },
+    {
+      "texto": "El Getafe sacó 6 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 1"
+    },
+    {
+      "texto": "El Valencia tiró 5 veces, 3 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 5 · a puerta 4 / 3"
+    },
+    {
+      "texto": "El Valencia despejó 52 balones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: despejes 12 / 52"
+    },
+    {
+      "texto": "Boselli fue expulsado en el 90'+2 por doble amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 58' Yellow Card Boselli; 90'+2' Red Card, «Second yellow card to Sebastián Boselli»"
+    },
+    {
+      "texto": "El Getafe suma siete partidos oficiales sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: llegaba con seis partidos oficiales sin marcar, más este 0-3; AS (entradilla): «suma siete partidos sin ganar y sin hacer gol»"
+    },
+    {
+      "texto": "El Getafe atacó como se esperaba, con más remates que el Valencia",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Getafe tira tanto o más que Valencia (19-5)"
+    },
+    {
+      "texto": "La mayoría de los remates del Getafe fueron desde fuera del área: once de 19",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 11 de los 19 remates del Getafe son «from outside the box»"
+    },
+    {
+      "texto": "Fallaron el reparto del balón y el marcador",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] posesión; tesis 5 [fallo] goles; lectura ✗ posesión; el favorito (42 %) perdió"
+    },
+    {
+      "texto": "El Valencia esperó atrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; coincide con Mundo Deportivo, «0-3: Danjuma remata el plan de Aguirre en el Coliseum» (esperaron y aguantaron en el primer tiempo)"
+    },
+    {
+      "texto": "El Valencia dejó al Getafe el 60 % de la posesión cuando se esperaba cerca del 46 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 60 %; lectura: posesión de Getafe ~46 % (±8)"
+    },
+    {
+      "texto": "El Valencia ganó con tres goles en sus tres tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta del Valencia 3; tres goles"
+    },
+    {
+      "texto": "El Valencia hizo un solo remate antes del penalti",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: único remate del Valencia antes del 65', Arnau Martínez en el 16'"
+    },
+    {
+      "texto": "El Valencia tuvo un 69 % de acierto en el pase",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: pases 287, buenos 198 → 69,0 %"
+    },
+    {
+      "texto": "El plan de espera explica los pocos remates y el acierto en el pase del Valencia",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Explicación"
+    },
+    {
+      "texto": "El Getafe remató tres veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 3; narración: cabezazos en 17' (Terrats), 29' (Mario Martín) y 43' (Satriano)"
+    },
+    {
+      "texto": "El Getafe remató una vez a balón parado, tras un córner en el 8'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 1; narración: 8' Gudelj, «following a corner»"
+    },
+    {
+      "texto": "La sequía del Getafe, señalada como riesgo, continuó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar: La sequía del Getafe»; marcador 0-3"
+    },
+    {
+      "texto": "Encajó el descanso sin goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 0-0; previa: «Un descanso sin goles encaja con el guion»"
+    },
+    {
+      "texto": "El Valencia cayó cuatro veces en fuera de juego",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: fueras de juego 5 / 4; tesis 3 [acierto] real 4"
+    },
+    {
+      "texto": "Encajó la contra de Danjuma, autor del 0-3 al contraataque",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: 78' Danjuma «following a fast break»; previa: la contra del Valencia con Danjuma"
+    },
+    {
+      "texto": "No se cumplieron los pocos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: goles_total <= 2, real 3"
+    },
+    {
+      "texto": "El partido iba 0-0 en el 65', cuando llegó el penalti",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 65'"
+    },
+    {
+      "texto": "Tras el 0-1 llegaron dos goles más en 13 minutos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 0-1 en el 65', 0-2 en el 68' y 0-3 en el 78'"
+    },
+    {
+      "texto": "Los dos últimos goles llegaron con el Getafe volcado",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Explicación; el hecho en que se apoya (0-1 desde el 65') está comprobado"
+    },
+    {
+      "texto": "La victoria del Valencia era el resultado menos probable de los tres",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Valencia 28 %, por debajo del empate (30 %) y del Getafe (42 %)"
+    },
+    {
+      "texto": "Hubo cuatro amarillas entre el 54' y el 58'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: amarillas en 54' (Ünal), 55' (Pepelu), 56' (Terrats) y 58' (Boselli)"
+    },
+    {
+      "texto": "La roja a Boselli fue por la segunda amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+2' «Second yellow card to Sebastián Boselli»"
+    },
+    {
+      "texto": "En el recuento suman cuatro tarjetas, una menos de las previstas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 2 / 1 y rojas 1 / 0 = 4; tesis 7 [fallo]: tarjetas_total >= 5, real 4"
+    },
+    {
+      "texto": "Acertamos: el Getafe tiró más que el Valencia, 19 remates por 5",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✓ Getafe tira tanto o más que Valencia; estadística oficial 19 / 5"
+    },
+    {
+      "texto": "Acertamos: muchos tiros lejanos del Getafe, 11 de 19 desde fuera del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «muchos desde lejos»; narración: 11 remates desde fuera del área"
+    },
+    {
+      "texto": "Acertamos: juego aéreo del Getafe, tres remates de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 3"
+    },
+    {
+      "texto": "Acertamos: un remate del Getafe a balón parado, tras un córner en el 8'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto], real 1; narración 8'"
+    },
+    {
+      "texto": "Acertamos: el Valencia cayó cuatro veces en fuera de juego",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 4"
+    },
+    {
+      "texto": "Acertamos: la contra del Valencia, el 0-3 de Danjuma llegó al contraataque",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología 78': «following a fast break»; previa, «La contra del Valencia»"
+    },
+    {
+      "texto": "Acertamos: descanso sin goles y no marcaron los dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Descanso 0-0 (previa: encaja con el guion); tesis 6 [acierto]"
+    },
+    {
+      "texto": "Acertamos: la sequía del Getafe, señalada como riesgo; siete partidos oficiales sin marcar",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»; seis partidos sin gol antes y 0-3; AS: siete sin hacer gol"
+    },
+    {
+      "texto": "Fallamos: posesión del Getafe, 60 % con cerca del 46 % esperado y el tope en el 50 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] posesion_local <= 50; lectura ✗ ~46 %, real 60 %"
+    },
+    {
+      "texto": "Fallamos: tiros del Valencia, 5 con unos 11 esperados",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✗ tiros de Valencia ~10,8, real 5"
+    },
+    {
+      "texto": "Fallamos: pocos goles, hubo tres con dos o menos previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo], real 3"
+    },
+    {
+      "texto": "Fallamos: tarjetas, cuatro en el recuento con al menos cinco previstas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo], real 4"
+    },
+    {
+      "texto": "Fallamos: el Getafe era favorito (42 %) y perdió 0-3",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Getafe 42 %; marcador final 0-3"
+    }
+  ],
+  "resumen": "59 afirmaciones: 56 comprobadas con el paquete, la narración y la crónica de Mundo Deportivo, 3 opiniones y 0 falsas o sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Getafe_Valencia",
+  "clase": "cronica",
+  "huella": "f0448d0eb109fc69a6b48c8ec55a90e0b50a4de3d4da4531704debbe3b82f3dc",
+  "hecha": "2026-12-06T22:38:18.987281+00:00"
+}
