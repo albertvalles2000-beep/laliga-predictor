@@ -4597,17 +4597,6 @@ Aquí se ve si cada nivel acierta lo que promete. En la ficha del partido no sal
 <div class="ci-list">{lista}</div></section>"""
 
 
-def reviewed_html(r) -> str:
-    """Botón «Revisar partido» mientras no esté revisado; si ya tiene crónica, solo la marca de revisado."""
-    from . import analyst
-    c = analyst.load_cronica(r.match_id) if r.played else None
-    if c:
-        return ""
-    return (f'<div class="pp"><button type="button" class="pp-btn again rv-btn" data-trigger="{config.REVISAR_TRIGGER}" '
-            f'data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}" hidden>Revisar partido</button>'
-            f'<span class="pp-msg" role="status" aria-live="polite"></span></div>')
-
-
 def clv_html() -> str:
     """¿Ventaja real sobre el mercado? Información frente al cierre de Pinnacle y CLV de las recomendaciones."""
     from . import clv
@@ -5623,74 +5612,6 @@ JS = r"""
     input.addEventListener("change", () => { const v = parseFloat(String(input.value).replace(",", ".")); if (v > 1) { i = near(v); j = 0; show(); } });
     show();
   });
-})();
-</script>
-<script>
-(() => {
-  // «Revisar partido»: lanza la revisión de un partido jugado que aún no tiene crónica
-  const SERVER = "Claude Code Remote";
-  const buttons = Array.from(document.querySelectorAll(".rv-btn"));
-  if (!buttons.length) return;
-  const say = (btn, text, cls) => {
-    const m = btn.parentElement.querySelector(".pp-msg");
-    m.textContent = text; m.className = "pp-msg" + (cls ? " " + cls : "");
-  };
-  const fallback = btn => say(btn, "Desde aquí no se puede lanzar.", "");
-  const errorText = err => {
-    switch (err && err.code) {
-      case "server_not_connected": return "Añade el conector «Claude Code Remote» en Ajustes → Conectores de claude.ai y vuelve a pulsar.";
-      case "needs_reauth": return "Vuelve a conectar «Claude Code Remote» en Ajustes → Conectores.";
-      case "approval_required": case "not_in_manifest": case "consent_required":
-        return "Hace falta tu permiso: pulsa otra vez y acepta el aviso de claude.ai.";
-      case "server_unavailable": case "upstream_error":
-        return "No sé si llegó (el servicio no respondió). Espera un par de minutos antes de volver a pulsar.";
-      default: return "No se pudo lanzar.";
-    }
-  };
-  // pulsación pendiente: se recuerda en este navegador 30 minutos
-  const key = b => "rv:" + b.dataset.mid;
-  const pending = b => {
-    let t = null;
-    try { t = Number(localStorage.getItem(key(b))) || null; } catch (_) {}
-    if (!t) return null;
-    if (Date.now() - t > 30 * 60 * 1000) { try { localStorage.removeItem(key(b)); } catch (_) {} return null; }
-    return t;
-  };
-  const mark = b => { try { localStorage.setItem(key(b), String(Date.now())); } catch (_) {} };
-  let mcp = null;
-  if (!(window.claude && claude.use)) { buttons.forEach(b => { b.hidden = true; }); return; }
-  buttons.forEach(b => { b.hidden = false; b.disabled = true; say(b, "Conectando…", ""); });
-  claude.use("mcp").then(ns => {
-    mcp = ns;
-    buttons.forEach(b => {
-      if (!mcp) { b.hidden = true; fallback(b); return; }
-      b.disabled = false;
-      const pend = pending(b);
-      if (pend) {
-        b.disabled = true;
-        say(b, "Revisando… pulsado a las " + new Date(pend).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"}) +
-          ". Tarda unos minutos; vuelve a abrir la página para ver el resultado.", "ok");
-        return;
-      }
-      say(b, "", "");
-    });
-  }).catch(() => buttons.forEach(b => { b.hidden = true; say(b, "", ""); }));
-  buttons.forEach(btn => btn.addEventListener("click", async () => {
-    if (!mcp) return;
-    btn.disabled = true; say(btn, "Enviando…", "");
-    try {
-      await mcp.callTool(SERVER, "fire_trigger", {
-        trigger_id: btn.dataset.trigger,
-        text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Liga: __LIGA__. Pulsado el " +
-              new Date().toLocaleString("es-ES") + "."
-      });
-      mark(btn);
-      say(btn, "Revisando… en unos minutos la página se actualiza con la crónica.", "ok");
-    } catch (err) {
-      say(btn, errorText(err), "err");
-      btn.disabled = false;
-    }
-  }));
 })();
 </script>
 """

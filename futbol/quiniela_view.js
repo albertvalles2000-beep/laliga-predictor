@@ -63,13 +63,13 @@
     const msg = form.querySelector(".q-msg");
     form.querySelector(".q-save").addEventListener("click", async () => {
       await ready;
-      if (!db) { msg.textContent = "No se puede guardar desde aquí. Mándame los signos en el chat."; return; }
+      if (!db) { msg.textContent = "Ahora mismo no se puede guardar desde aquí."; return; }
       const columnas = [sel.map(s => ["1", "X", "2"].filter(k => s.has(k)).join(""))];
       if (columnas[0].some(c => !c)) { msg.textContent = "Faltan partidos por marcar."; return; }
       try {
         await db.collection("quinielas").doc(D.fecha).set({fecha: D.fecha, columnas, pleno: pleno.h && pleno.a ? `${pleno.h}-${pleno.a}` : "", t: new Date().toISOString()});
-        msg.textContent = "Guardada. El análisis de arriba es inmediato; tras la jornada añadiré mi comentario.";
-      } catch (e) { msg.textContent = "No se pudo guardar. Mándame los signos en el chat."; }
+        msg.textContent = "Guardada. El análisis de arriba es inmediato; tras la jornada se añade el comentario.";
+      } catch (e) { msg.textContent = "No se pudo guardar. Prueba otra vez."; }
     });
     ready.then(async () => {   // cargar la quiniela ya guardada de esta jornada
       if (!db) return;
@@ -277,22 +277,22 @@
     up.querySelector("input[type=file]").addEventListener("change", async ev => {
       const f = ev.target.files && ev.target.files[0]; if (!f) return;
       await ready;
-      if (!assets || !db) { m.textContent = "Desde aquí no se puede subir (hace falta ser el dueño de la página). Mándame la foto en el chat."; return; }
+      if (!assets || !db) { m.textContent = "Ahora mismo no se puede subir la foto desde aquí."; return; }
       m.textContent = "Subiendo…";
       try {
         const a = await assets.upload(f);
         await db.collection("fotos").add({id: a.id, url: a.url, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
         m.textContent = mcp ? "Foto subida ✓. Ahora pulsa «Leer mi boleto ahora»." : "Foto subida ✓. Se leerá en la próxima revisión (cada 2 horas).";
-      } catch (e) { m.textContent = "No se pudo subir. Mándame la foto en el chat."; }
+      } catch (e) { m.textContent = "No se pudo subir. Prueba otra vez."; }
       ev.target.value = "";
     });
     up.querySelector(".q-send").addEventListener("click", async () => {
       const ta = up.querySelector("textarea"), t = ta.value.trim(); if (!t) return;
       await ready;
-      if (!db) { m.textContent = "Desde aquí no se puede guardar. Pégamelo en el chat."; return; }
+      if (!db) { m.textContent = "Ahora mismo no se puede guardar desde aquí."; return; }
       try { await db.collection("textos").add({texto: t, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
         ta.value = ""; m.textContent = mcp ? "Recibido ✓. Pulsa «Leer mi boleto ahora»." : "Recibido ✓. Se leerá en la próxima revisión (cada 2 horas)."; }
-      catch (e) { m.textContent = "No se pudo guardar. Pégamelo en el chat."; }
+      catch (e) { m.textContent = "No se pudo guardar. Prueba otra vez."; }
     });
   }
 })();

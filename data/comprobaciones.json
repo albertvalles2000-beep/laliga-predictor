@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T21:12:29.233083+01:00",
+ "hecho": "2026-12-06T21:27:05.830796+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -37,9 +37,9 @@
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 09/12 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+   "texto": "5 turnos programados en las próximas 72 horas."
   }
  ]
 }
