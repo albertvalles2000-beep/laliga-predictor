@@ -193,9 +193,23 @@ def convocatorias(out: list) -> None:
             out.append(("aviso", "Convocatorias", f"No se pudo revisar la liga {liga}: {(r.stderr or r.stdout)[-200:]}"))
 
 
+def bajas_sin_fuente(out: list) -> None:
+    """Bajas registradas sin enlace a su fuente: no se pueden citar en una previa hasta confirmarlas."""
+    for lg, path in (("Primera", ROOT / "data" / "bajas.json"), ("Segunda", ROOT / "data" / "segunda" / "bajas.json")):
+        try:
+            items = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        sin = [f"{b.get('jugador')} ({b.get('equipo')})" for b in items if not b.get("fuente")]
+        if sin:
+            out.append(("aviso", lg, "Bajas sin fuente, confírmalas con un enlace (`bajas add … --fuente`) o quítalas: " + "; ".join(sin)))
+        elif items:
+            out.append(("ok", lg, f"Las {len(items)} bajas registradas tienen su fuente."))
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, convocatorias):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, convocatorias):
         try:
             f(out)
         except Exception as ex:
