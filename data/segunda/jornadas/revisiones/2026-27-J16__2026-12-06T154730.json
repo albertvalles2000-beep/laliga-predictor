@@ -1,0 +1,196 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "De los 11 partidos de la jornada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete: «Partidos jugados: 11 de 11»; contados 11 bloques de partido",
+      "correccion": ""
+    },
+    {
+      "texto": "salen 8 lecturas acertadas, 1 parcial y 2 erradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera «Veredictos de las lecturas: 8 acertadas, 1 parciales y 2 erradas»; recuento propio: acertadas Leganés-Sabadell, Las Palmas-Andorra, Albacete-Tenerife, Eibar-Burgos, Valladolid-Real Sociedad B, Granada-Ceuta, Cádiz-Córdoba y Almería-Sporting Gijón (8); parcial Mallorca-Castellón (1); erradas Eldense-Girona y Real Oviedo-Celta B (2)",
+      "correccion": ""
+    },
+    {
+      "texto": "la parcial es el Mallorca 0-0 Castellón, para el que no teníamos predicción",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mallorca 0-0 Castellón (29/11): veredicto parcial; «Fallamos: Sin predicción para este partido»",
+      "correccion": ""
+    },
+    {
+      "texto": "De las cinco victorias locales que esperábamos salieron cuatro",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Recuento propio de los partidos con «Signo 1»: Las Palmas, Valladolid, Granada y Almería (acertado) y Real Oviedo (fallado, «Signo 1 (62 %): salió X») = 5 esperadas, 4 cumplidas",
+      "correccion": ""
+    },
+    {
+      "texto": "Las Palmas (4-1 al Andorra)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Las Palmas 4-1 Andorra (28/11): «Acertamos: Signo 1»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Valladolid (3-1 al Sanse)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Valladolid 3-1 Real Sociedad B (28/11): «Acertamos: Signo 1». Nota: el paquete llama al rival «Real Sociedad B»; «Sanse» es su apodo y no aparece en el paquete",
+      "correccion": ""
+    },
+    {
+      "texto": "el Granada (3-1 al Ceuta)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Granada 3-1 Ceuta (29/11): «Acertamos: Signo 1»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Almería (1-0 al Sporting)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Almería 1-0 Sporting Gijón (29/11): «Acertamos: Signo 1»",
+      "correccion": ""
+    },
+    {
+      "texto": "En los tres partidos en que descartábamos el empate hubo ganador",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Recuento propio de los partidos con «Signo 12» (local o visitante, sin empate): Albacete-Tenerife, Eibar-Burgos y Cádiz-Córdoba = 3, los tres acertados y con ganador",
+      "correccion": ""
+    },
+    {
+      "texto": "el Albacete (4-0 al Tenerife)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Albacete 4-0 Tenerife (28/11): «Acertamos: Signo 12: ganó el local»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Eibar (3-0 al Burgos)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eibar 3-0 Burgos (28/11): «Acertamos: Signo 12: ganó el local»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Córdoba (1-3 en el campo del Cádiz)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cádiz 1-3 Córdoba (29/11): «Acertamos: Signo 12: ganó el visitante»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Leganés 0-0 Sabadell fue igualado y cerrado, como esperábamos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Leganés 0-0 Sabadell (27/11): «Acertamos: Signo 1X: empate | Partido igualado y cerrado»",
+      "correccion": ""
+    },
+    {
+      "texto": "Nos quedamos cortos en el margen del 4-1 de Las Palmas al Andorra",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Las Palmas 4-1 Andorra (28/11): «Fallamos: Margen de victoria mayor de lo esperado»",
+      "correccion": ""
+    },
+    {
+      "texto": "y del 4-0 del Albacete al Tenerife",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Albacete 4-0 Tenerife (28/11): «Fallamos: ... Margen: 4-0 por encima de lo esperado»",
+      "correccion": ""
+    },
+    {
+      "texto": "fallamos el dominio en dos victorias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Recuento propio: fallos de dominio en Albacete 4-0 Tenerife («Dominio del balón: fue del Tenerife») y en Valladolid 3-1 Real Sociedad B («no dominó en tiros a puerta») = 2, ambos con victoria del equipo citado",
+      "correccion": ""
+    },
+    {
+      "texto": "el balón fue del Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Albacete 4-0 Tenerife (28/11): «Fallamos: Dominio del balón: fue del Tenerife»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Valladolid tiró a puerta 6 veces frente a 8 del Sanse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Valladolid 3-1 Real Sociedad B (28/11): «Fallamos: El Valladolid no dominó en tiros a puerta (6 frente a 8)». Nota: el paquete llama al rival «Real Sociedad B»; «Sanse» es su apodo y no aparece en el paquete",
+      "correccion": ""
+    },
+    {
+      "texto": "Las dos lecturas erradas fallaron el signo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Recuento propio: las dos erradas son Eldense 3-2 Girona («Fallamos: Signo X2») y Real Oviedo 2-2 Celta B («Fallamos: Signo 1 (62 %): salió X»)",
+      "correccion": ""
+    },
+    {
+      "texto": "el Eldense ganó 3-2 al Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eldense 3-2 Girona (28/11): veredicto errada; «Signo X2: ganó el Eldense»",
+      "correccion": ""
+    },
+    {
+      "texto": "con roja del Girona en el 25'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Eldense 3-2 Girona (28/11): «Roja del Girona en el 25' (imprevisible)»",
+      "correccion": ""
+    },
+    {
+      "texto": "cuando le dábamos un 27 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Eldense 3-2 Girona (28/11): «Signo X2: ganó el Eldense (27 %)»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Oviedo, con un 62 % para ganar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Oviedo 2-2 Celta B (30/11): «Fallamos: Signo 1 (62 %): salió X (21 %)»",
+      "correccion": ""
+    },
+    {
+      "texto": "empató 2-2 ante un Celta Fortuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Oviedo 2-2 Celta B (30/11): veredicto errada; el propio paquete usa «Celta Fortuna» para el Celta B",
+      "correccion": ""
+    },
+    {
+      "texto": "de 19 tiros y 9 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Real Oviedo 2-2 Celta B (30/11): «Volumen del visitante: 19 tiros y 9 córners, muy por encima de lo esperado»",
+      "correccion": ""
+    },
+    {
+      "texto": "Norma: ninguna línea habla de apuestas, combinadas, cuotas o recomendaciones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Normas del paquete («Nada de apuestas, combinadas ni cuotas»): revisadas las cinco líneas, ninguna las menciona; los porcentajes citados (27 % y 62 %) están en el paquete",
+      "correccion": ""
+    },
+    {
+      "texto": "Norma: cada línea es una sola frase de 240 caracteres como mucho",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Normas del paquete («de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho»): son 5 líneas de 162, 180, 231, 227 y 227 caracteres, cada una con un solo punto final",
+      "correccion": ""
+    }
+  ],
+  "jornada": 16,
+  "huella": "17f50ee843b6bea455cfcad827b4eaa0d4a279dc0088162c31ddf774c5b19882",
+  "hecha": "2026-12-06T15:47:30.894128+00:00"
+}

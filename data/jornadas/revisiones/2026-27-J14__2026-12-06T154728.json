@@ -1,0 +1,187 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La jornada 14 deja 2 lecturas acertadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera del paquete («2 acertadas, 4 parciales y 4 erradas») y recuento propio: Deportivo-Barcelona y Espanyol-Getafe"
+    },
+    {
+      "texto": "4 parciales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera y recuento propio: Málaga-Athletic, Elche-Atlético, Valencia-Osasuna y Celta-Villarreal"
+    },
+    {
+      "texto": "4 erradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera y recuento propio: Levante-Racing, Betis-Rayo, Real Madrid-Alavés y Real Sociedad-Sevilla"
+    },
+    {
+      "texto": "en 10 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cabecera: «Partidos jugados: 10 de 10»; diez bloques de partido en el paquete"
+    },
+    {
+      "texto": "Las cuatro erradas fueron victorias visitantes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Levante 1-3 Racing, Real Betis 0-1 Rayo Vallecano, Real Madrid 1-2 Alavés y Real Sociedad 2-4 Sevilla: los cuatro veredictos «errada» y en los cuatro ganó el visitante"
+    },
+    {
+      "texto": "a las que dábamos poco",
+      "tipo": "prevision",
+      "estado": "opinion",
+      "fuente": "Valoración: el paquete da 21 %, 14 % y 6 % (claramente bajas) y 32 % al Sevilla, casi uno de cada tres; el paquete no dice qué se daba a la Real Sociedad ni al empate, así que «poco» no es comprobable en ese cuarto caso"
+    },
+    {
+      "texto": "el Racing ante el Levante (21 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Levante 1-3 Racing, Fallamos: «Resultado: ganó el Racing (21 %)»; Levante local"
+    },
+    {
+      "texto": "el Rayo ante el Betis (14 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Betis 0-1 Rayo Vallecano, Fallamos: «Resultado: ganó el Rayo (14 %)»; Betis local"
+    },
+    {
+      "texto": "el Alavés ante el Madrid (6 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Madrid 1-2 Alavés, Fallamos: «Resultado: ganó el Alavés (6 %)»; Madrid local"
+    },
+    {
+      "texto": "el Sevilla ante la Real Sociedad (32 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-4 Sevilla, Fallamos: «Resultado: ganó el Sevilla (32 %)»; Real Sociedad local"
+    },
+    {
+      "texto": "En tres de ellas acertamos el dominio del local y fallamos sus goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Recuento propio entre las cuatro erradas: Levante (Acertamos más córners y más tiros; Fallamos «Goles del Levante»), Betis (Acertamos «Más córners del Betis (9 frente a 2)»; Fallamos «Goles del Betis») y Real Madrid (Acertamos «Dominio del Madrid»; Fallamos «Goles del Madrid»). En Real Sociedad-Sevilla no figura fallo en los goles del local. Matiz: en el Betis el dominio acertado se apoya solo en los córners"
+    },
+    {
+      "texto": "el Levante hizo 23 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Levante 1-3 Racing, Acertamos: «Más tiros totales del Levante (23 frente a 15)»"
+    },
+    {
+      "texto": "y 1 gol frente a 2,5",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Levante 1-3 Racing, Fallamos: «Goles del Levante: 1 frente a 2,5»; marcador 1-3"
+    },
+    {
+      "texto": "el Betis sacó 9 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Real Betis 0-1 Rayo Vallecano, Acertamos: «Más córners del Betis (9 frente a 2)»"
+    },
+    {
+      "texto": "y marcó 0 frente a 1,7",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Betis 0-1 Rayo Vallecano, Fallamos: «Goles del Betis: 0 frente a 1,7»; marcador 0-1"
+    },
+    {
+      "texto": "el Madrid, con 24 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Real Madrid 1-2 Alavés, Acertamos: «Dominio del Madrid: 74 % de posesión y 24 tiros»"
+    },
+    {
+      "texto": "se quedó en 1 frente a 2,4",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Madrid 1-2 Alavés, Fallamos: «Goles del Madrid: 1 frente a 2,4»; marcador 1-2"
+    },
+    {
+      "texto": "Nos quedamos cortos de goles en tres partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Recuento propio: los únicos partidos con el total de goles en «Fallamos» por quedar la previsión por debajo son Málaga-Athletic (7 frente a 2,2), Elche-Atlético (5 frente a 2,7) y Real Sociedad-Sevilla (menos de 3,5 al 72 % y hubo 6); en los otros siete no figura ese fallo"
+    },
+    {
+      "texto": "7 en el Málaga-Athletic frente a 2,2",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Málaga 3-4 Athletic Club, Fallamos: «Total de goles: 7 frente a 2,2»; Málaga local, 3+4=7"
+    },
+    {
+      "texto": "5 en el Elche-Atlético frente a 2,7",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Elche 2-3 Atlético de Madrid, Fallamos: «Total de goles: 5 frente a 2,7»; Elche local, 2+3=5"
+    },
+    {
+      "texto": "un 2-4 en el Real Sociedad-Sevilla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-4 Sevilla; Real Sociedad local"
+    },
+    {
+      "texto": "donde dábamos un 72 % a menos de 3,5",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-4 Sevilla, Fallamos: «Menos de 3,5 goles (72 %)»; es una probabilidad de la lectura, no una apuesta ni una cuota"
+    },
+    {
+      "texto": "Leímos bien los partidos cerrados",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Espanyol 0-0 Getafe, Acertamos: «Pocos goles: 0» y «Muchas faltas: 32»; Valencia 1-1 Osasuna, Acertamos: «No más de 3 goles: 2» y «Al menos 25 faltas: 27» (previsión: «muchas faltas… poco gol»). Matiz: el veredicto global del Valencia-Osasuna es «parcial», no «acertada»"
+    },
+    {
+      "texto": "aunque en los dos empató el favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Espanyol 0-0 Getafe, Fallamos: «Signo: favorito el Espanyol (49 %), salió el empate (27 %)»; Valencia 1-1 Osasuna, Fallamos: «Favorito del 1X2 (Valencia 48 %): acabó en empate»"
+    },
+    {
+      "texto": "0 goles y 32 faltas en el Espanyol-Getafe",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Espanyol 0-0 Getafe, Acertamos: «Pocos goles: 0» y «Muchas faltas: 32»; Espanyol local"
+    },
+    {
+      "texto": "(esperábamos al menos 24)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Espanyol 0-0 Getafe, Acertamos: «Muchas faltas: 32 (al menos 24, 79 %)»"
+    },
+    {
+      "texto": "2 goles y 27 faltas en el Valencia-Osasuna",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Valencia 1-1 Osasuna, Acertamos: «No más de 3 goles: 2» y «Al menos 25 faltas: 27»; Valencia local, 1+1=2"
+    },
+    {
+      "texto": "(al menos 25)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Valencia 1-1 Osasuna, Acertamos: «Al menos 25 faltas: 27»; Previsión: «muchas faltas (al menos 25)»"
+    },
+    {
+      "texto": "Norma: ninguna línea habla de apuestas, combinadas, cuotas ni recomendaciones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Revisadas las cinco líneas: solo hay probabilidades y umbrales de la lectura que figuran en el paquete (21 %, 14 %, 6 %, 32 %, 72 % a menos de 3,5)"
+    },
+    {
+      "texto": "Norma: cada línea es una sola frase de 240 caracteres como mucho",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Recuento propio de caracteres: 80, 208, 218, 196 y 200; cada línea tiene un único punto final; el paquete pide de tres a cinco líneas y hay cinco"
+    }
+  ],
+  "jornada": 14,
+  "huella": "b160a03a70987dc627454c43398cec63f61bb0de8004420dc5f1b3bb9bd4961d",
+  "hecha": "2026-12-06T15:47:28.230612+00:00"
+}

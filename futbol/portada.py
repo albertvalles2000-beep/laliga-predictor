@@ -395,6 +395,21 @@ def build() -> str:
     hoy_html = (f"<section class='hoy' id='hoy' hidden><h2 class='hoy-h'>Hoy</h2><div class='hys'>{''.join(hoy_item(x) for x in hoy_xs)}</div></section>"
                 if hoy_xs else "")
 
+    # ---------- la jornada en cinco líneas: el último resumen guardado de cada liga (jornada_resumen.py) ----------
+    def cinco(lg):
+        d = config.ROOT / "data" / ("segunda/jornadas" if lg == "2" else "jornadas")
+        fs = sorted(d.glob("*-J*.json")) if d.exists() else []
+        try:
+            J = json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None
+        except (OSError, ValueError):
+            J = None
+        if not J or not J.get("lineas"):
+            return ""
+        return (f"<article class='j5' style='--c:{LG[lg][1]}'><header><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></header>"
+                f"<ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol>"
+                f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")
+    cinco_html = cinco("1") + cinco("2")
+
     # ---------- las crónicas: la primera frase del resultado de cada crónica propia ----------
     def entradilla(lg, mid):
         f = config.ROOT / "data" / ("segunda/cronicas" if lg == "2" else "cronicas") / f"{mid}.json"
@@ -506,6 +521,7 @@ def build() -> str:
   </div></section>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
+  {f'<section><h2 class="pt-h">La jornada en cinco líneas</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div>{mas_html}</section>' if press else ''}
@@ -678,6 +694,14 @@ PCSS = """
 .hy.on .hy-e { color: #ffd24a; } .hy.on .hy-h { color: #ffd24a; }
 @media (max-width: 1000px) { .hys { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .hoy { grid-template-columns: 1fr; } .hoy-h { padding: 7px 12px; font-size: 12.5px; } .hys { grid-template-columns: 1fr; } .hy { padding: 5px 10px; font-size: 13px; } }
+.j5s { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.j5 { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); padding: 14px 16px 12px; min-width: 0; }
+.j5 header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; } .j5 header b { font: 700 17px var(--display); text-transform: uppercase; color: var(--navy); }
+.j5 header span { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.j5 ol { list-style: none; margin: 0; padding: 0; counter-reset: j5; display: grid; gap: 0; }
+.j5 li { counter-increment: j5; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font: 400 15px/1.45 var(--body); color: var(--fg); }
+.j5 li::before { content: counter(j5); font: 700 20px/1.1 var(--display); color: var(--accent); }
+.j5-go { display: inline-block; margin-top: 6px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; } .j5-go:hover { text-decoration: underline; }
 .krs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .krm { margin-top: 8px; } .krm .krs { margin-top: 8px; }
 .kr { display: grid; gap: 8px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0; }

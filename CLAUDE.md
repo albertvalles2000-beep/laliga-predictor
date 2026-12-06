@@ -10,3 +10,5 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   de fallos sí se hacen y se cuentan.
 - Las crónicas no cuentan si salieron las apuestas o las combinadas; la ficha enseña las dos recomendaciones con su
   resultado y las cuatro combinadas se siguen en Interno (6/12/2026).
+- En el listado de partidos de la jornada no se pone «Apuestas 0/1/2 de 2» por partido, y «La apuesta de la jornada»
+  lleva una sola frase corta de motivo, sin más explicación (6/12/2026).
