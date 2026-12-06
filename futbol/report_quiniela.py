@@ -55,9 +55,9 @@ dobles: tómalo como orientación, no como garantía.</p>"""
 
 def ticket_html(B: dict, A: dict, T: dict | None) -> str:
     if not T:
-        return ("<p class='note'>Aún no tengo tu quiniela de esta jornada. Mándamela en el chat (foto del boleto o los 14 signos "
-                "y el Pleno) y aparecerá aquí analizada: probabilidad de cada signo según los análisis, aciertos esperados, y "
-                "después de la jornada, en qué partidos estuviste cerca.</p>")
+        return ("<p class='note'>Todavía no hay una quiniela guardada para esta jornada. Marca tus signos o sube el boleto en esta página "
+                "y aparecerá aquí analizada: probabilidad de cada signo, aciertos esperados y, después de la jornada, en qué "
+                "partidos estuviste cerca.</p>")
     out = []
     for k, col in enumerate(A["mias"], 1):
         rows = "".join(

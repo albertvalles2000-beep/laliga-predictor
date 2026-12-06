@@ -858,7 +858,10 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
     quien = na if g["tiros_a"] >= g["tiros_b"] else nb
     otro = nb if quien == na else na
     ea, eb = (g["tiros_a"], g["tiros_b"]) if quien == na else (g["tiros_b"], g["tiros_a"])
-    puntos.append({"punto": f"{quien} tira más que {otro}", "real": f"{R[quien].tiros}-{R[otro].tiros}",
+    # el empate a tiros cuenta como cumplido y p_mas promete P(A ≥ B): por eso la frase dice «tanto o más».
+    # Probado el 6/12/2026 contar el empate como fallo (A > B con P(A > B)): en Primera 2026-27 la diferencia entre
+    # previsto y real pasa de 2,6 a 6,8 puntos y en Segunda 2026-27 de 1,9 a 3,2; no se adopta (manual, sección 6).
+    puntos.append({"punto": f"{quien} tira tanto o más que {otro}", "real": f"{R[quien].tiros}-{R[otro].tiros}",
                    "ok": R[quien].tiros >= R[otro].tiros, "p": p_mas(ea, eb)})
     for c in L["cruces"]:
         if not c.get("check"):
@@ -910,7 +913,7 @@ def backtest(seasons: list[str], verbose: bool = True) -> pd.DataFrame:
             continue
         for p in ev["puntos"]:
             tipo = ("posesión" if p["punto"].startswith("Posesión") else "tiros" if p["punto"].startswith("Tiros de")
-                    else "quién tira más" if "tira más" in p["punto"]
+                    else "quién tira más" if ("o más que" in p["punto"] or "tira más" in p["punto"])
                     else "cruce: " + next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), "?"))
             rows.append({"match_id": mid, "tipo": tipo, "ok": p["ok"], "p": p.get("p", np.nan)})
     D = pd.DataFrame(rows)
@@ -954,7 +957,7 @@ def _tipo(p: dict, L: dict) -> str:
         return "posesión"
     if p["punto"].startswith("Tiros de"):
         return "tiros de cada equipo"
-    if "tira más" in p["punto"]:
+    if "o más que" in p["punto"] or "tira más" in p["punto"]:
         return "quién tira más"
     mo = next((c["momento"] for c in L["cruces"] if p["punto"].startswith(c["vigilar"])), None)
     return "cruce: " + MOMENTOS.get(mo, "otro").lower() if mo else "cruce"
