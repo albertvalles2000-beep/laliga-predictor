@@ -179,7 +179,8 @@ def valid_live_picks(matches: pd.DataFrame) -> pd.DataFrame:
     first_ko = p.legs.map(lambda s: min((ko.get(l["match_id"]) for l in json.loads(s)
                                          if ko.get(l["match_id"]) is not pd.NaT), default=pd.NaT))
     p = p[(created < pd.to_datetime(first_ko, utc=True))].copy()
-    singles = p[p.ptype.isin(["seguro", "valor"]) | p.ptype.str.startswith("partido")]
+    # «recomendada» (la simple de cada partido) también es de un solo partido: sin ella no salía en ningún balance
+    singles = p[p.ptype.isin(["recomendada", "seguro", "valor"]) | p.ptype.str.startswith("partido")]
     last_run = singles.groupby("match_id").run_id.transform("max")
     singles = singles[singles.run_id == last_run]
     comb = p[p.ptype.str.startswith("combinada")].copy()
@@ -227,7 +228,8 @@ def match_recap(match_ids: list[str], matches: pd.DataFrame, kind: str = "live")
         d = {(a, b): v for a, b, v in zip(c.market, c.outcome, c.prob)}
         res = {(a, b): v for a, b, v in zip(c.market, c.outcome, c.result)}
         winner = "1" if r.fthg > r.ftag else "X" if r.fthg == r.ftag else "2"
-        scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR"], key=lambda x: -x[1])
+        # «otro» agrupa todos los marcadores raros: no es un marcador que se pueda nombrar
+        scores = sorted([(o, v) for (m, o), v in d.items() if m == "MARCADOR" and o != "otro"], key=lambda x: -x[1])
         # Las 10 selecciones más probables predichas: ¿cuántas se cumplieron?
         top = c[(c.prob >= 0.6) & (c.prob <= 0.95)].sort_values("prob", ascending=False)
         settled = top[top.result.isin(["win", "lose"])]

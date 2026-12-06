@@ -1029,6 +1029,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
+.rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
+.ci-list { border: 1px solid var(--line); background: var(--surface); } .ci-m + .ci-m { border-top: 1px solid var(--line); }
+.ci-m > summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; }
+.ci-m > summary::-webkit-details-marker { display: none; } .ci-d { color: var(--muted); font-size: 12.5px; } .ci-p { font-weight: 600; overflow-wrap: anywhere; }
+.ci-k { display: inline-flex; gap: 7px; font-size: 15px; } .ci-n { color: var(--muted); font-size: 12.5px; white-space: nowrap; } .ci-m > .sgp { padding: 0 12px 12px; }
 .apks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
 .apk { display: grid; justify-items: center; gap: 5px; padding: 10px 8px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid transparent;
   font: inherit; color: var(--fg); cursor: pointer; text-align: center; transition: border-color .15s, background .15s; }
@@ -1951,6 +1956,53 @@ def recomendadas(mid: str, res: dict | None = None) -> list[dict]:
 
 
 es_recomendada = recap.es_recomendada
+_LV: dict = {}
+
+
+def _live_picks(matches: pd.DataFrame) -> pd.DataFrame:
+    """Apuestas publicadas antes del inicio (última versión), leídas una vez por compilación."""
+    if _LV.get("k") != id(matches):
+        _LV["k"], _LV["p"] = id(matches), recap.valid_live_picks(matches)
+    return _LV["p"]
+
+
+def _leg_result(l: dict, info: pd.DataFrame, settled: dict):
+    """Resultado de una selección ya jugada: win / lose / void (None si su partido no se ha jugado)."""
+    from .learning import settle_match
+    m_ = l["match_id"]
+    if m_ not in settled:
+        row = info.loc[m_] if m_ in info.index else None
+        settled[m_] = settle_match(row) if row is not None and bool(row.played) else {}
+    return settled[m_].get((l["market"], l["outcome"]))
+
+
+def recomendacion_jugada_html(mid: str, home: str, away: str, matches: pd.DataFrame) -> str:
+    """Las (como mucho dos) recomendaciones publicadas antes del partido, cada una con su resultado."""
+    import json as _json
+    lv = _live_picks(matches)
+    if lv is None or lv.empty:
+        return ""
+    p = lv[es_recomendada(lv, recap.REC_DESDE) & (lv.match_id == mid)]
+    if p.empty:
+        return ""
+    info, settled, rows = matches.set_index("match_id"), {}, ""
+    for t in recap.REC_TIPOS:
+        for x in p[p.ptype == t].itertuples():
+            legs = _json.loads(x.legs)
+            sel = []
+            for l in legs:
+                r_ = _leg_result(l, info, settled)
+                ic, cl = {"win": ("✓", "res-win"), "lose": ("✗", "res-lose"), "void": ("↺", "nd")}.get(r_, ("·", "nd"))
+                mark = f"<span class='{cl}'>{ic}</span> " if len(legs) > 1 else ""
+                sel.append(f"<span>{mark}{e(_sel_text(l['market'], l['outcome'], home, away))}</span>")
+            res = x.result if isinstance(x.result, str) else None
+            badge = {"win": "<span class='chip ok'>Acertada</span>", "lose": "<span class='chip warn'>Fallada</span>",
+                     "void": "<span class='chip'>Nula</span>"}.get(res, "<span class='chip'>Sin resolver</span>")
+            real = all(l.get("odds_src") == "real" for l in legs) and len(legs) == 1
+            rows += (f"<div class='rc-r {'p' if t == 'recomendada' else 'a'}'><span class='rc-t'>{e(recap.REC_NOMBRE[t])}</span>"
+                     f"<b>{'<i>+</i>'.join(sel)}</b><span class='rc-res'>{badge}</span>"
+                     f"<span class='rc-o'>cuota {'' if real else 'estimada '}<b>{_c(x.odds)}</b></span></div>")
+    return f"<div class='rc-card rc-done'>{rows}</div>" if rows else ""
 
 
 def recomendacion_html(mid: str, home: str, away: str, href: str = "", res: dict | None = None) -> str:
@@ -2345,6 +2397,7 @@ pocas y pesa mucho la suerte.</p>
 <p class="lead2">El 1 de diciembre cambiamos el criterio: ahora recomendamos como mucho dos apuestas por partido, <b>la recomendada</b>
 (simple, cuota 1,50-1,80) y <b>con más cuota</b> (combinada del partido, 2,00-2,50). El balance empieza a contar con los partidos
 que se jueguen a partir de ese día.</p></section>""")
+    out.append(combos_interno_html(MATCHES_REF["m"]))
     # 3. por jornada
     if R is not None and not R.empty:
         from . import jornadas
@@ -4215,33 +4268,30 @@ def progress_html() -> str:
 
 
 PROFILE = {"1": "Muy conservadora", "2": "Conservadora", "3": "Equilibrada", "4": "Ambiciosa"}
+PROFILE_TIPO = {"partido" + k: v for k, v in PROFILE.items()}
 
 
-def combos_played_html(mid: str, matches: pd.DataFrame) -> str:
+def combos_played_html(mid: str, matches: pd.DataFrame, p: pd.DataFrame | None = None) -> str:
     """Combinadas propuestas antes del partido (las del partido y las de varios partidos que lo incluían),
-    con cada selección marcada como acertada o fallada y el resultado de la combinada."""
+    con cada selección marcada como acertada o fallada y el resultado de la combinada. Con `p` (las filas ya
+    elegidas) devuelve solo las tarjetas, sin el panel: es lo que usa la pestaña Interno."""
     import json as _json
-    from .learning import settle_match
     from .recap import pre_kickoff
-    p = db.query("SELECT rowid AS rid, run_id, created_at, ptype, match_id, legs, odds, prob, result, profit FROM picks "
-                 "WHERE kind='live' AND (ptype LIKE 'partido%' OR ptype LIKE 'combinada%') AND (match_id=? OR legs LIKE ?)",
-                 (mid, f"%{mid}%"))
-    if p.empty:
-        return ""
-    p["match_id"] = mid
-    p = pre_kickoff(p, matches)
-    if p.empty:
-        return ""
-    p = p[p.run_id == p.run_id.max()]
+    bare = p is not None
+    if p is None:
+        p = db.query("SELECT rowid AS rid, run_id, created_at, ptype, match_id, legs, odds, prob, result, profit FROM picks "
+                     "WHERE kind='live' AND (ptype LIKE 'partido%' OR ptype LIKE 'combinada%') AND (match_id=? OR legs LIKE ?)",
+                     (mid, f"%{mid}%"))
+        if p.empty:
+            return ""
+        p["match_id"] = mid
+        p = pre_kickoff(p, matches)
+        if p.empty:
+            return ""
+        p = p[p.run_id == p.run_id.max()]
     info = matches.set_index("match_id")
     settled = {}
-
-    def leg_res(l):
-        m_ = l["match_id"]
-        if m_ not in settled:
-            row = info.loc[m_] if m_ in info.index else None
-            settled[m_] = settle_match(row) if row is not None and bool(row.played) else {}
-        return settled[m_].get((l["market"], l["outcome"]))
+    leg_res = lambda l: _leg_result(l, info, settled)
 
     cards = []
     for x in p.sort_values("ptype").itertuples():
@@ -4263,8 +4313,49 @@ def combos_played_html(mid: str, matches: pd.DataFrame) -> str:
   <div class="combo-head"><span class="big">@ {x.odds:.2f}</span><span class="sub">{nivel_p(x.prob)}{gain}</span></div>{''.join(li)}</div>""")
     own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result == "win")
     n_own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result in ("win", "lose"))
+    if bare:
+        return f"<div class='sgp'>{''.join(cards)}</div>"
     head = f"<p class='note'>Combinadas del partido acertadas: <b>{own} de {n_own}</b>. Propuestas antes del inicio.</p>" if n_own else ""
     return f"<div class='panel'><h3>Combinadas propuestas</h3>{head}<div class='sgp'>{''.join(cards)}</div></div>"
+
+
+def combos_interno_html(matches: pd.DataFrame) -> str:
+    """Interno: cómo salieron las cuatro combinadas de cada partido (no se enseñan en la ficha del partido)."""
+    lv = _live_picks(matches)
+    if lv is None or lv.empty:
+        return ""
+    c = lv[lv.ptype.isin(list(PROFILE_TIPO)) & lv.result.isin(["win", "lose"])].copy()
+    if c.empty:
+        return ""
+    f1 = lambda v: f"{v:.1f}".replace(".", ",")
+    rows = ""
+    for t, nom in PROFILE_TIPO.items():
+        d = c[c.ptype == t]
+        if d.empty:
+            continue
+        pr = float(d.profit.sum())
+        rows += (f"<tr><td class='l'>{e(nom)}{' <span class=nd>(es «con más cuota»)</span>' if t == 'partido2' else ''}</td><td>{len(d)}</td>"
+                 f"<td>{int((d.result == 'win').sum())} <span class='nd'>({f1(d.prob.sum())})</span></td><td>{_c(d.odds.mean())}</td>"
+                 f"<td class='{'pos' if pr >= 0 else 'neg'}'>{f'{pr:+.1f}'.replace('.', ',')}</td></tr>")
+    info = matches.set_index("match_id")
+    orden = sorted(c.match_id.unique(), key=lambda m_: (info.loc[m_].date if m_ in info.index else pd.Timestamp(0)), reverse=True)
+    lista = ""
+    for mid in orden:
+        if mid not in info.index:
+            continue
+        r_, d = info.loc[mid], c[c.match_id == mid].sort_values("ptype")
+        marks = "".join(f"<span class='{'res-win' if x.result == 'win' else 'res-lose'}'>{'✓' if x.result == 'win' else '✗'}</span>"
+                        for x in d.itertuples())
+        lista += (f"<details class='ci-m'><summary><span class='ci-d'>{pd.Timestamp(r_.date):%d/%m}</span>"
+                  f"<span class='ci-p'>{e(r_.home)} {int(r_.fthg)}-{int(r_.ftag)} {e(r_.away)}</span>"
+                  f"<span class='ci-k'>{marks}</span><span class='ci-n'>{int((d.result == 'win').sum())} de {len(d)}</span></summary>"
+                  f"{combos_played_html(mid, matches, d)}</details>")
+    return f"""<section id="int-combinadas"><div class="sub-h"><h2>Las cuatro combinadas de cada partido</h2></div>
+<p class="lead2">En cada partido calculamos cuatro combinadas, de la muy conservadora a la ambiciosa. {"En Segunda no publicamos apuestas: se calculan igual para seguirlas aquí." if config.SEGUNDA else "Solo la conservadora se publica como recomendación («con más cuota»); las otras tres son estimaciones."}
+Aquí se ve si cada nivel acierta lo que promete. En la ficha del partido no salen.</p>
+<div class="tbl-wrap"><table><thead><tr><th class="l">Nivel</th><th>Combinadas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">Partido a partido, en el orden muy conservadora, conservadora, equilibrada y ambiciosa. Pulsa un partido para ver sus selecciones.</p>
+<div class="ci-list">{lista}</div></section>"""
 
 
 def reviewed_html(r) -> str:
@@ -4487,9 +4578,9 @@ def _frases(md: str) -> list[str]:
     return [x.strip() for x in _re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«])", t) if x.strip()]
 
 
-def resumen_jugado_html(r, d, sc_, lu: str) -> str:
-    """Resumen de un partido jugado, de arriba abajo: cómo fue → lo que no esperábamos → las cifras → los onces →
-    cómo llegaban."""
+def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
+    """Resumen de un partido jugado, de arriba abajo: cómo fue → lo que no esperábamos → nuestra recomendación →
+    las cifras → los onces → cómo llegaban."""
     out = []
     cf = como_fue_html(r, bare=True)
     vid = video_html(r) if sc_ else ""
@@ -4499,6 +4590,8 @@ def resumen_jugado_html(r, d, sc_, lu: str) -> str:
     sp = surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ""
     if sp:
         out.append(_cap(n, "Lo que no esperábamos", sp, "ax-surp")); n += 1
+    if rec:
+        out.append(_cap(n, "Nuestra recomendación", rec, "ax-rec")); n += 1
     ms = match_stats_html(r, bare=True) if sc_ else ""
     if ms:
         out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>")); n += 1
@@ -4714,6 +4807,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
              "info": {"home": r.home, "away": r.away, "p": tuple(d["pred_1x2"]) if d else None, "mid": r.match_id, "sid": sid,
                       "ko": ko_es[r.match_id], "score": (int(r.fthg), int(r.ftag)) if r.played else None}})
         body = []
+        rec_card = recomendacion_jugada_html(r.match_id, r.home, r.away, matches) if r.played else ""
         if d:
             p1 = d["pred_1x2"]
             body.append(f"<p class='an-p'>Antes del partido dimos un {pct(p1[0])} a que ganara el {e(r.home)}, un {pct(p1[1])} al empate y un {pct(p1[2])} a que ganara el {e(r.away)}; "
@@ -4724,10 +4818,11 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             li_ = lambda l: (f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
                              f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
                              f"<span class='nd'>({e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower() if l.get('recomendada') else _tipo(l['tipo']))})</span></li>")
-            rec_ = "".join(li_(l) for l in d["recomendaciones"] if l.get("recomendada"))
-            otras = [l for l in d["recomendaciones"] if not l.get("recomendada")]
-            if rec_:
-                body.append(f"<h4 class='an-h'>Nuestra recomendación</h4><ul class='news'>{rec_}</ul>")
+            # las combinadas que no eran la recomendación se siguen en Interno, no en la ficha
+            otras = [l for l in d["recomendaciones"] if not l.get("recomendada")
+                     and not str(l["tipo"]).startswith(("partido", "combinada"))]
+            if rec_card:
+                body.append(f"<h4 class='an-h'>Nuestra recomendación</h4>{rec_card}")
             if otras:
                 body.append(f"<details class='ap-more'><summary>Otras estimaciones del partido ({len(otras)})</summary>"
                             f"<ul class='news'>{''.join(li_(l) for l in otras)}</ul></details>")
@@ -4783,7 +4878,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="resumen">
-    {resumen_jugado_html(r, d, sc_, _lu)}
+    {resumen_jugado_html(r, d, sc_, _lu, "" if config.SEGUNDA else rec_card)}
   </div>
   <div class="ftab" data-ft="cronica" hidden>
     {cronica_html(r)}
@@ -4793,7 +4888,6 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   </div>
   <div class="ftab" data-ft="datos" hidden>
     <div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div>
-    {combos_played_html(r.match_id, matches) if not config.SEGUNDA else ''}
   </div>
   {f'<div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div>' if r.played else ''}
   <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
@@ -5586,7 +5680,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 {f"""<div class="view" data-view="interno" hidden>
   <div class="jh"><h1>Interno</h1></div>
   <p class="note int-note">Solo para nosotros: resultados, lectura, porcentajes, pruebas con temporadas pasadas y el archivo. No sale en la versión pública.</p>
-  <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a><a href="#int-archivo">Archivo</a></nav>
+  <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-combinadas">Combinadas</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a><a href="#int-archivo">Archivo</a></nav>
   <div class="jh jh2" id="int-resultados"><h1>Resultados</h1></div>
   {resultados_html(_R, res.get("autopsy"), det)}
   <div class="jh jh2" id="int-lectura"><h1>¿Leemos bien los partidos?</h1></div>
@@ -5849,7 +5943,10 @@ def analyst_html(doc: dict | None, results: pd.DataFrame | None) -> str:
         r = res.get(i)
         mark = {"acierto": "✓", "fallo": "✗", "anulada": "↺"}.get(getattr(r, "estado", ""), "·")
         cls = {"acierto": "res-win", "fallo": "res-lose"}.get(getattr(r, "estado", ""), "nd")
-        real = f" <span class='nd'>(real: {e(str(r.real))})</span>" if r is not None and r.real is not None else ""
+        rv = r.real if r is not None else None
+        if isinstance(rv, float) and rv == rv and rv != int(rv):     # 2.2469304478386793 → 2,25
+            rv = f"{rv:.2f}".replace(".", ",")
+        real = f" <span class='nd'>(real: {e(str(rv))})</span>" if r is not None and r.real is not None else ""
         lis.append(f"<li><span class='{cls}'>{mark}</span> {e(t['texto'])} <span class='nd'>· confianza {pct(t['confianza'])}</span>{real}</li>")
     return f"{_md(doc.get('previa', ''))}<h4 class='an-h'>Previsiones concretas</h4><ul class='news'>{''.join(lis)}</ul>"
 
