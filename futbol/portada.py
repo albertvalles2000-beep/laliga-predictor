@@ -239,8 +239,11 @@ def build() -> str:
         big = f"{pend} por jugar" if pend else "Jornada terminada"
         lo = league_logo(lg)
         wm = f"<img class='tl-logo tl-logo{lg}' src='{lo}' alt='{LOGOS[lg][1]}'>" if lo else ""
+        aj = (P.get("apuestas") or {}).get("jornada") or {}
+        bal = (f"<span class='tl-a'>Apuestas recomendadas de la jornada {aj['md']}: {'van' if aj.get('pend') else 'salieron'} "
+               f"<b>{aj['w']} de {aj['n']}</b></span>") if aj.get("n") else ""
         tiles.append(f"<a class='tile' style='--c:{LG[lg][1]}' href='{e(_url(lg))}' target='_top'>{wm}<span class='tl-n'>{LG[lg][0]}</span>"
-                     f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>"
+                     f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>{bal}"
                      + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "") + "</a>")
     fl = sorted(fst, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99)))
     ftop = fl[0]["team"]["displayName"] if fl else ""
@@ -572,6 +575,7 @@ PCSS = """
 .tile .wq { font: 700 92px/1 var(--display); opacity: .2; width: auto; height: auto; right: -6px; top: -4px; letter-spacing: -.04em; }
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
+.tl-a { position: relative; font-size: 13px; opacity: .92; }
 .tl-l { position: relative; display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.25); font-size: 13px; }
 .tile:hover { filter: brightness(1.08); } .tile:hover .tl-n::after { content: " →"; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
@@ -671,7 +675,7 @@ PCSS = """
 @media (max-width: 1100px) { .tiles, .nws { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tbs, .gss { grid-template-columns: 1fr; }
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; }
+@media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; } .tl-a { font-size: 12px; }
   .nws { grid-template-columns: 1fr; } .nw { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; } .nw b { font-size: 15.5px; }
   .rgrid { grid-template-columns: 1fr; }
   .stage-in { padding-top: 24px; gap: 18px; } .mast-t b { display: block; } .mast { gap: 18px; } .mast-t { font-size: 52px; } .mast-s { font-size: 14.5px; } .stage .mast-pitch { width: 700px; transform: translateX(-40%) rotate(-6deg); }
