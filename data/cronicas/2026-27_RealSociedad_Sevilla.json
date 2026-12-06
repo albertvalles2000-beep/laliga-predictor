@@ -1,5 +1,5 @@
 {
-  "cronica": "Previsión (predicción real antes del inicio): Real Sociedad favorita (42 % frente a 32 % del Sevilla), unos 3 goles esperados. Resultado: 2-4. El Sevilla fue mucho más eficaz: 7 tiros a puerta y 4 goles con 9 tiros en total, mientras la Real tiró 20 veces (9 a puerta). Comparación: la Real generó lo previsto o más (20 tiros frente a 15,2), pero encajó 4 goles frente a 1,2 esperados del Sevilla. Le dábamos un 1 % al 2-4 exacto. Los córners de la Real se quedaron muy cortos (2 frente a 6,1). Fallaron 'menos de 3,5 goles' (72 %) y la combinada de empate no válido de la Real.",
+  "cronica": "Previsión (predicción real antes del inicio): Real Sociedad favorita (42 % frente a 32 % del Sevilla), unos 3 goles esperados. Resultado: 2-4. El Sevilla fue mucho más eficaz: 7 tiros a puerta y 4 goles con 9 tiros en total, mientras la Real tiró 20 veces (9 a puerta). Comparación: la Real generó lo previsto o más (20 tiros frente a 15,2), pero encajó 4 goles frente a 1,2 esperados del Sevilla. Le dábamos un 1 % al 2-4 exacto. Los córners de la Real se quedaron muy cortos (2 frente a 6,1). Falló 'menos de 3,5 goles' (72 %).",
   "veredicto": "errada",
   "acertamos": [
     "Ambos marcan (58 %)",
@@ -11,7 +11,8 @@
     "Menos de 3,5 goles (72 %)",
     "Córners de la Real: 2 frente a 6,1"
   ],
+  "sin_revision": "A petición del usuario solo se quita la mención a las combinadas; el resto es el texto original, anterior a la revisión independiente",
   "match_id": "2026-27_RealSociedad_Sevilla",
-  "created_at": "2026-11-30T09:00:04.664596+00:00",
-  "sha256": "7fa02dd9ffcba52d7c8ed315bbf289762c7af158cc64f40c9895ddd3bca72da0"
+  "created_at": "2026-12-06T13:44:13.291046+00:00",
+  "sha256": "9b49f5631d3608594cef16afc524b9c8cbd01ae7bb79fcf9482a7a3a5ec5c9d4"
 }
