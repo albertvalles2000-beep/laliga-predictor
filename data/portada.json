@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Athletic Club",
-   "away": "Real Madrid",
-   "mid": "2026-27_AthleticClub_RealMadrid",
-   "sid": "p-2026-27-athleticclub-realmadrid",
-   "ko": "2026-12-06 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.18765666420792543,
-    0.2028622967423191,
-    0.6094810390497553
-   ]
-  },
-  {
    "home": "Getafe",
    "away": "Valencia",
    "mid": "2026-27_Getafe_Valencia",
@@ -64,6 +51,22 @@
     0.6500287114246863,
     0.20669471460076277,
     0.143276573974551
+   ]
+  },
+  {
+   "home": "Athletic Club",
+   "away": "Real Madrid",
+   "mid": "2026-27_AthleticClub_RealMadrid",
+   "sid": "p-2026-27-athleticclub-realmadrid-final",
+   "ko": "2026-12-06 16:15:00+01:00",
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.18765666420792543,
+    0.2028622967423191,
+    0.6094810390497553
    ]
   },
   {
@@ -480,23 +483,23 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_AthleticClub_RealMadrid",
-  "home": "Athletic Club",
-  "away": "Real Madrid",
-  "label": "Hándicap Athletic Club +1,5",
-  "prob": 0.634084327213401,
-  "fair": 1.5770773019965372,
-  "odds": 1.5268192085847732,
+  "mid": "2026-27_Sevilla_Málaga",
+  "home": "Sevilla",
+  "away": "Málaga",
+  "label": "Hándicap Málaga +1,5",
+  "prob": 0.6275536684486991,
+  "fair": 1.59348921100562,
+  "odds": 1.5419494966286302,
   "real": false,
   "value": false,
-  "sid": "p-2026-27-athleticclub-realmadrid",
-  "porque": "El Madrid gana en el 61 % de nuestras simulaciones.",
+  "sid": "p-2026-27-sevilla-malaga",
+  "porque": "El Sevilla gana en el 65 % de nuestras simulaciones.",
   "nivel": ""
  },
  "apuestas": {
   "vivo": {
-   "n": 14,
-   "w": 6
+   "n": 18,
+   "w": 9
   },
   "prueba": {
    "partido2": {
@@ -510,9 +513,9 @@
   },
   "jornada": {
    "md": 15,
-   "n": 10,
-   "w": 4,
-   "pend": 4
+   "n": 14,
+   "w": 7,
+   "pend": 3
   }
  },
  "table": [
@@ -526,11 +529,11 @@
   },
   {
    "team": "Real Madrid",
-   "pj": 15,
-   "pts": 36,
+   "pj": 16,
+   "pts": 37,
    "dg": 25,
-   "gf": 38,
-   "form": "GGGPG"
+   "gf": 39,
+   "form": "GGPGE"
   },
   {
    "team": "Atlético de Madrid",
@@ -573,6 +576,14 @@
    "form": "PGPGG"
   },
   {
+   "team": "Athletic Club",
+   "pj": 14,
+   "pts": 20,
+   "dg": 4,
+   "gf": 20,
+   "form": "GEPGE"
+  },
+  {
    "team": "Alavés",
    "pj": 15,
    "pts": 20,
@@ -587,14 +598,6 @@
    "dg": -11,
    "gf": 24,
    "form": "PGGGP"
-  },
-  {
-   "team": "Athletic Club",
-   "pj": 13,
-   "pts": 19,
-   "dg": 4,
-   "gf": 19,
-   "form": "GGEPG"
   },
   {
    "team": "Osasuna",
@@ -693,9 +696,9 @@
    "team": "Real Madrid",
    "goals": 14,
    "assists": 3,
-   "pj": 15,
-   "shots": 77,
-   "mpg": 96,
+   "pj": 16,
+   "shots": 80,
+   "mpg": 97,
    "pid": "231388"
   },
   {
@@ -749,5 +752,5 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-06T17:45:37.196640+01:00"
+ "updated": "2026-12-06T18:55:15.261469+01:00"
 }

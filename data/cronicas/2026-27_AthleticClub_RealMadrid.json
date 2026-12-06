@@ -1,0 +1,24 @@
+{
+  "cronica": "**Previsión:** El Madrid era favorito (61 %, por un 19 % del Athletic) en un partido con el balón repartido, algo más para el Madrid, y jugado en campo del Athletic más de lo habitual en San Mamés. Se esperaba que el Madrid rematara más, unos 15 tiros por 13, que sacara unos seis córners y que la línea adelantada del Athletic lo hiciera caer en fuera de juego.\n\n**Resultado:** 1-1 en San Mamés, con el Madrid en inferioridad desde el minuto 33 por la roja a Tchouaméni, que llegó tras la revisión del VAR de una entrada a Gerenabarrena. Los dos goles nacieron de un córner: Laporte adelantó al Athletic de cabeza en el 51', a centro de Berenguer, y Huijsen empató en el 56' con un remate desde el centro del área. Mbappé empezó en el banquillo por unas molestias musculares y entró en el 71' por Vinícius. El Madrid se fue al descanso con dos remates y cinco de los nueve que hizo llegaron después del empate. Unai Simón le paró un cabezazo a Espí en el 90'+5'. El Athletic acabó con el 59 % del balón, 18 tiros por 9 y 8 córners por 4. Hizo 27 faltas por 8 del Madrid y vio seis amarillas.\n\n**Comparación:** La expulsión cambió el partido previsto: con uno más durante casi una hora, el Athletic tuvo el 59 % del balón, cuando se le daba un 48 %, y remató el doble que el Madrid. El Madrid se quedó en 9 tiros, lejos de los 15 esperados, sacó 4 córners cuando se le pedían al menos cinco y no ganó. La roja no lo explica todo. Antes de ella el Athletic ya había rematado cuatro veces por dos del Madrid, y la previa avisaba de ese riesgo, con un Athletic más descansado e intenso en la primera media hora. El Madrid hizo sus faltas en campo rival, como se preveía, pero fueron solo 8 y su presión no incomodó la salida del Athletic, que acertó el 91 % de sus pases cuando promedia un 83 %. Sí se cumplió el peso del balón parado, con los dos goles tras un córner, y la línea del Athletic dejó al Madrid tres veces en fuera de juego, dos de ellas a Mbappé. El Athletic remató cuatro veces de cabeza y seis de los nueve tiros del Madrid salieron desde dentro del área. También se dio el guion previsto si marcaba primero el Athletic, con el empate del Madrid, que llegó cinco minutos después y con diez. El primer gol tardó más de lo normal, hasta el 51'. La media hora en igualdad es corta para juzgar la lectura del dominio, y en ese tramo tampoco iba por donde se esperaba.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Balón parado: los dos goles llegaron tras un córner",
+    "Línea adelantada del Athletic: tres fueras de juego del Madrid",
+    "Seis de los nueve tiros del Madrid, desde dentro del área",
+    "Remates de cabeza del Athletic: cuatro, con dos o más previstos",
+    "Marcaron los dos (58 %)",
+    "Con el Athletic por delante, el Madrid empató (empataba o remontaba en el 68 %)"
+  ],
+  "fallamos": [
+    "Ganaba el Madrid (61 %): empate a uno",
+    "Posesión del Athletic: 59 %, con un 48 % previsto",
+    "Tiros del Madrid: 9, con unos 15 previstos",
+    "El Madrid tiraría más que el Athletic: 9 por 18",
+    "El Madrid sacaría al menos cinco córners: sacó 4",
+    "Primer gol antes de la media hora (60 %): llegó en el 51'"
+  ],
+  "revision": "66403d05bce2ddef56cc8a519ea83a609c26b2a3ab5796a404bc602fd6339d0a",
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "created_at": "2026-12-06T17:48:44.351458+00:00",
+  "sha256": "0d6722791a7cb6264020f4a7515c12ff1a84c741094e5a5d60956fc249aa1429"
+}

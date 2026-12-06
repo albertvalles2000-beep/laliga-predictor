@@ -4,9 +4,12 @@
   "home": "Castellón",
   "away": "Almería",
   "mid": "2026-27_Castellón_Almería",
-  "sid": "p-2026-27-castellon-almeria",
+  "sid": "p-2026-27-castellon-almeria-final",
   "ko": "2026-12-06 16:15:00+01:00",
-  "score": null,
+  "score": [
+   2,
+   0
+  ],
   "p": [
    0.5165147336687849,
    0.24954505027146948,
@@ -14,19 +17,6 @@
   ]
  },
  "rows": [
-  {
-   "home": "Castellón",
-   "away": "Almería",
-   "mid": "2026-27_Castellón_Almería",
-   "sid": "p-2026-27-castellon-almeria",
-   "ko": "2026-12-06 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.5165147336687849,
-    0.24954505027146948,
-    0.23394021605974563
-   ]
-  },
   {
    "home": "Ceuta",
    "away": "Albacete",
@@ -90,6 +80,22 @@
     0.4284937196911725,
     0.23711469064961585,
     0.33439158965921156
+   ]
+  },
+  {
+   "home": "Castellón",
+   "away": "Almería",
+   "mid": "2026-27_Castellón_Almería",
+   "sid": "p-2026-27-castellon-almeria-final",
+   "ko": "2026-12-06 16:15:00+01:00",
+   "score": [
+    2,
+    0
+   ],
+   "p": [
+    0.5165147336687849,
+    0.24954505027146948,
+    0.23394021605974563
    ]
   },
   {
@@ -552,8 +558,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 8,
-   "w": 5
+   "n": 12,
+   "w": 7
   },
   "prueba": {
    "partido2": {
@@ -567,27 +573,27 @@
   },
   "jornada": {
    "md": 17,
-   "n": 8,
-   "w": 5,
-   "pend": 6
+   "n": 12,
+   "w": 7,
+   "pend": 5
   }
  },
  "table": [
   {
    "team": "Almería",
-   "pj": 16,
+   "pj": 17,
    "pts": 38,
-   "dg": 17,
+   "dg": 15,
    "gf": 30,
-   "form": "EGGGG"
+   "form": "GGGGP"
   },
   {
    "team": "Castellón",
-   "pj": 15,
-   "pts": 34,
-   "dg": 21,
-   "gf": 26,
-   "form": "GEGGE"
+   "pj": 16,
+   "pts": 37,
+   "dg": 23,
+   "gf": 28,
+   "form": "EGGEG"
   },
   {
    "team": "Granada",
@@ -762,16 +768,6 @@
    "pid": "276634"
   },
   {
-   "player": "Miguel de la Fuente",
-   "team": "Almería",
-   "goals": 9,
-   "assists": 1,
-   "pj": 16,
-   "shots": 39,
-   "mpg": 142,
-   "pid": "277717"
-  },
-  {
    "player": "Alvaro Marin",
    "team": "Celta B",
    "goals": 9,
@@ -780,6 +776,16 @@
    "shots": 38,
    "mpg": 145,
    "pid": "367442"
+  },
+  {
+   "player": "Miguel de la Fuente",
+   "team": "Almería",
+   "goals": 9,
+   "assists": 1,
+   "pj": 17,
+   "shots": 39,
+   "mpg": 151,
+   "pid": "277717"
   },
   {
    "player": "Vladyslav Vanat",
@@ -822,5 +828,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-06T17:46:46.422225+01:00"
+ "updated": "2026-12-06T18:56:24.169869+01:00"
 }

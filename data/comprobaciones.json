@@ -1,16 +1,6 @@
 {
- "hecho": "2026-12-06T17:47:43.994953+01:00",
+ "hecho": "2026-12-06T18:57:20.217374+01:00",
  "resultados": [
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sin resultado cargado: Athletic Club-Real Madrid"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Sin resultado cargado: Castellón-Almería"
-  },
   {
    "nivel": "ok",
    "donde": "Primera",
