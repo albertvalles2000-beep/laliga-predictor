@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T21:27:05.830796+01:00",
+ "hecho": "2026-12-06T22:28:50.642735+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -25,16 +25,6 @@
    "nivel": "ok",
    "donde": "Primera",
    "texto": "Las 6 bajas registradas tienen su fuente."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Primera · Atlético de Madrid - Real Betis",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Girona - Valladolid",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",

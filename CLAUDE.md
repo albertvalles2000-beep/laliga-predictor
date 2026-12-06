@@ -26,3 +26,4 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - El prepartido se calcula solo 50 minutos antes de cada partido, sin botón y sin que nadie lo pida (6/12/2026): una
   tarea de un solo uso por cada hora de inicio, que se programa al cerrar cada publicación (skill prepartido-automatico,
   `python -m futbol prepartidos`).
+- No hay «Once de la jornada»: lo quitó el 6/12/2026 porque no le gusta. No se vuelve a proponer.
