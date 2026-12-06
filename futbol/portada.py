@@ -382,6 +382,20 @@ def build() -> str:
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
+    # ---------- cuenta atrás hasta el próximo partido de la liga elegida (el navegador elige cuál y la mueve) ----------
+    def cd_item(x):
+        k = x["ko"]
+        caja = lambda u, t: f"<span><b data-u='{u}'>00</b><small>{t}</small></span>"
+        return (f"<a class='cd' href='{e(x['href'])}' target='_top' data-ko='{k.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}' hidden>"
+                f"<span class='cd-b'><span class='cd-k'>Próximo partido</span>"
+                f"<span class='cd-m'>{img(x['home'], 34, x['lg'])}<b>{e(nombres.corto(x['home']))}</b><i>-</i>"
+                f"<b>{e(nombres.corto(x['away']))}</b>{img(x['away'], 34, x['lg'])}</span>"
+                f"<span class='cd-w' data-day='{k:%Y-%m-%d}'><span class='dl'>{e(_day_label(k).split(' de ')[0])}</span> · {k:%H:%M}</span></span>"
+                f"<span class='cd-t' aria-hidden='true'>{caja('d', 'días')}{caja('h', 'horas')}{caja('m', 'min')}{caja('s', 'seg')}</span></a>")
+    cd_html = "".join(
+        f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
+        for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
+
     # ---------- hoy: los partidos del día; el navegador decide cuáles son «hoy» al abrir la página ----------
     def hoy_item(x):
         k, g = x["ko"], x.get("score")
@@ -548,6 +562,7 @@ def build() -> str:
     <button type="button" data-lg="2" aria-pressed="false" style="--c:{LG['2'][1]}">Segunda</button>
     <button type="button" data-lg="f" aria-pressed="false" style="--c:{LG['f'][1]}">Liga F</button>
   </div>
+  {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   {f'<section><h2 class="pt-h">La jornada en cinco líneas</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
@@ -621,6 +636,28 @@ HOY_JS = """
   if (!["1", "2", "f"].includes(ini)) ini = "1";
   sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
   alto(); window.addEventListener("resize", alto); poner(ini, false);
+})();
+// cuenta atrás: el primer partido de cada liga que aún no ha empezado; al llegar a cero pasa al siguiente
+(() => {
+  const ws = [...document.querySelectorAll(".cdw")]; if (!ws.length) return;
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    const now = Date.now();
+    ws.forEach(w => {
+      let cur = null;
+      w.querySelectorAll(".cd").forEach(a => { const on = !cur && Date.parse(a.dataset.ko) > now; a.hidden = !on; if (on) cur = a; });
+      w.classList.toggle("vacio", !cur);
+      if (!cur) return;
+      let s = Math.floor((Date.parse(cur.dataset.ko) - now) / 1000);
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      const set = (u, v) => { const el = cur.querySelector('[data-u="' + u + '"]'); if (el && el.textContent !== v) el.textContent = v; return el; };
+      const de = set("d", String(d)); set("h", pad(h)); set("m", pad(m)); set("s", pad(s));
+      if (de) { de.parentElement.hidden = d === 0; de.nextElementSibling.textContent = d === 1 ? "día" : "días"; }
+    });
+  };
+  tick(); setInterval(tick, 1000);
 })();
 // flechas de «Próximos partidos»: con ratón la fila no se puede arrastrar
 document.querySelectorAll(".stw").forEach(w => {
@@ -783,6 +820,17 @@ PCSS = """
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .mc { scroll-snap-align: start; display: grid; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .mc { transition: transform .16s, box-shadow .16s, border-color .16s; }
+.cdw { margin: 14px 0 22px; } .cdw.vacio { display: none; } .cd[hidden] { display: none; }
+.cd { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 26px; align-items: center; padding: 16px 20px; background: var(--navy); color: #fff;
+  text-decoration: none; border-left: 6px solid var(--c); transition: transform .15s, box-shadow .15s; }
+.cd:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(8, 24, 44, .22); } .cd:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.cd-b { display: grid; gap: 6px; min-width: 0; } .cd-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--sky); }
+.cd-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font: 700 26px/1.05 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.cd-m i { font-style: normal; color: var(--sky); } .cd-m img { flex: none; } .cd-w { font-size: 13.5px; color: #c9d6e2; }
+.cd-t { display: flex; gap: 8px; } .cd-t span { display: grid; justify-items: center; gap: 4px; min-width: 62px; padding: 9px 6px 7px; background: rgba(255,255,255,.09); }
+.cd-t span[hidden] { display: none; }
+.cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
+@media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
 .lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: flex; align-items: center; gap: 8px; padding: 10px 0; margin: 4px 0 -6px;
   background: var(--bg); } .lgsel-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
 .lgsel button { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 9px 18px; border: 2px solid var(--c); background: var(--surface);

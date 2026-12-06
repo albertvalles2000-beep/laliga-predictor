@@ -1,0 +1,249 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Previsión: Valencia 48 %, empate 25 %, Osasuna 26 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Valencia 48 % · empate 25 % · Osasuna 26 %"
+    },
+    {
+      "texto": "Partido de la zona baja",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «Partido de la zona baja: el Valencia está justo en la línea del descenso (17º) y Osasuna, 3 puntos por encima»"
+    },
+    {
+      "texto": "Partido igualado",
+      "tipo": "prevision",
+      "estado": "opinion",
+      "fuente": "Valoración de las probabilidades 48/25/26; la previa no usa esa palabra"
+    },
+    {
+      "texto": "Esperábamos muchas faltas (al menos 25)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 1: faltas_total >= 25"
+    },
+    {
+      "texto": "Esperábamos al menos 4 tarjetas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 2: tarjetas_total >= 4"
+    },
+    {
+      "texto": "Esperábamos poco gol (no más de 3)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 7: goles_total <= 3; previa, clave 4 «Poco gol»"
+    },
+    {
+      "texto": "Esperábamos a Osasuna con al menos 16 centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 4: centros_visitante >= 16"
+    },
+    {
+      "texto": "Esperábamos a Budimir con al menos un tiro a puerta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 5: jugador_tiros_puerta:Ante Budimir >= 1"
+    },
+    {
+      "texto": "Esperábamos al Valencia con como mucho un 52 % de posesión",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 3: posesion_local <= 52"
+    },
+    {
+      "texto": "Resultado 1-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Valencia 1 - 1 Osasuna"
+    },
+    {
+      "texto": "0-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos del partido: al descanso 0-0; los dos goles son del 63' y el 74'"
+    },
+    {
+      "texto": "Gol de Rubén García en el 63'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 63' Goal, Valencia 0, Osasuna 1, Rubén García"
+    },
+    {
+      "texto": "Rubén García había entrado en el 58'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 58' Substitution, Rubén García replaces Jonathan Dubasin"
+    },
+    {
+      "texto": "Gol de Hugo Duro en el 74'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 74' Goal - Header, Valencia 1, Osasuna 1, Hugo Duro"
+    },
+    {
+      "texto": "Hugo Duro había entrado en el 68'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 68' Substitution, Hugo Duro replaces Guido Rodríguez"
+    },
+    {
+      "texto": "Tiros 13-13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 13"
+    },
+    {
+      "texto": "Tiros a puerta 3-5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 3 / 5; la narración da 3 del Valencia (Sadiq 38', Hugo Duro 74', Danjuma 90+3') y 5 de Osasuna"
+    },
+    {
+      "texto": "Posesión 55 %-45 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 55 % (54,7 en las tesis)"
+    },
+    {
+      "texto": "Faltas 27",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 11 / 16 = 27; tesis 1, real 27"
+    },
+    {
+      "texto": "Tarjetas 5 (3-2)",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 3 / 2; cronología: Guido Rodríguez 12', Rioja 42', Tárrega 80' y Moi Gómez 28', Oroz 59'"
+    },
+    {
+      "texto": "Córners 6-5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 5"
+    },
+    {
+      "texto": "Centros de Osasuna 20",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 28 / 20; tesis 4, real 20"
+    },
+    {
+      "texto": "Se cumplió lo previsto en faltas, tarjetas, centros, goles totales y tiros a puerta del Valencia",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1, 2, 4, 6 y 7 marcadas [acierto]"
+    },
+    {
+      "texto": "El empate tenía un 25 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 25 %"
+    },
+    {
+      "texto": "Falló la posesión: el Valencia tuvo el 55 % con un umbral del 52 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: posesion_local <= 52, real 54,7"
+    },
+    {
+      "texto": "Umbral demasiado ajustado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El fallo de la posesión está apuntado en el cuaderno",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "data/cuaderno.md, entrada 2026-11-29 · Valencia - Osasuna: «Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada… (Valencia 54,7 % con umbral 52 %)»"
+    },
+    {
+      "texto": "Falló Budimir: un tiro, fuera",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo], real 0; narración: 42' «Attempt missed. Ante Budimir… high and wide to the left», único remate suyo en el partido"
+    },
+    {
+      "texto": "Budimir hace al menos un tiro a puerta en el 64 % de sus titularidades",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "No está en el paquete; comprobado en la base del proyecto (data/futbol.db, player_stats): 130 de 203 titularidades anteriores con al menos un tiro a puerta = 64,0 % (63,7 % contando este partido). El modelo le daba 66 % y la tesis, confianza 0,62"
+    },
+    {
+      "texto": "Es un resultado normal dentro de lo esperable",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Los dos goles los marcaron suplentes",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Onces: Rubén García y Hugo Duro figuran en el banquillo; cronología: entran en el 58' y el 68'"
+    },
+    {
+      "texto": "El análisis previo no consideraba los goles de suplentes",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada y siete tesis: no hay ninguna mención al banquillo ni a los cambios"
+    },
+    {
+      "texto": "Acertamos · Al menos 25 faltas: 27",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 27"
+    },
+    {
+      "texto": "Acertamos · Al menos 4 tarjetas: 5",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto], real 5"
+    },
+    {
+      "texto": "Acertamos · Osasuna con al menos 16 centros: 20",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto], real 20"
+    },
+    {
+      "texto": "Acertamos · No más de 3 goles: 2",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto], real 2"
+    },
+    {
+      "texto": "Acertamos · Valencia con al menos 3 tiros a puerta: 3",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto], real 3"
+    },
+    {
+      "texto": "Fallamos · Valencia con como mucho un 52 % de posesión: 55 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo], real 54,7"
+    },
+    {
+      "texto": "Fallamos · Budimir con al menos un tiro a puerta: 0",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo], real 0"
+    },
+    {
+      "texto": "Fallamos · Favorito del 1X2 (Valencia 48 %): acabó en empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Valencia 48 %; marcador final 1-1"
+    }
+  ],
+  "resumen": "40 afirmaciones: 37 ok, 3 opinión, 0 falso y 0 sin_fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Valencia_Osasuna",
+  "clase": "cronica",
+  "huella": "034115e5700a5412d1afe5174076ca616dea78005e8efbc983922b31e5de8cf4",
+  "hecha": "2026-12-06T20:03:24.368131+00:00"
+}

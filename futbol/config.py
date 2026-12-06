@@ -67,7 +67,7 @@ DC_MAX_GOALS = 10
 ML_RETRAIN_EVERY_WEEKS = 4     # en backtest, cada cuántas jornadas se re-entrenan los modelos ML
 BLEND_LOOKBACK = 760           # nº de predicciones evaluadas recientes para aprender pesos de mezcla
 
-# Tarea "prepartido" que dispara el botón de cada partido del panel (fire_trigger)
+# Tarea "prepartido" a mano (el botón del panel ya no existe: el prepartido se lanza solo, ver futbol/prepartidos.py)
 PREPARTIDO_TRIGGER = "trig_01J1kkB2ksKXhEQeVsCBQhRK"
 # Tarea "revisar" del botón de los partidos jugados: resultado, recap, autopsia, crónica y panel
 REVISAR_TRIGGER = "trig_01BRrHuLcj2PdScS5nnDCeqk"

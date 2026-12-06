@@ -219,6 +219,21 @@ def cmd_prepartido(args):
         persist(f"Prepartido {args.partido or ''} {pd.Timestamp.now():%d/%m %H:%M}".strip())
 
 
+def cmd_prepartidos(args):
+    """Prepartidos automáticos: qué turnos hay, cuáles faltan por programar y cuáles sobran."""
+    from . import prepartidos
+    if args.json:
+        print(json.dumps(prepartidos.propios(args.horas), ensure_ascii=False))
+    elif args.apuntar:
+        prepartidos.apuntar(*args.apuntar)
+    elif args.quitar:
+        prepartidos.quitar(args.quitar)
+    elif args.turno:
+        prepartidos.turno(args.turno)
+    else:
+        prepartidos.imprimir(args.horas)
+
+
 def cmd_mercados(args):
     """Muestra TODOS los mercados de un partido (última predicción guardada)."""
     m = db.load_matches()
@@ -394,6 +409,12 @@ def cmd_refrescar(args):
     Al final comprueba lo publicado y lista los paneles que han cambiado y hay que republicar."""
     import subprocess
     import sys
+    from . import prepartidos
+    k = prepartidos.cerca()
+    if k:
+        print(f"Refresco aplazado: el prepartido automático del turno de las {prepartidos.madrid(k)} está al caer o en marcha "
+              "y republica él los paneles. No se refresca ni se publica nada en esta pasada.")
+        return
     t0 = time.time()
     py = [sys.executable, "-m", "futbol"]
     steps = [("Resultados, calendario, cuotas y noticias de Primera", py + ["ingest-rapido"]),
@@ -1085,6 +1106,10 @@ def main(argv=None):
     s.add_argument("--partido", help="equipo o id del partido a recalcular (ignora --horas)")
     s.add_argument("--no-guardar", action="store_true")
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_prepartido)
+    s = sub.add_parser("prepartidos", help="prepartidos automáticos: turnos por programar (50 minutos antes de cada inicio)")
+    s.add_argument("--horas", type=float, default=72); s.add_argument("--json", action="store_true")
+    s.add_argument("--apuntar", nargs=2, metavar=("INICIO", "TAREA")); s.add_argument("--quitar", metavar="INICIO")
+    s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
     s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
