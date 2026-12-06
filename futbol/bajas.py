@@ -3,7 +3,7 @@
 Mientras no haya una fuente automática de alineaciones accesible, las bajas se registran a mano
 (lesionados, sancionados, o titulares que no salen en el once confirmado):
 
-    python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave
+    python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave --fuente <enlace> --motivo "Lesión muscular en el muslo"
     python -m futbol bajas list
     python -m futbol bajas clear
 
@@ -45,7 +45,7 @@ def save(items: list[dict]) -> None:
     PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None) -> dict:
+def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
     if (pos, importance) not in IMPACT:
         raise ValueError("posición: POR/DEF/MED/DEL; importancia: clave/titular/rotacion")
@@ -53,6 +53,8 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
             "desde": pd.Timestamp.today().strftime("%Y-%m-%d")}
     if fuente:
         item["fuente"] = fuente
+    if motivo:      # qué tiene, en pocas palabras («Lesión muscular en el muslo», «Fractura de tibia y peroné»): se enseña en el panel
+        item["motivo"] = motivo.strip().rstrip(".")
     items = load() + [item]
     save(items)
     return item

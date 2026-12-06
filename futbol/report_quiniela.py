@@ -649,7 +649,7 @@ def build() -> str:
     page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 <style>{CSS}
 .qform td {{ padding: 6px 8px; }}
 .qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
