@@ -1031,6 +1031,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
 .fx-ap { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
 .fx-ap.all { color: var(--good); } .fx-ap.none { color: var(--bad); }
+.fx .tm .live { display: block; font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: var(--warn); }
+@media (max-width: 960px) { .fx .tm .live { display: inline; margin-left: 8px; } }
 .rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
 .ci-list { border: 1px solid var(--line); background: var(--surface); } .ci-m + .ci-m { border-top: 1px solid var(--line); }
 .ci-m > summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; }
@@ -1869,7 +1871,7 @@ def compare_html(home: str, away: str, date, lh=None, la=None, bare: bool = Fals
     return f"<div class='panel cmp'><h3>Cara a cara en datos</h3>{''.join(out)}</div>"
 
 
-def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, extra: str = "") -> str:
+def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, extra: str = "", ko=None) -> str:
     """Fila de partido: local y visitante a la misma altura, forma debajo de cada uno y, en medio, el 1 X 2
     (por jugar) o el marcador con la marca de si salió nuestro signo (jugado)."""
     from . import crests
@@ -1883,7 +1885,13 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
         cls = ""
     else:
         mid, cls = "<span class='ox nd'>–</span>", ""
-    return (f'<a class="fx{cls}" href="#{sid}"><span class="tm">{e(hour or "–")}</span>'
+    live = ""   # sin resultado: el navegador pone «En juego» cuando pasa la hora de inicio (RELDATE_JS)
+    if score is None and ko is not None and ko is not pd.NaT:
+        try:
+            live = f' data-ko="{pd.Timestamp(ko).tz_convert("UTC"):%Y-%m-%dT%H:%M:%SZ}"'
+        except (TypeError, ValueError):
+            live = ""
+    return (f'<a class="fx{cls}" href="#{sid}"{live}><span class="tm">{e(hour or "–")}{"<em class=\'live\' hidden></em>" if live else ""}</span>'
             f'<span class="tq h"><span class="nm"><b>{e(home)}</b>{form_of(home, date)}</span>{crests.img(home, 24)}</span>'
             f'<span class="mid">{mid}</span>'
             f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
@@ -2410,6 +2418,30 @@ def resultados_html(R, autopsy, det) -> str:
             filas += (f"<tr><td class='l'>{pd.Timestamp(r_.date if r_ is not None else x.created_at):%d/%m}</td><td class='l'>{partido}</td>"
                       f"<td class='l'>{e(x.g)}</td><td class='l'>{sel}</td><td>{_c(x.odds)}</td><td>{pct(x.prob)}</td>"
                       f"<td><span class='{'res-win' if x.result == 'win' else 'res-lose'}'>{'✓' if x.result == 'win' else '✗'}</span></td></tr>")
+        # por tipo de selección: la simple y cada pata de la combinada cuentan una vez, con su propia probabilidad
+        tipos, settled_ = {}, {}
+        for x in lv.itertuples():
+            try:
+                legs = _json.loads(x.legs)
+            except Exception:
+                legs = []
+            for l in legs:
+                rl = _leg_result(l, info, settled_)
+                if rl not in ("win", "lose"):
+                    continue
+                t_ = tipos.setdefault(mk.BY_KEY[l["market"]].group if l["market"] in mk.BY_KEY else "Otros", [0, 0, 0.0])
+                t_[0] += 1; t_[1] += rl == "win"; t_[2] += float(l.get("prob") or 0)
+        por_tipo = ""
+        if tipos:
+            tr_ = ""
+            for g_, (n_, w_, ex_) in sorted(tipos.items(), key=lambda kv: -kv[1][0]):
+                st = "pos" if w_ - ex_ >= 1 else ("neg" if ex_ - w_ >= 1 else "")
+                tr_ += (f"<tr><td class='l'>{e(g_)}</td><td>{n_}</td><td>{w_}</td><td>{f'{ex_:.1f}'.replace('.', ',')}</td>"
+                        f"<td class='{st}'>{f'{round(w_ - ex_, 1) + 0.0:+.1f}'.replace('.', ',')}</td></tr>")
+            por_tipo = ("<h3 class='an-h' id='int-tipos'>Por tipo de selección</h3><p class='lead2'>Cada selección cuenta una vez: la apuesta simple y cada una de las "
+                        "que forman la combinada del partido. «Dif.» es la diferencia entre las que salieron y las que esperábamos.</p>"
+                        "<div class='tbl-wrap'><table><thead><tr><th class='l'>Tipo</th><th>Total</th><th>Salieron</th><th>Esperadas</th>"
+                        f"<th>Dif.</th></tr></thead><tbody>{tr_}</tbody></table></div>")
         lista = (f"<details class='ap-list'><summary>Ver las {n} apuestas, una a una</summary><div class='tbl-wrap'><table>"
                  "<thead><tr><th class='l'>Fecha</th><th class='l'>Partido</th><th class='l'>Tipo</th><th class='l'>Qué era</th>"
                  f"<th>Cuota est.</th><th>Prob.</th><th></th></tr></thead><tbody>{filas}</tbody></table></div></details>")
@@ -2418,7 +2450,7 @@ def resultados_html(R, autopsy, det) -> str:
 <b>con más cuota</b> (combinada del partido, 2,00-2,50). Contamos desde el 1 de diciembre, cuando cambiamos a este criterio{"; en el panel de Segunda se enseñan desde el 6 de diciembre" if config.SEGUNDA else ""}. Aún son
 pocas y pesa mucho la suerte.</p>
 <div class="np-box big4">{tiles}</div>{lista}
-<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div></section>""")
+<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>{por_tipo}</section>""")
     if lv.empty:
         out.append("""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
 <p class="lead2">El 1 de diciembre cambiamos el criterio: ahora recomendamos como mucho dos apuestas por partido, <b>la recomendada</b>
@@ -3922,7 +3954,7 @@ def portada_json(md: int) -> None:
         except Exception:
             pass
         try:
-            apuestas = recap.rec_balance(m)
+            apuestas = recap.rec_balance(m, int(md))
         except Exception:
             apuestas = None
         out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick, "apuestas": apuestas,
@@ -4079,7 +4111,7 @@ def match_views(res) -> tuple[str, str]:
         if r.matchday == r.matchday:
             jd_ = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
             jd_["up"].append({"ko": k if k is not None and k is not pd.NaT else pd.Timestamp(r.date, tz="Europe/Madrid"),
-                              "html": fx_row(sid, hour, r.home, r.away, (h, dr, a), r.date),
+                              "html": fx_row(sid, hour, r.home, r.away, (h, dr, a), r.date, ko=k if hour else None),
                               "info": {"home": r.home, "away": r.away, "p": (h, dr, a), "mid": r.match_id, "sid": sid,
                                        "ko": k if hour else pd.Timestamp(r.date), "score": None}})
             jd_["prev"].append((r.home, r.away, h, dr, a, r.match_id, k if hour else pd.Timestamp(r.date), sp.iloc[0] if len(sp) else None))
@@ -4837,7 +4869,8 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             {"ko": ko_es[r.match_id], "html": fx_row(sid, f"{ko_es[r.match_id]:%H:%M}", r.home, r.away,
                                                    tuple(d["pred_1x2"]) if d else None, r.date,
                                                    score=(int(r.fthg), int(r.ftag)) if r.played else None,
-                                                   extra=apuestas_marca(r.match_id, matches) if r.played else ""),
+                                                   extra=apuestas_marca(r.match_id, matches) if r.played else "",
+                                                   ko=ko_es[r.match_id]),
              "info": {"home": r.home, "away": r.away, "p": tuple(d["pred_1x2"]) if d else None, "mid": r.match_id, "sid": sid,
                       "ko": ko_es[r.match_id], "score": (int(r.fthg), int(r.ftag)) if r.played else None}})
         body = []
@@ -5133,6 +5166,13 @@ RELDATE_JS = r"""<script>
     if (rel && lab) { rel.textContent = lab; rel.hidden = false; }
     if (dl && lab) dl.textContent = lab;
     el.classList.toggle("today", lab === "Hoy");
+  });
+  const now = Date.now();   // partido empezado y todavía sin resultado en el panel
+  document.querySelectorAll("a.fx[data-ko]").forEach(a => {
+    const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
+    if (!em || isNaN(t) || now < t) return;
+    em.textContent = now < t + 135 * 60000 ? "En juego" : "Falta el resultado";
+    em.hidden = false;
   });
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });

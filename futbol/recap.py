@@ -42,7 +42,7 @@ def es_recomendada(P: pd.DataFrame, desde: str | None = None) -> pd.Series:
 
 
 
-def rec_balance(matches: pd.DataFrame) -> dict:
+def rec_balance(matches: pd.DataFrame, md: int | None = None) -> dict:
     """Aciertos de las apuestas recomendadas, para la portada: en vivo (publicadas antes del partido, desde REC_DESDE)
     y en la prueba con temporadas pasadas, por tipo."""
     out = {"vivo": {"n": 0, "w": 0}, "prueba": {}}
@@ -50,6 +50,16 @@ def rec_balance(matches: pd.DataFrame) -> dict:
     if not lv.empty:
         d = lv[es_recomendada(lv, REC_DESDE) & lv.result.isin(["win", "lose"])]
         out["vivo"] = {"n": int(len(d)), "w": int((d.result == "win").sum())}
+        jor = pd.to_numeric(matches.set_index("match_id").matchday, errors="coerce")
+        dj = d.assign(md=d.match_id.map(jor)).dropna(subset=["md"])
+        if md is not None:   # la jornada en curso o, si aún no tiene ninguna resuelta, la anterior (un adelantado suelto
+            dj = dj[dj.md <= md]   # de una jornada futura no cuenta como «la última»)
+        if not dj.empty:
+            j = int(dj.md.max())
+            g = dj[dj.md == j]
+            season = matches[matches.played].season.max()
+            pend = int(((matches.season == season) & (pd.to_numeric(matches.matchday, errors="coerce") == j) & ~matches.played).sum())
+            out["jornada"] = {"md": j, "n": int(len(g)), "w": int((g.result == "win").sum()), "pend": pend}
     bt = db.query("SELECT ptype, result FROM picks WHERE kind='backtest' AND result IN ('win','lose') AND ptype IN ('recomendada', 'partido2')")
     for t, g in bt.groupby("ptype"):
         out["prueba"][t] = {"n": int(len(g)), "w": int((g.result == "win").sum())}

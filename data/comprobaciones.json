@@ -1,6 +1,16 @@
 {
- "hecho": "2026-12-06T15:11:55.996475+01:00",
+ "hecho": "2026-12-06T15:32:33.413058+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Sin resultado cargado: Osasuna-Elche"
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Sin resultado cargado: Celta B-Mallorca"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -25,6 +35,16 @@
    "nivel": "aviso",
    "donde": "Primera",
    "texto": "Bajas sin fuente, confírmalas con un enlace (`bajas add … --fuente`) o quítalas: Sergi Canós (Valencia)"
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Athletic Club - Real Madrid",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Castellón - Almería",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   }
  ]
 }
