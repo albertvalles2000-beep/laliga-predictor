@@ -79,7 +79,7 @@ PANEL_URLS = {"1": "https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd", "2": "ht
 PANEL_URL = PANEL_URLS.get(LIGA, "")
 # Aviso legal: quién publica las páginas y cómo contactar (se muestran tal cual; vacíos = texto genérico).
 # También se pueden poner con las variables de entorno LAB_TITULAR y LAB_CONTACTO.
-# pestaña «Interno» (pruebas con temporadas pasadas y lo que no es para el público): se quita con LAB_PUBLICO=1
-INTERNO = os.environ.get("LAB_PUBLICO", "").strip() != "1"
+# La pestaña «Interno» y los recuentos nuestros ya no dependen de una variable: report.py escribe siempre dos
+# paneles, el público (reports[/segunda]/panel.html) y el interno (reports[/segunda]/interno/panel.html).
 TITULAR = os.environ.get("LAB_TITULAR", "")
 CONTACTO = os.environ.get("LAB_CONTACTO", "")

@@ -2,13 +2,21 @@
   "liga": "Segunda",
   "temporada": "2026-27",
   "jornada": 16,
+  "estilo": "futbol",
   "lineas": [
+    "El Almería ganó 1-0 al Sporting, suma cuatro victorias seguidas y sigue líder con 38 puntos, cuatro más que el Castellón, que empató 0-0 en Mallorca.",
+    "El Eldense, que llegaba 16.º, ganó 3-2 al Girona, tercero: el Girona marcó en el 2' y se quedó con diez en el 25', y cae al cuarto puesto.",
+    "El Eibar ganó 3-0 al Burgos y entra en la zona de playoff, de la que sale el Mallorca; el Granada, con ocho partidos sin perder, sube al tercer puesto tras el 3-1 al Ceuta.",
+    "El Albacete ganó 4-0 al Tenerife y sale del descenso, al que cae el Cádiz tras perder 1-3 en casa con el Córdoba.",
+    "El Ceuta, colista con 5 puntos, encadena ocho derrotas, y el Celta B igualó un 2-0 en Oviedo con goles en el 75' y el 89'."
+  ],
+  "revision": "6f13dccf45cb7c287775d09121b12960671e7c8cbe575827602e3f7de9ac9da2",
+  "created_at": "2026-12-06T19:21:59.680803+00:00",
+  "lectura": [
     "De los 11 partidos de la jornada salen 8 lecturas acertadas, 1 parcial y 2 erradas, y la parcial es el Mallorca 0-0 Castellón, para el que no teníamos predicción.",
     "De las cinco victorias locales que esperábamos salieron cuatro: Las Palmas (4-1 al Andorra), el Valladolid (3-1 al Sanse), el Granada (3-1 al Ceuta) y el Almería (1-0 al Sporting).",
     "En los tres partidos en que descartábamos el empate hubo ganador, el Albacete (4-0 al Tenerife), el Eibar (3-0 al Burgos) y el Córdoba (1-3 en el campo del Cádiz), y el Leganés 0-0 Sabadell fue igualado y cerrado, como esperábamos.",
     "Nos quedamos cortos en el margen del 4-1 de Las Palmas al Andorra y del 4-0 del Albacete al Tenerife, y fallamos el dominio en dos victorias: el balón fue del Tenerife y el Valladolid tiró a puerta 6 veces frente a 8 del Sanse.",
     "Las dos lecturas erradas fallaron el signo: el Eldense ganó 3-2 al Girona, con roja del Girona en el 25', cuando le dábamos un 27 %, y el Oviedo, con un 62 % para ganar, empató 2-2 ante un Celta Fortuna de 19 tiros y 9 córners."
-  ],
-  "revision": "17f50ee843b6bea455cfcad827b4eaa0d4a279dc0088162c31ddf774c5b19882",
-  "created_at": "2026-12-06T15:47:32.150706+00:00"
+  ]
 }

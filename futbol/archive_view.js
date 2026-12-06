@@ -1,6 +1,7 @@
 <script>
 (() => {
   // Archivo: índice y temporadas se cargan solo cuando hacen falta (archivo/*.json junto al panel)
+  const INT = !!window.LAB_INTERNO;   // la versión pública no enseña recuentos de aciertos ni la lista de pronósticos
   const cache = {};
   const load = name => (cache[name] = cache[name] || fetch("archivo/" + name + ".json").then(r => {
     if (!r.ok) throw new Error(r.status); return r.json(); }));
@@ -84,7 +85,8 @@
     const [id, date, season, md, H, A] = info;
     const R = reading(m, H, A), st = m.st || [], e = m.e || [];
     const fmt = (a, b) => (a == null || b == null) ? "–" : `${a} – ${b}`;
-    const fmt1 = (a, b) => (a == null || b == null) ? "–" : `${a.toFixed(1)} – ${b.toFixed(1)}`;
+    const dec = s => String(s).replace(/(\d)\.(\d)/g, "$1,$2");      // los decimales, con coma
+    const fmt1 = (a, b) => (a == null || b == null) ? "–" : dec(`${a.toFixed(1)} – ${b.toFixed(1)}`);
     const rows = m.r.map(([i, p, r]) => ({lab: sel[i][0], grp: sel[i][1], p: p / 100, r}));
     const hit = x => x.r !== 2 && ((x.p >= 0.5 && x.r === 1) || (x.p < 0.5 && x.r === 0));
     const valid = rows.filter(x => x.r !== 2);
@@ -95,7 +97,7 @@
       const g = valid.filter(x => x.p >= a && x.p < b);
       return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${g.reduce((s, x) => s + x.p, 0).toFixed(1)}</td></tr>`;
     }).join("");
-    const head = opts.header === false ? "" : `<a class="back" href="#archivo-sec">← Archivo</a>
+    const head = opts.header === false ? "" : `${INT ? '<a class="back" href="#archivo-sec">← Archivo</a>' : '<a class="back" href="#v-equipos" onclick="history.back(); return false">← Volver</a>'}
       <div class="dhead"><span class="eyebrow">${fd(date)} · ${esc(season)} · Jornada ${md ?? "–"}${m.ref ? " · " + esc(m.ref) : ""}</span>
       <h2 class="dtitle">${esc(H)} <span class="vs">${fmt(m.s[0], m.s[1])}</span> ${esc(A)}</h2>
       <p class="note">${m.s[2] != null ? `Descanso ${m.s[2]}–${m.s[3]} · ` : ""}${m.src === "live" ? "Pronóstico en vivo, emitido antes del partido." :
@@ -105,8 +107,8 @@
     el.innerHTML = `${head}
       <div class="dgrid"><div class="dcol">
         <div class="panel"><h3>Cómo esperábamos el partido y cómo fue</h3>
-          ${R.verdict ? `<p class="verdict v${R.score >= 0.75 ? 2 : R.score >= 0.5 ? 1 : 0}"><b>${R.verdict}</b> (≈ cuenta como medio punto)</p>` : ""}
-          <ul class="reading">${R.items.map(x => `<li class="v${x.v}"><span class="ri">${R.icon(x.v)}</span><div><b>${esc(x.k)}</b><p>${esc(x.t)}</p></div></li>`).join("")}</ul>
+          ${INT && R.verdict ? `<p class="verdict v${R.score >= 0.75 ? 2 : R.score >= 0.5 ? 1 : 0}"><b>${R.verdict}</b> (≈ cuenta como medio punto)</p>` : ""}
+          <ul class="reading">${R.items.map(x => `<li class="v${x.v}"><span class="ri">${R.icon(x.v)}</span><div><b>${esc(x.k)}</b><p>${dec(esc(x.t))}</p></div></li>`).join("")}</ul>
           <p class="note">1X2 previo: 1 ${pct(m.p[0])} · X ${pct(m.p[1])} · 2 ${pct(m.p[2])}</p></div>
         <div class="panel"><h3>Lo que pasó frente a lo esperado</h3><div class="tbl-wrap"><table><thead><tr><th class="l"></th><th>Real</th><th>Esperado</th></tr></thead><tbody>
           <tr><td class="l">Goles</td><td>${fmt(m.s[0], m.s[1])}</td><td>${m.lam && m.lam[0] != null ? fmt1(m.lam[0], m.lam[1]) : "–"}</td></tr>
@@ -115,9 +117,9 @@
           <tr><td class="l">Tiros a puerta</td><td>${fmt(st[2], st[3])}</td><td>${fmt1(e[2], e[3])}</td></tr>
           <tr><td class="l">Córners</td><td>${fmt(st[4], st[5])}</td><td>${fmt1(e[4], e[5])}</td></tr>
           <tr><td class="l">Tarjetas</td><td>${fmt(st[6], st[7])}</td><td>${fmt1(e[6], e[7])}</td></tr>
-          <tr><td class="l">Faltas</td><td>${fmt(st[8], st[9])}</td><td>${e[8] != null ? e[8].toFixed(1) + " en total" : "–"}</td></tr>
+          <tr><td class="l">Faltas</td><td>${fmt(st[8], st[9])}</td><td>${e[8] != null ? dec(e[8].toFixed(1)) + " en total" : "–"}</td></tr>
         </tbody></table></div></div>
-      </div><div class="dcol">
+      </div>${INT ? `<div class="dcol">
         ${(() => { const P = pronHtml(m, pn); return P ? `<div class="panel"><h3>Los ${P.n} pronósticos</h3>${P.head}
           <div class="pf pq-f" role="group" aria-label="Filtrar pronósticos">${[["all", "Todos"], ["ok", "Acertados"], ["ko", "Fallados"]].map(([k, l], i) =>
             `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
@@ -136,8 +138,9 @@
           </div>
           <div class="pl"></div>
         </details>
-      </div></div>`;
+      </div>` : ""}</div>`;
     const list = el.querySelector(".pl");
+    if (!list) return;
     const draw = f => {
       const keep = x => f === "all" ? true : f === "ok" ? hit(x) : f === "ko" ? (x.r !== 2 && !hit(x)) :
         f === "sur" ? (x.p < 0.25 && x.r === 1) : (x.p >= 0.75 && x.r === 0);

@@ -175,13 +175,7 @@ def build() -> str:
         dia = _day_label(k).split(" de ")[0]
         if (now - k).days > 6:      # «Lunes 23» sin mes confunde cuando el partido es de hace semanas
             dia = f"{k.day} de {_day_label(k).split(' de ')[-1]}"
-        p = x.get("p")
-        pron = ""
-        if p:
-            f_ = int(np.argmax(p))
-            quien = (x["home"], "Empate", x["away"])[f_]
-            pron = (f"<span class='ur-p {'ok' if f_ == w else 'ko'}' title='Nuestro favorito: {e(quien)}'>"
-                    f"{'✓' if f_ == w else '✗'}</span>")
+        pron = ""   # sin ✓/✗ de «nuestro favorito» por partido: los recuentos nuestros no van en las páginas públicas
         return (f"<a class='ur' href='{e(x['href'])}' target='_top'><div class='ur-m'>"
                 f"<span class='ur-t{' w' if w == 0 else ''}'>{img(x['home'], 30, x['lg'])}<b>{e(x['home'])}</b></span>"
                 f"<span class='ur-s'>{g[0]}<i>-</i>{g[1]}</span>"
@@ -281,7 +275,7 @@ def build() -> str:
             li += (f"<li><a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
                    f"<span class='tn'>{e(r['team'])}</span>"
                    f"<span class='fm'>{form}</span><span class='pb'><i style='width:{100 * r['pts'] / mx:.0f}%'></i></span><b>{r['pts']}</b></a></li>")
-        return (f"<div class='tb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
+        return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
                 f"<a class='more' href='{e(_url(lg))}' target='_top'>Clasificación completa →</a></div>")
     frows = []
     for x in fl:
@@ -371,7 +365,7 @@ def build() -> str:
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(a['team'])}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for i, a in enumerate(asis, 1)) + "</div>") if asis else ""
-        sc += (f"<div class='gsb' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
+        sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
     def por_liga(grupos, render, cls):
@@ -384,7 +378,7 @@ def build() -> str:
                     caja = ("<div class='stw'><button type='button' class='st-b p' aria-label='Partidos anteriores' hidden>‹</button>"
                             + caja.replace("<div class='strip'>", "<div class='strip' tabindex='0'>", 1)
                             + "<button type='button' class='st-b n' aria-label='Más partidos' hidden>›</button></div>")
-                out_ += f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{caja}</div>"
+                out_ += f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{caja}</div>"
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
@@ -412,14 +406,18 @@ def build() -> str:
     # ---------- la jornada en cinco líneas: el último resumen guardado de cada liga (jornada_resumen.py) ----------
     def cinco(lg):
         d = config.ROOT / "data" / ("segunda/jornadas" if lg == "2" else "jornadas")
-        fs = sorted(d.glob("*-J*.json")) if d.exists() else []
-        try:
-            J = json.loads(fs[-1].read_text(encoding="utf-8")) if fs else None
-        except (OSError, ValueError):
-            J = None
-        if not J or not J.get("lineas"):
+        J = None
+        for f in sorted(d.glob("*-J*.json"), reverse=True) if d.exists() else []:
+            try:
+                x = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if x.get("estilo") == "futbol" and x.get("lineas"):      # los antiguos hablaban de nuestra lectura: solo en Interno
+                J = x
+                break
+        if not J:
             return ""
-        return (f"<article class='j5' style='--c:{LG[lg][1]}'><header><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></header>"
+        return (f"<article class='j5' data-lg='{lg}' style='--c:{LG[lg][1]}'><header><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></header>"
                 f"<ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol>"
                 f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")
     cinco_html = cinco("1") + cinco("2")
@@ -432,7 +430,8 @@ def build() -> str:
         except Exception:
             doc = None
         pie = f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>"
-        return once.bloque(doc, lambda t: crests.img(t, 26), None, pie, titulo=LG[lg][0])
+        b_ = once.bloque(doc, lambda t: crests.img(t, 26), None, pie, titulo=LG[lg][0])
+        return f"<div data-lg='{lg}' class='o11-w'>{b_}</div>" if b_ else ""
     once_html = once_lg("1") + once_lg("2")
     from . import once as _once
     _once_css = _once.CSS if once_html else ""
@@ -471,7 +470,7 @@ def build() -> str:
         resto = xs[2:]
         mas_c = (f"<details class='nwm krm'><summary><span class='nwm-a'>Ver más crónicas</span><span class='nwm-z'>Ver menos</span>"
                  f"<span class='nwm-c'>{len(resto)}</span></summary><div class='krs'>{''.join(card_cron(x) for x in resto)}</div></details>") if resto else ""
-        cron_html += (f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>"
+        cron_html += (f"<div class='lgb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>"
                       f"<div class='krs'>{''.join(card_cron(x) for x in xs[:2])}</div>{mas_c}</div>")
 
     today_lbl = f"{_day_label(now)}"
@@ -543,6 +542,12 @@ def build() -> str:
     <div><b class="n">2</b><h3>Dos apuestas por partido</h3><p>Como mucho dos, una sencilla y otra con más cuota, y cada una con su motivo.</p></div>
     <div><b class="n">3</b><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div>
   </div></section>
+  <div class="lgsel" id="lgsel" role="group" aria-label="Elegir liga">
+    <span class="lgsel-k">Estás viendo</span>
+    <button type="button" data-lg="1" aria-pressed="true" style="--c:{LG['1'][1]}">Primera</button>
+    <button type="button" data-lg="2" aria-pressed="false" style="--c:{LG['2'][1]}">Segunda</button>
+    <button type="button" data-lg="f" aria-pressed="false" style="--c:{LG['f'][1]}">Liga F</button>
+  </div>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   {f'<section><h2 class="pt-h">La jornada en cinco líneas</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
@@ -595,6 +600,27 @@ HOY_JS = """
     em.textContent = juego ? "En juego" : "Terminado"; em.hidden = false; a.classList.toggle("on", juego);
   });
   const s = document.getElementById("hoy"); if (s) s.hidden = !n;
+})();
+// selector de liga: una liga cada vez en próximos, resultados, clasificación, crónicas y goleadores
+(() => {
+  const sel = document.getElementById("lgsel"); if (!sel) return;
+  const ab = document.querySelector(".appbar");
+  const alto = () => sel.style.setProperty("--ab", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
+  const poner = (lg, guardar) => {
+    document.body.dataset.lg = lg;
+    sel.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lg === lg)));
+    // una sección sin nada de esa liga (la Liga F no tiene crónicas ni goleadores) no deja el rótulo suelto
+    document.querySelectorAll(".pt > section").forEach(s => {
+      const xs = s.querySelectorAll("[data-lg]"); if (!xs.length) return;
+      s.hidden = ![...xs].some(x => x.dataset.lg === lg);
+    });
+    window.dispatchEvent(new Event("resize"));
+    if (guardar) try { localStorage.setItem("lab-liga", lg); } catch (e) {}
+  };
+  let ini = "1"; try { ini = localStorage.getItem("lab-liga") || "1"; } catch (e) {}
+  if (!["1", "2", "f"].includes(ini)) ini = "1";
+  sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
+  alto(); window.addEventListener("resize", alto); poner(ini, false);
 })();
 // flechas de «Próximos partidos»: con ratón la fila no se puede arrastrar
 document.querySelectorAll(".stw").forEach(w => {
@@ -757,6 +783,18 @@ PCSS = """
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .mc { scroll-snap-align: start; display: grid; gap: 10px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); }
 .mc { transition: transform .16s, box-shadow .16s, border-color .16s; }
+.lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: flex; align-items: center; gap: 8px; padding: 10px 0; margin: 4px 0 -6px;
+  background: var(--bg); } .lgsel-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
+.lgsel button { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 9px 18px; border: 2px solid var(--c); background: var(--surface);
+  color: var(--c); cursor: pointer; transition: background .18s, color .18s, transform .12s; } .lgsel button:hover { transform: translateY(-1px); }
+.lgsel button[aria-pressed="true"] { background: var(--c); color: #fff; }
+body[data-lg="1"] .pt [data-lg]:not([data-lg="1"]):not(button), body[data-lg="2"] .pt [data-lg]:not([data-lg="2"]):not(button),
+body[data-lg="f"] .pt [data-lg]:not([data-lg="f"]):not(button) { display: none; }
+body[data-lg] .tbs, body[data-lg] .gss, body[data-lg] .j5s { grid-template-columns: minmax(0, 1fr); }
+body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb > h3 { display: none; }
+.pt [data-lg]:not(button) { animation: lgin .28s ease; } @keyframes lgin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pt [data-lg]:not(button) { animation: none; } }
+@media (max-width: 560px) { .lgsel-k { display: none; } .lgsel button { flex: 1; padding: 9px 6px; font-size: 14px; } }
 .stw { position: relative; min-width: 0; } .strip { scrollbar-width: thin; }
 .st-b { position: absolute; top: calc(50% - 22px); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
   color: var(--fg); font: 700 22px/1 var(--display); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center; padding: 0 0 3px; transition: transform .15s, background .15s; }

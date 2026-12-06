@@ -45,6 +45,21 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | — |
 | Portada | `reports/portada/panel.html` | https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5 | cada `fotos/<equipo>.jpg` que nombre la página (las noticias llevan la foto del estadio del equipo): `grep -o "fotos/[a-z0-9-]*\.jpg" reports/portada/panel.html \| sort -u`, desde `reports/portada/fotos/` |
 
+**Versión interna (solo para el usuario).** `report` escribe además `reports/interno/panel.html` y
+`reports/segunda/interno/panel.html`: el mismo panel con la pestaña Interno, «Partido completo» y los recuentos
+nuestros. El panel público (el de la tabla) no los lleva: lo que solo debe verse dentro va entre `<!--INT-->` y
+`<!--/INT-->` en `futbol/report.py`. Los internos tienen su propio artifact privado y llevan los mismos `files` que
+su panel público:
+
+| Panel interno | Fichero | Artifact |
+|---|---|---|
+| Interno Primera | `reports/interno/panel.html` | https://claude.ai/artifact/Wf9QzbtJpaW9x8q9nif4Pw |
+| Interno Segunda | `reports/segunda/interno/panel.html` | https://claude.ai/artifact/2XknU2arkGBTh8iVDmFh5a |
+
+- Se republican en el post partido, en la actualización y después de cambiar código; en el refresco rutinario, no.
+- No se comparten, no se enlazan desde ninguna página pública y nunca se publica el fichero interno en el artifact
+  público (ni al revés). Antes de publicar un panel público: `grep -c 'data-view="interno"' <fichero>` tiene que dar 0.
+
 - Si la salida lista «Fotos nuevas», se republica cada panel que nombra (aunque no haya cambiado) añadiendo a sus
   `files` las entradas `fotos/<equipo>.jpg` que indica. Los ficheros ya publicados se conservan.
 - Si la respuesta es «Repeat the identical Artifact call once now», se repite la misma llamada una vez.
@@ -73,6 +88,7 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 - Publicar un panel con errores de `comprobar` que dependan de nosotros, o con probabilidades incoherentes.
 - Pasar `capabilities` al publicar, o publicar sin `url` (crearía un artifact nuevo).
+- Publicar el panel interno en un artifact público, compartirlo o enlazarlo desde una página pública.
 - `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables.
 - Inventar un resultado que la fuente no trae, o completar un dato a ojo.
 - Cambiar tareas programadas, compartir un panel, enviar nada fuera o gastar créditos sin que el usuario lo pida.

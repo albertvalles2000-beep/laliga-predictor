@@ -14,6 +14,12 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   aciertos del tipo «2 de 4» en las páginas públicas (pedido el 6/12/2026: «queremos quedar bien»). Se puede no
   enseñar un dato; no se inventa ni se enseñan solo los aciertos como si fueran el balance. El balance completo se
   sigue en Interno.
+- Los paneles de Primera y Segunda se compilan dos veces (aprobado el 6/12/2026): el público, sin la pestaña Interno,
+  sin «Partido completo» y sin recuentos nuestros, y el interno (`reports[/segunda]/interno/panel.html`), completo y
+  solo para el usuario. Lo que solo debe verse dentro va entre `<!--INT-->` y `<!--/INT-->` en `futbol/report.py`.
+  El interno no se comparte ni se enlaza desde las páginas públicas.
+- «La jornada en cinco líneas» cuenta el fútbol de la jornada (quién sube y baja, sorpresas, goleadas, rachas) y no
+  habla de nosotros; la Portada no marca con ✓ o ✗ los resultados y lleva un selector de liga (6/12/2026).
 - Quiere toda la página dinámica, visual, interactiva y sin frases que suenen a máquina (6/12/2026).
 - En el listado de partidos de la jornada no se pone «Apuestas 0/1/2 de 2» por partido, y «La apuesta de la jornada»
   lleva una sola frase corta de motivo, sin más explicación (6/12/2026).

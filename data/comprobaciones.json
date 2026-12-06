@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T19:54:22.980201+01:00",
+ "hecho": "2026-12-06T20:40:40.900756+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -22,9 +22,19 @@
    "texto": "Probabilidades coherentes en 25 partidos (última predicción)."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Bajas sin fuente, confírmalas con un enlace (`bajas add … --fuente`) o quítalas: Sergi Canós (Valencia)"
+   "texto": "Las 6 bajas registradas tienen su fuente."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Atlético de Madrid - Real Betis",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Girona - Valladolid",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   }
  ]
 }
