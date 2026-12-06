@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 import sqlite3
 import urllib.parse
 
@@ -372,6 +373,34 @@ def build() -> str:
         return out_
     up_html, done_html = por_liga(up_lg, card_up, "strip"), por_liga(done_lg, card_done, "rgrid")
 
+    # ---------- las crónicas: la primera frase del resultado de cada crónica propia ----------
+    def entradilla(lg, mid):
+        f = config.ROOT / "data" / ("segunda/cronicas" if lg == "2" else "cronicas") / f"{mid}.json"
+        try:
+            txt = json.loads(f.read_text(encoding="utf-8")).get("cronica", "")
+        except (OSError, ValueError):
+            return ""
+        m_ = re.search(r"\*\*Resultado:\*\*\s*(.+?[.!?])(?=\s|$)", txt, re.S)
+        return re.sub(r"[*_]", "", m_.group(1)).strip() if m_ else ""
+
+    def card_cron(x):
+        g = x["score"]
+        return (f"<a class='kr' href='{e(x['href'])}' target='_top'><span class='kr-m'>{img(x['home'], 22, x['lg'])}<b>{e(x['home'])} {g[0]}-{g[1]} {e(x['away'])}</b>"
+                f"{img(x['away'], 22, x['lg'])}</span><span class='kr-t'>{e(x['_ent'])}</span><span class='kr-go'>Leer la crónica →</span></a>")
+    cron_lg = {}
+    for lg in ("1", "2"):
+        xs = []
+        for x in done:
+            if x["lg"] != lg or not x.get("mid"):
+                continue
+            ent = entradilla(lg, x["mid"])
+            if ent:
+                xs.append({**x, "_ent": ent})
+            if len(xs) == 4:
+                break
+        cron_lg[lg] = xs
+    cron_html = por_liga(cron_lg, card_cron, "krs")
+
     today_lbl = f"{_day_label(now)}"
     # ---------- cabecera: lo que guarda la plataforma (y el acierto de las recomendadas cuando haya bastantes) ----------
     miles = lambda v: f"{v:,}".replace(",", ".")
@@ -445,6 +474,7 @@ def build() -> str:
   </div></section>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
+  {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div>{mas_html}</section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
@@ -581,6 +611,14 @@ PCSS = """
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
 .tl-a { position: relative; font-size: 13px; opacity: .92; }
+.krs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.kr { display: grid; gap: 8px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0; }
+.kr:hover { border-color: var(--line-2); }
+.kr-m { display: flex; align-items: center; gap: 6px; font: 600 12px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); min-width: 0; }
+.kr-m b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kr-t { font-size: 15px; line-height: 1.4; }
+.kr-go { font: 600 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+@media (max-width: 720px) { .krs { grid-template-columns: 1fr; } }
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .how > div { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; min-width: 0; }
 .how .n { display: block; font: 700 28px var(--display); color: var(--accent); line-height: 1; }
