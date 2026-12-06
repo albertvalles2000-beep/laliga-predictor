@@ -1010,6 +1010,133 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-05T22:23:19+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Osasuna tira más que Elche",
+   "categoria": "marcador",
+   "causa": "Osasuna marcó en el minuto 3 y el 2-0 llegó de penalti en el 50. Al descanso iban 5 tiros por 5; después del 2-0 el Elche hizo 10 y Osasuna 5 (total 11-15).",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261206/1004259861/osasuna.html",
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
+   ],
+   "registrado": "2026-12-06T17:24:49+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Tiros de Elche ~10,4",
+   "categoria": "marcador",
+   "causa": "Diez de los 15 tiros del Elche llegaron después del 2-0 del minuto 50, con Osasuna replegado y dos goles por delante; en la primera parte había hecho 5.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261206/1004259861/osasuna.html",
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
+   ],
+   "registrado": "2026-12-06T17:24:50+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Posesión de Osasuna ~46 % (±8)",
+   "categoria": "marcador",
+   "causa": "Con el 1-0 en el minuto 3, Osasuna se echó atrás y dejó el balón al Elche: 29 % de posesión y 243 pases por 619. El 2-0 del minuto 50 lo acentuó.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/",
+    "https://www.mundodeportivo.com/futbol/20261206/1004259861/osasuna.html"
+   ],
+   "registrado": "2026-12-06T17:24:51+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|4",
+   "categoria": "marcador",
+   "causa": "Por delante desde el minuto 3, Osasuna jugó casi siempre en su campo: sacó un solo córner (minuto 82), por 11 del Elche, y no remató ninguna falta ni córner. El penalti del 2-0 no cuenta como remate a balón parado.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
+   ],
+   "registrado": "2026-12-06T17:24:52+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|5",
+   "categoria": "marcador",
+   "causa": "Osasuna se quedó en 11 tiros, dos menos de los previstos. Marcó en el minuto 3 y en el 50 y con ventaja atacó poco: 5 tiros en la primera parte, ninguno entre el minuto 23 y el penalti del 50, y 5 más después del 2-0.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261206/1004259861/osasuna.html",
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
+   ],
+   "registrado": "2026-12-06T17:25:04+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_CeltaB_Mallorca",
+   "partido": "Celta B - Mallorca",
+   "fecha": "2026-12-06",
+   "marcador": "0-1",
+   "clave": "lectura|Tiros de Celta B ~13,1",
+   "categoria": "contexto",
+   "causa": "Los dos llegaban con necesidad (el Celta B, siete partidos sin ganar; el Mallorca, con su entrenador discutido) y ninguno arriesgó: primera parte sin tiros a puerta. Tras el descanso el Mallorca empujó al filial hacia su área y marcó en el 65'; con 0-1 el Celta B solo tuvo dos llegadas (84' y 90'). Acabó con 5 remates y 1 a puerta.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004259919/mallorca-gana-vigo-luis-garcia-respira.html",
+    "https://as.com/futbol/segunda/valjent-y-nada-mas-f202612-n/",
+    "https://as.com/futbol/segunda/una-final-para-luis-garcia-en-balaidos-donde-empezo-todo-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:27:03+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_CeltaB_Mallorca",
+   "partido": "Celta B - Mallorca",
+   "fecha": "2026-12-06",
+   "marcador": "0-1",
+   "clave": "tesis|4",
+   "categoria": "contexto",
+   "causa": "El Celta B remató 5 veces con el umbral en 10: uno solo a puerta y ninguno de Marín. Partido cerrado por la necesidad de los dos, con el Mallorca (segunda defensa de la liga) ordenado atrás; por detrás desde el 65', el filial hizo cinco cambios entre el 66' y el 79' y no llegó hasta el 84'.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004259919/mallorca-gana-vigo-luis-garcia-respira.html",
+    "https://as.com/futbol/segunda/valjent-y-nada-mas-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:27:04+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_CeltaB_Mallorca",
+   "partido": "Celta B - Mallorca",
+   "fecha": "2026-12-06",
+   "marcador": "0-1",
+   "clave": "tesis|1",
+   "categoria": "azar",
+   "causa": "Fallo por 2,6 puntos: 52,6 % con el tope en 50, dentro del margen de la lectura (48 % ±8), con 475 pases del Celta B por 414. El Mallorca marcó en el 65' y defendió la ventaja hasta el final; no hay posesión por tramos para medir cuánto pesó el marcador. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004259919/mallorca-gana-vigo-luis-garcia-respira.html"
+   ],
+   "registrado": "2026-12-06T17:27:06+00:00"
   }
  ]
 }
