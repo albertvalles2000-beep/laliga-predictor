@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T18:57:20.217374+01:00",
+ "hecho": "2026-12-06T19:54:22.980201+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -25,21 +25,6 @@
    "nivel": "aviso",
    "donde": "Primera",
    "texto": "Bajas sin fuente, confírmalas con un enlace (`bajas add … --fuente`) o quítalas: Sergi Canós (Valencia)"
-  },
-  {
-   "nivel": "ok",
-   "donde": "Primera · Getafe - Valencia",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Ceuta - Albacete",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Sporting Gijón - Granada",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   }
  ]
 }

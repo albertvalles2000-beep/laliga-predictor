@@ -186,7 +186,9 @@ tiro de Primera) y salieron tres fallos más, corregidos el mismo día en `pbp.p
   falladas (unos 400 goles).
 
 Los tiros totales, los de cabeza y los de contraataque no cambian. `LECTURA_VERSION` pasa a 10 y las notas de
-lectura de 2025-26 y 2026-27 se recalculan en las dos ligas. Queda apuntado para mirar: el xG de las dos últimas
+lectura de 2025-26 y 2026-27 se recalculan en las dos ligas. En 2026-27 no cambia de resultado ningún punto
+guardado (658 de Primera y 674 de Segunda, comparados uno a uno con la versión anterior): los puntos de esta temporada
+se miden con recuentos oficiales (tiros, córners, posesión), que no dependen de la narración. Queda apuntado para mirar: el xG de las dos últimas
 temporadas suma un 4-5 % más que los goles (ya pasaba, un 3,7 %), seguramente porque la narración antigua se dejaba
 tiros y eso sube la tasa de gol por tiro con la que se ajusta.
 

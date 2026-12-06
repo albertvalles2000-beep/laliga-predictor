@@ -121,6 +121,15 @@ def probs(M: dict, home: str, away: str) -> tuple[float, float, float, float, fl
     return h / s, d / s, a / s, lh, la
 
 
+def pct3(ph: float, pd_: float, pa: float) -> tuple[int, int, int]:
+    """Los tres porcentajes del 1X2 en enteros que suman 100 (método del resto mayor)."""
+    v = [100 * ph, 100 * pd_, 100 * pa]
+    n = [math.floor(x) for x in v]
+    for i in sorted(range(3), key=lambda i: v[i] - n[i], reverse=True)[:max(0, 100 - sum(n))]:
+        n[i] += 1
+    return n[0], n[1], n[2]
+
+
 def build() -> str:
     from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer, vstage
     from . import crests as _cr
@@ -156,8 +165,9 @@ def build() -> str:
                 M = model(df, x.date)
                 ph, pd_, pa, lh, la = probs(M, x.home, x.away) if M else (np.nan,) * 5
                 k = int(np.argmax([ph, pd_, pa])) if M else -1
-                mid = "<span class='ox'>" + "".join(f"<span class='o{' on' if i == k else ''}'><small>{lab}</small>{pct(v) if v == v else ''}</span>"
-                                                    for i, (lab, v) in enumerate(zip("1X2", (ph, pd_, pa)))) + "</span>"
+                tri = [f"{v}%" for v in pct3(ph, pd_, pa)] if M else [""] * 3
+                mid = "<span class='ox'>" + "".join(f"<span class='o{' on' if i == k else ''}'><small>{lab}</small>{v}</span>"
+                                                    for i, (lab, v) in enumerate(zip("1X2", tri))) + "</span>"
             out += (f"<a class='fx lk{' done' if played else ''}' href='#f-{x.id}'><span class='tm'>{x.date:%H:%M}</span>"
                     f"<span class='tq h'><span class='nm'><b>{e(x.home)}</b>{form(x.home, x.date)}</span>{img(x.home, 24)}</span>"
                     f"<span class='mid'>{mid}</span>"
@@ -181,7 +191,18 @@ def build() -> str:
     pos = {}
     for en in st:
         S_ = {q["name"]: q.get("displayValue") for q in en["stats"]}
-        pos[en["team"]["displayName"]] = (int(S_.get("rank", 0) or 0), S_.get("points"))
+        pos[en["team"]["displayName"]] = (int(S_.get("rank", 0) or 0), S_.get("points"), S_.get("gamesPlayed"))
+
+    def tabla(before):
+        """Puesto y puntos de cada equipo con lo jugado antes de una fecha (puntos, diferencia de goles y goles a
+        favor, que es como ordena la clasificación oficial). El puesto es None si no se puede desempatar."""
+        T = {t: (0, 0, 0) for t in set(season.home) | set(season.away)}
+        for x in season[season.played & (season.date < before)].itertuples():
+            for t, gf, ga in ((x.home, x.hg, x.ag), (x.away, x.ag, x.hg)):
+                p_, d_, f_ = T[t]
+                T[t] = (p_ + (3 if gf > ga else (1 if gf == ga else 0)), d_ + int(gf - ga), f_ + int(gf))
+        V = list(T.values())
+        return {t: (None if V.count(k) > 1 else 1 + sum(v > k for v in V), k[0]) for t, k in T.items()}
 
     def color(t):
         for n in (t, t.replace(" Femenino", ""), t.replace(" Women", ""), t.replace("FC ", "").replace(" FC", "")):
@@ -190,15 +211,24 @@ def build() -> str:
                 return c
         return "#2b4a6b"
 
-    def facts(t, before):
+    def facts(t, before, played=False):
+        """Frases del equipo. Todas cuentan el mismo momento: hoy en un partido por jugar y justo antes del partido
+        en uno ya jugado (la clasificación de entonces se rehace con los resultados anteriores)."""
         g = df[df.played & ((df.home == t) | (df.away == t)) & (df.date < before) & (df.date >= pd.Timestamp("2026-08-01", tz="Europe/Madrid"))]
         out = []
-        if t in pos:
-            out.append(f"Es <b>{pos[t][0]}.ª</b> con <b>{pos[t][1]}</b> puntos.")
+        es, lleva, enc, marc = (("Llegaba", "Llevaba", "Encadenaba", "Había marcado") if played
+                                else ("Es", "Lleva", "Encadena", "Ha marcado"))
+        if len(g):
+            if not played and t in pos and str(pos[t][2]) == str(len(g)):
+                r, pts = pos[t][0], pos[t][1]   # clasificación oficial de hoy, con los mismos partidos que el resto
+            else:
+                r, pts = tabla(before).get(t, (None, None))
+            if pts is not None:
+                out.append(f"{es} <b>{r}.ª</b> con <b>{pts}</b> puntos." if r else f"{es} con <b>{pts}</b> puntos.")
         if len(g):
             gf = sum((x.hg if x.home == t else x.ag) for x in g.itertuples())
             ga = sum((x.ag if x.home == t else x.hg) for x in g.itertuples())
-            out.append(f"Lleva <b>{int(gf)}</b> goles a favor y <b>{int(ga)}</b> en contra en {len(g)} partidos.")
+            out.append(f"{lleva} <b>{int(gf)}</b> goles a favor y <b>{int(ga)}</b> en contra en {len(g)} partidos.")
             res = ["G" if (x.hg if x.home == t else x.ag) > (x.ag if x.home == t else x.hg) else ("E" if x.hg == x.ag else "P") for x in g.itertuples()]
             def run(ok):
                 n = 0
@@ -210,7 +240,7 @@ def build() -> str:
             for ok, txt in (("G", "victorias seguidas"), ("GE", "partidos sin perder"), ("P", "derrotas seguidas"), ("EP", "partidos sin ganar")):
                 n = run(ok)
                 if n >= 3:
-                    out.append(f"Encadena <b>{n}</b> {txt}.")
+                    out.append(f"{enc} <b>{n}</b> {txt}.")
                     break
             sc = [(x.hg if x.home == t else x.ag) for x in g.itertuples()]
             n = 0
@@ -219,7 +249,7 @@ def build() -> str:
                     break
                 n += 1
             if n >= 4:
-                out.append(f"Ha marcado en los últimos <b>{n}</b> partidos.")
+                out.append(f"{marc} en los últimos <b>{n}</b> partidos.")
         return "".join(f"<li>{x}</li>" for x in out)
 
     def recent(t, before):
@@ -235,14 +265,15 @@ def build() -> str:
         M = model(df, x.date)
         ph, pd_, pa, lh, la = probs(M, x.home, x.away) if M else (np.nan,) * 5
         ok = ph == ph
+        t1, tx, t2 = (f"{v}%" for v in pct3(ph, pd_, pa)) if ok else ("", "", "")   # los tres suman 100
         when = _day_label(x.date) + (f" · {x.date:%H:%M}" if not played else "")
         if played:
             midh = f"<div class='hsc'>{int(x.hg)}<i>-</i>{int(x.ag)}</div>"
             when = "Final · " + when
             lh_ = la_ = ""
         else:
-            midh = f"<div class='hdr'><small>Empate</small>{pct(pd_)}</div>" if ok else f"<div class='hdr'>{x.date:%H:%M}</div>"
-            lh_, la_ = (pct(ph), pct(pa)) if ok else ("", "")
+            midh = f"<div class='hdr'><small>Empate</small>{tx}</div>" if ok else f"<div class='hdr'>{x.date:%H:%M}</div>"
+            lh_, la_ = t1, t2
         stad = (f"<div class='stad'><div class='st-field lf-bg' style='background:linear-gradient(135deg,{color(x.home)},#0e1a26 78%)'><div class='st-in'>"
                 f"<div class='st-lab'><span>Liga F</span><span>{e(when)}</span></div>"
                 f"<div class='st-t'>{img(x.home, 72)}<b>{e(x.home)}</b><em>{lh_}</em></div><div class='st-mid'>{midh}</div>"
@@ -256,16 +287,16 @@ def build() -> str:
             o25 = 1 - sum(P(lh, i) * P(la, j) for i in range(3) for j in range(3) if i + j <= 2)
             btts = (1 - P(lh, 0)) * (1 - P(la, 0))
             lab = "Lo que daba el modelo con los datos previos al partido" if played else "Probabilidades"
-            blk = (f"<div class='panel'><h3>{lab}</h3><div class='lf-bar'><span class='h' style='width:{100 * ph:.1f}%'>{pct(ph)}</span>"
-                   f"<span class='d' style='width:{100 * pd_:.1f}%'>{pct(pd_)}</span><span class='a' style='width:{100 * pa:.1f}%'>{pct(pa)}</span></div>"
+            blk = (f"<div class='panel'><h3>{lab}</h3><div class='lf-bar'><span class='h' style='width:{100 * ph:.1f}%'>{t1}</span>"
+                   f"<span class='d' style='width:{100 * pd_:.1f}%'>{tx}</span><span class='a' style='width:{100 * pa:.1f}%'>{t2}</span></div>"
                    f"<div class='lf-leg'><span>Gana {e(x.home)}</span><span>Empate</span><span>Gana {e(x.away)}</span></div>"
                    f"<div class='lf-k'><div><b>{f'{lh:.1f}'.replace('.', ',')} – {f'{la:.1f}'.replace('.', ',')}</b><span>goles esperados</span></div>"
                    f"<div><b>{best[0]}-{best[1]}</b><span>marcador más probable ({pct(pb)})</span></div>"
                    f"<div><b>{pct(o25)}</b><span>más de 2,5 goles</span></div><div><b>{pct(btts)}</b><span>marcan las dos</span></div></div></div>")
         h2h = df[df.played & (df.date < x.date) & (((df.home == x.home) & (df.away == x.away)) | ((df.home == x.away) & (df.away == x.home)))].tail(3).iloc[::-1]
         h2 = "".join(f"<li><span>{y.date:%d/%m/%Y}</span><span class='l'>{e(y.home)} <b>{int(y.hg)}-{int(y.ag)}</b> {e(y.away)}</span></li>" for y in h2h.itertuples())
-        cols = "".join(f"<div class='panel lf-tm'><h3>{img(t, 22)} {e(t)}</h3><ul class='lf-f'>{facts(t, x.date)}</ul>"
-                       f"<h4 class='an-h'>Últimos partidos</h4><ul class='lf-r'>{recent(t, x.date)}</ul></div>" for t in (x.home, x.away))
+        cols = "".join(f"<div class='panel lf-tm'><h3>{img(t, 22)} {e(t)}</h3><ul class='lf-f'>{facts(t, x.date, played)}</ul>"
+                       f"<h4 class='an-h'>{'Partidos anteriores' if played else 'Últimos partidos'}</h4><ul class='lf-r'>{recent(t, x.date)}</ul></div>" for t in (x.home, x.away))
         return (f"<section class='detail' id='f-{x.id}' hidden><a class='back' href='#inicio'>← Todos los partidos</a>{stad}{blk}"
                 f"<div class='dgrid'>{cols}</div>"
                 + (f"<div class='panel'><h3>Últimos enfrentamientos</h3><ul class='lf-r'>{h2}</ul></div>" if h2 else "") + "</section>")
@@ -285,7 +316,8 @@ def build() -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
-.fx {{ grid-template-columns: 52px minmax(0, 1fr) 186px minmax(0, 1fr); }}
+.ox .o {{ padding: 8px 4px; }}
+@media (max-width: 960px) {{ .fx {{ grid-template-columns: minmax(0, 1fr) 138px minmax(0, 1fr); column-gap: 9px; }} .nm b {{ white-space: normal; text-align: center; line-height: 1.15; }} }}
 a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:hover {{ background: #f2f6fa; }}
 .detail > .stad {{ width: 100%; }} .lf-bg {{ aspect-ratio: auto !important; min-height: 230px; }} .lf-bg .st-in {{ position: relative; inset: auto; left: 0; right: 0; padding: 18px 24px 26px; min-height: 230px; }}
 .detail {{ display: grid; gap: 14px; }} .detail[hidden] {{ display: none; }}
@@ -317,12 +349,17 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 {JORNADAS_JS}
 <script>
 (function () {{
+  let y0 = 0, enFicha = false;
+  document.addEventListener("click", ev => {{   // al abrir una ficha se apunta por dónde iba la lista
+    if (ev.target.closest && ev.target.closest("a.fx.lk")) y0 = window.scrollY;
+  }}, true);
   function route() {{
     const id = decodeURIComponent(location.hash.slice(1));
     const d = id && id.startsWith("f-") ? document.getElementById(id) : null;
     document.querySelectorAll("section.detail").forEach(x => {{ x.hidden = x !== d; }});
     document.getElementById("inicio").hidden = !!d;
-    window.scrollTo(0, 0);
+    window.scrollTo(0, !d && enFicha ? y0 : 0);   // al volver de una ficha, a donde estaba
+    enFicha = !!d;
   }}
   window.addEventListener("hashchange", route); route();
 }})();

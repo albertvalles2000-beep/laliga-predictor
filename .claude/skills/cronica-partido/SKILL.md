@@ -81,7 +81,9 @@ Sin inventar datos: si falta algo, no se rellena.
   jugó), se apunta: `python -m futbol [--liga 2] escape "<Local - Visitante>" "<qué estaba mal>" --tipo <tipo>`. Las
   bajas dadas a convocados se cuentan solas; `python -m futbol [--liga 2] revisiones` enseña el balance del revisor.
 - Lección al cuaderno solo si es útil y accionable, y si el fallo fue de razonamiento y no de azar:
-  `python -m futbol [--liga 2] leccion "<lección concreta>" --partido "<Local - Visitante>"`.
+  `python -m futbol [--liga 2] leccion "<lección concreta>" --partido "<Local - Visitante>"`. La lección sale en la
+  ficha pública del partido («Lo que hemos aprendido»): si es de método (cómo sellamos o revisamos) y no de fútbol,
+  empieza por `[interno]` y no se publica.
 
 ## 4 bis. «La jornada en cinco líneas» (cuando se cierra una jornada)
 

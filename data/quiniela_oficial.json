@@ -2854,7 +2854,7 @@
    },
    {
     "n": 7,
-    "local": "Sporting Gijón",
+    "local": "Sporting",
     "visitante": "Galatasaray",
     "goles": [
      3,
@@ -3402,22 +3402,22 @@
   "partidos": [
    {
     "n": 1,
-    "local": "Villarreal B",
+    "local": "Villarreal",
     "visitante": "Sabah",
     "goles": null,
     "final": false
    },
    {
     "n": 2,
-    "local": "Manchester City",
+    "local": "Manch. United",
     "visitante": "Leipzig",
     "goles": null,
     "final": false
    },
    {
     "n": 3,
-    "local": "Roma Femenino",
-    "visitante": "Sporting Gijón",
+    "local": "Roma",
+    "visitante": "Sporting",
     "goles": null,
     "final": false
    },
@@ -3437,7 +3437,7 @@
    },
    {
     "n": 6,
-    "local": "Betis B",
+    "local": "Real Betis",
     "visitante": "Como",
     "goles": null,
     "final": false
@@ -3452,7 +3452,7 @@
    {
     "n": 8,
     "local": "PSV",
-    "visitante": "Atlético Madrid Femenino",
+    "visitante": "Atlético de Madrid",
     "goles": null,
     "final": false
    },
@@ -3473,13 +3473,13 @@
    {
     "n": 11,
     "local": "Arsenal",
-    "visitante": "Real Madrid C",
+    "visitante": "Real Madrid",
     "goles": null,
     "final": false
    },
    {
     "n": 12,
-    "local": "Olympique de Marsella",
+    "local": "Marseille",
     "visitante": "Celta de Vigo",
     "goles": null,
     "final": false
@@ -3487,20 +3487,20 @@
    {
     "n": 13,
     "local": "Real Sociedad",
-    "visitante": "1",
+    "visitante": "SCU Torreense",
     "goles": null,
     "final": false
    },
    {
     "n": 14,
-    "local": "Getafe B",
-    "visitante": "Athletic de Bilbao Femenino",
+    "local": "Getafe",
+    "visitante": "Inter Club D Escaldes",
     "goles": null,
     "final": false
    },
    {
     "n": 15,
-    "local": "Barcelona B",
+    "local": "Barcelona",
     "visitante": "Manchester City",
     "goles": null,
     "final": false

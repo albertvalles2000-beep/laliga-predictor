@@ -610,10 +610,21 @@ def _tablero_automatico() -> None:
         return
     hoy = pd.Timestamp.today().normalize()
     for fecha, j in off.items():
-        if fecha.startswith("_") or pd.Timestamp(fecha) < hoy - pd.Timedelta(days=1) or (quiniela.DIR / f"{fecha}.json").exists():
+        if fecha.startswith("_") or pd.Timestamp(fecha) < hoy - pd.Timedelta(days=1):
             continue
         if any(p.get("goles") for p in j.get("partidos", [])):
             continue   # ya empezada: el pronóstico tiene que ser anterior
+        cruces = [(p["local"], p["visitante"]) for p in j.get("partidos", [])]
+        ya = quiniela.DIR / f"{fecha}.json"
+        if ya.exists():
+            # si la lista oficial ha cambiado desde que se montó (se guardó con cruces provisionales), se rehace; solo
+            # antes del día de la jornada, para no tocar un pronóstico con partidos ya empezados
+            try:
+                viejo = [(p["local"], p["visitante"]) for p in _json.loads(ya.read_text(encoding="utf-8"))["spec"]["partidos"]]
+            except Exception:
+                viejo = cruces
+            if viejo == cruces or pd.Timestamp(fecha) <= hoy:
+                continue
         spec = {"fecha": fecha, "jornada": j.get("jornada"), "fuente": j.get("fuente"),
                 "partidos": [{"local": p["local"], "visitante": p["visitante"]} for p in j.get("partidos", [])]}
         if len(spec["partidos"]) == 15:
