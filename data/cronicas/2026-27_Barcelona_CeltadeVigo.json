@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Barça era muy favorito (79 %, por un 8 % del Celta) y se esperaba que mandara con el balón, unos dos tercios del tiempo, y con unos 21 tiros por 7 u 8. También se le daban unos siete córners y lo normal era un primer gol antes de la media hora.\n\n**Resultado:** 4-1 en el Camp Nou, con dos goles de Raphinha saliendo del banquillo. Gavi abrió el marcador en el 42' con un tiro desde fuera del área y Gordon hizo el 2-0 en el 57', a pase de Cancelo. Raphinha, que había entrado en el 56' por Gabriel Jesus, marcó el tercero en el 68' con la zurda, a pase de Fermín, y el cuarto en el 81', desde muy cerca, después de que Adeyemi superase a Radu y le cediera el balón. Swedberg, que había entrado en el descanso, recortó en el 89' tras el rechace de una parada de Joan García a Javi Rueda. En el minuto 6 el árbitro pitó penalti por un contacto de Marcos Alonso con Adeyemi y lo retiró tras verlo en el monitor. Antes del 1-0, Gordon remató tres veces fuera por poco entre el 27' y el 30'. El Celta avisó con un tiro de Javi Rueda que paró Joan García en el 24' y otro de Moriba, fuera por poco, en el 37'. Flick dio descanso de inicio a Raphinha y Pedri, con el City el martes. El Barça acabó con el 64 % del balón y 21 tiros, 6 a puerta. El Celta tiró 8 veces, 5 entre los tres palos.\n\n**Comparación:** El partido se jugó como se esperaba: el Barça tuvo el 64 % del balón y tiró 21 veces por 8 del Celta. Falló la previsión de córners, con 2 cuando se esperaban unos siete. Los dos llegaron seguidos en el 45'+2'. El Barça atacó lo previsto, pero sus remates no dejaron saques de esquina: dos de cada tres se fueron fuera y solo uno fue bloqueado. El balón parado dio un único remate, tras uno de esos córners. Las rotaciones no le quitaron volumen, que era el riesgo señalado, y Raphinha marcó dos veces tras entrar en el 56'. La línea alta funcionó: el Celta cayó cinco veces en fuera de juego y no remató de cabeza. Siete de cada diez tiros del Barça salieron desde dentro del área. Tampoco se cumplió el gol temprano, que llegó en el 42'.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Posesión del Barça: 64 %, con unos dos tercios previstos",
+    "Volumen: 21 tiros del Barça y 8 del Celta",
+    "Siete de cada diez tiros del Barça, desde dentro del área",
+    "Línea alta: cinco fueras de juego del Celta",
+    "El Celta no remató de cabeza",
+    "El Barça marcó cuatro goles pese a las rotaciones",
+    "Marcó el Celta y hubo más de dos goles"
+  ],
+  "fallamos": [
+    "Córners del Barça: 2, cuando se esperaban unos siete",
+    "El primer gol antes de la media hora: llegó en el 42'"
+  ],
+  "revision": "650841dcb3b106d266dae536b5575eeedc0b7f9f90cb896dd7218dc600497307",
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "created_at": "2026-12-06T09:33:45.574608+00:00",
+  "sha256": "be9aa1ebdb5741ddd406966efee6475e7fbec716526809091e9cdd30b3ab3042"
+}
