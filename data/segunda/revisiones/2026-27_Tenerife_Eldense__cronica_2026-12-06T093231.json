@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Tenerife era favorito con un 43 %, por un 29 % del Eldense",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Tenerife 43 % · empate 29 % · Eldense 29 %"
+    },
+    {
+      "texto": "Se esperaba que el Eldense tuviera el balón y el Tenerife le esperara atrás, con pocas ocasiones, repartidas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El Eldense tendrá el balón y el Tenerife le esperará atrás… Habrá pocas ocasiones y repartidas»"
+    },
+    {
+      "texto": "Se esperaban dos goles como mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 6: «Habrá como mucho dos goles» (goles_total <= 2)"
+    },
+    {
+      "texto": "El partido acabó 1-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Tenerife 1 - 1 Eldense"
+    },
+    {
+      "texto": "Los dos goles llegaron antes del minuto 20",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles en el 5' y el 17'; 1-1 al descanso"
+    },
+    {
+      "texto": "Enric Gallego adelantó al Tenerife en el 5",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 5' Goal, Enric Gallego (Tenerife)"
+    },
+    {
+      "texto": "El gol de Gallego fue con un giro en el área y un remate al palo largo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (crónica): Gallego «se revolvió en el área para definir al palo lejano»"
+    },
+    {
+      "texto": "Roberto López empató en el 17 de penalti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 17' Penalty - Scored, Roberto López (Eldense)"
+    },
+    {
+      "texto": "El penalti fue por una mano de Krdzalic",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (crónica): penalti «por manos de Krdzalic dentro del área»; cronología: amarilla a Krdzalic en el 16'"
+    },
+    {
+      "texto": "El Tenerife remató 13 veces por 12 del Eldense",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 12"
+    },
+    {
+      "texto": "El Tenerife tiró cuatro a puerta por dos del Eldense",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 4 / 2"
+    },
+    {
+      "texto": "Vilà le paró un remate a Gallego en el 26",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): «el meta Vilà se lo tapó con mucho reflejo a Enric (26′)»; ESPN: Gallego 2 tiros a puerta, 1 gol"
+    },
+    {
+      "texto": "Vilà le paró otro a David Rodríguez poco antes del descanso, tras un robo en la salida del Eldense",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): «David robó en la salida del Eldense… se plantó delante del portero, quien le tapó muy bien los espacios (40′)»; ESPN: David Rodríguez Ramos 1 tiro a puerta"
+    },
+    {
+      "texto": "En el 82 Vilà desvió al larguero un disparo de Gerard Valentín desde la frontal",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): «Gerard… probó desde la frontal y su disparo, tras desviar el meta, dio en el larguero (82′)»"
+    },
+    {
+      "texto": "Gallego vio la roja en el 89, cuando acababa de ser sustituido",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 89' Substitution Christian Gomis (sale Enric Gallego, según la narración) y 89' Red Card Enric Gallego; AS: «expulsado justo después de ser reemplazado»"
+    },
+    {
+      "texto": "La lectura del juego se cumplió",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: 4 de 4; tesis: 6 aciertos de 6"
+    },
+    {
+      "texto": "El signo más probable no salió",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Probabilidades: 1 al 43 %; marcador final 1-1"
+    },
+    {
+      "texto": "El Eldense tuvo más balón, con el Tenerife en el 45 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 45 %"
+    },
+    {
+      "texto": "Al Eldense le costó rematar claro",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en 2 tiros a puerta de 12"
+    },
+    {
+      "texto": "De los 12 remates del Eldense solo dos fueron a puerta, y uno fue el penalti",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 12, a puerta 2 (Eldense); cronología: 17' Penalty - Scored"
+    },
+    {
+      "texto": "Los remates se repartieron",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 12"
+    },
+    {
+      "texto": "El peligro local salió de donde se preveía (Gallego en el área y Nacho Gil forzando faltas)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El peligro local saldrá de Nacho Gil, que arranca faltas… y de Enric Gallego en el área»"
+    },
+    {
+      "texto": "Gallego marcó en el área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (crónica): «se revolvió en el área para definir»"
+    },
+    {
+      "texto": "Nacho Gil recibió cinco faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 5: real 5.0; ESPN, estadística del jugador: foulsSuffered 5"
+    },
+    {
+      "texto": "El primer gol no tardó, aunque la previa avisaba de que podía retrasarse hasta la segunda parte",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «El primer gol puede tardar hasta la segunda parte»; cronología: gol en el 5'"
+    },
+    {
+      "texto": "El gol tempranero figuraba entre los riesgos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Un gol tempranero»"
+    },
+    {
+      "texto": "El partido se quedó en dos goles, el tope previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_total <= 2, real 2"
+    },
+    {
+      "texto": "En la quiniela salió la X, que tenía un 29 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 1-1; probabilidades publicadas: empate 29 %"
+    },
+    {
+      "texto": "El Tenerife estuvo por delante doce minutos, hasta el penalti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 1-0 en el 5', 1-1 en el 17'"
+    },
+    {
+      "texto": "Después del empate el Tenerife tiró más a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta 4 / 2; del Tenerife, tres tras el 17' (26', 40' y 82' según AS); del Eldense, uno de los dos fue el penalti"
+    },
+    {
+      "texto": "Vilà hizo tres paradas, la última con ayuda del larguero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 1 / 3; AS: 26', 40' y 82' (desvío al larguero)"
+    },
+    {
+      "texto": "Acertamos: posesión del Tenerife 45 % (tope previsto, 48 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local <= 48, real 45"
+    },
+    {
+      "texto": "Acertamos: el Eldense remató 12 veces (se esperaban al menos 10) y solo tiró dos a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: tiros_visitante >= 10, real 12; estadística: a puerta 2"
+    },
+    {
+      "texto": "Acertamos: el Tenerife remató 13 veces (tope previsto, 13) y tiró más que el Eldense",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]: tiros_local <= 13, real 13; lectura punto por punto: ✓ Tenerife tira más que Eldense (13-12)"
+    },
+    {
+      "texto": "Acertamos: el Tenerife sacó 5 córners (se esperaban al menos 4)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: corners_local >= 4, real 5; estadística: córners 5 / 5"
+    },
+    {
+      "texto": "Acertamos: Nacho Gil recibió 5 faltas (se esperaban al menos 2)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: >= 2, real 5"
+    },
+    {
+      "texto": "Acertamos: hubo dos goles (tope previsto, dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_total <= 2, real 2"
+    },
+    {
+      "texto": "Fallamos: signo 1 (43 %); salió la X, que tenía un 29 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Tenerife 43 %, empate 29 %; marcador 1-1"
+    },
+    {
+      "texto": "Fallamos: el primer gol llegó en el minuto 5; se avisaba de que podía tardar hasta la segunda parte",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología: 5' Goal; previa: «El primer gol puede tardar hasta la segunda parte»"
+    }
+  ],
+  "resumen": "39 afirmaciones: 38 comprobadas y correctas, 1 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Tenerife_Eldense",
+  "clase": "cronica",
+  "huella": "49ec9bebcbec06109319a8aefa76e179e549e541c2223810ffea2ab968b1d480",
+  "hecha": "2026-12-06T09:32:31.171241+00:00"
+}
