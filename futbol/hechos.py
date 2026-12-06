@@ -226,6 +226,13 @@ class Datos:
         except Exception:
             return []
 
+    def bajas_sin_fuente(self, team: str) -> list[str]:
+        try:
+            from . import bajas
+            return [b["jugador"] for b in bajas.load() if b.get("equipo") == team and not b.get("fuente")]
+        except Exception:
+            return []
+
 
 def _res(x) -> str:
     return "G" if x.gf > x.ga else ("E" if x.gf == x.ga else "P")
@@ -626,6 +633,10 @@ def r_bajas(D: Datos, Q: Quien, par: str, frase: str, off: int, out: list, prev:
                      r"si \w+ (reserva|dosifica|rota|da descanso)|molestias)\b", fp)
     dicho = False
     for t in (D.L, D.V):
+        for j in D.bajas_sin_fuente(t):
+            if _nombra(fp, j):
+                _aviso(out, "error", "baja", frase, f"{j} está registrado como baja de {t} sin fuente: no se cita hasta confirmarla. Busca la noticia "
+                       "o la lista de convocados (`prensa`, `articulo`, `convocatoria`) y regístrala con `bajas add … --fuente`; si no se confirma, quítala del registro y del texto.")
         for j in D.bajas(t):
             if _nombra(fp, j) and cond:
                 _aviso(out, "error", "baja", frase, f"{j} está registrado como baja de {t}: no puede ser duda, disponible ni ir en condicional. Escríbelo como baja (o quítalo del registro si ha entrado en la lista).")

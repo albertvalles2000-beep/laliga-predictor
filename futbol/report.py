@@ -1029,6 +1029,8 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
+.fx-ap { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.fx-ap.all { color: var(--good); } .fx-ap.none { color: var(--bad); }
 .rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
 .ci-list { border: 1px solid var(--line); background: var(--surface); } .ci-m + .ci-m { border-top: 1px solid var(--line); }
 .ci-m > summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; }
@@ -1867,12 +1869,12 @@ def compare_html(home: str, away: str, date, lh=None, la=None, bare: bool = Fals
     return f"<div class='panel cmp'><h3>Cara a cara en datos</h3>{''.join(out)}</div>"
 
 
-def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None) -> str:
+def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, extra: str = "") -> str:
     """Fila de partido: local y visitante a la misma altura, forma debajo de cada uno y, en medio, el 1 X 2
     (por jugar) o el marcador con la marca de si salió nuestro signo (jugado)."""
     from . import crests
     if score is not None:
-        mid = f"<span class='sc'>{score[0]}<i>-</i>{score[1]}</span>"
+        mid = f"<span class='sc'>{score[0]}<i>-</i>{score[1]}</span>{extra}"
         cls = " done"
     elif probs and all(v == v for v in probs):
         k = int(np.argmax(probs))
@@ -1976,6 +1978,18 @@ def _leg_result(l: dict, info: pd.DataFrame, settled: dict):
         row = info.loc[m_] if m_ in info.index else None
         settled[m_] = settle_match(row) if row is not None and bool(row.played) else {}
     return settled[m_].get((l["market"], l["outcome"]))
+
+
+def apuestas_marca(mid: str, matches: pd.DataFrame) -> str:
+    """Para la lista de la jornada: cuántas de las recomendaciones del partido salieron («Apuestas 1 de 2»)."""
+    lv = _live_picks(matches)
+    if lv is None or lv.empty:
+        return ""
+    p = lv[es_recomendada(lv, recap.REC_DESDE) & (lv.match_id == mid) & lv.result.isin(["win", "lose"])]
+    if p.empty:
+        return ""
+    w, n = int((p.result == "win").sum()), len(p)
+    return f"<small class='fx-ap {'all' if w == n else ('none' if w == 0 else 'some')}'>Apuestas {w} de {n}</small>"
 
 
 def recomendacion_jugada_html(mid: str, home: str, away: str, matches: pd.DataFrame) -> str:
@@ -4816,10 +4830,14 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <span class="mpick"><span class="rk">Qué dijimos y qué pasó</span><span class="mchips">{chip}</span></span>
   <span class="mgo" aria-hidden="true">›</span></a>""")
         d = det.get(r.match_id)
-        JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})["done"].append(
+        jd_r = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
+        # en juego y todavía en la lista de pendientes: una sola fila en la jornada, la de la previa
+        if r.played or not any(x["info"]["mid"] == r.match_id for x in jd_r["up"]):
+          jd_r["done"].append(
             {"ko": ko_es[r.match_id], "html": fx_row(sid, f"{ko_es[r.match_id]:%H:%M}", r.home, r.away,
                                                    tuple(d["pred_1x2"]) if d else None, r.date,
-                                                   score=(int(r.fthg), int(r.ftag)) if r.played else None),
+                                                   score=(int(r.fthg), int(r.ftag)) if r.played else None,
+                                                   extra=apuestas_marca(r.match_id, matches) if r.played else ""),
              "info": {"home": r.home, "away": r.away, "p": tuple(d["pred_1x2"]) if d else None, "mid": r.match_id, "sid": sid,
                       "ko": ko_es[r.match_id], "score": (int(r.fthg), int(r.ftag)) if r.played else None}})
         body = []

@@ -131,8 +131,9 @@ JSON `{"previa": "<markdown>", "tesis": [{"texto", "stat", "op", "valor", "confi
 
 **Antes de pedir revisión, el comprobador automático**: `python -m futbol [--liga 2] hechos "<id>" <fichero.json>`
 marca las rachas, descansos, puestos, partidos ya jugados y cifras que no cuadran con los datos, y las sanciones del
-dossier (salen de contar tarjetas) que no tienen una baja registrada con fuente. Se corrige hasta que
-no quede nada «con el dato en contra» (lo «para comprobar» se mira en la fuente).
+dossier (salen de contar tarjetas) que no tienen una baja registrada con fuente. También da error si una frase nombra
+como baja a un jugador registrado **sin** fuente: o se le pone el enlace (`bajas add … --fuente`) o no se escribe. Se
+corrige hasta que no quede nada «con el dato en contra» (lo «para comprobar» se mira en la fuente).
 
 **Antes de sellar, revisión independiente** (skill **revisor-previa**): `revisar` prepara el paquete, un agente nuevo
 comprueba cada afirmación de hecho y `revision` guarda su veredicto. `analisis` no sella sin una revisión limpia del

@@ -80,15 +80,6 @@
    ]
   },
   {
-   "home": "Osasuna",
-   "away": "Elche",
-   "mid": "2026-27_Osasuna_Elche",
-   "sid": "p-2026-27-osasuna-elche-final",
-   "ko": "2026-12-06 14:00:00+01:00",
-   "score": null,
-   "p": null
-  },
-  {
    "home": "Barcelona",
    "away": "Celta de Vigo",
    "mid": "2026-27_Barcelona_CeltadeVigo",
@@ -749,5 +740,5 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-06T14:48:06.316459+01:00"
+ "updated": "2026-12-06T14:59:20.115317+01:00"
 }
