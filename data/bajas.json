@@ -1,14 +1,5 @@
 [
   {
-    "equipo": "Real Betis",
-    "jugador": "Giovani Lo Celso",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-03",
-    "fuente": "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html",
-    "motivo": "Lesión en la rodilla; fuera hasta 2027"
-  },
-  {
     "equipo": "Sevilla",
     "jugador": "Carmona",
     "pos": "DEF",
@@ -33,24 +24,6 @@
     "importancia": "rotacion",
     "desde": "2026-12-03",
     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Atlético de Madrid",
-    "jugador": "Alexander Sørloth",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261204/1004259112/atletico-vuelve-entrenamientos-derrota-camp-nou.html",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Atlético de Madrid",
-    "jugador": "Ademola Lookman",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-05",
-    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261204/1004259112/atletico-vuelve-entrenamientos-derrota-camp-nou.html",
     "motivo": "Lesionado"
   }
 ]
