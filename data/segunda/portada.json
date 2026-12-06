@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Celta B",
-   "away": "Mallorca",
-   "mid": "2026-27_CeltaB_Mallorca",
-   "sid": "p-2026-27-celtab-mallorca",
-   "ko": "2026-12-06 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.27940087635876565,
-    0.2828172690358682,
-    0.4377818546053663
-   ]
-  },
-  {
    "home": "Castellón",
    "away": "Almería",
    "mid": "2026-27_Castellón_Almería",
@@ -103,6 +90,22 @@
     0.4284937196911725,
     0.23711469064961585,
     0.33439158965921156
+   ]
+  },
+  {
+   "home": "Celta B",
+   "away": "Mallorca",
+   "mid": "2026-27_CeltaB_Mallorca",
+   "sid": "p-2026-27-celtab-mallorca-final",
+   "ko": "2026-12-06 14:00:00+01:00",
+   "score": [
+    0,
+    1
+   ],
+   "p": [
+    0.27940087635876565,
+    0.2828172690358682,
+    0.4377818546053663
    ]
   },
   {
@@ -566,7 +569,7 @@
    "md": 17,
    "n": 8,
    "w": 5,
-   "pend": 7
+   "pend": 6
   }
  },
  "table": [
@@ -603,6 +606,14 @@
    "form": "EEPGE"
   },
   {
+   "team": "Mallorca",
+   "pj": 16,
+   "pts": 28,
+   "dg": 9,
+   "gf": 19,
+   "form": "GEEEG"
+  },
+  {
    "team": "Girona",
    "pj": 16,
    "pts": 27,
@@ -633,14 +644,6 @@
    "dg": 2,
    "gf": 25,
    "form": "GGPGG"
-  },
-  {
-   "team": "Mallorca",
-   "pj": 15,
-   "pts": 25,
-   "dg": 8,
-   "gf": 18,
-   "form": "EGEEE"
   },
   {
    "team": "Sporting Gijón",
@@ -716,11 +719,11 @@
   },
   {
    "team": "Celta B",
-   "pj": 16,
+   "pj": 17,
    "pts": 15,
-   "dg": -7,
+   "dg": -8,
    "gf": 22,
-   "form": "EPPEE"
+   "form": "PPEEP"
   },
   {
    "team": "Cádiz",
@@ -759,16 +762,6 @@
    "pid": "276634"
   },
   {
-   "player": "Alvaro Marin",
-   "team": "Celta B",
-   "goals": 9,
-   "assists": 1,
-   "pj": 16,
-   "shots": 38,
-   "mpg": 135,
-   "pid": "367442"
-  },
-  {
    "player": "Miguel de la Fuente",
    "team": "Almería",
    "goals": 9,
@@ -777,6 +770,16 @@
    "shots": 39,
    "mpg": 142,
    "pid": "277717"
+  },
+  {
+   "player": "Alvaro Marin",
+   "team": "Celta B",
+   "goals": 9,
+   "assists": 1,
+   "pj": 17,
+   "shots": 38,
+   "mpg": 145,
+   "pid": "367442"
   },
   {
    "player": "Vladyslav Vanat",
@@ -793,9 +796,9 @@
    "team": "Mallorca",
    "goals": 7,
    "assists": 1,
-   "pj": 15,
-   "shots": 30,
-   "mpg": 183,
+   "pj": 16,
+   "shots": 33,
+   "mpg": 195,
    "pid": "331787"
   }
  ],
@@ -819,5 +822,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-06T15:44:45.871349+01:00"
+ "updated": "2026-12-06T16:35:58.729180+01:00"
 }
