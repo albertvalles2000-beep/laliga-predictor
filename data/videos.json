@@ -288,5 +288,55 @@
   "away": "Almería",
   "hg": 2,
   "ag": 0
+ },
+ {
+  "id": "z1Uoo9P8qxE",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 5 - 6 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-06T22:15:07+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Real Betis",
+  "hg": 5,
+  "ag": 6
+ },
+ {
+  "id": "46oGugXahrY",
+  "liga": 1,
+  "title": "GETAFE CF 0 - 3 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-06T19:39:32+00:00",
+  "home": "Getafe",
+  "away": "Valencia",
+  "hg": 0,
+  "ag": 3
+ },
+ {
+  "id": "tnJ01VK8e84",
+  "liga": 2,
+  "title": "GIRONA FC 2 - 0 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-06T22:12:41+00:00",
+  "home": "Girona",
+  "away": "Valladolid",
+  "hg": 2,
+  "ag": 0
+ },
+ {
+  "id": "hE39X74wZL8",
+  "liga": 2,
+  "title": "REAL SPORTING 0 - 0 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-06T19:51:33+00:00",
+  "home": "Sporting Gijón",
+  "away": "Granada",
+  "hg": 0,
+  "ag": 0
+ },
+ {
+  "id": "rBp--3vWd-0",
+  "liga": 2,
+  "title": "AD CEUTA FC 0 - 0 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-06T19:48:58+00:00",
+  "home": "Ceuta",
+  "away": "Albacete",
+  "hg": 0,
+  "ag": 0
  }
 ]

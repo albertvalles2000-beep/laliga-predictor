@@ -1,25 +1,15 @@
 {
- "hecho": "2026-12-06T23:19:06.480296+01:00",
+ "hecho": "2026-12-06T23:51:23.536994+01:00",
  "resultados": [
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Sin resultado cargado: Atlético de Madrid-Real Betis"
+   "texto": "Clasificación igual que la de ESPN (20 equipos)."
   },
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Sin resultado cargado: Girona-Valladolid"
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Clasificación distinta de la oficial: Atlético de Madrid: nosotros 15 PJ / 34 pts, ESPN 16 PJ / 34 pts; Real Betis: nosotros 14 PJ / 27 pts, ESPN 15 PJ / 30 pts"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Clasificación distinta de la oficial: Girona: nosotros 16 PJ / 27 pts, ESPN 17 PJ / 30 pts; Valladolid: nosotros 16 PJ / 22 pts, ESPN 17 PJ / 22 pts"
+   "texto": "Clasificación igual que la de ESPN (22 equipos)."
   },
   {
    "nivel": "ok",
@@ -34,7 +24,7 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 6 bajas registradas tienen su fuente."
+   "texto": "Las 3 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
