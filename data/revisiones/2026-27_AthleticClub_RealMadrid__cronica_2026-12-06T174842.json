@@ -1,0 +1,365 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid era favorito (61 %, por un 19 % del Athletic)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Athletic Club 19 % · empate 20 % · Real Madrid 61 %"
+    },
+    {
+      "texto": "Se esperaba un partido con el balón repartido, algo más para el Madrid",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El balón estará repartido, con algo más para el Madrid»; lectura: posesión del Athletic ~48 %"
+    },
+    {
+      "texto": "Se esperaba un partido jugado en campo del Athletic más de lo habitual en San Mamés",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el partido se jugará en campo del Athletic más de lo que suele pasar en San Mamés»"
+    },
+    {
+      "texto": "Se esperaba que el Madrid rematara más, unos 15 tiros por 13",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Madrid tirará más, unos 15 remates por 13»; lectura: tiros del Madrid ~14,7 y del Athletic ~13,5"
+    },
+    {
+      "texto": "Se esperaba que el Madrid sacara unos seis córners",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «aquí se esperan unos seis»; lectura: córners del Madrid ~5,9"
+    },
+    {
+      "texto": "Se esperaba que la línea adelantada del Athletic hiciera caer al Madrid en fuera de juego",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 1 y previa («La línea del Athletic. Provoca tres fueras de juego por partido»)"
+    },
+    {
+      "texto": "1-1 en San Mamés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Athletic Club 1 - 1 Real Madrid; AS y Mundo Deportivo sitúan el partido en San Mamés"
+    },
+    {
+      "texto": "El Madrid jugó en inferioridad desde el minuto 33 por la roja a Tchouaméni",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 33' Red Card, Aurélien Tchouaméni (Mundo Deportivo dice minuto 32: diferencia de un minuto)"
+    },
+    {
+      "texto": "La roja llegó tras la revisión del VAR de una entrada a Gerenabarrena",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo («avisado por el VAR... fue directo a la pantalla... cartulina roja», entrada sobre el tobillo de Gerenabarrena); AS («planchazo de Tchouameni a Gerenabarrena... previa denuncia del VAR»)"
+    },
+    {
+      "texto": "Los dos goles nacieron de un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Laporte «following a corner» y 56' Huijsen «following a corner»; narración: córner del Athletic en el 50' y del Madrid en el 55'"
+    },
+    {
+      "texto": "Laporte adelantó al Athletic de cabeza en el 51', a centro de Berenguer",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Goal - Header, Aymeric Laporte, «Assisted by Alex Berenguer with a cross following a corner»"
+    },
+    {
+      "texto": "Huijsen empató en el 56' con un remate desde el centro del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 56' Goal, Dean Huijsen, «left footed shot from the centre of the box... following a corner»"
+    },
+    {
+      "texto": "Mbappé empezó en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces (ESPN): Mbappé en el banquillo del Real Madrid; Mundo Deportivo: «¡Mbappé suplente!»"
+    },
+    {
+      "texto": "Mbappé fue suplente por unas molestias musculares",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS: «Mbappé en el banquillo a causa de unas molestias musculares»; Marca: «Las molestias de Mbappé trastocaron los planes de Mourinho»"
+    },
+    {
+      "texto": "Mbappé entró en el 71' por Vinícius",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 71' Substitution, Kylian Mbappé replaces Vinícius Júnior"
+    },
+    {
+      "texto": "El Madrid se fue al descanso con dos remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tiros del Madrid en la primera parte, 5' Güler (bloqueado) y 25' Rüdiger (parado)"
+    },
+    {
+      "texto": "Cinco de los nueve remates del Madrid llegaron después del empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tras el 56', 65' Bellingham, 75' y 85' Mbappé, 90+3' Mbappé y 90+5' Espí; estadística oficial: 9 tiros"
+    },
+    {
+      "texto": "Unai Simón le paró un cabezazo a Espí en el 90'+5'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 90'+5' Attempt saved, Carlos Espí header from the centre of the box, saved by Unai Simón (Marca lo sitúa en el 94')"
+    },
+    {
+      "texto": "El Athletic acabó con el 59 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 59 %"
+    },
+    {
+      "texto": "18 tiros por 9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 9"
+    },
+    {
+      "texto": "8 córners por 4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 8 / 4"
+    },
+    {
+      "texto": "El Athletic hizo 27 faltas por 8 del Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 27 / 8; AS y Marca: 27 faltas por ocho"
+    },
+    {
+      "texto": "El Athletic vio seis amarillas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 6 / 2; cronología: Nico Williams, Sancet, Gerenabarrena, Prados, Rincón y Paredes"
+    },
+    {
+      "texto": "La expulsión cambió el partido previsto",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Athletic jugó con uno más durante casi una hora",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: roja en el 33' y final en el 90'+5'; AS: «Jugó casi una hora con diez»"
+    },
+    {
+      "texto": "El Athletic tuvo el 59 % del balón, cuando se le daba un 48 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 59 %; lectura: posesión del Athletic ~48 % (±8)"
+    },
+    {
+      "texto": "El Athletic remató el doble que el Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 9"
+    },
+    {
+      "texto": "El Madrid se quedó en 9 tiros, lejos de los 15 esperados",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 9; lectura: ✗ tiros del Real Madrid ~14,7, real 9; previa: «unos 15 remates»"
+    },
+    {
+      "texto": "El Madrid sacó 4 córners cuando se le pedían al menos cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 8 / 4; tesis 5 [fallo]: «El Madrid sacará al menos 5 córners», real 4"
+    },
+    {
+      "texto": "El Madrid no ganó",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-1"
+    },
+    {
+      "texto": "La roja no lo explica todo",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Antes de la roja el Athletic ya había rematado cuatro veces por dos del Madrid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración hasta el 33': Athletic 2' Berchiche, 9' Berenguer, 9' Sancet y 10' Nico Williams; Madrid 5' Güler y 25' Rüdiger"
+    },
+    {
+      "texto": "La previa avisaba de ese riesgo, con un Athletic más descansado e intenso en la primera media hora",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «La frescura del Athletic... con un Athletic intenso en la primera media hora, puede igualar el partido»; «Llega más descansado que el Madrid»"
+    },
+    {
+      "texto": "El Madrid hizo sus faltas en campo rival, como se preveía",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Faltas del Madrid en campo rival ~81 % · real 100 %"
+    },
+    {
+      "texto": "Las faltas del Madrid fueron solo 8",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 27 / 8"
+    },
+    {
+      "texto": "La presión del Madrid no incomodó la salida del Athletic",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El Athletic acertó el 91 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: pases 495, buenos 449 (90,7 %)"
+    },
+    {
+      "texto": "El Athletic promedia un 83 % de acierto en el pase",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Previa: «El Athletic acierta el 83 % de sus pases»"
+    },
+    {
+      "texto": "Se cumplió el peso del balón parado, con los dos goles tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: el Madrid «le sacará partido a los córners» y está «entre los equipos que más peligro sacan a balón parado, igual que el Athletic»; cronología: los dos goles «following a corner»"
+    },
+    {
+      "texto": "La línea del Athletic dejó al Madrid tres veces en fuera de juego",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: fueras de juego 1 / 3; tesis 1 [acierto], real 3"
+    },
+    {
+      "texto": "Dos de los tres fueras de juego fueron de Mbappé",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 29' Cucurella, 72' Mbappé y 78' Mbappé caught offside"
+    },
+    {
+      "texto": "El Athletic remató cuatro veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 9' Berenguer, 51' Laporte (gol), 81' Berchiche y 85' Laporte; tesis 4, real 4"
+    },
+    {
+      "texto": "Seis de los nueve tiros del Madrid salieron desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: Güler 5', Rüdiger 25', Huijsen 56', Bellingham 65', Mbappé 90+3' y Espí 90+5' dentro del área; fuera, Bellingham 53' y Mbappé 75' y 85'; tesis 3, real 66,7 %"
+    },
+    {
+      "texto": "Se dio el guion previsto si marcaba primero el Athletic, con el empate del Madrid",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «si se adelanta el Athletic, el Madrid empata o remonta en el 68 %»; cronología: 1-0 en el 51' y 1-1 en el 56'"
+    },
+    {
+      "texto": "El empate llegó cinco minutos después del 1-0 y con el Madrid con diez",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles en el 51' y el 56'; roja a Tchouaméni en el 33'"
+    },
+    {
+      "texto": "El primer gol tardó más de lo normal, hasta el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 51'; previa: el primer gol llega antes del minuto 30 en el 60 % de las simulaciones"
+    },
+    {
+      "texto": "La media hora en igualdad es corta para juzgar la lectura del dominio",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "En el tramo en igualdad el partido tampoco iba por donde se esperaba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Hecho de apoyo, comprobado: hasta el 33' el Athletic llevaba 4 remates por 2 y el Madrid un solo córner (narración)"
+    },
+    {
+      "texto": "Acertamos · Balón parado: los dos goles llegaron tras un córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: los dos goles «following a corner»; la previa señalaba el balón parado de los dos equipos"
+    },
+    {
+      "texto": "Acertamos · Línea adelantada del Athletic: tres fueras de juego del Madrid",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] (fueras de juego del visitante >= 2), real 3"
+    },
+    {
+      "texto": "Acertamos · Seis de los nueve tiros del Madrid, desde dentro del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] (>= 60 %), real 66,7 %"
+    },
+    {
+      "texto": "Acertamos · Remates de cabeza del Athletic: cuatro, con dos o más previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] (tiros de cabeza del local >= 2), real 4"
+    },
+    {
+      "texto": "Acertamos · Marcaron los dos (58 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto], confianza 0,58"
+    },
+    {
+      "texto": "Acertamos · Con el Athletic por delante, el Madrid empató (empataba o remontaba en el 68 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «si se adelanta el Athletic, el Madrid empata o remonta en el 68 %»; cronología: 1-0 en el 51' y 1-1 en el 56'"
+    },
+    {
+      "texto": "Fallamos · Ganaba el Madrid (61 %): empate a uno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]; probabilidades publicadas: Real Madrid 61 %; marcador 1-1"
+    },
+    {
+      "texto": "Fallamos · Posesión del Athletic: 59 %, con un 48 % previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ posesión del Athletic ~48 % (±8), real 59 %; tesis 2 [fallo]"
+    },
+    {
+      "texto": "Fallamos · Tiros del Madrid: 9, con unos 15 previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ tiros del Real Madrid ~14,7, real 9"
+    },
+    {
+      "texto": "Fallamos · El Madrid tiraría más que el Athletic: 9 por 18",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ Real Madrid tira más que Athletic Club, real 9-18"
+    },
+    {
+      "texto": "Fallamos · El Madrid sacaría al menos cinco córners: sacó 4",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] (córners del visitante >= 5), real 4; estadística oficial: córners 8 / 4"
+    },
+    {
+      "texto": "Fallamos · Primer gol antes de la media hora (60 %): llegó en el 51'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: primer gol antes del minuto 30 en el 60 % de las simulaciones; cronología: primer gol en el 51'"
+    }
+  ],
+  "resumen": "60 afirmaciones: 55 comprobadas y 5 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir (las cinco frases cambiadas respecto al borrador anterior quedan confirmadas).",
+  "match_id": "2026-27_AthleticClub_RealMadrid",
+  "clase": "cronica",
+  "huella": "66403d05bce2ddef56cc8a519ea83a609c26b2a3ab5796a404bc602fd6339d0a",
+  "hecha": "2026-12-06T17:48:42.775867+00:00"
+}

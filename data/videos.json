@@ -268,5 +268,25 @@
   "away": "Mallorca",
   "hg": 0,
   "ag": 1
+ },
+ {
+  "id": "4g9wAIiR9yk",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 1 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-06T17:28:22+00:00",
+  "home": "Athletic Club",
+  "away": "Real Madrid",
+  "hg": 1,
+  "ag": 1
+ },
+ {
+  "id": "noGhsuwKkWs",
+  "liga": 2,
+  "title": "CD CASTELLÓN 2 - 0 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-06T17:35:20+00:00",
+  "home": "Castellón",
+  "away": "Almería",
+  "hg": 2,
+  "ag": 0
  }
 ]

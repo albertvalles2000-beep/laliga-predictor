@@ -1192,21 +1192,6 @@
    "partido": "Athletic Club - Real Madrid",
    "fecha": "2026-12-06",
    "marcador": "1-1",
-   "clave": "tesis|2",
-   "categoria": "hecho",
-   "causa": "El Athletic tuvo el 59 % del balón con el tope en el 53 %. Jugó con uno más desde el 33' por la roja a Tchouaméni y dio 495 pases por 342 del Madrid. La crónica de AS cuenta que ya en el arranque el balón era del Athletic y que al doble pivote del Madrid le costaba salir de la presión; no hay posesión por tramos para medir cuánto había antes de la expulsión.",
-   "previsible": "no",
-   "fuentes": [
-    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
-   ],
-   "registrado": "2026-12-06T17:41:20+00:00"
-  },
-  {
-   "liga": "Primera",
-   "match_id": "2026-27_AthleticClub_RealMadrid",
-   "partido": "Athletic Club - Real Madrid",
-   "fecha": "2026-12-06",
-   "marcador": "1-1",
    "clave": "tesis|5",
    "categoria": "hecho",
    "causa": "El Madrid sacó 4 córners con el umbral en 5: uno antes de la roja (5') y tres después (55', 62' y 69'). Con diez desde el 33' se quedó en 9 remates, lejos de los 14,7 esperados, y pasó más tiempo defendiendo que atacando. Fallo por un córner.",
@@ -1254,14 +1239,42 @@
    "partido": "Athletic Club - Real Madrid",
    "fecha": "2026-12-06",
    "marcador": "1-1",
-   "clave": "lectura|Posesión de Athletic Club ~48 % (±8)",
+   "clave": "tesis|2",
    "categoria": "hecho",
-   "causa": "El Athletic tuvo el 59 % con 48 % esperado (±8). Jugó con uno más desde el 33' por la roja a Tchouaméni y dio 495 pases por 342 del Madrid. Según la crónica de AS, ya mandaba con el balón en el arranque, con el Madrid incómodo ante la presión; no hay posesión por tramos para separar una cosa de la otra.",
+   "causa": "El Athletic tuvo el 59 % del balón con el tope en el 53 %. Jugó con uno más desde el 33' por la roja a Tchouaméni y dio unos 150 pases más que el Madrid. La crónica de AS cuenta que ya en el arranque el balón era del Athletic y que al doble pivote del Madrid le costaba salir de la presión; no hay posesión por tramos para medir cuánto había antes de la expulsión.",
    "previsible": "no",
    "fuentes": [
     "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
    ],
-   "registrado": "2026-12-06T17:41:36+00:00"
+   "registrado": "2026-12-06T17:44:07+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "lectura|Posesión de Athletic Club ~48 % (±8)",
+   "categoria": "hecho",
+   "causa": "El Athletic tuvo el 59 % con 48 % esperado (±8). Jugó con uno más desde el 33' por la roja a Tchouaméni y dio unos 150 pases más que el Madrid. Según la crónica de AS, ya mandaba con el balón en el arranque, con el Madrid incómodo ante la presión; no hay posesión por tramos para separar una cosa de la otra.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:44:08+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Barcelona_CeltadeVigo",
+   "partido": "Barcelona - Celta de Vigo",
+   "fecha": "2026-12-05",
+   "marcador": "4-1",
+   "clave": "lectura|Córners del Barça ~7,1",
+   "categoria": "azar",
+   "causa": "La misma causa que la tesis 6: el Barça tiró 21 veces, lo previsto, pero solo 1 remate fue bloqueado y Radu hizo 2 paradas; el resto se fue fuera o fue gol. Sus 2 córners llegaron seguidos en el 45'+2', con 1-0. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-06T17:49:06+00:00"
   }
  ]
 }
