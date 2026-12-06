@@ -1,0 +1,269 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sporting era favorito corto, con un 45 %",
+      "tipo": "prevision",
+      "estado": "falso",
+      "fuente": "Probabilidades publicadas (paquete y panel público): Sporting Gijón 46 % · empate 25 % · Granada 29 %. La última predicción antes del partido (4/12) daba 45,5 %, que se publicó como 46 %; el 45 % es del dossier del día 3",
+      "correccion": "46 % (46-25-29 suma 100; con 45 suma 99)"
+    },
+    {
+      "texto": "29 % del Granada y 25 % para el empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas (paquete y panel público): Sporting Gijón 46 % · empate 25 % · Granada 29 %"
+    },
+    {
+      "texto": "Se esperaba el balón repartido, más remates y córners del Sporting",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Partido de balón repartido… El local rematará más y sacará más córners»"
+    },
+    {
+      "texto": "Se esperaba un Granada con menos llegadas pero más puntería",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Granada tirará menos, pero aprovecha mucho mejor sus llegadas»; «La eficacia del Granada»"
+    },
+    {
+      "texto": "Se esperaban goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 6: «Marcarán los dos» (confianza 0.61)"
+    },
+    {
+      "texto": "Un 0-0 era muy improbable, con un 5 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Un 0-0 es muy improbable»; guion de la lectura (dossier y panel): «Sin goles · 5 %». Nota: el mercado de marcador exacto daba 6,4 % al 0-0"
+    },
+    {
+      "texto": "0-0 en El Molinón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-0; MD y AS: empate sin goles en El Molinón"
+    },
+    {
+      "texto": "El Sporting remató 19 veces por 4 del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 19 / 4"
+    },
+    {
+      "texto": "El Granada no tiró a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 6 / 0"
+    },
+    {
+      "texto": "Alberto Flores hizo seis paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 0 / 6; ficha ESPN de Alberto Flores: 6 paradas"
+    },
+    {
+      "texto": "La ocasión más clara llegó en el 25': Jorge Sáenz estrelló un disparo lejano en el larguero y el portero le sacó el rechace a Sarco",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): disparo de Jorge Sáenz al travesaño (25'), desde muy lejos; el rechace le llegó a Sarco y respondió Alberto"
+    },
+    {
+      "texto": "Poco después desvió a córner un tiro lejano de Gaspar Campos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): pocos minutos después, tiro lejano de Gaspar que Alberto desvió a córner"
+    },
+    {
+      "texto": "El Granada solo se acercó con una falta de Gumbau que salió junto al poste antes del descanso",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): poco antes del descanso, único tiro del Granada, falta de Gumbau que se fue fuera cerca del poste; MD: Gumbau la envió fuera"
+    },
+    {
+      "texto": "En la segunda parte Pablo Vázquez cabeceó fuera una falta lateral",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD: cabezazo de Pablo Vázquez en una falta lateral en el 55', fuera"
+    },
+    {
+      "texto": "La defensa del Granada bloqueó los remates del último cuarto de hora",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD: el Sporting apretó en el último cuarto de hora, pero la defensa granadina bloqueó cada disparo"
+    },
+    {
+      "texto": "Larcamón fue expulsado por protestar en el 53'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "AS (titular y crónica): Larcamón expulsado por protestar; directo de AS: roja a Larcamón en el 52', justo antes del cambio de Guillamón (53' en AS, 54' en ESPN): un minuto de diferencia"
+    },
+    {
+      "texto": "Guillamón había entrado en el 54'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 54' Substitution, Hugo Guillamón (por Àlex Corredera)"
+    },
+    {
+      "texto": "Guillamón vio la roja directa en el 90+5 por una entrada, tras la revisión del VAR",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+5' Red Card, Hugo Guillamón; AS: la roja llegó tras revisar en el VAR la amarilla por una dura entrada; MD: roja directa en el quinto minuto del añadido"
+    },
+    {
+      "texto": "El Sporting sacó 9 córners por 2 del Granada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 9 / 2"
+    },
+    {
+      "texto": "El Sporting suma cinco jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "MD: «alargó a cinco los partidos sin ganar en liga»; AS: quinto partido sin ganar; la previa contaba cuatro"
+    },
+    {
+      "texto": "El Sporting llevó el peso del partido como se esperaba, pero faltaron los goles y el Granada apenas atacó",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en tiros 19 / 4 y a puerta 6 / 0"
+    },
+    {
+      "texto": "Pacheta planteó un partido de orden defensivo y su equipo se replegó cerca de su área",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (crónica): Pacheta no quiso arriesgar, orden defensivo aun renunciando al ataque; MD: el Granada se replegó en su área"
+    },
+    {
+      "texto": "El Granada se quedó en 4 remates con 11,5 esperados",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Tiros de Granada ~11,5 · real 4"
+    },
+    {
+      "texto": "Se cumplió el reparto del balón, con un 53 % para el Sporting cuando se preveía un 52 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Posesión de Sporting Gijón ~52 % · real 53 %"
+    },
+    {
+      "texto": "Se cumplió el volumen local, por encima de lo esperado en remates y en córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto]: 19 tiros (esperados ~14,4) y 9 córners (la previa hablaba de unos seis)"
+    },
+    {
+      "texto": "Se cumplieron los pocos córners del Granada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]: como mucho 5 córners · real 2"
+    },
+    {
+      "texto": "Otero remató tres veces, ninguna a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] · real 3; ficha ESPN de Juan Otero: 3 tiros, 0 a puerta"
+    },
+    {
+      "texto": "No se cumplió que marcaran los dos, que tenía un 58 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]; probabilidad del modelo para ambos marcan: 58 % (dossier y mercado publicado). La confianza de la tesis era 0,61"
+    },
+    {
+      "texto": "La puntería del Granada no pudo aparecer sin un solo tiro entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta del Granada 0"
+    },
+    {
+      "texto": "La previa avisaba de dos riesgos: un Granada más replegado sin Alcaraz dejaría menos goles, y el volumen del Sporting no serviría si seguía sin afinar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: centro del campo del Granada sin Alcaraz y la puntería del Sporting; Alcaraz no estuvo en la convocatoria"
+    },
+    {
+      "texto": "Los dos riesgos pesaron",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Sporting no convirtió ninguno de sus seis tiros a puerta, entre las paradas de Alberto Flores y el larguero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 6, paradas del Granada 6; AS: disparo al travesaño en el 25'"
+    },
+    {
+      "texto": "La roja a Guillamón llegó en el 90+5 y no cambió nada",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+5' Red Card; AS: no hubo tiempo más que para sacar la falta"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo menos probable de los tres con un 25 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas (paquete y panel público): Sporting Gijón 46 % · empate 25 % · Granada 29 %"
+    },
+    {
+      "texto": "El favorito llegó mucho sin marcar y el Granada jugó a conservar el punto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; MD: el Granada se replegó para defender el punto"
+    },
+    {
+      "texto": "Acertamos: balón repartido, 53 % para el Sporting con un 52 % previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ posesión ~52 % · real 53 %"
+    },
+    {
+      "texto": "Acertamos: el Sporting remató más que el Granada, 19 tiros por 4",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Sporting tira tanto o más · real 19-4"
+    },
+    {
+      "texto": "Acertamos: córners, 9 del Sporting y 2 del Granada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 [acierto] · real 9 y 2"
+    },
+    {
+      "texto": "Acertamos: Otero remató tres veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] · real 3"
+    },
+    {
+      "texto": "Fallamos: el Granada remató 4 veces, lejos de las 11,5 esperadas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] · real 4; lectura ✗ ~11,5"
+    },
+    {
+      "texto": "Fallamos: no marcaron los dos, el Granada no tiró a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]; a puerta del Granada 0"
+    },
+    {
+      "texto": "Fallamos: el Sporting, favorito con un 45 %, no ganó",
+      "tipo": "prevision",
+      "estado": "falso",
+      "fuente": "Probabilidades publicadas (paquete y panel público): Sporting Gijón 46 % · empate 25 % · Granada 29 %. Que no ganó es correcto (0-0)",
+      "correccion": "46 %"
+    },
+    {
+      "texto": "Fallamos: el 0-0 tenía un 5 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Guion de la lectura (dossier y panel): «Sin goles · 5 %»"
+    }
+  ],
+  "resumen": "43 afirmaciones revisadas: 38 confirmadas, 3 de opinión y 2 falsas, las dos por la misma cifra: el Sporting tenía un 46 % publicado, no un 45 % (en «Previsión» y en «Fallamos»).",
+  "match_id": "2026-27_SportingGijón_Granada",
+  "clase": "cronica",
+  "huella": "15d24a4cffb20b21b622d5f986691007bef787a90cf7bea769593d2ef3c37b85",
+  "hecha": "2026-12-06T22:35:44.582176+00:00"
+}
