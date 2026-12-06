@@ -1,9 +1,10 @@
-"""«La jornada en cinco líneas»: resumen corto de una jornada ya cerrada, hecho con las crónicas de sus partidos.
+"""«La jornada en cinco líneas»: resumen corto de una jornada ya cerrada.
 
-Dice qué leímos bien y qué no en el conjunto de la jornada. No habla de apuestas ni de cuotas (eso va en la ficha
-y en Interno). Se escribe cuando la jornada está cerrada (todos sus partidos jugados y con crónica, salvo los
-aplazados), lo revisa un agente nuevo contra el paquete y solo entonces se guarda. Se enseña en la Portada y en la
-pestaña Jornada.
+Cuenta el fútbol de la jornada: quién sube y quién baja, las sorpresas, las goleadas y las rachas. No habla de
+nosotros: ni lecturas, ni previsiones, ni aciertos, ni apuestas (pedido el 6/12/2026; el balance va en Interno). Se
+escribe cuando la jornada está cerrada (todos sus partidos jugados y con crónica, salvo los aplazados), lo revisa un
+agente nuevo contra el paquete y solo entonces se guarda. Se enseña en la Portada, en la pestaña Jornada y en
+Temporada. Los resúmenes antiguos, que hablaban de la lectura, quedan en la clave «lectura» y solo se ven en Interno.
 """
 from __future__ import annotations
 
@@ -17,6 +18,9 @@ from . import config, db
 
 DIR = config.DATA_DIR / "jornadas"
 VETADAS = ("apuesta", "apost", "combinada", "cuota", "recomendada")
+# el resumen cuenta el fútbol, no cómo nos fue: nada de lecturas, previsiones, aciertos ni porcentajes
+PROPIAS = re.compile(r"\b(lecturas?|le[ií]mos|acertamos|acertad[ao]s?|fallamos|errad[ao]s?|esper[aá]bamos|d[aá]bamos|"
+                     r"previsi[oó]n(?:es)?|previst[ao]s?|pron[oó]stic\w*|predic\w*|simulaci\w*|nuestr[ao]s?|nos quedamos|descart[aá]bamos)\b|%", re.I)
 MIN_LINEAS, MAX_LINEAS, MAX_LARGO = 3, 5, 240
 
 
@@ -79,51 +83,136 @@ def cargar(md: int | None = None, m: pd.DataFrame | None = None) -> dict | None:
         return None
 
 
+def publico(J: dict | None) -> list[str]:
+    """Las líneas que se enseñan al público: solo las de un resumen que cuenta el fútbol de la jornada."""
+    return list(J.get("lineas") or []) if J and J.get("estilo") == "futbol" else []
+
+
 def falta(m: pd.DataFrame | None = None) -> int | None:
-    """La última jornada cerrada, si aún no tiene resumen."""
+    """La última jornada cerrada, si aún no tiene resumen (o solo tiene el antiguo, que hablaba de la lectura)."""
     m = db.load_matches() if m is None else m
     md = ultima_cerrada(m)
-    return md if md is not None and not cargar(md, m) else None
+    return md if md is not None and not publico(cargar(md, m)) else None
 
 
 def _seccion(txt: str, nombre: str) -> str:
-    k = re.search(rf"\*\*{nombre}:\*\*\s*(.+?)(?=\n\s*\*\*[A-ZÁÉÍÓÚ][^*]+:\*\*|\Z)", txt or "", re.S)
+    """Un apartado de la crónica («Resultado: …» o «**Resultado:** …») hasta el apartado siguiente."""
+    k = re.search(rf"(?:\*\*)?{nombre}(?:\s*\([^)]*\))?:(?:\*\*)?\s*(.+?)(?=\s*(?:\*\*)?(?:Previsión|Resultado|Comparación|Lección)(?:\s*\([^)]*\))?:|\Z)",
+                  txt or "", re.S)
     return k.group(1).strip() if k else ""
 
 
+def _tabla(p: pd.DataFrame) -> dict:
+    """Clasificación con los partidos dados: equipo → (puesto, puntos, jugados). Mismo orden que el panel."""
+    st: dict = {}
+    for r in p.itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            d = st.setdefault(t, {"pj": 0, "pts": 0, "dg": 0, "gf": 0})
+            d["pj"] += 1; d["dg"] += int(gf - ga); d["gf"] += int(gf); d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
+    orden = sorted(st, key=lambda t: (-st[t]["pts"], -st[t]["dg"], -st[t]["gf"]))
+    return {t: (i, st[t]["pts"], st[t]["pj"]) for i, t in enumerate(orden, 1)}
+
+
+def _racha(cur: pd.DataFrame, team: str) -> str:
+    """La racha del equipo con sus partidos jugados (los dados): victorias, derrotas, sin ganar o sin perder seguidos."""
+    g = cur[(cur.home == team) | (cur.away == team)].sort_values("date")
+    res = ["G" if (r.fthg > r.ftag) == (r.home == team) and r.fthg != r.ftag else ("E" if r.fthg == r.ftag else "P") for r in g.itertuples()]
+    if not res:
+        return ""
+    def cuenta(ok):
+        n = 0
+        for x in reversed(res):
+            if not ok(x):
+                break
+            n += 1
+        return n
+    gan, per = cuenta(lambda x: x == "G"), cuenta(lambda x: x == "P")
+    sin_ganar, sin_perder = cuenta(lambda x: x != "G"), cuenta(lambda x: x != "P")
+    if gan >= 3:
+        return f"{gan} victorias seguidas"
+    if per >= 3:
+        return f"{per} derrotas seguidas"
+    if sin_perder >= 5:
+        return f"{sin_perder} partidos sin perder"
+    if sin_ganar >= 5:
+        return f"{sin_ganar} partidos sin ganar"
+    return ""
+
+
 def paquete(md: int) -> str:
-    """Todo lo que el redactor y el revisor pueden usar: resultado, veredicto y comparación de cada crónica."""
+    """Todo lo que el redactor y el revisor pueden usar: el fútbol de la jornada (resultados, goles, rachas y
+    clasificación antes y después). Nada de nuestras previsiones ni de cómo nos fue."""
     from . import analyst
     m = db.load_matches()
     st = estado(md, m)
+    cur = m[(m.season == _temporada(m)) & m.played]
+    jor = partidos(md, m)
+    jug = jor[jor.played]
+    fin = jug.date.max()
+    ini = jug[jug.date >= fin - pd.Timedelta(days=5)].date.min()      # un adelantado suelto no mueve el «antes»
+    antes = _tabla(cur[(cur.date < ini) & ~cur.match_id.isin(jug.match_id)])
+    hasta = cur[(cur.date <= fin) | cur.match_id.isin(jug.match_id)]
+    despues = _tabla(hasta)
+    n = len(despues)
+    zonas = ("ascenso directo: 1.º y 2.º; playoff: del 3.º al 6.º; descenso: los cuatro últimos" if config.SEGUNDA
+             else "Champions: del 1.º al 4.º; Europa: 5.º y 6.º; descenso: los tres últimos")
     out = [f"# {config.LEAGUE_SHORT} · jornada {md} · paquete para «La jornada en cinco líneas»", "",
            f"Partidos jugados: {st['jugados']} de {st['partidos']}."
            + (f" Aplazados (no cuentan): {', '.join(st['aplazados'])}." if st["aplazados"] else "")
            + (f" POR JUGAR: {', '.join(st['por_jugar'])}." if st["por_jugar"] else "")
            + (f" SIN CRÓNICA: {', '.join(st['sin_cronica'])}." if st["sin_cronica"] else ""), "",
-           "Normas: de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho. Solo hechos que estén en este "
-           "paquete. Qué leímos bien y qué no en el conjunto de la jornada: patrones que se repiten en varios partidos antes "
-           "que un partido suelto. Tono objetivo, sin autoelogio. Nada de apuestas, combinadas ni cuotas. Porcentajes solo "
-           "si están aquí.", ""]
-    n = {"acertada": 0, "parcial": 0, "errada": 0}
-    for r in partidos(md, m).itertuples():
-        if not r.played:
-            continue
-        c = analyst.load_cronica(r.match_id) or {}
-        v = c.get("veredicto", "sin crónica")
-        if v in n:
-            n[v] += 1
-        out += [f"## {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} ({pd.Timestamp(r.date):%d/%m})", f"Veredicto de la lectura: {v}."]
-        if c.get("acertamos"):
-            out.append("Acertamos: " + " | ".join(c["acertamos"]))
-        if c.get("fallamos"):
-            out.append("Fallamos: " + " | ".join(c["fallamos"]))
-        for s in ("Previsión", "Comparación"):
-            t = _seccion(c.get("cronica", ""), s)
-            if t:
-                out.append(f"{s}: {t}")
+           "Normas: de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho. Cuenta el fútbol de la jornada: "
+           "quién sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por "
+           "arriba y por abajo. Solo hechos que estén en este paquete. No se habla de nosotros: ni lecturas, ni previsiones, "
+           "ni aciertos o fallos, ni porcentajes, ni apuestas o cuotas. Frases de periódico sobrio, sin adjetivos de relleno.", ""]
+    gl = int(jug.fthg.sum() + jug.ftag.sum())
+    loc, emp, vis = int((jug.fthg > jug.ftag).sum()), int((jug.fthg == jug.ftag).sum()), int((jug.fthg < jug.ftag).sum())
+    out += ["## La jornada en números",
+            f"Goles: {gl} en {len(jug)} partidos. Victorias locales: {loc}. Empates: {emp}. Victorias visitantes: {vis}.", ""]
+    try:
+        ps = db.query("select match_id, team, player, totalGoals, redCards from player_stats where match_id in (%s)"
+                      % ",".join("?" * len(jug)), tuple(jug.match_id))
+    except Exception:
+        ps = pd.DataFrame(columns=["match_id", "team", "player", "totalGoals", "redCards"])
+    try:
+        pg = db.query("select match_id, minuto, side, propia from pbp_goals where match_id in (%s)" % ",".join("?" * len(jug)), tuple(jug.match_id))
+    except Exception:
+        pg = pd.DataFrame(columns=["match_id", "minuto", "side", "propia"])
+    num = lambda x: "" if pd.isna(x) else str(int(x))
+    out.append("## Partidos")
+    for r in jug.itertuples():
+        out.append(f"### {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} ({pd.Timestamp(r.date):%d/%m})")
+        pos = lambda t: (f"{t} {antes[t][0]}.º con {antes[t][1]} puntos" if t in antes else f"{t} sin partidos")
+        out.append(f"Antes de la jornada: {pos(r.home)}; {pos(r.away)}.")
+        if not pd.isna(r.hthg):
+            out.append(f"Al descanso: {int(r.hthg)}-{int(r.htag)}.")
+        g = pg[pg.match_id == r.match_id].sort_values("minuto")
+        if len(g):
+            mins = lambda side: ", ".join(f"{int(x.minuto) + 1 if x.minuto < 90 else 90}'" + (" (propia puerta)" if x.propia else "")
+                                          for x in g[g.side == side].itertuples())
+            out.append(f"Minutos de los goles: {r.home}: {mins('home') or 'ninguno'}; {r.away}: {mins('away') or 'ninguno'}.")
+        q = ps[ps.match_id == r.match_id]
+        gol = q[q.totalGoals > 0]
+        if len(gol):
+            out.append("Goleadores: " + "; ".join(f"{x.player} ({x.team}{', ' + str(int(x.totalGoals)) if x.totalGoals > 1 else ''})" for x in gol.itertuples()) + ".")
+        roj = q[q.redCards > 0]
+        if len(roj):
+            out.append("Expulsados: " + "; ".join(f"{x.player} ({x.team})" for x in roj.itertuples()) + ".")
+        if not pd.isna(r.hs):
+            out.append(f"Tiros (a puerta): {r.home} {num(r.hs)} ({num(r.hst)}); {r.away} {num(r.as_)} ({num(r.ast)}). Córners: {num(r.hc)}-{num(r.ac)}.")
+        rs = [f"{t}, {x}" for t in (r.home, r.away) for x in [_racha(hasta, t)] if x]
+        if rs:
+            out.append("Rachas tras el partido: " + "; ".join(rs) + ".")
+        t = _seccion((analyst.load_cronica(r.match_id) or {}).get("cronica", ""), "Resultado")
+        if t:
+            out.append(f"Cómo fue (de nuestra crónica): {t}")
         out.append("")
-    out.insert(4, f"Veredictos de las lecturas: {n['acertada']} acertadas, {n['parcial']} parciales y {n['errada']} erradas.")
+    out += [f"## Clasificación antes y después de la jornada ({zonas})",
+            "Puesto después (puesto antes) · equipo · puntos después (antes) · partidos jugados"]
+    for t, (i, pts, pj) in sorted(despues.items(), key=lambda kv: kv[1][0]):
+        a = antes.get(t)
+        mov = "" if not a or a[0] == i else (f", sube {a[0] - i}" if a[0] > i else f", baja {i - a[0]}")
+        out.append(f"{i}.º ({a[0] if a else '-'}.º{mov}) · {t} · {pts} ({a[1] if a else 0}) · {pj}")
     return "\n".join(out)
 
 
@@ -146,6 +235,9 @@ def validar(doc: dict) -> list[str]:
         bad = [w for w in VETADAS if w in x.lower()]
         if bad:
             errs.append(f"línea {i}: el resumen no habla de apuestas ni de cuotas ({', '.join(bad)})")
+        prop = sorted({k.group(0).lower() for k in PROPIAS.finditer(x)})
+        if prop:
+            errs.append(f"línea {i}: el resumen cuenta el fútbol de la jornada, no cómo nos fue ({', '.join(prop)})")
     return errs
 
 
@@ -198,8 +290,13 @@ def guardar(md: int, doc: dict) -> str:
     ok, motivo = vigente(md, doc)
     if not ok:
         raise ValueError("No se guarda sin revisión independiente. " + motivo)
-    out = {"liga": config.LEAGUE_SHORT, "temporada": _temporada(m), "jornada": md, "lineas": [x.strip() for x in doc["lineas"]],
+    out = {"liga": config.LEAGUE_SHORT, "temporada": _temporada(m), "jornada": md, "estilo": "futbol",
+           "lineas": [x.strip() for x in doc["lineas"]],
            "revision": huella(doc), "created_at": pd.Timestamp.now(tz="UTC").isoformat()}
+    prev = cargar(md, m) or {}
+    vieja = prev.get("lectura") or (prev.get("lineas") if prev.get("estilo") != "futbol" else None)
+    if vieja:
+        out["lectura"] = vieja          # el resumen antiguo (cómo leímos la jornada) se conserva para Interno
     DIR.mkdir(parents=True, exist_ok=True)
     path = _ruta(md, m)
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -92,16 +92,21 @@ Después de guardar las crónicas, en el post partido y en la actualización:
 está cerrada y sin resumen (todos sus partidos jugados y con crónica, salvo los aplazados):
 
 1. Un agente redactor saca el paquete (`jornada-resumen paquete --jornada N`) y escribe `{"lineas": [...]}`: cinco
-   líneas (de tres a cinco), una frase cada una, 240 caracteres como mucho. La primera, el balance (lecturas
-   acertadas, parciales y erradas); las demás, patrones que se repiten en varios partidos, con al menos una de lo que
-   salió bien y una de lo que salió mal. Solo hechos del paquete. Ni apuestas, ni combinadas, ni cuotas.
-2. Un agente NUEVO, que no lo ha escrito, comprueba cada afirmación y cada recuento contra el paquete y deja el
-   veredicto con el formato de siempre (`{"afirmaciones": [{texto, tipo, estado, fuente, correccion}]}`).
+   líneas (de tres a cinco), una frase cada una, 240 caracteres como mucho. Cuenta **el fútbol de la jornada**: quién
+   sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por arriba
+   y por abajo. Solo hechos del paquete. **No se habla de nosotros** (pedido el 6/12/2026): ni lecturas, ni
+   previsiones, ni aciertos o fallos, ni porcentajes, ni apuestas, combinadas o cuotas; el programa rechaza las
+   líneas que lo hagan. Frases de periódico sobrio, sin adjetivos de relleno ni frases hechas.
+2. Un agente NUEVO, que no lo ha escrito, comprueba cada afirmación y cada cifra contra el paquete y deja el
+   veredicto con el formato de siempre (`{"afirmaciones": [{texto, tipo, estado, fuente, correccion}]}`, con
+   `estado` igual a `ok`, `falso`, `sin_fuente` u `opinion`).
 3. `jornada-resumen revision <resumen.json> <veredicto.json> --jornada N` y, si sale limpia,
    `jornada-resumen guardar <resumen.json> --jornada N`. No guarda sin una revisión limpia del texto exacto; si el
    revisor encuentra algo, se corrige y se revisa otra vez.
 
-Se enseña en la Portada (el último de cada liga) y en la pestaña Jornada de esa jornada. Va en `data/[segunda/]jornadas/`.
+Se enseña en la Portada (el último de cada liga), en la pestaña Jornada de esa jornada y en Temporada. Va en
+`data/[segunda/]jornadas/`. Los resúmenes antiguos, que hablaban de la lectura, se conservan en la clave `lectura` y
+solo se ven en la versión interna del panel.
 
 ## 5. Lo que no se hace nunca
 
@@ -113,4 +118,6 @@ Se enseña en la Portada (el último de cada liga) y en la pestaña Jornada de e
 - Contar en la crónica (texto, «acertamos» o «fallamos») si salieron las apuestas o las combinadas del partido: la crónica
   habla de la lectura. Las dos recomendaciones las enseña la ficha sola con su resultado y las cuatro combinadas se
   siguen en Interno.
+- Dar en el texto recuentos de nuestras tesis o previsiones («5 de 7», «acertamos 4 de 6»): se dice qué se cumplió y
+  qué no, con palabras. Los recuentos se siguen en la versión interna del panel (6/12/2026).
 - Guardar la crónica sin revisión independiente, o revisarla uno mismo.

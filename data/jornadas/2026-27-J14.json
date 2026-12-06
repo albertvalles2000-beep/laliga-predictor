@@ -2,13 +2,21 @@
   "liga": "Primera",
   "temporada": "2026-27",
   "jornada": 14,
+  "estilo": "futbol",
   "lineas": [
+    "Ningún local ganó en la jornada 14: hubo ocho victorias visitantes y dos empates, con 37 goles en diez partidos.",
+    "El Barcelona goleó 1-5 al Deportivo con tres goles de Raphinha, suma cuatro victorias seguidas y manda con 39 puntos, cinco más que el Atlético.",
+    "El Alavés ganó 1-2 en el campo del Real Madrid con dos tiros a puerta; el Madrid acabó con Bellingham expulsado y cede el segundo puesto al Atlético, que ganó 2-3 en Elche.",
+    "El Rayo, que llegaba 16.º, ganó 0-1 en el campo del Betis, cuarto, y el Sevilla sube al quinto puesto tras ganar 2-4 a la Real Sociedad.",
+    "Por abajo, el Levante perdió 1-3 con el Racing y cae tres puestos hasta el descenso; el Málaga, colista con 5 puntos, perdió 3-4 con el Athletic y lleva cuatro derrotas seguidas."
+  ],
+  "revision": "f0c89bcab0058df01c86260132281014516b4bb983750f143801505a565ef299",
+  "created_at": "2026-12-06T19:21:57.437168+00:00",
+  "lectura": [
     "La jornada 14 deja 2 lecturas acertadas, 4 parciales y 4 erradas en 10 partidos.",
     "Las cuatro erradas fueron victorias visitantes a las que dábamos poco: el Racing ante el Levante (21 %), el Rayo ante el Betis (14 %), el Alavés ante el Madrid (6 %) y el Sevilla ante la Real Sociedad (32 %).",
     "En tres de ellas acertamos el dominio del local y fallamos sus goles: el Levante hizo 23 tiros y 1 gol frente a 2,5, el Betis sacó 9 córners y marcó 0 frente a 1,7 y el Madrid, con 24 tiros, se quedó en 1 frente a 2,4.",
     "Nos quedamos cortos de goles en tres partidos: 7 en el Málaga-Athletic frente a 2,2, 5 en el Elche-Atlético frente a 2,7 y un 2-4 en el Real Sociedad-Sevilla, donde dábamos un 72 % a menos de 3,5.",
     "Leímos bien los partidos cerrados, aunque en los dos empató el favorito: 0 goles y 32 faltas en el Espanyol-Getafe (esperábamos al menos 24) y 2 goles y 27 faltas en el Valencia-Osasuna (al menos 25)."
-  ],
-  "revision": "b160a03a70987dc627454c43398cec63f61bb0de8004420dc5f1b3bb9bd4961d",
-  "created_at": "2026-12-06T15:47:29.769089+00:00"
+  ]
 }

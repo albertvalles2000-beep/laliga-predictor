@@ -1,0 +1,175 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Es la jornada 14",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Título del paquete: Primera · jornada 14"
+    },
+    {
+      "texto": "Ningún local ganó",
+      "tipo": "recuento",
+      "estado": "ok",
+      "fuente": "La jornada en números: victorias locales 0; recontado en los diez marcadores (ningún local marca más que el visitante)"
+    },
+    {
+      "texto": "Hubo ocho victorias visitantes",
+      "tipo": "recuento",
+      "estado": "ok",
+      "fuente": "Victorias visitantes: 8; recontado: Racing, Rayo, Athletic, Atlético, Alavés, Barcelona, Villarreal y Sevilla"
+    },
+    {
+      "texto": "Hubo dos empates",
+      "tipo": "recuento",
+      "estado": "ok",
+      "fuente": "Empates: 2; Valencia 1-1 Osasuna y Espanyol 0-0 Getafe"
+    },
+    {
+      "texto": "37 goles en diez partidos",
+      "tipo": "recuento",
+      "estado": "ok",
+      "fuente": "Goles: 37 en 10 partidos; suma propia 4+1+7+5+3+2+6+3+6+0 = 37"
+    },
+    {
+      "texto": "El Barcelona goleó 1-5 al Deportivo (Deportivo local)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Deportivo 1-5 Barcelona (29/11)"
+    },
+    {
+      "texto": "Tres goles de Raphinha",
+      "tipo": "jugador",
+      "estado": "ok",
+      "fuente": "Goleadores: Raphinha (Barcelona, 3)"
+    },
+    {
+      "texto": "El Barcelona suma cuatro victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Barcelona, 4 victorias seguidas"
+    },
+    {
+      "texto": "El Barcelona manda (líder) con 39 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "1.º (1.º) · Barcelona · 39 (36)"
+    },
+    {
+      "texto": "El Barcelona tiene cinco puntos más que el Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Barcelona 39, Atlético de Madrid 34 (2.º); 39 - 34 = 5"
+    },
+    {
+      "texto": "El Alavés ganó 1-2 en el campo del Real Madrid",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Madrid 1-2 Alavés (28/11), Real Madrid local"
+    },
+    {
+      "texto": "El Alavés ganó con dos tiros a puerta",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Alavés 8 (2); crónica: 2 tiros a puerta en todo el partido"
+    },
+    {
+      "texto": "El Madrid acabó con Bellingham expulsado",
+      "tipo": "jugador",
+      "estado": "ok",
+      "fuente": "Expulsados: Jude Bellingham (Real Madrid); roja en el 88'"
+    },
+    {
+      "texto": "El Madrid cede el segundo puesto al Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "2.º (3.º, sube 1) · Atlético de Madrid · 34; 3.º (2.º, baja 1) · Real Madrid · 33"
+    },
+    {
+      "texto": "El Atlético ganó 2-3 en Elche",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Elche 2-3 Atlético de Madrid (28/11), Elche local"
+    },
+    {
+      "texto": "El Rayo llegaba 16.º",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Rayo Vallecano 16.º con 12 puntos"
+    },
+    {
+      "texto": "El Rayo ganó 0-1 en el campo del Betis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Betis 0-1 Rayo Vallecano (28/11), Betis local"
+    },
+    {
+      "texto": "El Betis es cuarto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Antes de la jornada: Real Betis 4.º; después: 4.º (4.º) · Real Betis · 27"
+    },
+    {
+      "texto": "El Sevilla sube al quinto puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "5.º (6.º, sube 1) · Sevilla · 22 (19)"
+    },
+    {
+      "texto": "El Sevilla ganó 2-4 a la Real Sociedad",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-4 Sevilla (29/11), Real Sociedad local"
+    },
+    {
+      "texto": "El Levante perdió 1-3 con el Racing",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Levante 1-3 Racing (27/11), Levante local"
+    },
+    {
+      "texto": "El Levante cae tres puestos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "18.º (15.º, baja 3) · Levante · 12 (12); 18 - 15 = 3"
+    },
+    {
+      "texto": "El Levante cae hasta el descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Levante 18.º de 20; descenso: los tres últimos (18.º, 19.º y 20.º); antes era 15.º, fuera del descenso"
+    },
+    {
+      "texto": "El Málaga es colista con 5 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "20.º (20.º) · Málaga · 5 (5)"
+    },
+    {
+      "texto": "El Málaga perdió 3-4 con el Athletic",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Málaga 3-4 Athletic Club (28/11), Málaga local"
+    },
+    {
+      "texto": "El Málaga lleva cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Málaga, 4 derrotas seguidas"
+    },
+    {
+      "texto": "Norma: las líneas no hablan de nosotros (lecturas, previsiones, aciertos, porcentajes, apuestas o cuotas)",
+      "tipo": "norma",
+      "estado": "ok",
+      "fuente": "Normas del paquete; revisadas las cinco líneas, ninguna menciona lecturas, previsiones, aciertos, porcentajes ni apuestas"
+    },
+    {
+      "texto": "Norma de formato: de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho",
+      "tipo": "norma",
+      "estado": "ok",
+      "fuente": "Normas del paquete; son 5 líneas de 112, 144, 172, 136 y 178 caracteres, cada una una sola frase"
+    }
+  ],
+  "jornada": 14,
+  "huella": "f0c89bcab0058df01c86260132281014516b4bb983750f143801505a565ef299",
+  "hecha": "2026-12-06T19:21:55.997755+00:00"
+}

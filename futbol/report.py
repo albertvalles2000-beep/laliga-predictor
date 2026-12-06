@@ -1693,10 +1693,14 @@ def cinco_lineas_html(md: int) -> str:
         J = jornada_resumen.cargar(md, MATCHES_REF.get("m"))
     except Exception:
         J = None
-    if not J or not J.get("lineas"):
+    if not J:
         return ""
-    return ("<section class='j5b'><h3>La jornada en cinco líneas</h3><p class='j5b-s'>Qué leímos bien y qué no, con las crónicas de sus partidos.</p>"
-            f"<ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol></section>")
+    ls, lec = jornada_resumen.publico(J), J.get("lectura") or ([] if J.get("estilo") == "futbol" else J.get("lineas") or [])
+    out = (f"<section class='j5b'><h3>La jornada en cinco líneas</h3><ol>{''.join(f'<li>{e(x)}</li>' for x in ls)}</ol></section>" if ls else "")
+    if lec:      # cómo leímos la jornada: solo en la versión interna
+        out += ("<!--INT--><section class='j5b'><h3>Cómo leímos la jornada</h3><p class='j5b-s'>Qué leímos bien y qué no, con las crónicas de sus partidos.</p>"
+                f"<ol>{''.join(f'<li>{e(x)}</li>' for x in lec)}</ol></section><!--/INT-->")
+    return out
 
 
 def once_jornada_html(md: int) -> str:
@@ -2923,11 +2927,12 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
             J = json.loads(f.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if J.get("lineas"):
-            res.append(f"<details class='j5b j5a'><summary>Jornada {int(J['jornada'])}</summary><ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol></details>")
+        ls = jornada_resumen.publico(J)
+        if ls:
+            res.append(f"<details class='j5b j5a'><summary>Jornada {int(J['jornada'])}</summary><ol>{''.join(f'<li>{e(x)}</li>' for x in ls)}</ol></details>")
     if res:
         out.append(f"""<section id="t-jornadas"><div class="sub-h"><h2>Las jornadas en cinco líneas</h2></div>
-<p class="lead2">Qué leímos bien y qué no en cada jornada cerrada.</p>{''.join(res)}</section>""")
+<p class="lead2">Lo que dejó cada jornada, en pocas frases.</p>{''.join(res)}</section>""")
     return "".join(out)
 
 
@@ -4738,10 +4743,11 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
             li = "".join(f"<li class='{'ok' if p['ok'] else 'ko'}'><span>{'✓' if p['ok'] else '✗'}</span>{e(p['punto'])} <small>· real: {e(p['real'])}</small></li>"
                          for p in ev["puntos"])
             esp_ = sum(p.get("p", 0.6) for p in ev["puntos"])
-            ev_html = (f"<div class='panel lx-ev'><h3>La lectura frente a lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}"
+            # la lista de puntos con ✓/✗ y su recuento, solo en la versión interna: la pública da el veredicto en palabras
+            ev_html = (f"<!--INT--><div class='panel lx-ev'><h3>Lo que esperábamos y lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}"
                        f" <span class='nd'>(esperábamos {f'{esp_:.1f}'.replace('.', ',')})</span></h3>"
                        f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado. Lo esperado sale de nuestros propios márgenes: "
-                       f"un partido por debajo puede ser azar; muchos seguidos, no.</p></div>")
+                       f"un partido por debajo puede ser azar; muchos seguidos, no.</p></div><!--/INT-->")
     P = {"ev": ev_html,
          "momentos": (f"<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
                       f"<div class='lx-hd'><b>{e(na)}</b><span>percentil frente a la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
@@ -5052,8 +5058,8 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             body.append(f"<p class='an-p'>Antes del partido dimos un {pct(p1[0])} a que ganara el {e(r.home)}, un {pct(p1[1])} al empate y un {pct(p1[2])} a que ganara el {e(r.away)}; "
                         f"a lo que pasó le dábamos un {pct(d['prob_resultado'])}. El marcador que más esperábamos era el {e(d['marcador_mas_probable'])}; "
                         f"al resultado final le dábamos un {pct(d['prob_marcador_real'], 1).replace('.', ',')}.</p>"
-                        f"<p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
-                        f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p>")
+                        f"<!--INT--><p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
+                        f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p><!--/INT-->")
             li_ = lambda l: (f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
                              f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
                              f"<span class='nd'>({e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower() if l.get('recomendada') else _tipo(l['tipo']))})</span></li>")
@@ -5063,8 +5069,8 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             if rec_card:
                 body.append(f"<h4 class='an-h'>Nuestra recomendación</h4>{rec_card}")
             if otras:
-                body.append(f"<details class='ap-more'><summary>Otras estimaciones del partido ({len(otras)})</summary>"
-                            f"<ul class='news'>{''.join(li_(l) for l in otras)}</ul></details>")
+                body.append(f"<!--INT--><details class='ap-more'><summary>Otras estimaciones del partido ({len(otras)})</summary>"
+                            f"<ul class='news'>{''.join(li_(l) for l in otras)}</ul></details><!--/INT-->")
         # estadística real frente a lo esperado
         if r.played:
             pe = db.query("SELECT market, outcome, value, run_id, created_at FROM predictions WHERE kind='live' AND match_id=? AND model='ml' AND market='EXP'", (r.match_id,))
@@ -5095,7 +5101,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 top = jp[jp.result != "void"].sort_values("prob", ascending=False).groupby("market").head(3)
                 li = "".join(f"<li><span class='{ 'res-win' if x.result == 'win' else 'res-lose' }'>{'✓' if x.result == 'win' else '✗'}</span> "
                              f"{lab[x.market]}: {jl(x.jugador)} <span class='nd'>({pct(x.prob)})</span></li>" for x in top.itertuples())
-                body.append(f"<h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul>")
+                body.append(f"<!--INT--><h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul><!--/INT-->")
         sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
         _rk = ko_es.get(r.match_id, r.date)
         _sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + (f", {pd.Timestamp(_rk):%H:%M}" if sc_ else ""), stadium_name(r.home),
@@ -5113,7 +5119,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="cronica" aria-selected="false">Crónica y análisis</button>
     <button type="button" data-ft="datos" aria-selected="false">Pronósticos</button>
-    {'<button type="button" data-ft="todo" aria-selected="false">Partido completo</button>' if r.played else ''}
+    {'<!--INT--><button type="button" data-ft="todo" aria-selected="false">Partido completo</button><!--/INT-->' if r.played else ''}
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="resumen">
@@ -5128,7 +5134,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
   <div class="ftab" data-ft="datos" hidden>
     <div class="panel"><h3>Pronóstico frente a realidad</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div>
   </div>
-  {f'<div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div>' if r.played else ''}
+  {f'<!--INT--><div class="ftab" data-ft="todo" hidden><div class="arch-embed" data-mid="{e(r.match_id)}"></div></div><!--/INT-->' if r.played else ''}
   <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
   <a class="back" href="#inicio">← Todos los partidos</a>
 </section>""", r.home, r.away))
@@ -5732,6 +5738,9 @@ def snapshot_is_current() -> bool:
         return False
 
 
+_re_int = re.compile(r"<!--INT-->.*?<!--/INT-->", re.S)
+
+
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
                  fast: bool = False) -> str:
     """Genera el panel. `res`: predicción ya calculada (prepartido, una sola pasada).
@@ -5886,7 +5895,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}{_once_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''), buscar=True)}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
 <div class="wrap">
 <div id="inicio">
 
@@ -5921,7 +5930,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
   {equipos_view}
 </div>
 
-{f"""<div class="view" data-view="interno" hidden>
+{f"""<!--INT--><div class="view" data-view="interno" hidden>
   <div class="jh"><h1>Interno</h1></div>
   <p class="note int-note">Solo para nosotros: resultados, lectura, porcentajes, pruebas con temporadas pasadas y el archivo. No sale en la versión pública.</p>
   <nav class="int-nav" aria-label="Apartados internos"><a href="#int-resultados">Resultados</a><a href="#int-combinadas">Combinadas</a><a href="#int-lectura">¿Leemos bien los partidos?</a><a href="#porcentajes">¿Y los porcentajes?</a><a href="#int-historico">Temporadas pasadas</a><a href="#int-archivo">Archivo</a></nav>
@@ -5943,7 +5952,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     </div>
     <div id="arch-list" class="mlist"></div>
   </section>
-</div>""" if config.INTERNO else ""}
+</div><!--/INT-->"""}
 
 
 </div>
@@ -5953,14 +5962,21 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
     from . import crests as _cr
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
     page = _cr.with_crests(es_decimals(page))
-    path.write_text(page, encoding="utf-8")
+    # Dos salidas del mismo panel: la pública, sin la pestaña Interno ni recuentos nuestros (lo que va entre las marcas
+    # INT), y la completa, que solo se publica en la página privada del dueño (6/12/2026).
+    path.write_text(_re_int.sub("", page), encoding="utf-8")
+    interno = config.REPORTS_DIR / "interno"
+    interno.mkdir(parents=True, exist_ok=True)
+    liga_ = "Segunda" if config.SEGUNDA else "Primera"
+    (interno / "panel.html").write_text(page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
+                                        .replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1), encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
     return str(path)
