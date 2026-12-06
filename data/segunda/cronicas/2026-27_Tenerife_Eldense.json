@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Tenerife era favorito con un 43 %, por un 29 % del Eldense. Se esperaba que el Eldense tuviera el balón y el Tenerife le esperara atrás, con pocas ocasiones, repartidas, y dos goles como mucho.\n\n**Resultado:** El partido acabó 1-1, con los dos goles antes del minuto 20. Enric Gallego adelantó al Tenerife en el 5, con un giro en el área y un remate al palo largo, y Roberto López empató en el 17 de penalti, por una mano de Krdzalic. El Tenerife remató 13 veces por 12 del Eldense y tiró cuatro a puerta por dos. Vilà le paró un remate a Gallego en el 26 y otro a David Rodríguez poco antes del descanso, tras un robo en la salida del Eldense. En el 82 desvió al larguero un disparo de Gerard Valentín desde la frontal. Gallego vio la roja en el 89, cuando acababa de ser sustituido.\n\n**Comparación:** La lectura del juego se cumplió y el signo más probable no salió. El Eldense tuvo más balón, con el Tenerife en el 45 % de posesión, y le costó rematar claro. De sus 12 remates solo dos fueron a puerta, y uno fue el penalti. Los remates se repartieron y el peligro local salió de donde se preveía. Gallego marcó en el área y Nacho Gil recibió cinco faltas. El primer gol no tardó, aunque la previa avisaba de que podía retrasarse hasta la segunda parte. El gol tempranero figuraba entre los riesgos y aun así el partido se quedó en dos goles, el tope previsto. En la quiniela salió la X, que tenía un 29 %. El Tenerife estuvo por delante doce minutos, hasta el penalti. Después tiró más a puerta, pero Vilà hizo tres paradas, la última con ayuda del larguero.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Posesión del Tenerife: 45 % (tope previsto, 48 %)",
+    "El Eldense remató 12 veces (se esperaban al menos 10) y solo tiró dos a puerta",
+    "El Tenerife remató 13 veces (tope previsto, 13) y tiró más que el Eldense",
+    "El Tenerife sacó 5 córners (se esperaban al menos 4)",
+    "Nacho Gil recibió 5 faltas (se esperaban al menos 2)",
+    "Hubo dos goles (tope previsto, dos)"
+  ],
+  "fallamos": [
+    "Signo 1 (43 %): salió la X, que tenía un 29 %",
+    "El primer gol llegó en el minuto 5; se avisaba de que podía tardar hasta la segunda parte"
+  ],
+  "revision": "49ec9bebcbec06109319a8aefa76e179e549e541c2223810ffea2ab968b1d480",
+  "match_id": "2026-27_Tenerife_Eldense",
+  "created_at": "2026-12-06T09:32:32.800316+00:00",
+  "sha256": "680572061ad5373c11080f3d8a49a9f1e3d0fbd1212e471f7c7edaf9217013b6"
+}
