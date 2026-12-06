@@ -14,6 +14,38 @@
    0.8296753340246505,
    0.10271623420729249,
    0.06760843176805693
+  ],
+  "st": {
+   "tiros": [
+    23,
+    4
+   ],
+   "puerta": [
+    8,
+    1
+   ],
+   "corners": [
+    9,
+    2
+   ],
+   "pos": 83
+  },
+  "gol": [
+   [
+    [
+     "Jules Koundé",
+     1
+    ],
+    [
+     "Gabriel Jesus",
+     1
+    ],
+    [
+     "Anthony Gordon",
+     1
+    ]
+   ],
+   []
   ]
  },
  "rows": [
@@ -44,6 +76,35 @@
     0.2625563581078679,
     0.33505479545746225,
     0.40238884643466993
+   ],
+   "st": {
+    "tiros": [
+     15,
+     9
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     8,
+     2
+    ],
+    "pos": 58
+   },
+   "gol": [
+    [
+     [
+      "Adrián Niño",
+      1
+     ]
+    ],
+    [
+     [
+      "Bryan Zaragoza",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -60,6 +121,39 @@
     0.25879861780723834,
     0.2690499174317581,
     0.47215146476100356
+   ],
+   "st": {
+    "tiros": [
+     8,
+     22
+    ],
+    "puerta": [
+     3,
+     7
+    ],
+    "corners": [
+     0,
+     10
+    ],
+    "pos": 32
+   },
+   "gol": [
+    [
+     [
+      "Lucas Boyé",
+      1
+     ]
+    ],
+    [
+     [
+      "Cristian Romero",
+      1
+     ],
+     [
+      "Alejandro Grimaldo",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -76,6 +170,38 @@
     0.8296753340246505,
     0.10271623420729249,
     0.06760843176805693
+   ],
+   "st": {
+    "tiros": [
+     23,
+     4
+    ],
+    "puerta": [
+     8,
+     1
+    ],
+    "corners": [
+     9,
+     2
+    ],
+    "pos": 83
+   },
+   "gol": [
+    [
+     [
+      "Jules Koundé",
+      1
+     ],
+     [
+      "Gabriel Jesus",
+      1
+     ],
+     [
+      "Anthony Gordon",
+      1
+     ]
+    ],
+    []
    ]
   },
   {
@@ -92,6 +218,30 @@
     0.7177508076947466,
     0.15888100094461655,
     0.12336819136063679
+   ],
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     9,
+     3
+    ],
+    "pos": 46
+   },
+   "gol": [
+    [
+     [
+      "Yan Diomande",
+      1
+     ]
+    ],
+    []
    ]
   },
   {
@@ -108,6 +258,25 @@
     0.3610246005029756,
     0.3650586719277863,
     0.2739167275692382
+   ],
+   "st": {
+    "tiros": [
+     13,
+     7
+    ],
+    "puerta": [
+     2,
+     0
+    ],
+    "corners": [
+     5,
+     2
+    ],
+    "pos": 67
+   },
+   "gol": [
+    [],
+    []
    ]
   },
   {
@@ -124,6 +293,47 @@
     0.4907209915657328,
     0.280343292366921,
     0.22893571606734625
+   ],
+   "st": {
+    "tiros": [
+     12,
+     21
+    ],
+    "puerta": [
+     4,
+     7
+    ],
+    "corners": [
+     7,
+     10
+    ],
+    "pos": 40
+   },
+   "gol": [
+    [
+     [
+      "Jon Martín",
+      1
+     ],
+     [
+      "Gonçalo Guedes",
+      1
+     ],
+     [
+      "Arsen Zakharyan",
+      1
+     ]
+    ],
+    [
+     [
+      "Mario Soriano Carreno",
+      1
+     ],
+     [
+      "Yeremay Hernández",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -140,6 +350,47 @@
     0.7046581028605424,
     0.180288915815868,
     0.11505298132358957
+   ],
+   "st": {
+    "tiros": [
+     20,
+     11
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     8,
+     4
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      2
+     ],
+     [
+      "Abde Ezzalzouli",
+      1
+     ],
+     [
+      "José Morante",
+      1
+     ]
+    ],
+    [
+     [
+      "Raúl García",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -156,6 +407,43 @@
     0.2788725158488596,
     0.3440988874809496,
     0.3770285966701909
+   ],
+   "st": {
+    "tiros": [
+     20,
+     10
+    ],
+    "puerta": [
+     11,
+     2
+    ],
+    "corners": [
+     8,
+     3
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Iván Martín",
+      1
+     ],
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ],
+    [
+     [
+      "Dani Raba",
+      1
+     ],
+     [
+      "David Otorbi",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -172,6 +460,51 @@
     0.3698275509738098,
     0.309101521767701,
     0.3210709272584893
+   ],
+   "st": {
+    "tiros": [
+     20,
+     18
+    ],
+    "puerta": [
+     8,
+     5
+    ],
+    "corners": [
+     5,
+     2
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "Ifeanyi Ndukwe",
+      1
+     ],
+     [
+      "Adrián de la Fuente",
+      1
+     ],
+     [
+      "Iván Romero",
+      1
+     ]
+    ],
+    [
+     [
+      "Robbie Ure",
+      1
+     ],
+     [
+      "Felix Correia",
+      1
+     ],
+     [
+      "Isaac Romero",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -372,6 +705,689 @@
     "n": 4117,
     "w": 2519
    }
+  }
+ },
+ "jstats": {
+  "1": [
+   10,
+   28,
+   6,
+   2,
+   2
+  ],
+  "2": [
+   10,
+   22,
+   2,
+   5,
+   3
+  ],
+  "3": [
+   10,
+   38,
+   8,
+   0,
+   2
+  ],
+  "4": [
+   10,
+   35,
+   4,
+   3,
+   3
+  ],
+  "5": [
+   10,
+   29,
+   3,
+   3,
+   4
+  ],
+  "6": [
+   10,
+   32,
+   5,
+   1,
+   4
+  ],
+  "7": [
+   10,
+   30,
+   4,
+   3,
+   3
+  ],
+  "8": [
+   9,
+   31,
+   4,
+   4,
+   1
+  ],
+  "9": [
+   10,
+   29,
+   3,
+   4,
+   3
+  ],
+  "10": [
+   10,
+   24,
+   5,
+   2,
+   3
+  ],
+  "11": [
+   10,
+   30,
+   6,
+   0,
+   4
+  ],
+  "12": [
+   10,
+   16,
+   2,
+   4,
+   4
+  ],
+  "13": [
+   10,
+   27,
+   5,
+   2,
+   3
+  ],
+  "14": [
+   10,
+   37,
+   0,
+   2,
+   8
+  ],
+  "15": [
+   8,
+   26,
+   4,
+   2,
+   2
+  ],
+  "23": [
+   2,
+   7,
+   1,
+   0,
+   1
+  ]
+ },
+ "jugados": {
+  "2026-27_Málaga_AthleticClub": {
+   "st": {
+    "tiros": [
+     18,
+     15
+    ],
+    "puerta": [
+     5,
+     8
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Adrián Niño",
+      2
+     ],
+     [
+      "Jens Cajuste",
+      1
+     ]
+    ],
+    [
+     [
+      "Hugo Rincón",
+      1
+     ],
+     [
+      "Oihan Sancet",
+      1
+     ],
+     [
+      "Nico Williams",
+      1
+     ],
+     [
+      "Álex Berenguer",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Valencia_Osasuna": {
+   "st": {
+    "tiros": [
+     13,
+     13
+    ],
+    "puerta": [
+     3,
+     5
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 55
+   },
+   "gol": [
+    [
+     [
+      "Hugo Duro",
+      1
+     ]
+    ],
+    [
+     [
+      "Rubén García",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Deportivo_Barcelona": {
+   "st": {
+    "tiros": [
+     7,
+     23
+    ],
+    "puerta": [
+     5,
+     12
+    ],
+    "corners": [
+     4,
+     8
+    ],
+    "pos": 26
+   },
+   "gol": [
+    [
+     [
+      "Pierre-Emerick Aubameyang",
+      1
+     ]
+    ],
+    [
+     [
+      "Raphinha",
+      3
+     ],
+     [
+      "Dani Olmo",
+      1
+     ],
+     [
+      "Lamine Yamal",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_CeltadeVigo_Villarreal": {
+   "st": {
+    "tiros": [
+     11,
+     5
+    ],
+    "puerta": [
+     3,
+     2
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Ferran Jutglà",
+      1
+     ]
+    ],
+    [
+     [
+      "Georges Mikautadze",
+      2
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealSociedad_Sevilla": {
+   "st": {
+    "tiros": [
+     20,
+     9
+    ],
+    "puerta": [
+     9,
+     7
+    ],
+    "corners": [
+     2,
+     3
+    ],
+    "pos": 69
+   },
+   "gol": [
+    [
+     [
+      "Luka Sucic",
+      1
+     ],
+     [
+      "Daniel Díaz",
+      1
+     ]
+    ],
+    [
+     [
+      "Youssouf Fofana",
+      1
+     ],
+     [
+      "Felix Correia",
+      1
+     ],
+     [
+      "Rubén Vargas",
+      1
+     ],
+     [
+      "Isaac Romero",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Espanyol_Getafe": {
+   "st": {
+    "tiros": [
+     12,
+     11
+    ],
+    "puerta": [
+     3,
+     3
+    ],
+    "corners": [
+     4,
+     3
+    ],
+    "pos": 70
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_RealSociedad_RealMadrid": {
+   "st": {
+    "tiros": [
+     8,
+     16
+    ],
+    "puerta": [
+     3,
+     9
+    ],
+    "corners": [
+     4,
+     12
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Antonio Rüdiger",
+      1
+     ],
+     [
+      "Arda Güler",
+      1
+     ],
+     [
+      "Eduardo Camavinga",
+      1
+     ],
+     [
+      "Vinícius Júnior",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Barcelona_AtléticodeMadrid": {
+   "st": {
+    "tiros": [
+     13,
+     10
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     5,
+     7
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      1
+     ],
+     [
+      "Lamine Yamal",
+      1
+     ]
+    ],
+    [
+     [
+      "Jonathan David",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Alavés_Espanyol": {
+   "st": {
+    "tiros": [
+     19,
+     15
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     9,
+     7
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [
+     [
+      "Lucas Boyé",
+      1
+     ],
+     [
+      "Toni Martínez",
+      1
+     ]
+    ],
+    [
+     [
+      "Clemens Riedel",
+      1
+     ],
+     [
+      "Roberto Fernández",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Racing_Deportivo": {
+   "st": {
+    "tiros": [
+     21,
+     13
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     7,
+     11
+    ],
+    "pos": 56
+   },
+   "gol": [
+    [
+     [
+      "Sergio Canales",
+      1
+     ]
+    ],
+    [
+     [
+      "Giacomo Quagliata",
+      1
+     ],
+     [
+      "Pierre-Emerick Aubameyang",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RayoVallecano_Levante": {
+   "st": {
+    "tiros": [
+     24,
+     14
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     10,
+     6
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Álvaro García",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Etta Eyong",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Barcelona_CeltadeVigo": {
+   "st": {
+    "tiros": [
+     21,
+     8
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     2,
+     3
+    ],
+    "pos": 64
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "Gavi",
+      1
+     ],
+     [
+      "Anthony Gordon",
+      1
+     ]
+    ],
+    [
+     [
+      "Williot Swedberg",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Villarreal_RealSociedad": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     8,
+     6
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Carlos Romero",
+      1
+     ],
+     [
+      "Georges Mikautadze",
+      1
+     ],
+     [
+      "Ayoze Pérez",
+      1
+     ]
+    ],
+    [
+     [
+      "Luka Sucic",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Getafe_Valencia": {
+   "st": {
+    "tiros": [
+     19,
+     5
+    ],
+    "puerta": [
+     4,
+     3
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Arnaut Danjuma",
+      2
+     ],
+     [
+      "Pepelu",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Osasuna_Elche": {
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     1,
+     11
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_AthleticClub_RealMadrid": {
+   "st": {
+    "tiros": [
+     18,
+     9
+    ],
+    "puerta": [
+     5,
+     3
+    ],
+    "corners": [
+     8,
+     4
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Aymeric Laporte",
+      1
+     ]
+    ],
+    [
+     [
+      "Dean Huijsen",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -608,5 +1624,5 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-06T22:26:55.640062+01:00"
+ "updated": "2026-12-06T23:16:53.042611+01:00"
 }

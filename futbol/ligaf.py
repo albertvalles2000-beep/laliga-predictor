@@ -314,7 +314,7 @@ def build() -> str:
     page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 <style>{CSS}
 .ox .o {{ padding: 8px 4px; }}
 @media (max-width: 960px) {{ .fx {{ grid-template-columns: minmax(0, 1fr) 138px minmax(0, 1fr); column-gap: 9px; }} .nm b {{ white-space: normal; text-align: center; line-height: 1.15; }} }}

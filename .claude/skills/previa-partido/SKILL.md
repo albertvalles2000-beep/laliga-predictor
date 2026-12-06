@@ -35,7 +35,10 @@ intervenido de una fractura facial» y salió en el 67'). Reglas:
    operación **no** es una baja: «será operado», «tiene molestias», «se retiró tocado» = duda como mucho, y si no
    está claro, no se escribe.
 4. Cada baja que vaya en la previa se registra antes con su fuente, copiando el enlace tal cual de la noticia (nunca
-   uno escrito de memoria): `python -m futbol [--liga 2] bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace>`.
+   uno escrito de memoria): `python -m futbol [--liga 2] bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace> --motivo "<qué tiene>"`.
+   El motivo va siempre (lo pidió el usuario el 6/12/2026): pocas palabras y solo lo que diga la fuente («Lesión muscular en el
+   muslo», «Fractura de tibia y peroné», «Lesión en la rodilla; fuera hasta 2027»). Si la fuente no concreta, «Lesionado». En el
+   panel las bajas salen por equipo, con una viñeta por jugador y ese motivo debajo.
 5. `analisis` **no sella** si la previa da por baja a un convocado o a alguien sin baja confirmada (lo comprueba
    `futbol/convocatoria.py`); «sin X» con X en el banquillo es un aviso: escribe «X empieza en el banquillo».
 6. En el prepartido, con la lista oficial, se repasa la previa entera nombre por nombre; el refresco avisa

@@ -3332,10 +3332,10 @@
     "local": "Atlético de Madrid",
     "visitante": "Real Betis",
     "goles": [
-     1,
-     0
+     5,
+     6
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 9,

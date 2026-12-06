@@ -27,3 +27,9 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   tarea de un solo uso por cada hora de inicio, que se programa al cerrar cada publicación (skill prepartido-automatico,
   `python -m futbol prepartidos`).
 - No hay «Once de la jornada»: lo quitó el 6/12/2026 porque no le gusta. No se vuelve a proponer.
+- Portada (6/12/2026, por la noche): el nombre «El Laboratorio» va en Chakra Petch (la eligió entre tres; también en la
+  barra de todas las páginas); no hay banda «Hoy» (repetía la barra de resultados y la cuenta atrás; no se vuelve a
+  proponer); el resumen de la jornada y las crónicas van en tarjetas visuales (escudos, marcador o cifra en grande,
+  goleadores y barras), no en listas de texto.
+- Las bajas se enseñan por equipo, con una viñeta por jugador y debajo lo que tiene («Lesión en la rodilla», «Sancionado
+  por roja»). Al registrar una baja se apunta siempre el motivo (`bajas add … --fuente … --motivo …`).

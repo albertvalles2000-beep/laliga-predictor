@@ -265,15 +265,17 @@ def cmd_mercados(args):
 
 def cmd_bajas(args):
     if args.accion == "add":
-        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente)
-        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, fuente: {b.get('fuente') or 'ninguna'}). "
+        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente, motivo=args.motivo)
+        if not b.get("motivo"):
+            print("[aviso] Sin --motivo: en el panel saldrá «Baja confirmada». Apunta qué tiene («Lesión en la rodilla», «Sancionado»…).")
+        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}). "
               f"Ejecuta `prepartido` o `predict` para recalcular.")
     elif args.accion == "list":
         items = bajas.load()
         if not items:
             print("No hay bajas registradas.")
         for b in items:
-            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}  {b.get('fuente', '')}")
+            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}  {b.get('motivo', '—')}  {b.get('fuente', '')}")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -1115,6 +1117,7 @@ def main(argv=None):
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.add_argument("--fuente", help="enlace o fuente que confirma la baja (parte médico, lista del club, rueda de prensa)")
+    s.add_argument("--motivo", help="qué tiene, en pocas palabras, tal como lo dice la fuente («Lesión muscular en el muslo»); se enseña en el panel")
     s.set_defaults(f=cmd_bajas)
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)

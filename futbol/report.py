@@ -94,6 +94,7 @@ CSS = """
   --good: #2e7d4f; --bad: #c0392b; --warn: #b7791f; --pitch: #2f7a4b; --pitch-2: #358553; --pitch-line: rgba(255,255,255,.6);
   --r: 0px; --bar-ink: #ffffff;
   --display: "Roboto Condensed", "Arial Narrow", sans-serif;
+  --brand: "Chakra Petch", "Roboto Condensed", "Arial Narrow", sans-serif;   /* solo el nombre «El Laboratorio» (6/12/2026) */
   --body: "Roboto", Arial, sans-serif;
   --mono: "Roboto Condensed", "Arial Narrow", sans-serif;
   color-scheme: light;
@@ -400,7 +401,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .appbar { display: block; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--navy); color: #fff; }
 .appbar-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; gap: 22px; min-height: 52px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.brand { display: flex; align-items: center; font: 700 19px var(--display); text-transform: uppercase; letter-spacing: .02em; color: #fff; text-decoration: none; white-space: nowrap; }
+.brand { display: flex; align-items: center; font: 700 17px var(--brand); text-transform: uppercase; letter-spacing: .01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .brand span { color: var(--sky); margin-left: 5px; }
 .brand-i { width: 26px; height: 20px; margin-right: 9px; color: var(--sky); flex: none; }
 .tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
@@ -421,7 +422,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .ab-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: stretch; gap: 28px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .ab-top .ab-in { min-height: 54px; }
-.ab-top .brand { font-size: 20px; }
+.ab-top .brand { font-size: 18px; }
 .appbar .lg-switch { margin-left: auto; display: flex; align-items: stretch; gap: 0; overflow-x: auto; scrollbar-width: none; }
 .appbar .lg-switch::-webkit-scrollbar { display: none; }
 .appbar .lg-switch a, .appbar .lg-switch span { display: flex; align-items: center; padding: 0 14px; border: 0; border-bottom: 3px solid transparent;
@@ -463,7 +464,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 760px) {
   .appbar { position: relative; }
   .ab-top .ab-in { flex-wrap: wrap; gap: 0; min-height: 0; }
-  .ab-top .brand { min-height: 44px; font-size: 17px; }
+  .ab-top .brand { min-height: 44px; font-size: 15.5px; }
   .appbar .lg-switch { margin-left: 0; flex-basis: 100%; margin-left: -14px; margin-right: -16px; padding-right: 16px; }
   .appbar .lg-switch a, .appbar .lg-switch span { padding: 9px 14px; font-size: 12.5px; }
   .ab-sub { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; }
@@ -1284,9 +1285,15 @@ CSS += """
 .ek-d { font-size: 12px; color: var(--muted); text-align: right; }
 .bj2 { margin-top: 12px; } .bj2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .bj2 h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 700 13px var(--display); color: var(--navy); }
-.bj2 ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; } .bj2 li { font-size: 14px; font-weight: 600; display: grid; }
-.bj2 li small { font-weight: 400; }
-.bj2 li small { color: var(--muted); font-size: 12px; }
+.bjt { min-width: 0; } .bjt h5 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--navy); }
+.bjt ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.bjt li { position: relative; padding-left: 14px; display: grid; gap: 1px; font-size: 14px; line-height: 1.3; }
+.bjt li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--bad); }
+.bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
+.bj-a { display: grid; gap: 12px; }
+.bj-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
+.st-foot .bjt h5 { color: #fff; margin-bottom: 5px; font-size: 12.5px; } .st-foot .bjt li { font-size: 13px; } .st-foot .bjt li span { color: var(--navy-ink, #c3d2e0); font-size: 12px; }
+.st-foot .bjt li::before { background: #ff8f8f; }
 .cl-tabs { display: inline-flex; border: 1px solid var(--navy); margin-bottom: 10px; max-width: 100%; }
 .cl-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
 .cl-tabs button + button { border-left: 1px solid var(--line); } .cl-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
@@ -3179,17 +3186,48 @@ def estado_html(home: str, away: str, before) -> str:
     return f"<div class='panel estado'><h3>Cómo llegan</h3><div class='es-g'>{col(home, 'home')}{col(away, 'away')}</div></div>"
 
 
+def baja_motivo(b: dict) -> str:
+    """Qué tiene el jugador, en pocas palabras (lo pidió el usuario el 6/12/2026): el motivo apuntado al registrar la baja
+    o, si la baja la ha deducido el sistema, lo que se sabe (sanción, no sale en el once)."""
+    if b.get("motivo"):
+        return str(b["motivo"])
+    try:      # la predicción guardada puede ser anterior a que se apuntara el motivo: manda el registro
+        from . import bajas as _bj
+        for x in _bj.load():
+            if x.get("jugador") == b.get("jugador") and x.get("equipo") == b.get("equipo") and x.get("motivo"):
+                return str(x["motivo"])
+    except Exception:
+        pass
+    f = str(b.get("fuente", ""))
+    if f.startswith("sanción"):
+        return "Sancionado por roja" if "roja" in f else "Sancionado por acumulación de amarillas"
+    if f == "once ESPN":
+        return "Empieza en el banquillo" if b.get("banquillo") else "No está en el once"
+    return "Baja confirmada"
+
+
+def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
+    """Las bajas de cada equipo: escudo y nombre del equipo y, debajo, una viñeta por jugador con lo que tiene."""
+    from . import crests
+    out = ""
+    for t in equipos:
+        L, vistos = [], set()
+        for b in bj:
+            if b.get("equipo") == t and b["jugador"] not in vistos:
+                vistos.add(b["jugador"])
+                L.append(b)
+        if not L and not vacio:
+            continue
+        body = "".join(f"<li><b>{jl(b['jugador'], t)}</b><span>{e(baja_motivo(b))}</span></li>" for b in L)
+        out += f"<div class='bjt'><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=bjt-0>Sin bajas confirmadas</p>'}</div>"
+    return out
+
+
 def bajas_cols(bj: list, home: str, away: str) -> str:
     """Bajas confirmadas en dos columnas, una por equipo."""
     if not bj:
         return ""
-    from . import crests
-    imp = {"titular": "titular habitual", "clave": "de los más importantes", "rotacion": "de rotación", "rotación": "de rotación", "suplente": "suplente"}
-    def col(t):
-        L = [b for b in bj if b.get("equipo") == t]
-        body = "".join(f"<li>{jl(b['jugador'], b['equipo'])}</li>" for b in L)
-        return f"<div><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=note>Sin bajas confirmadas</p>'}</div>"
-    return f"<div class='bj2'><h4 class='an-h'>Bajas</h4><div class='bj2-g'>{col(home)}{col(away)}</div></div>"
+    return f"<div class='bj2'><h4 class='an-h'>Bajas</h4><div class='bj2-g'>{bajas_equipos(bj, [home, away])}</div></div>"
 
 
 def clasif_tab(home: str, away: str) -> str:
@@ -3492,16 +3530,16 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                 for t in (home, away):
                     for s_ in st.get(t, {}).get("sancionados", []):
                         if s_["titularidades"] >= 0.5:
-                            bj.append(f"<b>{jl(s_['jugador'], t)}</b> ({e(t)}, {e(s_['motivo'].split(' (')[0])})")
+                            bj.append({"equipo": t, "jugador": s_["jugador"], "fuente": f"sanción: {s_['motivo']}"})
             except Exception:
                 pass
             for b in res.get("bajas", {}).get(mid, []):
-                if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in " ".join(bj):
-                    bj.append(f"<b>{jl(b['jugador'], b['equipo'])}</b> ({e(b['equipo'])})")
+                if not str(b.get("fuente", "")).startswith("sanción") and b["jugador"] not in {x["jugador"] for x in bj}:
+                    bj.append(b)
         prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
         last = meeting_link(prev_m.iloc[0] if len(prev_m) else None)
         news, lk = _headline(home, away)
-        cells = ([("Bajas", "; ".join(bj) or "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
+        cells = ([("Bajas", f"<div class='bj-f'>{bajas_equipos(bj, [home, away], vacio=False)}</div>" if bj else "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
         if news:
             cells.append(("En la prensa", (f"<a class='hl' href='{e(lk)}' target='_blank' rel='noopener'>«{e(news)}» <span>Leer →</span></a>"
                                            if lk.startswith("http") else f"«{e(news)}»")))
@@ -4069,11 +4107,35 @@ def portada_json(md: int) -> None:
     try:
         m = MATCHES_REF.get("m")
         J = JD.get(md) or {}
+        # para las tarjetas de crónica de la portada: quién marcó y las cifras del partido
+        mi = m.set_index("match_id")
+        try:
+            ps_g = db.load_table("player_stats")
+            ps_g = ps_g[(ps_g.totalGoals > 0) & ps_g.match_id.isin(set(m[m.played & (m.season == m[m.played].season.max())].match_id))]
+        except Exception:
+            ps_g = None
+        def jugado(mid):
+            out_ = {}
+            try:
+                r = mi.loc[mid]
+                par = lambda a_, b_: [int(r[a_]), int(r[b_])] if r[a_] == r[a_] and r[b_] == r[b_] else None
+                st_ = {"tiros": par("hs", "as_"), "puerta": par("hst", "ast"), "corners": par("hc", "ac"),
+                       "pos": int(round(float(r["hposs"]))) if r["hposs"] == r["hposs"] else None}
+                out_["st"] = {k: v for k, v in st_.items() if v is not None}
+                if ps_g is not None:
+                    g = ps_g[ps_g.match_id == mid].sort_values("totalGoals", ascending=False)
+                    out_["gol"] = [[[x.player, int(x.totalGoals)] for x in g[g.team == t].itertuples()] for t in (r["home"], r["away"])]
+            except Exception:
+                pass
+            return out_
         def clean(x):
             p = x.get("p")
-            return {"home": x["home"], "away": x["away"], "mid": x["mid"], "sid": x["sid"], "ko": str(x["ko"]),
-                    "score": list(x["score"]) if x.get("score") is not None else None,
-                    "p": [float(v) for v in p] if p is not None and all(v == v for v in p) else None}
+            d = {"home": x["home"], "away": x["away"], "mid": x["mid"], "sid": x["sid"], "ko": str(x["ko"]),
+                 "score": list(x["score"]) if x.get("score") is not None else None,
+                 "p": [float(v) for v in p] if p is not None and all(v == v for v in p) else None}
+            if d["score"] is not None:
+                d.update(jugado(x["mid"]))
+            return d
         rows = [clean(x["info"]) for x in J.get("up", []) + J.get("done", []) if x.get("info")]
         lim = pd.Timestamp.now(tz="Europe/Madrid") + pd.Timedelta(days=10)
         for m_, J_ in JD.items():   # partidos de otras jornadas que se juegan estos días (adelantados o aplazados)
@@ -4124,7 +4186,15 @@ def portada_json(md: int) -> None:
             apuestas = recap.rec_balance(m, int(md))
         except Exception:
             apuestas = None
+        # cada jornada de la temporada en cifras (partidos, goles y reparto local/empate/visitante), para el resumen de la portada
+        jstats = {}
+        for j_, g_ in pl.groupby("matchday"):
+            jstats[str(int(j_))] = [int(len(g_)), int((g_.fthg + g_.ftag).sum()), int((g_.fthg > g_.ftag).sum()),
+                                    int((g_.fthg == g_.ftag).sum()), int((g_.fthg < g_.ftag).sum())]
         out = {"md": int(md), "featured": clean(fm) if fm else None, "rows": rows, "prev": prev_done, "pick": pick, "apuestas": apuestas,
+               "jstats": jstats,
+               # los últimos partidos jugados (la portada los saca de la base por fecha, sean de la jornada que sean)
+               "jugados": {mid_: jugado(mid_) for mid_ in pl.sort_values("date").tail(16).match_id},
                "table": table, "scorers": scorers, "assisters": assisters, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
         (config.DATA_DIR / "portada.json").write_text(_json.dumps(out, ensure_ascii=False, indent=1))
     except Exception as ex:
@@ -4869,7 +4939,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     # 2 · los onces
     baj = _md(S["bajas"]) if S["bajas"] else ""
     if not baj and bajas:
-        baj = "<ul class='an-ul'>" + "".join(f"<li>{jl(b['jugador'], b['equipo'])} ({e(b['equipo'])})</li>" for b in bajas) + "</ul>"
+        baj = f"<div class='bj-a'>{bajas_equipos(bajas, [home, away], vacio=False)}</div>"
     if xi or baj:
         left = f"<div class='ax-pitch'><h4 class='an-h'>{e(src)}</h4>{pitch_svg(an, xi, home, away, fm_xi)}</div>" if xi else ""
         right = (f"{f'<div class=ax-bajas><h4 class=an-h>Bajas</h4>{baj}</div>' if baj else ''}"
@@ -5786,7 +5856,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
