@@ -1,0 +1,24 @@
+{
+  "cronica": "**Previsión:** El Girona era favorito con un 59 %, por un 21 % del empate y un 20 % del Valladolid. Se esperaba un partido abierto, con goles en las dos áreas. El Girona tendría algo más de balón y más remates, unos 16 por 12, y el Valladolid, que llegaba tirando mucho a puerta, encontraría espacios.\n\n**Resultado:** El Girona ganó 2-0 en Montilivi con dos goles en la segunda parte. Van de Beek marcó en el 50 a pase de Asprilla y Portu sentenció de cabeza en el 88, diez minutos después de entrar, asistido por Abel Ruiz. El Girona remató 12 veces por 9 del Valladolid y tuvo el 54 % del balón. Cada equipo tiró dos veces a puerta: las del Girona fueron gol y Gazzaniga paró las del Valladolid. La primera parte acabó 0-0 y con pocas ocasiones. La más clara fue de Vanat en el 33, tras una jugada de Asprilla, y no acertó con el remate. Con 1-0, Latasa cabeceó un córner en el 77 y el balón, que iba a puerta, dio en su compañero Torres. El Valladolid sacó diez córners por ocho del Girona. No hubo expulsiones.\n\n**Comparación:** El favorito ganó y el juego se repartió como se preveía, pero el partido abierto, con goles en las dos áreas, no apareció. El Girona tuvo más balón y remató más que el Valladolid, y una vez por delante no dejó escapar la ventaja, que era lo normal si marcaba primero. Los dos remataron menos de lo esperado y se quedaron a un remate del mínimo previsto, el Girona con 12 y el Valladolid con 9. El desvío mayor estuvo en la puntería del Valladolid, que llegaba con casi siete tiros a puerta por partido y se quedó en dos, con el mínimo en cuatro. El marcador no lo explica: hubo 0-0 hasta el 50 y el Valladolid jugó después 40 minutos por detrás. Lo explican la presión alta del Valladolid, que dejó una primera parte con poco espacio y pocas ocasiones, y la defensa del Girona, que venía concediendo mucho y esta vez despejó 31 balones y dejó la portería a cero. El Valladolid sacó diez córners, cuando se pedían al menos tres, y de ahí salió su ocasión más clara de la segunda parte, el cabezazo de Latasa. Sin gol visitante tampoco marcaron los dos, algo que tenía un 61 %. El primer gol tardó hasta el 50, cuando lo habitual era verlo antes de la media hora. En la banda izquierda del Girona, Unai Hernández recibió cuatro faltas e Iván Alejo vio la amarilla en el 59. Vanat, señalado como el rematador más peligroso, remató dos veces y ninguna a puerta. En la quiniela salió el 1, que con un 59 % era el signo más probable. Salió porque el Girona marcó primero y defendió bien la ventaja, y porque el Valladolid, con dos tiros a puerta, no tuvo con qué empatar.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Ganó el Girona, favorito con un 59 %",
+    "Posesión del Girona: 54 %, con el mínimo previsto en el 47 %",
+    "El Girona remató más que el Valladolid: 12 por 9",
+    "El Girona se adelantó y no dejó escapar la ventaja",
+    "Córners del Valladolid: 10, con el mínimo en 3",
+    "Unai Hernández recibió cuatro faltas e Iván Alejo vio la amarilla"
+  ],
+  "fallamos": [
+    "Tiros a puerta del Valladolid: 2, con el mínimo en 4",
+    "No marcaron los dos: el Valladolid se quedó sin gol",
+    "Partido abierto: se esperaban goles en las dos áreas y hubo 0-0 al descanso y cuatro tiros a puerta en total",
+    "Remates del Girona: 12, a uno del mínimo de 13",
+    "Remates del Valladolid: 9, a uno del mínimo de 10",
+    "El primer gol llegó en el 50; lo habitual era verlo antes de la media hora"
+  ],
+  "revision": "8f4e24f3133d300962ea554f18a467742f96341c3422d8cb88f794f69e37beb5",
+  "match_id": "2026-27_Girona_Valladolid",
+  "created_at": "2026-12-06T22:36:12.166025+00:00",
+  "sha256": "e936c6c34fc2c05eab801096b43a1c6089a6f045ccc0a897c90c965d4b0e12e9"
+}

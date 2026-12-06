@@ -1275,6 +1275,64 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-06T17:49:06+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Girona_Valladolid",
+   "partido": "Girona - Valladolid",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|2",
+   "categoria": "azar",
+   "causa": "Faltó un remate: el Girona hizo 12 con el mínimo en 13. La primera parte tuvo pocas ocasiones, con el Valladolid presionando arriba, y Vanat no remató bien la más clara, en el 33.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/girona-fc/20261206/1004260030/girona-vence-valladolid-partido-solido.html"
+   ],
+   "registrado": "2026-12-06T22:36:51+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Girona_Valladolid",
+   "partido": "Girona - Valladolid",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "Faltó un remate: el Valladolid hizo 9 con el mínimo en 10, pese a sacar 10 córners y jugar por detrás desde el 50. El Girona despejó 31 balones y cuatro de los nueve remates fueron de Latasa y Barberà, que entraron en el 66 y el 81.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-06T22:36:52+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Girona_Valladolid",
+   "partido": "Girona - Valladolid",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|5",
+   "categoria": "lectura",
+   "causa": "El Valladolid tiró 2 veces a puerta en 9 remates, con 0-0 hasta el 50 y 40 minutos por detrás: el marcador no lo explica. Llegaba con 6,7 tiros a puerta por partido en los diez últimos y la defensa del Girona, que concedía casi 14 remates, despejó 31 balones; el cabezazo de Latasa en el 77 iba a puerta y dio en su compañero Torres.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/asprilla-dibuja-y-van-de-beek-y-portu-colorean-el-triunfo-del-girona-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:36:53+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Girona_Valladolid",
+   "partido": "Girona - Valladolid",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "Tesis al 57 %. El Valladolid no marcó: tiró dos veces a puerta y Gazzaniga paró las dos; con 1-0, el cabezazo de Latasa en el 77 iba a puerta y dio en su compañero Torres.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/asprilla-dibuja-y-van-de-beek-y-portu-colorean-el-triunfo-del-girona-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:36:55+00:00"
   }
  ]
 }

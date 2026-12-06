@@ -1,0 +1,381 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Girona era favorito con un 59 %, por un 21 % del empate y un 20 % del Valladolid",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Girona 59 % · empate 21 % · Valladolid 20 %"
+    },
+    {
+      "texto": "Se esperaba un partido abierto, con goles en las dos áreas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada, «La lectura en tres frases»: «Se espera un partido abierto, con goles en las dos áreas»"
+    },
+    {
+      "texto": "El Girona tendría algo más de balón y más remates, unos 16 por 12",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «algo más el balón y rematará más: unos 16 tiros por 12»; lectura: posesión ~52 %, tiros ~16,0 y ~12,2"
+    },
+    {
+      "texto": "El Valladolid llegaba tirando mucho a puerta y encontraría espacios",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «tira mucho entre los tres palos y encontrará espacios»"
+    },
+    {
+      "texto": "El Girona ganó 2-0 en Montilivi",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Girona 2 - 0 Valladolid; ESPN gameInfo: Estadi Montilivi; AS y Mundo Deportivo"
+    },
+    {
+      "texto": "Los dos goles llegaron en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Descanso 0-0; cronología: goles en el 50' y el 88'"
+    },
+    {
+      "texto": "Van de Beek marcó en el 50 a pase de Asprilla",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 50' Goal, Donny van de Beek; AS, «Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona» (06/12/2026): «en el 50′, asistió a Van de Beek para el 1-0»; ESPN: asistencia de Asprilla"
+    },
+    {
+      "texto": "Portu sentenció de cabeza en el 88, asistido por Abel Ruiz",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 88' Goal, Portu; Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): asistencia de Abel Ruiz y «El murciano, de cabeza, puso la sentencia (88’)»; ESPN: asistencia de Abel Ruiz"
+    },
+    {
+      "texto": "Portu marcó diez minutos después de entrar",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: Portu entra en el 78' y marca en el 88'"
+    },
+    {
+      "texto": "El Girona remató 12 veces por 9 del Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 12 / 9"
+    },
+    {
+      "texto": "El Girona tuvo el 54 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 54 % (53,8)"
+    },
+    {
+      "texto": "Cada equipo tiró dos veces a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 2 / 2"
+    },
+    {
+      "texto": "Los dos tiros a puerta del Girona fueron gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros a puerta del Girona 2 y goles 2; paradas del Valladolid 0; AS, «Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona» (06/12/2026): «en dos remates a puerta marcó dos goles»"
+    },
+    {
+      "texto": "Gazzaniga paró los dos tiros a puerta del Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 2 / 0; Estadística por jugador de ESPN (data/segunda/raw/espn_full/sum_401883097.json): Gazzaniga 2 paradas; once: Gazzaniga titular"
+    },
+    {
+      "texto": "La primera parte acabó 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 0-0"
+    },
+    {
+      "texto": "La primera parte tuvo pocas ocasiones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): «Ante la escasez de ocasiones»; AS, «Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona» (06/12/2026): los dos porteros, «más espectadores que actores principales»"
+    },
+    {
+      "texto": "La ocasión más clara de la primera parte fue de Vanat en el 33, tras una jugada de Asprilla, y no acertó con el remate",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): Asprilla «fabricó la ocasión más clara del primer tiempo» para Vanat, que «no consiguió conectar un remate limpio»; AS, «Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona» (06/12/2026): minuto 33′"
+    },
+    {
+      "texto": "Con 1-0, Latasa cabeceó un córner en el 77 y el balón, que iba a puerta, dio en su compañero Torres",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): cabezazo de Latasa a la salida de un córner, con dirección a portería, que dio en un compañero; AS, «Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona» (06/12/2026): «Latasa, en el 77′, rozó el 1-1. Pero Torres, su compañero, fue quien se lo negó»; marcador 1-0 entre el 50' y el 88'"
+    },
+    {
+      "texto": "El Valladolid sacó diez córners por ocho del Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 8 / 10"
+    },
+    {
+      "texto": "No hubo expulsiones",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: rojas 0 / 0; cronología sin tarjetas rojas"
+    },
+    {
+      "texto": "El favorito ganó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: Ganará el Girona · real: 1"
+    },
+    {
+      "texto": "El juego se repartió como se preveía",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: se cumplieron 4 de 4 (posesión, tiros de ambos y quién tira más)"
+    },
+    {
+      "texto": "El partido abierto, con goles en las dos áreas, no apareció",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: Marcarán los dos · real: 0; marcador 2-0 con 0-0 al descanso"
+    },
+    {
+      "texto": "El Girona tuvo más balón y remató más que el Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión 54 %; tiros 12 / 9; lectura: «Girona tira tanto o más que Valladolid» ✓"
+    },
+    {
+      "texto": "Una vez por delante el Girona no dejó escapar la ventaja, que era lo normal si marcaba primero",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Girona, gana ocho de cada diez veces»; cronología: 1-0 en el 50' y 2-0 final"
+    },
+    {
+      "texto": "Los dos remataron menos de lo esperado y se quedaron a un remate del mínimo previsto, el Girona con 12 y el Valladolid con 9",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros_local >= 13 · real 12; tesis 3 [fallo]: tiros_visitante >= 10 · real 9; esperados ~16,0 y ~12,2"
+    },
+    {
+      "texto": "El desvío mayor estuvo en la puntería del Valladolid",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en la tesis 5 (2 tiros a puerta con el mínimo en 4)"
+    },
+    {
+      "texto": "El Valladolid llegaba con casi siete tiros a puerta por partido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Tira casi siete veces a puerta por partido en los diez últimos»"
+    },
+    {
+      "texto": "El Valladolid se quedó en dos tiros a puerta, con el mínimo en cuatro",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: tiros_puerta_visitante >= 4 · real: 2"
+    },
+    {
+      "texto": "Hubo 0-0 hasta el 50 y el Valladolid jugó después 40 minutos por detrás",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 50'; el Valladolid no marcó (50' a 90')"
+    },
+    {
+      "texto": "El marcador no explica los pocos tiros a puerta del Valladolid",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Valladolid presionó alto",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): «Los pucelanos situaron su presión incluso más arriba que los locales»"
+    },
+    {
+      "texto": "La presión alta del Valladolid dejó una primera parte con poco espacio y pocas ocasiones",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; coincide con Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): «dificultando la construcción de los catalanes y reduciendo los espacios»"
+    },
+    {
+      "texto": "La defensa del Girona venía concediendo mucho",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Girona concede bastante», «concede casi 14 tiros», «Ha perdido tres de sus cinco últimos partidos de Liga y concede mucho»"
+    },
+    {
+      "texto": "El Girona despejó 31 balones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: despejes 31 / 14"
+    },
+    {
+      "texto": "El Girona dejó la portería a cero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-0"
+    },
+    {
+      "texto": "La defensa del Girona explica los pocos tiros a puerta del Valladolid",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026) habla de «notable seguridad defensiva»"
+    },
+    {
+      "texto": "El Valladolid sacó diez córners, cuando se pedían al menos tres",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: corners_visitante >= 3 · real: 10"
+    },
+    {
+      "texto": "De un córner salió el cabezazo de Latasa",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, «El Girona vence al Valladolid en un partido sólido» (06/12/2026): «un cabezazo a la salida de un córner»"
+    },
+    {
+      "texto": "El cabezazo de Latasa fue la ocasión más clara del Valladolid en la segunda parte",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; es la única ocasión visitante de la segunda parte que destacan AS («rozó el 1-1») y Mundo Deportivo («estuvo cerca de devolver la igualdad»)"
+    },
+    {
+      "texto": "Sin gol visitante tampoco marcaron los dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: Marcarán los dos · real: 0"
+    },
+    {
+      "texto": "Que marcaran los dos tenía un 61 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier del motor (data/segunda/dossiers/2026-27_Girona_Valladolid.md): «ambos marcan: 61%»; análisis sellado: p_modelo 0,606. Nota: el paquete solo trae la confianza de la tesis, 0,57"
+    },
+    {
+      "texto": "El primer gol tardó hasta el 50, cuando lo habitual era verlo antes de la media hora",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 50'; previa: «el primer gol suele llegar antes de la media hora»"
+    },
+    {
+      "texto": "Unai Hernández jugó en la banda izquierda del Girona",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Once de ESPN: Unai Hernandez titular, posición AM-L; previa: «La banda izquierda del Girona. Unai Hernández…»"
+    },
+    {
+      "texto": "Unai Hernández recibió cuatro faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística por jugador de ESPN (data/segunda/raw/espn_full/sum_401883097.json): Unai Hernandez, foulsSuffered 4"
+    },
+    {
+      "texto": "Iván Alejo vio la amarilla en el 59",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 59' Yellow Card, Iván Alejo (Real Valladolid)"
+    },
+    {
+      "texto": "Vanat estaba señalado como el rematador más peligroso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Vanat, con 0,61 goles por 90 minutos, es el rematador más peligroso del partido»"
+    },
+    {
+      "texto": "Vanat remató dos veces y ninguna a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística por jugador de ESPN (data/segunda/raw/espn_full/sum_401883097.json): Vanat, totalShots 2, shotsOnTarget 0"
+    },
+    {
+      "texto": "En la quiniela salió el 1, que con un 59 % era el signo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 2-0 (victoria local); probabilidades publicadas: Girona 59 %"
+    },
+    {
+      "texto": "Salió el 1 porque el Girona marcó primero y defendió bien la ventaja, y porque el Valladolid, con dos tiros a puerta, no tuvo con qué empatar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; los hechos de apoyo (1-0 en el 50', 2 tiros a puerta visitantes) están confirmados"
+    },
+    {
+      "texto": "Acertamos: ganó el Girona, favorito con un 59 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]; probabilidades publicadas: Girona 59 %"
+    },
+    {
+      "texto": "Acertamos: posesión del Girona 54 %, con el mínimo previsto en el 47 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local >= 47 · real 53,8"
+    },
+    {
+      "texto": "Acertamos: el Girona remató más que el Valladolid, 12 por 9",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ «Girona tira tanto o más que Valladolid» · real 12-9"
+    },
+    {
+      "texto": "Acertamos: el Girona se adelantó y no dejó escapar la ventaja",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «Si el Girona se adelanta, lo normal es que gane»; cronología: 1-0 en el 50' y 2-0 final"
+    },
+    {
+      "texto": "Acertamos: córners del Valladolid 10, con el mínimo en 3",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: corners_visitante >= 3 · real: 10"
+    },
+    {
+      "texto": "Acertamos: Unai Hernández recibió cuatro faltas e Iván Alejo vio la amarilla",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: Unai Hernández recibe casi dos faltas por partido y se mide a Iván Alejo, de los que más amarillas ven; Estadística por jugador de ESPN (data/segunda/raw/espn_full/sum_401883097.json): 4 faltas recibidas; cronología: amarilla a Alejo en el 59'"
+    },
+    {
+      "texto": "Fallamos: tiros a puerta del Valladolid 2, con el mínimo en 4",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: tiros_puerta_visitante >= 4 · real: 2"
+    },
+    {
+      "texto": "Fallamos: no marcaron los dos, el Valladolid se quedó sin gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: ambos_marcan · real: 0"
+    },
+    {
+      "texto": "Fallamos: partido abierto; se esperaban goles en las dos áreas y hubo 0-0 al descanso y cuatro tiros a puerta en total",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «partido abierto, con goles en las dos áreas»; descanso 0-0; tiros a puerta 2 / 2"
+    },
+    {
+      "texto": "Fallamos: remates del Girona 12, a uno del mínimo de 13",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros_local >= 13 · real: 12 (la lectura por intervalos sí lo dio por cumplido, pero la tesis del mínimo falló)"
+    },
+    {
+      "texto": "Fallamos: remates del Valladolid 9, a uno del mínimo de 10",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: tiros_visitante >= 10 · real: 9 (la lectura por intervalos sí lo dio por cumplido, pero la tesis del mínimo falló)"
+    },
+    {
+      "texto": "Fallamos: el primer gol llegó en el 50; lo habitual era verlo antes de la media hora",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 50'; previa: «el primer gol suele llegar antes de la media hora»"
+    }
+  ],
+  "resumen": "62 afirmaciones revisadas: 56 confirmadas, 6 de opinión, ninguna falsa ni sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Girona_Valladolid",
+  "clase": "cronica",
+  "huella": "8f4e24f3133d300962ea554f18a467742f96341c3422d8cb88f794f69e37beb5",
+  "hecha": "2026-12-06T22:36:10.727497+00:00"
+}
