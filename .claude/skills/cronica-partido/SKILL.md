@@ -90,4 +90,7 @@ Sin inventar datos: si falta algo, no se rellena.
 - Cambiar la previa o sus tesis después del partido, ni puntuarlas con manga ancha.
 - Sacar una lección de un partido suelto que fue azar.
 - Copiar texto de una crónica de prensa.
+- Contar en la crónica (texto, «acertamos» o «fallamos») si salieron las apuestas o las combinadas del partido: la crónica
+  habla de la lectura. Las dos recomendaciones las enseña la ficha sola con su resultado y las cuatro combinadas se
+  siguen en Interno.
 - Guardar la crónica sin revisión independiente, o revisarla uno mismo.
