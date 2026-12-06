@@ -1,0 +1,285 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça era muy favorito (79 %, por un 8 % del Celta)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Barcelona 79 % · empate 13 % · Celta de Vigo 8 %"
+    },
+    {
+      "texto": "Se esperaba que mandara con el balón, unos dos tercios del tiempo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Barça tendrá el balón, en torno a dos tercios del partido»; lectura punto por punto: posesión ~67 %"
+    },
+    {
+      "texto": "Se esperaban unos 21 tiros del Barça por 7 u 8 del Celta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «unos 21 tiros frente a 7 u 8»; lectura punto por punto: ~20,8 y ~7,5"
+    },
+    {
+      "texto": "Se le daban unos siete córners al Barça",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «se le esperan unos 7»; lectura punto por punto: córners del Barça ~7,1"
+    },
+    {
+      "texto": "Lo normal era un primer gol antes de la media hora",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El primer gol suele llegar pronto. Antes del minuto 30 en el 67 % de los casos»"
+    },
+    {
+      "texto": "4-1 en el Camp Nou",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Barcelona 4 - 1 Celta de Vigo; Mundo Deportivo y AS sitúan el partido en el Spotify Camp Nou"
+    },
+    {
+      "texto": "Dos goles de Raphinha saliendo del banquillo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Onces: Raphinha en el banquillo; cronología: entra en el 56' y marca en el 68' y el 81'"
+    },
+    {
+      "texto": "Gavi abrió el marcador en el 42' con un tiro desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 42' Goal, Barcelona 1-0, Gavi «right footed shot from outside the box»"
+    },
+    {
+      "texto": "Gordon hizo el 2-0 en el 57', a pase de Cancelo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 57' Goal, Barcelona 2-0, Anthony Gordon, «Assisted by João Cancelo»"
+    },
+    {
+      "texto": "Raphinha había entrado en el 56' por Gabriel Jesus",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 56' Substitution, «Raphinha replaces Gabriel Jesus»"
+    },
+    {
+      "texto": "Raphinha marcó el tercero en el 68' con la zurda, a pase de Fermín",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 68' Goal, Barcelona 3-0, Raphinha «left footed shot from the centre of the box», «Assisted by Fermín López»"
+    },
+    {
+      "texto": "Raphinha marcó el cuarto en el 81', desde muy cerca",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' Goal, Barcelona 4-0, Raphinha «right footed shot from very close range», «Assisted by Karim Adeyemi»"
+    },
+    {
+      "texto": "El cuarto llegó después de que Adeyemi superase a Radu y le cediera el balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (directo): Radu salió tarde, Adeyemi se marchó del portero del Celta y puso un centro raso para que Raphinha empujara; cronología: asistencia de Adeyemi"
+    },
+    {
+      "texto": "Swedberg había entrado en el descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 45' Substitution, «Williot Swedberg replaces Álvaro Núñez»; AS (directo) lo da en el descanso"
+    },
+    {
+      "texto": "Swedberg recortó en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 89' Goal, Barcelona 4-1, Williot Swedberg"
+    },
+    {
+      "texto": "El 4-1 llegó tras el rechace de una parada de Joan García a Javi Rueda",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 89' «Attempt saved. Javi Rueda... saved... by Joan García» dos segundos antes del gol; AS (directo): Joan García repele el tiro de Javi Rueda y Swedberg aprovecha el rechace"
+    },
+    {
+      "texto": "En el minuto 6 el árbitro pitó penalti por un contacto de Marcos Alonso con Adeyemi y lo retiró tras verlo en el monitor",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo («Sánchez Martínez revoca un penalti a favor del Barça tras el VAR...»): penalti señalado en el minuto 6 por un empujón de Marcos Alonso sobre Adeyemi, revocado tras revisar las imágenes en el monitor"
+    },
+    {
+      "texto": "Antes del 1-0, Gordon remató tres veces fuera por poco entre el 27' y el 30'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 27', 28' y 30' «Attempt missed. Anthony Gordon... is close, but misses»; el 1-0 es del 42'"
+    },
+    {
+      "texto": "El Celta avisó con un tiro de Javi Rueda que paró Joan García en el 24'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 24' «Attempt saved. Javi Rueda (Celta Vigo)... saved in the top right corner by Joan García»"
+    },
+    {
+      "texto": "Otro tiro de Moriba, fuera por poco, en el 37'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 37' «Attempt missed. Ilaix Moriba... is close, but misses the top left corner»"
+    },
+    {
+      "texto": "Flick dio descanso de inicio a Raphinha y Pedri, con el City el martes",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces: Raphinha y Pedri en el banquillo; Mundo Deportivo: «Flick explica las rotaciones de Pedri y Raphinha», con el Manchester City el martes"
+    },
+    {
+      "texto": "El Barça acabó con el 64 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 64 % (tesis 1: real 63,9)"
+    },
+    {
+      "texto": "El Barça hizo 21 tiros, 6 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 21 / 8 · a puerta 6 / 5"
+    },
+    {
+      "texto": "El Celta tiró 8 veces, 5 entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 21 / 8 · a puerta 6 / 5"
+    },
+    {
+      "texto": "El partido se jugó como se esperaba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en la lectura punto por punto (4 de 5 cumplidos)"
+    },
+    {
+      "texto": "Falló la previsión de córners, con 2 cuando se esperaban unos siete",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 2 / 3; tesis 6 [fallo], real 2; lectura punto por punto: ✗ córners del Barça ~7,1"
+    },
+    {
+      "texto": "Los dos córners llegaron seguidos en el 45'+2'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: dos «Corner, Barcelona» en el 45'+2' (concedidos por Sebastián Cáceres y Javi Rueda)"
+    },
+    {
+      "texto": "El Barça atacó lo previsto, pero sus remates no dejaron saques de esquina",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; el hecho en que se apoya (21 tiros con ~20,8 previstos y 2 córners) está en la estadística oficial"
+    },
+    {
+      "texto": "Dos de cada tres remates del Barça se fueron fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 21 tiros, 6 a puerta y 1 bloqueado, quedan 14 fuera (67 %); la narración recoge 13 «Attempt missed» de 20"
+    },
+    {
+      "texto": "Solo un remate del Barça fue bloqueado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: un único «Attempt blocked» del Barça (Fermín López, 22'); estadística oficial: tiros bloqueados 1 / 2"
+    },
+    {
+      "texto": "El balón parado dio un único remate, tras uno de esos córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2: tiros a balón parado del local, real 1; narración: 45'+3' Fermín López «misses to the left following a corner»"
+    },
+    {
+      "texto": "Las rotaciones no le quitaron volumen, que era el riesgo señalado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: si Flick dosifica a Pedri o Raphinha, baja el volumen de ocasiones; real: 21 tiros con ~20,8 previstos"
+    },
+    {
+      "texto": "Raphinha marcó dos veces tras entrar en el 56'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: entra en el 56', goles en el 68' y el 81'"
+    },
+    {
+      "texto": "La línea alta funcionó: el Celta cayó cinco veces en fuera de juego",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: fueras de juego 0 / 5; tesis 4 [acierto], real 5"
+    },
+    {
+      "texto": "El Celta no remató de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]: tiros de cabeza del visitante, real 0; la narración no recoge ningún remate de cabeza del Celta"
+    },
+    {
+      "texto": "Siete de cada diez tiros del Barça salieron desde dentro del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: porcentaje de tiros en el área del local, real 70,0"
+    },
+    {
+      "texto": "Tampoco se cumplió el gol temprano, que llegó en el 42'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: primer gol antes del minuto 30 en el 67 % de los casos; cronología: primer gol en el 42'"
+    },
+    {
+      "texto": "Acertamos · Posesión del Barça: 64 %, con unos dos tercios previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ posesión ~67 % (±8), real 64 %; tesis 1 [acierto]"
+    },
+    {
+      "texto": "Acertamos · Volumen: 21 tiros del Barça y 8 del Celta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ tiros de Barcelona ~20,8, real 21; ✓ tiros de Celta ~7,5, real 8"
+    },
+    {
+      "texto": "Acertamos · Siete de cada diez tiros del Barça, desde dentro del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 70,0"
+    },
+    {
+      "texto": "Acertamos · Línea alta: cinco fueras de juego del Celta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto], real 5"
+    },
+    {
+      "texto": "Acertamos · El Celta no remató de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 0"
+    },
+    {
+      "texto": "Acertamos · El Barça marcó cuatro goles pese a las rotaciones",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: al menos dos goles del Barça, real 4; marcador final 4-1"
+    },
+    {
+      "texto": "Acertamos · Marcó el Celta y hubo más de dos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Más de 2,5 goles, un 74 %, y que marque el Celta, un 58 %»; marcador final 4-1"
+    },
+    {
+      "texto": "Fallamos · Córners del Barça: 2, cuando se esperaban unos siete",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo], real 2; lectura punto por punto: ✗ córners ~7,1"
+    },
+    {
+      "texto": "Fallamos · El primer gol antes de la media hora: llegó en el 42'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: antes del minuto 30 en el 67 % de los casos; cronología: 42' Gavi"
+    }
+  ],
+  "resumen": "46 afirmaciones revisadas: 44 comprobadas como ok y 2 valoraciones (opinion); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Barcelona_CeltadeVigo",
+  "clase": "cronica",
+  "huella": "650841dcb3b106d266dae536b5575eeedc0b7f9f90cb896dd7218dc600497307",
+  "hecha": "2026-12-06T09:33:43.744119+00:00"
+}
