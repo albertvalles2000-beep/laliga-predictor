@@ -1,0 +1,25 @@
+{
+  "cronica": "**Previsión:** Osasuna era favorito con un 47 %. Se esperaba que el Elche tuviera algo más el balón y que Osasuna llegara más, con unos 15 tiros por 10, a base de centros y de balones a la espalda de una defensa muy adelantada. Si Osasuna marcaba primero (60 %), lo previsto era que se echara atrás y que el Elche apretara.\n\n**Resultado:** Osasuna ganó 2-0 en El Sadar con un gol al inicio de cada parte. Aimar Oroz marcó en el 3', a pase de Raúl Moro y en una jugada que el árbitro anuló por fuera de juego y el VAR dio por buena, y Budimir hizo el segundo de penalti en el 50', por una mano de Buba Sangaré que también revisó el VAR. El Elche tuvo el 71 % del balón, tiró 15 veces por 11 y sacó 11 córners por uno, pero solo cuatro de sus remates fueron a puerta y Sergio Herrera los paró todos. El más claro fue el de Fer Niño en el 79', desde el centro del área. Osasuna pudo sentenciar en el 82', con una parada de Dituro a Barja y un tiro de Oroz que acabó bloqueado. No hubo expulsiones.\n\n**Comparación:** El gol del minuto 3 metió el partido en el guion previsto para un Osasuna por delante, pero lo llevó mucho más lejos de lo calculado. Osasuna se echó atrás, se quedó en el 29 % del balón cuando se le esperaba un 46 %, y acabó tirando menos que el Elche y defendiendo cerca de su área, al revés de lo previsto. Se cumplió la parte del Elche, que tuvo la pelota y le costó hacer daño con ella. También la de su línea adelantada, con cuatro fueras de juego de Osasuna, y los dos remates de cabeza locales. Y el Elche tiró de lejos más que de costumbre, porque solo 8 de sus 15 remates salieron de dentro del área (53 %), por debajo de su media. Falló el volumen. Osasuna se quedó en 11 tiros, por debajo de los 13 que se le pedían como mínimo, y el Elche hizo 15 en lugar de unos 10. Lo explica el marcador. Al descanso los tiros iban 5 a 5 y diez de los 15 del Elche llegaron después del 2-0. Tampoco hubo remates de Osasuna a balón parado, porque pasó casi todo el partido sin balón y sacó un solo córner, en el 82'. De las siete tesis se cumplieron cinco. Un gol tan temprano pesa mucho en esas cifras y un partido solo no permite saber si Osasuna se repliega con ventaja más de lo que se le calcula.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Ganó Osasuna, favorito con un 47 %, y marcó",
+    "El Elche tuvo más el balón: 71 % de posesión",
+    "Al Elche le costó hacer daño con la pelota: 4 tiros a puerta de 15 y ningún gol",
+    "El Elche tiró de lejos más que de costumbre: solo 8 de sus 15 remates salieron de dentro del área",
+    "Con ventaja, Osasuna se echó atrás y el Elche apretó, como se esperaba si marcaba primero",
+    "Osasuna cayó cuatro veces en fuera de juego ante la línea adelantada del Elche",
+    "Osasuna remató dos veces de cabeza",
+    "Hubo dos goles, el mínimo esperado"
+  ],
+  "fallamos": [
+    "Posesión de Osasuna: 29 %, cuando se esperaba en torno al 46 %",
+    "Osasuna no tiró más que el Elche: 11 por 15",
+    "El Elche hizo 15 tiros en lugar de unos 10; diez llegaron después del 2-0",
+    "Osasuna se quedó en 11 tiros, por debajo de los 13 previstos como mínimo",
+    "Osasuna no tuvo ningún remate a balón parado y sacó un solo córner"
+  ],
+  "revision": "f795ec0b3b316fd0e23fd10b1e46dd2596dd09e7d1cf75ee5bf67830683a3b06",
+  "match_id": "2026-27_Osasuna_Elche",
+  "created_at": "2026-12-06T17:42:22.172823+00:00",
+  "sha256": "6ed5745b91a4d1172be65d81b33422d7db2bfd13c4ae62f9f0780fe192bc6767"
+}

@@ -1137,6 +1137,131 @@
     "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004259919/mallorca-gana-vigo-luis-garcia-respira.html"
    ],
    "registrado": "2026-12-06T17:27:06+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Almería",
+   "partido": "Castellón - Almería",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "Fallo por un córner: el Almería sacó 4 con el tope en 3 (el modelo daba un 37 % a cuatro o más). Llegaron en el 19' (parada de Matthys a un tiro lejano de Dzodic), el 48', el 54' y el 83', este ya con 2-0. Tres de los cuatro fueron con 0-0; sin más datos que el margen normal.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004258141/castellon-almeria-directo-laliga-hypermotion-primera-division.html",
+    "https://as.com/futbol/segunda/cd-castellon-ud-almeria-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-06T17:33:36+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Almería",
+   "partido": "Castellón - Almería",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Tiros de Almería ~9,2",
+   "categoria": "lectura",
+   "causa": "El Almería remató 3 veces con 9,2 esperados: un tiro lejano de Dzodic (19') y dos cabezazos de Bonini a balón parado (42' y 48'); ninguno después. El marcador no lo explica: 0-0 hasta el 67' y por detrás tampoco remató. La presión alta del Castellón lo dejó en el 41,6 % de posesión (promedia 54 %) y el 2-0 nació de un robo en su salida. La dirección era buena (pocos tiros visitantes); la magnitud, no.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/gala-y-camara-dan-un-golpe-en-la-mesa-f202612-n/",
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261206/1004258141/castellon-almeria-directo-laliga-hypermotion-primera-division.html"
+   ],
+   "registrado": "2026-12-06T17:33:37+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "resultado",
+   "categoria": "hecho",
+   "causa": "Tchouaméni fue expulsado en el 33' con 0-0 (roja tras revisión del VAR por una entrada a Gerenabarrena) y el Madrid jugó casi una hora con diez: remató 9 veces por 18 del Athletic, 7 de ellas ya en inferioridad. Mbappé empezó en el banquillo por molestias musculares y entró en el 71'. Laporte marcó de cabeza en un córner en el 51' y Huijsen empató en el 56', también tras un córner.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/",
+    "https://www.marca.com/futbol/real-madrid/2026/12/06/ruido-arbitral-saldra-escala.html"
+   ],
+   "registrado": "2026-12-06T17:41:18+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "tesis|2",
+   "categoria": "hecho",
+   "causa": "El Athletic tuvo el 59 % del balón con el tope en el 53 %. Jugó con uno más desde el 33' por la roja a Tchouaméni y dio 495 pases por 342 del Madrid. La crónica de AS cuenta que ya en el arranque el balón era del Athletic y que al doble pivote del Madrid le costaba salir de la presión; no hay posesión por tramos para medir cuánto había antes de la expulsión.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:41:20+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "tesis|5",
+   "categoria": "hecho",
+   "causa": "El Madrid sacó 4 córners con el umbral en 5: uno antes de la roja (5') y tres después (55', 62' y 69'). Con diez desde el 33' se quedó en 9 remates, lejos de los 14,7 esperados, y pasó más tiempo defendiendo que atacando. Fallo por un córner.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:41:21+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "tesis|7",
+   "categoria": "hecho",
+   "causa": "Empate 1-1. El Madrid jugó con diez desde el 33' por la roja a Tchouaméni y sin Mbappé hasta el 71' (molestias musculares, no rotación). Su primera parte fue floja, con un solo tiro a puerta, y mejoró tras el 1-1 del 56': Unai Simón paró un cabezazo de Espí en el 90'+5. El Athletic hizo 27 faltas por 8 del Madrid.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/",
+    "https://www.marca.com/futbol/real-madrid/2026/12/06/ruido-arbitral-saldra-escala.html"
+   ],
+   "registrado": "2026-12-06T17:41:23+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "lectura|Tiros de Real Madrid ~14,7",
+   "categoria": "hecho",
+   "causa": "El Madrid remató 9 veces con 14,7 esperados. Llevaba 2 tiros cuando Tchouaméni fue expulsado en el 33' y sumó 7 con diez, cinco de ellos después del 1-1 del 56'. Mbappé, que tira casi cinco veces por partido, empezó en el banquillo por molestias musculares y jugó desde el 71'.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/",
+    "https://www.marca.com/futbol/real-madrid/2026/12/06/ruido-arbitral-saldra-escala.html"
+   ],
+   "registrado": "2026-12-06T17:41:35+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AthleticClub_RealMadrid",
+   "partido": "Athletic Club - Real Madrid",
+   "fecha": "2026-12-06",
+   "marcador": "1-1",
+   "clave": "lectura|Posesión de Athletic Club ~48 % (±8)",
+   "categoria": "hecho",
+   "causa": "El Athletic tuvo el 59 % con 48 % esperado (±8). Jugó con uno más desde el 33' por la roja a Tchouaméni y dio 495 pases por 342 del Madrid. Según la crónica de AS, ya mandaba con el balón en el arranque, con el Madrid incómodo ante la presión; no hay posesión por tramos para separar una cosa de la otra.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-madrid-ya-pende-de-un-hilo-f202612-n/"
+   ],
+   "registrado": "2026-12-06T17:41:36+00:00"
   }
  ]
 }

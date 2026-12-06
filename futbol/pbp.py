@@ -92,8 +92,9 @@ def collect(first_season: str | None = None, pause: float = 0.25, verbose: bool 
 OWN_TEAM_IS_PLAYER = False  # en «Own Goal» el equipo de la jugada es el que se beneficia (comprobado con el marcador)
 ZONES = [("six yard box", "area_pequena"), ("very close range", "area_pequena"), ("penalty", "penalti"),
          ("centre of the box", "area_centro"), ("left side of the box", "area_lado"), ("right side of the box", "area_lado"),
-         ("difficult angle", "angulo"), ("outside the box", "fuera_area"), ("more than 35 yards", "lejos"),
-         ("long range", "lejos"), ("own half", "lejos")]
+         # «from a difficult angle and long range» es un tiro de lejos (suele ser una falta lateral): manda la distancia
+         ("long range", "lejos"), ("difficult angle", "angulo"), ("outside the box", "fuera_area"),
+         ("more than 35 yards", "lejos"), ("own half", "lejos")]
 
 
 def shot_features(txt: str, t: str) -> dict:

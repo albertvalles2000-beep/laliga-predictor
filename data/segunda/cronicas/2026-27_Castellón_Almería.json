@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Castellón era favorito con un 52 %, por un 25 % del empate y un 23 % del Almería. Se esperaba un duelo entre dos equipos de balón, con algo más de posesión local, bastantes más remates y córners del Castellón y un Almería de pocas llegadas que dependía de su acierto.\n\n**Resultado:** 2-0 en Castalia, con los dos goles en la segunda parte. Gala marcó en el 67, recién entrado al campo, con un tiro cruzado tras pase de Iñigo Córdoba, y Camara hizo el segundo en el 75 al cazar el rechace de su propio remate después de un robo en la salida del Almería. El Castellón remató 14 veces por 3 del Almería, con seis tiros a puerta por dos, y tuvo el 58 % del balón. Al Almería le anularon un gol de Arribas en el arranque por una falta previa sobre Orozco. Su mejor ocasión fue un tiro lejano de Dzodic que Matthys mandó a córner en el 19. No hubo expulsiones.\n\n**Comparación:** Se cumplieron cinco de las seis tesis y tres de los cuatro puntos de la lectura, cuando se esperaban 4,4 y 2,8. El partido se pareció al previsto en lo esencial: el Castellón tuvo más balón, remató mucho más y marcó, y el Almería llegó poco. El primer gol tardó hasta la segunda parte, algo que se daba en el 25 % de los casos. Falló por un córner la tesis de los saques de esquina del Almería, que sacó cuatro con el tope en tres. El cuarto llegó en el 83, ya con 2-0, y la diferencia entra en el azar normal. El desvío mayor estuvo en los remates del Almería: se esperaban unos nueve y fueron tres, ninguno después del minuto 48. El marcador no lo explica, porque el partido estuvo 0-0 hasta el 67 y por detrás el Almería tampoco remató. La presión alta del Castellón dejó en el 42 % de posesión a un equipo acostumbrado a tener la pelota, y la lectura midió corto ese efecto. El mejor tramo visitante, con dos córners entre el 48 y el 54, solo dejó un cabezazo de Bonini. En la quiniela salió el 1, que con un 52 % era el signo más probable. Salió porque el Castellón impuso su volumen y los cambios del 66 deshicieron el empate, y porque el Almería, con tres remates, no tuvo ocasión de hacer valer su pegada.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Posesión del Castellón: 58 %, con el mínimo previsto en el 46 %",
+    "Volumen local: 14 remates del Castellón por 3 del Almería",
+    "El Castellón marcó y sacó cinco córners, el mínimo previsto",
+    "El primer gol tardó: llegó en el 67, y con el Castellón por delante no hubo remontada"
+  ],
+  "fallamos": [
+    "Córners del Almería: 4 con el tope en 3; el cuarto, en el 83 y con 2-0",
+    "Remates del Almería: 3 cuando se esperaban unos 9, ninguno después del 48 ni con el marcador en contra"
+  ],
+  "revision": "65f73c1dfb8bf41239960b2c486165fb972871fb63f7a99a3524a3b7a685f523",
+  "match_id": "2026-27_Castellón_Almería",
+  "created_at": "2026-12-06T17:39:10.336513+00:00",
+  "sha256": "3b3f4910e37aa03779d52c06fff3c45771478c96e488d7849955177ce8552334"
+}
