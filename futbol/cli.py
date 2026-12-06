@@ -877,6 +877,38 @@ def cmd_revision_cronica(args):
         raise SystemExit(2)
 
 
+def cmd_jornada_resumen(args):
+    """«La jornada en cinco líneas»: qué jornada falta, su paquete, la revisión y el guardado (ver jornada_resumen.py)."""
+    from . import jornada_resumen as jr
+    if args.accion == "falta":
+        md = jr.falta()
+        print(f"Jornada {md} cerrada y sin resumen." if md is not None else "NADA")
+        return
+    md = args.jornada or jr.ultima_cerrada()
+    if md is None:
+        print("No hay ninguna jornada cerrada.")
+        raise SystemExit(1)
+    if args.accion == "paquete":
+        print(jr.paquete(md))
+        return
+    if not args.resumen or (args.accion == "revision" and not args.veredicto):
+        print("Falta el fichero del resumen" + (" o el del veredicto." if args.accion == "revision" else "."))
+        raise SystemExit(1)
+    doc = json.loads(open(args.resumen, encoding="utf-8").read())
+    try:
+        if args.accion == "revision":
+            path = jr.guardar_revision(md, json.loads(open(args.veredicto, encoding="utf-8").read()), doc)
+            ok, motivo = jr.vigente(md, doc)
+            print(f"Revisión guardada: {path}\n{motivo}")
+            if not ok:
+                raise SystemExit(2)
+        else:
+            print(f"Resumen de la jornada {md} guardado: {jr.guardar(md, doc)}")
+    except ValueError as ex:
+        print(ex)
+        raise SystemExit(1)
+
+
 def cmd_quiniela(args):
     """Monta el tablero de la quiniela con la lista oficial (JSON) y lo guarda en data/quiniela/."""
     from . import quiniela
@@ -1116,6 +1148,10 @@ def main(argv=None):
     s.set_defaults(f=cmd_cronica)
     s = sub.add_parser("revisar-cronica", help="paquete para la revisión independiente de una crónica")
     s.add_argument("partido"); s.add_argument("fichero"); s.set_defaults(f=cmd_revisar_cronica)
+    s = sub.add_parser("jornada-resumen", help="«La jornada en cinco líneas»: falta | paquete | revision | guardar")
+    s.add_argument("accion", choices=["falta", "paquete", "revision", "guardar"])
+    s.add_argument("resumen", nargs="?", help='JSON con {"lineas": [...]}'); s.add_argument("veredicto", nargs="?", help="JSON del revisor")
+    s.add_argument("--jornada", type=int, help="por defecto, la última cerrada"); s.set_defaults(f=cmd_jornada_resumen)
     s = sub.add_parser("revision-cronica", help="guarda el veredicto del revisor de una crónica")
     s.add_argument("partido"); s.add_argument("fichero"); s.add_argument("--cronica", required=True); s.set_defaults(f=cmd_revision_cronica)
     s = sub.add_parser("quiniela", help="tablero de la quiniela con la lista oficial de 15 partidos (JSON)")

@@ -429,6 +429,27 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .appbar .lg-switch .lg-off:hover { color: #fff; }
 .ab-sub { background: #1b3550; border-top: 1px solid rgba(255,255,255,.08); }
 .ab-sub .ab-in { min-height: 42px; }
+.j5b { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); padding: 14px 16px 6px; margin: 14px 0; }
+.j5b h3 { margin: 0; font: 700 19px var(--display); text-transform: uppercase; color: var(--navy); } .j5b-s { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
+.j5b ol { list-style: none; margin: 0; padding: 0; counter-reset: j5; }
+.j5b li { counter-increment: j5; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font: 400 15px/1.45 var(--body); }
+.j5b li::before { content: counter(j5); font: 700 20px/1.1 var(--display); color: var(--accent); }
+.ev-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .ev-c { min-width: 0; } .ev-c h4 { margin: 0 0 4px; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); }
+@media (max-width: 800px) { .ev-g { grid-template-columns: 1fr; } }
+.ab-sub .tabs { flex: 1; min-width: 0; }
+.sb-b { flex: none; display: flex; align-items: center; gap: 7px; margin: 6px 0; padding: 0 12px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #fff;
+  font: 500 13px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.sb-b svg { width: 15px; height: 15px; } .sb-b:hover, .sb-b[aria-expanded="true"] { background: rgba(255,255,255,.12); }
+.sb-b:focus-visible, #sb-q:focus-visible { outline: 3px solid var(--sky); outline-offset: 1px; }
+.sb-p { position: absolute; left: 0; right: 0; top: 100%; background: #14293f; border-top: 1px solid rgba(255,255,255,.1); box-shadow: 0 14px 24px -10px rgba(0,0,0,.55); }
+.sb-p .sb-in { display: block; padding-block: 12px 14px; }
+#sb-q { width: 100%; max-width: 520px; height: 42px; padding: 0 12px; border: 1px solid rgba(255,255,255,.3); background: #fff; color: #0b1a2a; font: 500 16px var(--body); }
+#sb-r { list-style: none; margin: 8px 0 0; padding: 0; max-width: 520px; }
+#sb-r a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px; color: #fff; text-decoration: none; border-top: 1px solid rgba(255,255,255,.08); }
+#sb-r a:hover, #sb-r a:focus-visible { background: rgba(255,255,255,.1); outline: none; }
+#sb-r b { font: 500 15px var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #sb-r small { font-size: 12.5px; color: #a9bccd; }
+#sb-r .sb-n { padding: 8px 6px; font-size: 13.5px; color: #a9bccd; } .sb-0 { width: 22px; }
+@media (max-width: 560px) { .sb-b span { display: none; } .sb-b { padding: 0 10px; } }
 .ab-sub .tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-left: -13px; }
 .ab-sub .tabs a { padding: 0 13px; font-size: 13.5px; border-bottom-width: 3px; }
 .ab-sub .tabs a[aria-current="page"] { background: transparent; border-bottom-color: #fff; }
@@ -436,7 +457,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .int-note { border-left: 3px solid #f5c26b; padding-left: 10px; }
 .int-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; } .int-nav a { padding: 6px 10px; border: 1px solid var(--line-2); background: var(--surface); font: 700 12.5px var(--display); text-transform: uppercase; color: var(--navy); text-decoration: none; } .int-nav a:hover { border-color: var(--navy); }
 @media (max-width: 760px) {
-  .appbar { position: static; }
+  .appbar { position: relative; }
   .ab-top .ab-in { flex-wrap: wrap; gap: 0; min-height: 0; }
   .ab-top .brand { min-height: 44px; font-size: 17px; }
   .appbar .lg-switch { margin-left: 0; flex-basis: 100%; margin-left: -14px; margin-right: -16px; padding-right: 16px; }
@@ -1029,8 +1050,6 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
-.fx-ap { font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-.fx-ap.all { color: var(--good); } .fx-ap.none { color: var(--bad); }
 .fx .tm .live { display: block; font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: var(--warn); }
 @media (max-width: 960px) { .fx .tm .live { display: inline; margin-left: 8px; } }
 .rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
@@ -1663,15 +1682,79 @@ def league_switch(current: str) -> str:
         for lg, name in (("h", "Inicio"), ("1", "Primera"), ("2", "Segunda"), ("f", "Liga F"), ("q", "Quiniela")))
 
 
-def appbar_html(current: str, tabs: str = "") -> str:
-    """Cabecera común: arriba las secciones del Laboratorio; debajo, si las hay, las pestañas de la sección."""
+def cinco_lineas_html(md: int) -> str:
+    """«La jornada en cinco líneas» de una jornada cerrada, si ya está escrita y revisada (jornada_resumen.py)."""
+    from . import jornada_resumen
+    try:
+        J = jornada_resumen.cargar(md, MATCHES_REF.get("m"))
+    except Exception:
+        J = None
+    if not J or not J.get("lineas"):
+        return ""
+    return ("<section class='j5b'><h3>La jornada en cinco líneas</h3><p class='j5b-s'>Qué leímos bien y qué no, con las crónicas de sus partidos.</p>"
+            f"<ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol></section>")
+
+
+def busca_data_js(matches) -> str:
+    """Índice del buscador de la cabecera: equipos de la temporada y jugadores con ficha, [nombre, detalle, destino, escudo]."""
+    from . import crests
+    season = str(matches[matches.played].season.max())
+    cur = matches[matches.season == season]
+    idx = [[t, "Equipo", crests.tslug(t), jugadores._cid(t)] for t in sorted(set(cur.home) | set(cur.away))]
+    try:
+        J = json.loads((config.REPORTS_DIR / "jugadores" / f"{season}.json").read_text(encoding="utf-8"))["j"]
+        idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or ""] for pid, x in J.items()), key=lambda r: r[0])
+    except (OSError, ValueError, KeyError):
+        pass
+    return f"<script>window.LAB_BUSCA = {json.dumps(idx, ensure_ascii=False, separators=(',', ':'))};</script>"
+
+
+BUSCA_JS = r"""
+<script>
+(() => {   // buscador de la cabecera: equipos y jugadores, sin tildes ni mayúsculas
+  const B = window.LAB_BUSCA || [], btn = document.getElementById("sb-b"), p = document.getElementById("sb-p"),
+        q = document.getElementById("sb-q"), r = document.getElementById("sb-r");
+  if (!btn || !p || !q || !r || !B.length) { if (btn) btn.hidden = true; return; }
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const N = B.map(x => norm(x[0]));
+  function pinta() {
+    const t = norm(q.value.trim());
+    if (t.length < 2) { r.innerHTML = "<li class='sb-n'>Escribe dos letras o más.</li>"; return; }
+    const a = [], b = [];
+    for (let i = 0; i < B.length; i++) { const k = N[i].indexOf(t); if (k < 0) continue; (k === 0 || N[i][k - 1] === " " ? a : b).push(B[i]); }
+    const xs = a.concat(b).slice(0, 8);
+    r.innerHTML = xs.length ? xs.map(x => `<li><a href="#${x[2]}">${x[3] ? `<i class="cr crx crx-${x[3]}" style="--s:22px" aria-hidden="true"></i>` : "<i class='sb-0'></i>"}<b>${esc(x[0])}</b><small>${esc(x[1])}</small></a></li>`).join("")
+      : "<li class='sb-n'>No hay ningún equipo ni jugador con ese nombre.</li>";
+  }
+  function abre(on) { p.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on) { q.value = ""; pinta(); q.focus(); } }
+  btn.addEventListener("click", () => abre(p.hidden));
+  q.addEventListener("input", pinta);
+  q.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") { abre(false); btn.focus(); }
+    if (ev.key === "Enter") { const a = r.querySelector("a"); if (a) a.click(); }
+  });
+  r.addEventListener("click", ev => { if (ev.target.closest("a")) abre(false); });
+  document.addEventListener("click", ev => { if (!p.hidden && !ev.target.closest(".appbar")) abre(false); });
+})();
+</script>"""
+
+
+def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
+    """Cabecera común: arriba las secciones del Laboratorio; debajo, si las hay, las pestañas de la sección
+    y, si se pide, el buscador de equipos y jugadores (ver BUSCA_JS)."""
     home = config.PANEL_URLS.get("h", "")
     icon = ('<svg class="brand-i" viewBox="0 0 26 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8">'
             '<rect x="1" y="1" width="24" height="18"/><line x1="13" y1="1" x2="13" y2="19"/><circle cx="13" cy="10" r="3.6"/>'
             '<rect x="1" y="6" width="3.6" height="8"/><rect x="21.4" y="6" width="3.6" height="8"/></g></svg>')
     brand = (f'<a class="brand" href="{e(home)}" target="_top">{icon}El<span>Laboratorio</span></a>' if home and current != "h"
              else f'<span class="brand">{icon}El<span>Laboratorio</span></span>')
-    sub = f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav></div></div>' if tabs else ""
+    lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
+            '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+            '<span>Buscar</span></button>') if buscar else ""
+    panel = ('<div class="sb-p" id="sb-p" hidden><div class="ab-in sb-in"><input type="search" id="sb-q" placeholder="Equipo o jugador" '
+             'aria-label="Buscar equipo o jugador" autocomplete="off"><ul id="sb-r"></ul></div></div>') if buscar else ""
+    sub = f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav>{lupa}</div></div>{panel}' if tabs else ""
     return (f'<header class="appbar"><div class="ab-top"><div class="ab-in">{brand}'
             f'<nav class="lg-switch" aria-label="Secciones del Laboratorio">{league_switch(current)}</nav></div></div>{sub}</header>')
 
@@ -1988,18 +2071,6 @@ def _leg_result(l: dict, info: pd.DataFrame, settled: dict):
     return settled[m_].get((l["market"], l["outcome"]))
 
 
-def apuestas_marca(mid: str, matches: pd.DataFrame) -> str:
-    """Para la lista de la jornada: cuántas de las recomendaciones del partido salieron («Apuestas 1 de 2»)."""
-    lv = _live_picks(matches)
-    if lv is None or lv.empty:
-        return ""
-    p = lv[es_recomendada(lv, recap.REC_DESDE) & (lv.match_id == mid) & lv.result.isin(["win", "lose"])]
-    if p.empty:
-        return ""
-    w, n = int((p.result == "win").sum()), len(p)
-    return f"<small class='fx-ap {'all' if w == n else ('none' if w == 0 else 'some')}'>Apuestas {w} de {n}</small>"
-
-
 def recomendacion_jugada_html(mid: str, home: str, away: str, matches: pd.DataFrame) -> str:
     """Las (como mucho dos) recomendaciones publicadas antes del partido, cada una con su resultado."""
     import json as _json
@@ -2309,11 +2380,11 @@ def _ticks(lo: float, hi: float, n: int = 5) -> list:
 
 
 def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: dict | None = None, zero: bool = True,
-             fmt=None, tips: list | None = None, escudos: bool = False) -> str:
+             fmt=None, tips: list | None = None, escudos: bool = False, w: int = 760) -> str:
     """Gráfico de líneas a escala: una sola escala, línea del cero, nombre de cada serie al final de su línea,
     leyenda y, al pasar el dedo o el ratón por una jornada, los valores de todas las series."""
     fmt = fmt or (lambda v: f"{v:,.0f}{unit}".replace(",", "."))
-    W, L, R, T, B = 760, 48, 118, 14, 30
+    W, L, R, T, B = w, 48, 118, 14, 30   # w menor = texto más grande cuando el gráfico va en media columna o en móvil
     ys = [y for v in series.values() for _, y in v] + ([0] if zero else [])
     lo, hi = min(ys), max(ys)
     if hi - lo < 1e-9:
@@ -2442,6 +2513,42 @@ def resultados_html(R, autopsy, det) -> str:
                         "que forman la combinada del partido. «Dif.» es la diferencia entre las que salieron y las que esperábamos.</p>"
                         "<div class='tbl-wrap'><table><thead><tr><th class='l'>Tipo</th><th>Total</th><th>Salieron</th><th>Esperadas</th>"
                         f"<th>Dif.</th></tr></thead><tbody>{tr_}</tbody></table></div>")
+        # jornada a jornada: las que salieron frente a las que esperábamos, acumulado, un gráfico por tipo
+        evol = ""
+        jor_ = pd.to_numeric(info.matchday, errors="coerce")
+        def _mid(x):
+            if isinstance(x.match_id, str) and x.match_id in info.index:
+                return x.match_id
+            try:
+                return _json.loads(x.legs)[0]["match_id"]
+            except Exception:
+                return None
+        ev = lv.assign(mid=[_mid(x) for x in lv.itertuples()])
+        ev = ev[ev.mid.isin(info.index)]
+        ev = ev.assign(md=ev.mid.map(jor_), fecha=ev.mid.map(info.date)).dropna(subset=["md"])
+        if not ev.empty:
+            orden = [int(j) for j in ev.groupby("md").fecha.min().sort_values().index]   # las jornadas, en el orden en que se jugaron
+            num = lambda v: f"{v:.1f}".rstrip("0").rstrip(".").replace(".", ",")
+            graf = ""
+            for t_ in recap.REC_TIPOS:
+                d = ev[ev.ptype == t_]
+                if d.empty:
+                    continue
+                nom = recap.REC_NOMBRE[t_]
+                sal, esp, cw, ce = [(0, 0.0)], [(0, 0.0)], 0.0, 0.0
+                for i, j in enumerate(orden, 1):
+                    g = d[d.md == j]
+                    cw += float((g.result == "win").sum()); ce += float(g.prob.sum())
+                    sal.append((i, cw)); esp.append((i, ce))
+                graf += (f"<div class='ev-c'><h4>{e(nom)}</h4>"
+                         + line_svg({"Salieron": sal, "Esperadas": esp}, ["Inicio"] + [f"J{j}" for j in orden], "", 220,
+                                    {"Salieron": PALETTE.get(nom, "#2563b8"), "Esperadas": "#7b8794"}, fmt=num,
+                                    tips=["Antes de empezar"] + [f"Tras la jornada {j}" for j in orden], w=500) + "</div>")
+            if graf:
+                evol = ("<h3 class='an-h' id='int-evol'>Jornada a jornada</h3><p class='lead2'>Apuestas que han salido, sumadas jornada a jornada, "
+                        "frente a las que esperábamos según su probabilidad. Si la línea de color va por encima de la gris, vamos mejor de lo previsto. "
+                        "Un aplazado cuenta en la jornada a la que pertenece.</p>"
+                        f"<div class='ev-g'>{graf}</div>")
         # combinadas del partido falladas: ¿por una sola selección? ¿de qué tipo?
         comb = lv[(lv.ptype == "partido2") & (lv.result == "lose")]
         una, n_una = {}, 0
@@ -2468,7 +2575,7 @@ def resultados_html(R, autopsy, det) -> str:
 <b>con más cuota</b> (combinada del partido, 2,00-2,50). Contamos desde el 1 de diciembre, cuando cambiamos a este criterio{"; en el panel de Segunda se enseñan desde el 6 de diciembre" if config.SEGUNDA else ""}. Aún son
 pocas y pesa mucho la suerte.</p>
 <div class="np-box big4">{tiles}</div>{lista}
-<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>{por_tipo}</section>""")
+<div class="tbl-wrap"><table><thead><tr><th class="l">Tipo</th><th>Apuestas</th><th>Acertadas (esperábamos)</th><th>Cuota media</th><th>Ganancia (unidades)</th></tr></thead><tbody>{rows}</tbody></table></div>{evol}{por_tipo}</section>""")
     if lv.empty:
         out.append("""<section><div class="sub-h"><h2>Desde que publicamos</h2></div>
 <p class="lead2">El 1 de diciembre cambiamos el criterio: ahora recomendamos como mucho dos apuestas por partido, <b>la recomendada</b>
@@ -3745,29 +3852,23 @@ def best_bet(match_ids: list) -> dict | None:
 
 
 def _porque_apuesta(market: str, outcome: str, h: str, a: str, cm) -> str:
-    """Una frase con el motivo de una apuesta, a partir de las probabilidades del partido (sin el % de acierto de la
-    apuesta, que se dice con palabras)."""
+    """Una frase corta con el motivo de la apuesta de la jornada (el usuario no quiere más explicación, 6/12/2026)."""
     if cm is None or not len(cm):
         return ""
     d = {(m, o): v for m, o, v in zip(cm.market, cm.outcome, cm.prob)}
     p1, px, p2 = (float(d.get(("1X2", k), np.nan)) for k in ("1", "X", "2"))
-    el, El = nombres.el, (lambda t: nombres.el(t, True))
+    El = lambda t: nombres.el(t, True)
     fam = market.split("_")[0] if not market.startswith(("L_TOT", "V_TOT")) else "TOT"
     if market in ("1X2", "DOBLE", "DNB", "MARGEN") or fam in ("HCP", "GANA", "WTN", "CS"):
         if p1 != p1:
             return ""
-        fav, otro, pf, po = (h, a, p1, p2) if p1 >= p2 else (a, h, p2, p1)
-        base = f"{El(fav)} parte como favorito: gana en el {100 * pf:.0f}\u00a0% de nuestras simulaciones y {el(otro)}, en el {100 * po:.0f}\u00a0%."
-        if market == "DNB":
-            return base + " Si hay empate, se devuelve lo apostado."
-        if market == "DOBLE":
-            return base + " Con el empate también a favor, solo se pierde si gana el otro."
-        return base
+        fav, pf = (h, p1) if p1 >= p2 else (a, p2)
+        return f"{El(fav)} gana en el {100 * pf:.0f}\u00a0% de nuestras simulaciones."
     z = cm[cm.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cm.outcome == "menos")].set_index("market")
     col = "prob_raw" if "prob_raw" in cm.columns else "prob"
     if fam in ("TOT", "BTTS", "H1", "H2", "EXACTOS", "PAR") and {"L_TOT0.5", "V_TOT0.5"} <= set(z.index):
         lh, la = (-np.log(max(float(z.loc[k, col]), 1e-9)) for k in ("L_TOT0.5", "V_TOT0.5"))
-        return f"Se esperan {lh + la:.1f} goles: {lh:.1f} {nombres.del_(h)} y {la:.1f} {nombres.del_(a)}."
+        return f"Se esperan {lh + la:.1f} goles.".replace(".", ",", 1)
     return ""
 
 
@@ -4027,6 +4128,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
         blocks.append(f"""<div class="jd" data-jd="{m}"{'' if m == default else ' hidden'}>
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
+  {cinco_lineas_html(m)}
   {days}
   {jornada_summary(m, J, R)}
 </div>""")
@@ -4887,7 +4989,6 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
             {"ko": ko_es[r.match_id], "html": fx_row(sid, f"{ko_es[r.match_id]:%H:%M}", r.home, r.away,
                                                    tuple(d["pred_1x2"]) if d else None, r.date,
                                                    score=(int(r.fthg), int(r.ftag)) if r.played else None,
-                                                   extra=apuestas_marca(r.match_id, matches) if r.played else "",
                                                    ko=ko_es[r.match_id]),
              "info": {"home": r.home, "away": r.away, "p": tuple(d["pred_1x2"]) if d else None, "mid": r.match_id, "sid": sid,
                       "ko": ko_es[r.match_id], "score": (int(r.fthg), int(r.ftag)) if r.played else None}})
@@ -5736,7 +5837,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
-{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''))}
+{appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''), buscar=True)}
 <div class="wrap">
 <div id="inicio">
 
@@ -5803,7 +5904,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + jugadores.VISOR_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + busca_data_js(matches) + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"

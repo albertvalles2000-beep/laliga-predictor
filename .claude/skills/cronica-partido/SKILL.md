@@ -83,6 +83,24 @@ Sin inventar datos: si falta algo, no se rellena.
 - Lección al cuaderno solo si es útil y accionable, y si el fallo fue de razonamiento y no de azar:
   `python -m futbol [--liga 2] leccion "<lección concreta>" --partido "<Local - Visitante>"`.
 
+## 4 bis. «La jornada en cinco líneas» (cuando se cierra una jornada)
+
+Después de guardar las crónicas, en el post partido y en la actualización:
+`python -m futbol [--liga 2] jornada-resumen falta`. Si dice «NADA», no hay nada que hacer. Si dice que una jornada
+está cerrada y sin resumen (todos sus partidos jugados y con crónica, salvo los aplazados):
+
+1. Un agente redactor saca el paquete (`jornada-resumen paquete --jornada N`) y escribe `{"lineas": [...]}`: cinco
+   líneas (de tres a cinco), una frase cada una, 240 caracteres como mucho. La primera, el balance (lecturas
+   acertadas, parciales y erradas); las demás, patrones que se repiten en varios partidos, con al menos una de lo que
+   salió bien y una de lo que salió mal. Solo hechos del paquete. Ni apuestas, ni combinadas, ni cuotas.
+2. Un agente NUEVO, que no lo ha escrito, comprueba cada afirmación y cada recuento contra el paquete y deja el
+   veredicto con el formato de siempre (`{"afirmaciones": [{texto, tipo, estado, fuente, correccion}]}`).
+3. `jornada-resumen revision <resumen.json> <veredicto.json> --jornada N` y, si sale limpia,
+   `jornada-resumen guardar <resumen.json> --jornada N`. No guarda sin una revisión limpia del texto exacto; si el
+   revisor encuentra algo, se corrige y se revisa otra vez.
+
+Se enseña en la Portada (el último de cada liga) y en la pestaña Jornada de esa jornada. Va en `data/[segunda/]jornadas/`.
+
 ## 5. Lo que no se hace nunca
 
 - Escribir la crónica de un partido sin el resumen definitivo (si parece de mitad de partido, se vuelve a ingerir).
