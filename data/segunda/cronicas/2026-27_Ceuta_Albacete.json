@@ -1,0 +1,22 @@
+{
+  "cronica": "**Previsión:** El Albacete era el signo más probable con un 42 %, por un 33 % del Ceuta y un 25 % del empate. Se esperaba a un Ceuta con el balón y más remates, a un Albacete replegado que saliera rápido en busca de Álex Rubio y un partido con goles, porque el 0-0 rondaba el 5 %.\n\n**Resultado:** 0-0 en el Alfonso Murube, con las mejores ocasiones para el Albacete y Pedro López como figura. El portero del Ceuta paró los siete tiros a puerta del rival, que remató 13 veces por 7 y tuvo el 55,5 % del balón. La primera parte fue del Albacete. Pedro López le sacó un tiro a Agus Medina hacia el minuto 20, paró después una falta de Roberto González y el remate siguiente de Vallejo, y detuvo otra falta de Medina hacia el 30. En el 36, Roberto González se quedó solo ante él y la echó fuera. El Ceuta no remató hasta poco antes del descanso, con un cabezazo alto de Lapeña. Lobera cambió en el descanso a sus dos extremos, Sevikyan y Cedric, los dos con amarilla, por Camacho y Anuar, y el Ceuta llegó más. Anuar obligó a Mariño a su única parada en el 67 y Sadik cabeceó junto al poste en el 72. Rubio entró en el 60 y Pedro López le sacó otro tiro en el 70. Hubo seis amarillas, tres por equipo, y ninguna expulsión. El Ceuta dejó su portería a cero por primera vez en la temporada y cortó una racha de ocho derrotas seguidas en Liga.\n\n**Comparación:** El partido no se pareció al previsto. El Albacete no cedió la pelota y mandó en la primera parte, y el Ceuta, que debía poner el balón y el volumen, se quedó en el 44,5 % de posesión y en siete remates cuando se le esperaban unos 17. El marcador no lo explica, porque nadie fue por delante. El Albacete jugó con un 3-4-2-1 y, según Lobera, con marcas casi al hombre. Con ese dibujo ya había pasado del 50 % de posesión ante el Celta B y en Burgos, aunque su media rondaba el 44 %. Al Ceuta le costó salir con el balón: acertó el 73 % de sus pases cuando suele rondar el 82 %, y le faltó Escobar, lesionado y su delantero con más remates por partido. Lobera añadió que la prórroga de Copa del miércoles pesó en el tramo final. La previa recogía entre sus riesgos un Ceuta con menos pelota y menos remates, pero lo ligaba a un repliegue local y llegó por la iniciativa del Albacete. Rubio, la referencia prevista del ataque visitante, fue suplente por segundo partido de Liga seguido. Sí se cumplió que las ocasiones buenas fueran del Albacete, que remató 13 veces, justo el tope previsto. También salieron los cinco córners del Ceuta y las seis tarjetas, con el mínimo en cinco en los dos casos. El gol del Albacete, que se daba con un 77 %, no llegó por las siete paradas de Pedro López y el mano a mano fallado, azar normal. Roberto González recibió una falta en sus 60 minutos y se esperaban al menos dos, sin más datos que lo expliquen. En la quiniela salió la X, el signo menos probable de los tres con un 25 %. El 2 era el más probable, con un 42 %, y no salió porque el Albacete no convirtió ninguno de sus siete tiros a puerta.",
+  "veredicto": "errada",
+  "acertamos": [
+    "Las ocasiones buenas fueron del Albacete: siete tiros a puerta y un mano a mano",
+    "El Albacete remató 13 veces (tope previsto, 13)",
+    "El Ceuta sacó 5 córners (se esperaban al menos 5)",
+    "Hubo 6 tarjetas (se esperaban al menos 5)"
+  ],
+  "fallamos": [
+    "Posesión del Ceuta: 44,5 % (se esperaba en torno al 56 % y al menos el 48 %)",
+    "Remates del Ceuta: 7, con uno a puerta (se esperaban unos 17 y al menos 14)",
+    "El Ceuta no remató más que el Albacete: 7 por 13",
+    "El Albacete no marcó (se daba con un 77 %): Pedro López hizo siete paradas",
+    "Roberto González recibió una falta (se esperaban al menos dos)",
+    "El 0-0 rondaba el 5 % y la X era el signo menos probable (25 %)"
+  ],
+  "revision": "0e8b7e6a5db3b8adc4fd5e3432053d087da82ebb18987ab2eeba29add83bf372",
+  "match_id": "2026-27_Ceuta_Albacete",
+  "created_at": "2026-12-06T22:39:06.776416+00:00",
+  "sha256": "28c5b8cc50deef4d6d7468d7664c1b2898ce338975ddbdbd453d57ead2632fa9"
+}

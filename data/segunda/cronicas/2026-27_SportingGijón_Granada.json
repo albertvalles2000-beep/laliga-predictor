@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Sporting era favorito corto, con un 46 % por el 29 % del Granada y un 25 % para el empate. Se esperaba el balón repartido, más remates y córners del Sporting y un Granada con menos llegadas pero más puntería, con goles en las dos porterías. Un 0-0 era muy improbable, con un 5 %.\n\n**Resultado:** 0-0 en El Molinón. El Sporting remató 19 veces por 4 del Granada, que no tiró a puerta, y Alberto Flores hizo seis paradas. La ocasión más clara llegó en el 25': Jorge Sáenz estrelló un disparo lejano en el larguero y el portero le sacó el rechace a Sarco. Poco después desvió a córner un tiro lejano de Gaspar Campos. El Granada solo se acercó con una falta de Gumbau que salió junto al poste antes del descanso. En la segunda parte Pablo Vázquez cabeceó fuera una falta lateral y la defensa del Granada bloqueó los remates del último cuarto de hora. Larcamón fue expulsado por protestar en el 53'. Guillamón, que había entrado en el 54', vio la roja directa en el 90+5 por una entrada, tras la revisión del VAR. El Sporting sacó 9 córners por 2 del Granada y suma cinco jornadas de Liga sin ganar.\n\n**Comparación:** El Sporting llevó el peso del partido como se esperaba, pero faltaron los goles y el Granada apenas atacó. Pacheta planteó un partido de orden defensivo, su equipo se replegó cerca de su área y se quedó en 4 remates con 11,5 esperados. Se cumplió el reparto del balón, con un 53 % para el Sporting cuando se preveía un 52 %. También el volumen local, por encima de lo esperado en remates y en córners, los pocos córners del Granada y los tres tiros de Otero, ninguno a puerta. No se cumplió que marcaran los dos, que tenía un 58 %, y la puntería del Granada no pudo aparecer sin un solo tiro entre los tres palos. La previa avisaba de dos riesgos y los dos pesaron: un Granada más replegado sin Alcaraz dejaría menos goles, y el volumen del Sporting no serviría si seguía sin afinar. El Sporting no ganó porque no convirtió ninguno de sus seis tiros a puerta, entre las paradas de Alberto Flores y el larguero. La roja a Guillamón llegó en el 90+5 y no cambió nada. En la quiniela salió la X, el signo menos probable de los tres con un 25 %: el favorito llegó mucho sin marcar y el Granada jugó a conservar el punto.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Balón repartido: 53 % para el Sporting, con un 52 % previsto",
+    "El Sporting remató más que el Granada: 19 tiros por 4",
+    "Córners: 9 del Sporting y 2 del Granada",
+    "Otero remató tres veces"
+  ],
+  "fallamos": [
+    "El Granada remató 4 veces, lejos de las 11,5 esperadas",
+    "No marcaron los dos: el Granada no tiró a puerta",
+    "El Sporting, favorito con un 46 %, no ganó",
+    "El 0-0 tenía un 5 %"
+  ],
+  "revision": "9cce1fe795de0995faeb8efa943eeffcdd4e8c9be731e4059b418fd0bcbfe581",
+  "match_id": "2026-27_SportingGijón_Granada",
+  "created_at": "2026-12-06T22:38:54.355820+00:00",
+  "sha256": "3071f739b7baa426c9695d7c31fd55ab6ea0da7e83823d523f44355d69e8e384"
+}

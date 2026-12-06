@@ -1,0 +1,387 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Albacete era el signo más probable con un 42 %, por un 33 % del Ceuta y un 25 % del empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Ceuta 33 % · empate 25 % · Albacete 42 %"
+    },
+    {
+      "texto": "Se esperaba a un Ceuta con el balón y más remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Ceuta tendrá el balón y rematará más»; lectura: posesión ~56 %, tiros ~17,1 por ~11,6"
+    },
+    {
+      "texto": "Se esperaba a un Albacete replegado que saliera rápido en busca de Álex Rubio",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Albacete le dejará la pelota, saldrá rápido y buscará a Álex Rubio»"
+    },
+    {
+      "texto": "Se esperaba un partido con goles, porque el 0-0 rondaba el 5 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Un 0-0 es muy improbable»; dossier del motor, guion: «Sin goles (5 %)»"
+    },
+    {
+      "texto": "0-0 en el Alfonso Murube",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-0 (descanso 0-0); Mundo Deportivo: empate sin goles en el Alfonso Murube"
+    },
+    {
+      "texto": "Las mejores ocasiones fueron para el Albacete",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, entradilla: el Albacete «dispuso de las mejores ocasiones»"
+    },
+    {
+      "texto": "Pedro López fue la figura",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: el mejor jugador del Ceuta fue el portero, con siete intervenciones"
+    },
+    {
+      "texto": "El portero del Ceuta paró los siete tiros a puerta del rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta del Albacete 7, paradas del Ceuta 7, 0 goles"
+    },
+    {
+      "texto": "El Albacete remató 13 veces por 7 del Ceuta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 7 / 13"
+    },
+    {
+      "texto": "El Albacete tuvo el 55,5 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1: posesión local real 44,5 (estadística oficial: 44 %); 100 − 44,5 = 55,5"
+    },
+    {
+      "texto": "La primera parte fue del Albacete",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: el Albacete fue mejor en la primera mitad, «clara superioridad visitante» al descanso"
+    },
+    {
+      "texto": "Pedro López le sacó un tiro a Agus Medina hacia el minuto 20",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo «El Ceuta se queda con la miel en los labios»: minuto 20; AS: minuto 21"
+    },
+    {
+      "texto": "Pedro López paró después una falta de Roberto González y el remate siguiente de Vallejo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta» y Mundo Deportivo «El Ceuta se queda con la miel en los labios»: doble intervención ante Rober González (falta) y Vallejo"
+    },
+    {
+      "texto": "Pedro López detuvo otra falta de Medina hacia el 30",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo «El Ceuta se queda con la miel en los labios»: minuto 30; AS: minuto 31"
+    },
+    {
+      "texto": "En el 36, Roberto González se quedó solo ante el portero y la echó fuera",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta» y Mundo Deportivo «El Ceuta se queda con la miel en los labios»: mano a mano de Rober en el 36, fuera"
+    },
+    {
+      "texto": "El Ceuta no remató hasta poco antes del descanso, con un cabezazo alto de Lapeña",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: primer remate del Ceuta en el 39, cabezazo alto de Lapeña (Mundo Deportivo: minuto 38)"
+    },
+    {
+      "texto": "Lobera cambió en el descanso a sus dos extremos, Sevikyan y Cedric, por Camacho y Anuar",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 45' Camacho por Sevikyan y Anuar por Cedric Teguia; AS: «Lobera cambió a sus extremos»"
+    },
+    {
+      "texto": "Sevikyan y Cedric tenían amarilla",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: amarilla a Sevikyan en el 31' y a Cedric Teguia en el 45'+1'"
+    },
+    {
+      "texto": "Tras los cambios el Ceuta llegó más",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo «El Ceuta se queda con la miel en los labios»: los cambios dieron otro aire y el Ceuta se acercó más al área visitante"
+    },
+    {
+      "texto": "Anuar obligó a Mariño a su única parada en el 67",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: primera intervención de Mariño en el 67 a remate de Anuar; estadística oficial: 1 parada del Albacete (Mundo Deportivo atribuye la acción a Sadik; se sigue a AS, que detalla que Anuar se adelantó a Sadik)"
+    },
+    {
+      "texto": "Sadik cabeceó junto al poste en el 72",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: 72', Sadik cabeceó fuera rozando el poste"
+    },
+    {
+      "texto": "Rubio entró en el 60",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 60' Álex Rubio por Roberto González"
+    },
+    {
+      "texto": "Pedro López le sacó otro tiro a Rubio en el 70",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo «El Ceuta se queda con la miel en los labios»: Pedro López salvó en el 70 ante Rubio; AS lo sitúa tras el cambio de Bodiger (70')"
+    },
+    {
+      "texto": "Hubo seis amarillas, tres por equipo, y ninguna expulsión",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 3 / 3, rojas 0 / 0; cronología: seis amarillas"
+    },
+    {
+      "texto": "El Ceuta dejó su portería a cero por primera vez en la temporada",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo «El Ceuta se queda con la miel en los labios» y AS, rueda de prensa de Lobera: primera portería a cero de la temporada; base de datos: encajó en las 16 jornadas anteriores"
+    },
+    {
+      "texto": "El Ceuta cortó una racha de ocho derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa (La actualidad): ocho derrotas seguidas en Liga; base de datos: derrotas de la jornada 9 a la 16"
+    },
+    {
+      "texto": "El partido no se pareció al previsto",
+      "tipo": "tesis",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en posesión y remates del Ceuta, fallados en tesis y lectura"
+    },
+    {
+      "texto": "El Albacete no cedió la pelota y mandó en la primera parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Posesión del Albacete 55,5 %; AS: el Albacete se hizo con el mando en la primera mitad"
+    },
+    {
+      "texto": "El Ceuta se quedó en el 44,5 % de posesión y en siete remates cuando se le esperaban unos 17",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2: real 44,5 y 7; lectura: tiros del Ceuta ~17,1"
+    },
+    {
+      "texto": "El marcador no lo explica, porque nadie fue por delante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "0-0 al descanso y al final"
+    },
+    {
+      "texto": "El Albacete jugó con un 3-4-2-1",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Sistemas: 4-3-3 / 3-4-2-1"
+    },
+    {
+      "texto": "Según Lobera, el Albacete jugó con marcas casi al hombre",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS, rueda de prensa de Lobera: un Albacete que «prácticamente te juega hombre a hombre»"
+    },
+    {
+      "texto": "Con ese dibujo el Albacete ya había pasado del 50 % de posesión ante el Celta B y en Burgos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (team_box): Albacete 3-4-2-1 ante el Celta B (50,7 %) y en Burgos (60,2 %)"
+    },
+    {
+      "texto": "La media de posesión del Albacete rondaba el 44 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión propia del Albacete 44,6 %; previa: 43 % en sus últimos partidos"
+    },
+    {
+      "texto": "Al Ceuta le costó salir con el balón",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en la precisión de pase"
+    },
+    {
+      "texto": "El Ceuta acertó el 73 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 240 pases buenos de 327 = 73,4 %"
+    },
+    {
+      "texto": "El Ceuta suele rondar el 82 % de acierto en el pase",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura del motor: precisión de pase del Ceuta 82 % (pass_acc 0,831)"
+    },
+    {
+      "texto": "Al Ceuta le faltó Escobar, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS «El Albacete suma, el Ceuta resta»: «Jordi Escobar se ha roto»; no está en el once ni en el banquillo"
+    },
+    {
+      "texto": "Escobar es el delantero del Ceuta con más remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave del Ceuta: Jordi Escobar 2,84 tiros por 90', el primero de la lista de amenaza"
+    },
+    {
+      "texto": "Lobera añadió que la prórroga de Copa del miércoles pesó en el tramo final",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS, rueda de prensa de Lobera: «nos ha pasado factura el partido de Copa», cansancio en la parte final tras 120 minutos; previa: Copa el miércoles con prórroga"
+    },
+    {
+      "texto": "La previa recogía entre sus riesgos un Ceuta con menos pelota y menos remates, ligado a un repliegue local",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Un cambio de plan del Ceuta… un Ceuta más replegado tendría menos pelota y menos remates»"
+    },
+    {
+      "texto": "Ese escenario llegó por la iniciativa del Albacete",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; se apoya en la posesión del Albacete (55,5 %) y su dominio de la primera parte"
+    },
+    {
+      "texto": "Rubio era la referencia prevista del ataque visitante",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Rubio… es la referencia del Albacete en el remate»"
+    },
+    {
+      "texto": "Rubio fue suplente por segundo partido de Liga seguido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Banquillo del Albacete (ESPN); base de datos: suplente también ante el Tenerife en la jornada 16 y titular en Burgos en la 15"
+    },
+    {
+      "texto": "Se cumplió que las ocasiones buenas fueran del Albacete",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «el Albacete, las ocasiones buenas»; AS: mejores ocasiones para el Albacete; tiros a puerta 1 / 7"
+    },
+    {
+      "texto": "El Albacete remató 13 veces, justo el tope previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: tiros_visitante <= 13, real 13"
+    },
+    {
+      "texto": "Salieron los cinco córners del Ceuta y las seis tarjetas, con el mínimo en cinco en los dos casos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] corners_local >= 5, real 5; tesis 6 [acierto] tarjetas_total >= 5, real 6"
+    },
+    {
+      "texto": "El gol del Albacete se daba con un 77 % y no llegó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]: goles_visitante >= 1, confianza 0,77, real 0"
+    },
+    {
+      "texto": "No llegó por las siete paradas de Pedro López y el mano a mano fallado, azar normal",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; los hechos (7 paradas, mano a mano del 36') están confirmados"
+    },
+    {
+      "texto": "Roberto González recibió una falta en sus 60 minutos y se esperaban al menos dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: real 1; cronología: sustituido en el 60'"
+    },
+    {
+      "texto": "Sin más datos que expliquen las pocas faltas recibidas por Roberto González",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Reconocimiento de que no hay explicación; no es un hecho comprobable"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo menos probable de los tres con un 25 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 0-0; probabilidades publicadas: empate 25 %"
+    },
+    {
+      "texto": "El 2 era el más probable, con un 42 %, y no salió porque el Albacete no convirtió ninguno de sus siete tiros a puerta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Albacete 42 %; estadística: 7 tiros a puerta, 0 goles"
+    },
+    {
+      "texto": "Acertamos: las ocasiones buenas fueron del Albacete: siete tiros a puerta y un mano a mano",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «el Albacete, las ocasiones buenas»; estadística: 7 a puerta; AS y Mundo Deportivo: mano a mano de Rober en el 36'"
+    },
+    {
+      "texto": "Acertamos: el Albacete remató 13 veces (tope previsto, 13)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]"
+    },
+    {
+      "texto": "Acertamos: el Ceuta sacó 5 córners (se esperaban al menos 5)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]; estadística: córners 5 / 2"
+    },
+    {
+      "texto": "Acertamos: hubo 6 tarjetas (se esperaban al menos 5)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]"
+    },
+    {
+      "texto": "Fallamos: posesión del Ceuta 44,5 % (se esperaba en torno al 56 % y al menos el 48 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo]: >= 48, real 44,5; lectura: ~56 %, ✗"
+    },
+    {
+      "texto": "Fallamos: remates del Ceuta 7, con uno a puerta (se esperaban unos 17 y al menos 14)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: >= 14, real 7; lectura ~17,1 ✗; estadística: a puerta 1"
+    },
+    {
+      "texto": "Fallamos: el Ceuta no remató más que el Albacete: 7 por 13",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ «Ceuta tira tanto o más que Albacete», real 7-13"
+    },
+    {
+      "texto": "Fallamos: el Albacete no marcó (se daba con un 77 %): Pedro López hizo siete paradas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo]; estadística: paradas 7 / 1"
+    },
+    {
+      "texto": "Fallamos: Roberto González recibió una falta (se esperaban al menos dos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: real 1"
+    },
+    {
+      "texto": "Fallamos: el 0-0 rondaba el 5 % y la X era el signo menos probable (25 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier: «Sin goles (5 %)»; probabilidades publicadas: empate 25 %"
+    }
+  ],
+  "resumen": "63 afirmaciones: 58 comprobadas, 5 de opinión, ninguna falsa ni sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Ceuta_Albacete",
+  "clase": "cronica",
+  "huella": "0e8b7e6a5db3b8adc4fd5e3432053d087da82ebb18987ab2eeba29add83bf372",
+  "hecha": "2026-12-06T22:39:05.322060+00:00"
+}
