@@ -103,6 +103,11 @@ def shot_features(txt: str, t: str) -> dict:
     zone = next((z for k, z in ZONES if k in s), "otra")
     if "penalty" in t.lower() or "penalty" in s and "box" not in s:
         zone = "penalti"
+    # los goles de falta directa vienen sin zona («from a free kick with a right footed shot to the top left corner») y
+    # las faltas falladas con ella («from outside the box ... from a direct free kick»): sin esto la zona «otra» era
+    # casi toda goles y cada gol de falta valía un xG cercano a 1
+    if zone == "otra" and "from a free kick" in s:
+        zone = "fuera_area"
     if "with a cross" in s:
         assist = "centro"
     elif "through ball" in s:
@@ -119,11 +124,14 @@ def shot_features(txt: str, t: str) -> dict:
         assist = "pase"
     else:
         assist = "sin_asistencia"
+    # La situación sale del texto y no de la asistencia: «with a cross following a set piece situation» es balón
+    # parado aunque la asistencia sea un centro (antes se iba a «juego»: 1.597 tiros de Primera, un 12 % del canal), y
+    # «to the bottom left corner ... Goal awarded following VAR Review» no es un córner (64 goles).
     if "fast break" in s:
         situation = "contraataque"
-    elif assist in ("corner",) or "corner" in s and "following" in s:
+    elif "following a corner" in s or "from a corner" in s:
         situation = "corner"
-    elif assist == "balon_parado" or "direct free kick" in s:
+    elif "following a set piece" in s or "set piece situation" in s or "free kick" in s:
         situation = "balon_parado"
     elif zone == "penalti":
         situation = "penalti"
@@ -131,7 +139,7 @@ def shot_features(txt: str, t: str) -> dict:
         situation = "juego"
     outcome = ("gol" if ("Goal" in t or "Penalty - Scored" in t) and "Own" not in t else
                "puerta" if "On Target" in t or "Saved" in t else "bloqueado" if "Blocked" in t else
-               "palo" if "Woodwork" in t or "post" in s or "bar" in s and "hits" in s else "fuera")
+               "palo" if "Woodwork" in t or "hits the" in s and ("post" in s or "bar" in s) else "fuera")
     lado = "izq" if "left side" in s or "left wing" in s else ("der" if "right side" in s or "right wing" in s else "centro")
     return {"cuerpo": body, "zona": zone, "asistencia": assist, "situacion": situation, "resultado": outcome, "lado": lado}
 
@@ -167,7 +175,10 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
             side = "home" if team == r.home else ("away" if team == r.away else None)
             mn = _minute(p)
             state = (gh - ga) if side == "home" else (ga - gh) if side == "away" else 0
-            is_shot = ("Shot" in t or "Goal" in t or ("Penalty" in t and "Awarded" not in t)) and "Own Goal" not in t
+            # las jugadas «VAR - Goal Awarded / Not Awarded» son la decisión, no un tiro ni otro gol: hasta 2021-22 la
+            # narración las trae además del gol y contarlas daba un tiro y un gol de más (157 partidos de Primera)
+            var = t.startswith("VAR")
+            is_shot = ("Shot" in t or "Goal" in t or ("Penalty" in t and "Awarded" not in t)) and "Own Goal" not in t and not var
             if is_shot and side:
                 f = shot_features(p["txt"], t)
                 shots.append({"match_id": mid, "season": r.season, "team": team, "side": side,
@@ -190,7 +201,7 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
                 if side:
                     evs.append({"match_id": mid, "season": r.season, "team": team, "side": side, "tipo": t, "detalle": det,
                                 "minuto": mn, "estado": max(-3, min(3, state)), "x": p["x"], "y": p["y"]})
-            if ("Goal" in t or "Penalty - Scored" in t) and side:
+            if ("Goal" in t or "Penalty - Scored" in t) and side and not var:
                 own = "Own Goal" in t
                 # gol en propia: el texto dice «Own Goal by X, Equipo»; suma al rival de ese equipo
                 scorer_side = ({"home": "away", "away": "home"}[side] if own and OWN_TEAM_IS_PLAYER else side)

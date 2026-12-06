@@ -946,7 +946,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 9   # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas
+LECTURA_VERSION = 10  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (10: tiros a balón parado, VAR y goles de falta bien clasificados, 6/12/2026)
 
 
 def _tipo(p: dict, L: dict) -> str:
