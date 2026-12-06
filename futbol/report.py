@@ -3580,9 +3580,10 @@ def plan_html(doc: dict | None, an, home: str, away: str) -> str:
     body = ""
     if doc and doc.get("previa"):
         S = _sections(doc["previa"])
-        intro = " ".join(S.get("planteamiento esperado", [])[:2])
+        # las previas nuevas llaman a estos apartados «La lectura en tres frases» y «Dónde se decide»
+        intro = " ".join((S.get("planteamiento esperado") or S.get("la lectura en tres frases") or [])[:2])
         claves = []
-        for l in S.get("claves", [])[:3]:
+        for l in (S.get("claves") or S.get("dónde se decide") or [])[:3]:
             m_ = _re.search(r"\*\*(.+?)\*\*\s*(.*)", l)
             if m_:
                 first = _re.split(r"(?<=[.!?])\s", m_.group(2).strip(), maxsplit=1)[0]
@@ -3597,7 +3598,8 @@ def plan_html(doc: dict | None, an, home: str, away: str) -> str:
         ph, pa = sh.get("possessionPct"), sa.get("possessionPct")
         if ph and pa:
             quien = home if ph > pa else away
-            body = (f"<p>El {e(quien)} es el que más suele tener el balón ({max(ph, pa):.0f} % de media frente a {min(ph, pa):.0f} %). "
+            from . import nombres as _nm
+            body = (f"<p>{e(_nm.el(quien, True))} es el que más suele tener el balón ({max(ph, pa):.0f} % de media frente a {min(ph, pa):.0f} %). "
                     f"La previa del analista se publica antes del partido.</p>")
     return f"<div class='panel plan'><h3>El planteamiento</h3>{body or '<p class=note>La previa se publica antes del partido.</p>'}</div>"
 
