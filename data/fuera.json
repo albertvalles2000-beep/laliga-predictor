@@ -1569,6 +1569,65 @@
     "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
    ],
    "registrado": "2026-12-06T22:39:15+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+   "partido": "Atlético de Madrid - Real Betis",
+   "fecha": "2026-12-06",
+   "marcador": "5-6",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Betis marcó 6 goles con 13 tiros y 9 a puerta, con ocasiones que valían 1,7 goles esperados por 2,9 del Atlético. Remontó el 2-0 con cuatro goles entre el 39' y el 55' (tres en nueve minutos tras el descanso), empató a cinco en el 86' y ganó en el 90'+9' con una contra de Abde después de un córner del Atlético. Con 2-1 se anuló un gol a Kang-in Lee por fuera de juego (45'+1').",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/atletico-de-madrid-betis-hoy-en-directo-ultima-hora-de-laliga-ea-sports-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-06T22:42:17+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+   "partido": "Atlético de Madrid - Real Betis",
+   "fecha": "2026-12-06",
+   "marcador": "5-6",
+   "clave": "tesis|1",
+   "categoria": "azar",
+   "causa": "El Atlético remató una sola vez de cabeza (Pubill, 69', fuera tras un córner) pese a sacar 8 córners y poner 16 centros, de los que 4 encontraron compañero. Se esperaban 2,5 cabezazos y la tesis falló por uno. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-06T22:42:18+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+   "partido": "Atlético de Madrid - Real Betis",
+   "fecha": "2026-12-06",
+   "marcador": "5-6",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "La misma causa que el resultado: el Atlético ganaba 2-0 en el 31' y 5-4 en el 81' (penalti de Grimaldo, repetido tras una parada de Valles) y perdió 5-6. El Betis marcó 6 goles con 9 tiros a puerta y 1,7 goles esperados; Parrott empató en el 86' y Abde decidió a la contra en el 90'+9'. Atlético 15 tiros y 61 % de posesión, Betis 13 tiros.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/laliga/20261206/1004258132/atletico-madrid-real-betis-directo-laliga-ea-sports-ext-pau.html"
+   ],
+   "registrado": "2026-12-06T22:42:20+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Osasuna_Elche",
+   "partido": "Osasuna - Elche",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Osasuna tira tanto o más que Elche",
+   "categoria": "marcador",
+   "causa": "Osasuna marcó en el minuto 3 y el 2-0 llegó de penalti en el 50. Al descanso iban 5 tiros por 5; después del 2-0 el Elche hizo 10 y Osasuna 5 (total 11-15).",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261206/1004259861/osasuna.html",
+    "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
+   ],
+   "registrado": "2026-12-06T22:42:39+00:00"
   }
  ]
 }

@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Atlético era favorito, con un 57 % de opciones de ganar, en un partido que debía jugarse cerca del área del Betis: balón rojiblanco en torno al 54 %, unos 17 tiros locales por 12 visitantes y casi siete córners del Atlético. El Betis iba a buscar la contra y el disparo lejano, y si el Atlético marcaba primero (64 %) lo normal era que lo cerrase.\n\n**Resultado:** El Betis ganó 5-6 en el Metropolitano con un gol de Abde a la contra en el 90'+9', en un partido en el que el marcador cambió de dueño tres veces. El Atlético ganaba 2-0 a la media hora, el Betis marcó cuatro goles seguidos entre el 39' y el 55' y el Atlético llegó a ponerse 5-4 en el 81' antes de encajar los dos últimos. Marcaron Pubill (6', tras un córner) y Giuliano (31') para el 2-0; Isco (39'), Abde (46', a la contra a los pocos segundos de la reanudación), el Cucho Hernández (51') y Deossa (55', desde fuera del área) para el 2-4; Baena (64'), Jonathan David (67') y Grimaldo de penalti (81') para el 5-4, y Parrott (86') y Abde para el 5-6. El penalti, por falta de Bartra a David, hubo que repetirlo: Valles paró el primero, pero habían entrado jugadores en el área antes del lanzamiento. A Kang-in Lee se le anuló un gol por fuera de juego con 2-1, al borde del descanso. Simeone dejó en el banquillo a Julián Álvarez, Koke y Grimaldo, que entraron en la segunda parte. El Atlético tuvo el 61 % del balón, remató 15 veces por 13 del Betis y sacó ocho córners por tres. A puerta fueron 7 y 9.\n\n**Comparación:** El reparto del juego fue el previsto y el resultado, el contrario. La causa principal es la puntería del Betis: seis goles con nueve tiros a puerta y ocasiones que valían 1,7 goles esperados, por 2,9 del Atlético. Se cumplieron el balón rojiblanco (61 %), un volumen de tiros parecido al esperado, los ocho córners del Atlético, sus tres fueras de juego ante la línea adelantada del Betis y un Betis que remató más desde fuera del área que desde dentro. También apareció la contra verdiblanca, con dos remates al contragolpe que fueron gol, el último con Antony sirviendo a Abde después de un córner del Atlético. Falló el juego aéreo local, con un solo cabezazo (Pubill, 69') pese a los ocho córners y los 16 centros; es azar, sin más datos. Y falló el comportamiento con el marcador: el Atlético marcó primero, tuvo dos veces el partido a favor y no lo cerró, con tres goles encajados en nueve minutos tras el descanso. Simeone rotó, como se apuntaba entre los riesgos, pero el 2-0 llegó con ese once y los datos no permiten cargar la derrota a las rotaciones. Once goles quedaban fuera de cualquier escenario previsto, y seis no los había encajado nunca el Atlético de Simeone.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Atlético con al menos el 50 % del balón: 61 %.",
+    "Volumen de tiros: 15 del Atlético y 13 del Betis, con unos 17 y 12 esperados.",
+    "El Atlético con al menos seis córners: 8.",
+    "El Atlético, al menos dos veces en fuera de juego ante la línea adelantada del Betis: 3.",
+    "No más del 65 % de los tiros del Betis desde dentro del área: 46 %.",
+    "El Betis hizo daño a la contra: dos remates al contragolpe y los dos fueron gol (46' y 90'+9')."
+  ],
+  "fallamos": [
+    "Gana el Atlético (57 %): ganó el Betis, 5-6.",
+    "El Atlético con al menos dos remates de cabeza: 1.",
+    "Si el Atlético marcaba primero, lo normal era que lo cerrase: ganaba 2-0 en el 31' y 5-4 en el 81', y perdió."
+  ],
+  "revision": "28178f6dc54b8084c27f9842eed7052e9745a1c2e2d9100c42d0cf0fd0ae4fe5",
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "created_at": "2026-12-06T22:42:15.785092+00:00",
+  "sha256": "3c0e39f4d2c08c02b5e76399f87fd3704ba4e018fa7b6532c7a8a70f5ba8c745"
+}

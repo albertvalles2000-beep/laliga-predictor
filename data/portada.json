@@ -508,20 +508,6 @@
    ]
   },
   {
-   "home": "Atlético de Madrid",
-   "away": "Real Betis",
-   "mid": "2026-27_AtléticodeMadrid_RealBetis",
-   "sid": "p-2026-27-atleticodemadrid-realbetis",
-   "ko": "2026-12-06 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.56768856928979,
-    0.2193375258442022,
-    0.2129739048660077
-   ],
-   "otra": 15
-  },
-  {
    "home": "Sevilla",
    "away": "Málaga",
    "mid": "2026-27_Sevilla_Málaga",
@@ -693,8 +679,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 18,
-   "w": 9
+   "n": 22,
+   "w": 11
   },
   "prueba": {
    "partido2": {
@@ -807,11 +793,11 @@
    8
   ],
   "15": [
-   8,
-   26,
+   9,
+   37,
    4,
    2,
-   2
+   3
   ],
   "23": [
    2,
@@ -822,53 +808,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Málaga_AthleticClub": {
-   "st": {
-    "tiros": [
-     18,
-     15
-    ],
-    "puerta": [
-     5,
-     8
-    ],
-    "corners": [
-     9,
-     5
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Adrián Niño",
-      2
-     ],
-     [
-      "Jens Cajuste",
-      1
-     ]
-    ],
-    [
-     [
-      "Hugo Rincón",
-      1
-     ],
-     [
-      "Oihan Sancet",
-      1
-     ],
-     [
-      "Nico Williams",
-      1
-     ],
-     [
-      "Álex Berenguer",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Valencia_Osasuna": {
    "st": {
     "tiros": [
@@ -1185,41 +1124,6 @@
     ]
    ]
   },
-  "2026-27_RayoVallecano_Levante": {
-   "st": {
-    "tiros": [
-     24,
-     14
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     10,
-     6
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Álvaro García",
-      1
-     ],
-     [
-      "Jorge de Frutos",
-      1
-     ]
-    ],
-    [
-     [
-      "Etta Eyong",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1254,6 +1158,41 @@
     [
      [
       "Williot Swedberg",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RayoVallecano_Levante": {
+   "st": {
+    "tiros": [
+     24,
+     14
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     10,
+     6
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Álvaro García",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Etta Eyong",
       1
      ]
     ]
@@ -1388,6 +1327,69 @@
      ]
     ]
    ]
+  },
+  "2026-27_AtléticodeMadrid_RealBetis": {
+   "st": {
+    "tiros": [
+     15,
+     13
+    ],
+    "puerta": [
+     7,
+     9
+    ],
+    "corners": [
+     8,
+     3
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Marc Pubill",
+      1
+     ],
+     [
+      "Álex Baena",
+      1
+     ],
+     [
+      "Giuliano Simeone",
+      1
+     ],
+     [
+      "Alejandro Grimaldo",
+      1
+     ],
+     [
+      "Jonathan David",
+      1
+     ]
+    ],
+    [
+     [
+      "Abde Ezzalzouli",
+      2
+     ],
+     [
+      "Isco",
+      1
+     ],
+     [
+      "Nelson Deossa",
+      1
+     ],
+     [
+      "Cucho Hernández",
+      1
+     ],
+     [
+      "Troy Parrott",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -1409,19 +1411,19 @@
   },
   {
    "team": "Atlético de Madrid",
-   "pj": 15,
+   "pj": 16,
    "pts": 34,
-   "dg": 16,
-   "gf": 30,
-   "form": "GPGGP"
+   "dg": 15,
+   "gf": 35,
+   "form": "PGGPP"
   },
   {
    "team": "Real Betis",
-   "pj": 14,
-   "pts": 27,
-   "dg": 4,
-   "gf": 21,
-   "form": "EGGEP"
+   "pj": 15,
+   "pts": 30,
+   "dg": 5,
+   "gf": 27,
+   "form": "GGEPG"
   },
   {
    "team": "Sevilla",
@@ -1618,11 +1620,11 @@
    "pid": "367946"
   },
   {
-   "player": "Alberto Moleiro",
-   "team": "Villarreal",
+   "player": "Julián Álvarez",
+   "team": "Atlético de Madrid",
    "assists": 6,
-   "pid": "307390"
+   "pid": "277206"
   }
  ],
- "updated": "2026-12-06T23:16:53.042611+01:00"
+ "updated": "2026-12-06T23:49:10.958996+01:00"
 }

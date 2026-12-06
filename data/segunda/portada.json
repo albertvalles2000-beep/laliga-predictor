@@ -413,20 +413,6 @@
    ]
   },
   {
-   "home": "Girona",
-   "away": "Valladolid",
-   "mid": "2026-27_Girona_Valladolid",
-   "sid": "p-2026-27-girona-valladolid",
-   "ko": "2026-12-06 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5850994110178976,
-    0.21376264249572782,
-    0.20113794648637465
-   ],
-   "otra": 17
-  },
-  {
    "home": "Burgos",
    "away": "Cádiz",
    "mid": "2026-27_Burgos_Cádiz",
@@ -619,8 +605,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 12,
-   "w": 7
+   "n": 17,
+   "w": 8
   },
   "prueba": {
    "partido2": {
@@ -747,53 +733,14 @@
    1
   ],
   "17": [
-   8,
-   8,
-   3,
+   9,
+   10,
+   4,
    4,
    1
   ]
  },
  "jugados": {
-  "2026-27_Eldense_Girona": {
-   "st": {
-    "tiros": [
-     30,
-     12
-    ],
-    "puerta": [
-     13,
-     3
-    ],
-    "corners": [
-     8,
-     3
-    ],
-    "pos": 67
-   },
-   "gol": [
-    [
-     [
-      "Roberto López",
-      2
-     ],
-     [
-      "Manuel Nieto",
-      1
-     ]
-    ],
-    [
-     [
-      "Álex Moreno",
-      1
-     ],
-     [
-      "Vladyslav Vanat",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Eibar_Burgos": {
    "st": {
     "tiros": [
@@ -1126,36 +1073,6 @@
     []
    ]
   },
-  "2026-27_Castellón_Almería": {
-   "st": {
-    "tiros": [
-     14,
-     3
-    ],
-    "puerta": [
-     6,
-     2
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 58
-   },
-   "gol": [
-    [
-     [
-      "Ousmane Camara",
-      1
-     ],
-     [
-      "Antonio Gala",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Ceuta_Albacete": {
    "st": {
     "tiros": [
@@ -1171,6 +1088,27 @@
      2
     ],
     "pos": 44
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_SportingGijón_Granada": {
+   "st": {
+    "tiros": [
+     19,
+     4
+    ],
+    "puerta": [
+     6,
+     0
+    ],
+    "corners": [
+     9,
+     2
+    ],
+    "pos": 53
    },
    "gol": [
     [],
@@ -1203,24 +1141,63 @@
     ]
    ]
   },
-  "2026-27_SportingGijón_Granada": {
+  "2026-27_Castellón_Almería": {
    "st": {
     "tiros": [
-     19,
-     4
+     14,
+     3
     ],
     "puerta": [
      6,
-     0
-    ],
-    "corners": [
-     9,
      2
     ],
-    "pos": 53
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 58
    },
    "gol": [
-    [],
+    [
+     [
+      "Ousmane Camara",
+      1
+     ],
+     [
+      "Antonio Gala",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Girona_Valladolid": {
+   "st": {
+    "tiros": [
+     12,
+     9
+    ],
+    "puerta": [
+     2,
+     2
+    ],
+    "corners": [
+     8,
+     10
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Donny van de Beek",
+      1
+     ],
+     [
+      "Portu",
+      1
+     ]
+    ],
     []
    ]
   }
@@ -1251,6 +1228,14 @@
    "form": "GGEGE"
   },
   {
+   "team": "Girona",
+   "pj": 17,
+   "pts": 30,
+   "dg": 13,
+   "gf": 30,
+   "form": "PGGPG"
+  },
+  {
    "team": "Eibar",
    "pj": 16,
    "pts": 28,
@@ -1265,14 +1250,6 @@
    "dg": 9,
    "gf": 19,
    "form": "GEEEG"
-  },
-  {
-   "team": "Girona",
-   "pj": 16,
-   "pts": 27,
-   "dg": 11,
-   "gf": 28,
-   "form": "PPGGP"
   },
   {
    "team": "Burgos",
@@ -1308,11 +1285,11 @@
   },
   {
    "team": "Valladolid",
-   "pj": 16,
+   "pj": 17,
    "pts": 22,
-   "dg": 3,
+   "dg": 1,
    "gf": 26,
-   "form": "GGPEG"
+   "form": "GPEGP"
   },
   {
    "team": "Real Oviedo",
@@ -1439,9 +1416,9 @@
    "team": "Girona",
    "goals": 7,
    "assists": 2,
-   "pj": 11,
-   "shots": 20,
-   "mpg": 111,
+   "pj": 12,
+   "shots": 22,
+   "mpg": 123,
    "pid": "314176"
   },
   {
@@ -1475,5 +1452,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-06T23:18:05.281168+01:00"
+ "updated": "2026-12-06T23:50:25.982918+01:00"
 }

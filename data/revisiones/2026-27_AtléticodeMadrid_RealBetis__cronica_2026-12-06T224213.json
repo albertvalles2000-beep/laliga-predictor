@@ -1,0 +1,369 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético era favorito, con un 57 % de opciones de ganar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Atlético de Madrid 57 % · empate 22 % · Real Betis 21 %"
+    },
+    {
+      "texto": "Partido que debía jugarse cerca del área del Betis: balón rojiblanco en torno al 54 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «El Atlético tendrá el balón, en torno al 54 %, y empujará al Betis hacia su área»"
+    },
+    {
+      "texto": "Se esperaban unos 17 tiros locales por 12 visitantes",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «unos 17 tiros locales por 12 visitantes»; lectura punto por punto ~17,6 y ~12,1"
+    },
+    {
+      "texto": "Se esperaban casi siete córners del Atlético",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «casi siete córners rojiblancos»; lectura: córners del Atlético ~6,8"
+    },
+    {
+      "texto": "El Betis iba a buscar la contra y el disparo lejano",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «El Betis buscará la contra y el disparo lejano»"
+    },
+    {
+      "texto": "Si el Atlético marcaba primero (64 %) lo normal era que lo cerrase",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa sellada: «Si marca primero el Atlético (64 %), lo normal es que gane»; «si marca primero lo cierra ocho de cada diez veces»"
+    },
+    {
+      "texto": "El Betis ganó 5-6 en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final del paquete: Atlético de Madrid 5 - 6 Real Betis; AS y Marca sitúan el partido en el Metropolitano"
+    },
+    {
+      "texto": "Gol decisivo de Abde a la contra en el 90'+9'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+9' Goal, Abde Ezzalzouli, «Assisted by Antony following a fast break»; AS: «un tanto de Abde a la contra en el 99'»"
+    },
+    {
+      "texto": "El marcador cambió de dueño tres veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 2-0 Atlético → 2-3 Betis (51') → 5-4 Atlético (81') → 5-6 Betis (90'+9'): tres cambios de equipo por delante"
+    },
+    {
+      "texto": "El Atlético ganaba 2-0 a la media hora",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 31' Goal, Atletico Madrid 2, Real Betis 0"
+    },
+    {
+      "texto": "El Betis marcó cuatro goles seguidos entre el 39' y el 55'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 39' Isco (2-1), 46' Abde (2-2), 51' Cucho Hernández (2-3), 55' Deossa (2-4), sin goles del Atlético entre medias"
+    },
+    {
+      "texto": "El Atlético llegó a ponerse 5-4 en el 81' antes de encajar los dos últimos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' Penalty - Scored (5-4), 86' Parrott (5-5), 90'+9' Abde (5-6)"
+    },
+    {
+      "texto": "Pubill marcó en el 6', tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 6' Goal, Marc Pubill, «Assisted by Lee Kang-In with a cross following a corner»"
+    },
+    {
+      "texto": "Giuliano marcó en el 31' el 2-0",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 31' Goal, Giuliano Simeone, Atletico Madrid 2, Real Betis 0"
+    },
+    {
+      "texto": "Isco marcó en el 39'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 39' Goal, Isco, 2-1"
+    },
+    {
+      "texto": "Abde marcó en el 46', a la contra, a los pocos segundos de la reanudación",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 46' Goal, Abde, «following a fast break»; narración: segundo 15 de la segunda parte; AS: «a los veinte segundos»; EFE: 17 segundos"
+    },
+    {
+      "texto": "El Cucho Hernández marcó en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Goal, Cucho Hernández, 2-3"
+    },
+    {
+      "texto": "Deossa marcó en el 55', desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 55' Goal, Nelson Deossa, «left footed shot from outside the box», 2-4"
+    },
+    {
+      "texto": "Baena marcó en el 64'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 64' Goal, Álex Baena, 3-4"
+    },
+    {
+      "texto": "Jonathan David marcó en el 67'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 67' Goal, Jonathan David, 4-4"
+    },
+    {
+      "texto": "Grimaldo marcó de penalti en el 81' para el 5-4",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' Penalty - Scored, Alejandro Grimaldo, 5-4"
+    },
+    {
+      "texto": "Parrott marcó en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 86' Goal, Troy Parrott, 5-5"
+    },
+    {
+      "texto": "El penalti fue por falta de Bartra a David",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración 78': «Penalty Atletico Madrid. Jonathan David draws a foul in the penalty area» y amarilla a Marc Bartra «for a bad foul»; AS: «el penalti que le pitan a Bartra», David cae ante Bartra"
+    },
+    {
+      "texto": "El penalti hubo que repetirlo: Valles paró el primero, pero habían entrado jugadores en el área antes del lanzamiento",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (directo y resumen): «Valles se lo paró a Grimaldo pero se tuvo que repetir», «se repite porque han entrado jugadores al área en el disparo»; EFE (Infobae) y El Gol Digital: repetido por invasión del área"
+    },
+    {
+      "texto": "A Kang-in Lee se le anuló un gol por fuera de juego con 2-1, al borde del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo («El golazo de chilena que le anularon a Kang-in Lee»): al borde del final de la primera parte, habría sido el 3-1, anulado por posición adelantada; narración: 45'+1' Offside, Lee Kang-In"
+    },
+    {
+      "texto": "Simeone dejó en el banquillo a Julián Álvarez, Koke y Grimaldo, que entraron en la segunda parte",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Onces ESPN: los tres en el banquillo; cronología: 56' Julián Álvarez por Lee y Koke por Barrios, 73' Grimaldo por Dani Martínez"
+    },
+    {
+      "texto": "El Atlético tuvo el 61 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 61 % (60,6)"
+    },
+    {
+      "texto": "El Atlético remató 15 veces por 13 del Betis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 13"
+    },
+    {
+      "texto": "El Atlético sacó ocho córners por tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 8 / 3"
+    },
+    {
+      "texto": "A puerta fueron 7 y 9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta 7 / 9"
+    },
+    {
+      "texto": "El reparto del juego fue el previsto y el resultado, el contrario",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en la lectura punto por punto (5 de 5) y en la tesis «Gana el Atlético» fallada"
+    },
+    {
+      "texto": "La causa principal es la puntería del Betis",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación de quien escribe"
+    },
+    {
+      "texto": "Seis goles del Betis con nueve tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 5-6 y estadística oficial: tiros a puerta del Betis 9"
+    },
+    {
+      "texto": "Las ocasiones del Betis valían 1,7 goles esperados, por 2,9 del Atlético",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base del proyecto, tabla lectura_tm, partido 2026-27_AtléticodeMadrid_RealBetis: xg Real Betis 1,72 · xg Atlético de Madrid 2,92 (ESPN no da xG)"
+    },
+    {
+      "texto": "Se cumplió el balón rojiblanco (61 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] posesion_local >= 50, real 60,6; lectura: ✓ posesión ~54 % (±8), real 61 %"
+    },
+    {
+      "texto": "Se cumplió un volumen de tiros parecido al esperado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ tiros Atlético ~17,6, real 15; ✓ tiros Betis ~12,1, real 13"
+    },
+    {
+      "texto": "Se cumplieron los ocho córners del Atlético",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] corners_local >= 6, real 8; lectura: ✓ córners ~6,8, real 8"
+    },
+    {
+      "texto": "Se cumplieron sus tres fueras de juego ante la línea adelantada del Betis",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] fueras_juego_local >= 2, real 3; estadística oficial: fueras de juego 3 / 5; narración: 9' Dani Martínez, 45'+1' Lee, 59' Baena"
+    },
+    {
+      "texto": "El Betis remató más desde fuera del área que desde dentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 7 de los 13 tiros del Betis desde fuera del área y 6 desde dentro (46 %); tesis 4 [acierto], real 46,15"
+    },
+    {
+      "texto": "Apareció la contra verdiblanca, con dos remates al contragolpe que fueron gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: los dos únicos remates del Betis «following a fast break» son los goles de Abde del 46' y del 90'+9'; lectura_tm: tiros_contra del Betis = 2"
+    },
+    {
+      "texto": "El último gol llegó con Antony sirviendo a Abde después de un córner del Atlético",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 90'+9' Corner, Atletico Madrid (conceded by Antony) y a continuación gol de Abde «Assisted by Antony following a fast break»; AS lo describe igual"
+    },
+    {
+      "texto": "Falló el juego aéreo local, con un solo cabezazo (Pubill, 69')",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] tiros_cabeza_local >= 2, real 1; narración: 69' Marc Pubill «header from the centre of the box misses to the left», único remate de cabeza del Atlético"
+    },
+    {
+      "texto": "El Atlético sacó ocho córners y puso 16 centros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 8 / 3 · centros 16 / 13"
+    },
+    {
+      "texto": "Que fallase el juego aéreo es azar, sin más datos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración de quien escribe"
+    },
+    {
+      "texto": "El Atlético marcó primero, tuvo dos veces el partido a favor y no lo cerró",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: 1-0 en el 6', 2-0 en el 31' y 5-4 en el 81'; final 5-6. Previa: si marcaba primero lo normal era que ganase"
+    },
+    {
+      "texto": "El Atlético encajó tres goles en nueve minutos tras el descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 46', 51' y 55'; AS: «del 2-1 al 2-4 en tan solo nueve minutos»"
+    },
+    {
+      "texto": "Simeone rotó, como se apuntaba entre los riesgos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Simeone puede dosificar a algún titular»; once ESPN sin Julián Álvarez, Koke ni Grimaldo; Mundo Deportivo: «Once con sorpresas… Descansan Julián o Grimaldo»"
+    },
+    {
+      "texto": "El 2-0 llegó con ese once",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 2-0 en el 31'; el primer cambio del Atlético es del 56'"
+    },
+    {
+      "texto": "Los datos no permiten cargar la derrota a las rotaciones",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración de quien escribe"
+    },
+    {
+      "texto": "Once goles quedaban fuera de cualquier escenario previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración. El hecho en que se apoya es cierto: 5+6 = 11 goles; los marcadores publicados por el modelo antes del partido (mercado SCORE, tirada del 05/12) no pasan de cuatro goles en total"
+    },
+    {
+      "texto": "Seis goles no los había encajado nunca el Atlético de Simeone",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "AS (resumen del partido): «En 821 partidos con el argentino, el Atlético solo había encajado cinco goles en dos ocasiones: el 5-3 del Real Madrid en la Supercopa de 2024, con prórroga, y el 5-1 del Villarreal en Liga este año. Nunca seis, hasta hoy». Contraste propio: (1) base del proyecto, tabla matches: en todos los partidos de Liga del Atlético desde el estreno de Simeone (enero de 2012) hasta este, ninguno con seis o más goles en contra; el único con cinco es Villarreal 5-1 Atlético (24/05/2026); (2) EFE, 10/01/2024 (emol.com): el 5-3 de la Supercopa fue la primera vez que el Atlético de Simeone encajaba cinco goles en un partido oficial, luego hasta esa fecha el máximo en cualquier competición era cuatro; (3) Champions 2026-27 (UEFA): 2-1, 2-0, 1-1, 0-2 y 2-0, y no ha jugado aún Copa ni Supercopa esta temporada. Para la Copa y Europa entre enero de 2024 y mayo de 2026 la única fuente explícita es AS; no he encontrado ningún partido que lo contradiga"
+    },
+    {
+      "texto": "Acertamos: el Atlético con al menos el 50 % del balón: 61 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 60,6"
+    },
+    {
+      "texto": "Acertamos: volumen de tiros, 15 del Atlético y 13 del Betis, con unos 17 y 12 esperados",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ tiros ~17,6 / real 15 y ✓ ~12,1 / real 13; previa: «unos 17 tiros locales por 12 visitantes»"
+    },
+    {
+      "texto": "Acertamos: el Atlético con al menos seis córners: 8",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 8"
+    },
+    {
+      "texto": "Acertamos: el Atlético, al menos dos veces en fuera de juego ante la línea adelantada del Betis: 3",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto], real 3"
+    },
+    {
+      "texto": "Acertamos: no más del 65 % de los tiros del Betis desde dentro del área: 46 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto], real 46,15"
+    },
+    {
+      "texto": "Acertamos: el Betis hizo daño a la contra: dos remates al contragolpe y los dos fueron gol (46' y 90'+9')",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «El Betis buscará la contra» y «La contra del Betis… Abde y Antony tendrán metros para correr»; cronología: goles de Abde «following a fast break» en el 46' y el 90'+9'"
+    },
+    {
+      "texto": "Fallamos: gana el Atlético (57 %): ganó el Betis, 5-6",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] resultado == 1, real 2; probabilidades publicadas: Atlético 57 %"
+    },
+    {
+      "texto": "Fallamos: el Atlético con al menos dos remates de cabeza: 1",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo], real 1"
+    },
+    {
+      "texto": "Fallamos: si el Atlético marcaba primero, lo normal era que lo cerrase: ganaba 2-0 en el 31' y 5-4 en el 81', y perdió",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Atlético (64 %), lo normal es que gane»; cronología: 2-0 en el 31', 5-4 en el 81', final 5-6"
+    }
+  ],
+  "resumen": "60 afirmaciones: 55 comprobadas y 5 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir. Los goles esperados (1,7 y 2,9) coinciden con lectura_tm y la frase de los seis goles la sostienen AS y el contraste con la base del proyecto, EFE (2024) y UEFA.",
+  "match_id": "2026-27_AtléticodeMadrid_RealBetis",
+  "clase": "cronica",
+  "huella": "28178f6dc54b8084c27f9842eed7052e9745a1c2e2d9100c42d0cf0fd0ae4fe5",
+  "hecha": "2026-12-06T22:42:13.893475+00:00"
+}
