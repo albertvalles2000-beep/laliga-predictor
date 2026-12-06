@@ -228,6 +228,7 @@ def settle_ah(outcome: str, row, odds: float) -> float | None:
 # Una simple de mercado principal (resultado, doble oportunidad, goles, ambos marcan, hándicap…) con cuota entre
 # 1,50 y 1,80: la más probable. Backtest 2015-26 (4.117 partidos): 60,2 % previsto, 61,2 % real, cuota media 1,59
 # (a la cuota estimada, −2,6 %: el margen de la casa).
+# Segunda, backtest 2022-26 (1.739 partidos): 61,1 % previsto y 60,9 % real en 2022-24; 59,5 % y 61,5 % en 2024-26.
 # En esa banda, córners, tarjetas y tiros pierden un 13-16 % (más margen de la casa) y elegir por «menos margen»
 # aparente empeora con cuota real: se elige por probabilidad.
 REC_ODDS = (1.50, 1.80)

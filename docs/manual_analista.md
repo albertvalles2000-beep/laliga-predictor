@@ -155,6 +155,7 @@ Cada idea se prueba en temporadas que el motor no ha visto antes de usarla. Resu
 | Jugadores a una amarilla de la sanción (4, 9, 14…): ¿ven menos tarjetas? | A simple vista, un 14 % menos que su media (2016-21 y 2021-26), pero es un espejismo: son los que más tarjetas ven. Con su tasa y sus minutos en el modelo, el efecto se queda en ×0,92-0,94 en las odds y el log-loss de esos jugadores mejora un 0,4 % en un periodo y empeora un 0,2 % en el otro | No |
 | Que el motor se corrija solo con cada equipo usando sus errores pasados (lo real menos lo esperado en sus últimos partidos, contraído) | Empeora en casi todas las variantes, en las dos ligas y los dos periodos (córners hasta +6 %, tiros hasta +5 %); solo las muy contraídas quedan en ±0,7 %. Los errores con un equipo concreto son casi todo ruido: lo aprendible de cada equipo ya está en su perfil | No: se aprende de patrones de muchos partidos (diario de aprendizaje) |
 | Segunda: meter en los perfiles los partidos sin tiros narrados (los 0-0 desde 2024-25, 99 partidos que se quedaban fuera) con la estadística oficial | Sobre los mismos partidos y con el recuento oficial: tiros −0,90 % y −1,73 % de error cuadrático (2024-25 y 2025-26), córners −0,26 % y −0,19 %, posesión −0,52 % y −0,32 % de error absoluto; en 2026-27 también mejora. Una primera cuenta con conjuntos distintos daba córners +0,41 % en 2024-25: era por comparar partidos distintos | Sí (5/12/2026) |
+| Segunda: ¿las dos recomendaciones de Primera (simple a cuota 1,50-1,80 y combinada conservadora 2,00-2,50) aciertan también lo que prometen? Umbral fijado antes: acierto real no más de 3 puntos por debajo del previsto en los dos periodos | Sí. La recomendada: 61,1 % previsto y 60,9 % real en 2022-24 (873 partidos), 59,5 % y 61,5 % en 2024-26 (866). Con más cuota: 44,1 % y 44,5 % (924), 43,6 % y 44,3 % (924). A la cuota estimada pierden un 2-3 % y un 10 % (el margen de la casa); en Segunda no hay cuotas reales | Sí: se enseñan en el panel de Segunda desde el 6/12/2026 |
 
 **Ojo con la métrica.** En recuentos sesgados hacia arriba (córners, tiros de cabeza), el error absoluto medio premia predecir la
 mediana: cualquier rebaja del 10-15 % «mejora», aunque no tenga sentido. Para lo que esperamos (una media) se usa el error
@@ -169,7 +170,8 @@ No es un sistema de apuestas. Las cuotas y las combinadas son una aplicación de
 Cuando se traduce a apuesta, se recomienda **como mucho dos por partido**: *la recomendada* (una simple de mercado
 principal con cuota 1,50-1,80, la más probable) y *con más cuota* (la combinada conservadora del partido, 2,00-2,50).
 Las dos cumplen lo que prometen en el histórico de 2015 a 2026 (60,2 % previsto frente a 61,2 % real, y 44,0 % frente a
-46,2 %). Por debajo de 1,50 no se recomienda nada: se acierta mucho pero no paga. En esa banda, córners, tarjetas y
+46,2 %). En Segunda también (2022 a 2026: 60,3 % frente a 61,2 %, y 43,8 % frente a 44,4 %), con cuotas
+siempre estimadas. Por debajo de 1,50 no se recomienda nada: se acierta mucho pero no paga. En esa banda, córners, tarjetas y
 tiros pierden un 13-16 % (la casa cobra más margen). Todo lo demás son estimaciones: se enseñan, pero no cuentan
 en el balance.
 Y no sustituye ver los partidos: la narración jugada a jugada da cantidad y calidad de ocasiones, pero no
