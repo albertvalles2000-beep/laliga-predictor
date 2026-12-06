@@ -3301,7 +3301,10 @@
     "n": 5,
     "local": "Osasuna",
     "visitante": "Elche",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    },
    {

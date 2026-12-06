@@ -83,6 +83,22 @@ def bdfutbol_season(start_year: int, current: bool = False) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def calendario_segunda(start_year: int) -> pd.DataFrame:
+    """Calendario oficial de Segunda (BDFutbol): jornada de cada partido, jugado o por jugar. La fecha de un
+    aplazado es la original, así que de aquí solo se toma el número de jornada."""
+    code = f"{start_year}-{(start_year + 1) % 100:02d}"
+    html = _get(f"https://www.bdfutbol.com/es/t/t{code}2a.html", f"bdf_{code}_2a.html", 12 * 3600, kind="text", pause=2.0)
+    if not html:
+        return pd.DataFrame()
+    rows = []
+    for md, tr in re.findall(r"<tr[^>]*data-jornada='(\d+)'[^>]*>(.*?)</tr>", html, re.S):
+        tds = _CELL.findall(tr)
+        if len(tds) < 4 or not _TXT(tds[1]) or not _TXT(tds[3]):
+            continue
+        rows.append({"home": canonical(_TXT(tds[1])), "away": canonical(_TXT(tds[3])), "jornada": int(md)})
+    return pd.DataFrame(rows)
+
+
 def referees(matches: pd.DataFrame, current_start: int) -> pd.DataFrame:
     if config.SEGUNDA:   # BDFutbol no publica los árbitros de Segunda: se toman de los resúmenes de ESPN
         tb = db.load_table("team_box")

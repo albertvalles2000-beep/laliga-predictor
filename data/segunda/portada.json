@@ -106,149 +106,6 @@
    ]
   },
   {
-   "home": "Almería",
-   "away": "Albacete",
-   "mid": "2026-27_Almería_Albacete",
-   "sid": "p-2026-27-almeria-albacete",
-   "ko": "2026-12-11 20:30:00+01:00",
-   "score": null,
-   "p": [
-    0.58096342298625,
-    0.2258093280545091,
-    0.19322724895924084
-   ]
-  },
-  {
-   "home": "Leganés",
-   "away": "Ceuta",
-   "mid": "2026-27_Leganés_Ceuta",
-   "sid": "p-2026-27-leganes-ceuta",
-   "ko": "2026-12-12 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5127173819247439,
-    0.2320572714103574,
-    0.2552253466648987
-   ]
-  },
-  {
-   "home": "Cádiz",
-   "away": "Sabadell",
-   "mid": "2026-27_Cádiz_Sabadell",
-   "sid": "p-2026-27-cadiz-sabadell",
-   "ko": "2026-12-12 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.3481708155170867,
-    0.3043933225205831,
-    0.34743586196233006
-   ]
-  },
-  {
-   "home": "Real Oviedo",
-   "away": "Real Sociedad B",
-   "mid": "2026-27_RealOviedo_RealSociedadB",
-   "sid": "p-2026-27-realoviedo-realsociedadb",
-   "ko": "2026-12-12 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5910347354876856,
-    0.2170029970359261,
-    0.19196226747638817
-   ]
-  },
-  {
-   "home": "Las Palmas",
-   "away": "Celta B",
-   "mid": "2026-27_LasPalmas_CeltaB",
-   "sid": "p-2026-27-laspalmas-celtab",
-   "ko": "2026-12-12 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.6318964425786557,
-    0.20133925616378784,
-    0.1667643012575565
-   ]
-  },
-  {
-   "home": "Eibar",
-   "away": "Sporting Gijón",
-   "mid": "2026-27_Eibar_SportingGijón",
-   "sid": "p-2026-27-eibar-sportinggijon",
-   "ko": "2026-12-13 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5430506653698259,
-    0.22453067326715925,
-    0.23241866136301484
-   ]
-  },
-  {
-   "home": "Granada",
-   "away": "Girona",
-   "mid": "2026-27_Granada_Girona",
-   "sid": "p-2026-27-granada-girona",
-   "ko": "2026-12-13 16:15:00+01:00",
-   "score": null,
-   "p": [
-    0.38092658464390244,
-    0.24981634275552791,
-    0.36925707260056967
-   ]
-  },
-  {
-   "home": "Córdoba",
-   "away": "Castellón",
-   "mid": "2026-27_Córdoba_Castellón",
-   "sid": "p-2026-27-cordoba-castellon",
-   "ko": "2026-12-13 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.35713041182952726,
-    0.26155672759281123,
-    0.3813128605776615
-   ]
-  },
-  {
-   "home": "Mallorca",
-   "away": "Burgos",
-   "mid": "2026-27_Mallorca_Burgos",
-   "sid": "p-2026-27-mallorca-burgos",
-   "ko": "2026-12-13 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.502274785295213,
-    0.27373905342784943,
-    0.22398616127693743
-   ]
-  },
-  {
-   "home": "Valladolid",
-   "away": "Tenerife",
-   "mid": "2026-27_Valladolid_Tenerife",
-   "sid": "p-2026-27-valladolid-tenerife",
-   "ko": "2026-12-13 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.483168387114541,
-    0.2491677779226844,
-    0.2676638349627746
-   ]
-  },
-  {
-   "home": "Eldense",
-   "away": "Andorra",
-   "mid": "2026-27_Eldense_Andorra",
-   "sid": "p-2026-27-eldense-andorra",
-   "ko": "2026-12-14 20:30:00+01:00",
-   "score": null,
-   "p": [
-    0.44029349486947567,
-    0.24333345356221164,
-    0.3163730515683127
-   ]
-  },
-  {
    "home": "Tenerife",
    "away": "Eldense",
    "mid": "2026-27_Tenerife_Eldense",
@@ -324,7 +181,7 @@
     0.26392724895459313,
     0.4074204323002368
    ],
-   "otra": 16
+   "otra": 13
   },
   {
    "home": "Castellón",
@@ -338,7 +195,7 @@
     0.24746962322715194,
     0.21170511170397543
    ],
-   "otra": 16
+   "otra": 13
   },
   {
    "home": "Granada",
@@ -352,7 +209,161 @@
     0.2459220024617664,
     0.20065766282807226
    ],
-   "otra": 16
+   "otra": 13
+  },
+  {
+   "home": "Almería",
+   "away": "Albacete",
+   "mid": "2026-27_Almería_Albacete",
+   "sid": "p-2026-27-almeria-albacete",
+   "ko": "2026-12-11 20:30:00+01:00",
+   "score": null,
+   "p": [
+    0.58096342298625,
+    0.2258093280545091,
+    0.19322724895924084
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Leganés",
+   "away": "Ceuta",
+   "mid": "2026-27_Leganés_Ceuta",
+   "sid": "p-2026-27-leganes-ceuta",
+   "ko": "2026-12-12 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5127173819247439,
+    0.2320572714103574,
+    0.2552253466648987
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Cádiz",
+   "away": "Sabadell",
+   "mid": "2026-27_Cádiz_Sabadell",
+   "sid": "p-2026-27-cadiz-sabadell",
+   "ko": "2026-12-12 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.3481708155170867,
+    0.3043933225205831,
+    0.34743586196233006
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Real Oviedo",
+   "away": "Real Sociedad B",
+   "mid": "2026-27_RealOviedo_RealSociedadB",
+   "sid": "p-2026-27-realoviedo-realsociedadb",
+   "ko": "2026-12-12 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.5910347354876856,
+    0.2170029970359261,
+    0.19196226747638817
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Las Palmas",
+   "away": "Celta B",
+   "mid": "2026-27_LasPalmas_CeltaB",
+   "sid": "p-2026-27-laspalmas-celtab",
+   "ko": "2026-12-12 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.6318964425786557,
+    0.20133925616378784,
+    0.1667643012575565
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Eibar",
+   "away": "Sporting Gijón",
+   "mid": "2026-27_Eibar_SportingGijón",
+   "sid": "p-2026-27-eibar-sportinggijon",
+   "ko": "2026-12-13 14:00:00+01:00",
+   "score": null,
+   "p": [
+    0.5430506653698259,
+    0.22453067326715925,
+    0.23241866136301484
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Granada",
+   "away": "Girona",
+   "mid": "2026-27_Granada_Girona",
+   "sid": "p-2026-27-granada-girona",
+   "ko": "2026-12-13 16:15:00+01:00",
+   "score": null,
+   "p": [
+    0.38092658464390244,
+    0.24981634275552791,
+    0.36925707260056967
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Córdoba",
+   "away": "Castellón",
+   "mid": "2026-27_Córdoba_Castellón",
+   "sid": "p-2026-27-cordoba-castellon",
+   "ko": "2026-12-13 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.35713041182952726,
+    0.26155672759281123,
+    0.3813128605776615
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Mallorca",
+   "away": "Burgos",
+   "mid": "2026-27_Mallorca_Burgos",
+   "sid": "p-2026-27-mallorca-burgos",
+   "ko": "2026-12-13 18:30:00+01:00",
+   "score": null,
+   "p": [
+    0.502274785295213,
+    0.27373905342784943,
+    0.22398616127693743
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Valladolid",
+   "away": "Tenerife",
+   "mid": "2026-27_Valladolid_Tenerife",
+   "sid": "p-2026-27-valladolid-tenerife",
+   "ko": "2026-12-13 21:00:00+01:00",
+   "score": null,
+   "p": [
+    0.483168387114541,
+    0.2491677779226844,
+    0.2676638349627746
+   ],
+   "otra": 18
+  },
+  {
+   "home": "Eldense",
+   "away": "Andorra",
+   "mid": "2026-27_Eldense_Andorra",
+   "sid": "p-2026-27-eldense-andorra",
+   "ko": "2026-12-14 20:30:00+01:00",
+   "score": null,
+   "p": [
+    0.44029349486947567,
+    0.24333345356221164,
+    0.3163730515683127
+   ],
+   "otra": 18
   }
  ],
  "prev": [
@@ -515,13 +526,25 @@
     0.21797939991054174,
     0.18802884867259423
    ]
+  },
+  {
+   "home": "Mallorca",
+   "away": "Castellón",
+   "mid": "2026-27_Mallorca_Castellón",
+   "sid": "a/2026-27_Mallorca_Castell%C3%B3n",
+   "ko": "2026-11-29 16:15:00+01:00",
+   "score": [
+    0,
+    0
+   ],
+   "p": null
   }
  ],
  "pick": {
   "label": "Fijo: 1",
-  "home": "Las Palmas",
-  "away": "Celta B",
-  "prob": 0.6318964425786557,
+  "home": "Girona",
+  "away": "Valladolid",
+  "prob": 0.5850994110178976,
   "value": null
  },
  "apuestas": {
@@ -790,5 +813,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-06T15:00:20.049887+01:00"
+ "updated": "2026-12-06T15:09:25.256262+01:00"
 }
