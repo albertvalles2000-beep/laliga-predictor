@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T20:40:40.900756+01:00",
+ "hecho": "2026-12-06T21:12:29.233083+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -35,6 +35,11 @@
    "nivel": "ok",
    "donde": "Segunda · Girona - Valladolid",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 09/12 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
   }
  ]
 }

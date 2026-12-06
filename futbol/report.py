@@ -3782,8 +3782,8 @@ def legal_html(anexo: str = "") -> str:
     con = (f" Contacto: {e(config.CONTACTO)}." if config.CONTACTO else "")
     borrar = ("escribe al contacto de arriba" if config.CONTACTO else "pídeselo a quien te compartió esta página")
     return f"""<details class="legal" id="aviso-legal"><summary>Aviso legal, privacidad y créditos</summary><div class="lg-b">
-<div><h4>Quién está detrás</h4><p>El Laboratorio es un proyecto personal y sin ánimo de lucro{tit}.{con} No es una casa de apuestas: no acepta
-apuestas, no vende pronósticos ni cobra por nada. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ninguna
+<div><h4>Quién está detrás</h4><p>El Laboratorio es un proyecto independiente de análisis de fútbol{tit}.{con} No es una casa de apuestas ni acepta
+apuestas. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ninguna
 casa de apuestas ni ningún club.</p></div>
 <div><h4>Qué valor tiene lo publicado</h4><p>Las probabilidades y las cuotas estimadas salen de modelos estadísticos y pueden fallar: son
 información, no consejos de apuesta ni garantía de nada. Los datos se comprueban automáticamente varias veces al día, pero puede haber
@@ -4256,7 +4256,10 @@ def match_views(res) -> tuple[str, str]:
         lu_status = res.get("lineups", {}).get(r.match_id)
         confirmed = r.match_id in LAST.get("lineups", {})
         ko_iso = k.tz_convert("UTC").isoformat() if k is not None and k is not pd.NaT else ""
-        pp_state = ("Con el once confirmado" if confirmed else "Con el once probable")
+        pp_state = "Con el once confirmado" if confirmed else "Con el once probable"
+        # el aviso de que se recalcula solo deja de tener sentido cuando faltan menos de 50 minutos (lo quita el navegador)
+        pp_auto = ("" if confirmed or not ko_iso else
+                   f'<span class="pp-auto" data-ko="{ko_iso}"> · se recalcula con el oficial 50 minutos antes de empezar</span>')
         doc = res.get("analyst", {}).get(r.match_id)
         sp = safe[safe.match_id == r.match_id]
         fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
@@ -4341,12 +4344,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}</div></div>
     {estado_html(r.home, r.away, r.date)}
     {form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}
-    {'' if config.SEGUNDA else f"""<div class="panel pp-panel"><div class="pp">
-        <span class="pp-state{' ok' if confirmed else ''}">{e(pp_state)}</span>
-        <button type="button" class="pp-btn{' again' if confirmed else ''}" data-mid="{e(r.match_id)}" data-name="{e(r.home)} - {e(r.away)}"
-          data-ko="{ko_iso}" data-run="{run_iso}" data-done="{'1' if confirmed else ''}" hidden>{'Recalcular prepartido' if confirmed else 'Calcular prepartido con alineaciones'}</button>
-        <span class="pp-msg" role="status" aria-live="polite"></span>
-      </div></div>"""}
+    <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
   </div>
   <div class="ftab" data-ft="analisis" hidden>
     {analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj)}
@@ -5348,6 +5346,7 @@ RELDATE_JS = r"""<script>
     el.classList.toggle("today", lab === "Hoy");
   });
   const now = Date.now();   // partido empezado y todavía sin resultado en el panel
+  document.querySelectorAll(".pp-auto[data-ko]").forEach(x => { const t = Date.parse(x.dataset.ko); if (!isNaN(t) && now > t - 50 * 60000) x.hidden = true; });
   document.querySelectorAll("a.fx[data-ko]").forEach(a => {
     const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
     if (!em || isNaN(t) || now < t) return;
@@ -5628,43 +5627,38 @@ JS = r"""
 </script>
 <script>
 (() => {
-  const TRIGGER = "__TRIGGER__";
+  // «Revisar partido»: lanza la revisión de un partido jugado que aún no tiene crónica
   const SERVER = "Claude Code Remote";
-  const buttons = Array.from(document.querySelectorAll(".pp-btn"));   // incluye los «Revisar partido» (.rv-btn)
+  const buttons = Array.from(document.querySelectorAll(".rv-btn"));
+  if (!buttons.length) return;
   const say = (btn, text, cls) => {
     const m = btn.parentElement.querySelector(".pp-msg");
     m.textContent = text; m.className = "pp-msg" + (cls ? " " + cls : "");
   };
-  const fallback = (btn) => say(btn, "Desde aquí no se puede lanzar. Escríbeme en el chat: «prepartido " +
-    btn.dataset.name + "».", "");
-  const errorText = (err, btn) => {
+  const fallback = btn => say(btn, "Desde aquí no se puede lanzar.", "");
+  const errorText = err => {
     switch (err && err.code) {
       case "server_not_connected": return "Añade el conector «Claude Code Remote» en Ajustes → Conectores de claude.ai y vuelve a pulsar.";
       case "needs_reauth": return "Vuelve a conectar «Claude Code Remote» en Ajustes → Conectores.";
       case "approval_required": case "not_in_manifest": case "consent_required":
         return "Hace falta tu permiso: pulsa otra vez y acepta el aviso de claude.ai.";
-      case "blocked_by_policy": return "Tu organización no permite esta acción desde el panel. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
       case "server_unavailable": case "upstream_error":
         return "No sé si llegó (el servicio no respondió). Espera un par de minutos antes de volver a pulsar.";
-      case "tool_error": return "La tarea no se pudo lanzar. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
-      default: return "No se pudo lanzar. Pídemelo en el chat: «prepartido " + btn.dataset.name + "».";
+      default: return "No se pudo lanzar.";
     }
   };
-  // pulsación pendiente: se recuerda en este navegador hasta que llegue un cálculo más nuevo (o 30 min)
-  const key = b => (b.classList.contains("rv-btn") ? "rv:" : "pp:") + b.dataset.mid;
+  // pulsación pendiente: se recuerda en este navegador 30 minutos
+  const key = b => "rv:" + b.dataset.mid;
   const pending = b => {
     let t = null;
     try { t = Number(localStorage.getItem(key(b))) || null; } catch (_) {}
     if (!t) return null;
-    const run = b.dataset.run ? Date.parse(b.dataset.run) : NaN;
-    if (Date.now() - t > 30 * 60 * 1000 || (!isNaN(run) && run > t)) {
-      try { localStorage.removeItem(key(b)); } catch (_) {}
-      return null;
-    }
+    if (Date.now() - t > 30 * 60 * 1000) { try { localStorage.removeItem(key(b)); } catch (_) {} return null; }
     return t;
   };
   const mark = b => { try { localStorage.setItem(key(b), String(Date.now())); } catch (_) {} };
   let mcp = null;
+  if (!(window.claude && claude.use)) { buttons.forEach(b => { b.hidden = true; }); return; }
   buttons.forEach(b => { b.hidden = false; b.disabled = true; say(b, "Conectando…", ""); });
   claude.use("mcp").then(ns => {
     mcp = ns;
@@ -5674,34 +5668,26 @@ JS = r"""
       const pend = pending(b);
       if (pend) {
         b.disabled = true;
-        say(b, (b.classList.contains("rv-btn") ? "Revisando" : "Calculando el prepartido") + "… pulsado a las " +
-          new Date(pend).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"}) +
-          ". Tarda unos minutos; vuelve a abrir el panel para ver el resultado.", "ok");
+        say(b, "Revisando… pulsado a las " + new Date(pend).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"}) +
+          ". Tarda unos minutos; vuelve a abrir la página para ver el resultado.", "ok");
         return;
       }
-      if (b.classList.contains("rv-btn")) {
-        say(b, "Descarga el resultado, comprueba tesis y combinadas y escribe la crónica (tarda unos minutos).", ""); return;
-      }
-      const ko = b.dataset.ko ? Date.parse(b.dataset.ko) : NaN;
-      if (!isNaN(ko) && Date.now() > ko) { b.hidden = true; say(b, "El partido ya ha empezado.", ""); return; }
-      say(b, b.dataset.done ? "Solo hace falta repetirlo si hay cambios de última hora." :
-        "Púlsalo cuando salga el once oficial.", "");
+      say(b, "", "");
     });
-  }).catch(() => buttons.forEach(b => { b.hidden = true; fallback(b); }));
+  }).catch(() => buttons.forEach(b => { b.hidden = true; say(b, "", ""); }));
   buttons.forEach(btn => btn.addEventListener("click", async () => {
     if (!mcp) return;
     btn.disabled = true; say(btn, "Enviando…", "");
     try {
       await mcp.callTool(SERVER, "fire_trigger", {
-        trigger_id: btn.dataset.trigger || TRIGGER,
+        trigger_id: btn.dataset.trigger,
         text: "Partido: " + btn.dataset.mid + " (" + btn.dataset.name + "). Liga: __LIGA__. Pulsado el " +
               new Date().toLocaleString("es-ES") + "."
       });
       mark(btn);
-      say(btn, btn.classList.contains("rv-btn") ? "Revisando… en unos minutos el panel se actualiza con el recap y la crónica." :
-        "Calculando el prepartido… en unos minutos el panel se actualiza con el análisis.", "ok");
+      say(btn, "Revisando… en unos minutos la página se actualiza con la crónica.", "ok");
     } catch (err) {
-      say(btn, errorText(err, btn), "err");
+      say(btn, errorText(err), "err");
       btn.disabled = false;
     }
   }));
@@ -5964,7 +5950,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"

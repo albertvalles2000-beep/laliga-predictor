@@ -207,9 +207,22 @@ def bajas_sin_fuente(out: list) -> None:
             out.append(("ok", lg, f"Las {len(items)} bajas registradas tienen su fuente."))
 
 
+def prepartidos_programados(out: list) -> None:
+    """Cada partido de las próximas 72 horas con hora confirmada lleva su prepartido automático programado."""
+    from . import prepartidos
+    e = prepartidos.estado()
+    for k in e["faltan"]:
+        out.append(("aviso", "Prepartidos", f"Falta programar el prepartido automático del turno de las {prepartidos.madrid(k)} "
+                    "(`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."))
+    for k in e["sobran"]:
+        out.append(("aviso", "Prepartidos", f"Sobra la tarea del turno {k}: ya no hay partido a esa hora (`python -m futbol prepartidos`)."))
+    if not e["faltan"] and not e["sobran"]:
+        out.append(("ok", "Prepartidos", f"{len(e['hechos'])} turnos programados en las próximas 72 horas."))
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, convocatorias):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, convocatorias, prepartidos_programados):
         try:
             f(out)
         except Exception as ex:

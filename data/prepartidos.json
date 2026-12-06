@@ -1,0 +1,39 @@
+{
+ "2026-12-07T15:15:00Z": {
+  "tarea": "trig_01FMsRFHUQTRc2kXzWxPXNzS",
+  "lanza": "2026-12-07T14:25:00Z",
+  "partidos": [
+   "2026-27_Burgos_Cádiz"
+  ]
+ },
+ "2026-12-07T17:30:00Z": {
+  "tarea": "trig_018vXdb5q3ux3Lj95yRaVmHz",
+  "lanza": "2026-12-07T16:40:00Z",
+  "partidos": [
+   "2026-27_Córdoba_LasPalmas"
+  ]
+ },
+ "2026-12-07T20:00:00Z": {
+  "tarea": "trig_01DvTKUDLN2FQbAnCuk9STet",
+  "lanza": "2026-12-07T19:10:00Z",
+  "partidos": [
+   "2026-27_Sevilla_Málaga"
+  ]
+ },
+ "2026-12-09T19:00:00Z": {
+  "tarea": "trig_01FEk5w88GwJmicMmCdY2jox",
+  "lanza": "2026-12-09T18:10:00Z",
+  "partidos": [
+   "2026-27_RayoVallecano_AthleticClub"
+  ]
+ },
+ "2026-12-09T20:00:00Z": {
+  "tarea": "trig_01K8PaSWAgEmN9B8CEwiGgxD",
+  "lanza": "2026-12-09T19:10:00Z",
+  "partidos": [
+   "2026-27_Andorra_Mallorca",
+   "2026-27_Castellón_Eibar",
+   "2026-27_Granada_Tenerife"
+  ]
+ }
+}

@@ -76,6 +76,8 @@ su panel público:
    español con la cifra o el motivo, terminado con las líneas de atribución de la sesión, y `git push -u origin main`
    (hasta 4 reintentos si falla la red). El árbol tiene que quedar limpio.
 3. Memoria: `python -c "import sys; sys.path.insert(0,'.'); from futbol.cli import persist; persist('<motivo>')"`.
+3b. Prepartidos automáticos: `python -m futbol prepartidos` y, si dice FALTA o SOBRA, la sección 1 de la skill
+   prepartido-automatico (crear o borrar esas tareas de un solo uso y apuntarlas). `data/prepartidos.json` va en el commit.
 4. Resumen en una o dos líneas: qué se republicó y cualquier error o aviso abierto (los «lejos del mercado» van con
    el partido y las cifras).
 5. El resumen termina **siempre** con «Lo que no he podido comprobar»: cada cosa que se ha dado por buena sin
@@ -91,6 +93,6 @@ su panel público:
 - Publicar el panel interno en un artifact público, compartirlo o enlazarlo desde una página pública.
 - `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables.
 - Inventar un resultado que la fuente no trae, o completar un dato a ojo.
-- Cambiar tareas programadas, compartir un panel, enviar nada fuera o gastar créditos sin que el usuario lo pida.
+- Cambiar tareas programadas (salvo crear y borrar las de un solo uso «Prepartido automático …», como manda su skill), compartir un panel, enviar nada fuera o gastar créditos sin que el usuario lo pida.
 - Saltarse una acción bloqueada o denegada por otro camino.
 - Decir en el resumen que algo está comprobado si no se ha comprobado.

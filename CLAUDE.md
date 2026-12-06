@@ -23,3 +23,6 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Quiere toda la página dinámica, visual, interactiva y sin frases que suenen a máquina (6/12/2026).
 - En el listado de partidos de la jornada no se pone «Apuestas 0/1/2 de 2» por partido, y «La apuesta de la jornada»
   lleva una sola frase corta de motivo, sin más explicación (6/12/2026).
+- El prepartido se calcula solo 50 minutos antes de cada partido, sin botón y sin que nadie lo pida (6/12/2026): una
+  tarea de un solo uso por cada hora de inicio, que se programa al cerrar cada publicación (skill prepartido-automatico,
+  `python -m futbol prepartidos`).
