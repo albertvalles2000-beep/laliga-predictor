@@ -185,6 +185,8 @@ python -m futbol --liga 2 prepartido --partido Zaragoza
 - Solo las 5 últimas temporadas (2021-22 en adelante): los equipos cambian mucho con ascensos y descensos.
 - Zonas de la tabla propias: ascenso directo (2º), playoff (6º) y descenso (19º).
 - Árbitros desde los resúmenes de ESPN (BDFutbol no los publica para Segunda).
+- Jornada de cada partido desde el calendario oficial que publica BDFutbol (los aplazados conservan su jornada y
+  salen marcados como «aplazado»); si no se puede leer, se estima con los partidos jugados de cada equipo.
 - Filiales (Celta B, Real Sociedad B, Villarreal B) y Racing de Ferrol se distinguen de los primeros equipos.
 
 ## Uso

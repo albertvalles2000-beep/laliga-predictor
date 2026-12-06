@@ -3970,7 +3970,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
             if otros:
                 otros.sort(key=lambda t: t[0])
                 days += ("<h3 class='day otras'>También estos días · de otras jornadas</h3><div class='fxs'>"
-                         + "".join(f"<div class='fx-o'><span>{e(_day_label(k2))} · jornada {m2}</span></div>{x['html']}" for k2, m2, x in otros)
+                         + "".join(f"<div class='fx-o'><span>{e(_day_label(k2))} · jornada {m2}{' · aplazado' if m2 < m else ''}</span></div>{x['html']}" for k2, m2, x in otros)
                          + "</div>")
         ok_n = sum(1 for x in J["done"] if "hit yes" in x["html"]); tot_n = sum(1 for x in J["done"] if "class='hit" in x["html"])
         tally = (f"<p class='tally'>Signo acertado en <b>{ok_n} de {tot_n}</b> partidos jugados de esta jornada.</p>" if tot_n else "")
@@ -5547,7 +5547,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if "target" in res and len(res["target"]):   # fecha y hora del calendario actual (la predicción pudo hacerse antes de
         T_ = res["target"].copy()                 # que se confirmara el horario)
         cur = matches.set_index("match_id")
-        for col in ("date", "time"):
+        for col in ("date", "time", "matchday"):   # y la jornada: en Segunda manda el calendario oficial al ingerir
             if col in T_ and col in cur:
                 nuevo = T_.match_id.map(cur[col])
                 T_[col] = nuevo.where(nuevo.notna(), T_[col])

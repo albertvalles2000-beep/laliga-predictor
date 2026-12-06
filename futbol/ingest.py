@@ -314,6 +314,17 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
                 print(f"[ESPN] {n} resultados recientes añadidos")
         except Exception as ex:   # ESPN es un complemento: si falla, se sigue sin él
             print(f"[aviso] ESPN no disponible: {ex}")
+    if config.SEGUNDA:   # sin calendario de openfootball la jornada se estima: manda el calendario oficial si se puede leer
+        try:
+            from . import context
+            cal = context.calendario_segunda(cur)
+            if len(cal) >= 400:   # el calendario entero (22 equipos: 462 partidos); si viene incompleto no se usa
+                jor = dict(zip(zip(cal.home, cal.away), cal.jornada))
+                m = df.season == season_label(cur)
+                of = pd.Series([jor.get(k) for k in zip(df.home[m], df.away[m])], index=df.index[m], dtype=float)
+                df.loc[m, "matchday"] = of.fillna(df.loc[m, "matchday"])
+        except Exception as ex:   # si falla, se queda la jornada estimada
+            print(f"[aviso] calendario oficial de Segunda no disponible: {ex}")
     df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")
     df = df.drop_duplicates("match_id", keep="first")
     unknown = sorted(set(df.home) - KNOWN)

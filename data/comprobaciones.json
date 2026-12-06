@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T15:00:41.585067+01:00",
+ "hecho": "2026-12-06T15:11:55.996475+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -25,11 +25,6 @@
    "nivel": "aviso",
    "donde": "Primera",
    "texto": "Bajas sin fuente, confírmalas con un enlace (`bajas add … --fuente`) o quítalas: Sergi Canós (Valencia)"
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda",
-   "texto": "Las 0 bajas registradas tienen su fuente."
   }
  ]
 }
