@@ -433,7 +433,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .j5b h3 { margin: 0; font: 700 19px var(--display); text-transform: uppercase; color: var(--navy); } .j5b-s { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
 .j5b ol { list-style: none; margin: 0; padding: 0; counter-reset: j5; }
 .j5b li { counter-increment: j5; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font: 400 15px/1.45 var(--body); }
+.j5a { margin: 8px 0; padding: 0 16px; } .j5a summary { cursor: pointer; padding: 12px 0; font: 700 16px var(--display); text-transform: uppercase; color: var(--navy); }
+.j5a[open] { padding-bottom: 6px; }
 .j5b li::before { content: counter(j5); font: 700 20px/1.1 var(--display); color: var(--accent); }
+@media (max-width: 480px) { .t-comp th, .t-comp td { padding: 7px 5px; } .t-comp th { letter-spacing: 0; } .t-comp td.l, .t-comp th.l { white-space: normal; padding-left: 10px; } .t-comp td:last-child, .t-comp th:last-child { padding-right: 10px; } }
 .ev-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .ev-c { min-width: 0; } .ev-c h4 { margin: 0 0 4px; font: 700 15px var(--display); text-transform: uppercase; color: var(--navy); }
 @media (max-width: 800px) { .ev-g { grid-template-columns: 1fr; } }
 .ab-sub .tabs { flex: 1; min-width: 0; }
@@ -1695,12 +1698,36 @@ def cinco_lineas_html(md: int) -> str:
             f"<ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol></section>")
 
 
-def busca_data_js(matches) -> str:
-    """Índice del buscador de la cabecera: equipos de la temporada y jugadores con ficha, [nombre, detalle, destino, escudo]."""
+def once_jornada_html(md: int) -> str:
+    """«Once de la jornada» de una jornada completa (once.py): solo estadística de sus partidos."""
+    from . import crests, once
+    try:
+        doc = once.calcular(config.LIGA, int(md))
+    except Exception:
+        doc = None
+    return once.bloque(doc, lambda t: crests.img(t, 26), lambda pid: f"#j/{pid}")
+
+
+def busca_data_js(matches, page: str = "") -> str:
+    """Índice del buscador de la cabecera: equipos de la temporada, el próximo partido y el último jugado de cada
+    uno (si tienen ficha en `page`) y jugadores con ficha: [nombre, detalle, destino, escudo, texto de búsqueda]."""
+    import re as _re
     from . import crests
     season = str(matches[matches.played].season.max())
     cur = matches[matches.season == season]
     idx = [[t, "Equipo", crests.tslug(t), jugadores._cid(t)] for t in sorted(set(cur.home) | set(cur.away))]
+    fichas = set(_re.findall(r'id="(p-[^"]+)"', page))
+    cur = cur.assign(fid=[slug(x) + ("-final" if j else "") for x, j in zip(cur.match_id, cur.played)])
+    cur = cur[cur.fid.isin(fichas)].sort_values("date")
+    elegidos = {}
+    for t in sorted(set(cur.home) | set(cur.away)):
+        suyos = cur[(cur.home == t) | (cur.away == t)]
+        for sel in (suyos[~suyos.played].head(1), suyos[suyos.played].tail(1)):
+            for r in sel.itertuples():
+                elegidos[r.fid] = r
+    for r in sorted(elegidos.values(), key=lambda r: (bool(r.played), r.date if not r.played else -r.date.value)):
+        det = f"Jugado · {int(r.fthg)}-{int(r.ftag)}" if r.played else f"Partido · {pd.Timestamp(r.date):%d/%m}"
+        idx.append([f"{nombres.corto(r.home)} – {nombres.corto(r.away)}", det, r.fid, jugadores._cid(r.home), f"{r.home} {r.away}"])
     try:
         J = json.loads((config.REPORTS_DIR / "jugadores" / f"{season}.json").read_text(encoding="utf-8"))["j"]
         idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or ""] for pid, x in J.items()), key=lambda r: r[0])
@@ -1711,21 +1738,22 @@ def busca_data_js(matches) -> str:
 
 BUSCA_JS = r"""
 <script>
-(() => {   // buscador de la cabecera: equipos y jugadores, sin tildes ni mayúsculas
+(() => {   // buscador de la cabecera: equipos, sus partidos y jugadores, sin tildes ni mayúsculas
   const B = window.LAB_BUSCA || [], btn = document.getElementById("sb-b"), p = document.getElementById("sb-p"),
         q = document.getElementById("sb-q"), r = document.getElementById("sb-r");
   if (!btn || !p || !q || !r || !B.length) { if (btn) btn.hidden = true; return; }
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const N = B.map(x => norm(x[0]));
+  const N = B.map(x => norm(x[4] || x[0]));
   function pinta() {
     const t = norm(q.value.trim());
     if (t.length < 2) { r.innerHTML = "<li class='sb-n'>Escribe dos letras o más.</li>"; return; }
     const a = [], b = [];
     for (let i = 0; i < B.length; i++) { const k = N[i].indexOf(t); if (k < 0) continue; (k === 0 || N[i][k - 1] === " " ? a : b).push(B[i]); }
-    const xs = a.concat(b).slice(0, 8);
+    const xs = []; let np = 0;   // hasta diez resultados y, entre ellos, tres partidos como mucho
+    for (const x of a.concat(b)) { if (x[2].slice(0, 2) === "p-" && ++np > 3) continue; xs.push(x); if (xs.length === 10) break; }
     r.innerHTML = xs.length ? xs.map(x => `<li><a href="#${x[2]}">${x[3] ? `<i class="cr crx crx-${x[3]}" style="--s:22px" aria-hidden="true"></i>` : "<i class='sb-0'></i>"}<b>${esc(x[0])}</b><small>${esc(x[1])}</small></a></li>`).join("")
-      : "<li class='sb-n'>No hay ningún equipo ni jugador con ese nombre.</li>";
+      : "<li class='sb-n'>No hay ningún equipo, partido ni jugador con ese nombre.</li>";
   }
   function abre(on) { p.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on) { q.value = ""; pinta(); q.focus(); } }
   btn.addEventListener("click", () => abre(p.hidden));
@@ -2511,7 +2539,7 @@ def resultados_html(R, autopsy, det) -> str:
                         f"<td class='{st}'>{f'{round(w_ - ex_, 1) + 0.0:+.1f}'.replace('.', ',')}</td></tr>")
             por_tipo = ("<h3 class='an-h' id='int-tipos'>Por tipo de selección</h3><p class='lead2'>Cada selección cuenta una vez: la apuesta simple y cada una de las "
                         "que forman la combinada del partido. «Dif.» es la diferencia entre las que salieron y las que esperábamos.</p>"
-                        "<div class='tbl-wrap'><table><thead><tr><th class='l'>Tipo</th><th>Total</th><th>Salieron</th><th>Esperadas</th>"
+                        "<div class='tbl-wrap'><table class='t-comp'><thead><tr><th class='l'>Tipo</th><th>Total</th><th>Salieron</th><th>Esperadas</th>"
                         f"<th>Dif.</th></tr></thead><tbody>{tr_}</tbody></table></div>")
         # jornada a jornada: las que salieron frente a las que esperábamos, acumulado, un gráfico por tipo
         evol = ""
@@ -2886,6 +2914,19 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
         out.append(f"""<section><div class="sub-h"><h2>Goles y forma</h2></div>
 <div class="tgrid">{lst('Más goleadores (por partido)', att, lambda t: gf[t] / pj[t], one)}{lst('Menos goleados (por partido)', dfn, lambda t: ga[t] / pj[t], one)}
 {lst('En forma (puntos en los últimos 5)', hot, lambda t: form[t], str)}{lst('En crisis (puntos en los últimos 5)', cold, lambda t: form[t], str)}</div></section>""")
+    # archivo de «La jornada en cinco líneas»: un resumen por jornada cerrada, plegado, el más reciente arriba
+    from . import jornada_resumen
+    res = []
+    for f in sorted(jornada_resumen.DIR.glob(f"{season}-J*.json"), reverse=True):
+        try:
+            J = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if J.get("lineas"):
+            res.append(f"<details class='j5b j5a'><summary>Jornada {int(J['jornada'])}</summary><ol>{''.join(f'<li>{e(x)}</li>' for x in J['lineas'])}</ol></details>")
+    if res:
+        out.append(f"""<section id="t-jornadas"><div class="sub-h"><h2>Las jornadas en cinco líneas</h2></div>
+<p class="lead2">Qué leímos bien y qué no en cada jornada cerrada.</p>{''.join(res)}</section>""")
     return "".join(out)
 
 
@@ -4129,6 +4170,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
   {cinco_lineas_html(m)}
+  {once_jornada_html(m)}
   {days}
   {jornada_summary(m, J, R)}
 </div>""")
@@ -5828,13 +5870,15 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     from .banderas import font_link
+    from . import once as _once
     _flag_font = font_link()
+    _once_css = _once.CSS
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}
+<style>{CSS}{_eq_css}{_once_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + ('<a href="#v-interno" data-view="interno" class="tab-int">Interno</a>' if config.INTERNO else ''), buscar=True)}
@@ -5904,11 +5948,12 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + busca_data_js(matches) + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__TRIGGER__", config.PREPARTIDO_TRIGGER).replace("__LIGA__", config.LIGA) + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
     from . import crests as _cr
+    page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
     page = _cr.with_crests(es_decimals(page))
     path.write_text(page, encoding="utf-8")
     from . import fotos
