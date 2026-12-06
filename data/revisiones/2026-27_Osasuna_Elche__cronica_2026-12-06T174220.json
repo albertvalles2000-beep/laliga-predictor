@@ -1,0 +1,327 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Osasuna era favorito con un 47 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Osasuna 47 % · empate 26 % · Elche 27 %"
+    },
+    {
+      "texto": "Se esperaba que el Elche tuviera algo más el balón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Elche tendrá algo más el balón»; lectura: posesión de Osasuna ~46 %"
+    },
+    {
+      "texto": "Se esperaba que Osasuna llegara más, con unos 15 tiros por 10",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Osasuna llegará más, con unos 15 tiros por 10»; lectura: ~15,2 y ~10,4"
+    },
+    {
+      "texto": "A base de centros y de balones a la espalda de una defensa muy adelantada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «a base de centros y de Budimir»; «La línea del Elche… Osasuna… buscará la espalda de los centrales»"
+    },
+    {
+      "texto": "Si Osasuna marcaba primero (60 %), lo previsto era que se echara atrás y que el Elche apretara",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero Osasuna (60 %), suele echarse atrás… El Elche, por detrás, aprieta un 21 % más»"
+    },
+    {
+      "texto": "Osasuna ganó 2-0 en El Sadar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Osasuna 2 - 0 Elche; Mundo Deportivo y Marca sitúan el partido en El Sadar"
+    },
+    {
+      "texto": "Un gol al inicio de cada parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles en el 3' y en el 50'; descanso 1-0"
+    },
+    {
+      "texto": "Aimar Oroz marcó en el 3', a pase de Raúl Moro",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 3' Goal, Aimar Oroz, «Assisted by Raúl Moro»"
+    },
+    {
+      "texto": "El árbitro anuló el 1-0 por fuera de juego y el VAR lo dio por bueno",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: «Goal awarded following VAR Review»; Mundo Deportivo (crónica 2-0): el árbitro lo anuló provisionalmente por fuera de juego y el VAR corrigió"
+    },
+    {
+      "texto": "Budimir hizo el segundo de penalti en el 50'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 50' Penalty - Scored, Ante Budimir, 2-0"
+    },
+    {
+      "texto": "El penalti fue por una mano de Buba Sangaré",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (crónica 2-0): penalti de Buba Sangaré por tocar el balón con la mano en el área; directo de AS: «la mano de Sangaré»"
+    },
+    {
+      "texto": "El penalti también lo revisó el VAR",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Directo de AS: el VAR llamó al árbitro, que fue al monitor a revisar la mano de Sangaré y señaló penalti"
+    },
+    {
+      "texto": "El Elche tuvo el 71 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 29 % (28,6) → Elche 71 %"
+    },
+    {
+      "texto": "El Elche tiró 15 veces por 11",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 11 / 15"
+    },
+    {
+      "texto": "El Elche sacó 11 córners por uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 1 / 11"
+    },
+    {
+      "texto": "Solo cuatro remates del Elche fueron a puerta y Sergio Herrera los paró todos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 4 / 4, paradas 4 / 2; narración: paradas de Herrera en 10', 38', 71' y 79'"
+    },
+    {
+      "texto": "El más claro fue el de Fer Niño en el 79'",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; Mundo Deportivo habla de Fer Niño «solo en el área» ante Herrera"
+    },
+    {
+      "texto": "Fer Niño remató en el 79' desde el centro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 79' Attempt saved, Fer Niño, «from the centre of the box», parada de Sergio Herrera"
+    },
+    {
+      "texto": "En el 82', parada de Dituro a Barja y tiro de Oroz que acabó bloqueado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 82' Attempt saved, Kike Barja (Dituro); 82' Attempt blocked, Aimar Oroz. Directo de AS lo confirma"
+    },
+    {
+      "texto": "Osasuna pudo sentenciar en el 82'",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; Mundo Deportivo: «tuvo la sentencia en las botas de Kike Barja primero y Oroz después»"
+    },
+    {
+      "texto": "No hubo expulsiones",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: rojas 0 / 0; cronología sin tarjetas rojas"
+    },
+    {
+      "texto": "El gol del minuto 3 metió el partido en el guion previsto para un Osasuna por delante, pero lo llevó mucho más lejos de lo calculado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; el hecho en que se apoya (gol en el 3') está en la cronología"
+    },
+    {
+      "texto": "Osasuna se quedó en el 29 % del balón cuando se le esperaba un 46 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 29 %; lectura: «Posesión de Osasuna ~46 % (±8) · real 29 %»"
+    },
+    {
+      "texto": "Osasuna se echó atrás y acabó defendiendo cerca de su área",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Estadística oficial: despejes 30 / 16, pases 243 / 619, córners 1 / 11; directo de AS al descanso: «luego se han ido atrás y el balón ha sido más para el Elche»"
+    },
+    {
+      "texto": "Osasuna acabó tirando menos que el Elche, al revés de lo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tiros 11 / 15; lectura: «✗ Osasuna tira más que Elche · real 11-15»"
+    },
+    {
+      "texto": "Se cumplió la parte del Elche, que tuvo la pelota y le costó hacer daño con ella",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] (posesión local 28,6); previa: «Un Elche con balón y sin área»; 4 tiros a puerta de 15 y ningún gol; AS: «dominó claramente el balón, pero no supo hacer daño»"
+    },
+    {
+      "texto": "Se cumplió la de la línea adelantada, con cuatro fueras de juego de Osasuna",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] · real 4; estadística oficial: fueras de juego 4 / 0; narración: 6', 14', 64', 90+1'"
+    },
+    {
+      "texto": "Se cumplieron los dos remates de cabeza locales",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] · real 2; narración: cabezazos de Rubén García (21') y Budimir (22')"
+    },
+    {
+      "texto": "El Elche tiró de lejos más que de costumbre: solo 8 de sus 15 remates salieron de dentro del área (53 %), por debajo de su media",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✓ Tiros del Elche desde fuera del área · real 53 (su media 61)»; narración: 5 tiros «from outside the box» (11', 38', 54', 75', 79') y 2 «long range» (71' y falta directa del 90+3'), 8 de 15 desde dentro; previa: «buena parte de sus remates saldrán desde fuera»"
+    },
+    {
+      "texto": "Osasuna se quedó en 11 tiros, por debajo de los 13 que se le pedían como mínimo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] (`tiros_local >= 13`) · real 11"
+    },
+    {
+      "texto": "El Elche hizo 15 tiros en lugar de unos 10",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Tiros de Elche ~10,4 · real 15»"
+    },
+    {
+      "texto": "Al descanso los tiros iban 5 a 5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: primera parte, Osasuna 2', 3', 21', 22', 23'; Elche 10', 11', 17', 29', 38'"
+    },
+    {
+      "texto": "Diez de los 15 tiros del Elche llegaron después del 2-0",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: tiros del Elche tras el penalti del 50' en 54', 57', 70', 71', 74', 75', 79', 79', 84' y 90+3'"
+    },
+    {
+      "texto": "Lo explica el marcador",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación"
+    },
+    {
+      "texto": "No hubo remates de Osasuna a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] · real 0; narración: ningún tiro de Osasuna tras córner o falta (el penalti no cuenta)"
+    },
+    {
+      "texto": "Osasuna pasó casi todo el partido sin balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 29 %, pases 243 / 619"
+    },
+    {
+      "texto": "Osasuna sacó un solo córner, en el 82'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 1 / 11; narración: 82' Corner, Osasuna"
+    },
+    {
+      "texto": "De las siete tesis se cumplieron cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron: aciertos 1, 2, 3, 6 y 7; fallos 4 y 5"
+    },
+    {
+      "texto": "Un gol tan temprano pesa mucho en esas cifras y un partido solo no permite saber si Osasuna se repliega con ventaja más de lo que se le calcula",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: ganó Osasuna y marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Marcador 2-0; tesis 6 [acierto] (`goles_local >= 1`) · real 2; Osasuna era el favorito en las probabilidades publicadas"
+    },
+    {
+      "texto": "Acertamos: Osasuna, favorito con un 47 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Osasuna 47 %"
+    },
+    {
+      "texto": "Acertamos: el Elche tuvo más el balón, 71 % de posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto]; posesión del local 29 %"
+    },
+    {
+      "texto": "Acertamos: al Elche le costó hacer daño con la pelota, 4 tiros a puerta de 15 y ningún gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros del Elche 15, a puerta 4, 0 goles; previa: «la pelota le servirá de poco»"
+    },
+    {
+      "texto": "Acertamos: el Elche tiró de lejos más que de costumbre, solo 8 de sus 15 remates salieron de dentro del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✓ Tiros del Elche desde fuera del área · real 53 (su media 61)»; narración: 8 de 15 tiros del Elche desde dentro del área"
+    },
+    {
+      "texto": "Acertamos: con ventaja, Osasuna se echó atrás y el Elche apretó, como se esperaba si marcaba primero",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «Si marca primero Osasuna (60 %)»; gol en el 3', posesión 29 %, 10 tiros del Elche tras el 2-0; causas apuntadas del paquete"
+    },
+    {
+      "texto": "Acertamos: Osasuna cayó cuatro veces en fuera de juego ante la línea adelantada del Elche",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] · real 4"
+    },
+    {
+      "texto": "Acertamos: Osasuna remató dos veces de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] · real 2"
+    },
+    {
+      "texto": "Acertamos: hubo dos goles, el mínimo esperado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto] (`goles_total >= 2`) · real 2"
+    },
+    {
+      "texto": "Fallamos: posesión de Osasuna 29 %, cuando se esperaba en torno al 46 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Posesión de Osasuna ~46 % (±8) · real 29 %»"
+    },
+    {
+      "texto": "Fallamos: Osasuna no tiró más que el Elche, 11 por 15",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Osasuna tira más que Elche · real 11-15»"
+    },
+    {
+      "texto": "Fallamos: el Elche hizo 15 tiros en lugar de unos 10; diez llegaron después del 2-0",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «✗ Tiros de Elche ~10,4 · real 15»; narración: 10 tiros del Elche después del 50'"
+    },
+    {
+      "texto": "Fallamos: Osasuna se quedó en 11 tiros, por debajo de los 13 previstos como mínimo",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] · real 11"
+    },
+    {
+      "texto": "Fallamos: Osasuna no tuvo ningún remate a balón parado y sacó un solo córner",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] · real 0; córners 1 / 11"
+    }
+  ],
+  "resumen": "53 afirmaciones: 48 ok, 5 opinión, ninguna falsa ni sin fuente. Las frases cambiadas (favorito con un 47 %, y los 8 de 15 remates del Elche desde dentro del área, 53 %, por debajo de su media, ahora en «Acertamos») coinciden con las probabilidades publicadas, la lectura recalculada y la narración; el resto del texto es igual al ya revisado. No hay nada que corregir.",
+  "match_id": "2026-27_Osasuna_Elche",
+  "clase": "cronica",
+  "huella": "f795ec0b3b316fd0e23fd10b1e46dd2596dd09e7d1cf75ee5bf67830683a3b06",
+  "hecha": "2026-12-06T17:42:20.614316+00:00"
+}

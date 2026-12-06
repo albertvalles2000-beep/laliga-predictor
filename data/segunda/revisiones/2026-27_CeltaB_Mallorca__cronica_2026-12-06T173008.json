@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca era favorito corto, con un 44 % por el 28 % del Celta B y otro 28 % para el empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Celta B 28 % · empate 28 % · Mallorca 44 %"
+    },
+    {
+      "texto": "Se esperaba un partido de pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 6: «Habrá como mucho dos goles»; previa: «El primer gol puede tardar»"
+    },
+    {
+      "texto": "Se esperaba el balón algo más para el Mallorca",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Mallorca tendrá algo más el balón que el Celta B»; lectura: posesión del Celta B ~48 %"
+    },
+    {
+      "texto": "Se esperaban los remates repartidos, en torno a 13 por equipo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros de Celta B ~13,1 y de Mallorca ~12,6; previa: «Los remates estarán más igualados de lo que dice la tabla»"
+    },
+    {
+      "texto": "0-1 en Balaídos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Celta B 0 - 1 Mallorca; AS y Mundo Deportivo sitúan el partido en Balaídos (ESPN gameInfo: Balaidos, Vigo)"
+    },
+    {
+      "texto": "Gol de Valjent en el 65'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 65' Goal, Martin Valjent (Mallorca)"
+    },
+    {
+      "texto": "El Mallorca remató 15 veces por 5 del Celta B",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 5 / 15"
+    },
+    {
+      "texto": "El Mallorca sacó 7 córners por 2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 2 / 7"
+    },
+    {
+      "texto": "El Mallorca solo puso dos tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 1 / 2"
+    },
+    {
+      "texto": "En el gol, el central se sumó al ataque, combinó dos veces con sus compañeros y batió a Coke Carrillo con un remate fuerte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS, «Valjent y nada más»: el central hizo dos paredes y definió con potencia ante Coke Carrillo; Mundo Deportivo: gran jugada colectiva finalizada por Valjent ante Coke Carrillo"
+    },
+    {
+      "texto": "Antes del descanso ninguno de los dos había tirado entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS, «Valjent y nada más»: en la primera parte no hubo ningún disparo a puerta"
+    },
+    {
+      "texto": "El filial tuvo sus dos mejores llegadas al final: un remate de Óscar Marcos en el 84', tras una dejada de Marín",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: en el 84' Álvaro Marín bajó un balón para Óscar Marcos, que falló en la finalización; AS: fue la más clara del Fortuna"
+    },
+    {
+      "texto": "Un disparo de Ribes en el 90' que se fue alto",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: disparo de Ribes rozando el larguero en el 90'; AS: Ribes disparó desde la frontal y el balón acabó en la grada"
+    },
+    {
+      "texto": "No hubo expulsiones",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: rojas 0 / 0; la cronología solo recoge amarillas"
+    },
+    {
+      "texto": "Se cumplió el guion del marcador y falló el reparto de los remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto] (gol del Mallorca, como mucho dos goles); lectura: ✗ tiros de Celta B ~13,1 y ✗ Celta B tira más que Mallorca; tesis 4 [fallo]"
+    },
+    {
+      "texto": "El Celta B se quedó en 5 tiros, uno a puerta, cuando se le esperaban unos 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 5, a puerta 1; lectura: tiros de Celta B ~13,1"
+    },
+    {
+      "texto": "Los dos equipos llegaban con necesidad, el Mallorca con su entrenador discutido, y ninguno arriesgó en la primera parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: ambos llegaban muy necesitados y ninguno arriesgó en los primeros 45 minutos; AS: Luis García llegaba en la cuerda floja"
+    },
+    {
+      "texto": "Tras el descanso el Mallorca se quedó con el balón y empujó al filial hacia su área hasta el gol",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: tras el descanso el Mallorca se adueñó del balón y metió atrás al filial; gol poco después"
+    },
+    {
+      "texto": "Con 0-1 el Celta B hizo cinco cambios entre el 66' y el 79'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: cambios del Celta Fortuna en el 66', 75', 75', 79' y 79'"
+    },
+    {
+      "texto": "Con 0-1 el Celta B solo llegó dos veces",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo y AS: tras el gol el filial siguió atascado y solo recogen el remate de Óscar Marcos (84') y el disparo de Ribes (90')"
+    },
+    {
+      "texto": "Tampoco apareció la reacción que se le suponía al Celta B por detrás en el marcador",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Mallorca… se echará atrás y el Celta B cargará» y «La reacción del Celta B»; real: 5 tiros en todo el partido"
+    },
+    {
+      "texto": "La posesión estuvo igualada, con un 53 % para el Celta B y 475 pases por 414",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 53 % (52,6); pases 475 / 414"
+    },
+    {
+      "texto": "La posesión entraba en el margen previsto, pero superó el 50 % que se había puesto como tope",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✓ posesión de Celta B ~48 % (±8), real 53 %; tesis 1 [fallo] `posesion_local <= 50`, real 52,6"
+    },
+    {
+      "texto": "Lo demás salió: el Mallorca pasó de 11 remates y de 5 córners, el primer gol tardó y hubo menos de tres",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 15; tesis 3 [acierto] real 7; tesis 6 [acierto] real 1; previa: «El primer gol puede tardar», gol en el 65'"
+    },
+    {
+      "texto": "Al Mallorca le bastó con adelantarse para cerrar el partido, como se esperaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Mallorca, lo normal es que lo cierre»; marcador 0-1 desde el 65'"
+    },
+    {
+      "texto": "En la quiniela salió el 2, el signo más probable con un 44 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 0-1 (victoria visitante); probabilidades publicadas: Mallorca 44 %"
+    },
+    {
+      "texto": "Partido con tres tiros a puerta en total",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 1 / 2"
+    },
+    {
+      "texto": "El 2 llegó por el mayor volumen del Mallorca y por el gol de un central",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en tiros 5 / 15 y en el gol de Valjent, central según AS"
+    },
+    {
+      "texto": "Un marcador tan corto no permite sacar conclusiones sobre el pronóstico",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: el Mallorca remató 15 veces (se esperaban al menos 11) y sacó 7 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] `tiros_visitante >= 11`, real 15; tesis 3 [acierto] real 7"
+    },
+    {
+      "texto": "Acertamos: pocos goles, 0-1, con el primer gol en el 65'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] `goles_total <= 2`, real 1; cronología: gol en el 65'"
+    },
+    {
+      "texto": "Acertamos: el Mallorca marcó primero y conservó la ventaja",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: único gol, Valjent 65'; marcador final 0-1; tesis 5 [acierto]; previa: si marca primero el Mallorca, lo cierra"
+    },
+    {
+      "texto": "Acertamos: signo 2, el más probable (44 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Mallorca 44 %; marcador 0-1"
+    },
+    {
+      "texto": "Fallamos: el Celta B remató 5 veces, lejos de las 13 esperadas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ tiros de Celta B ~13,1, real 5; tesis 4 [fallo]"
+    },
+    {
+      "texto": "Fallamos: los remates no estuvieron repartidos, 15 del Mallorca por 5 del filial",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ Celta B tira más que Mallorca, real 5-15; estadística oficial: tiros 5 / 15"
+    },
+    {
+      "texto": "Fallamos: posesión del Celta B 53 %, por encima del tope del 50 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] `posesion_local <= 50`, real 52,6"
+    }
+  ],
+  "resumen": "36 afirmaciones revisadas: 34 comprobadas (ok) y 2 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_CeltaB_Mallorca",
+  "clase": "cronica",
+  "huella": "edf76aaf5de18e063f1923db6fb83a3c3042b54198445b6c33c2f6a4e255e8af",
+  "hecha": "2026-12-06T17:30:08.771101+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** El Mallorca era favorito corto, con un 44 % por el 28 % del Celta B y otro 28 % para el empate. Se esperaba un partido de pocos goles, con el balón algo más para el Mallorca y los remates repartidos, en torno a 13 por equipo.\n\n**Resultado:** 0-1 en Balaídos, con gol de Valjent en el 65'. El Mallorca remató 15 veces por 5 del Celta B y sacó 7 córners por 2, aunque solo puso dos tiros a puerta. En el gol, el central se sumó al ataque, combinó dos veces con sus compañeros y batió a Coke Carrillo con un remate fuerte. Antes del descanso ninguno de los dos había tirado entre los tres palos. El filial tuvo sus dos mejores llegadas al final: un remate de Óscar Marcos en el 84', tras una dejada de Marín, y un disparo de Ribes en el 90' que se fue alto. No hubo expulsiones.\n\n**Comparación:** Se cumplió el guion del marcador y falló el reparto de los remates. El Celta B se quedó en 5 tiros, uno a puerta, cuando se le esperaban unos 13. Los dos equipos llegaban con necesidad, el Mallorca con su entrenador discutido, y ninguno arriesgó en la primera parte. Tras el descanso el Mallorca se quedó con el balón y empujó al filial hacia su área hasta el gol. Con 0-1 el Celta B hizo cinco cambios entre el 66' y el 79' y solo llegó dos veces, de modo que tampoco apareció la reacción que se le suponía por detrás en el marcador. La posesión estuvo igualada, con un 53 % para el Celta B y 475 pases por 414. Entraba en el margen previsto, pero superó el 50 % que se había puesto como tope. Lo demás salió: el Mallorca pasó de 11 remates y de 5 córners, el primer gol tardó y hubo menos de tres. Al Mallorca le bastó con adelantarse para cerrar el partido, como se esperaba. En la quiniela salió el 2, el signo más probable con un 44 %. Llegó por el mayor volumen del Mallorca y por el gol de un central en un partido con tres tiros a puerta en total. Un marcador tan corto no permite sacar conclusiones sobre el pronóstico.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Mallorca remató 15 veces (se esperaban al menos 11) y sacó 7 córners",
+    "Pocos goles: 0-1, con el primer gol en el 65'",
+    "El Mallorca marcó primero y conservó la ventaja",
+    "Signo 2, el más probable (44 %)"
+  ],
+  "fallamos": [
+    "El Celta B remató 5 veces, lejos de las 13 esperadas",
+    "Los remates no estuvieron repartidos: 15 del Mallorca por 5 del filial",
+    "Posesión del Celta B: 53 %, por encima del tope del 50 %"
+  ],
+  "revision": "edf76aaf5de18e063f1923db6fb83a3c3042b54198445b6c33c2f6a4e255e8af",
+  "match_id": "2026-27_CeltaB_Mallorca",
+  "created_at": "2026-12-06T17:30:10.011634+00:00",
+  "sha256": "b05391c4b93f0467c51cc546756ce87f6697664045719973ef2aea4006da3ac3"
+}
