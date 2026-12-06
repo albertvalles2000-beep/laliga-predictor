@@ -1333,6 +1333,79 @@
     "https://as.com/futbol/segunda/asprilla-dibuja-y-van-de-beek-y-portu-colorean-el-triunfo-del-girona-f202612-n/"
    ],
    "registrado": "2026-12-06T22:36:55+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Valencia",
+   "partido": "Getafe - Valencia",
+   "fecha": "2026-12-06",
+   "marcador": "0-3",
+   "clave": "lectura|Tiros de Valencia ~10,8",
+   "categoria": "planteamiento",
+   "causa": "El Valencia remató 5 veces con 10,8 esperados y solo una en los 64 minutos de 0-0 (Arnau, desde fuera del área, en el 16'). Esperó atrás, con Arnau y Maffeo juntos en la derecha, y no retuvo el balón: 69 % de acierto en el pase, 287 pases por 405 y 52 despejes. Los otros cuatro tiros llegaron desde el 65': el penalti, el 0-2 y dos contras (78' y 90'+4). El marcador no explica el déficit, que ya era de 12 remates a 1 al descanso.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/valencia/20261206/1004259990/danjuma-remata-plan-aguirre-coliseum.html"
+   ],
+   "registrado": "2026-12-06T22:38:22+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Valencia",
+   "partido": "Getafe - Valencia",
+   "fecha": "2026-12-06",
+   "marcador": "0-3",
+   "clave": "lectura|Posesión de Getafe ~46 % (±8)",
+   "categoria": "planteamiento",
+   "causa": "El Getafe tuvo el 59,5 % con 46 % esperado (±8), 405 pases por 287. El Valencia esperó atrás con 0-0 hasta el 65' y le costaba enlazar pases (69 % de acierto, 71 balones largos); por delante desde el 65', siguió cediendo el balón. AS contaba la víspera que el Getafe no había ganado la posesión en ningún partido del curso y que el Valencia de Aguirre solo lo había hecho una vez. No hay posesión por tramos para medir cuánto añadió el marcador.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-valencia-pica-al-getafe-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:38:23+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Valencia",
+   "partido": "Getafe - Valencia",
+   "fecha": "2026-12-06",
+   "marcador": "0-3",
+   "clave": "tesis|4",
+   "categoria": "planteamiento",
+   "causa": "El Getafe tuvo el 59,5 % con el tope en el 50 %. El Valencia le cedió el balón desde el inicio y con 0-0: al descanso iba 12 remates a 1 y el partido siguió empatado hasta el 65'. Acabó con 287 pases por 405 del Getafe, un 69 % de acierto y 52 despejes. Con 0-1 el Getafe, obligado a atacar, tuvo aún más balón; no hay posesión por tramos para separarlo.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-valencia-pica-al-getafe-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:38:24+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Valencia",
+   "partido": "Getafe - Valencia",
+   "fecha": "2026-12-06",
+   "marcador": "0-3",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "Hubo 3 goles con el tope en 2, los tres del Valencia entre el 65' y el 78' y con sus tres únicos tiros a puerta (5 remates en total). El partido iba 0-0 en el 65', cuando Pepelu marcó un penalti por mano de Zaid Romero revisado por el VAR; con el Getafe volcado, Danjuma hizo el 0-2 en el 68' y el 0-3 a la contra en el 78'. El Getafe se quedó sin gol con 19 remates y 4 paradas de Dimitrievski.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-valencia-pica-al-getafe-f202612-n/"
+   ],
+   "registrado": "2026-12-06T22:38:26+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Getafe_Valencia",
+   "partido": "Getafe - Valencia",
+   "fecha": "2026-12-06",
+   "marcador": "0-3",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "Fallo por una tarjeta: 4 en el recuento con el umbral en 5. No hubo ninguna hasta el 54' y luego cuatro amarillas en cinco minutos (Ünal 54', Pepelu 55', Terrats 56', Boselli 58'). La quinta fue la segunda amarilla a Boselli en el 90'+2, que el recuento apunta como una sola roja en lugar de sus dos amarillas. El Valencia vio una sola tarjeta con 15 faltas. Sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-06T22:38:27+00:00"
   }
  ]
 }
