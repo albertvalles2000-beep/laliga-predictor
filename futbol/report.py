@@ -2442,6 +2442,24 @@ def resultados_html(R, autopsy, det) -> str:
                         "que forman la combinada del partido. «Dif.» es la diferencia entre las que salieron y las que esperábamos.</p>"
                         "<div class='tbl-wrap'><table><thead><tr><th class='l'>Tipo</th><th>Total</th><th>Salieron</th><th>Esperadas</th>"
                         f"<th>Dif.</th></tr></thead><tbody>{tr_}</tbody></table></div>")
+        # combinadas del partido falladas: ¿por una sola selección? ¿de qué tipo?
+        comb = lv[(lv.ptype == "partido2") & (lv.result == "lose")]
+        una, n_una = {}, 0
+        for x in comb.itertuples():
+            try:
+                legs = _json.loads(x.legs)
+            except Exception:
+                continue
+            mal = [l for l in legs if _leg_result(l, info, settled_) == "lose"]
+            if len(mal) == 1:
+                n_una += 1
+                g_ = mk.BY_KEY[mal[0]["market"]].group if mal[0]["market"] in mk.BY_KEY else "Otros"
+                una[g_] = una.get(g_, 0) + 1
+        if len(comb):
+            por_tipo += (f"<h3 class='an-h' id='int-una'>Combinadas falladas</h3><p class='lead2'>De las {len(comb)} combinadas «con más cuota» que "
+                         f"no salieron, {n_una} {'cayó' if n_una == 1 else 'cayeron'} por una sola selección"
+                         + (": " + ", ".join(f"{e(k.lower())} ({v})" for k, v in sorted(una.items(), key=lambda kv: -kv[1])) if una else "")
+                         + (". En el resto fallaron dos o más." if n_una < len(comb) else ".") + "</p>")
         lista = (f"<details class='ap-list'><summary>Ver las {n} apuestas, una a una</summary><div class='tbl-wrap'><table>"
                  "<thead><tr><th class='l'>Fecha</th><th class='l'>Partido</th><th class='l'>Tipo</th><th class='l'>Qué era</th>"
                  f"<th>Cuota est.</th><th>Prob.</th><th></th></tr></thead><tbody>{filas}</tbody></table></div></details>")

@@ -438,6 +438,11 @@ def build() -> str:
   </div>
 </div></div>
 <div class="wrap pt">
+  <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
+    <div><b class="n">1</b><h3>Antes del partido</h3><p>Leemos cada partido con los datos de los dos equipos: cómo juegan, quién falta y qué suele pasar cuando se cruzan dos estilos así.</p></div>
+    <div><b class="n">2</b><h3>Dos apuestas por partido</h3><p>Proponemos como mucho dos: una sencilla y otra con más cuota. Cada una va con su motivo.</p></div>
+    <div><b class="n">3</b><h3>Después, las cuentas</h3><p>Cuando acaba, comparamos lo que dijimos con lo que pasó y lo dejamos a la vista, también cuando fallamos.</p></div>
+  </div></section>
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
@@ -576,6 +581,12 @@ PCSS = """
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
 .tl-a { position: relative; font-size: 13px; opacity: .92; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.how > div { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; min-width: 0; }
+.how .n { display: block; font: 700 28px var(--display); color: var(--accent); line-height: 1; }
+.how h3 { margin: 8px 0 6px; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--fg); }
+.how p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 720px) { .how { grid-template-columns: 1fr; gap: 8px; } }
 .tl-l { position: relative; display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.25); font-size: 13px; }
 .tile:hover { filter: brightness(1.08); } .tile:hover .tl-n::after { content: " →"; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
