@@ -436,19 +436,6 @@ def build() -> str:
                 f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")
     cinco_html = cinco("1") + cinco("2")
 
-    # ---------- once de la jornada: los mejores números de la última jornada completa de cada liga (once.py) ----------
-    def once_lg(lg):
-        from . import once
-        try:
-            doc = once.calcular(lg)
-        except Exception:
-            doc = None
-        pie = f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>"
-        b_ = once.bloque(doc, lambda t: crests.img(t, 26), None, pie, titulo=LG[lg][0])
-        return f"<div data-lg='{lg}' class='o11-w'>{b_}</div>" if b_ else ""
-    once_html = once_lg("1") + once_lg("2")
-    from . import once as _once
-    _once_css = _once.CSS if once_html else ""
 
     # ---------- las crónicas: la primera frase del resultado de cada crónica propia ----------
     def entradilla(lg, mid):
@@ -534,7 +521,7 @@ def build() -> str:
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
-<style>{CSS}{_once_css}
+<style>{CSS}
 {PCSS}
 </style>
 {appbar_html("h")}
@@ -566,7 +553,6 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
   {f'<section><h2 class="pt-h">Últimos resultados</h2>{done_html}</section>' if done_html else ''}
   {f'<section><h2 class="pt-h">La jornada en cinco líneas</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
-  {f'<section><h2 class="pt-h">Once de la jornada</h2><div class="j5s">{once_html}</div></section>' if once_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div>{mas_html}</section>' if press else ''}

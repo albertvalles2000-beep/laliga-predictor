@@ -1703,16 +1703,6 @@ def cinco_lineas_html(md: int) -> str:
     return out
 
 
-def once_jornada_html(md: int) -> str:
-    """«Once de la jornada» de una jornada completa (once.py): solo estadística de sus partidos."""
-    from . import crests, once
-    try:
-        doc = once.calcular(config.LIGA, int(md))
-    except Exception:
-        doc = None
-    return once.bloque(doc, lambda t: crests.img(t, 26), lambda pid: f"#j/{pid}")
-
-
 def busca_data_js(matches, page: str = "") -> str:
     """Índice del buscador de la cabecera: equipos de la temporada, el próximo partido y el último jugado de cada
     uno (si tienen ficha en `page`) y jugadores con ficha: [nombre, detalle, destino, escudo, texto de búsqueda]."""
@@ -4187,7 +4177,6 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
   {hero_html(featured_match(m, J), RES_REF.get('res', {}))}
   {pick_of_day(J['prev']) if J['up'] else ''}
   {cinco_lineas_html(m)}
-  {once_jornada_html(m)}
   {days}
   {jornada_summary(m, J, R)}
 </div>""")
@@ -5793,15 +5782,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         c_e.append((f"{LC['ataque'][1]}<small>goles</small>", f"{LC['ataque'][0]}, mejor ataque"))
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     from .banderas import font_link
-    from . import once as _once
     _flag_font = font_link()
-    _once_css = _once.CSS
     page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}{_once_css}
+<style>{CSS}{_eq_css}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
