@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Tenerife",
-   "away": "Eldense",
-   "mid": "2026-27_Tenerife_Eldense",
-   "sid": "p-2026-27-tenerife-eldense",
-   "ko": "2026-12-05 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.42672174097241855,
-    0.288041582156488,
-    0.2852366768710935
-   ]
-  },
-  {
    "home": "Celta B",
    "away": "Mallorca",
    "mid": "2026-27_CeltaB_Mallorca",
@@ -267,8 +254,15 @@
    "mid": "2026-27_Tenerife_Eldense",
    "sid": "p-2026-27-tenerife-eldense-final",
    "ko": "2026-12-05 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.42672174097241855,
+    0.288041582156488,
+    0.2852366768710935
+   ]
   },
   {
    "home": "Andorra",
@@ -532,8 +526,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 3,
-   "w": 1
+   "n": 4,
+   "w": 2
   },
   "prueba": {
    "partido2": {
@@ -649,19 +643,19 @@
   },
   {
    "team": "Eldense",
-   "pj": 16,
-   "pts": 20,
+   "pj": 17,
+   "pts": 21,
    "dg": -5,
-   "gf": 18,
-   "form": "PPGPG"
+   "gf": 19,
+   "form": "PGPGE"
   },
   {
    "team": "Tenerife",
-   "pj": 15,
-   "pts": 19,
+   "pj": 16,
+   "pts": 20,
    "dg": -4,
-   "gf": 17,
-   "form": "EEGEP"
+   "gf": 18,
+   "form": "EGEPE"
   },
   {
    "team": "Leganés",
@@ -722,6 +716,16 @@
  ],
  "scorers": [
   {
+   "player": "Enric Gallego",
+   "team": "Tenerife",
+   "goals": 9,
+   "assists": 1,
+   "pj": 15,
+   "shots": 45,
+   "mpg": 131,
+   "pid": "276634"
+  },
+  {
    "player": "Alvaro Marin",
    "team": "Celta B",
    "goals": 9,
@@ -740,16 +744,6 @@
    "shots": 39,
    "mpg": 142,
    "pid": "277717"
-  },
-  {
-   "player": "Enric Gallego",
-   "team": "Tenerife",
-   "goals": 8,
-   "assists": 1,
-   "pj": 14,
-   "shots": 41,
-   "mpg": 137,
-   "pid": "276634"
   },
   {
    "player": "Vladyslav Vanat",
@@ -792,5 +786,5 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-05T21:59:49.794781+01:00"
+ "updated": "2026-12-06T10:45:26.192174+01:00"
 }

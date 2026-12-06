@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Barcelona",
-   "away": "Celta de Vigo",
-   "mid": "2026-27_Barcelona_CeltadeVigo",
-   "sid": "p-2026-27-barcelona-celtadevigo",
-   "ko": "2026-12-05 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.792397758130116,
-    0.12728985611215027,
-    0.08031238575773388
-   ]
-  },
-  {
    "home": "Osasuna",
    "away": "Elche",
    "mid": "2026-27_Osasuna_Elche",
@@ -98,8 +85,15 @@
    "mid": "2026-27_Barcelona_CeltadeVigo",
    "sid": "p-2026-27-barcelona-celtadevigo-final",
    "ko": "2026-12-05 21:00:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    4,
+    1
+   ],
+   "p": [
+    0.792397758130116,
+    0.12728985611215027,
+    0.08031238575773388
+   ]
   },
   {
    "home": "Villarreal",
@@ -498,8 +492,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 6,
-   "w": 2
+   "n": 7,
+   "w": 3
   },
   "prueba": {
    "partido2": {
@@ -515,10 +509,10 @@
  "table": [
   {
    "team": "Barcelona",
-   "pj": 15,
-   "pts": 42,
-   "dg": 41,
-   "gf": 58,
+   "pj": 16,
+   "pts": 45,
+   "dg": 44,
+   "gf": 62,
    "form": "GGGGG"
   },
   {
@@ -627,11 +621,11 @@
   },
   {
    "team": "Celta de Vigo",
-   "pj": 14,
+   "pj": 15,
    "pts": 13,
-   "dg": -2,
-   "gf": 12,
-   "form": "EPEPP"
+   "dg": -5,
+   "gf": 13,
+   "form": "PEPPP"
   },
   {
    "team": "Valencia",
@@ -678,11 +672,11 @@
   {
    "player": "Raphinha",
    "team": "Barcelona",
-   "goals": 19,
+   "goals": 21,
    "assists": 3,
-   "pj": 14,
-   "shots": 48,
-   "mpg": 57,
+   "pj": 15,
+   "shots": 51,
+   "mpg": 53,
    "pid": "231050"
   },
   {
@@ -746,5 +740,5 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-05T21:58:35.110693+01:00"
+ "updated": "2026-12-06T10:44:20.182137+01:00"
 }

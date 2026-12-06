@@ -3292,10 +3292,10 @@
     "local": "Barcelona",
     "visitante": "Celta de Vigo",
     "goles": [
-     1,
-     0
+     4,
+     1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 5,
