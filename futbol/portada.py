@@ -399,7 +399,16 @@ def build() -> str:
             if len(xs) == 4:
                 break
         cron_lg[lg] = xs
-    cron_html = por_liga(cron_lg, card_cron, "krs")
+    cron_html = ""
+    for lg in ("1", "2"):
+        xs = cron_lg.get(lg) or []
+        if not xs:
+            continue
+        resto = xs[2:]
+        mas_c = (f"<details class='nwm krm'><summary><span class='nwm-a'>Ver más crónicas</span><span class='nwm-z'>Ver menos</span>"
+                 f"<span class='nwm-c'>{len(resto)}</span></summary><div class='krs'>{''.join(card_cron(x) for x in resto)}</div></details>") if resto else ""
+        cron_html += (f"<div class='lgb' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>"
+                      f"<div class='krs'>{''.join(card_cron(x) for x in xs[:2])}</div>{mas_c}</div>")
 
     today_lbl = f"{_day_label(now)}"
     # ---------- cabecera: lo que guarda la plataforma (y el acierto de las recomendadas cuando haya bastantes) ----------
@@ -611,7 +620,8 @@ PCSS = """
 .tl-n { position: relative; font: 700 30px/1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .tl-b { position: relative; font: 700 15px var(--display); color: #fff; opacity: .92; } .tl-s { position: relative; font-size: 13px; opacity: .8; }
 .tl-a { position: relative; font-size: 13px; opacity: .92; }
-.krs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.krs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.krm { margin-top: 8px; } .krm .krs { margin-top: 8px; }
 .kr { display: grid; gap: 8px; align-content: start; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0; }
 .kr:hover { border-color: var(--line-2); }
 .kr-m { display: flex; align-items: center; gap: 6px; font: 600 12px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); min-width: 0; }
