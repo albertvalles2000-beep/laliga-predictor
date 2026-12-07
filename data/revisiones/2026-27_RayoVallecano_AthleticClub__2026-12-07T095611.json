@@ -1,0 +1,327 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El miércoles se reanuda en Vallecas el partido que se suspendió el 10 de octubre",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Wed 09/12 20:00 Rayo Vallecano - Athletic Club. Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): encuentro iniciado el 10/10/2026 y suspendido. COPE 29/10/2026 (https://www.cope.es/programas/tiempo-de-juego/noticias/partido-suspendido-rayo-athletic-jugara-9-diciembre-20261029_3465414.html): reanudación el 9/12 a las 20:00 en Vallecas"
+    },
+    {
+      "texto": "Empieza en el minuto 24, con 0-0 y sin público",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): «suspendido en el minuto 24 con resultado de 0-0»; reanudación a puerta cerrada"
+    },
+    {
+      "texto": "así que queda algo más de una hora de reglamento, más el añadido (frase cambiada; también en la tesis 6: «algo más de una hora de reglamento por delante»)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf), acta arbitral: restan 20 min 44 s de tiempo reglamentario de la primera parte y toda la segunda (65 min 44 s de reglamento), «además de un mínimo de 10 minutos de tiempo añadido»"
+    },
+    {
+      "texto": "Es la continuación del Rayo-Athletic de la jornada 8",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): «jornada 8ª»; dossier: jornada 8"
+    },
+    {
+      "texto": "detenido por el lanzamiento de objetos desde la grada en una protesta contra el presidente del Rayo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): suspensión por lanzamiento de aviones de papel, pelotas y botellas de plástico desde la grada. COPE 29/10/2026 (https://www.cope.es/programas/tiempo-de-juego/noticias/partido-suspendido-rayo-athletic-jugara-9-diciembre-20261029_3465414.html): protesta contra Martín Presa"
+    },
+    {
+      "texto": "Se juega a puerta cerrada",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf), resuelve I: «reanudación a puerta cerrada»"
+    },
+    {
+      "texto": "Queda el resto de la primera parte, unos 21 minutos más un añadido de al menos diez, y toda la segunda",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): «restaban por disputarse 20 minutos y 44 segundos de tiempo reglamentario, además de un mínimo de 10 minutos de tiempo añadido motivado por la primera interrupción»"
+    },
+    {
+      "texto": "Los entrenadores pueden cambiar el once con cualquiera que estuviera inscrito aquel día / Nadie está obligado a repetir alineación",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf), resuelve II: pueden ser alineados los inscritos federativamente el 10/10/2026, «hayan o no sido alineados en el período jugado», salvo los sustituidos en el tramo jugado o suspendidos a raíz de ese partido (ESPN no recoge ningún cambio en el tramo jugado)"
+    },
+    {
+      "texto": "El Rayo ganó sus dos últimos partidos de Liga, 0-1 en el campo del Betis y 2-1 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Real Betis 1-0 G; 05/12 en casa ante Levante 2-1 G"
+    },
+    {
+      "texto": "[El Rayo] tiene 18 puntos en 14 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Rayo Vallecano 13.º · 18 pts en 14"
+    },
+    {
+      "texto": "Entre uno y otro cayó en la Copa ante el Europa, en los penaltis",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa, segunda ronda, fuera ante CE Europa 4-4 (penaltis 3-4)"
+    },
+    {
+      "texto": "Beñat San José repitió en los dos a Pathé Ciss de central junto a Lejeune y a Bouaré al lado de Unai López",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 «El dibujo que le funciona a Beñat» (https://www.mundodeportivo.com/futbol/rayo-vallecano/20261206/1004259810/dibujo-le-funciona-benat-bouare-unai-doble-pivote-pathe-ciss-central.html): en La Cartuja puso a Ciss junto a Lejeune y a Bouaré al lado de Unai López, y repitió las dos parejas ante el Levante. Entrenador: Hechos de referencia"
+    },
+    {
+      "texto": "Camello ya cumplió su partido de sanción y vuelve",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 «El dibujo que le funciona a Beñat» (https://www.mundodeportivo.com/futbol/rayo-vallecano/20261206/1004259810/dibujo-le-funciona-benat-bouare-unai-doble-pivote-pathe-ciss-central.html): el Rayo jugó ante el Levante «sin el sancionado Sergio Camello». Tarjetas de liga (ESPN): quinta amarilla el 28/11 ante el Betis. Sanciones calculadas: ningún sancionado en el Rayo. Fue titular el 10/10 (ESPN), así que puede jugar la reanudación"
+    },
+    {
+      "texto": "Mujaid está en duda tras una gastroenteritis",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 06/12 (https://www.futbolfantasy.com/laliga/noticias/156525-mujaid-se-perdio-el-partido-ante-el-levante-por-gastroenteritis-segun-pablo-villa): se perdió el Rayo-Levante por una gastroenteritis; Pablo Villa (Radio Marca) apunta a que podría volver a la lista ante el Athletic, sin confirmación del club. Aún no hay convocatoria del Rayo (aviso del comprobador comprobado)"
+    },
+    {
+      "texto": "Unai López está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido Unai López (4). Tarjetas de liga (ESPN): 15/8, 15/9, 31/10 y 28/11. FútbolFantasy, apercibidos a 07/12 (https://www.futbolfantasy.com/laliga/apercibidos): Unai López apercibido (J1, J6, J11, J14)"
+    },
+    {
+      "texto": "El Athletic empató el domingo con el Madrid en San Mamés (1-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 en casa ante Real Madrid 1-1 E (el 6/12/2026 fue domingo)"
+    },
+    {
+      "texto": "después de jugar una hora con uno más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN (resumen del partido): roja a Tchouaméni en el 33'. Mundo Deportivo 06/12: «con uno más desde el minuto 32»; MD 07/12: el Madrid jugó «con uno menos durante más de una hora»"
+    },
+    {
+      "texto": "[El Athletic] suma 20 puntos en 14 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Athletic Club 8.º · 20 pts en 14"
+    },
+    {
+      "texto": "Llega con tres días de descanso, uno menos que el Rayo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, Calendario y viaje: días de descanso Rayo 4,16 · Athletic 3,16. Hechos de referencia: Rayo jugó el 05/12 y el Athletic el 06/12"
+    },
+    {
+      "texto": "El 10 de octubre no jugaron Laporte, Sancet ni Nico Williams",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, lista del partido del 10/10 (sum_401882849): ninguno de los tres entre los 23 del Athletic. El Gol Digital (https://www.elgoldigital.com/futbol/athletic-club/athletic-rayo-reanudacion-noviembre-65-minutos-sancet-nico): no viajaron por lesión"
+    },
+    {
+      "texto": "ahora Terzic cuenta con los tres",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, Athletic-Real Madrid del 06/12: Laporte, Sancet y Nico Williams fueron titulares. Sanciones calculadas: ninguno de los tres sancionado ni apercibido. Entrenador: Hechos de referencia (Terzić)"
+    },
+    {
+      "texto": "Ruiz de Galarreta vuelve tras cumplir su partido de sanción ante el Madrid",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12: baja de Galarreta «por acumulación de tarjetas» ante el Madrid. FútbolFantasy 05/12, rueda de prensa de Terzic (https://www.futbolfantasy.com/laliga/noticias/156441-terzic-confirma-la-baja-de-vivian-y-habla-de-imga-sannadi-guruzeta-galarreta-yeray-yuri-y-mou): «estará disponible para el próximo partido del miércoles». Fue titular el 10/10 (ESPN)"
+    },
+    {
+      "texto": "Guruzeta no está, con una rotura del ligamento cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Bilbao Hiria: parte del 19/10, rotura del ligamento cruzado anterior de la rodilla izquierda, se pierde el resto de la temporada). Terzic 05/12: «Guruzeta sigue lesionado»; AS 06/12: entre los lesionados"
+    },
+    {
+      "texto": "Vivian se perdió el partido ante el Madrid por un problema en el sóleo (frase cambiada en la tercera ronda)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Paquete, prensa: Mundo Deportivo 05/12, «bajas confirmadas de Vivian, Imga, Maroan y Guruzeta por lesión» ante el Madrid; AS 06/12, «lesionados Vivian, Guruzeta y Sannadi». FútbolFantasy 05/12, rueda de prensa de Terzic (https://www.futbolfantasy.com/laliga/noticias/156441-terzic-confirma-la-baja-de-vivian-y-habla-de-imga-sannadi-guruzeta-galarreta-yeray-yuri-y-mou): «todavía siente un pequeño dolor… no está disponible». FútbolFantasy 05/12 (https://www.futbolfantasy.com/laliga/noticias/156504-yeray-y-yuri-completan-la-ultima-sesion-del-athletic-y-vivian-queda-descartado): «continúa con molestias en el sóleo». ESPN 06/12: no estuvo entre los 23 del Athletic"
+    },
+    {
+      "texto": "[Vivian] y no se sabe si llega (frase cambiada en la tercera ronda)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Paquete, Convocatoria y bajas: aún no hay lista del Athletic para el miércoles ni once de ESPN, y Vivian no figura entre las bajas registradas. FútbolFantasy 05/12, rueda de prensa de Terzic (https://www.futbolfantasy.com/laliga/noticias/156441-terzic-confirma-la-baja-de-vivian-y-habla-de-imga-sannadi-guruzeta-galarreta-yeray-yuri-y-mou): Terzic no dio plazo ni habló de él para el partido del Rayo («esta semana es demasiado pronto»). FútbolFantasy, página del Athletic consultada el 07/12 (https://www.futbolfantasy.com/laliga/equipos/athletic): sin noticias posteriores al 06/12 y sin fecha de vuelta. La frase no lo da ni como baja ni como disponible"
+    },
+    {
+      "texto": "Gerenabarrena vio amarilla el domingo (frase cambiada)",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "ESPN, Athletic-Real Madrid 06/12: amarilla a Gerenabarrena en el 45'+1'. Mundo Deportivo 06/12 (1x1): «volvió a ser sustituido en el descanso con una amarilla»"
+    },
+    {
+      "texto": "[Gerenabarrena] está a una de la suspensión (frase cambiada)",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (paquete nuevo): apercibido Beñat Gerenabarrena (4); ningún sancionado en el Athletic. FútbolFantasy, apercibidos a 07/12 (https://www.futbolfantasy.com/laliga/apercibidos): Gerenabarrena apercibido (J5, J9, J10, J15). La amarilla del 30/8 en Balaídos fue anulada por el Comité de Disciplina (FútbolFantasy y Comuniate, 02/09/2026)"
+    },
+    {
+      "texto": "El Rayo hace en campo rival el 81 % de sus faltas y el Athletic, el 79 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada: faltas en campo rival Rayo 81 % (alto), Athletic 79 % (alto)"
+    },
+    {
+      "texto": "El balón pasará mucho rato lejos de las áreas y una pérdida en la salida vale una ocasión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El 46 % de sus tiros [del Rayo] salen de fuera del área, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Rayo: tiros desde fuera 46 % (muy alto)"
+    },
+    {
+      "texto": "El Athletic concede 10,9 remates por partido, pocos y de poco valor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Athletic: tiros que concede 10,9 (bajo); calidad de lo que concede 0,10 (muy bajo); xG que concede 1,02 (muy bajo)"
+    },
+    {
+      "texto": "[El Athletic] remata tres veces de cabeza por partido y el Rayo concede 2,4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: «Remata 3,0 veces por partido y el Rayo concede 2,4»; Rayo: remates de cabeza que concede 2,4 (alto)"
+    },
+    {
+      "texto": "A balón parado [el Athletic] genera 0,39 goles esperados por partido, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Athletic: xG a balón parado 0,39 (muy alto)"
+    },
+    {
+      "texto": "Para un partido entero y con público, el modelo da un 40 % al Rayo, un 26 % al empate y un 34 % al Athletic (cifra cambiada)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, Modelo y mercado: 1X2 final 40 % / 26 % / 34 %; Probabilidades del modelo: 1 40 % · X 26 % · 2 34 %"
+    },
+    {
+      "texto": "Lo que queda es más corto y sin grada. Eso mueve las cuentas hacia el empate y le quita al Rayo parte de la ventaja de jugar en casa",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En noventa minutos el Rayo gana seis de cada diez veces que se adelanta (cifra cambiada)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: «Marca primero el Rayo (49 %)… el Rayo gana 6 de cada 10 veces»"
+    },
+    {
+      "texto": "el Rayo aprieta, con un 26 % más de peligro cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: «El Rayo aprieta cuando pierde: un 26 % más de peligro»"
+    },
+    {
+      "texto": "El 0-0 tiene más opciones que en un partido normal, porque 24 minutos ya se fueron sin goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato (0-0 en el minuto 24) está en Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf)"
+    },
+    {
+      "texto": "El tramo hasta el descanso durará más de media hora",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): 20 min 44 s más un mínimo de 10 de añadido = al menos 30 min 44 s"
+    },
+    {
+      "texto": "Un remate de cabeza del Athletic en ese rato dice que su plan funciona",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (dossier, qué vigilar: remates de cabeza del Athletic)"
+    },
+    {
+      "texto": "La estadística final sumará el tramo del 10 de octubre, que se jugó con público y con otro Athletic",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): la reanudación continúa el mismo encuentro (los objetos se lanzaron desde la grada, con público). ESPN, lista del 10/10: Athletic sin Laporte, Sancet ni Nico Williams"
+    },
+    {
+      "texto": "El Athletic jugó el domingo y Terzic puede dar descanso a algún titular",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Athletic-Real Madrid; lo del descanso es lectura"
+    },
+    {
+      "texto": "Beñat tiene que elegir entre Camello e Isi como referencia arriba",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 «El dibujo que le funciona a Beñat» (https://www.mundodeportivo.com/futbol/rayo-vallecano/20261206/1004259810/dibujo-le-funciona-benat-bouare-unai-doble-pivote-pathe-ciss-central.html): ante el Levante, sin el sancionado Camello, Isi Palazón jugó de referencia en ataque. Que tenga que elegir es lectura"
+    },
+    {
+      "texto": "El Athletic provoca 3,2 fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Athletic: fueras de juego que provoca 3,2 (muy alto)"
+    },
+    {
+      "texto": "Si De Frutos o Álvaro García le ganan la espalda, el Rayo dejará de depender del tiro lejano",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (ambos, titulares y goleadores ante el Levante: Hechos de referencia)"
+    },
+    {
+      "texto": "Con el partido ya empezado, un gol en los primeros minutos obliga al otro a abrirse y rompe la cuenta de pocos goles (frase cambiada)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; que el partido ya está empezado (minuto 24) está en Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf)"
+    },
+    {
+      "texto": "Tesis 1: un Athletic que también quiere el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión del Athletic 55 % en la temporada, 54 % en los últimos partidos (alto); posesión esperada del Rayo ~50 %"
+    },
+    {
+      "texto": "Tesis 2 y 3: proporción de tiros desde dentro del área (Rayo como mucho 65 %, Athletic al menos 60 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área Rayo 53 % (muy bajo), Athletic 69 % (alto). El umbral es predicción"
+    },
+    {
+      "texto": "Tesis 4: no se juega el partido entero (frase cambiada)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): el partido se reanuda en el minuto 24"
+    },
+    {
+      "texto": "Tesis 5: la línea adelantada del Athletic; el partido es más corto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca el Athletic 3,2 (muy alto). Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): se reanuda en el minuto 24"
+    },
+    {
+      "texto": "Tesis 6: en un partido entero [dos goles o menos] sería una moneda al aire",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, goles_total: ≥3 en el 48 %, es decir, dos o menos en el 52 %"
+    },
+    {
+      "texto": "Tesis 6: con 24 minutos ya jugados sin goles y sin público",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): 0-0 en el minuto 24; puerta cerrada"
+    },
+    {
+      "texto": "Tesis 7: de la primera parte solo quedan unos 21 minutos y el añadido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez Único de Competición de la RFEF, 16/10/2026 (https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf): 20 min 44 s más un mínimo de 10 de añadido"
+    }
+  ],
+  "resumen": "Tercera ronda: 53 afirmaciones, 47 confirmadas, 6 de lectura, 0 falsas y 0 sin fuente. Nada que corregir: la frase nueva de Vivian (se perdió el partido ante el Madrid por un problema en el sóleo y no se sabe si llega) coincide con la prensa y con que aún no hay lista del Athletic; el resto del texto es idéntico al de la segunda ronda.",
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "clase": "previa",
+  "huella": "c135035e4485dfbea4c4d583d0842ca6cc880de4678ddac48ed2870f5bd0c5d3",
+  "hecha": "2026-12-07T09:56:11.001183+00:00"
+}

@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl miércoles se reanuda en Vallecas el partido que se suspendió el 10 de octubre. Empieza en el minuto 24, con 0-0 y sin público, así que queda algo más de una hora de reglamento, más el añadido. Los dos aprietan arriba y se reparten el balón: el Rayo tirará mucho desde lejos y el Athletic buscará el área y el remate de cabeza. Con menos tiempo caben menos goles, el empate pesa más y el que marque primero tendrá mucho ganado.\n\n## La actualidad\nEs la continuación del Rayo-Athletic de la jornada 8, detenido por el lanzamiento de objetos desde la grada en una protesta contra el presidente del Rayo. Se juega a puerta cerrada. Queda el resto de la primera parte, unos 21 minutos más un añadido de al menos diez, y toda la segunda. Los entrenadores pueden cambiar el once con cualquiera que estuviera inscrito aquel día.\n\nEl Rayo ganó sus dos últimos partidos de Liga, 0-1 en el campo del Betis y 2-1 al Levante, y tiene 18 puntos en 14 partidos. Entre uno y otro cayó en la Copa ante el Europa, en los penaltis. Beñat San José repitió en los dos a Pathé Ciss de central junto a Lejeune y a Bouaré al lado de Unai López. Camello ya cumplió su partido de sanción y vuelve. Mujaid está en duda tras una gastroenteritis. Unai López está a una amarilla de la suspensión.\n\nEl Athletic empató el domingo con el Madrid en San Mamés (1-1), después de jugar una hora con uno más, y suma 20 puntos en 14 partidos. Llega con tres días de descanso, uno menos que el Rayo. El 10 de octubre no jugaron Laporte, Sancet ni Nico Williams; ahora Terzic cuenta con los tres. Ruiz de Galarreta vuelve tras cumplir su partido de sanción ante el Madrid. Guruzeta no está, con una rotura del ligamento cruzado. Vivian se perdió el partido ante el Madrid por un problema en el sóleo y no se sabe si llega. Gerenabarrena vio amarilla el domingo y está a una de la suspensión.\n\n## Dónde se decide\n- **La presión de los dos.** El Rayo hace en campo rival el 81 % de sus faltas y el Athletic, el 79 %. El balón pasará mucho rato lejos de las áreas y una pérdida en la salida vale una ocasión.\n- **El Rayo, desde lejos.** El 46 % de sus tiros salen de fuera del área, de lo más alto de la liga. El Athletic concede 10,9 remates por partido, pocos y de poco valor.\n- **El juego aéreo del Athletic.** Remata tres veces de cabeza por partido y el Rayo concede 2,4. A balón parado genera 0,39 goles esperados por partido, de lo más alto de Primera.\n\n## Cómo puede ir\nPara un partido entero y con público, el modelo da un 40 % al Rayo, un 26 % al empate y un 34 % al Athletic. Lo que queda es más corto y sin grada. Eso mueve las cuentas hacia el empate y le quita al Rayo parte de la ventaja de jugar en casa.\n- **Si marca primero el Rayo**, tendrá mucho ganado. En noventa minutos el Rayo gana seis de cada diez veces que se adelanta, y aquí al Athletic le queda menos tiempo para volver.\n- **Si marca primero el Athletic**, el Rayo aprieta, con un 26 % más de peligro cuando pierde, pero también corre contra el reloj.\n- **El 0-0** tiene más opciones que en un partido normal, porque 24 minutos ya se fueron sin goles.\n- **Qué vigilar.** El tramo hasta el descanso durará más de media hora. Un remate de cabeza del Athletic en ese rato dice que su plan funciona.\n\n## Dónde puede fallar\n- **Dos partidos en uno.** La estadística final sumará el tramo del 10 de octubre, que se jugó con público y con otro Athletic.\n- **Los onces.** Nadie está obligado a repetir alineación. El Athletic jugó el domingo y Terzic puede dar descanso a algún titular. Beñat tiene que elegir entre Camello e Isi como referencia arriba.\n- **La línea adelantada.** El Athletic provoca 3,2 fueras de juego por partido. Si De Frutos o Álvaro García le ganan la espalda, el Rayo dejará de depender del tiro lejano.\n- **Un gol pronto.** Con el partido ya empezado, un gol en los primeros minutos obliga al otro a abrirse y rompe la cuenta de pocos goles.\n",
+  "tesis": [
+    {
+      "texto": "El Rayo no pasará del 55 % de posesión ante un Athletic que también quiere el balón",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 55,
+      "confianza": 0.7,
+      "p_modelo": 0.7417
+    },
+    {
+      "texto": "Como mucho el 65 % de los tiros del Rayo saldrán de dentro del área; es una proporción y no depende de lo que dure el partido",
+      "stat": "pct_tiros_area_local",
+      "op": "<=",
+      "valor": 65,
+      "confianza": 0.65,
+      "p_modelo": null
+    },
+    {
+      "texto": "Al menos el 60 % de los tiros del Athletic saldrán de dentro del área",
+      "stat": "pct_tiros_area_visitante",
+      "op": ">=",
+      "valor": 60,
+      "confianza": 0.65,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará de cabeza al menos una vez; el umbral es prudente porque no se juega el partido entero",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo caerá al menos una vez en fuera de juego ante la línea adelantada del Athletic; umbral prudente porque el partido es más corto",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.75,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá como mucho dos goles. En un partido entero sería una moneda al aire; con 24 minutos ya jugados sin goles, algo más de una hora de reglamento por delante y sin público, sube",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.6,
+      "p_modelo": 0.5174
+    },
+    {
+      "texto": "Al descanso habrá como mucho un gol, porque de la primera parte solo quedan unos 21 minutos y el añadido",
+      "stat": "goles_1a_parte",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": 0.6841
+    }
+  ],
+  "revision": "c135035e4485dfbea4c4d583d0842ca6cc880de4678ddac48ed2870f5bd0c5d3",
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "created_at": "2026-12-07T09:56:15.636979+00:00",
+  "sha256": "e595ae4bc6b2beec6aea4842d9ceeeca025cb8f6d2961907367cb47d96cd74c0"
+}
