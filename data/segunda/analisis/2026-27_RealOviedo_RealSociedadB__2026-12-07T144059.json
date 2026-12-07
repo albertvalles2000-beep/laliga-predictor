@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Oviedo tendrá el balón y jugará en campo de la Sanse, pero aún no ha ganado con Raúl y concede muchos remates. El filial se siente cómodo sin la pelota y rematará casi tanto como el local, así que habrá llegadas en las dos áreas. Si marca primero el Oviedo, tiene mucho ganado. Si lo hace la Sanse, el Tartiere se pondrá nervioso, aunque lo más probable seguiría siendo que el Oviedo empate o remonte.\n\n## La actualidad\nEl Oviedo suma 22 puntos y lleva cuatro jornadas de Liga sin ganar, las cuatro con Raúl en el banquillo. El día 5 perdió 1-0 en Andorra con el 62 % de la posesión y solo dos tiros a puerta. A la vuelta, un grupo de aficionados esperó al equipo en el aeropuerto para pedir explicaciones. En el Tartiere no gana en Liga desde el 12 de octubre, un 3-1 al Eibar, y ha encajado en sus diez últimos partidos de Liga. No está Chris Ramos, con el ligamento cruzado roto. Tampoco está Dani Calvo, lesionado en la rodilla izquierda desde noviembre. Pablo Sáenz se recupera de un problema en el gemelo y no tiene fecha de vuelta. Samu Rodríguez y Villahermosa están a una amarilla de la suspensión.\n\nLa Sanse tiene 16 puntos y vive pegada al descenso. El día 5 ganó 2-0 al Leganés, que no tiró a puerta, y cortó cuatro jornadas de Liga sin ganar. Ansotegi juntó arriba a Carrera y Soroeta en un 4-4-2 y marcaron los dos. Fuera no gana en Liga desde el 12 de septiembre, en Andorra, y desde entonces ha perdido cuatro de sus cinco salidas. Dani Díaz, que faltó ante el Leganés por estar con el primer equipo, es duda.\n\n## Dónde se decide\n- **Los remates que concede el Oviedo.** Sus cuatro últimos rivales en Liga le han tirado 15 veces o más. La Sanse remata mucho para el balón que tiene, casi 14 veces por partido, y Astiazarán y Soroeta pasan de dos remates por 90 minutos.\n- **El balón del Oviedo.** Rondará el 54 % de posesión. De poco le sirve si repite lo de Andorra, donde remató la mitad que su rival.\n- **Chaira e Isfan.** Rematan más de dos veces por 90 minutos cada uno y tienen delante a un equipo que ha encajado 15 goles en ocho salidas.\n\n## Cómo puede ir\nEl modelo da al Oviedo un 54 % de opciones de ganar.\n- **Si marca primero el Oviedo**, lo que pasa en seis de cada diez casos, gana siete de cada diez veces. La Sanse aprieta cuando va por detrás y empata o remonta una de cada cuatro.\n- **Si marca primero la Sanse**, el Oviedo empata o remonta en el 57 % de los casos. Es el escenario más incómodo para un equipo discutido por su gente.\n- Un partido sin goles es muy raro, aunque el primero puede tardar. En una de cada cuatro simulaciones no llega hasta la segunda parte. Una Sanse que al descanso haya rematado tanto como el Oviedo tendría el partido donde quiere.\n\n## Dónde puede fallar\n- **El once de la Sanse.** Depende de a quién suba el primer equipo ese fin de semana. Con Dani Díaz gana remate; sin él, Ansotegi puede repetir la doble punta.\n- **Un Oviedo más agresivo.** Raúl ha endurecido los entrenamientos y mantiene su idea. Si el equipo aprieta desde el inicio, la Sanse pasará más tiempo en su área y rematará menos de lo previsto.\n- **El ambiente.** Un gol temprano del filial cargaría de nervios al Tartiere y abriría el partido más de lo que dicen los números.\n",
+  "tesis": [
+    {
+      "texto": "El Oviedo tendrá al menos el 48 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 48,
+      "confianza": 0.79,
+      "p_modelo": 0.7875
+    },
+    {
+      "texto": "La Sanse rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.79,
+      "p_modelo": 0.7857
+    },
+    {
+      "texto": "El Oviedo rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.74,
+      "p_modelo": 0.736
+    },
+    {
+      "texto": "La Sanse tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.82,
+      "p_modelo": 0.8166
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos equipos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.76,
+      "p_modelo": 0.7612
+    },
+    {
+      "texto": "El Oviedo marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.823
+    },
+    {
+      "texto": "Ilyas Chaira rematará al menos dos veces",
+      "stat": "jugador_tiros:Ilyas Chaira",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": 0.6836
+    },
+    {
+      "texto": "La Sanse verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.8,
+      "p_modelo": 0.8027
+    }
+  ],
+  "revision": "0d6f2224bb739efdc2fac2a34c3d1ee6b0a1d6915951ff33bc80ab0612d0663c",
+  "match_id": "2026-27_RealOviedo_RealSociedadB",
+  "created_at": "2026-12-07T14:40:59.673905+00:00",
+  "sha256": "92d8211f319d313386158b4c6105ca4edf6080247d971382712661d70b6ecbec"
+}

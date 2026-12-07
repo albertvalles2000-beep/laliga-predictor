@@ -1,0 +1,317 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Balón repartido, con algo más para el Leganés",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Leganés ~52 % (guion) y 52,7 % (modelo)"
+    },
+    {
+      "texto": "Un partido abierto por lo que conceden los dos",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Al Leganés le rematan mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 16,6 tiros por partido (16,8 en los últimos, «muy alto»)"
+    },
+    {
+      "texto": "El Ceuta llega y saca córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,2 tiros («alto») y 6,3 córners a favor («muy alto»)"
+    },
+    {
+      "texto": "Sin Escobar [el Ceuta] apenas tira a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 2 tiros a puerta en Granada (29/11) y 1 ante el Albacete (6/12), los dos partidos de Liga sin Escobar"
+    },
+    {
+      "texto": "[El Ceuta] ha encajado 38 goles en 17 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: clasificación calculada, goles 13-38 en 17"
+    },
+    {
+      "texto": "Si marca primero el Leganés, tendrá mucho ganado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Leganés gana 7 de cada 10 veces si marca primero"
+    },
+    {
+      "texto": "Si se adelanta el Ceuta, el Leganés empata o remonta la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 50 %"
+    },
+    {
+      "texto": "El Leganés viene de perder 2-0 en el campo de la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga, fuera ante Real Sociedad B 0-2"
+    },
+    {
+      "texto": "[Perdió en Zubieta] sin tirar a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 6 remates, 0 a puerta; AS y Mundo Deportivo 05/12 («ni un solo tiro a portería»)"
+    },
+    {
+      "texto": "[El Leganés] lleva dos jornadas sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 27/11 0-0 ante el Sabadell y 05/12 0-2 en Zubieta (entre medias marcó cuatro en Copa, pero la frase habla de jornadas)"
+    },
+    {
+      "texto": "Tiene 19 puntos y mira de cerca la zona baja",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 16.º con 19 puntos; el 19.º (Celta B) tiene 15, cuatro de margen"
+    },
+    {
+      "texto": "En su campo ha ganado tres de sus ocho partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): en casa 3G 2E 3P (Eldense 1-0, Granada 3-2, Burgos 3-1); 11 puntos en casa en la clasificación calculada"
+    },
+    {
+      "texto": "Marvel fue expulsado en Zubieta por doble amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Crónica oficial del club (https://www.cdleganes.com/cronica-real-sociedad-b-leganes-j17), EFE (https://www.infobae.com/espana/agencias/2026/12/05/2-0-bombona-de-oxigeno-para-el-sanse/: amarillas en el 84 y el 89) y Mundo Deportivo (https://www.mundodeportivo.com/futbol/real-sociedad/20261205/1004259516/2-0-sanse-sale-descenso-solida-necesaria-victoria-sobre-leganes.html)"
+    },
+    {
+      "texto": "[Marvel] está pendiente de la resolución de Competición",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "A 7/12 la RFEF no ha publicado las sanciones de la jornada 17 y ni el club (sin noticias desde el 5/12) ni la prensa buscada dan sanción, recurso o baja; la frase no afirma ni duda ni sanción, solo que está por resolver. Cuando salga la resolución hay que registrar la baja con su fuente y re-sellar"
+    },
+    {
+      "texto": "[Marvel] ha sido titular en sus catorce partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 14 partidos de Liga, los 14 de inicio (se perdió las jornadas 10, 11 y 12)"
+    },
+    {
+      "texto": "Morata se retiró allí en la primera parte con molestias en el isquiotibial",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Carrión en rueda de prensa, web del club 05/12 (https://www.cdleganes.com/rp-luis-carrion-post-real-sociedad-b-leganes-j17): molestia en el isquio; cambio en el minuto 19-20 (crónica del club, EFE, ESPN: 20 minutos)"
+    },
+    {
+      "texto": "[Morata] es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Carrión tras el partido: «No sabemos aún el alcance» (https://www.cdleganes.com/rp-luis-carrion-post-real-sociedad-b-leganes-j17); Mundo Deportivo 06/12 lo da pendiente de evolución (https://www.mundodeportivo.com/futbol/leganes/20261206/1004259768/morata-pendiente-isquio-retirarse-zubieta.html). El 7/12 no hay parte médico ni lista: sigue siendo duda. Volver a mirarlo cuando salga el parte o la convocatoria"
+    },
+    {
+      "texto": "El Ceuta es colista con 6 puntos y una sola victoria",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22.º, 6 puntos en 17 (1G 3E 13P)"
+    },
+    {
+      "texto": "[El Ceuta] lleva diez jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): su única victoria fue en la jornada 7 (26/09, 3-1 a la Real Sociedad B); desde entonces 2 empates y 8 derrotas en Liga"
+    },
+    {
+      "texto": "El 0-0 ante el Albacete fue su primer partido de Liga sin encajar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): encajó en las 16 jornadas anteriores; AS 06/12: «primera portería a cero de la temporada»"
+    },
+    {
+      "texto": "Fuera de casa ha sumado en Liga un empate y siete derrotas, con 23 goles en contra",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 8 salidas, 1-1 en Castellón y siete derrotas; 5+3+3+1+3+3+2+3 = 23 goles encajados; 1 punto fuera en la clasificación calculada"
+    },
+    {
+      "texto": "No tiene a Jordi Escobar, operado de una rotura de ligamento en la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; EFE 28/11 (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/): rotura del ligamento cruzado, operado, no vuelve esta temporada"
+    },
+    {
+      "texto": "[Escobar] había marcado cuatro de los 13 goles del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 4 goles de Escobar en Liga y 13 del Ceuta; EFE 28/11: 4 goles en LaLiga (y uno en Copa)"
+    },
+    {
+      "texto": "Kialy Koné volvió ante el Albacete tras más de un mes sin jugar",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 12 minutos el 06/12; su partido anterior fue el 01/11 ante el Sporting; no estuvo en la Copa del 02/12 (ficha de ESPN y de EFE). Ceuta TV 05/12 (https://www.ceutatv.com/ad-ceuta-fc/convocatoria-ad-ceuta-fc-albacete-novedad-importante/20261205174111263184.html)"
+    },
+    {
+      "texto": "[Al Leganés] le rematan casi 17 veces por partido, muy por encima de lo habitual en la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 16,6 tiros (16,8 en los últimos, percentil «muy alto»); la media simple de la temporada en la base de datos es 17,4"
+    },
+    {
+      "texto": "El Ceuta ronda los 14 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,2 tiros por partido (14,8 de media simple en las 17 jornadas)"
+    },
+    {
+      "texto": "Sin Escobar se quedó en ocho [tiros] en Granada y en siete ante el Albacete, con uno solo a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): Granada-Ceuta 8 tiros (2 a puerta), Ceuta-Albacete 7 tiros (1 a puerta); Escobar jugó por última vez el 23/11"
+    },
+    {
+      "texto": "[El Ceuta] ha encajado dos goles o más en siete de sus ocho salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): 5, 3, 3, 1, 3, 3, 2 y 3 goles encajados fuera; solo en Castellón (1-1) encajó menos de dos"
+    },
+    {
+      "texto": "El Leganés tiene a Álex Millán, que tira 2,5 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Álex Millán 2.5 tiros/90"
+    },
+    {
+      "texto": "[El Ceuta] saca más de seis [córners] por partido y concede poco más de tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 6,3 córners a favor y 3,2 concedidos (107 y 54 en 17 jornadas)"
+    },
+    {
+      "texto": "[El Ceuta] rondará los cinco [córners], uno de los pocos apartados en los que parte por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados 5,2-5,3 del Ceuta frente a 4,7-5,0 del Leganés"
+    },
+    {
+      "texto": "Si marca primero el Leganés, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Con ventaja [el Leganés] suele echarse atrás y el Ceuta empata o remonta en el 29 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «suele echarse atrás», 29 %"
+    },
+    {
+      "texto": "Si marca primero el Ceuta, el Leganés empata o remonta la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 50 %"
+    },
+    {
+      "texto": "El modelo da un 48 % al Leganés, un 27 % al empate y un 26 % al Ceuta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 48 % / 27 % / 26 %"
+    },
+    {
+      "texto": "En una de cada cuatro simulaciones [el primer gol] no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 26 %"
+    },
+    {
+      "texto": "Un Ceuta con pocos remates al descanso confirmaría que sin Escobar le cuesta llegar",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si [Morata] no llega, el Leganés pierde al delantero que ataca la espalda de los centrales y se queda con un ataque de pase al pie",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/leganes/20261206/1004259768/morata-pendiente-isquio-retirarse-zubieta.html): Carrión preparó el partido para que Morata atacara la espalda de la defensa; Gharbi, su relevo, se acerca al balón para combinar. Lo demás es lectura"
+    },
+    {
+      "texto": "En Zubieta, sin él casi todo el partido, [el Leganés] no tiró a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Morata salió en el minuto 19-20 (club, EFE, ESPN); 0 tiros a puerta (ESPN, AS, MD)"
+    },
+    {
+      "texto": "Marvel ha jugado [de lateral izquierdo] las cuatro últimas jornadas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): ESPN lo coloca de LB en las jornadas 14 a 17 (Burgos, Andorra, Sabadell y Zubieta); la ficha de EFE de Zubieta ordena la defensa «Tejero, Aguilar, Ignasi Miquel, Marvel» (https://www.infobae.com/espana/agencias/2026/12/05/2-0-bombona-de-oxigeno-para-el-sanse/)"
+    },
+    {
+      "texto": "Si falta Marvel, cambia ese costado",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "[El Ceuta es] un rival que saca muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 6,3 córners a favor («muy alto»)"
+    },
+    {
+      "texto": "[El Ceuta] dejó su puerta a cero [ante el Albacete], aunque su portero tuvo que parar siete tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): Albacete 7 tiros a puerta, Pedro López 7 paradas; 0-0"
+    },
+    {
+      "texto": "Si aguanta otra vez, el partido se alarga y el Leganés, con dos jornadas sin gol, puede atascarse",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Tesis 1: el Leganés tendrá al menos el 47 % de la posesión (confianza 0,79)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local ≥47: 79 %"
+    },
+    {
+      "texto": "Tesis 2: sin Escobar [el Ceuta] se quedó en ocho y siete remates en sus dos últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "base de datos del proyecto (ESPN, partidos de Liga 2026-27): Granada-Ceuta (29/11) 8 remates y Ceuta-Albacete (06/12) 7; Escobar jugó por última vez el 23/11"
+    },
+    {
+      "texto": "Tesis 3: el Ceuta sacará al menos 4 córners (confianza 0,74)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: corners_visitante ≥4: 74 %"
+    },
+    {
+      "texto": "Tesis 4: el Leganés rematará al menos 10 veces (confianza 0,74)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local ≥10: 74 % en los números por canal (78 % en el modelo)"
+    },
+    {
+      "texto": "Tesis 5: Álex Millán tirará al menos dos veces (confianza 0,67)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; se apoya en los 2,5 tiros por 90 minutos del dossier, ya comprobados"
+    },
+    {
+      "texto": "Tesis 6: el Leganés marcará (confianza 0,76)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_local ≥1: 76 %"
+    },
+    {
+      "texto": "Tesis 7: el Ceuta marcará como mucho un gol (confianza 0,74)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_visitante ≥2: 26 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 52 afirmaciones, 47 ok, 0 falsas, 0 sin fuente y 5 opiniones. Las tres correcciones están bien hechas y el resto del texto coincide con el revisado; nada que corregir. Marvel queda «pendiente de la resolución de Competición» y Morata como duda: cuando salgan la sanción, el parte médico o la lista habrá que actualizar la previa.",
+  "match_id": "2026-27_Leganés_Ceuta",
+  "clase": "previa",
+  "huella": "ccb56e068b7d1b7c9124acdbbfd3da5bfb926d74d8bd6a7c3bb3ade6976e1bfd",
+  "hecha": "2026-12-07T14:41:12.054892+00:00"
+}

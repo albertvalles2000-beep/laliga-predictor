@@ -1,0 +1,279 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Oviedo tendrá el balón y jugará en campo de la Sanse",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el modelo da 53,6 % de posesión local"
+    },
+    {
+      "texto": "El Oviedo aún no ha ganado con Raúl",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Raúl desde el 9/11; 14/11 P, 22/11 P, 30/11 E, 5/12 P. Marca 6/12: «1 punto de 12»"
+    },
+    {
+      "texto": "El Oviedo concede muchos remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 15,8 tiros (temporada) y 14,7 en los últimos partidos, percentil alto"
+    },
+    {
+      "texto": "El filial se siente cómodo sin la pelota y rematará casi tanto como el local",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; dossier: posesión 46 %, tiros esperados 13,0 frente a 14,5"
+    },
+    {
+      "texto": "El Oviedo suma 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: clasificación oficial, 12.º con 22 puntos en 17"
+    },
+    {
+      "texto": "Lleva cuatro jornadas de Liga sin ganar, las cuatro con Raúl en el banquillo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última victoria 7/11 en Cádiz (antes de Raúl, que llega el 9/11); después P, P, E, P. AS 5/12: «cuarto partido con Raúl y cuarto sin ganar»"
+    },
+    {
+      "texto": "El día 5 perdió 1-0 en Andorra con el 62 % de la posesión y solo dos tiros a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Andorra 1-0. Base de datos (ESPN): posesión del Oviedo 61,6 %, 9 tiros, 2 a puerta"
+    },
+    {
+      "texto": "A la vuelta, un grupo de aficionados esperó al equipo en el aeropuerto para pedir explicaciones",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Marca 6/12 (https://www.marca.com/futbol/oviedo/2026/12/06/oviedismo-harta-encara-equipo-tropiezo-andorra.html): un grupo de seguidores esperó a la salida del aeropuerto de Asturias y pidió explicaciones a jugadores y técnico"
+    },
+    {
+      "texto": "En el Tartiere no gana en Liga desde el 12 de octubre, un 3-1 al Eibar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/10 3-1 al Eibar; después en casa 2-3 Las Palmas, 1-2 Girona, 2-2 Celta B"
+    },
+    {
+      "texto": "Ha encajado en sus diez últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: encaja de la jornada 8 (Eldense 4-1) a la 17; la última portería a cero fue el 2-0 al Sporting (27/9)"
+    },
+    {
+      "texto": "No está Chris Ramos, con el ligamento cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: El Gol Digital (parte de los servicios médicos del club: rotura del cruzado anterior de la rodilla derecha, fuera como mínimo lo que queda de año); EFE/Infobae 3/12 lo sigue dando de baja"
+    },
+    {
+      "texto": "Tampoco está Dani Calvo, lesionado en la rodilla izquierda desde noviembre",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente. Parte del club (https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo): afectación del complejo postero-medial de la rodilla izquierda sufrida en Cádiz (7/11), con operación; Killer Asturias 11/11 calcula unos cuatro meses; EFE/Infobae 3/12 lo mantiene de baja"
+    },
+    {
+      "texto": "Pablo Sáenz se recupera de un problema en el gemelo y no tiene fecha de vuelta",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte del club (https://www.realoviedo.es/noticias/parte-medico-pablo-saenz): lesión muscular en el gemelo derecho, en tratamiento y «pendiente de evolución», sin plazo. EFE/Infobae 3/12 lo daba de baja, con opciones de volver al grupo «en las próximas semanas». No juega desde el 14/11"
+    },
+    {
+      "texto": "Samu Rodríguez está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (https://www.laliga.com/es-ES/jugador/samu-rodriguez): 4 amarillas en 16 partidos; coincide con el recuento de ESPN (jornadas 3, 7, 8 y 15) y no ha cumplido ciclo"
+    },
+    {
+      "texto": "Villahermosa está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (https://www.laliga.com/es-ES/jugador/villahermosa): 4 amarillas en 16 partidos; coincide con ESPN (jornadas 6, 9, 11 y 17). FútbolFantasy también lo marca como apercibido"
+    },
+    {
+      "texto": "La Sanse tiene 16 puntos y vive pegada al descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 18.ª con 16 puntos; el 19.º (Celta B) tiene 15"
+    },
+    {
+      "texto": "El día 5 ganó 2-0 al Leganés, que no tiró a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 2-0. AS y Mundo Deportivo 5/12: el Leganés no disparó a portería; base de datos: 0 tiros a puerta"
+    },
+    {
+      "texto": "Cortó cuatro jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 9/11 E, 14/11 E, 21/11 P, 28/11 P tras ganar al Girona el 31/10. MD 5/12: «cuatro jornadas sin ganar»"
+    },
+    {
+      "texto": "Ansotegi juntó arriba a Carrera y Soroeta en un 4-4-2 y marcaron los dos",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12 (crónica del 2-0): Ansotegi «se inventó un 4-4-2 poco habitual para juntar a Carrera con Soroeta»; goles de Soroeta (20') y Carrera (41') en Hechos de referencia. Ansotegi como técnico: MD 5/12 y EFE 4/12"
+    },
+    {
+      "texto": "Fuera no gana en Liga desde el 12 de septiembre, en Andorra",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 12/9 Andorra 1-3 Real Sociedad B; desde entonces no gana fuera"
+    },
+    {
+      "texto": "Desde entonces ha perdido cuatro de sus cinco salidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos y Hechos de referencia: Ceuta 3-1, Celta B 4-1, Las Palmas 1-0, Sabadell 0-0, Valladolid 3-1"
+    },
+    {
+      "texto": "Dani Díaz faltó ante el Leganés por estar con el primer equipo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12 (previa y crónica): convocado con el primer equipo para Villarreal, «no podía doblar»; primera ausencia de la temporada"
+    },
+    {
+      "texto": "Dani Díaz es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 4/12: sigue en la dinámica del primer equipo, pendiente de si Matarazzo lo convoca; MD 5/12: si va con el primer equipo no puede doblar. El primer equipo juega el 13/12 ante el Getafe (calendario de Primera), al día siguiente. No hay lista todavía: cuando salga, manda la lista"
+    },
+    {
+      "texto": "Sus cuatro últimos rivales en Liga le han tirado 15 veces o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Girona 17, Córdoba 15, Celta B 19, Andorra 18"
+    },
+    {
+      "texto": "La Sanse remata casi 14 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura de los últimos partidos: 13,8 tiros por partido (percentil alto). En la temporada entera son 13,4"
+    },
+    {
+      "texto": "La Sanse remata mucho para el balón que tiene",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 46 % (bajo) y tiros 13,8 (alto)"
+    },
+    {
+      "texto": "Astiazarán y Soroeta pasan de dos remates por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Soroeta 2,7 y Astiazarán 2,3 tiros/90 (en bruto esta temporada, 3,1 y 3,4)"
+    },
+    {
+      "texto": "El Oviedo rondará el 54 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 53,6"
+    },
+    {
+      "texto": "En Andorra remató la mitad que su rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Andorra 18 tiros, Oviedo 9"
+    },
+    {
+      "texto": "Chaira e Isfan rematan más de dos veces por 90 minutos cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,4 y 2,3 tiros/90; base de datos: 2,29 y 2,37"
+    },
+    {
+      "texto": "La Sanse ha encajado 15 goles en ocho salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 1+2+1+3+4+1+0+3 = 15 en ocho partidos fuera"
+    },
+    {
+      "texto": "El modelo da al Oviedo un 54 % de opciones de ganar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 54 / 24 / 22"
+    },
+    {
+      "texto": "Si marca primero el Oviedo, lo que pasa en seis de cada diez casos, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Oviedo 63 %; gana 7 de cada 10"
+    },
+    {
+      "texto": "La Sanse aprieta cuando va por detrás y empata o remonta una de cada cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: empata o remonta el 25 %; un 27 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "Si marca primero la Sanse, el Oviedo empata o remonta en el 57 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 57 %"
+    },
+    {
+      "texto": "Es el escenario más incómodo para un equipo discutido por su gente",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el enfado de la afición está en Marca 6/12"
+    },
+    {
+      "texto": "Un partido sin goles es muy raro; en una de cada cuatro simulaciones el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 25 % de las simulaciones no hay gol hasta la segunda parte"
+    },
+    {
+      "texto": "Una Sanse que al descanso haya rematado tanto como el Oviedo tendría el partido donde quiere",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El once de la Sanse depende de a quién suba el primer equipo ese fin de semana",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "MD 5/12: Dani Díaz, Lebarbier y Folgado fueron con el primer equipo a Villarreal; EFE 4/12: Kita, Marchal y Beitia también alternan"
+    },
+    {
+      "texto": "Con Dani Díaz gana remate; sin él, Ansotegi puede repetir la doble punta",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; Dani Díaz 2,0 tiros/90 en el dossier y doble punta sin él según MD 5/12"
+    },
+    {
+      "texto": "Raúl ha endurecido los entrenamientos y mantiene su idea",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 4/12 (https://www.marca.com/futbol/oviedo/2026/12/04/raul-preguntado-futuro-andorra-seran-valoren.html): preguntado por la mayor seriedad en los entrenamientos, habla de «crear una cultura de trabajo»; «vamos a seguir con la misma idea»"
+    },
+    {
+      "texto": "Si el Oviedo aprieta desde el inicio, la Sanse rematará menos de lo previsto",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Un gol temprano del filial cargaría de nervios al Tartiere",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-6 y 8: las confianzas salen de los números del modelo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades: posesión ≥48 79 %, tiros visitante ≥10 79 %, tiros local ≥12 74 %, tiros a puerta visitante ≥3 82 %, córners ≥8 76 %, goles local ≥1 82 %, tarjetas visitante ≥2 80 %"
+    },
+    {
+      "texto": "Tesis 7: Ilyas Chaira rematará al menos dos veces (0,68)",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; el dossier no da número del modelo para este jugador. Como dato: titular en las cinco últimas jornadas con 3, 3, 2, 1 y 1 remates"
+    }
+  ],
+  "resumen": "Segunda vuelta: 45 afirmaciones comprobadas, ninguna falsa ni sin fuente. Las tres frases corregidas quedan bien (Dani Calvo, baja con parte del club; Pablo Sáenz, lesionado del gemelo sin plazo según el parte; Chaira e Isfan, más de dos remates por 90 minutos según el dossier) y el resto del texto y las tesis no han cambiado.",
+  "match_id": "2026-27_RealOviedo_RealSociedadB",
+  "clase": "previa",
+  "huella": "0d6f2224bb739efdc2fac2a34c3d1ee6b0a1d6915951ff33bc80ab0612d0663c",
+  "hecha": "2026-12-07T14:40:55.076391+00:00"
+}

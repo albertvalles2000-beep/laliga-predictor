@@ -14,5 +14,13 @@
   "ajuste": 1,
   "motivo": "El acta de la jornada 15 (Andorra - Leganés) recoge una amarilla por juego peligroso además de la roja directa; ESPN solo apunta la roja",
   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf"
+ },
+ {
+  "equipo": "Cádiz",
+  "jugador": "Borja Vázquez",
+  "fecha": "2026-09-19",
+  "ajuste": 1,
+  "motivo": "La ficha de LaLiga del Cádiz - Girona (jornada 6) recoge una amarilla a Borja Vázquez en el 90+6'; ESPN no la apunta",
+  "fuente": "https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cadiz-cf-girona-fc-6"
  }
 ]

@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nLas Palmas es favorita clara ante un Celta Fortuna que lleva ocho jornadas sin ganar y pierde a su enganche. El balón estará repartido, con algo más para el local, que remata poco pero acierta mucho. Si se adelanta Las Palmas, lo normal es que lo cierre. Si marca primero el filial, se echará atrás y Las Palmas tendrá tiempo y recursos para darle la vuelta.\n\n## La actualidad\nLas Palmas empieza la semana con 26 puntos y en la pelea por el playoff. Este lunes 7 visita al Córdoba y vuelve a jugar el sábado, con un viaje largo de vuelta a la isla por medio. Hasta ese partido había ganado cuatro de los cinco de Liga con Albert Sánchez. En casa encadena tres victorias en Liga, la última un 4-1 al Andorra. No está Jeremía Recoba, sancionado seis partidos. Sandro, Viti, Clemente, Bassinga y Cedeño, lesionados, no viajaron a Córdoba. Jesé, Pezzolesi y Bonfanti llegaron al partido de Córdoba a una amarilla de la suspensión, y el que la vea se pierde este.\n\nEl Celta Fortuna está en puestos de descenso, con 15 puntos. No gana desde el 10 de octubre y en las ocho jornadas siguientes suma cuatro empates y cuatro derrotas. El día 6 perdió 0-1 con el Mallorca y solo tiró una vez a puerta. Fuera ha ganado uno de sus ocho partidos de Liga. No está Óscar Marcos, sancionado por acumulación de amarillas. Era el enganche y es el que más tira a puerta del equipo. Joel López, cambiado ante el Mallorca por un problema en el hombro, es duda.\n\n## Dónde se decide\n- **La pegada de Las Palmas.** Remata menos de 11 veces por partido, pero en sus diez últimos encuentros de Liga ha convertido en gol más de un tercio de sus tiros a puerta. El Celta Fortuna concede más de 14 remates por partido.\n- **El hueco de Óscar Marcos.** Sin él, el filial pierde al que une el centro del campo con Álvaro Marín, autor de nueve de los 22 goles del equipo. Falta por ver qué versión viaja. En Oviedo, su última salida, remató 19 veces. Ante el Mallorca, cinco.\n- **Los córners que concede el filial.** Sus rivales le sacan unos seis por partido. Las Palmas no vive del córner, pero tendrá los suyos.\n\n## Cómo puede ir\nEl modelo da a Las Palmas un 63 % de opciones de ganar.\n- **Si marca primero Las Palmas**, lo que pasa en siete de cada diez casos, gana ocho de cada diez veces. Con ventaja suele echarse atrás, así que el filial tendría más balón y más remates en el tramo final.\n- **Si marca primero el Celta Fortuna**, Las Palmas empata o remonta en dos de cada tres casos. El filial también se repliega cuando va por delante.\n- El primer gol suele llegar pronto, antes de la media hora en más de la mitad de las simulaciones. Un descanso sin goles y con pocos tiros a puerta locales sería la mejor noticia para el Fortuna.\n\n## Dónde puede fallar\n- **Lo que pase en Córdoba.** Las Palmas juega este lunes con tres apercibidos y con el viaje de vuelta por delante. Una sanción de Jesé cambiaría el ataque local.\n- **El descaro del filial.** En Oviedo perdía al descanso y acabó empatando 2-2 con diez tiros a puerta. Si repite ese partido, Las Palmas sufrirá atrás.\n- **La eficacia.** Las Palmas vive de acertar mucho con pocos remates. Una noche normal de puntería deja el marcador más corto de lo que parece.\n",
+  "tesis": [
+    {
+      "texto": "Las Palmas tendrá al menos el 47 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.78,
+      "p_modelo": 0.7823
+    },
+    {
+      "texto": "Las Palmas rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.76,
+      "p_modelo": 0.7618
+    },
+    {
+      "texto": "El Celta Fortuna rematará como mucho 12 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.69,
+      "p_modelo": 0.6865
+    },
+    {
+      "texto": "Las Palmas tirará a puerta al menos 4 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.77,
+      "p_modelo": 0.7663
+    },
+    {
+      "texto": "Las Palmas sacará al menos 3 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8543
+    },
+    {
+      "texto": "Las Palmas marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": 0.876
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.81,
+      "p_modelo": 0.8082
+    },
+    {
+      "texto": "Ganará Las Palmas",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.63,
+      "p_modelo": 0.6327
+    }
+  ],
+  "revision": "9a285a51fd7e889c7daeb104b6fafab2c2c1cde122b89ee9b24fe2ea819e6fd2",
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "created_at": "2026-12-07T14:38:34.066081+00:00",
+  "sha256": "d6313c9c9d5f25709522ea0afe4bd5e3e12f4b56bdd51aeeab465b4fcf17b9e8"
+}
