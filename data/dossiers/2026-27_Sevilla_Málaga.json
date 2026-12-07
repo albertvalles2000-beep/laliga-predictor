@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.6732856778230452,
-   0.19626799905246672,
-   0.13044632312448812
+   0.67133208732996,
+   0.19666002857682965,
+   0.1320078840932103
   ],
-  "mas_2_5": 0.546246544840458,
-  "ambos_marcan": 0.502509525033762,
+  "mas_2_5": 0.5482341961754037,
+  "ambos_marcan": 0.5059111758335444,
   "corners_esperados": [
-   6.626833839014422,
+   6.593549663765123,
    3.784386729708527
   ],
   "tarjetas_esperadas": [
-   1.7813255078685608,
-   2.39069924144203
+   1.8679126860803945,
+   2.247903901665667
   ],
-  "faltas_esperadas_total": 24.44637954399098,
+  "faltas_esperadas_total": 23.18850184491146,
   "tiros_esperados": [
-   19.8155225895194,
-   9.989119708324422
+   19.767726932924404,
+   9.9984977071433
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.6781389349582757,
@@ -51,7 +51,7 @@
   "linea_handicap_asiatico": -1.25,
   "movimiento": {
    "desde": "2026-12-04T16:38",
-   "hasta": "2026-12-07T08:45",
+   "hasta": "2026-12-07T19:12",
    "cuota_local": [
     1.42,
     1.42
@@ -239,7 +239,7 @@
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Sevilla": [
    {
     "jugador": "Odisseas Vlachodimos",
@@ -256,34 +256,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Lucien Agoumé",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3865,
-    "foulsCommitted": 1.91,
-    "foulsSuffered": 0.557,
-    "yellowCards": 0.318,
-    "totalShots": 0.567,
-    "shotsOnTarget": 0.112,
-    "totalGoals": 0.03,
-    "goalAssists": 0.101
-   },
-   {
-    "jugador": "Gabriel Suazo",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 2516,
-    "foulsCommitted": 1.467,
-    "foulsSuffered": 0.951,
-    "yellowCards": 0.254,
-    "totalShots": 0.376,
-    "shotsOnTarget": 0.148,
-    "totalGoals": 0.005,
-    "goalAssists": 0.025
-   },
-   {
     "jugador": "Enrique Salas",
     "pos": "CD-L",
     "grupo": "DEF",
@@ -296,48 +268,6 @@
     "shotsOnTarget": 0.32,
     "totalGoals": 0.122,
     "goalAssists": 0.026
-   },
-   {
-    "jugador": "Juan Iglesias",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 4922,
-    "foulsCommitted": 1.521,
-    "foulsSuffered": 1.511,
-    "yellowCards": 0.185,
-    "totalShots": 0.744,
-    "shotsOnTarget": 0.21,
-    "totalGoals": 0.028,
-    "goalAssists": 0.058
-   },
-   {
-    "jugador": "Youssouf Fofana",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 831,
-    "foulsCommitted": 0.857,
-    "foulsSuffered": 1.051,
-    "yellowCards": 0.16,
-    "totalShots": 1.737,
-    "shotsOnTarget": 0.586,
-    "totalGoals": 0.171,
-    "goalAssists": 0.234
-   },
-   {
-    "jugador": "Felix Correia",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 701,
-    "foulsCommitted": 1.022,
-    "foulsSuffered": 1.532,
-    "yellowCards": 0.217,
-    "totalShots": 2.098,
-    "shotsOnTarget": 0.722,
-    "totalGoals": 0.347,
-    "goalAssists": 0.199
    },
    {
     "jugador": "Andrés Castrín",
@@ -354,18 +284,60 @@
     "goalAssists": 0.009
    },
    {
-    "jugador": "Lucas Stassin",
-    "pos": "F",
+    "jugador": "Juan Iglesias",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4922,
+    "foulsCommitted": 1.521,
+    "foulsSuffered": 1.511,
+    "yellowCards": 0.185,
+    "totalShots": 0.744,
+    "shotsOnTarget": 0.21,
+    "totalGoals": 0.028,
+    "goalAssists": 0.058
+   },
+   {
+    "jugador": "Gabriel Suazo",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 2516,
+    "foulsCommitted": 1.467,
+    "foulsSuffered": 0.951,
+    "yellowCards": 0.254,
+    "totalShots": 0.376,
+    "shotsOnTarget": 0.148,
+    "totalGoals": 0.005,
+    "goalAssists": 0.025
+   },
+   {
+    "jugador": "Felix Correia",
+    "pos": "AM-L",
     "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 569,
-    "foulsCommitted": 1.359,
-    "foulsSuffered": 1.392,
-    "yellowCards": 0.082,
-    "totalShots": 2.448,
-    "shotsOnTarget": 0.806,
-    "totalGoals": 0.218,
-    "goalAssists": 0.142
+    "banda": "L",
+    "minutos_ponderados": 701,
+    "foulsCommitted": 1.022,
+    "foulsSuffered": 1.532,
+    "yellowCards": 0.217,
+    "totalShots": 2.098,
+    "shotsOnTarget": 0.722,
+    "totalGoals": 0.347,
+    "goalAssists": 0.199
+   },
+   {
+    "jugador": "Youssouf Fofana",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 831,
+    "foulsCommitted": 0.857,
+    "foulsSuffered": 1.051,
+    "yellowCards": 0.16,
+    "totalShots": 1.737,
+    "shotsOnTarget": 0.586,
+    "totalGoals": 0.171,
+    "goalAssists": 0.234
    },
    {
     "jugador": "Rubén Vargas",
@@ -382,18 +354,46 @@
     "goalAssists": 0.211
    },
    {
-    "jugador": "Jon Guridi",
-    "pos": "AM",
+    "jugador": "Giorgi Kochorashvili",
+    "pos": "RM",
     "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 336,
+    "foulsCommitted": 1.379,
+    "foulsSuffered": 1.665,
+    "yellowCards": 0.249,
+    "totalShots": 1.308,
+    "shotsOnTarget": 0.213,
+    "totalGoals": 0.061,
+    "goalAssists": 0.166
+   },
+   {
+    "jugador": "Lucien Agoumé",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3865,
+    "foulsCommitted": 1.91,
+    "foulsSuffered": 0.557,
+    "yellowCards": 0.318,
+    "totalShots": 0.567,
+    "shotsOnTarget": 0.112,
+    "totalGoals": 0.03,
+    "goalAssists": 0.101
+   },
+   {
+    "jugador": "Lucas Stassin",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 3171,
-    "foulsCommitted": 1.238,
-    "foulsSuffered": 0.821,
-    "yellowCards": 0.201,
-    "totalShots": 1.066,
-    "shotsOnTarget": 0.414,
-    "totalGoals": 0.096,
-    "goalAssists": 0.052
+    "minutos_ponderados": 569,
+    "foulsCommitted": 1.359,
+    "foulsSuffered": 1.392,
+    "yellowCards": 0.082,
+    "totalShots": 2.448,
+    "shotsOnTarget": 0.806,
+    "totalGoals": 0.218,
+    "goalAssists": 0.142
    }
   ],
   "Málaga": [
@@ -412,18 +412,32 @@
     "goalAssists": 0.001
    },
    {
-    "jugador": "David Larrubia",
-    "pos": "AM-R",
-    "grupo": "DEL",
+    "jugador": "Carlos Puga",
+    "pos": "RB",
+    "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 1018,
-    "foulsCommitted": 1.331,
-    "foulsSuffered": 1.165,
-    "yellowCards": 0.276,
-    "totalShots": 1.511,
-    "shotsOnTarget": 0.492,
-    "totalGoals": 0.097,
-    "goalAssists": 0.103
+    "minutos_ponderados": 661,
+    "foulsCommitted": 1.456,
+    "foulsSuffered": 0.985,
+    "yellowCards": 0.312,
+    "totalShots": 0.353,
+    "shotsOnTarget": 0.054,
+    "totalGoals": 0.015,
+    "goalAssists": 0.02
+   },
+   {
+    "jugador": "Diego Murillo",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 179,
+    "foulsCommitted": 1.068,
+    "foulsSuffered": 0.998,
+    "yellowCards": 0.313,
+    "totalShots": 0.357,
+    "shotsOnTarget": 0.095,
+    "totalGoals": 0.026,
+    "goalAssists": 0.035
    },
    {
     "jugador": "Ángel Recio",
@@ -440,60 +454,60 @@
     "goalAssists": 0.015
    },
    {
-    "jugador": "Daniel Lorenzo",
-    "pos": "LM",
+    "jugador": "Izan Merino",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 786,
-    "foulsCommitted": 1.354,
-    "foulsSuffered": 1.461,
-    "yellowCards": 0.155,
-    "totalShots": 0.915,
-    "shotsOnTarget": 0.279,
-    "totalGoals": 0.039,
-    "goalAssists": 0.039
-   },
-   {
-    "jugador": "Adrián Niño",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 618,
-    "foulsCommitted": 1.125,
-    "foulsSuffered": 1.004,
-    "yellowCards": 0.16,
-    "totalShots": 3.279,
-    "shotsOnTarget": 1.583,
-    "totalGoals": 0.69,
-    "goalAssists": 0.14
-   },
-   {
-    "jugador": "José Salinas",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 738,
-    "foulsCommitted": 1.374,
-    "foulsSuffered": 1.039,
-    "yellowCards": 0.276,
-    "totalShots": 0.396,
-    "shotsOnTarget": 0.123,
-    "totalGoals": 0.014,
-    "goalAssists": 0.018
-   },
-   {
-    "jugador": "Carlos Puga",
-    "pos": "RB",
-    "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 661,
-    "foulsCommitted": 1.456,
-    "foulsSuffered": 0.985,
-    "yellowCards": 0.312,
-    "totalShots": 0.353,
-    "shotsOnTarget": 0.054,
-    "totalGoals": 0.015,
-    "goalAssists": 0.02
+    "minutos_ponderados": 512,
+    "foulsCommitted": 1.309,
+    "foulsSuffered": 0.778,
+    "yellowCards": 0.119,
+    "totalShots": 0.735,
+    "shotsOnTarget": 0.174,
+    "totalGoals": 0.05,
+    "goalAssists": 0.05
+   },
+   {
+    "jugador": "Jens Cajuste",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 89,
+    "foulsCommitted": 1.417,
+    "foulsSuffered": 1.394,
+    "yellowCards": 0.212,
+    "totalShots": 1.324,
+    "shotsOnTarget": 0.478,
+    "totalGoals": 0.256,
+    "goalAssists": 0.089
+   },
+   {
+    "jugador": "Pablo Martínez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2256,
+    "foulsCommitted": 1.434,
+    "foulsSuffered": 0.736,
+    "yellowCards": 0.173,
+    "totalShots": 1.485,
+    "shotsOnTarget": 0.295,
+    "totalGoals": 0.073,
+    "goalAssists": 0.224
+   },
+   {
+    "jugador": "David Larrubia",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 1018,
+    "foulsCommitted": 1.331,
+    "foulsSuffered": 1.165,
+    "yellowCards": 0.276,
+    "totalShots": 1.511,
+    "shotsOnTarget": 0.492,
+    "totalGoals": 0.097,
+    "goalAssists": 0.103
    },
    {
     "jugador": "Joaquín Muñoz",
@@ -510,18 +524,18 @@
     "goalAssists": 0.059
    },
    {
-    "jugador": "Einar Galilea",
-    "pos": "CD-L",
-    "grupo": "DEF",
+    "jugador": "Adrián Niño",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 679,
-    "foulsCommitted": 1.121,
-    "foulsSuffered": 0.62,
-    "yellowCards": 0.325,
-    "totalShots": 0.199,
-    "shotsOnTarget": 0.053,
-    "totalGoals": 0.014,
-    "goalAssists": 0.019
+    "minutos_ponderados": 618,
+    "foulsCommitted": 1.125,
+    "foulsSuffered": 1.004,
+    "yellowCards": 0.16,
+    "totalShots": 3.279,
+    "shotsOnTarget": 1.583,
+    "totalGoals": 0.69,
+    "goalAssists": 0.14
    },
    {
     "jugador": "Chupete",
@@ -536,20 +550,6 @@
     "shotsOnTarget": 0.825,
     "totalGoals": 0.169,
     "goalAssists": 0.048
-   },
-   {
-    "jugador": "Izan Merino",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 512,
-    "foulsCommitted": 1.309,
-    "foulsSuffered": 0.778,
-    "yellowCards": 0.119,
-    "totalShots": 0.735,
-    "shotsOnTarget": 0.174,
-    "totalGoals": 0.05,
-    "goalAssists": 0.05
    }
   ],
   "formacion_habitual": {
@@ -562,20 +562,6 @@
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
-    {
-     "jugador": "Daniel Lorenzo",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 786,
-     "foulsCommitted": 1.354,
-     "foulsSuffered": 1.461,
-     "yellowCards": 0.155,
-     "totalShots": 0.915,
-     "shotsOnTarget": 0.279,
-     "totalGoals": 0.039,
-     "goalAssists": 0.039
-    },
     {
      "jugador": "Joaquín Muñoz",
      "pos": "AM-L",
@@ -619,29 +605,29 @@
      "shotsOnTarget": 0.586,
      "totalGoals": 0.171,
      "goalAssists": 0.234
+    },
+    {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 336,
+     "foulsCommitted": 1.379,
+     "foulsSuffered": 1.665,
+     "yellowCards": 0.249,
+     "totalShots": 1.308,
+     "shotsOnTarget": 0.213,
+     "totalGoals": 0.061,
+     "goalAssists": 0.166
     }
    ],
-   "intensidad_faltas": 8.41,
-   "riesgo_tarjeta": 1.22
+   "intensidad_faltas": 7.798,
+   "riesgo_tarjeta": 1.232
   },
   {
    "atacan": "away",
    "banda_ataque": "R",
    "atacantes": [
-    {
-     "jugador": "David Larrubia",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 1018,
-     "foulsCommitted": 1.331,
-     "foulsSuffered": 1.165,
-     "yellowCards": 0.276,
-     "totalShots": 1.511,
-     "shotsOnTarget": 0.492,
-     "totalGoals": 0.097,
-     "goalAssists": 0.103
-    },
     {
      "jugador": "Izan Merino",
      "pos": "RM",
@@ -655,23 +641,23 @@
      "shotsOnTarget": 0.174,
      "totalGoals": 0.05,
      "goalAssists": 0.05
+    },
+    {
+     "jugador": "David Larrubia",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1018,
+     "foulsCommitted": 1.331,
+     "foulsSuffered": 1.165,
+     "yellowCards": 0.276,
+     "totalShots": 1.511,
+     "shotsOnTarget": 0.492,
+     "totalGoals": 0.097,
+     "goalAssists": 0.103
     }
    ],
    "defensores": [
-    {
-     "jugador": "Lucien Agoumé",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3865,
-     "foulsCommitted": 1.91,
-     "foulsSuffered": 0.557,
-     "yellowCards": 0.318,
-     "totalShots": 0.567,
-     "shotsOnTarget": 0.112,
-     "totalGoals": 0.03,
-     "goalAssists": 0.101
-    },
     {
      "jugador": "Gabriel Suazo",
      "pos": "LB",
@@ -685,81 +671,7 @@
      "shotsOnTarget": 0.148,
      "totalGoals": 0.005,
      "goalAssists": 0.025
-    }
-   ],
-   "intensidad_faltas": 6.562,
-   "riesgo_tarjeta": 1.11
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Youssouf Fofana",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 831,
-     "foulsCommitted": 0.857,
-     "foulsSuffered": 1.051,
-     "yellowCards": 0.16,
-     "totalShots": 1.737,
-     "shotsOnTarget": 0.586,
-     "totalGoals": 0.171,
-     "goalAssists": 0.234
     },
-    {
-     "jugador": "Rubén Vargas",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 1937,
-     "foulsCommitted": 0.917,
-     "foulsSuffered": 1.175,
-     "yellowCards": 0.093,
-     "totalShots": 2.261,
-     "shotsOnTarget": 0.654,
-     "totalGoals": 0.222,
-     "goalAssists": 0.211
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Daniel Lorenzo",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 786,
-     "foulsCommitted": 1.354,
-     "foulsSuffered": 1.461,
-     "yellowCards": 0.155,
-     "totalShots": 0.915,
-     "shotsOnTarget": 0.279,
-     "totalGoals": 0.039,
-     "goalAssists": 0.039
-    },
-    {
-     "jugador": "José Salinas",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 738,
-     "foulsCommitted": 1.374,
-     "foulsSuffered": 1.039,
-     "yellowCards": 0.276,
-     "totalShots": 0.396,
-     "shotsOnTarget": 0.123,
-     "totalGoals": 0.014,
-     "goalAssists": 0.018
-    }
-   ],
-   "intensidad_faltas": 6.071,
-   "riesgo_tarjeta": 0.961
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
     {
      "jugador": "Lucien Agoumé",
      "pos": "LM",
@@ -773,7 +685,15 @@
      "shotsOnTarget": 0.112,
      "totalGoals": 0.03,
      "goalAssists": 0.101
-    },
+    }
+   ],
+   "intensidad_faltas": 6.562,
+   "riesgo_tarjeta": 1.11
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
     {
      "jugador": "Felix Correia",
      "pos": "AM-L",
@@ -787,6 +707,20 @@
      "shotsOnTarget": 0.722,
      "totalGoals": 0.347,
      "goalAssists": 0.199
+    },
+    {
+     "jugador": "Lucien Agoumé",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3865,
+     "foulsCommitted": 1.91,
+     "foulsSuffered": 0.557,
+     "yellowCards": 0.318,
+     "totalShots": 0.567,
+     "shotsOnTarget": 0.112,
+     "totalGoals": 0.03,
+     "goalAssists": 0.101
     }
    ],
    "defensores": [
@@ -871,6 +805,20 @@
    ],
    "provocan_faltas": [
     {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 336,
+     "foulsCommitted": 1.379,
+     "foulsSuffered": 1.665,
+     "yellowCards": 0.249,
+     "totalShots": 1.308,
+     "shotsOnTarget": 0.213,
+     "totalGoals": 0.061,
+     "goalAssists": 0.166
+    },
+    {
      "jugador": "Felix Correia",
      "pos": "AM-L",
      "grupo": "DEL",
@@ -883,20 +831,6 @@
      "shotsOnTarget": 0.722,
      "totalGoals": 0.347,
      "goalAssists": 0.199
-    },
-    {
-     "jugador": "Juan Iglesias",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 4922,
-     "foulsCommitted": 1.521,
-     "foulsSuffered": 1.511,
-     "yellowCards": 0.185,
-     "totalShots": 0.744,
-     "shotsOnTarget": 0.21,
-     "totalGoals": 0.028,
-     "goalAssists": 0.058
     }
    ],
    "candidatos_tarjeta": [
@@ -1005,34 +939,34 @@
      "goalAssists": 0.059
     },
     {
-     "jugador": "Daniel Lorenzo",
-     "pos": "LM",
+     "jugador": "Jens Cajuste",
+     "pos": "AM",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 786,
-     "foulsCommitted": 1.354,
-     "foulsSuffered": 1.461,
-     "yellowCards": 0.155,
-     "totalShots": 0.915,
-     "shotsOnTarget": 0.279,
-     "totalGoals": 0.039,
-     "goalAssists": 0.039
+     "banda": "C",
+     "minutos_ponderados": 89,
+     "foulsCommitted": 1.417,
+     "foulsSuffered": 1.394,
+     "yellowCards": 0.212,
+     "totalShots": 1.324,
+     "shotsOnTarget": 0.478,
+     "totalGoals": 0.256,
+     "goalAssists": 0.089
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Einar Galilea",
-     "pos": "CD-L",
+     "jugador": "Diego Murillo",
+     "pos": "CD-R",
      "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 679,
-     "foulsCommitted": 1.121,
-     "foulsSuffered": 0.62,
-     "yellowCards": 0.325,
-     "totalShots": 0.199,
-     "shotsOnTarget": 0.053,
-     "totalGoals": 0.014,
-     "goalAssists": 0.019
+     "minutos_ponderados": 179,
+     "foulsCommitted": 1.068,
+     "foulsSuffered": 0.998,
+     "yellowCards": 0.313,
+     "totalShots": 0.357,
+     "shotsOnTarget": 0.095,
+     "totalGoals": 0.026,
+     "goalAssists": 0.035
     },
     {
      "jugador": "Carlos Puga",
@@ -1067,22 +1001,22 @@
  },
  "prob_modelo": [
   "- goles_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
-  "- goles_visitante: media 0.8 · ≥1: 54% · ≥2: 19% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 19.8 · ≥15: 83% · ≥17: 71% · ≥19: 57% · ≥21: 43% · ≥23: 30% · ≥25: 20%",
-  "- tiros_visitante: media 10.0 · ≥7: 82% · ≥8: 73% · ≥9: 63% · ≥10: 52% · ≥11: 41% · ≥12: 32%",
-  "- tiros_puerta_local: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 45% · ≥8: 31% · ≥9: 20%",
-  "- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 43% · ≥5: 25% · ≥6: 13%",
-  "- corners_local: media 6.6 · ≥4: 85% · ≥5: 74% · ≥6: 61% · ≥7: 48% · ≥8: 35% · ≥9: 25%",
+  "- goles_visitante: media 0.8 · ≥1: 55% · ≥2: 19% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 19.8 · ≥15: 83% · ≥17: 71% · ≥19: 57% · ≥21: 42% · ≥23: 30% · ≥25: 19%",
+  "- tiros_visitante: media 10.0 · ≥7: 82% · ≥8: 73% · ≥9: 63% · ≥10: 52% · ≥11: 42% · ≥12: 32%",
+  "- tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 61% · ≥7: 45% · ≥8: 32% · ≥9: 20%",
+  "- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 85% · ≥3: 67% · ≥4: 45% · ≥5: 27% · ≥6: 14%",
+  "- corners_local: media 6.6 · ≥4: 85% · ≥5: 74% · ≥6: 61% · ≥7: 47% · ≥8: 35% · ≥9: 24%",
   "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 50% · ≥5: 33% · ≥6: 20%",
-  "- corners_total: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%",
-  "- tarjetas_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 4%",
-  "- tarjetas_total: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 40% · ≥6: 24% · ≥7: 13%",
-  "- faltas_total: media 24.4 · ≥20: 82% · ≥22: 70% · ≥24: 55% · ≥26: 41% · ≥28: 28% · ≥30: 17%",
-  "- posesion_local: media 50.8 · ≥40: 91% · ≥45: 78% · ≥50: 56% · ≥55: 33% · ≥60: 15% · ≥65: 5%",
-  "- ambos_marcan: 50%",
+  "- corners_total: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 46% · ≥12: 36% · ≥13: 27%",
+  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.2 · ≥1: 89% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_total: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
+  "- faltas_total: media 23.2 · ≥19: 81% · ≥21: 69% · ≥23: 54% · ≥25: 39% · ≥27: 25% · ≥29: 15%",
+  "- posesion_local: media 50.1 · ≥40: 90% · ≥45: 75% · ≥50: 53% · ≥55: 30% · ≥60: 13% · ≥65: 4%",
+  "- ambos_marcan: 51%",
   "- resultado: 1 67% · X 20% · 2 13%"
  ],
  "sanciones": {
@@ -1100,9 +1034,9 @@
      "titularidades": 1.0
     },
     {
-     "jugador": "Andrés Castrín",
+     "jugador": "Isaac Romero",
      "amarillas": 4,
-     "titularidades": 0.9
+     "titularidades": 0.4
     }
    ]
   },
@@ -1113,6 +1047,11 @@
      "jugador": "David Larrubia",
      "amarillas": 4,
      "titularidades": 0.9
+    },
+    {
+     "jugador": "Chupete",
+     "amarillas": 4,
+     "titularidades": 0.5
     }
    ]
   }
@@ -1136,27 +1075,27 @@
    },
    {
     "fecha": "2026-12-07",
-    "titular": "Juan Iglesias, el lateral que sostiene al Sevilla de García Plaza",
+    "titular": "La convocatoria del Málaga para el partido ante el Sevilla",
     "señales": []
    },
    {
     "fecha": "2026-12-07",
-    "titular": "Sevilla y Málaga se miden en un duelo de rivalidad andaluza",
+    "titular": "Batalla campal en Nervión entre radicales del Sevilla y el Málaga",
     "señales": []
    },
    {
     "fecha": "2026-12-07",
-    "titular": "Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción",
+    "titular": "Ultras de Sevilla y Málaga se enfrentan en una batalla campal que acaba con varios heridos",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Lista de convocados del Sevilla para el partido ante el Málaga",
+    "fecha": "2026-12-07",
+    "titular": "Multitudinaria pelea entre ultras del Málaga y del Sevilla en las inmediaciones del Sánchez-Pizjuán",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Alineación posible del Sevilla ante el Málaga en LaLiga EA Sports",
+    "fecha": "2026-12-07",
+    "titular": "Ihenacho, el ex del Sevilla que aguanta el ritmo de Raphinha: \"Espero que los goles sigan llegando\"",
     "señales": []
    }
   ],
@@ -1170,27 +1109,27 @@
    },
    {
     "fecha": "2026-12-07",
-    "titular": "Sevilla y Málaga se miden en un duelo de rivalidad andaluza",
+    "titular": "Adrián Niño firma el mejor arranque goleador del Málaga en Primera desde Salva Ballesta",
     "señales": []
    },
    {
     "fecha": "2026-12-07",
-    "titular": "Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción",
+    "titular": "La convocatoria del Málaga para el partido ante el Sevilla",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Lista de convocados del Sevilla para el partido ante el Málaga",
+    "fecha": "2026-12-07",
+    "titular": "Batalla campal en Nervión entre radicales del Sevilla y el Málaga",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Alineación posible del Sevilla ante el Málaga en LaLiga EA Sports",
+    "fecha": "2026-12-07",
+    "titular": "Ultras de Sevilla y Málaga se enfrentan en una batalla campal que acaba con varios heridos",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Cuando el Málaga dejó sin Champions al Sevilla... con prima de Lopera",
+    "fecha": "2026-12-07",
+    "titular": "Multitudinaria pelea entre ultras del Málaga y del Sevilla en las inmediaciones del Sánchez-Pizjuán",
     "señales": []
    }
   ]
@@ -1205,9 +1144,68 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 78 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,9 (medio); tiros por partido 13,6 (medio); xG por partido 1,40 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 19 % (medio); ocasiones tras pase filtrado 1 % (muy bajo); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 11,9 (bajo); xG que concede 1,18 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 0,9 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,4 (bajo); córners a favor 3,8 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,1/15,0, empatando 13,7/8,6, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,5, encajados +5,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Málaga\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 15,6 (medio); tiros por partido 11,1 (bajo); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 66 % (alto); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 34 % (medio)\n- **Defensa organizada**: tiros que concede 15,9 (muy alto); xG que concede 1,76 (muy alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 2,0 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 1,0 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/19,1, empatando 7,5/14,9, perdiendo 13,5/13,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −5,8, encajados +4,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 19,0 · Málaga 10,0.\n- Marca primero el Sevilla (74 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta. Por delante, el Sevilla suele echarse atrás y genera un 22 % menos de peligro. El Málaga aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Málaga (22 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 68 % de los casos. El Sevilla aprieta cuando pierde: un 12 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 27 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 14 % · ≥3: 3 % | corners_local: media 6,2 · ≥4: 79 % · ≥6: 54 % · ≥8: 30 % | tiros_local: media 19,0 · ≥17: 62 % · ≥19: 50 % · ≥21: 38 % | xg_local: 1,83\n- Málaga: tiros_cabeza_visitante: media 1,5 · ≥1: 73 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 74 % · ≥2: 41 % · ≥3: 18 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 10,0 · ≥7: 80 % · ≥9: 61 % · ≥11: 41 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 78 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,9 (medio); tiros por partido 13,6 (medio); xG por partido 1,40 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 19 % (medio); ocasiones tras pase filtrado 1 % (muy bajo); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 11,9 (bajo); xG que concede 1,18 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 0,9 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,4 (bajo); córners a favor 3,8 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,1/15,0, empatando 13,7/8,6, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,5, encajados +5,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Málaga\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 15,6 (medio); tiros por partido 11,1 (bajo); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 66 % (alto); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 34 % (medio)\n- **Defensa organizada**: tiros que concede 15,9 (muy alto); xG que concede 1,76 (muy alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 2,0 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 1,0 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/19,1, empatando 7,5/14,9, perdiendo 13,5/13,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −5,8, encajados +4,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 19,0 · Málaga 10,0.\n- Marca primero el Sevilla (73 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta. Por delante, el Sevilla suele echarse atrás y genera un 22 % menos de peligro. El Málaga aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Málaga (22 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 68 % de los casos. El Sevilla aprieta cuando pierde: un 12 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 27 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 14 % · ≥3: 3 % | corners_local: media 6,1 · ≥4: 79 % · ≥6: 54 % · ≥8: 30 % | tiros_local: media 19,0 · ≥17: 62 % · ≥19: 49 % · ≥21: 38 % | xg_local: 1,83\n- Málaga: tiros_cabeza_visitante: media 1,5 · ≥1: 73 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 74 % · ≥2: 41 % · ≥3: 18 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 10,0 · ≥7: 80 % · ≥9: 61 % · ≥11: 41 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Sevilla": {
+    "once": [
+     "Odisseas Vlachodimos",
+     "Enrique Salas",
+     "Andrés Castrín",
+     "Juan Iglesias",
+     "Gabriel Suazo",
+     "Felix Correia",
+     "Youssouf Fofana",
+     "Rubén Vargas",
+     "Giorgi Kochorashvili",
+     "Lucien Agoumé",
+     "Lucas Stassin"
+    ],
+    "banquillo": [
+     "Nico Guillén",
+     "Fran González",
+     "Manu Bueno",
+     "Julio Díaz",
+     "Peque",
+     "Fábio Cardoso",
+     "Robbie Ure",
+     "Chidera Ejuke",
+     "Marc Scuri Martí",
+     "Isaac Romero",
+     "Arouna Sangante",
+     "Adrián Francisco Pérez Monreal"
+    ]
+   },
+   "Málaga": {
+    "once": [
+     "Alfonso Herrero",
+     "Carlos Puga",
+     "Diego Murillo",
+     "Ángel Recio",
+     "Izan Merino",
+     "Jens Cajuste",
+     "Pablo Martínez",
+     "David Larrubia",
+     "Joaquín Muñoz",
+     "Adrián Niño",
+     "Chupete"
+    ],
+    "banquillo": [
+     "José Salinas",
+     "Ramón Enríquez",
+     "Rafa Rodríguez",
+     "Carlos López",
+     "Juan Cruz",
+     "Juan Berrocal",
+     "Óscar González",
+     "Daniel Lorenzo",
+     "Fernando Calero",
+     "Einar Galilea",
+     "Eneko Jauregui",
+     "Juani"
+    ]
+   }
+  },
   "registradas": {
    "Sevilla": [
     {
@@ -1236,6 +1234,15 @@
      "desde": "2026-12-03",
      "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
      "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Sevilla",
+     "jugador": "Marcão",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261206/1004260023/lista-convocados-sevilla-partido-malaga.html",
+     "motivo": "Lesión en el recto anterior"
     }
    ],
    "Málaga": [
@@ -1261,6 +1268,12 @@
   },
   "prensa": {
    "Sevilla": [
+    {
+     "fecha": "2026-12-07T12:14",
+     "medio": "Mundo Deportivo",
+     "titular": "La convocatoria del Málaga para el partido ante el Sevilla",
+     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261207/1004260187/convocatoria-malaga-partido-sevilla.html"
+    },
     {
      "fecha": "2026-12-07T08:37",
      "medio": "Relevo",
@@ -1302,15 +1315,21 @@
      "medio": "Marca",
      "titular": "Luis García Plaza: \"Es el partido más importante que hemos jugado hasta ahora\"",
      "enlace": "https://www.marca.com/futbol/sevilla/2026/12/06/luis-garcia-plaza-partido-importante-hemos-jugado.html"
-    },
-    {
-     "fecha": "2026-12-06T12:08",
-     "medio": "Mundo Deportivo",
-     "titular": "El Málaga mide sus ganas de resurgir ante la buena dinámica de Sevilla",
-     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261206/1004259835/malaga-mide-ganas-resurgir-buena-dinamica-sevilla.html"
     }
    ],
    "Málaga": [
+    {
+     "fecha": "2026-12-07T12:31",
+     "medio": "Mundo Deportivo",
+     "titular": "Adrián Niño firma el mejor arranque goleador del Málaga en Primera desde Salva Ballesta",
+     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261207/1004260169/adrian-nino-firma-mejor-arranque-goleador-malaga-primera-salva-ballesta.html"
+    },
+    {
+     "fecha": "2026-12-07T12:14",
+     "medio": "Mundo Deportivo",
+     "titular": "La convocatoria del Málaga para el partido ante el Sevilla",
+     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261207/1004260187/convocatoria-malaga-partido-sevilla.html"
+    },
     {
      "fecha": "2026-12-07T06:00",
      "medio": "Mundo Deportivo",
@@ -1346,18 +1365,6 @@
      "medio": "Mundo Deportivo",
      "titular": "El Málaga mide sus ganas de resurgir ante la buena dinámica de Sevilla",
      "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261206/1004259835/malaga-mide-ganas-resurgir-buena-dinamica-sevilla.html"
-    },
-    {
-     "fecha": "2026-12-03T10:41",
-     "medio": "Marca",
-     "titular": "El Málaga deja fuera a varios pesos pesados en Copa",
-     "enlace": "https://www.marca.com/futbol/malaga/2026/12/03/malaga-deja-fuera-pesos-pesados-copa.html"
-    },
-    {
-     "fecha": "2026-12-03T06:00",
-     "medio": "Mundo Deportivo",
-     "titular": "La eliminatoria ante el Coria, una bomba para el Málaga actual",
-     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261203/1004258448/eliminatoria-coria-bomba-malaga-actual.html"
     }
    ]
   }
