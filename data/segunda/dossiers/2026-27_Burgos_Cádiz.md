@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 51% / 26% / 24% · solo modelo (sin cuotas): 57% / 24% / 19%
-- +2,5: 47% · ambos marcan: 52%
-- Córners esperados [6.436203626805717, 4.002404913934535] · tarjetas [2.5579784260719443, 2.9336589227668726] · faltas totales 26.717871647509902 · tiros [15.491818485561451, 11.575027472862516]
-- Cuotas 1X2 [1.77, 3.41, 4.17] · +2,5 2.01 · movimiento: {'desde': '2026-12-04T16:39', 'hasta': '2026-12-07T08:49', 'cuota_local': [np.float64(1.77), np.float64(1.77)], 'cuota_empate': [np.float64(3.41), np.float64(3.41)], 'cuota_visitante': [np.float64(4.17), np.float64(4.17)], 'cambio_prob_local_pp': np.float64(0.0)}
+- 1X2 final: 53% / 25% / 22% · solo modelo (sin cuotas): 57% / 24% / 19%
+- +2,5: 47% · ambos marcan: 51%
+- Córners esperados [6.4966053458826165, 4.002404913934535] · tarjetas [2.5475584098972406, 2.9336589227668726] · faltas totales 26.74970393053115 · tiros [15.672189713355818, 11.375024940883744]
+- Cuotas 1X2 [1.77, 3.41, 4.17] · +2,5 2.01 · movimiento: {'desde': '2026-12-04T16:39', 'hasta': '2026-12-07T14:34', 'cuota_local': [np.float64(1.77), np.float64(1.77)], 'cuota_empate': [np.float64(3.41), np.float64(3.41)], 'cuota_visitante': [np.float64(4.17), np.float64(4.17)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Burgos: 01/11 vs Castellón 1-1 E | 07/11 vs Celta B 2-1 G | 13/11 en Leganés 1-3 P | 22/11 vs Albacete 1-0 G | 28/11 en Eibar 0-3 P
@@ -38,20 +38,24 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Burgos ~53 %; tiros esperados Burgos 15,7 · Cádiz 11,2.
-- Marca primero el Burgos (61 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 26 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Cádiz (33 %): Ni así está hecho: el Burgos empata o remonta casi la mitad de las veces (53 %). Por delante, el Cádiz suele echarse atrás y genera un 29 % menos de peligro.
+- Arranque: posesión esperada de Burgos ~53 %; tiros esperados Burgos 15,8 · Cádiz 11,1.
+- Marca primero el Burgos (63 %): Lo normal es que lo cierre: el Burgos gana 8 de cada 10 veces que se adelanta. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Cádiz (31 %): Ni con el gol a favor sería favorito: el Burgos empata o remonta en el 55 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 29 % menos de peligro.
 - Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Burgos: corners_local: media 6,2 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 15,7 · ≥13: 70 % · ≥15: 55 % · ≥17: 41 %
-- Cádiz: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 11,2 · ≥9: 71 % · ≥11: 52 % · ≥13: 35 %
+- Burgos: corners_local: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 15,8 · ≥13: 70 % · ≥15: 56 % · ≥17: 42 %
+- Cádiz: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Burgos': '4-4-2', 'Cádiz': '4-4-2'}
-- Burgos: Ander Cantero (G), Curro (CF-R), Gregorio Sierra (CD-L), Unai Vencedor (CM-L), Oier Luengo (CD-R), Javi Llabrés (LM), Álex Lizancos (RB), Alex Fores (CF-L), Alberto Dadie (RM), Pablo Galdames (LM), Brais Martínez (LB)
-- Cádiz: Antonio Cordero (LM), Dilan Zárate (CM-L), Ibon Sánchez (RM), Borja Vázquez (RB), David Gil (G), Sergio Arribas (LB), García Pascual (CF-R), Urko Izeta (CF-L), Giorgi Gocholeishvili (LB), Damián Rodríguez (CM-R), Noah Ukwuije (CD-R)
+## Once (once confirmado (ESPN)) · formación habitual {'Burgos': '4-4-2', 'Cádiz': '4-4-2'}
+- Burgos: Alberto Dadie (RM), Curro (CF-R), Javi Llabrés (LM), Sergio González (CM-R), Brais Martínez (LB), Unai Vencedor (CM-L), Ander Cantero (G), Alex Fores (CF-L), Oier Luengo (CD-R), Pablo Galdames (LM), Álex Lizancos (RB)
+- Cádiz: David Gil (G), Manuel Rivera Domínguez (CD-L), Noah Ukwuije (CD-R), Javier Castro (CD-R), Sergio Arribas (LB), Antonio Cordero (LM), Borja Vázquez (RB), Damián Rodríguez (CM-R), Jandro Orellana (RM), Urko Izeta (CF-L), García Pascual (CF-R)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Burgos · once: Alberto Dadie, Curro, Javi Llabrés, Sergio González, Brais Martínez, Unai Vencedor, Ander Cantero, Alex Fores, Oier Luengo, Pablo Galdames, Álex Lizancos
+  banquillo: Kevin Appin, David Hernáiz García, Jon Karrikaburu, Victor Mollejo, Gregorio Sierra, Fermín García, Santiago Lencina, Saúl del Cerro, Iván Martínez, Bruno Alemán, José Gragera, Marcelo Expósito
+- Cádiz · once: David Gil, Manuel Rivera Domínguez, Noah Ukwuije, Javier Castro, Sergio Arribas, Antonio Cordero, Borja Vázquez, Damián Rodríguez, Jandro Orellana, Urko Izeta, García Pascual
+  banquillo: Marc-Oliver Doué, Gonzalo Petit, Bojan Kovacevic, Raúl Martínez Martínez, Manuel Fernández, Juan Díaz, Vladyslav Kopotun, Ibon Sánchez, Aimen Moueffek, Jokin Ezkieta, Efe Ugiagbe, Giorgi Gocholeishvili
 - Bajas registradas de Burgos: Ignasi Vilarrasa (https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/), David González (https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/)
   · prensa 2026-12-07T01:44 AS: Un Burgos en crisis prueba la recuperación gaditana — https://as.com/futbol/segunda/un-burgos-en-crisis-prueba-la-recuperacion-gaditana-f202612-n/
   · prensa 2026-12-05T12:39 AS: Borja Jiménez: “Tenemos la confianza de los dos últimos partidos fuera de casa” — https://as.com/futbol/segunda/borja-jimenez-tenemos-la-confianza-de-los-dos-ultimos-partidos-fuera-de-casa-f202612-n/
@@ -64,36 +68,36 @@
 - Cádiz · sancionados: ninguno · apercibidos: Dilan Zárate (4 am.), Sergio Arribas (4 am.), García Pascual (4 am.), Damián Rodríguez (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Burgos por banda L: Javi Llabrés 0.6 rec, Pablo Galdames 1.1 rec  VS  Ibon Sánchez 1.0 com / 0.14 am, Borja Vázquez 2.6 com / 0.29 am (riesgo tarjeta 0.741)
-- Atacan Cádiz por banda L: Antonio Cordero 1.3 rec  VS  Álex Lizancos 1.3 com / 0.24 am, Alberto Dadie 1.9 com / 0.30 am (riesgo tarjeta 0.708)
-- Atacan Burgos por banda R: Alberto Dadie 1.1 rec  VS  Antonio Cordero 1.0 com / 0.12 am, Sergio Arribas 1.4 com / 0.31 am, Giorgi Gocholeishvili 0.9 com / 0.21 am (riesgo tarjeta 0.701)
-- Atacan Cádiz por banda R: Ibon Sánchez 0.8 rec  VS  Javi Llabrés 1.1 com / 0.16 am, Pablo Galdames 1.9 com / 0.45 am, Brais Martínez 0.8 com / 0.15 am (riesgo tarjeta 0.593)
+- Atacan Burgos por banda L: Javi Llabrés 0.6 rec, Pablo Galdames 1.1 rec  VS  Borja Vázquez 2.6 com / 0.29 am, Jandro Orellana 1.0 com / 0.26 am (riesgo tarjeta 0.952)
+- Atacan Cádiz por banda R: Jandro Orellana 1.1 rec  VS  Javi Llabrés 1.1 com / 0.16 am, Brais Martínez 0.8 com / 0.15 am, Pablo Galdames 1.9 com / 0.45 am (riesgo tarjeta 0.812)
+- Atacan Cádiz por banda L: Antonio Cordero 1.3 rec  VS  Alberto Dadie 1.9 com / 0.30 am, Álex Lizancos 1.3 com / 0.24 am (riesgo tarjeta 0.708)
+- Atacan Burgos por banda R: Alberto Dadie 1.1 rec  VS  Sergio Arribas 1.4 com / 0.31 am, Antonio Cordero 1.0 com / 0.12 am (riesgo tarjeta 0.468)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Burgos · amenaza: Alex Fores (2.9 tiros/90, 0.45 goles/90), Javi Llabrés (2.0 tiros/90, 0.15 goles/90), Curro (1.5 tiros/90, 0.25 goles/90) · provocan faltas: Álex Lizancos (1.6 faltas recibidas/90), Curro (1.5 faltas recibidas/90) · tarjetas: Pablo Galdames (0.45 amarillas/90), Oier Luengo (0.31 amarillas/90), Gregorio Sierra (0.30 amarillas/90)
-- Cádiz · amenaza: Urko Izeta (2.4 tiros/90, 0.42 goles/90), Antonio Cordero (2.4 tiros/90, 0.29 goles/90), García Pascual (2.3 tiros/90, 0.15 goles/90) · provocan faltas: Borja Vázquez (2.2 faltas recibidas/90), García Pascual (1.9 faltas recibidas/90) · tarjetas: Damián Rodríguez (0.41 amarillas/90), Dilan Zárate (0.33 amarillas/90), Sergio Arribas (0.31 amarillas/90)
+- Burgos · amenaza: Alex Fores (2.9 tiros/90, 0.45 goles/90), Javi Llabrés (2.0 tiros/90, 0.15 goles/90), Curro (1.5 tiros/90, 0.25 goles/90) · provocan faltas: Álex Lizancos (1.6 faltas recibidas/90), Curro (1.5 faltas recibidas/90) · tarjetas: Pablo Galdames (0.45 amarillas/90), Sergio González (0.32 amarillas/90), Oier Luengo (0.31 amarillas/90)
+- Cádiz · amenaza: Urko Izeta (2.4 tiros/90, 0.42 goles/90), Antonio Cordero (2.4 tiros/90, 0.29 goles/90), García Pascual (2.3 tiros/90, 0.15 goles/90) · provocan faltas: Borja Vázquez (2.2 faltas recibidas/90), García Pascual (1.9 faltas recibidas/90) · tarjetas: Manuel Rivera Domínguez (0.42 amarillas/90), Damián Rodríguez (0.41 amarillas/90), Sergio Arribas (0.31 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
+- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
 - goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%
-- tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 38% · ≥14: 30%
-- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%
-- corners_local: media 6.4 · ≥4: 86% · ≥5: 74% · ≥6: 60% · ≥7: 46% · ≥8: 33% · ≥9: 22%
+- tiros_local: media 15.7 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 41% · ≥19: 26% · ≥21: 15%
+- tiros_visitante: media 11.4 · ≥9: 76% · ≥10: 66% · ≥11: 56% · ≥12: 46% · ≥13: 36% · ≥14: 28%
+- tiros_puerta_local: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 61% · ≥6: 44% · ≥7: 29% · ≥8: 17%
+- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 14%
+- corners_local: media 6.5 · ≥4: 86% · ≥5: 75% · ≥6: 61% · ≥7: 46% · ≥8: 33% · ≥9: 22%
 - corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 55% · ≥5: 37% · ≥6: 23% · ≥7: 13%
-- corners_total: media 10.4 · ≥8: 79% · ≥9: 69% · ≥10: 58% · ≥11: 47% · ≥12: 36% · ≥13: 27%
-- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
+- corners_total: media 10.5 · ≥8: 80% · ≥9: 70% · ≥10: 59% · ≥11: 47% · ≥12: 37% · ≥13: 27%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
 - tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
 - tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%
-- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%
-- posesion_local: media 54.6 · ≥44: 93% · ≥49: 79% · ≥54: 56% · ≥59: 31% · ≥64: 12% · ≥69: 3%
-- ambos_marcan: 52%
-- resultado: 1 51% · X 26% · 2 24%
+- faltas_total: media 26.7 · ≥22: 85% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%
+- posesion_local: media 54.9 · ≥44: 93% · ≥49: 80% · ≥54: 57% · ≥59: 32% · ≥64: 13% · ≥69: 4%
+- ambos_marcan: 51%
+- resultado: 1 53% · X 25% · 2 22%
 
 ## Cara a cara
 - 2024-12-19 Cádiz 1-1 Burgos | 2025-04-19 Burgos 2-2 Cádiz | 2025-10-20 Cádiz 1-3 Burgos | 2026-02-14 Burgos 1-1 Cádiz | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
@@ -106,7 +110,6 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Cádiz 2026-12-03 [] De José González a Raúl Martínez: los 10 debutantes más jóvenes de la historia del Cádiz
 - Cádiz 2026-12-03 [] Hallan un migrante escondido en los bajos del autobús del Cádiz en Ceuta
 - Cádiz 2026-12-02 [] Un gol en la prórroga culmina la remontada del Cádiz en Ceuta
-- Cádiz 2026-11-30 [] El Cádiz piensa en Juan Carlos Cordero
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.
