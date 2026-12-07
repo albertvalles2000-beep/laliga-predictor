@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Córdoba era favorito, con un 56 %. Esperábamos que llevara la iniciativa, con muchos remates y córners, y goles en las dos porterías.\n\n**Resultado:** El Córdoba ganó 4-1 después de un 0-0 al descanso. Percan marcó en el 54 y en el 64, Ale García recortó en el 66 y Kevin Villodres hizo el 3-1 en el 69. Carracedo cerró el marcador en el 90+8. El Córdoba remató 19 veces por 12 y tuvo el 59 % del balón.\n\n**Comparación:** El Córdoba llevó la iniciativa, como estaba previsto, y hubo goles en las dos porterías. Las Palmas se quedó en 12 remates, el tope que le poníamos. Falló el cálculo de los córners: el Córdoba sacó tres cuando esperábamos al menos cinco, y con 19 remates no hay un hecho que lo explique. En la quiniela salió el 1, el signo del favorito.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Ganó el Córdoba",
+    "El Córdoba remató 19 veces y tuvo el 59 % del balón",
+    "Las Palmas no pasó de 12 remates",
+    "Marcaron los dos equipos",
+    "Hubo más de tres goles"
+  ],
+  "fallamos": [
+    "El Córdoba sacó tres córners; esperábamos al menos cinco"
+  ],
+  "revision": "fb16a1f2258e3d331cbe6d656f94ece278f098200508f6ccbdbe1d55c4f0982c",
+  "match_id": "2026-27_Córdoba_LasPalmas",
+  "created_at": "2026-12-07T22:25:34.150762+00:00",
+  "sha256": "2d7ec3ea8b52a79f39ce3d1d283ac27c9343ded0c123305eb2fe0eeb16501b92"
+}

@@ -1,0 +1,159 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Córdoba era favorito, con un 56 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Córdoba 56 % · empate 21 % · Las Palmas 23 %"
+    },
+    {
+      "texto": "Esperábamos que llevara la iniciativa, con muchos remates y córners",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Córdoba llevará la iniciativa… uno de los que más rematan y más córners sacan»; tesis 2 y 3"
+    },
+    {
+      "texto": "Esperábamos goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se esperan goles en las dos porterías»; tesis 5"
+    },
+    {
+      "texto": "El Córdoba ganó 4-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Córdoba 4 - 1 Las Palmas"
+    },
+    {
+      "texto": "0-0 al descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador: al descanso 0-0; primer gol en el 54'"
+    },
+    {
+      "texto": "Percan marcó en el 54",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 54' Goal, Percan (Córdoba)"
+    },
+    {
+      "texto": "Percan marcó en el 64",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 64' Goal, Percan (Córdoba)"
+    },
+    {
+      "texto": "Ale García recortó en el 66",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Goal, Ale García (Las Palmas), con 2-0 en el marcador"
+    },
+    {
+      "texto": "Kevin Villodres hizo el 3-1 en el 69",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 69' Goal, Kevin Villodres (Córdoba), tercer gol local tras el 2-1"
+    },
+    {
+      "texto": "Carracedo cerró el marcador en el 90+8",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+8' Goal, Cristian Carracedo (Córdoba), último gol"
+    },
+    {
+      "texto": "El Córdoba remató 19 veces por 12",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: Tiros 19 / 12"
+    },
+    {
+      "texto": "El Córdoba tuvo el 59 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 59 %"
+    },
+    {
+      "texto": "El Córdoba llevó la iniciativa, como estaba previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto]; lectura punto por punto: posesión 59 %, tiros 19-12"
+    },
+    {
+      "texto": "Hubo goles en las dos porterías",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]; marcador 4-1"
+    },
+    {
+      "texto": "Las Palmas se quedó en 12 remates, el tope que le poníamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: tiros_visitante <= 12, real 12"
+    },
+    {
+      "texto": "Falló el cálculo de los córners: el Córdoba sacó tres cuando esperábamos al menos cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: corners_local >= 5, real 3; estadística oficial córners 3 / 3"
+    },
+    {
+      "texto": "Con 19 remates no hay un hecho que lo explique",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; coincide con la causa apuntada (azar)"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el signo del favorito",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Victoria local 4-1 (signo 1); Córdoba favorito con 56 %"
+    },
+    {
+      "texto": "Veredicto sobre la lectura: acertada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "No se discute el veredicto"
+    },
+    {
+      "texto": "Acertamos: ganó el Córdoba",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 4-1; Córdoba favorito con 56 %"
+    },
+    {
+      "texto": "Acertamos: el Córdoba remató 19 veces y tuvo el 59 % del balón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 2 [acierto]; estadística oficial 19 tiros, 59 %"
+    },
+    {
+      "texto": "Acertamos: Las Palmas no pasó de 12 remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto], real 12"
+    },
+    {
+      "texto": "Acertamos: marcaron los dos equipos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]"
+    },
+    {
+      "texto": "Acertamos: hubo más de tres goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_total >= 3, real 5 (la tesis decía «al menos tres»; cinco goles son más de tres)"
+    },
+    {
+      "texto": "Fallamos: el Córdoba sacó tres córners; esperábamos al menos cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo], real 3"
+    }
+  ],
+  "resumen": "25 afirmaciones revisadas: 23 ok y 2 opiniones; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Córdoba_LasPalmas",
+  "clase": "cronica",
+  "huella": "fb16a1f2258e3d331cbe6d656f94ece278f098200508f6ccbdbe1d55c4f0982c",
+  "hecha": "2026-12-07T22:25:32.441242+00:00"
+}

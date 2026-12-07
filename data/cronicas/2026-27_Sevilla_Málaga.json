@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** El Sevilla era favorito, con un 67 %. Esperábamos el balón repartido y el partido en campo del Málaga, con el Sevilla rematando mucho más.\n\n**Resultado:** El Sevilla ganó 6-1. Vargas abrió el marcador en el minuto 8, el Málaga empató en el 13 con un gol en propia puerta de Kike Salas y Suazo devolvió la ventaja en el 30. En la segunda parte marcaron Fofana (50'), otra vez Vargas (68'), Peque (81') e Isaac Romero (85'). El Sevilla remató 17 veces por 9 y tiró nueve a puerta por una del Málaga.\n\n**Comparación:** El partido se jugó como estaba previsto: posesión igualada (51 % para el Sevilla) y casi el doble de remates del local. También salieron los remates de cabeza y a balón parado del Sevilla. Lo que no se vio fue el paso atrás que suele dar con ventaja: con el 2-1 siguió atacando y marcó cuatro goles después del descanso. La goleada fue mayor de lo esperable para ese volumen de remates.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Ganó el Sevilla",
+    "Posesión repartida: 51 % para el Sevilla",
+    "El Sevilla remató 17 veces y el Málaga 9",
+    "El Sevilla remató tres veces de cabeza y cuatro a balón parado"
+  ],
+  "fallamos": [
+    "El Sevilla no se echó atrás con ventaja: marcó cuatro goles en la segunda parte"
+  ],
+  "revision": "0a038bb70250c907aec540f094fe1bc46ddf8674b6bd311ee5cc7505cf3e29f9",
+  "match_id": "2026-27_Sevilla_Málaga",
+  "created_at": "2026-12-07T22:25:30.756391+00:00",
+  "sha256": "887642e324affc7ac724068f08c81068959b0f9af3349706ce6e524002477d3b"
+}

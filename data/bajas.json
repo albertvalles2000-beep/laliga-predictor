@@ -1,32 +1,5 @@
 [
   {
-    "equipo": "Sevilla",
-    "jugador": "Carmona",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-03",
-    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
-    "motivo": "Fractura de tibia y peroné"
-  },
-  {
-    "equipo": "Sevilla",
-    "jugador": "Alfon",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-03",
-    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Sevilla",
-    "jugador": "Miguel Sierra",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-03",
-    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
-    "motivo": "Lesionado"
-  },
-  {
     "equipo": "Athletic Club",
     "jugador": "Gorka Guruzeta",
     "pos": "DEL",
@@ -97,24 +70,6 @@
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
     "motivo": "Lesión muscular; no se le espera hasta 2027"
-  },
-  {
-    "equipo": "Málaga",
-    "jugador": "Carlos Dotor",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
-    "motivo": "Lesión en el bíceps femoral de la pierna derecha; tres semanas como mínimo"
-  },
-  {
-    "equipo": "Málaga",
-    "jugador": "Rafa Garrido",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.comuniate.com/noticias/38947/golpe-durisimo-para-el-malaga",
-    "motivo": "Lesión en los isquiotibiales de la pierna izquierda; tres o cuatro meses"
   },
   {
     "equipo": "Racing",
@@ -250,15 +205,6 @@
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
     "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada"
-  },
-  {
-    "equipo": "Sevilla",
-    "jugador": "Marcão",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261206/1004260023/lista-convocados-sevilla-partido-malaga.html",
-    "motivo": "Lesión en el recto anterior"
   },
   {
     "equipo": "Elche",

@@ -508,20 +508,6 @@
    ]
   },
   {
-   "home": "Sevilla",
-   "away": "Málaga",
-   "mid": "2026-27_Sevilla_Málaga",
-   "sid": "p-2026-27-sevilla-malaga",
-   "ko": "2026-12-07 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.67133208732996,
-    0.19666002857682965,
-    0.1320078840932103
-   ],
-   "otra": 15
-  },
-  {
    "home": "Elche",
    "away": "Sevilla",
    "mid": "2026-27_Elche_Sevilla",
@@ -679,8 +665,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 22,
-   "w": 11
+   "n": 24,
+   "w": 12
   },
   "prueba": {
    "partido2": {
@@ -793,9 +779,9 @@
    8
   ],
   "15": [
-   9,
-   37,
-   4,
+   10,
+   44,
+   5,
    2,
    3
   ],
@@ -808,6 +794,37 @@
   ]
  },
  "jugados": {
+  "2026-27_CeltadeVigo_Villarreal": {
+   "st": {
+    "tiros": [
+     11,
+     5
+    ],
+    "puerta": [
+     3,
+     2
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Ferran Jutglà",
+      1
+     ]
+    ],
+    [
+     [
+      "Georges Mikautadze",
+      2
+     ]
+    ]
+   ]
+  },
   "2026-27_Valencia_Osasuna": {
    "st": {
     "tiros": [
@@ -873,84 +890,6 @@
      ],
      [
       "Lamine Yamal",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_CeltadeVigo_Villarreal": {
-   "st": {
-    "tiros": [
-     11,
-     5
-    ],
-    "puerta": [
-     3,
-     2
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Ferran Jutglà",
-      1
-     ]
-    ],
-    [
-     [
-      "Georges Mikautadze",
-      2
-     ]
-    ]
-   ]
-  },
-  "2026-27_RealSociedad_Sevilla": {
-   "st": {
-    "tiros": [
-     20,
-     9
-    ],
-    "puerta": [
-     9,
-     7
-    ],
-    "corners": [
-     2,
-     3
-    ],
-    "pos": 69
-   },
-   "gol": [
-    [
-     [
-      "Luka Sucic",
-      1
-     ],
-     [
-      "Daniel Díaz",
-      1
-     ]
-    ],
-    [
-     [
-      "Youssouf Fofana",
-      1
-     ],
-     [
-      "Felix Correia",
-      1
-     ],
-     [
-      "Rubén Vargas",
-      1
-     ],
-     [
-      "Isaac Romero",
       1
      ]
     ]
@@ -1089,80 +1028,6 @@
     ]
    ]
   },
-  "2026-27_Racing_Deportivo": {
-   "st": {
-    "tiros": [
-     21,
-     13
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     7,
-     11
-    ],
-    "pos": 56
-   },
-   "gol": [
-    [
-     [
-      "Sergio Canales",
-      1
-     ]
-    ],
-    [
-     [
-      "Giacomo Quagliata",
-      1
-     ],
-     [
-      "Pierre-Emerick Aubameyang",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Barcelona_CeltadeVigo": {
-   "st": {
-    "tiros": [
-     21,
-     8
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     2,
-     3
-    ],
-    "pos": 64
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "Gavi",
-      1
-     ],
-     [
-      "Anthony Gordon",
-      1
-     ]
-    ],
-    [
-     [
-      "Williot Swedberg",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_RayoVallecano_Levante": {
    "st": {
     "tiros": [
@@ -1193,6 +1058,41 @@
     [
      [
       "Etta Eyong",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Racing_Deportivo": {
+   "st": {
+    "tiros": [
+     21,
+     13
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     7,
+     11
+    ],
+    "pos": 56
+   },
+   "gol": [
+    [
+     [
+      "Sergio Canales",
+      1
+     ]
+    ],
+    [
+     [
+      "Giacomo Quagliata",
+      1
+     ],
+     [
+      "Pierre-Emerick Aubameyang",
       1
      ]
     ]
@@ -1232,6 +1132,45 @@
     [
      [
       "Luka Sucic",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Barcelona_CeltadeVigo": {
+   "st": {
+    "tiros": [
+     21,
+     8
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     2,
+     3
+    ],
+    "pos": 64
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      2
+     ],
+     [
+      "Gavi",
+      1
+     ],
+     [
+      "Anthony Gordon",
+      1
+     ]
+    ],
+    [
+     [
+      "Williot Swedberg",
       1
      ]
     ]
@@ -1297,37 +1236,6 @@
     []
    ]
   },
-  "2026-27_AthleticClub_RealMadrid": {
-   "st": {
-    "tiros": [
-     18,
-     9
-    ],
-    "puerta": [
-     5,
-     3
-    ],
-    "corners": [
-     8,
-     4
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Aymeric Laporte",
-      1
-     ]
-    ],
-    [
-     [
-      "Dean Huijsen",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_AtléticodeMadrid_RealBetis": {
    "st": {
     "tiros": [
@@ -1390,6 +1298,79 @@
      ]
     ]
    ]
+  },
+  "2026-27_AthleticClub_RealMadrid": {
+   "st": {
+    "tiros": [
+     18,
+     9
+    ],
+    "puerta": [
+     5,
+     3
+    ],
+    "corners": [
+     8,
+     4
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Aymeric Laporte",
+      1
+     ]
+    ],
+    [
+     [
+      "Dean Huijsen",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Sevilla_Málaga": {
+   "st": {
+    "tiros": [
+     17,
+     9
+    ],
+    "puerta": [
+     9,
+     1
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Rubén Vargas",
+      2
+     ],
+     [
+      "Gabriel Suazo",
+      1
+     ],
+     [
+      "Youssouf Fofana",
+      1
+     ],
+     [
+      "Peque",
+      1
+     ],
+     [
+      "Isaac Romero",
+      1
+     ]
+    ],
+    []
+   ]
   }
  },
  "table": [
@@ -1427,11 +1408,11 @@
   },
   {
    "team": "Sevilla",
-   "pj": 14,
-   "pts": 22,
-   "dg": 0,
-   "gf": 22,
-   "form": "GPEEG"
+   "pj": 15,
+   "pts": 25,
+   "dg": 5,
+   "gf": 28,
+   "form": "PEEGG"
   },
   {
    "team": "Real Sociedad",
@@ -1547,11 +1528,11 @@
   },
   {
    "team": "Málaga",
-   "pj": 14,
+   "pj": 15,
    "pts": 5,
-   "dg": -16,
-   "gf": 12,
-   "form": "EPPPP"
+   "dg": -21,
+   "gf": 13,
+   "form": "PPPPP"
   }
  ],
  "scorers": [
@@ -1626,5 +1607,5 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-07T23:10:42.358306+01:00"
+ "updated": "2026-12-07T23:35:16.351707+01:00"
 }
