@@ -250,5 +250,14 @@
     "desde": "2026-12-07",
     "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/11/18/2752781/antonio-sanchez-estara-mas-mes-baja.html",
     "motivo": "Lesión muscular"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Dani Calvo",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
+    "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
   }
 ]

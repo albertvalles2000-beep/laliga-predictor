@@ -1,0 +1,279 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca llevará la iniciativa en Son Moix, con más balón y bastantes más remates que el Burgos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Mallorca ~55 %; tiros esperados 15,2 (14,9) frente a 9,7 (10,1)"
+    },
+    {
+      "texto": "Un Burgos que sufre lejos de su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 7 puntos fuera (2G 1E 4P en 7 salidas) frente a 20 en casa; AS 7/12: «fuera de casa es un equipo irreconocible»"
+    },
+    {
+      "texto": "El Mallorca encaja muy poco y el Burgos marca poco fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Mallorca 10 goles en contra en 16 partidos; base de datos: el Burgos ha marcado 7 goles en 7 salidas de Liga"
+    },
+    {
+      "texto": "Si se adelanta el local, lo normal es que lo cierre",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Mallorca gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "Si marca primero el Burgos, el Mallorca empata o remonta más de la mitad de las veces",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 54 %"
+    },
+    {
+      "texto": "El Mallorca pelea por el playoff, con 28 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Mallorca 6.º con 28 puntos en 16 partidos"
+    },
+    {
+      "texto": "Llega al miércoles con nueve jornadas sin perder, seis de ellas empatadas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): última derrota de Liga el 27/9 (0-1 ante el Almería); desde entonces Girona E, Las Palmas G, Eibar E, Leganés E, Cádiz G, Córdoba E, Tenerife E, Castellón E, Celta B G: 9 partidos, 6 empates"
+    },
+    {
+      "texto": "El domingo ganó 0-1 al Celta Fortuna en Vigo con un gol de Valjent",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Celta B 1-0, gol de Valjent (65'); Mundo Deportivo 6/12"
+    },
+    {
+      "texto": "Su primera victoria en Liga desde el 2 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/11 2-1 al Cádiz; después Córdoba 3-3, Tenerife 0-0 y Castellón 0-0; AS 6/12: «después de más de un mes sin ganar»"
+    },
+    {
+      "texto": "Dio aire a Luis García",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores del paquete (Luis García); AS 6/12 «Valjent le da oxígeno al Mallorca de Luis García»; Mundo Deportivo 6/12 «Luis García respira»"
+    },
+    {
+      "texto": "Antes del Burgos tiene otro viaje, el miércoles 9 a Andorra para jugar el partido aplazado",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): miércoles 09/12 FC Andorra - Mallorca; Flashscore: el Andorra-Mallorca de la jornada 13 se aplazó tras la muerte de Jesús de Miguel (https://www.flashscore.es/noticias/futbol-laliga-hypermotion-aplazado-fc-andorra-mallorca-muerte-jesus-de-miguel/QZZSvQ2e/)"
+    },
+    {
+      "texto": "Serán tres encuentros en ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 6/12 (Vigo), 9/12 (Andorra) y 13/12 (Burgos)"
+    },
+    {
+      "texto": "En Son Moix ha ganado cinco de sus ocho partidos de Liga, con 15 goles a favor y seis en contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): Valladolid 2-0, Ceuta 3-0, Sabadell 2-0, Almería 0-1, Las Palmas 3-1, Cádiz 2-1, Córdoba 3-3, Castellón 0-0 (5G 2E 1P, 15-6); 17 puntos en casa"
+    },
+    {
+      "texto": "Puigmal ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, Comité de Disciplina 1/12/2026, jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): 1 partido por doble amonestación; EFE 1/12; el siguiente partido de Liga fue el 6/12 en Vigo y no jugó"
+    },
+    {
+      "texto": "Liso y Calatayud están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acuerdos del Comité de Disciplina de la RFEF: Calatayud amonestado en las jornadas 1, 2, 7 y 16; Liso en las jornadas 4, 15 y 16, y en la 9 según la ficha de LaLiga del Mallorca - Las Palmas (amarilla en el 44'); en el acuerdo de la jornada 16 ninguno aparece sancionado por acumulación, luego llevan 4. No encontré los PDF de las jornadas 8 y 9 de la RFEF. Ojo: los dos juegan antes en Andorra (9/12); si ven amarilla allí serían baja ante el Burgos"
+    },
+    {
+      "texto": "El Burgos sumaba 27 puntos antes de recibir al Cádiz este lunes 7, también en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Burgos 7.º con 27 puntos en 16, a uno del sexto; próximos partidos: lunes 07/12 Burgos - Cádiz"
+    },
+    {
+      "texto": "Llegó a ese partido tocado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (AS 7/12 habla de «un Burgos en crisis»)"
+    },
+    {
+      "texto": "Perdió 0-3 en Eibar y 0-5 en Zaragoza en la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga en Eibar 0-3; 03/12 Copa en Zaragoza 0-5"
+    },
+    {
+      "texto": "Sergio Francisco pidió volver a lo básico",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 6/12 (rueda de prensa): «Hay que volver a ser sólidos y a no encajar y a no cometer errores individuales… volver a ser un equipo competitivo». Es una paráfrasis sin comillas, no una cita literal"
+    },
+    {
+      "texto": "Lejos de El Plantío ha ganado dos de sus siete partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): 7 salidas de Liga, victorias en Las Palmas (1-2) y Andorra (2-3); 7 puntos fuera"
+    },
+    {
+      "texto": "Ha perdido las dos últimas salidas de Liga, con seis goles en contra",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/11 en Leganés 1-3 y 28/11 en Eibar 0-3, las dos últimas salidas de Liga; seis goles en contra (frase corregida en la segunda vuelta)"
+    },
+    {
+      "texto": "Vilarrasa cumple este lunes su partido de sanción por la roja de Eibar",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, Comité de Disciplina 1/12/2026, jornada 16: 1 partido de suspensión (art. 130.1); EFE 6/12: baja ante el Cádiz por sanción (https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/)"
+    },
+    {
+      "texto": "Brais Martínez vuelve a estar disponible con una máscara tras su fractura nasal",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Burgos Deporte 19/11: «Brais Martínez, intervenido por una fractura nasal» (https://www.burgosdeporte.com/?p=162534); EFE 6/12: «Brais está disponible tras recibir su máscara»; no juega desde el 7/11"
+    },
+    {
+      "texto": "El Burgos concede 16 remates por partido en sus salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): 10, 21, 13, 25, 20, 7 y 18 remates recibidos en sus 7 salidas, media 16,3"
+    },
+    {
+      "texto": "Al Mallorca se le esperan unos 15 remates y el Burgos rondará los 10",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 15,2 / 9,7 (guion 14,9 / 10,1)"
+    },
+    {
+      "texto": "Con seis goles encajados en ocho partidos en Son Moix",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): 6 goles en contra en 8 partidos de Liga en casa"
+    },
+    {
+      "texto": "El Burgos ha marcado siete en sus siete salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de partidos (ESPN): 0, 0, 2, 1, 3, 1 y 0 goles en sus salidas de Liga"
+    },
+    {
+      "texto": "El Burgos acierta el 78 % de sus pases, una cifra baja, y juega con el 46 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: precisión de pase 78 % (bajo), posesión 46 % (bajo); en la temporada, 77-79 % según se promedie"
+    },
+    {
+      "texto": "Al Mallorca se le espera en torno al 55 % de posesión",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada 55 %"
+    },
+    {
+      "texto": "Fuentes, con 2,5 tiros y 0,42 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Fuentes 2.5 tiros/90, 0.42 goles/90"
+    },
+    {
+      "texto": "Fuentes es quien debe convertir ese dominio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Mallorca tiene un 61 % de opciones de marcar primero y gana ocho de cada diez veces que lo hace",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Mallorca 61 %; gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "Con ventaja suele dar un paso atrás y el Burgos tendrá más balón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Mallorca suele echarse atrás y genera un 21 % menos de peligro; lo del balón del Burgos es lectura"
+    },
+    {
+      "texto": "El 0-0 tiene un 10 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 10 %. La tabla de probabilidades del modelo da un 12 % (goles_total ≥1: 88 %); diferencia entre dos cálculos del mismo dossier, dentro del redondeo"
+    },
+    {
+      "texto": "Casi tres de cada diez veces el primer gol no llega hasta la segunda parte",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 29 % de las simulaciones"
+    },
+    {
+      "texto": "Si el Mallorca suma seis remates o más al descanso y el Burgos apenas tira a puerta, el partido irá por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Señal de lectura"
+    },
+    {
+      "texto": "El Mallorca juega en Andorra cuatro días antes, después de pasar por Vigo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 en Vigo, 09/12 en Andorra, 13/12 ante el Burgos; dossier: 3,9 días de descanso"
+    },
+    {
+      "texto": "Si Luis García reparte minutos o el equipo acusa los viajes, rematará menos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En tres de sus siete salidas el Burgos tuvo más posesión que el rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Sporting 56,4 %, Oviedo 60,2 % y Leganés 60,2 %; en las otras cuatro, menos del 40 %"
+    },
+    {
+      "texto": "En Vigo el Mallorca remató 15 veces y solo dos tiros fueron a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN), Celta B - Mallorca 6/12: 15 remates, 2 a puerta"
+    },
+    {
+      "texto": "Un Burgos que salga reforzado de su partido contra el Cádiz será más incómodo que el de Eibar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 2: el Mallorca suele ceder metros cuando gana",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante se echa atrás y genera un 21 % menos de peligro"
+    },
+    {
+      "texto": "Tesis 3: el Burgos ya tuvo más balón que el rival en tres de sus siete salidas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Sporting, Oviedo y Leganés"
+    },
+    {
+      "texto": "Tesis 5: Fuentes puede llegar dosificado tras el viaje del miércoles a Andorra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 09/12 FC Andorra - Mallorca; Fuentes jugó 86' en Vigo. Lo de dosificado es lectura"
+    },
+    {
+      "texto": "Tesis 1, 4, 6, 7 y 8 (remates, córners, tarjetas y goles)",
+      "tipo": "tesis",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de hecho añadido; parten de las probabilidades del dossier"
+    }
+  ],
+  "resumen": "Segunda vuelta: 45 afirmaciones revisadas, 39 ok y 6 de lectura; nada que corregir. La frase cambiada («las dos últimas salidas de Liga, con seis goles en contra») cuadra con el 1-3 en Leganés y el 0-3 en Eibar; el resto del texto es idéntico al de la primera vuelta. Sanciones y apercibidos contrastados con los acuerdos de la RFEF.",
+  "match_id": "2026-27_Mallorca_Burgos",
+  "clase": "previa",
+  "huella": "589e1bae048af87cc3fdb2efd3fbd382ed26987f4d453a0be9320e03c9c2a384",
+  "hecha": "2026-12-07T14:41:01.411066+00:00"
+}

@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Tenerife fuera casi siempre cede el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): menos del 45 % de posesión en 6 de sus 7 salidas de Liga"
+    },
+    {
+      "texto": "Llega sin Enric Gallego, autor de la mitad de sus goles",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Radio Marca Tenerife); AS 06/12: «Enric, expulsado, se perderá al menos dos partidos»; LaLiga (laliga.com): 9 goles de los 18 del equipo"
+    },
+    {
+      "texto": "El Valladolid empata o remonta en la mitad de esos casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 51 %"
+    },
+    {
+      "texto": "El Valladolid perdió 2-0 en Girona el domingo 6, con solo dos tiros a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Girona 2-0; base de datos: 2 tiros a puerta del Valladolid; el 6/12/2026 fue domingo"
+    },
+    {
+      "texto": "Suma dos victorias en sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: G en Gijón, P Castellón, E Celta B, G Real Sociedad B, P Girona"
+    },
+    {
+      "texto": "A primeros de mes cayó en la Copa ante el Zamora, en la prórroga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Zamora 1-0, gol en el 104'; ESPN: «After Extra Time»"
+    },
+    {
+      "texto": "Tiene 22 puntos y está en la zona media",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 11.º con 22 puntos en 17 partidos"
+    },
+    {
+      "texto": "En casa no conoce el empate, con cinco victorias y tres derrotas en ocho partidos de Liga y 18 goles a favor",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 1-0 Andorra, 0-3 Oviedo, 3-1 Córdoba, 5-0 Albacete, 2-3 Eldense, 4-3 Leganés, 0-1 Castellón, 3-1 Real Sociedad B (5G 0E 3P, 18 goles)"
+    },
+    {
+      "texto": "Llega con una semana entera de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 7 días de descanso (06/12 a 13/12); sin partido entre semana en los próximos partidos"
+    },
+    {
+      "texto": "Julien Ponceau está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (laliga.com), ficha del jugador 2026-27: 4 amarillas en 17 partidos; coincide con el recuento del paquete. Nota (no es un error de la previa): Mathis Lachuer también tiene 4 amarillas según LaLiga y el paquete, y la previa no lo cita"
+    },
+    {
+      "texto": "Trilli y De Rooij no jugaron en Girona y no se sabe si llegan",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 04/12: Escribá los dio como las únicas bajas para Girona, sin motivo ni plazo; base de datos (ESPN): ninguno de los dos jugó el 06/12 en Girona. No hay parte ni lista para el día 13, que es lo que dice la frase"
+    },
+    {
+      "texto": "El Tenerife juega antes. El miércoles 9 visita al Granada en el partido que tiene pendiente",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "LaLiga (laliga.com): Granada - Tenerife, jornada 13, miércoles 09/12/2026 21:00, programado; Próximos partidos del paquete"
+    },
+    {
+      "texto": "Entre un encuentro y otro solo tendrá cuatro días, con dos partidos seguidos en la Península",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "09/12 Granada y 13/12 Valladolid; dossier: 4 días de descanso"
+    },
+    {
+      "texto": "El sábado 5 empató 1-1 con el Eldense",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Tenerife 1-1 Eldense; LaLiga (laliga.com); el 5/12/2026 fue sábado"
+    },
+    {
+      "texto": "Hasta ahí había empatado ocho de sus 16 partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 4G 8E 4P en 16"
+    },
+    {
+      "texto": "Fuera solo había ganado una vez en siete salidas, en Eibar en agosto",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 16/08 Eibar 1-3; después 1-1, 5-0, 3-2, 1-1, 1-1 y 4-0 fuera; 6 puntos fuera"
+    },
+    {
+      "texto": "No está Gallego, sancionado tras ver la quinta amarilla y una roja directa cuando ya había sido sustituido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (laliga.com), Tenerife - Eldense: amarilla en el 87', cambio por Gomis en el 89' y después tarjeta roja; ficha LaLiga: 5 amarillas y 1 roja; AS 06/12: se pierde al menos dos partidos (Granada y Valladolid); baja registrada (Radio Marca Tenerife). El Comité aún no ha resuelto: el mínimo ya cubre este partido, salvo recurso"
+    },
+    {
+      "texto": "Marcó nueve de los 18 goles del equipo en esos 16 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "LaLiga (laliga.com): 9 goles de Gallego; clasificación: 18 goles a favor en 16 partidos"
+    },
+    {
+      "texto": "Jesús Álvarez y José León son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 04/12: Cervera dijo que no contaba con ellos ante el Eldense porque no habían superado sus molestias, sin plazo. LaLiga: Álvarez no juega desde el 28/11 y León lleva 8 partidos (el último, el 12/10). Hay que volver a mirarlo con la lista de Granada: León lleva casi dos meses fuera y puede ser baja más que duda"
+    },
+    {
+      "texto": "David Rodríguez, fijo en el lateral, va a Granada a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (laliga.com), estadísticas del Tenerife: David Rguez., 16 partidos, 16 de titular, 4 amarillas; coincide con el recuento del paquete"
+    },
+    {
+      "texto": "Se espera un 56 % de posesión local",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada ~56 % (media 55,8)"
+    },
+    {
+      "texto": "El Tenerife se quedó por debajo del 45 % en seis de sus siete primeras salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 35,1 / 43,7 / 35,6 / 38,3 / 44,6 / 43,0 y 62,5 en Albacete"
+    },
+    {
+      "texto": "El Valladolid debe rondar los 15 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 14,5 (guion) y 15,7 (modelo)"
+    },
+    {
+      "texto": "El Tenerife permite unos 12 por partido, aunque en esas siete salidas encajó 16 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 12,1 tiros (11,6 de media en la temporada); goles encajados fuera: 1+1+5+3+1+1+4 = 16"
+    },
+    {
+      "texto": "El Valladolid concede 14 remates por partido, más de lo habitual en la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 14,6 (estilo) y 14,1, «alto» (lectura). Aviso: la media simple de sus 17 partidos es 13,4 frente a 13,0 de la liga (10.º de 22); la cifra del dossier pesa los últimos partidos. El sentido no cambia"
+    },
+    {
+      "texto": "Christian Gomis, con 1,7 remates por 90 minutos, es una de las alternativas arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 1,7 tiros/90; delantero en el once probable y sustituto de Gallego ante el Eldense (LaLiga). Aviso: el recuento simple de la temporada da 1,4 por 90"
+    },
+    {
+      "texto": "Nacho Gil recibe 2,9 faltas por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,9 faltas recibidas/90 (el recuento simple de la temporada da 3,4)"
+    },
+    {
+      "texto": "Si cae a la izquierda se cruzará con Iván Alejo, el jugador local que más tarjetas ve",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: duelo Nacho Gil - Iván Alejo (lateral derecho), 0,41 amarillas/90, el primero del Valladolid; base de datos (ESPN): 8 amarillas, más que nadie en su equipo. Cumplió ciclo el 14/11; no está apercibido"
+    },
+    {
+      "texto": "El modelo da un 50 % a la victoria local, un 26 % al empate y un 24 % al Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 50/26/24"
+    },
+    {
+      "texto": "Si marca primero el Valladolid (59 %), gana siete de cada diez veces; el Tenerife empata o remonta en el 26 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si marca primero el Tenerife (33 %), el Valladolid empata o remonta el 51 % de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 es raro, un 8 %; hay un 27 % de opciones de que el primer gol no llegue hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 8 %; 27 % de las simulaciones"
+    },
+    {
+      "texto": "Al descanso, un Valladolid con menos de seis remates y el balón repartido querría decir que el Tenerife ha llevado el partido a su terreno",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Lo que pase el miércoles en Granada, entre tarjetas, golpes y minutos, puede cambiar el once del Tenerife",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el partido del 09/12 existe (LaLiga)"
+    },
+    {
+      "texto": "En casa el Valladolid tuvo menos del 45 % de posesión en cuatro de sus ocho partidos de Liga y ganó tres de ellos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 34,9 Andorra (G), 38,3 Córdoba (G), 38,7 Leganés (G), 42,2 Castellón (P)"
+    },
+    {
+      "texto": "El Tenerife en Albacete pasó del 60 % y perdió 4-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Albacete 4-0; base de datos: 62,5 % de posesión del Tenerife"
+    },
+    {
+      "texto": "El Valladolid ha encajado tres goles en tres de sus ocho partidos de Liga en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 0-3 Oviedo, 2-3 Eldense, 4-3 Leganés"
+    },
+    {
+      "texto": "Tesis 1: en casa el Valladolid solo ha llegado al 50 % de posesión en cuatro de sus ocho partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 58,9 Oviedo, 56,0 Albacete, 56,2 Eldense, 50,5 Real Sociedad B"
+    },
+    {
+      "texto": "Tesis 2: el Valladolid remató al menos 12 veces en seis de sus ocho partidos de Liga en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 9, 13, 12, 19, 16, 17, 7 y 18 remates"
+    },
+    {
+      "texto": "Tesis 8: Tai Abed no es fijo en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos: titular en 7 de los 17 partidos de Liga"
+    },
+    {
+      "texto": "Tesis 8: Tai Abed fue suplente en uno de los cuatro últimos partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN), Liga: titular el 14/11, el 22/11 y el 06/12; suplente el 28/11 ante la Real Sociedad B"
+    },
+    {
+      "texto": "Tesis 3 a 7: remates del Tenerife, tiros a puerta, córners y goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con el dossier (tiros_puerta_local ≥4: 77 %; corners_total ≥8: 72 %; goles_local ≥1: 77 %)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 42 afirmaciones, 39 ok y 3 de opinión; ninguna falsa ni sin fuente. Las dos frases corregidas (Trilli y De Rooij; Tai Abed «de Liga») coinciden con las fuentes y el resto del texto no ha cambiado. Nada que corregir.",
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "clase": "previa",
+  "huella": "345997ad103cffae7e932d40390505bf3f414412faf850fc97860aa3dcc428b7",
+  "hecha": "2026-12-07T14:40:46.087318+00:00"
+}
