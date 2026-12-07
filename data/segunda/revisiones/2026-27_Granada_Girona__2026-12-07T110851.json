@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido de balón repartido entre dos equipos de la zona alta",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Granada 3.º (31) y Girona 4.º (30); dossier, guion: posesión esperada del Granada ~50 %"
+    },
+    {
+      "texto": "El Granada rematará algo más por jugar en Los Cármenes, pero el Girona tiene en Asprilla y Vanat el peligro más directo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el dossier (tiros esperados 14,1 / 12,1; amenaza del Girona: Asprilla y Vanat)"
+    },
+    {
+      "texto": "Quien marque primero tendrá mucho ganado, porque los dos se repliegan con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: quien marca primero gana 6 de cada 10; por delante el Granada genera un 33 % menos y el Girona un 23 % menos"
+    },
+    {
+      "texto": "Las fuerzas están igualadas, con un 37 % para cada uno y un 26 % para el empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 37 % / 26 % / 37 %"
+    },
+    {
+      "texto": "El Granada está en puestos de playoff, con 31 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Granada 3.º, 31 pts en 16 (vale a 7/12; cambiará si puntúa el miércoles 9 ante el Tenerife)"
+    },
+    {
+      "texto": "Llega al miércoles con nueve partidos de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados de Liga en la base: última derrota el 26/09 ante el Andorra (2-3); desde entonces 7 victorias y 2 empates. AS 6/12: «nueve partidos sin perder, con siete victorias»"
+    },
+    {
+      "texto": "Ese día 9 recibe al Tenerife en el encuentro aplazado, así que jugará dos veces en casa en cinco días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "LaLiga (ficha del partido): Granada - Tenerife, jornada 13, miércoles 9/12 21:00 en Los Cármenes; RTVC y Flashscore (nov. 2026): aplazado el de la jornada 13 del 7/11; LaLiga: Granada - Girona el domingo 13/12 16:15 en Los Cármenes"
+    },
+    {
+      "texto": "El domingo empató 0-0 en Gijón con cuatro remates y ninguno a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) 0-0 en Gijón; base de datos ESPN: Granada 4 tiros, 0 a puerta; AS 6/12: su único tiro se fue fuera"
+    },
+    {
+      "texto": "Replegado en el tramo final [en Gijón]",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo/EFE 6/12: en el último cuarto de hora «los de Pacheta se replegaron en su área» — https://www.mundodeportivo.com/futbol/20261206/1004259995/0-0-sporting-insiste-no-pasa-empate-granada.html"
+    },
+    {
+      "texto": "Pacheta ya había avisado del cansancio de la plantilla por la carga de partidos",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12 (rueda de prensa del sábado): «jugadores con molestias y bastante cansancio», con cinco partidos en quince días — https://www.mundodeportivo.com/futbol/granada/20261205/1004259447/pacheta-espera-partido-complejo-rival-buenos-jugadores.html ; Grx Actualidad 5/12 recoge la misma frase"
+    },
+    {
+      "texto": "Recupera a Rubén Alcaraz, que cumplió su partido de sanción en Gijón",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del Comité de Disciplina del 1/12 (jornada 16): R. Alcaraz, 1 partido por acumulación de amonestaciones — https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf ; EFE/Infobae 1/12; no jugó en Gijón el 6/12 (base de datos; Grx Actualidad 5/12: no viaja «por la sanción»)"
+    },
+    {
+      "texto": "Pampín tiene una pequeña lesión y el técnico dijo el día 5 que se perdería los próximos partidos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12: Pacheta avanzó el sábado que Pampín sufre una «pequeña lesión» que le hará perderse «los próximos partidos» — https://www.mundodeportivo.com/futbol/granada/20261205/1004259447/pacheta-espera-partido-complejo-rival-buenos-jugadores.html ; Grx Actualidad 5/12 (baja registrada). Sin plazo ni parte: volver a mirarlo en la rueda de prensa previa"
+    },
+    {
+      "texto": "Emeka está con España en el Mundial sub-17",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "RFEF 3/12: Owen Emeka titular con España en octavos (1-0 a Irlanda) — https://rfef.es/es/noticias/espana-sella-su-pase-cuartos-1-0 ; Vavel 5/12: «será baja una semana más» (baja registrada). España juega los cuartos ante Argentina hoy 7/12 a las 17:00: si cae, puede cambiar"
+    },
+    {
+      "texto": "El Mundial sub-17 termina el mismo domingo 13",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Eurosport 7/12: el torneo «coronará a su campeón el 13 de diciembre» — https://www.eurosport.es/futbol/mundial-sub-17/2026/espana-argentina-cuartos-horario-fecha-final-donde-ver-television-online-streaming_sto23362063/story.shtml"
+    },
+    {
+      "texto": "Gumbau está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Contrastado fuera de ESPN: LaLiga (ficha del jugador y del Granada - Girona) le da 4 amarillas; RFEF recoge las de las jornadas 2, 6 y 15 (acuerdos del Comité) y la ficha de LaLiga del Sporting - Granada, la cuarta (47'). No aparece en las jornadas 3-5, 7, 10-14 ni 16. Vale a 7/12: si ve otra el miércoles ante el Tenerife, sería baja el domingo"
+    },
+    {
+      "texto": "El Girona, con 30 puntos, también pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Girona 4.º, 30 pts en 17"
+    },
+    {
+      "texto": "El Girona no juega entre semana",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos del paquete: Girona juega el 13/12 en Granada y la Copa el 16/12; nada antes"
+    },
+    {
+      "texto": "Viene de ganar 2-0 al Valladolid con Asprilla y Van de Beek de vuelta en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Girona 2-0 Valladolid; Mundo Deportivo 6/12: «Asprilla y Van de Beek […] regresaron al once inicial» — https://www.mundodeportivo.com/futbol/girona-fc/20261206/1004260030/girona-vence-valladolid-partido-solido.html ; base de datos: los dos titulares el 6/12 y suplentes el 28/11 en Elda"
+    },
+    {
+      "texto": "Antes había encajado cinco goles entre la derrota en Elda y el pase copero en Huesca",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Eldense 3-2 Girona; 01/12 Copa Huesca 2-3 Girona (3 + 2 = 5); Mundo Deportivo 6/12 lo dice igual"
+    },
+    {
+      "texto": "Van de Beek se retiró con un pinchazo [ante el Valladolid]",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 6/12: «Quique perdió a Van de Beek después de que el neerlandés notara un pinchazo»; el técnico habló de «molestias físicas» — https://www.mundodeportivo.com/futbol/girona-fc/20261206/1004260030/girona-vence-valladolid-partido-solido.html ; https://www.mundodeportivo.com/futbol/girona-fc/20261206/1004260036/quique-alvarez-pronto-darnos-muertos.html ; jugó 66 minutos"
+    },
+    {
+      "texto": "Van de Beek es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mismas fuentes: molestias confirmadas por el entrenador, sin parte médico ni lista a seis días del partido; no hay noticia posterior que lo descarte ni lo dé por recuperado. Se sostiene como duda hoy; hay que volver a mirarlo con la rueda de prensa y la lista de convocados"
+    },
+    {
+      "texto": "No está Pishchur, que cumple el segundo partido de su sanción por la roja de Elda",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del 1/12 (jornada 16): Pyshchur, 2 partidos de suspensión por producirse de manera violenta al margen del juego (art. 130.2) — https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf ; EFE/Infobae 1/12; roja el 28/11 en Elda y no jugó el 6/12 ante el Valladolid (base de datos): el segundo partido de Liga es este"
+    },
+    {
+      "texto": "Fuera de casa el Girona ha ganado tres de sus siete partidos de Liga y ha perdido otros tres",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Resultados de Liga en la base: fuera 3G (Sporting, Cádiz, Oviedo) 1E (Tenerife) 3P (Córdoba, Real Sociedad B, Eldense); clasificación calculada: 10 puntos fuera"
+    },
+    {
+      "texto": "Al Granada se le esperan unos 14 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados del Granada 14,1 en el guion (13,6 en el modelo)"
+    },
+    {
+      "texto": "El Girona concede 17 por partido lejos de Montilivi y en Elda le hicieron 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos ESPN: tiros recibidos fuera 11, 22, 15, 12, 14, 17 y 30 = 17,3 de media; Eldense remató 30 veces el 28/11"
+    },
+    {
+      "texto": "Jorge Pascual, con 2,8 remates por 90 minutos, es la referencia local",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Jorge Pascual Medina 2,8 tiros/90, el primero del Granada (es la cifra del perfil del motor; el recuento simple de esta Liga sale más alto, 31 tiros en 777 minutos)"
+    },
+    {
+      "texto": "Asprilla tira 2,8 veces por 90 minutos y Vanat marca 0,57 goles por 90",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Yáser Asprilla 2,8 tiros/90; Vladyslav Vanat 0,57 goles/90 (cifras del perfil del motor)"
+    },
+    {
+      "texto": "El colombiano desequilibró por fuera ante el Valladolid y Quique Álvarez espera que le dé continuidad",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 6/12: «llegar más por fuera, por la superioridad de Yaser»; el técnico espera que la actuación le sirva para tener más continuidad — https://www.mundodeportivo.com/futbol/girona-fc/20261206/1004260036/quique-alvarez-pronto-darnos-muertos.html"
+    },
+    {
+      "texto": "El Granada convierte en gol casi la mitad de sus tiros a puerta y el Girona, cuatro de cada diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: eficacia 0,47 y 0,40 (línea de los 10 últimos partidos: 17 goles de 36 tiros a puerta y 16 de 40). En toda la Liga el Granada está en 0,40 (25 de 63); convendría decir «en los diez últimos partidos», pero la cifra es la del dossier"
+    },
+    {
+      "texto": "Si marca primero el Granada, gana seis de cada diez veces. Con ventaja se echa atrás y el Girona, que aprieta cuando pierde, empata o remonta en el 40 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 6 de cada 10; el Girona empata o remonta en el 40 %; el Granada genera un 33 % menos por delante y el Girona un 20 % más cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Girona, gana seis de cada diez veces y también cede metros. El Granada empata o remonta en el 39 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 6 de cada 10; 39 %; por delante el Girona genera un 23 % menos"
+    },
+    {
+      "texto": "El 0-0 es poco probable, un 6 %, pero el primer gol puede tardar. Una de cada cuatro veces no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 25 % de las simulaciones el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Una señal para el descanso. Si el Granada no pasa de cinco remates, el Girona le habrá quitado el balón y el partido se jugará lejos de su área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Juega contra el Tenerife cuatro días antes y el Girona llega con la semana limpia",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "LaLiga: Granada - Tenerife el 9/12 y Granada - Girona el 13/12; dossier: 3,8 días de descanso para el Granada y 6,8 para el Girona"
+    },
+    {
+      "texto": "Si Pacheta rota o el equipo acusa el esfuerzo, rematará menos de lo previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El plan de Gijón. Si el Granada vuelve a esperar atrás, habrá menos tiros y menos córners locales, y un partido más corto de goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el plan defensivo de Gijón lo cuentan AS y Mundo Deportivo del 6/12"
+    },
+    {
+      "texto": "Fuera alterna partidos serios con otros en los que concede demasiado. Si aparece el de Elda, el Granada puede resolver antes de lo esperado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en los tiros recibidos fuera (de 11 a 30) y en el 3-2 de Elda"
+    },
+    {
+      "texto": "Tesis 1-5, 7 y 8: Granada ≥11 tiros (0,75), Girona ≥9 tiros (0,77), posesión local ≥44 % (0,78), córners locales ≤5 (0,61), Girona ≥3 tiros a puerta (0,71), ≥2 goles (0,73), marcan los dos (0,56)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades del modelo: 75 %, 77 %, 78 %, 61 % (1 − 39 % de ≥6), 71 %, 73 % y 56 %"
+    },
+    {
+      "texto": "Tesis 6: Jorge Pascual rematará al menos dos veces, aunque puede llegar dosificado tras jugar el miércoles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; que juegue el miércoles ante el Tenerife es una suposición (ese partido no se ha jugado). El Granada sí juega ese día (LaLiga)"
+    }
+  ],
+  "resumen": "39 afirmaciones revisadas: 33 comprobadas y 6 de lectura; ninguna falsa ni sin fuente, no hay nada que corregir. Gumbau apercibido confirmado fuera de ESPN (LaLiga le da 4 amarillas; RFEF recoge tres y la ficha de LaLiga de Gijón, la cuarta) y las sanciones de Alcaraz y Pishchur, en los acuerdos de la RFEF del 1/12. Varias frases valen a 7/12 y hay que mirarlas otra vez tras el Granada - Tenerife del miércoles 9 (31 puntos, racha de nueve, Gumbau a una amarilla, Pampín) y tras el España - Argentina sub-17 de hoy (Emeka); Van de Beek sigue sin parte médico.",
+  "match_id": "2026-27_Granada_Girona",
+  "clase": "previa",
+  "huella": "2f962f3e09e0c279f685b4cdff4c831b8d4dc0cb6bfd6658c36312d38ef4c22b",
+  "hecha": "2026-12-07T11:08:51.829229+00:00"
+}

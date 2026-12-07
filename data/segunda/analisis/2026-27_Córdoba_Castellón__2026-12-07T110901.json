@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Castellón tendrá más balón, algo poco habitual para un Córdoba acostumbrado a mandar con la pelota. Se cruzan uno de los ataques que más rematan de Segunda y la defensa que menos concede, y de ese pulso sale casi todo. Si marca primero el Castellón, tendrá mucho ganado. Si se adelanta el Córdoba, el Castellón empata o remonta casi la mitad de las veces.\n\n## La actualidad\nEl Córdoba pelea por entrar en el playoff. Antes de recibir a Las Palmas este lunes 7 llevaba siete jornadas sin perder y sumaba 26 puntos, con 31 goles a favor y 26 en contra en 16 partidos. Ania recupera a Carracedo, Álex Martín y Diarra. No están Adilson ni Jacobo Martí, lesionados de larga duración. Tasende cumple este lunes su partido de sanción. Cuatro jugadores, entre ellos Diego Bri y Budesca, están a una amarilla de la suspensión.\n\nEl Castellón está en puestos de ascenso directo, con 37 puntos, y el miércoles 9 recibe al Eibar en su partido aplazado, con el liderato a tiro. Llega a ese día sin perder en Liga desde el 11 de octubre y con cinco goles encajados en 16 jornadas. El domingo ganó 2-0 al Almería con dos goles en la segunda parte y lo dejó en tres remates. Fuera de casa ha ganado seis de sus nueve partidos de Liga y ha encajado cuatro goles. Pablo Santiago es duda por problemas musculares. Orozco está a una amarilla de la suspensión.\n\nEl Córdoba ha ganado tres de los cuatro últimos duelos de Liga entre ambos y empató el otro.\n\n## Dónde se decide\n- **El balón.** El Córdoba promedia un 55 % de posesión y el Castellón, un 60 %. Uno de los dos tendrá que jugar sin él y lo normal es que sea el local, por debajo del 45 %. Antes de recibir a Las Palmas, Ania dijo que quiere que el rival tenga el balón lo menos posible.\n- **El remate del Córdoba contra el muro.** El Córdoba tira 16,6 veces por partido y el Castellón concede 8,1. Se esperan unos 12 o 13 remates por bando. En los córners pasa algo parecido, porque el Córdoba saca 7 por partido y el Castellón concede 3.\n- **Las áreas.** Percan remata 2,9 veces por 90 minutos y Camara, 2,8. Los dos marcan 0,41 goles por 90. Enfrente de Percan estará Matthys, el portero menos goleado de la categoría.\n\n## Cómo puede ir\n- **Si marca primero el Castellón**, que tiene un 52 % de opciones de hacerlo, gana seis de cada diez veces. Con ventaja baja el ritmo y el Córdoba empata o remonta en más de un tercio de los casos.\n- **Si se adelanta el Córdoba**, no está hecho. El Castellón empata o remonta casi la mitad de las veces.\n- El 0-0 es poco probable, un 6 %, pero el primer gol puede tardar. Una de cada cuatro veces no llega hasta la segunda parte.\n- Una señal para el descanso. Si el Córdoba suma cuatro córners o más, habrá conseguido jugar en campo rival. Si no pasa de cinco remates, el Castellón estará imponiendo su partido.\n\n## Dónde puede fallar\n- **El miércoles del Castellón.** Juega contra el Eibar cuatro días antes, su tercer partido en ocho días. Si Pablo Hernández reparte minutos, el once de Córdoba puede cambiar.\n- **Un Córdoba con balón.** Contra el Almería, otro equipo de posesión, tuvo el 59 % y remató 21 veces, aunque perdió 0-2. Si repite ese partido, se cae la idea de un Córdoba sin pelota y con pocos tiros.\n- **Un partido roto.** Los partidos del Córdoba promedian más de tres goles. Si el choque se abre pronto, habrá más remates locales de los previstos.\n",
+  "tesis": [
+    {
+      "texto": "El Córdoba no pasará del 48 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 48,
+      "confianza": 0.76,
+      "p_modelo": 0.7941
+    },
+    {
+      "texto": "El Castellón rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.76,
+      "p_modelo": 0.7609
+    },
+    {
+      "texto": "El Córdoba se quedará en 14 remates o menos",
+      "stat": "tiros_local",
+      "op": "<=",
+      "valor": 14,
+      "confianza": 0.71,
+      "p_modelo": 0.7075
+    },
+    {
+      "texto": "El Córdoba sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7532
+    },
+    {
+      "texto": "Percan rematará al menos dos veces",
+      "stat": "jugador_tiros:Percan",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": 0.6573
+    },
+    {
+      "texto": "El Castellón marcará",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": 0.7624
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.74,
+      "p_modelo": 0.7437
+    },
+    {
+      "texto": "Marcarán los dos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.57,
+      "p_modelo": 0.568
+    }
+  ],
+  "revision": "6b35ffd59b0c8615e6e99688aa61f1fcd21ee880d9b085c1e8cc37bb3fbdf3e7",
+  "match_id": "2026-27_Córdoba_Castellón",
+  "created_at": "2026-12-07T11:09:01.019842+00:00",
+  "sha256": "ce4283b07ab1e98b3ecc09dd61d0a616495f155170077ae53f7062ce37028bc0"
+}

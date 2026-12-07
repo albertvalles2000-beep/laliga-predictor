@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nNinguno de los dos retiene mucho el balón y el partido se jugará a base de duelos y remates. El Sabadell llegará más, con más tiros y más córners, pero lleva semanas sin acertar. El Cádiz remata menos, concede mucho y aprovecha mejor lo que tiene. Se espera un marcador corto, y el que marque primero gana seis o siete de cada diez veces.\n\n## La actualidad\nEl Cádiz juega este lunes 7 en Burgos, así que llegará al sábado con menos margen que su rival. Antes de ese partido tenía 14 puntos en 16 jornadas y estaba en puestos de descenso. En su campo ha ganado dos de sus nueve partidos de Liga y ha perdido cinco. Tabatadze y Cristian Gutiérrez, lesionados, se quedaron fuera del viaje a Burgos. Zárate, Damián Rodríguez y García Pascual están a una amarilla de la suspensión.\n\nEl Sabadell lleva ocho jornadas sin ganar y tres empates seguidos en Liga, los dos últimos sin goles. Tiene 21 puntos, en la zona media. Seis de sus 17 partidos de Liga han acabado 0-0. Ha marcado 13 goles y ha encajado 14. No está Urri, sancionado por la roja directa que vio ante el Eibar, ni Gioacchini, con una lesión grave de rodilla que lo deja sin temporada. Quadri volvió de titular ante el Eibar tras cinco partidos fuera.\n\n## Dónde se decide\n- **El volumen del Sabadell.** Remata unas 14 veces por partido y saca más de seis córners, muy por encima de lo habitual en la categoría. Al Cádiz le tiran más de 15 veces por partido. El Sabadell rondará los 12 o 13 remates.\n- **La puntería.** El Sabadell ha marcado cinco goles con 31 tiros a puerta en sus diez últimos partidos de Liga. El Cádiz, con menos llegada, marcó 21 goles en sus 16 primeras jornadas.\n- **Lo poco que concede el Sabadell.** Le rematan menos de 10 veces por partido y apenas cede tres o cuatro córners. El Cádiz, que ronda los 11 tiros, tendrá pocas ocasiones y necesitará acertar.\n\n## Cómo puede ir\n- **Si marca primero el Cádiz**, gana siete de cada diez veces. Con ventaja suele echarse atrás y el Sabadell empata o remonta en un tercio de los casos.\n- **Si marca primero el Sabadell**, gana seis de cada diez. El Cádiz aprieta cuando pierde y empata o remonta en el 36 % de los casos.\n- El modelo reparte el partido casi a partes iguales, con un 36 % para el Cádiz, un 31 % para el empate y un 33 % para el Sabadell. El 0-0 tiene un 13 %, más de lo normal, y el primer gol puede tardar. Un descanso sin goles y con el Sabadell por delante en remates entraría en lo previsto.\n\n## Dónde puede fallar\n- **Lo que pase en Burgos.** Una amarilla a Zárate, Damián Rodríguez o García Pascual los dejaría fuera el sábado, y el Cádiz tiene dos días menos para recuperarse.\n- **El centro del campo del Sabadell.** Sin Urri pierde a uno de sus fijos y Quadri acaba de volver casi sin entrenar.\n- **Un gol temprano.** Abriría un partido pensado para pocos goles. En cinco de los nueve partidos de Liga del Cádiz en su campo hubo tres goles o más.\n",
+  "tesis": [
+    {
+      "texto": "El Sabadell rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.72,
+      "p_modelo": 0.7316
+    },
+    {
+      "texto": "El Sabadell sacará al menos 4 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.72,
+      "p_modelo": 0.7271
+    },
+    {
+      "texto": "El Cádiz sacará como mucho 5 córners",
+      "stat": "corners_local",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.68,
+      "p_modelo": 0.6849
+    },
+    {
+      "texto": "El Cádiz rematará como mucho 13 veces",
+      "stat": "tiros_local",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.65,
+      "p_modelo": 0.6536
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": 0.6831
+    },
+    {
+      "texto": "El Sabadell marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.75,
+      "p_modelo": 0.7503
+    },
+    {
+      "texto": "Al menos uno de los dos se quedará sin marcar",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 0,
+      "confianza": 0.58,
+      "p_modelo": 0.5753
+    }
+  ],
+  "revision": "032285e6df4678fcca6febcfcc1721196a8c335d0540cbfbd2437012f60a61e6",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "created_at": "2026-12-07T11:07:28.973059+00:00",
+  "sha256": "8771f1175609386301dec06d14f68ab3ab9f1d2e724f5438f759767e0225114a"
+}
