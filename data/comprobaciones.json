@@ -1,10 +1,15 @@
 {
- "hecho": "2026-12-07T21:49:51.649316+01:00",
+ "hecho": "2026-12-07T23:14:06.650456+01:00",
  "resultados": [
   {
-   "nivel": "ok",
+   "nivel": "error",
    "donde": "Primera",
-   "texto": "Clasificación igual que la de ESPN (20 equipos)."
+   "texto": "Sin resultado cargado: Sevilla-Málaga"
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Clasificación distinta de la oficial: Sevilla: nosotros 14 PJ / 22 pts, ESPN 15 PJ / 25 pts; Málaga: nosotros 14 PJ / 5 pts, ESPN 15 PJ / 5 pts"
   },
   {
    "nivel": "ok",

@@ -5858,6 +5858,10 @@ def snapshot_is_current() -> bool:
 
 
 _re_int = re.compile(r"<!--INT-->.*?<!--/INT-->", re.S)
+# Un solo panel, con la pestaña Interno dentro (pedido el 7/12/2026 para no compilar ni publicar dos veces). El día que
+# se monte la web se pone a False: la salida pública vuelve a ir sin lo que hay entre las marcas INT y la completa se
+# escribe aparte en `interno/panel.html`.
+PANEL_UNICO = True
 
 
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
@@ -6086,14 +6090,17 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     from . import crests as _cr
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
     page = _cr.with_crests(es_decimals(page))
-    # Dos salidas del mismo panel: la pública, sin la pestaña Interno ni recuentos nuestros (lo que va entre las marcas
-    # INT), y la completa, que solo se publica en la página privada del dueño (6/12/2026).
-    path.write_text(_re_int.sub("", page), encoding="utf-8")
-    interno = config.REPORTS_DIR / "interno"
-    interno.mkdir(parents=True, exist_ok=True)
-    liga_ = "Segunda" if config.SEGUNDA else "Primera"
-    (interno / "panel.html").write_text(page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
-                                        .replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1), encoding="utf-8")
+    completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
+    if PANEL_UNICO:
+        path.write_text(completo, encoding="utf-8")
+    else:
+        # Dos salidas del mismo panel: la pública, sin la pestaña Interno ni recuentos nuestros (lo que va entre las
+        # marcas INT), y la completa, que solo se publica en la página privada del dueño (6/12/2026).
+        path.write_text(_re_int.sub("", page), encoding="utf-8")
+        interno = config.REPORTS_DIR / "interno"
+        interno.mkdir(parents=True, exist_ok=True)
+        liga_ = "Segunda" if config.SEGUNDA else "Primera"
+        (interno / "panel.html").write_text(completo.replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1), encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
     return str(path)
