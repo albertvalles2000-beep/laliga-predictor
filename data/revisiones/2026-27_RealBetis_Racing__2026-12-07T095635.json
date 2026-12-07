@@ -1,0 +1,291 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Betis llevará el peso del partido, con algo más de balón y muchos más remates, unos 20 por 13 del Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Betis ~53-54,5 %; tiros esperados 19,5-19,7 del Betis y 12,6-12,8 del Racing"
+    },
+    {
+      "texto": "Su peligro saldrá de los córners y del balón parado, justo donde más sufre un Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (cruces y balón parado): el Racing concede 8,3 córners y 2,7 tiros a balón parado por partido (muy alto)"
+    },
+    {
+      "texto": "un Racing que llega con la defensa rehecha / Llega con la defensa en cuadro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en las bajas de Pablo Ramón y Mantilla, comprobadas aparte"
+    },
+    {
+      "texto": "El Racing también remata y tiene gol, así que el partido apunta a marcador alto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Racing 14,3 tiros por partido (alto), xG 1,67 (alto); 24 goles en 15 partidos (clasificación calculada); modelo +2,5 goles 78 %"
+    },
+    {
+      "texto": "Si se adelanta el Betis, lo normal es que lo cierre; si golpea antes el Racing, le tocará aguantar un asedio largo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del guion del dossier"
+    },
+    {
+      "texto": "El Betis ganó 5-6 el domingo en el Metropolitano, con dos remontadas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) fuera ante Atlético de Madrid 6-5 G; goles ESPN: de 2-0 a 2-4 y de 5-4 a 5-6; Marca 6/12: «con doble remontada incluida»"
+    },
+    {
+      "texto": "está en puestos de Champions con 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Real Betis 4.º, 30 pts en 15; dossier: 0 puntos sobre Champions"
+    },
+    {
+      "texto": "El miércoles 9 juega contra el Como en la Champions",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): Wed 09/12 18:45 Champions: Real Betis - Como; Marca 6/12, Pellegrini: «ya tenemos Champions el miércoles… el partido contra el Como»"
+    },
+    {
+      "texto": "Pellegrini ya ha protestado por lo pegado que le queda el partido del sábado",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 6/12 (https://www.marca.com/futbol/betis/2026/12/06/pellegrini-veia-partido-categoria.html): «Y luego jugamos el sábado, no entiendo por qué tan cercano»"
+    },
+    {
+      "texto": "Es probable que reparta minutos entre los dos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Previsión del redactor"
+    },
+    {
+      "texto": "En casa ha ganado cinco de sus siete partidos de Liga, aunque perdió el último, 0-1 ante el Rayo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados de la base de datos del proyecto (Liga 2026-27, en casa): 5G 0E 2P en 7 (derrotas 2-5 ante el Barcelona y 0-1 ante el Rayo); hechos de referencia: 15 puntos en casa y 28/11 en casa ante Rayo Vallecano 0-1 P"
+    },
+    {
+      "texto": "No está Lo Celso, con una distensión de ligamento",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 5/12 (lista de Pellegrini): distensión en el ligamento, entre cuatro y cinco semanas, no vuelve hasta principios de 2027; baja registrada con fuente"
+    },
+    {
+      "texto": "Junior Firpo ya entró en la última lista",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 5/12, lista para el Metropolitano: defensas «…Fran García y Junior»; además marcó en la Copa el 01/12 (ESPN)"
+    },
+    {
+      "texto": "El Racing perdió 1-2 el sábado ante el Dépor en El Sardinero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 (sábado) Liga: en casa ante Deportivo 1-2 P"
+    },
+    {
+      "texto": "que le cortó una racha de tres victorias seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 Málaga 2-1 G, 22/11 Real Sociedad 3-2 G, 27/11 Levante 3-1 G (la derrota del 01/12 fue de Copa); AS 5/12: «sigue sin saber lo que es ganar cuatro partidos consecutivos»"
+    },
+    {
+      "texto": "Suma 20 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Racing 10.º, 20 pts en 15"
+    },
+    {
+      "texto": "ha tenido la semana entera para preparar el viaje",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el 05/12 y siguiente el 12/12, sin partido entre semana (eliminado de la Copa el 01/12); dossier: 7,3 días de descanso"
+    },
+    {
+      "texto": "Fuera de casa ha encajado 20 goles en siete salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados de la base de datos del proyecto (Liga 2026-27, fuera): Getafe 1-0, Rayo 3-2, Barcelona 7-2, Celta 5-0, Osasuna 2-0, Málaga 1-2, Levante 1-3 = 20 encajados en 7; coincide con los 6 puntos fuera del paquete"
+    },
+    {
+      "texto": "aunque ganó las dos últimas, en Málaga y en el campo del Levante",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 fuera ante Málaga 2-1 G y 27/11 fuera ante Levante 3-1 G (son sus dos últimas salidas de Liga; en la Copa perdió fuera ante el Reus el 01/12)"
+    },
+    {
+      "texto": "No están Pablo Ramón, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 6/12 (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/): quinta amarilla tras el partido, recogida en el acta de De Burgos Bengoetxea; AS 5/12 (titular): «vio la quinta amarilla»; ficha oficial de LaLiga (https://www.laliga.com/en-GB/player/pablo-ramon): 5 amarillas en 2026-27. ESPN solo le cuenta 4 porque la quinta fue después del pitido. La cumple en el siguiente partido de Liga (Betis); la resolución del Comité aún no se ha publicado"
+    },
+    {
+      "texto": "y además con una lesión muscular (Pablo Ramón)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 6/12: se rompió muscularmente en el minuto 55 y lo cuenta entre los lesionados; AS 5/12: «también terminó lesionado»; ESPN: sustituido en el 59'. No hay parte médico todavía (AS: «a falta de pruebas de imagen»); su ausencia está asegurada por la sanción"
+    },
+    {
+      "texto": "ni Mantilla, con el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 2/11 (parte médico del Racing): rotura del ligamento cruzado anterior de la rodilla derecha, pasa por quirófano; AS 6/12: «Mantilla, que se rompió el cruzado»; no juega desde el 01/11"
+    },
+    {
+      "texto": "Tampoco Pablo García, con rotura en los isquiotibiales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 3/12 (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html): rotura de fibras en los isquiotibiales del muslo izquierdo tras las pruebas; se pierde Deportivo, Betis y Sevilla"
+    },
+    {
+      "texto": "Tampoco Andrés Martín ni Maguette Gueye, con roturas en los isquiotibiales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 6/12: entre los cuatro con rotura de fibras en los isquios, descartados hasta 2027; Marca 3/12 los da como lesionados; ninguno juega desde el 24/10"
+    },
+    {
+      "texto": "Iñigo Vicente y Zabiri están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Estadísticas oficiales de LaLiga del Racing (https://www.laliga.com/es-MX/clubes/r-racing-club/estadisticas): Vicente 4 amarillas y Zabiri 4; coincide con el recuento de ESPN del paquete (4 y 4). El ciclo es de cinco"
+    },
+    {
+      "texto": "Saca 5,3 por partido y el Racing concede 8,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: «Saca 5,3 por partido y el Racing concede 8,3»; resultados de Liga: 79 córners a favor del Betis y 124 en contra del Racing en 15 partidos"
+    },
+    {
+      "texto": "Se le esperan casi ocho, cuando lo habitual para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados del Betis 7,9 (lectura) y 8,1 (modelo); habitual para el local 5,5"
+    },
+    {
+      "texto": "El Betis remata dos veces por partido a balón parado y el Racing concede 2,7, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado del Betis 2,0; el Racing concede 2,7 (muy alto)"
+    },
+    {
+      "texto": "Al Racing le rematan además de cabeza 3,3 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede el Racing 3,3 (muy alto)"
+    },
+    {
+      "texto": "y viaja sin dos de sus defensas titulares",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas con fuente de Pablo Ramón y Mantilla; alineaciones de ESPN: Pablo Ramón, titular en 12 de 15 jornadas (central y lateral derecho); Mantilla, lateral derecho titular en 10 de las 11 primeras, hasta su lesión"
+    },
+    {
+      "texto": "El Betis concede ocasiones por valor de 1,7 goles esperados por partido y el Racing, 2,25",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG que concede el Betis 1,71 y el Racing 2,25"
+    },
+    {
+      "texto": "Zabiri promedia 0,78 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Yassir Zabiri 0,78 goles/90. Ojo: es la tasa del motor, suavizada hacia la media de su posición; el recuento bruto de ESPN en esta Liga es de 12 goles en 1.072 minutos (1,0 por 90). No cambia el sentido de la frase"
+    },
+    {
+      "texto": "El modelo da un 77 % al Betis, un 13 % al empate y un 10 % al Racing. Más de 2,5 goles, un 78 %; que marquen los dos, un 65 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado: 1X2 final 77 % / 13 % / 10 %; +2,5: 78 %; ambos marcan: 65 %"
+    },
+    {
+      "texto": "Marca primero el Betis (77 %). Gana 9 de cada 10 veces que se adelanta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Marca primero el Betis (77 %)… gana 9 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "Marca primero el Racing (22 %). Con ventaja se echa atrás y genera un 22 % menos de peligro. El Betis empata o remonta en el 83 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: Racing marca primero 22 %; por delante genera un 22 % menos de peligro; el Betis empata o remonta en el 83 %"
+    },
+    {
+      "texto": "El 0-0 casi no existe (1 %). El primer gol suele llegar pronto, antes de la media hora en siete de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 1 %; primer gol antes del minuto 30 en el 70 % de las simulaciones"
+    },
+    {
+      "texto": "Qué vigilar. Tres córners o más del Betis al descanso y al menos un remate suyo a balón parado en la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: córners del Betis 3 o más al descanso; tiros a balón parado del Betis 1 o más al descanso"
+    },
+    {
+      "texto": "Si Pellegrini cambia medio equipo, el Betis pierde ritmo de remate. Lo que deje el partido contra el Como, en piernas y en golpes, no se sabe todavía",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Riesgo planteado por el redactor; el partido del Como se juega el 09/12"
+    },
+    {
+      "texto": "Encajó cinco goles en Madrid y concede mucho",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Atlético de Madrid 5-6 Betis; dossier: xG que concede 1,71 (muy alto), tiros que concede 15,0 (alto)"
+    },
+    {
+      "texto": "El Racing tira más de 14 veces por partido y sus ocasiones son de las buenas, 0,12 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Racing 14,3 tiros por partido (alto); xG por tiro 0,12 (alto)"
+    },
+    {
+      "texto": "El 43 % de los tiros del Betis sale de fuera del área y lleva 2,1 goles más de los que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 43 % (muy alto); goles frente a xG, marcados +2,1"
+    },
+    {
+      "texto": "José Alberto pidió más rigor tras perder con el Dépor",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 5/12 (https://www.marca.com/futbol/racing-santander/2026/12/05/jose-alberto-contundencia-determinado-resultado.html): «tenemos que ser mucho más serios y rigurosos durante todo el partido»; entrenador confirmado en los hechos de referencia"
+    },
+    {
+      "texto": "Si renuncia a presionar arriba y se encierra, habrá menos espacios y menos goles de los previstos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Hipótesis del redactor; el dossier da al Racing un 79 % de faltas en campo rival (presión alta, alto)"
+    },
+    {
+      "texto": "Tesis 2: un Racing que concede 3,3 cabezazos por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede el Racing 3,3"
+    },
+    {
+      "texto": "Tesis 3: el Betis concede más de dos (remates a balón parado) por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado que concede el Betis 2,1 (alto)"
+    },
+    {
+      "texto": "Tesis 4 y 6: la Champions es el miércoles y el Betis juega tres días después",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): miércoles 09/12 18:45 Betis - Como y sábado 12/12 21:00 Betis - Racing; dossier: 3,1 días de descanso"
+    },
+    {
+      "texto": "Tesis 1 a 6 (al menos un remate a balón parado de cada equipo, dos cabezazos y seis córners del Betis, tres goles, victoria del Betis)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas parten de los números del dossier (86 %, 71 %, 77 %, 76 %, 77 % y 77 %), rebajadas en córners y resultado por las rotaciones"
+    }
+  ],
+  "resumen": "47 afirmaciones revisadas: 41 comprobadas con fuente y 6 de opinión; ninguna falsa ni sin fuente, no hay nada que corregir. Los apercibidos (Iñigo Vicente y Zabiri, 4 amarillas) y la sanción de Pablo Ramón (5) coinciden con las estadísticas oficiales de LaLiga y con AS. Dos matices que no bloquean: la lesión de Pablo Ramón está pendiente de parte médico y el 0,78 de Zabiri es la tasa suavizada del motor (en bruto lleva 12 goles en 1.072 minutos, 1,0 por 90).",
+  "match_id": "2026-27_RealBetis_Racing",
+  "clase": "previa",
+  "huella": "98a45f98535bc08d057f3a1d1a2a62fc410f2c373f002e3bb532da4448b215b3",
+  "hecha": "2026-12-07T09:56:35.883771+00:00"
+}
