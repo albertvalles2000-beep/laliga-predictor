@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 68% / 19% / 13% · solo modelo (sin cuotas): 68% / 19% / 13%
-- +2,5: 58% · ambos marcan: 53%
-- Córners esperados [6.689805433396107, 3.6956178167824993] · tarjetas [1.9973412259299614, 2.4731910893321305] · faltas totales 25.056481114465758 · tiros [19.91634243200512, 9.129171334388998]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 65% / 21% / 14% · solo modelo (sin cuotas): 68% / 19% / 13%
+- +2,5: 53% · ambos marcan: 50%
+- Córners esperados [6.691840973912793, 3.784386729708527] · tarjetas [1.8143251264506957, 2.39069924144203] · faltas totales 24.56739202937587 · tiros [19.67598436867887, 9.1750013940096]
+- Cuotas 1X2 [1.42, 4.51, 6.98] · +2,5 1.75 · movimiento: {'desde': '2026-12-04T16:38', 'hasta': '2026-12-07T08:45', 'cuota_local': [np.float64(1.42), np.float64(1.42)], 'cuota_empate': [np.float64(4.51), np.float64(4.51)], 'cuota_visitante': [np.float64(6.98), np.float64(6.98)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Sevilla: 26/10 vs Osasuna 2-0 G | 01/11 en Getafe 1-3 P | 06/11 vs Alavés 0-0 E | 21/11 vs Real Betis 1-1 E | 29/11 en Real Sociedad 4-2 G
@@ -14,11 +14,11 @@
 - Goles a favor/contra (10): [1.5, 1.1] / [1.6, 2.1] · tiros a puerta [5.0, 4.1] · xG 5 [1.4220000000000002, 1.2899999999999998] / contra [0.9640000000000001, 2.118] · eficacia [0.3, 0.2682926829268293]
 
 ## Qué se juegan
-- {"Sevilla": {"puntos_sobre_Champions": -5.0, "puntos_sobre_Europa": 2.0, "puntos_sobre_descenso": 10.0, "jornadas_restantes": 24.0}, "Málaga": {"puntos_sobre_Champions": -22.0, "puntos_sobre_Europa": -15.0, "puntos_sobre_descenso": -7.0, "jornadas_restantes": 24.0}}
+- {"Sevilla": {"puntos_sobre_Champions": -8.0, "puntos_sobre_Europa": 1.0, "puntos_sobre_descenso": 10.0, "jornadas_restantes": 24.0}, "Málaga": {"puntos_sobre_Champions": -25.0, "puntos_sobre_Europa": -16.0, "puntos_sobre_descenso": -7.0, "jornadas_restantes": 24.0}}
 ## Calendario y viaje
-- {"Sevilla": {"dias_descanso": 8.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 741.1126791063987}, "Málaga": {"dias_descanso": 9.197916666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 156.26457392767028 km
+- {"Sevilla": {"dias_descanso": 4.083333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 2213.943289635621}, "Málaga": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 660.7732666870228}} · viaje visitante 156.26457392767028 km
 ## Clima
-- {'temperatura': 14.0, 'lluvia_mm': 0.0, 'viento_kmh': 2.5}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Sevilla: posesión 44 % (49 %) · pases 362 · precisión 77 % · centros 15,4 · juego directo 16 % · entradas 19,9 · despejes 23,0 · faltas 15,3 · concede: tiros 12,4, córners 2,9, centros 14,8
@@ -26,34 +26,55 @@
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Sevilla
-- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 78 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,9 (medio); tiros por partido 13,6 (medio); xG por partido 1,29 (medio); calidad de sus ocasiones (xG por tiro) 0,09 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 19 % (medio); ocasiones tras pase filtrado 1 % (muy bajo); tiros desde fuera 35 % (medio)
-- **Defensa organizada**: tiros que concede 11,9 (bajo); xG que concede 1,18 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 0,9 (bajo)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)
+- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 78 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,9 (medio); tiros por partido 13,6 (medio); xG por partido 1,40 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 19 % (medio); ocasiones tras pase filtrado 1 % (muy bajo); tiros desde fuera 35 % (medio)
+- **Defensa organizada**: tiros que concede 11,9 (bajo); xG que concede 1,18 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 0,9 (muy bajo)
+- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (alto)
 - **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)
-- **Balón parado**: tiros a balón parado 1,4 (medio); xG a balón parado 0,17 (medio); tiros a balón parado que concede 1,5 (medio); córners a favor 3,8 (bajo)
+- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,4 (bajo); córners a favor 3,8 (bajo)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,1/15,0, empatando 13,7/8,6, perdiendo 14,6/10,3
-- **Goles frente a xG** en sus 19 partidos con narración: marcados +4,2, encajados +5,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,5, encajados +5,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Málaga
-- **Ataque organizado**: posesión 48 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 15,6 (medio); tiros por partido 11,1 (bajo); xG por partido 1,13 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 66 % (alto); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 34 % (medio)
-- **Defensa organizada**: tiros que concede 15,9 (muy alto); xG que concede 1,77 (muy alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 2,0 (medio)
+- **Ataque organizado**: posesión 48 % (medio); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 15,6 (medio); tiros por partido 11,1 (bajo); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 66 % (alto); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 34 % (medio)
+- **Defensa organizada**: tiros que concede 15,9 (muy alto); xG que concede 1,76 (muy alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (medio); fueras de juego que provoca (línea alta) 2,0 (medio)
 - **Transición ataque→defensa**: tiros que concede al contraataque 1,0 (muy alto)
 - **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)
-- **Balón parado**: tiros a balón parado 1,4 (medio); xG a balón parado 0,19 (medio); tiros a balón parado que concede 1,8 (alto); córners a favor 4,9 (medio)
+- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 4,9 (medio)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/19,1, empatando 7,5/14,9, perdiendo 13,5/13,3
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −5,2, encajados +3,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −5,8, encajados +4,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Guion
-- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 19,1 · Málaga 9,4.
-- Marca primero el Sevilla (74 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta. Por delante, el Sevilla suele echarse atrás y genera un 21 % menos de peligro. El Málaga aprieta cuando pierde: un 25 % más de peligro.
-- Marca primero el Málaga (22 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 70 % de los casos. El Sevilla aprieta cuando pierde: un 12 % más de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.
+- Arranque: posesión esperada de Sevilla ~50 %; tiros esperados Sevilla 18,9 · Málaga 9,4.
+- Marca primero el Sevilla (72 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta. Por delante, el Sevilla suele echarse atrás y genera un 22 % menos de peligro. El Málaga aprieta cuando pierde: un 26 % más de peligro.
+- Marca primero el Málaga (23 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 65 % de los casos. El Sevilla aprieta cuando pierde: un 12 % más de peligro.
+- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Sevilla: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 14 % · ≥3: 3 % | corners_local: media 6,2 · ≥4: 80 % · ≥6: 54 % · ≥8: 31 % | tiros_local: media 19,1 · ≥17: 63 % · ≥19: 50 % · ≥21: 38 % | xg_local: 1,74
-- Málaga: tiros_cabeza_visitante: media 1,5 · ≥1: 73 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 73 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 9,4 · ≥7: 76 % · ≥9: 55 % · ≥11: 35 % | xg_visitante: 0,97
+- Sevilla: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 27 % | tiros_contraataque_local: media 0,7 · ≥1: 49 % · ≥2: 14 % · ≥3: 3 % | corners_local: media 6,2 · ≥4: 80 % · ≥6: 54 % · ≥8: 31 % | tiros_local: media 18,9 · ≥16: 68 % · ≥18: 55 % · ≥20: 43 % | xg_local: 1,83
+- Málaga: tiros_cabeza_visitante: media 1,5 · ≥1: 73 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 74 % · ≥2: 41 % · ≥3: 18 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 9,4 · ≥7: 76 % · ≥9: 55 % · ≥11: 35 % | xg_visitante: 0,98
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sevilla': '4-2-3-1', 'Málaga': '4-1-4-1'}
 - Sevilla: Odisseas Vlachodimos (G), Lucien Agoumé (LM), Gabriel Suazo (LB), Enrique Salas (CD-L), Juan Iglesias (RB), Youssouf Fofana (RM), Felix Correia (AM-L), Andrés Castrín (CD-R), Lucas Stassin (F), Rubén Vargas (AM-R), Jon Guridi (AM)
 - Málaga: Alfonso Herrero (G), David Larrubia (AM-R), Ángel Recio (CD-L), Carlos Dotor (CF-R), Daniel Lorenzo (LM), Adrián Niño (F), Rafa Garrido (RB), José Salinas (LB), Carlos Puga (RB), Joaquín Muñoz (AM-L), Einar Galilea (CD-L)
+
+## Convocatoria y bajas
+**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+- Bajas registradas de Sevilla: Carmona (https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html), Alfon (https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html), Miguel Sierra (https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html)
+  · prensa 2026-12-07T08:37 Relevo: Juan Iglesias, el lateral que sostiene al Sevilla de García Plaza — https://www.relevo.com/futbol/juan-iglesias-el-lateral-que-sostiene-al-sevilla-de-garcia-plaza.html
+  · prensa 2026-12-07T06:00 Mundo Deportivo: Sevilla y Málaga se miden en un duelo de rivalidad andaluza — https://www.mundodeportivo.com/futbol/laliga/20261207/1004260010/sevilla-malaga-miden-duelo-rivalidad-andaluza.html
+  · prensa 2026-12-07T01:56 AS: Así es el milagro de Luis García — https://as.com/futbol/primera/asi-es-el-milagro-de-luis-garcia-f202612-n/
+  · prensa 2026-12-07T00:37 Marca: Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción — https://www.marca.com/futbol/primera-division/2026/12/07/sevilla-malaga-nervion-recupera-viejos-piques-previa-analisis-pronostico-prediccion.html
+  · prensa 2026-12-06T21:25 Mundo Deportivo: Lista de convocados del Sevilla para el partido ante el Málaga — https://www.mundodeportivo.com/futbol/sevilla/20261206/1004260023/lista-convocados-sevilla-partido-malaga.html
+  · prensa 2026-12-06T14:53 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 15 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-15-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-06T13:09 Marca: Luis García Plaza: "Es el partido más importante que hemos jugado hasta ahora" — https://www.marca.com/futbol/sevilla/2026/12/06/luis-garcia-plaza-partido-importante-hemos-jugado.html
+  · prensa 2026-12-06T12:08 Mundo Deportivo: El Málaga mide sus ganas de resurgir ante la buena dinámica de Sevilla — https://www.mundodeportivo.com/futbol/malaga/20261206/1004259835/malaga-mide-ganas-resurgir-buena-dinamica-sevilla.html
+- Bajas registradas de Málaga: ninguna
+  · prensa 2026-12-07T06:00 Mundo Deportivo: Sevilla y Málaga se miden en un duelo de rivalidad andaluza — https://www.mundodeportivo.com/futbol/laliga/20261207/1004260010/sevilla-malaga-miden-duelo-rivalidad-andaluza.html
+  · prensa 2026-12-07T00:37 Marca: Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción — https://www.marca.com/futbol/primera-division/2026/12/07/sevilla-malaga-nervion-recupera-viejos-piques-previa-analisis-pronostico-prediccion.html
+  · prensa 2026-12-06T21:25 Mundo Deportivo: Lista de convocados del Sevilla para el partido ante el Málaga — https://www.mundodeportivo.com/futbol/sevilla/20261206/1004260023/lista-convocados-sevilla-partido-malaga.html
+  · prensa 2026-12-06T14:53 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 15 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-15-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-06T14:40 Marca: Dotor, baja hasta después de Navidad — https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html
+  · prensa 2026-12-06T12:08 Mundo Deportivo: El Málaga mide sus ganas de resurgir ante la buena dinámica de Sevilla — https://www.mundodeportivo.com/futbol/malaga/20261206/1004259835/malaga-mide-ganas-resurgir-buena-dinamica-sevilla.html
+  · prensa 2026-12-03T10:41 Marca: El Málaga deja fuera a varios pesos pesados en Copa — https://www.marca.com/futbol/malaga/2026/12/03/malaga-deja-fuera-pesos-pesados-copa.html
+  · prensa 2026-12-03T06:00 Mundo Deportivo: La eliminatoria ante el Coria, una bomba para el Málaga actual — https://www.mundodeportivo.com/futbol/malaga/20261203/1004258448/eliminatoria-coria-bomba-malaga-actual.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Sevilla · sancionados: ninguno · apercibidos: Juan Iglesias (4 am.), Lucien Agoumé (4 am.), Andrés Castrín (4 am.)
@@ -66,44 +87,45 @@
 - Atacan Málaga por banda R: David Larrubia 1.2 rec  VS  Lucien Agoumé 1.9 com / 0.32 am, Gabriel Suazo 1.5 com / 0.25 am (riesgo tarjeta 0.666)
 
 ## Jugadores clave
-- Sevilla · amenaza: Felix Correia (2.1 tiros, 0.35 goles/90), Lucas Stassin (2.4 tiros, 0.22 goles/90), Rubén Vargas (2.3 tiros, 0.22 goles/90) · provocan faltas: Felix Correia (1.5), Juan Iglesias (1.5) · tarjetas: Lucien Agoumé (0.32), Andrés Castrín (0.30), Gabriel Suazo (0.25)
-- Málaga · amenaza: Adrián Niño (3.3 tiros, 0.69 goles/90), Joaquín Muñoz (2.0 tiros, 0.14 goles/90), David Larrubia (1.5 tiros, 0.10 goles/90) · provocan faltas: Joaquín Muñoz (2.1), Daniel Lorenzo (1.5) · tarjetas: Einar Galilea (0.33), Carlos Puga (0.31), David Larrubia (0.28)
+*Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
+- Sevilla · amenaza: Felix Correia (2.1 tiros/90, 0.35 goles/90), Lucas Stassin (2.4 tiros/90, 0.22 goles/90), Rubén Vargas (2.3 tiros/90, 0.22 goles/90) · provocan faltas: Felix Correia (1.5 faltas recibidas/90), Juan Iglesias (1.5 faltas recibidas/90) · tarjetas: Lucien Agoumé (0.32 amarillas/90), Andrés Castrín (0.30 amarillas/90), Gabriel Suazo (0.25 amarillas/90)
+- Málaga · amenaza: Adrián Niño (3.3 tiros/90, 0.69 goles/90), Joaquín Muñoz (2.0 tiros/90, 0.14 goles/90), David Larrubia (1.5 tiros/90, 0.10 goles/90) · provocan faltas: Joaquín Muñoz (2.1 faltas recibidas/90), Daniel Lorenzo (1.5 faltas recibidas/90) · tarjetas: Einar Galilea (0.33 amarillas/90), Carlos Puga (0.31 amarillas/90), David Larrubia (0.28 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 17% · ≥5: 7% · ≥6: 2%
-- goles_visitante: media 0.8 · ≥1: 57% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
-- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 19.9 · ≥15: 83% · ≥17: 71% · ≥19: 58% · ≥21: 43% · ≥23: 31% · ≥25: 20%
-- tiros_visitante: media 9.1 · ≥7: 76% · ≥8: 65% · ≥9: 54% · ≥10: 43% · ≥11: 32% · ≥12: 24%
-- tiros_puerta_local: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 30% · ≥9: 19%
-- tiros_puerta_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- goles_visitante: media 0.8 · ≥1: 55% · ≥2: 19% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 19.7 · ≥15: 82% · ≥17: 70% · ≥19: 56% · ≥21: 42% · ≥23: 29% · ≥25: 19%
+- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%
+- tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 45% · ≥8: 31% · ≥9: 20%
+- tiros_puerta_visitante: media 3.3 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 24% · ≥6: 12%
 - corners_local: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 36% · ≥9: 26%
-- corners_visitante: media 3.7 · ≥1: 96% · ≥2: 85% · ≥3: 68% · ≥4: 49% · ≥5: 32% · ≥6: 19%
-- corners_total: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%
-- tarjetas_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
-- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%
-- faltas_total: media 25.1 · ≥21: 80% · ≥23: 67% · ≥25: 52% · ≥27: 38% · ≥29: 26% · ≥31: 16%
-- posesion_local: media 50.5 · ≥40: 91% · ≥45: 77% · ≥50: 55% · ≥55: 31% · ≥60: 14% · ≥65: 5%
-- ambos_marcan: 53%
-- resultado: 1 68% · X 19% · 2 13%
+- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 50% · ≥5: 33% · ≥6: 20%
+- corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
+- tarjetas_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 4%
+- tarjetas_total: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 41% · ≥6: 25% · ≥7: 13%
+- faltas_total: media 24.6 · ≥20: 83% · ≥22: 71% · ≥24: 56% · ≥26: 42% · ≥28: 28% · ≥30: 18%
+- posesion_local: media 51.0 · ≥40: 92% · ≥45: 78% · ≥50: 57% · ≥55: 33% · ≥60: 15% · ≥65: 5%
+- ambos_marcan: 50%
+- resultado: 1 65% · X 21% · 2 14%
 
 ## Cara a cara
-- 2016-01-16 Sevilla 2-1 Málaga | 2016-12-17 Sevilla 4-1 Málaga | 2017-05-01 Málaga 4-2 Sevilla | 2017-09-30 Sevilla 2-0 Málaga | 2018-02-28 Málaga 0-1 Sevilla
+- 2016-01-16 Sevilla 2-1 Málaga | 2016-12-17 Sevilla 4-1 Málaga | 2017-05-01 Málaga 4-2 Sevilla | 2017-09-30 Sevilla 2-0 Málaga | 2018-02-28 Málaga 0-1 Sevilla | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Sevilla 2026-12-01 ['regreso', 'rotaciones'] El Sevilla se prepara para la Copa: sesión sobre césped artificial
-- Sevilla 2026-12-03 ['entrenador'] Entrevista a Guillermo Abascal: el sueño de entrenar a ‘su’ Sevilla, la experiencia en Rusia y la crítica al fútbol mexicano
 - Sevilla 2026-12-02 ['rotaciones'] El Sevilla dará descanso a tres titulares en la Copa
-- Sevilla 2026-12-01 ['regreso'] El Sevilla prepara sobre césped artificial su visita al Atlético Paso
-- Sevilla 2026-11-30 ['entrenador'] Este Sevilla no se conforma
-- Málaga 2026-12-03 ['crisis'] La eliminatoria ante el Coria, una bomba para el Málaga actual
-- Málaga 2026-12-01 ['regreso'] El Málaga vuelve a la Copa como bálsamo
-- Málaga 2026-11-27 ['crisis'] Funes aparca el ruido y se aferra al Athletic: "Lo que necesitamos es ganar un partido"
-- Málaga 2026-11-26 ['regreso'] Yeray y Berenguer vuelven a un grupo del que Terzic no saca a Oyono
-- Málaga 2026-12-02 [] Destiny: “Aquí quieren al Barça o Madrid, pero yo quiero al Málaga”
+- Sevilla 2026-12-07 [] Juan Iglesias, el lateral que sostiene al Sevilla de García Plaza
+- Sevilla 2026-12-07 [] Sevilla y Málaga se miden en un duelo de rivalidad andaluza
+- Sevilla 2026-12-07 [] Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción
+- Sevilla 2026-12-06 [] Lista de convocados del Sevilla para el partido ante el Málaga
+- Málaga 2026-12-06 ['lesión'] Dotor, baja hasta después de Navidad
+- Málaga 2026-12-07 [] Sevilla y Málaga se miden en un duelo de rivalidad andaluza
+- Málaga 2026-12-07 [] Sevilla - Málaga | Nervión recupera viejos piques: previa, análisis, pronóstico y predicción
+- Málaga 2026-12-06 [] Lista de convocados del Sevilla para el partido ante el Málaga
+- Málaga 2026-12-06 [] Alineación posible del Sevilla ante el Málaga en LaLiga EA Sports
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
@@ -113,3 +135,4 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Método: elegir en 2023-26 (11 de 70 combinaciones mejoraban las tres temporadas, cerca de las ~9 que saldrían por azar) y confirmar en 2021-22, 2022-23 y 2026-27 con 3 semillas.
 - Solo se confirma el cruce de estilos para fueras de juego del local (-1% de error, 6 de 6 temporadas). El resto no aguanta: el modelo ya recoge esa información por otras variables. No hay ganancia en córners, tarjetas, faltas ni tiros con estas ideas.
 - 2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».
+- 2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara).

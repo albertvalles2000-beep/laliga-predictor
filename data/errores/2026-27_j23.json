@@ -1,0 +1,159 @@
+{
+ "jornada": 23,
+ "temporada": "2026-27",
+ "partidos": 2,
+ "con_prediccion_real": 2,
+ "resultado": {
+  "favorito_gana": 2,
+  "esperado_fav": 1.3472530191687602,
+  "sorpresas": []
+ },
+ "fallos_grandes": [
+  {
+   "partido": "Real Sociedad - Real Madrid",
+   "stat": "Córners visitante",
+   "esperado": 5.4,
+   "real": 12.0,
+   "z": 2.4
+  }
+ ],
+ "fallos_grandes_esperados": 1.0,
+ "fallos_grandes_n": 1,
+ "sesgos": [
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": -6.632034656183017,
+   "temporada": 0.862474561843912,
+   "n": 150,
+   "t": 2.222776189549896,
+   "rel": 0.059655752675882,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": 0.8219328095275938,
+   "temporada": 0.19936736913591968,
+   "n": 150,
+   "t": 2.1301688834905597,
+   "rel": 0.1642281373742854,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": -0.01279766227632173,
+   "temporada": 0.6976794372024174,
+   "n": 150,
+   "t": 1.6955209034944334,
+   "rel": 0.06147503941066227,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": -1.4781227172817262,
+   "temporada": -0.1600229821761204,
+   "n": 150,
+   "t": -1.39688413594565,
+   "rel": -0.06350060428335279,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": 1.628254119153639,
+   "temporada": 0.26207840121102566,
+   "n": 150,
+   "t": 1.373634605543496,
+   "rel": 0.06643998906201504,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": -5.130896897504815,
+   "temporada": -0.5025031436121158,
+   "n": 150,
+   "t": -1.1741016055387286,
+   "rel": -0.0199862018806105,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": -1.3577261740735977,
+   "temporada": 0.18725677034311616,
+   "n": 150,
+   "t": 1.0164682383686832,
+   "rel": 0.03735614647789045,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": 0.8053174074443757,
+   "temporada": 0.11925630889342881,
+   "n": 150,
+   "t": 0.9964147751554382,
+   "rel": 0.05275091969185423,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": 5.040028299533444,
+   "temporada": 0.2025683790409669,
+   "n": 150,
+   "t": 0.938636483672429,
+   "rel": 0.047579948916557376,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": -1.339084071450042,
+   "temporada": -0.08656529907393794,
+   "n": 150,
+   "t": -0.37778862124608625,
+   "rel": -0.01538510520586787,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": -0.8079553583146921,
+   "temporada": 0.007096506371025355,
+   "n": 150,
+   "t": 0.06746208691247005,
+   "rel": 0.004455076154587367,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {
+  "n": 14,
+  "aciertos": 10,
+  "esperado": 9.459999999999999,
+  "falladas_confianza_alta": []
+ },
+ "conclusiones": [
+  "Favorito: ganó 2 de 2 (lo esperable era 1.3).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 1, frente a 1.0 esperables por azar.",
+  "A vigilar: tiros local +0.86 por partido (+6%, t = 2.2, 150 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "A vigilar: goles visitante +0.20 por partido (+16%, t = 2.1, 150 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, tiros local (+0.86 por partido, t = 2.2, 150 partidos).",
+  "Tesis: 10 de 14 (esperado 9.5); 0 falladas con confianza ≥ 75 %."
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "jornada": 17,
+ "temporada": "2026-27",
+ "partidos": 9,
+ "con_prediccion_real": 9,
+ "resultado": {
+  "favorito_gana": 5,
+  "esperado_fav": 4.012970468931452,
+  "sorpresas": [
+   {
+    "partido": "Sporting Gijón - Granada",
+    "marcador": "0-0",
+    "p": 0.2465790958025592
+   }
+  ]
+ },
+ "fallos_grandes": [
+  {
+   "partido": "Real Sociedad B - Leganés",
+   "stat": "Faltas totales",
+   "esperado": 27.6,
+   "real": 44.0,
+   "z": 3.1
+  },
+  {
+   "partido": "Girona - Valladolid",
+   "stat": "Córners visitante",
+   "esperado": 4.0,
+   "real": 10.0,
+   "z": 2.7
+  },
+  {
+   "partido": "Castellón - Almería",
+   "stat": "Faltas totales",
+   "esperado": 27.3,
+   "real": 40.0,
+   "z": 2.4
+  },
+  {
+   "partido": "Tenerife - Eldense",
+   "stat": "Tarjetas local",
+   "esperado": 2.6,
+   "real": 6.0,
+   "z": 2.1
+  },
+  {
+   "partido": "Ceuta - Albacete",
+   "stat": "Tiros local",
+   "esperado": 17.2,
+   "real": 7.0,
+   "z": -2.1
+  },
+  {
+   "partido": "Real Sociedad B - Leganés",
+   "stat": "Tiros a puerta visitante",
+   "esperado": 4.1,
+   "real": 0.0,
+   "z": -2.0
+  }
+ ],
+ "fallos_grandes_esperados": 4.5,
+ "fallos_grandes_n": 6,
+ "sesgos": [
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": -0.37792965747263324,
+   "temporada": 0.2267094419712292,
+   "n": 181,
+   "t": 1.9183377903505932,
+   "rel": 0.07906961407107792,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": -0.008199135227281662,
+   "temporada": 0.18028316229058683,
+   "n": 181,
+   "t": 1.5588090596669717,
+   "rel": 0.07197508109129262,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": 4.479741834731477,
+   "temporada": 0.5964915447403591,
+   "n": 181,
+   "t": 1.525441209772374,
+   "rel": 0.022006563126631098,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": -0.4705695327893022,
+   "temporada": 0.14256225052959728,
+   "n": 181,
+   "t": 1.521131459794148,
+   "rel": 0.10151121075411641,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": -2.895403819609799,
+   "temporada": 0.37481040938783794,
+   "n": 181,
+   "t": 1.1010310213043821,
+   "rel": 0.03354863465294178,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": 0.9094055700402901,
+   "temporada": 0.1565139383048924,
+   "n": 181,
+   "t": 0.8919491025438886,
+   "rel": 0.03773826842234536,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": -1.2426156243665776,
+   "temporada": 0.15089906408972892,
+   "n": 181,
+   "t": 0.8448626160829366,
+   "rel": 0.031586830946638826,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": -2.269151379621678,
+   "temporada": 0.23829600318863509,
+   "n": 181,
+   "t": 0.6266894718930178,
+   "rel": 0.016705567249613047,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": -0.9608234456480059,
+   "temporada": 0.01897486295122218,
+   "n": 181,
+   "t": 0.25440428022941775,
+   "rel": 0.017383851575067912,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": 0.7758613051877296,
+   "temporada": -0.04047981300690107,
+   "n": 181,
+   "t": -0.18699783115279106,
+   "rel": -0.00766144564874771,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": -1.802169234584132,
+   "temporada": 0.004980714288323659,
+   "n": 181,
+   "t": 0.03171155864240601,
+   "rel": 0.001327508893796817,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {
+  "n": 56,
+  "aciertos": 38,
+  "esperado": 39.17,
+  "falladas_confianza_alta": [
+   {
+    "partido": "Andorra - Real Oviedo",
+    "tesis": "El Andorra tendrá al menos el 48 % del balón",
+    "confianza": 0.8,
+    "real": 38.4
+   },
+   {
+    "partido": "Celta B - Mallorca",
+    "tesis": "El Celta B rematará al menos 10 veces",
+    "confianza": 0.78,
+    "real": 5.0
+   },
+   {
+    "partido": "Ceuta - Albacete",
+    "tesis": "El Ceuta tendrá al menos el 48 % del balón",
+    "confianza": 0.79,
+    "real": 44.5
+   },
+   {
+    "partido": "Ceuta - Albacete",
+    "tesis": "El Ceuta rematará al menos 14 veces",
+    "confianza": 0.75,
+    "real": 7.0
+   },
+   {
+    "partido": "Ceuta - Albacete",
+    "tesis": "El Albacete marcará al menos un gol ante el equipo más goleado de la liga",
+    "confianza": 0.77,
+    "real": 0.0
+   },
+   {
+    "partido": "Sabadell - Eibar",
+    "tesis": "El Sabadell no pasará del 50 % de posesión",
+    "confianza": 0.8,
+    "real": 63.0
+   },
+   {
+    "partido": "Sporting Gijón - Granada",
+    "tesis": "El Granada rematará al menos 10 veces",
+    "confianza": 0.75,
+    "real": 4.0
+   }
+  ]
+ },
+ "conclusiones": [
+  "Favorito: ganó 5 de 9 (lo esperable era 4.0).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 6, frente a 4.5 esperables por azar.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, tarjetas visitante (+0.23 por partido, t = 1.9, 181 partidos).",
+  "Tesis: 38 de 56 (esperado 39.2); 7 falladas con confianza ≥ 75 %."
+ ]
+}
