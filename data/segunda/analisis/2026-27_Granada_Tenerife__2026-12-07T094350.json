@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nNinguno de los dos necesita la pelota para estar cómodo, así que la tendrá el Granada casi por obligación. Rematará más ante un Tenerife que tira poco y que llega sin Enric Gallego, autor de la mitad de sus goles. El partido apunta a pocos goles. Si el Granada marca primero, lo normal es que lo cierre.\n\n## La actualidad\nEl Granada es tercero con 31 puntos. Lleva nueve partidos de Liga sin perder, con siete victorias, y ha ganado sus cuatro últimos partidos de Liga en casa. El domingo empató en Gijón (0-0) sin tirar a puerta: remató cuatro veces y aguantó 19 remates del Sporting. Pacheta admitió después que al equipo le falta limpieza con el balón. Juega con tres días de descanso. Recupera a Rubén Alcaraz, que cumplió sanción en El Molinón. No están Pampín, lesionado, ni Emeka, que está con España en el Mundial sub-17.\n\nEl Tenerife tiene 20 puntos y ha empatado la mitad de sus partidos de Liga. Solo ha ganado uno de sus diez últimos partidos de Liga y fuera no gana en Liga desde la primera jornada, en Eibar. Su última salida de Liga acabó con un 4-0 en Albacete. No tendrá a Enric Gallego, sancionado. El sábado vio la quinta amarilla ante el Eldense y después una roja cuando ya estaba sustituido. Ha marcado nueve de los 18 goles del equipo en Liga. Jesús Álvarez y José León son duda.\n\n## Dónde se decide\n- **El gol del Tenerife.** Sin Gallego, ningún jugador de la plantilla pasa de dos goles en Liga. El equipo ya remataba poco, unas diez veces por partido.\n- **El área del Tenerife.** El Granada tiene en Jorge Pascual, con seis goles en Liga, a su mejor rematador. Tira 2,8 veces por 90 minutos.\n- **La pelota que nadie quiere.** El Granada ronda el 47 % de posesión y el Tenerife, el 45 %. Por campo y por nivel, la iniciativa le toca al Granada.\n\n## Cómo puede ir\n- **Si marca primero el Granada**, lo que pasa en dos de cada tres casos, gana ocho de cada diez veces. Con ventaja suele echarse atrás y el Tenerife tendría que atacar. En Albacete tuvo más del 60 % del balón y perdió 4-0.\n- **Si marca primero el Tenerife**, ni así está hecho. El Granada empata o remonta más de la mitad de las veces.\n- El modelo da un 55 % a la victoria del Granada, un 26 % al empate y un 19 % al Tenerife. Lo más probable es que no se pase de dos goles. Si al descanso el Tenerife lleva cuatro remates o menos, el partido va por donde se espera.\n\n## Dónde puede fallar\n- **El Granada espeso de Gijón.** Si le vuelve a costar con la pelota, el partido se atasca y gana peso el empate, que el Tenerife ha firmado ocho veces en 16 partidos.\n- **Las piernas.** El Granada jugó el domingo y tiene un día menos de descanso que el Tenerife, que a cambio viaja más de 1.500 kilómetros.\n- **Un Tenerife más cerrado.** Sin su goleador puede renunciar todavía más al ataque y llevar el partido a un 0-0 largo, como hizo el Granada en Gijón.\n",
+  "tesis": [
+    {
+      "texto": "El Granada tendrá al menos el 51 % del balón, con menos seguridad de la habitual porque en casa solo ha pasado de esa cifra en dos de sus siete partidos de Liga",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 51,
+      "confianza": 0.72,
+      "p_modelo": 0.7895
+    },
+    {
+      "texto": "El Granada rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.74,
+      "p_modelo": 0.742
+    },
+    {
+      "texto": "El Tenerife rematará como mucho 11 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.75,
+      "p_modelo": 0.7765
+    },
+    {
+      "texto": "El Tenerife tirará a puerta como mucho 3 veces",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.66,
+      "p_modelo": 0.6594
+    },
+    {
+      "texto": "El Tenerife marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": 0.8295
+    },
+    {
+      "texto": "El Granada marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.7718
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": 0.6175
+    },
+    {
+      "texto": "Ganará el Granada",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.55,
+      "p_modelo": 0.5475
+    }
+  ],
+  "revision": "edb8c93304cf1f03815a7e92b59c8ffa290218f0e4dccbe9e291b611d59625db",
+  "match_id": "2026-27_Granada_Tenerife",
+  "created_at": "2026-12-07T09:43:50.982343+00:00",
+  "sha256": "5ef2e787a39d688e165dce14de58d6db342ccec9a7e35b7901b345bd359d5931"
+}

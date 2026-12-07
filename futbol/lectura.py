@@ -457,8 +457,13 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
     for X, Y, nx, ny in ((A, B, na, nb), (B, A, nb, na)):
         # 3. presión alta contra salida frágil
         f = np.sqrt(P(X, "pct_faltas_alto") * (1 - P(Y, "precision")))
+        pp, pase = P(Y, "precision"), f"{_f(100 * Y['precision'], 0)} % de sus pases"
+        # el adjetivo depende de dónde está de verdad el rival en la liga (antes decía siempre «de lo más bajo»)
+        salida = (f"Y {N.al(ny)} le cuesta sacar el balón jugado: acierta el {pase}, de lo más bajo de la liga." if pp <= 0.2
+                  else f"Y {N.el(ny)} acierta el {pase}, por debajo de la media de la liga." if pp <= 0.45
+                  else f"{N.el(ny, True)} acierta el {pase}.")
         add(f, "defensa", f"{N.el(nx, True)} presiona arriba: el {_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas las hace en campo rival. "
-                          f"Y {N.al(ny)} le cuesta sacar el balón jugado: acierta el {_f(100 * Y['precision'], 0)} % de sus pases, de lo más bajo de la liga.",
+                          f"{salida}",
             f"Faltas {N.del_(nx)} en campo rival", (nx, "pct_faltas_alto", "binom", X.get("pct_faltas_alto")),
             f"la presión {N.del_(nx)} sobre la salida {N.del_(ny)}")
         # 4. bloque bajo contra posesión sin profundidad

@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón tendrá la pelota y jugará casi todo el partido en campo del Eibar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el dossier (posesión esperada ~62 %)"
+    },
+    {
+      "texto": "Rematará bastante más y sacará más córners ante un rival que concede muchos tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 16,1 / 9,8 y córners 6,2 / 3,1; el Eibar concede 14,2 tiros por partido (15,6 en los últimos, «muy alto»)"
+    },
+    {
+      "texto": "[El Eibar] no gana fuera en Liga desde principios de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos y hechos de referencia: última victoria fuera en Liga el 03/10 en Albacete (1-3); después 1-3 en Oviedo, 0-2 en Córdoba, 1-2 en Girona y 0-0 en Sabadell"
+    },
+    {
+      "texto": "El Eibar esperará atrás, como en Sabadell, y buscará el gol con pocas llegadas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Base de datos (05/12 Sabadell - Eibar: posesión 63 % / 37 %, tiros 14 / 7, córners 10 / 3) y Mundo Deportivo 06/12: Aranbarri reconoce que tuvieron que defender en bloque bajo"
+    },
+    {
+      "texto": "Si marca primero el Castellón, lo normal es que lo cierre. Si se adelanta el Eibar, tampoco lo tendría hecho",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion: con el primer gol local gana 7 de cada 10; con el primer gol del Eibar, el Castellón empata o remonta el 56 %"
+    },
+    {
+      "texto": "El Castellón es segundo con 37 puntos, a uno del Almería",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: 1.º Almería 38, 2.º Castellón 37 en 16 partidos"
+    },
+    {
+      "texto": "con este partido aplazado por jugar. Si gana, será líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete (Castellón 16 partidos; Almería 38 puntos; con victoria, 40) y AS 06/12: «depende de sí mismo para volver al liderato si consigue una victoria ante el Eibar el miércoles en la jornada aplazada»"
+    },
+    {
+      "texto": "El domingo tumbó al Almería (2-0) con goles de Gala y Camara en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) Castellón 2-0 Almería, Gala 67' y Camara 75'; AS y Mundo Deportivo 06/12"
+    },
+    {
+      "texto": "y lo dejó en tres remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Almería, 3 tiros (2 a puerta) el 06/12"
+    },
+    {
+      "texto": "Lleva siete partidos de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 0-1 en Andorra (11/10), Las Palmas G, Sporting G, Burgos E, Valladolid G, Eldense G, Mallorca E, Almería G"
+    },
+    {
+      "texto": "y cuatro seguidos sin encajar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-0 en Valladolid, 2-0 al Eldense, 0-0 en Mallorca, 2-0 al Almería; el anterior, 1-1 en Burgos"
+    },
+    {
+      "texto": "Solo ha recibido cinco goles en 16 partidos de Liga, uno de ellos en Castalia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 28-5 en 16; base de datos: en casa solo encajó el 1-1 ante el Ceuta (04/10); los otros cuatro, en Vigo (Celta B), Girona, Andorra y Burgos"
+    },
+    {
+      "texto": "Alberto, titular en 15 de esos 16 partidos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): titular en 15 de los 16 partidos de Liga; solo faltó ante el Eldense (21/11)"
+    },
+    {
+      "texto": "Alberto [...] vio amarilla el domingo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Ficha de EFE del Castellón 2-0 Almería del 06/12 (infobae.com/espana/agencias/2026/12/06/2-0-el-castellon-doblega-al-almeria-y-tiene-el-liderato-a-tiro/): amonestado Alberto en el min. 55; coincide con la base de datos (ESPN). La frase ya no dice que sea duda ni que esté sancionado, que era lo que no tenía fuente: la resolución del Comité de la jornada 17 no consta publicada a 7/12. Si sale sancionado o no entra en la lista, se registra la baja con su fuente y se rehace la previa"
+    },
+    {
+      "texto": "Pablo Santiago, que se perdió ese partido por un golpe, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "VAVEL 05/12 (rueda de prensa de Pablo Hernández: «Tiene un golpe de Mallorca, lo ha intentado, pero no podrá llegar») y Castellón Plaza 06/12 (fuera de la convocatoria contra el Almería); base de datos: no jugó el 06/12. Sin plazo ni lista para el miércoles: «duda» es lo que se puede decir; mirar la lista cuando salga"
+    },
+    {
+      "texto": "Castillo, sin jugar en Liga desde septiembre",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): último partido de Liga de Francisco Castillo, 28/09 en Leganés"
+    },
+    {
+      "texto": "Castillo [...] podría volver",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "VAVEL 05/12 (Pablo Hernández: «ya está prácticamente con el grupo y esperamos que pueda estar disponible la semana que viene») y Castellón Plaza 06/12"
+    },
+    {
+      "texto": "El Eibar suma 28 puntos y pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Eibar 5.º con 28 puntos en 16; 4.º Girona 30, 6.º Mallorca 28 (dossier: 0 puntos sobre el playoff)"
+    },
+    {
+      "texto": "Solo ha ganado uno de sus cinco últimos partidos de Liga, el 3-0 al Burgos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Almería 1-1, Cádiz 1-1, Girona 1-2, Burgos 3-0, Sabadell 0-0"
+    },
+    {
+      "texto": "En Liga no gana fuera desde el 3 de octubre en Albacete",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 03/10 Albacete 1-3 Eibar; desde entonces, tres derrotas y un empate fuera"
+    },
+    {
+      "texto": "Después perdió sus visitas al Oviedo, al Córdoba y al Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/10 Oviedo 3-1, 24/10 Córdoba 2-0, 22/11 Girona 2-1"
+    },
+    {
+      "texto": "El sábado empató en Sabadell (0-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 (sábado) Sabadell 0-0 Eibar"
+    },
+    {
+      "texto": "donde pasó muchos minutos defendiendo cerca de su área",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (Aranbarri: «hasta el descanso ellos nos han empujado mucho, ha habido muchas situaciones en donde hemos tenido que defender bloque bajo»); eiberri.eus: desde el min. 20 el Sabadell lo encerró en su campo; 37 % de posesión y 10 córners en contra"
+    },
+    {
+      "texto": "El día 2 cayó eliminado de la Copa ante el Sant Andreu (3-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa, segunda ronda, Sant Andreu 3-0 Eibar; Mundo Deportivo 02/12"
+    },
+    {
+      "texto": "Bernat, que se perdió el partido de Sabadell, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE 04/12 (infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/): «Gift, Bernat e Imanol […] siguen sin recuperarse del todo de sus respectivas lesiones»; Onda Vasca 04/11: rotura en el isquiotibial derecho; base de datos: no juega desde el 31/10. Sin lista del Eibar para el miércoles: mirar la convocatoria cuando salga"
+    },
+    {
+      "texto": "También lo son [duda] Gift y García de Albéniz",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE 04/12 (la misma frase: los tres, sin recuperarse del todo y bajas en Sabadell); Onda Vasca 04/11: Imanol, rotura en el sóleo; base de datos: Gift no juega desde el 24/10 e Imanol desde el 31/10. Sin lista para el miércoles: mirar la convocatoria cuando salga"
+    },
+    {
+      "texto": "[El Eibar] Concede más de 14 remates por partido, de lo más alto de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 14,2 tiros (15,6 en los últimos partidos, «muy alto»); con la base de datos de la temporada salen 16,1, la segunda cifra más alta de los 22 equipos"
+    },
+    {
+      "texto": "El Castellón apenas deja tirar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 7,1 tiros por partido (8,1 en los últimos, «muy bajo»); base de datos: 8,7, el que menos de la categoría"
+    },
+    {
+      "texto": "tiene en Camara, con 2,8 remates por 90 minutos, a su delantero más insistente",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Ousmane Camara 2,8 tiros/90, el primero del Castellón (Jakobsen 2,3). Es una cifra ponderada con más de una temporada; solo con esta sale 3,2, que no cambia el sentido"
+    },
+    {
+      "texto": "El Castellón promedia un 60 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión 60 %; base de datos de la temporada: 60,8 %"
+    },
+    {
+      "texto": "El Eibar tuvo el 37 % en Sabadell y se llevó un punto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 05/12 posesión 63,0 / 37,0; resultado 0-0"
+    },
+    {
+      "texto": "El Eibar concede más de seis [córners] por partido y fuerza menos de cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 6,4 córners y saca 3,5; base de datos de la temporada: 6,0-6,1 en contra y 3,4 a favor"
+    },
+    {
+      "texto": "Si marca primero el Castellón, lo que pasa en seis de cada diez casos, gana siete de cada diez veces. El Eibar solo empata o remonta en una de cada cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Castellón 61 %; gana 7 de cada 10; el Eibar empata o remonta el 26 %"
+    },
+    {
+      "texto": "Si marca primero el Eibar, el Castellón aprieta por detrás y empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Castellón empata o remonta en el 56 % de los casos y genera un 21 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "El modelo da un 53 % a la victoria local, un 24 % al empate y un 23 % al Eibar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 53 % / 24 % / 23 %"
+    },
+    {
+      "texto": "Si al descanso el Eibar lleva tres remates o menos, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Señal de seguimiento, no un hecho"
+    },
+    {
+      "texto": "El Castellón jugó el domingo un partido de mucha tensión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; el partido (06/12, domingo, contra el líder) sí consta"
+    },
+    {
+      "texto": "y tiene un día menos de recuperación que el Eibar",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, calendario: 3,2 días de descanso el Castellón (jugó el 06/12) y 4,2 el Eibar (jugó el 05/12)"
+    },
+    {
+      "texto": "Si Pablo Hernández rota, el dominio será menos claro",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores del paquete: Pablo Hernández (AS 05/12). Lo de rotar es una hipótesis, no un hecho"
+    },
+    {
+      "texto": "En agosto [el Eibar] ganó en Andorra con el 22 % de la pelota y cuatro remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 30/08 Andorra 0-1 Eibar, posesión 78,3 / 21,7, tiros 28 / 4"
+    },
+    {
+      "texto": "Un partido cerrado y un gol aislado es justo lo que le conviene",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-8 (posesión ≥ 56, tiros local ≥ 14, tiros visitante ≤ 11, córners local ≥ 5, córners visitante ≤ 3, goles local ≥ 1, goles visitante ≤ 1, gana el Castellón)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; no se apoyan en bajas. Las confianzas coinciden con el dossier (80, 69, 70, 71, 62, 81, 73 y 53 %)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 42 afirmaciones: 37 ok y 5 opinión; ninguna falsa ni sin fuente. Las dos frases cambiadas están bien (la amarilla de Alberto del domingo la confirma la ficha de EFE; Pablo Santiago, duda por el golpe, VAVEL 05/12), el punto «Alberto» ya no está y el resto del texto y de los hechos del paquete es el mismo de la primera vuelta. Nada que corregir. Queda por mirar cuando salgan: la resolución del Comité sobre Alberto y las listas de los dos equipos.",
+  "match_id": "2026-27_Castellón_Eibar",
+  "clase": "previa",
+  "huella": "a33ce1cb21a57648dfc657cb76707999c1e7d4f54d096a213e6cd874811da3ac",
+  "hecha": "2026-12-07T09:46:59.773281+00:00"
+}

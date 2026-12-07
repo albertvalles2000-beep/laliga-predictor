@@ -1,0 +1,273 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido cerrado y de pocos goles, con el balón repartido y algo más del lado del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 al 38 %, goles_total media 2,3; guion: posesión esperada del Espanyol ~52 %"
+    },
+    {
+      "texto": "El Celta aprieta arriba y al Espanyol le cuesta salir jugando",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura sobre el cruce del dossier (83 % de faltas en campo rival). Ojo: el mismo dossier da al Celta un PPDA de 16,0 («muy alto», es decir, presiona poco); no es un hecho que comprobar"
+    },
+    {
+      "texto": "Los gallegos apenas centran ni rematan a balón parado, que es por donde más concede el equipo de Sarabia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Celta centros 12,1 (muy bajo), tiros a balón parado 0,9 (muy bajo); Espanyol concede 2,4 cabezazos (alto) y 1,9 tiros a balón parado (alto)"
+    },
+    {
+      "texto": "El Espanyol buscará a Roberto con centros",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si marca primero el Espanyol, gana siete de cada diez veces, y si lo marca el Celta, seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «el Espanyol gana 7 de cada 10 veces», «el Celta gana 6 de cada 10 veces»"
+    },
+    {
+      "texto": "El Espanyol tiene 17 puntos en 15 jornadas",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete, clasificación oficial: Espanyol 14.º, 17 pts en 15"
+    },
+    {
+      "texto": "No ha perdido en los cinco partidos de Liga que lleva con Eder Sarabia: dos victorias y tres empates, con cuatro porterías a cero",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete: Sarabia desde el 28/10; resultados de Liga 30/10 0-1 en Villarreal, 07/11 0-0 Deportivo, 20/11 0-1 en San Mamés, 30/11 0-0 Getafe, 04/12 2-2 en Vitoria"
+    },
+    {
+      "texto": "Empató en Vitoria (2-2) el viernes 4 y llega con diez días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Paquete: 04/12 Alavés 2-2 (el 4/12/2026 es viernes); dossier: dias_descanso 10"
+    },
+    {
+      "texto": "No gana en Cornellà en Liga desde la primera jornada",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (matches 2026-27): en casa 3-0 al Levante (J1, 16/08) y después 1-2 Madrid, 1-1 Sevilla, 1-3 Elche, 0-1 Atlético, 0-0 Deportivo, 0-0 Getafe"
+    },
+    {
+      "texto": "No ha marcado en sus tres últimos partidos allí",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete: en casa 17/10 0-1 Atlético, 07/11 0-0 Deportivo, 30/11 0-0 Getafe"
+    },
+    {
+      "texto": "No está El Hilali, sancionado por la roja de Mendizorroza",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 04/12 (roja directa en el 94', «al menos un encuentro») y 05/12 («cumplirá sanción»); página de sancionados de FútbolFantasy para la J16: Omar El Hilali, roja directa. Baja registrada en el paquete. Falta la resolución de Disciplina, pero ninguna fuente habla de recurso"
+    },
+    {
+      "texto": "El Hilali había sido titular en sus 14 partidos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (player_stats 2026-27): 14 partidos de Liga, 14 de titular (se perdió la J7 por su otra roja)"
+    },
+    {
+      "texto": "Moscardo y Cala se han roto el ligamento cruzado y no volverán esta temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (comunicado del club: rotura del cruzado anterior de la rodilla derecha de Moscardo, se pierde lo que resta de temporada); Mundo Deportivo 06/12 (Calatrava y Moscardo dicen adiós a la temporada por rotura del cruzado). Bajas registradas en el paquete"
+    },
+    {
+      "texto": "Hinojo, que no viajó a Vitoria, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 04/12 («Roger Hinojo, que ni ha viajado a Vitoria»); FútbolFantasy 05/12 (Sarabia sigue pendiente de Hinojo, ausente de la convocatoria) y su lista de lesionados a 07/12 (molestias sin determinar, duda para la J16). Aún no hay lista del club para este partido; ningún medio da el motivo de la ausencia"
+    },
+    {
+      "texto": "Edu Expósito está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Paquete, sanciones calculadas: Edu Expósito (4); página de apercibidos de FútbolFantasy J16 (07/12): Edu Expósito, 1.er ciclo J15 J10 J7 J2"
+    },
+    {
+      "texto": "El Celta suma 13 puntos, en la zona baja",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Paquete, clasificación oficial: Celta 16.º, 13 pts en 15; 18.º Levante 12 (un punto sobre el descenso)"
+    },
+    {
+      "texto": "Ha perdido sus tres últimos partidos de Liga, ante el Madrid, el Villarreal y el Barça (4-1 en el Camp Nou)",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete: 21/11 1-2 en el Bernabéu, 29/11 1-2 Villarreal, 05/12 1-4 en Barcelona; Marca 04/12 y 06/12 sitúan el partido en el Camp Nou"
+    },
+    {
+      "texto": "Lleva seis sin ganar en el campeonato",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto y paquete: última victoria de Liga el 18/10 (2-1 al Alavés); después 0-0 Betis, 0-3 Rayo, 0-0 Levante, 1-2 Madrid, 1-2 Villarreal, 1-4 Barcelona"
+    },
+    {
+      "texto": "El miércoles 2 cayó en la Copa en Arosa (0-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: 02/12 Copa, segunda ronda, fuera ante Arosa 0-1 (el 2/12/2026 es miércoles)"
+    },
+    {
+      "texto": "Fuera de casa aún no ha ganado en esta Liga, con cuatro empates y tres derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (matches 2026-27): fuera 0-0 Valencia, 0-0 Real Sociedad, 1-1 Getafe, 0-0 Elche, 0-3 Rayo, 1-2 Madrid, 1-4 Barcelona; paquete: 4 puntos fuera"
+    },
+    {
+      "texto": "El jueves 10 visita al Marsella en la Europa League y cuatro días después viaja a Cornellà",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Paquete, próximos partidos: Thu 10/12 18:45 Europa League Marseille - Celta Vigo; Mon 14/12 21:00 Espanyol - Celta"
+    },
+    {
+      "texto": "En Marsella se juega seguir en el torneo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Marca 06/12 (Javi Galán): ante el Olympique de Marsella «se juegan las opciones para continuar en el torneo continental más allá de enero»"
+    },
+    {
+      "texto": "Miguel Román y Hugo González, que no estuvieron en Barcelona, son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 04/12: baja por lesión los dos para el Camp Nou y se espera que entrenen con normalidad con el grupo la semana siguiente; lista de lesionados de FútbolFantasy a 07/12: ambos «duda para la jornada 16». Aún no hay lista del club para este partido"
+    },
+    {
+      "texto": "Marcos Alonso y Javi Rueda están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Paquete, sanciones calculadas: Marcos Alonso (4), Javi Rueda (4); página de apercibidos de FútbolFantasy J16 (07/12): los dos en 1.er ciclo con cuatro amarillas"
+    },
+    {
+      "texto": "El Celta hace el 83 % de sus faltas en campo rival, señal de que presiona arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 83 % (muy alto) y cruce «El Celta presiona arriba». La cifra es correcta; la inferencia es lectura (el PPDA del Celta, 16,0, apunta a poca presión)"
+    },
+    {
+      "texto": "El Espanyol acierta el 80 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: precisión de pase 80 % (81 % en la media de temporada)"
+    },
+    {
+      "texto": "(La precisión de pase del Espanyol está) algo por debajo de la media de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Frase cambiada en la segunda vuelta. Dossier, perfil del Espanyol: precisión de pase 80 %, nivel «medio» (en torno al percentil 30); base de datos (team_box 2026-27): Espanyol 81,5 %, sexto por abajo de 20, con una media de la liga del 84 %"
+    },
+    {
+      "texto": "El Celta es de los equipos que menos centran, 12 veces por partido, y remata a balón parado menos de una vez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 12,1 (muy bajo; 12,4 en temporada, segundo que menos centra); tiros a balón parado 0,9 (muy bajo)"
+    },
+    {
+      "texto": "El Espanyol concede sobre todo por ahí, con 2,4 cabezazos y 1,9 remates a balón parado en contra por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto); tiros a balón parado que concede 1,9 (alto); el resto de lo que concede está en medio o bajo"
+    },
+    {
+      "texto": "El Celta saca el 41 % de sus tiros desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 41 % (alto)"
+    },
+    {
+      "texto": "Roberto ha marcado 8 de los 16 goles del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS 07/12 («un Roberto Fernández que suma ya ocho goles»); paquete: goles del Espanyol 16-16; base de datos (player_stats): 8 goles en 15 partidos"
+    },
+    {
+      "texto": "Una de cada cuatro ocasiones pericas nace de un centro y se esperan entre dos y tres remates de cabeza locales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 24 % (alto); tiros_cabeza_local media 2,6"
+    },
+    {
+      "texto": "Si marca primero el Espanyol (49 %), se echa atrás y genera un 27 % menos de peligro. El Celta aprieta más por detrás, pero solo empata o remonta una de cada tres veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Espanyol 49 %; 27 % menos de peligro; el Celta empata o remonta en el 33 % y genera un 18 % más cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Celta (41 %), el partido se abre. Empata o remonta (el Espanyol) en el 40 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Celta 41 %; el Espanyol empata o remonta en el 40 %"
+    },
+    {
+      "texto": "El Espanyol, cuando pierde, dobla sus remates y pasa de 20 por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: tiros por 90 ganando 6,7, empatando 9,8, perdiendo 20,1"
+    },
+    {
+      "texto": "El 0-0 final tiene un 10 %. En el 29 % de las simulaciones el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 10 %; 29 % de las simulaciones sin gol hasta la segunda parte"
+    },
+    {
+      "texto": "Qué vigilar: dónde hace el Celta sus faltas; si roba arriba en la primera media hora el partido va por su lado, si el Espanyol supera la presión y pone centros manda el local",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (dossier, qué vigilar: faltas del Celta en campo rival)"
+    },
+    {
+      "texto": "El Celta juega el jueves (en Marsella) y no se sabe con qué once saldrá; si Giráldez guarda titulares o los gasta en Europa, el partido cambia",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Paquete: 10/12 Marseille - Celta; entrenador Claudio Giráldez, confirmado por la prensa (Marca 05/12). El resto es lectura"
+    },
+    {
+      "texto": "Sarabia hizo siete cambios en Vitoria y jugó con tres centrales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 04/12: «hasta 7 cambios» respecto al once del Getafe, con Omar, Riedel y Drkusic atrás; base de datos: siete titulares nuevos y formación 3-5-2"
+    },
+    {
+      "texto": "Sin El Hilali tiene que rehacer la derecha de la defensa",
+      "tipo": "once",
+      "estado": "opinion",
+      "fuente": "Lectura; El Hilali ha jugado de lateral o central derecho casi siempre (base de datos) y FútbolFantasy 05/12 dice que Sarabia debe buscarle sustituto"
+    },
+    {
+      "texto": "El Espanyol tuvo el 64 % y el 70 % en sus dos partidos en casa con Sarabia, ante rivales que se lo cedieron",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (matches, posesión local): 07/11 Deportivo 63,8 %; 30/11 Getafe 70,1 %. «Que se lo cedieron» es lectura"
+    },
+    {
+      "texto": "El Celta también lo quiere y pasó del 58 % en sus dos últimos partidos en Balaídos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos del proyecto (matches, posesión local): 08/11 Levante 58,7 %; 29/11 Villarreal 59,1 %. «También lo quiere» es lectura (su media es del 47-48 %)"
+    },
+    {
+      "texto": "El Espanyol ha encajado 8,3 goles menos de lo que valían las ocasiones rivales en sus últimos 19 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG en sus 19 partidos con narración, encajados −8,3; base de datos (lectura_tm): 20 goles encajados con 28,3 de xG en contra en los últimos 19"
+    },
+    {
+      "texto": "Tesis 1 a 8 (posesión ≥ 46 %, cabezazos locales ≥ 2, balón parado visitante ≤ 1, cabezazos visitantes ≤ 1, goles ≤ 2, goles del Celta ≤ 1, tiros locales ≥ 11, tarjetas ≥ 4)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; los datos en que se apoyan cuadran con el dossier (posesión media 51,5; cabeza local 2,6; balón parado visitante ≥2 39 %; cabeza visitante ≥2 41 %; goles_total ≥3 39 %; goles_visitante ≥2 29 %; tiros_local ≥11 68 %; tarjetas_total ≥4 74 %)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 44 afirmaciones revisadas, 39 ok y 5 de opinión; nada que corregir. La frase cambiada («algo por debajo de la media de la liga») cuadra con el dossier y con los datos, y el resto del texto es idéntico al ya comprobado. Bajas, dudas, sanciones y apercibidos, confirmados con prensa.",
+  "match_id": "2026-27_Espanyol_CeltadeVigo",
+  "clase": "previa",
+  "huella": "1eac08ae94a72a52463656a52138685b454d57ba55955c881390697b2bceb216",
+  "hecha": "2026-12-07T09:48:10.592319+00:00"
+}

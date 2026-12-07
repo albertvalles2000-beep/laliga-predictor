@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 41% / 26% / 33% · solo modelo (sin cuotas): 40% / 26% / 35%
+- 1X2 final: 40% / 26% / 34% · solo modelo (sin cuotas): 40% / 26% / 35%
 - +2,5: 48% · ambos marcan: 56%
-- Córners esperados [5.469825841823428, 4.991232632049086] · tarjetas [2.320764726969878, 2.396051934180296] · faltas totales 25.438655095431685 · tiros [14.307586149475705, 12.776167976530862]
+- Córners esperados [5.469825841823428, 4.991232632049086] · tarjetas [2.320764726969878, 2.396051934180296] · faltas totales 25.549778891711796 · tiros [14.307586149475705, 12.702172594687658]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -42,23 +42,23 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,6/13,1, empatando 15,5/9,3, perdiendo 14,5/8,8
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −4,5, encajados +6,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Defensa organizada] El Rayo presiona arriba: el 81 % de sus faltas las hace en campo rival. Y al Athletic le cuesta sacar el balón jugado: acierta el 84 % de sus pases, de lo más bajo de la liga. (fuerza 0,61)
-- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Rayo le cuesta sacar el balón jugado: acierta el 82 % de sus pases, de lo más bajo de la liga. (fuerza 0,61)
+- [Defensa organizada] El Rayo presiona arriba: el 81 % de sus faltas las hace en campo rival. El Athletic acierta el 84 % de sus pases. (fuerza 0,61)
+- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. El Rayo acierta el 82 % de sus pases. (fuerza 0,61)
 - [Ataque organizado] El Athletic debería rematar de cabeza más de lo normal: unos 2,2, cuando lo habitual para el visitante es 1,8. Remata 3,0 veces por partido y el Rayo concede 2,4. (fuerza 0,60)
 ### Guion
-- Arranque: posesión esperada de Rayo Vallecano ~50 %; tiros esperados Rayo Vallecano 14,4 · Athletic Club 13,1.
-- Marca primero el Rayo (50 %): Tendría mucho ganado (el Rayo gana 7 de cada 10 veces), pero el Athletic empata o remonta en el 34 % de los casos. El Athletic aprieta cuando pierde: un 21 % más de peligro.
-- Marca primero el Athletic (42 %): Tendría mucho ganado (el Athletic gana 6 de cada 10 veces), pero el Rayo empata o remonta en el 44 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.
+- Arranque: posesión esperada de Rayo Vallecano ~50 %; tiros esperados Rayo Vallecano 14,4 · Athletic Club 13,0.
+- Marca primero el Rayo (49 %): Tendría mucho ganado (el Rayo gana 6 de cada 10 veces), pero el Athletic empata o remonta en el 35 % de los casos. El Athletic aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Athletic (43 %): Tendría mucho ganado (el Athletic gana 6 de cada 10 veces), pero el Rayo empata o remonta en el 43 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.
 - Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Rayo en campo rival; Faltas del Athletic en campo rival; Remates de cabeza del Athletic: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Rayo Vallecano: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 58 % · ≥3: 34 % | tiros_balon_parado_local: media 2,0 · ≥1: 83 % · ≥2: 56 % · ≥3: 31 % | tiros_contraataque_local: media 0,7 · ≥1: 53 % · ≥2: 17 % · ≥3: 4 % | corners_local: media 5,5 · ≥3: 86 % · ≥5: 59 % · ≥7: 33 % | tiros_local: media 14,4 · ≥12: 69 % · ≥14: 53 % · ≥16: 39 % | xg_local: 1,39
-- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_visitante: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 % | xg_visitante: 1,42
+- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 % | xg_visitante: 1,42
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Rayo Vallecano': '4-2-3-1', 'Athletic Club': '4-2-3-1'}
 - Rayo Vallecano: Florian Lejeune (CD-R), Unai López (LM), Jorge de Frutos (AM-R), Pathé Ciss (CD-L), Andrei Ratiu (RB), Emil Audero (G), Sergio Camello (F), Adrià Pedrosa (LB), Álvaro García (AM-L), Pedro Díaz (AM), Isi Palazón (F)
-- Athletic Club: Unai Simón (G), Iñaki Williams (F), Yuri Berchiche (LB), Aymeric Laporte (CD-L), Álex Berenguer (AM-R), Nico Williams (AM-L), Hugo Rincón (RB), Oihan Sancet (AM), Peio Canales (RM), Aitor Paredes (CD-R), Iñigo Ruiz de Galarreta (RM)
+- Athletic Club: Unai Simón (G), Iñaki Williams (F), Yuri Berchiche (LB), Aymeric Laporte (CD-L), Álex Berenguer (AM-R), Nico Williams (AM-L), Hugo Rincón (RB), Beñat Gerenabarrena (LM), Oihan Sancet (AM), Peio Canales (RM), Aitor Paredes (CD-R)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
@@ -77,39 +77,39 @@
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Rayo Vallecano · sancionados: ninguno · apercibidos: Unai López (4 am.)
-- Athletic Club · sancionados: Beñat Gerenabarrena (ciclo de amarillas (5.ª), titular 80% de los últimos 10) · apercibidos: ninguno relevante
+- Athletic Club · sancionados: ninguno · apercibidos: Beñat Gerenabarrena (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Athletic Club por banda R: Álex Berenguer 1.4 rec, Peio Canales 1.2 rec, Iñigo Ruiz de Galarreta 1.6 rec  VS  Unai López 1.6 com / 0.33 am, Adrià Pedrosa 1.2 com / 0.22 am (riesgo tarjeta 2.246)
-- Atacan Rayo Vallecano por banda L: Unai López 1.0 rec, Álvaro García 0.7 rec  VS  Hugo Rincón 1.5 com / 0.22 am, Peio Canales 1.1 com / 0.08 am, Iñigo Ruiz de Galarreta 2.2 com / 0.39 am (riesgo tarjeta 1.197)
-- Atacan Rayo Vallecano por banda R: Jorge de Frutos 1.4 rec  VS  Yuri Berchiche 0.9 com / 0.22 am (riesgo tarjeta 0.31)
-- Atacan Athletic Club por banda L: Nico Williams 1.5 rec  VS  Andrei Ratiu 0.7 com / 0.18 am (riesgo tarjeta 0.276)
+- Atacan Athletic Club por banda R: Álex Berenguer 1.4 rec, Peio Canales 1.2 rec  VS  Unai López 1.6 com / 0.33 am, Adrià Pedrosa 1.2 com / 0.22 am (riesgo tarjeta 1.379)
+- Atacan Rayo Vallecano por banda R: Jorge de Frutos 1.4 rec  VS  Yuri Berchiche 0.9 com / 0.22 am, Beñat Gerenabarrena 2.0 com / 0.45 am (riesgo tarjeta 0.938)
+- Atacan Athletic Club por banda L: Nico Williams 1.5 rec, Beñat Gerenabarrena 1.6 rec  VS  Andrei Ratiu 0.7 com / 0.18 am (riesgo tarjeta 0.576)
+- Atacan Rayo Vallecano por banda L: Unai López 1.0 rec, Álvaro García 0.7 rec  VS  Hugo Rincón 1.5 com / 0.22 am, Peio Canales 1.1 com / 0.08 am (riesgo tarjeta 0.53)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
 - Rayo Vallecano · amenaza: Sergio Camello (2.7 tiros/90, 0.40 goles/90), Jorge de Frutos (2.0 tiros/90, 0.29 goles/90), Isi Palazón (2.3 tiros/90, 0.15 goles/90) · provocan faltas: Isi Palazón (2.2 faltas recibidas/90), Jorge de Frutos (1.4 faltas recibidas/90) · tarjetas: Pathé Ciss (0.42 amarillas/90), Unai López (0.33 amarillas/90), Isi Palazón (0.25 amarillas/90)
-- Athletic Club · amenaza: Nico Williams (2.5 tiros/90, 0.26 goles/90), Iñaki Williams (2.5 tiros/90, 0.24 goles/90), Oihan Sancet (2.2 tiros/90, 0.32 goles/90) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Iñigo Ruiz de Galarreta (1.6 faltas recibidas/90) · tarjetas: Iñigo Ruiz de Galarreta (0.39 amarillas/90), Yuri Berchiche (0.22 amarillas/90), Hugo Rincón (0.22 amarillas/90)
+- Athletic Club · amenaza: Nico Williams (2.5 tiros/90, 0.26 goles/90), Iñaki Williams (2.5 tiros/90, 0.24 goles/90), Oihan Sancet (2.2 tiros/90, 0.32 goles/90) · provocan faltas: Hugo Rincón (2.3 faltas recibidas/90), Beñat Gerenabarrena (1.6 faltas recibidas/90) · tarjetas: Beñat Gerenabarrena (0.45 amarillas/90), Yuri Berchiche (0.22 amarillas/90), Hugo Rincón (0.22 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.4 · ≥1: 74% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.3 · ≥10: 86% · ≥12: 72% · ≥14: 54% · ≥16: 37% · ≥18: 23% · ≥20: 13%
-- tiros_visitante: media 12.8 · ≥8: 89% · ≥10: 76% · ≥12: 59% · ≥14: 41% · ≥16: 25% · ≥18: 14%
+- tiros_visitante: media 12.7 · ≥8: 89% · ≥10: 76% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%
 - tiros_puerta_local: media 5.2 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 42% · ≥7: 27% · ≥8: 16%
-- tiros_puerta_visitante: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 32% · ≥7: 19%
+- tiros_puerta_visitante: media 4.5 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 46% · ≥6: 30% · ≥7: 17%
 - corners_local: media 5.5 · ≥3: 88% · ≥4: 75% · ≥5: 61% · ≥6: 45% · ≥7: 32% · ≥8: 21%
 - corners_visitante: media 5.0 · ≥2: 93% · ≥3: 83% · ≥4: 69% · ≥5: 53% · ≥6: 38% · ≥7: 26%
 - corners_total: media 10.5 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 36% · ≥13: 27%
 - tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
 - tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
 - tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 33% · ≥7: 20%
-- faltas_total: media 25.4 · ≥21: 81% · ≥23: 69% · ≥25: 55% · ≥27: 41% · ≥29: 28% · ≥31: 18%
+- faltas_total: media 25.5 · ≥21: 82% · ≥23: 70% · ≥25: 56% · ≥27: 42% · ≥29: 29% · ≥31: 18%
 - posesion_local: media 50.1 · ≥40: 90% · ≥45: 75% · ≥50: 53% · ≥55: 30% · ≥60: 13% · ≥65: 4%
 - ambos_marcan: 56%
-- resultado: 1 41% · X 26% · 2 33%
+- resultado: 1 40% · X 26% · 2 34%
 
 ## Cara a cara
 - 2024-05-25 Rayo Vallecano 0-1 Athletic Club | 2024-12-01 Rayo Vallecano 1-2 Athletic Club | 2025-04-13 Athletic Club 3-1 Rayo Vallecano | 2025-08-25 Athletic Club 1-0 Rayo Vallecano | 2026-02-28 Rayo Vallecano 1-1 Athletic Club | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

@@ -5,12 +5,29 @@ roja (directa o por doble amarilla) = al menos 1 partido; las dos amarillas de u
 cuentan para el ciclo. Se considera sancionado para el siguiente partido de liga quien cumplió el ciclo o
 vio roja en el ÚLTIMO partido de su equipo (si se lo perdió por otra causa, la sanción podría seguir
 pendiente: caso raro que no se modela). Apercibido: a una amarilla del siguiente ciclo.
+
+El recuento de ESPN no siempre coincide con las actas: el Comité anula tarjetas y a veces ESPN apunta una de más.
+Las diferencias comprobadas se guardan en data[/segunda]/tarjetas_correcciones.json, una por línea, con el partido,
+el ajuste (-1 quita una amarilla, +1 la añade), el motivo y la fuente; sin fuente no se apunta ninguna.
 """
 from __future__ import annotations
 
+import json
+
 import pandas as pd
 
-from . import db
+from . import config, db
+
+CORR = config.DATA_DIR / "tarjetas_correcciones.json"
+
+
+def correcciones() -> list[dict]:
+    """[{"equipo", "jugador", "fecha" (AAAA-MM-DD del partido), "ajuste", "motivo", "fuente"}]"""
+    try:
+        d = json.loads(CORR.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return []
+    return [c for c in d if isinstance(c, dict) and c.get("jugador") and c.get("fecha") and c.get("fuente")]
 
 
 def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) -> dict:
@@ -27,6 +44,11 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
     p = p.sort_values("date")
     y, r = p.yellowCards.fillna(0), p.redCards.fillna(0)
     p = p.assign(am=y.where(r == 0, 0), roja=(r > 0).astype(int))   # doble amarilla: no cuenta para el ciclo
+    dia = p.date.astype(str).str[:10]
+    for c in correcciones():                                        # tarjetas anuladas o mal apuntadas, con fuente
+        m = (p.team == c.get("equipo")) & (p.player == c["jugador"]) & (dia == str(c["fecha"])[:10])
+        if m.any():
+            p.loc[m, "am"] = (p.loc[m, "am"] + int(c.get("ajuste", -1))).clip(lower=0)
     p["acum"] = p.groupby(["team", "player"]).am.cumsum()
     out = {}
     for team, g in p.groupby("team"):

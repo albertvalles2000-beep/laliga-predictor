@@ -1,0 +1,18 @@
+[
+ {
+  "equipo": "Athletic Club",
+  "jugador": "Beñat Gerenabarrena",
+  "fecha": "2026-08-30",
+  "ajuste": -1,
+  "motivo": "El Comité de Disciplina anuló la amarilla que vio ante el Celta: no computa en su expediente",
+  "fuente": "https://www.futbolfantasy.com/laliga/noticias/150416-el-comite-retira-la-amarilla-que-gerenabarrena-vio-ante-el-celta"
+ },
+ {
+  "equipo": "Sevilla",
+  "jugador": "Andrés Castrín",
+  "fecha": "2026-11-01",
+  "ajuste": -1,
+  "motivo": "La ficha oficial de LaLiga le da 3 amarillas; la de Getafe (minuto 77) solo consta en ESPN",
+  "fuente": "https://www.laliga.com/jugador/castrin"
+ }
+]

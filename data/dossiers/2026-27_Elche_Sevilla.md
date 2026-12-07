@@ -70,7 +70,7 @@
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Elche · sancionados: ninguno · apercibidos: Gonzalo Villar (4 am.), Federico Redondo (4 am.)
-- Sevilla · sancionados: ninguno · apercibidos: Juan Iglesias (4 am.), Lucien Agoumé (4 am.), Andrés Castrín (4 am.)
+- Sevilla · sancionados: ninguno · apercibidos: Juan Iglesias (4 am.), Lucien Agoumé (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Elche por banda R: Gonzalo Villar 2.8 rec, Lucas Cepeda 1.9 rec  VS  Lucien Agoumé 1.9 com / 0.32 am, Gabriel Suazo 1.5 com / 0.25 am (riesgo tarjeta 2.696)

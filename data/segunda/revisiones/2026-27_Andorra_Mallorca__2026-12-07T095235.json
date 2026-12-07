@@ -1,0 +1,284 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Andorra rematará más y el Mallorca defenderá mejor",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El equipo de Manso suele mandar con la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: posesión del Andorra 54 % (media de la liga 49 %); Carles Manso figura como entrenador en Hechos de referencia"
+    },
+    {
+      "texto": "el sábado ganó al Oviedo cediéndosela",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN (base del proyecto, team_box): Andorra 38,4 % de posesión el 05/12 ante el Oviedo; el 05/12/2026 fue sábado"
+    },
+    {
+      "texto": "El Mallorca lleva tres porterías a cero seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21/11 0-0 en Tenerife, 29/11 0-0 ante el Castellón, 06/12 0-1 en Vigo (antes, 3-3 con el Córdoba)"
+    },
+    {
+      "texto": "se mueve bien en partidos de pocos goles",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "El que marque primero tendrá mucho ganado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, Guion: quien marca primero gana 6-7 de cada 10"
+    },
+    {
+      "texto": "El Andorra está en puestos de descenso, con 14 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Andorra 21.º de 22 con 14 pts en 16"
+    },
+    {
+      "texto": "El sábado ganó al Oviedo (1-0) con un gol de Hugo López",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Andorra 1-0 Real Oviedo; gol de Hugo López en el 23' (ESPN, AS y Mundo Deportivo 05/12)"
+    },
+    {
+      "texto": "cortó una racha de seis jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: tras el 1-0 al Castellón (11/10), Girona P, Burgos P, Tenerife E, Almería P, Leganés P, Las Palmas P; Mundo Deportivo 05/12: «Seis jornadas después, el Andorra volvió a sumar de tres en tres»"
+    },
+    {
+      "texto": "Manso cambió el dibujo a un 4-2-3-1",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12 (https://www.mundodeportivo.com/futbol/andorra/20261205/1004259616/andorra-resucita-costa-oviedo-raul.html): «Manso apostó por un 4-2-3-1»; dibujo habitual 4-3-3 (dossier). ESPN lo anota como 4-4-1-1"
+    },
+    {
+      "texto": "el equipo dejó su portería a cero en Liga por primera vez desde que ganó al Castellón en octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: desde el 1-0 al Castellón (11/10) encajó en los seis partidos de Liga siguientes hasta el 1-0 al Oviedo; Mundo Deportivo 05/12: «la primera portería a cero desde la victoria ante el Castellón». Frase cambiada en la segunda ronda (añadido «en Liga»; el 0-3 al Varea del 29/10 fue en Copa)"
+    },
+    {
+      "texto": "También sigue vivo en la Copa, después de ganar en Ponferrada en la prórroga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa, Ponferradina 1-2 Andorra con goles en el 92', 99' y 113'; próximos partidos: 16/12 Copa Andorra - Tenerife"
+    },
+    {
+      "texto": "No están Le Normand, con una rotura del ligamento cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: Fondo Segunda 24/11 («Rotura del ligamento cruzado de la rodilla», hasta febrero de 2027); Bon Dia 06/12 (https://bondia.ad/esports/l-fc-andorra-se-situa-a-dos-punts-de-la-permanencia): sigue de baja por lesión para recibir al Mallorca"
+    },
+    {
+      "texto": "ni el portero Owono, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: Libertad Digital 13/11 (12 partidos del Comité de Disciplina; no vuelve hasta febrero); Bon Dia 06/12 mantiene la sanción para el miércoles. Roja el 02/11 en Tenerife y solo ha cumplido cuatro partidos"
+    },
+    {
+      "texto": "El Mallorca tiene 28 puntos y pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Mallorca 6.º con 28 pts en 16 (último puesto de playoff)"
+    },
+    {
+      "texto": "El domingo ganó en Vigo al Celta B (0-1) con un gol de Valjent",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Celta B 0-1 Mallorca; gol de Valjent en el 65' (ESPN, AS 06/12)"
+    },
+    {
+      "texto": "Fue su primera victoria en Liga en más de un mes",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: la anterior victoria de Liga fue el 02/11 (2-1 al Cádiz); AS 06/12: «después de más de un mes sin ganar»"
+    },
+    {
+      "texto": "le dio aire a Luis García, muy discutido",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 06/12 «Valjent le da oxígeno al Mallorca de Luis García» y «llega en la cuerda floja»; Mundo Deportivo 06/12 «salvó su primera 'final'»; Última Hora 06/12"
+    },
+    {
+      "texto": "Lleva siete salidas de Liga sin perder, cinco de ellas con empate",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "ESPN (base del proyecto): tras el 2-0 en Granada (24/08), fuera: Eldense 0-0, Real Sociedad B 0-1 G, Girona 0-0, Eibar 1-1, Leganés 1-1, Tenerife 0-0, Celta B 0-1 G; cuadra con los 11 puntos fuera de la clasificación calculada"
+    },
+    {
+      "texto": "Esta es su tercera salida en una semana: el día 2 cayó en la Copa ante el Rayo Majadahonda en los penaltis",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa en Majadahonda 1-1 (penaltis 3-4), 06/12 en Vigo, 09/12 en Andorra; COPE 01/12: «tres desplazamientos consecutivos»"
+    },
+    {
+      "texto": "Roca [sigue lesionado y fue baja en Vigo]",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (COPE 30/09: rotura importante en los isquiotibiales, cuatro o cinco meses); Última Hora 05/12 («tampoco está disponible») y 06/12 (https://www.ultimahora.es/deportes/real-mallorca/2026/12/06/2764675/celta-fortuna-real-mallorca.html: «Antoniu Roca, Manu Morlanes y Antonio Sánchez siguen siendo bajas»). Frase cambiada en la segunda ronda"
+    },
+    {
+      "texto": "Morlanes [sigue lesionado y fue baja en Vigo]",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Última Hora 06/12 (crónica de Vigo): «Antoniu Roca, Manu Morlanes y Antonio Sánchez siguen siendo bajas»; Última Hora 05/12 y COPE 01/12 y 02/12 lo dan entre los lesionados; no aparece en la alineación ni el banquillo de ESPN en Vigo. La frase ya no dice nada del miércoles. Frase cambiada en la segunda ronda"
+    },
+    {
+      "texto": "Antonio Sánchez [sigue lesionado y fue baja en Vigo]",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente en el paquete nuevo: Última Hora 18/11 (lesión muscular, «más de un mes» de baja); Última Hora 05/12: «continúa lesionado»; 06/12: «siguen siendo bajas». Frase cambiada en la segunda ronda"
+    },
+    {
+      "texto": "Puigmal vuelve tras cumplir sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del Comité de Disciplina del 01/12/2026, jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): un partido por doble amonestación ante el Castellón; lo cumplió en Vigo (Última Hora 05/12 y 06/12: baja «por sanción»). Que entre en la lista se sabrá el martes 8"
+    },
+    {
+      "texto": "Liso [está] a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia del paquete nuevo: apercibido con 4; LaLiga, estadística oficial del partido (https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-fc-andorra-rcd-mallorca-13): Liso 4 amarillas"
+    },
+    {
+      "texto": "Calatayud [está] a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia del paquete nuevo: apercibido con 4; LaLiga (misma página): Calatayud 4 amarillas; actas de la RFEF: amonestado en las jornadas 1, 2, 7 y 16. Frase cambiada en la segunda ronda (antes decía Raíllo, que tiene 3)"
+    },
+    {
+      "texto": "El Andorra remata unas 15 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,9 tiros por partido (ESPN, temporada: 15,6)"
+    },
+    {
+      "texto": "en casa no ha bajado de 13 en toda la Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN (base del proyecto), tiros en casa: 25, 28, 23, 13, 16, 20, 23 y 18"
+    },
+    {
+      "texto": "un equipo que ha encajado diez goles en 16 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Mallorca goles 19-10 en 16"
+    },
+    {
+      "texto": "Concede pocos remates, unos diez por partido, y aun así ha recibido 31 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 10,3 tiros; clasificación calculada: Andorra goles 21-31"
+    },
+    {
+      "texto": "Le hacen daño con poco",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Fuentes, con siete goles en Liga, es la mayor amenaza visitante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "LaLiga (página del partido): Fuentes 7 goles, máximo goleador del Mallorca; ESPN: 7 goles; dossier, Jugadores clave: primera amenaza del Mallorca"
+    },
+    {
+      "texto": "El Andorra promedia un 54 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: posesión 54 % (la media simple de toda la temporada en ESPN es más alta, 59 %; el sentido no cambia)"
+    },
+    {
+      "texto": "al Oviedo le ganó con el 38 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN (base del proyecto): 38,4 % el 05/12"
+    },
+    {
+      "texto": "Si Manso repite ese plan, la iniciativa pasará al Mallorca",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si marca primero el Mallorca, lo que pasa en la mitad de los casos, gana siete de cada diez veces. Con ventaja suele echarse atrás y el Andorra aprieta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: marca primero el Mallorca 50 %, gana 7 de cada 10, se echa atrás (29 % menos de peligro) y el Andorra aprieta (14 % más)"
+    },
+    {
+      "texto": "Si marca primero el Andorra, gana seis de cada diez veces, pero el Mallorca empata o remonta en cuatro de cada diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: el Andorra gana 6 de cada 10; el Mallorca empata o remonta en el 42 %"
+    },
+    {
+      "texto": "El modelo da un 41 % a la victoria del Mallorca, un 31 % a la del Andorra y un 28 % al empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 31 % / 28 % / 41 %"
+    },
+    {
+      "texto": "Lo más probable es un partido de dos goles o menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total ≥3 40 %, es decir, 60 % para dos o menos"
+    },
+    {
+      "texto": "Si al descanso el Andorra lleva seis remates o más y sigue el 0-0, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Si repite el bloque del sábado y cede el balón, el Andorra tendrá menos posesión de la prevista y el partido será más cerrado",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "Tres salidas en una semana, una con prórroga",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 en Majadahonda con goles en el 92' y el 117' y penaltis; 06/12 en Vigo; 09/12 en Andorra"
+    },
+    {
+      "texto": "Luis García ya retocó el once en Vigo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Última Hora 06/12: Raíllo empezó en el banquillo, Calatayud fue titular y volvió Alberto Moreno; alineaciones de ESPN del 29/11 y del 06/12"
+    },
+    {
+      "texto": "Al Andorra le marcan con muy pocos remates y al Mallorca le basta con pocas ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Andorra concede 10,3 tiros y ha recibido 31 goles en 16; eficacia del Mallorca 0,31 frente a 0,22"
+    },
+    {
+      "texto": "Un gol temprano de cualquiera de los dos cambia el guion",
+      "tipo": "otro",
+      "estado": "opinion"
+    },
+    {
+      "texto": "[el Andorra] bajó de esa cifra [46 % de posesión] en dos de sus tres últimos partidos de Liga en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN (base del proyecto): Oviedo 38,4 %, Leganés 44,7 %, Burgos 73,7 %"
+    },
+    {
+      "texto": "Tesis 1 y 3 a 7 (remates, córners, tiros a puerta, gol del Mallorca, como mucho dos goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con las probabilidades del dossier (76 %, 65 % aprox., 82 %, 68 %, 71 %, 60 %)"
+    }
+  ],
+  "resumen": "Segunda ronda: 38 afirmaciones de hecho comprobadas, todas ok, y 9 opiniones; ninguna falsa ni sin fuente. Las tres frases cambiadas (portería a cero «en Liga»; Roca, Morlanes y Antonio Sánchez lesionados y baja en Vigo; Liso y Calatayud apercibidos) cuadran con el paquete nuevo y con las fuentes, y el resto del texto es idéntico al de la primera ronda. No hay nada que corregir.",
+  "match_id": "2026-27_Andorra_Mallorca",
+  "clase": "previa",
+  "huella": "29f19348a7c265bacfaa265c38d569f489e254c1ea9563ee66bd550a63b12526",
+  "hecha": "2026-12-07T09:52:35.414096+00:00"
+}
