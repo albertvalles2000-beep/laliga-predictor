@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 74% / 15% / 11% · solo modelo (sin cuotas): 74% / 16% / 10%
-- +2,5: 76% · ambos marcan: 65%
-- Córners esperados [8.126832123814806, 3.7885310754935335] · tarjetas [1.8734835237153333, 2.1711132980719663] · faltas totales 23.62584314557339 · tiros [19.597058021120617, 12.584147230835098]
+- 1X2 final: 77% / 13% / 10% · solo modelo (sin cuotas): 74% / 16% / 10%
+- +2,5: 78% · ambos marcan: 65%
+- Córners esperados [8.126832123814806, 3.7885310754935335] · tarjetas [1.9386598469745566, 2.1711132980719663] · faltas totales 23.634292094792475 · tiros [19.544886016768974, 12.550281174536684]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -46,23 +46,23 @@
 - [Balón parado] El Betis debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,0 veces por partido a balón parado y el Racing concede 2,7. (fuerza 0,61)
 ### Guion
 - Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,7 · Racing 12,8.
-- Marca primero el Betis (75 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.
-- Marca primero el Racing (24 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 80 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.
-- Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 69 % de las simulaciones.
+- Marca primero el Betis (77 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.
+- Marca primero el Racing (22 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 83 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.
+- Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 70 % de las simulaciones.
 - Qué vigilar: Córners del Betis: 3 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 7,9 · ≥5: 82 % · ≥7: 61 % · ≥9: 39 % | tiros_local: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_local: 2,34
+- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 7,9 · ≥5: 82 % · ≥7: 61 % · ≥9: 39 % | tiros_local: media 19,7 · ≥17: 66 % · ≥19: 53 % · ≥21: 42 % | xg_local: 2,34
 - Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 % | xg_visitante: 1,57
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Betis': '4-2-3-1', 'Racing': '4-2-3-1'}
 - Real Betis: Álvaro Valles (G), Abde Ezzalzouli (AM-L), Natan (CD-L), Pablo Fornals (AM-R), Héctor Bellerín (RB), Marc Roca (LM), Isco (AM), Marc Bartra (CD-R), Fran García (LB), Antony (AM-R), Cucho Hernández (F)
-- Racing: Julen Agirrezabala (G), Iñigo Vicente (AM-L), Sergio Canales (AM), Iván Martín (LM), Yassir Zabiri (F), Pablo Ramon (RB), Matteo Prati (RM), Jorge Salinas (LB), Jeanuël Belocian (CD-L), Iker Luque (AM-R), Pedro Felipe  (CD-R)
+- Racing: Julen Agirrezabala (G), Iñigo Vicente (AM-L), Sergio Canales (AM), Iván Martín (LM), Yassir Zabiri (F), Matteo Prati (RM), Jorge Salinas (LB), Jeanuël Belocian (CD-L), Iker Luque (AM-R), Pedro Felipe  (CD-R), André Almeida (AM)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Betis: ninguna
-- Bajas registradas de Racing: ninguna
+- Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html)
+- Bajas registradas de Racing: Pablo Ramon (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Real Betis · sancionados: ninguno · apercibidos: ninguno relevante
@@ -70,35 +70,35 @@
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Real Betis por banda R: Pablo Fornals 1.1 rec, Antony 1.7 rec  VS  Iván Martín 1.0 com / 0.13 am, Jorge Salinas 1.2 com / 0.34 am (riesgo tarjeta 1.264)
-- Atacan Real Betis por banda L: Abde Ezzalzouli 2.1 rec, Marc Roca 1.0 rec  VS  Pablo Ramon 0.8 com / 0.31 am, Matteo Prati 1.2 com / 0.09 am (riesgo tarjeta 1.253)
 - Atacan Racing por banda R: Matteo Prati 1.0 rec, Iker Luque 1.3 rec  VS  Marc Roca 1.9 com / 0.19 am, Fran García 0.6 com / 0.06 am (riesgo tarjeta 0.587)
 - Atacan Racing por banda L: Iñigo Vicente 1.9 rec, Iván Martín 1.0 rec  VS  Héctor Bellerín 0.9 com / 0.14 am (riesgo tarjeta 0.399)
+- Atacan Real Betis por banda L: Abde Ezzalzouli 2.1 rec, Marc Roca 1.0 rec  VS  Matteo Prati 1.2 com / 0.09 am (riesgo tarjeta 0.279)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
 - Real Betis · amenaza: Antony (3.3 tiros/90, 0.26 goles/90), Cucho Hernández (2.8 tiros/90, 0.33 goles/90), Abde Ezzalzouli (2.6 tiros/90, 0.32 goles/90) · provocan faltas: Isco (2.6 faltas recibidas/90), Abde Ezzalzouli (2.1 faltas recibidas/90) · tarjetas: Isco (0.26 amarillas/90), Natan (0.22 amarillas/90), Marc Roca (0.19 amarillas/90)
-- Racing · amenaza: Yassir Zabiri (3.3 tiros/90, 0.78 goles/90), Iker Luque (2.5 tiros/90, 0.30 goles/90), Sergio Canales (1.8 tiros/90, 0.18 goles/90) · provocan faltas: Iñigo Vicente (1.9 faltas recibidas/90), Jorge Salinas (1.4 faltas recibidas/90) · tarjetas: Iker Luque (0.34 amarillas/90), Jorge Salinas (0.34 amarillas/90), Pablo Ramon (0.31 amarillas/90)
+- Racing · amenaza: Yassir Zabiri (3.3 tiros/90, 0.78 goles/90), Iker Luque (2.5 tiros/90, 0.30 goles/90), Sergio Canales (1.8 tiros/90, 0.18 goles/90) · provocan faltas: Iñigo Vicente (1.9 faltas recibidas/90), André Almeida (1.7 faltas recibidas/90) · tarjetas: Iker Luque (0.34 amarillas/90), Jorge Salinas (0.34 amarillas/90), Pedro Felipe  (0.31 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- goles_visitante: media 1.1 · ≥1: 65% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
-- goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- tiros_local: media 19.6 · ≥15: 82% · ≥17: 70% · ≥19: 55% · ≥21: 41% · ≥23: 28% · ≥25: 18%
-- tiros_visitante: media 12.6 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 39% · ≥16: 24% · ≥18: 13%
-- tiros_puerta_local: media 7.4 · ≥5: 85% · ≥6: 74% · ≥7: 60% · ≥8: 46% · ≥9: 33% · ≥10: 22%
-- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 40% · ≥6: 24% · ≥7: 13%
+- goles_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%
+- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 57% · ≥5: 38% · ≥6: 22% · ≥7: 11%
+- goles_1a_parte: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- tiros_local: media 19.5 · ≥15: 82% · ≥17: 69% · ≥19: 55% · ≥21: 41% · ≥23: 28% · ≥25: 18%
+- tiros_visitante: media 12.6 · ≥8: 88% · ≥10: 74% · ≥12: 57% · ≥14: 39% · ≥16: 24% · ≥18: 13%
+- tiros_puerta_local: media 7.4 · ≥5: 85% · ≥6: 73% · ≥7: 60% · ≥8: 45% · ≥9: 32% · ≥10: 22%
+- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 59% · ≥5: 40% · ≥6: 24% · ≥7: 13%
 - corners_local: media 8.1 · ≥6: 76% · ≥7: 65% · ≥8: 53% · ≥9: 42% · ≥10: 32% · ≥11: 23%
 - corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 69% · ≥4: 51% · ≥5: 33% · ≥6: 20%
 - corners_total: media 11.9 · ≥9: 79% · ≥10: 71% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 33%
-- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%
+- tarjetas_local: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%
 - tarjetas_visitante: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 17% · ≥5: 7% · ≥6: 2%
-- tarjetas_total: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%
-- faltas_total: media 23.6 · ≥19: 83% · ≥21: 71% · ≥23: 57% · ≥25: 42% · ≥27: 28% · ≥29: 18%
+- tarjetas_total: media 4.1 · ≥2: 92% · ≥3: 78% · ≥4: 59% · ≥5: 39% · ≥6: 23% · ≥7: 12%
+- faltas_total: media 23.6 · ≥19: 84% · ≥21: 71% · ≥23: 57% · ≥25: 42% · ≥27: 28% · ≥29: 18%
 - posesion_local: media 54.5 · ≥44: 91% · ≥49: 77% · ≥54: 55% · ≥59: 31% · ≥64: 14% · ≥69: 5%
 - ambos_marcan: 65%
-- resultado: 1 74% · X 15% · 2 11%
+- resultado: 1 77% · X 13% · 2 10%
 
 ## Cara a cara
 - 2008-03-09 Racing 3-0 Real Betis | 2008-11-16 Real Betis 3-1 Racing | 2009-04-12 Racing 2-3 Real Betis | 2011-10-30 Racing 1-0 Real Betis | 2012-03-25 Real Betis 1-1 Racing | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

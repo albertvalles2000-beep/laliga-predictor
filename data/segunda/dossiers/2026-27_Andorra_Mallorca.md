@@ -39,7 +39,7 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Andorra ~54 %; tiros esperados Andorra 14,1 · Mallorca 10,9.
-- Marca primero el Andorra (41 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 43 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 20 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Andorra (42 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 42 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 20 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.
 - Marca primero el Mallorca (50 %): Tendría mucho ganado (el Mallorca gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 33 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 29 % menos de peligro. El Andorra aprieta cuando pierde: un 14 % más de peligro.
 - Sin goles (9 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -55,7 +55,7 @@
 - Bajas registradas de Andorra: Théo Le Normand (https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/), Jesús Owono (https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/)
   · prensa 2026-12-07T01:41 AS: Pau López se vuelve a poner la capa de ‘Superlópez’ — https://as.com/futbol/segunda/pau-lopez-se-vuelve-a-poner-la-capa-de-superlopez-f202612-n/
   · prensa 2026-12-05T19:45 AS: Resumen y goles del Andorra vs. Oviedo, jornada 17 de LaLiga Hypermotion — https://as.com/futbol/videos/resumen-y-goles-del-andorra-vs-oviedo-jornada-17-de-laliga-hypermotion-f202612-v/
-- Bajas registradas de Mallorca: ninguna
+- Bajas registradas de Mallorca: Antoniu Roca (https://www.cope.es/emisoras/illes-balears/baleares/mallorca/deportes-mallorca/noticias/rcd-mallorca-pierde-roca-morlanes-meses-20260930_3446403.html)
   · prensa 2026-12-06T16:53 AS: Resumen y goles del Celta Fortuna vs. Mallorca, jornada 17 de LaLiga Hypermotion — https://as.com/futbol/videos/resumen-y-goles-del-celta-fortuna-vs-mallorca-jornada-17-de-laliga-hypermotion-f202612-v/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -76,8 +76,8 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.1 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
+- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 13.6 · ≥9: 89% · ≥11: 76% · ≥13: 58% · ≥15: 39% · ≥17: 24% · ≥19: 13%
 - tiros_visitante: media 12.1 · ≥8: 88% · ≥10: 73% · ≥12: 53% · ≥14: 35% · ≥16: 20% · ≥18: 10%

@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 54% / 21% / 25% · solo modelo (sin cuotas): 46% / 23% / 31%
 - +2,5: 67% · ambos marcan: 66%
-- Córners esperados [5.582284911984355, 4.216229433630816] · tarjetas [3.359459006308497, 2.909729614672252] · faltas totales 26.829723287680203 · tiros [16.65165235052061, 11.0963174087233]
+- Córners esperados [5.594712953774327, 4.216229433630816] · tarjetas [3.3685913411260144, 2.909729614672252] · faltas totales 26.829723287680203 · tiros [16.65165235052061, 11.0963174087233]
 - Cuotas 1X2 [1.71, 3.86, 3.93] · +2,5 1.46 · movimiento: {'desde': '2026-12-04T16:39', 'hasta': '2026-12-07T08:49', 'cuota_local': [np.float64(1.71), np.float64(1.71)], 'cuota_empate': [np.float64(3.86), np.float64(3.86)], 'cuota_visitante': [np.float64(3.93), np.float64(3.93)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
@@ -43,7 +43,7 @@
 - Marca primero Las Palmas (36 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 60 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 61 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Córdoba: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 37 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %
+- Córdoba: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %
 - Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Córdoba': '4-3-3', 'Las Palmas': '4-4-2'}
@@ -86,12 +86,12 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 64% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 25%
 - tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%
 - tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%
-- corners_local: media 5.6 · ≥3: 90% · ≥4: 78% · ≥5: 63% · ≥6: 48% · ≥7: 33% · ≥8: 22%
+- corners_local: media 5.6 · ≥3: 90% · ≥4: 78% · ≥5: 64% · ≥6: 48% · ≥7: 33% · ≥8: 22%
 - corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%
 - corners_total: media 9.8 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 39% · ≥12: 29%
-- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%
+- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 13%
 - tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%
-- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 29% · ≥9: 18%
+- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 30% · ≥9: 18%
 - faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 44% · ≥30: 29% · ≥32: 18%
 - posesion_local: media 49.6 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%
 - ambos_marcan: 66%

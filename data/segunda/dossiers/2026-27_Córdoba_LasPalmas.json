@@ -23,11 +23,11 @@
   "mas_2_5": 0.6658942073350612,
   "ambos_marcan": 0.664765184171139,
   "corners_esperados": [
-   5.582284911984355,
+   5.594712953774327,
    4.216229433630816
   ],
   "tarjetas_esperadas": [
-   3.359459006308497,
+   3.3685913411260144,
    2.909729614672252
   ],
   "faltas_esperadas_total": 26.829723287680203,
@@ -1022,12 +1022,12 @@
   "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 64% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 25%",
   "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
   "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
-  "- corners_local: media 5.6 · ≥3: 90% · ≥4: 78% · ≥5: 63% · ≥6: 48% · ≥7: 33% · ≥8: 22%",
+  "- corners_local: media 5.6 · ≥3: 90% · ≥4: 78% · ≥5: 64% · ≥6: 48% · ≥7: 33% · ≥8: 22%",
   "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%",
   "- corners_total: media 9.8 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 39% · ≥12: 29%",
-  "- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%",
+  "- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 13%",
   "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%",
-  "- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 29% · ≥9: 18%",
+  "- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 30% · ≥9: 18%",
   "- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 44% · ≥30: 29% · ≥32: 18%",
   "- posesion_local: media 49.6 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%",
   "- ambos_marcan: 66%",
@@ -1147,7 +1147,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,7 (bajo)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,0 · Las Palmas 10,5.\n- Marca primero el Córdoba (61 %): Tendría mucho ganado (el Córdoba gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 29 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero Las Palmas (36 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 60 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 61 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 37 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %\n- Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,7 (bajo)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,0 · Las Palmas 10,5.\n- Marca primero el Córdoba (61 %): Tendría mucho ganado (el Córdoba gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 29 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero Las Palmas (36 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 60 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 61 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %\n- Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {

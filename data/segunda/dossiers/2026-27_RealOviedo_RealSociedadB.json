@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.5465917846219229,
-   0.2355293394443878,
-   0.21787887593368913
+   0.5424568995795948,
+   0.23720120465533273,
+   0.22034189576507263
   ],
-  "mas_2_5": 0.5357436728433655,
-  "ambos_marcan": 0.5567654222799273,
+  "mas_2_5": 0.5314699607189612,
+  "ambos_marcan": 0.5548464281245948,
   "corners_esperados": [
    5.136238813220137,
    4.928821533817168
@@ -1068,10 +1068,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_local: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
   "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 14.5 · ≥10: 87% · ≥12: 74% · ≥14: 56% · ≥16: 38% · ≥18: 24% · ≥20: 13%",
   "- tiros_visitante: media 13.0 · ≥8: 91% · ≥10: 79% · ≥12: 61% · ≥14: 43% · ≥16: 26% · ≥18: 15%",
   "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 19%",
@@ -1084,8 +1084,8 @@
   "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%",
   "- faltas_total: media 29.0 · ≥24: 85% · ≥26: 74% · ≥28: 60% · ≥30: 45% · ≥32: 31% · ≥34: 20%",
   "- posesion_local: media 53.6 · ≥43: 93% · ≥48: 79% · ≥53: 56% · ≥58: 30% · ≥63: 12% · ≥68: 3%",
-  "- ambos_marcan: 56%",
-  "- resultado: 1 55% · X 24% · 2 22%"
+  "- ambos_marcan: 55%",
+  "- resultado: 1 54% · X 24% · 2 22%"
  ],
  "sanciones": {
   "Real Oviedo": {
@@ -1193,11 +1193,21 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 14,7 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,5 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~55 %; tiros esperados Real Oviedo 14,9 · Real Sociedad B 13,1.\n- Marca primero el Oviedo (63 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero la Sanse empata o remonta en el 25 % de los casos. La Sanse aprieta cuando pierde: un 27 % más de peligro.\n- Marca primero la Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 58 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 5,3 · ≥3: 84 % · ≥5: 56 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 72 % · ≥14: 57 % · ≥16: 42 %\n- Real Sociedad B: corners_visitante: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)\n- **Defensa organizada**: tiros que concede 14,7 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,5 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~55 %; tiros esperados Real Oviedo 14,9 · Real Sociedad B 13,1.\n- Marca primero el Oviedo (63 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero la Sanse empata o remonta en el 25 % de los casos. La Sanse aprieta cuando pierde: un 27 % más de peligro.\n- Marca primero la Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 57 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 5,3 · ≥3: 84 % · ≥5: 56 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 72 % · ≥14: 57 % · ≥16: 42 %\n- Real Sociedad B: corners_visitante: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Real Oviedo": [],
+   "Real Oviedo": [
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "Chris Ramos",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
+     "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
+    }
+   ],
    "Real Sociedad B": []
   },
   "prensa": {

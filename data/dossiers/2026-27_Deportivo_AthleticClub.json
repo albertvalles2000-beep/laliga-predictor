@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.3053400900139563,
-   0.25760972731355064,
-   0.43705018267249307
+   0.31068171528584504,
+   0.2598747075010012,
+   0.4294435772131538
   ],
-  "mas_2_5": 0.49450888604812127,
-  "ambos_marcan": 0.5666334745518861,
+  "mas_2_5": 0.4866978231493558,
+  "ambos_marcan": 0.561585441380333,
   "corners_esperados": [
    5.144314585747871,
    5.704991194864165
@@ -1051,9 +1051,9 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 13.2 · ≥9: 87% · ≥11: 72% · ≥13: 54% · ≥15: 36% · ≥17: 21% · ≥19: 11%",
   "- tiros_visitante: media 14.4 · ≥10: 85% · ≥12: 71% · ≥14: 55% · ≥16: 38% · ≥18: 25% · ≥20: 15%",
   "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
@@ -1066,8 +1066,8 @@
   "- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 52% · ≥6: 35% · ≥7: 21%",
   "- faltas_total: media 25.7 · ≥21: 83% · ≥23: 71% · ≥25: 57% · ≥27: 43% · ≥29: 30% · ≥31: 19%",
   "- posesion_local: media 44.3 · ≥34: 90% · ≥39: 76% · ≥44: 54% · ≥49: 31% · ≥54: 13% · ≥59: 4%",
-  "- ambos_marcan: 57%",
-  "- resultado: 1 31% · X 26% · 2 44%"
+  "- ambos_marcan: 56%",
+  "- resultado: 1 31% · X 26% · 2 43%"
  ],
  "sanciones": {
   "Deportivo": {
@@ -1185,12 +1185,31 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 58 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/18,0, empatando 9,6/13,2, perdiendo 15,1/14,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Athletic Club\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 20,5 (muy alto); tiros por partido 15,3 (alto); xG por partido 1,71 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 69 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 10,9 (bajo); xG que concede 1,02 (muy bajo); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 79 % (alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,6/13,1, empatando 15,5/9,3, perdiendo 14,5/8,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,5, encajados +6,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería forzar más córners de lo normal: unos 5,6, cuando lo habitual para el visitante es 4,3. Saca 6,2 por partido y el Dépor concede 5,8. (fuerza 0,60)\n- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Dépor le cuesta sacar el balón jugado: acierta el 83 % de sus pases, de lo más bajo de la liga. (fuerza 0,59)\n### Guion\n- Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 12,9 · Athletic Club 14,5.\n- Marca primero el Dépor (42 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (46 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Athletic (51 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 % | xg_local: 1,20\n- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_visitante: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 % | xg_visitante: 1,55\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 58 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/18,0, empatando 9,6/13,2, perdiendo 15,1/14,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Athletic Club\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 20,5 (muy alto); tiros por partido 15,3 (alto); xG por partido 1,71 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 69 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 10,9 (bajo); xG que concede 1,02 (muy bajo); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 79 % (alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,6/13,1, empatando 15,5/9,3, perdiendo 14,5/8,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,5, encajados +6,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería forzar más córners de lo normal: unos 5,6, cuando lo habitual para el visitante es 4,3. Saca 6,2 por partido y el Dépor concede 5,8. (fuerza 0,60)\n- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Dépor le cuesta sacar el balón jugado: acierta el 83 % de sus pases, de lo más bajo de la liga. (fuerza 0,59)\n### Guion\n- Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 12,9 · Athletic Club 14,5.\n- Marca primero el Dépor (43 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (45 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Athletic (50 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 % | xg_local: 1,20\n- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_visitante: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 % | xg_visitante: 1,55\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
    "Deportivo": [],
-   "Athletic Club": []
+   "Athletic Club": [
+    {
+     "equipo": "Athletic Club",
+     "jugador": "Gorka Guruzeta",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro",
+     "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada"
+    },
+    {
+     "equipo": "Athletic Club",
+     "jugador": "Christian Imga",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html",
+     "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas"
+    }
+   ]
   },
   "prensa": {
    "Deportivo": [],

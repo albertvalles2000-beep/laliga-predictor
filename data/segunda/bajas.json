@@ -187,5 +187,59 @@
     "desde": "2026-12-07",
     "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
     "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Antoniu Roca",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.cope.es/emisoras/illes-balears/baleares/mallorca/deportes-mallorca/noticias/rcd-mallorca-pierde-roca-morlanes-meses-20260930_3446403.html",
+    "motivo": "Rotura en los isquiotibiales de la pierna izquierda"
+  },
+  {
+    "equipo": "Sabadell",
+    "jugador": "Urri",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://as.com/futbol/segunda/puerta-giratoria-para-urri-f202612-n/",
+    "motivo": "Sancionado por roja directa"
+  },
+  {
+    "equipo": "Sabadell",
+    "jugador": "Nicholas Gioacchini",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/",
+    "motivo": "Lesión grave de rodilla; fuera toda la temporada"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Chris Ramos",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
+  },
+  {
+    "equipo": "Celta B",
+    "jugador": "Óscar Marcos",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://metropolitano.gal/celta-de-vigo/el-uno-a-uno-del-celta-fortuna-ante-el-rcd-mallorca-derrota-y-puestos-de-descenso/",
+    "motivo": "Sancionado por acumulación de amarillas"
+  },
+  {
+    "equipo": "Girona",
+    "jugador": "Oleksandr Pishchur",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/01/cinco-jugadores-de-laliga-ea-sports-sancionados-con-un-partido/",
+    "motivo": "Sancionado dos partidos"
   }
 ]

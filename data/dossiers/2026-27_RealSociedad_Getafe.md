@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 61% / 23% / 17% · solo modelo (sin cuotas): 58% / 23% / 19%
-- +2,5: 50% · ambos marcan: 51%
-- Córners esperados [6.265452901528015, 3.5973984735823836] · tarjetas [2.094367911594039, 2.6752598969490773] · faltas totales 27.133674894751838 · tiros [17.616005896898614, 10.475523104637746]
+- 1X2 final: 58% / 23% / 19% · solo modelo (sin cuotas): 58% / 23% / 19%
+- +2,5: 49% · ambos marcan: 52%
+- Córners esperados [6.2577945534176065, 3.5973984735823836] · tarjetas [2.094367911594039, 2.6752598969490773] · faltas totales 27.133674894751838 · tiros [17.616005896898614, 10.465490095852845]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -45,13 +45,13 @@
 - [Ataque organizado] La Real Sociedad tendrá el balón (53 % de media), pero le cuesta pisar el área: solo el 58 % de sus tiros salen de dentro. Contra un rival que se repliega como el Getafe, le costará sacar ocasiones claras. (fuerza 0,78)
 ### Guion
 - Arranque: posesión esperada de Real Sociedad ~64 %; tiros esperados Real Sociedad 17,4 · Getafe 10,8.
-- Marca primero la Real Sociedad (69 %): Lo normal es que lo cierre: la Real Sociedad gana 8 de cada 10 veces que se adelanta. Por delante, la Real Sociedad suele echarse atrás y genera un 29 % menos de peligro. El Getafe aprieta cuando pierde: un 15 % más de peligro.
-- Marca primero el Getafe (26 %): Ni con el gol a favor sería favorito: la Real Sociedad empata o remonta en el 60 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 22 % menos de peligro.
-- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.
+- Marca primero la Real Sociedad (66 %): Lo normal es que lo cierre: la Real Sociedad gana 8 de cada 10 veces que se adelanta. Por delante, la Real Sociedad suele echarse atrás y genera un 29 % menos de peligro. El Getafe aprieta cuando pierde: un 15 % más de peligro.
+- Marca primero el Getafe (28 %): Ni con el gol a favor sería favorito: la Real Sociedad empata o remonta en el 57 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 22 % menos de peligro.
+- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Tiros de la Real Sociedad desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Sociedad: tiros_cabeza_local: media 2,0 · ≥1: 83 % · ≥2: 56 % · ≥3: 33 % | tiros_balon_parado_local: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 17,4 · ≥15: 66 % · ≥17: 52 % · ≥19: 40 % | xg_local: 1,77
-- Getafe: tiros_cabeza_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,5 · ≥1: 36 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,10
+- Real Sociedad: tiros_cabeza_local: media 2,0 · ≥1: 83 % · ≥2: 56 % · ≥3: 33 % | tiros_balon_parado_local: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 6,2 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 17,4 · ≥15: 66 % · ≥17: 52 % · ≥19: 40 % | xg_local: 1,77
+- Getafe: tiros_cabeza_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,5 · ≥1: 36 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,8 · ≥8: 76 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,10
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Sociedad': '4-4-2', 'Getafe': '4-4-2'}
@@ -60,8 +60,8 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Sociedad: ninguna
-- Bajas registradas de Getafe: ninguna
+- Bajas registradas de Real Sociedad: Igor Zubeldia (https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html), Ander Barrenetxea (https://www.mundodeportivo.com/futbol/real-sociedad/20261207/1004259845/pleno-5-derrotas-coincide-lesiones-yangel-barrenetxea.html)
+- Bajas registradas de Getafe: Ramón Terrats (https://www.futbolfantasy.com/laliga/noticias/156609-terrats-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad), Sebastián Boselli (https://www.futbolfantasy.com/jugadores/sebastian-boselli)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Real Sociedad · sancionados: Igor Zubeldia (ciclo de amarillas (5.ª), titular 60% de los últimos 10) · apercibidos: Yangel Herrera (4 am.)
@@ -79,15 +79,15 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 28% · ≥4: 11% · ≥5: 4% · ≥6: 1%
-- goles_visitante: media 0.8 · ≥1: 57% · ≥2: 21% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.8 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 17.6 · ≥13: 84% · ≥15: 71% · ≥17: 56% · ≥19: 41% · ≥21: 27% · ≥23: 17%
-- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
+- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 46% · ≥12: 37% · ≥13: 28%
 - tiros_puerta_local: media 5.5 · ≥3: 90% · ≥4: 78% · ≥5: 63% · ≥6: 46% · ≥7: 31% · ≥8: 19%
 - tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 44% · ≥5: 26% · ≥6: 13%
-- corners_local: media 6.3 · ≥4: 83% · ≥5: 70% · ≥6: 57% · ≥7: 43% · ≥8: 31% · ≥9: 21%
+- corners_local: media 6.3 · ≥4: 83% · ≥5: 70% · ≥6: 56% · ≥7: 43% · ≥8: 31% · ≥9: 21%
 - corners_visitante: media 3.6 · ≥1: 96% · ≥2: 84% · ≥3: 66% · ≥4: 47% · ≥5: 30% · ≥6: 18%
 - corners_total: media 9.9 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 30%
 - tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%
@@ -95,8 +95,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 20%
 - faltas_total: media 27.1 · ≥23: 79% · ≥25: 67% · ≥27: 53% · ≥29: 39% · ≥31: 27% · ≥33: 17%
 - posesion_local: media 63.2 · ≥53: 90% · ≥58: 75% · ≥63: 53% · ≥68: 30% · ≥73: 13% · ≥78: 4%
-- ambos_marcan: 51%
-- resultado: 1 61% · X 23% · 2 17%
+- ambos_marcan: 52%
+- resultado: 1 58% · X 23% · 2 19%
 
 ## Cara a cara
 - 2024-04-21 Getafe 1-1 Real Sociedad | 2024-09-01 Getafe 0-0 Real Sociedad | 2025-01-26 Real Sociedad 0-3 Getafe | 2026-01-09 Getafe 1-2 Real Sociedad | 2026-04-22 Real Sociedad 0-1 Getafe | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
