@@ -1,0 +1,15 @@
+{
+  "liga": "Primera",
+  "temporada": "2026-27",
+  "jornada": 15,
+  "estilo": "futbol",
+  "lineas": [
+    "El Barcelona ganó 4-1 al Celta, suma seis victorias seguidas y es líder con 45 puntos, ocho más que el Madrid, que empató 1-1 en San Mamés tras quedarse con diez en el minuto 33.",
+    "El Betis ganó 5-6 al Atlético en el Metropolitano con un gol de Abde en el 90'+9', después de ir perdiendo 2-0 y 5-4, y es cuarto con 30 puntos, a cuatro del Atlético, que sigue tercero.",
+    "El Sevilla ganó 6-1 al Málaga con dos goles de Vargas y es quinto con 25 puntos; el Málaga, último con 5, lleva cinco derrotas seguidas.",
+    "El Villarreal ganó 3-1 a la Real Sociedad y sube tres puestos, hasta el séptimo con 21 puntos; la Real suma cuatro derrotas seguidas y conserva el sexto con 22.",
+    "El Valencia ganó 0-3 en Getafe y sube al 15.º con 16 puntos; el Levante (12), el Elche (11) y el Málaga (5) perdieron y siguen en descenso, con el Getafe 17.º a un punto del Levante."
+  ],
+  "revision": "755b194d12501b68b73bfb4c0907522f5c82afdedc66a2e810ac53943eabae88",
+  "created_at": "2026-12-07T22:27:19.001316+00:00"
+}

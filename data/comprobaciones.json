@@ -1,15 +1,10 @@
 {
- "hecho": "2026-12-07T23:14:06.650456+01:00",
+ "hecho": "2026-12-07T23:38:34.783264+01:00",
  "resultados": [
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Sin resultado cargado: Sevilla-Málaga"
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Clasificación distinta de la oficial: Sevilla: nosotros 14 PJ / 22 pts, ESPN 15 PJ / 25 pts; Málaga: nosotros 14 PJ / 5 pts, ESPN 15 PJ / 5 pts"
+   "texto": "Clasificación igual que la de ESPN (20 equipos)."
   },
   {
    "nivel": "ok",
@@ -29,7 +24,7 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 31 bajas registradas tienen su fuente."
+   "texto": "Las 25 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -54,7 +49,7 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Sin confirmar por la prensa reciente (5): Celta B, Córdoba, Sabadell, Tenerife, Valladolid."
+   "texto": "Sin confirmar por la prensa reciente (4): Celta B, Sabadell, Tenerife, Valladolid."
   },
   {
    "nivel": "ok",

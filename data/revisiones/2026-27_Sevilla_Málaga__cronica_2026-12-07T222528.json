@@ -1,0 +1,159 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sevilla era favorito, con un 67 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Sevilla 67 % · empate 20 % · Málaga 13 %"
+    },
+    {
+      "texto": "Esperábamos el balón repartido y el partido en campo del Málaga, con el Sevilla rematando mucho más",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El balón estará repartido, pero el partido se jugará en campo del Málaga… llegará mucho más, con unos 19 tiros por 9»"
+    },
+    {
+      "texto": "El Sevilla ganó 6-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Sevilla 6 - 1 Málaga"
+    },
+    {
+      "texto": "Vargas abrió el marcador en el minuto 8",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 8' Goal, Sevilla 1, Malaga 0, Rubén Vargas"
+    },
+    {
+      "texto": "El Málaga empató en el 13 con un gol en propia puerta de Kike Salas",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 13' Own Goal by Kike Salas, Sevilla. Sevilla 1, Malaga 1"
+    },
+    {
+      "texto": "Suazo devolvió la ventaja en el 30",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 30' Goal, Sevilla 2, Malaga 1, Gabriel Suazo"
+    },
+    {
+      "texto": "En la segunda parte marcó Fofana (50')",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 50' Goal, Sevilla 3, Malaga 1, Youssouf Fofana; descanso 2-1"
+    },
+    {
+      "texto": "Otra vez Vargas (68')",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 68' Goal, Sevilla 4, Malaga 1, Rubén Vargas"
+    },
+    {
+      "texto": "Peque (81')",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' Goal, Sevilla 5, Malaga 1, Peque Fernández"
+    },
+    {
+      "texto": "Isaac Romero (85')",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 85' Goal - Volley, Sevilla 6, Malaga 1, Isaac Romero"
+    },
+    {
+      "texto": "El Sevilla remató 17 veces por 9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: Tiros 17 / 9"
+    },
+    {
+      "texto": "Tiró nueve a puerta por una del Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 9 / 1"
+    },
+    {
+      "texto": "El partido se jugó como estaba previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en la lectura punto por punto: 4 de 4 cumplidos"
+    },
+    {
+      "texto": "Posesión igualada (51 % para el Sevilla)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 51 %; lectura punto por punto: posesión ~49 % prevista, real 51 % ✓"
+    },
+    {
+      "texto": "Casi el doble de remates del local",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: Tiros 17 / 9 (1,9 veces)"
+    },
+    {
+      "texto": "También salieron los remates de cabeza y a balón parado del Sevilla",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] tiros_cabeza_local >= 2, real 3; tesis 2 [acierto] tiros_balon_parado_local >= 1, real 4"
+    },
+    {
+      "texto": "El paso atrás que suele dar con ventaja (lo decía la previa)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «por delante suele echarse atrás y deja crecer al rival»; «por delante genera un 21 % menos de peligro»"
+    },
+    {
+      "texto": "Con el 2-1 siguió atacando y marcó cuatro goles después del descanso",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-1 y final 6-1; goles en 50', 68', 81' y 85'"
+    },
+    {
+      "texto": "Lo que no se vio fue el paso atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el hecho en que se apoya (cuatro goles tras el descanso) está comprobado"
+    },
+    {
+      "texto": "La goleada fue mayor de lo esperable para ese volumen de remates",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (6 goles con 17 tiros; la previa avisaba de 0,09 de xG por tiro)"
+    },
+    {
+      "texto": "Acertamos: ganó el Sevilla",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] Gana el Sevilla, real: 1"
+    },
+    {
+      "texto": "Acertamos: posesión repartida, 51 % para el Sevilla",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] posesión local >= 45, real 50,9; lectura punto por punto ✓ posesión ~49 %, real 51 %"
+    },
+    {
+      "texto": "Acertamos: el Sevilla remató 17 veces y el Málaga 9",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] tiros_local >= 17, real 17; lectura punto por punto ✓ tiros de Sevilla ~19 (real 17) y de Málaga ~10 (real 9)"
+    },
+    {
+      "texto": "Acertamos: el Sevilla remató tres veces de cabeza y cuatro a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 real: 3.0 (cabeza) y tesis 2 real: 4.0 (balón parado), ambas [acierto]"
+    },
+    {
+      "texto": "Fallamos: el Sevilla no se echó atrás con ventaja: marcó cuatro goles en la segunda parte",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «por delante suele echarse atrás»; cronología: goles del Sevilla en 50', 68', 81' y 85' con 2-1 al descanso. No era una tesis sellada, sino una frase de la previa"
+    }
+  ],
+  "resumen": "25 afirmaciones: 22 comprobadas como ok y 3 opiniones; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Sevilla_Málaga",
+  "clase": "cronica",
+  "huella": "0a038bb70250c907aec540f094fe1bc46ddf8674b6bd311ee5cc7505cf3e29f9",
+  "hecha": "2026-12-07T22:25:28.639292+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** El Burgos era favorito, con un 53 %. Esperábamos que rematara bastante más que el Cádiz, que sacara más córners y que el Cádiz dependiera de Izeta.\n\n**Resultado:** El Burgos ganó 4-3 con un gol de Karrikaburu en el minuto 90+5. El Cádiz se adelantó dos veces, con Borja Vázquez en el 5 y con Izeta en el 29, dos minutos después del empate de Dadie. Forés (59') y Galdames (61') le dieron la vuelta, García Pascual hizo el 3-3 en el 78 y Karrikaburu lo decidió en el añadido. El Burgos remató 19 veces por 13 y sacó siete córners por tres.\n\n**Comparación:** El reparto del juego fue el previsto: el Burgos remató más, sacó más córners y tuvo el 47 % del balón, dentro de lo esperado. Izeta marcó, como apuntaba la previa. El Cádiz remató 13 veces, una más del tope que le poníamos, en un partido roto que no admite más explicación que el azar. Lo que no estaba en la lectura eran los siete goles: el Cádiz marcó tres con cinco tiros a puerta. En la quiniela salió el 1, el signo del favorito, aunque llegó en el último minuto.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "Ganó el Burgos",
+    "El Burgos remató más: 19 por 13",
+    "El Burgos sacó siete córners y el Cádiz tres",
+    "El Burgos tuvo el 47 % del balón"
+  ],
+  "fallamos": [
+    "El Cádiz remató 13 veces, una más de las previstas"
+  ],
+  "revision": "83b3009a5db0ae01bd28ea7ee1c8da550a5d0ca0aa294f1698ecd77b32273bbb",
+  "match_id": "2026-27_Burgos_Cádiz",
+  "created_at": "2026-12-07T22:26:44.041284+00:00",
+  "sha256": "138b9d618a5b134a4e8a5a6a701621232995a183fc36577882a0de125b3df6f5"
+}

@@ -1,0 +1,190 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barcelona ganó 4-1 al Celta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Barcelona 4-1 Celta de Vigo",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barcelona suma seis victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Barcelona, 6 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Barcelona es líder con 45 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 1.º Barcelona 45",
+      "correccion": ""
+    },
+    {
+      "texto": "Ocho puntos más que el Madrid",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 45, Real Madrid 37",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid empató 1-1 en San Mamés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Athletic Club 1-1 Real Madrid; crónica: «1-1 en San Mamés»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid se quedó con diez en el minuto 33",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Expulsados: Tchouaméni (Real Madrid); crónica: inferioridad desde el minuto 33",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis ganó 5-6 al Atlético en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Atlético de Madrid 5-6 Real Betis; crónica: «en el Metropolitano»",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Abde en el 90'+9'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica Atlético-Betis: gol de Abde a la contra en el 90'+9'; goleadores: Abde Ezzalzouli (2); minutos Betis: 90'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis iba perdiendo 2-0 y 5-4",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Crónica: el Atlético ganaba 2-0 a la media hora y llegó a ponerse 5-4 en el 81'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis es cuarto con 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 4.º Real Betis 30",
+      "correccion": ""
+    },
+    {
+      "texto": "El Betis está a cuatro puntos del Atlético",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Atlético 34, Betis 30",
+      "correccion": ""
+    },
+    {
+      "texto": "El Atlético sigue tercero",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 3.º (3.º) Atlético de Madrid",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla ganó 6-1 al Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Sevilla 6-1 Málaga",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Vargas",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Goleadores: Rubén Vargas (Sevilla, 2); crónica: 8' y 68'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sevilla es quinto con 25 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 5.º Sevilla 25",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga es último con 5 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 20.º Málaga 5",
+      "correccion": ""
+    },
+    {
+      "texto": "El Málaga lleva cinco derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Málaga, 5 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal ganó 3-1 a la Real Sociedad",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Villarreal 3-1 Real Sociedad",
+      "correccion": ""
+    },
+    {
+      "texto": "El Villarreal sube tres puestos, hasta el séptimo con 21 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 7.º (10.º, sube 3) Villarreal 21",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real suma cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Real Sociedad, 4 derrotas seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "La Real conserva el sexto con 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 6.º (6.º) Real Sociedad 22 (22)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia ganó 0-3 en Getafe",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Getafe 0-3 Valencia",
+      "correccion": ""
+    },
+    {
+      "texto": "El Valencia sube al 15.º con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 15.º (16.º, sube 1) Valencia 16",
+      "correccion": ""
+    },
+    {
+      "texto": "El Levante (12), el Elche (11) y el Málaga (5) perdieron",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos: Rayo 2-1 Levante, Osasuna 2-0 Elche, Sevilla 6-1 Málaga; puntos en Clasificación",
+      "correccion": ""
+    },
+    {
+      "texto": "Levante, Elche y Málaga siguen en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 18.º (18.º), 19.º (19.º) y 20.º (20.º); descenso: los tres últimos",
+      "correccion": ""
+    },
+    {
+      "texto": "El Getafe es 17.º, a un punto del Levante",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 17.º Getafe 13; 18.º Levante 12",
+      "correccion": ""
+    }
+  ],
+  "resumen": "26 afirmaciones comprobadas en 5 líneas: 26 ok, 0 falso, 0 sin_fuente, 0 opinión. Ninguna línea habla de previsiones, lecturas, aciertos, porcentajes, apuestas o cuotas, y ninguna pasa de 240 caracteres. Sin bloqueos.",
+  "jornada": 15,
+  "huella": "755b194d12501b68b73bfb4c0907522f5c82afdedc66a2e810ac53943eabae88",
+  "hecha": "2026-12-07T22:27:17.047113+00:00"
+}

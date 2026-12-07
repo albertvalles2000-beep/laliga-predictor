@@ -1722,6 +1722,36 @@
     "https://as.com/futbol/osasuna-elche-en-directo-laliga-ea-sports-en-vivo-hoy-f202612-d/"
    ],
    "registrado": "2026-12-06T22:42:39+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Burgos_Cádiz",
+   "partido": "Burgos - Cádiz",
+   "fecha": "2026-12-07",
+   "marcador": "4-3",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "El Cádiz remató 13 veces por un tope de 12: un remate de diferencia en un partido de siete goles en el que el marcador cambió de manos varias veces (0-1 en el 5', 3-2 en el 61', 3-3 en el 78', 4-3 en el 90+5').",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/karrikaburu-en-el-descuento-da-los-tres-puntos-a-los-blanquinegros-f202612-n/"
+   ],
+   "registrado": "2026-12-07T22:24:00+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Córdoba_LasPalmas",
+   "partido": "Córdoba - Las Palmas",
+   "fecha": "2026-12-07",
+   "marcador": "4-1",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "El Córdoba remató 19 veces y tuvo el 59 % del balón, pero solo sacó 3 córners; sin más datos que lo expliquen.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/cordoba/20261207/1004260365/cordoba-golea-palmas-suena-promocion-ascenso.html"
+   ],
+   "registrado": "2026-12-07T22:24:01+00:00"
   }
  ]
 }
