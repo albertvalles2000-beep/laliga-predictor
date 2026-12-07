@@ -1,15 +1,20 @@
 {
- "hecho": "2026-12-07T17:44:09.171223+01:00",
+ "hecho": "2026-12-07T20:17:12.980997+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Sin resultado cargado: Burgos-Cádiz, Córdoba-Las Palmas"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
    "texto": "Clasificación igual que la de ESPN (20 equipos)."
   },
   {
-   "nivel": "ok",
+   "nivel": "error",
    "donde": "Segunda",
-   "texto": "Clasificación igual que la de ESPN (22 equipos)."
+   "texto": "Clasificación distinta de la oficial: Burgos: nosotros 16 PJ / 27 pts, ESPN 17 PJ / 30 pts; Cádiz: nosotros 16 PJ / 14 pts, ESPN 17 PJ / 14 pts"
   },
   {
    "nivel": "ok",
@@ -20,11 +25,6 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 8 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -58,13 +58,13 @@
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Córdoba - Las Palmas",
+   "donde": "Primera · Sevilla - Málaga",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "4 turnos programados en las próximas 72 horas."
+   "texto": "3 turnos programados en las próximas 72 horas."
   }
  ]
 }
