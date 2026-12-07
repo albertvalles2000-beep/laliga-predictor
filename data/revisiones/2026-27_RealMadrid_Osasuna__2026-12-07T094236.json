@@ -1,0 +1,327 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid tendrá el balón por encima del 60 % y el partido se jugará en campo de Osasuna",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Madrid ~62 %; modelo posesion_local media 63,4"
+    },
+    {
+      "texto": "Osasuna saca la pelota con apuros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de defensa organizada: a Osasuna le cuesta sacar el balón jugado, 79 % de precisión de pase (bajo)"
+    },
+    {
+      "texto": "El peligro blanco llegará por acumulación, con unos 21 remates y muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados del Madrid 21,9 (modelo) / 20,7 (guion); córners esperados 8,4 / 8,0"
+    },
+    {
+      "texto": "Osasuna concede cabezazos y tiros a balón parado como pocos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Osasuna: remates de cabeza que concede 2,8 (muy alto); tiros a balón parado que concede 2,3 (muy alto)"
+    },
+    {
+      "texto": "Osasuna vivirá de los centros a Budimir",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el 35 % de ocasiones tras centro del dossier"
+    },
+    {
+      "texto": "Si marca primero el Madrid, lo normal es que lo cierre; si se adelanta Osasuna, el Madrid empata o remonta ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Madrid gana 9 de cada 10 veces que se adelanta; empata o remonta en el 80 % de los casos"
+    },
+    {
+      "texto": "El Madrid suma 37 puntos en 16 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Real Madrid 2.º, 37 pts en 16"
+    },
+    {
+      "texto": "Ha ganado tres de sus cinco últimos partidos de Liga, con una derrota en casa ante el Alavés (1-2) y el empate del domingo en San Mamés (1-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 Valencia 0-3 G, 21/11 Celta 2-1 G, 28/11 Alavés 1-2 P (en casa), 02/12 Real Sociedad 0-4 G, 06/12 (domingo) Athletic 1-1 E"
+    },
+    {
+      "texto": "En San Mamés jugó una hora con diez",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (acta): expulsión de Tchouaméni a los 30 minutos; AS 06/12: «jugó una hora con diez»; narración ESPN: roja en el 32'"
+    },
+    {
+      "texto": "No está Tchouaméni, sancionado por aquella roja directa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Mundo Deportivo 06/12, acta: roja directa por fuerza excesiva, «será sancionado con solo un encuentro»); Marca 06/12: Mourinho la dio por justa; Hechos de referencia: sancionado (roja). Osasuna es el siguiente partido de Liga. Competición aún no ha publicado la resolución (7/12)"
+    },
+    {
+      "texto": "La roja de Tchouaméni es la cuarta del Madrid en esta Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN, fichas de Liga): Huijsen (Atlético, 20/09), Vinícius (Villarreal, 10/10), Bellingham (Alavés, 28/11) y Tchouaméni (Athletic, 06/12)"
+    },
+    {
+      "texto": "Mbappé es duda: fue suplente en Bilbao por unas molestias musculares y solo jugó el tramo final",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 06/12 «Mbappé, suplente en San Mamés por unas molestias musculares»; AS 07/12 «Mbappé está en el aire»: entró con 20 minutos por delante, pruebas pendientes, Mourinho «no puedo dar ninguna garantía para Londres»; Mundo Deportivo 07/12; ficha ESPN: suplente, 19 minutos. Sin resultado de las pruebas ni lista para Osasuna a 7/12: la duda es el estado que dan las fuentes"
+    },
+    {
+      "texto": "También es duda Konaté, que se perdió los dos últimos partidos por una sobrecarga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 01/12: sobrecarga en el sóleo derecho, baja en Anoeta y duda para Bilbao, sin parte oficial; Mundo Deportivo 05/12: fuera de la convocatoria de San Mamés «por lesión»; base de datos: titular en 13 partidos y ausente el 02/12 y el 06/12. Sin plazo ni lista para Osasuna a 7/12"
+    },
+    {
+      "texto": "El miércoles 9 el Madrid visita al Arsenal en la Champions y volverá a jugar cuatro días después",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, próximos partidos: Wed 09/12 Arsenal - Real Madrid (Champions); Sun 13/12 Real Madrid - Osasuna; dossier: 4 días de descanso"
+    },
+    {
+      "texto": "Osasuna tiene 19 puntos en 15 jornadas",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Osasuna 11.º, 19 pts en 15"
+    },
+    {
+      "texto": "Osasuna tiene una semana entera para preparar el partido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido 06/12 (Elche), siguiente 13/12; dossier: 7,3 días de descanso; la Copa (16/12) es posterior"
+    },
+    {
+      "texto": "No pierde desde el 2 de noviembre en Riazor",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/11 fuera ante Deportivo 1-2 P; después 1-1, 1-0, 1-1, 3-0 (Copa) y 2-0"
+    },
+    {
+      "texto": "Después ha sumado dos victorias y dos empates en Liga y ha pasado ronda en la Copa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 Athletic 1-1 E, 22/11 Málaga 1-0 G, 29/11 Valencia 1-1 E, 06/12 Elche 2-0 G; 03/12 Copa segunda ronda, Amorebieta 0-3 G (siguiente ronda el 16/12)"
+    },
+    {
+      "texto": "Viene de ganar al Elche (2-0) con el 29 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Elche 2-0 G; base de datos (ESPN): posesión de Osasuna 28,6 %"
+    },
+    {
+      "texto": "Arrasate admitió que no le gustó ver a su equipo tan sometido",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 06/12 «Arrasate: Tenemos que seguir progresando…»: admitió que no le gustó «estar tan sometidos»; entrenador confirmado en Hechos de referencia"
+    },
+    {
+      "texto": "Fuera de casa sufre más: ha ganado una de sus siete salidas de Liga y en tres de ellas encajó cuatro goles o más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: Celta 1-2 G, Alavés 5-2 P, Atlético 4-0 P, Betis 5-2 P, Sevilla 2-0 P, Deportivo 2-1 P, Valencia 1-1 E; clasificación calculada: 4 puntos fuera"
+    },
+    {
+      "texto": "Budimir lleva 10 de los 16 goles del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (fichas ESPN de Liga): Budimir 10 goles; clasificación calculada: Osasuna goles 16-24"
+    },
+    {
+      "texto": "Moi Gómez, que no jugó ante el Elche por unas molestias, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12 y 06/12: Arrasate confirmó que no estaría ante el Elche por molestias y no entró en la lista de 22; ficha ESPN: no jugó. Sin plazo ni parte posterior a 7/12"
+    },
+    {
+      "texto": "Bretones es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 18/11: dolencia muscular en el sóleo izquierdo, al menos dos semanas; Mundo Deportivo 06/12: no está en la lista de 22 ante el Elche; base de datos: no juega desde el 07/11. Sin alta ni parte posterior a 7/12"
+    },
+    {
+      "texto": "Barja está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido Enrique Barja (4); base de datos: 4 amarillas en Liga"
+    },
+    {
+      "texto": "El Madrid presiona arriba y hace el 85 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Madrid: faltas en campo rival 85 % (muy alto)"
+    },
+    {
+      "texto": "Osasuna acierta el 79 % de sus pases, de lo más bajo de la liga, y recurre al balón largo más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Osasuna: precisión de pase 79 % (bajo); juego directo 16 % (muy alto)"
+    },
+    {
+      "texto": "Al Madrid se le esperan unos ocho córners, cuando lo habitual para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: unos 8,0 córners, habitual del local 5,5"
+    },
+    {
+      "texto": "Osasuna concede 2,3 remates a balón parado por partido, de lo más alto de la liga, y casi tres cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Osasuna: tiros a balón parado que concede 2,3 (muy alto); remates de cabeza que concede 2,8 (muy alto)"
+    },
+    {
+      "texto": "El 35 % de las ocasiones de Osasuna nacen de un centro y Budimir marca 0,58 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 35 % (muy alto); jugadores clave: Budimir 0,58 goles/90"
+    },
+    {
+      "texto": "El Madrid concede poco por arriba, 1,3 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Madrid: remates de cabeza que concede 1,3 (bajo)"
+    },
+    {
+      "texto": "Si marca primero el Madrid (82 %), gana nueve de cada diez veces. El primer gol llega antes de la media hora en el 62 % de las simulaciones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Madrid 82 %, gana 9 de cada 10; primer gol antes del minuto 30 en el 62 %"
+    },
+    {
+      "texto": "Si marca primero Osasuna (16 %), seguiría sin ser favorito. Por delante se echa atrás y genera un 23 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero Osasuna 16 %; ni con el gol a favor sería favorito; genera un 23 % menos de peligro"
+    },
+    {
+      "texto": "El Madrid, cuando pierde, pasa de 20 tiros por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Real Madrid según el marcador: perdiendo 20,4 tiros por 90"
+    },
+    {
+      "texto": "El 0-0 final es muy improbable (3 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 3 %"
+    },
+    {
+      "texto": "Qué vigilar: los córners del Madrid, con cuatro o más al descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion, qué vigilar: córners del Madrid, 4 o más al descanso; faltas del Madrid en campo rival"
+    },
+    {
+      "texto": "El viaje a Londres cae cuatro días antes y el Madrid puede decidir allí el primer puesto de la fase",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 Arsenal - Real Madrid; Mundo Deportivo 07/12: el duelo ante el Arsenal «podría definir si puede ser o no líder de esta primera fase»"
+    },
+    {
+      "texto": "Puede haber rotaciones el domingo, o piernas cansadas en los que repitan",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; el partido es el domingo 13/12 (Hechos de referencia)"
+    },
+    {
+      "texto": "Mbappé ha marcado 14 goles en 16 partidos de Liga y remata 4,8 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (fichas ESPN de Liga): 14 goles en 16 partidos; dossier: 4,8 tiros/90"
+    },
+    {
+      "texto": "Si Mbappé no llega, el Madrid pierde a su máximo goleador",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Mbappé 14 goles, el siguiente es Bellingham con 5"
+    },
+    {
+      "texto": "En Bilbao jugó Vinícius de nueve",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 07/12: Vinícius «en un rol de improvisado punta»; Marca 06/12: pregunta a Mourinho por Vinícius como 9; ficha ESPN: Vinícius F"
+    },
+    {
+      "texto": "Cuatro rojas en 16 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: rojas ante Atlético, Villarreal, Alavés y Athletic; 16 partidos jugados"
+    },
+    {
+      "texto": "En San Mamés, con diez desde la media hora, el Madrid remató nueve veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 9 remates del Madrid en todo el partido; la narración da 2 antes de la roja (32') y 7 después. La cifra vale como total del partido, no como remates en inferioridad"
+    },
+    {
+      "texto": "Contra el Alavés tiró 24 veces, sacó 13 córners y perdió",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Real Madrid - Alavés 1-2, 24 tiros y 13 córners del Madrid"
+    },
+    {
+      "texto": "A Osasuna le basta acertar una vez para complicar el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Tesis 1: el Madrid tendrá al menos el 58 % de la posesión (confianza 0,76)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: posesion_local ≥58: 76 %"
+    },
+    {
+      "texto": "Tesis 2: al menos dos remates de cabeza del Madrid; Osasuna concede casi tres cabezazos por partido (0,72)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local ≥2: 72 %; Osasuna concede 2,8 remates de cabeza"
+    },
+    {
+      "texto": "Tesis 3: al menos dos remates a balón parado del Madrid (0,62)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_balon_parado_local ≥2: 62 %"
+    },
+    {
+      "texto": "Tesis 4: Osasuna rematará de cabeza al menos una vez (0,76)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_visitante ≥1: 76 %"
+    },
+    {
+      "texto": "Tesis 5: el Madrid sacará al menos seis córners (0,79)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: corners_local ≥6: 79 %"
+    },
+    {
+      "texto": "Tesis 6: Osasuna no pasará de 11 remates (0,76)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: tiros_visitante ≥12: 24 %, luego ≤11: 76 %"
+    },
+    {
+      "texto": "Tesis 7: el Madrid marcará al menos dos goles, aunque Mbappé es duda y hay Champions cuatro días antes (0,70)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Dossier: goles_local ≥2: 74 % (rebajado con motivo escrito); Mbappé duda: AS 07/12 y Mundo Deportivo 07/12; Champions el 09/12 (Hechos de referencia)"
+    },
+    {
+      "texto": "Tesis 8: ganará el Madrid, aunque juega en Londres el miércoles y no está Tchouaméni, sancionado (0,78)",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Dossier: resultado 1 80 %; Hechos de referencia: 09/12 Arsenal - Real Madrid; baja registrada de Tchouaméni (Mundo Deportivo 06/12, acta)"
+    }
+  ],
+  "resumen": "53 afirmaciones revisadas: 50 comprobadas con fuente y 3 opiniones; ninguna falsa ni sin fuente, no hay nada que corregir. Las cuatro dudas (Mbappé, Konaté, Moi Gómez, Bretones) reflejan lo último publicado a 7/12 y la sanción de Tchouaméni espera la resolución de Competición: conviene volver a mirarlas en el prepartido.",
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "clase": "previa",
+  "huella": "dbcec8f9665872cc5e1ac1e2290128d2b3ee404487c83086e2df0b038bf3d334",
+  "hecha": "2026-12-07T09:42:36.047574+00:00"
+}

@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Madrid tendrá el balón por encima del 60 % y el partido se jugará en campo de Osasuna, que saca la pelota con apuros y pasará muchos minutos cerca de su área. El peligro blanco llegará por acumulación, con unos 21 remates y muchos córners ante un rival que concede cabezazos y tiros a balón parado como pocos. Osasuna vivirá de los centros a Budimir. Si marca primero el Madrid, lo normal es que lo cierre; si se adelanta Osasuna, el Madrid empata o remonta ocho de cada diez veces.\n\n## La actualidad\nEl Madrid suma 37 puntos en 16 partidos. Ha ganado tres de sus cinco últimos partidos de Liga, con una derrota en casa ante el Alavés (1-2) y el empate del domingo en San Mamés (1-1), donde jugó una hora con diez. No está Tchouaméni, sancionado por aquella roja directa, la cuarta del Madrid en esta Liga. Mbappé es duda: fue suplente en Bilbao por unas molestias musculares y solo jugó el tramo final. También lo es Konaté, que se perdió los dos últimos partidos por una sobrecarga. El miércoles 9 el Madrid visita al Arsenal en la Champions y volverá a jugar cuatro días después.\n\nOsasuna tiene 19 puntos en 15 jornadas y una semana entera para preparar el partido. No pierde desde el 2 de noviembre en Riazor. Después ha sumado dos victorias y dos empates en Liga y ha pasado ronda en la Copa. Viene de ganar al Elche (2-0) con el 29 % de la posesión, y Arrasate admitió que no le gustó ver a su equipo tan sometido. Fuera de casa sufre más: ha ganado una de sus siete salidas de Liga y en tres de ellas encajó cuatro goles o más. Budimir lleva 10 de los 16 goles del equipo. Moi Gómez, que no jugó ante el Elche por unas molestias, y Bretones son duda. Barja está a una amarilla de la suspensión.\n\n## Dónde se decide\n- **La salida de Osasuna.** El Madrid presiona arriba y hace el 85 % de sus faltas en campo rival. Osasuna acierta el 79 % de sus pases, de lo más bajo de la liga, y recurre al balón largo más que casi nadie.\n- **Los córners y las faltas laterales.** Al Madrid se le esperan unos ocho córners, cuando lo habitual para un local son 5,5. Osasuna concede 2,3 remates a balón parado por partido, de lo más alto de la liga, y casi tres cabezazos.\n- **Budimir contra los centrales.** El 35 % de las ocasiones de Osasuna nacen de un centro y Budimir marca 0,58 goles por 90 minutos. El Madrid concede poco por arriba, 1,3 remates de cabeza por partido.\n\n## Cómo puede ir\n- **Si marca primero el Madrid** (82 %), gana nueve de cada diez veces. El primer gol suele llegar pronto, antes de la media hora en el 62 % de las simulaciones.\n- **Si marca primero Osasuna** (16 %), seguiría sin ser favorito. Por delante se echa atrás y genera un 23 % menos de peligro, y el Madrid, cuando pierde, pasa de 20 tiros por 90 minutos.\n- El 0-0 final es muy improbable (3 %).\n- Qué vigilar: los córners del Madrid. Con cuatro o más al descanso, el partido va por donde se espera. Si el Madrid hace sus faltas en campo propio, Osasuna está logrando salir.\n\n## Dónde puede fallar\n- **La Champions.** El viaje a Londres cae cuatro días antes y el Madrid puede decidir allí el primer puesto de la fase. Puede haber rotaciones el domingo, o piernas cansadas en los que repitan.\n- **Mbappé.** Ha marcado 14 goles en 16 partidos de Liga y remata 4,8 veces por 90 minutos. Si no llega, el Madrid pierde a su máximo goleador. En Bilbao jugó Vinícius de nueve.\n- **Las expulsiones.** Cuatro rojas en 16 partidos de Liga. En San Mamés, con diez desde la media hora, el Madrid remató nueve veces.\n- **Volumen sin gol.** Contra el Alavés tiró 24 veces, sacó 13 córners y perdió. A Osasuna le basta acertar una vez para complicar el partido.",
+  "tesis": [
+    {
+      "texto": "El Madrid tendrá al menos el 58 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 58,
+      "confianza": 0.76,
+      "p_modelo": 0.7614
+    },
+    {
+      "texto": "El Madrid rematará al menos dos veces de cabeza: Osasuna concede casi tres cabezazos por partido",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.72,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid rematará al menos dos veces a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna rematará de cabeza al menos una vez, con Budimir como destino de los centros",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid sacará al menos seis córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.79,
+      "p_modelo": 0.7875
+    },
+    {
+      "texto": "Osasuna no pasará de 11 remates",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.76,
+      "p_modelo": 0.764
+    },
+    {
+      "texto": "El Madrid marcará al menos dos goles, aunque Mbappé es duda y hay Champions cuatro días antes",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": 0.7369
+    },
+    {
+      "texto": "Ganará el Madrid, aunque juega en Londres el miércoles y no está Tchouaméni, sancionado",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.78,
+      "p_modelo": 0.804
+    }
+  ],
+  "revision": "dbcec8f9665872cc5e1ac1e2290128d2b3ee404487c83086e2df0b038bf3d334",
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "created_at": "2026-12-07T09:42:40.788218+00:00",
+  "sha256": "ae54dc8a3e8d9a56ad68ce6b4e020902c66c119bdb4ebb313f9a135e0bdcd687"
+}
