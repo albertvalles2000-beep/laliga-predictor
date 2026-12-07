@@ -46,19 +46,6 @@
  },
  "rows": [
   {
-   "home": "Córdoba",
-   "away": "Las Palmas",
-   "mid": "2026-27_Córdoba_LasPalmas",
-   "sid": "p-2026-27-cordoba-laspalmas",
-   "ko": "2026-12-07 18:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5644842111316518,
-    0.20941699672242434,
-    0.22609879214592377
-   ]
-  },
-  {
    "home": "Andorra",
    "away": "Mallorca",
    "mid": "2026-27_Andorra_Mallorca",
@@ -98,13 +85,122 @@
    ]
   },
   {
+   "home": "Córdoba",
+   "away": "Las Palmas",
+   "mid": "2026-27_Córdoba_LasPalmas",
+   "sid": "p-2026-27-cordoba-laspalmas-final",
+   "ko": "2026-12-07 18:30:00+01:00",
+   "score": [
+    4,
+    1
+   ],
+   "p": [
+    0.5644842111316518,
+    0.20941699672242434,
+    0.22609879214592377
+   ],
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
+      1
+     ]
+    ]
+   ]
+  },
+  {
    "home": "Burgos",
    "away": "Cádiz",
    "mid": "2026-27_Burgos_Cádiz",
    "sid": "p-2026-27-burgos-cadiz-final",
    "ko": "2026-12-07 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    4,
+    3
+   ],
+   "p": [
+    0.530292264930661,
+    0.2509962078454073,
+    0.21871152722393186
+   ],
+   "st": {
+    "tiros": [
+     19,
+     13
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     7,
+     3
+    ],
+    "pos": 47
+   },
+   "gol": [
+    [
+     [
+      "Pablo Galdames",
+      1
+     ],
+     [
+      "Alberto Dadie",
+      1
+     ],
+     [
+      "Alex Fores",
+      1
+     ],
+     [
+      "Jon Karrikaburu",
+      1
+     ]
+    ],
+    [
+     [
+      "Borja Vázquez",
+      1
+     ],
+     [
+      "García Pascual",
+      1
+     ],
+     [
+      "Urko Izeta",
+      1
+     ]
+    ]
+   ]
   },
   {
    "home": "Girona",
@@ -1107,9 +1203,9 @@
  ],
  "pick": {
   "label": "Fijo: 1",
-  "home": "Córdoba",
-  "away": "Las Palmas",
-  "prob": 0.5644842111316518,
+  "home": "Granada",
+  "away": "Tenerife",
+  "prob": 0.5475014746661582,
   "value": null
  },
  "apuestas": {
@@ -1131,7 +1227,7 @@
    "md": 17,
    "n": 17,
    "w": 8,
-   "pend": 5
+   "pend": 3
   }
  },
  "jstats": {
@@ -1248,83 +1344,14 @@
    1
   ],
   "17": [
-   9,
-   10,
-   4,
+   11,
+   22,
+   6,
    4,
    1
   ]
  },
  "jugados": {
-  "2026-27_Eibar_Burgos": {
-   "st": {
-    "tiros": [
-     18,
-     10
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [
-     [
-      "Jon Magunacelaya",
-      1
-     ],
-     [
-      "Javier Martón",
-      1
-     ],
-     [
-      "Jon Guruzeta",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Valladolid_RealSociedadB": {
-   "st": {
-    "tiros": [
-     18,
-     18
-    ],
-    "puerta": [
-     6,
-     8
-    ],
-    "corners": [
-     7,
-     4
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Víctor Fernández",
-      2
-     ],
-     [
-      "Victor Barberà",
-      1
-     ]
-    ],
-    [
-     [
-      "Javier Soroeta",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Almería_SportingGijón": {
    "st": {
     "tiros": [
@@ -1480,37 +1507,6 @@
     ]
    ]
   },
-  "2026-27_Tenerife_Eldense": {
-   "st": {
-    "tiros": [
-     13,
-     12
-    ],
-    "puerta": [
-     4,
-     2
-    ],
-    "corners": [
-     5,
-     5
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Enric Gallego",
-      1
-     ]
-    ],
-    [
-     [
-      "Roberto López",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_RealSociedadB_Leganés": {
    "st": {
     "tiros": [
@@ -1588,25 +1584,35 @@
     []
    ]
   },
-  "2026-27_Ceuta_Albacete": {
+  "2026-27_Tenerife_Eldense": {
    "st": {
     "tiros": [
-     7,
-     13
+     13,
+     12
     ],
     "puerta": [
-     1,
-     7
+     4,
+     2
     ],
     "corners": [
      5,
-     2
+     5
     ],
-    "pos": 44
+    "pos": 45
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Enric Gallego",
+      1
+     ]
+    ],
+    [
+     [
+      "Roberto López",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_SportingGijón_Granada": {
@@ -1686,6 +1692,27 @@
     []
    ]
   },
+  "2026-27_Ceuta_Albacete": {
+   "st": {
+    "tiros": [
+     7,
+     13
+    ],
+    "puerta": [
+     1,
+     7
+    ],
+    "corners": [
+     5,
+     2
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
   "2026-27_Girona_Valladolid": {
    "st": {
     "tiros": [
@@ -1714,6 +1741,96 @@
      ]
     ],
     []
+   ]
+  },
+  "2026-27_Burgos_Cádiz": {
+   "st": {
+    "tiros": [
+     19,
+     13
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     7,
+     3
+    ],
+    "pos": 47
+   },
+   "gol": [
+    [
+     [
+      "Pablo Galdames",
+      1
+     ],
+     [
+      "Alberto Dadie",
+      1
+     ],
+     [
+      "Alex Fores",
+      1
+     ],
+     [
+      "Jon Karrikaburu",
+      1
+     ]
+    ],
+    [
+     [
+      "Borja Vázquez",
+      1
+     ],
+     [
+      "García Pascual",
+      1
+     ],
+     [
+      "Urko Izeta",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
+      1
+     ]
+    ]
    ]
   }
  },
@@ -1751,6 +1868,22 @@
    "form": "PGGPG"
   },
   {
+   "team": "Burgos",
+   "pj": 17,
+   "pts": 30,
+   "dg": 2,
+   "gf": 25,
+   "form": "GPGPG"
+  },
+  {
+   "team": "Córdoba",
+   "pj": 17,
+   "pts": 29,
+   "dg": 8,
+   "gf": 35,
+   "form": "GEGGG"
+  },
+  {
    "team": "Eibar",
    "pj": 16,
    "pts": 28,
@@ -1767,28 +1900,12 @@
    "form": "GEEEG"
   },
   {
-   "team": "Burgos",
-   "pj": 16,
-   "pts": 27,
-   "dg": 1,
-   "gf": 21,
-   "form": "EGPGP"
-  },
-  {
-   "team": "Córdoba",
-   "pj": 16,
-   "pts": 26,
-   "dg": 5,
-   "gf": 31,
-   "form": "EGEGG"
-  },
-  {
    "team": "Las Palmas",
-   "pj": 16,
+   "pj": 17,
    "pts": 26,
-   "dg": 2,
-   "gf": 25,
-   "form": "GGPGG"
+   "dg": -1,
+   "gf": 26,
+   "form": "GPGGP"
   },
   {
    "team": "Sporting Gijón",
@@ -1872,11 +1989,11 @@
   },
   {
    "team": "Cádiz",
-   "pj": 16,
+   "pj": 17,
    "pts": 14,
-   "dg": -1,
-   "gf": 21,
-   "form": "PPEGP"
+   "dg": -2,
+   "gf": 24,
+   "form": "PEGPP"
   },
   {
    "team": "Andorra",
@@ -1927,6 +2044,16 @@
    "pid": "277717"
   },
   {
+   "player": "Percan",
+   "team": "Córdoba",
+   "goals": 8,
+   "assists": 4,
+   "pj": 17,
+   "shots": 45,
+   "mpg": 146,
+   "pid": "331812"
+  },
+  {
    "player": "Vladyslav Vanat",
    "team": "Girona",
    "goals": 7,
@@ -1935,16 +2062,6 @@
    "shots": 22,
    "mpg": 123,
    "pid": "314176"
-  },
-  {
-   "player": "Fuentes",
-   "team": "Mallorca",
-   "goals": 7,
-   "assists": 1,
-   "pj": 16,
-   "shots": 33,
-   "mpg": 195,
-   "pid": "331787"
   }
  ],
  "assisters": [
@@ -1961,11 +2078,11 @@
    "pid": "276450"
   },
   {
-   "player": "Daniel Díaz",
-   "team": "Real Sociedad B",
+   "player": "Cristian Carracedo",
+   "team": "Córdoba",
    "assists": 6,
-   "pid": "387496"
+   "pid": "300285"
   }
  ],
- "updated": "2026-12-07T17:43:27.144443+01:00"
+ "updated": "2026-12-07T21:48:38.084572+01:00"
 }
