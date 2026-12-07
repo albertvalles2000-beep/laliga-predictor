@@ -241,5 +241,14 @@
     "desde": "2026-12-07",
     "fuente": "https://www.infobae.com/espana/agencias/2026/12/01/cinco-jugadores-de-laliga-ea-sports-sancionados-con-un-partido/",
     "motivo": "Sancionado dos partidos"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Antonio Sánchez",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/11/18/2752781/antonio-sanchez-estara-mas-mes-baja.html",
+    "motivo": "Lesión muscular"
   }
 ]

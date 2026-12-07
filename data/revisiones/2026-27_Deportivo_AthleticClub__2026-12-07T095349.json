@@ -1,0 +1,345 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic tendrá el balón, en torno al 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión del Athletic 55 % (estilo) y 54 % (lectura); posesión esperada del Dépor ~45 %"
+    },
+    {
+      "texto": "El Athletic jugará en campo del Dépor, con muchos centros, córners y remates de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 20,5 (muy alto), córners 6,2 (alto), 79 % de faltas en campo rival; perfil del motor (lectura_tm, 19 partidos ponderados): 3,0 remates de cabeza por partido"
+    },
+    {
+      "texto": "El Dépor esperará más atrás y buscará el área con centros y a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 46 % (bajo), centros 19,8 (alto), ocasiones tras centro 30 % (muy alto), tiros a balón parado 2,0 (alto)"
+    },
+    {
+      "texto": "El partido se decide en el área del Dépor",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Dépor concede más de 15 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 15,6 (muy alto); 16,9 en el bloque de estilo"
+    },
+    {
+      "texto": "Si marca primero el Athletic tiene mucho ganado; si se adelanta el Dépor, se echa atrás y el Athletic empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Athletic gana 7 de cada 10 si marca primero; con el Dépor por delante empata o remonta el 45 %"
+    },
+    {
+      "texto": "El Dépor ganó 1-2 en Santander el sábado 5",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga, fuera ante Racing 2-1 G (el 5/12/2026 es sábado)"
+    },
+    {
+      "texto": "Cortó tres jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 0-0 Espanyol, 21/11 1-3 Alavés, 29/11 1-5 Barcelona (la victoria del 02/12 fue en Copa); Mundo Deportivo 05/12: «tres partidos consecutivos sin ganar en Liga»"
+    },
+    {
+      "texto": "Hidalgo cambió el dibujo, con tres mediocentros y Yeremay en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (Hidalgo: «Los tres mediocentros se han encontrado muy cómodos», Amatucci, Soriano y Casadó, y pregunta por la suplencia de Yeremay) https://www.marca.com/futbol/deportivo/2026/12/05/antonio-hidalgo-respira-buena-victoria-santander-victoria-necesaria.html ; datos ESPN: Yeremay suplente, 9 minutos. Nota: ESPN sigue etiquetando el esquema como 4-4-2"
+    },
+    {
+      "texto": "El equipo acabó encerrado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12: el Racing «embotelló por completo al Dépor» en el tramo final https://www.mundodeportivo.com/futbol/20261205/1004259489/racing-depor.html"
+    },
+    {
+      "texto": "El Racing le remató 21 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido (ESPN, tabla matches): Racing 21 tiros, Deportivo 13"
+    },
+    {
+      "texto": "Su último partido en Riazor fue el 1-5 ante el Barcelona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 en casa ante Barcelona 1-5; después Portugalete (Copa, fuera) y Racing (fuera)"
+    },
+    {
+      "texto": "El Dépor tiene 18 puntos en 15 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Deportivo 12.º, 18 pts en 15"
+    },
+    {
+      "texto": "Tiene la semana entera para preparar la visita del Athletic / habrá tenido ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 8,1 días de descanso (05/12 → 13/12); su próximo partido tras el Racing es este"
+    },
+    {
+      "texto": "Quagliata y Amatucci están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas del paquete (4 amarillas cada uno) y FútbolFantasy, página del Deportivo actualizada el 07/12: Quagliata 4 amarillas, Amatucci 4 amarillas y 1 roja https://www.futbolfantasy.com/laliga/equipos/deportivo"
+    },
+    {
+      "texto": "El Athletic tiene 20 puntos y un partido a medias",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Athletic 8.º, 20 pts en 14; próximos partidos: 09/12 Rayo Vallecano - Athletic Club (jornada 8)"
+    },
+    {
+      "texto": "El miércoles 9 termina en Vallecas, a puerta cerrada, el partido que se suspendió en octubre ante el Rayo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez de Competición (RFEF) https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf (iniciado el 10/10/2026, suspendido en el minuto 24 con 0-0, reanudación a puerta cerrada); Comuniate 29/10 (miércoles 9 de diciembre, 20:00, Vallecas) https://www.comuniate.com/noticias/38751/el-rayo-vallecano-athletic-ya-tiene-fecha-de-reanudacion ; Próximos partidos del paquete"
+    },
+    {
+      "texto": "Con algo más de una hora de reglamento por delante",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Resolución del Juez de Competición (RFEF) https://rfef.es/sites/default/files/sanciones/Resolucion_RAY_ATH_1D.pdf: restaban 20 minutos y 44 segundos de tiempo reglamentario de la primera parte (más un mínimo de 10 de añadido) y toda la segunda: 65 minutos y 44 segundos de reglamento"
+    },
+    {
+      "texto": "El domingo 13 va a Riazor",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Sun 13/12 16:15 Deportivo - Athletic Club"
+    },
+    {
+      "texto": "Empató el domingo 6 con el Madrid (1-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 en casa ante Real Madrid 1-1 (el 6/12/2026 es domingo)"
+    },
+    {
+      "texto": "El 28 de noviembre ganó 3-4 en Málaga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Málaga 4-3 G"
+    },
+    {
+      "texto": "Ruiz de Galarreta ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (lista de 23 ante el Madrid: fuera Vivian, Imga, Maroan y Guruzeta por lesión y Galarreta por sanción) https://www.mundodeportivo.com/futbol/athletic-bilbao/20261206/1004259431/vizcay-larrea-juegan-ayer-bilbao-athletic-hoy-entran-lista-terzic.html ; Marca 06/12: «Galarreta no podrá participar al cumplir sanción por acumulación de amonestaciones»"
+    },
+    {
+      "texto": "Guruzeta, con una rotura del ligamento cruzado, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: bilbaohiria 03/11 (parte médico del 19/10: rotura del cruzado anterior de la rodilla izquierda, se pierde el resto de la temporada) https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro ; fuera de la lista del 06/12"
+    },
+    {
+      "texto": "Imga, con una lesión en los isquiotibiales, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: Marca 21/11 (lesión en los isquiotibiales, entre cuatro y cinco semanas de baja, es decir, no antes del 19/12) https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html ; Mundo Deportivo 05/12: Terzic lo mantiene entre las bajas confirmadas"
+    },
+    {
+      "texto": "Vivian está en duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 06/12: fuera de la lista ante el Madrid por molestias en la recuperación de su lesión muscular, tras entrenar con normalidad la semana anterior https://www.marca.com/futbol/athletic/2026/12/06/larrea-central-filial-suma-convocatoria-frente-real-madrid.html ; sin plazo publicado ni lista para el día 13: revisar la lista del miércoles 9 y la del sábado 12"
+    },
+    {
+      "texto": "Sannadi está en duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "bilbaohiria 03/11 (parte del 02/11: lesión moderada-severa en el isquiotibial izquierdo, sin plazo); Marca 03/12: seguía entrenando al margen del grupo https://www.marca.com/futbol/athletic/2026/12/03/athletic-prepara-recibir-real-madrid-vivian.html ; fuera de la lista del 06/12. Sin plazo ni lista para el 13: vale como duda, aunque apunta más a baja; revisar las listas del 9 y del 12"
+    },
+    {
+      "texto": "Vivian y Sannadi están en duda (aviso del comprobador)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comprobado jugador a jugador en las dos líneas anteriores: lesión confirmada, sin plazo, fuera de la lista del 06/12 (Mundo Deportivo y Marca 06/12) y todavía sin lista para el 13; «duda» es el estado que corresponde hasta las listas del miércoles 9 y del sábado 12"
+    },
+    {
+      "texto": "Gerenabarrena tiene cuatro amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones del paquete nuevo: Athletic Club, apercibidos: Beñat Gerenabarrena (4), sancionados: ninguno; FútbolFantasy 07/12: apercibido con 4 amarillas https://www.futbolfantasy.com/laliga/equipos/athletic ; el Comité le retiró el 02/09 la amarilla del Celta https://www.futbolfantasy.com/laliga/noticias/150416-el-comite-retira-la-amarilla-que-gerenabarrena-vio-ante-el-celta"
+    },
+    {
+      "texto": "Si ve otra el miércoles en Vallecas, se perderá el partido de Riazor",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "La quinta amarilla del ciclo supone un partido de suspensión (FútbolFantasy, ficha del jugador: «se perderá el siguiente si ve otra tarjeta»); el Rayo-Athletic del miércoles 9 es de Liga y el siguiente partido del Athletic es el de Riazor del domingo 13 (Próximos partidos del paquete); el art. 56 del Código Disciplinario de la RFEF fija que la suspensión se cumple en los partidos inmediatamente siguientes aunque el calendario se haya alterado por aplazamientos o suspensiones"
+    },
+    {
+      "texto": "El Athletic saca 6,2 córners por partido y el Dépor concede 5,8; se le esperan 5,6, cuando lo normal para un visitante son 4,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces (balón parado): 6,2 / 5,8 / 5,6 frente a 4,3"
+    },
+    {
+      "texto": "El Dépor concede 15,6 tiros y 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Deportivo: 15,6 (muy alto) y 2,4 (alto)"
+    },
+    {
+      "texto": "El Athletic pone más de 20 centros y remata tres veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 20,5 (muy alto); perfil del motor recalculado con lectura_tm (19 partidos, mismos pesos): 3,02 remates de cabeza por partido (2,6 de media simple en esta Liga, 2,9 en los últimos diez)"
+    },
+    {
+      "texto": "El Athletic hace en campo rival el 79 % de sus faltas y provoca 3,2 fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Athletic: 79 % (alto) y 3,2 (muy alto)"
+    },
+    {
+      "texto": "El Dépor apenas remata al contraataque, 0,1 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, transición defensa→ataque del Deportivo: 0,1 (muy bajo)"
+    },
+    {
+      "texto": "El Dépor tendrá que salir jugando",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El 30 % de las ocasiones del Dépor llegan tras un centro, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 30 % (muy alto)"
+    },
+    {
+      "texto": "Aubameyang marca 0,68 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 0,68 goles/90; AS 06/12: séptimo gol en 12 partidos de Liga"
+    },
+    {
+      "texto": "El Athletic solo concede 1,5 remates de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Athletic: 1,5 (bajo)"
+    },
+    {
+      "texto": "El modelo da un 43 % al Athletic, un 31 % al Dépor y un 26 % al empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 31 % / 26 % / 43 %"
+    },
+    {
+      "texto": "Se esperan 14 o 15 tiros del Athletic por 13 del Dépor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (regenerado a las 09:48): tiros esperados 13,2 y 14,3 (modelo); 12,9 y 14,4 (guion)"
+    },
+    {
+      "texto": "Si marca primero el Athletic (50 %), gana siete de cada diez veces; el Dépor aprieta cuando pierde y empata o remonta en el 34 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 50 %, 7 de cada 10, 34 %, el Dépor genera un 18 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "Si marca primero el Dépor (43 %), se echa atrás y genera un 29 % menos de peligro; el Athletic empata o remonta en el 45 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 43 %, 29 % menos, 45 %"
+    },
+    {
+      "texto": "El 0-0 se queda en un 7 %, aunque en una de cada cuatro simulaciones no hay goles hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 7 %; en el 26 % de las simulaciones el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Qué vigilar: dos córners del Athletic al descanso y sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival»"
+    },
+    {
+      "texto": "Una tarjeta, un golpe o los minutos de los titulares en Vallecas cambian el once de Riazor",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el partido del miércoles 9 es de Liga y está confirmado"
+    },
+    {
+      "texto": "Si repite los tres mediocentros, el Dépor puede ceder todavía más balón; si Yeremay regresa al once, gana salida por fuera",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato de partida (tres mediocentros y Yeremay suplente en Santander) está confirmado por Marca 05/12"
+    },
+    {
+      "texto": "El Athletic ha marcado 4,5 goles menos de los que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG del Athletic, marcados −4,5"
+    },
+    {
+      "texto": "Ya se le escapó el Madrid jugando una hora con uno más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12: uno más desde el minuto 30 por la roja a Tchouaméni; «El Madrid empató en San Mamés jugando con un menos durante una hora» https://www.mundodeportivo.com/futbol/athletic-bilbao/20261206/1004259916/athletic-real-madrid.html"
+    },
+    {
+      "texto": "El Athletic ha encajado 6,4 goles más de los que valen las ocasiones que concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG del Athletic, encajados +6,4"
+    },
+    {
+      "texto": "Leo Román ya sostuvo al Dépor en Santander",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12: «Leo Román se hizo gigante ante Iván Martín» y sacó un disparo de Almeida a diez minutos del final https://www.mundodeportivo.com/futbol/20261205/1004259489/racing-depor.html"
+    },
+    {
+      "texto": "Tesis 1: el Dépor no pasará del 49 % de posesión",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; apoyo: Dossier, posesión esperada del Dépor 44-45 %"
+    },
+    {
+      "texto": "Tesis 2: el Athletic rematará de cabeza al menos dos veces; va algo por debajo de lo esperado porque los cabezazos suelen quedarse cortos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; apoyo: Dossier, tiros_cabeza_visitante media 2,2, ≥2: 60 %"
+    },
+    {
+      "texto": "Tesis 3: … ante la defensa que más tiros concede de las dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Dépor concede 15,6 tiros y el Athletic 10,9"
+    },
+    {
+      "texto": "Tesis 4: … ante la línea adelantada del Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Athletic provoca 3,2 fueras de juego por partido (muy alto)"
+    },
+    {
+      "texto": "Tesis 5: el Athletic sacará al menos cinco córners, aunque si se adelanta pronto ese volumen baja",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; apoyo: Dossier, córners esperados 5,6-5,7 y lección del cuaderno del 29/11"
+    },
+    {
+      "texto": "Tesis 6 y 7: el Athletic marcará al menos un gol; habrá al menos dos goles en Riazor",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicciones; apoyo: Dossier, goles_visitante ≥1: 76 %, goles_total ≥2: 74 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 56 afirmaciones, 48 confirmadas, 8 de opinión, 0 falsas y 0 sin fuente. Las dos frases cambiadas (Gerenabarrena apercibido con cuatro amarillas y «algo más de una hora de reglamento») quedan confirmadas y el resto del texto es idéntico al ya comprobado: no hay nada que corregir.",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "clase": "previa",
+  "huella": "b76079143bcbfe2855422828b552d669b7f47301189daaed2d553af1d53b7c1c",
+  "hecha": "2026-12-07T09:53:49.427807+00:00"
+}

@@ -1,0 +1,18 @@
+[
+ {
+  "equipo": "Mallorca",
+  "jugador": "Antonio Raíllo",
+  "fecha": "2026-08-24",
+  "ajuste": -1,
+  "motivo": "El acta de la jornada 2 (Granada - Mallorca) no recoge amonestación a Raíllo; LaLiga le da 3 amarillas",
+  "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J_2_0.pdf"
+ },
+ {
+  "equipo": "Andorra",
+  "jugador": "Hugo Solozabal",
+  "fecha": "2026-11-20",
+  "ajuste": 1,
+  "motivo": "El acta de la jornada 15 (Andorra - Leganés) recoge una amarilla por juego peligroso además de la roja directa; ESPN solo apunta la roja",
+  "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf"
+ }
+]

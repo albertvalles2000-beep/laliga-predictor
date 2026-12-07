@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Barça tendrá el balón casi siete de cada diez minutos y el partido se jugará en campo del Málaga. Se le esperan unos 20 remates por 10 y ocasiones por valor de 2,20 goles esperados, el doble que su rival. El Málaga intenta salir jugando y enfrente tendrá una de las presiones más altas de la liga. Si marca primero el Barça, lo normal es que lo cierre, y el Málaga no sería favorito ni adelantándose.\n\n## La actualidad\nEl Barça es líder, con 45 puntos, y ha ganado sus seis últimos partidos de Liga. El sábado 5 goleó al Celta (4-1) con Raphinha y Pedri en el banquillo de inicio. El martes 8 recibe al Manchester City en la Champions y tendrá cuatro días hasta el sábado. No están Lamine Yamal ni Pedri, lesionados, y tampoco De Jong ni Christensen. Cancelo acabó con molestias ante el Celta y es duda. Fermín está a una amarilla de la suspensión. Raphinha lleva 21 goles en 15 partidos de Liga.\n\nEl Málaga es colista y el lunes 7 visita al Sevilla. Antes de ese partido tenía cinco puntos, no había ganado en 14 jornadas de Liga y siete de sus 12 goles eran de Adrián Niño. En sus tres últimos partidos de Liga en La Rosaleda ha encajado 11 goles, cuatro de ellos ante el Athletic (3-4). Ha perdido a Dotor, habitual en el centro del campo, por una lesión en el bíceps femoral, y sigue sin Rafa Garrido. Larrubia tiene cuatro amarillas y una más en Sevilla lo dejaría fuera.\n\n## Dónde se decide\n- **La presión del Barça.** Hace el 89 % de sus faltas en campo rival y deja al contrario en fuera de juego 3,2 veces por partido. El Málaga es de los que más remates concede al contraataque, 1,0 por partido.\n- **Los córners.** Al Barça se le esperan cerca de seis, cuando lo habitual para un visitante son 4,3. Saca 6,1 por partido y el Málaga concede 5,3. A balón parado genera 0,39 goles esperados por encuentro, de lo más alto de la liga.\n- **El área del Málaga.** Concede 15,9 tiros y 1,76 goles esperados por partido, de lo peor de la liga. El Barça remata 19,7 veces y el 68 % de sus tiros sale de dentro del área.\n\n## Cómo puede ir\nEl modelo da un 66 % al Barça, un 18 % al empate y un 16 % al Málaga.\n- **Si marca primero el Barça** (69 %), gana ocho de cada diez veces. El Málaga aprieta un 25 % más por detrás.\n- **Si marca primero el Málaga** (28 %), el Barça empata o remonta en el 70 % de los casos.\n- El 0-0 es muy improbable (3 %) y el primer gol llega antes del minuto 30 en el 62 % de las simulaciones. Marcan los dos en el 65 % de los casos.\n- Qué vigilar. Los córners del Barça, que deberían ser dos o más al descanso, y si el Málaga supera la primera presión con el balón jugado.\n\n## Dónde puede fallar\n- **Las rotaciones.** El Barça juega el martes contra el City y llega con Lamine, Pedri, De Jong y Christensen fuera, entre otros. Flick puede mover otra vez el once, aunque ante el Celta lo hizo y ganó 4-1.\n- **Un Málaga que marca en casa.** Hizo tres goles al Athletic y dos a la Real Sociedad en La Rosaleda, y con el marcador en contra remata más, 13,5 veces por 90 minutos.\n- **Un partido resuelto pronto.** Con ventaja amplia y el calendario cargado, Flick puede repartir minutos, y los remates y los córners del Barça quedarse cortos.",
+  "tesis": [
+    {
+      "texto": "El Málaga no pasará del 36 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 36,
+      "confianza": 0.74,
+      "p_modelo": 0.7659
+    },
+    {
+      "texto": "El Málaga caerá al menos dos veces en fuera de juego ante la línea adelantada del Barça",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Las ocasiones del Barça valdrán al menos 1,5 goles esperados",
+      "stat": "xg_visitante",
+      "op": ">=",
+      "valor": 1.5,
+      "confianza": 0.74,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça sacará al menos 4 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.78,
+      "p_modelo": 0.7969
+    },
+    {
+      "texto": "El Barça hará al menos 16 tiros, aunque las rotaciones tras la Champions pueden restarle volumen",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 16,
+      "confianza": 0.74,
+      "p_modelo": 0.7864
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": 0.6894
+    },
+    {
+      "texto": "Gana el Barça",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "2",
+      "confianza": 0.66,
+      "p_modelo": 0.6562
+    }
+  ],
+  "revision": "05d51660986095edee3deac4062e9b1531f2f455d11685ee441a76dd73652c4e",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "created_at": "2026-12-07T09:52:20.462410+00:00",
+  "sha256": "70b05c59a0e2e69c497de8419108e2a83c5d50cc79d3f7b7ec88d623311f6513"
+}

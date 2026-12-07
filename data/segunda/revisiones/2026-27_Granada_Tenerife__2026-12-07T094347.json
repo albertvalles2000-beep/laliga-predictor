@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Ninguno de los dos necesita la pelota para estar cómodo, así que la tendrá el Granada casi por obligación",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en la posesión del dossier (Granada 47 %, Tenerife 45 %)"
+    },
+    {
+      "texto": "Rematará más ante un Tenerife que tira poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 14,5 del Granada y 9,0 del Tenerife; Tenerife 10,2 tiros por partido (muy bajo)"
+    },
+    {
+      "texto": "El Tenerife llega sin Enric Gallego, autor de la mitad de sus goles",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Radio Marca Tenerife 5/12); AS 6/12 «Lax Franco enfada al Tenerife»: expulsado ya sustituido, sanción de dos partidos como mínimo; base de datos: 9 goles de 18"
+    },
+    {
+      "texto": "El partido apunta a pocos goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier: media de 2,2 goles, +2,5 al 39 %"
+    },
+    {
+      "texto": "Si el Granada marca primero, lo normal es que lo cierre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Lo normal es que lo cierre: el Granada gana 8 de cada 10 veces que se adelanta»"
+    },
+    {
+      "texto": "El Granada es tercero con 31 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Granada 3.º, 31 puntos en 16"
+    },
+    {
+      "texto": "Lleva nueve partidos de Liga sin perder, con siete victorias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados (base de datos del proyecto): última derrota 26/09 ante el Andorra (2-3); desde entonces Real Sociedad B, Burgos, Cádiz, Valladolid, Eldense, Las Palmas y Ceuta (7 victorias) y Sabadell y Sporting (2 empates)"
+    },
+    {
+      "texto": "Ha ganado sus cuatro últimos partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados: Cádiz 2-0, Valladolid 2-1, Las Palmas 1-0 y Ceuta 3-1; antes, 2-3 ante el Andorra"
+    },
+    {
+      "texto": "El domingo empató en Gijón (0-0) sin tirar a puerta: remató cuatro veces y aguantó 19 remates del Sporting",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) Sporting 0-0 Granada; estadística ESPN del partido en la base de datos: Granada 4 remates, 0 a puerta; Sporting 19"
+    },
+    {
+      "texto": "Pacheta admitió después que al equipo le falta limpieza con el balón",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "VAVEL 6/12 (https://www.vavel.com/es/futbol/2026/12/06/granada-cf/1282581-pacheta-debemos-mejorar-con-balon-no-estamos-muy-limpios.html): «debemos mejorar con balón, no estamos muy limpios»"
+    },
+    {
+      "texto": "Juega con tres días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 3,1 días de descanso (jugó el domingo 6/12 y juega el miércoles 9/12)"
+    },
+    {
+      "texto": "Recupera a Rubén Alcaraz, que cumplió sanción en El Molinón",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "VAVEL 5/12 (previa del Sporting-Granada): baja por acumulación de tarjetas; GRX Actualidad 5/12, Pacheta: «alternativas para sustituir a Rubén Alcaraz»; base de datos: quinta amarilla el 29/11 ante el Ceuta y no jugó el 6/12"
+    },
+    {
+      "texto": "No está Pampín, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente. GRX Actualidad 5/12, Pacheta: «parece que va a perderse estos próximos partidos»; VAVEL 5/12: pequeña lesión que le impide jugar los próximos partidos; no jugó en Gijón"
+    },
+    {
+      "texto": "No está Emeka, que está con España en el Mundial sub-17",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (VAVEL 5/12: sigue con la selección y es baja una semana más). RFEF 3/12 (https://rfef.es/es/noticias/espana-sella-su-pase-cuartos-1-0): titular en octavos; España juega los cuartos contra Argentina el lunes 7/12. Ojo: si España cae hoy, la frase «está con España» deja de ser cierta el día del partido; conviene mirarlo antes del prepartido"
+    },
+    {
+      "texto": "El Tenerife tiene 20 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Tenerife 15.º, 20 puntos en 16"
+    },
+    {
+      "texto": "Ha empatado la mitad de sus partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4G 8E 4P en 16 partidos"
+    },
+    {
+      "texto": "Solo ha ganado uno de sus diez últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados: de Cádiz (26/09) a Eldense (05/12), una victoria (2-0 al Ceuta), siete empates y dos derrotas"
+    },
+    {
+      "texto": "Fuera no gana en Liga desde la primera jornada, en Eibar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados: 16/08 Eibar 1-3 Tenerife (jornada 1); después, fuera en Liga: Real Sociedad B 1-1, Castellón 5-0, Córdoba 3-2, Celta B 1-1, Sabadell 1-1 y Albacete 4-0"
+    },
+    {
+      "texto": "Su última salida de Liga acabó con un 4-0 en Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga, fuera ante Albacete 0-4"
+    },
+    {
+      "texto": "No tendrá a Enric Gallego, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; AS 6/12 («Lax Franco enfada al Tenerife»): «la sanción al delantero será de dos partidos, como mínimo»; Radio Marca Tenerife 6/12 («Cervera pierde a su referencia ofensiva»): roja directa, el equipo afronta sin él sus próximos partidos. La resolución del Comité aún no está publicada, pero la roja ya le deja fuera del siguiente partido de Liga"
+    },
+    {
+      "texto": "El sábado vio la quinta amarilla ante el Eldense y después una roja cuando ya estaba sustituido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 5/12 y 6/12: expulsado una vez reemplazado, en el último minuto; Radio Marca Tenerife 5/12 (titular): quinta amarilla y expulsión tras ser sustituido; base de datos: amarillas el 5/9, 5/10, 12/10, 2/11 y 5/12 (quinta) y roja el 5/12 (sábado)"
+    },
+    {
+      "texto": "Ha marcado nueve de los 18 goles del equipo en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 9 goles de Gallego; clasificación calculada: 18 goles a favor. Radio Marca Tenerife 6/12: lleva nueve goles"
+    },
+    {
+      "texto": "Jesús Álvarez y José León son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Radio Marca Tenerife 4/12, Cervera: «No se han podido recuperar ni José León ni Jesús Álvarez», sin plazos; Diario de Avisos 5/12: no han superado sus molestias. No hay lista ni rueda de prensa posterior (a 7/12 por la mañana). Las fuentes no usan la palabra «duda»: dicen que no estaban recuperados; José León no juega desde el 12/10. Cuando salga la lista de Cervera, manda la lista"
+    },
+    {
+      "texto": "Sin Gallego, ningún jugador de la plantilla pasa de dos goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Nacho Gil 2, Christian Gomis 2; el resto, uno o ninguno"
+    },
+    {
+      "texto": "El equipo ya remataba poco, unas diez veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 10,2 tiros por partido (muy bajo); media de la temporada en la base de datos: 10,1"
+    },
+    {
+      "texto": "El Granada tiene en Jorge Pascual, con seis goles en Liga, a su mejor rematador",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 6 goles, máximo goleador del Granada; dossier, jugadores clave: primera amenaza del equipo"
+    },
+    {
+      "texto": "Tira 2,8 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Jorge Pascual Medina 2.8 tiros/90 (cifra ponderada del motor, con lo reciente y la media del puesto). Contado a pelo esta temporada sale más: 31 remates en 777 minutos, 3,6 por 90; no cambia el sentido"
+    },
+    {
+      "texto": "El Granada ronda el 47 % de posesión y el Tenerife, el 45 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: Granada 47 %, Tenerife 45 %. La media simple de esta temporada en la base de datos es 47,9 % y 42,0 %; no cambia el sentido"
+    },
+    {
+      "texto": "Por campo y por nivel, la iniciativa le toca al Granada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si marca primero el Granada, lo que pasa en dos de cada tres casos, gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Granada 66 %; gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "Con ventaja suele echarse atrás y el Tenerife tendría que atacar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro; el Tenerife aprieta cuando pierde (22 % más de peligro)"
+    },
+    {
+      "texto": "En Albacete tuvo más del 60 % del balón y perdió 4-0",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN), 28/11 Albacete 4-0 Tenerife: posesión del Tenerife 62,5 %"
+    },
+    {
+      "texto": "Si marca primero el Tenerife, ni así está hecho. El Granada empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Ni así está hecho: el Granada empata o remonta casi la mitad de las veces (54 %)»; el 54 % es más de la mitad"
+    },
+    {
+      "texto": "El modelo da un 55 % a la victoria del Granada, un 26 % al empate y un 19 % al Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 55 % / 26 % / 19 %"
+    },
+    {
+      "texto": "Lo más probable es que no se pase de dos goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles totales ≥3 al 38 %, es decir, dos o menos al 62 %"
+    },
+    {
+      "texto": "Si al descanso el Tenerife lleva cuatro remates o menos, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; tiros esperados del Tenerife 9,0 en el partido"
+    },
+    {
+      "texto": "El Granada espeso de Gijón. Si le vuelve a costar con la pelota, el partido se atasca y gana peso el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El empate, que el Tenerife ha firmado ocho veces en 16 partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4G 8E 4P en 16"
+    },
+    {
+      "texto": "El Granada jugó el domingo y tiene un día menos de descanso que el Tenerife",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Granada jugó el 06/12 y Tenerife el 05/12; dossier: 3,1 y 4,0 días de descanso"
+    },
+    {
+      "texto": "El Tenerife viaja más de 1.500 kilómetros",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: viaje del visitante, 1.526 km"
+    },
+    {
+      "texto": "Sin su goleador puede renunciar todavía más al ataque y llevar el partido a un 0-0 largo, como hizo el Granada en Gijón",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el 0-0 del Granada en Gijón está en los hechos de referencia"
+    },
+    {
+      "texto": "En casa el Granada solo ha pasado del 51 % de posesión en dos de sus siete partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN), posesión en casa: Mallorca 39,1; Albacete 53,4; Andorra 61,2; Cádiz 50,1; Valladolid 41,5; Las Palmas 50,5; Ceuta 45,5. Dos de siete"
+    }
+  ],
+  "resumen": "42 afirmaciones revisadas: 36 confirmadas y 6 lecturas; ninguna falsa ni sin fuente, no hay nada que corregir. Dos cosas que vigilar antes del partido: Emeka (España juega hoy los cuartos del Mundial sub-17) y la lista de Cervera para Jesús Álvarez y José León.",
+  "match_id": "2026-27_Granada_Tenerife",
+  "clase": "previa",
+  "huella": "edb8c93304cf1f03815a7e92b59c8ffa290218f0e4dccbe9e291b611d59625db",
+  "hecha": "2026-12-07T09:43:47.551859+00:00"
+}

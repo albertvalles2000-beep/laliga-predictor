@@ -1,0 +1,286 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça tendrá el balón casi siete de cada diez minutos y el partido se jugará en campo del Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Málaga ~32 % (guion) y 30,5 % (modelo), es decir 68-70 % para el Barça"
+    },
+    {
+      "texto": "Se le esperan unos 20 remates por 10",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: tiros esperados 10,1 del Málaga y 20,5 del Barça (lectura: 10,0 y 19,7)"
+    },
+    {
+      "texto": "ocasiones por valor de 2,20 goles esperados, el doble que su rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, números esperados: xg_visitante 2,20 y xg_local 1,04"
+    },
+    {
+      "texto": "El Málaga intenta salir jugando",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura de estilo. El dossier lo sitúa en la media (juego directo 11 %, precisión de pase 84 %) y el cruce dice que «le cuesta sacar el balón jugado»"
+    },
+    {
+      "texto": "enfrente tendrá una de las presiones más altas de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Barcelona, faltas en campo rival 89 % (muy alto), PPDA 9,6 (bajo)"
+    },
+    {
+      "texto": "Si marca primero el Barça, lo normal es que lo cierre, y el Málaga no sería favorito ni adelantándose",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Barça gana 8 de cada 10 veces que se adelanta; si marca primero el Málaga, el Barça empata o remonta en el 70 %"
+    },
+    {
+      "texto": "El Barça es líder, con 45 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación oficial: Barcelona 1.º, 45 pts en 16"
+    },
+    {
+      "texto": "ha ganado sus seis últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: tras el 1-2 ante el Madrid (25/10), gana a Alavés, Atlético, Villarreal, Deportivo, Atlético y Celta"
+    },
+    {
+      "texto": "El sábado 5 goleó al Celta (4-1)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga, en casa ante Celta de Vigo 4-1 (el 5/12/2026 es sábado)"
+    },
+    {
+      "texto": "con Raphinha y Pedri en el banquillo de inicio",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5-6/12 («sin Lamine, lesionado, Pedri y Raphinha de entrada»; Pedri «jugó los últimos 34 minutos») y ficha de ESPN del partido (los dos suplentes, 34 minutos)"
+    },
+    {
+      "texto": "El martes 8 recibe al Manchester City en la Champions",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, próximos partidos: Tue 08/12 21:00 Champions, Barcelona - Manchester City"
+    },
+    {
+      "texto": "tendrá cuatro días hasta el sábado",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso del Barcelona 3,9 (martes 21:00 a sábado 18:30)"
+    },
+    {
+      "texto": "No están Lamine Yamal ni Pedri, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 3/12 (Lamine, bíceps femoral, fuera hasta 2027, se pierde expresamente el Málaga del 12-D) y Mundo Deportivo 6/12 (Pedri, comunicado del club, aductor derecho, 10-15 días, «se perderá seguro… el del sábado 12 en Málaga»)"
+    },
+    {
+      "texto": "y tampoco De Jong ni Christensen",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 1/12 (De Jong, comunicado médico del club, gemelo interno, cuenta el Málaga-Barcelona entre los que se pierde) y Marca 5/12 (Christensen fuera de la lista ante el Celta, «se le espera para 2027»); MD 6/12: sigue sin entrenar"
+    },
+    {
+      "texto": "Cancelo acabó con molestias ante el Celta y es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 6/12 («leves molestias tras ser titular en el Barça-Celta»); FútbolFantasy, ficha del jugador a 7/12: «Molestias sin determinar. Duda para la jornada 16». Ojo: el mismo MD dice que el examen «apagó cualquier atisbo de alarma» y que Flick contará «seguramente» con él; la entradilla de AS 6/12 lo da fuera del City. No hay lista todavía",
+      "correccion": "No hace falta cambiarlo, pero es más exacto «acabó con molestias ante el Celta; las pruebas no ven lesión y su presencia está por ver»"
+    },
+    {
+      "texto": "Fermín está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy, lista de apercibidos actualizada el 7/12/2026 (Fermín López, primer ciclo: J4, J8, J9 y J15); coincide con el recuento del paquete (4). La roja ante el Villarreal fue directa y ya cumplió dos partidos (Marca 5/12)"
+    },
+    {
+      "texto": "Raphinha lleva 21 goles en 15 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de ESPN del motor (player_stats 2026-27): Raphinha, 15 partidos de Liga, 21 goles"
+    },
+    {
+      "texto": "El Málaga es colista y el lunes 7 visita al Sevilla",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga 20.º con 5 pts en 14; próximos partidos: Mon 07/12 Sevilla - Málaga. No caduca: el 19.º (Elche) tiene 11 puntos y el Málaga como mucho llegaría a 8"
+    },
+    {
+      "texto": "Antes de ese partido tenía cinco puntos, no había ganado en 14 jornadas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, clasificación calculada: 5 pts en 14 (0G 5E 9P)"
+    },
+    {
+      "texto": "siete de sus 12 goles eran de Adrián Niño",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 12-28; datos de ESPN del motor: Adrián Niño, 7 goles en Liga"
+    },
+    {
+      "texto": "En sus tres últimos partidos de Liga en La Rosaleda ha encajado 11 goles, cuatro de ellos ante el Athletic (3-4)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: en casa 2-5 ante la Real Sociedad (18/10), 1-2 ante el Racing (07/11) y 3-4 ante el Athletic (28/11): 5+2+4 = 11"
+    },
+    {
+      "texto": "Ha perdido a Dotor, habitual en el centro del campo, por una lesión en el bíceps femoral",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 6/12: lesión en el bíceps femoral derecho, mínimo tres semanas, no estará ante Sevilla, Barcelona ni Rayo; «uno de sus centrocampistas habituales» (13 titularidades según Marca; 11 en los datos de ESPN)"
+    },
+    {
+      "texto": "sigue sin Rafa Garrido",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Comuniate 9/11 (parte del club: tendón conjunto de los isquiotibiales izquierdos; tres o cuatro meses según Radio Marca) y FútbolFantasy 6/12 (sigue entre las cuatro bajas del Málaga)"
+    },
+    {
+      "texto": "Larrubia tiene cuatro amarillas y una más en Sevilla lo dejaría fuera",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy, lista de apercibidos actualizada el 7/12/2026 (David Larrubia, primer ciclo: J2, J6, J7 y J11); coincide con el recuento del paquete (4)"
+    },
+    {
+      "texto": "Hace el 89 % de sus faltas en campo rival y deja al contrario en fuera de juego 3,2 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Barcelona, defensa organizada: faltas en campo rival 89 %; fueras de juego que provoca 3,2"
+    },
+    {
+      "texto": "El Málaga es de los que más remates concede al contraataque, 1,0 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Málaga, transición ataque→defensa: tiros que concede al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "Al Barça se le esperan cerca de seis [córners], cuando lo habitual para un visitante son 4,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados del visitante 6,0 (modelo) y 5,7 (lectura); cruce: «lo habitual para el visitante es 4,3»"
+    },
+    {
+      "texto": "Saca 6,1 por partido y el Málaga concede 5,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: «Saca 6,1 por partido y el Málaga concede 5,3» (en estilo, 5,2)"
+    },
+    {
+      "texto": "A balón parado genera 0,39 goles esperados por encuentro, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Barcelona, balón parado: xG a balón parado 0,39 (muy alto)"
+    },
+    {
+      "texto": "Concede 15,9 tiros y 1,76 goles esperados por partido, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Málaga, defensa organizada: tiros que concede 15,9 (muy alto); xG que concede 1,76 (muy alto)"
+    },
+    {
+      "texto": "El Barça remata 19,7 veces y el 68 % de sus tiros sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Barcelona, ataque organizado: tiros por partido 19,7; tiros desde dentro del área 68 %"
+    },
+    {
+      "texto": "El modelo da un 66 % al Barça, un 18 % al empate y un 16 % al Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 16 % / 18 % / 66 %"
+    },
+    {
+      "texto": "Si marca primero el Barça (69 %), gana ocho de cada diez veces. El Málaga aprieta un 25 % más por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Barça 69 %; gana 8 de cada 10; «El Málaga aprieta cuando pierde: un 25 % más de peligro»"
+    },
+    {
+      "texto": "Si marca primero el Málaga (28 %), el Barça empata o remonta en el 70 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Málaga 28 %; el Barça empata o remonta en el 70 %"
+    },
+    {
+      "texto": "El 0-0 es muy improbable (3 %) y el primer gol llega antes del minuto 30 en el 62 % de las simulaciones. Marcan los dos en el 65 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 3 %; antes del minuto 30 en el 62 %; ambos marcan 65 %"
+    },
+    {
+      "texto": "Los córners del Barça, que deberían ser dos o más al descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion, qué vigilar: «Córners del Barça: 2 o más al descanso»"
+    },
+    {
+      "texto": "si el Málaga supera la primera presión con el balón jugado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Punto de observación, no un hecho"
+    },
+    {
+      "texto": "El Barça juega el martes contra el City y llega con Lamine, Pedri, De Jong y Christensen fuera, entre otros",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Segunda ronda (frase cambiada). Próximos partidos: Tue 08/12 Champions, Barcelona - Manchester City. Mundo Deportivo 6/12: Pedri «se perderá seguro el duelo de Champions» y su ausencia «se une a las de Lamine Yamal, Frenkie de Jong, Xavi Espart, Andreas Christensen y Roony Bardghji»; los cuatro nombrados son las bajas registradas del paquete y «entre otros» cubre a Espart y Bardghji"
+    },
+    {
+      "texto": "Flick puede mover otra vez el once, aunque ante el Celta lo hizo y ganó 4-1",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 5/12: «Hansi Flick removió el once titular pensando en el City… las rotaciones salieron bien»; resultado 4-1 en hechos de referencia"
+    },
+    {
+      "texto": "Hizo tres goles al Athletic y dos a la Real Sociedad en La Rosaleda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 en casa ante Athletic Club 3-4; 18/10 en casa ante Real Sociedad 2-5"
+    },
+    {
+      "texto": "con el marcador en contra remata más, 13,5 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Málaga, según el marcador: perdiendo 13,5 tiros por 90 (empatando 7,5; ganando 5,9)"
+    },
+    {
+      "texto": "Con ventaja amplia y el calendario cargado, Flick puede repartir minutos, y los remates y los córners del Barça quedarse cortos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Riesgo de la lectura, no un hecho"
+    },
+    {
+      "texto": "Tesis 1: el Málaga no pasará del 36 % de posesión",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Predicción; se apoya en la posesión esperada del dossier (30,5-32 %)"
+    },
+    {
+      "texto": "Tesis 2: … ante la línea adelantada del Barça",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca el Barcelona 3,2 (muy alto)"
+    },
+    {
+      "texto": "Tesis 6: … aunque las rotaciones tras la Champions pueden restarle volumen",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Champions ante el City el martes 8/12, cuatro días antes; dossier: viene_de_europa"
+    },
+    {
+      "texto": "Tesis 3, 4, 5, 7 y 8 (balón parado, xG, córners, goles y victoria del Barça)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de hecho nuevo; los umbrales cuadran con las medias del dossier"
+    }
+  ],
+  "resumen": "Segunda ronda: 46 afirmaciones revisadas, 41 ok y 5 de opinión; ninguna falsa ni sin fuente. La frase corregida («llega con Lamine, Pedri, De Jong y Christensen fuera, entre otros») cuadra con Mundo Deportivo 6/12 y el resto del texto es idéntico al de la primera ronda.",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "clase": "previa",
+  "huella": "05d51660986095edee3deac4062e9b1531f2f455d11685ee441a76dd73652c4e",
+  "hecha": "2026-12-07T09:52:14.675291+00:00"
+}

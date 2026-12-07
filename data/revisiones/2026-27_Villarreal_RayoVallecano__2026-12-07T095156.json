@@ -1,0 +1,321 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal tendrá más el balón, en torno al 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada del Villarreal ~54 %; posesion_local media 54,4"
+    },
+    {
+      "texto": "Jugará en campo del Rayo, donde saca muchos córners y ocasiones de mucho valor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 6,3 (alto); xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "El Rayo responderá con presión arriba, tiros lejanos y alguna carrera al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: PPDA 10,0 (bajo), faltas en campo rival 81 % (alto), tiros desde fuera 46 % (muy alto), tiros al contraataque 1,1 (muy alto)"
+    },
+    {
+      "texto": "Si marca primero el Villarreal tiene mucho ganado, aunque con ventaja se echa atrás y deja rematar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion (gana 7 de cada 10) y Según el marcador: ganando 8,0 tiros por 90 / 17,2 concedidos"
+    },
+    {
+      "texto": "Si se adelanta el Rayo, el Villarreal empata o remonta en más de la mitad de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 57 %"
+    },
+    {
+      "texto": "Los dos juegan entre semana",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Próximos partidos: Villarreal 08/12 Champions; Rayo 09/12 Liga"
+    },
+    {
+      "texto": "El Villarreal tiene el martes 8 la Champions ante el Sabah",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Próximos partidos: Tue 08/12 18:45 Champions Villarreal - Sabah FK"
+    },
+    {
+      "texto": "El vestuario tiene la cabeza en ese partido",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 06/12, Mouriño: «el equipo está mentalizado ahora en el martes» (https://www.marca.com/futbol/villarreal/2026/12/06/mourino-ganamos-martes-media-clasificacion.html)"
+    },
+    {
+      "texto": "En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 fuera ante Celta 2-1 G; 05/12 en casa ante Real Sociedad 3-1 G"
+    },
+    {
+      "texto": "El Villarreal suma 21 puntos en 15 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Villarreal 7.º, 21 pts en 15"
+    },
+    {
+      "texto": "Renato Veiga está en duda por la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Futbolfantasy 04/12 (rueda de prensa de Iñigo Pérez): «sigue en duda», lesión en la rodilla derecha en Balaídos; Comuniate 30/11: hiperextensión de la rodilla derecha, plazo estimado de dos a cuatro semanas. No hay noticia posterior ni lista que lo cambie (comprobado el 07/12); la lista de la Champions del martes puede cambiarlo"
+    },
+    {
+      "texto": "Veiga no jugó ante la Real",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Once y banquillo de ESPN del Villarreal-Real Sociedad del 05/12 (paquete de la crónica): no está ni en el once ni en el banquillo; sin fila en player_stats ese día"
+    },
+    {
+      "texto": "Foyth y Akhomach también están en duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Futbolfantasy 04/12 (Iñigo Pérez): entrenaron parte de la sesión, fuera ante la Real y apuntan a «la próxima semana», sin fecha confirmada. Ninguno juega en Liga desde el 24/10. Sin noticia posterior ni lista (comprobado el 07/12)"
+    },
+    {
+      "texto": "Comesaña está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Sanciones: apercibido (4). Recuento en los datos de Liga: amarillas el 05/09, 30/10, 08/11 y 29/11; ninguna el 05/12"
+    },
+    {
+      "texto": "El Rayo tiene 18 puntos y un partido a medias",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Rayo 13.º, 18 pts en 14 (uno menos que el Villarreal); COPE 29/10: el Rayo-Athletic se reanuda"
+    },
+    {
+      "texto": "El miércoles 9 termina en Vallecas, a puerta cerrada, el partido que se le suspendió en octubre ante el Athletic",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "COPE 29/10 (https://www.cope.es/programas/tiempo-de-juego/noticias/partido-suspendido-rayo-athletic-jugara-9-diciembre-20261029_3465414.html): suspendido el 10 de octubre por lanzamiento de objetos; se reanuda el 9 de diciembre a las 20:00, a puerta cerrada en Vallecas. Próximos partidos: Wed 09/12 20:00 Rayo - Athletic"
+    },
+    {
+      "texto": "Con algo más de una hora de juego por delante",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "COPE 29/10: se reanuda en el minuto 24; quedan 66 minutos más el añadido"
+    },
+    {
+      "texto": "Tendrá menos de tres días para recuperarse antes de ir a La Cerámica",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 09/12 20:00 y sábado 12/12 16:15; dossier: días de descanso del Rayo 2,84"
+    },
+    {
+      "texto": "Antes de esa cita ganó 0-1 en el campo del Betis y 2-1 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Real Betis 1-0 G; 05/12 en casa ante Levante 2-1 G"
+    },
+    {
+      "texto": "Con Pathé Ciss de central y Bouaré junto a Unai López en el medio",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/rayo-vallecano/20261206/1004259810/dibujo-le-funciona-benat-bouare-unai-doble-pivote-pathe-ciss-central.html): Ciss junto a Lejeune y Bouaré al lado de Unai López en los dos partidos; once de ESPN del 05/12"
+    },
+    {
+      "texto": "Camello ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12: ante el Levante, «sin el sancionado Sergio Camello»; no estuvo en el once ni en el banquillo del 05/12; quinta amarilla el 28/11 en los datos de Liga"
+    },
+    {
+      "texto": "Unai López está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Sanciones: apercibido (4). Recuento en los datos de Liga: amarillas el 15/08, 15/09, 31/10 y 28/11; ninguna el 05/12"
+    },
+    {
+      "texto": "El Villarreal saca 6,3 córners por partido y el Rayo concede 6,2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Dónde se decide (cruces): saca 6,3 y el Rayo concede 6,2"
+    },
+    {
+      "texto": "Se le esperan cerca de siete córners, cuando lo normal para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: unos 6,9, lo habitual para el local 5,5; corners_local media 6,9"
+    },
+    {
+      "texto": "Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "Centra poco: solo el 11 % de sus ocasiones llegan tras un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros por partido 14,2 (bajo); ocasiones tras centro 11 % (muy bajo)"
+    },
+    {
+      "texto": "El Rayo concede 14,4 remates por partido, aunque de poco valor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 14,4; calidad de lo que concede 0,10 (muy bajo)"
+    },
+    {
+      "texto": "El 46 % de los tiros del Rayo salen de fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 46 % (muy alto)"
+    },
+    {
+      "texto": "El Rayo remata 1,1 veces por partido al contraataque, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 1,1 (muy alto)"
+    },
+    {
+      "texto": "El Villarreal solo concede 0,3 tiros al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 0,3 (bajo)"
+    },
+    {
+      "texto": "Con ventaja, el Villarreal baja a 8 tiros por 90 minutos y concede 17,2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Según el marcador: ganando 8,0 / 17,2"
+    },
+    {
+      "texto": "El Rayo, cuando pierde, genera un 26 % más de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «El Rayo aprieta cuando pierde: un 26 % más de peligro»"
+    },
+    {
+      "texto": "El modelo da un 55 % al Villarreal, un 22 % al empate y un 23 % al Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 55 % / 22 % / 23 %"
+    },
+    {
+      "texto": "Se esperan unos 17 tiros del Villarreal por 11 o 12 del Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 17,1-17,3 y 11,4-11,8"
+    },
+    {
+      "texto": "Si marca primero el Villarreal (63 %), gana siete de cada diez veces; el Rayo empata o remonta en el 25 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 63 %, 7 de cada 10, 25 %"
+    },
+    {
+      "texto": "El Rayo tendrá más tiros en el tramo final si va por detrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el dossier (Villarreal ganando 8,0 / 17,2; Rayo perdiendo 15,8 tiros por 90)"
+    },
+    {
+      "texto": "Si marca primero el Rayo (32 %), el Villarreal empata o remonta en el 57 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 32 % y 57 %"
+    },
+    {
+      "texto": "El 0-0 es raro (5 %); en más de la mitad de las simulaciones hay un gol antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 5 %; antes del minuto 30 en el 56 % de las simulaciones"
+    },
+    {
+      "texto": "Qué vigilar: tres córners del Villarreal al descanso dicen que su plan funciona",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier, Guion: «Córners del Villarreal: 3 o más al descanso»"
+    },
+    {
+      "texto": "El Villarreal puede salir de la Champions del martes con rotaciones obligadas o con algún golpe",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; el partido del 08/12 está en Próximos partidos"
+    },
+    {
+      "texto": "Una amarilla a Unai López, una lesión o el esfuerzo ante el Athletic cambian el once y las piernas del Rayo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; Unai López apercibido (4) en Sanciones"
+    },
+    {
+      "texto": "En sus dos victorias el Rayo concedió ocasiones por menos de un gol esperado en cada una",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del motor (lectura_tm): xG en contra 0,77 ante el Betis (28/11) y 0,80 ante el Levante (05/12)"
+    },
+    {
+      "texto": "Si repite ese nivel, el Villarreal no llegará a lo que se le espera",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Veiga es el central izquierdo titular y no está claro que llegue",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable: Renato Veiga (CD-L); titular de central izquierdo en sus 13 partidos de Liga. Duda: Futbolfantasy 04/12 y Comuniate 30/11 (dos a cuatro semanas desde el 29/11)"
+    },
+    {
+      "texto": "Tesis 1: el Villarreal tendrá al menos el 49 % de la posesión",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier posesion_local ≥49: 76 %"
+    },
+    {
+      "texto": "Tesis 2: … ante un Rayo que concede 14,4 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Defensa organizada del Rayo: tiros que concede 14,4 (medio); coincide con el cuerpo de la previa"
+    },
+    {
+      "texto": "Tesis 3: como mucho el 65 % de los tiros del Rayo saldrán de dentro del área",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier: tiros desde dentro del área 53 %"
+    },
+    {
+      "texto": "Tesis 4: el Rayo concede 2,4 cabezazos por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4 (alto)"
+    },
+    {
+      "texto": "Tesis 4: va algo por debajo de lo esperado porque el Villarreal centra poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local ≥1: 85 % (confianza 0,80); centros 14,2 (bajo), ocasiones tras centro 11 % (muy bajo)"
+    },
+    {
+      "texto": "Tesis 5: el Villarreal sacará al menos seis córners, aunque si se adelanta pronto ese volumen baja",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier corners_local ≥6: 63-64 %; ganando baja a 8,0 tiros por 90"
+    },
+    {
+      "texto": "Tesis 6: marcarán los dos equipos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier ambos marcan 61 %"
+    },
+    {
+      "texto": "Tesis 7: ganará el Villarreal",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier 55 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 52 afirmaciones, 42 confirmadas y 10 opiniones o predicciones; ninguna falsa ni sin fuente. La tesis 2 corregida («un Rayo que concede 14,4 remates por partido») coincide con el dossier y el resto del texto no ha cambiado. Las dudas de Veiga, Foyth y Akhomach y los dos apercibidos tienen fuente, pero la Champions del martes 8 y la reanudación del miércoles 9 pueden cambiarlos.",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "clase": "previa",
+  "huella": "408c6aa63dddb811733e25643fb8ce4bfbe9701065143953d0e948f1712a9f7f",
+  "hecha": "2026-12-07T09:51:56.173025+00:00"
+}

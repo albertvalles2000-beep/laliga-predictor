@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Villarreal tendrá más el balón, en torno al 54 %, y jugará en campo del Rayo, donde saca muchos córners y ocasiones de mucho valor. El Rayo responderá con presión arriba, tiros lejanos y alguna carrera al contraataque. Si marca primero el Villarreal tiene mucho ganado, aunque con ventaja se echa atrás y deja rematar. Si se adelanta el Rayo, el Villarreal empata o remonta en más de la mitad de los casos.\n\n## La actualidad\nLos dos juegan entre semana. El Villarreal tiene el martes 8 la Champions ante el Sabah, y el vestuario tiene la cabeza en ese partido. En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad, y suma 21 puntos en 15 partidos. Renato Veiga está en duda por la rodilla y no jugó ante la Real. Foyth y Akhomach también están en duda. Comesaña está a una amarilla de la suspensión.\n\nEl Rayo tiene 18 puntos y un partido a medias. El miércoles 9 termina en Vallecas, a puerta cerrada, el que se le suspendió en octubre ante el Athletic, con algo más de una hora de juego por delante. Tendrá menos de tres días para recuperarse antes de ir a La Cerámica. Antes de esa cita ganó 0-1 en el campo del Betis y 2-1 al Levante, con Pathé Ciss de central y Bouaré junto a Unai López en el medio. Camello ya cumplió su partido de sanción. Unai López está a una amarilla de la suspensión.\n\n## Dónde se decide\n- **Los córners del Villarreal.** Saca 6,3 por partido y el Rayo concede 6,2. Se le esperan cerca de siete, cuando lo normal para un local son 5,5.\n- **El valor de las ocasiones.** Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga, y centra poco: solo el 11 % de sus ocasiones llegan tras un centro. El Rayo concede 14,4 remates por partido, aunque de poco valor.\n- **El Rayo, de lejos y a la carrera.** El 46 % de sus tiros salen de fuera del área y remata 1,1 veces por partido al contraataque, de lo más alto de Primera. El Villarreal solo concede 0,3 así.\n- **El marcador.** Con ventaja, el Villarreal baja a 8 tiros por 90 minutos y concede 17,2. El Rayo, cuando pierde, genera un 26 % más de peligro.\n\n## Cómo puede ir\nEl modelo da un 55 % al Villarreal, un 22 % al empate y un 23 % al Rayo. Se esperan unos 17 tiros del Villarreal por 11 o 12 del Rayo.\n- **Si marca primero el Villarreal (63 %)**, gana siete de cada diez veces. El Rayo empata o remonta en el 25 % de los casos y tendrá más tiros en el tramo final.\n- **Si marca primero el Rayo (32 %)**, el partido sigue abierto. El Villarreal empata o remonta en el 57 % de los casos.\n- **El 0-0 es raro (5 %).** En más de la mitad de las simulaciones hay un gol antes del minuto 30.\n- **Qué vigilar.** Tres córners del Villarreal al descanso dicen que su plan funciona.\n\n## Dónde puede fallar\n- **La Champions del martes.** El Villarreal puede salir de ella con rotaciones obligadas o con algún golpe.\n- **El miércoles del Rayo.** Una amarilla a Unai López, una lesión o el esfuerzo ante el Athletic cambian su once y sus piernas.\n- **El Rayo de Ciss y Bouaré.** En sus dos victorias concedió ocasiones por menos de un gol esperado en cada una. Si repite ese nivel, el Villarreal no llegará a lo que se le espera.\n- **Veiga.** Es el central izquierdo titular y no está claro que llegue.\n",
+  "tesis": [
+    {
+      "texto": "El Villarreal tendrá al menos el 49 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.76,
+      "p_modelo": 0.7637
+    },
+    {
+      "texto": "El Villarreal generará al menos 1,5 goles esperados ante un Rayo que concede 14,4 remates por partido",
+      "stat": "xg_local",
+      "op": ">=",
+      "valor": 1.5,
+      "confianza": 0.6,
+      "p_modelo": null
+    },
+    {
+      "texto": "Como mucho el 65 % de los tiros del Rayo saldrán de dentro del área",
+      "stat": "pct_tiros_area_visitante",
+      "op": "<=",
+      "valor": 65,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal rematará de cabeza al menos una vez ante un Rayo que concede 2,4 cabezazos por partido; va algo por debajo de lo esperado porque el Villarreal centra poco",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal sacará al menos seis córners, aunque si se adelanta pronto ese volumen baja",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.62,
+      "p_modelo": 0.6428
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.61,
+      "p_modelo": 0.6139
+    },
+    {
+      "texto": "Ganará el Villarreal",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.55,
+      "p_modelo": 0.5525
+    }
+  ],
+  "revision": "408c6aa63dddb811733e25643fb8ce4bfbe9701065143953d0e948f1712a9f7f",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "created_at": "2026-12-07T09:52:00.767268+00:00",
+  "sha256": "6bdb56d67a5206fc6e631abe6918b5dd0ed572474bb8b255fde883a31092456d"
+}

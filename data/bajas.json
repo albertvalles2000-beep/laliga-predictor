@@ -250,5 +250,23 @@
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
     "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Marcão",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261206/1004260023/lista-convocados-sevilla-partido-malaga.html",
+    "motivo": "Lesión en el recto anterior"
+  },
+  {
+    "equipo": "Elche",
+    "jugador": "Facundo Buonanotte",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa",
+    "motivo": "Sancionado tres partidos por una roja en la Copa"
   }
 ]

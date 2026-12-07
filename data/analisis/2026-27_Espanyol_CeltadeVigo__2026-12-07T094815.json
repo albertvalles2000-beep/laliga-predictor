@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nPartido cerrado y de pocos goles, con el balón repartido y algo más del lado del Espanyol. El Celta aprieta arriba y al Espanyol le cuesta salir jugando, pero los gallegos apenas centran ni rematan a balón parado, que es por donde más concede el equipo de Sarabia. El Espanyol buscará a Roberto con centros. El primer gol pesa mucho: si lo marca el Espanyol, gana siete de cada diez veces, y si lo marca el Celta, seis.\n\n## La actualidad\nEl Espanyol tiene 17 puntos en 15 jornadas y no ha perdido en los cinco partidos de Liga que lleva con Eder Sarabia: dos victorias y tres empates, con cuatro porterías a cero. Empató en Vitoria (2-2) el viernes 4 y llega con diez días de descanso. No gana en Cornellà en Liga desde la primera jornada y no ha marcado en sus tres últimos partidos allí. No está El Hilali, sancionado por la roja de Mendizorroza, que había sido titular en sus 14 partidos. Moscardo y Cala se han roto el ligamento cruzado y no volverán esta temporada. Hinojo, que no viajó a Vitoria, es duda. Edu Expósito está a una amarilla de la suspensión.\n\nEl Celta suma 13 puntos, en la zona baja. Ha perdido sus tres últimos partidos de Liga, ante el Madrid, el Villarreal y el Barça (4-1 en el Camp Nou), y lleva seis sin ganar en el campeonato. El miércoles 2 cayó en la Copa en Arosa (0-1). Fuera de casa aún no ha ganado en esta Liga, con cuatro empates y tres derrotas. El jueves 10 visita al Marsella en la Europa League, donde se juega seguir en el torneo, y cuatro días después viaja a Cornellà. Miguel Román y Hugo González, que no estuvieron en Barcelona, son duda. Marcos Alonso y Javi Rueda están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **La salida del Espanyol.** El Celta hace el 83 % de sus faltas en campo rival, señal de que presiona arriba. El Espanyol acierta el 80 % de sus pases, algo por debajo de la media de la liga.\n- **Un Celta sin juego aéreo.** Es de los equipos que menos centran, 12 veces por partido, y remata a balón parado menos de una vez. El Espanyol concede sobre todo por ahí, con 2,4 cabezazos y 1,9 remates a balón parado en contra por partido. El Celta saca el 41 % de sus tiros desde fuera del área.\n- **Roberto.** Ha marcado 8 de los 16 goles del Espanyol. Una de cada cuatro ocasiones pericas nace de un centro y se esperan entre dos y tres remates de cabeza locales.\n\n## Cómo puede ir\n- **Si marca primero el Espanyol** (49 %), se echa atrás y genera un 27 % menos de peligro. El Celta aprieta más por detrás, pero solo empata o remonta una de cada tres veces.\n- **Si marca primero el Celta** (41 %), el partido se abre. El Espanyol, cuando pierde, dobla sus remates y pasa de 20 por 90 minutos. Empata o remonta en el 40 % de los casos.\n- El 0-0 final tiene un 10 %. El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: dónde hace el Celta sus faltas. Si las comete en campo del Espanyol y roba arriba en la primera media hora, el partido va por su lado. Si el Espanyol supera esa presión y pone centros, manda el local.\n\n## Dónde puede fallar\n- **Marsella.** El Celta juega el jueves y no se sabe con qué once saldrá de allí. Si Giráldez guarda titulares para Cornellà, o los gasta todos en Europa, el partido cambia.\n- **El once de Sarabia.** Hizo siete cambios en Vitoria y jugó con tres centrales. Sin El Hilali tiene que rehacer la derecha de la defensa.\n- **Quién se queda el balón.** El Espanyol tuvo el 64 % y el 70 % en sus dos partidos en casa con Sarabia, ante rivales que se lo cedieron. El Celta también lo quiere y pasó del 58 % en sus dos últimos partidos en Balaídos.\n- **Las porterías.** El Espanyol ha encajado 8,3 goles menos de lo que valían las ocasiones rivales en sus últimos 19 partidos. Si eso se corrige, habrá más goles de los previstos.",
+  "tesis": [
+    {
+      "texto": "El Espanyol tendrá al menos el 46 % de la posesión, aunque si marca pronto cederá el balón",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 46,
+      "confianza": 0.72,
+      "p_modelo": 0.7643
+    },
+    {
+      "texto": "El Espanyol rematará de cabeza al menos dos veces, aunque si se adelanta pronto se repliega y centra menos",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Celta no pasará de un remate a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.61,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Celta rematará de cabeza una vez como mucho",
+      "stat": "tiros_cabeza_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.59,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá dos goles o menos en el partido",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.61,
+      "p_modelo": 0.6079
+    },
+    {
+      "texto": "El Celta no marcará más de un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.71,
+      "p_modelo": 0.7106
+    },
+    {
+      "texto": "El Espanyol hará al menos 11 tiros, aunque su volumen baja si se pone por delante",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.6,
+      "p_modelo": 0.6698
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.74,
+      "p_modelo": 0.7402
+    }
+  ],
+  "revision": "1eac08ae94a72a52463656a52138685b454d57ba55955c881390697b2bceb216",
+  "match_id": "2026-27_Espanyol_CeltadeVigo",
+  "created_at": "2026-12-07T09:48:15.570606+00:00",
+  "sha256": "152ed3074b2cd26ec908f810fe78e85a0aee5d3f68ec4524da391309569e0479"
+}
