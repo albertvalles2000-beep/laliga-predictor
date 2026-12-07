@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Almería tendrá el balón y el partido se jugará cerca del área del Albacete, que suele formar con tres centrales. El local remata poco para lo que manda, pero acierta mucho. El Albacete llegará una docena de veces, aunque fuera de casa le cuesta convertirlas. Si marca primero el Almería, lo normal es que lo cierre; si se adelanta el Albacete, se echará atrás y tocará asedio local.\n\n## La actualidad\nEl Almería viene de perder 2-0 en Castellón, donde cortó una racha de trece partidos de Liga sin perder. Allí remató solo tres veces. Tiene 38 puntos y el Castellón, con 37 antes de recibir el miércoles 9 al Eibar, puede quitarle el liderato esa noche. En su campo el Almería ha ganado siete de sus ocho partidos de Liga y ha empatado el otro, con gol en todos. Jorge Pulido, que no entró en la lista de Castellón por molestias en el tobillo, es duda. Melamed volvió a una convocatoria y no juega desde el 17 de octubre.\n\nEl Albacete no ganó hasta la jornada 11 y ha ganado cinco de sus siete últimos partidos de Liga. Viene de empatar 0-0 en Ceuta, donde tiró siete veces a puerta, y antes goleó 4-0 al Tenerife. Tiene 17 puntos y sigue cerca del descenso. Fuera de casa solo ha ganado uno de sus nueve partidos de Liga, en Leganés, y ha marcado seis goles. San Bartolomé, Higinio y Fran Gámez no viajaron a Ceuta por lesión y son duda. La temporada pasada empataron los dos partidos de Liga entre ambos, con un 4-4 en Almería.\n\n## Dónde se decide\n- **El balón.** El Almería rondará el 58 % de posesión. Acierta el 86 % de sus pases y el Albacete se queda en el 76 %, muy por debajo de lo habitual en la categoría.\n- **La pegada del Almería.** Remata poco, unos 11 tiros por partido, pero ha marcado 19 goles en sus diez últimos partidos de Liga. Miguel de la Fuente lleva nueve en el campeonato y tira 2,5 veces por 90 minutos.\n- **Las llegadas del Albacete.** El Almería concede más de 14 remates por partido, muchos para un equipo de arriba. El Albacete rondará los 12 tiros.\n\n## Cómo puede ir\n- **Si marca primero el Almería**, que es lo más probable, gana ocho de cada diez veces.\n- **Si marca primero el Albacete**, se replegará y generará bastante menos. El Almería aprieta cuando pierde y empata o remonta en el 58 % de los casos.\n- El modelo da un 57 % a la victoria local, un 24 % al empate y un 19 % al Albacete. El primer gol puede tardar y una de cada cuatro veces no llega hasta la segunda parte. Un Almería con pocos remates al descanso dejaría el partido abierto.\n\n## Dónde puede fallar\n- **Un Albacete con balón.** En sus dos últimas salidas, Burgos y Ceuta, tuvo más posesión que el rival. Si lo repite, el Almería mandará menos de lo que acostumbra en casa.\n- **El poco remate local.** El Almería tiró cinco veces ante el Andorra, nueve ante el Sporting y tres en Castellón. Ganó dos de esos tres partidos, pero con tan pocas llegadas cualquier gol visitante complica la noche.\n- **El miércoles.** Si el Castellón gana al Eibar, el Almería saldrá obligado a ganar para recuperar el liderato.\n",
+  "tesis": [
+    {
+      "texto": "El Almería tendrá al menos el 54 % de la posesión, aunque el Albacete tuvo más balón que su rival en sus dos últimas salidas",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 54,
+      "confianza": 0.72,
+      "p_modelo": 0.7725
+    },
+    {
+      "texto": "El Almería rematará al menos 11 veces, aunque en tres de sus cuatro últimos partidos de Liga no pasó de nueve remates",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.7,
+      "p_modelo": 0.7979
+    },
+    {
+      "texto": "El Albacete rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.64,
+      "p_modelo": 0.6179
+    },
+    {
+      "texto": "El Almería sacará como mucho 6 córners",
+      "stat": "corners_local",
+      "op": "<=",
+      "valor": 6,
+      "confianza": 0.69,
+      "p_modelo": 0.6839
+    },
+    {
+      "texto": "Miguel de la Fuente tirará al menos dos veces",
+      "stat": "jugador_tiros:Miguel de la Fuente",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.73,
+      "p_modelo": 0.733
+    },
+    {
+      "texto": "El Almería marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8239
+    },
+    {
+      "texto": "Ganará el Almería",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.57,
+      "p_modelo": 0.5731
+    }
+  ],
+  "revision": "6135156199951e6331ebc4cecdd3d5c6b2e69764c01c66fd6e1c598a0a3e5fc5",
+  "match_id": "2026-27_Almería_Albacete",
+  "created_at": "2026-12-07T09:57:02.798661+00:00",
+  "sha256": "d8af72938cbe302b6b41e89697a14ad49a526644aed0b4917356ca008f380b69"
+}
