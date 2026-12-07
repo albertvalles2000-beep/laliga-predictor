@@ -1,0 +1,315 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La Real tendrá el balón, por encima del 60 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada de la Real ~64 %; modelo posesion_local media 63,2"
+    },
+    {
+      "texto": "Un Getafe que se lo cede y juega en largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: Getafe posesión 39 % (muy bajo), juego directo 21-22 % (muy alto)"
+    },
+    {
+      "texto": "Le costará pisar el área y rematará mucho desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 58 % de tiros dentro del área (bajo), 42 % desde fuera (alto); cruce de ataque organizado"
+    },
+    {
+      "texto": "El Getafe casi no contraataca, busca el centro y la segunda jugada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 0,2 tiros al contraataque (bajo), 17,7 centros por partido, 23 % de ocasiones tras centro (alto); «la segunda jugada» es lectura"
+    },
+    {
+      "texto": "El Getafe lleva cuatro jornadas sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/11 0-2 Villarreal, 22/11 0-3 Atlético, 30/11 0-0 Espanyol, 06/12 0-3 Valencia; último gol de Liga el 01/11 (3-1 al Sevilla)"
+    },
+    {
+      "texto": "El partido se decide en si la defensa de la Real, que encaja de todo, aguanta a un rival sin gol",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura (apoyada en 14 goles encajados en 4 partidos de Liga)"
+    },
+    {
+      "texto": "Si marca primero la Real, lo normal es que gane; si se adelanta el Getafe, el partido queda abierto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: la Real gana 8 de cada 10 veces que se adelanta; si marca el Getafe, la Real empata o remonta el 57 %"
+    },
+    {
+      "texto": "La Real encadena cuatro derrotas seguidas en Liga, con 14 goles encajados",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 2-3 Racing, 29/11 2-4 Sevilla, 02/12 0-4 Real Madrid, 05/12 1-3 Villarreal (3+4+4+3 = 14)"
+    },
+    {
+      "texto": "Entre medias perdió también en la Europa League ante el Crystal Palace",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 26/11 Europa League, Crystal Palace 2-1 Real Sociedad"
+    },
+    {
+      "texto": "La Real tiene 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 6.º, 22 pts en 16"
+    },
+    {
+      "texto": "El jueves 10 juega contra el Torreense en la Europa League y el domingo llegará con menos de tres días de margen",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: jueves 10/12 21:00 Real Sociedad-Torreense; domingo 13/12 18:30. Dossier: 2,9 días de descanso"
+    },
+    {
+      "texto": "No está Zubeldia, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html): vio en Villarreal la quinta amarilla y está sancionado para la jornada 16. FútbolFantasy, sancionados (07/12): Zubeldia, 5 amarillas (J2, J3, J12, J15, J23)"
+    },
+    {
+      "texto": "No está Barrenetxea, lesionado de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 07/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261207/1004259845/pleno-5-derrotas-coincide-lesiones-yangel-barrenetxea.html): se lesionó ante el Rayo y se pierde muchos meses. FútbolFantasy, lesionados (07/12): rotura en los isquiotibiales, vuelta en mayo. Baja registrada con fuente"
+    },
+    {
+      "texto": "Yangel Herrera sigue de baja por una lesión en el sóleo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (paquete, «Convocatoria y bajas»). Matarazzo, 04/12: «Progresando bien, pero no será una opción durante un par de semanas» (FútbolFantasy, https://www.futbolfantasy.com/laliga/noticias/156319-matarazzo-calcula-otras-dos-semanas-de-baja-para-yangel-herrera: lesión muscular en el sóleo; lo da fuera ante Villarreal, Torreense y Getafe). No entró en la última convocatoria (Mundo Deportivo 04/12, lista para Villarreal: bajas por lesión Odriozola, Barrenetxea y Yangel Herrera). Mundo Deportivo 07/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261207/1004259845/pleno-5-derrotas-coincide-lesiones-yangel-barrenetxea.html): baja para varias semanas, casi seguro fuera hasta 2027. FútbolFantasy, lesionados (07/12): baja, lesión en el sóleo. Aviso del comprobador («sigue lesionado») comprobado: no está en la última lista y la fuente es reciente"
+    },
+    {
+      "texto": "Jon Martín no puede jugar el jueves en Europa, llegará descansado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html): Jon Martín está sancionado en la Europa League para el jueves por la roja en Londres"
+    },
+    {
+      "texto": "Jon Martín apunta a formar pareja con Sarr",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html): «todo apunta a … un Jon Martín-Sarr contra el Getafe»"
+    },
+    {
+      "texto": "Óskarsson reapareció en Villarreal con un cuarto de hora",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 04/12 (convocatoria para Villarreal): vuelve tras perderse por lesión el partido ante el Real Madrid. ESPN (base del proyecto): suplente y 15 minutos el 05/12 en Villarreal"
+    },
+    {
+      "texto": "El Getafe está al borde del descenso, con 13 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Getafe 17.º con 13 pts; 18.º Levante con 12. Marca 06/12: a un punto del descenso"
+    },
+    {
+      "texto": "El Getafe no marca en Liga desde el 1 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 Getafe 3-1 Sevilla; después 0-2, 0-3, 0-0 y 0-3. Mundo Deportivo 07/12: sequía «que dura desde el 1 de noviembre»"
+    },
+    {
+      "texto": "En ese tramo también se quedó sin gol en la Conference y en la Copa, donde lo eliminó el Real Ávila",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/11 0-1 Brighton, 26/11 0-1 Iberia 1999 (Conference), 03/12 0-1 Real Ávila (Copa, segunda ronda). Marca 06/12: siete partidos sin marcar en las tres competiciones y eliminado por el Real Ávila"
+    },
+    {
+      "texto": "El domingo perdió 0-3 ante el Valencia con 19 remates y solo cuatro a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: domingo 06/12 Getafe 0-3 Valencia. Mundo Deportivo 07/12: 19 remates, cuatro entre los tres palos. ESPN (base): 19 tiros, 4 a puerta"
+    },
+    {
+      "texto": "En sus siete salidas de Liga no ha marcado un solo gol y ha sumado un punto",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base del proyecto (resultados de Liga 2026-27): fuera 0-3 Alavés, 0-1 Osasuna, 0-1 Betis, 0-3 Barcelona, 0-4 Athletic, 0-2 Villarreal, 0-0 Espanyol. Clasificación calculada: 1 punto fuera"
+    },
+    {
+      "texto": "El jueves 10 recibe al Inter Escaldes en la Conference, obligado a ganar",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: jueves 10/12 18:45 Getafe-Inter d'Escaldes. Marca 06/12: necesita ganar los dos partidos que le quedan para seguir con opciones en la Conference"
+    },
+    {
+      "texto": "No está Terrats, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 06/12 (https://www.futbolfantasy.com/laliga/noticias/156609-terrats-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad): quinta amarilla en el 55' ante el Valencia, se pierde la jornada 16 en Anoeta. FútbolFantasy, sancionados (07/12): 5 amarillas (J4, J7, J8, J10, J15). Coincide con el recuento del paquete"
+    },
+    {
+      "texto": "No está Boselli, sancionado tras su expulsión ante el Valencia",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy, ficha de Boselli (https://www.futbolfantasy.com/jugadores/sebastian-boselli): «expulsado por doble amarilla y baja ante la Real Sociedad». ESPN (base): roja el 06/12 en el 90'"
+    },
+    {
+      "texto": "Djené y Carvajal son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy, lesionados (actualizado 07/12, https://www.futbolfantasy.com/laliga/lesionados): Djené, lesión muscular en el muslo, duda para la jornada 16; Carvajal, lesión en el sóleo, duda para la jornada 16. Mundo Deportivo 06/12 ya los daba como duda ante el Valencia y ninguno jugó; Bordalás (Marca 05/12) habló del «pequeño problema» de Djené. No hay lista todavía. (Djené, además, está apercibido según FútbolFantasy; la previa no lo dice y no es un error)"
+    },
+    {
+      "texto": "Mario Martín y Ünal están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Contrastado fuera del recuento de ESPN. FútbolFantasy, apercibidos (07/12, https://www.futbolfantasy.com/laliga/apercibidos): Mario Martín (J1, J5, J12, J13) y Enes Ünal (J3, J5, J9, J15). Fichas oficiales de LaLiga (laliga.com/jugador/mario-martin y /enes-unal): 4 amarillas cada uno (Mario Martín, además, 2 rojas y 1 doble amarilla aparte, que no cuenta para el ciclo)"
+    },
+    {
+      "texto": "Solo el 58 % de los tiros de la Real sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros desde dentro del área 58 % (bajo)"
+    },
+    {
+      "texto": "Cada remate de la Real vale 0,10 goles esperados, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,10 (muy bajo)"
+    },
+    {
+      "texto": "El Getafe la esperará replegado",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura del cruce del dossier («un rival que se repliega como el Getafe»)"
+    },
+    {
+      "texto": "La Real concede ocasiones por valor de 1,82 goles esperados por partido, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG que concede 1,82 (muy alto)"
+    },
+    {
+      "texto": "El Getafe genera 0,86 goles esperados por partido, de lo más bajo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por partido 0,86 (muy bajo)"
+    },
+    {
+      "texto": "El Getafe pone casi 18 centros por partido y el 23 % de sus ocasiones nace de uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 17,8 (estilo) / 17,7 (lectura); ocasiones tras centro 23 % (alto)"
+    },
+    {
+      "texto": "El Getafe casi nunca sale a la contra, con 0,2 remates al contraataque por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,2 (bajo)"
+    },
+    {
+      "texto": "El modelo da un 58 % a la Real, un 23 % al empate y un 19 % al Getafe. Más de 2,5 goles, un 49 %; que marquen los dos, un 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado: 58/23/19; +2,5 49 %; ambos marcan 52 %"
+    },
+    {
+      "texto": "Marca primero la Real (66 %). Gana 8 de cada 10 veces que se adelanta. Con ventaja se echa atrás y genera un 29 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 66 %, 8 de cada 10, 29 % menos de peligro"
+    },
+    {
+      "texto": "Marca primero el Getafe (28 %). Se cierra y su peligro baja un 22 %. La Real empata o remonta en el 57 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 28 %, 22 % menos de peligro, 57 %"
+    },
+    {
+      "texto": "El 0-0 (6 %). Una de cada cuatro veces el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 25 % de las simulaciones el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Qué vigilar: los tiros de la Real desde fuera del área. Si se acumulan, el Getafe está defendiendo donde quiere",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier, guion («Qué vigilar») y lectura"
+    },
+    {
+      "texto": "Los dos juegan tres días antes y los onces pueden cambiar mucho",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: los dos juegan el jueves 10/12 en Europa; dossier: 2,9 y 3,0 días de descanso"
+    },
+    {
+      "texto": "Matarazzo rota cada pocos días",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: Matarazzo, confirmado. Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html): «tendrá que seguir rotando a sus centrales», con Sarr descansando de inicio en Villarreal"
+    },
+    {
+      "texto": "El Getafe se juega seguir vivo en la Conference",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Marca 06/12: el partido del jueves es «vital para seguir con vida» en Europa. Mundo Deportivo 07/12: un punto en cuatro jornadas"
+    },
+    {
+      "texto": "Con la racha que arrastra, un gol en contra puede pesar más de la cuenta en Anoeta",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Getafe remató 19 veces ante el Valencia y marca muy por debajo de lo que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 07/12: 19 remates. Dossier: goles frente a xG, marcados −4,6"
+    },
+    {
+      "texto": "El Getafe ganó en sus dos últimas visitas de Liga a Anoeta, 0-3 y 0-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 26/01/2025 Real Sociedad 0-3 Getafe; 22/04/2026 Real Sociedad 0-1 Getafe (las dos últimas visitas de Liga, confirmado en la base de resultados)"
+    },
+    {
+      "texto": "Tesis 1: la Real tendrá al menos el 55 % de la posesión, aunque si se adelanta pronto el Getafe tendrá más balón del habitual",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 63,2 (≥53: 90 %, ≥58: 75 %); con ventaja la Real se echa atrás. Predicción, no hecho"
+    },
+    {
+      "texto": "Tesis 2: el Getafe no rematará ni una vez al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, canales: tiros_contraataque_visitante ≥1: 36 % (0,2 por partido). Predicción"
+    },
+    {
+      "texto": "Tesis 3: el Getafe rematará de cabeza al menos una vez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, canales: tiros_cabeza_visitante ≥1: 77 %. Predicción"
+    },
+    {
+      "texto": "Tesis 4: el Getafe no pasará de cuatro tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_puerta_visitante ≥5: 26 %. Predicción"
+    },
+    {
+      "texto": "Tesis 5: el Getafe marcará como mucho un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_visitante ≥2: 22 %. Predicción"
+    },
+    {
+      "texto": "Tesis 6: el Getafe verá al menos dos tarjetas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tarjetas_visitante ≥2: 75 %. Predicción"
+    }
+  ],
+  "resumen": "Segunda ronda: 51 afirmaciones, 47 ok, 4 opinión, 0 falsas y 0 sin fuente; no hay nada que corregir. Las dos frases cambiadas están bien: la baja de Yangel Herrera por el sóleo la confirman Matarazzo (4/12), la última convocatoria y Mundo Deportivo (7/12), y la de Jon Martín solo cambia la coma. El resto del texto coincide con el de la primera ronda y mantiene su veredicto.",
+  "match_id": "2026-27_RealSociedad_Getafe",
+  "clase": "previa",
+  "huella": "a29d38ba01d8e985133303214962f0714820c1ecc21ba54d17dfd15e32884791",
+  "hecha": "2026-12-07T09:59:54.581740+00:00"
+}

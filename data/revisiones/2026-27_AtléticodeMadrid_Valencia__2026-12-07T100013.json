@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético tendrá el balón, por encima del 60 %, y jugará casi todo el partido en campo del Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Atlético ~63 % (posesion_local media 63,1). El resto de la frase es lectura"
+    },
+    {
+      "texto": "Rematará unas veinte veces, muchas desde lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados del Atlético 20,1-20,7; tiros desde fuera del área 42 % (alto)"
+    },
+    {
+      "texto": "contra un equipo que se encierra y vive de su portero. El Valencia apenas tirará y esperará una contra o un error",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el dossier (tiros esperados del Valencia 9,5; encajados −5,3 frente a xG)"
+    },
+    {
+      "texto": "Si marca primero el Atlético, el partido queda casi resuelto; si se adelanta el Valencia, se cerrará todavía más y al Atlético le esperará un asedio largo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura a partir del guion del dossier"
+    },
+    {
+      "texto": "El Atlético llega con dos derrotas seguidas en Liga, el 2-1 del Camp Nou y el 5-6 del domingo ante el Betis en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Liga fuera ante Barcelona 1-2 P; 06/12 (domingo) Liga en casa ante Real Betis 5-6 P"
+    },
+    {
+      "texto": "Simeone achacó los seis goles al desorden del equipo y prometió corregirlo",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/atletico-madrid/20261206/1004260041/espectadores-partido-bueno-adentro-no.html): «tuvimos ese desorden que nos permitió recibir goles»; «toca seguir trabajando para que esto no vuelva a suceder». AS 06/12: «Nunca nos había pasado este desorden»"
+    },
+    {
+      "texto": "Sigue en puestos de Champions, con 34 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Atlético 3.º, 34 pts en 16"
+    },
+    {
+      "texto": "El miércoles 9 visita al PSV en la Champions",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos del paquete: Wed 09/12 21:00 Champions PSV Eindhoven - Atlético Madrid"
+    },
+    {
+      "texto": "ante el Betis ya dejó en el banquillo a Julián Álvarez, Grimaldo y Koke",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/atletico-madrid/20261206/1004259980/once-sorpresas-atletico-betis-descansan-julian-grimaldo.html): «En el banquillo quedan hombres importantes como Julián Alvarez, Alejandro Grimaldo, Koke». Alineación de ESPN: los tres entraron como suplentes"
+    },
+    {
+      "texto": "No está Lookman, con un esguince de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente. Mundo Deportivo 05/12: esguince de rodilla de alto grado, Simeone espera recuperarlo hacia el 10 de enero; Mundo Deportivo 06/12 (convocatoria): «Siguen de baja Lookman y Sorloth»"
+    },
+    {
+      "texto": "Cuti Romero entró en la lista ante el Betis después de nueve partidos fuera, aunque no llegó a jugar",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/atletico-madrid/20261206/1004259767/convocatoria-atletico-recibir-betis.html): vuelve a la lista tras perderse nueve encuentros. Alineación de ESPN del Atlético-Betis: no figura entre los que jugaron; su último partido es el 17/10 ante el Espanyol"
+    },
+    {
+      "texto": "Baena está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Ficha oficial de LaLiga (https://www.laliga.com/jugador/alex-b): 4 amarillas y 0 rojas en 2026-27. FútbolFantasy, apercibidos, actualizado el 07/12 para la jornada 16: figura Baena (amarillas en J2, J9, J10 y J12). Coincide con el recuento del paquete (4)"
+    },
+    {
+      "texto": "El Valencia ganó 0-3 en Getafe el domingo después de rematar una sola vez en toda la primera parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Getafe 3-0 G. Mundo Deportivo 06/12 (crónica): al descanso «12 remates del Getafe y 1 del Valencia»; narración de ESPN: un solo tiro del Valencia en la primera parte (Arnau Martínez, 15')"
+    },
+    {
+      "texto": "Marcó los tres goles en trece minutos, un penalti de Pepelu y dos contras de Danjuma",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles del paquete (ESPN): 65' Pepelu de penalti, 68' y 78' Danjuma. Mundo Deportivo 07/12 (https://www.mundodeportivo.com/futbol/getafe/20261207/1004260082/getafe-19-remates-noche-gol.html): Guerra encontró a Danjuma a la espalda de la defensa en el segundo y volvieron a combinar en el tercero, «también al contragolpe»"
+    },
+    {
+      "texto": "Ha ganado sus tres últimas salidas de Liga sin encajar un gol",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 en Elche 1-0, 21/11 en el Rayo 1-0, 06/12 en Getafe 3-0"
+    },
+    {
+      "texto": "sus cuatro victorias en esta Liga han llegado fuera de Mestalla",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 4G 4E 7P, puntos en casa 3 (tres empates) y fuera 13. Resultados: victorias en Alavés (0-1), Elche, Rayo y Getafe; ninguna en Mestalla. Mundo Deportivo 06/12: en Mestalla «todavía no han conseguido ganar»"
+    },
+    {
+      "texto": "Suma 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Valencia 15.º, 16 pts en 15"
+    },
+    {
+      "texto": "Guido Rodríguez ya está disponible después de su partido de castigo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12 y 06/12 y Marca 05/12: baja en Getafe por acumulación de tarjetas; no jugó el 06/12 (alineación de ESPN), así que el partido está cumplido. FútbolFantasy, sancionados de la jornada 16 (actualizado el 07/12): ningún jugador del Valencia. (La tabla de lesionados de FútbolFantasy aún lo arrastra como «baja por sanción»: dato sin actualizar)"
+    },
+    {
+      "texto": "Dieng se lesionó en los isquiotibiales en la Copa, no fue a Getafe y está pendiente de pruebas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 04/12 (https://www.futbolfantasy.com/laliga/noticias/156324-aliou-dieng-se-sometera-a-mas-pruebas-el-lunes-segun-la-prensa-valenciana): molestias en los isquiotibiales que le obligaron a retirarse del partido de Copa ante el Real Jaén (03/12 en los hechos de referencia); nuevas pruebas el lunes 7/12; el club no ha dado diagnóstico. Mundo Deportivo 06/12 (https://www.mundodeportivo.com/futbol/valencia/20261206/1004259624/valencia-quiere-prolongar-idilio-domicilio-coliseum.html): baja por lesión en Getafe. Tabla de lesionados de FútbolFantasy (actualizada el 07/12): sigue en «pendiente pruebas»; no he encontrado parte del club ni resultado publicado. La frase no lo da ni por baja ni por duda: cuenta solo lo comprobado"
+    },
+    {
+      "texto": "Jesús Vázquez es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Tabla de lesionados de FútbolFantasy (actualizada el 07/12, https://www.futbolfantasy.com/laliga/lesionados): lesión en el aductor, «duda» para la jornada 16. Mundo Deportivo 06/12: baja por lesión en Getafe. Sin lista oficial todavía"
+    },
+    {
+      "texto": "Otorbi vuelve de un problema muscular y, según dijo Aguirre antes de Getafe, todavía no está para noventa minutos",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (https://www.marca.com/futbol/valencia/2026/12/05/javier-aguirre-me-imagino-getafe-bordalas-bordalas-getafe.html), rueda de prensa de Aguirre: «Otorbi viene saliendo de una lesión muscular… 90 minutos no puede jugar». Mundo Deportivo 05/12 recoge lo mismo"
+    },
+    {
+      "texto": "Pepelu y Maffeo están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Fichas oficiales de LaLiga (https://www.laliga.com/jugador/pepelu y https://www.laliga.com/jugador/maffeo): 4 amarillas y 0 rojas cada uno en 2026-27. FútbolFantasy, apercibidos, actualizado el 07/12 para la jornada 16: figuran los dos (Pepelu J6, J9, J12 y J15; Maffeo J5, J8, J10 y J12). Coincide con el recuento del paquete"
+    },
+    {
+      "texto": "El Atlético hace el 80 % de sus faltas en campo rival. El Valencia acierta el 79 % de sus pases, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura y cruces: faltas en campo rival del Atlético 80 % (alto); precisión de pase del Valencia 79 % (bajo), «de lo más bajo de la liga»"
+    },
+    {
+      "texto": "Solo el 58 % de los tiros del Atlético sale de dentro del área. El Valencia concede casi 16 remates por partido, pero de poco valor, 0,10 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura: tiros del Atlético desde dentro del área 58 % (bajo); el Valencia concede 15,8 tiros (muy alto) con calidad 0,10 (bajo)"
+    },
+    {
+      "texto": "El Atlético saca 5,8 córners por partido y el Valencia concede 5,7. Se le esperan casi ocho, cuando lo habitual para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: «unos 7,7, cuando lo habitual para el local es 5,5. Saca 5,8 por partido y el Valencia concede 5,7»; el modelo da 8,3"
+    },
+    {
+      "texto": "El modelo da un 72 % al Atlético, un 17 % al empate y un 11 % al Valencia. Más de 2,5 goles, un 58 %; que marquen los dos, un 49 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 72/17/11; +2,5 58 %; ambos marcan 49 %"
+    },
+    {
+      "texto": "Marca primero el Atlético (76 %). Gana 9 de cada 10 veces que se adelanta. Con ventaja baja el ritmo y genera un 22 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 76 %; gana 9 de cada 10 veces que se adelanta; por delante genera un 22 % menos de peligro"
+    },
+    {
+      "texto": "Marca primero el Valencia (20 %). Se echa atrás y su peligro cae un 31 %. El Atlético empata o remonta en el 73 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 20 %; el Valencia por delante genera un 31 % menos de peligro; el Atlético empata o remonta en el 73 %"
+    },
+    {
+      "texto": "El 0-0 es raro (4 %). El primer gol suele llegar pronto, antes del minuto 30 en seis de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 4 %; primer gol antes del 30' en el 59 % de las simulaciones"
+    },
+    {
+      "texto": "Qué vigilar: tres córners o más del Atlético al descanso, cuántas faltas hace en campo del Valencia y cuántos de sus tiros salen de fuera del área",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion, «Qué vigilar»: los mismos tres puntos"
+    },
+    {
+      "texto": "Eindhoven. El once dependerá de lo que gaste el Atlético el miércoles. Con muchos cambios pierde remate y precisión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el partido de Champions del miércoles 09/12 en Eindhoven está en el calendario del paquete"
+    },
+    {
+      "texto": "La defensa del Atlético ha encajado diez goles en sus tres últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 en Elche 3-2 (2), 02/12 en Barcelona 1-2 (2), 06/12 ante el Betis 5-6 (6)"
+    },
+    {
+      "texto": "El Betis lo castigó cada vez que lo encontró desordenado, y a la contra es como el Valencia ha ganado fuera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en Simeone (Mundo Deportivo 06/12: «no tuvimos orden… aprovecharon cada ocasión») y en las crónicas de Getafe"
+    },
+    {
+      "texto": "Javi Guerra lanzó dos veces a Danjuma en Getafe",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles del paquete (ESPN): los dos de Danjuma, asistidos por Javi Guerra. Marca 06/12 y Mundo Deportivo 06/12 lo confirman"
+    },
+    {
+      "texto": "El Valencia saca 0,8 remates al contraataque por partido, un registro alto, y le basta con muy poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura del Valencia: tiros al contraataque 0,8 (alto). «Le basta con muy poco» es lectura"
+    },
+    {
+      "texto": "Dimitrievski. El Valencia ha encajado 5,3 goles menos de los que valían las ocasiones que concedió. Si el portero repite, el Atlético puede necesitar muchos tiros para un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG del Valencia, encajados −5,3 (19 partidos con narración). Dimitrievski fue titular en Getafe (ESPN, 4 paradas; Mundo Deportivo 06/12). La segunda frase es lectura"
+    },
+    {
+      "texto": "Tesis 1: el Atlético tendrá al menos el 57 % de la posesión, aunque con ventaja en el marcador cede metros (0.75)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 63,1, ≥58: 75 %; guion: por delante el Atlético suele echarse atrás"
+    },
+    {
+      "texto": "Tesis 2: el Atlético rematará al menos una vez a balón parado (0.84)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_balon_parado_local ≥1: 84 %"
+    },
+    {
+      "texto": "Tesis 3: el Valencia rematará a balón parado como mucho una vez (0.62)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_balon_parado_visitante ≥2: 38 %, luego ≤1: 62 %"
+    },
+    {
+      "texto": "Tesis 4: el Valencia no pasará de 11 remates (0.74)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_visitante ≥12: 26 %, luego ≤11: 74 %"
+    },
+    {
+      "texto": "Tesis 5: el Atlético sacará al menos seis córners, aunque con ventaja en el marcador baja el ritmo y puede rotar tras la Champions (0.75)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: corners_local ≥6: 78 %; guion (por delante baja el ritmo) y calendario (Champions el 09/12)"
+    },
+    {
+      "texto": "Tesis 6: el Valencia marcará como mucho un gol (0.83)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_visitante ≥2: 17 %, luego ≤1: 83 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 42 afirmaciones revisadas, 38 ok y 4 opinión; ninguna falsa ni sin fuente, no hay nada que corregir. Las dos frases cambiadas se confirman: Dieng (lesión de isquiotibiales en la Copa, fuera en Getafe y pendiente de pruebas, según FútbolFantasy y Mundo Deportivo) y Otorbi (Aguirre en Marca, 05/12); Jesús Vázquez sigue como duda en FútbolFantasy (07/12). El resto del texto y los hechos de referencia del paquete nuevo coinciden con lo ya comprobado.",
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "clase": "previa",
+  "huella": "c9979ff3eb0116f40e3e04e224faea2814f3c0a8888be1b70477b0a2f9a14537",
+  "hecha": "2026-12-07T10:00:13.162164+00:00"
+}

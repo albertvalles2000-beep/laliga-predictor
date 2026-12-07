@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nLa Real tendrá el balón, por encima del 60 %, ante un Getafe que se lo cede y juega en largo. Le costará pisar el área y rematará mucho desde lejos. El Getafe casi no contraataca, busca el centro y la segunda jugada, y lleva cuatro jornadas sin marcar. El partido se decide en si la defensa de la Real, que encaja de todo, aguanta a un rival sin gol. Si marca primero la Real, lo normal es que gane; si se adelanta el Getafe, el partido queda abierto.\n\n## La actualidad\nLa Real encadena cuatro derrotas seguidas en Liga, con 14 goles encajados, y entre medias perdió también en la Europa League ante el Crystal Palace. Tiene 22 puntos. El jueves 10 juega contra el Torreense en la Europa League y el domingo llegará con menos de tres días de margen. No están Zubeldia, sancionado por la quinta amarilla, ni Barrenetxea, lesionado de larga duración. Yangel Herrera sigue de baja por una lesión en el sóleo. Jon Martín no puede jugar el jueves en Europa, llegará descansado y apunta a formar pareja con Sarr. Óskarsson reapareció en Villarreal con un cuarto de hora.\n\nEl Getafe está al borde del descenso, con 13 puntos. No marca en Liga desde el 1 de noviembre, y en ese tramo también se quedó sin gol en la Conference y en la Copa, donde lo eliminó el Real Ávila. El domingo perdió 0-3 ante el Valencia con 19 remates y solo cuatro a puerta. En sus siete salidas de Liga no ha marcado un solo gol y ha sumado un punto. El jueves 10 recibe al Inter Escaldes en la Conference, obligado a ganar. No están Terrats, sancionado por la quinta amarilla, ni Boselli, sancionado tras su expulsión ante el Valencia. Djené y Carvajal son duda. Mario Martín y Ünal están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **El área del Getafe.** La Real tiene el balón, pero solo el 58 % de sus tiros sale de dentro del área. Cada remate suyo vale 0,10 goles esperados, de lo más bajo de la liga, y el Getafe la esperará replegado.\n- **Una defensa que se cae contra un ataque sin gol.** La Real concede ocasiones por valor de 1,82 goles esperados por partido, de lo más alto de Primera. El Getafe genera 0,86, de lo más bajo.\n- **Los centros.** El Getafe pone casi 18 por partido y el 23 % de sus ocasiones nace de uno. Casi nunca sale a la contra, con 0,2 remates al contraataque por partido.\n\n## Cómo puede ir\nEl modelo da un 58 % a la Real, un 23 % al empate y un 19 % al Getafe. Más de 2,5 goles, un 49 %; que marquen los dos, un 52 %.\n- **Marca primero la Real (66 %).** Gana 8 de cada 10 veces que se adelanta. Con ventaja se echa atrás y genera un 29 % menos de peligro.\n- **Marca primero el Getafe (28 %).** Se cierra y su peligro baja un 22 %. La Real empata o remonta en el 57 % de los casos.\n- **El 0-0 (6 %).** El primer gol puede tardar. Una de cada cuatro veces no llega hasta la segunda parte.\n- **Qué vigilar.** Los tiros de la Real desde fuera del área. Si se acumulan, el Getafe está defendiendo donde quiere.\n\n## Dónde puede fallar\n- **El jueves europeo.** Los dos juegan tres días antes y los onces pueden cambiar mucho. Matarazzo rota cada pocos días y el Getafe se juega seguir vivo en la Conference.\n- **La cabeza de la Real.** Con la racha que arrastra, un gol en contra puede pesar más de la cuenta en Anoeta.\n- **El gol que no llega.** El Getafe remató 19 veces ante el Valencia y marca muy por debajo de lo que valen sus ocasiones. Esa sequía se rompe cualquier día.\n- **Anoeta se le da bien.** El Getafe ganó en sus dos últimas visitas de Liga, 0-3 y 0-1.",
+  "tesis": [
+    {
+      "texto": "La Real tendrá al menos el 55 % de la posesión, aunque si se adelanta pronto el Getafe tendrá más balón del habitual",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 55,
+      "confianza": 0.78,
+      "p_modelo": 0.8527
+    },
+    {
+      "texto": "El Getafe no rematará ni una vez al contraataque",
+      "stat": "tiros_contraataque_visitante",
+      "op": "<=",
+      "valor": 0,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Getafe rematará de cabeza al menos una vez",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Getafe no pasará de cuatro tiros a puerta",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.74,
+      "p_modelo": 0.7415
+    },
+    {
+      "texto": "El Getafe marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": 0.7761
+    },
+    {
+      "texto": "El Getafe verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.75,
+      "p_modelo": 0.7468
+    }
+  ],
+  "revision": "a29d38ba01d8e985133303214962f0714820c1ecc21ba54d17dfd15e32884791",
+  "match_id": "2026-27_RealSociedad_Getafe",
+  "created_at": "2026-12-07T09:59:59.525056+00:00",
+  "sha256": "3c042de47f652cff9edc5eefcf3e47a0707aee0fa26154bc50eb85083f837e0a"
+}

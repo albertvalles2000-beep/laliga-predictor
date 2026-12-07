@@ -1,0 +1,267 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Se cruzan dos equipos que quieren el balón, así que la posesión se repartirá y el partido puede abrirse pronto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en la posesión del dossier (56 % y 54 %) y en el guion (primer gol antes del 30' en el 58 %)"
+    },
+    {
+      "texto": "El Eldense remata mucho en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 130 remates en sus 8 partidos de Liga en casa, 16,3 de media (10, 8, 24, 17, 14, 13, 14 y 30); el local medio de Segunda remata 14,5"
+    },
+    {
+      "texto": "El Andorra, que encaja con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: goles 21-31 en 16 partidos (1,9 por partido)"
+    },
+    {
+      "texto": "El Andorra llega con un plan nuevo que pone la defensa por delante",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12 (previa del Oviedo), Manso: antes de jugar muy bien, lo básico es defender, ganar duelos e igualar la intensidad; Mundo Deportivo 05/12 (crónica): 4-2-3-1 con Solozábal en el medio y cambio defensivo con el 1-0"
+    },
+    {
+      "texto": "Lo esperable son goles en las dos porterías",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier: ambos marcan 63 %"
+    },
+    {
+      "texto": "El Eldense empata o remonta casi la mitad de las veces (si se adelanta el Andorra)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Andorra (41 %), el Eldense empata o remonta el 49 %"
+    },
+    {
+      "texto": "El Eldense viene de empatar 1-1 en el campo del Tenerife con un penalti de Roberto López",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga fuera ante Tenerife 1-1; goles: 17' Roberto López de penalti. Mundo Deportivo 05/12 lo confirma"
+    },
+    {
+      "texto": "Roberto López suma tres goles en sus dos últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 2 goles el 28/11 ante el Girona y 1 el 05/12 en Tenerife"
+    },
+    {
+      "texto": "Alterna resultados, con dos victorias, dos derrotas y un empate en sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Las Palmas 0-2 P, Sabadell 2-0 G, Castellón 0-2 P, Girona 3-2 G, Tenerife 1-1 E"
+    },
+    {
+      "texto": "En casa rinde más. Ha ganado cuatro de sus cinco últimos partidos de Liga como local, con un 3-2 al Girona en el más reciente",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Oviedo 4-1 G, Córdoba 2-1 G, Granada 0-2 P, Sabadell 2-0 G, Girona 3-2 G; clasificación calculada: 14 puntos en casa y 7 fuera"
+    },
+    {
+      "texto": "Tiene 21 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Eldense 14.º, 21 puntos en 17 partidos"
+    },
+    {
+      "texto": "Llega con nueve días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el sábado 05/12; juega el lunes 14/12 a las 20:30 (LaLiga.com: LUN 14.12.2026, 20:30). Dossier: 8,98 días"
+    },
+    {
+      "texto": "Fidel, Carmona y Macho son duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE 04/12 (Infobae): el Eldense no cuenta en Tenerife con los lesionados Fidel Chaves, Mariano Carmona y Guille Macho; El Gol Digital 28/11: los tres lesionados, sin plazo; lista de lesionados de FútbolFantasy a 05/12: los tres «baja hasta mediados de diciembre» (Fidel, molestias musculares; Macho, rodilla; Carmona, sin determinar). Lesión confirmada, sin fecha de vuelta y todavía sin lista para el 14/12: «duda» es lo que corresponde. Hay que volver a mirarlo con la lista del club (si no entran, son baja)"
+    },
+    {
+      "texto": "Clemente vuelve tras cumplir un partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, acuerdos del Comité de Disciplina del 01/12/2026, jornada 16 (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf): Clemente Corcho, Jesús (CD Eldense), 1 partido por acumulación de amonestaciones; EFE 04/12 lo da como sancionado para Tenerife y no jugó el 05/12 (ESPN). El Gol Digital 28/11: recuperado de la luxación de hombro. Nota: el «apercibido (4)» del paquete está atrasado; ESPN no apuntó la quinta amarilla (la vio sin jugar ante el Girona) y, cumplida la sanción, empieza ciclo nuevo. La previa no lo da por apercibido, así que está bien"
+    },
+    {
+      "texto": "El Andorra juega antes. El miércoles 9 recibe al Mallorca en el partido que tenía pendiente",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (próximos partidos): Wed 09/12 21:00 Liga FC Andorra - Mallorca; LaLiga.com: jornada 13, MIE 09.12.2026, 21:00; Mundo Deportivo 05/12: «con el encuentro ante el Mallorca todavía pendiente»"
+    },
+    {
+      "texto": "Entre un encuentro y otro tendrá cinco días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Del miércoles 09/12 a las 21:00 al lunes 14/12 a las 20:30; dossier: 4,98 días de descanso"
+    },
+    {
+      "texto": "Empezó la semana en puestos de descenso, con 14 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Andorra 21.º de 22, 14 puntos en 16 partidos; 19.º Celta B 15. Dossier: a 1 punto de la salvación"
+    },
+    {
+      "texto": "El sábado 5 ganó 1-0 al Oviedo con un gol de Hugo López",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga en casa ante Real Oviedo 1-0; gol de Hugo López en el 23'. Mundo Deportivo 05/12"
+    },
+    {
+      "texto": "Cortó seis jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: tras el 1-0 al Castellón (11/10), Girona P, Burgos P, Tenerife E, Almería P, Leganés P y Las Palmas P; Mundo Deportivo 05/12: «seis jornadas después»"
+    },
+    {
+      "texto": "Fue su primera portería a cero en la Liga desde octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: la anterior fue el 1-0 al Castellón del 11/10; Mundo Deportivo 05/12: primera portería a cero desde la victoria ante el Castellón"
+    },
+    {
+      "texto": "Fuera solo ha ganado uno de sus ocho partidos de Liga, en Granada en septiembre, y ha recibido 17 goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Celta B 4-2 P, Valladolid 1-0 P, Granada 2-3 G (26/09), Sabadell 0-0 E, Girona 2-0 P, Tenerife 2-2 E, Almería 2-1 P, Las Palmas 4-1 P; 17 goles en contra; 5 puntos fuera en la clasificación calculada"
+    },
+    {
+      "texto": "No está el portero Jesús Owono, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada. Libertad Digital 13/11: el Comité de Disciplina le impone 12 partidos por la entrada a Jesús de Miguel y no vuelve hasta el 7 de febrero; Fondo Segunda 24/11: sancionado hasta la jornada 24; Mundo Deportivo 05/12: baja. Expulsado el 02/11, no juega desde entonces (ESPN)"
+    },
+    {
+      "texto": "No está Théo Le Normand, con una lesión de rodilla de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada. Fondo Segunda 24/11: rotura del ligamento cruzado, baja al menos hasta febrero; Mundo Deportivo 05/12: Le Normand y Owono, únicas bajas; FútbolFantasy 05/12: baja hasta febrero"
+    },
+    {
+      "texto": "Solozábal ya volvió ante el Oviedo tras cumplir sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "ESPN: roja directa el 20/11 ante el Leganés, no jugó el 28/11 en Las Palmas y fue titular 87 minutos el 05/12; Fondo Segunda 24/11 (sancionado por la roja ante el Leganés) y Mundo Deportivo 05/12 (Solozábal en el centro del campo). Nota: el paquete nuevo lo da apercibido (4 amarillas con la corrección del acta de la jornada 15); la previa no lo cita como apercibido, y una amarilla ante el Mallorca el 09/12 lo dejaría fuera de Elda"
+    },
+    {
+      "texto": "El Eldense promedia un 56 % de posesión y el Andorra un 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión 56 % y 54 %. Nota, sin bloquear: es la media ponderada del motor (pesa más lo reciente, unos diez partidos), no la media simple de la temporada, que es 53 % para el Eldense y 59 % para el Andorra (ESPN). El sentido de la frase (los dos quieren el balón, reparto a medias) no cambia"
+    },
+    {
+      "texto": "Se espera un reparto casi a medias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Eldense 49,4 %"
+    },
+    {
+      "texto": "La novedad es el Andorra de Manso ante el Oviedo, que ganó con el 38 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Andorra - Real Oviedo 1-0, posesión 38,4 %. Entrenador Carles Manso confirmado por la prensa (Mundo Deportivo 05/12)"
+    },
+    {
+      "texto": "Se esperan 13 remates del local y entre 11 y 12 del visitante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 13,1 y 11,4 (guion: 13,0 y 11,6)"
+    },
+    {
+      "texto": "El Andorra concede pocos remates, 10,5 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura del motor: tiros que concede 10,5 (muy bajo); estilo: 10,3; media de la temporada con ESPN: 10,6"
+    },
+    {
+      "texto": "Aun así encajó 31 goles en sus 16 primeros partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 21-31 en 16 partidos; Mundo Deportivo 05/12: 31 en quince antes de la portería a cero ante el Oviedo"
+    },
+    {
+      "texto": "El Eldense ha marcado en seis de sus ocho partidos de Liga en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): marcó ante Cádiz (2-2), Eibar (1-2), Oviedo (4-1), Córdoba (2-1), Sabadell (2-0) y Girona (3-2); no ante Mallorca (0-0) ni Granada (0-2)"
+    },
+    {
+      "texto": "Roberto López remató nueve veces entre los dos últimos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 4 remates ante el Girona (28/11) y 5 en Tenerife (05/12)"
+    },
+    {
+      "texto": "Hugo López es la mayor amenaza visitante, con 2,6 remates y 0,40 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Hugo López 2.6 tiros/90 y 0.40 goles/90, primero de la lista del Andorra"
+    },
+    {
+      "texto": "El modelo da un 44 % al Eldense, un 24 % al empate y un 32 % al Andorra, con un 63 % de opciones de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 44 % / 24 % / 32 %; ambos marcan 63 %"
+    },
+    {
+      "texto": "Si marca primero el Eldense, un 55 %, gana siete de cada diez veces, aunque el Andorra empata o remonta en el 35 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Eldense (55 %), gana 7 de cada 10, el Andorra empata o remonta el 35 %"
+    },
+    {
+      "texto": "Si marca primero el Andorra, un 41 %, el Eldense empata o remonta el 49 % de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Andorra (41 %), el Eldense empata o remonta el 49 %"
+    },
+    {
+      "texto": "El 0-0 es muy poco probable, un 4 %. El primer gol suele llegar antes del minuto 30 en el 58 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 4 %; primer gol antes del minuto 30 en el 58 % de las simulaciones"
+    },
+    {
+      "texto": "Al descanso conviene mirar la posesión: un Andorra por encima del 55 % habrá vuelto a su fútbol de siempre; por debajo del 45 %, repite el plan del Oviedo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los umbrales son de quien escribe. El dato de apoyo (38 % ante el Oviedo, 59 % de media en la temporada) es correcto"
+    },
+    {
+      "texto": "Si el Andorra vuelve a ceder el balón, como ante el Oviedo (38 %), el Eldense tendrá más posesión de la prevista",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Segunda ronda (frase corregida). Base de datos (ESPN): Andorra - Real Oviedo del 05/12, 1-0 con el 38,4 % de posesión para el Andorra. Ya no dice que se cerrara ni que el partido fuera cerrado (aquel día remató 18 veces por 9). El resto de la frase es una predicción condicional"
+    },
+    {
+      "texto": "Lo que pase ante el Mallorca, entre tarjetas, lesiones y minutos, puede cambiar el once del Andorra",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Aviso razonable: el Andorra - Mallorca del 09/12 no se ha jugado"
+    },
+    {
+      "texto": "Con tres atacantes en duda, el gol depende mucho de Roberto López",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mismas fuentes que la duda de Fidel, Carmona y Macho (EFE 04/12, El Gol Digital 28/11, FútbolFantasy 05/12); en ESPN juegan de mediapunta o extremo (Fidel), delantero (Carmona) y extremo (Macho). Roberto López marcó 3 de los 4 últimos goles del Eldense en Liga. «Depende mucho» es lectura"
+    },
+    {
+      "texto": "Sin acierto, el dominio local puede quedarse sin premio, como en el 0-2 ante el Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN), Eldense - Granada del 01/11: 0-2 con el 59 % de posesión, 13 remates por 8 y 6 a puerta por 3"
+    },
+    {
+      "texto": "Tesis 1 a 7 (posesión del Eldense de al menos el 45 %, al menos 10 remates locales, como mucho 13 visitantes, al menos 3 a puerta del Eldense, marcan los dos, al menos dos goles, al menos 2 tarjetas al Andorra)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin dato de hecho añadido; las confianzas salen de las probabilidades del dossier (posesión ≥44: 78 % y ≥49: 55 %; tiros locales ≥9: 87 % y ≥11: 72 %; tiros visitantes ≥14: 28 %; a puerta ≥3: 85 %; ambos marcan 63 %; goles ≥2: 80 %; tarjetas visitantes ≥2: 86 %)"
+    }
+  ],
+  "resumen": "Segunda ronda: 43 afirmaciones, 38 comprobadas y correctas y 5 de opinión; ninguna falsa ni sin fuente. La frase corregida («vuelve a ceder el balón, como ante el Oviedo (38 %)») coincide con los datos, y el resto del texto es idéntico al ya revisado. Para el prepartido: mirar la lista del Eldense (Fidel, Carmona y Macho) y lo que deje el Andorra - Mallorca del 09/12 (Solozábal está apercibido según el recuento del paquete).",
+  "match_id": "2026-27_Eldense_Andorra",
+  "clase": "previa",
+  "huella": "cd88b6d9305fe55950d42f1018ff4c758a66377a38c9f36015114c15ba19ca66",
+  "hecha": "2026-12-07T10:00:30.684625+00:00"
+}
