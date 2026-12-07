@@ -1,0 +1,249 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón era favorito con un 52 %, por un 25 % del empate y un 23 % del Almería",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Castellón 52 % · empate 25 % · Almería 23 %"
+    },
+    {
+      "texto": "Se esperaba un duelo entre dos equipos de balón, con algo más de posesión local",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «los dos quieren la pelota. El Castellón la tendrá algo más»; lectura: posesión de Castellón ~55 %"
+    },
+    {
+      "texto": "Se esperaban bastantes más remates y córners del Castellón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «rematará bastante más y sacará muchos más córners»; lectura: tiros ~16,3 frente a ~9,2; tesis 4 y 5"
+    },
+    {
+      "texto": "Se esperaba un Almería de pocas llegadas que dependía de su acierto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Almería tirará poco» y «Con pocas llegadas, el líder vive de su acierto»"
+    },
+    {
+      "texto": "2-0 en Castalia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Castellón 2 - 0 Almería; Mundo Deportivo (directo): Estadio SkyFi Castalia"
+    },
+    {
+      "texto": "Los dos goles llegaron en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Al descanso 0-0; cronología: goles en el 67' y el 75'"
+    },
+    {
+      "texto": "Gala marcó en el 67",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 67' Goal, Antonio Gala (Castellón)"
+    },
+    {
+      "texto": "Gala marcó recién entrado al campo",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Substitution, Antonio Gala (por Adam Jakobsen); gol en el 67'. AS (directo): «el primer balón que tocó»"
+    },
+    {
+      "texto": "El gol de Gala fue un tiro cruzado tras pase de Iñigo Córdoba",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo) 67': «Asistencia de Iñigo Córdoba»; AS (directo): recibió de Íñigo Córdoba y sacó un disparo cruzado"
+    },
+    {
+      "texto": "Camara hizo el segundo en el 75",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 75' Goal, Ousmane Camara (Castellón)"
+    },
+    {
+      "texto": "Camara marcó al cazar el rechace de su propio remate",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (directo): disparo de Camara que detiene Andrés Fernández y «el rechace le cae al propio Camara»; Mundo Deportivo (directo) 75': remate parado de Camara y gol de Camara"
+    },
+    {
+      "texto": "El segundo gol llegó después de un robo en la salida del Almería",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (directo): «Pérdida del balón en salida del Almería»; Mundo Deportivo (crónica): pérdida en la salida de la defensa almeriense"
+    },
+    {
+      "texto": "El Castellón remató 14 veces por 3 del Almería",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 3"
+    },
+    {
+      "texto": "Seis tiros a puerta del Castellón por dos del Almería",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 6 / 2"
+    },
+    {
+      "texto": "El Castellón tuvo el 58 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 58 %"
+    },
+    {
+      "texto": "Al Almería le anularon un gol de Arribas en el arranque por una falta previa sobre Orozco",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (directo): la jugada acaba en gol de Sergio Arribas, pero se sanciona un golpe suyo en la cara a Matías Orozco; Mundo Deportivo (crónica): gol anulado pasado el primer minuto por falta sobre Orozco; directo 2': falta de Arribas a Orozco"
+    },
+    {
+      "texto": "La mejor ocasión del Almería fue un tiro lejano de Dzodic que Matthys mandó a córner en el 19",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo) 19': remate parado de Dzodic desde fuera del área y córner «cometido por Romain Matthys»; crónica de Mundo Deportivo: «la mejor ocasión sería del Almería con un golpeo desde la frontal de Dzodic»; AS: Matthys lo mandó a saque de esquina"
+    },
+    {
+      "texto": "No hubo expulsiones",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: rojas 0 / 0; cronología sin tarjetas rojas"
+    },
+    {
+      "texto": "El partido se pareció al previsto en lo esencial: el Castellón tuvo más balón, remató mucho más y marcó, y el Almería llegó poco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1, 2, 3 y 6 en acierto; estadística oficial: posesión 58 %, tiros 14 / 3, marcador 2-0"
+    },
+    {
+      "texto": "El primer gol tardó hasta la segunda parte, algo que se daba en el 25 % de los casos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: «en una de cada cuatro simulaciones no llega hasta la segunda parte»; primer gol en el 67'"
+    },
+    {
+      "texto": "Falló por un córner la tesis de los saques de esquina del Almería, que sacó cuatro con el tope en tres",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: corners_visitante <= 3, real 4; estadística oficial: córners 5 / 4"
+    },
+    {
+      "texto": "El cuarto córner del Almería llegó en el 83, ya con 2-0",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo): córners del Almería en el 19', 48', 54' y 83'; el 2-0 es del 75'"
+    },
+    {
+      "texto": "La diferencia de un córner entra en el azar normal",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; la causa apuntada en el paquete es «azar»"
+    },
+    {
+      "texto": "Se esperaban unos nueve remates del Almería y fueron tres",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros de Almería ~9,2, real 3"
+    },
+    {
+      "texto": "El Almería no remató después del minuto 48",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo): remates del Almería en el 19' (Dzodic), 42' y 48' (Bonini), ninguno posterior; suman los 3 de la estadística oficial"
+    },
+    {
+      "texto": "El partido estuvo 0-0 hasta el 67 y por detrás el Almería tampoco remató",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 67'; Mundo Deportivo (directo): ningún remate del Almería después del 48'"
+    },
+    {
+      "texto": "El marcador no explica los pocos remates del Almería",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación"
+    },
+    {
+      "texto": "La presión alta del Castellón dejó al Almería en el 42 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 58 % (58,5 real, 41,5 del Almería); AS (crónica): «efectiva presión alta» del Castellón. Que la presión sea la causa es lectura"
+    },
+    {
+      "texto": "El Almería es un equipo acostumbrado a tener la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Previa: «Los dos están acostumbrados a tenerla»; causas apuntadas: promedia el 54 % de posesión"
+    },
+    {
+      "texto": "La lectura midió corto el efecto de la presión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; la lectura falló el punto de tiros del Almería (~9,2 frente a 3)"
+    },
+    {
+      "texto": "El mejor tramo visitante, con dos córners entre el 48 y el 54, solo dejó un cabezazo de Bonini",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo (directo): córners del Almería en el 48' y el 54' y cabezazo parado de Bonini en el 48'; AS: el Almería salió mejor tras el descanso y solo dejó un cabezazo manso de Bonini a la salida de un córner"
+    },
+    {
+      "texto": "En la quiniela salió el 1, que con un 52 % era el signo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 2-0 (victoria local); probabilidades publicadas: Castellón 52 %"
+    },
+    {
+      "texto": "Los cambios del 66 deshicieron el empate",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: cambios de Gala y Álvaro Martín en el 66' y gol de Gala en el 67'; Mundo Deportivo: «movió el banquillo y el resultado fue inmediato»"
+    },
+    {
+      "texto": "Salió el 1 porque el Castellón impuso su volumen y porque el Almería, con tres remates, no tuvo ocasión de hacer valer su pegada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación; los datos en que se apoya (tiros 14 / 3) son oficiales"
+    },
+    {
+      "texto": "Acertamos: posesión del Castellón, 58 %, con el mínimo previsto en el 46 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesion_local >= 46, real 58,5"
+    },
+    {
+      "texto": "Acertamos: volumen local, 14 remates del Castellón por 3 del Almería",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: tiros_local >= 14, real 14; lectura ✓ «Castellón tira tanto o más que Almería», 14-3"
+    },
+    {
+      "texto": "Acertamos: el Castellón marcó y sacó cinco córners, el mínimo previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: goles_local >= 1, real 2; tesis 4 [acierto]: corners_local >= 5, real 5"
+    },
+    {
+      "texto": "Acertamos: el primer gol tardó, llegó en el 67, y con el Castellón por delante no hubo remontada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol en el 67', final 2-0. Previa, «Cómo puede ir»: «El primer gol puede tardar» y, si marca primero el Castellón, el Almería solo empata o remonta en uno de cada cuatro casos. Es un escenario de la previa, no una tesis puntuada; ninguna tesis ni punto de la lectura lo contradice"
+    },
+    {
+      "texto": "Fallamos: córners del Almería, 4 con el tope en 3; el cuarto, en el 83 y con 2-0",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo]: real 4; Mundo Deportivo (directo): córner del Almería en el 83', con 2-0 desde el 75'"
+    },
+    {
+      "texto": "Fallamos: remates del Almería, 3 cuando se esperaban unos 9, ninguno después del 48 ni con el marcador en contra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✗: tiros de Almería ~9,2, real 3; Mundo Deportivo (directo): último remate del Almería en el 48', primer gol en el 67'"
+    }
+  ],
+  "resumen": "40 afirmaciones revisadas: 36 confirmadas con el paquete o la prensa enlazada y 4 son valoraciones; ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Castellón_Almería",
+  "clase": "cronica",
+  "huella": "e7eaef9e527d0b3dfd5fe6ea8cf573c7bd20ae7571a4416a9b8cfa34fd242f1e",
+  "hecha": "2026-12-07T01:14:49.643600+00:00"
+}
