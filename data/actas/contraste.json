@@ -1,0 +1,312 @@
+{
+ "hecho": "2026-12-07T16:43+01:00",
+ "ajustes": [
+  {
+   "equipo": "Sevilla",
+   "jugador": "Isaac Romero",
+   "fecha": "2026-08-22",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 2,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 2 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J_2_0.pdf"
+  },
+  {
+   "equipo": "Athletic Club",
+   "jugador": "Beñat Gerenabarrena",
+   "fecha": "2026-08-30",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 3,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 3 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J3.pdf"
+  },
+  {
+   "equipo": "Villarreal",
+   "jugador": "Renato Veiga",
+   "fecha": "2026-08-28",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 3,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 3 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J3.pdf"
+  },
+  {
+   "equipo": "Osasuna",
+   "jugador": "Sergio Herrera",
+   "fecha": "2026-09-19",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 7,
+   "motivo": "El acta de la jornada 7 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J7.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Osasuna_RayoVallecano"
+  },
+  {
+   "equipo": "Deportivo",
+   "jugador": "José María Giménez",
+   "fecha": "2026-10-16",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 9,
+   "motivo": "El acta de la jornada 9 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J9.pdf"
+  },
+  {
+   "equipo": "Málaga",
+   "jugador": "Chupete",
+   "fecha": "2026-10-18",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 9,
+   "motivo": "El acta de la jornada 9 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J9.pdf"
+  },
+  {
+   "equipo": "Rayo Vallecano",
+   "jugador": "Pathé Ciss",
+   "fecha": "2026-10-19",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 9,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 9 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J9.pdf"
+  },
+  {
+   "equipo": "Espanyol",
+   "jugador": "Ángel Fortuño",
+   "fecha": "2026-10-24",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 10,
+   "motivo": "El acta de la jornada 10 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J10.pdf"
+  },
+  {
+   "equipo": "Real Sociedad",
+   "jugador": "Luka Sucic",
+   "fecha": "2026-11-01",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 11,
+   "motivo": "El acta de la jornada 11 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J11.pdf"
+  },
+  {
+   "equipo": "Real Madrid",
+   "jugador": "Andriy Lunin",
+   "fecha": "2026-11-07",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 12,
+   "motivo": "El acta de la jornada 12 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J12.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Valencia_RealMadrid"
+  },
+  {
+   "equipo": "Real Betis",
+   "jugador": "Cucho Hernández",
+   "fecha": "2026-11-21",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 13,
+   "motivo": "El acta de la jornada 13 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J13.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Sevilla_RealBetis"
+  },
+  {
+   "equipo": "Real Betis",
+   "jugador": "Junior Firpo",
+   "fecha": "2026-11-21",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 13,
+   "motivo": "El acta de la jornada 13 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J13.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Sevilla_RealBetis"
+  },
+  {
+   "equipo": "Sevilla",
+   "jugador": "Julio Díaz",
+   "fecha": "2026-11-21",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 13,
+   "motivo": "El acta de la jornada 13 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J13.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Sevilla_RealBetis"
+  },
+  {
+   "equipo": "Sevilla",
+   "jugador": "Manu Bueno",
+   "fecha": "2026-11-21",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 13,
+   "motivo": "El acta de la jornada 13 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J13.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Sevilla_RealBetis"
+  }
+ ],
+ "dudas": [
+  {
+   "equipo": "Elche",
+   "jugador": "Fer Niño",
+   "fecha": "2026-09-07",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 4,
+   "motivo": "El acta de la jornada 4 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J4.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "equipo": "Elche",
+   "jugador": "Abiel Osorio",
+   "fecha": "2026-09-07",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 4,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 4 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J4.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "jornada": 10,
+   "equipo": "Deportivo",
+   "jugador": "FERNANDEZ LLORENTE, ALVARO «ALVARO FERNANDEZ»",
+   "fecha": "2026-10-24",
+   "tipo": "amonestado en el acta que no sé a quién corresponde",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J10.pdf"
+  },
+  {
+   "equipo": "Sevilla",
+   "jugador": "Isaac Romero",
+   "fecha": "2026-10-26",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 10,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 10 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J10.pdf",
+   "tipo": "el acta no trae a este equipo: no se toca"
+  },
+  {
+   "equipo": "Sevilla",
+   "jugador": "Arouna Sangante",
+   "fecha": "2026-11-01",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 11,
+   "motivo": "El acta de la jornada 11 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J11.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Getafe_Sevilla",
+   "tipo": "amonestado en el acta sin haber jugado, y ESPN da una amarilla a otro: ¿es la misma?"
+  },
+  {
+   "equipo": "Sevilla",
+   "jugador": "Andrés Castrín",
+   "fecha": "2026-11-01",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 11,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 11 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J11.pdf",
+   "tipo": "amarilla de ESPN que no veo en el acta (hay nombres del acta sin casar)"
+  }
+ ],
+ "jornadas": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14
+ ],
+ "sin_acta": [
+  1,
+  6,
+  8,
+  15,
+  23
+ ],
+ "suspensiones": [
+  {
+   "nombre": "CAMELLO PEREZ, SERGIO",
+   "alias": "CAMELLO",
+   "club": "Rayo Vallecano de Madrid",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Rayo Vallecano",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  },
+  {
+   "nombre": "PUBILL PAGÈS, MARC",
+   "alias": "PUBILL",
+   "club": "Club Atlético de Madrid",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Atlético de Madrid",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  },
+  {
+   "nombre": "RUIZ DE GALARRETA ECHEVERRIA, IÑIGO",
+   "alias": "R. DE GALARRETA",
+   "club": "Athletic Club",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Athletic Club",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  },
+  {
+   "nombre": "ARAMBURU MEJIAS, JON MIKEL",
+   "alias": "ARAMBURU",
+   "club": "Real Sociedad de Fútbol",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Real Sociedad",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  },
+  {
+   "nombre": "RODRIGUEZ, GUIDO",
+   "alias": "G. RODRIGUEZ",
+   "club": "Valencia CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Valencia",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  },
+  {
+   "nombre": "BELLINGHAM, JUDE VICTOR WILLIAM",
+   "alias": "BELLINGHAM",
+   "club": "Real Madrid CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120 )",
+   "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
+   "equipo": "Real Madrid",
+   "jornada": 14,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+  }
+ ]
+}

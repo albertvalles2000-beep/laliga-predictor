@@ -207,6 +207,58 @@ def bajas_sin_fuente(out: list) -> None:
             out.append(("ok", lg, f"Las {len(items)} bajas registradas tienen su fuente."))
 
 
+def tarjetas(out: list) -> None:
+    """Las tarjetas se contrastan con las actas de la RFEF (`python -m futbol [--liga 2] tarjetas`)."""
+    for lg, path in (("Primera", ROOT / "data" / "actas" / "contraste.json"), ("Segunda", ROOT / "data" / "segunda" / "actas" / "contraste.json")):
+        try:
+            c = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            out.append(("aviso", lg, "Tarjetas sin contrastar con las actas de la RFEF: ejecuta `python -m futbol"
+                        + (" --liga 2" if lg == "Segunda" else "") + " tarjetas`."))
+            continue
+        dias = (pd.Timestamp.now(tz="Europe/Madrid") - pd.Timestamp(c["hecho"])).days
+        txt = (f"Tarjetas contrastadas con las actas de la RFEF hasta la jornada {max(c['jornadas'] or [0])}: "
+               f"{len(c['ajustes'])} ajustes aplicados y {len(c['dudas'])} casos por mirar a mano.")
+        if dias > 8:
+            out.append(("aviso", lg, txt + f" El contraste tiene {dias} días: repítelo con `tarjetas`."))
+        else:
+            out.append(("ok", lg, txt))
+
+
+def entrenadores_lista(out: list) -> None:
+    """La lista de entrenadores corregidos a mano (`data/entrenadores_correcciones.json`): cada uno con su fuente, y
+    aviso si la prensa posterior nombra a otro (la corrección se ha quedado vieja)."""
+    from . import entrenadores
+    try:
+        fix = json.loads(entrenadores.FIX.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    try:
+        pr = entrenadores.prensa()
+    except Exception:
+        pr = {}
+    bien = []
+    for t, n in fix.items():
+        n = n if isinstance(n, dict) else {"entrenador": n}
+        if not n.get("fuente"):
+            out.append(("aviso", "Entrenadores", f"{t}: {n.get('entrenador')} está corregido a mano sin fuente; añade el enlace a la lista."))
+            continue
+        p = pr.get(t)
+        if p and not set(entrenadores._norm(p["nombre"])) & set(entrenadores._norm(n["entrenador"])) and (p.get("ultima") or "") > (n.get("visto") or ""):
+            out.append(("aviso", "Entrenadores", f"{t}: la lista dice {n['entrenador']}, pero la prensa del {p.get('ultima')} nombra a "
+                        f"{p['nombre']} ({p.get('fuente')}). Revisa la corrección."))
+            continue
+        bien.append(f"{t} → {n['entrenador']}" + (" (interino)" if n.get("interino") else ""))
+    if bien:
+        out.append(("ok", "Entrenadores", "Corregidos a mano con fuente: " + "; ".join(bien) + "."))
+    try:
+        dud = sorted(t for t, e in entrenadores.cargar().items() if e.get("estado") == "sin confirmar")
+    except Exception:
+        dud = []
+    if dud:
+        out.append(("ok", "Entrenadores", f"Sin confirmar por la prensa reciente ({len(dud)}): " + ", ".join(dud) + "."))
+
+
 def prepartidos_programados(out: list) -> None:
     """Cada partido de las próximas 72 horas con hora confirmada lleva su prepartido automático programado."""
     from . import prepartidos
@@ -222,7 +274,7 @@ def prepartidos_programados(out: list) -> None:
 
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, convocatorias, prepartidos_programados):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados):
         try:
             f(out)
         except Exception as ex:

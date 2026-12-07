@@ -1075,8 +1075,24 @@ def cmd_simulate(args):
     print(t.to_string(index=False))
 
 
+def cmd_tarjetas(args):
+    """Contrasta las tarjetas de ESPN con las actas del Comité de Disciplina de la RFEF."""
+    from . import actas
+    if not args.sin_red:
+        actas.actualizar(verbose=True)
+    print(actas.informe(actas.guardar()))
+
+
 def cmd_update(args):
     cmd_ingest(args)
+    try:                                               # actas nuevas de la RFEF: una petición por jornada que falte
+        from . import actas
+        nuevas = actas.actualizar()
+        c = actas.guardar()
+        print(f"\n— Tarjetas contrastadas con las actas de la RFEF: {len(nuevas)} actas nuevas, {len(c['ajustes'])} ajustes, "
+              f"{len(c['dudas'])} por mirar (`tarjetas`) —")
+    except Exception as ex:
+        print(f"\n— Actas de la RFEF: no se pudieron leer ({ex}) —")
     print("\n— Recap: liquidando lo que ya se ha jugado —")
     cmd_recap(argparse.Namespace(dias=7))
     print("\n— Autopsia de las previas del analista —")
@@ -1221,6 +1237,8 @@ def main(argv=None):
     s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)
     s = sub.add_parser("leccion"); s.add_argument("texto"); s.add_argument("--partido"); s.set_defaults(f=cmd_leccion)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
+    s = sub.add_parser("tarjetas", help="contrasta las tarjetas con las actas de la RFEF (ajustes y casos por mirar)")
+    s.add_argument("--sin-red", action="store_true", help="no descarga actas nuevas"); s.set_defaults(f=cmd_tarjetas)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_update)
     s = sub.add_parser("report"); s.add_argument("--dias", type=int, default=10); odds_args(s)
