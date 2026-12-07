@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-07T17:02:44.491907+01:00",
+ "hecho": "2026-12-07T17:44:09.171223+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -19,12 +19,12 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
   },
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 7 h (límite 6 h)."
+   "texto": "Datos de hace 8 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -55,6 +55,11 @@
    "nivel": "ok",
    "donde": "Entrenadores",
    "texto": "Sin confirmar por la prensa reciente (5): Celta B, Córdoba, Sabadell, Tenerife, Valladolid."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Córdoba - Las Palmas",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
