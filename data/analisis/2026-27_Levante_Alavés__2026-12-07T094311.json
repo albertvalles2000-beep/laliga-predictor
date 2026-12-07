@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Levante tendrá más balón del que acostumbra, en torno al 54 %, porque el Alavés lo cede y juega directo. Rematará más, unas 16 veces por 13, pero a base de centros y tiros lejanos, y las ocasiones del Alavés valen más. Por eso el peligro esperado es casi el mismo, 1,59 goles esperados por 1,57. Si se adelanta el Alavés se cerrará atrás, y si lo hace el Levante tendrá que aguantar a un rival que aprieta un 26 % más cuando pierde.\n\n## La actualidad\nEl Levante está en puestos de descenso, con 12 puntos, y lleva seis jornadas de Liga sin ganar. El sábado 5 perdió 2-1 en Vallecas y el martes 1 cayó eliminado de la Copa ante el Antequera (2-0). En sus tres últimos partidos de Liga en casa ha rematado 61 veces, solo nueve a puerta, y ha marcado dos goles. No están Manu Sánchez, con el ligamento cruzado roto, ni Oriol Rey, con una lesión muscular. Toljan es duda. Iván Romero ya fue titular en Vallecas. De la Fuente y Requena están a una amarilla de la suspensión.\n\nEl Alavés tiene 20 puntos y suma cuatro partidos de Liga sin perder. Ganó 1-2 en el Bernabéu y el viernes 4 empató con el Espanyol (2-2). Lucas Boyé, que marcó ese día y lleva siete goles en esta Liga, pidió el cambio por un problema en el aductor y es duda. Toni Martínez remata 3,2 veces por 90 minutos. Abde Rebbach está a una amarilla de la suspensión. Ninguno de los dos equipos juega entre semana.\n\n## Dónde se decide\n- **La presión del Levante y la salida del Alavés.** El Levante hace el 73 % de sus faltas en campo rival. El Alavés acierta el 76 % de sus pases, de lo más bajo de la liga, y sale en largo.\n- **Los centros del Levante.** Pone 21,9 por partido, de los que más en la liga, y se le esperan casi tres remates de cabeza. El Alavés concede 21 centros y 5,9 córners por partido.\n- **La contra del Alavés.** Remata 1,0 veces por partido al contraataque, de lo más alto de la liga, y sus ocasiones valen 0,12 goles esperados por tiro. El Levante concede 15,4 remates por partido y ha perdido a Manu Sánchez, titular en la defensa hasta su lesión.\n\n## Cómo puede ir\nEl modelo da un 41 % al Levante, un 26 % al empate y un 33 % al Alavés. Marcan los dos en el 58 % de los casos.\n- **Si marca primero el Levante** (50 %), gana seis de cada diez veces. El Alavés empata o remonta en el 36 % de los casos.\n- **Si marca primero el Alavés** (43 %), también gana seis de cada diez. Con ventaja se echa atrás y genera un 23 % menos de peligro. El Levante aprieta un 25 % más por detrás y empata o remonta en el 44 % de los casos.\n- El 0-0 es poco probable (7 %). En el 26 % de las simulaciones el primer gol no llega hasta la segunda parte.\n- Qué vigilar en la primera media hora. Las faltas del Levante en campo rival y cuántos de sus remates van a puerta. Si vuelve a tirar mucho y mal, el partido se parecerá a los últimos en su campo.\n\n## Dónde puede fallar\n- **Boyé.** Con él, el Alavés tiene a su máximo goleador. Sin él, el remate recae en Toni Martínez y en Mariano.\n- **La urgencia del Levante.** Seis jornadas sin ganar y la eliminación copera pesan. Un gol en contra temprano puede llevarlo a acumular centros y tiros lejanos contra un rival cerrado.\n- **El balón.** El Alavés ha tenido menos del 32 % de posesión en tres de sus siete salidas de Liga y más del 50 % en otras dos. Si discute el balón, el Levante rematará menos de lo previsto.",
+  "tesis": [
+    {
+      "texto": "El Levante tendrá al menos el 49 % del balón, salvo que se adelante pronto y lo ceda",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.7,
+      "p_modelo": 0.7524
+    },
+    {
+      "texto": "El Levante rematará al menos dos veces de cabeza, aunque en ocho de sus 15 partidos de Liga no llegó a esa cifra",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante tendrá al menos un remate a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.79,
+      "p_modelo": null
+    },
+    {
+      "texto": "Las ocasiones del Alavés valdrán al menos 1,0 goles esperados",
+      "stat": "xg_visitante",
+      "op": ">=",
+      "valor": 1.0,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante hará al menos 13 tiros",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.71,
+      "p_modelo": 0.7432
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.58,
+      "p_modelo": 0.5809
+    },
+    {
+      "texto": "Toni Martínez rematará al menos dos veces",
+      "stat": "jugador_tiros:Toni Martínez",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.64,
+      "p_modelo": 0.6524
+    }
+  ],
+  "revision": "bb9edb958c2891327d81595f15d0a140f5f40528e16d61074a16164091fe3219",
+  "match_id": "2026-27_Levante_Alavés",
+  "created_at": "2026-12-07T09:43:11.794994+00:00",
+  "sha256": "347bbfb313c5dc683b93d9644aadbac3d245c56ca245de3bf2da2589e9904fc0"
+}
