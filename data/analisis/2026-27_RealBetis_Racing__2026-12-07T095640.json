@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Betis llevará el peso del partido, con algo más de balón y muchos más remates, unos 20 por 13 del Racing. Su peligro saldrá de los córners y del balón parado, justo donde más sufre un Racing que llega con la defensa rehecha. El Racing también remata y tiene gol, así que el partido apunta a marcador alto. Si se adelanta el Betis, lo normal es que lo cierre; si golpea antes el Racing, le tocará aguantar un asedio largo.\n\n## La actualidad\nEl Betis ganó 5-6 el domingo en el Metropolitano, con dos remontadas, y está en puestos de Champions con 30 puntos. El miércoles 9 juega contra el Como en la Champions y Pellegrini ya ha protestado por lo pegado que le queda el partido del sábado. Es probable que reparta minutos entre los dos. En casa ha ganado cinco de sus siete partidos de Liga, aunque perdió el último, 0-1 ante el Rayo. No está Lo Celso, con una distensión de ligamento. Junior Firpo ya entró en la última lista.\n\nEl Racing perdió 1-2 el sábado ante el Dépor en El Sardinero, que le cortó una racha de tres victorias seguidas en Liga. Suma 20 puntos y ha tenido la semana entera para preparar el viaje. Fuera de casa ha encajado 20 goles en siete salidas de Liga, aunque ganó las dos últimas, en Málaga y en el campo del Levante. Llega con la defensa en cuadro. No están Pablo Ramón, sancionado por la quinta amarilla y además con una lesión muscular, ni Mantilla, con el cruzado roto. Tampoco Pablo García, Andrés Martín ni Maguette Gueye, los tres con roturas en los isquiotibiales. Iñigo Vicente y Zabiri están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **Los córners del Betis.** Saca 5,3 por partido y el Racing concede 8,3. Se le esperan casi ocho, cuando lo habitual para un local son 5,5.\n- **El balón parado y el juego aéreo.** El Betis remata dos veces por partido a balón parado y el Racing concede 2,7, de lo más alto de Primera. Al Racing le rematan además de cabeza 3,3 veces por partido, y viaja sin dos de sus defensas titulares.\n- **El intercambio de golpes.** El Betis concede ocasiones por valor de 1,7 goles esperados por partido y el Racing, 2,25. Zabiri promedia 0,78 goles por 90 minutos.\n\n## Cómo puede ir\nEl modelo da un 77 % al Betis, un 13 % al empate y un 10 % al Racing. Más de 2,5 goles, un 78 %; que marquen los dos, un 65 %.\n- **Marca primero el Betis (77 %).** Gana 9 de cada 10 veces que se adelanta.\n- **Marca primero el Racing (22 %).** Con ventaja se echa atrás y genera un 22 % menos de peligro. El Betis empata o remonta en el 83 % de los casos.\n- **El 0-0 casi no existe (1 %).** El primer gol suele llegar pronto, antes de la media hora en siete de cada diez casos.\n- **Qué vigilar.** Tres córners o más del Betis al descanso y al menos un remate suyo a balón parado en la primera parte dicen que el plan funciona.\n\n## Dónde puede fallar\n- **La Champions del miércoles.** Si Pellegrini cambia medio equipo, el Betis pierde ritmo de remate. Lo que deje el partido contra el Como, en piernas y en golpes, no se sabe todavía.\n- **La defensa del Betis.** Encajó cinco goles en Madrid y concede mucho. El Racing tira más de 14 veces por partido y sus ocasiones son de las buenas, 0,12 goles esperados por tiro.\n- **La puntería verdiblanca.** El 43 % de los tiros del Betis sale de fuera del área y lleva 2,1 goles más de los que valen sus ocasiones. Si la puntería vuelve a lo normal, el marcador se aprieta.\n- **Un Racing más prudente.** José Alberto pidió más rigor tras perder con el Dépor. Si renuncia a presionar arriba y se encierra, habrá menos espacios y menos goles de los previstos.",
+  "tesis": [
+    {
+      "texto": "El Betis rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Betis rematará de cabeza al menos dos veces ante un Racing que concede 3,3 cabezazos por partido",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Racing también rematará al menos una vez a balón parado, porque el Betis concede más de dos por partido",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Betis sacará al menos seis córners, aunque las rotaciones por la Champions del miércoles pueden restarle empuje",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.73,
+      "p_modelo": 0.764
+    },
+    {
+      "texto": "Habrá al menos tres goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.77,
+      "p_modelo": 0.767
+    },
+    {
+      "texto": "Ganará el Betis, aunque juega tres días después de la Champions y puede rotar",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.74,
+      "p_modelo": 0.7682
+    }
+  ],
+  "revision": "98a45f98535bc08d057f3a1d1a2a62fc410f2c373f002e3bb532da4448b215b3",
+  "match_id": "2026-27_RealBetis_Racing",
+  "created_at": "2026-12-07T09:56:40.576953+00:00",
+  "sha256": "89ea45b38acd9135e6e00d97e5e2d72e0babd6e1e5fd6137b3cd41884bdbb92b"
+}
