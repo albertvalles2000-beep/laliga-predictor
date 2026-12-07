@@ -708,10 +708,16 @@ a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke
 .ldr li a.pl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ldr a.ldr-more { display: block; text-decoration: none; }
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
+.sortt td[data-v] { --b: 0; background-image: linear-gradient(var(--line-2), var(--line-2)); background-repeat: no-repeat; background-position: left 8px bottom 2px;
+  background-size: calc(var(--b) * (100% - 16px)) 3px; padding-bottom: 8px; min-width: 46px; }
+.sortt td[data-v].on { background-image: linear-gradient(var(--accent), var(--accent)); }
+.tblw.fit { overflow-x: visible; }
+.tblw.fit .sortt thead th { position: sticky; top: var(--ab-h, 0px); z-index: 3; background: var(--surface); border-bottom: 0; box-shadow: inset 0 -2px 0 var(--navy); }
 .st-more { margin-top: 8px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); padding: 7px 14px; font: 700 12.5px var(--display); text-transform: uppercase; cursor: pointer; }
 @media (max-width: 960px) { .st-kpis div + div { border-left: 0; border-top: 1px solid var(--line); } .sortt td.tm, .sortt:has(td.tm) th:nth-child(3) { display: none; } }
 .st-col { display: none; }
 @media (max-width: 640px) { .sortt th[data-k]:not(.on), .sortt td[data-v]:not(.on) { display: none; } .sortt td.pn a { overflow: hidden; text-overflow: ellipsis; }
+  .sortt td[data-v].on { width: 42%; }
   .st-col { display: block; width: 100%; margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--line-2); background: var(--surface); font: 600 14px var(--body); color: var(--fg); } .st-q { display: none; } }
 .ph-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; background: var(--surface); border: 1px solid var(--line); }
 .ph-hero.noside { grid-template-columns: 1fr; }
@@ -2833,13 +2839,14 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
         agg = agg[agg.pj > 0]
         agg["ga"] = agg.g + agg.a
         cols = [("pj", "PJ"), ("mins", "Min"), ("g", "Goles"), ("a", "Asist."), ("ga", "G+A"), ("sh", "Tiros"), ("st", "A puerta"),
-                ("y", "Amarillas"), ("r", "Rojas"), ("fc", "Faltas com."), ("fs", "Faltas rec."), ("off", "Fueras de juego")]
+                ("y", "Amarillas"), ("r", "Rojas"), ("fc", "F. com."), ("fs", "F. rec."), ("off", "F. juego")]
+        largo = {"fc": "Faltas cometidas", "fs": "Faltas recibidas", "off": "Fueras de juego", "ga": "Goles + asistencias", "pj": "Partidos jugados", "mins": "Minutos"}
         rows = []
         for x in agg.sort_values(["g", "a", "mins", "player"], ascending=[False, False, True, True]).itertuples():
             tds = "".join(f"<td data-v='{getattr(x, c) or 0:.0f}'>{int(getattr(x, c) or 0)}</td>" for c, _ in cols)
             rows.append(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a></td>"
                         f"<td class='l tm'>{e(x.team)}</td>{tds}</tr>")
-        ths = "".join(f"<th data-k='{i + 3}'{' aria-sort=\"descending\"' if c == 'g' else ''}>{lab}</th>" for i, (c, lab) in enumerate(cols))
+        ths = "".join(f"<th data-k='{i + 3}'{' aria-sort=\"descending\"' if c == 'g' else ''}" + (f" title='{largo[c]}'" if c in largo else "") + f">{lab}</th>" for i, (c, lab) in enumerate(cols))
         teams = sorted(agg.team.unique())
         opts = "<option value=''>Todos los equipos</option>" + "".join(f"<option>{e(t)}</option>" for t in teams)
         quick = "".join(f"<button type='button' data-q='{[x[0] for x in cols].index(c) + 3}'{' aria-pressed=\"true\"' if c == 'g' else ''}>{lab}</button>"
@@ -2912,7 +2919,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
     tth = "".join(f"<th data-k='{i + 2}'{' aria-sort=\"descending\"' if i == 1 else ''}>{lab}</th>" for i, (lab, _, _) in enumerate(tcols))
     ttab = f"""<section class="panel st-sec" id="est-equipos"><h2>Equipos</h2>
 <div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
-<p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. En negrita, el mejor de cada columna (salvo tarjetas y faltas).</p></section>"""
+<p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. En negrita, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></section>"""
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
     return f"{nav}{ptab}{gtab}{ttab}"
 
@@ -5587,8 +5594,18 @@ document.addEventListener("click", ev => {
     if (t._col) t._col.value = String(k);
     if (sec) sec.querySelectorAll(".st-q button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.q === k ? "true" : "false"));
   }
+  function fijar() {      // la cabecera se queda fija al bajar si la tabla cabe entera (si hay que moverla de lado, no se puede)
+    const ab = document.querySelector(".appbar");
+    document.documentElement.style.setProperty("--ab-h", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
+    document.querySelectorAll(".tblw").forEach(w => { const t = w.querySelector("table.sortt"); if (!t || !w.offsetWidth) return;
+      w.classList.remove("fit"); w.classList.toggle("fit", w.scrollWidth <= w.clientWidth + 1); });
+  }
+  window.LabFijar = fijar;
   document.querySelectorAll("table.sortt").forEach(t => {      // en móvil solo cabe una columna: se elige en un desplegable
     const ths = Array.from(t.querySelectorAll("th[data-k]"));
+    ths.forEach(th => { const k = +th.dataset.k, cs = Array.from(t.tBodies[0].rows).map(r => r.cells[k]);      // barra de cada celda: su valor frente al mayor de la columna
+      const val = c => { const v = Math.abs(+c.dataset.v); return v < 1e8 ? v : 0; }, mx = Math.max(0, ...cs.map(val));
+      cs.forEach(c => c.style.setProperty("--b", mx ? (val(c) / mx).toFixed(3) : "0")); });
     if (ths.length > 1) { const s = document.createElement("select"); s.className = "st-col"; s.setAttribute("aria-label", "Dato que se enseña");
       ths.forEach(th => { const o = document.createElement("option"); o.value = th.dataset.k; o.textContent = th.title || th.textContent.trim(); s.appendChild(o); });
       s.addEventListener("change", () => { t.dataset.key = s.value; t.dataset.asc = "0"; apply(t); });
@@ -5604,6 +5621,9 @@ document.addEventListener("click", ev => {
       if (!abre) m.closest(".st-sec").scrollIntoView({block: "start"}); }
   });
   document.addEventListener("change", ev => { const s = ev.target.closest(".st-team"); if (s) apply(s.closest(".st-sec").querySelector("table.sortt")); });
+  fijar(); addEventListener("resize", fijar);
+  if (window.ResizeObserver) { let av = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(av); av = requestAnimationFrame(fijar); });
+    document.querySelectorAll(".tblw").forEach(w => { if (w.querySelector("table.sortt")) ro.observe(w); }); }
 })();
 </script>
 <script>
