@@ -1576,16 +1576,6 @@
    "pid": "231388"
   },
   {
-   "player": "Yassir Zabiri",
-   "team": "Racing",
-   "goals": 12,
-   "assists": 0,
-   "pj": 15,
-   "shots": 44,
-   "mpg": 89,
-   "pid": "390389"
-  },
-  {
    "player": "Lamine Yamal",
    "team": "Barcelona",
    "goals": 12,
@@ -1594,6 +1584,16 @@
    "shots": 81,
    "mpg": 103,
    "pid": "362150"
+  },
+  {
+   "player": "Yassir Zabiri",
+   "team": "Racing",
+   "goals": 12,
+   "assists": 0,
+   "pj": 15,
+   "shots": 44,
+   "mpg": 89,
+   "pid": "390389"
   },
   {
    "player": "Ante Budimir",
@@ -1620,11 +1620,11 @@
    "pid": "367946"
   },
   {
-   "player": "Julián Álvarez",
-   "team": "Atlético de Madrid",
+   "player": "Fermín López",
+   "team": "Barcelona",
    "assists": 6,
-   "pid": "277206"
+   "pid": "354334"
   }
  ],
- "updated": "2026-12-06T23:49:10.958996+01:00"
+ "updated": "2026-12-07T02:55:51.171236+01:00"
 }

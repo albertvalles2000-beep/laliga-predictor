@@ -290,9 +290,15 @@ def build() -> str:
     news = _load(config.ROOT / "data" / "news.json") or []
     lim = (now - pd.Timedelta(days=4)).strftime("%Y-%m-%d")
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 2, "crisis": 2}
-    from .news import _OFF
+    from .news import _OFF, mostrable
+    from .news import nombra as _nombra
+    _eqs = sorted({x.get("team") for x in news if x.get("team")})
+
+    def _suya(x):      # fuera la noticia que nombra a otro equipo de la liga y no al suyo (canal del equipo con noticias del rival)
+        t = x.get("title") or ""
+        return _nombra(x["team"], t) or not any(_nombra(o, t) for o in _eqs if o != x["team"])
     cand = [x for x in news if lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M") and x.get("title")
-            and x.get("link", "").startswith("http") and not _OFF.search(x["title"]) and not _OFF.search(x.get("summary") or "")]
+            and x.get("link", "").startswith("http") and not _OFF.search(x["title"]) and not _OFF.search(x.get("summary") or "") and mostrable(x) and _suya(x)]
     cand.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     seen, press = set(), []
     for x in cand:
@@ -397,24 +403,6 @@ def build() -> str:
         for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
 
     # ---------- así fue la jornada: el último resumen guardado de cada liga (jornada_resumen.py), en cinco tarjetas ----------
-    def _equipos_en(txt, equipos):
-        """Equipos que nombra una frase, por orden de aparición (del nombre más largo al más corto, para que «Atlético de Madrid» no cuente como «Madrid»)."""
-        var = sorted({(v, t) for t in equipos for v in (t, nombres.corto(t)) if v}, key=lambda x: -len(x[0]))
-        masc, pos = txt, {}
-        for v, t in var:
-            for m_ in re.finditer(rf"(?<!\w){re.escape(v)}(?!\w)", masc):
-                pos.setdefault(t, m_.start())
-                masc = masc[:m_.start()] + " " * len(v) + masc[m_.end():]
-        return [t for t, _ in sorted(pos.items(), key=lambda x: x[1])]
-
-    def _dato(txt):
-        """La cifra que se enseña en grande: el primer marcador de la frase o, si no hay, su primera cifra con unidad."""
-        m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt)
-        if m_:
-            return f"<b class='j5k-d'>{m_.group(1)}<i>-</i>{m_.group(2)}</b>"
-        m_ = re.search(r"(?<![\d,.])(\d+(?:,\d+)?) (goles|puntos|victorias|derrotas|empates|partidos|tiros)", txt)
-        return f"<b class='j5k-d'>{m_.group(1)}<small>{m_.group(2)}</small></b>" if m_ else ""
-
     def cinco(lg, P):
         d = config.ROOT / "data" / ("segunda/jornadas" if lg == "2" else "jornadas")
         J = None
@@ -429,20 +417,10 @@ def build() -> str:
         if not J:
             return ""
         equipos = [t["team"] for t in P.get("table", [])]
-        tarjetas = ""
-        for i, l in enumerate(J["lineas"], 1):
-            eq = _equipos_en(l, equipos)[:3]
-            cr = "".join(img(t, 34, lg) for t in eq)
-            tarjetas += (f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{_dato(l)}<p>{e(l)}</p></div>")
+        from . import jornada_resumen
+        tarjetas = jornada_resumen.tarjetas_html(J["lineas"], equipos, lambda t: img(t, 34, lg), e)
         # la jornada en cifras: goles y cómo se repartieron los resultados
-        cif = ""
-        js = (P.get("jstats") or {}).get(str(int(J["jornada"])))
-        if js and js[0]:
-            n, g, L, E, V = js
-            seg = "".join(f"<span class='{c}' style='flex:{v}'></span>" for c, v in (("l", L), ("x", E), ("v", V)) if v)
-            cif = (f"<div class='j5-n'><span><b>{g}</b><small>goles</small></span><span><b>{g / n:.1f}".replace(".", ",") + "</b><small>por partido</small></span></div>"
-                   f"<div class='j5-r' role='img' aria-label='{L} victorias locales, {E} empates y {V} victorias visitantes'>"
-                   f"<div class='j5-b'>{seg}</div><div class='j5-l'><span class='l'>Gana el local<b>{L}</b></span><span class='x'>Empate<b>{E}</b></span><span class='v'>Gana el visitante<b>{V}</b></span></div></div>")
+        cif = jornada_resumen.cifras_html((P.get("jstats") or {}).get(str(int(J["jornada"]))))
         return (f"<article class='j5' data-lg='{lg}' style='--c:{LG[lg][1]}'><header><div class='j5-tt'><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></div>{cif}</header>"
                 f"<div class='j5-s' tabindex='0'>{tarjetas}</div>"
                 f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")

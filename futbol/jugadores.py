@@ -18,7 +18,8 @@ POS = {"G": "Portero", "D": "Defensa", "CD": "Central", "CD-L": "Central", "CD-R
        "CM": "Centrocampista", "CM-L": "Centrocampista", "CM-R": "Centrocampista", "M": "Centrocampista", "AM": "Mediapunta",
        "AM-L": "Extremo izquierdo", "AM-R": "Extremo derecho", "LM": "Interior izquierdo", "RM": "Interior derecho", "LW": "Extremo izquierdo",
        "RW": "Extremo derecho", "F": "Delantero", "CF-L": "Delantero", "CF-R": "Delantero", "ST": "Delantero", "LF": "Delantero",
-       "RF": "Delantero", "SUB": None}
+       "RF": "Delantero", "LCF": "Delantero", "RCF": "Delantero", "LCM": "Centrocampista", "RCM": "Centrocampista", "SW": "Central",
+       "SUB": None}
 COLS = {"minutes": "min", "totalGoals": "gol", "goalAssists": "asi", "totalShots": "tir", "yellowCards": "am", "redCards": "ro"}
 
 
@@ -41,6 +42,62 @@ def _cargar() -> pd.DataFrame:
         D["player_id"] = D.player_id.astype(str)
         D["date"] = pd.to_datetime(D.date)
     return D
+
+
+def puesto(pos) -> str | None:
+    """Puesto de la ficha del jugador: el que más veces ha ocupado saliendo de titular (el banquillo, «SUB», no cuenta)."""
+    pos = pd.Series(pos).dropna()
+    pos = pos[pos != "SUB"]
+    return POS.get(pos.mode().iloc[0]) if len(pos) else None
+
+
+def linea(p: str | None) -> str:
+    """Línea de la plantilla (POR, DEF, MED, DEL) de un puesto escrito como en la ficha; "" si no se sabe."""
+    t = (p or "").lower()
+    if "porter" in t:
+        return "POR"
+    if any(k in t for k in ("medio", "mediapunta", "centrocamp", "interior", "pivote")):      # antes que «defensivo» y «punta»
+        return "MED"
+    if any(k in t for k in ("central", "lateral", "carrilero", "defensa", "líbero")):
+        return "DEF"
+    if any(k in t for k in ("extremo", "delanter", "punta", "ariete")):
+        return "DEL"
+    return ""
+
+
+_LINEAS: dict = {}
+
+
+def lineas() -> dict[str, str]:
+    """id del jugador → línea (POR, DEF, MED, DEL) para «La plantilla» de la ficha de equipo, con la misma fuente y el
+    mismo criterio que la ficha del jugador: el puesto en el que más ha salido de titular en Primera y Segunda (todas
+    las temporadas) o el corregido a mano. Quien nunca ha sido titular (el portero suplente, el canterano) no tiene
+    puesto en su ficha: va por la posición de su biografía de ESPN."""
+    from . import correcciones
+    from .biografias import BIO, cargar as _bios
+    clave = tuple((str(p), p.stat().st_mtime if p.exists() else 0) for p in (*LIGAS.values(), BIO, correcciones.FILE))
+    if _LINEAS.get("clave") != clave:
+        out = {str(pid): linea(b.get("pos")) for pid, b in _bios().items() if isinstance(b, dict)}
+        partes = []
+        for path in LIGAS.values():
+            if not path.exists():
+                continue
+            con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+            try:
+                partes.append(pd.read_sql("SELECT player_id, pos FROM player_stats WHERE starter = 1 AND minutes > 0 AND pos IS NOT NULL", con))
+            finally:
+                con.close()
+        if partes:
+            D = pd.concat(partes, ignore_index=True)
+            for pid, pos in D.groupby(D.player_id.astype(str)).pos:
+                g = linea(puesto(pos))
+                if g:
+                    out[pid] = g
+        for pid, c in correcciones.cargar().items():
+            if isinstance(c, dict) and linea(c.get("pos")):
+                out[str(pid)] = linea(c["pos"])
+        _LINEAS.update(clave=clave, d={k: v for k, v in out.items() if v})
+    return _LINEAS["d"]
 
 
 def etapas(cl: list[dict]) -> list[dict]:
@@ -86,8 +143,6 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         g = g[g.minutes > 0]
         if g.empty:
             continue
-        pos = g[g.starter == 1].pos.dropna()
-        pos = pos[pos != "SUB"]
         tray = []
         for (sea, liga, team), x in g.groupby(["season", "liga", "team"], sort=False):
             tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), "pj": len(x), "ti": int(x.tit.sum()),
@@ -106,7 +161,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                         "am": int(r.yellowCards), "ro": int(r.redCards)})
         ultimo = g.iloc[-1]
         out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga,
-                    "p": POS.get(pos.mode().iloc[0]) if len(pos) else None, "tr": tray, "ul": ult}
+                    "p": puesto(g[g.starter == 1].pos), "tr": tray, "ul": ult}
         b = bios.get(pid)
         if b:
             wd = b.get("wd") or {}
@@ -201,7 +256,7 @@ VISOR_JS = r"""
       <td>${r.am}${r.ro ? ` · ${r.ro} R` : ""}</td></tr>`).join("");
     const ult = J.ul.map(u => `<tr><td class="l">${fd(u.f)}</td><td class="l tm-r">${u.cs ? "vs" : "en"} ${cr(u.c, 18)}${esc(u.r)}</td>
       <td>${u.fi ? `<a href="#${u.fi}">${esc(u.res)}</a>` : `<a href="#a/${encodeURIComponent(u.m)}">${esc(u.res)}</a>`}</td>
-      <td>${u.min}'${u.tit ? "" : " (suplente)"}</td><td>${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
+      <td>${u.min}'${u.tit ? "" : ' <span class="w-l">(suplente)</span><span class="w-s">sup.</span>'}</td><td>${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
       <td>${u.am ? "🟨" : ""}${u.ro ? "🟥" : ""}</td></tr>`).join("");
     const B = J.b || {};
     const edad = B.fn ? Math.floor((Date.now() - new Date(B.fn + "T12:00:00")) / 31557600000) : null;
@@ -238,11 +293,11 @@ VISOR_JS = r"""
         ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
         <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
       <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 2 : 1}</span><h3>En Primera y Segunda, temporada a temporada</h3></header>
-        <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
+        <div class="tbl-wrap"><table class="tm-t tm-js"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
         <th>Min.</th><th>Goles</th><th>Asist.</th><th>Tiros</th><th>Tarjetas</th></tr></thead><tbody>${filas}</tbody></table></div>
         <p class="note">Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes). Antes, o en otras ligas, no lo vemos.</p></section>
       <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 3 : 2}</span><h3>Últimos partidos</h3></header>
-        <div class="tbl-wrap"><table class="tm-t"><thead><tr><th class="l">Fecha</th><th class="l">Rival</th><th>Resultado</th><th>Minutos</th><th>Gol y asist.</th><th></th></tr></thead>
+        <div class="tbl-wrap"><table class="tm-t tm-ju"><thead><tr><th class="l">Fecha</th><th class="l">Rival</th><th><span class="w-l">Resultado</span><span class="w-s">Res.</span></th><th><span class="w-l">Minutos</span><span class="w-s">Min.</span></th><th><span class="w-l">Gol y asist.</span><span class="w-s">G/A</span></th><th></th></tr></thead>
         <tbody>${ult}</tbody></table></div></section></div>`;
   }
   window.LabPlayer = {open};

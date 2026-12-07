@@ -11,7 +11,17 @@ from . import config, crests, quiniela
 from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer, vstage
 
 e = html.escape
-pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f}%"
+pct = lambda p: "–" if p is None or p != p else f"{100 * p:.0f} %"
+
+
+def _p_fina(p: float) -> str:
+    """Probabilidad pequeña con el mismo redondeo que el repartidor de la página (P14 en quiniela_view.js):
+    un decimal desde el 1 %, dos por debajo y «menos del 0,01 %» si no llega."""
+    if p >= 0.01:
+        return f"{100 * p:.1f} %".replace(".", ",")
+    if p >= 0.0001:
+        return f"{100 * p:.2f} %".replace(".", ",")
+    return "menos del 0,01 %"
 OUT = config.ROOT / "reports" / "quiniela" / "panel.html"
 
 
@@ -55,7 +65,7 @@ dobles: tómalo como orientación, no como garantía.</p>"""
 
 def ticket_html(B: dict, A: dict, T: dict | None) -> str:
     if not T:
-        return ("<p class='note'>Todavía no hay una quiniela guardada para esta jornada. Marca tus signos o sube el boleto en esta página "
+        return ("<p class='note'>Todavía no hay una quiniela guardada para esta jornada. Marca tus signos o sube una foto en esta página "
                 "y aparecerá aquí analizada: probabilidad de cada signo, aciertos esperados y, después de la jornada, en qué "
                 "partidos estuviste cerca.</p>")
     out = []
@@ -114,6 +124,10 @@ def upcoming_html() -> str:
 
 
 PRECIO_APUESTA = 0.75   # euros por apuesta de La Quiniela
+# Tope del reparto de dobles y triples. Es el máximo del método múltiple directo en las normas de La Quiniela: la tabla
+# de combinaciones autorizadas (Anexo I) llega hasta 7 dobles y 5 triples, 31.104 apuestas, y no admite ninguna mayor
+# (BOE-A-2009-12204, normas 20.ª y 21.ª y Anexo I; leído el 7/12/2026).
+MAX_APUESTAS = 31104
 QJS = (config.ROOT / "futbol" / "quiniela_view.js").read_text(encoding="utf-8")
 
 
@@ -138,11 +152,12 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
 
 def plan_html(B: dict) -> str:
     """Repartidor de dobles y triples: eliges cuántos y la página dice en qué partidos ponerlos (se calcula en el navegador)."""
-    return f"""<div class="panel" id="q-plan" data-d="{B.get('dobles', 4)}" data-t="{B.get('triples', 0)}" data-precio="{PRECIO_APUESTA}">
+    return f"""<div class="panel" id="q-plan" data-d="{B.get('dobles', 4)}" data-t="{B.get('triples', 0)}" data-precio="{PRECIO_APUESTA}" data-max="{MAX_APUESTAS}">
 <div class="qp-ctl">
 <div class="stp" data-k="d"><span>Dobles</span><button type="button" data-v="-1" aria-label="Un doble menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un doble más">+</button></div>
 <div class="stp" data-k="t"><span>Triples</span><button type="button" data-v="-1" aria-label="Un triple menos">−</button><b>0</b><button type="button" data-v="1" aria-label="Un triple más">+</button></div>
 <div class="qp-cost"></div></div>
+<p class="qp-max note" hidden>No se puede pasar de {f'{MAX_APUESTAS:,}'.replace(',', '.')} apuestas.</p>
 <div class="qp-sum"></div>
 <p class="qp-alt an-p" hidden></p>
 <div class="qp-list"></div>
@@ -160,12 +175,12 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
 
 
 def upload_html() -> str:
-    return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}"><h3>Foto o texto del boleto</h3>
-<p class="note">Sube una foto del boleto o pega tus signos. Se lee sola en la siguiente revisión automática (cada 2 horas, de 10:00 a 24:00)
-y aparece en el boleto de la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
+    return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}"><h3>Foto o texto de tu quiniela</h3>
+<p class="note">Sube una foto de tu quiniela o pega tus signos. Se lee sola en la siguiente revisión automática (cada 2 horas, de 10:00 a 24:00)
+y aparece en la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
 <div class="q-ups" aria-live="polite"></div>
-<div class="gen-ctl q-actions"><label class="q-file"><input type="file" accept="image/*" id="q-photo"> Subir foto del boleto</label>
-<button type="button" class="q-read pp-btn" hidden>Leer mi boleto ahora</button></div>
+<div class="gen-ctl q-actions"><label class="q-file"><input type="file" accept="image/*" id="q-photo"> Subir foto</label>
+<button type="button" class="q-read pp-btn" hidden>Leer mi quiniela ahora</button></div>
 <textarea id="q-text" rows="3" placeholder="O pega tus signos. Ej.: 1 X 2 1X 1 2 X 1 1 2 X2 1 X 1 · Pleno 2-1"></textarea>
 <div class="gen-ctl"><button type="button" class="q-send">Enviar texto</button><span class="q-msg cb-msg" aria-live="polite"></span></div></div>"""
 
@@ -491,7 +506,7 @@ def mia_analisis(j: dict) -> str:
                        "Cuando te separes, que sea por un motivo concreto (bajas, once, calendario) que el análisis no tenga."))
     sorp = [r for r in fallos if r.get("p") and r["p"]["1X2".index(r["real"])] < 0.20]
     if sorp and len(sorp) == len(fallos):
-        tips.append("<b>Tus fallos fueron sorpresas</b>: con el mismo criterio, a la larga este boleto acierta más de lo que falla. No lo cambies por una jornada.")
+        tips.append("<b>Tus fallos fueron sorpresas</b>: con el mismo criterio, a la larga esta quiniela acierta más de lo que falla. No lo cambies por una jornada.")
     if not tips:
         tips.append("Mantén el criterio: esta jornada no hay un patrón claro que corregir.")
     tips_html = "<h4 class='qa-h'>En qué fijarte la próxima</h4><ul class='qtips'>" + "".join(f"<li>{t}</li>" for t in tips) + "</ul>"
@@ -544,11 +559,11 @@ def jornadas_q_html() -> str:
                     ms = mia[r["n"] - 1]
                     mok = (r["real"] in ms) if r["real"] and r.get("final") else None
                     my_ok += bool(mok)
-                    mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'>{e(ms)}</span>"
+                    mine = f"<span class='me{' y' if mok else (' n' if mok is False else '')}'><i class='qlab'>Tú</i><b>{e(ms)}</b></span>"
                 elif pl and (j["mia"] or {}).get("pleno"):
                     mp = str(j["mia"]["pleno"])
                     pok = (mp == f"{pl_sign(g[0])}-{pl_sign(g[1])}") if done and r.get("final") else None
-                    mine = f"<span class='me{' y' if pok else (' n' if pok is False else '')}'>{e(mp)}</span>"
+                    mine = f"<span class='me{' y' if pok else (' n' if pok is False else '')}'><i class='qlab'>Tú</i><b>{e(mp)}</b></span>"
                 else:
                     mine = "<span class='me e'></span>"
             # nuestro pronóstico: el signo (fijo o doble) y la probabilidad de acertarlo
@@ -557,10 +572,12 @@ def jornadas_q_html() -> str:
                 pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
                 ok_ = (r["real"] in r["signo"]) if r["real"] and r.get("final") else None
                 pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' data-n='{r['n']}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
-                        f"<b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
+                        f"<i class='qlab'>Pronóstico</i><b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
             elif pl and (j.get("resumen") or {}).get("pleno"):
                 cp, pp = j["resumen"]["pleno"]
-                pron = f"<span class='pr' title='El resultado más probable del Pleno'><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>"
+                pok_ = (str(cp) == f"{pl_sign(g[0])}-{pl_sign(g[1])}") if done and r.get("final") else None
+                pron = (f"<span class='pr{' y' if pok_ else (' n' if pok_ is False else '')}' title='El resultado más probable del Pleno'>"
+                        f"<i class='qlab'>Pronóstico</i><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>")
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
             rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
@@ -586,7 +603,7 @@ def jornadas_q_html() -> str:
             doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
             resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
                             f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")
-                            + (f" · 12 o más: {100 * doce:.0f} %" if doce else "")
+                            + (f" · 12 o más: {_p_fina(doce)}" if doce else "")
                             + (f" · Pleno al 15: {e(R_['pleno'][0])}" if R_.get("pleno") else "") + "</div>")
         else:
             resumen_html = ""
@@ -641,9 +658,9 @@ def build() -> str:
     mine = ""
     if cur and pd.Timestamp(cur["fecha"]) >= pd.Timestamp.today().normalize() - pd.Timedelta(days=1):
         B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
-        mine = (f"<section id='reparto'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
+        mine = (f"<section id='reparto' class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
                 f"mira en qué partidos ponerlos.</p></div>{plan_html(B)}</section>"
-                f"<section><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
+                f"<section class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
             f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")
     page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
@@ -716,6 +733,7 @@ def build() -> str:
 .stp button {{ width: 40px; height: 40px; border: 1.5px solid #d50f25; background: #fff; color: #d50f25; font: 700 20px/1 var(--display); cursor: pointer; }}
 .stp button:disabled {{ opacity: .35; cursor: default; }} .stp b {{ min-width: 30px; text-align: center; font: 700 26px/1 var(--display); color: var(--navy); }}
 .qp-cost {{ margin-left: auto; font-size: 14px; color: var(--muted); }} .qp-cost b {{ font: 700 22px var(--display); color: var(--navy); }}
+.qp-max {{ margin: -4px 0 12px; }} .q-own[hidden] {{ display: none !important; }}
 .qp-sum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 10px; }}
 .qp-sum div {{ padding: 10px 14px; display: grid; background: var(--surface); }}
 .qp-sum b {{ font: 700 26px/1.1 var(--display); color: var(--navy); }} .qp-sum span {{ font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }}
@@ -729,7 +747,7 @@ def build() -> str:
 .qp-r.doble, .qp-r.triple {{ background: #f6f8fb; }}
 .qp-why summary {{ cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }}
 .qp-why p, .qp-why li {{ font-size: 14px; line-height: 1.55; }} .qp-why ul {{ padding-left: 18px; display: grid; gap: 6px; }}
-@media (max-width: 600px) {{ .qp-r {{ grid-template-columns: 26px minmax(0, 1fr) 56px; }} .qp-r .why {{ grid-column: 2 / -1; }}
+@media (max-width: 600px) {{ .qp-r {{ grid-template-columns: 26px minmax(0, 1fr) 56px; }} .qp-r .why {{ grid-column: 2 / -1; }} .qp-r .pt {{ white-space: normal; }}
   .qp-cost {{ margin-left: 0; width: 100%; }} .qcd-n div {{ min-width: 46px; }} .qcd-n b {{ font-size: 20px; }} }}
 .ticket {{ --lae: #d50f25; background: var(--surface); border: 1px solid var(--line); border-top: 0; max-width: 900px; margin-top: 12px; }}
 .tk-h {{ display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 18px; background: var(--lae); color: #fff; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .05em; }}
@@ -745,7 +763,7 @@ def build() -> str:
 .qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px 44px; }}
 .pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: #1d4f91; }}
 .pr small {{ font-size: 11px; color: var(--muted); }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
-.pr-h {{ text-align: center; }}
+.pr-h {{ text-align: center; }} .qlab {{ display: none; }}
 .tk-pr {{ padding: 9px 18px; font-size: 14px; background: #eef4fb; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #1d4f91; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
 .qrow.qcols .qsc {{ font: inherit; color: inherit; }} .qbx-h, .me-h {{ text-align: center; }}
@@ -760,14 +778,17 @@ def build() -> str:
 .bx {{ border: 1.5px solid var(--lae); height: 32px; display: grid; place-items: center; color: var(--lae); font: 700 15px var(--display); background: #fff; }}
 .qbx.pl .bx {{ height: 28px; font-size: 12px; }}
 .bx.on {{ background: var(--lae); color: #fff; }}
-.me {{ font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
-.me.y {{ border-color: var(--good); color: var(--good); }} .me.n {{ border-color: var(--line-2); color: var(--muted); text-decoration: line-through; }} .me.e {{ border: 0; }}
+.me b {{ display: block; font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); color: var(--fg); }}
+.me.y b {{ border-color: var(--good); color: var(--good); }} .me.n b {{ color: var(--muted); text-decoration: line-through; }}
 .tk-f {{ padding: 10px 18px; font-size: 14px; border-top: 1px solid var(--line); }}
 @media (max-width: 700px) {{ .tk-h {{ grid-template-columns: 1fr auto; }} .tk-logo {{ border-right: 0; padding-right: 0; }} .tk-h > span:nth-child(2) {{ grid-column: 1 / -1; grid-row: 2; }}
   .qrow, .qrow.mine {{ grid-template-columns: 28px minmax(0, 1fr) 52px minmax(0, 1fr); gap: 6px 8px; padding: 9px 10px; }}
-  .pr {{ grid-column: 2 / -1; justify-self: center; grid-template-columns: auto auto; gap: 6px; align-items: baseline; }} .pr.e {{ display: none; }}
-  .qt b {{ font-size: 13.5px; }} .qt .cr {{ width: 18px; height: 18px; }} .qsc {{ font-size: 17px; }}
-  .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 210px; justify-self: center; }} .me {{ grid-column: 2 / -1; width: 60px; justify-self: center; }} .qrow.qcols {{ display: none; }} }}
+  .qlab {{ display: block; font: 700 10.5px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
+  .pr {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 6px; align-items: baseline; }} .pr.e, .me.e {{ display: none; }}
+  .qt {{ gap: 6px; }} .qt b {{ font-size: 13.5px; line-height: 1.15; white-space: normal; overflow: visible; overflow-wrap: break-word; }}
+  .qt .cr {{ width: 18px; height: 18px; flex: none; }} .qsc {{ font-size: 17px; }}
+  .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 210px; justify-self: center; }}
+  .me {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 8px; align-items: center; }} .me b {{ width: 60px; }} .qrow.qcols {{ display: none; }} }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
@@ -781,7 +802,7 @@ def build() -> str:
 <div class="wrap"><div id="inicio"><div class="view">
 {vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", cls="vst-q")}
 {body}
-{site_footer("Fuentes: combinacionganadora.com (boleto y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
+{site_footer("Fuentes: combinacionganadora.com (partidos y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
              "La quiniela es un juego de Loterías y Apuestas del Estado.")}
 </div></div></div>
 {JORNADAS_JS}{QJS}"""

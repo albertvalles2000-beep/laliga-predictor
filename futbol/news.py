@@ -11,6 +11,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from functools import lru_cache
 from email.utils import parsedate_to_datetime
 
 import pandas as pd
@@ -31,14 +32,109 @@ MARCA_SLUG = {
     "Las Palmas": "las-palmas", "Valladolid": "valladolid", "Leganés": "leganes", "Real Oviedo": "oviedo",
     "Cádiz": "cadiz", "Granada": "granada", "Almería": "almeria", "Sporting Gijón": "sporting",
 }
+# Las señales se leen SOLO en el titular y con palabras que lo digan sin dudas: mejor una noticia sin etiqueta que una
+# con etiqueta falsa. (Antes se buscaban también en la entradilla y con raíces sueltas: «expulsión» en la crónica daba
+# «sanción» a todo el partido, «vuelve a Montilivi» daba «regreso», «reservadas» daba «rotaciones».)
 SIGNALS = {
-    "lesión": r"lesi[oó]n|lesionad|rotura|esguince|molestias|parte m[eé]dico|baja (?:para|de|por)|se pierde|injur|ruled out|sidelined",
-    "sanción": r"sancionad|sanci[oó]n|suspendid|expulsi[oó]n|expulsad|ciclo de amarillas|suspension|banned|red card",
-    "entrenador": r"destitu|cesad|nuevo entrenador|nuevo t[eé]cnico|banquillo|ultim[aá]tum|sacked|new (?:coach|manager)",
-    "crisis": r"crisis|pol[eé]mica|bronca|pitada|conflicto|tensi[oó]n|malestar|turmoil|criticism",
-    "regreso": r"vuelve|regresa|recupera|recuperad|alta m[eé]dica|disponible|returns|back in training",
-    "rotaciones": r"rotaci|rotar|descanso|reserva|dosificar|rest(?:ed|ing)",
+    # «baja ante…» o «se pierde…» a secas no dicen si es lesión o sanción: sin etiqueta. «Baja» solo cuenta con plazo.
+    "lesión": r"\blesi[oó]n(?:es)?\b|\blesionad[oa]s?\b|\bse lesiona\b|\brotura\b|\besguince\b|\bmolestias\b|\bparte m[eé]dico\b"
+              r"|\bbaja hasta\b|\b(?:semanas|meses|d[ií]as) de baja\b|\bbaja (?:de|durante|por) (?:\w+ )?(?:semanas|meses|d[ií]as)\b"
+              r"|\bquir[oó]fano\b|\boperad[oa]\b|\binjur(?:y|ed|ies)\b|\bhamstring\b|\bruled out\b|\bout until\b|\bsidelined\b",
+    "sanción": r"\bsancionad[oa]s?\b|\bsanci[oó]n(?:es)?\b|\bciclo de (?:amarillas|amonestaciones)\b|\bquinta amarilla\b"
+               r"|\bapercibid[oa]s?\b|\bsuspension\b|\bbanned\b|\b(?:match|game) ban\b",
+    "entrenador": r"\bdestitu(?:ye|yen|id[oa]s?|ci[oó]n)\b|\bcesad[oa]\b|\bnuevo (?:entrenador|t[eé]cnico)\b|\bultim[aá]tum\b|\bfulmina a\b"
+                  r"|\bsacked\b|\bnew (?:head )?(?:coach|manager)\b",
+    "crisis": r"\bcrisis\b|\bpitada\b|\bmalestar\b|\bturmoil\b",
+    # «vuelve a ganar», «vuelve a Montilivi» o «el equipo vuelve a los entrenamientos» no son el regreso de un jugador
+    "regreso": r"\b(?:vuelven?|regresan?) (?:a (?:la|una) (?:lista|convocatoria)|al grupo|con el grupo|al once)\b|\breaparec\w+\b"
+               r"|\balta m[eé]dica\b|\breciben? el alta\b|\brecuperan? a\b|\brecuperad[oa]s? (?:para|de)\b|\b(?:est[aá]n?|ya) de vuelta\b"
+               r"|\bya est[aá]n? disponibles?\b|\breturns? (?:to training|from injury)\b|\bback in training\b",
+    # «rota» solo cuenta con el sujeto delante y en mayúscula («El Barça rota», no «la racha rota»)
+    "rotaciones": r"\brotaci(?:[oó]n|ones)\b|\brotar[aá]n?\b|(?-i:\b[A-ZÁÉÍÓÚ][\wáéíóúñç]+ rota\b)|\b(?:da|dar[aá]|dio) descanso\b"
+                  r"|\bdescanso (?:a|para) (?-i:[A-ZÁÉÍÓÚ])|\bdosifica\w*\b|\brotat(?:e|es|ed|ion)\b",
 }
+_SIG_RX = {k: re.compile("(?i)" + rx) for k, rx in SIGNALS.items()}
+
+
+# ---------------------------------------------------------------------------
+# Qué es noticia de un equipo y qué no
+# Páginas de servicio que llegan por los mismos canales y no son noticia del equipo ni del partido: directos, horarios y
+# televisión, resúmenes automáticos del marcador, juegos y encuestas, clasificaciones, portadas, galerías y venta de entradas.
+_NO_NOTICIA = re.compile(
+    r"\ben directo\b|\ben vivo\b|\ben streaming\b|\bminuto a minuto\b|\bonline hoy\b"
+    r"|\bd[oó]nde ver\b|\bc[oó]mo ver\b|\bTV, horario\b|\bhorario,? (?:y )?(?:TV|d[oó]nde|canal)\b|\ba qu[eé] hora (?:es|juega)\b|\bcanal de TV\b"
+    r"|\bres[uú]men(?:es)?(?:,| y) (?:goles|resultado)\b|\bresume, goles\b|\b(?:goles|resultado|marcador)(?:,| y) res[uú]men\b"
+    r"|\bresultado, marcador y goles\b|\ban[aá]lisis y reacciones\b|\bgame highlights\b"
+    r"|\bbiwenger\b|\bsuperpica\b|\bfantasy\b|\bcomunio\b"
+    r"|\bas[ií] (?:est[aá]|queda|va) (?:la clasificaci[oó]n|la tabla|el cuadro|el sorteo)\b"
+    r"|^portada de\b|\ben im[aá]genes\b|\blas (?:mejores )?im[aá]genes\b|\bcompra tus entradas\b", re.I)
+# Otras secciones del club (no el primer equipo masculino)
+_OTRA = re.compile(r"\bf[uú]tbol sala\b|\bfutsal\b|\bbalonmano\b|\bbaloncesto\b|\bbasket\b|\bhockey\b|\bfemenin[oa]s?\b|\bfemen[ií]\b"
+                   r"|\bLiga F\b|\bjuvenil(?:es)?\b|\bcadetes?\b", re.I)
+# Filiales con nombre propio: un titular del filial no es noticia del primer equipo (el «… B» se resuelve en `_rx_equipo`)
+_FILIAL = {"Real Madrid": r"\bCastilla\b(?! y Le[oó]n|[- ]La Mancha)", "Barcelona": r"\bBar[çc]a Atl[eè]tic\b|\bBarcelona Atl[eè]tic\b",
+           "Atlético de Madrid": r"\bAtl[eé]tico Madrile[ñn]o\b|\bAtleti B\b", "Athletic Club": r"\bBilbao Athletic\b",
+           "Real Sociedad": r"\bReal Sociedad (?:B|II)\b|\bSanse\b", "Celta de Vigo": r"\bCelta (?:de Vigo )?(?:B|II)\b|\bCelta Fortuna\b|\bFortuna\b",
+           "Sevilla": r"\bSevilla Atl[eé]tico\b", "Real Betis": r"\bBetis Deportivo\b", "Deportivo": r"\bFabril\b",
+           "Valencia": r"\bValencia (?:Mestalla|Basket)\b", "Osasuna": r"\bOsasuna Promesas\b", "Las Palmas": r"\bLas Palmas Atl[eé]tico\b",
+           "Sporting Gijón": r"\bSporting Atl[eé]tico\b", "Málaga": r"\bAtl[eé]tico Malague[ñn]o\b"}
+# Otros clubes que comparten nombre con uno de los nuestros
+_HOMONIMO = {"Deportivo": r"\bDeportivo Alav[eé]s\b|\b(?:Club|Betis|Centro|Director) Deportivo\b|\bDeportivo (?!de\b)[A-ZÁÉÍÓÚ]\w+",
+             "Racing": r"\bRacing (?:Club )?(?:de )?(?:Ferrol|Avellaneda|Estrasburgo|Montevideo)\b|\bRacing Club\b",
+             "Sporting Gijón": r"\bSporting (?:CP|Clube|de Portugal|de Lisboa|de Braga|Braga)\b",
+             "Atlético de Madrid": r"\bAtl[eé]tico (?!de\b|Madrid\b)[A-ZÁÉÍÓÚ]\w+", "Real Sociedad": r"\b[Ll]a Real (?:Federaci[oó]n|Academia)\b"}
+# Cómo nombra un titular a cada equipo (los que no están aquí, por su nombre). «el Madrid», «la Real» solo con artículo.
+NOMBRES = {"Barcelona": ["Barcelona", "Barça", "Barca"], "Atlético de Madrid": ["Atlético de Madrid", "Atlético", "Atletico", "Atleti"],
+           "Real Madrid": ["Real Madrid", "el Madrid", "El Madrid", "al Madrid", "del Madrid", "un Madrid", "Un Madrid"], "Athletic Club": ["Athletic"],
+           "Real Sociedad": ["Real Sociedad", "la Real", "La Real"], "Real Betis": ["Betis"], "Celta de Vigo": ["Celta"], "Rayo Vallecano": ["Rayo"],
+           "Deportivo": ["Deportivo", "Dépor", "Depor"], "Racing": ["Racing"], "Sporting Gijón": ["Sporting"], "Real Oviedo": ["Oviedo"],
+           "Las Palmas": ["Las Palmas"], "Celta B": ["Celta B", "Celta de Vigo B", "Celta Fortuna", "Fortuna"],
+           "Real Sociedad B": ["Real Sociedad B", "Sanse"], "Valladolid": ["Valladolid", "Pucela"]}
+_L = "A-Za-zÁÉÍÓÚÜÑÇáéíóúüñçàèòï"
+_RX_EQ: dict = {}
+
+
+def limpia(title: str) -> str:
+    """Titular sin la coletilla de sección que añaden algunos medios («… | LaLiga EA Sports de fútbol: Primera divisió»,
+    que además llega cortada)."""
+    t = re.sub(r"\s+", " ", title or "").strip()
+    return re.sub(r"\s*\|\s*(?:Sigue el partido|La ?Liga|Primera|Segunda|Copa del Rey|Champions|Europa League|Conference)\b[^|]*$", "", t).strip()
+
+
+def _rx_equipo(team: str):
+    if team not in _RX_EQ:
+        al = sorted(NOMBRES.get(team, [team]), key=len, reverse=True)
+        # ni «en Ceuta» (el sitio, no el club) ni el filial o la sección de otro deporte («Villarreal B», «Valencia Basket»)
+        cola = "" if team.endswith(" B") else r"(?! (?:B|II|Atl[eè]tic|Femen\w*|Promesas|Basket)\b)"
+        _RX_EQ[team] = re.compile(rf"(?<![{_L}\d])(?<!\b[Ee]n )(?:" + "|".join(re.escape(a) for a in al) + rf")(?![{_L}\d]){cola}")
+    return _RX_EQ[team]
+
+
+@lru_cache(maxsize=200_000)
+def nombra(team: str, title: str) -> bool:
+    """¿El titular nombra a este equipo (y no a su filial ni a otro club con el mismo nombre)?"""
+    t = title or ""
+    for d in (_FILIAL, _HOMONIMO):
+        if team in d:
+            t = re.sub(d[team], " ·· ", t)
+    return bool(_rx_equipo(team).search(t))
+
+
+# Marca tiene un canal propio de cada equipo: su asignación vale. En los canales generales (AS, Mundo Deportivo, Relevo y
+# las noticias de liga de ESPN) el equipo sale de las etiquetas del medio y falla: cuelga del rival la rueda de prensa del
+# otro entrenador y de equipos sin relación las piezas de toda la jornada. Ahí solo vale el titular.
+PROPIAS = ("Marca",)
+
+
+def mostrable(x: dict) -> bool:
+    """¿Se puede enseñar esta noticia como noticia de su equipo? Fuera las páginas de servicio, las otras secciones y
+    filiales, y, en los canales generales, las que no nombran al equipo en el titular."""
+    t, team = limpia(x.get("title") or ""), x.get("team") or ""
+    if not t or _NO_NOTICIA.search(t) or _OTRA.search(t):
+        return False
+    if x.get("source") in PROPIAS:      # del canal del equipo solo se quita lo que habla de su filial
+        return not (team in _FILIAL and re.search(_FILIAL[team], t) and not nombra(team, t))
+    return nombra(team, t)
 
 
 def _get(url: str) -> str | None:
@@ -59,7 +155,7 @@ def _rss(team: str, slug: str) -> list[dict]:
             date = parsedate_to_datetime(g("pubDate")).astimezone(tz=None).replace(tzinfo=None)
         except (TypeError, ValueError):
             continue
-        out.append({"team": team, "date": date.isoformat(timespec="minutes"), "title": g("title"),
+        out.append({"team": team, "date": date.isoformat(timespec="minutes"), "title": limpia(g("title")),
                     "summary": g("description")[:300], "link": g("link"), "source": "Marca"})
     return out
 
@@ -87,12 +183,15 @@ def _items(xml: str) -> list[dict]:
         except (TypeError, ValueError):
             continue
         cats = " | ".join(html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", c)).strip() for c in re.findall(r"<category[^>]*>(.*?)</category>", it, re.S))
-        out.append({"date": date.isoformat(timespec="minutes"), "title": g("title"), "summary": g("description")[:300], "link": g("link"),
+        out.append({"date": date.isoformat(timespec="minutes"), "title": limpia(g("title")), "summary": g("description")[:300], "link": g("link"),
                     "cats": cats})
     return out
 
 
 def _general(teams: list[str]) -> list[dict]:
+    """Noticias de los canales generales. Se guardan las que nombran al equipo en el titular y también las que el medio
+    etiqueta con el equipo (sirven de archivo para las crónicas y las convocatorias), pero en los paneles solo se enseñan
+    las primeras: lo decide `mostrable`."""
     pats = {t: re.compile(r"(?<![\wÁÉÍÓÚáéíóúñÑ])(" + "|".join(re.escape(a) for a in NICK.get(t, [t])) + r")(?![\wÁÉÍÓÚáéíóúñÑ])")
             for t in teams}
     out = []
@@ -100,7 +199,7 @@ def _general(teams: list[str]) -> list[dict]:
         for x in _items(_get(url)):
             cats = x.pop("cats", "")
             for t, rx in pats.items():
-                if rx.search(x["title"]) or rx.search(cats):      # el titular o las etiquetas de equipo del medio
+                if nombra(t, x["title"]) or rx.search(cats):      # el titular o las etiquetas de equipo del medio
                     out.append({**x, "team": t, "source": source})
     return out
 
@@ -158,9 +257,14 @@ def _espn() -> list[dict]:
     return out
 
 
-def tag(text: str) -> list[str]:
-    t = text.lower()
-    return [k for k, rx in SIGNALS.items() if re.search(rx, t)]
+def tag(title: str) -> list[str]:
+    """Señales que el TITULAR sostiene por sí solo (no se mira la entradilla)."""
+    return list(_tag(limpia(title)))
+
+
+@lru_cache(maxsize=50_000)
+def _tag(t: str) -> tuple:
+    return tuple(k for k, rx in _SIG_RX.items() if rx.search(t))
 
 
 def refresh(teams: list[str]) -> pd.DataFrame:
@@ -175,8 +279,9 @@ def refresh(teams: list[str]) -> pd.DataFrame:
     df = pd.concat([old, pd.DataFrame(items)], ignore_index=True) if items else old
     if df.empty:
         return df
+    df["title"] = df.title.fillna("").map(limpia)
     df = df.drop_duplicates(["team", "title"]).sort_values("date", ascending=False)
-    df["signals"] = [tag(f"{a} {b}") for a, b in zip(df.title, df.summary.fillna(""))]
+    df["signals"] = [tag(a) for a in df.title]
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(df.to_json(orient="records", force_ascii=False, indent=0), encoding="utf-8")
     return df
@@ -190,12 +295,20 @@ def load() -> pd.DataFrame:
 
 
 def week(team: str, before: pd.Timestamp, days: int = 7, n: int = 6) -> pd.DataFrame:
-    """Titulares del equipo en los `days` días previos (primero los que tienen señales)."""
+    """Titulares del equipo en los `days` días previos (primero los que tienen señales). Solo noticias del equipo
+    (`mostrable`), sin temas ajenos al fútbol, con el titular limpio y las señales que el titular sostiene."""
     df = load()
     if df.empty:
         return df
     d = pd.to_datetime(df.date)
     sel = df[(df.team == team) & (d <= before) & (d >= before - pd.Timedelta(days=days))].copy()
+    if sel.empty:
+        return sel
+    ok = [mostrable(x) and not _OFF.search(x.get("title") or "") and not _OFF.search(x.get("summary") or "") for x in sel.to_dict("records")]
+    sel = sel[pd.Series(ok, index=sel.index)]
+    sel["title"] = sel.title.map(limpia)
+    sel["signals"] = sel.title.map(tag)
+    sel = sel.sort_values("date", ascending=False).drop_duplicates("title")
     sel["n_sig"] = sel.signals.map(len)
     return sel.sort_values(["n_sig", "date"], ascending=False).head(n)
 
@@ -204,6 +317,8 @@ def week(team: str, before: pd.Timestamp, days: int = 7, n: int = 6) -> pd.DataF
 # Qué titulares se pueden enseñar junto a un partido
 _OFF = re.compile(r"\b(PP|PSOE|Vox|Sumar|Podemos|elecciones|Gobierno|Congreso|Senado|Moncloa|Feij[oó]o|Pedro S[aá]nchez|ministr[oa]|"
                   r"pol[ií]tic[oa]|tribunales?|juicio|herencia|boda|novia|novio|divorcio)\b", re.I)
+# Junto a un partido de liga, un titular de otra competición es de otro partido (salvo que traiga una baja o un regreso)
+_OTRA_COMP = re.compile(r"\bCopa\b|\bChampions\b|\bEuropa League\b|\bConference\b|\bSupercopa\b|\bMundial\b|\bselecci[oó]n\b")
 _PREP = r"(?:frente al?|ante el|ante la|ante|contra el|contra la|contra|en el campo del|visita al?|visita a la)\s+"
 
 
@@ -219,22 +334,85 @@ def _aliases(team: str) -> list[str]:
     return sorted(out, key=len, reverse=True)
 
 
-def relevant(items: list[dict], home: str, away: str, days: int = 7, all_teams: list[str] | None = None) -> list[dict]:
-    """Titulares de los dos equipos que pueden enseñarse junto a su partido: de los últimos `days` días,
-    sin temas ajenos al fútbol (política, tribunales, vida privada) y sin los que hablan de otro rival
-    («... no estará frente al Atlético» en la previa contra el Espanyol: es de otro partido)."""
+_CAL: dict = {}
+
+
+def _calendario() -> list[tuple]:
+    """(inicio, local, visitante, jugado) de la temporada en curso, leído de la base en modo solo lectura."""
+    if "c" not in _CAL:
+        rows = []
+        try:
+            import sqlite3
+            con = sqlite3.connect(f"file:{config.DB_PATH}?mode=ro", uri=True)
+            try:
+                for d, h, loc, vis, pl in con.execute("SELECT date, time, home, away, played FROM matches WHERE season = (SELECT MAX(season) FROM matches)"):
+                    rows.append((pd.Timestamp(f"{d} {h}" if h else f"{d} 23:59"), loc, vis, bool(pl)))
+            finally:
+                con.close()
+        except Exception:
+            rows = []
+        _CAL["c"] = rows
+    return _CAL["c"]
+
+
+def _ventana(home: str, away: str, days: int, when, now: pd.Timestamp) -> tuple[pd.Timestamp, pd.Timestamp] | None:
+    """Entre qué fechas una noticia es «de la semana de ese partido». De un equipo (home == away) o de un partido que no
+    está en el calendario, los últimos `days` días. De un partido ya empezado, los `days` días anteriores al inicio (lo
+    de después es de otro partido). De uno por jugar, los últimos `days` días si es el próximo de alguno de los dos; si
+    antes tienen otro, todavía no hay prensa de ese partido (None)."""
+    cal = _calendario() if home != away else []
+    if when is None:
+        when = next((d for d, h, a, _ in cal if h == home and a == away), None)
+    if when is None or home == away:
+        return now - pd.Timedelta(days=days), now
+    when = pd.Timestamp(when)
+    if when <= now:
+        return when - pd.Timedelta(days=days), when
+    hoy = now.normalize()
+    if cal:      # este partido tiene que ser el siguiente de al menos uno de los dos
+        sig = [min((d for d, h, a, pl in cal if not pl and d >= hoy and t in (h, a)), default=when) for t in (home, away)]
+        if all(d < when for d in sig):
+            return None
+    elif when - now > pd.Timedelta(days=days + 3):
+        return None
+    return now - pd.Timedelta(days=days), now
+
+
+def hasta(home: str, away: str, when=None) -> pd.Timestamp:
+    """Hasta cuándo cuentan las noticias «de la semana» de un partido: su inicio si ya empezó; si no, ahora.
+    Para `week(equipo, hasta(local, visitante))` en la ficha de un partido."""
     now = pd.Timestamp.now()
-    lim = (now - pd.Timedelta(days=days)).strftime("%Y-%m-%d")
+    v = _ventana(home, away, 7, when, now)
+    return v[1] if v else now
+
+
+def relevant(items: list[dict], home: str, away: str, days: int = 7, all_teams: list[str] | None = None, when=None) -> list[dict]:
+    """Titulares de los dos equipos que pueden enseñarse junto a su partido: noticias del equipo (`mostrable`), de la
+    semana de ese partido (`_ventana`; `when` es su inicio y, si no se da, se busca en el calendario), sin temas ajenos
+    al fútbol (política, tribunales, vida privada) y sin los que hablan de otro rival («... no estará frente al
+    Atlético» o «Respeto excesivo entre Sabadell y Eibar» junto al partido contra el Castellón: son de otro partido).
+    Con home == away son las noticias de la semana de ese equipo. Devuelve copias con el titular limpio y sus señales."""
+    now = pd.Timestamp.now()
+    v = _ventana(home, away, days, when, now)
+    if v is None:
+        return []
+    ini, fin = v[0].strftime("%Y-%m-%d"), v[1].strftime("%Y-%m-%dT%H:%M")
+    partido = home != away
     others = [t for t in (all_teams or list(MARCA_SLUG)) if t not in (home, away)]
     pats = [re.compile(_PREP + re.escape(a) + r"\b", re.I) for t in others for a in _aliases(t)]
     out = []
     for x in items:
-        if x.get("team") not in (home, away) or not x.get("title") or not (lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M")):
+        if x.get("team") not in (home, away) or not x.get("title") or not (ini <= x.get("date", "") <= fin):
             continue
-        txt = x["title"]
+        if not mostrable(x):
+            continue
+        txt = limpia(x["title"])
         if _OFF.search(txt) or _OFF.search(x.get("summary") or ""):
             continue
-        if any(p.search(txt) for p in pats):
+        if any(p.search(txt) for p in pats) or (partido and any(nombra(t, txt) for t in others)):
             continue
-        out.append(x)
+        sig = tag(txt)
+        if partido and _OTRA_COMP.search(txt) and not {"lesión", "sanción", "regreso"} & set(sig):
+            continue
+        out.append({**x, "title": txt, "signals": sig})
     return out

@@ -298,9 +298,11 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                     + (f"<span class='ld-o'>Después: {e(otros)}</span>" if otros else "") + "</span></a>")
         lideres = (lider("goles", "Máximo goleador", "goles") + lider("asis", "Más asistencias", "asistencias")
                    + lider("tiros", "Más tiros", "tiros") + lider("tarj", "Más tarjetas", "tarjetas"))
-        from .espn import pos_group
-        posg = g.groupby("player").pos.agg(lambda v: v.dropna().mode().iloc[0] if v.notna().any() else "")
-        a["grp"] = [pos_group(posg.get(i, "")) for i in a.index]
+        # la línea de cada uno sale de donde sale el puesto de su ficha (jugadores.lineas). Antes se tomaba la posición
+        # más repetida de la temporada contando el banquillo («SUB» → centrocampista) y «RF»/«LF» no tenían grupo.
+        from . import jugadores as _J
+        lin = _J.lineas()
+        a["grp"] = [lin.get(pid.get(i, ""), "") for i in a.index]
         ORD = {"POR": 0, "DEF": 1, "MED": 2, "DEL": 3}
         NOMG = {"POR": "Porteros", "DEF": "Defensas", "MED": "Centrocampistas", "DEL": "Delanteros"}
         grupos = ""
@@ -336,7 +338,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                  f"<td class='l tm-v' title='{'En casa' if home else 'Fuera'}'>{R.ICO_CASA if home else R.ICO_AVION}<span>{'Casa' if home else 'Fuera'}</span></td>"
                  f"<td class='l tm-r'>{cell}</td><td class='tm-res'>{res}</td></tr>")
     if rows:
-        out.append(R._cap(n, "Sus partidos", f"<div class='tbl-wrap'><table class='tm-t'><thead><tr><th class='l'>J</th><th class='l'>Fecha</th>"
+        out.append(R._cap(n, "Sus partidos", f"<div class='tbl-wrap'><table class='tm-t tm-p'><thead><tr><th class='l'>J</th><th class='l'>Fecha</th>"
                           f"<th class='l'></th><th class='l'>Rival</th><th>Resultado</th></tr></thead><tbody>{rows}</tbody></table></div>")); n += 1
     # 4 · en casa y fuera
     def split(side):
@@ -459,6 +461,7 @@ CSS = """
 .rs-G { background: #e3f4e8; color: #1b6b35; } .rs-E { background: #eceff3; color: #4b5866; } .rs-P { background: #fde4e4; color: #a01818; }
 .rs-n { background: transparent; color: var(--muted); font-weight: 500; text-transform: none; }
 .rs-m { display: inline-block; min-width: 44px; margin-left: 8px; font: 700 15px var(--display); text-align: center; }
+.w-s { display: none; }
 .tm-t tr.mr-G td:first-child { box-shadow: inset 3px 0 0 var(--good); } .tm-t tr.mr-P td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 .tm-t tr.mr-E td:first-child { box-shadow: inset 3px 0 0 #9aa6b2; }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
@@ -496,5 +499,8 @@ CSS = """
 .jv-w { display: inline-block; margin-top: 6px; color: var(--sky); font-size: 13px; }
 @media (max-width: 760px) { .jv-tl li { grid-template-columns: 1fr; } .jv-tl small { grid-column: 1; } .tm-h { flex-direction: column; align-items: flex-start; } .tm-nx { width: 100%; box-sizing: border-box; min-width: 0; }
   .tm-v span { display: none; } .rs { min-width: 0; padding: 2px 5px; font-size: 10.5px; } .rs-m { min-width: 30px; margin-left: 4px; font-size: 14px; }
-  .tm-t th:nth-child(2), .tm-t td:nth-child(2) { display: none; } .tm-t td, .tm-t th { padding-left: 6px; padding-right: 6px; } .pj-grid { grid-template-columns: 1fr; } .tp-grid { grid-template-columns: 1fr; } }
+  .tm-p th:nth-child(2), .tm-p td:nth-child(2) { display: none; } .tm-t td, .tm-t th { padding-left: 6px; padding-right: 6px; }
+  .w-l { display: none; } .w-s { display: inline; } .tm-js td, .tm-js th, .tm-ju td, .tm-ju th { padding: 7px 4px; font-size: 13px; } .tm-js th, .tm-ju th { font-size: 9.5px; letter-spacing: 0; }
+  .tm-ju td { white-space: normal; } .tm-ju td.tm-r { white-space: nowrap; }
+  .tm-js th:nth-child(3), .tm-js td:nth-child(3), .tm-js th:nth-child(5), .tm-js td:nth-child(5), .tm-js th:nth-child(9), .tm-js td:nth-child(9) { display: none; } .pj-grid { grid-template-columns: 1fr; } .tp-grid { grid-template-columns: 1fr; } }
 """

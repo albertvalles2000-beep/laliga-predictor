@@ -14,7 +14,7 @@ import re
 
 import pandas as pd
 
-from . import config, db
+from . import config, db, nombres
 
 DIR = config.DATA_DIR / "jornadas"
 VETADAS = ("apuesta", "apost", "combinada", "cuota", "recomendada")
@@ -86,6 +86,50 @@ def cargar(md: int | None = None, m: pd.DataFrame | None = None) -> dict | None:
 def publico(J: dict | None) -> list[str]:
     """Las líneas que se enseñan al público: solo las de un resumen que cuenta el fútbol de la jornada."""
     return list(J.get("lineas") or []) if J and J.get("estilo") == "futbol" else []
+
+
+def equipos_en(txt: str, equipos) -> list[str]:
+    """Equipos que nombra una frase, por orden de aparición (del nombre más largo al más corto, para que «Atlético de
+    Madrid» no cuente como «Madrid»)."""
+    var = sorted({(v, t) for t in equipos for v in (t, nombres.corto(t)) if v}, key=lambda x: -len(x[0]))
+    masc, pos = txt, {}
+    for v, t in var:
+        for m_ in re.finditer(rf"(?<!\w){re.escape(v)}(?!\w)", masc):
+            pos.setdefault(t, m_.start())
+            masc = masc[:m_.start()] + " " * len(v) + masc[m_.end():]
+    return [t for t, _ in sorted(pos.items(), key=lambda x: x[1])]
+
+
+def dato_html(txt: str) -> str:
+    """La cifra que se enseña en grande en la tarjeta: el primer marcador de la frase o, si no hay, su primera cifra con
+    unidad."""
+    m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt)
+    if m_:
+        return f"<b class='j5k-d'>{m_.group(1)}<i>-</i>{m_.group(2)}</b>"
+    m_ = re.search(r"(?<![\d,.])(\d+(?:,\d+)?) (goles|puntos|victorias|derrotas|empates|partidos|tiros)", txt)
+    return f"<b class='j5k-d'>{m_.group(1)}<small>{m_.group(2)}</small></b>" if m_ else ""
+
+
+def tarjetas_html(lineas, equipos, img, esc) -> str:
+    """Las líneas del resumen, una tarjeta por línea: escudos de los equipos que nombra, la cifra en grande y la frase.
+    `img(equipo)` pinta el escudo y `esc` escapa el texto (cada página tiene los suyos)."""
+    out = ""
+    for i, l in enumerate(lineas, 1):
+        cr = "".join(img(t) for t in equipos_en(l, equipos)[:3])
+        out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato_html(l)}<p>{esc(l)}</p></div>"
+    return out
+
+
+def cifras_html(js) -> str:
+    """La jornada en cifras: goles, goles por partido y cómo se repartieron los resultados. `js` = [partidos, goles,
+    victorias locales, empates, victorias visitantes]."""
+    if not js or not js[0]:
+        return ""
+    n, g, L, E, V = js
+    seg = "".join(f"<span class='{c}' style='flex:{v}'></span>" for c, v in (("l", L), ("x", E), ("v", V)) if v)
+    return (f"<div class='j5-n'><span><b>{g}</b><small>goles</small></span><span><b>{g / n:.1f}".replace(".", ",") + "</b><small>por partido</small></span></div>"
+            f"<div class='j5-r' role='img' aria-label='{L} victorias locales, {E} empates y {V} victorias visitantes'>"
+            f"<div class='j5-b'>{seg}</div><div class='j5-l'><span class='l'>Gana el local<b>{L}</b></span><span class='x'>Empate<b>{E}</b></span><span class='v'>Gana el visitante<b>{V}</b></span></div></div>")
 
 
 def falta(m: pd.DataFrame | None = None) -> int | None:

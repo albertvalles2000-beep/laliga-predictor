@@ -1440,17 +1440,17 @@
    "pid": "367679"
   },
   {
-   "player": "Daniel Díaz",
-   "team": "Real Sociedad B",
-   "assists": 6,
-   "pid": "387496"
-  },
-  {
    "player": "Julien Ponceau",
    "team": "Valladolid",
    "assists": 6,
    "pid": "276450"
+  },
+  {
+   "player": "Daniel Díaz",
+   "team": "Real Sociedad B",
+   "assists": 6,
+   "pid": "387496"
   }
  ],
- "updated": "2026-12-06T23:50:25.982918+01:00"
+ "updated": "2026-12-07T02:57:01.909643+01:00"
 }

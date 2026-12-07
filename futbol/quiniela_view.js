@@ -1,7 +1,10 @@
 <script>
 (() => {
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const pct = p => p == null ? "–" : Math.round(100 * p) + "%";
+  // Un solo formato de cifras en toda la página: coma decimal y «37 %» con espacio.
+  const pct = p => p == null ? "–" : Math.round(100 * p) + " %";
+  const dec1 = v => v.toFixed(1).replace(".", ",");
+  const P14 = p => p >= 0.01 ? dec1(100 * p) + " %" : p >= 0.0001 ? (100 * p).toFixed(2).replace(".", ",") + " %" : "menos del 0,01 %";
   const dataEl = document.getElementById("q-data");
   const D = dataEl ? JSON.parse(dataEl.textContent) : null;
   let db = null, assets = null;
@@ -39,8 +42,8 @@
       const played = rows.filter(r => r.real).length;
       let html = `<div class="stat-row mini">
         <div class="stat"><span class="v">${filled}/14</span><span class="l">partidos marcados · ${bets} apuesta${bets !== 1 ? "s" : ""}</span></div>
-        <div class="stat"><span class="v">${exp.toFixed(1)}</span><span class="l">aciertos esperados según el análisis</span></div>
-        <div class="stat"><span class="v">${dist ? (dist[14] < 0.0001 ? "<0,01%" : (dist[14] * 100).toFixed(dist[14] < 0.01 ? 2 : 1).replace(".", ",") + "%") : "–"}</span><span class="l">probabilidad de 14</span></div></div>`;
+        <div class="stat"><span class="v">${dec1(exp)}</span><span class="l">aciertos esperados según el análisis</span></div>
+        <div class="stat"><span class="v">${dist ? P14(dist[14]) : "–"}</span><span class="l">probabilidad de 14</span></div></div>`;
       html += contra.length ? `<p class="an-p"><b>Contra el análisis</b> (tu signo tiene menos de un 30 %): ${contra.map(x => `${x.r.n} ${esc(x.r.local)} (${[...sel[x.i]].join("")}: ${pct(x.p)})`).join(" · ")}.</p>`
         : (filled ? "<p class='an-p'>Ningún signo va claramente contra el análisis.</p>" : "");
       if (played) {
@@ -48,7 +51,7 @@
         const hits = res.filter(x => x.hit).length, judged = res.filter(x => x.hit !== null).length;
         const evit = res.filter(x => x.hit === false && x.preal >= 0.40), sorp = res.filter(x => x.hit === false && x.preal != null && x.preal < 0.20);
         const away = res.filter(x => x.hit !== null && ps[x.i] != null && ps[x.i] < 0.35);
-        html += `<p class="an-p"><b>${hits} aciertos de ${judged}</b> partidos jugados (esperábamos ${res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0).toFixed(1)} en esos partidos).</p>
+        html += `<p class="an-p"><b>${hits} aciertos de ${judged}</b> partidos jugados (esperábamos ${dec1(res.filter(x => x.hit !== null).reduce((t, x) => t + (ps[x.i] || 0), 0))} en esos partidos).</p>
           <p class="an-p">Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): ${evit.map(x => `${x.r.n} ${esc(x.r.local)} (salió ${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguno"}.</p>
           <p class="an-p">Sorpresas (el resultado tenía menos de un 20 %): ${sorp.map(x => `${x.r.n} (${x.r.real}, ${pct(x.preal)})`).join(" · ") || "ninguna"}.</p>
           <p class="an-p">Te separaste del análisis (signo con menos de un 35 %) en ${away.length} partido${away.length !== 1 ? "s" : ""}${away.length ? `: acertaste ${away.filter(x => x.hit).length}` : ""}.</p>`;
@@ -91,6 +94,16 @@
     analyse();
   }
 
+  // ---------- «Reparte dobles y triples» y «Marca tu quiniela» son de una jornada: solo se ven con ella en pantalla
+  const propias = [...document.querySelectorAll(".q-own[data-jd]")], jds = [...document.querySelectorAll("#jornadas .jd")];
+  if (propias.length && jds.length) {
+    const sync = () => { const v = (jds.find(b => !b.hidden) || {dataset: {}}).dataset.jd;
+      propias.forEach(s => { s.hidden = jds.some(b => b.dataset.jd === s.dataset.jd) && s.dataset.jd !== v; }); };
+    const mo = new MutationObserver(sync);
+    jds.forEach(b => mo.observe(b, {attributes: true, attributeFilter: ["hidden"]}));
+    sync();
+  }
+
   // ---------- cuenta atrás hasta el primer partido de la jornada
   document.querySelectorAll(".qcd[data-ko]").forEach(el => {
     const ko = Date.parse(el.dataset.ko); if (isNaN(ko)) return;
@@ -113,8 +126,9 @@
   const plan = document.getElementById("q-plan");
   if (plan && D) {
     const PRECIO = Number(plan.dataset.precio) || 0.75, S = "1X2";
-    const P = p => Math.round(100 * p) + " %";
-    const P14 = p => p >= 0.01 ? (100 * p).toFixed(1).replace(".", ",") + " %" : p >= 0.0001 ? (100 * p).toFixed(2).replace(".", ",") + " %" : "menos del 0,01 %";
+    const MAX = Number(plan.dataset.max) || Infinity;   // tope de apuestas del reparto
+    const nAp = (d, t) => 2 ** d * 3 ** t, cabe = (d, t) => d >= 0 && t >= 0 && d + t <= N && nAp(d, t) <= MAX;
+    const P = pct;
     const eur = v => v.toLocaleString("es-ES", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " €";
     const rows = D.rows.slice(0, 14);
     const opt = rows.map(r => {
@@ -150,34 +164,40 @@
       d.forEach((v, k) => { n[k] += v * (1 - p); n[k + 1] += v * p; }); d = n; }); return d; };
     const KEY = "q-plan-" + D.fecha;
     let st = {d: Math.min(Number(plan.dataset.d) || 0, N), t: Number(plan.dataset.t) || 0};
-    try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.d + v.t <= N) st = v; } catch (_) {}
+    if (!cabe(st.d, st.t)) st = {d: 0, t: 0};
+    try { const v = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (v && Number.isInteger(v.d) && Number.isInteger(v.t) && cabe(v.d, v.t)) st = {d: v.d, t: v.t}; } catch (_) {}
     let cur = null;
     const list = plan.querySelector(".qp-list"), sum = plan.querySelector(".qp-sum"), cost = plan.querySelector(".qp-cost"), alt = plan.querySelector(".qp-alt");
+    const tope = plan.querySelector(".qp-max");
     const jd = document.querySelector(`.jd[data-jd="${D.fecha}"]`);
     function render() {
       plan.querySelector('.stp[data-k="d"] b').textContent = st.d;
       plan.querySelector('.stp[data-k="t"] b').textContent = st.t;
       plan.querySelectorAll(".stp").forEach(x => { const k = x.dataset.k;
-        x.querySelector('[data-v="-1"]').disabled = st[k] <= 0; x.querySelector('[data-v="1"]').disabled = st.d + st.t >= N; });
+        x.querySelector('[data-v="-1"]').disabled = st[k] <= 0;
+        x.querySelector('[data-v="1"]').disabled = !cabe(st.d + (k === "d"), st.t + (k === "t")); });
+      // el aviso del tope sale cuando es el tope (y no los 14 partidos) lo que impide añadir otro
+      if (tope) tope.hidden = !(st.d + st.t < N && nAp(st.d, st.t + 1) > MAX);
       cur = best(st.d, st.t); if (!cur) return;
-      const ap = 2 ** st.d * 3 ** st.t;
+      const ap = nAp(st.d, st.t);
       cost.innerHTML = `<b>${ap.toLocaleString("es-ES")}</b> apuesta${ap !== 1 ? "s" : ""} · <b>${eur(ap * PRECIO)}</b> <small>(${eur(PRECIO)} cada una)</small>`;
       const ps = idx.map(i => opt[i][cur.pick[i]].p), dist = pois(ps);
       const ge = k => dist.slice(k).reduce((a, b) => a + b, 0);
       sum.innerHTML = `<div><b>${P14(cur.p14)}</b><span>Probabilidad de 14</span></div>
         <div><b>${P14(ge(N - 1))}</b><span>13 o más</span></div><div><b>${P14(ge(N - 2))}</b><span>12 o más</span></div>
-        <div><b>${ps.reduce((a, b) => a + b, 0).toFixed(1).replace(".", ",")}</b><span>Aciertos esperados de ${N}</span></div>`;
+        <div><b>${dec1(ps.reduce((a, b) => a + b, 0))}</b><span>Aciertos esperados de ${N}</span></div>`;
       // ¿hay un reparto mejor por el mismo dinero o menos?
       let mejor = null;
       for (let d = 0; d <= N; d++) for (let t = 0; d + t <= N; t++) {
         if ((d === st.d && t === st.t) || 2 ** d * 3 ** t > ap) continue;
-        const b = best(d, t); if (b && b.p14 > cur.p14 * 1.03 && (!mejor || b.p14 > mejor.p14)) mejor = {...b, d, t};
+        const b = best(d, t); if (b && b.p14 > cur.p14 * 1.03 && (!mejor || b.p14 > mejor.p14)) mejor = {...b, d, t};   // nunca pasa del tope: cuesta lo mismo o menos
       }
       const nom = (d, t) => [d ? `${d} doble${d !== 1 ? "s" : ""}` : "", t ? `${t} triple${t !== 1 ? "s" : ""}` : ""].filter(Boolean).join(" y ") || "todo fijos";
       alt.hidden = !mejor;
       if (mejor) alt.innerHTML = `Por el mismo dinero o menos rinde más <b>${nom(mejor.d, mejor.t)}</b> (${(2 ** mejor.d * 3 ** mejor.t).toLocaleString("es-ES")} apuestas): la probabilidad de 14 pasa del ${P14(cur.p14)} al ${P14(mejor.p14)}. <button type="button" class="qp-go pp-btn">Usar ese reparto</button>`;
       // siguiente candidato a doble entre los fijos
-      const nxt = st.d + st.t < N ? best(st.d + 1, st.t) : null;
+      const nxt = cabe(st.d + 1, st.t) ? best(st.d + 1, st.t) : null;
       const sig = nxt ? idx.find(i => nxt.pick[i] === "doble" && cur.pick[i] === "fijo") : null;
       list.innerHTML = rows.map((r, i) => {
         const o = opt[i], k = cur.pick[i];
@@ -191,21 +211,21 @@
       // el pronóstico del boleto de la jornada sigue al reparto elegido
       if (jd) {
         jd.querySelectorAll(".pr[data-n]").forEach(el => { const i = Number(el.dataset.n) - 1; const o = opt[i]; if (!o) return;
-          const x = o[cur.pick[i]]; el.querySelector("b").textContent = x.s; el.querySelector("small").textContent = Math.round(100 * x.p) + " %";
-          el.title = `Pronóstico: ${Math.round(100 * x.p)} % de acertarlo`; });
+          const x = o[cur.pick[i]]; el.querySelector("b").textContent = x.s; el.querySelector("small").textContent = pct(x.p);
+          el.title = `Pronóstico: ${pct(x.p)} de acertarlo`; });
         const tk = jd.querySelector(".tk-pr[data-pr]");
         if (tk) { const pl = (tk.textContent.match(/ · Pleno al 15: .*$/) || [""])[0];
-          tk.innerHTML = `<b>Nuestro pronóstico</b> · ${esc(nom(st.d, st.t))} (${ap.toLocaleString("es-ES")} apuestas) · aciertos esperados ${ps.reduce((a, b) => a + b, 0).toFixed(1).replace(".", ",")} de ${N} · 12 o más: ${Math.round(100 * ge(N - 2))} %${esc(pl)}`; }
+          tk.innerHTML = `<b>Nuestro pronóstico</b> · ${esc(nom(st.d, st.t))} (${ap.toLocaleString("es-ES")} apuestas) · aciertos esperados ${dec1(ps.reduce((a, b) => a + b, 0))} de ${N} · 12 o más: ${P14(ge(N - 2))}${esc(pl)}`; }
       }
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {}
     }
     plan.addEventListener("click", ev => {
       const b = ev.target.closest(".stp button");
       if (b) { const k = b.closest(".stp").dataset.k, v = Number(b.dataset.v);
-        st[k] = Math.max(0, st[k] + v); if (st.d + st.t > N) st[k] -= 1; render(); return; }
+        const n = {...st, [k]: st[k] + v}; if (cabe(n.d, n.t)) { st = n; render(); } return; }
       if (ev.target.closest(".qp-go")) {
         const m = alt.querySelector("b").textContent.match(/(\d+) doble/), t = alt.querySelector("b").textContent.match(/(\d+) triple/);
-        st = {d: m ? Number(m[1]) : 0, t: t ? Number(t[1]) : 0}; render(); return; }
+        const n = {d: m ? Number(m[1]) : 0, t: t ? Number(t[1]) : 0}; if (cabe(n.d, n.t)) { st = n; render(); } return; }
       if (ev.target.closest(".q-use") && cur)
         document.dispatchEvent(new CustomEvent("q-plan", {detail: rows.map((_, i) => opt[i] ? opt[i][cur.pick[i]].s : "")}));
     });
@@ -230,12 +250,12 @@
       all.forEach(d => {
         const row = document.createElement("div"); row.className = "q-up1";
         if (d.kind === "foto" && String(d.url || "").startsWith("/_blob/")) {
-          const im = document.createElement("img"); im.src = d.url; im.alt = "Foto del boleto"; im.loading = "lazy"; row.append(im);
+          const im = document.createElement("img"); im.src = d.url; im.alt = "Foto de la quiniela"; im.loading = "lazy"; row.append(im);
         } else { const ic = document.createElement("span"); ic.className = "q-ic"; ic.textContent = "Aa"; row.append(ic); }
         const tx = document.createElement("div"), b = document.createElement("b"), sm = document.createElement("small");
-        b.textContent = (d.kind === "foto" ? "Foto del boleto" : "Signos en texto") + " · " + fmt(d.t);
+        b.textContent = (d.kind === "foto" ? "Foto de la quiniela" : "Signos en texto") + " · " + fmt(d.t);
         sm.textContent = d.resumen ? d.resumen : (d.estado ? "" : (pulsado() ? "Leyendo… aparecerá aquí en unos minutos." :
-          (mcp ? "Subido. Pulsa «Leer mi boleto ahora» o espera a la próxima revisión." : "Subido ✓. Se lee en la próxima revisión automática (cada 2 horas).")));
+          (mcp ? "Subido. Pulsa «Leer mi quiniela ahora» o espera a la próxima revisión." : "Subido ✓. Se lee en la próxima revisión automática (cada 2 horas).")));
         tx.append(b, sm); row.append(tx);
         const st = document.createElement("span");
         st.className = "q-st " + (d.estado === "leida" ? "ok" : d.estado === "error" ? "err" : "pend");
@@ -245,7 +265,7 @@
       if (readBtn) {
         readBtn.hidden = !(mcp && pendientes);
         readBtn.disabled = !!pulsado();
-        readBtn.textContent = pulsado() ? "Leyendo tu boleto…" : "Leer mi boleto ahora";
+        readBtn.textContent = pulsado() ? "Leyendo tu quiniela…" : "Leer mi quiniela ahora";
       }
     }
     ready.then(() => {
@@ -265,7 +285,7 @@
       try {
         await mcp.callTool(SERVER, "fire_trigger", {trigger_id: TRIG, text: "Boleto subido en la pestaña Quiniela. Pulsado el " + new Date().toLocaleString("es-ES") + "."});
         try { localStorage.setItem(KEY, String(Date.now())); } catch (_) {}
-        m.textContent = "Leyendo tu boleto… en unos minutos aparece aquí como «Leído» y en el boleto de la jornada.";
+        m.textContent = "Leyendo tu quiniela… en unos minutos aparece aquí como «Leído» y en la jornada.";
       } catch (err) {
         const c = err && err.code;
         m.textContent = c === "server_not_connected" || c === "needs_reauth" ? "Conecta «Claude Code Remote» en Ajustes → Conectores de claude.ai y vuelve a pulsar." :
@@ -282,7 +302,7 @@
       try {
         const a = await assets.upload(f);
         await db.collection("fotos").add({id: a.id, url: a.url, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
-        m.textContent = mcp ? "Foto subida ✓. Ahora pulsa «Leer mi boleto ahora»." : "Foto subida ✓. Se leerá en la próxima revisión (cada 2 horas).";
+        m.textContent = mcp ? "Foto subida ✓. Ahora pulsa «Leer mi quiniela ahora»." : "Foto subida ✓. Se leerá en la próxima revisión (cada 2 horas).";
       } catch (e) { m.textContent = "No se pudo subir. Prueba otra vez."; }
       ev.target.value = "";
     });
@@ -291,7 +311,7 @@
       await ready;
       if (!db) { m.textContent = "Ahora mismo no se puede guardar desde aquí."; return; }
       try { await db.collection("textos").add({texto: t, fecha: (D && D.fecha) || "", t: new Date().toISOString()});
-        ta.value = ""; m.textContent = mcp ? "Recibido ✓. Pulsa «Leer mi boleto ahora»." : "Recibido ✓. Se leerá en la próxima revisión (cada 2 horas)."; }
+        ta.value = ""; m.textContent = mcp ? "Recibido ✓. Pulsa «Leer mi quiniela ahora»." : "Recibido ✓. Se leerá en la próxima revisión (cada 2 horas)."; }
       catch (e) { m.textContent = "No se pudo guardar. Prueba otra vez."; }
     });
   }
