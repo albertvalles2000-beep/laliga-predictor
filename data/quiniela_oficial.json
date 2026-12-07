@@ -3341,8 +3341,11 @@
     "n": 9,
     "local": "Burgos",
     "visitante": "Cádiz",
-    "goles": null,
-    "final": false
+    "goles": [
+     4,
+     3
+    ],
+    "final": true
    },
    {
     "n": 10,
@@ -3368,8 +3371,11 @@
     "n": 12,
     "local": "Córdoba",
     "visitante": "Las Palmas",
-    "goles": null,
-    "final": false
+    "goles": [
+     4,
+     1
+    ],
+    "final": true
    },
    {
     "n": 13,
@@ -3395,7 +3401,10 @@
     "n": 15,
     "local": "Sevilla",
     "visitante": "Málaga",
-    "goles": null,
+    "goles": [
+     2,
+     1
+    ],
     "final": false
    }
   ]

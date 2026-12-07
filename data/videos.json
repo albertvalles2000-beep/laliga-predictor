@@ -358,5 +358,25 @@
   "away": "Real Betis",
   "hg": 5,
   "ag": 6
+ },
+ {
+  "id": "oQOdlxxdkck",
+  "liga": 2,
+  "title": "CÓRDOBA CF 4 - 1 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-07T19:46:27+00:00",
+  "home": "Córdoba",
+  "away": "Las Palmas",
+  "hg": 4,
+  "ag": 1
+ },
+ {
+  "id": "IDXTkaBkn1U",
+  "liga": 2,
+  "title": "BURGOS CF 4 - 3 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-07T17:32:43+00:00",
+  "home": "Burgos",
+  "away": "Cádiz",
+  "hg": 4,
+  "ag": 3
  }
 ]
