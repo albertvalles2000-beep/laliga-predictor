@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-07T15:37:47.635851+01:00",
+ "hecho": "2026-12-07T15:47:58.137923+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -23,13 +23,8 @@
   },
   {
    "nivel": "aviso",
-   "donde": "Liga F",
-   "texto": "Datos de hace 13 h (límite 12 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 13 h (límite 12 h)."
+   "donde": "Noticias de Primera",
+   "texto": "Datos de hace 6 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -39,7 +34,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 28 bajas registradas tienen su fuente."
+   "texto": "Las 29 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
