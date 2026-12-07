@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-07T03:03:55.569738+01:00",
+ "hecho": "2026-12-07T15:37:47.635851+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,22 +14,37 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 18 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 12 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 25 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Liga F",
+   "texto": "Datos de hace 13 h (límite 12 h)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Lista de la quiniela",
+   "texto": "Datos de hace 13 h (límite 12 h)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 3 bajas registradas tienen su fuente."
+   "texto": "Las 31 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 21 bajas registradas tienen su fuente."
+   "texto": "Las 28 bajas registradas tienen su fuente."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Burgos - Cádiz",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
