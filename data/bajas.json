@@ -25,5 +25,230 @@
     "desde": "2026-12-03",
     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261202/1004258449/siete-canteranos-lista-convocados-sevilla-copa.html",
     "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Gorka Guruzeta",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Christian Imga",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html",
+    "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Manu Sánchez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/levante/2026/11/24/manu-sanchez-sufre-rotura-ligamento-cruzado.html",
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; seis meses como mínimo"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Oriol Rey",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular",
+    "motivo": "Lesión muscular en el muslo izquierdo; tres semanas como mínimo"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Lamine Yamal",
+    "pos": "DEL",
+    "importancia": "clave",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html",
+    "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Pedri",
+    "pos": "MED",
+    "importancia": "clave",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html",
+    "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Frenkie de Jong",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261201/1004257837/barca-confirma-lesion-jong-gemelo-interno.html",
+    "motivo": "Lesión en el gemelo interno de la pierna izquierda"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Andreas Christensen",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
+    "motivo": "Lesión muscular; no se le espera hasta 2027"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Carlos Dotor",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
+    "motivo": "Lesión en el bíceps femoral de la pierna derecha; tres semanas como mínimo"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Rafa Garrido",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.comuniate.com/noticias/38947/golpe-durisimo-para-el-malaga",
+    "motivo": "Lesión en los isquiotibiales de la pierna izquierda; tres o cuatro meses"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Pablo Ramon",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
+    "motivo": "Sancionado por acumulación de amarillas y con una lesión muscular"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Alvaro Mantilla",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Pablo García",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html",
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo izquierdo; fuera hasta 2027"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Andrés Martín",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
+    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Maguette Gueye",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
+    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027"
+  },
+  {
+    "equipo": "Real Betis",
+    "jugador": "Giovani Lo Celso",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html",
+    "motivo": "Distensión de ligamento; cuatro o cinco semanas"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Ademola Lookman",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html",
+    "motivo": "Esguince de rodilla; vuelta prevista hacia el 10 de enero"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Igor Zubeldia",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html",
+    "motivo": "Sancionado por acumulación de amarillas"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Ander Barrenetxea",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/real-sociedad/20261207/1004259845/pleno-5-derrotas-coincide-lesiones-yangel-barrenetxea.html",
+    "motivo": "Lesión de larga duración; fuera varios meses"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Ramón Terrats",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156609-terrats-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad",
+    "motivo": "Sancionado por acumulación de amarillas"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Sebastián Boselli",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.futbolfantasy.com/jugadores/sebastian-boselli",
+    "motivo": "Sancionado por doble amarilla"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Aurélien Tchouaméni",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html",
+    "motivo": "Sancionado por roja directa"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Omar El Hilali",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-07",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta",
+    "motivo": "Sancionado por roja directa"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Gabriel Moscardo",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; fuera toda la temporada"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Cala",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-07",
+    "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada"
   }
 ]

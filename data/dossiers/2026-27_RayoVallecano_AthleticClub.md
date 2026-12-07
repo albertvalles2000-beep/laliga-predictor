@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 41% / 26% / 33% · solo modelo (sin cuotas): 40% / 26% / 35%
-- +2,5: 49% · ambos marcan: 56%
+- +2,5: 48% · ambos marcan: 56%
 - Córners esperados [5.469825841823428, 4.991232632049086] · tarjetas [2.320764726969878, 2.396051934180296] · faltas totales 25.438655095431685 · tiros [14.307586149475705, 12.776167976530862]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -47,8 +47,8 @@
 - [Ataque organizado] El Athletic debería rematar de cabeza más de lo normal: unos 2,2, cuando lo habitual para el visitante es 1,8. Remata 3,0 veces por partido y el Rayo concede 2,4. (fuerza 0,60)
 ### Guion
 - Arranque: posesión esperada de Rayo Vallecano ~50 %; tiros esperados Rayo Vallecano 14,4 · Athletic Club 13,1.
-- Marca primero el Rayo (50 %): Tendría mucho ganado (el Rayo gana 6 de cada 10 veces), pero el Athletic empata o remonta en el 35 % de los casos. El Athletic aprieta cuando pierde: un 21 % más de peligro.
-- Marca primero el Athletic (43 %): Tendría mucho ganado (el Athletic gana 6 de cada 10 veces), pero el Rayo empata o remonta en el 44 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.
+- Marca primero el Rayo (50 %): Tendría mucho ganado (el Rayo gana 7 de cada 10 veces), pero el Athletic empata o remonta en el 34 % de los casos. El Athletic aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Athletic (42 %): Tendría mucho ganado (el Athletic gana 6 de cada 10 veces), pero el Rayo empata o remonta en el 44 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.
 - Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Rayo en campo rival; Faltas del Athletic en campo rival; Remates de cabeza del Athletic: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -65,7 +65,7 @@
 - Bajas registradas de Rayo Vallecano: ninguna
   · prensa 2026-12-06T14:53 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 15 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-15-en-laliga-ea-sports-f202612-n/
   · prensa 2026-12-05T20:24 Marca: González Fuertes desvela que el Rayo-Levante se podría haber suspendido por la niebla: "Cuando no se ve de una portería a otra..." — https://www.marca.com/radio/2026/12/05/gonzalez-fuertes-desvela-rayo-levante-podria-haber-suspendido-niebla-ve-porteria.html
-- Bajas registradas de Athletic Club: ninguna
+- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Christian Imga (https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html)
   · prensa 2026-12-07T06:00 Mundo Deportivo: Ayer era el día — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261207/1004259776/ayer-dia.html
   · prensa 2026-12-06T14:53 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 15 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-15-en-laliga-ea-sports-f202612-n/
   · prensa 2026-12-06T14:04 Mundo Deportivo: Terzic insiste ante el Madrid con Canales y Sancet en el once titular — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261206/1004259874/aaa.html
@@ -93,9 +93,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.3 · ≥10: 86% · ≥12: 72% · ≥14: 54% · ≥16: 37% · ≥18: 23% · ≥20: 13%
 - tiros_visitante: media 12.8 · ≥8: 89% · ≥10: 76% · ≥12: 59% · ≥14: 41% · ≥16: 25% · ≥18: 14%
 - tiros_puerta_local: media 5.2 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 42% · ≥7: 27% · ≥8: 16%

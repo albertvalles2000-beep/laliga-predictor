@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 31% / 26% / 44% · solo modelo (sin cuotas): 30% / 27% / 43%
-- +2,5: 49% · ambos marcan: 57%
+- 1X2 final: 31% / 26% / 43% · solo modelo (sin cuotas): 30% / 27% / 43%
+- +2,5: 49% · ambos marcan: 56%
 - Córners esperados [5.144314585747871, 5.704991194864165] · tarjetas [2.3138056635557227, 2.486128210066328] · faltas totales 25.711550882679823 · tiros [13.223825727879513, 14.414893907162716]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -46,9 +46,9 @@
 - [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Dépor le cuesta sacar el balón jugado: acierta el 83 % de sus pases, de lo más bajo de la liga. (fuerza 0,59)
 ### Guion
 - Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 12,9 · Athletic Club 14,5.
-- Marca primero el Dépor (42 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (46 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.
-- Marca primero el Athletic (51 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.
-- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
+- Marca primero el Dépor (43 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (45 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Athletic (50 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.
+- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 % | xg_local: 1,20
@@ -62,7 +62,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Deportivo: ninguna
-- Bajas registradas de Athletic Club: ninguna
+- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Christian Imga (https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Deportivo · sancionados: ninguno · apercibidos: Giacomo Quagliata (4 am.), Lorenzo Amatucci (4 am.)
@@ -82,9 +82,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 13.2 · ≥9: 87% · ≥11: 72% · ≥13: 54% · ≥15: 36% · ≥17: 21% · ≥19: 11%
 - tiros_visitante: media 14.4 · ≥10: 85% · ≥12: 71% · ≥14: 55% · ≥16: 38% · ≥18: 25% · ≥20: 15%
 - tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%
@@ -97,8 +97,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 52% · ≥6: 35% · ≥7: 21%
 - faltas_total: media 25.7 · ≥21: 83% · ≥23: 71% · ≥25: 57% · ≥27: 43% · ≥29: 30% · ≥31: 19%
 - posesion_local: media 44.3 · ≥34: 90% · ≥39: 76% · ≥44: 54% · ≥49: 31% · ≥54: 13% · ≥59: 4%
-- ambos_marcan: 57%
-- resultado: 1 31% · X 26% · 2 44%
+- ambos_marcan: 56%
+- resultado: 1 31% · X 26% · 2 43%
 
 ## Cara a cara
 - 2016-03-02 Athletic Club 4-1 Deportivo | 2016-09-11 Deportivo 0-1 Athletic Club | 2017-02-11 Athletic Club 2-1 Deportivo | 2017-11-26 Deportivo 2-2 Athletic Club | 2018-04-14 Athletic Club 2-3 Deportivo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

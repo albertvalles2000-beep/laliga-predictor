@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.36720566331247506,
-   0.310313608770932,
-   0.32248072791659294
+   0.35920202173259064,
+   0.3105783793824021,
+   0.33021959888500707
   ],
-  "mas_2_5": 0.326766298947138,
-  "ambos_marcan": 0.42438897463325903,
+  "mas_2_5": 0.32666004756609507,
+  "ambos_marcan": 0.4246948509321051,
   "corners_esperados": [
    4.576999907265669,
    5.155437908457264
@@ -984,14 +984,14 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.0 · ≥1: 64% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_local: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
   "- goles_total: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
   "- goles_1a_parte: media 0.9 · ≥1: 57% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 12.2 · ≥8: 89% · ≥10: 74% · ≥12: 54% · ≥14: 35% · ≥16: 19% · ≥18: 10%",
   "- tiros_visitante: media 12.2 · ≥8: 88% · ≥10: 73% · ≥12: 54% · ≥14: 35% · ≥16: 21% · ≥18: 11%",
   "- tiros_puerta_local: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
+  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
   "- corners_local: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 32% · ≥7: 19%",
   "- corners_visitante: media 5.2 · ≥3: 86% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%",
   "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 28%",
@@ -1001,7 +1001,7 @@
   "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
   "- posesion_local: media 52.1 · ≥42: 92% · ≥47: 77% · ≥52: 53% · ≥57: 28% · ≥62: 11% · ≥67: 3%",
   "- ambos_marcan: 42%",
-  "- resultado: 1 37% · X 31% · 2 32%"
+  "- resultado: 1 36% · X 31% · 2 33%"
  ],
  "sanciones": {
   "Cádiz": {
@@ -1112,7 +1112,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,4 (bajo)\n- **Defensa organizada**: tiros que concede 15,2 (muy alto)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 9,6 (muy bajo)\n- **Balón parado**: córners a favor 6,2 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Cádiz ni de Sabadell (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Cádiz ~51 %; tiros esperados Cádiz 11,6 · Sabadell 13,0.\n- Marca primero el Cádiz (46 %): Tendría mucho ganado (el Cádiz gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 33 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Sabadell (42 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Cádiz empata o remonta en el 37 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Cádiz: corners_local: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_local: media 11,6 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %\n- Sabadell: corners_visitante: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,4 (bajo)\n- **Defensa organizada**: tiros que concede 15,2 (muy alto)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 9,6 (muy bajo)\n- **Balón parado**: córners a favor 6,2 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Cádiz ni de Sabadell (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Cádiz ~51 %; tiros esperados Cádiz 11,6 · Sabadell 13,0.\n- Marca primero el Cádiz (45 %): Tendría mucho ganado (el Cádiz gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 34 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Sabadell (42 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Cádiz empata o remonta en el 36 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Cádiz: corners_local: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_local: media 11,6 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %\n- Sabadell: corners_visitante: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1136,7 +1136,26 @@
      "motivo": "Lesionado"
     }
    ],
-   "Sabadell": []
+   "Sabadell": [
+    {
+     "equipo": "Sabadell",
+     "jugador": "Urri",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-07",
+     "fuente": "https://as.com/futbol/segunda/puerta-giratoria-para-urri-f202612-n/",
+     "motivo": "Sancionado por roja directa"
+    },
+    {
+     "equipo": "Sabadell",
+     "jugador": "Nicholas Gioacchini",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/",
+     "motivo": "Lesión grave de rodilla; fuera toda la temporada"
+    }
+   ]
   },
   "prensa": {
    "Cádiz": [],

@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.6411486427818539,
-   0.20301284292556598,
-   0.15583851429258003
+   0.6326686923723246,
+   0.20245371300821513,
+   0.16487759461946053
   ],
-  "mas_2_5": 0.58266581469902,
-  "ambos_marcan": 0.5494466846013887,
+  "mas_2_5": 0.6026960901520281,
+  "ambos_marcan": 0.5718953909162217,
   "corners_esperados": [
    4.998586226524499,
    4.496802659733886
@@ -984,10 +984,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
-  "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 79% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
-  "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 13.7 · ≥9: 89% · ≥11: 76% · ≥13: 58% · ≥15: 40% · ≥17: 24% · ≥19: 13%",
   "- tiros_visitante: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 61% · ≥11: 51% · ≥12: 41% · ≥13: 31%",
   "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 77% · ≥5: 60% · ≥6: 43% · ≥7: 27% · ≥8: 16%",
@@ -1000,8 +1000,8 @@
   "- tarjetas_total: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
   "- faltas_total: media 26.6 · ≥22: 84% · ≥24: 72% · ≥26: 57% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
   "- posesion_local: media 52.4 · ≥42: 92% · ≥47: 78% · ≥52: 55% · ≥57: 30% · ≥62: 12% · ≥67: 3%",
-  "- ambos_marcan: 55%",
-  "- resultado: 1 64% · X 20% · 2 16%"
+  "- ambos_marcan: 57%",
+  "- resultado: 1 63% · X 20% · 2 16%"
  ],
  "sanciones": {
   "Las Palmas": {
@@ -1083,7 +1083,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,7 (bajo)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~53 %; tiros esperados Las Palmas 13,8 · Celta B 10,9.\n- Marca primero Las Palmas (70 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta B (26 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 69 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,2 · ≥3: 84 % · ≥5: 56 % · ≥7: 29 % | tiros_local: media 13,8 · ≥11: 72 % · ≥13: 56 % · ≥15: 41 %\n- Celta B: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,7 (bajo)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~53 %; tiros esperados Las Palmas 13,8 · Celta B 10,9.\n- Marca primero Las Palmas (69 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta B (27 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 68 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,2 · ≥3: 84 % · ≥5: 56 % · ≥7: 29 % | tiros_local: media 13,8 · ≥11: 72 % · ≥13: 56 % · ≥15: 41 %\n- Celta B: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1152,7 +1152,17 @@
      "motivo": "Con España en el Mundial sub-17"
     }
    ],
-   "Celta B": []
+   "Celta B": [
+    {
+     "equipo": "Celta B",
+     "jugador": "Óscar Marcos",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-07",
+     "fuente": "https://metropolitano.gal/celta-de-vigo/el-uno-a-uno-del-celta-fortuna-ante-el-rcd-mallorca-derrota-y-puestos-de-descenso/",
+     "motivo": "Sancionado por acumulación de amarillas"
+    }
+   ]
   },
   "prensa": {
    "Las Palmas": [],

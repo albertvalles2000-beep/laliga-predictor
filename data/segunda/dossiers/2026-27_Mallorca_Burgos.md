@@ -2,7 +2,7 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 53% / 27% / 19% · solo modelo (sin cuotas): 49% / 32% / 19%
+- 1X2 final: 53% / 28% / 19% · solo modelo (sin cuotas): 49% / 32% / 19%
 - +2,5: 37% · ambos marcan: 42%
 - Córners esperados [5.485304435121351, 3.5467553764753266] · tarjetas [2.257884007289397, 3.067921518649371] · faltas totales 27.51736215588266 · tiros [15.17564926879206, 9.704747267618906]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
@@ -52,7 +52,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Mallorca: ninguna
+- Bajas registradas de Mallorca: Antoniu Roca (https://www.cope.es/emisoras/illes-balears/baleares/mallorca/deportes-mallorca/noticias/rcd-mallorca-pierde-roca-morlanes-meses-20260930_3446403.html)
 - Bajas registradas de Burgos: Ignasi Vilarrasa (https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/), David González (https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -72,9 +72,9 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 7% · ≥6: 2%
+- goles_total: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 6% · ≥6: 2%
 - goles_1a_parte: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 15.2 · ≥11: 85% · ≥13: 71% · ≥15: 53% · ≥17: 36% · ≥19: 22% · ≥21: 12%
 - tiros_visitante: media 9.7 · ≥7: 81% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 29%
@@ -89,7 +89,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%
 - posesion_local: media 55.0 · ≥45: 92% · ≥50: 77% · ≥55: 53% · ≥60: 28% · ≥65: 11% · ≥70: 3%
 - ambos_marcan: 42%
-- resultado: 1 53% · X 27% · 2 19%
+- resultado: 1 53% · X 28% · 2 19%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

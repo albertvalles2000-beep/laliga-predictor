@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 74% / 17% / 10% · solo modelo (sin cuotas): 75% / 13% / 12%
-- +2,5: 60% · ambos marcan: 50%
+- 1X2 final: 72% / 17% / 11% · solo modelo (sin cuotas): 75% / 13% / 12%
+- +2,5: 58% · ambos marcan: 49%
 - Córners esperados [8.27413988104313, 3.2413808887298696] · tarjetas [1.6510456763481502, 2.6711004466630555] · faltas totales 24.412181691433528 · tiros [20.731829922486522, 9.385662630619827]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -47,9 +47,9 @@
 - [Balón parado] El Atlético debería forzar más córners de lo normal: unos 7,7, cuando lo habitual para el local es 5,5. Saca 5,8 por partido y el Valencia concede 5,7. (fuerza 0,70)
 ### Guion
 - Arranque: posesión esperada de Atlético de Madrid ~63 %; tiros esperados Atlético de Madrid 20,1 · Valencia 9,5.
-- Marca primero el Atlético (77 %): Lo normal es que lo cierre: el Atlético gana 9 de cada 10 veces que se adelanta. Por delante, el Atlético suele echarse atrás y genera un 22 % menos de peligro. El Valencia aprieta cuando pierde: un 17 % más de peligro.
-- Marca primero el Valencia (19 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 75 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 31 % menos de peligro.
-- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 60 % de las simulaciones.
+- Marca primero el Atlético (76 %): Lo normal es que lo cierre: el Atlético gana 9 de cada 10 veces que se adelanta. Por delante, el Atlético suele echarse atrás y genera un 22 % menos de peligro. El Valencia aprieta cuando pierde: un 17 % más de peligro.
+- Marca primero el Valencia (20 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 73 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 31 % menos de peligro.
+- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
 - Qué vigilar: Faltas del Atlético en campo rival; Tiros del Atlético desde fuera del área; Córners del Atlético: 3 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 87 % · ≥2: 65 % · ≥3: 43 % | tiros_balon_parado_local: media 2,0 · ≥1: 84 % · ≥2: 57 % · ≥3: 33 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 7,7 · ≥5: 80 % · ≥7: 59 % · ≥9: 37 % | tiros_local: media 20,1 · ≥18: 62 % · ≥20: 50 % · ≥22: 39 % | xg_local: 1,98
@@ -62,7 +62,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Atlético de Madrid: ninguna
+- Bajas registradas de Atlético de Madrid: Ademola Lookman (https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html)
 - Bajas registradas de Valencia: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -82,10 +82,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- goles_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 19% · ≥5: 8% · ≥6: 3%
 - goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.1 · ≥1: 95% · ≥2: 82% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%
-- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
+- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 20.7 · ≥16: 82% · ≥18: 70% · ≥20: 56% · ≥22: 42% · ≥24: 30% · ≥26: 20%
 - tiros_visitante: media 9.4 · ≥7: 78% · ≥8: 68% · ≥9: 57% · ≥10: 45% · ≥11: 35% · ≥12: 26%
 - tiros_puerta_local: media 8.0 · ≥5: 89% · ≥6: 79% · ≥7: 67% · ≥8: 54% · ≥9: 40% · ≥10: 28%
@@ -98,8 +98,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%
 - faltas_total: media 24.4 · ≥20: 82% · ≥22: 70% · ≥24: 55% · ≥26: 40% · ≥28: 27% · ≥30: 17%
 - posesion_local: media 63.1 · ≥53: 90% · ≥58: 75% · ≥63: 53% · ≥68: 30% · ≥73: 13% · ≥78: 4%
-- ambos_marcan: 50%
-- resultado: 1 74% · X 17% · 2 10%
+- ambos_marcan: 49%
+- resultado: 1 72% · X 17% · 2 11%
 
 ## Cara a cara
 - 2024-01-28 Atlético de Madrid 2-0 Valencia | 2024-09-15 Atlético de Madrid 3-0 Valencia | 2025-02-22 Valencia 0-3 Atlético de Madrid | 2025-12-13 Atlético de Madrid 2-1 Valencia | 2026-05-02 Valencia 0-2 Atlético de Madrid | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

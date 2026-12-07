@@ -238,6 +238,100 @@
    ],
    "registrado": "2026-12-03T09:03:51+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_AthleticClub",
+   "partido": "Rayo Vallecano - Athletic Club",
+   "fecha": "2026-12-09",
+   "fuente": "COPE",
+   "url": "https://www.cope.es/programas/tiempo-de-juego/noticias/partido-suspendido-rayo-athletic-jugara-9-diciembre-20261029_3465414.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "No es un partido entero: se reanuda en el minuto 24 el que se suspendió el 10 de octubre por el lanzamiento de objetos",
+    "Se juega a puerta cerrada en Vallecas"
+   ],
+   "registrado": "2026-12-07T09:19:02+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "fuente": "Stats Insider",
+   "url": "https://www.statsinsider.com.au/sport-hub/esp/schedule",
+   "tipo": "modelo",
+   "signo": "1",
+   "marcador": null,
+   "probs": [
+    0.67,
+    0.2,
+    0.13
+   ],
+   "argumentos": [],
+   "registrado": "2026-12-07T09:19:04+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_AthleticClub",
+   "partido": "Deportivo - Athletic Club",
+   "fecha": "2026-12-13",
+   "fuente": "Stats Insider",
+   "url": "https://www.statsinsider.com.au/news/deportivo-la-coruna-vs-athletic-bilbao-prediction-and-tips-14-december-2026",
+   "tipo": "modelo",
+   "signo": "2",
+   "marcador": null,
+   "probs": [
+    0.307,
+    0.259,
+    0.434
+   ],
+   "argumentos": [],
+   "registrado": "2026-12-07T09:19:05+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealSociedad_Getafe",
+   "partido": "Real Sociedad - Getafe",
+   "fecha": "2026-12-13",
+   "fuente": "Stats Insider",
+   "url": "https://www.statsinsider.com.au/sport-hub/esp/schedule",
+   "tipo": "modelo",
+   "signo": "1",
+   "marcador": null,
+   "probs": [
+    0.55,
+    0.25,
+    0.2
+   ],
+   "argumentos": [],
+   "registrado": "2026-12-07T09:19:06+00:00",
+   "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealMadrid_Osasuna",
+   "partido": "Real Madrid - Osasuna",
+   "fecha": "2026-12-13",
+   "fuente": "Stats Insider",
+   "url": "https://www.statsinsider.com.au/sport-hub/esp/schedule",
+   "tipo": "modelo",
+   "signo": "1",
+   "marcador": null,
+   "probs": [
+    0.77,
+    0.14,
+    0.09
+   ],
+   "argumentos": [],
+   "registrado": "2026-12-07T09:19:08+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [

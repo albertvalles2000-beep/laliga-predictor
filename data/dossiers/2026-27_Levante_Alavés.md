@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 44% / 25% / 31% · solo modelo (sin cuotas): 41% / 30% / 28%
+- 1X2 final: 41% / 26% / 33% · solo modelo (sin cuotas): 41% / 30% / 28%
 - +2,5: 51% · ambos marcan: 58%
-- Córners esperados [5.576534621454622, 3.891573864506265] · tarjetas [2.3327196127179204, 2.658508515816531] · faltas totales 27.046278080512682 · tiros [15.768517116356293, 12.836925223184478]
+- Córners esperados [5.713413241993248, 3.891573864506265] · tarjetas [2.3327196127179204, 2.658508515816531] · faltas totales 27.083925079693124 · tiros [15.815860422574259, 12.836925223184478]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -45,22 +45,22 @@
 - [Defensa organizada] El Levante presiona arriba: el 73 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 76 % de sus pases, de lo más bajo de la liga. (fuerza 0,60)
 ### Guion
 - Arranque: posesión esperada de Levante ~56 %; tiros esperados Levante 15,7 · Alavés 12,9.
-- Marca primero el Levante (52 %): Tendría mucho ganado (el Levante gana 7 de cada 10 veces), pero el Alavés empata o remonta en el 34 % de los casos. El Alavés aprieta cuando pierde: un 26 % más de peligro.
-- Marca primero el Alavés (41 %): Ni así está hecho: el Levante empata o remonta casi la mitad de las veces (47 %). Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde: un 25 % más de peligro.
+- Marca primero el Levante (50 %): Tendría mucho ganado (el Levante gana 6 de cada 10 veces), pero el Alavés empata o remonta en el 36 % de los casos. El Alavés aprieta cuando pierde: un 26 % más de peligro.
+- Marca primero el Alavés (43 %): Tendría mucho ganado (el Alavés gana 6 de cada 10 veces), pero el Levante empata o remonta en el 44 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde: un 25 % más de peligro.
 - Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Levante en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Levante: tiros_cabeza_local: media 2,7 · ≥1: 89 % · ≥2: 69 % · ≥3: 47 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_local: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 % | xg_local: 1,59
+- Levante: tiros_cabeza_local: media 2,7 · ≥1: 89 % · ≥2: 69 % · ≥3: 47 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_local: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 % | xg_local: 1,59
 - Alavés: tiros_cabeza_visitante: media 1,9 · ≥1: 81 % · ≥2: 53 % · ≥3: 30 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 76 % · ≥2: 44 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 4,0 · ≥1: 97 % · ≥2: 87 % · ≥3: 71 % | tiros_visitante: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 % | xg_visitante: 1,57
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Levante': '4-4-2', 'Alavés': '3-5-2'}
-- Levante: Mathew Ryan (G), Jon Ander Olasagasti (CM-L), Iván Romero (CF-L), Thiago Fernández (LM), Aïssa Mandi (CD-R), Roger Brugué (CF-R), Dani Requena (CM-R), Adrián de la Fuente (CD-L), Nacho Pérez (RB), Manu Sánchez (LB), Jeremy Toljan (RB)
+- Levante: Mathew Ryan (G), Jon Ander Olasagasti (CM-L), Iván Romero (CF-L), Thiago Fernández (LM), Aïssa Mandi (CD-R), Roger Brugué (CF-R), Dani Requena (CM-R), Adrián de la Fuente (CD-L), Nacho Pérez (RB), Jeremy Toljan (RB), Orio Rey (CM)
 - Alavés: Antonio Sivera (G), Nahuel Tenaglia (CD-R), Ville Koski (CD), Ángel Pérez (RM), Pablo Ibáñez (CM-R), Abde Rebbach (LM), Antonio Blanco (AM), Lucas Boyé (CF-L), Jonny (CD-L), Toni Martínez (CF-R), Denis Suárez (CM-L)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Levante: ninguna
+- Bajas registradas de Levante: Manu Sánchez (https://www.marca.com/futbol/levante/2026/11/24/manu-sanchez-sufre-rotura-ligamento-cruzado.html), Oriol Rey (https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular)
 - Bajas registradas de Alavés: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -68,8 +68,8 @@
 - Alavés · sancionados: ninguno · apercibidos: Abde Rebbach (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Alavés por banda R: Ángel Pérez 1.4 rec  VS  Thiago Fernández 0.8 com / 0.24 am, Manu Sánchez 1.2 com / 0.19 am (riesgo tarjeta 0.584)
 - Atacan Alavés por banda L: Abde Rebbach 1.4 rec  VS  Nacho Pérez 0.9 com / 0.13 am, Jeremy Toljan 0.9 com / 0.24 am (riesgo tarjeta 0.526)
+- Atacan Alavés por banda R: Ángel Pérez 1.4 rec  VS  Thiago Fernández 0.8 com / 0.24 am (riesgo tarjeta 0.327)
 - Atacan Levante por banda L: Thiago Fernández 1.1 rec  VS  Ángel Pérez 1.2 com / 0.28 am (riesgo tarjeta 0.308)
 
 ## Jugadores clave
@@ -79,24 +79,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%
-- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.8 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 41% · ≥19: 27% · ≥21: 16%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.8 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 42% · ≥19: 27% · ≥21: 16%
 - tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 76% · ≥12: 59% · ≥14: 41% · ≥16: 26% · ≥18: 15%
-- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 42% · ≥7: 28% · ≥8: 16%
+- tiros_puerta_local: media 5.2 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 42% · ≥7: 27% · ≥8: 16%
 - tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%
-- corners_local: media 5.6 · ≥3: 88% · ≥4: 76% · ≥5: 62% · ≥6: 47% · ≥7: 33% · ≥8: 22%
+- corners_local: media 5.7 · ≥3: 89% · ≥4: 78% · ≥5: 64% · ≥6: 49% · ≥7: 35% · ≥8: 24%
 - corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 52% · ≥5: 35% · ≥6: 22%
-- corners_total: media 9.5 · ≥7: 80% · ≥8: 69% · ≥9: 58% · ≥10: 47% · ≥11: 36% · ≥12: 26%
+- corners_total: media 9.6 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 28%
 - tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
 - tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
 - tarjetas_total: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%
-- faltas_total: media 27.0 · ≥23: 78% · ≥25: 66% · ≥27: 52% · ≥29: 38% · ≥31: 26% · ≥33: 17%
-- posesion_local: media 54.7 · ≥44: 91% · ≥49: 77% · ≥54: 56% · ≥59: 32% · ≥64: 14% · ≥69: 5%
+- faltas_total: media 27.1 · ≥23: 79% · ≥25: 66% · ≥27: 52% · ≥29: 39% · ≥31: 27% · ≥33: 17%
+- posesion_local: media 54.1 · ≥44: 90% · ≥49: 75% · ≥54: 53% · ≥59: 30% · ≥64: 13% · ≥69: 4%
 - ambos_marcan: 58%
-- resultado: 1 44% · X 25% · 2 31%
+- resultado: 1 41% · X 26% · 2 33%
 
 ## Cara a cara
 - 2021-05-08 Alavés 2-2 Levante | 2021-11-06 Alavés 2-1 Levante | 2022-05-15 Levante 3-1 Alavés | 2025-08-16 Alavés 2-1 Levante | 2026-02-27 Levante 2-0 Alavés | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

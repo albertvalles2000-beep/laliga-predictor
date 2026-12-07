@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 48% / 27% / 26% · solo modelo (sin cuotas): 48% / 26% / 26%
 - +2,5: 45% · ambos marcan: 51%
-- Córners esperados [4.977793416824406, 5.239420385443541] · tarjetas [3.0606633135826984, 3.1867134612156893] · faltas totales 29.125600546124314 · tiros [12.767652190435737, 12.593411530376782]
+- Córners esperados [4.9535596490110585, 5.239420385443541] · tarjetas [3.0689834038385526, 3.1867134612156893] · faltas totales 29.125600546124314 · tiros [12.767652190435737, 12.593411530376782]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -80,12 +80,12 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tiros_visitante: media 12.6 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 39% · ≥16: 23% · ≥18: 13%
 - tiros_puerta_local: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%
 - tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 78% · ≥4: 59% · ≥5: 39% · ≥6: 23% · ≥7: 12%
-- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%
+- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%
 - corners_visitante: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 18%
-- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 44% · ≥12: 34% · ≥13: 24%
+- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%
 - tarjetas_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
 - tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 39% · ≥5: 22% · ≥6: 10%
-- tarjetas_total: media 6.2 · ≥4: 87% · ≥5: 75% · ≥6: 59% · ≥7: 43% · ≥8: 29% · ≥9: 18%
+- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 59% · ≥7: 43% · ≥8: 29% · ≥9: 18%
 - faltas_total: media 29.1 · ≥25: 80% · ≥27: 68% · ≥29: 53% · ≥31: 39% · ≥33: 26% · ≥35: 16%
 - posesion_local: media 52.7 · ≥42: 93% · ≥47: 79% · ≥52: 56% · ≥57: 31% · ≥62: 12% · ≥67: 4%
 - ambos_marcan: 51%

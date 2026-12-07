@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.5332201840828203,
-   0.27374094790276077,
-   0.19303886801441877
+   0.5295143254664467,
+   0.2755759490202153,
+   0.19490972551333796
   ],
-  "mas_2_5": 0.37151202690608387,
-  "ambos_marcan": 0.4215634192524939,
+  "mas_2_5": 0.3677736727000421,
+  "ambos_marcan": 0.41982121897234076,
   "corners_esperados": [
    5.485304435121351,
    3.5467553764753266
@@ -1040,9 +1040,9 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
   "- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 7% · ≥6: 2%",
+  "- goles_total: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 6% · ≥6: 2%",
   "- goles_1a_parte: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 15.2 · ≥11: 85% · ≥13: 71% · ≥15: 53% · ≥17: 36% · ≥19: 22% · ≥21: 12%",
   "- tiros_visitante: media 9.7 · ≥7: 81% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 29%",
@@ -1057,7 +1057,7 @@
   "- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%",
   "- posesion_local: media 55.0 · ≥45: 92% · ≥50: 77% · ≥55: 53% · ≥60: 28% · ≥65: 11% · ≥70: 3%",
   "- ambos_marcan: 42%",
-  "- resultado: 1 53% · X 27% · 2 19%"
+  "- resultado: 1 53% · X 28% · 2 19%"
  ],
  "sanciones": {
   "Mallorca": {
@@ -1176,7 +1176,17 @@
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Mallorca": [],
+   "Mallorca": [
+    {
+     "equipo": "Mallorca",
+     "jugador": "Antoniu Roca",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.cope.es/emisoras/illes-balears/baleares/mallorca/deportes-mallorca/noticias/rcd-mallorca-pierde-roca-morlanes-meses-20260930_3446403.html",
+     "motivo": "Rotura en los isquiotibiales de la pierna izquierda"
+    }
+   ],
    "Burgos": [
     {
      "equipo": "Burgos",

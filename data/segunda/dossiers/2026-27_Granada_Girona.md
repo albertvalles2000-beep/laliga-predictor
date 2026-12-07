@@ -2,7 +2,7 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 36% / 26% / 37% · solo modelo (sin cuotas): 37% / 28% / 35%
+- 1X2 final: 37% / 26% / 37% · solo modelo (sin cuotas): 37% / 28% / 35%
 - +2,5: 49% · ambos marcan: 56%
 - Córners esperados [5.069716722591995, 4.391581213902102] · tarjetas [3.012424189409036, 2.8016011132507077] · faltas totales 28.188228189384958 · tiros [13.564659537727703, 11.627706384986427]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Granada: Diego Pampín (https://grxactualidad.com/pacheta-todos-estan-preparados-para-jugar-y-eso-es-muy-positivo/), Owen Emeka (https://www.vavel.com/es/futbol/2026/12/05/granada-cf/1282361-previa-real-sporting-de-gijon-granada-cf-vencer-de-nuevo-a-domicilio-para-seguir-en-las-posiciones-altas.html)
-- Bajas registradas de Girona: ninguna
+- Bajas registradas de Girona: Oleksandr Pishchur (https://www.infobae.com/espana/agencias/2026/12/01/cinco-jugadores-de-laliga-ea-sports-sancionados-con-un-partido/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Granada · sancionados: ninguno · apercibidos: Gerard Gumbau (4 am.)
@@ -73,8 +73,8 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
 - goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 13.6 · ≥9: 89% · ≥11: 75% · ≥13: 57% · ≥15: 39% · ≥17: 23% · ≥19: 13%
 - tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 39% · ≥14: 30%
@@ -89,7 +89,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 39% · ≥32: 26% · ≥34: 16%
 - posesion_local: media 49.4 · ≥39: 92% · ≥44: 78% · ≥49: 54% · ≥54: 29% · ≥59: 11% · ≥64: 3%
 - ambos_marcan: 56%
-- resultado: 1 36% · X 26% · 2 37%
+- resultado: 1 37% · X 26% · 2 37%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

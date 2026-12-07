@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 79% / 14% / 7% · solo modelo (sin cuotas): 82% / 11% / 7%
-- +2,5: 62% · ambos marcan: 45%
+- 1X2 final: 80% / 13% / 6% · solo modelo (sin cuotas): 82% / 11% / 7%
+- +2,5: 63% · ambos marcan: 45%
 - Córners esperados [8.42566097978419, 2.927758188049786] · tarjetas [1.578122322031278, 2.3703777090080917] · faltas totales 24.46836302589184 · tiros [21.86397372439138, 9.11576818927632]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -47,9 +47,9 @@
 - [Balón parado] El Madrid debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,3 veces por partido a balón parado y Osasuna concede 2,3. (fuerza 0,62)
 ### Guion
 - Arranque: posesión esperada de Real Madrid ~62 %; tiros esperados Real Madrid 20,7 · Osasuna 9,4.
-- Marca primero el Madrid (81 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta.
-- Marca primero Osasuna (16 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 79 % de los casos. Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Madrid aprieta cuando pierde: un 13 % más de peligro.
-- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 61 % de las simulaciones.
+- Marca primero el Madrid (82 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta.
+- Marca primero Osasuna (16 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 80 % de los casos. Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Madrid aprieta cuando pierde: un 13 % más de peligro.
+- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.
 - Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 4 o más al descanso; Tiros a balón parado del Madrid: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Real Madrid: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 62 % · ≥3: 37 % | tiros_contraataque_local: media 0,6 · ≥1: 43 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 8,0 · ≥5: 82 % · ≥7: 62 % · ≥9: 40 % | tiros_local: media 20,7 · ≥18: 65 % · ≥20: 54 % · ≥22: 42 % | xg_local: 1,99
@@ -62,7 +62,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Madrid: ninguna
+- Bajas registradas de Real Madrid: Aurélien Tchouaméni (https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html)
 - Bajas registradas de Osasuna: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -82,10 +82,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
-- goles_visitante: media 0.6 · ≥1: 46% · ≥2: 13% · ≥3: 2% · ≥4: 0% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.2 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%
-- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- goles_visitante: media 0.6 · ≥1: 45% · ≥2: 12% · ≥3: 2% · ≥4: 0% · ≥5: 0% · ≥6: 0%
+- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 40% · ≥5: 22% · ≥6: 11%
+- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%
 - tiros_local: media 21.9 · ≥17: 81% · ≥19: 70% · ≥21: 57% · ≥23: 43% · ≥25: 31% · ≥27: 21%
 - tiros_visitante: media 9.1 · ≥7: 76% · ≥8: 65% · ≥9: 54% · ≥10: 42% · ≥11: 32% · ≥12: 24%
 - tiros_puerta_local: media 8.7 · ≥6: 85% · ≥7: 75% · ≥8: 63% · ≥9: 50% · ≥10: 37% · ≥11: 26%
@@ -99,7 +99,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 24.5 · ≥20: 82% · ≥22: 70% · ≥24: 56% · ≥26: 41% · ≥28: 28% · ≥30: 17%
 - posesion_local: media 63.4 · ≥53: 91% · ≥58: 76% · ≥63: 54% · ≥68: 31% · ≥73: 14% · ≥78: 4%
 - ambos_marcan: 45%
-- resultado: 1 79% · X 14% · 2 7%
+- resultado: 1 80% · X 13% · 2 6%
 
 ## Cara a cara
 - 2024-03-16 Osasuna 2-4 Real Madrid | 2024-11-09 Real Madrid 4-0 Osasuna | 2025-02-15 Osasuna 1-1 Real Madrid | 2025-08-19 Real Madrid 1-0 Osasuna | 2026-02-21 Osasuna 2-1 Real Madrid | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
