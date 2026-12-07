@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Ninguno de los dos retiene mucho el balón y el partido se jugará a base de duelos y remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión Cádiz 46 % (bajo), Sabadell 47 % (bajo). Datos de la temporada: Cádiz 47,4 % (17.º de 22), Sabadell 45,8 % (20.º). Lo de los duelos es lectura"
+    },
+    {
+      "texto": "El Sabadell llegará más, con más tiros y más córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; el guion del dossier da tiros esperados Sabadell 13,0 por 11,6 y córners 5,2 por 4,4-4,6"
+    },
+    {
+      "texto": "pero lleva semanas sin acertar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: eficacia 0,16 (5 goles con 31 tiros a puerta en los diez últimos); un gol en sus cinco últimos partidos de Liga (hechos de referencia)"
+    },
+    {
+      "texto": "El Cádiz remata menos, concede mucho y aprovecha mejor lo que tiene",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros 11,4 (bajo) por 14,1 del Sabadell; tiros que concede 15,2-15,6 (muy alto); eficacia 0,39 por 0,16"
+    },
+    {
+      "texto": "Se espera un marcador corto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el modelo da media de 2,0 goles y +2,5 al 33 %"
+    },
+    {
+      "texto": "el que marque primero gana seis o siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Cádiz gana 7 de cada 10 si marca primero; el Sabadell, 6 de cada 10"
+    },
+    {
+      "texto": "El Cádiz juega este lunes 7 en Burgos",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Paquete, próximos partidos: Mon 07/12 16:15 Burgos - Cádiz; ficha del partido en laliga.com (jornada 17, lunes 7/12, El Plantío)"
+    },
+    {
+      "texto": "así que llegará al sábado con menos margen que su rival",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Burgos-Cádiz el 7/12 y Sabadell-Eibar el 5/12 (hechos de referencia): 5 días de descanso por 7. El dossier da lo mismo (dias_descanso 5.0 / 7.0)"
+    },
+    {
+      "texto": "Antes de ese partido tenía 14 puntos en 16 jornadas y estaba en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete y laliga.com: Cádiz 20.º de 22, 14 puntos en 16 partidos; 19.º Celta B con 15 (bajan cuatro). EFE (6/12) lo sitúa 19.º, también en descenso"
+    },
+    {
+      "texto": "En su campo ha ganado dos de sus nueve partidos de Liga y ha perdido cinco",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos de la temporada: en casa 0-0 Celta B, 1-1 Valladolid, 0-1 Las Palmas, 1-2 Girona, 4-0 Leganés, 0-1 Sporting, 3-1 Ceuta, 1-2 Oviedo, 1-3 Córdoba (2G 2E 5P; 8 puntos en casa, como la clasificación calculada)"
+    },
+    {
+      "texto": "Tabatadze y Cristian Gutiérrez, lesionados, se quedaron fuera del viaje a Burgos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 6/12 (bajas registradas del paquete): Iuri Tabatadze y Cristian Gutiérrez, bajas por lesión para Burgos. La Gaceta de Cádiz (https://lagacetadecadiz.es/el-posible-once-del-cadiz-en-burgos/): descartados los dos; Tabatadze, en la recta final de la recuperación. Andalucía Información 6/12 también los da de baja. No he visto la lista oficial del club; la frase solo habla del partido de Burgos, no del sábado"
+    },
+    {
+      "texto": "Zárate, Damián Rodríguez y García Pascual están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "laliga.com, ficha del Burgos-Cádiz (https://www.laliga.com/en-IN/match/temporada-2026-2027-laliga-hypermotion-burgos-cf-cadiz-cf-17): Damián, Dilan Zárate, Borja Vázquez y García Pascual con 4 amarillas. EFE/Infobae 6/12 y Andalucía Información 6/12 citan a esos mismos cuatro como apercibidos. Nota: falta Borja Vázquez, también apercibido: ESPN no le cuenta la amarilla del 90+6' del Cádiz-Girona de la jornada 6 (https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-cadiz-cf-girona-fc-6). Sergio Arribas, al que el recuento del paquete da por apercibido, no lo está: ESPN tampoco le cuenta la del 90' de ese mismo partido; la quinta la vio en el Eibar-Cádiz de la jornada 14 (https://www.laliga.com/partido/temporada-2026-2027-laliga-hypermotion-sd-eibar-cadiz-cf-14) y no jugó la jornada 15"
+    },
+    {
+      "texto": "El Sabadell lleva ocho jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: última victoria el 10/10 en Ceuta (1-2); desde entonces P E P E P E E E. Mundo Deportivo 5/12: «ya encadena ocho jornadas sin conocer la victoria»"
+    },
+    {
+      "texto": "y tres empates seguidos en Liga, los dos últimos sin goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21/11 Granada 1-1, 27/11 Leganés 0-0, 05/12 Eibar 0-0"
+    },
+    {
+      "texto": "Tiene 21 puntos, en la zona media",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial del paquete: Sabadell 13.º de 22 con 21 puntos en 17; Mundo Deportivo 5/12: «se queda con 21 puntos»"
+    },
+    {
+      "texto": "Seis de sus 17 partidos de Liga han acabado 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 0-0 ante Sporting (J1), Castellón (J2), Andorra (J8), Real Sociedad B (J13), Leganés (J16) y Eibar (J17)"
+    },
+    {
+      "texto": "Ha marcado 13 goles y ha encajado 14",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada del paquete: goles 13-14"
+    },
+    {
+      "texto": "No está Urri, sancionado por la roja directa que vio ante el Eibar",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 6/12 (prensa del paquete): roja directa en el 94′, «será baja el sábado contra el Cádiz»; Mundo Deportivo 5/12: expulsado en el añadido por una entrada por detrás. Sanciones del paquete: Urri, roja (al menos 1 partido)"
+    },
+    {
+      "texto": "ni Gioacchini, con una lesión grave de rodilla que lo deja sin temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE/Infobae 4/12 (baja registrada del paquete): baja toda la temporada por una grave lesión de rodilla. No juega desde la jornada 5 (13/9)"
+    },
+    {
+      "texto": "Quadri volvió de titular ante el Eibar tras cinco partidos fuera",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 6/12: volvió directamente al once tras la conmoción «que le mantuvo apartado durante cinco partidos» (tres de Liga y dos de Copa); once de ESPN del Sabadell-Eibar: titular, 78 minutos"
+    },
+    {
+      "texto": "El Sabadell remata unas 14 veces por partido y saca más de seis córners, muy por encima de lo habitual en la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros 14,1 (alto), córners a favor 6,2 (muy alto). Temporada entera: 14,3 tiros (4.º; media de la liga 13,0) y 5,8 córners (3.º; media 4,8); en los diez últimos, 6,3 córners. Matiz: en tiros está por encima de la media, no muy por encima; en córners sí"
+    },
+    {
+      "texto": "Al Cádiz le tiran más de 15 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 15,6 tiros (estilo) y 15,2 (lectura, muy alto); 15,1 en los diez últimos. Con la temporada entera son 14,4 (4.º que más concede): el sentido no cambia"
+    },
+    {
+      "texto": "El Sabadell rondará los 12 o 13 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción apoyada en el dossier: tiros_visitante media 12,2 (modelo) y 13,0 (guion)"
+    },
+    {
+      "texto": "El Sabadell ha marcado cinco goles con 31 tiros a puerta en sus diez últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos, jornadas 8 a 17: goles 0-2-0-1-1-0-0-1-0-0 (5) y tiros a puerta 3-3-2-4-5-3-0-6-3-2 (31). Dossier: 0,5 goles y 3,1 tiros a puerta por partido en 10, eficacia 0,161"
+    },
+    {
+      "texto": "El Cádiz, con menos llegada, marcó 21 goles en sus 16 primeras jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada del paquete: Cádiz, goles 21-22 en 16 partidos; tiros 11,4 por 14,3 del Sabadell"
+    },
+    {
+      "texto": "Al Sabadell le rematan menos de 10 veces por partido y apenas cede tres o cuatro córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 9,4 tiros y 3,5 córners (temporada en la base de datos: 9,7 y 3,5; penúltimo de la liga en ambos)"
+    },
+    {
+      "texto": "El Cádiz, que ronda los 11 tiros, tendrá pocas ocasiones y necesitará acertar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido del Cádiz 11,4 (bajo); el resto es lectura"
+    },
+    {
+      "texto": "Si marca primero el Cádiz, gana siete de cada diez veces. Con ventaja suele echarse atrás y el Sabadell empata o remonta en un tercio de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Cádiz gana 7 de cada 10; el Sabadell empata o remonta en el 34 %; por delante, el Cádiz suele echarse atrás (21 % menos de peligro)"
+    },
+    {
+      "texto": "Si marca primero el Sabadell, gana seis de cada diez. El Cádiz aprieta cuando pierde y empata o remonta en el 36 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Sabadell gana 6 de cada 10; el Cádiz empata o remonta en el 36 % y aprieta cuando pierde (21 % más de peligro)"
+    },
+    {
+      "texto": "El modelo reparte el partido casi a partes iguales, con un 36 % para el Cádiz, un 31 % para el empate y un 33 % para el Sabadell",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 36 % / 31 % / 33 %"
+    },
+    {
+      "texto": "El 0-0 tiene un 13 %, más de lo normal, y el primer gol puede tardar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 13 %; en el 30 % de las simulaciones el primer gol no llega hasta la segunda parte. En Segunda acaba 0-0 el 8,8 % de los partidos esta temporada y el 10,4 % en toda la base de datos"
+    },
+    {
+      "texto": "Un descanso sin goles y con el Sabadell por delante en remates entraría en lo previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Lo que pase en Burgos. Una amarilla a Zárate, Damián Rodríguez o García Pascual los dejaría fuera el sábado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Los tres tienen 4 amarillas según laliga.com y EFE 6/12: la quinta acarrea un partido, el siguiente de Liga (Cádiz - Sabadell). Vale lo mismo para Borja Vázquez, que la frase no cita. A las 11:00 (hora peninsular) del 7/12 el partido de Burgos no se ha jugado"
+    },
+    {
+      "texto": "y el Cádiz tiene dos días menos para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Cádiz: Burgos el 7/12 (16:15) → 12/12, 5 días. Sabadell: Eibar el 5/12 (16:15) → 12/12, 7 días. El aviso del comprobador (10 días por 7) no cuenta el Burgos-Cádiz de hoy, que aún no está en los datos; el dossier sí da 5 y 7"
+    },
+    {
+      "texto": "Sin Urri pierde a uno de sus fijos",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos: Urri fue titular y jugó los 90 minutos en las 12 primeras jornadas; Mundo Deportivo 4/12 lo llama pilar del centro del campo. Matiz: llevaba cinco partidos fuera por un edema en la rodilla y ante el Eibar salió desde el banquillo"
+    },
+    {
+      "texto": "y Quadri acaba de volver casi sin entrenar",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 6/12: el técnico explicó que Quadri apenas había podido entrenar un rato con el grupo el día anterior"
+    },
+    {
+      "texto": "Un gol temprano abriría un partido pensado para pocos goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En cinco de los nueve partidos de Liga del Cádiz en su campo hubo tres goles o más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 1-2 Girona, 4-0 Leganés, 3-1 Ceuta, 1-2 Oviedo y 1-3 Córdoba; los otros cuatro (0-0, 1-1, 0-1, 0-1) se quedaron en dos o menos"
+    },
+    {
+      "texto": "Tesis 1 a 7 y sus confianzas (0,72 / 0,72 / 0,68 / 0,65 / 0,68 / 0,75 / 0,58)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades del modelo: tiros_visitante ≥10 73 %; corners_visitante ≥4 73 %; corners_local ≥6 32 % (≤5: 68 %); tiros_local ≥14 35 % (≤13: 65 %); goles_total ≥3 32 % (≤2: 68 %); goles_visitante ≥2 25 % (≤1: 75 %); ambos marcan 42 % (no: 58 %). Son predicciones: no llevan ningún dato de baja u once"
+    }
+  ],
+  "resumen": "Segunda vuelta: 39 afirmaciones comprobadas, 35 ok y 4 de lectura; ninguna falsa ni sin fuente. El texto coincide con el de la primera vuelta salvo la frase «Bonaldo es duda.», que ya no está. Los tres apercibidos citados los confirman LaLiga y EFE (hay un cuarto que la previa no cita, Borja Vázquez; Arribas no lo está) y el descanso de 5 días por 7 es correcto: el aviso del comprobador no cuenta el partido de hoy en Burgos.",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "clase": "previa",
+  "huella": "032285e6df4678fcca6febcfcc1721196a8c335d0540cbfbd2437012f60a61e6",
+  "hecha": "2026-12-07T11:07:24.094161+00:00"
+}

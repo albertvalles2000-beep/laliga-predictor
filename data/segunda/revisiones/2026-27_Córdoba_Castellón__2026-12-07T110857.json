@@ -1,0 +1,249 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón tendrá más balón, algo poco habitual para un Córdoba acostumbrado a mandar con la pelota",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato de apoyo cuadra: el Córdoba promedia un 54,7 % de posesión (tercero de Segunda) y el dossier espera ~44 %"
+    },
+    {
+      "texto": "Se cruzan uno de los ataques que más rematan de Segunda y la defensa que menos concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de la temporada: el Córdoba es el que más remata (15,9 por partido; dossier 16,6, «muy alto») y el Castellón el que menos remates concede (8,7; dossier 8,1, «muy bajo») y el menos goleado (5)"
+    },
+    {
+      "texto": "Si marca primero el Castellón, tendrá mucho ganado. Si se adelanta el Córdoba, el Castellón empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Castellón gana 6 de cada 10 si marca primero; empata o remonta el 45 % si se adelanta el Córdoba"
+    },
+    {
+      "texto": "El Córdoba pelea por entrar en el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 8.º con 26 puntos, 6.º Mallorca 28; EFE 6/12: a un puesto de la fase de ascenso"
+    },
+    {
+      "texto": "Antes de recibir a Las Palmas este lunes 7",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Mon 07/12 18:30 Córdoba - Las Palmas"
+    },
+    {
+      "texto": "llevaba siete jornadas sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última derrota en Liga el 10/10 en Elda; después Leganés G, Eibar G, Celta B E, Ceuta G, Mallorca E, Oviedo G, Cádiz G. EFE y AS 6-7/12 dicen lo mismo"
+    },
+    {
+      "texto": "sumaba 26 puntos, con 31 goles a favor y 26 en contra en 16 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial y calculada: 26 pts en 16, goles 31-26"
+    },
+    {
+      "texto": "Ania recupera a Carracedo, Álex Martín y Diarra",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 6/12, rueda de prensa de Ania: «recuperamos a Carracedo, Diarra y Álex Martín» (https://as.com/futbol/segunda/ania-no-se-han-notado-las-bajas-f202612-n/); AS 7/12: Carracedo «está apto»"
+    },
+    {
+      "texto": "No están Adilson ni Jacobo Martí, lesionados de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 6/12, Ania: «salvo Jacobo, Fomeyem y Adilson todos están disponibles»; de Adilson, «después de Navidades veremos cómo está». Bajas registradas con fuente (EFE 6/12). Fondo Segunda: Jacobo Martí, cruzado y menisco, hasta mayo"
+    },
+    {
+      "texto": "Tasende cumple este lunes su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "RFEF, Comité de Disciplina 01/12/2026, jornada 16: Dani Tasende, 1 partido por acumulación de amonestaciones (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J16.pdf); EFE 1/12 y 6/12; AS 7/12 «el sancionado Tasende»"
+    },
+    {
+      "texto": "Cuatro jugadores, entre ellos Diego Bri y Budesca, están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (https://www.laliga.com/clubes/cordoba-cf/estadisticas): con 4 amarillas están Diego Bri, Budesca, Juan Gutiérrez y Álex Martín, y nadie más. Carracedo tiene 5 y ya fue sancionado por acumulación (RFEF, Comité de Disciplina 25/11/2026, jornada 15, https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf). Las actas de la RFEF de las jornadas 1-16 coinciden (falta la de la jornada 8, cubierta con el total de LaLiga). Ojo: los cuatro juegan hoy contra Las Palmas"
+    },
+    {
+      "texto": "El Castellón está en puestos de ascenso directo, con 37 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 2.º con 37 puntos en 16 partidos"
+    },
+    {
+      "texto": "el miércoles 9 recibe al Eibar en su partido aplazado, con el liderato a tiro",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Wed 09/12 Castellón - Eibar; Mundo Deportivo 6/12: aplazado del 6 de noviembre, «podría ponerse de líder este miércoles» (Almería 38, Castellón 37)"
+    },
+    {
+      "texto": "Llega a ese día sin perder en Liga desde el 11 de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última derrota el 11/10 en Andorra (1-0); desde entonces 5 victorias y 2 empates en Liga"
+    },
+    {
+      "texto": "con cinco goles encajados en 16 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 28-5 en 16; EFE 5/12 y Mundo Deportivo 6/12"
+    },
+    {
+      "texto": "El domingo ganó 2-0 al Almería con dos goles en la segunda parte y lo dejó en tres remates",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) 2-0, goles en el 67' (Gala) y el 75' (Camara); base de datos del partido: 3 remates del Almería, 2 a puerta"
+    },
+    {
+      "texto": "Fuera de casa ha ganado seis de sus nueve partidos de Liga y ha encajado cuatro goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de la temporada: fuera 6 G, 2 E, 1 P en 9 partidos (20 puntos), 4 goles en contra (Celta B, Girona, Andorra, Burgos)"
+    },
+    {
+      "texto": "Pablo Santiago es duda por problemas musculares",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "EFE 5/12 (https://www.infobae.com/espana/agencias/2026/12/05/castellon-almeria-duelo-en-la-cima-de-laliga-hypermotion-en-castalia/): problemas musculares, baja ante el Almería; no jugó el 6/12 (ESPN). Sin parte ni plazo posterior y aún no hay lista para el Eibar ni para Córdoba: conviene volver a mirarlo cuando salga la del miércoles"
+    },
+    {
+      "texto": "Orozco está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "LaLiga (estadísticas del Castellón, https://www.laliga.com/clubes/cd-castellon/estadisticas): Maty Orozco, 4 amarillas. RFEF: amonestado en las jornadas 5, 10 y 11; la roja de la jornada 12 fue directa y no cuenta para el ciclo; cuarta ante el Almería el 6/12 (El Gol Digital). Ojo: juega el miércoles contra el Eibar"
+    },
+    {
+      "texto": "El Córdoba ha ganado tres de los cuatro últimos duelos de Liga entre ambos y empató el otro",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 2-2 (10/11/2024), 1-2 (19/01/2025), 2-1 (05/09/2025), 1-2 (02/05/2026)"
+    },
+    {
+      "texto": "El Córdoba promedia un 55 % de posesión y el Castellón, un 60 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: 55 % y 60 %; medias de la temporada en la base de datos: 54,7 % y 60,8 %"
+    },
+    {
+      "texto": "Uno de los dos tendrá que jugar sin él y lo normal es que sea el local, por debajo del 45 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Córdoba ~44 % (guion) y 42,2 % (modelo)"
+    },
+    {
+      "texto": "Antes de recibir a Las Palmas, Ania dijo que quiere que el rival tenga el balón lo menos posible",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 6/12, rueda de prensa previa a Las Palmas (https://as.com/futbol/segunda/ania-no-se-han-notado-las-bajas-f202612-n/): «El balón para ellos es importante y lo que queremos es que lo tengan lo menos posible»; EFE 6/12 lo recoge igual"
+    },
+    {
+      "texto": "El Córdoba tira 16,6 veces por partido y el Castellón concede 8,1",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos (últimos partidos): 16,6 y 8,1; en toda la temporada, 15,9 y 8,7, mismo sentido"
+    },
+    {
+      "texto": "Se esperan unos 12 o 13 remates por bando",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 12,5 y 12,6 (modelo), 12,8 y 12,2 (guion)"
+    },
+    {
+      "texto": "el Córdoba saca 7 córners por partido y el Castellón concede 3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor del Córdoba 7,1 (últimos partidos; 6,4 en toda la temporada) y córners que concede el Castellón 3,0"
+    },
+    {
+      "texto": "Percan remata 2,9 veces por 90 minutos y Camara, 2,8. Los dos marcan 0,41 goles por 90",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Percan 2,9 tiros/90 y 0,41 goles/90; Camara 2,8 y 0,41"
+    },
+    {
+      "texto": "Enfrente de Percan estará Matthys, el portero menos goleado de la categoría",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Matthys ha jugado los 16 partidos de Liga completos y ha encajado 5 goles (base de datos; LaLiga: 1440 minutos); Mundo Deportivo 6/12: «el portero menos goleado de la categoría». Aún no hay once oficial"
+    },
+    {
+      "texto": "Si marca primero el Castellón, que tiene un 52 % de opciones de hacerlo, gana seis de cada diez veces. Con ventaja baja el ritmo y el Córdoba empata o remonta en más de un tercio de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 52 %, gana 6 de cada 10, genera un 29 % menos de peligro por delante, el Córdoba empata o remonta el 36 %"
+    },
+    {
+      "texto": "Si se adelanta el Córdoba, no está hecho. El Castellón empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 45 %"
+    },
+    {
+      "texto": "El 0-0 es poco probable, un 6 %, pero el primer gol puede tardar. Una de cada cuatro veces no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 26 % de las simulaciones el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Una señal para el descanso. Si el Córdoba suma cuatro córners o más, habrá conseguido jugar en campo rival. Si no pasa de cinco remates, el Castellón estará imponiendo su partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Juega contra el Eibar cuatro días antes, su tercer partido en ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Almería, 09/12 Eibar, 13/12 Córdoba"
+    },
+    {
+      "texto": "Si Pablo Hernández reparte minutos, el once de Córdoba puede cambiar",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Pablo Hernández entrena al Castellón: Mundo Deportivo 6/12, EFE 5/12 y RFEF (amonestado como entrenador en la jornada 9). El resto es lectura"
+    },
+    {
+      "texto": "Ania (entrenador del Córdoba)",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 6/12 y 7/12, EFE 6/12: Iván Ania dio la rueda de prensa previa a Las Palmas; RFEF jornada 14 lo cita como entrenador del Córdoba"
+    },
+    {
+      "texto": "Contra el Almería, otro equipo de posesión, tuvo el 59 % y remató 21 veces, aunque perdió 0-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 12/09 Córdoba 0-2 Almería, posesión 59,3 %, 21 remates del Córdoba. El Almería promedia un 53 % de posesión, cuarto de Segunda"
+    },
+    {
+      "texto": "Los partidos del Córdoba promedian más de tres goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 31 a favor y 26 en contra en 16 partidos, 3,6 por partido"
+    },
+    {
+      "texto": "Tesis 1: El Córdoba no pasará del 48 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción, ya sin declaración atribuida; el dato de apoyo cuadra: posesión esperada del Córdoba 42,2 % (modelo) y ~44 % (guion)"
+    },
+    {
+      "texto": "Tesis 5: Percan rematará al menos dos veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Predicción; el dato de apoyo cuadra: Percan, 2,9 tiros por 90 minutos (dossier)"
+    },
+    {
+      "texto": "Tesis 2, 3, 4, 6, 7 y 8 (remates, córners y goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones sin más hecho de apoyo que los números del modelo, que cuadran con el dossier"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 6b35ffd59b0c): 40 afirmaciones comprobadas, ninguna falsa ni sin fuente. Las tres frases cambiadas (cuatro apercibidos, la frase de Ania situada antes de Las Palmas y la tesis 1 sin coletilla) están bien y el resto del texto es idéntico al ya comprobado.",
+  "match_id": "2026-27_Córdoba_Castellón",
+  "clase": "previa",
+  "huella": "6b35ffd59b0c8615e6e99688aa61f1fcd21ee880d9b085c1e8cc37bb3fbdf3e7",
+  "hecha": "2026-12-07T11:08:57.389662+00:00"
+}

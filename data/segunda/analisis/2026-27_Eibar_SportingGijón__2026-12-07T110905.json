@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Eibar llevará el peso en Ipurua, donde no pierde en Liga desde la primera jornada, ante un Sporting que encadena tres partidos de Liga sin marcar. El local rematará más. El visitante llega con la semana limpia y es de los que menos remates concede. Si marca primero el Eibar, tiene mucho ganado. Si lo hace el Sporting, se echará atrás y el Eibar tendrá que remontar con las piernas cargadas.\n\n## La actualidad\nEl Eibar empieza la semana con 28 puntos y en la pelea por el playoff. El miércoles 9 visita al Castellón en un partido aplazado, así que recibirá al Sporting con tres partidos en ocho días. El día 5 empató 0-0 en Sabadell, replegado buena parte de la tarde y con siete remates. El Eibar suma siete partidos de Liga sin perder en casa, el último un 3-0 al Burgos. Juan Bernat es duda. Arbilla va a Castellón a una amarilla de la suspensión.\n\nEl Sporting tiene 24 puntos y lleva cinco jornadas de Liga sin ganar, con tres derrotas. No marca en Liga desde el 14 de noviembre. El día 6 empató 0-0 con el Granada después de rematar 19 veces y sacar nueve córners, y acabó con Larcamón expulsado. Hugo Guillamón, que vio la roja directa en el descuento, es duda a la espera de sanción. También lo son Gelabert, Gularte, Ferrari y Casas, que se perdieron ese partido. Gaspar Campos está a una amarilla de la suspensión.\n\n## Dónde se decide\n- **El remate del Eibar contra un área bien cerrada.** El Eibar rondará los 14 remates. El Sporting concede algo más de 11 por partido, de lo más bajo de la categoría.\n- **La pólvora del Sporting.** Suma 16 goles en 17 jornadas. Otero remata más de dos veces por 90 minutos y solo ha marcado un gol en Liga. Ocasiones tendrá, porque al Eibar le rematan más de 14 veces por partido.\n- **Las piernas.** El Eibar vuelve de Castellón con tres días y medio de margen. El Sporting no juega entre semana.\n\n## Cómo puede ir\nEl modelo da al Eibar un 52 % de opciones de ganar.\n- **Si marca primero el Eibar**, lo que pasa en seis de cada diez casos, gana siete de cada diez veces. El Sporting aprieta cuando pierde y empata o remonta algo más de una de cada cuatro.\n- **Si marca primero el Sporting**, se echará atrás y generará menos. El Eibar empata o remonta en el 57 % de los casos.\n- El primer gol puede tardar. En una de cada cuatro simulaciones no llega hasta la segunda parte. Un Eibar con pocos remates al descanso sería señal de cansancio.\n\n## Dónde puede fallar\n- **Las rotaciones.** Aranbarri repitió nueve titulares entre el Burgos y Sabadell y ahora encadena Castellón y Sporting en cuatro días. Un once con muchos cambios bajaría el volumen local.\n- **Lo que pase en Castellón.** Una amarilla a Arbilla o un golpe a un titular cambiarían la defensa del Eibar.\n- **Un gol temprano del Sporting.** Rompería su sequía y le dejaría el partido como le gusta, replegado y con el rival obligado a atacar.\n",
+  "tesis": [
+    {
+      "texto": "El Eibar tendrá al menos el 49 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.8,
+      "p_modelo": 0.8018
+    },
+    {
+      "texto": "El Eibar rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.76,
+      "p_modelo": 0.762
+    },
+    {
+      "texto": "El Sporting rematará al menos 9 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.76,
+      "p_modelo": 0.7573
+    },
+    {
+      "texto": "El Eibar tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.87,
+      "p_modelo": 0.8723
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos equipos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.74,
+      "p_modelo": 0.7416
+    },
+    {
+      "texto": "El Eibar marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8248
+    },
+    {
+      "texto": "El Sporting marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.7,
+      "p_modelo": 0.6962
+    },
+    {
+      "texto": "El Sporting verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.84,
+      "p_modelo": 0.8399
+    }
+  ],
+  "revision": "eb4c90c61d06a61523948d60103467852bc95427195bfa6a29a2c912f50c14fc",
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "created_at": "2026-12-07T11:09:05.648843+00:00",
+  "sha256": "fd2365d83fd936f63687d645249120f17a9a304980c97f5e64651fde10174bed"
+}
