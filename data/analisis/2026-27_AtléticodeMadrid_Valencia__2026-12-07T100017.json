@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Atlético tendrá el balón, por encima del 60 %, y jugará casi todo el partido en campo del Valencia. Rematará unas veinte veces, muchas desde lejos, contra un equipo que se encierra y vive de su portero. El Valencia apenas tirará y esperará una contra o un error. Si marca primero el Atlético, el partido queda casi resuelto; si se adelanta el Valencia, se cerrará todavía más y al Atlético le esperará un asedio largo.\n\n## La actualidad\nEl Atlético llega con dos derrotas seguidas en Liga, el 2-1 del Camp Nou y el 5-6 del domingo ante el Betis en el Metropolitano. Simeone achacó los seis goles al desorden del equipo y prometió corregirlo. Sigue en puestos de Champions, con 34 puntos. El miércoles 9 visita al PSV en la Champions, y ante el Betis ya dejó en el banquillo a Julián Álvarez, Grimaldo y Koke. No está Lookman, con un esguince de rodilla. Cuti Romero entró en la lista ante el Betis después de nueve partidos fuera, aunque no llegó a jugar. Baena está a una amarilla de la suspensión.\n\nEl Valencia ganó 0-3 en Getafe el domingo después de rematar una sola vez en toda la primera parte. Marcó los tres goles en trece minutos, un penalti de Pepelu y dos contras de Danjuma. Ha ganado sus tres últimas salidas de Liga sin encajar un gol, y sus cuatro victorias en esta Liga han llegado fuera de Mestalla. Suma 16 puntos. Guido Rodríguez ya está disponible después de su partido de castigo. Dieng se lesionó en los isquiotibiales en la Copa, no fue a Getafe y está pendiente de pruebas. Jesús Vázquez es duda. Otorbi vuelve de un problema muscular y, según dijo Aguirre antes de Getafe, todavía no está para noventa minutos. Pepelu y Maffeo están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **La presión del Atlético contra la salida del Valencia.** El Atlético hace el 80 % de sus faltas en campo rival. El Valencia acierta el 79 % de sus pases, de lo más bajo de la liga.\n- **El área.** Solo el 58 % de los tiros del Atlético sale de dentro del área. El Valencia concede casi 16 remates por partido, pero de poco valor, 0,10 goles esperados por tiro.\n- **Los córners.** El Atlético saca 5,8 por partido y el Valencia concede 5,7. Se le esperan casi ocho, cuando lo habitual para un local son 5,5.\n\n## Cómo puede ir\nEl modelo da un 72 % al Atlético, un 17 % al empate y un 11 % al Valencia. Más de 2,5 goles, un 58 %; que marquen los dos, un 49 %.\n- **Marca primero el Atlético (76 %).** Gana 9 de cada 10 veces que se adelanta. Con ventaja baja el ritmo y genera un 22 % menos de peligro.\n- **Marca primero el Valencia (20 %).** Se echa atrás y su peligro cae un 31 %. El Atlético empata o remonta en el 73 % de los casos.\n- **El 0-0 es raro (4 %).** El primer gol suele llegar pronto, antes del minuto 30 en seis de cada diez casos.\n- **Qué vigilar.** Tres córners o más del Atlético al descanso, cuántas faltas hace en campo del Valencia y cuántos de sus tiros salen de fuera del área.\n\n## Dónde puede fallar\n- **Eindhoven.** El once dependerá de lo que gaste el Atlético el miércoles. Con muchos cambios pierde remate y precisión.\n- **La defensa del Atlético.** Ha encajado diez goles en sus tres últimos partidos de Liga. El Betis lo castigó cada vez que lo encontró desordenado, y a la contra es como el Valencia ha ganado fuera.\n- **La contra del Valencia.** Javi Guerra lanzó dos veces a Danjuma en Getafe. El Valencia saca 0,8 remates al contraataque por partido, un registro alto, y le basta con muy poco.\n- **Dimitrievski.** El Valencia ha encajado 5,3 goles menos de los que valían las ocasiones que concedió. Si el portero repite, el Atlético puede necesitar muchos tiros para un gol.",
+  "tesis": [
+    {
+      "texto": "El Atlético tendrá al menos el 57 % de la posesión, aunque con ventaja en el marcador cede metros",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 57,
+      "confianza": 0.75,
+      "p_modelo": 0.7879
+    },
+    {
+      "texto": "El Atlético rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.84,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Valencia rematará a balón parado como mucho una vez",
+      "stat": "tiros_balon_parado_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Valencia no pasará de 11 remates",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 11,
+      "confianza": 0.74,
+      "p_modelo": 0.739
+    },
+    {
+      "texto": "El Atlético sacará al menos seis córners, aunque con ventaja en el marcador baja el ritmo y puede rotar tras la Champions",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.75,
+      "p_modelo": 0.7758
+    },
+    {
+      "texto": "El Valencia marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": 0.8316
+    }
+  ],
+  "revision": "c9979ff3eb0116f40e3e04e224faea2814f3c0a8888be1b70477b0a2f9a14537",
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "created_at": "2026-12-07T10:00:17.575662+00:00",
+  "sha256": "321913a441bfecd32608773f3fe8c71419c4196cdbe1b1ef6f60e46941d51683"
+}
