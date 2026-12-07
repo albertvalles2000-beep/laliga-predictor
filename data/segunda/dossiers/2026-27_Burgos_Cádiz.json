@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.5679921912645322,
-   0.22546047868999675,
-   0.20654733004547124
+   0.5067543201235784,
+   0.2556061707605935,
+   0.23763950911582807
   ],
-  "mas_2_5": 0.5686889117118682,
-  "ambos_marcan": 0.5753582062168023,
+  "mas_2_5": 0.47420684351996417,
+  "ambos_marcan": 0.5203947206258552,
   "corners_esperados": [
-   6.158544213814067,
-   4.041608382265689
+   6.436203626805717,
+   4.002404913934535
   ],
   "tarjetas_esperadas": [
-   2.620747255498615,
-   2.7517519624845654
+   2.5579784260719443,
+   2.9336589227668726
   ],
-  "faltas_esperadas_total": 26.391632112439197,
+  "faltas_esperadas_total": 26.717871647509902,
   "tiros_esperados": [
-   15.634862159866213,
-   11.638433603754871
+   15.491818485561451,
+   11.575027472862516
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5690332945624772,
-   0.23882473456776765,
-   0.1921419708697553
+   0.5722798509644489,
+   0.23744567221554663,
+   0.1902744768200045
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.77,
+   3.41,
+   4.17
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 2.01,
+  "linea_handicap_asiatico": -0.5,
+  "movimiento": {
+   "desde": "2026-12-04T16:39",
+   "hasta": "2026-12-07T08:49",
+   "cuota_local": [
+    1.77,
+    1.77
+   ],
+   "cuota_empate": [
+    3.41,
+    3.41
+   ],
+   "cuota_visitante": [
+    4.17,
+    4.17
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Burgos": [
@@ -77,8 +93,8 @@
    0.3212142785789638
   ],
   "posicion": [
-   6.0,
-   19.0
+   7.0,
+   20.0
   ],
   "puntos_por_partido": [
    1.6875,
@@ -111,15 +127,15 @@
  },
  "motivacion": {
   "Burgos": {
-   "puntos_sobre_ascenso_directo": -7.0,
-   "puntos_sobre_playoff": 0.0,
-   "puntos_sobre_descenso": 13.0,
+   "puntos_sobre_ascenso_directo": -10.0,
+   "puntos_sobre_playoff": -1.0,
+   "puntos_sobre_descenso": 12.0,
    "jornadas_restantes": 26.0
   },
   "Cádiz": {
-   "puntos_sobre_ascenso_directo": -20.0,
-   "puntos_sobre_playoff": -13.0,
-   "puntos_sobre_descenso": 0.0,
+   "puntos_sobre_ascenso_directo": -23.0,
+   "puntos_sobre_playoff": -14.0,
+   "puntos_sobre_descenso": -1.0,
    "jornadas_restantes": 26.0
   }
  },
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 683.54639066488,
  "clima": {
-  "temperatura": 8.8,
+  "temperatura": 9.7,
   "lluvia_mm": 0.0,
-  "viento_kmh": 5.1
+  "viento_kmh": 4.0
  },
  "estilo": {
   "Burgos": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.032,
-  "totalPasses": 298.665,
-  "pass_acc": 0.802,
+  "possessionPct": 49.002,
+  "totalPasses": 298.229,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.67,
-  "totalClearance": 15.427,
+  "totalTackles": 11.678,
+  "totalClearance": 15.792,
   "interceptions": null,
-  "foulsCommitted": 13.414,
-  "wonCorners": 4.703,
-  "totalShots": 12.506,
-  "offsides": 1.471
+  "foulsCommitted": 13.579,
+  "wonCorners": 4.762,
+  "totalShots": 12.323,
+  "offsides": 1.461
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -277,7 +293,7 @@
     "grupo": "MED",
     "banda": "C",
     "minutos_ponderados": 3113,
-    "foulsCommitted": 1.714,
+    "foulsCommitted": 1.715,
     "foulsSuffered": 1.459,
     "yellowCards": 0.194,
     "totalShots": 0.555,
@@ -305,13 +321,13 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 1987,
-    "foulsCommitted": 1.096,
+    "foulsCommitted": 1.097,
     "foulsSuffered": 0.572,
     "yellowCards": 0.162,
     "totalShots": 2.04,
     "shotsOnTarget": 0.68,
     "totalGoals": 0.146,
-    "goalAssists": 0.151
+    "goalAssists": 0.15
    },
    {
     "jugador": "Álex Lizancos",
@@ -320,9 +336,9 @@
     "banda": "R",
     "minutos_ponderados": 2746,
     "foulsCommitted": 1.27,
-    "foulsSuffered": 1.616,
+    "foulsSuffered": 1.617,
     "yellowCards": 0.237,
-    "totalShots": 0.993,
+    "totalShots": 0.994,
     "shotsOnTarget": 0.243,
     "totalGoals": 0.027,
     "goalAssists": 0.081
@@ -333,12 +349,12 @@
     "grupo": "DEL",
     "banda": "C",
     "minutos_ponderados": 2759,
-    "foulsCommitted": 0.773,
+    "foulsCommitted": 0.774,
     "foulsSuffered": 0.919,
     "yellowCards": 0.099,
     "totalShots": 2.891,
     "shotsOnTarget": 1.219,
-    "totalGoals": 0.454,
+    "totalGoals": 0.453,
     "goalAssists": 0.08
    },
    {
@@ -361,11 +377,11 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 820,
-    "foulsCommitted": 1.853,
+    "foulsCommitted": 1.854,
     "foulsSuffered": 1.142,
     "yellowCards": 0.453,
     "totalShots": 1.321,
-    "shotsOnTarget": 0.264,
+    "shotsOnTarget": 0.263,
     "totalGoals": 0.037,
     "goalAssists": 0.033
    },
@@ -434,9 +450,9 @@
     "banda": "R",
     "minutos_ponderados": 720,
     "foulsCommitted": 2.617,
-    "foulsSuffered": 2.211,
+    "foulsSuffered": 2.212,
     "yellowCards": 0.295,
-    "totalShots": 1.929,
+    "totalShots": 1.93,
     "shotsOnTarget": 0.473,
     "totalGoals": 0.236,
     "goalAssists": 0.086
@@ -462,7 +478,7 @@
     "banda": "L",
     "minutos_ponderados": 1789,
     "foulsCommitted": 1.369,
-    "foulsSuffered": 0.457,
+    "foulsSuffered": 0.458,
     "yellowCards": 0.307,
     "totalShots": 0.589,
     "shotsOnTarget": 0.197,
@@ -478,7 +494,7 @@
     "foulsCommitted": 1.532,
     "foulsSuffered": 1.875,
     "yellowCards": 0.23,
-    "totalShots": 2.337,
+    "totalShots": 2.336,
     "shotsOnTarget": 0.853,
     "totalGoals": 0.153,
     "goalAssists": 0.164
@@ -505,7 +521,7 @@
     "minutos_ponderados": 429,
     "foulsCommitted": 0.948,
     "foulsSuffered": 1.414,
-    "yellowCards": 0.215,
+    "yellowCards": 0.214,
     "totalShots": 0.672,
     "shotsOnTarget": 0.169,
     "totalGoals": 0.018,
@@ -532,7 +548,7 @@
     "banda": "C",
     "minutos_ponderados": 514,
     "foulsCommitted": 1.037,
-    "foulsSuffered": 0.566,
+    "foulsSuffered": 0.567,
     "yellowCards": 0.201,
     "totalShots": 0.431,
     "shotsOnTarget": 0.064,
@@ -556,13 +572,13 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 1987,
-     "foulsCommitted": 1.096,
+     "foulsCommitted": 1.097,
      "foulsSuffered": 0.572,
      "yellowCards": 0.162,
      "totalShots": 2.04,
      "shotsOnTarget": 0.68,
      "totalGoals": 0.146,
-     "goalAssists": 0.151
+     "goalAssists": 0.15
     },
     {
      "jugador": "Pablo Galdames",
@@ -570,11 +586,11 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 820,
-     "foulsCommitted": 1.853,
+     "foulsCommitted": 1.854,
      "foulsSuffered": 1.142,
      "yellowCards": 0.453,
      "totalShots": 1.321,
-     "shotsOnTarget": 0.264,
+     "shotsOnTarget": 0.263,
      "totalGoals": 0.037,
      "goalAssists": 0.033
     }
@@ -601,15 +617,15 @@
      "banda": "R",
      "minutos_ponderados": 720,
      "foulsCommitted": 2.617,
-     "foulsSuffered": 2.211,
+     "foulsSuffered": 2.212,
      "yellowCards": 0.295,
-     "totalShots": 1.929,
+     "totalShots": 1.93,
      "shotsOnTarget": 0.473,
      "totalGoals": 0.236,
      "goalAssists": 0.086
     }
    ],
-   "intensidad_faltas": 6.276,
+   "intensidad_faltas": 6.278,
    "riesgo_tarjeta": 0.741
   },
   {
@@ -639,9 +655,9 @@
      "banda": "R",
      "minutos_ponderados": 2746,
      "foulsCommitted": 1.27,
-     "foulsSuffered": 1.616,
+     "foulsSuffered": 1.617,
      "yellowCards": 0.237,
-     "totalShots": 0.993,
+     "totalShots": 0.994,
      "shotsOnTarget": 0.243,
      "totalGoals": 0.027,
      "goalAssists": 0.081
@@ -661,7 +677,7 @@
      "goalAssists": 0.062
     }
    ],
-   "intensidad_faltas": 4.198,
+   "intensidad_faltas": 4.199,
    "riesgo_tarjeta": 0.708
   },
   {
@@ -705,7 +721,7 @@
      "banda": "L",
      "minutos_ponderados": 1789,
      "foulsCommitted": 1.369,
-     "foulsSuffered": 0.457,
+     "foulsSuffered": 0.458,
      "yellowCards": 0.307,
      "totalShots": 0.589,
      "shotsOnTarget": 0.197,
@@ -720,14 +736,14 @@
      "minutos_ponderados": 429,
      "foulsCommitted": 0.948,
      "foulsSuffered": 1.414,
-     "yellowCards": 0.215,
+     "yellowCards": 0.214,
      "totalShots": 0.672,
      "shotsOnTarget": 0.169,
      "totalGoals": 0.018,
      "goalAssists": 0.023
     }
    ],
-   "intensidad_faltas": 3.612,
+   "intensidad_faltas": 3.613,
    "riesgo_tarjeta": 0.701
   },
   {
@@ -756,13 +772,13 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 1987,
-     "foulsCommitted": 1.096,
+     "foulsCommitted": 1.097,
      "foulsSuffered": 0.572,
      "yellowCards": 0.162,
      "totalShots": 2.04,
      "shotsOnTarget": 0.68,
      "totalGoals": 0.146,
-     "goalAssists": 0.151
+     "goalAssists": 0.15
     },
     {
      "jugador": "Pablo Galdames",
@@ -770,11 +786,11 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 820,
-     "foulsCommitted": 1.853,
+     "foulsCommitted": 1.854,
      "foulsSuffered": 1.142,
      "yellowCards": 0.453,
      "totalShots": 1.321,
-     "shotsOnTarget": 0.264,
+     "shotsOnTarget": 0.263,
      "totalGoals": 0.037,
      "goalAssists": 0.033
     },
@@ -793,7 +809,7 @@
      "goalAssists": 0.007
     }
    ],
-   "intensidad_faltas": 2.943,
+   "intensidad_faltas": 2.945,
    "riesgo_tarjeta": 0.593
   }
  ],
@@ -806,12 +822,12 @@
      "grupo": "DEL",
      "banda": "C",
      "minutos_ponderados": 2759,
-     "foulsCommitted": 0.773,
+     "foulsCommitted": 0.774,
      "foulsSuffered": 0.919,
      "yellowCards": 0.099,
      "totalShots": 2.891,
      "shotsOnTarget": 1.219,
-     "totalGoals": 0.454,
+     "totalGoals": 0.453,
      "goalAssists": 0.08
     },
     {
@@ -820,13 +836,13 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 1987,
-     "foulsCommitted": 1.096,
+     "foulsCommitted": 1.097,
      "foulsSuffered": 0.572,
      "yellowCards": 0.162,
      "totalShots": 2.04,
      "shotsOnTarget": 0.68,
      "totalGoals": 0.146,
-     "goalAssists": 0.151
+     "goalAssists": 0.15
     },
     {
      "jugador": "Curro",
@@ -851,9 +867,9 @@
      "banda": "R",
      "minutos_ponderados": 2746,
      "foulsCommitted": 1.27,
-     "foulsSuffered": 1.616,
+     "foulsSuffered": 1.617,
      "yellowCards": 0.237,
-     "totalShots": 0.993,
+     "totalShots": 0.994,
      "shotsOnTarget": 0.243,
      "totalGoals": 0.027,
      "goalAssists": 0.081
@@ -880,11 +896,11 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 820,
-     "foulsCommitted": 1.853,
+     "foulsCommitted": 1.854,
      "foulsSuffered": 1.142,
      "yellowCards": 0.453,
      "totalShots": 1.321,
-     "shotsOnTarget": 0.264,
+     "shotsOnTarget": 0.263,
      "totalGoals": 0.037,
      "goalAssists": 0.033
     },
@@ -957,7 +973,7 @@
      "foulsCommitted": 1.532,
      "foulsSuffered": 1.875,
      "yellowCards": 0.23,
-     "totalShots": 2.337,
+     "totalShots": 2.336,
      "shotsOnTarget": 0.853,
      "totalGoals": 0.153,
      "goalAssists": 0.164
@@ -971,9 +987,9 @@
      "banda": "R",
      "minutos_ponderados": 720,
      "foulsCommitted": 2.617,
-     "foulsSuffered": 2.211,
+     "foulsSuffered": 2.212,
      "yellowCards": 0.295,
-     "totalShots": 1.929,
+     "totalShots": 1.93,
      "shotsOnTarget": 0.473,
      "totalGoals": 0.236,
      "goalAssists": 0.086
@@ -987,7 +1003,7 @@
      "foulsCommitted": 1.532,
      "foulsSuffered": 1.875,
      "yellowCards": 0.23,
-     "totalShots": 2.337,
+     "totalShots": 2.336,
      "shotsOnTarget": 0.853,
      "totalGoals": 0.153,
      "goalAssists": 0.164
@@ -1029,7 +1045,7 @@
      "banda": "L",
      "minutos_ponderados": 1789,
      "foulsCommitted": 1.369,
-     "foulsSuffered": 0.457,
+     "foulsSuffered": 0.458,
      "yellowCards": 0.307,
      "totalShots": 0.589,
      "shotsOnTarget": 0.197,
@@ -1040,24 +1056,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.9 · ≥1: 84% · ≥2: 55% · ≥3: 28% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
-  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.6 · ≥11: 87% · ≥13: 74% · ≥15: 57% · ≥17: 40% · ≥19: 26% · ≥21: 15%",
-  "- tiros_visitante: media 11.6 · ≥9: 78% · ≥10: 68% · ≥11: 59% · ≥12: 48% · ≥13: 39% · ≥14: 30%",
-  "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%",
-  "- corners_local: media 6.2 · ≥4: 84% · ≥5: 71% · ≥6: 56% · ≥7: 42% · ≥8: 29% · ≥9: 19%",
-  "- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 23% · ≥7: 13%",
-  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%",
-  "- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 18%",
-  "- faltas_total: media 26.4 · ≥22: 83% · ≥24: 71% · ≥26: 56% · ≥28: 40% · ≥30: 27% · ≥32: 16%",
-  "- posesion_local: media 53.8 · ≥43: 93% · ≥48: 80% · ≥53: 57% · ≥58: 31% · ≥63: 13% · ≥68: 4%",
-  "- ambos_marcan: 58%",
-  "- resultado: 1 57% · X 23% · 2 21%"
+  "- goles_local: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%",
+  "- tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 38% · ≥14: 30%",
+  "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%",
+  "- corners_local: media 6.4 · ≥4: 86% · ≥5: 74% · ≥6: 60% · ≥7: 46% · ≥8: 33% · ≥9: 22%",
+  "- corners_visitante: media 4.0 · ≥2: 89% · ≥3: 74% · ≥4: 55% · ≥5: 37% · ≥6: 23% · ≥7: 13%",
+  "- corners_total: media 10.4 · ≥8: 79% · ≥9: 69% · ≥10: 58% · ≥11: 47% · ≥12: 36% · ≥13: 27%",
+  "- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
+  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
+  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%",
+  "- posesion_local: media 54.6 · ≥44: 93% · ≥49: 79% · ≥54: 56% · ≥59: 31% · ≥64: 12% · ≥69: 3%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 51% · X 26% · 2 24%"
  ],
  "sanciones": {
   "Burgos": {
@@ -1122,10 +1138,18 @@
   "2024-12-19 Cádiz 1-1 Burgos",
   "2025-04-19 Burgos 2-2 Cádiz",
   "2025-10-20 Cádiz 1-3 Burgos",
-  "2026-02-14 Burgos 1-1 Cádiz"
+  "2026-02-14 Burgos 1-1 Cádiz",
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
  ],
  "noticias": {
   "Burgos": [
+   {
+    "fecha": "2026-12-07",
+    "titular": "Un Burgos en crisis prueba la recuperación gaditana",
+    "señales": [
+     "crisis"
+    ]
+   },
    {
     "fecha": "2026-12-04",
     "titular": "El Real Ávila tumba al Getafe y el Zaragoza le endosa una manita al Burgos en la Copa",
@@ -1138,6 +1162,11 @@
    }
   ],
   "Cádiz": [
+   {
+    "fecha": "2026-12-05",
+    "titular": "Quique Pina deberá pagar cinco millones por invadir las competencias de Manuel Vizcaíno en el Cádiz",
+    "señales": []
+   },
    {
     "fecha": "2026-12-03",
     "titular": "De José González a Raúl Martínez: los 10 debutantes más jóvenes de la historia del Cádiz",
@@ -1157,14 +1186,86 @@
     "fecha": "2026-11-30",
     "titular": "El Cádiz piensa en Juan Carlos Cordero",
     "señales": []
-   },
-   {
-    "fecha": "2026-11-29",
-    "titular": "Cádiz - Córdoba: horario, dónde ver hoy en TV y canal del partido de LaLiga Hypermotion",
-    "señales": []
    }
   ]
  },
- "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 12,3 (medio)\n- **Defensa organizada**: tiros que concede 12,2 (bajo)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Cádiz (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~53 %; tiros esperados Burgos 15,7 · Cádiz 10,7.\n- Marca primero el Burgos (65 %): Lo normal es que lo cierre: el Burgos gana 8 de cada 10 veces que se adelanta. Por delante, el Burgos suele echarse atrás y genera un 27 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Cádiz (31 %): Ni con el gol a favor sería favorito: el Burgos empata o remonta en el 61 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 31 % menos de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 6,1 · ≥4: 79 % · ≥6: 52 % · ≥8: 29 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %\n- Cádiz: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 58 % · ≥12: 39 %"
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 12,7 (medio)\n- **Defensa organizada**: tiros que concede 13,4 (alto)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,4 (bajo)\n- **Defensa organizada**: tiros que concede 15,2 (muy alto)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Cádiz (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~53 %; tiros esperados Burgos 15,7 · Cádiz 11,2.\n- Marca primero el Burgos (61 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 26 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Cádiz (33 %): Ni así está hecho: el Burgos empata o remonta casi la mitad de las veces (53 %). Por delante, el Cádiz suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 6,2 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 15,7 · ≥13: 70 % · ≥15: 55 % · ≥17: 41 %\n- Cádiz: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 11,2 · ≥9: 71 % · ≥11: 52 % · ≥13: 35 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Burgos": [
+    {
+     "equipo": "Burgos",
+     "jugador": "Ignasi Vilarrasa",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
+     "motivo": "Sancionado"
+    },
+    {
+     "equipo": "Burgos",
+     "jugador": "David González",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
+     "motivo": "Lesionado"
+    }
+   ],
+   "Cádiz": [
+    {
+     "equipo": "Cádiz",
+     "jugador": "Iuri Tabatadze",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Cádiz",
+     "jugador": "Cristian Gutiérrez",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
+     "motivo": "Lesionado"
+    }
+   ]
+  },
+  "prensa": {
+   "Burgos": [
+    {
+     "fecha": "2026-12-07T01:44",
+     "medio": "AS",
+     "titular": "Un Burgos en crisis prueba la recuperación gaditana",
+     "enlace": "https://as.com/futbol/segunda/un-burgos-en-crisis-prueba-la-recuperacion-gaditana-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-05T12:39",
+     "medio": "AS",
+     "titular": "Borja Jiménez: “Tenemos la confianza de los dos últimos partidos fuera de casa”",
+     "enlace": "https://as.com/futbol/segunda/borja-jimenez-tenemos-la-confianza-de-los-dos-ultimos-partidos-fuera-de-casa-f202612-n/"
+    }
+   ],
+   "Cádiz": [
+    {
+     "fecha": "2026-12-07T01:44",
+     "medio": "AS",
+     "titular": "Un Burgos en crisis prueba la recuperación gaditana",
+     "enlace": "https://as.com/futbol/segunda/un-burgos-en-crisis-prueba-la-recuperacion-gaditana-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-05T12:39",
+     "medio": "AS",
+     "titular": "Borja Jiménez: “Tenemos la confianza de los dos últimos partidos fuera de casa”",
+     "enlace": "https://as.com/futbol/segunda/borja-jimenez-tenemos-la-confianza-de-los-dos-ultimos-partidos-fuera-de-casa-f202612-n/"
+    }
+   ]
+  }
+ }
 }

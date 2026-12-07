@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.4290129471323954,
-   0.23709003715787763,
-   0.3338970157097271
+   0.5377330889540378,
+   0.214378889561189,
+   0.24788802148477307
   ],
-  "mas_2_5": 0.6169232361683654,
-  "ambos_marcan": 0.6494991455074651,
+  "mas_2_5": 0.6658942073350612,
+  "ambos_marcan": 0.664765184171139,
   "corners_esperados": [
-   5.520366756064772,
-   4.176527740600159
+   5.582284911984355,
+   4.216229433630816
   ],
   "tarjetas_esperadas": [
-   3.425213290273472,
-   2.910000753983031
+   3.359459006308497,
+   2.909729614672252
   ],
-  "faltas_esperadas_total": 26.908507963692035,
+  "faltas_esperadas_total": 26.829723287680203,
   "tiros_esperados": [
-   16.47820372701925,
-   11.228277025205479
+   16.65165235052061,
+   11.0963174087233
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.453611279274014,
-   0.2241272512610059,
-   0.3222614694649802
+   0.4551554583066668,
+   0.23099014431221204,
+   0.31385439738112114
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.71,
+   3.86,
+   3.93
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.46,
+  "linea_handicap_asiatico": -0.75,
+  "movimiento": {
+   "desde": "2026-12-04T16:39",
+   "hasta": "2026-12-07T08:49",
+   "cuota_local": [
+    1.71,
+    1.71
+   ],
+   "cuota_empate": [
+    3.86,
+    3.86
+   ],
+   "cuota_visitante": [
+    3.93,
+    3.93
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Córdoba": [
@@ -77,8 +93,8 @@
    53.18559055551168
   ],
   "posicion": [
-   7.0,
-   8.0
+   8.0,
+   9.0
   ],
   "puntos_por_partido": [
    1.625,
@@ -111,15 +127,15 @@
  },
  "motivacion": {
   "Córdoba": {
-   "puntos_sobre_ascenso_directo": -8.0,
-   "puntos_sobre_playoff": -1.0,
-   "puntos_sobre_descenso": 12.0,
+   "puntos_sobre_ascenso_directo": -11.0,
+   "puntos_sobre_playoff": -2.0,
+   "puntos_sobre_descenso": 11.0,
    "jornadas_restantes": 26.0
   },
   "Las Palmas": {
-   "puntos_sobre_ascenso_directo": -8.0,
-   "puntos_sobre_playoff": -1.0,
-   "puntos_sobre_descenso": 12.0,
+   "puntos_sobre_ascenso_directo": -11.0,
+   "puntos_sobre_playoff": -2.0,
+   "puntos_sobre_descenso": 11.0,
    "jornadas_restantes": 26.0
   }
  },
@@ -143,7 +159,7 @@
  "clima": {
   "temperatura": 16.7,
   "lluvia_mm": 0.0,
-  "viento_kmh": 7.4
+  "viento_kmh": 8.7
  },
  "estilo": {
   "Córdoba": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.032,
-  "totalPasses": 298.665,
-  "pass_acc": 0.802,
+  "possessionPct": 49.002,
+  "totalPasses": 298.229,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.67,
-  "totalClearance": 15.427,
+  "totalTackles": 11.678,
+  "totalClearance": 15.792,
   "interceptions": null,
-  "foulsCommitted": 13.414,
-  "wonCorners": 4.703,
-  "totalShots": 12.506,
-  "offsides": 1.471
+  "foulsCommitted": 13.579,
+  "wonCorners": 4.762,
+  "totalShots": 12.323,
+  "offsides": 1.461
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -235,7 +251,7 @@
     "grupo": "DEL",
     "banda": "C",
     "minutos_ponderados": 1321,
-    "foulsCommitted": 2.189,
+    "foulsCommitted": 2.19,
     "foulsSuffered": 1.33,
     "yellowCards": 0.289,
     "totalShots": 2.924,
@@ -249,7 +265,7 @@
     "grupo": "DEL",
     "banda": "R",
     "minutos_ponderados": 1700,
-    "foulsCommitted": 1.744,
+    "foulsCommitted": 1.745,
     "foulsSuffered": 1.894,
     "yellowCards": 0.197,
     "totalShots": 2.187,
@@ -266,7 +282,7 @@
     "foulsCommitted": 1.099,
     "foulsSuffered": 1.386,
     "yellowCards": 0.24,
-    "totalShots": 1.778,
+    "totalShots": 1.777,
     "shotsOnTarget": 0.686,
     "totalGoals": 0.251,
     "goalAssists": 0.2
@@ -305,11 +321,11 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 881,
-    "foulsCommitted": 1.889,
+    "foulsCommitted": 1.89,
     "foulsSuffered": 0.91,
     "yellowCards": 0.205,
     "totalShots": 2.058,
-    "shotsOnTarget": 0.572,
+    "shotsOnTarget": 0.571,
     "totalGoals": 0.234,
     "goalAssists": 0.229
    },
@@ -363,7 +379,7 @@
     "minutos_ponderados": 4080,
     "foulsCommitted": 1.297,
     "foulsSuffered": 1.332,
-    "yellowCards": 0.306,
+    "yellowCards": 0.307,
     "totalShots": 1.46,
     "shotsOnTarget": 0.613,
     "totalGoals": 0.117,
@@ -376,7 +392,7 @@
     "banda": "C",
     "minutos_ponderados": 3698,
     "foulsCommitted": 1.364,
-    "foulsSuffered": 1.29,
+    "foulsSuffered": 1.291,
     "yellowCards": 0.245,
     "totalShots": 0.5,
     "shotsOnTarget": 0.103,
@@ -395,7 +411,7 @@
     "foulsSuffered": 1.661,
     "yellowCards": 0.106,
     "totalShots": 1.525,
-    "shotsOnTarget": 0.566,
+    "shotsOnTarget": 0.565,
     "totalGoals": 0.289,
     "goalAssists": 0.131
    },
@@ -494,7 +510,7 @@
     "yellowCards": 0.26,
     "totalShots": 0.718,
     "shotsOnTarget": 0.279,
-    "totalGoals": 0.156,
+    "totalGoals": 0.155,
     "goalAssists": 0.114
    },
    {
@@ -518,7 +534,7 @@
     "banda": "C",
     "minutos_ponderados": 3300,
     "foulsCommitted": 0.931,
-    "foulsSuffered": 0.845,
+    "foulsSuffered": 0.846,
     "yellowCards": 0.29,
     "totalShots": 0.368,
     "shotsOnTarget": 0.104,
@@ -531,7 +547,7 @@
     "grupo": "DEF",
     "banda": "C",
     "minutos_ponderados": 790,
-    "foulsCommitted": 1.515,
+    "foulsCommitted": 1.516,
     "foulsSuffered": 0.897,
     "yellowCards": 0.352,
     "totalShots": 0.471,
@@ -560,7 +576,7 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.566,
+     "shotsOnTarget": 0.565,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
@@ -575,7 +591,7 @@
      "foulsCommitted": 1.099,
      "foulsSuffered": 1.386,
      "yellowCards": 0.24,
-     "totalShots": 1.778,
+     "totalShots": 1.777,
      "shotsOnTarget": 0.686,
      "totalGoals": 0.251,
      "goalAssists": 0.2
@@ -595,7 +611,7 @@
      "goalAssists": 0.125
     }
    ],
-   "intensidad_faltas": 3.852,
+   "intensidad_faltas": 3.853,
    "riesgo_tarjeta": 0.887
   },
   {
@@ -608,7 +624,7 @@
      "grupo": "DEL",
      "banda": "R",
      "minutos_ponderados": 1700,
-     "foulsCommitted": 1.744,
+     "foulsCommitted": 1.745,
      "foulsSuffered": 1.894,
      "yellowCards": 0.197,
      "totalShots": 2.187,
@@ -625,7 +641,7 @@
      "foulsCommitted": 1.099,
      "foulsSuffered": 1.386,
      "yellowCards": 0.24,
-     "totalShots": 1.778,
+     "totalShots": 1.777,
      "shotsOnTarget": 0.686,
      "totalGoals": 0.251,
      "goalAssists": 0.2
@@ -638,7 +654,7 @@
      "minutos_ponderados": 4080,
      "foulsCommitted": 1.297,
      "foulsSuffered": 1.332,
-     "yellowCards": 0.306,
+     "yellowCards": 0.307,
      "totalShots": 1.46,
      "shotsOnTarget": 0.613,
      "totalGoals": 0.117,
@@ -656,12 +672,12 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.566,
+     "shotsOnTarget": 0.565,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
    ],
-   "intensidad_faltas": 4.451,
+   "intensidad_faltas": 4.452,
    "riesgo_tarjeta": 0.491
   },
   {
@@ -690,16 +706,16 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 881,
-     "foulsCommitted": 1.889,
+     "foulsCommitted": 1.89,
      "foulsSuffered": 0.91,
      "yellowCards": 0.205,
      "totalShots": 2.058,
-     "shotsOnTarget": 0.572,
+     "shotsOnTarget": 0.571,
      "totalGoals": 0.234,
      "goalAssists": 0.229
     }
    ],
-   "intensidad_faltas": 4.362,
+   "intensidad_faltas": 4.364,
    "riesgo_tarjeta": 0.474
   },
   {
@@ -712,11 +728,11 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 881,
-     "foulsCommitted": 1.889,
+     "foulsCommitted": 1.89,
      "foulsSuffered": 0.91,
      "yellowCards": 0.205,
      "totalShots": 2.058,
-     "shotsOnTarget": 0.572,
+     "shotsOnTarget": 0.571,
      "totalGoals": 0.234,
      "goalAssists": 0.229
     }
@@ -747,11 +763,11 @@
      "yellowCards": 0.26,
      "totalShots": 0.718,
      "shotsOnTarget": 0.279,
-     "totalGoals": 0.156,
+     "totalGoals": 0.155,
      "goalAssists": 0.114
     }
    ],
-   "intensidad_faltas": 2.417,
+   "intensidad_faltas": 2.418,
    "riesgo_tarjeta": 0.46
   }
  ],
@@ -764,7 +780,7 @@
      "grupo": "DEL",
      "banda": "C",
      "minutos_ponderados": 1321,
-     "foulsCommitted": 2.189,
+     "foulsCommitted": 2.19,
      "foulsSuffered": 1.33,
      "yellowCards": 0.289,
      "totalShots": 2.924,
@@ -778,7 +794,7 @@
      "grupo": "DEL",
      "banda": "R",
      "minutos_ponderados": 1700,
-     "foulsCommitted": 1.744,
+     "foulsCommitted": 1.745,
      "foulsSuffered": 1.894,
      "yellowCards": 0.197,
      "totalShots": 2.187,
@@ -792,11 +808,11 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 881,
-     "foulsCommitted": 1.889,
+     "foulsCommitted": 1.89,
      "foulsSuffered": 0.91,
      "yellowCards": 0.205,
      "totalShots": 2.058,
-     "shotsOnTarget": 0.572,
+     "shotsOnTarget": 0.571,
      "totalGoals": 0.234,
      "goalAssists": 0.229
     }
@@ -808,7 +824,7 @@
      "grupo": "DEL",
      "banda": "R",
      "minutos_ponderados": 1700,
-     "foulsCommitted": 1.744,
+     "foulsCommitted": 1.745,
      "foulsSuffered": 1.894,
      "yellowCards": 0.197,
      "totalShots": 2.187,
@@ -854,7 +870,7 @@
      "minutos_ponderados": 4080,
      "foulsCommitted": 1.297,
      "foulsSuffered": 1.332,
-     "yellowCards": 0.306,
+     "yellowCards": 0.307,
      "totalShots": 1.46,
      "shotsOnTarget": 0.613,
      "totalGoals": 0.117,
@@ -916,7 +932,7 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.566,
+     "shotsOnTarget": 0.565,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
@@ -958,7 +974,7 @@
      "grupo": "DEF",
      "banda": "C",
      "minutos_ponderados": 790,
-     "foulsCommitted": 1.515,
+     "foulsCommitted": 1.516,
      "foulsSuffered": 0.897,
      "yellowCards": 0.352,
      "totalShots": 0.471,
@@ -973,7 +989,7 @@
      "banda": "C",
      "minutos_ponderados": 3300,
      "foulsCommitted": 0.931,
-     "foulsSuffered": 0.845,
+     "foulsSuffered": 0.846,
      "yellowCards": 0.29,
      "totalShots": 0.368,
      "shotsOnTarget": 0.104,
@@ -991,31 +1007,31 @@
      "yellowCards": 0.26,
      "totalShots": 0.718,
      "shotsOnTarget": 0.279,
-     "totalGoals": 0.156,
+     "totalGoals": 0.155,
      "goalAssists": 0.114
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 16.5 · ≥12: 85% · ≥14: 72% · ≥16: 56% · ≥18: 39% · ≥20: 25% · ≥22: 15%",
-  "- tiros_visitante: media 11.2 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 44% · ≥13: 35% · ≥14: 26%",
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%",
+  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 16.7 · ≥12: 86% · ≥14: 73% · ≥16: 57% · ≥18: 41% · ≥20: 26% · ≥22: 16%",
+  "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 64% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 25%",
   "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
-  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 36% · ≥6: 21%",
-  "- corners_local: media 5.5 · ≥3: 89% · ≥4: 78% · ≥5: 62% · ≥6: 47% · ≥7: 32% · ≥8: 21%",
-  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 15%",
-  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 61% · ≥10: 50% · ≥11: 38% · ≥12: 28%",
-  "- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
+  "- corners_local: media 5.6 · ≥3: 90% · ≥4: 78% · ≥5: 63% · ≥6: 48% · ≥7: 33% · ≥8: 22%",
+  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 77% · ≥4: 59% · ≥5: 41% · ≥6: 26% · ≥7: 15%",
+  "- corners_total: media 9.8 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 39% · ≥12: 29%",
+  "- tarjetas_local: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 25% · ≥6: 12%",
   "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 8%",
-  "- tarjetas_total: media 6.3 · ≥4: 88% · ≥5: 76% · ≥6: 61% · ≥7: 45% · ≥8: 30% · ≥9: 19%",
-  "- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 60% · ≥28: 44% · ≥30: 30% · ≥32: 19%",
-  "- posesion_local: media 49.4 · ≥39: 92% · ≥44: 78% · ≥49: 55% · ≥54: 30% · ≥59: 12% · ≥64: 3%",
-  "- ambos_marcan: 65%",
-  "- resultado: 1 43% · X 24% · 2 33%"
+  "- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 29% · ≥9: 18%",
+  "- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 44% · ≥30: 29% · ≥32: 18%",
+  "- posesion_local: media 49.6 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%",
+  "- ambos_marcan: 66%",
+  "- resultado: 1 54% · X 21% · 2 25%"
  ],
  "sanciones": {
   "Córdoba": {
@@ -1078,22 +1094,28 @@
  },
  "cara_a_cara": [
   "2025-08-25 Córdoba 1-3 Las Palmas",
-  "2026-01-24 Las Palmas 1-2 Córdoba"
+  "2026-01-24 Las Palmas 1-2 Córdoba",
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
  ],
  "noticias": {
-  "Córdoba": [],
+  "Córdoba": [
+   {
+    "fecha": "2026-12-06",
+    "titular": "Alineación posible de Las Palmas contra el Córdoba en LaLiga Hypermotion",
+    "señales": []
+   }
+  ],
   "Las Palmas": [
    {
-    "fecha": "2026-11-28",
-    "titular": "La noticia sería que jugase Opoku",
+    "fecha": "2026-12-05",
+    "titular": "Albert Sánchez, resignado: \"La sanción a Recoba y la mía son un poco excesivas\"",
     "señales": [
-     "lesión",
      "sanción"
     ]
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "Recoba fue expulsado por insultar al árbitro asistente",
+    "fecha": "2026-12-04",
+    "titular": "Seis partidos de sanción a Recoba por su \"sos un hijo de puta\"",
     "señales": [
      "sanción"
     ]
@@ -1106,24 +1128,174 @@
     ]
    },
    {
-    "fecha": "2026-11-28",
-    "titular": "\"No es bronca, es darles soluciones\"",
-    "señales": [
-     "crisis"
-    ]
-   },
-   {
-    "fecha": "2026-12-03",
-    "titular": "La UD Las Palmas renueva al joven extremo grancanario Rafa Cruz hasta 2031",
+    "fecha": "2026-12-06",
+    "titular": "Alineación posible de Las Palmas contra el Córdoba en LaLiga Hypermotion",
     "señales": []
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "Las Palmas se mudará dos años a Maspalomas",
+    "fecha": "2026-12-04",
+    "titular": "Morales valora el gesto de Las Palmas, pero pide celeridad en la decisión para ejecutar las obras en Maspalomas",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "La sonrisa vuelve a la cara de Sergio Ruiz: \"Estoy con ganas de disfrutar",
     "señales": []
    }
   ]
  },
- "lecciones_cuaderno": [],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,9 (muy bajo)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,0 · Las Palmas 10,6.\n- Marca primero el Córdoba (52 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero Las Palmas empata o remonta en el 38 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 22 % menos de peligro. Las Palmas aprieta cuando pierde: un 17 % más de peligro.\n- Marca primero Las Palmas (44 %): Ni así está hecho: el Córdoba empata o remonta casi la mitad de las veces (49 %). Por delante, Las Palmas suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,8 · ≥3: 88 % · ≥5: 63 % · ≥7: 37 % | tiros_local: media 17,0 · ≥15: 63 % · ≥17: 50 % · ≥19: 37 %\n- Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 54 % · ≥6: 25 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 57 % · ≥12: 38 %"
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 81 % (medio); tiros por partido 16,6 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 7,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 84 % (medio); tiros por partido 10,7 (bajo)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~52 %; tiros esperados Córdoba 17,0 · Las Palmas 10,5.\n- Marca primero el Córdoba (61 %): Tendría mucho ganado (el Córdoba gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 29 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero Las Palmas (36 %): Ni con el gol a favor sería favorito: el Córdoba empata o remonta en el 60 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 61 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 37 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 %\n- Las Palmas: corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Córdoba": [
+    {
+     "equipo": "Córdoba",
+     "jugador": "Dani Tasende",
+     "pos": "DEF",
+     "importancia": "clave",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/cordoba-y-las-palmas-afrontan-un-duelo-directo-a-las-puertas-del-play-off/",
+     "motivo": "Sancionado por acumulación de amarillas"
+    },
+    {
+     "equipo": "Córdoba",
+     "jugador": "Jacobo Martí",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/cordoba-y-las-palmas-afrontan-un-duelo-directo-a-las-puertas-del-play-off/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Córdoba",
+     "jugador": "Franck Fomeyem",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/cordoba-y-las-palmas-afrontan-un-duelo-directo-a-las-puertas-del-play-off/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Córdoba",
+     "jugador": "Adilson",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/cordoba-y-las-palmas-afrontan-un-duelo-directo-a-las-puertas-del-play-off/",
+     "motivo": "Lesionado; no estará antes de Navidad"
+    }
+   ],
+   "Las Palmas": [
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Jeremía Recoba",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html",
+     "motivo": "Sancionado seis partidos"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Enrique Clemente",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Viti",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Edward Cedeño",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Sandro",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Aboubacar Bassinga",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Lesionado"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Rafa Cruz",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-07",
+     "fuente": "https://www.udlaspalmas.net/2026/12/06/albert-sanchez-desplaza-a-cordoba-a-23-jugadores/",
+     "motivo": "Con España en el Mundial sub-17"
+    }
+   ]
+  },
+  "prensa": {
+   "Córdoba": [
+    {
+     "fecha": "2026-12-07T01:42",
+     "medio": "AS",
+     "titular": "El playoff, récords y otras salsas",
+     "enlace": "https://as.com/futbol/segunda/el-playoff-records-y-otras-salsas-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-06T21:49",
+     "medio": "AS",
+     "titular": "Alineación posible de Las Palmas contra el Córdoba en LaLiga Hypermotion",
+     "enlace": "https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-cordoba-en-laliga-hypermotion-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-06T12:56",
+     "medio": "AS",
+     "titular": "Ania: “No se han notado las bajas”",
+     "enlace": "https://as.com/futbol/segunda/ania-no-se-han-notado-las-bajas-f202612-n/"
+    }
+   ],
+   "Las Palmas": [
+    {
+     "fecha": "2026-12-07T01:42",
+     "medio": "AS",
+     "titular": "El playoff, récords y otras salsas",
+     "enlace": "https://as.com/futbol/segunda/el-playoff-records-y-otras-salsas-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-06T21:49",
+     "medio": "AS",
+     "titular": "Alineación posible de Las Palmas contra el Córdoba en LaLiga Hypermotion",
+     "enlace": "https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-cordoba-en-laliga-hypermotion-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-04T11:16",
+     "medio": "Marca",
+     "titular": "La sonrisa vuelve a la cara de Sergio Ruiz: \"Estoy con ganas de disfrutar",
+     "enlace": "https://www.marca.com/futbol/las-palmas/2026/12/04/sonrisa-vuelve-cara-sergio-ruiz-ganas-disfrutar.html"
+    }
+   ]
+  }
+ }
 }

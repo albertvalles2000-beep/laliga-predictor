@@ -2,11 +2,11 @@
  "patrones": {
   "equipo|Segunda|Córdoba": {
    "primera_vez": "2026-12-01",
-   "semanas": 1,
+   "semanas": 2,
    "estado": "vigilar",
-   "ultima_vez": "2026-12-01",
-   "texto": "Segunda · partidos del Córdoba: la lectura se cumple un 87 % (prometía 66 %, 60 puntos)",
-   "z": 3.4,
+   "ultima_vez": "2026-12-07",
+   "texto": "Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos)",
+   "z": 3.1,
    "n": 60,
    "tipo": "equipo"
   },
@@ -16,6 +16,46 @@
    "estado": "descartado",
    "nota": "Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5)",
    "probado": "2026-12-02"
+  },
+  "causa|Primera|lectura": {
+   "primera_vez": "2026-12-07",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-07",
+   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Rayo Vallecano - Levante, El Rayo tiró 24 veces con el 45 % del balón: 13 antes del 2-0 (57') y 11 después, seis de ellas a balón parado tras 10 córners. Iba por delante desde el 24', así que el marcador no explica el volumen.",
+   "z": 7.0,
+   "n": 7,
+   "tipo": "causa"
+  },
+  "causa|Primera|planteamiento": {
+   "primera_vez": "2026-12-07",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-07",
+   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 4 en las últimas 4 semanas. Ejemplo: Getafe - Valencia, El Getafe tuvo el 59,5 % con el tope en el 50 %. El Valencia le cedió el balón desde el inicio y con 0-0: al descanso iba 12 remates a 1 y el partido siguió empatado hasta el 65'. Acabó con 287 pases por 405 del Getafe, un 69 % de acierto y 52 despejes. Con 0-1 el Getafe, obligado a atacar, tuvo aún más balón; no hay posesión por tramos para separarlo.",
+   "z": 4.0,
+   "n": 4,
+   "tipo": "causa"
+  },
+  "causa|Segunda|lectura": {
+   "primera_vez": "2026-12-07",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-07",
+   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Ceuta - Albacete, Siete remates con 0-0 todo el partido: el primero, un cabezazo de Lapeña cerca del 39, y solo uno a puerta, el de Anuar en el 67; Sadik, el nueve sin el lesionado Escobar, tiró dos veces y ninguna entre los tres palos.",
+   "z": 7.0,
+   "n": 7,
+   "tipo": "causa"
+  },
+  "causa|Segunda|planteamiento": {
+   "primera_vez": "2026-12-07",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-07",
+   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 5 en las últimas 4 semanas. Ejemplo: Sporting Gijón - Granada, No marcó ninguno: el Granada, replegado todo el partido, acabó sin un tiro a puerta en 4 remates, y el Sporting no convirtió ninguno de sus 6 tiros a puerta ante Alberto Flores.",
+   "z": 5.0,
+   "n": 5,
+   "tipo": "causa"
   }
  },
  "semanas": [
@@ -40,6 +80,28 @@
     "confianza": 0.6833333333333333
    },
    "patrones": 1
+  },
+  {
+   "fecha": "2026-12-07",
+   "puntos": 3288,
+   "tesis": 159,
+   "lectura": {
+    "Primera": {
+     "n": 2616,
+     "real": 0.6785168195718655,
+     "prev": 0.675868199490453
+    },
+    "Segunda": {
+     "n": 672,
+     "real": 0.6502976190476191,
+     "prev": 0.660195021433139
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7232704402515723,
+    "confianza": 0.6879874213836479
+   },
+   "patrones": 5
   }
  ]
 }
