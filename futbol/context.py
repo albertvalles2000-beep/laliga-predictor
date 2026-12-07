@@ -240,9 +240,20 @@ PAIS_ISO = {"spain": "ES", "españa": "ES", "andorra": "AD", "england": "GB", "s
             "usa": "US", "united states": "US", "saudi arabia": "SA", "morocco": "MA"}
 
 
+# Equipos cuya ciudad el buscador coloca mal o no encuentra: coordenadas fijas (comprobadas el 7/12/2026 en el mismo
+# buscador con el nombre oficial). «Villarreal» devolvía una aldea de Badajoz, a 600 km de Vila-real: todos los viajes
+# del Villarreal y el tiempo de sus partidos en casa salían de allí. «Amorebieta-Etxano» no devolvía nada.
+TEAM_COORD = {"Villarreal": (39.938, -0.101), "Villarreal B": (39.938, -0.101), "Amorebieta": (43.217, -2.733)}
+# Sedes que ESPN escribe de una forma que el buscador no conoce → nombre que sí conoce. Lo que no está aquí y no se
+# encuentra («Asturias», «Cantabria», «Valle de Aranguren») se queda sin coordenadas: ese viaje no se cuenta.
+CITY_ALIAS = {"andorra la vieja": "Andorra la Vella", "orense": "Ourense", "villagarcía de arosa": "Vilagarcía de Arousa",
+              "l´hospitalet de llobregat, barcelona": "L'Hospitalet de Llobregat", "bodø/glimt": "Bodø"}
+
+
 def geocode(city, country=None) -> tuple[float, float] | None:
     if not isinstance(city, str) or not city.strip():
         return None
+    city = CITY_ALIAS.get(city.strip().lower(), city)
     country = country if isinstance(country, str) else None
     key = re.sub(r"[^a-z0-9]+", "_", f"{city}_{country or ''}".lower())
     d = _get(f"https://geocoding-api.open-meteo.com/v1/search?name={requests.utils.quote(city)}&count=5&language=es",
@@ -274,7 +285,7 @@ def km(a, b) -> float:
 def team_coords() -> dict[str, tuple[float, float]]:
     out = {}
     for t, c in TEAM_CITY.items():
-        g = geocode(c, "España")
+        g = TEAM_COORD.get(t) or geocode(c, "España")
         if g:
             out[t] = g
     return out
@@ -410,7 +421,8 @@ def build(matches: pd.DataFrame, current_start: int, verbose: bool = True) -> pd
                 row[f"{side}_games14_all"] = float(w14.sum())
                 row[f"{side}_euro30"] = float(((d >= ko - np.timedelta64(30, "D")) & (d < ko) & g.euro.to_numpy()).sum())
                 trips = g[w14 & ~g.home.to_numpy()]
-                row[f"{side}_km14"] = float(sum(km(coords.get(team), ccoord(t.city, t.country)) or 0 for t in trips.itertuples()))
+                # un viaje a una sede sin coordenadas no se cuenta (antes dejaba toda la suma sin dato: `nan or 0` es nan)
+                row[f"{side}_km14"] = float(np.nansum([km(coords.get(team), ccoord(t.city, t.country)) for t in trips.itertuples()]))
             row["a_travel_km"] = km(coords.get(r.away), coords.get(r.home))
             feats.append(row)
         out = out.merge(pd.DataFrame(feats), on="match_id", how="left")

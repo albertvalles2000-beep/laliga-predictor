@@ -2,6 +2,7 @@
 (() => {
   // Archivo: índice y temporadas se cargan solo cuando hacen falta (archivo/*.json junto al panel)
   const INT = !!window.LAB_INTERNO;   // la versión pública no enseña recuentos de aciertos ni la lista de pronósticos
+  const d1 = x => Number(x).toFixed(1).replace(".", ",");   // un decimal, con coma
   const cache = {};
   const load = name => (cache[name] = cache[name] || fetch("archivo/" + name + ".json").then(r => {
     if (!r.ok) throw new Error(r.status); return r.json(); }));
@@ -29,7 +30,7 @@
     if (m.lam && m.lam[0] != null && fh != null) {
       const ex = m.lam[0] + m.lam[1], real = fh + fa, d = real - ex;
       const v = Math.abs(d) <= 1.2 ? 2 : Math.abs(d) <= 2.2 ? 1 : 0;
-      out.push({k: "Goles", v, t: `Esperábamos un partido de unos ${ex.toFixed(1)} goles (${m.lam[0].toFixed(1)}–${m.lam[1].toFixed(1)}); hubo ${real}` +
+      out.push({k: "Goles", v, t: `Esperábamos un partido de unos ${d1(ex)} goles (${d1(m.lam[0])}–${d1(m.lam[1])}); hubo ${real}` +
         (v === 2 ? ", en línea con lo previsto." : d > 0 ? ": bastante más abierto de lo previsto." : ": bastante más cerrado de lo previsto.")});
     }
     const sh = (st && st[0] != null && st[1] != null && e[0] != null) ? [e[0] / (e[0] + e[1]), st[0] / Math.max(1, st[0] + st[1])] : null;
@@ -45,7 +46,7 @@
       if (real == null || ex == null) return;
       const d = real - ex, rel = Math.abs(d) / Math.max(ex, 1);
       const v = Math.abs(d) <= tol || rel <= 0.2 ? 2 : rel <= 0.4 ? 1 : 0;
-      out.push({k, v, t: `Esperábamos ${ex.toFixed(1)}; hubo ${real}` + (v === 2 ? "." : d > 0 ? ` (${more}).` : ` (${less}).`)});
+      out.push({k, v, t: `Esperábamos ${d1(ex)}; hubo ${real}` + (v === 2 ? "." : d > 0 ? ` (${more}).` : ` (${less}).`)});
     };
     if (st) {
       cmp("Ocasiones (tiros a puerta)", tot(st[2], st[3]), tot(e[2], e[3]), "más ocasiones claras de lo previsto", "menos ocasiones claras de lo previsto", 1.5);
@@ -77,7 +78,7 @@
       return `<details${f !== "all" || g === "Goles" || g === "Resultado" ? " open" : ""}><summary>${esc(g)} <span class="nd">${xs.filter(x => x.h === 1).length}/${xs.filter(x => x.h !== 2).length} acertados</span></summary><ul class="news">${ys.map(row).join("")}</ul></details>`;
     }).join("") || `<p class="note">Ninguno en este filtro.</p>`;
     return {head: `<div class="stat-row mini">
-        <div class="stat"><span class="v">${ok}/${valid.length}</span><span class="l">pronósticos acertados · esperábamos ${exp.toFixed(0)}</span></div>
+        <div class="stat"><span class="v">${ok}/${valid.length}</span><span class="l">pronósticos acertados · esperábamos ${exp.toFixed(0)}${items.length > valid.length ? ` · ${items.length - valid.length} sin dato para resolver` : ""}</span></div>
         <div class="stat"><span class="v">${rok}/${rng.filter(x => x.h !== 2).length}</span><span class="l">estadísticas dentro del margen amplio</span></div></div>`, body, n: items.length};
   }
 
@@ -95,7 +96,7 @@
     const surpr = valid.filter(x => x.p < 0.25 && x.r === 1), big = valid.filter(x => x.p >= 0.75 && x.r === 0);
     const buckets = [[0.9, 1.01], [0.75, 0.9], [0.6, 0.75], [0.5, 0.6]].map(([a, b]) => {
       const g = valid.filter(x => x.p >= a && x.p < b);
-      return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${g.reduce((s, x) => s + x.p, 0).toFixed(1)}</td></tr>`;
+      return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${d1(g.reduce((s, x) => s + x.p, 0))}</td></tr>`;
     }).join("");
     const head = opts.header === false ? "" : `${INT ? '<a class="back" href="#archivo-sec">← Archivo</a>' : '<a class="back" href="#v-equipos" onclick="history.back(); return false">← Volver</a>'}
       <div class="dhead"><span class="eyebrow">${fd(date)} · ${esc(season)} · Jornada ${md ?? "–"}${m.ref ? " · " + esc(m.ref) : ""}</span>
@@ -112,7 +113,7 @@
           <p class="note">1X2 previo: 1 ${pct(m.p[0])} · X ${pct(m.p[1])} · 2 ${pct(m.p[2])}</p></div>
         <div class="panel"><h3>Lo que pasó frente a lo esperado</h3><div class="tbl-wrap"><table><thead><tr><th class="l"></th><th>Real</th><th>Esperado</th></tr></thead><tbody>
           <tr><td class="l">Goles</td><td>${fmt(m.s[0], m.s[1])}</td><td>${m.lam && m.lam[0] != null ? fmt1(m.lam[0], m.lam[1]) : "–"}</td></tr>
-          ${m.pos ? `<tr><td class="l">Posesión</td><td>${fmt(Math.round(m.pos[0]), Math.round(m.pos[1]))}%</td><td></td></tr>` : ""}
+          ${m.pos ? `<tr><td class="l">Posesión</td><td>${fmt(Math.round(m.pos[0]), Math.abs(m.pos[0] + m.pos[1] - 100) < 1.5 ? 100 - Math.round(m.pos[0]) : Math.round(m.pos[1]))}%</td><td></td></tr>` : ""}
           <tr><td class="l">Tiros</td><td>${fmt(st[0], st[1])}</td><td>${fmt1(e[0], e[1])}</td></tr>
           <tr><td class="l">Tiros a puerta</td><td>${fmt(st[2], st[3])}</td><td>${fmt1(e[2], e[3])}</td></tr>
           <tr><td class="l">Córners</td><td>${fmt(st[4], st[5])}</td><td>${fmt1(e[4], e[5])}</td></tr>

@@ -338,5 +338,25 @@
   "away": "Albacete",
   "hg": 0,
   "ag": 0
+ },
+ {
+  "id": "FJHX_iNX8JE",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 1 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-06T23:00:25+00:00",
+  "home": "Athletic Club",
+  "away": "Real Madrid",
+  "hg": 1,
+  "ag": 1
+ },
+ {
+  "id": "jsT06gNJhqE",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 5 - 6 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-06T23:00:14+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Real Betis",
+  "hg": 5,
+  "ag": 6
  }
 ]

@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-06T23:51:23.536994+01:00",
+ "hecho": "2026-12-07T03:03:55.569738+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -25,6 +25,11 @@
    "nivel": "ok",
    "donde": "Primera",
    "texto": "Las 3 bajas registradas tienen su fuente."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Las 21 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
