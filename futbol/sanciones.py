@@ -9,6 +9,7 @@ pendiente: caso raro que no se modela). Apercibido: a una amarilla del siguiente
 El recuento de ESPN no siempre coincide con las actas: el Comité anula tarjetas y a veces ESPN apunta una de más.
 Las diferencias comprobadas se guardan en data[/segunda]/tarjetas_correcciones.json, una por línea, con el partido,
 el ajuste (-1 quita una amarilla, +1 la añade), el motivo y la fuente; sin fuente no se apunta ninguna.
+Además, futbol/actas.py lee las actas del Comité de Disciplina de la RFEF y aplica solo lo que no deja dudas.
 """
 from __future__ import annotations
 
@@ -45,10 +46,25 @@ def status(matches: pd.DataFrame | None = None, ps: pd.DataFrame | None = None) 
     y, r = p.yellowCards.fillna(0), p.redCards.fillna(0)
     p = p.assign(am=y.where(r == 0, 0), roja=(r > 0).astype(int))   # doble amarilla: no cuenta para el ciclo
     dia = p.date.astype(str).str[:10]
-    for c in correcciones():                                        # tarjetas anuladas o mal apuntadas, con fuente
+    manual = correcciones()                                         # tarjetas anuladas o mal apuntadas, con fuente
+    hechas = {(c.get("equipo"), c["jugador"], str(c["fecha"])[:10]) for c in manual}
+    try:                                                            # y lo que sale solo de las actas de la RFEF (futbol/actas.py)
+        from . import actas
+        auto = [c for c in actas.ajustes() if (c["equipo"], c["jugador"], c["fecha"]) not in hechas]
+    except Exception:
+        auto = []
+    extra = []
+    for c in manual + auto:                                         # lo apuntado a mano manda sobre lo automático
         m = (p.team == c.get("equipo")) & (p.player == c["jugador"]) & (dia == str(c["fecha"])[:10])
         if m.any():
             p.loc[m, "am"] = (p.loc[m, "am"] + int(c.get("ajuste", -1))).clip(lower=0)
+        elif c.get("sin_fila") and int(c.get("ajuste", 0)) > 0:     # amonestado en el banquillo: no jugó y no tiene fila
+            f = p[p.match_id == c.get("match_id")]
+            if not f.empty:
+                extra.append({"match_id": c["match_id"], "team": c["equipo"], "player": c["jugador"], "date": f.date.iloc[0],
+                              "starter": 0, "am": 1, "roja": 0})
+    if extra:
+        p = pd.concat([p, pd.DataFrame(extra)], ignore_index=True).sort_values("date")
     p["acum"] = p.groupby(["team", "player"]).am.cumsum()
     out = {}
     for team, g in p.groupby("team"):

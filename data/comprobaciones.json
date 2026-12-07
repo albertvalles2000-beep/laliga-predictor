@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-07T15:47:58.137923+01:00",
+ "hecho": "2026-12-07T16:47:11.578441+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,7 +24,7 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 6 h (límite 6 h)."
+   "texto": "Datos de hace 7 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -38,13 +38,28 @@
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Burgos - Cádiz",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+   "donde": "Primera",
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 14: 14 ajustes aplicados y 6 casos por mirar a mano."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 16: 21 ajustes aplicados y 29 casos por mirar a mano."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Entrenadores",
+   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Entrenadores",
+   "texto": "Sin confirmar por la prensa reciente (5): Celta B, Córdoba, Sabadell, Tenerife, Valladolid."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "5 turnos programados en las próximas 72 horas."
+   "texto": "4 turnos programados en las próximas 72 horas."
   }
  ]
 }

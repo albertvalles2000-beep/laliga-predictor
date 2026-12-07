@@ -1,0 +1,22 @@
+{
+  "Elche": {
+    "entrenador": "Pepe Contreras",
+    "desde": "2026-12-06",
+    "estado": "corregido",
+    "interino": true,
+    "antes": "Martín Anselmi",
+    "motivo": "El club cesó a Martín Anselmi el 6/12/2026; Pepe Contreras dirige al equipo como interino.",
+    "fuente": "https://as.com/futbol/primera/asi-es-pepe-contreras-el-tecnico-interino-del-elche-f202612-n/",
+    "fuente2": "https://www.marca.com/futbol/elche/2026/12/06/elche-prescinde-tecnico-martin-anselmi.html",
+    "visto": "2026-12-07"
+  },
+  "Eldense": {
+    "entrenador": "Javi Calleja",
+    "desde": null,
+    "estado": "corregido",
+    "antes": "José Luis Oltra",
+    "motivo": "La prensa local lo cita como entrenador del Eldense (rueda de prensa del 27/11/2026).",
+    "fuente": "https://alicanteplaza.es/alicanteplaza/deportesalicante/calleja-echa-en-falta-pegada-en-su-cd-eldense",
+    "visto": "2026-11-27"
+  }
+}

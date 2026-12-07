@@ -195,6 +195,7 @@ def paquete(match_id: str, doc: dict, avisos: list | None = None) -> str:
         for t in (L, V):
             e = entrenadores.de(t) or {}
             est = {"confirmado": "confirmado por la prensa reciente", "prensa": f"según la prensa ({e.get('fuente')}); Wikidata daba a {e.get('antes') or 'nadie'}",
+                   "corregido": f"apuntado a mano con fuente ({e.get('fuente')}){'; interino' if e.get('interino') else ''}; antes figuraba {e.get('antes') or 'nadie'}",
                    "sin confirmar": "SIN CONFIRMAR: Wikidata lo da, la prensa reciente no lo nombra; compruébalo antes de darlo por bueno"}.get(e.get("estado"), "")
             out.append(f"- {t}: {e.get('entrenador', 'sin dato')}" + (f" (desde {e['desde']})" if e.get("desde") else "") + (f" — {est}" if est else ""))
     except Exception:
@@ -208,6 +209,21 @@ def paquete(match_id: str, doc: dict, avisos: list | None = None) -> str:
             sa = ", ".join(f"{x['jugador']} ({x['motivo']})" for x in s.get("sancionados", [])) or "ninguno"
             ap = ", ".join(f"{x['jugador']} ({x['amarillas']})" for x in s.get("apercibidos", [])) or "ninguno"
             out.append(f"- {t} · sancionados: {sa} · apercibidos: {ap}")
+        try:                                           # contraste con las actas del Comité de Disciplina (futbol/actas.py)
+            from . import actas
+            c = actas.contraste()
+            if c["jornadas"]:
+                out.append(f"- El recuento está contrastado con las actas de la RFEF hasta la jornada {max(c['jornadas'])}"
+                           + (f" (faltan las de las jornadas {', '.join(map(str, c['sin_acta']))})" if c["sin_acta"] else "")
+                           + "; lo posterior sale solo de ESPN.")
+                for d in c["dudas"]:
+                    if d["equipo"] in (L, V):
+                        out.append(f"  - Por mirar, jornada {d['jornada']}: {d['jugador']} ({d['equipo']}), {d['tipo']} · {d.get('fuente') or ''}")
+                for x in c["suspensiones"]:
+                    if x.get("equipo") in (L, V):
+                        out.append(f"  - Acta de la jornada {x['jornada']}: {x['alias'] or x['nombre']} ({x['equipo']}), {x['motivo'][:90]} · {x['fuente']}")
+        except Exception:
+            pass
     except Exception:
         pass
     out += C.markdown(C.resumen(L, V, r.date), L, V)
