@@ -4288,6 +4288,13 @@ def portada_json(md: int) -> None:
                     rows.append({**clean(x["info"]), "otra": int(m_)})
         prev_done = [clean(x["info"]) for x in (JD.get(md - 1) or {}).get("done", []) if x.get("info")]
         fm = featured_match(md, J) if J else None
+        if fm and fm.get("ko") and J.get("up"):
+            # jornada con un aplazado pendiente: no se destaca un partido jugado hace semanas, sino el que falta
+            k0 = pd.Timestamp(fm["ko"])
+            k0 = k0.tz_localize("Europe/Madrid") if k0.tzinfo is None else k0
+            pend = [x["info"] for x in J["up"] if x.get("info")]
+            if pend and pd.Timestamp.now(tz="Europe/Madrid") - k0 > pd.Timedelta(days=7):
+                fm = pend[0]
         pick = None
         up = [x for x in J.get("prev", []) if x[2] == x[2]]
         if up and J.get("up"):
