@@ -896,7 +896,8 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
             Bb = betabinom(n_, max(p0, 0.01) * K_PRESION, max(1 - p0, 0.01) * K_PRESION)
             lo, hi = Bb.ppf(0.2), Bb.ppf(0.8)
             k_ = round(v * n_)
-            puntos.append({"punto": f"{c['vigilar']} ~{_f(100 * p0, 0)} % de sus faltas", "real": f"{_f(100 * v, 0)} %",
+            rot = c['vigilar'].replace("Faltas ", "De las faltas ", 1).replace(" en campo rival", ", las que hace en campo rival")
+            puntos.append({"punto": f"{rot} ~{_f(100 * p0, 0)} %", "real": f"{_f(100 * v, 0)} %",
                            "ok": bool(lo <= k_ <= hi), "p": float(Bb.cdf(hi) - (Bb.cdf(lo - 1) if lo > 0 else 0.0))})
             continue
         if op == "poisson":

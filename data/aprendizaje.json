@@ -84,6 +84,13 @@
    "estado": "adoptado",
    "nota": "Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo)",
    "probado": "2026-12-08"
+  },
+  "lectura|faltas-banda-campo-propio": {
+   "primera_vez": "2026-12-08",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Contar las faltas «en la banda» como de campo propio en el % de presión: habilidad frente a la media de la liga +1,06 → +1,80 % (ajuste 22-24, prueba 24-26) pero +0,67 → +0,27 % al revés; 2026-27 −0,17 → +0,03 % con el intervalo 6,8 puntos fuera. No mejora en los dos periodos.",
+   "probado": "2026-12-08"
   }
  },
  "semanas": [
