@@ -399,8 +399,13 @@ def p_mas(mu_a: float, mu_b: float, col: str = "tiros") -> float:
 
 
 POS_SD = 8.9          # error típico de la posesión prevista (mezcla con el modelo, Primera 2024-26)
-K_PRESION = 6.0       # concentración beta-binomial del % de faltas en campo rival (Primera 2023-26: la binomial
-                      # prometía cumplirse un 77 % y se cumplía un 54 %; con K=6, 75,5 % previsto y 73,9 % real)
+K_PRESION = 50.0      # concentración beta-binomial del % de faltas en campo rival. Reajustada el 8/12/2026 con las faltas
+                      # bien leídas (una vez cada una y todas con su ubicación; antes venían dobles y la mitad sin sitio,
+                      # y el 6 de entonces tapaba ese ruido). Máxima verosimilitud 40 (2022-24) y 72 (2024-26); con 50, lo
+                      # cumplido queda a 0,5 y 1,0 puntos de lo previsto en los dos periodos (con 6, 11 puntos por encima)
+PESO_PRESION = 0.3    # el % previsto es la media de la liga más esta parte de lo que el equipo se aparta de ella: el perfil
+                      # solo predice peor que la media. Ajustado en un periodo y comprobado en el otro (w 0,29 y 0,34):
+                      # error cuadrático −4,1 % en 2022-24 y en 2024-26, −5,3 % en 2026-27 (Primera)
 
 
 # ============================================================================ cruces y guion
@@ -419,6 +424,14 @@ VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cab
          "tiros_contra": ("encontrar más contragolpes de lo normal", "tiros al contragolpe", "la contra", "Tira {x} veces por partido a la contra"),
          "tiros_abp": ("tirar más a balón parado de lo normal", "tiros a balón parado", "el balón parado", "Tira {x} veces por partido a balón parado"),
          "corners": ("forzar más córners de lo normal", "córners", "el balón parado", "Saca {x} por partido")}
+
+
+def _presion(p, ref: pd.DataFrame):
+    """% de faltas en campo rival que esperamos: el del equipo acercado a la media de la liga (PESO_PRESION)."""
+    m = ref["pct_faltas_alto"].mean() if "pct_faltas_alto" in ref else np.nan
+    if p is None or p != p or m != m:
+        return p
+    return float(m + PESO_PRESION * (p - m))
 
 
 def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | None = None, mod: dict | None = None) -> list[dict]:
@@ -464,7 +477,7 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                   else f"{N.el(ny, True)} acierta el {pase}.")
         add(f, "defensa", f"{N.el(nx, True)} presiona arriba: el {_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas las hace en campo rival. "
                           f"{salida}",
-            f"Faltas {N.del_(nx)} en campo rival", (nx, "pct_faltas_alto", "binom", X.get("pct_faltas_alto")),
+            f"Faltas {N.del_(nx)} en campo rival", (nx, "pct_faltas_alto", "binom", _presion(X.get("pct_faltas_alto"), ref)),
             f"la presión {N.del_(nx)} sobre la salida {N.del_(ny)}")
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
@@ -954,7 +967,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 10  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (10: tiros a balón parado, VAR y goles de falta bien clasificados, 6/12/2026)
+LECTURA_VERSION = 11  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026)
 
 
 def _tipo(p: dict, L: dict) -> str:

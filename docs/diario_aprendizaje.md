@@ -132,6 +132,9 @@ Lo último que paró el revisor:
 ## Equipos que vigilar (suele ser ruido: no se corrige por equipo)
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`
 
+## Probados y adoptados
+- lectura|faltas-presion · desde 2026-12-08 (0 semanas) · Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo) · `lectura|faltas-presion`
+
 ## Probados y descartados
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`
 - lectura|estirar-tiros · desde 2026-12-08 (0 semanas) · Estirar la previsión de tiros alrededor de la media: Primera −0,29/−0,15 %, Segunda +0,06/−0,25 % de error cuadrático fuera de muestra (umbral −0,5 % en las cuatro celdas) · `lectura|estirar-tiros`

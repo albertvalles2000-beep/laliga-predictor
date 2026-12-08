@@ -77,6 +77,13 @@
    "estado": "descartado",
    "nota": "Tiros a puerta con los tiros mezclados × puntería del modelo: Primera −0,29/−0,10 %, Segunda −1,21/−0,60 %; en 2026-27 empeora (+0,4/+0,6 %). Umbral −0,5 % en las cuatro celdas",
    "probado": "2026-12-08"
+  },
+  "lectura|faltas-presion": {
+   "primera_vez": "2026-12-08",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo)",
+   "probado": "2026-12-08"
   }
  },
  "semanas": [
