@@ -34,3 +34,6 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   goleadores y barras), no en listas de texto.
 - Las bajas se enseñan por equipo, con una viñeta por jugador y debajo lo que tiene («Lesión en la rodilla», «Sancionado
   por roja»). Al registrar una baja se apunta siempre el motivo (`bajas add … --fuente … --motivo …`).
+- Fotos de estadios (8/12/2026): cada página enseña una foto distinta del mismo estadio (ficha de partido, la principal;
+  Portada, la segunda; ficha de equipo, la tercera). La foto de Ceuta se queda aunque la guía del catálogo marque su
+  procedencia como pendiente. No quiere montar un historial de entrenadores (no se vuelve a proponer).

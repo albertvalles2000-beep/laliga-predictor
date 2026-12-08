@@ -324,8 +324,9 @@ def build() -> str:
     def foto(t):
         if not hay_foto(t):
             return ""
-        FOTOS_USADAS.add(f"{_fotos.slug(t)}.jpg")
-        return f"background-image:url('fotos/{_fotos.slug(t)}.jpg')"
+        fn = _fotos.variante(t, 2)[0]   # la portada enseña la segunda foto del estadio; la ficha de partido, la principal
+        FOTOS_USADAS.add(fn)
+        return f"background-image:url('fotos/{fn}')"
 
     def cuando_n(x):
         try:

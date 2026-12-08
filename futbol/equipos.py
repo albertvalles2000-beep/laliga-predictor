@@ -232,7 +232,10 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     estadio = R.stadium_name(team)
     meta = " · ".join(x for x in [f"Entrenador: <b>{e(coach)}</b>" if coach else "", f"Estadio: <b>{e(estadio)}</b>" if estadio else ""] if x)
     pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
-    head = (f"<header class='tm-h' style='--c:{crests.color(team)}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(team)}</h2>"
+    from . import fotos as _fotos
+    fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)
+    fbg = f";background-image:linear-gradient(90deg,rgba(10,20,32,.92),rgba(10,20,32,.72) 55%,rgba(10,20,32,.5)),url(fotos/{fn})" if fn else ""
+    head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(team)}</h2>"
             + (f"<p class='tm-meta'>{meta}</p>" if meta else "")
             + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
@@ -418,12 +421,14 @@ CSS = """
 .tm-h { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-radius: 10px;
   border-bottom: 5px solid var(--c); margin-bottom: 14px; }
 .tm-h h2 { margin: 0; font: 700 26px var(--display); color: #fff; } .tm-h p { margin: 2px 0 6px; color: var(--navy-ink); }
+.tm-h.ft { background-size: cover; background-position: center; } .tm-h.ft p { color: #e3eaf2; }
 .tm-hi { flex: 1; min-width: 0; } .tm-h .tm-meta { margin: 2px 0 4px; color: #fff; font-size: 14px; } .tm-h .tm-meta b { font-weight: 600; }
 .tm-h .fm { display: inline-flex; align-items: center; gap: 3px; }
 .tm-h .fm i { display: inline-grid; place-items: center; width: 18px; height: 18px; font: 700 11px/1 var(--display); font-style: normal; color: #fff; opacity: .45; }
 .tm-h .fm i.ult { opacity: 1; width: 23px; height: 23px; font-size: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
 .tm-nx { display: grid; gap: 4px; min-width: 230px; padding: 12px 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25);
   color: #fff; text-decoration: none; transition: background .15s; } .tm-nx:hover { background: rgba(255,255,255,.16); }
+.tm-h.ft .tm-nx { background: rgba(10,20,32,.72); } .tm-h.ft .tm-nx:hover { background: rgba(10,20,32,.88); }
 .tm-nx-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
 .tm-nx-m { display: flex; align-items: center; gap: 10px; } .tm-nx-m b { font: 700 18px var(--display); }
 .tm-nx-d { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .tm-nx-go { font: 700 12.5px var(--display); color: var(--sky, #9cc8ff); }

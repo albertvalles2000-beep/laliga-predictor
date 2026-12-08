@@ -4006,9 +4006,16 @@ def fotos_credits() -> str:
     c = fotos.load()
     if not c:
         return ""
-    return "Fotos de estadios (Wikimedia Commons): " + "; ".join(
-        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic']).replace('.', '&#46;')}{', ' + e(v['cambios']) if v.get('cambios') else ''})"
-        for t, v in sorted(c.items())) + "."
+    def uno(t, v):
+        fs = [v] + [o for _, o in sorted((v.get("otras") or {}).items())]
+        vistos, out = set(), []
+        for f in fs:   # un crédito por foto distinta (autor y licencia), con sus cambios si los hay
+            k = (f["autor"], f["lic"], f.get("cambios"))
+            if k not in vistos:
+                vistos.add(k)
+                out.append(f"{e(f['autor'])} ({e(f['lic']).replace('.', '&#46;')}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
+        return f"{e(fotos.name(t) or t)}, " + " y ".join(out)
+    return "Fotos de estadios (Wikimedia Commons): " + "; ".join(uno(t, v) for t, v in sorted(c.items())) + "."
 
 
 def prob_strip(home: str, away: str, p) -> str:

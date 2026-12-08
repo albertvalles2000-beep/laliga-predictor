@@ -45,6 +45,8 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | — |
 | Portada | `reports/portada/panel.html` | https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5 | cada `fotos/<equipo>.jpg` que nombre la página (las noticias llevan la foto del estadio del equipo): `grep -o "fotos/[a-z0-9-]*\.jpg" reports/portada/panel.html \| sort -u`, desde `reports/portada/fotos/` |
 
+**Fotos de estadios (desde el 8/12/2026 hay hasta tres por estadio).** La ficha de partido usa la principal (`fotos/<equipo>.jpg`), la Portada la segunda (`fotos/<equipo>--2.jpg`) y la ficha de equipo la tercera (`--3`), con la anterior de reserva (`fotos.variante`). Primera y Segunda también nombran fotos: si una foto es nueva o ha cambiado, se añade a `files` del panel que la nombra (`grep -o "fotos/[a-z0-9-]*\.jpg" <panel> | sort -u`); las que ya están publicadas y no han cambiado no hace falta reenviarlas. Antes de reemplazar una foto publicada hay que listar los ficheros del artifact (`action: list`, `scope: files`).
+
 **Un solo panel, con Interno dentro (decidido por el usuario el 7/12/2026).** Mientras no haya web, los paneles de
 Primera y Segunda llevan la pestaña Interno, «Partido completo» y los recuentos nuestros: `report` escribe un único
 `panel.html` por liga (`PANEL_UNICO = True` en `futbol/report.py`) y no hay versión interna aparte. El usuario sabe

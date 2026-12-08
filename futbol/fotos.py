@@ -179,6 +179,19 @@ def load() -> dict:
     return json.loads(CRED.read_text()) if CRED.exists() else {}
 
 
+def variante(team: str, n: int) -> tuple[str, dict | None]:
+    """Fichero y crédito de la foto n del estadio (1 = principal). Si no hay esa variante, la anterior que exista:
+    así cada página enseña una foto distinta del mismo estadio (decidido el 8/12/2026)."""
+    c = load().get(team)
+    if not c:
+        return "", None
+    for k in range(n, 1, -1):
+        v = (c.get("otras") or {}).get(str(k))
+        if v and (DIR / f"{slug(team)}--{k}.jpg").exists():
+            return f"{slug(team)}--{k}.jpg", v
+    return f"{slug(team)}.jpg", c
+
+
 def credit(team: str) -> str:
     c = load().get(team)
     return f"Foto: {c['autor']} · {c['lic']} · Wikimedia Commons" if c else ""

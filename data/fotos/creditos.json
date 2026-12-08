@@ -4,7 +4,23 @@
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Elwin594",
-  "url": "https://commons.wikimedia.org/wiki/File:Atleti_vs_Villarreal_-_September_2025.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Atleti_vs_Villarreal_-_September_2025.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Metropolitano_de_Madrid.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Fabian Vidal",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Metropolitano_de_Madrid.jpg"
+   },
+   "3": {
+    "file": "Wanda_Metropolitano_Innenansicht_Panorama.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Delfonso",
+    "url": "https://commons.wikimedia.org/wiki/File:Wanda_Metropolitano_Innenansicht_Panorama.jpg"
+   }
+  }
  },
  "Barcelona": {
   "file": "Stadium_of_Football_Club_FC_Barcelona_-_Camp_Nou.jpg",
@@ -19,63 +35,200 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Estevoaei",
   "url": "https://commons.wikimedia.org/wiki/File:Estadio_Abanca_Bala%C3%ADdos.jpg",
-  "cambios": "recortada"
+  "cambios": "recortada",
+  "otras": {
+   "2": {
+    "file": "Balaídos_desierto_(17001451380).jpg",
+    "lic": "CC BY-SA 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "autor": "juantiagues",
+    "url": "https://commons.wikimedia.org/wiki/File:Bala%C3%ADdos_desierto_(17001451380).jpg"
+   },
+   "3": {
+    "file": "Balaídos_lleno,_Celta-_R.Madrid_(14163785565).jpg",
+    "lic": "CC BY-SA 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "autor": "juantiagues",
+    "url": "https://commons.wikimedia.org/wiki/File:Bala%C3%ADdos_lleno,_Celta-_R.Madrid_(14163785565).jpg"
+   }
+  }
  },
  "Elche": {
   "file": "Vista_interior_del_estadio_Martínez_Valero.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Magicloren",
-  "url": "https://commons.wikimedia.org/wiki/File:Vista_interior_del_estadio_Mart%C3%ADnez_Valero.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Vista_interior_del_estadio_Mart%C3%ADnez_Valero.jpg",
+  "otras": {
+   "2": {
+    "file": "Panorámica_del_estadio_Martínez_Valero.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Magicloren",
+    "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_estadio_Mart%C3%ADnez_Valero.jpg"
+   },
+   "3": {
+    "file": "Martínez_Valero_(interior_-_2015).jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Victormartinezm",
+    "url": "https://commons.wikimedia.org/wiki/File:Mart%C3%ADnez_Valero_(interior_-_2015).jpg"
+   }
+  }
  },
  "Osasuna": {
   "file": "Estadio_El_Sadar.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Visma17",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Sadar.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Sadar.jpg",
+  "otras": {
+   "2": {
+    "file": "Sadar_futbol_zelaia.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Ketxus",
+    "url": "https://commons.wikimedia.org/wiki/File:Sadar_futbol_zelaia.jpg"
+   },
+   "3": {
+    "file": "Sadar_Stadium.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Esuescucre1",
+    "url": "https://commons.wikimedia.org/wiki/File:Sadar_Stadium.jpg"
+   }
+  }
  },
  "Deportivo": {
   "file": "Estadioriazor2023.jpg",
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Lisímaco de Egipto",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadioriazor2023.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadioriazor2023.jpg",
+  "otras": {
+   "2": {
+    "file": "DeportivoSanse.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Jenócrates",
+    "url": "https://commons.wikimedia.org/wiki/File:DeportivoSanse.jpg"
+   },
+   "3": {
+    "file": "Deportivounionistas.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Jenócrates",
+    "url": "https://commons.wikimedia.org/wiki/File:Deportivounionistas.jpg"
+   }
+  }
  },
  "Espanyol": {
   "file": "Stage_Front_Stadium.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "RCD Espanyol de Barcelona",
-  "url": "https://commons.wikimedia.org/wiki/File:Stage_Front_Stadium.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Stage_Front_Stadium.jpg",
+  "otras": {
+   "2": {
+    "file": "EstadioRCDE_Pano.jpg",
+    "lic": "CC BY 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by/3.0",
+    "autor": "Elemaki",
+    "url": "https://commons.wikimedia.org/wiki/File:EstadioRCDE_Pano.jpg"
+   },
+   "3": {
+    "file": "Estadi_RCD_Espanyol_-_2011-05-27_-_JT_Curses.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "JT Curses",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadi_RCD_Espanyol_-_2011-05-27_-_JT_Curses.jpg"
+   }
+  }
  },
  "Rayo Vallecano": {
   "file": "Campo_de_fútbol_de_Vallecas_en_el_descanso_del_Rayo_Vallecano_-_Real_Betis_23-24.jpg",
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Davicilio20",
-  "url": "https://commons.wikimedia.org/wiki/File:Campo_de_f%C3%BAtbol_de_Vallecas_en_el_descanso_del_Rayo_Vallecano_-_Real_Betis_23-24.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Campo_de_f%C3%BAtbol_de_Vallecas_en_el_descanso_del_Rayo_Vallecano_-_Real_Betis_23-24.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_de_Vallecas_18_de_febrero_de_2025.jpg",
+    "lic": "CC0",
+    "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "autor": "4theliberty",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_Vallecas_18_de_febrero_de_2025.jpg"
+   },
+   "3": {
+    "file": "Estadio_de_vallecas.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Rubén Sobrino",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_vallecas.jpg"
+   }
+  }
  },
  "Villarreal": {
   "file": "ESTADIO3.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Frank94Rock",
-  "url": "https://commons.wikimedia.org/wiki/File:ESTADIO3.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:ESTADIO3.jpg",
+  "otras": {
+   "2": {
+    "file": "Villarreal_CF_-_UD_Almería_(2012-13).JPG",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Millars",
+    "url": "https://commons.wikimedia.org/wiki/File:Villarreal_CF_-_UD_Almer%C3%ADa_(2012-13).JPG"
+   }
+  }
  },
  "Almería": {
   "file": "Panorámica_del_Estadio_de_los_juegos_mediterráneos.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Almju",
-  "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_de_los_juegos_mediterr%C3%A1neos.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_de_los_juegos_mediterr%C3%A1neos.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_de_los_Juegos_Mediterráneos.JPG",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Schumi4ever",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_los_Juegos_Mediterr%C3%A1neos.JPG"
+   },
+   "3": {
+    "file": "Panorámica_Almería.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Magicloren",
+    "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_Almer%C3%ADa.jpg"
+   }
+  }
  },
  "Burgos": {
   "file": "El_Plantio_Stadium.jpg",
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Alvarocoras10",
-  "url": "https://commons.wikimedia.org/wiki/File:El_Plantio_Stadium.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:El_Plantio_Stadium.jpg",
+  "otras": {
+   "2": {
+    "file": "Burgos-Real_Sociedad.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Asturkian",
+    "url": "https://commons.wikimedia.org/wiki/File:Burgos-Real_Sociedad.jpg"
+   },
+   "3": {
+    "file": "Estadio_Municipal_de_El_Plantío_01.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Francesc Fort",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Municipal_de_El_Plant%C3%ADo_01.jpg"
+   }
+  }
  },
  "Ceuta": {
   "file": "6092c97fa861df960efb2efd_Estadio-Murube-1.jpg",
@@ -96,182 +249,570 @@
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Miguelazo84",
-  "url": "https://commons.wikimedia.org/wiki/File:ArcangelCordoba2Lega3.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:ArcangelCordoba2Lega3.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Nuevo_Arcángel_Córdoba.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "kallerna",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Nuevo_Arc%C3%A1ngel_C%C3%B3rdoba.jpg"
+   },
+   "3": {
+    "file": "Estadio_El_Arcángel_-_Córdoba_001.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Américo Toledano",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Arc%C3%A1ngel_-_C%C3%B3rdoba_001.jpg"
+   }
+  }
  },
  "Eibar": {
   "file": "Ipurua_2016.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Gartxoak",
-  "url": "https://commons.wikimedia.org/wiki/File:Ipurua_2016.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Ipurua_2016.jpg",
+  "otras": {
+   "2": {
+    "file": "Eibar1-0Lega20183.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Miguelazo84",
+    "url": "https://commons.wikimedia.org/wiki/File:Eibar1-0Lega20183.jpg"
+   },
+   "3": {
+    "file": "Ipurua_exterior.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Baskesc",
+    "url": "https://commons.wikimedia.org/wiki/File:Ipurua_exterior.jpg"
+   }
+  }
  },
  "Eldense": {
   "file": "Nuevo_Pepico_Amat_Elda.JPG",
   "lic": "CC BY-SA 3.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "autor": "FoxR",
-  "url": "https://commons.wikimedia.org/wiki/File:Nuevo_Pepico_Amat_Elda.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:Nuevo_Pepico_Amat_Elda.JPG",
+  "otras": {
+   "2": {
+    "file": "Nuevo_Pepico_Amat_entrada.JPG",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "FoxR",
+    "url": "https://commons.wikimedia.org/wiki/File:Nuevo_Pepico_Amat_entrada.JPG"
+   }
+  }
  },
  "Girona": {
   "file": "Estadio_montilivi_02-12-2018.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Jmsolerb",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_montilivi_02-12-2018.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_montilivi_02-12-2018.jpg",
+  "otras": {
+   "2": {
+    "file": "Primer_partido2017-18.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Jmsolerb",
+    "url": "https://commons.wikimedia.org/wiki/File:Primer_partido2017-18.jpg"
+   },
+   "3": {
+    "file": "Montilivi_20130407_1.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Arnau Duran",
+    "url": "https://commons.wikimedia.org/wiki/File:Montilivi_20130407_1.jpg"
+   }
+  }
  },
  "Granada": {
   "file": "Granada_0-1Lega2016.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Miguelazo84",
-  "url": "https://commons.wikimedia.org/wiki/File:Granada_0-1Lega2016.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Granada_0-1Lega2016.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Nuevo_Los_Cármenes,_March_2012.jpg",
+    "lic": "CC0",
+    "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "autor": "Gonzaka",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Nuevo_Los_C%C3%A1rmenes,_March_2012.jpg"
+   },
+   "3": {
+    "file": "Los_Cármenes_1.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "HrAd",
+    "url": "https://commons.wikimedia.org/wiki/File:Los_C%C3%A1rmenes_1.jpg"
+   }
+  }
  },
  "Las Palmas": {
   "file": "Estadio_Gran_Canaria.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Merelun",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Gran_Canaria.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Gran_Canaria.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_de_Gran_Canaria_7-1-2017.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Beta15",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_Gran_Canaria_7-1-2017.jpg"
+   },
+   "3": {
+    "file": "Blick_ins_Estadio_de_Gran_Canaria.jpg",
+    "lic": "CC0",
+    "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "autor": "Josef Gradinger",
+    "url": "https://commons.wikimedia.org/wiki/File:Blick_ins_Estadio_de_Gran_Canaria.jpg"
+   }
+  }
  },
  "Leganés": {
   "file": "CD_Leganés_2-0_Elche_CF_2024.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Miguelazo84",
-  "url": "https://commons.wikimedia.org/wiki/File:CD_Legan%C3%A9s_2-0_Elche_CF_2024.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:CD_Legan%C3%A9s_2-0_Elche_CF_2024.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Municipal_Butarque,_Leganés.JPG",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Zarz",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Municipal_Butarque,_Legan%C3%A9s.JPG"
+   },
+   "3": {
+    "file": "Butarque_XXV_aniversario_2023.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Miguelazo84",
+    "url": "https://commons.wikimedia.org/wiki/File:Butarque_XXV_aniversario_2023.jpg"
+   }
+  }
  },
  "Mallorca": {
   "file": "Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg",
   "lic": "CC BY-SA 3.0 de",
   "lic_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
   "autor": "Arne Müseler",
-  "url": "https://commons.wikimedia.org/wiki/File:Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Spain_mallorca_palma_stadium_Estadi_de_Son_Moix.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadi_Mallorca_Son_Moix_-_Elevated_view_with_sprinklers.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Arieleisenhammer",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadi_Mallorca_Son_Moix_-_Elevated_view_with_sprinklers.jpg"
+   },
+   "3": {
+    "file": "Estadi_Mallorca_Son_Moix_-_Panoramic_view_from_the_pitch.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Arieleisenhammer",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadi_Mallorca_Son_Moix_-_Panoramic_view_from_the_pitch.jpg"
+   }
+  }
  },
  "Real Sociedad B": {
   "file": "Donostia-San_Sebastián_Zubieta_Facilities_2.jpg",
   "lic": "CC BY 3.0",
   "lic_url": "https://creativecommons.org/licenses/by/3.0",
   "autor": "Валерий Дед",
-  "url": "https://commons.wikimedia.org/wiki/File:Donostia-San_Sebasti%C3%A1n_Zubieta_Facilities_2.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Donostia-San_Sebasti%C3%A1n_Zubieta_Facilities_2.jpg",
+  "otras": {
+   "2": {
+    "file": "Ketari-20071109093740.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Ketari",
+    "url": "https://commons.wikimedia.org/wiki/File:Ketari-20071109093740.jpg"
+   }
+  }
  },
  "Sporting Gijón": {
   "file": "Estadio_El_Molinón.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Diario El Comercio - Gijón",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Molin%C3%B3n.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_El_Molin%C3%B3n.jpg",
+  "otras": {
+   "2": {
+    "file": "El_Molinón_Sporting-Oviedo_2017-18.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Zarz",
+    "url": "https://commons.wikimedia.org/wiki/File:El_Molin%C3%B3n_Sporting-Oviedo_2017-18.jpg"
+   },
+   "3": {
+    "file": "El_Molinón_Sporting-Real_Madrid_15-16.JPG",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Zarz",
+    "url": "https://commons.wikimedia.org/wiki/File:El_Molin%C3%B3n_Sporting-Real_Madrid_15-16.JPG"
+   }
+  }
  },
  "Tenerife": {
   "file": "Estadio_Heliodoro.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "JUAN BLAS tenerife",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Heliodoro.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Heliodoro.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Heliodoro_Rodríguez_López.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Mentxuwiki",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Heliodoro_Rodr%C3%ADguez_L%C3%B3pez.jpg"
+   }
+  }
  },
  "Valladolid": {
   "file": "Estadio_José_Zorrilla_de_Valladolid_(noviembre_de_2019).jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Rastrojo",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Jos%C3%A9_Zorrilla_de_Valladolid_(noviembre_de_2019).jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Jos%C3%A9_Zorrilla_de_Valladolid_(noviembre_de_2019).jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_José_Zorrilla_de_Valladolid.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Goldorak",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Jos%C3%A9_Zorrilla_de_Valladolid.jpg"
+   },
+   "3": {
+    "file": "Ascenso_Valladolid_2022.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Goldorak",
+    "url": "https://commons.wikimedia.org/wiki/File:Ascenso_Valladolid_2022.jpg"
+   }
+  }
  },
  "Alavés": {
   "file": "Mendizorrotza.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Aitorval",
-  "url": "https://commons.wikimedia.org/wiki/File:Mendizorrotza.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Mendizorrotza.jpg",
+  "otras": {
+   "2": {
+    "file": "Mendizorrotza_diciembre_2021.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "MarcosMarinM",
+    "url": "https://commons.wikimedia.org/wiki/File:Mendizorrotza_diciembre_2021.jpg"
+   },
+   "3": {
+    "file": "Mendizorroza.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Ekaesi2",
+    "url": "https://commons.wikimedia.org/wiki/File:Mendizorroza.jpg"
+   }
+  }
  },
  "Athletic Club": {
   "file": "Panorama_im_San_Mamés_Stadion.jpg",
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Marco Almbauer",
-  "url": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Panorama_im_San_Mam%C3%A9s_Stadion.jpg",
+  "otras": {
+   "2": {
+    "file": "Exterior_of_San_Mamés_stadium.jpg",
+    "lic": "CC0",
+    "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "autor": "Marco Almbauer",
+    "url": "https://commons.wikimedia.org/wiki/File:Exterior_of_San_Mam%C3%A9s_stadium.jpg"
+   },
+   "3": {
+    "file": "Panoramic_view_of_San_Mames,_football_stadium,_home_of_Athletic_club_Bilbao.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "EinfachFrankfurt1955",
+    "url": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_San_Mames,_football_stadium,_home_of_Athletic_club_Bilbao.jpg"
+   }
+  }
  },
  "Getafe": {
   "file": "The_Coliseum_Alfonso_Pérez_in_2018.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Vincenzo.togni",
-  "url": "https://commons.wikimedia.org/wiki/File:The_Coliseum_Alfonso_P%C3%A9rez_in_2018.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:The_Coliseum_Alfonso_P%C3%A9rez_in_2018.jpg",
+  "otras": {
+   "2": {
+    "file": "Getafe0-0Lega2018.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Miguelazo84",
+    "url": "https://commons.wikimedia.org/wiki/File:Getafe0-0Lega2018.jpg"
+   },
+   "3": {
+    "file": "Panorámica_Coliseum_Alfonso_Perez.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Heradiom",
+    "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_Coliseum_Alfonso_Perez.jpg"
+   }
+  }
  },
  "Levante": {
   "file": "Estadi_Ciutat_de_València_-_nocturna.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Francesc Fort",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadi_Ciutat_de_Val%C3%A8ncia_-_nocturna.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadi_Ciutat_de_Val%C3%A8ncia_-_nocturna.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadi_Ciutat_de_València_des_de_dins.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Francesc Fort",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadi_Ciutat_de_Val%C3%A8ncia_des_de_dins.jpg"
+   },
+   "3": {
+    "file": "Estadi_Ciutat_de_València_interior.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Francesc Fort",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadi_Ciutat_de_Val%C3%A8ncia_interior.jpg"
+   }
+  }
  },
  "Málaga": {
   "file": "IMG-20220228-WA0055.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Meloptido",
-  "url": "https://commons.wikimedia.org/wiki/File:IMG-20220228-WA0055.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:IMG-20220228-WA0055.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_La_Rosaleda.jpg",
+    "lic": "CC BY 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by/4.0",
+    "autor": "Jorgekoke 10",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_La_Rosaleda.jpg"
+   },
+   "3": {
+    "file": "Málaga_Estadio_de_Fútbol_La_Rosaleda.20121231.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Epizentrum",
+    "url": "https://commons.wikimedia.org/wiki/File:M%C3%A1laga_Estadio_de_F%C3%BAtbol_La_Rosaleda.20121231.jpg"
+   }
+  }
  },
  "Racing": {
   "file": "Fotografía_Eduardo_Bermúdez_para_los_Campos_de_Sport_de_El_Sardinero.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Edubermu99",
-  "url": "https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_Eduardo_Berm%C3%BAdez_para_los_Campos_de_Sport_de_El_Sardinero.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_Eduardo_Berm%C3%BAdez_para_los_Campos_de_Sport_de_El_Sardinero.jpg",
+  "otras": {
+   "2": {
+    "file": "Fachada_oeste_Campos_de_Sport_de_El_Sardinero.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Emilio Gómez Fernández",
+    "url": "https://commons.wikimedia.org/wiki/File:Fachada_oeste_Campos_de_Sport_de_El_Sardinero.jpg"
+   },
+   "3": {
+    "file": "Real_Racing_Santander,_Spain_-_panoramio.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Carlos Cunha",
+    "url": "https://commons.wikimedia.org/wiki/File:Real_Racing_Santander,_Spain_-_panoramio.jpg"
+   }
+  }
  },
  "Real Betis": {
   "file": "Tifo_europeo_en_un_derbi_-_Estadio_Benito_Villamarin.jpg",
   "lic": "CC BY-SA 3.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "autor": "Lurk27",
-  "url": "https://commons.wikimedia.org/wiki/File:Tifo_europeo_en_un_derbi_-_Estadio_Benito_Villamarin.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Tifo_europeo_en_un_derbi_-_Estadio_Benito_Villamarin.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Benito_Villamarín_del_Real_Betis_Balompié.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "CarlosVdeHabsburgo",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Benito_Villamar%C3%ADn_del_Real_Betis_Balompi%C3%A9.jpg"
+   },
+   "3": {
+    "file": "Panorámica,_Estadio_Benito_Villamarín.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "Lurk27",
+    "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica,_Estadio_Benito_Villamar%C3%ADn.jpg"
+   }
+  }
  },
  "Real Sociedad": {
   "file": "Anoeta_estadioa_31,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Bhgh543bgf",
-  "url": "https://commons.wikimedia.org/wiki/File:Anoeta_estadioa_31,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Anoeta_estadioa_31,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
+  "otras": {
+   "2": {
+    "file": "Anoeta0020240420.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Bhgh543bgf",
+    "url": "https://commons.wikimedia.org/wiki/File:Anoeta0020240420.jpg"
+   },
+   "3": {
+    "file": "Anoeta_estadioa_05,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Bhgh543bgf",
+    "url": "https://commons.wikimedia.org/wiki/File:Anoeta_estadioa_05,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg"
+   }
+  }
  },
  "Sevilla": {
   "file": "2022-10-25_1_Estadio_Ramón_Sánchez_Pizjuán_(Sevilla_FC).jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Niels98",
-  "url": "https://commons.wikimedia.org/wiki/File:2022-10-25_1_Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_(Sevilla_FC).jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:2022-10-25_1_Estadio_Ram%C3%B3n_S%C3%A1nchez_Pizju%C3%A1n_(Sevilla_FC).jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Ramón_Sánchez-Pizjuán_March_2026.jpg",
+    "lic": "CC0",
+    "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "autor": "XLM Boi",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Ram%C3%B3n_S%C3%A1nchez-Pizju%C3%A1n_March_2026.jpg"
+   },
+   "3": {
+    "file": "Estadio_Ramón_Sánchez-Pizjuán.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "CarlosVdeHabsburgo",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Ram%C3%B3n_S%C3%A1nchez-Pizju%C3%A1n.jpg"
+   }
+  }
  },
  "Valencia": {
   "file": "Panorama_del_Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Anidae",
-  "url": "https://commons.wikimedia.org/wiki/File:Panorama_del_Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Panorama_del_Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg",
+  "otras": {
+   "2": {
+    "file": "Mestalla_Stadium_Valencia_vs_Villarreal_2026-27.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Byxelized",
+    "url": "https://commons.wikimedia.org/wiki/File:Mestalla_Stadium_Valencia_vs_Villarreal_2026-27.jpg"
+   },
+   "3": {
+    "file": "Fachada_exterior_del_Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Anidae",
+    "url": "https://commons.wikimedia.org/wiki/File:Fachada_exterior_del_Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg"
+   }
+  }
  },
  "Castellón": {
   "file": "CS-NUM.JPG",
   "lic": "Public domain",
   "lic_url": "",
   "autor": "Basavisaldo",
-  "url": "https://commons.wikimedia.org/wiki/File:CS-NUM.JPG"
+  "url": "https://commons.wikimedia.org/wiki/File:CS-NUM.JPG",
+  "otras": {
+   "2": {
+    "file": "Fachadacastaliacallehuesca.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Castellónenred",
+    "url": "https://commons.wikimedia.org/wiki/File:Fachadacastaliacallehuesca.jpg"
+   },
+   "3": {
+    "file": "Fachadaestadiocastalia.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Castellónenred",
+    "url": "https://commons.wikimedia.org/wiki/File:Fachadaestadiocastalia.jpg"
+   }
+  }
  },
  "Real Madrid": {
   "file": "Estadio_Santiago_Bernabéu_-_Real_Madrid-Monaco.jpg",
   "lic": "CC0",
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "Badefa",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_-_Real_Madrid-Monaco.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_-_Real_Madrid-Monaco.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Santiago_Bernabéu_40.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "Luis García (Zaqarbal)",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernab%C3%A9u_40.jpg"
+   }
+  }
  },
  "Real Oviedo": {
   "file": "Carlos_Tartiere.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "La Voz de Asturias",
-  "url": "https://commons.wikimedia.org/wiki/File:Carlos_Tartiere.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Carlos_Tartiere.jpg",
+  "otras": {
+   "2": {
+    "file": "22._Estadio_Carlos_Tartiere_(36104132936).jpg",
+    "lic": "CC BY 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by/2.0",
+    "autor": "vicenmiranda from Oviedo, España",
+    "url": "https://commons.wikimedia.org/wiki/File:22._Estadio_Carlos_Tartiere_(36104132936).jpg"
+   },
+   "3": {
+    "file": "Tartiere.jpg",
+    "lic": "CC BY-SA 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "autor": "YoaR",
+    "url": "https://commons.wikimedia.org/wiki/File:Tartiere.jpg"
+   }
+  }
  },
  "Albacete": {
   "file": "Estadio_Carlos_Belmonte,_temp_2018-19.jpg",
   "lic": "CC BY-SA 4.0",
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "D7ckon",
-  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte,_temp_2018-19.jpg"
+  "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte,_temp_2018-19.jpg",
+  "otras": {
+   "2": {
+    "file": "Estadio_Carlos_Belmonte,_temporada_2018-19..jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "D7ckon",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte,_temporada_2018-19..jpg"
+   },
+   "3": {
+    "file": "Estadio_Carlos_Belmonte_(2019).jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "D7ckon",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte_(2019).jpg"
+   }
+  }
  },
  "Andorra": {
   "file": "Estadi_Nacional_d‘Andorra.jpg",
@@ -286,7 +827,23 @@
   "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "autor": "Estevoaei",
   "url": "https://commons.wikimedia.org/wiki/File:Estadio_Abanca_Bala%C3%ADdos.jpg",
-  "cambios": "recortada"
+  "cambios": "recortada",
+  "otras": {
+   "2": {
+    "file": "Balaídos_desierto_(17001451380).jpg",
+    "lic": "CC BY-SA 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "autor": "juantiagues",
+    "url": "https://commons.wikimedia.org/wiki/File:Bala%C3%ADdos_desierto_(17001451380).jpg"
+   },
+   "3": {
+    "file": "Balaídos_lleno,_Celta-_R.Madrid_(14163785565).jpg",
+    "lic": "CC BY-SA 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "autor": "juantiagues",
+    "url": "https://commons.wikimedia.org/wiki/File:Bala%C3%ADdos_lleno,_Celta-_R.Madrid_(14163785565).jpg"
+   }
+  }
  },
  "Sabadell": {
   "file": "Estadi_Municipal_de_la_Nova_Creu_Alta.jpg",
