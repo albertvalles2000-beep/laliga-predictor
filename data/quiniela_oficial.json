@@ -3416,35 +3416,50 @@
     "n": 1,
     "local": "Villarreal",
     "visitante": "Sabah",
-    "goles": null,
-    "final": false
+    "goles": [
+     4,
+     2
+    ],
+    "final": true
    },
    {
     "n": 2,
     "local": "Manch. United",
     "visitante": "Leipzig",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    },
    {
     "n": 3,
     "local": "Roma",
     "visitante": "Sporting Gijón",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 4,
     "local": "Aston Villa",
     "visitante": "PSG",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    },
    {
     "n": 5,
     "local": "Nápoles",
     "visitante": "Brujas",
-    "goles": null,
+    "goles": [
+     1,
+     1
+    ],
     "final": false
    },
    {
@@ -3514,7 +3529,10 @@
     "n": 15,
     "local": "Barcelona",
     "visitante": "Manchester City",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    }
   ]
