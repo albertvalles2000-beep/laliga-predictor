@@ -12,12 +12,12 @@ experimento-motor y, si mejora fuera de muestra, entra en el motor (y en la secc
 
 ## Por qué fallamos (causas apuntadas tras leer crónicas)
 
-96 fallos explicados (96 en las últimas cuatro semanas); 30 % se podían haber visto con lo que se sabía antes del partido.
+98 fallos explicados (98 en las últimas cuatro semanas); 30 % se podían haber visto con lo que se sabía antes del partido.
 
 | Causa | Total | Últimas 4 semanas | ¿Previsible? |
 |---|---|---|---|
 | El marcador cambió el guion | 35 | 35 | no |
-| Azar normal | 23 | 23 | no |
+| Azar normal | 25 | 25 | no |
 | Nuestra lectura de los datos falló | 14 | 14 | sí |
 | Hecho que cambia el partido | 12 | 12 | no |
 | El entrenador cambió el plan | 9 | 9 | sí |
@@ -37,6 +37,8 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-04 Alavés - Espanyol: Cuatro tiros a puerta, uno más del límite: dos mientras perdía y dos con empate. No fue el marcador: el Espanyol tiró 15 veces por las 10 previstas.
 
 Últimas causas apuntadas:
+- 2026-12-07 Córdoba - Las Palmas · azar: El Córdoba remató 19 veces y tuvo el 59 % del balón, pero solo sacó 3 córners; sin más datos que lo expliquen.
+- 2026-12-07 Burgos - Cádiz · azar: El Cádiz remató 13 veces por un tope de 12: un remate de diferencia en un partido de siete goles en el que el marcador cambió de manos varias veces (0-1 en el 5', 3-2 en el 61', 3-3 en el 78', 4-3 en el 90+5').
 - 2026-12-06 Osasuna - Elche · marcador: Osasuna marcó en el minuto 3 y el 2-0 llegó de penalti en el 50. Al descanso iban 5 tiros por 5; después del 2-0 el Elche hizo 10 y Osasuna 5 (total 11-15).
 - 2026-12-06 Atlético de Madrid - Real Betis · azar: La misma causa que el resultado: el Atlético ganaba 2-0 en el 31' y 5-4 en el 81' (penalti de Grimaldo, repetido tras una parada de Valles) y perdió 5-6. El Betis marcó 6 goles con 9 tiros a puerta y 1,7 goles esperados; Parrott empató en el 86' y Abde decidió a la contra en el 90'+9'. Atlético 15 tiros y 61 % de posesión, Betis 13 tiros.
 - 2026-12-06 Atlético de Madrid - Real Betis · azar: El Atlético remató una sola vez de cabeza (Pubill, 69', fuera tras un córner) pese a sacar 8 córners y poner 16 centros, de los que 4 encontraron compañero. Se esperaban 2,5 cabezazos y la tesis falló por uno. Sin más datos.
@@ -47,8 +49,6 @@ Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
 - 2026-12-06 Ceuta - Albacete · lectura: El Ceuta tuvo el 44,5 % sin que nadie fuera por delante: el Albacete no se replegó y dio 423 pases por 327 del Ceuta; la previa contaba el riesgo de menos balón solo como un repliegue local.
 - 2026-12-06 Ceuta - Albacete · lectura: El Albacete, con 3-4-2-1 y marcas casi al hombre según Lobera, tuvo el 55,5 % con 0-0 todo el partido; con ese dibujo ya había tenido el 51 % ante el Celta B y el 60 % en Burgos, aunque su media rondaba el 44 %.
 - 2026-12-06 Ceuta - Albacete · lectura: Siete remates y uno a puerta con 0-0 todo el partido, sin Escobar (lesionado, su delantero con más tiros por partido) y con un 73 % de acierto en el pase frente al 82 % habitual; en Granada, la jornada anterior y también sin él, ya se había quedado en 8.
-- 2026-12-06 Ceuta - Albacete · lectura: Con 0-0 todo el partido, el Albacete mandó en la primera parte (cinco de las siete paradas de Pedro López llegaron antes del descanso) y el Ceuta no remató hasta cerca del 39; acabó 7-13 en tiros y 1-7 a puerta.
-- 2026-12-06 Sporting Gijón - Granada · planteamiento: No marcó ninguno: el Granada, replegado todo el partido, acabó sin un tiro a puerta en 4 remates, y el Sporting no convirtió ninguno de sus 6 tiros a puerta ante Alberto Flores.
 
 ## Lo que dicen fuera (pronósticos apuntados antes del partido)
 
@@ -70,14 +70,14 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 
 ### Primera
 
-Revisiones pasadas: 13 (partidos: 7). 640 afirmaciones comprobadas (49 por revisión), 31 falsas y 5 sin fuente paradas antes de publicar.
-Crónicas: 12 revisiones, 594 afirmaciones comprobadas y 6 paradas antes de publicar.
+Revisiones pasadas: 26 (partidos: 18). 1270 afirmaciones comprobadas (49 por revisión), 31 falsas y 5 sin fuente paradas antes de publicar.
+Crónicas: 13 revisiones, 619 afirmaciones comprobadas y 6 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 0 errores publicados en 0 de 6 previas.
+- Con revisión: 0 errores publicados en 0 de 7 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
-- Por jugar: 1 revisadas y 0 sin revisar.
+- Por jugar: 11 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-04 Alavés - Espanyol [anterior]: Ander Guevara (Alavés) está CONVOCADO (banquillo): es suplente, no baja: «Pierde a Guevara, que se opera de una fractura en la cara.»
@@ -97,14 +97,14 @@ Lo último que paró el revisor:
 
 ### Segunda
 
-Revisiones pasadas: 18 (partidos: 9). 603 afirmaciones comprobadas (34 por revisión), 45 falsas y 3 sin fuente paradas antes de publicar.
-Crónicas: 12 revisiones, 521 afirmaciones comprobadas y 2 paradas antes de publicar.
+Revisiones pasadas: 32 (partidos: 23). 1208 afirmaciones comprobadas (38 por revisión), 45 falsas y 3 sin fuente paradas antes de publicar.
+Crónicas: 15 revisiones, 601 afirmaciones comprobadas y 3 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 7 previas.
+- Con revisión: 3 errores publicados en 2 de 9 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 2 errores publicados en 1 de 2 previas.
-- Por jugar: 2 revisadas y 0 sin revisar.
+- Por jugar: 14 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-05 Andorra - Real Oviedo [revisada]: Youness Lachhab (Real Oviedo) está CONVOCADO (banquillo): es suplente, no baja: «No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.»
@@ -134,3 +134,6 @@ Lo último que paró el revisor:
 
 ## Probados y descartados
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`
+- lectura|estirar-tiros · desde 2026-12-08 (0 semanas) · Estirar la previsión de tiros alrededor de la media: Primera −0,29/−0,15 %, Segunda +0,06/−0,25 % de error cuadrático fuera de muestra (umbral −0,5 % en las cuatro celdas) · `lectura|estirar-tiros`
+- lectura|tiros-titulares-ausentes · desde 2026-12-08 (0 semanas) · Rebajar los tiros por los titulares que no salen: sin efecto (α entre −0,05 y +0,02; error ±0,1 %) en las dos ligas y los dos periodos; el equipo tira lo mismo sin ellos · `lectura|tiros-titulares-ausentes`
+- lectura|tiros-a-puerta-mezclados · desde 2026-12-08 (0 semanas) · Tiros a puerta con los tiros mezclados × puntería del modelo: Primera −0,29/−0,10 %, Segunda −1,21/−0,60 %; en 2026-27 empeora (+0,4/+0,6 %). Umbral −0,5 % en las cuatro celdas · `lectura|tiros-a-puerta-mezclados`
