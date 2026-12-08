@@ -153,7 +153,7 @@ def team_match_table(force: bool = False, sin_tiros: bool = SIN_TIROS, guardar: 
                    "xg_abp_c": c[c.situacion.isin(["corner", "balon_parado"])].xg.sum(),
                    "corners_c": int((ec.tipo == "Corner Awarded").sum()),
                    # ---- presión / altura (faltas que comete el equipo, según dónde)
-                   "faltas": int(((ea.tipo == "Foul") & (ea.detalle == "falta")).sum()),
+                   "faltas": int((ea.tipo == "Foul").sum()),   # todas (una fila por falta; «detalle» dice dónde)
                    "faltas_alto": int(((ea.tipo == "Foul") & (ea.detalle == "campo_rival")).sum()),
                    "faltas_bajo": int(((ea.tipo == "Foul") & (ea.detalle == "campo_propio")).sum()),
                    "fueras_juego": int((ea.tipo == "Offside").sum()),
@@ -215,8 +215,8 @@ def team_match_table(force: bool = False, sin_tiros: bool = SIN_TIROS, guardar: 
                     row["ppda"] = rp / row["acc_def"]
             rows.append(row)
     T = pd.DataFrame(rows)
-    # presión: de las faltas con ubicación en la narración, % en campo rival (la narración de 2026-27 da menos
-    # ubicaciones; el porcentaje no depende de cuántas se narran)
+    # presión: de las faltas con ubicación en la narración (campo propio o rival; las de banda no dicen cuál), % en
+    # campo rival
     ub = T.faltas_alto + T.faltas_bajo
     T["faltas_ubicadas"] = ub
     T["pct_faltas_alto"] = np.where(ub > 0, T.faltas_alto / ub.where(ub > 0, 1), np.nan)

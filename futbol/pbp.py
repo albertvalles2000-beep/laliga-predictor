@@ -26,7 +26,10 @@ KEEP = ("Shot On Target", "Shot Off Target", "Shot Blocked", "Shot Hit Woodwork"
 
 
 def _compact(d: dict) -> dict:
-    plays = []
+    """Jugadas que nos interesan. ESPN narra cada falta en dos líneas de la misma jugada («Foul by X (Equipo).» y
+    «Y (Rival) wins a free kick in the defensive half.») y el texto de la jugada es solo una de las dos: antes se
+    guardaba la falta dos veces con ese texto y la mitad se quedaba sin ubicación. Ahora va una vez, con las dos."""
+    plays, faltas = [], {}
     for c in d.get("commentary") or []:
         p = c.get("play")
         if not p:
@@ -34,20 +37,33 @@ def _compact(d: dict) -> dict:
         t = (p.get("type") or {}).get("text") or ""
         if t not in KEEP and "Goal" not in t and "Shot" not in t and "Penalty" not in t:
             continue
-        plays.append({"t": t, "txt": p.get("text") or c.get("text") or "", "per": (p.get("period") or {}).get("number"),
-                      "sec": (p.get("clock") or {}).get("value"), "min": (p.get("clock") or {}).get("displayValue"),
-                      "team": canonical((p.get("team") or {}).get("displayName") or ""),
-                      "who": [((a.get("athlete") or {}).get("displayName")) for a in p.get("participants") or []],
-                      "x": p.get("fieldPositionX"), "y": p.get("fieldPositionY"),
-                      "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y")})
-    return {"plays": plays}
+        pid = p.get("id")
+        if t == "Foul" and pid is not None:
+            lineas = [x for x in (c.get("text"), p.get("text")) if x]
+            if pid in faltas:
+                e = faltas[pid]
+                e["_l"] += [x for x in lineas if x not in e["_l"]]
+                continue
+        e = {"t": t, "txt": p.get("text") or c.get("text") or "", "per": (p.get("period") or {}).get("number"),
+             "sec": (p.get("clock") or {}).get("value"), "min": (p.get("clock") or {}).get("displayValue"),
+             "team": canonical((p.get("team") or {}).get("displayName") or ""),
+             "who": [((a.get("athlete") or {}).get("displayName")) for a in p.get("participants") or []],
+             "x": p.get("fieldPositionX"), "y": p.get("fieldPositionY"),
+             "x2": p.get("fieldPosition2X"), "y2": p.get("fieldPosition2Y")}
+        if t == "Foul" and pid is not None:
+            e["id"], e["_l"] = str(pid), list(dict.fromkeys(lineas))
+            faltas[pid] = e
+        plays.append(e)
+    for e in faltas.values():   # «Foul by …» delante: así se sabe quién la hace y dónde
+        e["txt"] = " ".join(sorted(e.pop("_l"), key=lambda x: not x.startswith("Foul by")))
+    return {"plays": plays, "v": 2}
 
 
-def fetch(event_id: str, final: bool = True) -> dict | None:
-    """Jugadas de un partido (caché para siempre si ya terminó)."""
+def fetch(event_id: str, final: bool = True, rehacer: bool = False) -> dict | None:
+    """Jugadas de un partido (caché para siempre si ya terminó; `rehacer` la vuelve a bajar)."""
     CACHE.mkdir(parents=True, exist_ok=True)
     path = CACHE / f"{event_id}.json"
-    if final and path.exists():
+    if final and path.exists() and not rehacer:
         try:
             return json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
@@ -84,6 +100,33 @@ def collect(first_season: str | None = None, pause: float = 0.25, verbose: bool 
             n += 1
         if verbose and i % 200 == 0:
             print(f"  {i}/{len(todo)}", flush=True)
+        time.sleep(pause)
+    return n
+
+
+def recollect(first_season: str, pause: float = 0.3, verbose: bool = True) -> int:
+    """Vuelve a bajar los partidos cuya caché es anterior al arreglo de las faltas (sin «v»: cada falta dos veces
+    y la mitad sin ubicación). Si ESPN no devuelve jugadas, se queda la caché que había."""
+    m = db.load_matches()
+    ev = db.load_table("espn_events")
+    ev = ev[ev.match_id.isin(set(m[m.played & (m.season >= first_season)].match_id))]
+    todo = []
+    for e in ev.event_id.astype(str):
+        path = CACHE / f"{e}.json"
+        try:
+            if path.exists() and json.loads(path.read_text(encoding="utf-8")).get("v", 1) >= 2:
+                continue
+        except json.JSONDecodeError:
+            pass
+        todo.append(e)
+    if verbose:
+        print(f"{config.LEAGUE_SHORT}: {len(todo)} partidos por volver a bajar", flush=True)
+    n = 0
+    for i, e in enumerate(todo, 1):
+        out = fetch(e, rehacer=True)
+        n += int(bool(out and out.get("plays")))
+        if verbose and i % 100 == 0:
+            print(f"  {i}/{len(todo)} ({n} bien)", flush=True)
         time.sleep(pause)
     return n
 
@@ -170,8 +213,14 @@ def build_tables(verbose: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
         except Exception:
             continue
         gh = ga = 0
+        vistas = set()
         for p in plays:
             t, team = p["t"], p["team"]
+            if t == "Foul":   # caché antigua: la misma falta viene dos veces con el mismo texto
+                k = p.get("id") or (p["txt"], team, p.get("sec"), tuple(p.get("who") or []))
+                if k in vistas:
+                    continue
+                vistas.add(k)
             side = "home" if team == r.home else ("away" if team == r.away else None)
             mn = _minute(p)
             state = (gh - ga) if side == "home" else (ga - gh) if side == "away" else 0
