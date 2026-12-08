@@ -3531,9 +3531,17 @@ def featured_match(md: int, J: dict) -> dict | None:
     key = f"{season}-{md}"
     saved = _json.loads(FEATURED.read_text()) if FEATURED.exists() else {}
     mid = saved.get(key)
+    def vigente(x):
+        # jornada con un aplazado pendiente: no se destaca un partido jugado hace semanas, sino el que falta
+        pend = [y["info"] for y in J["up"] if y.get("info")]
+        k0 = pd.Timestamp(x["ko"]) if x.get("ko") else None
+        if not pend or k0 is None or x in pend:
+            return x
+        k0 = k0.tz_localize("Europe/Madrid") if k0.tzinfo is None else k0
+        return pend[0] if pd.Timestamp.now(tz="Europe/Madrid") - k0 > pd.Timedelta(days=7) else x
     hit = [x for x in infos if x["mid"] == mid]
     if hit:
-        return hit[0]
+        return vigente(hit[0])
     pts = {}
     if m is not None:
         before = m[m.played & (m.season == season) & (pd.to_numeric(m.matchday, errors="coerce") < md)]
@@ -3544,7 +3552,7 @@ def featured_match(md: int, J: dict) -> dict | None:
     saved[key] = x["mid"]
     FEATURED.parent.mkdir(parents=True, exist_ok=True)
     FEATURED.write_text(_json.dumps(saved, ensure_ascii=False, indent=1))
-    return x
+    return vigente(x)
 
 
 def stadium_svg(tc: str, uid: str = "") -> str:
@@ -4288,13 +4296,6 @@ def portada_json(md: int) -> None:
                     rows.append({**clean(x["info"]), "otra": int(m_)})
         prev_done = [clean(x["info"]) for x in (JD.get(md - 1) or {}).get("done", []) if x.get("info")]
         fm = featured_match(md, J) if J else None
-        if fm and fm.get("ko") and J.get("up"):
-            # jornada con un aplazado pendiente: no se destaca un partido jugado hace semanas, sino el que falta
-            k0 = pd.Timestamp(fm["ko"])
-            k0 = k0.tz_localize("Europe/Madrid") if k0.tzinfo is None else k0
-            pend = [x["info"] for x in J["up"] if x.get("info")]
-            if pend and pd.Timestamp.now(tz="Europe/Madrid") - k0 > pd.Timedelta(days=7):
-                fm = pend[0]
         pick = None
         up = [x for x in J.get("prev", []) if x[2] == x[2]]
         if up and J.get("up"):

@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-08T18:15:54.518828+01:00",
+ "hecho": "2026-12-08T20:28:13.347789+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,12 +24,12 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 19 h (límite 6 h)."
+   "texto": "Datos de hace 21 h (límite 6 h)."
   },
   {
    "nivel": "aviso",
    "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 19 h (límite 12 h)."
+   "texto": "Datos de hace 21 h (límite 12 h)."
   },
   {
    "nivel": "ok",
@@ -39,7 +39,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 14 bajas registradas tienen su fuente."
+   "texto": "Las 24 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
