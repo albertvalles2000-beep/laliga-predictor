@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-07T23:38:34.783264+01:00",
+ "hecho": "2026-12-08T13:59:52.868589+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,6 +20,16 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Noticias de Primera",
+   "texto": "Datos de hace 15 h (límite 6 h)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Noticias de Segunda",
+   "texto": "Datos de hace 15 h (límite 12 h)."
   },
   {
    "nivel": "ok",
@@ -49,7 +59,7 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Sin confirmar por la prensa reciente (4): Celta B, Sabadell, Tenerife, Valladolid."
+   "texto": "Sin confirmar por la prensa reciente (5): Celta B, Leganés, Sabadell, Tenerife, Valladolid."
   },
   {
    "nivel": "ok",
