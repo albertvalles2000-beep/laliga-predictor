@@ -4007,7 +4007,8 @@ def fotos_credits() -> str:
     if not c:
         return ""
     return "Fotos de estadios (Wikimedia Commons): " + "; ".join(
-        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic']).replace('.', '&#46;')})" for t, v in sorted(c.items())) + "."
+        f"{e(fotos.name(t) or t)}, {e(v['autor'])} ({e(v['lic']).replace('.', '&#46;')}{', ' + e(v['cambios']) if v.get('cambios') else ''})"
+        for t, v in sorted(c.items())) + "."
 
 
 def prob_strip(home: str, away: str, p) -> str:
@@ -4020,7 +4021,9 @@ def prob_strip(home: str, away: str, p) -> str:
 
 # Fotos que necesitan otro encuadre: la del Metropolitano enseña el videomarcador con «2 FINAL 0» de otro partido y, sobre
 # un partido sin jugar, parecía el resultado. Se amplía y se ancla abajo para dejarlo fuera.
-ENCUADRE = {"Atlético de Madrid": "--bs:auto, 150% auto;--bp:center, center 90%;"}
+ENCUADRE = {"Atlético de Madrid": "--bs:auto, 150% auto;--bp:center, center 90%;",
+            # El Bernabéu enseña arriba el anillo del marcador con un resultado: mismo recurso (8/12/2026).
+            "Real Madrid": "--bs:auto, 150% auto;--bp:center, center 100%;"}
 
 
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
