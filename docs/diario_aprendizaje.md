@@ -134,6 +134,7 @@ Lo último que paró el revisor:
 
 ## Probados y adoptados
 - lectura|faltas-presion · desde 2026-12-08 (0 semanas) · Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo) · `lectura|faltas-presion`
+- lectura|faltas-recuento-campo-rival · desde 2026-12-08 (0 semanas) · Punto de presión con el número de faltas en campo rival (perfil contraído 0,6 × cruce con lo que recibe el rival ^0,4) en vez del porcentaje: habilidad frente a la media de la liga +7,0 % (ajuste 22-24, prueba 24-26) y +8,5 % (al revés), +5,1 % en 2026-27; el porcentaje daba +1,1 y +0,7 %. Intervalo a +2,5 y −1,2 puntos de lo previsto. · `lectura|faltas-recuento-campo-rival`
 
 ## Probados y descartados
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`

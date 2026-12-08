@@ -296,7 +296,7 @@ def league_ref(T: pd.DataFrame, before, seasons: int = 2) -> pd.DataFrame:
     d = pd.Timestamp(before)
     ss = sorted(T[pd.to_datetime(T.date) < d].season.unique())[-seasons:]
     g = T[T.season.isin(ss) & (pd.to_datetime(T.date) < d)]
-    cols = [c for c, *_ in METRICAS if c in g]
+    cols = [c for c, *_ in METRICAS if c in g] + [c for c in ("faltas_alto", "faltas_alto_c") if c in g]   # las dos últimas, para la media de la liga del punto de presión
     return g.groupby(["season", "team"])[cols].mean()
 
 
@@ -364,7 +364,9 @@ POS_COEF = (51.509, 0.848, -0.887)
 # sobredispersión (binomial negativa): r. Tiros y córners reajustados con el recuento oficial y lo esperado ya mezclado
 # con el modelo (log-verosimilitud mejor en 2022-24, 2024-26 y 2026-27, Primera y Segunda; con r=10 en tiros el
 # intervalo del 60 % prometía un 65 % y cubría un 74 %)
-DISP = {"tiros": 15.0, "corners": 10.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0}
+DISP = {"tiros": 15.0, "corners": 10.0, "tiros_cabeza": 6.0, "tiros_abp": 10.0,
+        "faltas_alto": 40.0}   # faltas en campo rival: máxima verosimilitud 47 (2022-24) y 95 (2024-26); con 40 el intervalo
+                               # cumple a menos de 3 puntos de lo previsto en los dos periodos (8/12/2026)
 
 
 def _dist(mu: float, col: str = ""):
@@ -426,6 +428,25 @@ VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cab
          "corners": ("forzar más córners de lo normal", "córners", "el balón parado", "Saca {x} por partido")}
 
 
+# Punto de presión con el NÚMERO de faltas en campo rival y no con el porcentaje (8/12/2026, pedido por el usuario).
+# Previsto = (media de la liga + PESO_FALTAS_ALTO × lo que el equipo se aparta) × (lo que «recibe» el rival / media)^EXP_FALTAS_RIVAL.
+# Ajustado en un periodo y comprobado en el otro (Primera): habilidad frente a la media de la liga +7,0 % (2024-26) y
+# +8,5 % (2022-24), +5,1 % en 2026-27; el porcentaje daba +1,1 y +0,7 %. Pesos ajustados 0,67/0,59 y exponentes 0,40/0,45.
+PESO_FALTAS_ALTO = 0.6
+EXP_FALTAS_RIVAL = 0.4
+
+
+def _faltas_alto_esp(X, Y, ref: pd.DataFrame):
+    """Faltas en campo rival que esperamos del equipo X contra Y (nan si falta algún dato)."""
+    try:
+        m = float(ref["faltas_alto"].mean()); p = float(X.get("faltas_alto")); q = float(Y.get("faltas_alto_c"))
+    except (KeyError, TypeError, ValueError):
+        return np.nan
+    if not (m == m and p == p and q == q) or m <= 0 or q <= 0:
+        return np.nan
+    return float((m + PESO_FALTAS_ALTO * (p - m)) * (q / m) ** EXP_FALTAS_RIVAL)
+
+
 def _presion(p, ref: pd.DataFrame):
     """% de faltas en campo rival que esperamos: el del equipo acercado a la media de la liga (PESO_PRESION)."""
     m = ref["pct_faltas_alto"].mean() if "pct_faltas_alto" in ref else np.nan
@@ -477,7 +498,7 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                   else f"{N.el(ny, True)} acierta el {pase}.")
         add(f, "defensa", f"{N.el(nx, True)} presiona arriba: el {_f(100 * X['pct_faltas_alto'], 0)} % de sus faltas las hace en campo rival. "
                           f"{salida}",
-            f"Faltas {N.del_(nx)} en campo rival", (nx, "pct_faltas_alto", "binom", _presion(X.get("pct_faltas_alto"), ref)),
+            f"Faltas {N.del_(nx)} en campo rival", (nx, "faltas_alto", "poisson", _faltas_alto_esp(X, Y, ref)),
             f"la presión {N.del_(nx)} sobre la salida {N.del_(ny)}")
         # 4. bloque bajo contra posesión sin profundidad
         f = np.sqrt(P(Y, "posesion") * (1 - P(Y, "pct_area")) * (1 - P(X, "posesion")))
@@ -968,7 +989,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 11  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026)
+LECTURA_VERSION = 12  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026)
 
 
 def _tipo(p: dict, L: dict) -> str:

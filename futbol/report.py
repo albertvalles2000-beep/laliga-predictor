@@ -4010,10 +4010,14 @@ def fotos_credits() -> str:
         fs = [v] + [o for _, o in sorted((v.get("otras") or {}).items())]
         vistos, out = set(), []
         for f in fs:   # un crédito por foto distinta (autor y licencia), con sus cambios si los hay
-            k = (f["autor"], f["lic"], f.get("cambios"))
+            k = f.get("url") or (f["autor"], f["lic"])   # una entrada por foto, con enlace al original y a la licencia
             if k not in vistos:
                 vistos.add(k)
-                out.append(f"{e(f['autor'])} ({e(f['lic']).replace('.', '&#46;')}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
+                lic = e(f['lic']).replace('.', '&#46;')
+                if f.get("lic_url"):
+                    lic = f"<a href='{e(f['lic_url'])}' target='_blank' rel='noopener license'>{lic}</a>"
+                aut = f"<a href='{e(f['url'])}' target='_blank' rel='noopener'>{e(f['autor'])}</a>" if f.get("url") else e(f['autor'])
+                out.append(f"{aut} ({lic}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
         return f"{e(fotos.name(t) or t)}, " + " y ".join(out)
     return "Fotos de estadios (Wikimedia Commons): " + "; ".join(uno(t, v) for t, v in sorted(c.items())) + "."
 
@@ -4041,7 +4045,6 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
     kb = crests.kit(home)[0]
     bg = (f"{ENCUADRE.get(home, '')}background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
           else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
-    credit = (f"<a class='ph-cred' href='{e(cred['url'])}' target='_blank' rel='noopener'>Foto: {e(cred['autor'])} · {e(cred['lic'])}</a>" if cred else "")
     st = fotos.name(home)
     img = (f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'>"
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
