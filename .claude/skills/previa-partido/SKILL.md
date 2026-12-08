@@ -123,6 +123,8 @@ JSON `{"previa": "<markdown>", "tesis": [{"texto", "stat", "op", "valor", "confi
 - **Al menos la mitad, de lectura** (cómo se juega). `stat` de lectura, con sufijo `_local` / `_visitante`:
   `tiros_cabeza_`, `tiros_balon_parado_`, `tiros_contraataque_`, `xg_`, `pct_tiros_area_`, `faltas_campo_rival_`,
   `fueras_juego_`, `tiros_tras_centro_`; además `posesion_local`, `centros_local`, `centros_visitante`.
+  `faltas_campo_rival_` es un recuento (unas 7 por equipo y partido desde el 8/12/2026, cuando se arregló el lector:
+  antes cada falta venía dos veces y la cifra rondaba 9-10); el umbral se pone con el dossier, no de memoria.
 - De resultado y estadística: `goles_local|visitante|total`, `goles_1a_parte`, `ambos_marcan` (1/0), `resultado`
   ("1"/"X"/"2"), `tiros_local|visitante`, `tiros_puerta_local|visitante`, `corners_local|visitante|total`,
   `faltas_local|visitante|total`, `tarjetas_local|visitante|total`.
