@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-08T20:28:13.347789+01:00",
+ "hecho": "2026-12-08T20:33:10.156278+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -19,7 +19,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 14 partidos (última predicción)."
   },
   {
    "nivel": "aviso",
@@ -62,9 +62,9 @@
    "texto": "Sin confirmar por la prensa reciente (5): Celta B, Leganés, Sabadell, Tenerife, Valladolid."
   },
   {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Prepartidos",
-   "texto": "2 turnos programados en las próximas 72 horas."
+   "texto": "Falta programar el prepartido automático del turno de las 11/12 20:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
   }
  ]
 }
