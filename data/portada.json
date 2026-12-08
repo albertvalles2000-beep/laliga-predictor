@@ -759,68 +759,6 @@
   ]
  },
  "jugados": {
-  "2026-27_CeltadeVigo_Villarreal": {
-   "st": {
-    "tiros": [
-     11,
-     5
-    ],
-    "puerta": [
-     3,
-     2
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Ferran Jutglà",
-      1
-     ]
-    ],
-    [
-     [
-      "Georges Mikautadze",
-      2
-     ]
-    ]
-   ]
-  },
-  "2026-27_Valencia_Osasuna": {
-   "st": {
-    "tiros": [
-     13,
-     13
-    ],
-    "puerta": [
-     3,
-     5
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 55
-   },
-   "gol": [
-    [
-     [
-      "Hugo Duro",
-      1
-     ]
-    ],
-    [
-     [
-      "Rubén García",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Deportivo_Barcelona": {
    "st": {
     "tiros": [
@@ -855,6 +793,84 @@
      ],
      [
       "Lamine Yamal",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_CeltadeVigo_Villarreal": {
+   "st": {
+    "tiros": [
+     11,
+     5
+    ],
+    "puerta": [
+     3,
+     2
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Ferran Jutglà",
+      1
+     ]
+    ],
+    [
+     [
+      "Georges Mikautadze",
+      2
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealSociedad_Sevilla": {
+   "st": {
+    "tiros": [
+     20,
+     9
+    ],
+    "puerta": [
+     9,
+     7
+    ],
+    "corners": [
+     2,
+     3
+    ],
+    "pos": 69
+   },
+   "gol": [
+    [
+     [
+      "Luka Sucic",
+      1
+     ],
+     [
+      "Daniel Díaz",
+      1
+     ]
+    ],
+    [
+     [
+      "Youssouf Fofana",
+      1
+     ],
+     [
+      "Felix Correia",
+      1
+     ],
+     [
+      "Rubén Vargas",
+      1
+     ],
+     [
+      "Isaac Romero",
       1
      ]
     ]
@@ -962,7 +978,7 @@
     ],
     "puerta": [
      5,
-     4
+     5
     ],
     "corners": [
      9,
@@ -988,76 +1004,6 @@
      ],
      [
       "Roberto Fernández",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_RayoVallecano_Levante": {
-   "st": {
-    "tiros": [
-     24,
-     14
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     10,
-     6
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Álvaro García",
-      1
-     ],
-     [
-      "Jorge de Frutos",
-      1
-     ]
-    ],
-    [
-     [
-      "Etta Eyong",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Racing_Deportivo": {
-   "st": {
-    "tiros": [
-     21,
-     13
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     7,
-     11
-    ],
-    "pos": 56
-   },
-   "gol": [
-    [
-     [
-      "Sergio Canales",
-      1
-     ]
-    ],
-    [
-     [
-      "Giacomo Quagliata",
-      1
-     ],
-     [
-      "Pierre-Emerick Aubameyang",
       1
      ]
     ]
@@ -1141,6 +1087,76 @@
     ]
    ]
   },
+  "2026-27_Racing_Deportivo": {
+   "st": {
+    "tiros": [
+     21,
+     13
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     7,
+     11
+    ],
+    "pos": 56
+   },
+   "gol": [
+    [
+     [
+      "Sergio Canales",
+      1
+     ]
+    ],
+    [
+     [
+      "Giacomo Quagliata",
+      1
+     ],
+     [
+      "Pierre-Emerick Aubameyang",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RayoVallecano_Levante": {
+   "st": {
+    "tiros": [
+     24,
+     14
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     10,
+     6
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Álvaro García",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Etta Eyong",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Getafe_Valencia": {
    "st": {
     "tiros": [
@@ -1169,36 +1185,6 @@
       1
      ]
     ]
-   ]
-  },
-  "2026-27_Osasuna_Elche": {
-   "st": {
-    "tiros": [
-     11,
-     15
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     1,
-     11
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Aimar Oroz",
-      1
-     ],
-     [
-      "Ante Budimir",
-      1
-     ]
-    ],
-    []
    ]
   },
   "2026-27_AtléticodeMadrid_RealBetis": {
@@ -1262,6 +1248,36 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Osasuna_Elche": {
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     1,
+     11
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_AthleticClub_RealMadrid": {
@@ -1572,5 +1588,5 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-08T20:27:14.113299+01:00"
+ "updated": "2026-12-08T21:48:48.832816+01:00"
 }
