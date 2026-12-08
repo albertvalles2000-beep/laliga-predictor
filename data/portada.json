@@ -1,51 +1,16 @@
 {
  "md": 8,
  "featured": {
-  "home": "Barcelona",
-  "away": "Getafe",
-  "mid": "2026-27_Barcelona_Getafe",
-  "sid": "a/2026-27_Barcelona_Getafe",
-  "ko": "2026-10-10 18:30:00+02:00",
-  "score": [
-   3,
-   0
-  ],
+  "home": "Rayo Vallecano",
+  "away": "Athletic Club",
+  "mid": "2026-27_RayoVallecano_AthleticClub",
+  "sid": "p-2026-27-rayovallecano-athleticclub",
+  "ko": "2026-12-09 20:00:00+01:00",
+  "score": null,
   "p": [
-   0.8296753340246505,
-   0.10271623420729249,
-   0.06760843176805693
-  ],
-  "st": {
-   "tiros": [
-    23,
-    4
-   ],
-   "puerta": [
-    8,
-    1
-   ],
-   "corners": [
-    9,
-    2
-   ],
-   "pos": 83
-  },
-  "gol": [
-   [
-    [
-     "Jules Koundé",
-     1
-    ],
-    [
-     "Gabriel Jesus",
-     1
-    ],
-    [
-     "Anthony Gordon",
-     1
-    ]
-   ],
-   []
+   0.3982100303361939,
+   0.2630423334438178,
+   0.3387476362199884
   ]
  },
  "rows": [
@@ -1607,5 +1572,5 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-08T18:12:15.208570+01:00"
+ "updated": "2026-12-08T20:27:14.113299+01:00"
 }
