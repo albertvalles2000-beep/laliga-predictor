@@ -91,6 +91,13 @@
    "estado": "descartado",
    "nota": "Contar las faltas «en la banda» como de campo propio en el % de presión: habilidad frente a la media de la liga +1,06 → +1,80 % (ajuste 22-24, prueba 24-26) pero +0,67 → +0,27 % al revés; 2026-27 −0,17 → +0,03 % con el intervalo 6,8 puntos fuera. No mejora en los dos periodos.",
    "probado": "2026-12-08"
+  },
+  "lectura|faltas-recuento-campo-rival": {
+   "primera_vez": "2026-12-08",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Punto de presión con el número de faltas en campo rival (perfil contraído 0,6 × cruce con lo que recibe el rival ^0,4) en vez del porcentaje: habilidad frente a la media de la liga +7,0 % (ajuste 22-24, prueba 24-26) y +8,5 % (al revés), +5,1 % en 2026-27; el porcentaje daba +1,1 y +0,7 %. Intervalo a +2,5 y −1,2 puntos de lo previsto.",
+   "probado": "2026-12-08"
   }
  },
  "semanas": [

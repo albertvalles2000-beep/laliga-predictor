@@ -124,5 +124,95 @@
     "desde": "2026-12-07",
     "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
     "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
+  },
+  {
+    "equipo": "Castellón",
+    "jugador": "Alberto",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-08",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
+    "motivo": "Sancionado por quinta amarilla"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Juan Bernat",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-08",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
+    "motivo": "Lesión en el isquiotibial derecho"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Elijah Gift",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
+    "motivo": "Baja confirmada; la fuente no dice el motivo"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Imanol García de Albéniz",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
+    "motivo": "Lesión en el sóleo de la pierna derecha"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "José León",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-08",
+    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+    "motivo": "Lesionado, con plazo largo"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "Marc Mateu",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+    "motivo": "Lesionado; entre tres y cuatro semanas de baja"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "Baba Diocou",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://radiomarcatenerife.com/2026/12/laprevia-el-tenerife-busca-oxigeno-en-granada/",
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Granada",
+    "jugador": "Pau Casadesús",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://lagacetadegranada.es/pacheta-no-estamos-aqui-para-recibir-insultos-ni-maltratos-racistas/",
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Granada",
+    "jugador": "Ángelo García Hidalgo",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-08",
+    "fuente": "https://lagacetadegranada.es/pacheta-no-estamos-aqui-para-recibir-insultos-ni-maltratos-racistas/",
+    "motivo": "Lesionado"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Antonio Raíllo",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-08",
+    "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/12/08/2765755/luis-garcia.html",
+    "motivo": "No viaja por un golpe que arrastra desde hace semanas"
   }
 ]
