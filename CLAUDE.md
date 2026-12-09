@@ -46,3 +46,4 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Aspecto (9/12/2026, tras ver elevenupsports.com): **toda la web oscura**, con titulares grandes en letra estrecha;
   Portada con foto a pantalla completa y titular enorme; los bloques entran con un fundido al bajar (respetando a quien
   tiene desactivadas las animaciones). No eligió las cifras que cuentan desde cero ni la banda que corre.
+- Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
