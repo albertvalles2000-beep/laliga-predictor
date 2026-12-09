@@ -148,9 +148,14 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         if g.empty:
             continue
         tray = []
+        es_portero = puesto(g[g.starter == 1].pos) == "Portero" and "saves" in g.columns and "goalsConceded" in g.columns
+        if es_portero:      # lo suyo son las paradas y los goles encajados, no los goles y los tiros
+            g = g.assign(_sv=pd.to_numeric(g.saves, errors="coerce").fillna(0), _gc=pd.to_numeric(g.goalsConceded, errors="coerce").fillna(0))
+            g["_cs"] = ((g._gc == 0) & (g.minutes >= 85)).astype(int)
         for (sea, liga, team), x in g.groupby(["season", "liga", "team"], sort=False):
             tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), **({"s": sl(team)} if sl(team) else {}), "pj": len(x), "ti": int(x.tit.sum()),
-                         **{v: int(x[k].sum()) for k, v in COLS.items() if int(x[k].sum())}})
+                         **{v: int(x[k].sum()) for k, v in COLS.items() if int(x[k].sum())},
+                         **({"sv": int(x._sv.sum()), "gc": int(x._gc.sum()), "cs": int(x._cs.sum())} if es_portero else {})})
         tray.sort(key=lambda r: (r["t"], r["e"]), reverse=True)
         ult = []
         for r in g.tail(6).iloc[::-1].itertuples():
@@ -162,7 +167,8 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             ult.append({"f": f"{r.date:%Y-%m-%d}", "r": riv, "c": _cid(riv), **({"s": sl(riv)} if sl(riv) else {}), "cs": int(casa),
                         "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
-                        "am": int(r.yellowCards), "ro": int(r.redCards)})
+                        "am": int(r.yellowCards), "ro": int(r.redCards),
+                        **({"sv": int(r._sv), "gc": int(r._gc)} if es_portero else {})})
         ultimo = g.iloc[-1]
         out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
                     "k": _cr.color(ultimo.team), "tm": int(pj_eq.get(ultimo.team, 0)),
@@ -248,11 +254,12 @@ VISOR_JS = r"""
     try { J = (await cargar()).j[id]; } catch (e) { host.innerHTML = "<p class='note'>No se pudo cargar la ficha.</p>"; return; }
     if (!J) { host.innerHTML = "<p class='note'>No tenemos datos de este jugador.</p>"; return; }
     const act = J.tr.filter(r => r.t === J.tr[0].t);
-    const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro"];
+    const K = ["pj", "ti", "min", "gol", "asi", "tir", "am", "ro", "sv", "gc", "cs"];
+    const GK = J.p === "Portero" && J.tr.some(r => r.sv != null);
     J.tr.forEach(r => K.forEach(k => { r[k] = r[k] || 0; }));
     const LIGA = {P: "Primera", S: "Segunda"};
     const s = act.reduce((a, r) => { for (const k of K) a[k] = (a[k] || 0) + r[k]; return a; }, {});
-    const tot = J.tr.reduce((a, r) => { for (const k of ["pj", "gol", "asi"]) a[k] = (a[k] || 0) + r[k]; return a; }, {});
+    const tot = J.tr.reduce((a, r) => { for (const k of ["pj", "gol", "asi", "gc", "cs"]) a[k] = (a[k] || 0) + r[k]; return a; }, {});
     const equipos = [...new Set(J.tr.map(r => r.e))];
     const kp = (l, v, sub) => `<div class="kp1"><span class="kp-l">${l}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
     const p90 = (x, m) => m >= 270 ? (90 * x / m).toFixed(2).replace(".", ",") + " por 90'" : "";
@@ -280,8 +287,9 @@ VISOR_JS = r"""
       B.nac ? `Nacionalidad${/ y /.test(B.nac) ? "es" : ""}: ${esc(B.nac)}${B.cm ? ` · ${B.cm} cm` : ""}.` : "",
       antes.length ? `Antes jugó en ${antes.slice(-5).map(x => esc(x.e) + ((x.l || [])[0] && !/Primera|Segunda/.test(x.l[0]) ? ` (${esc(x.l[0])})` : "")).join(", ")}.` : "",
       selA.length ? `Internacional con ${selA.map(x => esc(x.e) + (x.pj ? ` (${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""})` : (x.t && x.t.length ? ` (${x.t.map(esc).join(", ")})` : ""))).join(" y ")}.` : "",
-      `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
-      J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
+      GK ? `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${pn(s.sv, "parada", "paradas")}, ${pn(s.gc, "gol encajado", "goles encajados")} y ${pn(s.cs, "portería a cero", "porterías a cero")}.`
+         : `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
+      J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${GK ? `${tot.gc} goles encajados y ${pn(tot.cs, "portería a cero", "porterías a cero")}` : `${tot.gol} goles y ${tot.asi} asistencias`}${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
     ].filter(Boolean);
     const tl = (e_, s_, c, px) => s_ ? `<a class="jp-tl" href="#${s_}">${cr(c, px)}${esc(e_)}</a>` : `<span class="jp-tl">${cr(c, px)}${esc(e_)}</span>`;
     const pct = J.tm ? Math.min(100, Math.round(100 * s.min / (J.tm * 90))) : null;
@@ -293,13 +301,13 @@ VISOR_JS = r"""
     const maxMin = Math.max(1, ...J.tr.map(r => r.min));
     const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
       <span class="jp-bar" title="${r.min.toLocaleString("es-ES")} minutos"><i style="width:${Math.max(2, 100 * r.min / maxMin).toFixed(0)}%"></i></span>
-      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${r.min.toLocaleString("es-ES")}</b> min</span><span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span><span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${r.min.toLocaleString("es-ES")}</b> min</span>${GK ? `<span><b>${r.sv}</b> paradas</span><span><b>${r.gc}</b> encajados</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
     const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
       return `<a class="jp-m jp-m-${g}" href="#${u.fi || "a/" + encodeURIComponent(u.m)}"><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
       <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>
       <span class="jp-bar" title="${u.min} minutos"><i style="width:${Math.min(100, 100 * u.min / 90).toFixed(0)}%"></i></span>
       <span class="jp-mm">${u.min}' ${u.tit ? "de titular" : "saliendo del banquillo"}</span>
-      <span class="jp-mi">${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
+      <span class="jp-mi">${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
     const pasos = et.map(x => `<li class="jp-e${actual(x) ? " jp-e-hoy" : ""}">${cr(x.c, 34) || "<i class='jp-e0'></i>"}<b>${esc(x.e)}</b><span>${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
       <small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "", x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("");
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
@@ -307,8 +315,9 @@ VISOR_JS = r"""
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver el ${esc(J.e)}" aria-label="Ver el ${esc(J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
         <div class="jp-id"><p class="jp-eq">${tl(J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span></p><h2 class="jp-n">${esc(J.n)}</h2>
           <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p></div>${anillo}</header>
-      <div class="jp-kp">${kpi("Partidos", s.pj, s.ti + " de titular")}${kpi("Minutos", s.min.toLocaleString("es-ES"), "")}${kpi("Goles", s.gol, p90(s.gol, s.min))}
-        ${kpi("Asistencias", s.asi, p90(s.asi, s.min))}${kpi("Tiros", s.tir, p90(s.tir, s.min))}${kpi("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
+      <div class="jp-kp">${kpi("Partidos", s.pj, s.ti + " de titular")}${kpi("Minutos", s.min.toLocaleString("es-ES"), "")}${GK
+        ? kpi("Paradas", s.sv, p90(s.sv, s.min)) + kpi("Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + " %" : "–", (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi("Porterías a cero", s.cs, "")
+        : kpi("Goles", s.gol, p90(s.gol, s.min)) + kpi("Asistencias", s.asi, p90(s.asi, s.min)) + kpi("Tiros", s.tir, p90(s.tir, s.min)) + kpi("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header><ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul></section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}

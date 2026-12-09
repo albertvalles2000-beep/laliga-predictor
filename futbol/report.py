@@ -3128,7 +3128,7 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
         S = sim.sort_values("puntos_esperados", ascending=False)
         def cell(v, kind):
             a = min(1.0, float(v))
-            return (f"<td class='pc {kind}{' lt' if a < 0.45 else ''}' style='--a:{a:.2f}'>{'' if v < 0.005 else (f'{100 * v:.0f}%' if v < 0.995 else '✓')}</td>")
+            return (f"<td class='pc {kind}{' lt' if a < {'c': 0.65, 'd': 0.78}.get(kind, 0.45) else ''}' style='--a:{a:.2f}'>{'' if v < 0.005 else (f'{100 * v:.0f}%' if v < 0.995 else '✓')}</td>")
         rows = "".join(f"<tr><td class='n'>{i}</td><td class='tn'>{crests.img(r.equipo, 18)}<span>{e(r.equipo)}</span></td><td>{r.puntos_actuales}</td>"
                        f"<td><b>{r.puntos_esperados:.0f}</b></td>{cell(r.campeon, 'c')}{cell(r.zona1, 't')}{cell(r.descenso, 'd')}</tr>"
                        for i, r in enumerate(S.itertuples(), 1))
