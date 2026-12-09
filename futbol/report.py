@@ -3843,7 +3843,7 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                       probs=tuple(p) if (score is None and ok_p) else None) + foot_html
 
 
-_GK = ("#f5c400", "#16b364", "#ff7a1a", "#e8338f", "#22262b", "#8a4dff", "#22c3e6")
+_GK = ("#f5c400", "#ff7a1a", "#e8338f", "#22262b", "#8a4dff", "#22c3e6", "#f2f2f2")   # sin verdes: se perderían en el césped
 
 
 def _gk_colors(kh: tuple, ka: tuple) -> tuple[str, str]:
@@ -3853,7 +3853,7 @@ def _gk_colors(kh: tuple, ka: tuple) -> tuple[str, str]:
         return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) if len(c) == 6 else (128, 128, 128)
     def lejos(c, otros):
         return min(sum((a - b) ** 2 for a, b in zip(rgb(c), rgb(o))) ** .5 for o in otros) if otros else 999
-    usados = [kh[0], kh[1], ka[0], ka[1]]
+    usados = [kh[0], kh[1], ka[0], ka[1], "#3f8a4f"]   # también lejos del césped
     out = []
     for _ in range(2):
         c = max(_GK, key=lambda x: lejos(x, usados + out))
