@@ -34,6 +34,9 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   goleadores y barras), no en listas de texto.
 - Las bajas se enseñan por equipo, con una viñeta por jugador y debajo lo que tiene («Lesión en la rodilla», «Sancionado
   por roja»). Al registrar una baja se apunta siempre el motivo (`bajas add … --fuente … --motivo …`).
-- Fotos de estadios (8/12/2026): cada página enseña una foto distinta del mismo estadio (ficha de partido, la principal;
-  Portada, la segunda; ficha de equipo, la tercera). La foto de Ceuta se queda aunque la guía del catálogo marque su
-  procedencia como pendiente. No quiere montar un historial de entrenadores (no se vuelve a proponer).
+- Fotos de estadios (8 y 9/12/2026): cada página enseña, si puede, una foto distinta del mismo estadio, pero manda que
+  se vea bien: interiores con césped y grada, encuadradas en su punto de interés y con color vivo («enfoque comercial y
+  atractivo», pedido el 9/12 tras «no me molan las fotos… no pones bien los encuadres»). Qué foto va en cada sitio y
+  dónde mira cada una está en `data/fotos/encuadres.json`; nada de fachadas, muros ni fotos apagadas en cabeceras. La
+  foto de Ceuta se queda aunque la guía del catálogo marque su procedencia como pendiente. No quiere montar un historial
+  de entrenadores (no se vuelve a proponer).

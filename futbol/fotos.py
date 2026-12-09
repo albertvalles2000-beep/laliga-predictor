@@ -179,17 +179,62 @@ def load() -> dict:
     return json.loads(CRED.read_text()) if CRED.exists() else {}
 
 
+ENC = DIR / "encuadres.json"
+_enc: dict = {}
+
+
+def encuadres() -> dict:
+    """Qué foto va en cada sitio y dónde mira cada una (data/fotos/encuadres.json, hecho a mano el 9/12/2026):
+    «usos» dice la foto de la ficha de partido (1), la Portada (2) y la ficha de equipo (3), siempre interiores con
+    césped y grada cuando los hay; «foco» es el punto de interés de cada foto (x, y en fracción: la línea donde se
+    juntan grada y césped), con «zoom» y «techo» (parte de arriba que no se enseña) si hacen falta."""
+    if not _enc and ENC.exists():
+        _enc.update(json.loads(ENC.read_text()))
+    return _enc
+
+
 def variante(team: str, n: int) -> tuple[str, dict | None]:
-    """Fichero y crédito de la foto n del estadio (1 = principal). Si no hay esa variante, la anterior que exista:
-    así cada página enseña una foto distinta del mismo estadio (decidido el 8/12/2026)."""
+    """Fichero y crédito de la foto del estadio para el sitio n (1 = ficha de partido, 2 = Portada, 3 = ficha de equipo).
+    Manda `encuadres.json`; si no dice nada, la variante n o la anterior que exista."""
     c = load().get(team)
     if not c:
         return "", None
+    fn = (encuadres().get("usos", {}).get(slug(team)) or {}).get(str(n))
+    if fn and (DIR / fn).exists():
+        k = re.search(r"--(\d)\.jpg$", fn)
+        return fn, ((c.get("otras") or {}).get(k.group(1)) or c) if k else c
     for k in range(n, 1, -1):
         v = (c.get("otras") or {}).get(str(k))
         if v and (DIR / f"{slug(team)}--{k}.jpg").exists():
             return f"{slug(team)}--{k}.jpg", v
     return f"{slug(team)}.jpg", c
+
+
+def pos(fn: str, ancho: float) -> tuple[str, str]:
+    """(background-size, background-position) para enseñar la foto `fn` en una caja de proporción `ancho` (ancho/alto)
+    centrada en su punto de interés. Sin datos de la foto, `cover` y centrada."""
+    f = encuadres().get("foco", {}).get(fn)
+    if not f:
+        return "cover", "center"
+    z = f.get("zoom", 1.0)
+    prop = f["w"] / f["h"]
+    if ancho >= prop:                      # la caja es más apaisada: la foto ocupa el ancho y sobra alto
+        w, h = z, z * ancho / prop         # tamaño de la foto en anchos y altos de caja
+    else:
+        w, h = z * prop / ancho, z
+    def p(foco, tam, minimo=0.0):
+        if tam <= 1.001:
+            return 50.0
+        d = min(max(foco * tam - 0.5, minimo * tam), tam - 1)   # lo que se desplaza la foto, en cajas
+        return round(100 * max(d, 0) / (tam - 1), 1)
+    size = "cover" if z == 1.0 else (f"{round(100 * w, 1)}% auto")
+    return size, f"{p(f['x'], w)}% {p(f['y'], h, f.get('techo', 0.0))}%"
+
+
+def estilo(fn: str, escritorio: float, movil: float) -> str:
+    """Variables CSS con el encuadre de la foto en ordenador (--bs, --bp) y en móvil (--bsm, --bpm)."""
+    (s1, p1), (s2, p2) = pos(fn, escritorio), pos(fn, movil)
+    return f"--bs:{s1};--bp:{p1};--bsm:{s2};--bpm:{p2};"
 
 
 def credit(team: str) -> str:
