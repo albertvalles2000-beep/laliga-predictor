@@ -326,3 +326,40 @@ def weeks() -> list[dict]:
         ticket = json.loads(tpath.read_text(encoding="utf-8")) if tpath.exists() else None
         out.append({"fecha": f.stem, "tablero": board, "ticket": ticket, "analisis": evaluate(board, ticket)})
     return out
+
+
+def resumen_nuestra() -> list[dict]:
+    """Nuestra quiniela de cada jornada frente al resultado, para Interno. El resultado sale del escrutinio oficial
+    (data/quiniela_oficial.json, por número de partido) y, si falta, de nuestras bases de Primera y Segunda.
+    Solo cuenta lo que se guardó antes de la jornada (el tablero guardado no se reescribe)."""
+    try:
+        of = json.loads((config.ROOT / "data" / "quiniela_oficial.json").read_text(encoding="utf-8"))
+    except Exception:
+        of = {}
+    res = _results()
+    out = []
+    for w in weeks():
+        rows = w["tablero"]["partidos"]
+        o = {p["n"]: p for p in (of.get(w["fecha"]) or {}).get("partidos", [])}
+        filas = []
+        for r in rows[:15]:
+            g, fin = None, False
+            if r["n"] in o and o[r["n"]].get("goles") is not None and canon(o[r["n"]]["local"]) == canon(r["local"]):
+                g, fin = tuple(o[r["n"]]["goles"]), bool(o[r["n"]].get("final"))
+            elif r.get("match_id") in res:
+                g, fin = res[r["match_id"]], True
+            s = r.get("signo") or ""
+            if r["n"] == 15:
+                pl = [x[0] for x in (w["tablero"].get("pleno") or [])[:1]]
+                real = _pleno_bucket(g) if g and fin else None
+                filas.append({"n": 15, "local": r["local"], "visitante": r["visitante"], "signo": pl[0] if pl else "",
+                              "goles": g, "real": real, "hit": (real in pl) if real and pl else None, "fin": fin})
+                continue
+            real = _sign(g) if g and fin else None
+            filas.append({"n": r["n"], "local": r["local"], "visitante": r["visitante"], "signo": s, "goles": g,
+                          "real": real, "hit": (real in s) if real and s else None, "fin": fin,
+                          "p_real": (r["p"]["1X2".index(real)] if r.get("p") and real else None)})
+        h = [f for f in filas[:14] if f["hit"] is not None]
+        out.append({"fecha": w["fecha"], "filas": filas, "aciertos": sum(f["hit"] for f in h), "jugados": len(h),
+                    "apuestas": w["tablero"].get("apuestas"), "esperados": (w["tablero"].get("aciertos") or {}).get("esperados")})
+    return out
