@@ -808,5 +808,5 @@ def build() -> str:
 {JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
-    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
+    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page)), oficial=True), encoding="utf-8")   # la Quiniela, con sus colores: rojo sobre blanco
     return str(OUT)

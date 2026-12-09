@@ -20,7 +20,7 @@ OUT = config.ROOT / "reports" / "portada" / "panel.html"
 FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
 e = html.escape
 TZ = "Europe/Madrid"
-LG = {"1": ("Primera", "#1f5fa8"), "2": ("Segunda", "#147a93"), "f": ("Liga F", "#7a52c0"), "q": ("Quiniela", "#d50f25")}
+LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
 
 
 def pct(v) -> str:
