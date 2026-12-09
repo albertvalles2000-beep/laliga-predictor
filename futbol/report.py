@@ -3748,7 +3748,7 @@ def standings_html(matches: pd.DataFrame) -> str:
                    f"<td>{st[t]['pj']}</td><td>{st[t]['dg']:+d}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
     names = ("Ascenso directo", "Playoff", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
-    return (f"<div class='box stand'><h4>Clasificación</h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
+    return (f"<div class='box stand' id='clasificacion'><h4>Clasificación</h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
 
 

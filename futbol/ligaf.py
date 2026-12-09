@@ -341,7 +341,7 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
   {('<div class="sub-h"><h2>Última jornada</h2></div>' + rows(lst, True)) if len(lst) else ''}
   <p class="note">Probabilidades con un modelo sencillo de goles (ataque y defensa recientes de cada equipo y ventaja de jugar en casa). Datos: ESPN.</p>
 </div>
-<aside class="jside"><div class="box stand"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
+<aside class="jside"><div class="box stand" id="clasificacion"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
 <tbody>{trs}</tbody></table><div class="leg"><span><i class="z1"></i>Campeona</span><span><i class="z2"></i>Champions</span><span><i class="z3"></i>Descenso</span></div></div></aside></div>
 </div></div>{fichas}
 {site_footer("Fuentes: ESPN (calendario, resultados, clasificación y escudos). Probabilidades: modelo propio de goles.")}
@@ -358,7 +358,8 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
     const d = id && id.startsWith("f-") ? document.getElementById(id) : null;
     document.querySelectorAll("section.detail").forEach(x => {{ x.hidden = x !== d; }});
     document.getElementById("inicio").hidden = !!d;
-    window.scrollTo(0, !d && enFicha ? y0 : 0);   // al volver de una ficha, a donde estaba
+    const an = !d && id ? document.getElementById(id) : null;   // ancla de la página (la clasificación desde la Portada)
+    if (an) an.scrollIntoView(); else window.scrollTo(0, !d && enFicha ? y0 : 0);   // al volver de una ficha, a donde estaba
     enFicha = !!d;
   }}
   window.addEventListener("hashchange", route); route();

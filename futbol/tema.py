@@ -103,6 +103,8 @@ body { color: var(--fg); background-color: var(--bg);
 """
 
 CSS = """
+/* la clasificación a la que lleva la Portada no se queda debajo de la barra */
+#clasificacion { scroll-margin-top: calc(max(var(--ab-h, 0px), 52px) + 14px); }
 /* nada se subraya al pasar el ratón (10/12/2026): lo que se puede pulsar se sombrea */
 a:hover, a:focus-visible, a:hover *, .go-tab:hover, svg a:hover text { text-decoration: none !important; }
 a.pl, a.en-a, a.fh-n, .tm-meta a { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }

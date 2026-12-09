@@ -276,7 +276,7 @@ def build() -> str:
                    f"<span class='tn'>{e(r['team'])}</span>"
                    f"<span class='fm'>{form}</span><span class='pb'><i style='width:{100 * r['pts'] / mx:.0f}%'></i></span><b>{r['pts']}</b></a></li>")
         return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
-                f"<a class='more' href='{e(_url(lg))}' target='_top'>Clasificación completa →</a></div>")
+                f"<a class='more' href='{e(_url(lg, 'clasificacion'))}' target='_top'>Clasificación completa <span aria-hidden='true'>→</span></a></div>")
     frows = []
     for x in fl:
         S = {s["name"]: s.get("displayValue") for s in x["stats"]}
@@ -952,7 +952,8 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .tb li b { font: 700 16px var(--display); text-align: right; color: var(--navy); }
 .tb .fm { display: flex; gap: 2px; } .tb .fm i { width: 7px; height: 7px; } .fG { background: var(--good); } .fE { background: #9aa6b2; } .fP { background: var(--bad); }
 .tb .pb { height: 6px; background: #edf0f3; } .tb .pb i { display: block; height: 100%; background: var(--c); }
-.tb .more { display: block; text-decoration: none; padding: 9px 14px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--c); }
+.tb .more { display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 12px 14px; border-top: 1px solid var(--line); font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--c); transition: background-color .15s, color .15s; }
+.tb .more span { transition: transform .15s; } .tb .more:hover, .tb .more:focus-visible { background: var(--c); color: #fff; } .tb .more:hover span { transform: translateX(4px); }
 .tb:hover { border-color: var(--c); }
 .nws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .nw { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }
