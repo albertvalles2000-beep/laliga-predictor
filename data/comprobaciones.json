@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-09T18:17:02.689280+01:00",
+ "hecho": "2026-12-09T19:33:58.978925+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,17 +14,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 19 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 21 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -74,7 +69,7 @@
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "6 turnos programados en las próximas 72 horas."
+   "texto": "7 turnos programados en las próximas 72 horas."
   }
  ]
 }

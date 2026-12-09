@@ -196,8 +196,8 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
         return df
     fx = pd.read_csv(io.StringIO(txt), on_bad_lines="skip")
     fx = fx[fx["Div"] == config.FD_LEAGUE_CODE]
-    if fx.empty:
-        return df
+    if fx.empty:      # la fuente no lista ningún partido de esta liga: valen los horarios ya vistos
+        return _horarios_vistos(df.copy(), pd.DataFrame(columns=["home", "away", "date", "time"]), season_label(current_season_start()))
     fx = parse_football_data(fx.to_csv(index=False), current_season_start())
     df = df.copy()
     for c in FIXTURE_COLS:
@@ -221,6 +221,45 @@ def apply_fixtures(df: pd.DataFrame, refresh: bool) -> pd.DataFrame:
                         "season": season, "played": False, "fthg": np.nan, "ftag": np.nan, "source": "fixtures"})
     if new:
         df = _append_pending(df, pd.DataFrame(new))
+    return _horarios_vistos(df, fx, season)
+
+
+def _horarios_vistos(df: pd.DataFrame, fx: pd.DataFrame, season: str) -> pd.DataFrame:
+    """Recuerda la fecha y la hora que fixtures.csv dio a cada partido (`data/horarios.json`). La fuente deja de listar
+    algunos partidos el mismo día (pasó el 9/12/2026 con el Rayo-Athletic aplazado): sin esto, el partido volvía a su
+    fecha original, ya pasada, y desaparecía de la jornada. Solo se usa lo que la fuente publicó; no se inventa nada."""
+    import json
+    path = config.DATA_DIR / "horarios.json"
+    try:
+        mem = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        mem = {}
+    en_fuente = set()
+    for r in fx.itertuples():
+        d = pd.to_datetime(r.date, errors="coerce")
+        if pd.isna(d):
+            continue
+        k = f"{season}|{r.home}|{r.away}"
+        en_fuente.add(k)
+        t = r.time if isinstance(r.time, str) else ""
+        mem[k] = {"date": f"{d:%Y-%m-%d}", "time": t}
+    hoy = pd.Timestamp.now().normalize()
+    for i in df.index[(~df.played) & (df.season == season)]:
+        k = f"{season}|{df.at[i, 'home']}|{df.at[i, 'away']}"
+        v = mem.get(k)
+        if not v or k in en_fuente:
+            continue
+        d = pd.to_datetime(v["date"])
+        actual = pd.to_datetime(df.at[i, "date"], errors="coerce")
+        if d >= hoy - pd.Timedelta(days=1) and (pd.isna(actual) or actual < hoy):      # la fecha que tiene ya pasó: vale la vista
+            df.at[i, "date"] = d
+            if v.get("time"):
+                df.at[i, "time"] = v["time"]
+    mem = {k: v for k, v in mem.items() if pd.to_datetime(v["date"]) >= hoy - pd.Timedelta(days=3)}
+    try:
+        path.write_text(json.dumps(mem, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    except OSError:
+        pass
     return df
 
 

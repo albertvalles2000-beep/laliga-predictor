@@ -3466,7 +3466,10 @@
     "n": 6,
     "local": "Real Betis",
     "visitante": "Como",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
