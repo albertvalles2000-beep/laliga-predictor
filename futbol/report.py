@@ -703,7 +703,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt th[aria-sort] { color: var(--navy); } .sortt th[aria-sort="descending"]::after { content: " ▾"; } .sortt th[aria-sort="ascending"]::after { content: " ▴"; }
 .sortt th.l, .sortt td.l { text-align: left; }
 .sortt td { padding: 6px 8px; border-bottom: 1px solid #edf0f3; text-align: right; white-space: nowrap; }
-a.pl { color: inherit; text-decoration: none; font-weight: 600; } a.pl:hover { color: var(--accent); text-decoration: underline; }
+a.pl { color: inherit; text-decoration: none; font-weight: 600; }
 a.lu-a { cursor: pointer; text-decoration: none; } a.lu-a > g { transform-box: fill-box; transform-origin: 50% 35%; transition: transform .16s ease; }
 a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:hover text { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { a.lu-a > g { transition: none; } }
@@ -714,6 +714,23 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
   background-size: calc(var(--b) * (100% - 16px)) 3px; padding-bottom: 8px; min-width: 46px; }
 .sortt td[data-v].on { background-image: linear-gradient(var(--accent), var(--accent)); }
 .tblw.fit { overflow-x: visible; }
+/* Estadísticas: tabla de pizarra (elegida el 10/12/2026) */
+.st-sec .sortt th { background: var(--navy); color: #fff; border-bottom: 0; padding: 10px 8px; font: 700 11px var(--display); letter-spacing: .08em; }
+.st-sec .sortt th[data-k]:hover { color: #fff; background: #1b3550; }
+.st-sec .sortt th[aria-sort], .st-sec .sortt th.on, .st-sec .tblw.fit .sortt thead th.on { color: #fff; background: #0b1a2a; box-shadow: inset 0 -3px 0 #f0b23e; }
+.st-sec .tblw.fit .sortt thead th { background: var(--navy); box-shadow: none; }
+.st-sec .sortt td { padding: 9px 8px 11px; font: 400 14px var(--display); border-bottom: 1px solid var(--line); }
+.st-sec .sortt td.rk { width: 44px; text-align: center; font: 400 15px var(--titular, var(--display)); color: var(--navy); }
+.st-sec .sortt tr.pod td.rk { background: linear-gradient(105deg, transparent 0 calc(50% - 15px), #f0b23e calc(50% - 12px) calc(50% + 15px), transparent calc(50% + 18px)) center / 100% 26px no-repeat; color: #12263a; }
+.st-sec .sortt td.pn { gap: 10px; white-space: normal; } .st-sec .pn-x { display: grid; line-height: 1.2; min-width: 0; }
+.st-sec .pn-x a.pl { font: 600 14.5px var(--body); color: var(--fg); justify-self: start; } .st-sec .pn-x small { color: var(--muted); font: 400 12px var(--body); }
+.st-sec .sortt td.tm, .st-sec .sortt:has(td.tm) th:nth-child(3) { display: none; }
+.st-sec .sortt .xc:not(.on) { display: none; }
+.st-sec .sortt td.on { font: 400 18px var(--titular, var(--display)); color: var(--navy); background-color: #f3f6fa; }
+.st-sec .sortt tbody tr:hover td { background-color: #eef3f8; }
+.st-sec .st-q { border: 0; } .st-sec .st-q button { border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 8px 14px; letter-spacing: .08em; }
+.st-sec .st-q button + button { border-left: 1px solid var(--line); }
+.st-sec .st-q button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: inset 0 -3px 0 #f0b23e; }
 .tblw.fit .sortt thead th { position: sticky; top: var(--ab-h, 0px); z-index: 3; background: var(--surface); border-bottom: 0; box-shadow: inset 0 -2px 0 var(--navy); }
 .st-more { margin-top: 8px; border: 1px solid var(--navy); background: var(--surface); color: var(--navy); padding: 7px 14px; font: 700 12.5px var(--display); text-transform: uppercase; cursor: pointer; }
 @media (max-width: 960px) { .st-kpis div + div { border-left: 0; border-top: 1px solid var(--line); } .sortt td.tm, .sortt:has(td.tm) th:nth-child(3) { display: none; } }
@@ -1165,8 +1182,37 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .apm-s ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .apm-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 14px; align-items: baseline; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 14px; }
 .apm-s li span { font: 700 14px var(--display); color: var(--navy); } .apm-s li em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+/* Apuestas: cada partido es un billete (elegido el 10/12/2026) */
+.apm { padding: 0; gap: 0; border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+.apm-h { background: var(--navy); color: #fff; padding: 14px 18px; border-bottom: 4px solid #f0b23e; }
+.apm-h .cr { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.apm-t b { font: 400 22px/1.1 var(--titular, var(--display)); letter-spacing: .02em; color: #fff; } .apm-t small { color: #b3c1d0; letter-spacing: .08em; }
+.apm-go { color: #f0b23e; padding: 6px 10px; border-radius: 3px; transition: background-color .15s; } .apm-go:hover { background: rgba(255,255,255,.12); }
+.apm .rc-card { padding: 0; }
+.apm .rc-r { border-left: 0; padding: 14px 18px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; border-top: 0; border-bottom: 1px dashed var(--line); }
+.apm .rc-t { display: block; grid-column: 1 / -1; padding: 0; font: 700 11px var(--display); letter-spacing: .12em; }
+.apm .rc-r > b { grid-column: 1; font: 400 22px/1.15 var(--titular, var(--display)); text-transform: uppercase; color: var(--navy); letter-spacing: .01em; }
+.apm .rc-r.a > b { font: 600 14px/1.4 var(--body); text-transform: none; color: var(--fg); gap: 5px 6px; align-items: center; }
+.apm .rc-r.a > b span { background: var(--surface-2, #f1f4f8); padding: 4px 9px; } .apm .rc-r.a > b i { font-weight: 700; }
+.apm .rc-p:empty { display: none; }
+.apm .rc-o { grid-column: 2; grid-row: 2; display: grid; justify-items: center; align-self: center; background: #f0b23e; color: #12263a; padding: 6px 13px 7px;
+  transform: skewX(-8deg); font: 700 9.5px var(--display); text-transform: uppercase; letter-spacing: .1em; }
+.apm .rc-o b { font: 400 25px/1 var(--titular, var(--display)); color: #12263a; letter-spacing: 0; }
+.apm .rc-r.a .rc-o { background: var(--navy); color: #b3c1d0; } .apm .rc-r.a .rc-o b { color: #fff; }
+.apm > .note { padding: 14px 18px; margin: 0; }
+.apm-s { padding: 14px 18px 16px; } .apm-s h3 { font: 700 11px var(--display); letter-spacing: .12em; color: var(--muted); margin: 0 0 8px; }
+.apm-s ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.apm-s li { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid var(--line); font-size: 13px; }
+.apm-s li b { font-weight: 600; } .apm-s li span:empty { display: none; }
+.apm-s li em { font: 700 12.5px var(--display); color: var(--navy); background: var(--surface-2, #f1f4f8); padding: 2px 7px; }
+.apm-s li em i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes apm-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.apm.entra { animation: apm-in .55s cubic-bezier(.2, .7, .2, 1) both; }
+.apm.entra .rc-r, .apm.entra .apm-s { animation: apm-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.apm.entra .rc-r + .rc-r { animation-delay: .08s; } .apm.entra .apm-s { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .apm.entra, .apm.entra .rc-r, .apm.entra .apm-s { animation: none; } }
 @media (max-width: 560px) { .apks { grid-template-columns: 1fr 1fr; } .apm-h { grid-template-columns: auto minmax(0, 1fr) auto; } .apm-go { grid-column: 1 / -1; }
-  .apm-t b { font-size: 16px; } .apm-s li { grid-template-columns: minmax(0, 1fr) auto; } .apm-s li em { grid-column: 1 / -1; } }
+  .apm-t b { font-size: 17px; } .apm .rc-r { padding: 12px 14px; } .apm .rc-r > b { font-size: 19px; } .apm-s { padding: 12px 14px; } }
 .ap-more { margin-top: 18px; } .ap-more > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
 /* Pie común y aviso legal */
 .sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
@@ -2409,7 +2455,7 @@ def apuestas_html(res: dict) -> str:
             sf = safe[(safe.match_id == r.match_id)] if safe is not None and not safe.empty else pd.DataFrame()
             sf = sf[[(a_, b_) not in usadas for a_, b_ in zip(sf.market, sf.outcome)]].sort_values("prob", ascending=False).head(5) if len(sf) else sf
             seg = "".join(f"<li><b>{e(_sel_text(x.market, x.outcome, r.home, r.away))}</b><span>{nivel_p(x.prob)}</span>"
-                          f"<em>cuota estimada {_c(x.odds)}</em></li>" for x in sf.itertuples())
+                          f"<em><i>cuota estimada </i>{_c(x.odds)}</em></li>" for x in sf.itertuples())
             panels += (f"<div class='apm' data-m='{sid_}'{'' if on else ' hidden'}>"
                        f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{e(r.home)} – {e(r.away)}</b><small>{e(when)}</small></div>"
                        f"{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}'>Ver el partido →</a></div>"
@@ -3027,6 +3073,9 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
           (pct(btts), "partidos en que marcan los dos"), (f"{cards:.1f}".replace(".", ","), "tarjetas por partido")]
     def num(v, d=0):
         return "–" if v != v else (f"{v:.{d}f}".replace(".", ","))
+
+    def mil(v):      # miles con punto: 1.117
+        return f"{int(v or 0):,}".replace(",", ".")
     # jugadores
     ptab = gtab = ""
     try:
@@ -3045,13 +3094,14 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
         agg["ga"] = agg.g + agg.a
         cols = [("pj", "PJ"), ("mins", "Min"), ("g", "Goles"), ("a", "Asist."), ("ga", "G+A"), ("sh", "Tiros"), ("st", "A puerta"),
                 ("y", "Amarillas"), ("r", "Rojas"), ("fc", "F. com."), ("fs", "F. rec."), ("off", "F. juego")]
+        EXTRA, XC = {"ga", "r", "fc", "fs", "off"}, " class='xc'"     # tabla de pizarra: estas salen solo al ordenar por ellas
         largo = {"fc": "Faltas cometidas", "fs": "Faltas recibidas", "off": "Fueras de juego", "ga": "Goles + asistencias", "pj": "Partidos jugados", "mins": "Minutos"}
         rows = []
         for x in agg.sort_values(["g", "a", "mins", "player"], ascending=[False, False, True, True]).itertuples():
-            tds = "".join(f"<td data-v='{getattr(x, c) or 0:.0f}'>{int(getattr(x, c) or 0)}</td>" for c, _ in cols)
-            rows.append(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a></td>"
+            tds = "".join(f"<td data-v='{getattr(x, c) or 0:.0f}'{XC if c in EXTRA else ''}>{mil(getattr(x, c))}</td>" for c, _ in cols)
+            rows.append(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 22)}<span class='pn-x'><a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a><small>{e(x.team)}</small></span></td>"
                         f"<td class='l tm'>{e(x.team)}</td>{tds}</tr>")
-        ths = "".join(f"<th data-k='{i + 3}'{' aria-sort=\"descending\"' if c == 'g' else ''}" + (f" title='{largo[c]}'" if c in largo else "") + f">{lab}</th>" for i, (c, lab) in enumerate(cols))
+        ths = "".join(f"<th data-k='{i + 3}'{XC if c in EXTRA else ''}{' aria-sort=\"descending\"' if c == 'g' else ''}" + (f" title='{largo[c]}'" if c in largo else "") + f">{lab}</th>" for i, (c, lab) in enumerate(cols))
         teams = sorted(agg.team.unique())
         opts = "<option value=''>Todos los equipos</option>" + "".join(f"<option>{e(t)}</option>" for t in teams)
         quick = "".join(f"<button type='button' data-q='{[x[0] for x in cols].index(c) + 3}'{' aria-pressed=\"true\"' if c == 'g' else ''}>{lab}</button>"
@@ -3073,7 +3123,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
             ga = ga[ga.pj >= 2]
             ga["pc"] = ga.sv / (ga.sv + ga.gc).replace(0, np.nan)
             ga["g90"] = ga.gc / ga.mins * 90
-            gr = "".join(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 18)}<a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a></td><td class='l tm'>{e(x.team)}</td>"
+            gr = "".join(f"<tr data-team='{e(x.team)}'><td class='rk'></td><td class='l pn'>{crests.img(x.team, 22)}<span class='pn-x'><a class='pl' href='#j/{_pid(x.Index)}'>{e(x.player)}</a><small>{e(x.team)}</small></span></td><td class='l tm'>{e(x.team)}</td>"
                          f"<td data-v='{x.pj}'>{int(x.pj)}</td><td data-v='{x.sv:.0f}'>{int(x.sv)}</td><td data-v='{x.gc:.0f}'>{int(x.gc)}</td>"
                          f"<td data-v='{-x.g90:.3f}'>{num(x.g90, 2)}</td><td data-v='{(x.pc if x.pc == x.pc else 0):.3f}'>{pct(x.pc) if x.pc == x.pc else '–'}</td>"
                          f"<td data-v='{x.cs}'>{int(x.cs)}</td></tr>" for x in ga.sort_values("sv", ascending=False).itertuples())
@@ -5805,10 +5855,17 @@ JORNADAS_JS = r"""
     const b = ev.target.closest(".apk"); if (!b) return;
     const box = b.closest(".ad");
     box.querySelectorAll(".apk").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    box.querySelectorAll(".apm").forEach(x => { x.hidden = x.dataset.m !== b.dataset.m; });
+    box.querySelectorAll(".apm").forEach(x => { x.hidden = x.dataset.m !== b.dataset.m; x.classList.remove("entra"); });
     const p = box.querySelector(".apm:not([hidden])");
-    if (p && p.getBoundingClientRect().top > innerHeight * 0.6)
-      p.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+    if (!p) return;
+    void p.offsetWidth; p.classList.add("entra");     // el billete entra despacio, sin saltos bruscos
+    if (p.getBoundingClientRect().top > innerHeight * 0.6 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
+      const y0 = scrollY, y1 = scrollY + p.getBoundingClientRect().top - abh - 16, t0 = performance.now(), dur = 900;
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const paso = now => { const t = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + (y1 - y0) * ease(t)); if (t < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    }
   });
 })();
 </script>
@@ -5878,7 +5935,7 @@ document.addEventListener("click", ev => {
     rows.sort((a, b) => { const va = +a.cells[k].dataset.v, vb = +b.cells[k].dataset.v; return asc ? va - vb : vb - va; });
     let i = 0;
     rows.forEach(r => { tb.appendChild(r); const ok = !team || r.dataset.team === team; if (ok) i++;
-      r.hidden = !ok || (lim && !all && !team && i > lim); r.cells[0].textContent = ok ? i : "";
+      r.hidden = !ok || (lim && !all && !team && i > lim); r.cells[0].textContent = ok ? i : ""; r.classList.toggle("pod", ok && i <= 3);
       Array.from(r.cells).forEach((c, j) => c.classList.toggle("on", j === k)); });
     t.querySelectorAll("th[data-k]").forEach(th => { const on = +th.dataset.k === k; th.classList.toggle("on", on); if (on) th.setAttribute("aria-sort", asc ? "ascending" : "descending"); else th.removeAttribute("aria-sort"); });
     const more = sec && sec.querySelector(".st-more"); if (more) { more.hidden = !lim || !!team; more.textContent = all ? "Ver menos" : "Ver todos"; }
@@ -5958,22 +6015,31 @@ JS = r"""
 (() => {
   const home = document.getElementById("inicio");
   let prev = "";
-  // la ficha de un equipo vuelve a donde se abrió: al partido o al jugador, si se llegó desde ahí
-  const vuelta = (target, from) => {
-    if (!target.classList.contains("team") || target.classList.contains("coach")) return;
-    const pe = from && document.getElementById(from);
-    if (pe && pe.classList.contains("coach")) return;          // desde su entrenador: se queda como estaba
-    let ret = "", lab = "";
-    if (from.startsWith("a/") || (pe && pe.classList.contains("detail") && !pe.classList.contains("team"))) { ret = from; lab = "← Volver al partido"; }
-    else if (from.startsWith("j/")) { ret = from; lab = "← Volver al jugador"; }
+  // «Volver» lleva siempre al sitio desde el que se entró (10/12/2026): partido → equipo → entrenador → equipo → partido
+  const pila = [];
+  const etiqueta = from => {
+    if (from.startsWith("j/")) return "← Volver al jugador";
+    if (from.startsWith("a/")) return "← Volver al partido";
+    const pe = document.getElementById(from);
+    if (!pe) return "← Volver";
+    if (pe.classList.contains("coach")) return "← Volver al entrenador";
+    if (pe.classList.contains("team")) { const n = pe.querySelector("h2"); return "← Volver a " + (n ? n.textContent.trim() : "el equipo"); }
+    if (pe.classList.contains("detail")) return "← Volver al partido";
+    return "← Volver";
+  };
+  const vuelta = (target, ret) => {
     target.querySelectorAll(":scope > a.back").forEach(a => {
       if (!a.dataset.h0) { a.dataset.h0 = a.getAttribute("href"); a.dataset.t0 = a.textContent; }
-      a.setAttribute("href", ret ? "#" + ret : a.dataset.h0); a.textContent = ret ? lab : a.dataset.t0;
+      const usa = ret && ("#" + ret) !== a.dataset.h0 && !ret.startsWith("v-") && ret !== "inicio";
+      a.setAttribute("href", usa ? "#" + ret : a.dataset.h0); a.textContent = usa ? etiqueta(ret) : a.dataset.t0;
     });
   };
   const show = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const from = prev; prev = id;
+    if (pila.length && pila[pila.length - 1] === id) pila.pop();
+    else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
+    const ret = pila[pila.length - 1] || "";
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
     if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
       const v = document.getElementById("jugador-ver");
@@ -5989,7 +6055,7 @@ JS = r"""
     }
     const target = id && document.getElementById(id);
     if (target && target.classList.contains("detail")) {
-      home.hidden = true; target.hidden = false; window.scrollTo(0, 0); vuelta(target, from);
+      home.hidden = true; target.hidden = false; window.scrollTo(0, 0); vuelta(target, ret);
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {
