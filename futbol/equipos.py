@@ -623,7 +623,7 @@ CSS = """
 .jp-k1 { display: grid; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
 .jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .jp-k1 small { font-size: 11.5px; color: var(--muted); }
-.jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 10px; }
+.jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
 .jp-m { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--draw); border-radius: 10px; background: var(--surface-2); color: var(--fg); text-decoration: none;
   transition: transform .16s ease, border-color .16s ease; } .jp-m:hover { transform: translateY(-3px); border-color: var(--accent); }
 .jp-m-g { border-left-color: var(--good); } .jp-m-p { border-left-color: var(--bad); }
@@ -641,6 +641,7 @@ CSS = """
 .jp-nums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
 @media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
   .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-k1 { padding: 10px; }
+  .jp-ms-g { grid-template-columns: 1fr 1fr; gap: 8px; } .jp-m { padding: 10px; } .jp-ms { font-size: 24px; }
   .jp-s { grid-template-columns: 62px minmax(0, 1fr) auto; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }

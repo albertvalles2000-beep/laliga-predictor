@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-09T12:58:51.084414+01:00",
+ "hecho": "2026-12-09T18:17:02.689280+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,32 +14,17 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 12 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 14 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 19 partidos (última predicción)."
   },
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 15 h (límite 6 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 15 h (límite 12 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Liga F",
-   "texto": "Datos de hace 15 h (límite 12 h)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Lista de la quiniela",
-   "texto": "Datos de hace 15 h (límite 12 h)."
+   "texto": "Datos de hace 21 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -69,12 +54,27 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Sin confirmar por la prensa reciente (5): Celta B, Leganés, Sabadell, Tenerife, Valladolid."
+   "texto": "Sin confirmar por la prensa reciente (3): Celta B, Leganés, Sabadell."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera · Rayo Vallecano - Athletic Club",
+   "texto": "Gorka Guruzeta está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera · Rayo Vallecano - Athletic Club",
+   "texto": "Christian Imga está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera · Rayo Vallecano - Athletic Club",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»"
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "4 turnos programados en las próximas 72 horas."
+   "texto": "6 turnos programados en las próximas 72 horas."
   }
  ]
 }
