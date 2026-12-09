@@ -61,3 +61,8 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   nombre de jugador o entrenador que salga en la web tiene que poder pulsarse; el buscador encuentra también entrenadores. La ficha de un portero enseña arriba cifras de portero (paradas,
   goles encajados, tiros parados, porterías a cero), no goles, asistencias y tiros (10/12/2026).
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
+- Ficha del partido (10/12/2026): los jugadores del once y los escudos solo crecen al pasar el ratón, sin subrayado ni
+  contorno, y los nombres del once van en letra normal (no la estrecha). Al bajar, la barra Resumen/Análisis/Apuestas se
+  queda fija con los dos escudos, los nombres y la hora o el marcador; «Leer la previa completa» lleva al principio de la
+  pestaña. La ficha de un equipo abierta desde un partido (o un jugador) vuelve a ese partido. Las fotos de los bloques van
+  a sangre con el borde ámbar, y el «Sigue» de la Portada es una línea ámbar que baja despacio.

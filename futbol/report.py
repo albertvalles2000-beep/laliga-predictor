@@ -705,7 +705,7 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt td { padding: 6px 8px; border-bottom: 1px solid #edf0f3; text-align: right; white-space: nowrap; }
 a.pl { color: inherit; text-decoration: none; font-weight: 600; } a.pl:hover { color: var(--accent); text-decoration: underline; }
 a.lu-a { cursor: pointer; text-decoration: none; } a.lu-a > g { transform-box: fill-box; transform-origin: 50% 35%; transition: transform .16s ease; }
-a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:hover path { filter: brightness(1.12); stroke: #fff; stroke-width: 1.6; } a.lu-a:hover text { text-decoration: none; }
+a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:hover text { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { a.lu-a > g { transition: none; } }
 .ldr li a.pl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ldr a.ldr-more { display: block; text-decoration: none; }
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
@@ -875,7 +875,17 @@ footer, footer p, footer .note { max-width: none !important; }
 .hero .foot a.hl { color: #fff; text-decoration: none; position: relative; z-index: 4; }
 .hero .foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
 .hero .foot a.hl:hover { text-decoration: underline; text-decoration-color: var(--sky); }
-.fnav { display: flex; gap: 0; border-bottom: 2px solid var(--navy); overflow-x: auto; scrollbar-width: none; margin-top: -14px; background: var(--surface); }
+.fnav { display: flex; gap: 0; border-bottom: 2px solid var(--navy); overflow-x: auto; scrollbar-width: none; margin-top: -14px; background: var(--surface);
+  position: sticky; top: var(--ab-h, 0px); z-index: 15; transition: box-shadow .2s; }
+.fnav.stuck { box-shadow: 0 10px 18px -14px rgba(18,38,58,.6); }
+.fmini { display: none; align-items: center; gap: 8px; padding: 0 16px 0 12px; margin-right: 4px; border-right: 1px solid var(--line); white-space: nowrap; flex: none; }
+.fnav.stuck .fmini { display: flex; animation: fmini-in .22s ease; }
+@keyframes fmini-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.fmini .cr, .fmini .crx { width: 24px !important; height: 24px !important; --s: 24px; filter: none; }
+.fmini b { font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--navy); }
+.fmini em { font: 700 13px var(--display); font-style: normal; color: var(--navy); background: var(--surface-2, #f1f4f8); padding: 3px 7px; }
+@media (max-width: 640px) { .fmini { padding: 0 10px 0 8px; gap: 6px; } .fmini b { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fnav.stuck .fmini { animation: none; } }
 .fnav button { font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); background: none; border: 0;
   padding: 12px 16px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .fnav button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--accent); }
@@ -5812,8 +5822,41 @@ document.addEventListener("click", ev => {
 document.addEventListener("click", ev => {
   const go = ev.target.closest(".go-tab"); if (!go) return;
   const d = go.closest(".detail"); const t = d && d.querySelector('.fnav button[data-ft="' + go.dataset.go + '"]');
-  if (t) { t.click(); d.querySelector(".fnav").scrollIntoView({block: "start"}); }
+  if (t) { t.click(); window.LabFtTop(d, true); }
 });
+// la barra de secciones se queda fija al bajar y enseña los dos escudos, los nombres y la hora o el marcador
+window.LabFtTop = (d, force) => {
+  const nav = d.querySelector(".fnav"), tab = d.querySelector(".ftab:not([hidden])"); if (!nav || !tab) return;
+  if (!force && !nav.classList.contains("stuck")) return;
+  const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
+  const y = scrollY + tab.getBoundingClientRect().top - abh - nav.offsetHeight - 8;
+  scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+};
+(() => {
+  document.querySelectorAll(".detail").forEach(d => {
+    const fh = d.querySelector(":scope > .fh"), nav = d.querySelector(":scope > .fnav"); if (!fh || !nav || nav.querySelector(".fmini")) return;
+    const ts = fh.querySelectorAll(".fh-t"); if (ts.length < 2) return;
+    const crest = t => { const c = t.querySelector(".cr"); const x = c ? c.cloneNode(true) : document.createElement("i"); x.removeAttribute("data-t"); return x; };
+    const el = (tag, txt) => { const x = document.createElement(tag); x.textContent = txt; return x; };
+    const name = t => ((t.querySelector(".fh-n b") || {}).textContent || "").trim();
+    const fc = fh.querySelector(".fh-c");
+    const cen = fc ? [...fc.children].filter(x => !["SPAN", "SMALL"].includes(x.tagName)).map(x => x.textContent.trim()).filter(Boolean).join(" ") : "";
+    const m = document.createElement("span"); m.className = "fmini"; m.setAttribute("aria-hidden", "true");
+    const hora = fc ? (fc.textContent.match(/\b\d{1,2}:\d{2}\b/) || [""])[0] : "";
+    m.append(crest(ts[0]), el("b", name(ts[0])), el("em", cen || hora || "–"), el("b", name(ts[1])), crest(ts[1]));
+    nav.prepend(m);
+  });
+  let raf = 0;
+  const check = () => { raf = 0;
+    const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
+    document.querySelectorAll(".detail:not([hidden]) > .fnav").forEach(nav => {
+      const fh = nav.parentElement.querySelector(":scope > .fh");
+      nav.classList.toggle("stuck", !!fh && fh.getBoundingClientRect().bottom < abh + 4);
+    });
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(check); }, {passive: true});
+  addEventListener("hashchange", () => setTimeout(check, 50));
+})();
 document.addEventListener("click", ev => {
   const b = ev.target.closest(".fnav button"); if (!b) return;
   const d = b.closest(".detail");
@@ -5823,6 +5866,7 @@ document.addEventListener("click", ev => {
   if (cl && window.LabClasif) window.LabClasif(cl);
   const emb = d.querySelector(".ftab:not([hidden]) .arch-embed");
   if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
+  if (!ev.target.closest('.go-tab')) window.LabFtTop(d, false);
 });
 </script>
 <script>
