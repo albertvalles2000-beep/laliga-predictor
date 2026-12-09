@@ -1,10 +1,11 @@
-"""Tema de toda la web: azul marino y ámbar en la barra y las cabeceras, lectura sobre claro (9/12/2026, por la noche).
+"""Tema de toda la web: «Pizarra» (10/12/2026). El lenguaje de la cabecera de la Portada llevado al resto.
 
-Historia del día, para no repetirla: un oscuro casi negro («hay muchas cosas que no se leen bien»), un crema, y toda la
-web en azul marino («vuelvo a pensar que no sé si todo puede ser en oscuro… muchas cosas no se ven bien»). Lo que queda:
-- La marca (azul marino, ámbar, letra estrecha y la pizarra dibujada) va en la barra, la cabecera de la Portada y las
-  cabeceras de página. Ahí hay poco texto y en grande.
-- Todo lo que se lee (tablas, fichas, redacción) va sobre crema, con texto oscuro.
+Lo eligió el usuario entre tres bocetos (Pizarra, Prensa, Cromos) después de decir que el crema no le convencía y que el
+resto de la web se veía «más cutre» que la Portada. Solo cambia el formato, no la estructura ni el contenido:
+- Fondo gris azulado muy claro con la cuadrícula de la pizarra; bloques blancos sin borde, con sombra.
+- Cabeceras y títulos de bloque en azul marino, con la letra estrecha (Anton) y la marca ámbar inclinada.
+- Todo lo que se lee va sobre claro, con texto oscuro. Una web entera en oscuro se probó tres veces el 9/12 y no se
+  leía bien: no se repite.
 - La Quiniela va con sus colores de siempre, rojo sobre blanco (`oficial=True`): no se le cambian los colores.
 
 Se aplica al final, sobre la página ya montada, en los cinco paneles. Cualquier cambio de color pasa el medidor de
@@ -18,14 +19,49 @@ import re
 
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&display=swap'>")
 
-CSS_CREMA = """
+CSS_PIZARRA = """
 :root {
-  --bg: #f3ebdc; --surface: #fffaf1; --surface-2: #f8f0e2; --fg: #1b2430; --muted: #6a6457; --line: #e3d7c1; --line-2: #d3c5aa;
-  --navy: #12263a; --navy-2: #1b3550; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #12263a;
+  --bg: #eaeff4; --surface: #ffffff; --surface-2: #f1f4f8; --fg: #14202b; --muted: #5a6673; --line: #dfe5ec; --line-2: #c7d0d9;
+  --navy: #12263a; --navy-2: #1b3550; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #12263a; --ambar: #f0b23e;
   color-scheme: light;
 }
-html, body { background: var(--bg); color: var(--fg); }
-::selection { background: #12263a; color: #f3ebdc; }
+html { background: var(--bg); }
+body { color: var(--fg); background-color: var(--bg);
+  background-image: linear-gradient(rgba(18,38,58,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(18,38,58,.045) 1px, transparent 1px);
+  background-size: 44px 44px; }
+::selection { background: #12263a; color: #fff; }
+/* bloques blancos sin borde, con sombra; el título, banda azul marino con la marca ámbar inclinada */
+.box, .panel, .match, .combo, .stat, .tbl-wrap, .chart, .kp, .qi, .card { border-color: transparent !important; border-radius: 0 !important;
+  box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+.axc .panel, .jp-kp .kp { box-shadow: none; }
+.box h4 { display: flex; align-items: center; gap: 10px; padding: 10px 14px !important; background: var(--navy) !important; color: #fff !important;
+  font: 400 18px/1.1 var(--titular) !important; letter-spacing: .03em !important; }
+.box h4::before { content: ""; flex: none; width: 8px; height: 18px; background: var(--ambar); transform: skewX(-16deg); }
+.box h4 span { float: none !important; margin-left: auto; font: 500 12px var(--display) !important; }
+.panel h3, .detail .panel h3, details.panel > summary { font: 400 17px/1.1 var(--titular) !important; letter-spacing: .03em !important; color: var(--navy) !important; }
+.panel > h3:first-child, .detail .panel > h3:first-child { display: flex; align-items: center; gap: 9px; }
+.panel > h3:first-child::before { content: ""; flex: none; width: 7px; height: 16px; background: var(--ambar); transform: skewX(-16deg); }
+.sub-h h2, .st-sec h2, h2 { font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .02em !important; }
+.sub-h h2, .st-sec h2 { font-size: 26px !important; }
+.sub-h h2::before, .view > section > .sec-head h2::before { background: var(--ambar) !important; width: 9px !important; height: 22px !important; }
+/* cabecera de página: banda azul marino con el filo ámbar, como la portada */
+.jh { padding: 16px 18px !important; border-bottom: 4px solid var(--ambar) !important; color: #fff;
+  background: radial-gradient(120% 160% at 90% 0, #1d4468 0%, #12263a 55%, #0c1a29 100%); }
+.jh h1 { color: #fff !important; }
+.tm-h { border-radius: 0 !important; }
+.vst-t { font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .01em !important; font-size: clamp(34px, 5vw, 54px) !important; }
+.vst-t b { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--ambar) !important; }
+.vst-k { color: var(--ambar) !important; }
+.vst::after { height: 4px !important; background: var(--ambar) !important; }
+.day { padding: 9px 14px !important; font: 400 17px/1.1 var(--titular) !important; letter-spacing: .03em !important; }
+.day::before { content: ""; flex: none; width: 8px; height: 17px; background: var(--ambar); transform: skewX(-16deg); }
+.day.otras { background: var(--navy-2) !important; }
+.day em { background: var(--ambar) !important; color: #12263a !important; font: 700 11px var(--display) !important; }
+.potd { border: 0 !important; border-left: 5px solid var(--ambar) !important; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+.ox .o.on { box-shadow: inset 0 -3px 0 var(--ambar); }
+.axc-h h3 { font: 400 22px/1.1 var(--titular) !important; text-transform: uppercase !important; letter-spacing: .02em !important; color: var(--navy) !important; }
+.axc-n { background: var(--ambar) !important; color: #12263a !important; }
+.pt-h::before { background: var(--ambar) !important; }
 """
 
 CSS = """
@@ -46,9 +82,9 @@ CSS = """
 img { color-scheme: normal; }
 /* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
 /* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
-.box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(60,45,20,.06), 0 6px 18px -12px rgba(60,45,20,.25); }
+.box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
 a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
-a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(60,45,20,.45); }
+a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(18,38,58,.55); }
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
@@ -138,9 +174,7 @@ def aplicar(html: str, oficial: bool = False) -> str:
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
-    if not oficial:
-        html = _colores(html)
-    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_CREMA}{CSS}</style>"
+    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
