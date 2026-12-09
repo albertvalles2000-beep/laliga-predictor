@@ -3428,9 +3428,9 @@
     "visitante": "Leipzig",
     "goles": [
      1,
-     0
+     1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 3,
@@ -3440,7 +3440,7 @@
      0,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 4,
@@ -3448,19 +3448,19 @@
     "visitante": "PSG",
     "goles": [
      1,
-     0
+     1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 5,
     "local": "Nápoles",
     "visitante": "Brujas",
     "goles": [
-     1,
+     2,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 6,
@@ -3530,10 +3530,10 @@
     "local": "Barcelona",
     "visitante": "Manchester City",
     "goles": [
-     1,
-     0
+     2,
+     1
     ],
-    "final": false
+    "final": true
    }
   ]
  }
