@@ -1019,4 +1019,35 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
   .mast-n { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mast-n div { padding: 10px 12px 12px; } .mast-n b { font-size: 28px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }
   .gl { padding: 14px 16px; gap: 14px; } .gl-n { font-size: 48px; } .gl-p b { font-size: 21px; } .gr { grid-template-columns: 18px 24px minmax(0, 1fr) 54px 24px; gap: 8px; }
   .pt-h { font-size: 24px; } .pt-h::before { height: 21px; width: 7px; } .hero-st .st-t .cr { width: 50px; height: 50px; } .hero-st .st-t b { font-size: 16px; } }
+/* Próximos partidos, Últimos resultados y Así fue la jornada: formato «Marcador» (elegido el 9/12/2026 entre tres bocetos) */
+body .mc { border: 0 !important; box-shadow: 0 6px 18px -10px rgba(18,38,58,.45); padding: 0 0 12px !important; gap: 12px !important; overflow: hidden; }
+body .mc-top { background: #12263a; color: #fff !important; padding: 9px 14px; position: relative; }
+body .mc-top > span:first-child { font: 400 15px/1 var(--titular); letter-spacing: .03em; }
+body .mc-top .dl { color: #f0b23e; }
+body .mc-o { border: 0 !important; background: #f0b23e; color: #12263a !important; transform: skewX(-12deg); padding: 2px 7px !important; }
+body .mc-t, body .mc-p { padding: 0 14px; }
+body .mc-t .crx { --s: 46px !important; transition: transform .18s; } body .mc:hover .mc-t .crx { transform: scale(1.08); }
+body .mc-t b { font: 400 15px/1.1 var(--titular) !important; letter-spacing: .02em; color: #12263a; }
+body .mc-t em { font: 400 14px var(--titular) !important; color: #8a5a10 !important; padding-top: 16px !important; }
+body .mc-p { border-top: 0 !important; margin: 0 14px; padding: 8px 0 0 !important; background: linear-gradient(#e3e9ef, #e3e9ef) top / 100% 1px no-repeat; }
+body .mc-p .pc { font: 400 19px var(--titular) !important; color: #6b7785 !important; }
+body .mc-p .pc.fav { background: #12263a !important; color: #fff !important; box-shadow: inset 0 -3px 0 #f0b23e; padding: 2px 8px !important; }
+body .mc:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -14px rgba(18,38,58,.6); }
+
+body .rgrid { gap: 10px !important; }
+body .ur { border: 0 !important; border-left: 4px solid #12263a !important; box-shadow: 0 6px 18px -12px rgba(18,38,58,.45); padding: 10px 14px !important; }
+body .ur:hover { border-left-color: #f0b23e !important; }
+body .ur-s { font: 400 24px/1.1 var(--titular) !important; padding: 3px 11px !important; letter-spacing: .02em; box-shadow: inset 0 -3px 0 #f0b23e; }
+body .ur-s i { color: #f0b23e !important; }
+body .ur-t b { font-size: 14px !important; } body .ur-t.w b { font-weight: 700 !important; color: #12263a !important; }
+body .ur-t .crx { --s: 28px !important; }
+body .ur-f { border-top: 0 !important; padding-top: 0 !important; color: #8a5a10 !important; }
+
+body .j5k { border: 0 !important; border-top: 4px solid #12263a !important; box-shadow: 0 6px 18px -12px rgba(18,38,58,.45); }
+body .j5k-t em { font: 400 15px var(--titular) !important; color: #12263a !important; background: #f0b23e; padding: 3px 9px; transform: skewX(-12deg); }
+body .j5k-d { font: 400 54px/1 var(--titular) !important; color: #12263a !important; letter-spacing: .01em; }
+body .j5k-d i { color: #f0b23e !important; }
+body .j5k p { text-align: justify; hyphens: auto; }
+body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
+body .j5-go:hover { background: #1d4468; }
 """

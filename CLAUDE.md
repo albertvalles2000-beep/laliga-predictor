@@ -73,3 +73,6 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   ellas, miles con punto: 1.117). Apuestas: se elige el partido en la rejilla de siempre y se abre su «billete» (equipos
   en azul marino, la recomendada en grande con la cuota en etiqueta ámbar, lo más seguro en etiquetas), entrando
   despacio. Equipos: le gustó el mosaico, pero más suave; está eligiendo entre variantes (10/12/2026).
+- Portada (9/12/2026): «Próximos partidos», «Últimos resultados» y «Así fue la jornada» van en formato «Marcador»
+  (elegido entre Marcador, Billete y Línea): franja azul marino con día y hora, marcadores en letra estrecha con raya
+  ámbar y número de cada historia en etiqueta ámbar. «Clasificación completa» lleva a la tabla de la liga (`#clasificacion`).
