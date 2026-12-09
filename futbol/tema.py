@@ -184,8 +184,8 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
   .appbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) - var(--abt-h, 0px)); } .ab-sub { position: static; }
   html.ab-min .appbar { transform: none; box-shadow: 0 8px 18px -14px rgba(8,18,30,.8); }
   .ab-mini { margin-right: 4px; padding-right: 10px; } .brand.ab-mini { font-size: 0 !important; } .ab-mini span { display: none; }
-  .appbar .lg-switch a, .appbar .lg-switch span { padding: 10px 13px !important; letter-spacing: .1em !important; }
-  .appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { left: 13px; right: 13px; bottom: 4px; }
+  .appbar .lg-switch a, .appbar .lg-switch span { padding: 10px 8px !important; letter-spacing: .07em !important; font-size: 11.5px !important; white-space: nowrap; }
+  .appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { left: 8px; right: 8px; bottom: 4px; }
   html.lb-pt .ab-top .ab-in { flex-wrap: nowrap !important; align-items: center; min-height: 50px !important; }
   html.lb-pt .appbar .lg-switch { flex-basis: auto !important; margin: 0 -16px 0 auto !important; padding-right: 16px; }
   html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
