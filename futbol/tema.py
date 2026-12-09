@@ -214,7 +214,7 @@ JS = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
                                       { rootMargin: '0px 0px -8% 0px' });
-  const SEL = '.panel, .box, .cap, .tm-c, .qi, .po-sec, .card, section.j5b, .ax-hero, .kp-row';
+  const SEL = '.panel, .box, .cap, .qi, .po-sec, .card, section.j5b, .ax-hero, .kp-row';
   const marca = root => root.querySelectorAll(SEL).forEach(el => {
     if (el.classList.contains('rv') || el.closest('.rv')) return;
     const r = el.getBoundingClientRect();
@@ -264,6 +264,139 @@ JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de
     setH();
   };
   addEventListener("scroll", mueve, {passive: true}); addEventListener("resize", setH); setH();
+})();</script>"""
+
+# Movimiento en toda la web (9/12/2026, «en todo lo que podamos poner animaciones, pongámoslas»). Solo con
+# prefers-reduced-motion: no-preference. Las animaciones van con `backwards`, nunca con `both`, para que al acabar
+# manden otra vez los estilos normales (el salto al pasar el ratón, por ejemplo).
+CSS_MOV = """
+@media (prefers-reduced-motion: no-preference) {
+  /* listas, rejillas y tablas: los elementos entran uno detrás de otro */
+  .mv-s:not(.mv-on) > .mv-i { opacity: 0; }
+  .mv-on > .mv-i { animation: mv-up .5s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+  tbody.mv-on > .mv-i { animation-name: mv-izq-s; animation-duration: .42s; animation-delay: calc(var(--i, 0) * 30ms); }
+  @keyframes mv-up { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes mv-izq-s { from { opacity: 0; transform: translateX(-12px); } }
+  /* rachas: las casillas salen en orden y la del último partido late dos veces */
+  .fm > i:nth-child(2) { --k: 1; } .fm > i:nth-child(3) { --k: 2; } .fm > i:nth-child(4) { --k: 3; } .fm > i:nth-child(5) { --k: 4; }
+  .mv-on > .mv-i .fm > i, .fh .fm > i { animation: mv-pop .34s cubic-bezier(.3,1.5,.5,1) backwards;
+    animation-delay: calc(var(--i, 0) * 45ms + 220ms + var(--k, 0) * 55ms); }
+  .fxs.mv-on > .fx .fm > i.ult { animation: mv-pop .34s cubic-bezier(.3,1.5,.5,1) backwards, mv-late 1.3s ease-out 2;
+    animation-delay: calc(var(--i, 0) * 45ms + 220ms + var(--k, 0) * 55ms), calc(var(--i, 0) * 45ms + 700ms); }
+  @keyframes mv-pop { from { opacity: 0; transform: scale(.3); } }
+  @keyframes mv-late { from { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #12263a, 0 0 0 3.5px rgba(240,178,62,.95); }
+                       to { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #12263a, 0 0 0 13px rgba(240,178,62,0); } }
+  /* ficha del partido: los escudos entran por los lados, la hora o el marcador crece y la barra de probabilidades se llena */
+  .fh-t.h > .cr { animation: mv-izq .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
+  .fh-t.a > .cr { animation: mv-der .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
+  .fh-c > .mvs, .fh-c > .hsc, .fh-c > span:first-child { animation: mv-zoom .55s cubic-bezier(.3,1.4,.5,1) backwards .15s; }
+  .b3-bar { animation: mv-clip 1s cubic-bezier(.3,.8,.3,1) backwards .3s; }
+  .b3-l b { animation: mv-up .45s ease backwards .35s; }
+  @keyframes mv-izq { from { opacity: 0; transform: translateX(-46px) rotate(-8deg); } }
+  @keyframes mv-der { from { opacity: 0; transform: translateX(46px) rotate(8deg); } }
+  @keyframes mv-zoom { from { opacity: 0; transform: scale(.6); } }
+  @keyframes mv-clip { from { clip-path: inset(0 100% 0 0); } }
+  /* partido de la jornada: la foto se acerca despacio y los escudos entran por los lados */
+  .ph-img.ft::before { animation: mv-ken 7s cubic-bezier(.2,.6,.3,1) backwards; }
+  .ph-ov > .ph-t:nth-child(2) .cr { animation: mv-izq .7s cubic-bezier(.2,.7,.2,1) backwards .1s; }
+  .ph-ov > .ph-t:last-child .cr { animation: mv-der .7s cubic-bezier(.2,.7,.2,1) backwards .1s; }
+  .ph-mid { animation: mv-zoom .55s cubic-bezier(.3,1.4,.5,1) backwards .3s; }
+  @keyframes mv-ken { from { transform: scale(1.12); } }
+  /* cabecera de cada apartado: título y cifras */
+  .vst-t { animation: mv-up .5s cubic-bezier(.2,.7,.2,1) backwards; }
+  .vst-n > div { animation: mv-up .5s cubic-bezier(.2,.7,.2,1) backwards; }
+  .vst-n > div:nth-child(2) { animation-delay: .08s; } .vst-n > div:nth-child(3) { animation-delay: .16s; } .vst-n > div:nth-child(4) { animation-delay: .24s; }
+  /* fichas de jugador y de equipo: la cabecera entra al abrirlas */
+  .jp-h, .tm-h { animation: mv-up .55s cubic-bezier(.2,.7,.2,1) backwards; }
+  /* indicador que se desliza hasta la pestaña elegida */
+  .mv-sl > .mv-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--mv-c, #f0b23e); pointer-events: none; z-index: 1;
+    transition: transform .38s cubic-bezier(.3,.8,.3,1), width .38s cubic-bezier(.3,.8,.3,1), background-color .2s; }
+  .mv-sl.mv-ok > :not(.mv-bar) { border-bottom-color: transparent !important; }
+  /* cuenta atrás: cada cifra que cambia cae a su sitio */
+  .mv-tick { animation: mv-tick .38s cubic-bezier(.3,1.3,.5,1); }
+  @keyframes mv-tick { from { opacity: 0; transform: translateY(-55%); } }
+  /* al pulsar, lo pulsable se hunde un poco */
+  a.fx:active, a.tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
+}
+"""
+
+JS_MOV = """<script>(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // contenedores cuyos hijos entran uno detrás de otro
+  const GR = '.fxs, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .jp-es, .tbs, tbody, ' +
+             '.apks, .en-ps, .en-tr, .ldr > ol, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
+             '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
+  // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)
+  const CN = '.vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
+  const NUM = /^(\\s*)(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4}(?:,\\d{1,2})?)(\\s?(?:%|º|\\.º)?\\s*)$/;
+  const visto = el => el.getClientRects().length > 0;
+  const enPantalla = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+  const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mv-on'); entra.unobserve(e.target); } }),
+                                         { rootMargin: '0px 0px -6% 0px' });
+  const cuenta = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; cuenta.unobserve(e.target); anima(e.target); }), { threshold: .3 });
+  const texto = el => [...el.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim());
+  function anima(el) {
+    const t = texto(el); if (!t) return;
+    const m = t.nodeValue.match(NUM); if (!m) return;
+    const fin = m[2], mil = /\\./.test(fin), [ent, dec = ''] = fin.replace(/\\./g, '').split(','), meta = parseFloat(ent + '.' + (dec || '0'));
+    const t0 = performance.now(), T = 750;
+    const paso = now => { const k = Math.min(1, (now - t0) / T), v = meta * (1 - Math.pow(1 - k, 3));
+      const s = dec.length ? v.toFixed(dec.length).replace('.', ',') : mil ? String(Math.round(v)).replace(/\\B(?=(\\d{3})+$)/g, '.') : String(Math.round(v));
+      t.nodeValue = m[1] + (k < 1 ? s : fin) + m[3]; if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  }
+  function hijos(c) {     // en un contenedor ya visto solo se marcan los hijos nuevos, que entran desde el primero
+    const kids = [...c.children].filter(k => !k.hidden && !/^(SCRIPT|STYLE|TEMPLATE|COLGROUP)$/.test(k.tagName));
+    if (kids.length < 2 || kids.length > 400) return false;
+    let n = 0;
+    kids.forEach(k => { if (k.classList.contains('mv-i')) return; k.classList.add('mv-i'); k.style.setProperty('--i', Math.min(n++, 14)); });
+    return n > 0;
+  }
+  // pestañas con una raya bajo la elegida: la raya se desliza
+  const TABS = '.fnav, .ab-sub .tabs';
+  const elegida = c => c.querySelector(':scope > [aria-selected="true"], :scope > [aria-current="page"]');
+  function raya(c) {
+    let b = c.querySelector(':scope > .mv-bar');
+    if (!b) {
+      if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+      b = document.createElement('i'); b.className = 'mv-bar'; b.setAttribute('aria-hidden', 'true'); c.appendChild(b);
+      c.classList.add('mv-sl');
+      c.addEventListener('click', () => setTimeout(() => raya(c), 0));
+    }
+    const s = elegida(c); if (!s || !visto(s)) { c.classList.remove('mv-ok'); return; }
+    c.classList.remove('mv-ok'); const col = getComputedStyle(s).borderBottomColor, w = parseFloat(getComputedStyle(s).borderBottomWidth) || 0;
+    if (!w) return;
+    b.style.setProperty('--mv-c', col); b.style.height = w + 'px';
+    b.style.width = s.offsetWidth + 'px'; b.style.transform = 'translateX(' + s.offsetLeft + 'px)';
+    c.classList.add('mv-ok');
+  }
+  function repasa() {
+    const cambiados = sucio; sucio = new Set();
+    document.querySelectorAll(GR).forEach(c => {
+      const nuevo = !c.classList.contains('mv-s');
+      if (!nuevo) { if (cambiados.has(c)) hijos(c); return; }
+      if (c.closest('.appbar, svg, .mv-no') || !visto(c) || !hijos(c)) return;
+      c.classList.add('mv-s');
+      if (enPantalla(c)) requestAnimationFrame(() => c.classList.add('mv-on')); else entra.observe(c);
+    });
+    document.querySelectorAll(CN).forEach(el => {
+      if (el.dataset.mvn || el.dataset.n || !visto(el)) return;
+      const t = texto(el); if (!t || !NUM.test(t.nodeValue) || /^\\s*0\\s*%?\\s*$/.test(t.nodeValue)) return;
+      el.dataset.mvn = '1'; cuenta.observe(el);
+    });
+    document.querySelectorAll(TABS).forEach(c => { if (visto(c)) raya(c); });
+  }
+  let tm = 0, sucio = new Set(); const luego = (ms = 50) => { clearTimeout(tm); tm = setTimeout(repasa, ms); };
+  repasa(); addEventListener('load', () => luego(0)); addEventListener('hashchange', () => luego(80));
+  addEventListener('resize', () => luego(150)); addEventListener('change', () => luego(30)); addEventListener('click', () => luego(60));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => luego(0));
+  new MutationObserver(ms => { let ok = false;
+      ms.forEach(m => { if (m.type !== 'childList') ok = true; else if (m.addedNodes.length) { ok = true; sucio.add(m.target); } });
+      if (ok) luego(60); })
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+  // cuenta atrás: la cifra que cambia cae a su sitio
+  document.querySelectorAll('.qcd-n b').forEach(b => new MutationObserver(() => { b.classList.remove('mv-tick'); void b.offsetWidth; b.classList.add('mv-tick'); })
+    .observe(b, { childList: true, characterData: true, subtree: true }));
 })();</script>"""
 
 
@@ -318,14 +451,15 @@ def aplicar(html: str, oficial: bool = False) -> str:
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
-    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}</style>"
+    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    return html.replace("</body>", JS + JS_BARRA + "</body>", 1) if "</body>" in html else html + JS + JS_BARRA
+    js = JS + JS_BARRA + JS_MOV
+    return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 
 def _colores(html: str) -> str:
