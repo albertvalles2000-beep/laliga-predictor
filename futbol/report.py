@@ -6320,7 +6320,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     path = config.REPORTS_DIR / "panel.html"
     from . import crests as _cr
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
-    page = _cr.with_crests(es_decimals(page))
+    from . import tema
+    page = tema.aplicar(_cr.with_crests(es_decimals(page)))   # web oscura (9/12/2026)
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
     if PANEL_UNICO:
         path.write_text(completo, encoding="utf-8")

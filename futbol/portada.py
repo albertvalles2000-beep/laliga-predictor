@@ -183,7 +183,7 @@ def build() -> str:
                 f"<div class='ur-f'><span>{e(dia)}</span>{pron}</div></a>")
 
     # ---------- hero: partido de la jornada de Primera ----------
-    hero = ""
+    hero = full = ""
     F = P1.get("featured")
     if F:
         ko = _ts(F["ko"])
@@ -197,6 +197,24 @@ def build() -> str:
             when = _day_label(ko) + f" · {ko:%H:%M}"
             lh = la = ""
         from .report import photo_hero
+        # cabecera a pantalla completa (9/12/2026): la foto del estadio y el partido en letra grande
+        from . import fotos as _fo
+        from .report import prob_strip as _ps
+        fn = _fo.variante(F["home"], 2)[0] if _fo.load().get(F["home"]) else ""
+        fbg = (f"{_fo.estilo(fn, 1.9, 0.55)}--ft:url(fotos/{fn})" if fn
+               else f"--ft:linear-gradient(135deg,{crests.color(F['home'])},#0d1116 75%)")
+        dia = _day_label(ko)
+        marc = (f"<span class='pf-sc'>{sc[0]}<i>–</i>{sc[1]}</span>" if sc else "<span class='pf-vs'>contra</span>")
+        full = (f"<section class='pt-full' style=\"{fbg}\"><div class='pf-in'>"
+                f"<p class='pf-k'><span class='mast-dot'></span>Partido de la jornada {e(str(P1.get('md', '')))} · "
+                f"{e(('Final · ' + dia) if sc else (dia + f' · {ko:%H:%M}'))}</p>"
+                f"<h1 class='pf-t'><span class='pf-l'>{crests.img(F['home'], 64)}<b>{e(F['home'])}</b></span>{marc}"
+                f"<span class='pf-l b'>{crests.img(F['away'], 64)}<b>{e(F['away'])}</b></span></h1>"
+                + (f"<div class='pf-pr'>{_ps(F['home'], F['away'], tuple(p))}</div>" if (p and not sc) else "")
+                + f"<div class='pf-cta'><a class='pf-b' href='{e(_url('1', F['sid']))}' target='_top'>Ver el partido →</a>"
+                f"<a class='pf-b2' href='#pt-sigue'>Toda la jornada ↓</a></div>"
+                + (f"<span class='pf-st'>{e(_fo.name(F['home']))}</span>" if fn and _fo.name(F['home']) else "")
+                + "</div></section>")
         hero = (f"<a class='hero-a' href='{e(_url('1', F['sid']))}' target='_top'>"
                 + photo_hero(F["home"], F["away"], f"Partido de la jornada {P1.get('md', '')}", when, mid, lh, la, big=True,
                              probs=tuple(p) if (p and not sc) else None) + "</a>")
@@ -532,12 +550,13 @@ def build() -> str:
 {PCSS}
 </style>
 {appbar_html("h")}
+{full}
 {ticker}
-<div class="stage">{PITCH_SVG}<div class="stage-in">
+<div class="stage" id="pt-sigue">{PITCH_SVG}<div class="stage-in">
   {mast}
   <div class="pt-top">
-  <section class="pt-hero">
-    <div class="pt-hl">{hero}</div>
+  <section class="pt-hero{' sin-hl' if full else ''}">
+    {'' if full else f'<div class="pt-hl">{hero}</div>'}
     <div class="pt-hr">{pick}{quin}</div>
   </section>
   <section class="tiles">{''.join(tiles)}</section>
@@ -568,7 +587,8 @@ def build() -> str:
 </div>
 {RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
+    from . import tema
+    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
     from . import fotos
     fotos.copy_to(OUT.parent)
     return str(OUT)
@@ -664,6 +684,35 @@ REL_JS = """
 </script>"""
 
 PCSS = """
+.pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 820px); display: grid; align-items: end;
+  background: #0d1116; color: #fff; }
+.pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-size: var(--bs, cover);
+  background-position: var(--bp, center); background-repeat: no-repeat; filter: saturate(1.15) contrast(1.05); animation: pf-zoom 18s ease-out both; }
+.pt-full::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(13,17,22,.25) 0%, rgba(13,17,22,.35) 40%, rgba(13,17,22,.92) 88%, #0d1116 100%),
+              linear-gradient(90deg, rgba(13,17,22,.7) 0%, rgba(13,17,22,0) 60%); }
+@keyframes pf-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+.pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 48px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+.pf-k { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .16em; text-transform: uppercase; color: #e7ecf1; }
+.pf-t { margin: 0; display: grid; gap: 4px; font: 400 clamp(54px, 10.5vw, 150px)/.9 "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase; letter-spacing: .005em; }
+.pf-l { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); min-width: 0; } .pf-l b { font-weight: 400; overflow-wrap: anywhere; }
+.pf-l.b b { color: #f1e6d0; } .pf-l img { width: clamp(42px, 6vw, 88px); height: auto; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.pf-vs { font: 700 clamp(14px, 1.6vw, 18px) var(--display); letter-spacing: .3em; color: #93a1b0; padding-left: 4px; }
+.pf-sc { font-size: .8em; color: #fff; } .pf-sc i { font-style: normal; color: #93a1b0; padding: 0 .1em; }
+.pf-t b { text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+.pf-pr { max-width: 620px; } .pf-pr .ph-pr { position: static; background: rgba(13,17,22,.55); padding: 10px 12px; backdrop-filter: blur(4px); }
+.pf-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.pf-b, .pf-b2 { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px !important; font: 700 15px var(--display);
+  text-decoration: none; letter-spacing: .02em; transition: transform .15s, background .15s; }
+.pf-b { background: #f1e6d0; color: #0d1116; } .pf-b:hover { transform: translateY(-2px); background: #fff; }
+.pf-b2 { border: 1px solid rgba(255,255,255,.45); color: #fff; } .pf-b2:hover { background: rgba(255,255,255,.1); }
+.pf-st { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 14px; font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.pt-hero.sin-hl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pt-hero.sin-hl .pt-hr { display: contents; }
+@media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 720px); } .pf-in { padding-block: 32px 40px; } .pf-st { display: none; }
+  .pt-hero.sin-hl { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pt-full::before { animation: none; } }
+
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }
 /* franja de estadio a todo lo ancho: cabecera, partido de la jornada y accesos; acaba a mitad de los accesos */
