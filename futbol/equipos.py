@@ -471,7 +471,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         seq, gf, gc = [], 0, 0
         for r in m.itertuples():
             a, c = (r.fthg, r.ftag) if r.home == team else (r.ftag, r.fthg)
-            gf += a; gc += c
+            gf += int(a); gc += int(c)
             seq.append(("G" if a > c else "E" if a == c else "P", r))
         n = len(seq)
         g = sum(k == "G" for k, _ in seq); em = sum(k == "E" for k, _ in seq); pe = n - g - em
@@ -494,7 +494,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         t = "Con el " + team + (" desde que llegó" if desde is not None else "")
         out.append(R._cap("", t, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>"))
     # › trayectoria en los banquillos (Wikidata)
-    cl = b.get("clubes") or []
+    cl = [c for c in (b.get("clubes") or []) if c.get("club") and not re.fullmatch(r"Q\d+", c["club"])]
     if cl:
         y0 = min(int((c.get("ini") or "9999")[:4]) for c in cl if c.get("ini")) if any(c.get("ini") for c in cl) else today.year
         span = max(1, today.year + 1 - y0)
@@ -573,7 +573,7 @@ CSS = """
 .en-y { font: 600 13px var(--display); color: var(--muted); } .en-tr b { font-weight: 600; font-size: 14px; }
 .en-tl { position: relative; height: 8px; background: rgba(0,0,0,.06); border-radius: 4px; }
 .en-tl i { position: absolute; top: 0; bottom: 0; background: var(--navy); border-radius: 4px; opacity: .55; } .en-tr li.now .en-tl i { opacity: 1; background: var(--good); }
-@media (max-width: 760px) { .en-tr li { grid-template-columns: 82px minmax(0, 1fr); } .en-tl { grid-column: 1 / -1; }
+@media (max-width: 760px) { .en-tr li { grid-template-columns: 82px minmax(0, 1fr); } .en-tl { display: none; }
   .en-h .en-f img { width: 72px; height: 72px; } .en-k4 b { font-size: 21px; } }
 .pl-gh { margin: 16px 0 8px; }
 .pj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
