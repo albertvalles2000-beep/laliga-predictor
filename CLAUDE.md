@@ -43,7 +43,9 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Temporada entera desde la jornada 1 (9/12/2026): todas las jornadas salen en el navegador y cada partido jugado sin
   previa en vivo lleva una ficha corta (marcador, goleadores, vídeo, cifras, onces y enlace al acta). Esas fichas van
   **sin pronóstico**: lo decidió el usuario. No se inventa lo que habríamos dicho antes de un partido.
-- Aspecto (9/12/2026, tras ver elevenupsports.com): **toda la web oscura**, con titulares grandes en letra estrecha;
-  Portada con foto a pantalla completa y titular enorme; los bloques entran con un fundido al bajar (respetando a quien
-  tiene desactivadas las animaciones). No eligió las cifras que cuentan desde cero ni la banda que corre.
+- Aspecto (9/12/2026): probó la web oscura y **no le gustó** («hay muchas cosas que no se leen bien»; no se vuelve a
+  proponer). Va en **crema**, con la barra y las cabeceras en azul marino, titulares grandes en letra estrecha y bloques
+  que entran con un fundido al bajar. Lo primero que sale al abrir la Portada es **El Laboratorio** a pantalla completa
+  (marca, frase y accesos a las ligas), no un partido. Quiere un diseño muy visual, dinámico y agradable de usar
+  (`futbol/tema.py`).
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
