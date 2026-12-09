@@ -4095,7 +4095,7 @@ def fotos_credits() -> str:
                 aut = f"<a href='{e(f['url'])}' target='_blank' rel='noopener'>{e(f['autor'])}</a>" if f.get("url") else e(f['autor'])
                 out.append(f"{aut} ({lic}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
         return f"{e(fotos.name(t) or t)}, " + " y ".join(out)
-    return ("Fotos de estadios (Wikimedia Commons), que se enseñan recortadas y con el color ajustado: "
+    return ("Fotos de estadios (Wikimedia Commons y Flickr), que se enseñan recortadas y con el color ajustado: "
             + "; ".join(uno(t, v) for t, v in sorted(c.items())) + ".")
 
 

@@ -28,7 +28,17 @@
   "lic_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "autor": "ticketsluxury",
   "url": "https://commons.wikimedia.org/wiki/File:Stadium_of_Football_Club_FC_Barcelona_-_Camp_Nou.jpg",
-  "cambios": "recortada y con el contraste ajustado"
+  "cambios": "recortada y con el contraste ajustado",
+  "otras": {
+   "2": {
+    "file": "Camp Nou. 14-04-2006",
+    "lic": "CC BY 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by/2.0/",
+    "autor": "Laureà (Flickr)",
+    "url": "https://www.flickr.com/photos/calabepa/151089997",
+    "cambios": "recortada y con el color ajustado"
+   }
+  }
  },
  "Celta de Vigo": {
   "file": "Estadio_Abanca_Balaídos.jpg",
@@ -115,11 +125,12 @@
     "url": "https://commons.wikimedia.org/wiki/File:DeportivoSanse.jpg"
    },
    "3": {
-    "file": "Deportivounionistas.jpg",
-    "lic": "CC BY-SA 4.0",
-    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "autor": "Jenócrates",
-    "url": "https://commons.wikimedia.org/wiki/File:Deportivounionistas.jpg"
+    "file": "3818-Somos de Primera (Depor-Jaen 1-0)",
+    "lic": "CC BY 2.0",
+    "lic_url": "https://creativecommons.org/licenses/by/2.0/",
+    "autor": "Jose Luis Cernadas Iglesias (Flickr)",
+    "url": "https://www.flickr.com/photos/jlcernadas/14335783232",
+    "cambios": "recortada y con el color ajustado"
    }
   }
  },

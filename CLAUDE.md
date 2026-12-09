@@ -40,3 +40,6 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   dónde mira cada una está en `data/fotos/encuadres.json`; nada de fachadas, muros ni fotos apagadas en cabeceras. La
   foto de Ceuta se queda aunque la guía del catálogo marque su procedencia como pendiente. No quiere montar un historial
   de entrenadores (no se vuelve a proponer).
+- Temporada entera desde la jornada 1 (9/12/2026): todas las jornadas salen en el navegador y cada partido jugado sin
+  previa en vivo lleva una ficha corta (marcador, goleadores, vídeo, cifras, onces y enlace al acta). Esas fichas van
+  **sin pronóstico**: lo decidió el usuario. No se inventa lo que habríamos dicho antes de un partido.
