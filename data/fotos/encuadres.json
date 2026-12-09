@@ -1,0 +1,791 @@
+{
+ "usos": {
+  "alaves": {
+   "1": "alaves.jpg",
+   "2": "alaves--3.jpg",
+   "3": "alaves.jpg"
+  },
+  "albacete": {
+   "1": "albacete.jpg",
+   "2": "albacete--2.jpg",
+   "3": "albacete--3.jpg"
+  },
+  "almeria": {
+   "1": "almeria.jpg",
+   "2": "almeria--3.jpg",
+   "3": "almeria.jpg"
+  },
+  "andorra": {
+   "1": "andorra.jpg",
+   "2": "andorra.jpg",
+   "3": "andorra.jpg"
+  },
+  "athletic-club": {
+   "1": "athletic-club.jpg",
+   "2": "athletic-club--2.jpg",
+   "3": "athletic-club--3.jpg"
+  },
+  "atletico-de-madrid": {
+   "1": "atletico-de-madrid.jpg",
+   "2": "atletico-de-madrid--2.jpg",
+   "3": "atletico-de-madrid--3.jpg"
+  },
+  "barcelona": {
+   "1": "barcelona.jpg",
+   "2": "barcelona.jpg",
+   "3": "barcelona.jpg"
+  },
+  "burgos": {
+   "1": "burgos--2.jpg",
+   "2": "burgos--2.jpg",
+   "3": "burgos--2.jpg"
+  },
+  "cadiz": {
+   "1": "cadiz.jpg",
+   "2": "cadiz.jpg",
+   "3": "cadiz.jpg"
+  },
+  "castellon": {
+   "1": "castellon.jpg",
+   "2": "castellon--2.jpg",
+   "3": "castellon.jpg"
+  },
+  "celta-de-vigo": {
+   "1": "celta-de-vigo.jpg",
+   "2": "celta-de-vigo--2.jpg",
+   "3": "celta-de-vigo--3.jpg"
+  },
+  "celta-b": {
+   "1": "celta-b.jpg",
+   "2": "celta-b--2.jpg",
+   "3": "celta-b--3.jpg"
+  },
+  "ceuta": {
+   "1": "ceuta.jpg",
+   "2": "ceuta.jpg",
+   "3": "ceuta.jpg"
+  },
+  "cordoba": {
+   "1": "cordoba.jpg",
+   "2": "cordoba.jpg",
+   "3": "cordoba.jpg"
+  },
+  "deportivo": {
+   "1": "deportivo.jpg",
+   "2": "deportivo--2.jpg",
+   "3": "deportivo.jpg"
+  },
+  "eibar": {
+   "1": "eibar.jpg",
+   "2": "eibar--2.jpg",
+   "3": "eibar--2.jpg"
+  },
+  "elche": {
+   "1": "elche.jpg",
+   "2": "elche--3.jpg",
+   "3": "elche--2.jpg"
+  },
+  "eldense": {
+   "1": "eldense.jpg",
+   "2": "eldense.jpg",
+   "3": "eldense.jpg"
+  },
+  "espanyol": {
+   "1": "espanyol--2.jpg",
+   "2": "espanyol.jpg",
+   "3": "espanyol.jpg"
+  },
+  "getafe": {
+   "1": "getafe.jpg",
+   "2": "getafe--2.jpg",
+   "3": "getafe.jpg"
+  },
+  "girona": {
+   "1": "girona--3.jpg",
+   "2": "girona--2.jpg",
+   "3": "girona.jpg"
+  },
+  "granada": {
+   "1": "granada.jpg",
+   "2": "granada--3.jpg",
+   "3": "granada--2.jpg"
+  },
+  "las-palmas": {
+   "1": "las-palmas.jpg",
+   "2": "las-palmas.jpg",
+   "3": "las-palmas--2.jpg"
+  },
+  "leganes": {
+   "1": "leganes--2.jpg",
+   "2": "leganes--3.jpg",
+   "3": "leganes.jpg"
+  },
+  "levante": {
+   "1": "levante--2.jpg",
+   "2": "levante.jpg",
+   "3": "levante--2.jpg"
+  },
+  "malaga": {
+   "1": "malaga.jpg",
+   "2": "malaga--2.jpg",
+   "3": "malaga--2.jpg"
+  },
+  "mallorca": {
+   "1": "mallorca--2.jpg",
+   "2": "mallorca.jpg",
+   "3": "mallorca--3.jpg"
+  },
+  "osasuna": {
+   "1": "osasuna.jpg",
+   "2": "osasuna--2.jpg",
+   "3": "osasuna.jpg"
+  },
+  "racing": {
+   "1": "racing.jpg",
+   "2": "racing.jpg",
+   "3": "racing.jpg"
+  },
+  "rayo-vallecano": {
+   "1": "rayo-vallecano.jpg",
+   "2": "rayo-vallecano--2.jpg",
+   "3": "rayo-vallecano--2.jpg"
+  },
+  "real-betis": {
+   "1": "real-betis.jpg",
+   "2": "real-betis--2.jpg",
+   "3": "real-betis--3.jpg"
+  },
+  "real-madrid": {
+   "1": "real-madrid.jpg",
+   "2": "real-madrid--2.jpg",
+   "3": "real-madrid.jpg"
+  },
+  "real-oviedo": {
+   "1": "real-oviedo.jpg",
+   "2": "real-oviedo--2.jpg",
+   "3": "real-oviedo.jpg"
+  },
+  "real-sociedad": {
+   "1": "real-sociedad.jpg",
+   "2": "real-sociedad--2.jpg",
+   "3": "real-sociedad--3.jpg"
+  },
+  "real-sociedad-b": {
+   "1": "real-sociedad-b.jpg",
+   "2": "real-sociedad-b--2.jpg",
+   "3": "real-sociedad-b--2.jpg"
+  },
+  "sabadell": {
+   "1": "sabadell.jpg",
+   "2": "sabadell.jpg",
+   "3": "sabadell.jpg"
+  },
+  "sevilla": {
+   "1": "sevilla.jpg",
+   "2": "sevilla--2.jpg",
+   "3": "sevilla--2.jpg"
+  },
+  "sporting-gijon": {
+   "1": "sporting-gijon.jpg",
+   "2": "sporting-gijon--2.jpg",
+   "3": "sporting-gijon.jpg"
+  },
+  "tenerife": {
+   "1": "tenerife.jpg",
+   "2": "tenerife--2.jpg",
+   "3": "tenerife.jpg"
+  },
+  "valencia": {
+   "1": "valencia--2.jpg",
+   "2": "valencia--3.jpg",
+   "3": "valencia.jpg"
+  },
+  "valladolid": {
+   "1": "valladolid.jpg",
+   "2": "valladolid--3.jpg",
+   "3": "valladolid--2.jpg"
+  },
+  "villarreal": {
+   "1": "villarreal.jpg",
+   "2": "villarreal--2.jpg",
+   "3": "villarreal.jpg"
+  }
+ },
+ "foco": {
+  "alaves.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 719
+  },
+  "alaves--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 471
+  },
+  "alaves--3.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 960
+  },
+  "albacete.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 294
+  },
+  "albacete--2.jpg": {
+   "x": 0.45,
+   "y": 0.55,
+   "w": 1280,
+   "h": 323
+  },
+  "albacete--3.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 1280,
+   "h": 257
+  },
+  "almeria.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 1280,
+   "h": 505
+  },
+  "almeria--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 303
+  },
+  "almeria--3.jpg": {
+   "x": 0.5,
+   "y": 0.4,
+   "w": 1280,
+   "h": 598
+  },
+  "andorra.jpg": {
+   "x": 0.55,
+   "y": 0.6,
+   "w": 1280,
+   "h": 960
+  },
+  "athletic-club.jpg": {
+   "x": 0.5,
+   "y": 0.62,
+   "w": 1280,
+   "h": 815
+  },
+  "athletic-club--2.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 895
+  },
+  "athletic-club--3.jpg": {
+   "x": 0.5,
+   "y": 0.65,
+   "w": 1280,
+   "h": 442
+  },
+  "atletico-de-madrid.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1400,
+   "h": 962,
+   "zoom": 1.3,
+   "techo": 0.24
+  },
+  "atletico-de-madrid--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 854
+  },
+  "atletico-de-madrid--3.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 281
+  },
+  "barcelona.jpg": {
+   "x": 0.55,
+   "y": 0.6,
+   "w": 1600,
+   "h": 939,
+   "techo": 0.2
+  },
+  "burgos--2.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 960
+  },
+  "cadiz.jpg": {
+   "x": 0.45,
+   "y": 0.6,
+   "w": 1280,
+   "h": 960
+  },
+  "castellon.jpg": {
+   "x": 0.5,
+   "y": 0.3,
+   "w": 1280,
+   "h": 853
+  },
+  "castellon--2.jpg": {
+   "x": 0.5,
+   "y": 0.65,
+   "w": 1280,
+   "h": 692
+  },
+  "celta-de-vigo.jpg": {
+   "x": 0.5,
+   "y": 0.7,
+   "w": 1280,
+   "h": 560,
+   "zoom": 1.25,
+   "techo": 0.25
+  },
+  "celta-de-vigo--2.jpg": {
+   "x": 0.5,
+   "y": 0.78,
+   "w": 1280,
+   "h": 960
+  },
+  "celta-de-vigo--3.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 428
+  },
+  "celta-b.jpg": {
+   "x": 0.5,
+   "y": 0.7,
+   "w": 1280,
+   "h": 560,
+   "zoom": 1.25,
+   "techo": 0.25
+  },
+  "celta-b--2.jpg": {
+   "x": 0.5,
+   "y": 0.78,
+   "w": 1280,
+   "h": 960
+  },
+  "celta-b--3.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 428
+  },
+  "ceuta.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 720
+  },
+  "cordoba.jpg": {
+   "x": 0.45,
+   "y": 0.4,
+   "w": 1280,
+   "h": 719
+  },
+  "deportivo.jpg": {
+   "x": 0.5,
+   "y": 0.72,
+   "w": 1280,
+   "h": 960
+  },
+  "deportivo--2.jpg": {
+   "x": 0.5,
+   "y": 0.38,
+   "w": 1280,
+   "h": 960
+  },
+  "deportivo--3.jpg": {
+   "x": 0.5,
+   "y": 0.3,
+   "w": 1280,
+   "h": 960
+  },
+  "eibar.jpg": {
+   "x": 0.5,
+   "y": 0.48,
+   "w": 1280,
+   "h": 960
+  },
+  "eibar--2.jpg": {
+   "x": 0.45,
+   "y": 0.42,
+   "w": 1280,
+   "h": 960
+  },
+  "elche.jpg": {
+   "x": 0.5,
+   "y": 0.33,
+   "w": 1280,
+   "h": 961
+  },
+  "elche--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 475
+  },
+  "elche--3.jpg": {
+   "x": 0.5,
+   "y": 0.4,
+   "w": 1280,
+   "h": 720
+  },
+  "eldense.jpg": {
+   "x": 0.5,
+   "y": 0.3,
+   "w": 1280,
+   "h": 716
+  },
+  "espanyol.jpg": {
+   "x": 0.5,
+   "y": 0.68,
+   "w": 1400,
+   "h": 933
+  },
+  "espanyol--2.jpg": {
+   "x": 0.55,
+   "y": 0.45,
+   "w": 1280,
+   "h": 672
+  },
+  "getafe.jpg": {
+   "x": 0.5,
+   "y": 0.52,
+   "w": 1280,
+   "h": 960
+  },
+  "getafe--2.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 960
+  },
+  "girona.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 330
+  },
+  "girona--2.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 815
+  },
+  "girona--3.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 960
+  },
+  "granada.jpg": {
+   "x": 0.6,
+   "y": 0.35,
+   "w": 1280,
+   "h": 960
+  },
+  "granada--2.jpg": {
+   "x": 0.55,
+   "y": 0.38,
+   "w": 1280,
+   "h": 960
+  },
+  "granada--3.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 857
+  },
+  "las-palmas.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 417
+  },
+  "las-palmas--2.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 1280,
+   "h": 272
+  },
+  "leganes.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 514
+  },
+  "leganes--2.jpg": {
+   "x": 0.5,
+   "y": 0.38,
+   "w": 1280,
+   "h": 720
+  },
+  "leganes--3.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 961
+  },
+  "levante.jpg": {
+   "x": 0.55,
+   "y": 0.62,
+   "w": 1280,
+   "h": 961
+  },
+  "levante--2.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 961
+  },
+  "levante--3.jpg": {
+   "x": 0.5,
+   "y": 0.65,
+   "w": 1280,
+   "h": 961
+  },
+  "malaga.jpg": {
+   "x": 0.5,
+   "y": 0.25,
+   "w": 1280,
+   "h": 720
+  },
+  "malaga--2.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 720
+  },
+  "mallorca.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 959
+  },
+  "mallorca--2.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 960
+  },
+  "mallorca--3.jpg": {
+   "x": 0.5,
+   "y": 0.3,
+   "w": 1280,
+   "h": 578
+  },
+  "osasuna.jpg": {
+   "x": 0.55,
+   "y": 0.65,
+   "w": 1400,
+   "h": 934
+  },
+  "osasuna--2.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 1248
+  },
+  "racing.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 850
+  },
+  "rayo-vallecano.jpg": {
+   "x": 0.45,
+   "y": 0.42,
+   "w": 1280,
+   "h": 721
+  },
+  "rayo-vallecano--2.jpg": {
+   "x": 0.45,
+   "y": 0.42,
+   "w": 1280,
+   "h": 975
+  },
+  "real-betis.jpg": {
+   "x": 0.5,
+   "y": 0.72,
+   "w": 1280,
+   "h": 703,
+   "zoom": 1.25,
+   "techo": 0.22
+  },
+  "real-betis--2.jpg": {
+   "x": 0.45,
+   "y": 0.4,
+   "w": 1280,
+   "h": 720
+  },
+  "real-betis--3.jpg": {
+   "x": 0.45,
+   "y": 0.6,
+   "w": 1280,
+   "h": 299
+  },
+  "real-madrid.jpg": {
+   "x": 0.5,
+   "y": 0.62,
+   "w": 1280,
+   "h": 960,
+   "zoom": 1.5,
+   "techo": 0.3
+  },
+  "real-madrid--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 604
+  },
+  "real-oviedo.jpg": {
+   "x": 0.6,
+   "y": 0.4,
+   "w": 1280,
+   "h": 720
+  },
+  "real-oviedo--2.jpg": {
+   "x": 0.5,
+   "y": 0.6,
+   "w": 1280,
+   "h": 853
+  },
+  "real-sociedad.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 960
+  },
+  "real-sociedad--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 495
+  },
+  "real-sociedad--3.jpg": {
+   "x": 0.5,
+   "y": 0.42,
+   "w": 1280,
+   "h": 591
+  },
+  "real-sociedad-b.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 1280,
+   "h": 852
+  },
+  "real-sociedad-b--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 960
+  },
+  "sabadell.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 720
+  },
+  "sevilla.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1280,
+   "h": 960
+  },
+  "sevilla--2.jpg": {
+   "x": 0.5,
+   "y": 0.4,
+   "w": 1280,
+   "h": 960
+  },
+  "sporting-gijon.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 990,
+   "h": 627
+  },
+  "sporting-gijon--2.jpg": {
+   "x": 0.4,
+   "y": 0.3,
+   "w": 1280,
+   "h": 960
+  },
+  "sporting-gijon--3.jpg": {
+   "x": 0.5,
+   "y": 0.25,
+   "w": 1280,
+   "h": 720
+  },
+  "tenerife.jpg": {
+   "x": 0.5,
+   "y": 0.3,
+   "w": 1280,
+   "h": 770
+  },
+  "tenerife--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 720
+  },
+  "valencia.jpg": {
+   "x": 0.6,
+   "y": 0.68,
+   "w": 1280,
+   "h": 960
+  },
+  "valencia--2.jpg": {
+   "x": 0.3,
+   "y": 0.5,
+   "w": 1280,
+   "h": 960
+  },
+  "valencia--3.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 960
+  },
+  "valladolid.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1280,
+   "h": 617
+  },
+  "valladolid--2.jpg": {
+   "x": 0.5,
+   "y": 0.38,
+   "w": 1280,
+   "h": 640
+  },
+  "valladolid--3.jpg": {
+   "x": 0.45,
+   "y": 0.5,
+   "w": 1280,
+   "h": 640
+  },
+  "villarreal.jpg": {
+   "x": 0.5,
+   "y": 0.45,
+   "w": 1400,
+   "h": 788
+  },
+  "villarreal--2.jpg": {
+   "x": 0.5,
+   "y": 0.55,
+   "w": 1280,
+   "h": 960
+  }
+ }
+}

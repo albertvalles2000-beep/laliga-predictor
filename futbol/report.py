@@ -722,7 +722,16 @@ a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke
 .ph-hero { display: grid; grid-template-columns: minmax(0, 1fr) 300px; background: var(--surface); border: 1px solid var(--line); }
 .ph-hero.noside { grid-template-columns: 1fr; }
 .ph-hero.lnk { cursor: pointer; } .ph-hero.lnk:hover .ph-img { filter: brightness(1.06); }
-.ph-img { position: relative; min-height: 270px; background-size: var(--bs, cover) !important; background-position: var(--bp, center) !important; color: #fff; display: grid; }
+.ph-img { position: relative; min-height: 270px; color: #fff; display: grid; }
+.ph-img.ft { background: #0a1420; isolation: isolate; overflow: hidden; }
+.ph-img.ft::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-repeat: no-repeat; background-size: var(--bs, cover);
+  background-position: var(--bp, center); filter: saturate(1.2) contrast(1.07) brightness(1.05); transition: transform .5s; }
+.ph-img.ft::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(8,16,28,.42) 0%, rgba(8,16,28,.08) 30%, rgba(8,16,28,.22) 58%, rgba(8,16,28,.88) 100%); }
+.ph-hero.lnk:hover .ph-img.ft::before { transform: scale(1.03); }
+.ph-img.ft .ph-t b, .ph-img.ft .ph-t em, .ph-img.ft .ph-mid { text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 0 16px rgba(0,0,0,.6); }
+.ph-img.ft .ph-t .cr { filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+@media (max-width: 860px) { .ph-img.ft::before { background-size: var(--bsm, cover); background-position: var(--bpm, center); } }
 .ph-hero.big .ph-img { min-height: 380px; }
 .ph-ov { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr auto; align-items: center; padding: 16px 20px 30px; gap: 8px; }
 .ph-lab { grid-column: 1 / -1; align-self: start; display: flex; justify-content: space-between; gap: 8px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; }
@@ -4027,7 +4036,8 @@ def fotos_credits() -> str:
                 aut = f"<a href='{e(f['url'])}' target='_blank' rel='noopener'>{e(f['autor'])}</a>" if f.get("url") else e(f['autor'])
                 out.append(f"{aut} ({lic}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
         return f"{e(fotos.name(t) or t)}, " + " y ".join(out)
-    return "Fotos de estadios (Wikimedia Commons): " + "; ".join(uno(t, v) for t, v in sorted(c.items())) + "."
+    return ("Fotos de estadios (Wikimedia Commons), que se enseñan recortadas y con el color ajustado: "
+            + "; ".join(uno(t, v) for t, v in sorted(c.items())) + ".")
 
 
 def prob_strip(home: str, away: str, p) -> str:
@@ -4038,23 +4048,18 @@ def prob_strip(home: str, away: str, p) -> str:
     return f"<div class='ph-pr'><div class='ph-bar'>{bar}</div><div class='ph-pl'>{txt}</div></div>"
 
 
-# Fotos que necesitan otro encuadre: la del Metropolitano enseña el videomarcador con «2 FINAL 0» de otro partido y, sobre
-# un partido sin jugar, parecía el resultado. Se amplía y se ancla abajo para dejarlo fuera.
-ENCUADRE = {"Atlético de Madrid": "--bs:auto, 150% auto;--bp:center, center 90%;",
-            # El Bernabéu enseña arriba el anillo del marcador con un resultado: mismo recurso (8/12/2026).
-            "Real Madrid": "--bs:auto, 150% auto;--bp:center, center 100%;"}
-
-
 def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, la: str, side: str = "", attrs: str = "",
                link: bool = False, big: bool = False, probs=None) -> str:
     """Cabecera de partido sobre la foto real del estadio del local (o el color de su equipación si no hay foto)."""
     from . import crests, fotos
     cred = fotos.load().get(home)
     kb = crests.kit(home)[0]
-    bg = (f"{ENCUADRE.get(home, '')}background-image:linear-gradient(180deg,rgba(10,20,32,.25),rgba(10,20,32,.78)),url('fotos/{fotos.slug(home)}.jpg')" if cred
+    fn = fotos.variante(home, 1)[0] if cred else ""
+    # la foto va en su propia capa (::before) con el encuadre de `encuadres.json`; el velo oscuro, en ::after
+    bg = (f"{fotos.estilo(fn, 2.4 if big else 3.0, 1.2)}--ft:url(fotos/{fn})" if cred
           else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
     st = fotos.name(home)
-    img = (f"<div class='ph-img' style=\"{bg}\"><div class='ph-ov'>"
+    img = (f"<div class='ph-img{' ft' if cred else ''}' style=\"{bg}\"><div class='ph-ov'>"
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
            f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
            f"<div class='ph-mid'>{mid}</div>"
