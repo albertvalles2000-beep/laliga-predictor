@@ -359,9 +359,23 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
     document.querySelectorAll("section.detail").forEach(x => {{ x.hidden = x !== d; }});
     document.getElementById("inicio").hidden = !!d;
     const an = !d && id ? document.getElementById(id) : null;   // ancla de la página (la clasificación desde la Portada)
-    if (an) an.scrollIntoView(); else window.scrollTo(0, !d && enFicha ? y0 : 0);   // al volver de una ficha, a donde estaba
+    if (an) {{   // y otra vez mientras terminan de cargar las fotos y las letras, si nadie se ha movido
+      an.scrollIntoView(); let tocado = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, () => {{ tocado = true; }}, {{once: true, passive: true}}));
+      const otra = () => {{ if (!tocado) an.scrollIntoView(); }};
+      [250, 700, 1500, 3000].forEach(ms => setTimeout(otra, ms));
+      if (document.readyState !== "complete") addEventListener("load", otra, {{once: true}});
+    }} else window.scrollTo(0, !d && enFicha ? y0 : 0);   // al volver de una ficha, a donde estaba
+    if (d) {{   // la ficha, siempre arriba del todo: al entrar desde otra página el navegador salta él solo al ancla
+      let tocado = false;
+      ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, () => {{ tocado = true; }}, {{once: true, passive: true}}));
+      const sube = () => {{ if (!tocado && scrollY && !d.hidden) window.scrollTo(0, 0); }};
+      requestAnimationFrame(sube); [60, 250, 700, 1500].forEach(ms => setTimeout(sube, ms));
+      if (document.readyState !== "complete") addEventListener("load", sube, {{once: true}});
+    }}
     enFicha = !!d;
   }}
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", route); route();
 }})();
 </script>"""

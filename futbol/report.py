@@ -1372,7 +1372,10 @@ CSS += """
 .fh-t .fm i { display: inline-grid; place-items: center; width: 17px; height: 17px; font: 700 10.5px/1 var(--display); opacity: .45; }
 .fh-t .fm i.ult { opacity: 1; width: 22px; height: 22px; font-size: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
 .combo-head .big:empty, .rc-p:empty, .pb-pick em:empty, .ab-ch em:empty, .sc-g span:empty { display: none; }
-.fh-t .fh-co, .fh-t .fh-co b { text-transform: none; letter-spacing: 0; } .fh-t .fh-co { display: block; font-size: 12.5px; opacity: .9; margin: 1px 0 2px; } .fh-t .fh-co b { font-weight: 600; }
+.fh-t .fh-co, .fh-t .fh-co b { text-transform: none; letter-spacing: 0; } .fh-t .fh-co { display: block; font-size: 13px; color: #c9d6e2; margin: 2px 0 3px; }
+/* el entrenador en una línea, nítido y en blanco; el sombreado cubre todo el nombre (9/12/2026) */
+.fh-t .fh-co b { display: inline; font: 600 13.5px/1.3 var(--body, Roboto, sans-serif); color: #fff; }
+.fh-t .fh-co a.en-a { display: inline-block; padding: 1px 6px; margin: 0 -6px; border-bottom: 0; color: #fff; }
 .h2x-b { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; max-width: 620px; }
 .h2x-s { display: flex; align-items: center; gap: 8px; } .h2x-s.x { flex-direction: column; gap: 0; } .h2x-s.a { justify-content: flex-end; }
 .h2x-s b { font: 700 30px/1 var(--display); color: var(--navy); } .h2x-s span { font: 600 11.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
@@ -6047,19 +6050,19 @@ JS = r"""
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
     if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
       const v = document.getElementById("jugador-ver");
-      home.hidden = true; v.hidden = false; window.scrollTo(0, 0);
+      home.hidden = true; v.hidden = false; arriba();
       if (window.LabPlayer) window.LabPlayer.open(id.slice(2), v);
       return;
     }
     if (id.startsWith("a/")) {               // partido del archivo
       const v = document.getElementById("archivo-ver");
-      home.hidden = true; v.hidden = false; window.scrollTo(0, 0);
+      home.hidden = true; v.hidden = false; arriba();
       if (window.LabArchive) window.LabArchive.open(id.slice(2), v, {});
       return;
     }
     const target = id && document.getElementById(id);
     if (target && target.classList.contains("detail")) {
-      home.hidden = true; target.hidden = false; window.scrollTo(0, 0); vuelta(target, ret);
+      home.hidden = true; target.hidden = false; arriba(); vuelta(target, ret);
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {
@@ -6074,10 +6077,34 @@ JS = r"""
       window.__lastView = v;
       views.forEach(x => { x.hidden = x.dataset.view !== v; });
       document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
-      if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) el.scrollIntoView(); }
+      if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) ancla(el); }
       else if (id.startsWith("v-")) window.scrollTo(0, 0);
     }
   };
+  // una ficha (partido, equipo, jugador, entrenador) se abre siempre arriba del todo (9/12/2026): al entrar desde otra
+  // página el navegador salta él solo al bloque del ancla cuando aparece, así que se vuelve arriba hasta que termina de cargar
+  function arriba() {
+    window.scrollTo(0, 0);
+    let tocado = false;
+    const quieto = () => { tocado = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, quieto, {once: true, passive: true}));
+    const otra = () => { if (!tocado && scrollY) window.scrollTo(0, 0); };
+    requestAnimationFrame(otra); [60, 250, 700, 1500].forEach(ms => setTimeout(otra, ms));
+    if (document.readyState !== "complete") addEventListener("load", otra, {once: true});
+  }
+  // ir a un ancla y volver a ella mientras la página termina de cargar (fotos y letras empujan lo de abajo),
+  // salvo que quien la lee ya se haya movido
+  function ancla(el) {
+    el.scrollIntoView();
+    let tocado = false;
+    const quieto = () => { tocado = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, quieto, {once: true, passive: true}));
+    const otra = () => { if (!tocado && !el.closest("[hidden]")) el.scrollIntoView(); };
+    [250, 700, 1500, 3000].forEach(ms => setTimeout(otra, ms));
+    if (document.readyState !== "complete") addEventListener("load", otra, {once: true});
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(otra);
+  }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", show);
   show();
   // los escudos llevan a la ficha de su equipo (si está en este panel)

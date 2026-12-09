@@ -67,7 +67,8 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   pestaña. La ficha de un equipo abierta desde un partido (o un jugador) vuelve a ese partido. Las fotos de los bloques van
   a sangre con el borde ámbar, y el «Sigue» de la Portada es una línea ámbar que baja despacio.
 - Navegación y enlaces (10/12/2026): «Volver» lleva siempre al sitio desde el que se entró (partido → equipo →
-  entrenador → equipo → partido), en todo el panel. Nada se subraya ni se pone azul al pasar el ratón: lo pulsable se
+  entrenador → equipo → partido), en todo el panel. Todo botón o enlace que abre una ficha (partido, equipo, jugador,
+  entrenador) la abre arriba del todo, también desde otra página como la Portada (9/12/2026). Nada se subraya ni se pone azul al pasar el ratón: lo pulsable se
   sombrea (nombres de jugador, entrenador, equipos).
 - Estadísticas con la «tabla de pizarra» (cabecera azul marino, podio en ámbar, columnas de más solo al ordenar por
   ellas, miles con punto: 1.117). Apuestas: se elige el partido en la rejilla de siempre y se abre su «billete» (equipos

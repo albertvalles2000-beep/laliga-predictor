@@ -363,13 +363,13 @@ def build() -> str:
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
                f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(lid['team'])}</span><small>{e(det)}</small></span></a>")
-        resto = "".join(f"<a class='gr' href='{href(s_)}' target='_top'><span class='gr-i'>{i}</span>{crests.img(s_['team'], 26)}"
+        resto = "<div class='gr-h'><span>#</span><span>Jugador</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'><span class='gr-i'>{i}</span>{crests.img(s_['team'], 26)}"
                         f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(s_['team'])}</small></span>"
                         f"<span class='gr-b'><i style='width:{100 * s_['goals'] / mx:.0f}%'></i></span><em>{s_['goals']}</em></a>"
                         for i, s_ in enumerate(S_[1:], 2))
         asis = P.get("assisters") or []
         mxa = max([a["assists"] for a in asis] or [1]) or 1
-        asis_html = ("<div class='ga'><h4>Más asistencias</h4>" + "".join(
+        asis_html = ("<div class='ga'><div class='gr-h'><span>#</span><span>Más asistencias</span><span>Asist.</span></div>" + "".join(
             f"<a class='gr' href='{e(_url(lg, 'j/' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(a['team'])}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
@@ -1052,6 +1052,41 @@ body .j5k-d i { color: #f0b23e !important; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
+/* próximo partido con la cuenta atrás, en el bloque azul marino de la apuesta (9/12/2026) */
+body .cd { padding: 18px 22px; background: radial-gradient(120% 200% at 100% 0, #1d4468 0%, #12263a 60%); border-bottom: 4px solid #f0b23e;
+  box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); gap: 14px 30px; }
+body .cd-k { display: flex; align-items: center; gap: 8px; color: #f0b23e; font: 700 11.5px var(--display); letter-spacing: .16em; }
+body .cd-k::before { content: ""; width: 9px; height: 16px; background: #f0b23e; transform: skewX(-14deg); }
+body .cd-m { gap: 8px 14px; font: 400 clamp(26px, 3.2vw, 36px)/1 var(--titular); letter-spacing: .01em; }
+body .cd-m img, body .cd-m .cr { width: 44px; height: 44px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); transition: transform .2s; }
+body .cd:hover .cd-m img, body .cd:hover .cd-m .cr { transform: scale(1.08); }
+body .cd-m i { color: #f0b23e; font-size: .6em; }
+body .cd-w { color: #b3c1d0; font-size: 13.5px; }
+body .cd-t { gap: 8px; }
+body .cd-t span { min-width: 70px; padding: 11px 8px 9px; background: rgba(255,255,255,.07); border: 1px solid rgba(140,196,245,.2); border-bottom: 3px solid #f0b23e; }
+body .cd-t b { font: 400 38px/1 var(--titular); color: #fff; }
+body .cd-t small { color: #f0b23e; font: 700 10.5px var(--display); letter-spacing: .12em; }
+@media (max-width: 640px) { body .cd { padding: 16px; } body .cd-m img, body .cd-m .cr { width: 34px; height: 34px; } body .cd-t span { min-width: 0; } body .cd-t b { font-size: 30px; } }
+/* goleadores con la «tabla de pizarra» de Estadísticas (9/12/2026): cabecera azul marino, puesto en letra estrecha con el
+   podio en etiqueta ámbar, la cifra en grande y una barra fina */
+body .gsb { border: 0; border-top: 5px solid var(--lc); box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+body .gsb > h3 { font: 400 22px/1.1 var(--titular); letter-spacing: .02em; }
+body .gl-n { font: 400 72px/0.9 var(--titular); }
+body .grl, body .ga { padding: 0 16px 8px; }
+body .ga { margin-top: 10px; }
+body .gr-h { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin: 0 -16px; padding: 9px 16px;
+  background: #12263a; color: #fff; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; }
+body .gr-h span:first-child { text-align: center; } body .gr-h span:last-child { text-align: right; }
+body .gr { grid-template-columns: 34px 26px minmax(0, 1fr) minmax(60px, 30%) 40px; padding: 9px 0; transition: background .15s; }
+body .gr:hover { background: #f3f6f9; } body .gr:hover b { text-decoration: none; }
+body .gr-i { justify-self: center; font: 400 19px/1 var(--titular); color: #12263a; }
+body .grl .gr:nth-of-type(-n+2) .gr-i, body .ga .gr:nth-of-type(-n+3) .gr-i { background: #f0b23e; padding: 4px 8px; transform: skewX(-10deg); }
+body .gr em { font: 400 26px/1 var(--titular); color: #12263a; }
+body .gr-b { height: 5px; background: #e6ebf0; } body .gr-b i { background: #1d5ea8; } body .gr-b.a i { background: #3f9fb5; }
+body .gs-more { display: flex; justify-content: space-between; align-items: center; border: 0; background: #12263a; color: #fff; padding: 11px 16px; letter-spacing: .08em; }
+body .gs-more::after { content: "→"; color: #f0b23e; font-size: 16px; transition: transform .2s; }
+body .gs-more:hover { background: #1d4468; color: #fff; } body .gs-more:hover::after { transform: translateX(4px); }
+@media (max-width: 560px) { body .gr { grid-template-columns: 30px 24px minmax(0, 1fr) 50px 34px; gap: 8px; } body .gr-h { grid-template-columns: 30px minmax(0, 1fr) auto; } }
 /* accesos a las ligas, formato «Pizarra azul» (elegido el 9/12/2026): azul marino un punto más claro que el fondo de la
    cabecera, borde fino de luz para que se separen de él, nombre en letra estrecha y la raya de cada liga abajo */
 body .tiles { gap: 14px; }
