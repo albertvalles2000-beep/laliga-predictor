@@ -122,6 +122,8 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
 
 CSS = """
 /* la clasificación a la que lleva la Portada no se queda debajo de la barra */
+/* el texto ocupa todo el bloque que lo contiene: sin cortes a media pantalla (9/12/2026, «cambiamos de línea antes de tiempo») */
+.note, .lede, .sec-head p, .np-lead, .lead2, .ax-fallar, footer { max-width: none !important; }
 #clasificacion { scroll-margin-top: calc(max(var(--ab-h, 0px), 52px) + 14px); }
 /* nada se subraya al pasar el ratón (10/12/2026): lo que se puede pulsar se sombrea */
 a:hover, a:focus-visible, a:hover *, .go-tab:hover, svg a:hover text { text-decoration: none !important; }
@@ -129,7 +131,7 @@ a.pl, a.en-a, a.fh-n, .tm-meta a { border-radius: 3px; transition: background-co
 a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:hover {
   color: inherit !important; background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); border-bottom-color: transparent !important; }
 .fh a.en-a:hover, .fh a.en-a:focus-visible, .fh a.fh-n:hover, .fh a.fh-n:focus-visible, .tm-h a.en-a:hover, .tm-h a.en-a:focus-visible {
-  background: rgba(255,255,255,.16); box-shadow: 0 0 0 4px rgba(255,255,255,.16); color: #fff; }
+  background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); color: #fff !important; }
 .go-tab { border-radius: 3px; transition: background-color .15s, box-shadow .15s; } .go-tab:hover { background: rgba(18,38,58,.08); box-shadow: 0 0 0 5px rgba(18,38,58,.08); }
 
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
