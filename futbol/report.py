@@ -2132,9 +2132,11 @@ def fill_played_jornadas(matches: pd.DataFrame) -> int:
     have = {x["info"]["mid"] for J in JD.values() for x in J["up"] + J["done"] if x.get("info")}
     have |= {x.get("mid") for J in JD.values() for x in J["done"] if x.get("mid")}
     md = pd.to_numeric(matches.matchday, errors="coerce")
-    m = matches[(matches.season == cur) & matches.played & md.isin(list(JD)) & ~matches.match_id.isin(have)].copy()
+    m = matches[(matches.season == cur) & matches.played & md.notna() & ~matches.match_id.isin(have)].copy()
     if m.empty:
         return 0
+    for j in sorted(set(pd.to_numeric(m.matchday).astype(int))):   # la temporada entera, desde la jornada 1
+        JD.setdefault(j, {"up": [], "done": [], "prev": []})
     m["ko"] = kickoff_utc(m).to_numpy()
     ko = pd.to_datetime(m.ko, utc=True).dt.tz_convert("Europe/Madrid")
     # lo que dimos antes del partido: la predicción en vivo emitida antes del inicio o, si no la hubo, la simulada
