@@ -1,13 +1,4 @@
 {
- "2026-12-09T20:00:00Z": {
-  "tarea": "trig_01K8PaSWAgEmN9B8CEwiGgxD",
-  "lanza": "2026-12-09T19:10:00Z",
-  "partidos": [
-   "2026-27_Andorra_Mallorca",
-   "2026-27_Castellón_Eibar",
-   "2026-27_Granada_Tenerife"
-  ]
- },
  "2026-12-11T19:30:00Z": {
   "tarea": "trig_01FpHYzLnbpjNAUsbQcGeeKR",
   "lanza": "2026-12-11T18:40:00Z",
@@ -44,6 +35,14 @@
   "partidos": [
    "2026-27_Málaga_Barcelona",
    "2026-27_RealOviedo_RealSociedadB"
+  ]
+ },
+ "2026-12-12T20:00:00Z": {
+  "tarea": "trig_01TawfH3ezJ19e9inhEBRnos",
+  "lanza": "2026-12-12T19:10:00Z",
+  "partidos": [
+   "2026-27_RealBetis_Racing",
+   "2026-27_LasPalmas_CeltaB"
   ]
  }
 }
