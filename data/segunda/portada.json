@@ -866,7 +866,7 @@
    "home": "Leganés",
    "away": "Sabadell",
    "mid": "2026-27_Leganés_Sabadell",
-   "sid": "a/2026-27_Legan%C3%A9s_Sabadell",
+   "sid": "p-2026-27-leganes-sabadell-final",
    "ko": "2026-11-27 20:30:00+01:00",
    "score": [
     0,
@@ -901,7 +901,7 @@
    "home": "Las Palmas",
    "away": "Andorra",
    "mid": "2026-27_LasPalmas_Andorra",
-   "sid": "a/2026-27_LasPalmas_Andorra",
+   "sid": "p-2026-27-laspalmas-andorra-final",
    "ko": "2026-11-28 14:00:00+01:00",
    "score": [
     4,
@@ -958,7 +958,7 @@
    "home": "Albacete",
    "away": "Tenerife",
    "mid": "2026-27_Albacete_Tenerife",
-   "sid": "a/2026-27_Albacete_Tenerife",
+   "sid": "p-2026-27-albacete-tenerife-final",
    "ko": "2026-11-28 16:15:00+01:00",
    "score": [
     4,
@@ -1006,7 +1006,7 @@
    "home": "Eldense",
    "away": "Girona",
    "mid": "2026-27_Eldense_Girona",
-   "sid": "a/2026-27_Eldense_Girona",
+   "sid": "p-2026-27-eldense-girona-final",
    "ko": "2026-11-28 16:15:00+01:00",
    "score": [
     3,
@@ -1059,7 +1059,7 @@
    "home": "Eibar",
    "away": "Burgos",
    "mid": "2026-27_Eibar_Burgos",
-   "sid": "a/2026-27_Eibar_Burgos",
+   "sid": "p-2026-27-eibar-burgos-final",
    "ko": "2026-11-28 18:30:00+01:00",
    "score": [
     3,
@@ -1107,7 +1107,7 @@
    "home": "Valladolid",
    "away": "Real Sociedad B",
    "mid": "2026-27_Valladolid_RealSociedadB",
-   "sid": "a/2026-27_Valladolid_RealSociedadB",
+   "sid": "p-2026-27-valladolid-realsociedadb-final",
    "ko": "2026-11-28 21:00:00+01:00",
    "score": [
     3,
@@ -1156,7 +1156,7 @@
    "home": "Granada",
    "away": "Ceuta",
    "mid": "2026-27_Granada_Ceuta",
-   "sid": "a/2026-27_Granada_Ceuta",
+   "sid": "p-2026-27-granada-ceuta-final",
    "ko": "2026-11-29 14:00:00+01:00",
    "score": [
     3,
@@ -2084,5 +2084,5 @@
    "pid": "300285"
   }
  ],
- "updated": "2026-12-09T12:22:39.793858+01:00"
+ "updated": "2026-12-09T12:50:40.008094+01:00"
 }
