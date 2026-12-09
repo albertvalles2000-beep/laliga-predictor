@@ -1173,6 +1173,10 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ax-surp { border-left: 4px solid var(--bad); }
 .cf .verdict { margin: 0 0 8px; } .cf-t { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 10px; }
 .ax-hero .vid { margin-top: 4px; max-width: 520px; }
+.ar-gl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; margin: 2px 0 12px; }
+.ar-gl ul { list-style: none; margin: 0; padding: 0; font-weight: 600; } .ar-gl ul.h { text-align: right; }
+.ar-gl li { padding: 2px 0; } .ar-gl > span { font-size: 18px; line-height: 1.4; opacity: .7; }
+.ar-xi { margin: 4px 0 8px; line-height: 1.55; } .ar-mas { margin: 14px 2px; font-weight: 700; }
 .ax-lu .lu-card { max-width: 760px; margin: 0 auto; width: 100%; }
 .ax { display: grid; gap: 14px; counter-reset: axc; }
 .axc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
@@ -2075,6 +2079,48 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
             f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
 
 
+ARCH_FICHAS: list[str] = []
+
+
+def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
+    """Ficha corta de un partido jugado sin previa en vivo: marcador, vídeo, goles, cifras y onces, y el acta entera."""
+    sc = (int(r.fthg), int(r.ftag))
+    sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + f", {ko:%H:%M}", stadium_name(r.home),
+                                 ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
+    head = ficha_header(r.home, r.away, f"<div class='hsc'>{sc[0]}<i>-</i>{sc[1]}</div>", f"Final · Jornada {int(r.matchday)}",
+                        sub, r.date)
+    out = []
+    vid = video_html(r)
+    gol = ""
+    if ps is not None and not ps.empty:
+        g = ps[pd.to_numeric(ps.totalGoals, errors="coerce").fillna(0) > 0]
+        col = lambda sd: "".join(f"<li>{jl(x.player)}{f' ({int(x.totalGoals)})' if int(x.totalGoals) > 1 else ''}</li>"
+                                 for x in g[g.side == sd].sort_values("totalGoals", ascending=False).itertuples())
+        if len(g):
+            gol = (f"<div class='ar-gl'><ul class='h'>{col('home') or '<li class=nd>—</li>'}</ul>"
+                   f"<span aria-hidden='true'>⚽</span><ul class='a'>{col('away') or '<li class=nd>—</li>'}</ul></div>")
+    if vid or gol:
+        out.append(_cap("›", "Cómo fue", f"{gol}{vid}", "ax-hero"))
+    ms = match_stats_html(r, bare=True)
+    if ms:
+        out.append(_cap(1, "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>"))
+    if ps is not None and not ps.empty and (ps.starter == 1).any():
+        xi = ps[ps.starter == 1]
+        orden = {"G": 0, "D": 1, "M": 2, "F": 3}
+        def once(sd):
+            x = xi[xi.side == sd].assign(o=lambda d: d.pos.astype(str).str[:1].map(orden).fillna(2)).sort_values("o")
+            return ", ".join(jl(n) for n in x.player)
+        out.append(_cap(2 if ms else 1, "Los onces", f"<p class='ar-xi'><b>{e(r.home)}:</b> {once('home')}</p>"
+                                                     f"<p class='ar-xi'><b>{e(r.away)}:</b> {once('away')}</p>"))
+    out.append(f"<p class='ar-mas'><a href='#{acta}'>Ver el acta completa →</a></p>")
+    return named_html(f"""<section class="detail" id="{sid}" hidden>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+  {head}
+  <div class='ax'>{''.join(out)}</div>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+</section>""", r.home, r.away)
+
+
 def fill_played_jornadas(matches: pd.DataFrame) -> int:
     """Completa cada jornada del navegador con TODOS sus partidos jugados: los que no tienen ficha propia
     (sin predicción en vivo guardada) abren la ficha del archivo, que trae resultado, pronóstico y vídeo."""
@@ -2107,9 +2153,20 @@ def fill_played_jornadas(matches: pd.DataFrame) -> int:
             if all(x is not None for x in v):
                 t = sum(v)
                 P[mid] = tuple(x / t for x in v)
+    try:
+        ps = db.query(f"SELECT match_id, side, player_id, player, pos, starter, totalGoals FROM player_stats WHERE match_id IN ({ids})")
+    except Exception:
+        ps = pd.DataFrame()
+    ARCH_FICHAS.clear()
     for r, k in zip(m.itertuples(), ko):
-        sid = "a/" + urllib.parse.quote(r.match_id)
+        sid = slug(r.match_id) + "-final"
         sc = (int(r.fthg), int(r.ftag))
+        try:
+            ARCH_FICHAS.append(ficha_archivo(r, k, sid, ps[ps.match_id == r.match_id] if not ps.empty else ps,
+                                             "a/" + urllib.parse.quote(r.match_id)))
+        except Exception as ex:
+            print(f"[aviso] ficha de archivo {r.match_id}: {ex}")
+            sid = "a/" + urllib.parse.quote(r.match_id)
         JD[int(r.matchday)]["done"].append({"ko": k, "mid": r.match_id,
                                             "info": {"home": r.home, "away": r.away, "p": P.get(r.match_id), "mid": r.match_id,
                                                      "sid": sid, "ko": k, "score": sc},
@@ -4249,9 +4306,14 @@ def jornada_actual() -> int:
     def _tz(k):
         k = pd.Timestamp(k)
         return k.tz_localize("Europe/Madrid") if k.tzinfo is None else k
-    cand = [m for m in pending if len(JD[m]["up"]) >= len(JD[m]["done"])
-            or min(_tz(x["ko"]) for x in JD[m]["up"]) <= now + pd.Timedelta(days=3)]
-    return min(cand or pending)
+    def _aplazada(m):   # le quedan pocos partidos y el resto se jugó hace más de una semana: son aplazados sueltos
+        J = JD[m]
+        if len(J["up"]) >= len(J["done"]) or not J["done"]:
+            return False
+        return max(_tz(x["ko"]) for x in J["done"]) < now - pd.Timedelta(days=7)
+    cand = [m for m in pending if not _aplazada(m) and (len(JD[m]["up"]) >= len(JD[m]["done"])
+            or min(_tz(x["ko"]) for x in JD[m]["up"]) <= now + pd.Timedelta(days=3))]
+    return min(cand or [m for m in pending if not _aplazada(m)] or pending)
 
 
 def portada_json(md: int) -> None:
@@ -5981,6 +6043,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         from . import jornadas as _jor
         _R = _jor.records(matches, res.get("autopsy"))
         fill_played_jornadas(matches)
+        details_html += "\n".join(ARCH_FICHAS)
         jnav_html, bal_html = jornadas_html(_R)
     except Exception as ex:
         print(f"[aviso] jornadas: {ex}")
