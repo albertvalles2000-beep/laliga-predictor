@@ -2198,7 +2198,9 @@ def fill_future_jornadas(matches: pd.DataFrame) -> int:
         if pd.isna(k) or k < now - pd.Timedelta(days=1):
             continue
         sid = slug(r.match_id) + "-prox"
-        conf = bool(k.hour or k.minute)
+        conf = isinstance(r.time, str) and bool(r.time.strip())   # sin hora en el calendario: por confirmar
+        if not conf:
+            k = pd.Timestamp(r.date).tz_localize("Europe/Madrid") if pd.Timestamp(r.date).tzinfo is None else pd.Timestamp(r.date)
         hora = f"{k:%H:%M}" if conf else "—"
         J = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
         J.setdefault("fut", []).append({"ko": k, "mid": r.match_id,
