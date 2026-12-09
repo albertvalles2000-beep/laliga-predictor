@@ -1176,7 +1176,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ar-gl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; margin: 2px 0 12px; }
 .ar-gl ul { list-style: none; margin: 0; padding: 0; font-weight: 600; } .ar-gl ul.h { text-align: right; }
 .ar-gl li { padding: 2px 0; } .ar-gl > span { font-size: 18px; line-height: 1.4; opacity: .7; }
-.ar-xi { margin: 4px 0 8px; line-height: 1.55; } .ar-mas { margin: 14px 2px; font-weight: 700; }
+.ar-xi { margin: 4px 0 8px; line-height: 1.55; } .hsc.fut { font-size: 26px; opacity: .8; } .fut-n { margin: 18px 4px; color: var(--muted, #667); font-weight: 600; } .ar-mas { margin: 14px 2px; font-weight: 700; }
 .ax-lu .lu-card { max-width: 760px; margin: 0 auto; width: 100%; }
 .ax { display: grid; gap: 14px; counter-reset: axc; }
 .axc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
@@ -2174,6 +2174,49 @@ def fill_played_jornadas(matches: pd.DataFrame) -> int:
                                                      "sid": sid, "ko": k, "score": sc},
                                             "html": fx_row(sid, f"{k:%H:%M}", r.home, r.away, None, r.date, score=sc)})
     return len(m)
+
+
+FUT_FICHAS: list[str] = []
+
+
+def fill_future_jornadas(matches: pd.DataFrame) -> int:
+    """Jornadas por venir, todo el calendario: cada partido con una ficha ligera (equipos, fecha y estadio). Van aparte
+    («fut») para no mover la jornada en curso; la previa y el pronóstico llegan la semana del partido."""
+    from .recap import kickoff_utc
+    FUT_FICHAS.clear()
+    cur = matches[matches.played].season.max()
+    have = {x["info"]["mid"] for J in JD.values() for x in J["up"] + J["done"] if x.get("info")}
+    md = pd.to_numeric(matches.matchday, errors="coerce")
+    m = matches[(matches.season == cur) & ~matches.played.astype(bool) & md.notna() & ~matches.match_id.isin(have)].copy()
+    if m.empty:
+        return 0
+    m["ko"] = kickoff_utc(m).to_numpy()
+    ko = pd.to_datetime(m.ko, utc=True).dt.tz_convert("Europe/Madrid")
+    now = pd.Timestamp.now(tz="Europe/Madrid")
+    n = 0
+    for r, k in zip(m.itertuples(), ko):
+        if pd.isna(k) or k < now - pd.Timedelta(days=1):
+            continue
+        sid = slug(r.match_id) + "-prox"
+        conf = bool(k.hour or k.minute)
+        hora = f"{k:%H:%M}" if conf else "—"
+        J = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
+        J.setdefault("fut", []).append({"ko": k, "mid": r.match_id,
+                                       "info": {"home": r.home, "away": r.away, "p": None, "mid": r.match_id, "sid": sid,
+                                                "ko": k, "score": None},
+                                       "html": fx_row(sid, hora, r.home, r.away, None, r.date)})
+        sub = " · ".join(x for x in [_day_label(k) + (f", {k:%H:%M}" if conf else " · fecha y hora por confirmar"),
+                                     stadium_name(r.home)] if x)
+        head = ficha_header(r.home, r.away, "<div class='hsc fut'>vs</div>", f"Jornada {int(r.matchday)}", sub,
+                            min(pd.Timestamp(r.date), pd.Timestamp.today().normalize()))
+        FUT_FICHAS.append(named_html(f"""<section class="detail" id="{sid}" hidden>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+  {head}
+  <p class='fut-n'>La previa, el pronóstico y las bajas, la semana del partido.</p>
+  <a class="back" href="#inicio">← Todos los partidos</a>
+</section>""", r.home, r.away))
+        n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------- la recomendación de cada partido
@@ -4301,8 +4344,9 @@ def jornada_actual() -> int:
     if not mds:
         return 0
     pending = [m for m in mds if JD[m]["up"]]
-    if not pending:
-        return max(mds)
+    if not pending:   # nada en curso: la siguiente jornada del calendario o, si no hay, la última jugada
+        fut = [m for m in mds if JD[m].get("fut")]
+        return min(fut) if fut else max(mds)
     now = pd.Timestamp.now(tz="Europe/Madrid")
 
     def _tz(k):
@@ -4430,7 +4474,7 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
     blocks = []
     for m in mds:
         J = JD[m]
-        allr = sorted(J["up"] + J["done"], key=lambda x: pd.Timestamp(x["ko"]))
+        allr = sorted(J["up"] + J["done"] + J.get("fut", []), key=lambda x: pd.Timestamp(x["ko"]))
         days, cur = "", None
         today = pd.Timestamp.now(tz="Europe/Madrid").normalize()
         for x in allr:
@@ -6046,6 +6090,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         _R = _jor.records(matches, res.get("autopsy"))
         fill_played_jornadas(matches)
         details_html += "\n".join(ARCH_FICHAS)
+        fill_future_jornadas(matches)
+        details_html += "\n".join(FUT_FICHAS)
         jnav_html, bal_html = jornadas_html(_R)
     except Exception as ex:
         print(f"[aviso] jornadas: {ex}")

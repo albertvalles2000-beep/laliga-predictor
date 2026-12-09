@@ -42,8 +42,8 @@ def _get(url: str, name: str, max_age_s: float | None, kind: str = "json", pause
                 path.write_text(txt, encoding="utf-8")
                 time.sleep(pause)
                 return r.json() if kind == "json" else txt
-            if r.status_code in (403, 404, 405, 410):
-                return None
+            if r.status_code in (403, 404, 405, 410):   # la web no deja: se usa la copia guardada, si la hay
+                break
         except (requests.RequestException, ValueError):
             pass
         time.sleep(2 + 2 * i)
@@ -95,7 +95,8 @@ def calendario_segunda(start_year: int) -> pd.DataFrame:
         tds = _CELL.findall(tr)
         if len(tds) < 4 or not _TXT(tds[1]) or not _TXT(tds[3]):
             continue
-        rows.append({"home": canonical(_TXT(tds[1])), "away": canonical(_TXT(tds[3])), "jornada": int(md)})
+        fecha = pd.to_datetime(_TXT(tds[0]), format="%d/%m/%Y", errors="coerce")
+        rows.append({"home": canonical(_TXT(tds[1])), "away": canonical(_TXT(tds[3])), "jornada": int(md), "fecha": fecha})
     return pd.DataFrame(rows)
 
 

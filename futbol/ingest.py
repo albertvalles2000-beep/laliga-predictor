@@ -323,6 +323,15 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
                 m = df.season == season_label(cur)
                 of = pd.Series([jor.get(k) for k in zip(df.home[m], df.away[m])], index=df.index[m], dtype=float)
                 df.loc[m, "matchday"] = of.fillna(df.loc[m, "matchday"])
+                # partidos del calendario que ninguna otra fuente trae todavía (jornadas lejanas): fecha nominal, sin hora
+                have = set(zip(df.home[m], df.away[m]))
+                nuevos = [{"season": season_label(cur), "matchday": float(r.jornada), "date": r.fecha, "time": None,
+                           "home": r.home, "away": r.away, "played": False, "fthg": np.nan, "ftag": np.nan, "source": "calendario"}
+                          for r in cal.drop_duplicates(["home", "away"]).itertuples()
+                          if (r.home, r.away) not in have and r.home in KNOWN and r.away in KNOWN and pd.notna(r.fecha)]
+                if nuevos:
+                    df = pd.concat([df, pd.DataFrame(nuevos)], ignore_index=True)
+                    print(f"[calendario] {len(nuevos)} partidos de Segunda por jugar añadidos")
         except Exception as ex:   # si falla, se queda la jornada estimada
             print(f"[aviso] calendario oficial de Segunda no disponible: {ex}")
     df["match_id"] = df["season"] + "_" + df["home"].str.replace(" ", "") + "_" + df["away"].str.replace(" ", "")
