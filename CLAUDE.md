@@ -72,7 +72,9 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Estadísticas con la «tabla de pizarra» (cabecera azul marino, podio en ámbar, columnas de más solo al ordenar por
   ellas, miles con punto: 1.117). Apuestas: se elige el partido en la rejilla de siempre y se abre su «billete» (equipos
   en azul marino, la recomendada en grande con la cuota en etiqueta ámbar, lo más seguro en etiquetas), entrando
-  despacio. Equipos: le gustó el mosaico, pero más suave; está eligiendo entre variantes (10/12/2026).
+  despacio. Equipos (9/12/2026, formato «D1», elegido entre estadio, camiseta y cartel en lista tras descartar los mosaicos): una
+  tarjeta por equipo con la foto de su estadio, el puesto en etiqueta ámbar, el escudo grande a caballo entre foto y
+  cuerpo, puntos, partidos, racha y próximo rival.
 - Portada (9/12/2026): «Próximos partidos», «Últimos resultados» y «Así fue la jornada» van en formato «Marcador»
   (elegido entre Marcador, Billete y Línea): franja azul marino con día y hora, marcadores en letra estrecha con raya
   ámbar y número de cada historia en etiqueta ámbar. «Clasificación completa» lleva a la tabla de la liga (`#clasificacion`).
@@ -81,3 +83,7 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   pequeña espaciada con raya ámbar. En la Portada la barra solo aparece al pasar la pantalla de El Laboratorio, con la
   marca a la izquierda. «La apuesta de la jornada» (Primera) y «Fijo de la jornada» (Segunda) van en bloque azul marino
   con escudos, la apuesta en grande y el botón ámbar «Ver el partido».
+- Portada (9/12/2026): los accesos a Primera, Segunda, Liga F y Quiniela van en formato «Pizarra azul» (elegido entre
+  Marcador, Pizarra azul e Índice): azul marino algo más claro que el fondo de la cabecera, con borde fino de luz para que
+  se separen de él («que quede bien con el fondo»), nombre en letra estrecha, raya de color de cada liga abajo y flecha
+  ámbar; la Quiniela en su rojo. «La apuesta de la jornada» de la Portada lleva el mismo bloque azul que la de Primera.
