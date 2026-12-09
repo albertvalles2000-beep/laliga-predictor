@@ -807,5 +807,6 @@ def build() -> str:
 </div></div></div>
 {JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(crests.with_crests(es_decimals(page)), encoding="utf-8")
+    from . import tema
+    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
     return str(OUT)

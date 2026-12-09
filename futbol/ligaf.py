@@ -365,5 +365,6 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 }})();
 </script>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(es_decimals(page), encoding="utf-8")
+    from . import tema
+    OUT.write_text(tema.aplicar(es_decimals(page)), encoding="utf-8")
     return str(OUT)
