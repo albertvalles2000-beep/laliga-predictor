@@ -46,6 +46,6 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Aspecto (9/12/2026): probó la web oscura y **no le gustó** («hay muchas cosas que no se leen bien»; no se vuelve a
   proponer). Va en **crema**, con la barra y las cabeceras en azul marino, titulares grandes en letra estrecha y bloques
   que entran con un fundido al bajar. Lo primero que sale al abrir la Portada es **El Laboratorio** a pantalla completa
-  (marca, frase y accesos a las ligas), no un partido. Quiere un diseño muy visual, dinámico y agradable de usar
+  (marca, frase y accesos a las ligas), no un partido; el fondo es de la marca (una pizarra táctica dibujada, nunca la foto de un estadio) y los accesos a las ligas son un índice de texto, no botones (9/12, por la tarde). Quiere un diseño muy visual, dinámico y agradable de usar
   (`futbol/tema.py`).
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
