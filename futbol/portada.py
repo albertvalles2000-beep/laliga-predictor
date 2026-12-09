@@ -183,7 +183,7 @@ def build() -> str:
                 f"<div class='ur-f'><span>{e(dia)}</span>{pron}</div></a>")
 
     # ---------- hero: partido de la jornada de Primera ----------
-    hero = full = full_bg = full_st = ""
+    hero = full = ""
     F = P1.get("featured")
     if F:
         ko = _ts(F["ko"])
@@ -197,13 +197,6 @@ def build() -> str:
             when = _day_label(ko) + f" · {ko:%H:%M}"
             lh = la = ""
         from .report import photo_hero
-        # cabecera a pantalla completa (9/12/2026): la foto del estadio y el partido en letra grande
-        from . import fotos as _fo
-        from .report import prob_strip as _ps
-        fn = _fo.variante(F["home"], 2)[0] if _fo.load().get(F["home"]) else ""
-        fbg = (f"{_fo.estilo(fn, 1.9, 0.55)}--ft:url(fotos/{fn})" if fn
-               else f"--ft:linear-gradient(135deg,{crests.color(F['home'])},#0d1116 75%)")
-        full_bg, full_st = fbg, (_fo.name(F['home']) if fn else '')
         hero = (f"<a class='hero-a' href='{e(_url('1', F['sid']))}' target='_top'>"
                 + photo_hero(F["home"], F["away"], f"Partido de la jornada {P1.get('md', '')}", when, mid, lh, la, big=True,
                              probs=tuple(p) if (p and not sc) else None) + "</a>")
@@ -523,15 +516,15 @@ def build() -> str:
             f"<p class='mast-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='mast-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></section>")
     # cabecera a pantalla completa: lo primero que se ve es El Laboratorio, no un partido (9/12/2026)
-    ligas = "".join(f"<a class='pf-lg' href='{e(_url(k))}' target='_top' style='--c:{LG[k][1]}'>{e(n)}<i>→</i></a>"
-                    for k, n in (("1", "Primera"), ("2", "Segunda"), ("f", "Liga F"), ("q", "Quiniela")) if _url(k))
-    full = (f"<section class='pt-full' style=\"{full_bg or '--ft:linear-gradient(135deg,#12263a,#1b3550)'}\"><div class='pf-in'>"
+    ligas = "".join(f"<a class='pf-lg' href='{e(_url(k))}' target='_top'><i>{i:02d}</i><b>{e(n)}</b><span>{e(t)}</span></a>"
+                    for i, (k, n, t) in enumerate((("1", "Primera", "LaLiga EA Sports"), ("2", "Segunda", "LaLiga Hypermotion"),
+                                                   ("f", "Liga F", "Fútbol femenino"), ("q", "Quiniela", "Los quince de la semana")), 1) if _url(k))
+    full = (f"<section class='pt-full'>{PIZARRA}<div class='pf-in'><div class='pf-top'>"
             f"<p class='pf-k'><span class='mast-dot'></span><span data-today>{e(today_lbl)}</span></p>"
             f"<h1 class='pf-t'><span>El</span><b>Laboratorio</b></h1>"
-            f"<p class='pf-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p>"
-            f"<div class='pf-cta'>{ligas}</div>"
-            f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div>"
-            + (f"<span class='pf-st'>{e(full_st)}</span>" if full_st else "")
+            f"<p class='pf-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
+            f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
+            f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
             + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>↓</a></div></section>")
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
@@ -683,34 +676,62 @@ REL_JS = """
 })();
 </script>"""
 
+# Fondo de la cabecera de marca: una pizarra táctica dibujada (campo, una jugada y sus remates), sin fotos (9/12/2026)
+PIZARRA = ("<svg class='pf-pz' viewBox='0 0 1050 680' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>"
+           "<g class='pz-l' fill='none' stroke='#f1e6d0' stroke-width='2.5'>"
+           "<rect x='20' y='20' width='1010' height='640' pathLength='1'/><path d='M525 20V660' pathLength='1'/>"
+           "<circle cx='525' cy='340' r='92' pathLength='1'/>"
+           "<rect x='20' y='138' width='165' height='404' pathLength='1'/><rect x='20' y='248' width='55' height='184' pathLength='1'/>"
+           "<path d='M185 268a92 92 0 0 1 0 144' pathLength='1'/>"
+           "<rect x='865' y='138' width='165' height='404' pathLength='1'/><rect x='975' y='248' width='55' height='184' pathLength='1'/>"
+           "<path d='M865 268a92 92 0 0 0 0 144' pathLength='1'/></g>"
+           "<g class='pz-j' fill='none' stroke='#f0b23e' stroke-width='3' stroke-linecap='round' stroke-dasharray='2 12'>"
+           "<path d='M330 500L470 430'/><path d='M470 430L610 520'/><path d='M610 520L760 300'/><path d='M760 300L930 330'/></g>"
+           "<g class='pz-p' fill='#f1e6d0'><circle cx='330' cy='500' r='9'/><circle cx='470' cy='430' r='9'/><circle cx='610' cy='520' r='9'/>"
+           "<circle cx='760' cy='300' r='9'/></g>"
+           "<g class='pz-t' fill='#f0b23e'><circle cx='930' cy='330' r='16'/><circle cx='900' cy='250' r='8'/><circle cx='945' cy='395' r='11'/>"
+           "<circle cx='855' cy='360' r='6'/><circle cx='890' cy='440' r='7'/><circle cx='965' cy='300' r='9'/></g></svg>")
+
 PCSS = """
-.pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 820px); display: grid; align-items: end;
-  background: #0d1116; color: #fff; }
-.pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-size: var(--bs, cover);
-  background-position: var(--bp, center); background-repeat: no-repeat; filter: saturate(1.15) contrast(1.05); animation: pf-zoom 18s ease-out both; }
-.pt-full::after { content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(10,22,36,.45) 0%, rgba(10,22,36,.55) 45%, rgba(10,22,36,.9) 100%),
-              linear-gradient(90deg, rgba(10,22,36,.75) 0%, rgba(10,22,36,.1) 70%); }
-@keyframes pf-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-.pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 48px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 18px; }
+.pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 760px); display: grid;
+  background: radial-gradient(120% 90% at 85% 40%, #1d4468 0%, #12263a 55%, #0c1a29 100%); color: #fff; }
+.pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
+  background-image: linear-gradient(rgba(241,230,208,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(241,230,208,.07) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%); mask-image: linear-gradient(90deg, transparent 0%, #000 60%); }
+.pf-pz { position: absolute; z-index: -1; right: -6%; top: 40%; width: min(78%, 1050px); height: auto; transform: translateY(-50%) perspective(1400px) rotateX(28deg) rotateZ(-6deg);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%); }
+.pz-l { opacity: .34; } .pz-l > * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pz-traza 2.4s ease-out .15s forwards; }
+.pz-j path { opacity: 0; animation: pz-ve .5s ease-out forwards, pz-corre 1.4s linear infinite; }
+.pz-j path:nth-child(1) { animation-delay: 1.5s, 0s; } .pz-j path:nth-child(2) { animation-delay: 1.9s, 0s; } .pz-j path:nth-child(3) { animation-delay: 2.3s, 0s; } .pz-j path:nth-child(4) { animation-delay: 2.7s, 0s; }
+.pz-p circle { opacity: 0; animation: pz-ve .4s ease-out 1.3s forwards; }
+.pz-t circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pz-tiro .6s cubic-bezier(.2,1.6,.4,1) forwards; }
+.pz-t circle:nth-child(1) { animation-delay: 3.1s; } .pz-t circle:nth-child(2) { animation-delay: 3.3s; } .pz-t circle:nth-child(3) { animation-delay: 3.45s; }
+.pz-t circle:nth-child(4) { animation-delay: 3.6s; } .pz-t circle:nth-child(5) { animation-delay: 3.75s; } .pz-t circle:nth-child(6) { animation-delay: 3.9s; }
+@keyframes pz-traza { to { stroke-dashoffset: 0; } } @keyframes pz-ve { to { opacity: 1; } } @keyframes pz-corre { to { stroke-dashoffset: -14; } }
+@keyframes pz-tiro { from { opacity: 0; transform: scale(.2); } to { opacity: .9; transform: scale(1); } }
+.pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 22px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; align-content: space-between; gap: 28px; }
+.pf-top, .pf-bot { display: grid; gap: 16px; justify-items: start; } .pf-bot { justify-items: stretch; }
 .pf-k { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .16em; text-transform: uppercase; color: #e7ecf1; }
-.pf-t { margin: 0; display: grid; font: 400 clamp(56px, 12.5vw, 190px)/.86 "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase; letter-spacing: .005em; color: #fff; }
-.pf-t span { font-size: .42em; line-height: 1; color: #f1e6d0; letter-spacing: .04em; } .pf-t b { font-weight: 400; text-shadow: 0 2px 22px rgba(0,0,0,.45); }
+.pf-t { margin: 0; display: grid; font: 400 clamp(56px, 12.5vw, 180px)/.86 "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase; letter-spacing: .005em; color: #fff; }
+.pf-t span { font-size: .42em; line-height: 1; color: #f0b23e; letter-spacing: .04em; } .pf-t b { font-weight: 400; }
 .pf-s { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: #e7ecf1; }
-.pf-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.pf-lg { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px !important; background: #f6efe1; color: #12263a;
-  font: 700 16px var(--display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; box-shadow: inset 0 -4px 0 var(--c); transition: transform .15s, background .15s; }
-.pf-lg:hover { transform: translateY(-3px); background: #fff; } .pf-lg i { font-style: normal; transition: transform .15s; } .pf-lg:hover i { transform: translateX(4px); }
-.pf-n { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 14px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.25); }
+.pf-cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid rgba(241,230,208,.3); }
+.pf-lg { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 16px 18px 16px 0; color: #fff; text-decoration: none;
+  border-bottom: 1px solid rgba(241,230,208,.3); }
+.pf-lg::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: #f0b23e; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.pf-lg:hover::after, .pf-lg:focus-visible::after { transform: scaleX(1); }
+.pf-lg i { font: 700 12px var(--display); font-style: normal; letter-spacing: .08em; color: #f0b23e; }
+.pf-lg b { font: 400 clamp(24px, 2.6vw, 36px)/1 "Anton", var(--display); text-transform: uppercase; letter-spacing: .01em; transition: transform .2s ease; }
+.pf-lg:hover b { transform: translateX(6px); } .pf-lg span { grid-column: 2; font-size: 12.5px; color: #b9c6d3; }
+.pf-n { display: flex; flex-wrap: wrap; gap: 10px 34px; }
 .pf-n div { display: grid; gap: 2px; } .pf-n b { font: 400 clamp(26px, 3.2vw, 44px)/1 "Anton", var(--display); color: #fff; } .pf-n span { font-size: 12.5px; color: #cfd8e2; }
-.pf-st { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: 14px; font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 .pf-dn { position: absolute; left: 50%; bottom: 14px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50% !important; border: 1px solid rgba(255,255,255,.5);
   color: #fff; text-decoration: none; font-size: 18px; animation: pf-baja 1.8s ease-in-out infinite; }
 @keyframes pf-baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-@media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 720px); } .pf-in { padding-block: 32px 70px; } .pf-st { display: none; }
-  .pf-lg { flex: 1 1 40%; justify-content: space-between; min-height: 46px; padding: 0 16px; font-size: 14.5px; } .pf-n { gap: 12px 22px; } }
-@media (prefers-reduced-motion: reduce) { .pt-full::before, .pf-dn { animation: none; } }
+@media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 700px); } .pf-in { padding-block: 16px 66px; gap: 22px; }
+  .pf-pz { width: 135%; right: -12%; top: 42%; opacity: .7; } .pf-cta { grid-template-columns: 1fr 1fr; } .pf-lg { padding: 12px 8px 12px 0; } .pf-lg span { display: none; } .pf-n { gap: 12px 22px; } }
+@media (prefers-reduced-motion: reduce) { .pf-dn, .pz-j path { animation: none; opacity: 1; } .pz-l > * { animation: none; stroke-dashoffset: 0; } .pz-p circle, .pz-t circle { animation: none; opacity: .9; } }
 
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }
