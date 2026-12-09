@@ -3477,10 +3477,10 @@
     "local": "B. Dortmund",
     "visitante": "Inter De Milán",
     "goles": [
-     1,
+     2,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 8,
@@ -3490,7 +3490,7 @@
      1,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 9,
@@ -3520,7 +3520,7 @@
      2,
      4
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 12,
