@@ -1445,6 +1445,26 @@ CSS += """
 @media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
   .cl-t td, .cl-t th { padding: 6px 5px; } }
 @media (max-width: 760px) { .estado .es-g, .bj2-g { grid-template-columns: 1fr; } .es-l li { grid-template-columns: 22px 18px 62px minmax(0, 1fr) auto; } .ek-d { display: none; } }
+/* lista de partidos en formato «Marcador» (opción A de los bocetos, 9/12/2026, sin la raya de color de los clubes):
+   hora en grande, nombres en letra estrecha, escudos el doble y el último partido de la racha resaltado junto al escudo */
+.fxs > .fx { grid-template-columns: 78px minmax(0, 1fr) 186px minmax(0, 1fr); gap: 16px; padding: 0 18px 0 0; min-height: 74px; }
+.fxs > .fx .tm { align-self: stretch; display: grid; place-content: center; justify-items: center; background: #f1f4f7;
+  font: 400 24px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; }
+.fxs > .fx .nm { gap: 6px; }
+.fxs > .fx .nm b { font: 400 22px/1.2 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; padding-top: 2px; }
+.fxs > .fx .tq > .cr { width: 40px; height: 40px; transition: transform .15s; }
+@media (hover: hover) { .fxs > .fx:hover .tq > .cr { transform: scale(1.08); } }
+.fxs > .fx .fm { align-items: center; }
+.fxs > .fx .fm i { width: 16px; height: 16px; font: 700 10px/16px var(--display); }
+.fxs > .fx .mid .sc { display: inline-flex; align-items: center; gap: 2px; font: 400 30px/1 var(--titular, "Anton", sans-serif); color: #fff; background: var(--navy);
+  padding: 7px 16px 8px; box-shadow: inset 0 -4px 0 #f0b23e; letter-spacing: .02em; }
+.fxs > .fx .mid .sc i { color: #f0b23e; padding: 0 6px; }
+.fxs > .fx .fm i.ult { width: 21px; height: 21px; font-size: 12.5px; line-height: 21px; margin: 0 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
+@media (max-width: 960px) {
+  .fxs > .fx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tm tm" "h a" "m m"; gap: 10px 6px; padding: 0 0 12px; min-height: 0; }
+  .fxs > .fx .tm { grid-area: tm; padding: 6px; font-size: 18px; } .fxs > .fx .tm .live { display: inline; margin-left: 8px; }
+  .fxs > .fx .tq.h { grid-area: h; } .fxs > .fx .tq.a { grid-area: a; } .fxs > .fx .mid { grid-area: m; justify-self: center; width: min(240px, 100%); }
+  .fxs > .fx .nm b { font-size: 18px; } .fxs > .fx .tq > .cr { width: 36px; height: 36px; } }
 """
 
 VST_PITCH = ("<svg class='vst-pitch' viewBox='0 0 420 240' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2'>"
@@ -2054,18 +2074,21 @@ def _n(x, d=0):
     return f"{x:.{d}f}"
 
 
-def form_of(team: str, before) -> str:
-    """Últimos 5 resultados de liga antes de una fecha, del más antiguo al más reciente (G/E/P)."""
+def form_of(team: str, before, side: str = "h") -> str:
+    """Últimos 5 resultados de liga antes de una fecha (G/E/P). El más reciente va junto al escudo y resaltado (9/12/2026):
+    a la derecha en el local (escudo a la derecha del nombre) y a la izquierda en el visitante."""
     m = MATCHES_REF.get("m")
     if m is None:
         return ""
     g = m[m.played & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date").tail(5)
     out = []
-    for x in g.itertuples():
+    for i, x in enumerate(g.itertuples()):
         gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
         res = "G" if gf > ga else ("E" if gf == ga else "P")
-        out.append(f'<i class="f{res}" title="{e(x.home)} {int(x.fthg)}-{int(x.ftag)} {e(x.away)}">{res}</i>')
-    return '<span class="fm">' + "".join(out) + "</span>"
+        ult = " ult" if i == len(g) - 1 else ""
+        tit = f"{'Último partido: ' if ult else ''}{x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"
+        out.append(f'<i class="f{res}{ult}" title="{e(tit)}">{res}</i>')
+    return '<span class="fm">' + "".join(out[::-1] if side == "a" else out) + "</span>"
 
 
 def _day_label(k) -> str:
@@ -2172,7 +2195,7 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
     return (f'<a class="fx{cls}" href="#{sid}"{live}><span class="tm">{e(hour or "–")}{"<em class=\'live\' hidden></em>" if live else ""}</span>'
             f'<span class="tq h"><span class="nm"><b>{e(home)}</b>{form_of(home, date)}</span>{crests.img(home, 24)}</span>'
             f'<span class="mid">{mid}</span>'
-            f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date)}</span></span></a>')
+            f'<span class="tq a">{crests.img(away, 24)}<span class="nm"><b>{e(away)}</b>{form_of(away, date, 'a')}</span></span></a>')
 
 
 ARCH_FICHAS: list[str] = []
