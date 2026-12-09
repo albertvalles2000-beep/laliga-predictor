@@ -525,7 +525,7 @@ def build() -> str:
             f"<p class='pf-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
             f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
-            + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>↓</a></div></section>")
+            + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>Sigue</a></div></section>")
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
         g = x["score"]
@@ -608,6 +608,17 @@ PITCH_SVG = ("<svg class='mast-pitch' viewBox='0 0 420 240' aria-hidden='true'><
 # selector de liga, cuenta atrás y carruseles de la portada
 PT_JS = """
 <script>
+// «Sigue»: baja despacio hasta la jornada en vez de saltar (10/12/2026: «no me mola que te baje tan de golpe»)
+document.addEventListener("click", ev => {
+  const a = ev.target.closest(".pf-dn"); if (!a) return;
+  const t = document.getElementById("pt-sigue"); if (!t) return;
+  ev.preventDefault();
+  const y0 = scrollY, bar = document.querySelector(".appbar"), y1 = t.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { scrollTo(0, y1); return; }
+  const dur = 1300, t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const paso = now => { const k = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + (y1 - y0) * ease(k)); if (k < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+});
 // selector de liga: una liga cada vez en próximos, resultados, clasificación, crónicas y goleadores
 (() => {
   const sel = document.getElementById("lgsel"); if (!sel) return;
@@ -709,7 +720,7 @@ PCSS = """
 .pz-t circle:nth-child(4) { animation-delay: 3.6s; } .pz-t circle:nth-child(5) { animation-delay: 3.75s; } .pz-t circle:nth-child(6) { animation-delay: 3.9s; }
 @keyframes pz-traza { to { stroke-dashoffset: 0; } } @keyframes pz-ve { to { opacity: 1; } } @keyframes pz-corre { to { stroke-dashoffset: -14; } }
 @keyframes pz-tiro { from { opacity: 0; transform: scale(.2); } to { opacity: .9; transform: scale(1); } }
-.pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 22px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px));
+.pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; align-content: space-between; gap: 28px; }
 .pf-top, .pf-bot { display: grid; gap: 16px; justify-items: start; } .pf-bot { justify-items: stretch; }
 .pf-k { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .16em; text-transform: uppercase; color: #e7ecf1; }
@@ -726,12 +737,14 @@ PCSS = """
 .pf-lg:hover b { transform: translateX(6px); } .pf-lg span { grid-column: 2; font-size: 12.5px; color: #b9c6d3; }
 .pf-n { display: flex; flex-wrap: wrap; gap: 10px 34px; }
 .pf-n div { display: grid; gap: 2px; } .pf-n b { font: 400 clamp(26px, 3.2vw, 44px)/1 "Anton", var(--display); color: #fff; } .pf-n span { font-size: 12.5px; color: #cfd8e2; }
-.pf-dn { position: absolute; left: 50%; bottom: 14px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; border-radius: 50% !important; border: 1px solid rgba(255,255,255,.5);
-  color: #fff; text-decoration: none; font-size: 18px; animation: pf-baja 1.8s ease-in-out infinite; }
-@keyframes pf-baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-@media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 700px); } .pf-in { padding-block: 16px 66px; gap: 22px; }
+.pf-dn { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; padding: 6px 12px;
+  color: #b3c1d0; text-decoration: none; font: 700 11px var(--display); letter-spacing: .18em; text-transform: uppercase; transition: color .2s; }
+.pf-dn:hover { color: #fff; }
+.pf-dn::after { content: ""; width: 2px; height: 36px; background: linear-gradient(#f0b23e, rgba(240,178,62,0)); transform-origin: top; animation: pf-baja 2.6s ease-in-out infinite; }
+@keyframes pf-baja { 0% { transform: scaleY(.25); opacity: .35; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 700px); } .pf-in { padding-block: 16px 96px; gap: 22px; }
   .pf-pz { width: 135%; right: -12%; top: 42%; opacity: .7; } .pf-cta { grid-template-columns: 1fr 1fr; } .pf-lg { padding: 12px 8px 12px 0; } .pf-lg span { display: none; } .pf-n { gap: 12px 22px; } }
-@media (prefers-reduced-motion: reduce) { .pf-dn, .pz-j path { animation: none; opacity: 1; } .pz-l > * { animation: none; stroke-dashoffset: 0; } .pz-p circle, .pz-t circle { animation: none; opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .pf-dn::after, .pz-j path { animation: none; opacity: 1; } .pz-l > * { animation: none; stroke-dashoffset: 0; } .pz-p circle, .pz-t circle { animation: none; opacity: .9; } }
 
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }

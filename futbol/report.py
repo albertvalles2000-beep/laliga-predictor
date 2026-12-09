@@ -704,7 +704,9 @@ table.sortt { width: 100%; border-collapse: collapse; font-size: 13px; font-vari
 .sortt th.l, .sortt td.l { text-align: left; }
 .sortt td { padding: 6px 8px; border-bottom: 1px solid #edf0f3; text-align: right; white-space: nowrap; }
 a.pl { color: inherit; text-decoration: none; font-weight: 600; } a.pl:hover { color: var(--accent); text-decoration: underline; }
-a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke: #fff; stroke-width: 1.6; } a.lu-a:hover text { text-decoration: underline; }
+a.lu-a { cursor: pointer; text-decoration: none; } a.lu-a > g { transform-box: fill-box; transform-origin: 50% 35%; transition: transform .16s ease; }
+a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:hover path { filter: brightness(1.12); stroke: #fff; stroke-width: 1.6; } a.lu-a:hover text { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { a.lu-a > g { transition: none; } }
 .ldr li a.pl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ldr a.ldr-more { display: block; text-decoration: none; }
 .sortt td.rk { color: var(--muted); width: 28px; } .sortt td.pn { display: flex; align-items: center; gap: 7px; font-weight: 500; } .sortt td.tm { color: var(--muted); }
 .sortt td.on { font-weight: 700; color: var(--navy); background: #f2f6fa; } .sortt td.bst { font-weight: 700; color: var(--navy); }
@@ -794,7 +796,7 @@ a.lu-a { cursor: pointer; } a.lu-a:hover path { filter: brightness(1.15); stroke
 .lu-c .hsc { font: 700 34px/1 var(--display); } .lu-c .hsc i { font-style: normal; padding: 0 5px; color: var(--sky); }
 .lu-c .hdr { font: 700 15px var(--display); } .lu-c .hdr small { display: none; }
 .lu-h svg, .lu-h .st-svg { position: static; inset: auto; display: block; width: 100%; height: auto; }
-.lu-n { font: 700 13px var(--display); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.75); stroke-width: 3px; }
+.lu-n { font: 600 13px var(--body); letter-spacing: .01em; fill: #fff; paint-order: stroke; stroke: rgba(8,20,32,.6); stroke-width: 2.4px; stroke-linejoin: round; }
 .lu-v { display: none; background: var(--surface); padding: 8px; }
 .lu-src { margin: 0; padding: 6px 14px; font-size: 12px; color: #c9d6e2; background: #0e1a26; }
 @media (max-width: 860px) { .ph-hero.lu { grid-template-columns: 1fr; } }
@@ -1041,7 +1043,7 @@ body, button, input, select, textarea { font-family: var(--body); }
 ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-inside: avoid; font-size: 13.5px; }
 
 /* onces y estilo: nombres legibles y duelos en tarjetas */
-.pitch .pl { font: 700 13.5px var(--display) !important; fill: #fff !important; paint-order: stroke; stroke: rgba(0,0,0,.7) !important; stroke-width: 3px !important; }
+.pitch .pl { font: 600 13px var(--body) !important; letter-spacing: .01em; fill: #fff !important; paint-order: stroke; stroke: rgba(8,20,32,.6) !important; stroke-width: 2.4px !important; stroke-linejoin: round; }
 .lineup { grid-template-columns: minmax(0, 420px) minmax(0, 1fr) !important; gap: 22px !important; align-items: start; }
 .dl-grid { display: grid; gap: 10px; }
 .dl-card { border: 1px solid var(--line); border-left: 4px solid var(--navy); padding: 10px 12px; display: grid; gap: 8px; }
@@ -1129,7 +1131,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .rc-t { grid-column: 1 / -1; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .rc-r > b { font: 700 15px var(--display); display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; } .rc-r > b i { font-style: normal; color: var(--muted); } .rc-p { font: 700 18px var(--display); color: var(--navy); text-align: right; }
 .rc-o { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); } .rc-o b { color: var(--fg); }
-.fx .tm .live { display: block; font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: var(--warn); }
+.fx .tm .live { display: block; font: 700 10px var(--display); font-style: normal; text-transform: uppercase; letter-spacing: .04em; color: #8a5a10; }
 @media (max-width: 960px) { .fx .tm .live { display: inline; margin-left: 8px; } }
 .rc-res { text-align: right; align-self: center; } .rc-done .rc-r > b { align-items: center; } .ax-rec .rc-card { max-width: 640px; }
 .ci-list { border: 1px solid var(--line); background: var(--surface); } .ci-m + .ci-m { border-top: 1px solid var(--line); }
@@ -5911,8 +5913,23 @@ JS = r"""
 <script>
 (() => {
   const home = document.getElementById("inicio");
+  let prev = "";
+  // la ficha de un equipo vuelve a donde se abrió: al partido o al jugador, si se llegó desde ahí
+  const vuelta = (target, from) => {
+    if (!target.classList.contains("team") || target.classList.contains("coach")) return;
+    const pe = from && document.getElementById(from);
+    if (pe && pe.classList.contains("coach")) return;          // desde su entrenador: se queda como estaba
+    let ret = "", lab = "";
+    if (from.startsWith("a/") || (pe && pe.classList.contains("detail") && !pe.classList.contains("team"))) { ret = from; lab = "← Volver al partido"; }
+    else if (from.startsWith("j/")) { ret = from; lab = "← Volver al jugador"; }
+    target.querySelectorAll(":scope > a.back").forEach(a => {
+      if (!a.dataset.h0) { a.dataset.h0 = a.getAttribute("href"); a.dataset.t0 = a.textContent; }
+      a.setAttribute("href", ret ? "#" + ret : a.dataset.h0); a.textContent = ret ? lab : a.dataset.t0;
+    });
+  };
   const show = () => {
     const id = decodeURIComponent(location.hash.slice(1));
+    const from = prev; prev = id;
     document.querySelectorAll(".detail").forEach(d => { d.hidden = true; });
     if (id.startsWith("j/")) {               // ficha de jugador (se carga al abrirla)
       const v = document.getElementById("jugador-ver");
@@ -5928,7 +5945,7 @@ JS = r"""
     }
     const target = id && document.getElementById(id);
     if (target && target.classList.contains("detail")) {
-      home.hidden = true; target.hidden = false; window.scrollTo(0, 0);
+      home.hidden = true; target.hidden = false; window.scrollTo(0, 0); vuelta(target, from);
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {

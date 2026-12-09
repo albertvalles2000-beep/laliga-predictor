@@ -62,6 +62,44 @@ body { color: var(--fg); background-color: var(--bg);
 .axc-h h3 { font: 400 22px/1.1 var(--titular) !important; text-transform: uppercase !important; letter-spacing: .02em !important; color: var(--navy) !important; }
 .axc-n { background: var(--ambar) !important; color: #12263a !important; }
 .pt-h::before { background: var(--ambar) !important; }
+/* bloques con foto (10/12/2026, boceto «A sangre»): sin marco, con sombra y el filo ámbar; el texto a la izquierda
+   sobre un degradado azul marino y el estadio a la derecha. Igual en el partido de la jornada y en las cabeceras de equipo. */
+.ph-hero { border: 0 !important; border-radius: 0 !important; border-bottom: 4px solid var(--ambar) !important;
+  box-shadow: 0 24px 50px -24px rgba(8,16,28,.75) !important; }
+.ph-img.ft::after { background: linear-gradient(90deg, rgba(11,24,38,.92) 0%, rgba(11,24,38,.55) 42%, rgba(11,24,38,.12) 76%),
+  linear-gradient(0deg, rgba(11,24,38,.9), transparent 48%) !important; }
+.ph-ov { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto minmax(12px, 1fr) auto auto auto !important; justify-items: start;
+  align-items: start; gap: 8px !important; padding: 22px 24px 34px !important; }
+.ph-ov > .ph-lab { grid-row: 1; } .ph-ov > .ph-t:nth-child(2) { grid-row: 2; align-self: end; } .ph-ov > .ph-mid { grid-row: 3; }
+.ph-ov > .ph-t:nth-child(4) { grid-row: 4; } .ph-ov > .ph-pr { grid-row: 5; margin-top: 8px; }
+.ph-lab { display: flex !important; flex-direction: row !important; flex-wrap: wrap; justify-content: flex-start !important; align-items: center; gap: 4px 10px !important;
+  color: var(--ambar); font: 700 12px var(--display) !important; letter-spacing: .14em !important; }
+.ph-lab::before { content: ""; flex: none; width: 8px; height: 16px; background: var(--ambar); transform: skewX(-16deg); }
+.ph-lab span { background: none !important; padding: 0 !important; }
+.ph-lab span + span { color: #fff; } .ph-lab span + span::before { content: "· "; color: var(--ambar); }
+.ph-t { display: flex !important; flex-direction: row !important; align-items: center; justify-items: start; gap: 14px !important; text-align: left !important; }
+.ph-t b { font: 400 clamp(30px, 4.2vw, 46px)/1 var(--titular) !important; letter-spacing: .02em; }
+.ph-t .cr { width: 64px !important; height: 64px !important; }
+.ph-mid { justify-items: start !important; padding-left: 78px; }
+.ph-mid .hdr, .ph-mid .hvs { display: none !important; }
+.ph-mid:not(:has(.hsc))::before { content: "contra"; font: 400 18px/1 var(--titular); color: var(--ambar); text-transform: lowercase; }
+.ph-mid .hsc { font: 400 40px/1 var(--titular) !important; background: none !important; padding: 0 !important; color: var(--ambar); }
+.ph-mid .hsc i { color: #fff !important; }
+.ph-pr { width: min(100%, 540px); background: none !important; padding: 6px 0 0 !important; }
+.ph-bar { height: 6px !important; } .ph-bar .h { background: var(--ambar) !important; } .ph-bar .d { background: #9aa9b8 !important; } .ph-bar .a { background: var(--sky) !important; }
+.ph-pl b { font: 400 28px/1 var(--titular) !important; }
+.ph-pl small, .ph-pl .h small, .ph-pl .a small { color: #c9d6e2 !important; }
+.ph-st { left: 24px !important; bottom: 10px !important; text-transform: none !important; letter-spacing: 0 !important; font: 400 12.5px var(--body, Roboto, sans-serif) !important; color: #b3c1d0; }
+.tm-h { border-radius: 0 !important; border-bottom: 4px solid var(--ambar) !important; box-shadow: 0 24px 50px -24px rgba(8,16,28,.75); }
+.tm-h.ft::after { background: linear-gradient(90deg, rgba(11,24,38,.92) 0%, rgba(11,24,38,.55) 42%, rgba(11,24,38,.12) 76%),
+  linear-gradient(0deg, rgba(11,24,38,.7), transparent 50%) !important; }
+.tm-h h2 { font-family: var(--titular) !important; font-weight: 400 !important; }
+@media (max-width: 860px) {
+  .ph-ov { padding: 18px 16px 34px !important; } .ph-t b { font-size: 30px !important; } .ph-t .cr { width: 48px !important; height: 48px !important; }
+  .ph-mid { padding-left: 62px; }
+  .ph-img.ft::after { background: linear-gradient(0deg, rgba(11,24,38,.94) 0%, rgba(11,24,38,.55) 55%, rgba(11,24,38,.45) 100%) !important; }
+  .tm-h.ft::after { background: linear-gradient(180deg, rgba(11,24,38,.82) 0%, rgba(11,24,38,.6) 60%, rgba(11,24,38,.8) 100%) !important; }
+}
 """
 
 CSS = """
