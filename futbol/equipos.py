@@ -494,7 +494,8 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         t = "Con el " + team + (" desde que llegó" if desde is not None else "")
         out.append(R._cap("", t, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>"))
     # › trayectoria en los banquillos (Wikidata)
-    cl = [c for c in (b.get("clubes") or []) if c.get("club") and not re.fullmatch(r"Q\d+", c["club"])]
+    cl = [c for c in (b.get("clubes") or []) if c.get("club") and (c.get("ini") or c.get("fin"))
+          and not re.fullmatch(r"Q\d+", c["club"]) and not c["club"].startswith(("Anexo:", "Temporada "))]
     if cl:
         y0 = min(int((c.get("ini") or "9999")[:4]) for c in cl if c.get("ini")) if any(c.get("ini") for c in cl) else today.year
         span = max(1, today.year + 1 - y0)

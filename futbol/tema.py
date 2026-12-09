@@ -38,6 +38,8 @@ img { color-scheme: normal; }
 .mast-t b { background: linear-gradient(90deg, #8cc4f5, #e4f2ff 60%, #8cc4f5) !important; -webkit-background-clip: text !important; background-clip: text !important; }
 .lgsel button:not([aria-pressed="true"]) { color: var(--fg) !important; }
 .tb h3, .tb .more { color: var(--fg) !important; } .tb h3 { box-shadow: inset 4px 0 0 var(--c); }
+/* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
+.just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* bloques que entran al bajar */
 @media (prefers-reduced-motion: no-preference) {
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
@@ -46,6 +48,19 @@ img { color-scheme: normal; }
 """
 
 JS = """<script>(() => {
+  if (!document.documentElement.lang) document.documentElement.lang = 'es';
+  // redacción justificada: párrafos y viñetas con texto largo que van alineados a la izquierda (lo centrado no se toca)
+  const just = root => root.querySelectorAll('p, li, blockquote, dd').forEach(el => {
+    if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg')) return;
+    const t = (el.textContent || '').trim();
+    if (t.length < 40) return;
+    const a = getComputedStyle(el).textAlign;
+    if (a === 'start' || a === 'left') el.classList.add('just');
+  });
+  const pasa = () => just(document);
+  addEventListener('load', pasa); addEventListener('hashchange', () => setTimeout(pasa, 400));
+  new MutationObserver(() => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, 250); }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+})();</script><script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
                                       { rootMargin: '0px 0px -8% 0px' });
@@ -123,6 +138,11 @@ def aplicar(html: str) -> str:
     html = _STYLE.sub(lambda m: m.group(1) + _estilos(m.group(2)) + m.group(3), html)
     html = _ATTR.sub(lambda m: f"style={m.group(1)}{_estilos(m.group(2))}{m.group(1)}", html)
     extra = FUENTES + f"<style id='tema'>{CSS}</style>"
-    html = html.replace("</head>", extra + "</head>", 1) if "</head>" in html else extra + html
+    if "</head>" in html:
+        html = html.replace("</head>", extra + "</head>", 1)
+    elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
+        html = html.replace("</style>", "</style>" + extra, 1)
+    else:
+        html = extra + html
     html = html.replace("</body>", JS + "</body>", 1) if "</body>" in html else html + JS
     return html
