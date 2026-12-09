@@ -76,3 +76,8 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Portada (9/12/2026): «Próximos partidos», «Últimos resultados» y «Así fue la jornada» van en formato «Marcador»
   (elegido entre Marcador, Billete y Línea): franja azul marino con día y hora, marcadores en letra estrecha con raya
   ámbar y número de cada historia en etiqueta ámbar. «Clasificación completa» lleva a la tabla de la liga (`#clasificacion`).
+- Barra y apuesta (9/12/2026, aprobado): en los paneles de liga la barra se encoge al bajar (queda la fila de pestañas
+  con la marca pequeña a la izquierda) y vuelve al subir; los accesos a las ligas arriba a la derecha van en letra
+  pequeña espaciada con raya ámbar. En la Portada la barra solo aparece al pasar la pantalla de El Laboratorio, con la
+  marca a la izquierda. «La apuesta de la jornada» (Primera) y «Fijo de la jornada» (Segunda) van en bloque azul marino
+  con escudos, la apuesta en grande y el botón ámbar «Ver el partido».

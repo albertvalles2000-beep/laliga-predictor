@@ -325,6 +325,9 @@ def build(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame, lineups: di
         with path.open("wb") as fh:
             pickle.dump({"key": key, "F": F, "an": an, "PR": PR}, fh, protocol=pickle.HIGHEST_PROTOCOL)
     an.sin_dato = sin_dato(tb, matches)
+    for lu in (lineups or {}).values():   # debutantes sin partidos: el once confirmado trae su nombre
+        for pid, nm in (lu.get("names") or {}).items():
+            an.name.setdefault(pid, nm)
     Fp, PRp = pending_rows(an, matches, lineups, out_players)
     F_all = pd.concat([F, Fp], ignore_index=True)
     if player_rows:
