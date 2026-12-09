@@ -62,8 +62,9 @@ salvo que el usuario lo pida).
 
 ## Contraste (obligatorio si cambia `futbol/tema.py` o cualquier color)
 
-La web va en azul marino (9/12/2026). El oscuro anterior se rechazó porque «hay muchas cosas que no se leen bien», así
-que ningún cambio de color se publica sin pasar el medidor:
+La barra y las cabeceras van en azul marino y la lectura sobre claro (9/12/2026). Los fondos oscuros en toda la web se
+rechazaron tres veces porque «hay muchas cosas que no se leen bien», así que ningún cambio de color se publica sin
+pasar el medidor:
 
 `node .claude/skills/revision-panel/contraste.js <panel.html> 4.5`
 

@@ -43,15 +43,17 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Temporada entera desde la jornada 1 (9/12/2026): todas las jornadas salen en el navegador y cada partido jugado sin
   previa en vivo lleva una ficha corta (marcador, goleadores, vídeo, cifras, onces y enlace al acta). Esas fichas van
   **sin pronóstico**: lo decidió el usuario. No se inventa lo que habríamos dicho antes de un partido.
-- Aspecto (9/12/2026, por la noche): toda la web va en **azul marino con ámbar**, como la cabecera de la Portada, que
-  le gustó mucho («me mola mucho la nueva portada… adaptar ese formato y colores a todo»). Antes probó un oscuro casi
-  negro («hay muchas cosas que no se leen bien») y un crema; ninguno de los dos se vuelve a proponer. Como el azul es
-  oscuro, **manda que se lea**: cada cambio de color pasa el medidor de contraste de la skill revision-panel. Lo primero
-  que sale al abrir la Portada es **El Laboratorio** a pantalla completa (marca, frase y accesos a las ligas), no un
-  partido; el fondo es de la marca (una pizarra táctica dibujada, nunca la foto de un estadio) y los accesos a las ligas
-  son un índice de texto, no botones. En la barra, el nombre no sale en la Portada (ya está en grande) y en el resto va
-  con la letra estrecha y el ámbar. Titulares grandes en letra estrecha y bloques que entran con un fundido al bajar.
-  Quiere un diseño muy visual, dinámico y agradable de usar (`futbol/tema.py`).
-- Fichas de jugador (9/12/2026): visuales (cabecera grande, anillo de minutos, cifras, partidos en tarjetas) y todo
+- Aspecto (9/12/2026, decisión final del día): **la marca en azul marino con ámbar, la lectura sobre claro**. El azul
+  marino, el ámbar, la letra estrecha y la pizarra dibujada van en la barra, en la cabecera de la Portada y en las
+  cabeceras de página; todo lo que se lee (tablas, fichas, redacción) va sobre crema con texto oscuro. Probó tres veces
+  un fondo oscuro en toda la web (casi negro y azul marino) y las tres dijo que «hay muchas cosas que no se ven bien»:
+  **no se vuelve a proponer ni a hacer una web entera en oscuro**, aunque lo pida de pasada; se le recuerda esto antes.
+  **La Quiniela va con sus colores oficiales**, rojo sobre blanco, sin teñir (`tema.aplicar(..., oficial=True)`).
+  Lo primero que sale al abrir la Portada es **El Laboratorio** a pantalla completa (marca, frase y accesos a las
+  ligas), no un partido; el fondo es la pizarra táctica dibujada, nunca la foto de un estadio, y los accesos a las ligas
+  son un índice de texto, no botones. En la barra, el nombre no sale en la Portada y en el resto va con la letra estrecha
+  y el ámbar. Cada cambio de color pasa el medidor de contraste de la skill revision-panel (`futbol/tema.py`).
+- Fichas de jugador (9/12/2026): visuales (cabecera grande, anillo de minutos, cifras, partidos en tarjetas), con
+  «El jugador en 30 segundos» arriba (lo quité una vez y lo echó de menos: se queda), y todo
   nombre de jugador o entrenador que salga en la web tiene que poder pulsarse; el buscador encuentra también entrenadores.
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).

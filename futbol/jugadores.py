@@ -302,7 +302,6 @@ VISOR_JS = r"""
       <span class="jp-mi">${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
     const pasos = et.map(x => `<li class="jp-e${actual(x) ? " jp-e-hoy" : ""}">${cr(x.c, 34) || "<i class='jp-e0'></i>"}<b>${esc(x.e)}</b><span>${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
       <small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "", x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("");
-    const frases = resumen.slice(1).filter(x => !/^Nacionalidad|^Esta temporada/.test(x));
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
         <div class="jp-ph">${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}</div>
@@ -311,8 +310,8 @@ VISOR_JS = r"""
       <div class="jp-kp">${kpi("Partidos", s.pj, s.ti + " de titular")}${kpi("Minutos", s.min.toLocaleString("es-ES"), "")}${kpi("Goles", s.gol, p90(s.gol, s.min))}
         ${kpi("Asistencias", s.asi, p90(s.asi, s.min))}${kpi("Tiros", s.tir, p90(s.tir, s.min))}${kpi("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
       <div class="ax">
+      <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header><ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul></section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
-      ${frases.length ? `<section class="axc"><header class="axc-h"><h3>Quién es</h3></header>${frases.map(x => `<p class="an-p">${x}</p>`).join("")}</section>` : ""}
       ${et.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-es">${pasos}</ol>
         ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
         <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
