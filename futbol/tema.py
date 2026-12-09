@@ -1,42 +1,56 @@
-"""Tema de toda la web: crema, visual y dinámico (9/12/2026; la versión oscura no gustó: «hay muchas cosas que no se leen bien»).
+"""Tema de toda la web: el azul marino, el ámbar y la pizarra de la cabecera de la Portada (9/12/2026, por la noche).
+
+El usuario probó antes un oscuro casi negro («hay muchas cosas que no se leen bien») y un crema; al ver la cabecera
+nueva de la Portada pidió llevar ese formato y esos colores a todo. Lo que manda es que se lea: cada cambio de este
+fichero se comprueba con el medidor de contraste de la skill revision-panel antes de publicar.
 
 Se aplica al final, sobre la página ya montada, en los cinco paneles:
-1. Colores base en crema (fondo, superficies y líneas), con la barra y las cabeceras en azul marino, y titulares
-   grandes en letra estrecha.
-2. Los fondos y bordes claros y fríos que quedan fijos en las hojas de estilo (blancos, grises azulados) pasan a su
-   equivalente en crema. Los textos, los colores de los equipos y las imágenes no se tocan.
+1. Colores base (fondo azul marino, superficies un punto más claras, texto claro, acento ámbar) y titulares grandes
+   en letra estrecha.
+2. Traducción automática de los colores fijos que quedan en las hojas de estilo y en los `style=""`: un fondo o borde
+   claro pasa a una superficie azul (o a su tono, oscurecido, si tenía color) y un texto oscuro, a claro. Los colores
+   con carácter (los de los equipos, verdes, rojos…) y las imágenes no se tocan.
 3. Bloques que entran con un fundido al bajar (salvo para quien tiene desactivadas las animaciones) y redacción
    justificada.
 """
 from __future__ import annotations
 
 import colorsys
+import os
 import re
 
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&display=swap'>")
 
 CSS = """
-:root {
-  --bg: #f3ebdc; --surface: #fffaf1; --surface-2: #f8f0e2; --fg: #1b2430; --muted: #6a6457; --line: #e3d7c1; --line-2: #d3c5aa;
-  --navy: #12263a; --navy-2: #1b3550; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #12263a;
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #0f2133; --surface: #17314b; --surface-2: #1d3b59; --fg: #eef2f6; --muted: #adbccb; --line: #2a4763; --line-2: #3a5d80;
+  --navy: #0b1826; --navy-2: #13293f; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #f1e6d0;
+  --accent: #f0b23e; --accent-ink: #12263a; --home: #6aaef2; --away: #b79bff; --draw: #9aa8b6;
+  --good: #4cc27d; --bad: #f0685a; --warn: #f0b23e;
   --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif;
-  color-scheme: light;
+  color-scheme: dark;
 }
-html, body { background: var(--bg); color: var(--fg); }
-::selection { background: #12263a; color: #f3ebdc; }
+html { background: #0f2133; }
+body { color: var(--fg); background-color: #0f2133;
+  background-image: linear-gradient(rgba(241,230,208,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(241,230,208,.035) 1px, transparent 1px),
+                    radial-gradient(120% 70vh at 85% 0, #1d4468 0%, rgba(15,33,51,0) 70%);
+  background-size: 44px 44px, 44px 44px, 100% 100%; background-repeat: repeat, repeat, no-repeat; }
+a { color: var(--sky); }
+::selection { background: #f0b23e; color: #12263a; }
+/* el nombre en la barra, con la letra y el ámbar de la portada */
+.brand { font: 400 21px/1 var(--titular) !important; letter-spacing: .03em !important; color: #f0b23e !important; }
+.brand span { color: #fff !important; margin-left: 6px; } .brand-i { color: #f0b23e !important; }
 /* titulares grandes en letra estrecha */
 .jh h1, .tm-h h2, .fh-n b, h1 { font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .01em; text-transform: uppercase; }
 .jh h1 { font-size: clamp(34px, 5.4vw, 60px) !important; line-height: .95; }
 .jh2 h1 { font-size: clamp(28px, 4.2vw, 46px) !important; }
 .tm-h h2 { font-size: clamp(30px, 4.6vw, 48px) !important; line-height: 1; }
-/* superficies: un borde fino, sin sombras claras */
 img { color-scheme: normal; }
-/* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
-/* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
-.box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(60,45,20,.06), 0 6px 18px -12px rgba(60,45,20,.25); }
-a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
-a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(60,45,20,.45); }
-:focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
+/* tarjetas: un borde fino y un pequeño salto al pasar por encima de lo que se pulsa */
+.box, .panel, .qi, .tb { box-shadow: 0 10px 28px -18px rgba(0,0,0,.7); }
+a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
+a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); border-color: #f0b23e; }
+:focus-visible { outline: 3px solid #f0b23e; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* bloques que entran al bajar */
@@ -78,7 +92,7 @@ _PROPS_FONDO = ("background", "background-color", "border", "border-top", "borde
                 "border-color", "outline", "box-shadow", "fill", "stroke", "border-top-color", "border-bottom-color",
                 "border-left-color", "border-right-color")
 _HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
-_DECL = re.compile(r"(?<![\w-])(background(?:-color)?|border(?:-(?:top|bottom|left|right))?(?:-color)?|outline|color)"
+_DECL = re.compile(r"(?<![\w-])(background(?:-color)?|border(?:-(?:top|bottom|left|right))?(?:-color)?|outline|fill|stroke|color)"
                    r"(\s*:\s*)([^;}\"']+)")
 
 
@@ -93,23 +107,52 @@ def _hex(r: float, g: float, b: float) -> str:
     return "#" + "".join(f"{max(0, min(255, round(x * 255))):02x}" for x in (r, g, b))
 
 
-def _crema(h: str) -> str:
-    """Fondo o borde claro y frío (blanco, gris azulado) → el mismo tono de claridad en crema. Lo que tiene color se queda."""
+def _fondo(h: str) -> str:
+    """Fondo o borde claro → superficie azul marino; si tenía color (verde o rojo pálido…), su tono oscurecido."""
     r, g, b = _rgb(h)
     hh, l, sat = colorsys.rgb_to_hls(r, g, b)
-    if l < 0.78:
+    if l < 0.72:
         return h
-    frio = sat < 0.12 or 0.5 <= hh <= 0.72
-    if not frio or (sat > 0.6 and l < 0.9):
+    frio = sat < 0.14 or 0.5 <= hh <= 0.72
+    if frio:                               # blanco → superficie; gris claro de borde o de fondo alterno → un punto más claro
+        return _hex(*colorsys.hls_to_rgb(210 / 360, 0.192 + (1 - l) * 0.62, 0.53))
+    return _hex(*colorsys.hls_to_rgb(hh, 0.2 + (1 - l) * 0.35, min(sat, 0.55) * 0.75))
+
+
+def _texto(h: str) -> str:
+    """Texto oscuro → claro. Los colores con carácter (rojo, verde…) se aclaran lo justo para leerse sobre el azul."""
+    r, g, b = _rgb(h)
+    hh, l, sat = colorsys.rgb_to_hls(r, g, b)
+    if l > 0.62:
         return h
-    return _hex(*colorsys.hls_to_rgb(40 / 360, min(l, 0.972) - 0.012, 0.62 if l > 0.9 else 0.42))
+    if sat < 0.35 or 0.52 <= hh <= 0.72:   # grises y azules oscuros: a la tinta clara
+        return _hex(*colorsys.hls_to_rgb(210 / 360, 0.93 - l * 0.42, 0.3))
+    return _hex(*colorsys.hls_to_rgb(hh, 0.68, min(sat, 0.8)))
+
+
+def _gris_oscuro(h: str) -> bool:
+    hh, l, sat = colorsys.rgb_to_hls(*_rgb(h))
+    return l < 0.45 and (sat < 0.35 or 0.52 <= hh <= 0.72)
+
+
+_RGBA_B = re.compile(r"rgba\(\s*255,\s*255,\s*255,\s*([\d.]+)\s*\)")
 
 
 def _decl(m: re.Match) -> str:
     prop, sep, val = m.group(1), m.group(2), m.group(3)
-    if prop == "color" or "url(" in val or "data:" in val or "gradient" in val:
+    if "url(" in val or "data:" in val:
         return m.group(0)
-    return prop + sep + _HEX.sub(lambda x: _crema(x.group(0)), val)
+    if prop == "color":
+        val = _HEX.sub(lambda x: _texto(x.group(0)), val).replace("var(--navy)", "var(--strong)")
+    elif prop == "fill":                   # en los dibujos solo se aclara la tinta oscura; los rellenos claros son etiquetas sobre color
+        val = _HEX.sub(lambda x: _texto(x.group(0)) if _gris_oscuro(x.group(0)) else x.group(0), val)
+    elif prop == "stroke":
+        val = _HEX.sub(lambda x: _texto(x.group(0)) if _gris_oscuro(x.group(0)) else _fondo(x.group(0)), val)
+    elif "gradient" not in val:
+        val = _HEX.sub(lambda x: _fondo(x.group(0)), val)
+        if prop.startswith("background"):
+            val = _RGBA_B.sub(lambda x: f"rgba(255,255,255,{float(x.group(1)) * .12:.3f})", val)
+    return prop + sep + val
 
 
 def _estilos(css: str) -> str:
@@ -121,6 +164,8 @@ _ATTR = re.compile(r"""style=(['"])(.*?)\1""", re.S)
 
 
 def aplicar(html: str) -> str:
+    if os.environ.get('TEMA_CRUDO'):      # para probar el tema sobre la página sin tratar
+        return html
     html = _STYLE.sub(lambda m: m.group(1) + _estilos(m.group(2)) + m.group(3), html)
     html = _ATTR.sub(lambda m: f"style={m.group(1)}{_estilos(m.group(2))}{m.group(1)}", html)
     extra = FUENTES + f"<style id='tema'>{CSS}</style>"

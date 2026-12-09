@@ -1872,6 +1872,7 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
             '<rect x="1" y="1" width="24" height="18"/><line x1="13" y1="1" x2="13" y2="19"/><circle cx="13" cy="10" r="3.6"/>'
             '<rect x="1" y="6" width="3.6" height="8"/><rect x="21.4" y="6" width="3.6" height="8"/></g></svg>')
     brand = (f'<a class="brand" href="{e(home)}" target="_top">{icon}El<span>Laboratorio</span></a>' if home and current != "h"
+             else '<span class="brand brand-0"></span>' if current == "h"   # en la Portada el nombre ya sale en grande (9/12/2026)
              else f'<span class="brand">{icon}El<span>Laboratorio</span></span>')
     lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
             '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
