@@ -1939,7 +1939,7 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
             '<rect x="1" y="1" width="24" height="18"/><line x1="13" y1="1" x2="13" y2="19"/><circle cx="13" cy="10" r="3.6"/>'
             '<rect x="1" y="6" width="3.6" height="8"/><rect x="21.4" y="6" width="3.6" height="8"/></g></svg>')
     brand = (f'<a class="brand" href="{e(home)}" target="_top">{icon}El<span>Laboratorio</span></a>' if home and current != "h"
-             else '<span class="brand brand-0"></span>' if current == "h"   # en la Portada el nombre ya sale en grande (9/12/2026)
+             else f'<a class="brand brand-pt" href="#">{icon}El<span>Laboratorio</span></a>' if current == "h"   # en la Portada la barra sale al bajar (ver tema.JS_BARRA)
              else f'<span class="brand">{icon}El<span>Laboratorio</span></span>')
     lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
             '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
@@ -4406,6 +4406,7 @@ def _c(v: float) -> str:
 
 def pick_of_day(prev: list) -> str:
     """Primera: la apuesta de la jornada (ver best_bet). Segunda: el signo más claro para la quiniela."""
+    from . import crests
     up = [x for x in prev if x[2] == x[2]]
     if not up:
         return ""
@@ -4414,13 +4415,15 @@ def pick_of_day(prev: list) -> str:
         k = int(np.argmax([x[2], x[3], x[4]]))
         sid_ = slug(x[5]) if len(x) > 5 and x[5] else ""
         signo = {0: f"gana {nombres.el(x[0])}", 1: "empate", 2: f"gana {nombres.el(x[1])}"}[k]
-        return (f"<a class='potd' href='#{sid_}'><span class='pl'>Fijo de la jornada</span><span class='pv'>{e(x[0])} – {e(x[1])}: "
-                f"<b>{'1X2'[k]}</b> ({e(signo)})</span><span class='pgo'>Ver el partido →</span></a>")
+        return (f"<a class='potd' href='#{sid_}'><span class='pz-cr'>{crests.img(x[0], 48)}{crests.img(x[1], 48)}</span>"
+                f"<span class='pl'>Fijo de la jornada</span><span class='pv'><b>{'1X2'[k]} · {e(signo[0].upper() + signo[1:])}</b>{e(x[0])} – {e(x[1])}</span>"
+                f"<span class='pgo'>Ver el partido →</span></a>")
     b = best_bet([x[5] for x in up])
     if not b:
         return ""
-    return (f"<a class='potd' href='#{b['sid']}'><span class='pl'>La apuesta de la jornada</span>"
-            f"<span class='pv'><b>{e(b['label'])}</b> · {e(b['home'])} – {e(b['away'])}"
+    return (f"<a class='potd' href='#{b['sid']}'><span class='pz-cr'>{crests.img(b['home'], 48)}{crests.img(b['away'], 48)}</span>"
+            f"<span class='pl'>La apuesta de la jornada</span>"
+            f"<span class='pv'><b>{e(b['label'])}</b>{e(b['home'])} – {e(b['away'])}"
             + (f"<small class='pw'>{e(b['porque'])}</small>" if b.get("porque") else "") + "</span>"
             f"<span class='pgo'>Ver el partido →</span></a>")
 
@@ -5944,7 +5947,8 @@ document.addEventListener("click", ev => {
   }
   function fijar() {      // la cabecera se queda fija al bajar si la tabla cabe entera (si hay que moverla de lado, no se puede)
     const ab = document.querySelector(".appbar");
-    document.documentElement.style.setProperty("--ab-h", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
+    if (window.LabAbH) window.LabAbH();      // la barra que se comprime al bajar sabe cuánto mide lo que se ve (tema.JS_BARRA)
+    else document.documentElement.style.setProperty("--ab-h", (ab && getComputedStyle(ab).position === "sticky" ? ab.offsetHeight : 0) + "px");
     document.querySelectorAll(".tblw").forEach(w => { const t = w.querySelector("table.sortt"); if (!t || !w.offsetWidth) return;
       w.classList.remove("fit"); w.classList.toggle("fit", w.scrollWidth <= w.clientWidth + 1); });
   }

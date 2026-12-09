@@ -57,7 +57,25 @@ body { color: var(--fg); background-color: var(--bg);
 .day::before { content: ""; flex: none; width: 8px; height: 17px; background: var(--ambar); transform: skewX(-16deg); }
 .day.otras { background: var(--navy-2) !important; }
 .day em { background: var(--ambar) !important; color: #12263a !important; font: 700 11px var(--display) !important; }
-.potd { border: 0 !important; border-left: 5px solid var(--ambar) !important; box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+/* la apuesta de la jornada, en un bloque azul marino con los dos escudos (9/12/2026) */
+a.potd { position: relative; display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto !important; gap: 4px 18px !important; align-items: center;
+  padding: 18px 22px !important; background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%) !important; color: #fff !important;
+  border: 0 !important; border-bottom: 4px solid var(--ambar) !important; text-decoration: none; overflow: hidden; transition: transform .18s, box-shadow .18s;
+  box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); }
+a.potd:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -20px rgba(18,38,58,.7); }
+a.potd .pz-cr { display: flex; align-items: center; gap: 6px; grid-row: 1 / span 2; }
+a.potd .pz-cr .cr { --s: 48px !important; width: 48px !important; height: 48px !important; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+a.potd .pl { grid-column: 2; color: var(--ambar) !important; font: 700 11.5px var(--display) !important; letter-spacing: .16em !important; display: flex; align-items: center; gap: 8px; }
+a.potd .pl::before { content: ""; width: 9px; height: 16px; background: var(--ambar); transform: skewX(-14deg); }
+a.potd .pv { grid-column: 2; color: #c9d6e2; font-size: 13.5px !important; text-align: left !important; }
+a.potd .pv b { display: block; color: #fff; font: 400 clamp(22px, 3vw, 30px)/1.1 var(--titular); text-transform: uppercase; letter-spacing: .01em; margin-bottom: 2px; }
+a.potd .pw { color: #b3c1d0 !important; font-size: 13.5px !important; }
+a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; background: var(--ambar); padding: 10px 14px; font: 700 12.5px var(--display) !important; letter-spacing: .08em !important; transform: skewX(-8deg); }
+@media (max-width: 640px) {
+  a.potd { grid-template-columns: auto minmax(0, 1fr) !important; padding: 16px !important; }
+  a.potd .pz-cr { grid-row: 1; } a.potd .pz-cr .cr { --s: 34px !important; width: 34px !important; height: 34px !important; }
+  a.potd .pl { grid-column: 2; } a.potd .pv { grid-column: 1 / -1; }
+  a.potd .pgo { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 6px; } }
 .ox .o.on { box-shadow: inset 0 -3px 0 var(--ambar); }
 .axc-h h3 { font: 400 22px/1.1 var(--titular) !important; text-transform: uppercase !important; letter-spacing: .02em !important; color: var(--navy) !important; }
 .axc-n { background: var(--ambar) !important; color: #12263a !important; }
@@ -142,6 +160,39 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
   .rv.in { opacity: 1; transform: none; }
 }
+/* barra que se comprime al bajar (9/12/2026): en el ordenador se va la fila de arriba y queda la de pestañas con la marca
+   en pequeño; en el móvil la fila de arriba se va con la página y las pestañas se quedan pegadas. En la Portada no hay
+   barra arriba: aparece al pasar la entrada, con la marca a la izquierda y las secciones a la derecha. */
+.appbar { transition: transform .32s cubic-bezier(.2,.7,.2,1), box-shadow .2s; }
+html.ab-min .appbar { transform: translateY(calc(-1 * var(--abt-h, 54px))); box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
+.ab-mini { display: none !important; align-items: center; flex: none; margin-right: 18px; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.14);
+  text-decoration: none; }
+.brand.ab-mini { font-size: 16px !important; } .ab-mini .brand-i { width: 22px; height: 17px; margin-right: 8px; }
+html.ab-min .ab-mini { display: flex !important; animation: ab-mini .25s ease; }
+@keyframes ab-mini { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.appbar .lg-switch a, .appbar .lg-switch span { position: relative; font: 700 12.5px var(--display) !important; letter-spacing: .14em !important; color: #b3c1d0 !important;
+  border-bottom: 0 !important; padding: 0 15px !important; transition: color .15s, background-color .15s; }
+.appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 11px; height: 3px; background: #f0b23e;
+  transform: skewX(-24deg) scaleX(0); transform-origin: left; transition: transform .22s ease; }
+.appbar .lg-switch a:hover { color: #fff !important; background: rgba(255,255,255,.06); }
+.appbar .lg-switch a:hover::after, .appbar .lg-switch .lg-on::after { transform: skewX(-24deg) scaleX(1); }
+.appbar .lg-switch .lg-on { color: #fff !important; }
+html.lb-pt .appbar { position: fixed; left: 0; right: 0; top: 0; z-index: 30; transform: translateY(-105%); }
+html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
+.brand-pt { cursor: pointer; }
+@media (max-width: 760px) {
+  .appbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) - var(--abt-h, 0px)); } .ab-sub { position: static; }
+  html.ab-min .appbar { transform: none; box-shadow: 0 8px 18px -14px rgba(8,18,30,.8); }
+  .ab-mini { margin-right: 4px; padding-right: 10px; } .brand.ab-mini { font-size: 0 !important; } .ab-mini span { display: none; }
+  .appbar .lg-switch a, .appbar .lg-switch span { padding: 10px 13px !important; letter-spacing: .1em !important; }
+  .appbar .lg-switch a::after, .appbar .lg-switch .lg-on::after { left: 13px; right: 13px; bottom: 4px; }
+  html.lb-pt .ab-top .ab-in { flex-wrap: nowrap !important; align-items: center; min-height: 50px !important; }
+  html.lb-pt .appbar .lg-switch { flex-basis: auto !important; margin: 0 -16px 0 auto !important; padding-right: 16px; }
+  html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
+  html.lb-pt .appbar .lg-switch a::after { bottom: 10px; left: 10px; right: 10px; }
+  html.lb-pt .appbar .lg-switch .lg-on { display: none !important; }
+  .brand-pt { font-size: 16px !important; min-height: 0 !important; } .brand-pt .brand-i { display: none; } }
+@media (prefers-reduced-motion: reduce) { .appbar, .ab-mini { transition: none; animation: none; } }
 """
 
 JS = """<script>(() => {
@@ -171,6 +222,48 @@ JS = """<script>(() => {
   const go = () => requestAnimationFrame(() => marca(document));
   addEventListener('load', go); addEventListener('hashchange', () => setTimeout(go, 60));
 })();</script>"""
+
+JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de la Portada (ver CSS)
+  const root = document.documentElement, bar = document.querySelector(".appbar"); if (!bar) return;
+  const top = bar.querySelector(".ab-top"), sub = bar.querySelector(".ab-sub");
+  const mq = matchMedia("(max-width: 760px)"), quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const portada = !!document.querySelector(".pf-dn");
+  const arriba = ev => { ev.preventDefault(); root.classList.remove("ab-min"); scrollTo({top: 0, behavior: quieto.matches ? "auto" : "smooth"}); };
+  const setH = () => {
+    const tH = top ? top.offsetHeight : 0; let v;
+    root.style.setProperty("--abt-h", tH + "px");
+    if (portada) v = root.classList.contains("lb-on") ? bar.offsetHeight : 0;
+    else if (mq.matches) v = Math.max(0, bar.offsetHeight - tH);
+    else v = root.classList.contains("ab-min") ? bar.offsetHeight - tH : bar.offsetHeight;
+    root.style.setProperty("--ab-h", v + "px");
+  };
+  window.LabAbH = setH;
+  if (portada) {
+    root.classList.add("lb-pt");
+    const b = bar.querySelector(".brand-pt"); if (b) b.addEventListener("click", arriba);
+    const hero = document.querySelector(".pf-dn").parentElement;
+    const mira = () => { root.classList.toggle("lb-on", hero.getBoundingClientRect().bottom < 90); setH(); };
+    addEventListener("scroll", mira, {passive: true}); addEventListener("resize", mira); mira();
+    return;
+  }
+  const marca = top && top.querySelector(".brand");
+  if (sub && marca) {
+    const m = document.createElement("a"); m.className = "brand ab-mini"; m.href = "#"; m.setAttribute("aria-label", "Subir al principio");
+    m.innerHTML = marca.innerHTML; m.addEventListener("click", arriba);
+    sub.querySelector(".ab-in").prepend(m);
+  }
+  let last = scrollY, acc = 0;
+  const mueve = () => {
+    const y = scrollY, d = y - last; last = y;
+    if (mq.matches) root.classList.toggle("ab-min", y > (top ? top.offsetHeight : 0));
+    else if (y < 90) { root.classList.remove("ab-min"); acc = 0; }
+    else if (d > 0) { acc = Math.max(0, acc) + d; if (acc > 40) root.classList.add("ab-min"); }
+    else { acc = Math.min(0, acc) + d; if (acc < -60) root.classList.remove("ab-min"); }
+    setH();
+  };
+  addEventListener("scroll", mueve, {passive: true}); addEventListener("resize", setH); setH();
+})();</script>"""
+
 
 _PROPS_FONDO = ("background", "background-color", "border", "border-top", "border-bottom", "border-left", "border-right",
                 "border-color", "outline", "box-shadow", "fill", "stroke", "border-top-color", "border-bottom-color",
@@ -230,7 +323,7 @@ def aplicar(html: str, oficial: bool = False) -> str:
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    return html.replace("</body>", JS + "</body>", 1) if "</body>" in html else html + JS
+    return html.replace("</body>", JS + JS_BARRA + "</body>", 1) if "</body>" in html else html + JS + JS_BARRA
 
 
 def _colores(html: str) -> str:

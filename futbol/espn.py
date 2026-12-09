@@ -257,5 +257,6 @@ def confirmed_lineups(target: pd.DataFrame, hours: float = 3.0) -> dict:
         if r.home in lu and r.away in lu:
             out[r.match_id] = {"home": [(x[3], x[4]) for x in lu[r.home] if x[2]],
                                "away": [(x[3], x[4]) for x in lu[r.away] if x[2]],
-                               "formation": {"home": lu.get("_formation_" + r.home), "away": lu.get("_formation_" + r.away)}}
+                               "formation": {"home": lu.get("_formation_" + r.home), "away": lu.get("_formation_" + r.away)},
+                               "names": {x[3]: x[0] for t in (r.home, r.away) for x in lu[t] if x[0]}}
     return out
