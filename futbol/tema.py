@@ -26,7 +26,7 @@ CSS = """
   --bg: #0f2133; --surface: #17314b; --surface-2: #1d3b59; --fg: #eef2f6; --muted: #adbccb; --line: #2a4763; --line-2: #3a5d80;
   --navy: #0b1826; --navy-2: #13293f; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #f1e6d0;
   --accent: #f0b23e; --accent-ink: #12263a; --home: #6aaef2; --away: #b79bff; --draw: #9aa8b6;
-  --good: #4cc27d; --bad: #f0685a; --warn: #f0b23e;
+  --good: #5ccf8b; --bad: #f58476; --warn: #f0b23e;
   --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif;
   color-scheme: dark;
 }
@@ -51,6 +51,20 @@ img { color-scheme: normal; }
 a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease; }
 a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); border-color: #f0b23e; }
 :focus-visible { outline: 3px solid #f0b23e; outline-offset: 2px; }
+/* sobre rellenos vivos (verde, rojo, gris, ámbar, celeste) la letra va en tinta oscura: en blanco no se leía */
+.lx-cb i, .en-bar i, .b3-l.real em, h3.day.today em, h3.day.otras, td.pc.t:not(.lt) { color: #0b1826 !important; }
+/* barras y marcas que iban en azul marino sobre claro: ahora en celeste, que se ve sobre el fondo */
+.b3-bar i.on, .cal-b i, .dl-bar i, .en-tl i, .h2x-bar .h, .hb-b i, .kr-db i:first-child, .lt-b i, .lt-mb i, .lx-b i.mid, .lx-ep i, .mb span, .np-cb i, .pbar .h,
+.pm-bar i, .pr-b i, .rg-leg .lg-m, .rg-m, .sc-g i, .ts-b i, .pb-o.on, .pb-o.real { background: var(--sky); }
+/* lo elegido (pestañas y signos) en ámbar con tinta oscura */
+.cl-tabs button[aria-pressed="true"], .seg-tabs button[aria-pressed="true"], .st-q button[aria-pressed="true"], .ox .o.on, .qi-s i.on {
+  background: #f0b23e !important; border-color: #f0b23e !important; color: #12263a !important; }
+/* Portada: títulos y botones que iban en el color de cada liga (oscuro) pasan a tinta clara, con su color en una marca */
+.tb h3, .tb .more, .gsb h3, .gs-more, .lgsel button:not([aria-pressed="true"]) { color: var(--fg) !important; }
+.tb h3, .gsb h3 { box-shadow: inset 4px 0 0 #f0b23e; padding-left: 10px; } .tk-k { color: #0b1826 !important; }
+/* Quiniela: el rojo, como letra, aclarado para que se lea */
+.qn, .tk-st, .tk-c b { color: #ff8f96 !important; }
+.lf-bar span.d, .lf-bar span.a { color: #0b1826 !important; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* bloques que entran al bajar */
@@ -66,7 +80,7 @@ JS = """<script>(() => {
   const just = root => root.querySelectorAll('p, li, blockquote, dd').forEach(el => {
     if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg')) return;
     const t = (el.textContent || '').trim();
-    if (t.length < 40) return;
+    if (t.length < 40 || el.clientWidth < 420) return;   // en columnas estrechas (o aún ocultas) justificar abre huecos
     const a = getComputedStyle(el).textAlign;
     if (a === 'start' || a === 'left') el.classList.add('just');
   });
@@ -151,7 +165,8 @@ def _decl(m: re.Match) -> str:
     elif "gradient" not in val:
         val = _HEX.sub(lambda x: _fondo(x.group(0)), val)
         if prop.startswith("background"):
-            val = _RGBA_B.sub(lambda x: f"rgba(255,255,255,{float(x.group(1)) * .12:.3f})", val)
+            # un blanco casi opaco (tarjeta sobre foto) pasa a azul; los velos finos sobre cabeceras se quedan
+            val = _RGBA_B.sub(lambda x: f"rgba(15,33,51,{x.group(1)})" if float(x.group(1)) >= .5 else x.group(0), val)
     return prop + sep + val
 
 

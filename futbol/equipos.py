@@ -603,6 +603,46 @@ CSS = """
 .w-s { display: none; }
 .tm-t tr.mr-G td:first-child { box-shadow: inset 3px 0 0 var(--good); } .tm-t tr.mr-P td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
 .tm-t tr.mr-E td:first-child { box-shadow: inset 3px 0 0 #9aa6b2; }
+/* ficha de jugador (9/12/2026, por la noche): cabecera grande, anillo de minutos, cifras y partidos en tarjetas */
+.jp-h { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 26px 28px;
+  border-radius: 14px; color: #fff; background: radial-gradient(120% 140% at 100% 0, color-mix(in srgb, var(--c) 55%, #12263a) 0%, #12263a 58%, #0b1826 100%); border: 1px solid rgba(241,230,208,.16); }
+.jp-h::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .6;
+  background-image: linear-gradient(rgba(241,230,208,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(241,230,208,.06) 1px, transparent 1px); background-size: 36px 36px; }
+.jp-ph { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 50% !important; background: rgba(255,255,255,.08); box-shadow: 0 0 0 4px var(--c), 0 0 0 8px rgba(255,255,255,.12); overflow: hidden; }
+.jp-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% !important; }
+.jp-eq { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #cfd8e2; }
+.jp-tl { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; min-width: 0; } a.jp-tl:hover { color: #f0b23e; text-decoration: underline; }
+.jp-n { margin: 0; font: 400 clamp(34px, 6vw, 72px)/.92 "Anton", var(--display) !important; text-transform: uppercase; letter-spacing: .01em; color: #fff; overflow-wrap: anywhere; }
+.jp-ch { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .jp-ch span { padding: 5px 11px; border: 1px solid rgba(241,230,208,.35); border-radius: 999px !important; font-size: 13px; color: #f1e6d0; }
+.jp-ring { position: relative; width: 132px; display: grid; justify-items: center; gap: 6px; text-align: center; } .jp-ring svg { width: 116px; height: 116px; transform: rotate(-90deg); }
+.jp-r0, .jp-r1 { fill: none; stroke-width: 11; } .jp-r0 { stroke: rgba(255,255,255,.14); } .jp-r1 { stroke: #f0b23e; stroke-linecap: round; animation: jp-gira 1s ease-out both; }
+@keyframes jp-gira { from { stroke-dasharray: 0 100; } }
+.jp-ring b { position: absolute; top: 38px; left: 0; right: 0; font: 400 34px/1 "Anton", var(--display); color: #fff; } .jp-ring b small { font-size: 16px; margin-left: 1px; }
+.jp-ring span { font-size: 11.5px; line-height: 1.25; color: #cfd8e2; }
+.jp-kp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 12px 0 14px; }
+.jp-k1 { display: grid; gap: 2px; padding: 14px 14px 12px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; background: var(--surface); }
+.jp-k1 b { font: 400 clamp(28px, 3.4vw, 42px)/1 "Anton", var(--display); color: var(--fg); } .jp-k1 span { font: 700 11.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.jp-k1 small { font-size: 11.5px; color: var(--muted); }
+.jp-ms-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 10px; }
+.jp-m { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--draw); border-radius: 10px; background: var(--surface-2); color: var(--fg); text-decoration: none;
+  transition: transform .16s ease, border-color .16s ease; } .jp-m:hover { transform: translateY(-3px); border-color: var(--accent); }
+.jp-m-g { border-left-color: var(--good); } .jp-m-p { border-left-color: var(--bad); }
+.jp-mf { font: 700 11px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.jp-mr { display: flex; align-items: center; gap: 9px; min-width: 0; } .jp-mr b { font: 700 16px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jp-ms { font: 400 30px/1 "Anton", var(--display); } .jp-mm { font-size: 12.5px; color: var(--muted); } .jp-mi { min-height: 18px; font-size: 13.5px; } .jp-mi em { font-style: normal; color: var(--muted); }
+.jp-bar { display: block; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; } .jp-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.jp-es { list-style: none; margin: 0 0 10px; padding: 4px 0 8px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; }
+.jp-e { flex: 0 0 150px; scroll-snap-align: start; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); text-align: center; }
+.jp-e-hoy { border-color: var(--accent); } .jp-e b { font: 700 14.5px/1.15 var(--display); } .jp-e span { font: 700 12px var(--display); color: var(--accent); } .jp-e small { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+.jp-e0 { width: 34px; height: 34px; border-radius: 50% !important; background: var(--line); }
+.jp-ss { list-style: none; margin: 0 0 8px; padding: 0; display: grid; }
+.jp-s { display: grid; grid-template-columns: 74px minmax(120px, 1.1fr) 76px minmax(80px, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.jp-st { font: 700 14px var(--display); color: var(--muted); } .jp-s .jp-tl { font: 700 15px var(--display); } .jp-lg { font-size: 12.5px; color: var(--muted); }
+.jp-nums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
+@media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
+  .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-k1 { padding: 10px; }
+  .jp-s { grid-template-columns: 62px minmax(0, 1fr) auto; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
 .kp1 b { font: 700 22px var(--display); color: var(--navy); } .kp1 small { font-size: 11.5px; color: var(--muted); }

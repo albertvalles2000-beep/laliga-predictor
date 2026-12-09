@@ -59,3 +59,14 @@ salvo que el usuario lo pida).
 - Enseñar en páginas públicas estadísticas de temporadas pasadas o el nombre de una casa de apuestas.
 - Dejar pasar una muletilla o una frase sobre el proceso que señale `textos.py`.
 - Usar un color nuevo sin validarlo, o colores de club para distinguir series.
+
+## Contraste (obligatorio si cambia `futbol/tema.py` o cualquier color)
+
+La web va en azul marino (9/12/2026). El oscuro anterior se rechazó porque «hay muchas cosas que no se leen bien», así
+que ningún cambio de color se publica sin pasar el medidor:
+
+`node .claude/skills/revision-panel/contraste.js <panel.html> 4.5`
+
+Mide cada texto de la página (también el de las fichas ocultas) contra su fondo y lista los que no llegan a 4,5:1
+(3:1 en letra grande). Tiene que salir «0 tipos» en los cinco paneles. Lo que va sobre foto o degradado no lo mide:
+eso se mira en las capturas.

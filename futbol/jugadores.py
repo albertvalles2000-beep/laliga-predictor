@@ -138,6 +138,10 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     from .report import slug as _slug
     from .biografias import cargar as _bios
     bios = _bios()
+    from . import crests as _cr
+    con_ficha = set(actuales.team)                       # equipos con página en este panel
+    sl = lambda t: _cr.tslug(t) if t in con_ficha else ""
+    pj_eq = actuales.groupby("team").match_id.nunique().to_dict()
     out = {}
     for pid, g in D.sort_values("date").groupby("player_id"):
         g = g[g.minutes > 0]
@@ -145,7 +149,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             continue
         tray = []
         for (sea, liga, team), x in g.groupby(["season", "liga", "team"], sort=False):
-            tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), "pj": len(x), "ti": int(x.tit.sum()),
+            tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), **({"s": sl(team)} if sl(team) else {}), "pj": len(x), "ti": int(x.tit.sum()),
                          **{v: int(x[k].sum()) for k, v in COLS.items() if int(x[k].sum())}})
         tray.sort(key=lambda r: (r["t"], r["e"]), reverse=True)
         ult = []
@@ -155,12 +159,13 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             gf, gc = (r.fthg, r.ftag) if casa else (r.ftag, r.fthg)
             slug = _slug(r.match_id)
             fi = (slug + "-final") if (slug + "-final") in fichas else ""
-            ult.append({"f": f"{r.date:%Y-%m-%d}", "r": riv, "c": _cid(riv), "cs": int(casa),
+            ult.append({"f": f"{r.date:%Y-%m-%d}", "r": riv, "c": _cid(riv), **({"s": sl(riv)} if sl(riv) else {}), "cs": int(casa),
                         "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
                         "am": int(r.yellowCards), "ro": int(r.redCards)})
         ultimo = g.iloc[-1]
-        out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga,
+        out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
+                    "k": _cr.color(ultimo.team), "tm": int(pj_eq.get(ultimo.team, 0)),
                     "p": puesto(g[g.starter == 1].pos), "tr": tray, "ul": ult}
         b = bios.get(pid)
         if b:
@@ -278,27 +283,41 @@ VISOR_JS = r"""
       `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
       J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${tot.gol} goles y ${tot.asi} asistencias${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
     ].filter(Boolean);
+    const tl = (e_, s_, c, px) => s_ ? `<a class="jp-tl" href="#${s_}">${cr(c, px)}${esc(e_)}</a>` : `<span class="jp-tl">${cr(c, px)}${esc(e_)}</span>`;
+    const pct = J.tm ? Math.min(100, Math.round(100 * s.min / (J.tm * 90))) : null;
+    const anillo = pct == null ? "" : `<div class="jp-ring" title="${s.min.toLocaleString("es-ES")} minutos de ${(J.tm * 90).toLocaleString("es-ES")} posibles">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="jp-r0"/><circle cx="60" cy="60" r="50" class="jp-r1" pathLength="100" stroke-dasharray="${pct} 100"/></svg>
+      <b>${pct}<small>%</small></b><span>de los minutos de su equipo</span></div>`;
+    const chips = [J.p, edad ? edad + " años" : "", B.nac, B.cm ? (B.cm / 100).toFixed(2).replace(".", ",") + " m" : "", B.lu ? "Nacido en " + B.lu : ""].filter(Boolean);
+    const kpi = (l, v, sub) => `<div class="jp-k1"><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
+    const maxMin = Math.max(1, ...J.tr.map(r => r.min));
+    const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
+      <span class="jp-bar" title="${r.min.toLocaleString("es-ES")} minutos"><i style="width:${Math.max(2, 100 * r.min / maxMin).toFixed(0)}%"></i></span>
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${r.min.toLocaleString("es-ES")}</b> min</span><span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span><span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
+    const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
+      return `<a class="jp-m jp-m-${g}" href="#${u.fi || "a/" + encodeURIComponent(u.m)}"><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
+      <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>
+      <span class="jp-bar" title="${u.min} minutos"><i style="width:${Math.min(100, 100 * u.min / 90).toFixed(0)}%"></i></span>
+      <span class="jp-mm">${u.min}' ${u.tit ? "de titular" : "saliendo del banquillo"}</span>
+      <span class="jp-mi">${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
+    const pasos = et.map(x => `<li class="jp-e${actual(x) ? " jp-e-hoy" : ""}">${cr(x.c, 34) || "<i class='jp-e0'></i>"}<b>${esc(x.e)}</b><span>${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
+      <small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "", x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("");
+    const frases = resumen.slice(1).filter(x => !/^Nacionalidad|^Esta temporada/.test(x));
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
-      <header class="tm-h" style="--c:var(--accent)">${J.f ? `<img class="jv-f" src="${J.f}" width="72" height="72" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : ""}${cr(J.c, J.f ? 40 : 64)}<div><h2>${esc(J.n)}</h2><p>${esc(J.e)} · ${esc(J.l)}${J.p ? " · " + esc(J.p) : ""}${B.nac ? " · " + esc(B.nac) : ""}${edad ? " · " + edad + " años" : ""}${B.cm ? " · " + B.cm + " cm" : ""}</p></div></header>
+      <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
+        <div class="jp-ph">${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}</div>
+        <div class="jp-id"><p class="jp-eq">${tl(J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span></p><h2 class="jp-n">${esc(J.n)}</h2>
+          <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p></div>${anillo}</header>
+      <div class="jp-kp">${kpi("Partidos", s.pj, s.ti + " de titular")}${kpi("Minutos", s.min.toLocaleString("es-ES"), "")}${kpi("Goles", s.gol, p90(s.gol, s.min))}
+        ${kpi("Asistencias", s.asi, p90(s.asi, s.min))}${kpi("Tiros", s.tir, p90(s.tir, s.min))}${kpi("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
       <div class="ax">
-      <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header>
-        <ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul>
-        <div class="kp-row">${kp("Partidos", s.pj, s.ti + " de titular")}${kp("Minutos", s.min.toLocaleString("es-ES"), "")}
-        ${kp("Goles", s.gol, p90(s.gol, s.min))}${kp("Asistencias", s.asi, p90(s.asi, s.min))}${kp("Tiros", s.tir, p90(s.tir, s.min))}
-        ${kp("Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div></section>
-      ${et.length ? `<section class="axc"><header class="axc-h"><span class="axc-n">1</span><h3>De dónde viene</h3></header>
-        <ol class="jv-tl">${et.map(x => `<li><span class="jv-a">${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
-          <b>${cr(x.c, 20)}${esc(x.e)}</b><small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "",
-            x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("")}</ol>
+      ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
+      ${frases.length ? `<section class="axc"><header class="axc-h"><h3>Quién es</h3></header>${frases.map(x => `<p class="an-p">${x}</p>`).join("")}</section>` : ""}
+      ${et.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-es">${pasos}</ol>
         ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
         <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
-      <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 2 : 1}</span><h3>En Primera y Segunda, temporada a temporada</h3></header>
-        <div class="tbl-wrap"><table class="tm-t tm-js"><thead><tr><th class="l">Temporada</th><th class="l">Equipo</th><th class="l">Liga</th><th>PJ</th><th>Tit.</th>
-        <th>Min.</th><th>Goles</th><th>Asist.</th><th>Tiros</th><th>Tarjetas</th></tr></thead><tbody>${filas}</tbody></table></div>
-        <p class="note">Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes). Antes, o en otras ligas, no lo vemos.</p></section>
-      <section class="axc"><header class="axc-h"><span class="axc-n">${et.length ? 3 : 2}</span><h3>Últimos partidos</h3></header>
-        <div class="tbl-wrap"><table class="tm-t tm-ju"><thead><tr><th class="l">Fecha</th><th class="l">Rival</th><th><span class="w-l">Resultado</span><span class="w-s">Res.</span></th><th><span class="w-l">Minutos</span><span class="w-s">Min.</span></th><th><span class="w-l">Gol y asist.</span><span class="w-s">G/A</span></th><th></th></tr></thead>
-        <tbody>${ult}</tbody></table></div></section></div>`;
+      <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><ol class="jp-ss">${temporadas}</ol>
+        <p class="note">La barra son los minutos de cada temporada. Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
   }
   window.LabPlayer = {open};
 })();
