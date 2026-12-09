@@ -71,3 +71,9 @@ pasar el medidor:
 Mide cada texto de la página (también el de las fichas ocultas) contra su fondo y lista los que no llegan a 4,5:1
 (3:1 en letra grande). Tiene que salir «0 tipos» en los cinco paneles. Lo que va sobre foto o degradado no lo mide:
 eso se mira en las capturas.
+
+## Repaso automático de todas las pantallas
+
+`node .claude/skills/revision-panel/repaso.js <carpeta con panel.html y sus ficheros>` abre cada apartado y una muestra
+de fichas de partido, equipo, entrenador y jugador, en ordenador y móvil, y avisa de errores, desbordes, imágenes rotas,
+enlaces internos sin destino y textos sin rellenar. Los paneles plegados de Interno salen como «vacíos»: no lo son.
