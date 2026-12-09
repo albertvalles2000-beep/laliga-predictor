@@ -1,11 +1,12 @@
-"""Tema oscuro de toda la web (elegido el 9/12/2026 tras ver elevenupsports.com).
+"""Tema de toda la web: crema, visual y dinámico (9/12/2026; la versión oscura no gustó: «hay muchas cosas que no se leen bien»).
 
 Se aplica al final, sobre la página ya montada, en los cinco paneles:
-1. Colores base nuevos (fondo casi negro, superficies grafito, texto claro) y titulares grandes en letra estrecha.
-2. Traducción automática de los colores fijos que quedan en las hojas de estilo y en los `style=""`: un fondo o borde
-   claro pasa a su versión oscura (mismo tono) y un texto oscuro, a claro. Los colores intermedios (los de los equipos,
-   verdes, rojos…) no se tocan, y las imágenes (data:) tampoco.
-3. Bloques que entran con un fundido al bajar (salvo para quien tiene desactivadas las animaciones).
+1. Colores base en crema (fondo, superficies y líneas), con la barra y las cabeceras en azul marino, y titulares
+   grandes en letra estrecha.
+2. Los fondos y bordes claros y fríos que quedan fijos en las hojas de estilo (blancos, grises azulados) pasan a su
+   equivalente en crema. Los textos, los colores de los equipos y las imágenes no se tocan.
+3. Bloques que entran con un fundido al bajar (salvo para quien tiene desactivadas las animaciones) y redacción
+   justificada.
 """
 from __future__ import annotations
 
@@ -15,29 +16,27 @@ import re
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&display=swap'>")
 
 CSS = """
-:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
-  --bg: #0d1116; --surface: #151b22; --surface-2: #1b232c; --fg: #e7ecf1; --muted: #93a1b0; --line: #26303b; --line-2: #33404d;
-  --navy: #0f1d2c; --navy-2: #172a3e; --navy-ink: #9fb0c2; --sky: #8cc4f5; --strong: #f1e6d0;
-  --accent: #5b9be0; --home: #4a8be0; --away: #9a6bff; --draw: #8592a0;
-  --good: #3fae6a; --bad: #e0574a; --warn: #e0a640;
+:root {
+  --bg: #f3ebdc; --surface: #fffaf1; --surface-2: #f8f0e2; --fg: #1b2430; --muted: #6a6457; --line: #e3d7c1; --line-2: #d3c5aa;
+  --navy: #12263a; --navy-2: #1b3550; --navy-ink: #b3c1d0; --sky: #8cc4f5; --strong: #12263a;
   --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 html, body { background: var(--bg); color: var(--fg); }
-a { color: var(--sky); }
-::selection { background: #f1e6d0; color: #0d1116; }
+::selection { background: #12263a; color: #f3ebdc; }
 /* titulares grandes en letra estrecha */
 .jh h1, .tm-h h2, .fh-n b, h1 { font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .01em; text-transform: uppercase; }
 .jh h1 { font-size: clamp(34px, 5.4vw, 60px) !important; line-height: .95; }
 .jh2 h1 { font-size: clamp(28px, 4.2vw, 46px) !important; }
 .tm-h h2 { font-size: clamp(30px, 4.6vw, 48px) !important; line-height: 1; }
 /* superficies: un borde fino, sin sombras claras */
-.box, .panel, .match, .ld, .tm-c, .qi { box-shadow: none !important; }
 img { color-scheme: normal; }
 /* textos con degradado y textos en el color de la liga o del equipo: que se lean sobre oscuro */
-.mast-t b { background: linear-gradient(90deg, #8cc4f5, #e4f2ff 60%, #8cc4f5) !important; -webkit-background-clip: text !important; background-clip: text !important; }
-.lgsel button:not([aria-pressed="true"]) { color: var(--fg) !important; }
-.tb h3, .tb .more { color: var(--fg) !important; } .tb h3 { box-shadow: inset 4px 0 0 var(--c); }
+/* tarjetas: sombra suave y un pequeño salto al pasar por encima de lo que se pulsa */
+.box, .panel, .qi, .tb { box-shadow: 0 1px 2px rgba(60,45,20,.06), 0 6px 18px -12px rgba(60,45,20,.25); }
+a.tm-c, a.ld, a.en-p, a.ur, a.rc-t, .tb { transition: transform .16s ease, box-shadow .16s ease; }
+a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); box-shadow: 0 10px 24px -12px rgba(60,45,20,.45); }
+:focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 /* bloques que entran al bajar */
@@ -79,7 +78,7 @@ _PROPS_FONDO = ("background", "background-color", "border", "border-top", "borde
                 "border-color", "outline", "box-shadow", "fill", "stroke", "border-top-color", "border-bottom-color",
                 "border-left-color", "border-right-color")
 _HEX = re.compile(r"#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b")
-_DECL = re.compile(r"(?<![\w-])(background(?:-color)?|border(?:-(?:top|bottom|left|right))?(?:-color)?|outline|box-shadow|fill|stroke|color)"
+_DECL = re.compile(r"(?<![\w-])(background(?:-color)?|border(?:-(?:top|bottom|left|right))?(?:-color)?|outline|color)"
                    r"(\s*:\s*)([^;}\"']+)")
 
 
@@ -94,36 +93,23 @@ def _hex(r: float, g: float, b: float) -> str:
     return "#" + "".join(f"{max(0, min(255, round(x * 255))):02x}" for x in (r, g, b))
 
 
-def _oscuro(h: str) -> str:
-    """Fondo o borde claro → su versión oscura, con el mismo tono y menos saturación."""
+def _crema(h: str) -> str:
+    """Fondo o borde claro y frío (blanco, gris azulado) → el mismo tono de claridad en crema. Lo que tiene color se queda."""
     r, g, b = _rgb(h)
-    hh, l, s = colorsys.rgb_to_hls(r, g, b)
-    if l < 0.74:
+    hh, l, sat = colorsys.rgb_to_hls(r, g, b)
+    if l < 0.78:
         return h
-    l2 = 0.085 + (1 - l) * 0.75          # blanco → grafito; gris claro de borde → gris oscuro
-    return _hex(*colorsys.hls_to_rgb(hh, l2, s * 0.45))
-
-
-def _claro(h: str) -> str:
-    """Texto oscuro → claro."""
-    r, g, b = _rgb(h)
-    hh, l, s = colorsys.rgb_to_hls(r, g, b)
-    if l > 0.38 or s > 0.55:              # los colores con carácter (rojo, verde…) se quedan
+    frio = sat < 0.12 or 0.5 <= hh <= 0.72
+    if not frio or (sat > 0.6 and l < 0.9):
         return h
-    return _hex(*colorsys.hls_to_rgb(hh, 0.9 - l * 0.4, s * 0.5))
+    return _hex(*colorsys.hls_to_rgb(40 / 360, min(l, 0.972) - 0.012, 0.62 if l > 0.9 else 0.42))
 
 
 def _decl(m: re.Match) -> str:
     prop, sep, val = m.group(1), m.group(2), m.group(3)
-    if "url(" in val or "data:" in val:
+    if prop == "color" or "url(" in val or "data:" in val or "gradient" in val:
         return m.group(0)
-    if prop == "color":
-        val = _HEX.sub(lambda x: _claro(x.group(0)), val)
-        val = val.replace("var(--navy)", "var(--strong)")
-    else:
-        val = _HEX.sub(lambda x: _oscuro(x.group(0)), val)
-        val = re.sub(r"rgba\(255,\s*255,\s*255,\s*([\d.]+)\)", lambda x: f"rgba(255,255,255,{float(x.group(1)) * .35:.3f})", val) if prop in ("background", "background-color") and "gradient" not in val else val
-    return prop + sep + val
+    return prop + sep + _HEX.sub(lambda x: _crema(x.group(0)), val)
 
 
 def _estilos(css: str) -> str:
