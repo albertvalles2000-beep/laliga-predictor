@@ -6,12 +6,12 @@
    "3": "alaves.jpg"
   },
   "albacete": {
-   "1": "albacete.jpg",
+   "1": "albacete--4.jpg",
    "2": "albacete--2.jpg",
    "3": "albacete--3.jpg"
   },
   "almeria": {
-   "1": "almeria.jpg",
+   "1": "almeria--2.jpg",
    "2": "almeria--3.jpg",
    "3": "almeria.jpg"
   },
@@ -256,9 +256,9 @@
   },
   "almeria--2.jpg": {
    "x": 0.5,
-   "y": 0.5,
-   "w": 1280,
-   "h": 303
+   "y": 0.62,
+   "w": 1600,
+   "h": 601
   },
   "almeria--3.jpg": {
    "x": 0.5,
@@ -792,6 +792,12 @@
    "y": 0.4,
    "w": 1600,
    "h": 940
+  },
+  "albacete--4.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1600,
+   "h": 1025
   }
  }
 }

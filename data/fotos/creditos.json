@@ -204,11 +204,12 @@
   "url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_del_Estadio_de_los_juegos_mediterr%C3%A1neos.jpg",
   "otras": {
    "2": {
-    "file": "Estadio_de_los_Juegos_Mediterráneos.JPG",
-    "lic": "CC BY-SA 3.0",
-    "lic_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "autor": "Schumi4ever",
-    "url": "https://commons.wikimedia.org/wiki/File:Estadio_de_los_Juegos_Mediterr%C3%A1neos.JPG"
+    "file": "Estadio_juegos_mediterráneos_2020_puerta_cerrada.jpg",
+    "lic": "CC BY-SA 4.0",
+    "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "autor": "LaMons",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_juegos_mediterr%C3%A1neos_2020_puerta_cerrada.jpg",
+    "cambios": "recortada y con el color ajustado"
    },
    "3": {
     "file": "Panorámica_Almería.jpg",
@@ -823,6 +824,14 @@
     "lic_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "autor": "D7ckon",
     "url": "https://commons.wikimedia.org/wiki/File:Estadio_Carlos_Belmonte_(2019).jpg"
+   },
+   "4": {
+    "file": "Carlos_Belmonte.jpg",
+    "lic": "CC BY 3.0",
+    "lic_url": "https://creativecommons.org/licenses/by/3.0",
+    "autor": "Alex83",
+    "url": "https://commons.wikimedia.org/wiki/File:Carlos_Belmonte.jpg",
+    "cambios": "recortada y con el color ajustado"
    }
   }
  },
