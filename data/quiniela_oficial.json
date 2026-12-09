@@ -3476,35 +3476,50 @@
     "n": 7,
     "local": "B. Dortmund",
     "visitante": "Inter De Milán",
-    "goles": null,
+    "goles": [
+     1,
+     1
+    ],
     "final": false
    },
    {
     "n": 8,
     "local": "PSV",
     "visitante": "Atlético de Madrid",
-    "goles": null,
+    "goles": [
+     1,
+     1
+    ],
     "final": false
    },
    {
     "n": 9,
     "local": "Liverpool",
     "visitante": "Porto",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
    },
    {
     "n": 10,
     "local": "Lens",
     "visitante": "Bodoglimt",
-    "goles": null,
-    "final": false
+    "goles": [
+     4,
+     0
+    ],
+    "final": true
    },
    {
     "n": 11,
     "local": "Arsenal",
     "visitante": "Real Madrid",
-    "goles": null,
+    "goles": [
+     2,
+     4
+    ],
     "final": false
    },
    {
