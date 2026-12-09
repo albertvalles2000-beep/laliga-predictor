@@ -1824,6 +1824,15 @@ def busca_data_js(matches, page: str = "") -> str:
     for r in sorted(elegidos.values(), key=lambda r: (bool(r.played), r.date if not r.played else -r.date.value)):
         det = f"Jugado · {int(r.fthg)}-{int(r.ftag)}" if r.played else f"Partido · {pd.Timestamp(r.date):%d/%m}"
         idx.append([f"{nombres.corto(r.home)} – {nombres.corto(r.away)}", det, r.fid, jugadores._cid(r.home), f"{r.home} {r.away}"])
+    try:      # entrenadores, a su ficha (9/12/2026)
+        from . import entrenadores as _en
+        from .equipos import ent_id
+        E = _en.cargar()
+        eq = [x[0] for x in idx if x[1] == "Equipo"]
+        idx += sorted([[(E.get(t) or {})["entrenador"], f"Entrenador · {nombres.corto(t)}", ent_id(t), jugadores._cid(t)]
+                       for t in eq if (E.get(t) or {}).get("entrenador") and f"id='{ent_id(t)}'" in page], key=lambda r: r[0])
+    except Exception:
+        pass
     try:
         J = json.loads((config.REPORTS_DIR / "jugadores" / f"{season}.json").read_text(encoding="utf-8"))["j"]
         idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or ""] for pid, x in J.items()), key=lambda r: r[0])
@@ -1849,7 +1858,7 @@ BUSCA_JS = r"""
     const xs = []; let np = 0;   // hasta diez resultados y, entre ellos, tres partidos como mucho
     for (const x of a.concat(b)) { if (x[2].slice(0, 2) === "p-" && ++np > 3) continue; xs.push(x); if (xs.length === 10) break; }
     r.innerHTML = xs.length ? xs.map(x => `<li><a href="#${x[2]}">${x[3] ? `<i class="cr crx crx-${x[3]}" style="--s:22px" aria-hidden="true"></i>` : "<i class='sb-0'></i>"}<b>${esc(x[0])}</b><small>${esc(x[1])}</small></a></li>`).join("")
-      : "<li class='sb-n'>No hay ningún equipo, partido ni jugador con ese nombre.</li>";
+      : "<li class='sb-n'>No hay ningún equipo, partido, jugador ni entrenador con ese nombre.</li>";
   }
   function abre(on) { p.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on) { q.value = ""; pinta(); q.focus(); } }
   btn.addEventListener("click", () => abre(p.hidden));
@@ -1877,8 +1886,8 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
     lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
             '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
             '<span>Buscar</span></button>') if buscar else ""
-    panel = ('<div class="sb-p" id="sb-p" hidden><div class="ab-in sb-in"><input type="search" id="sb-q" placeholder="Equipo o jugador" '
-             'aria-label="Buscar equipo o jugador" autocomplete="off"><ul id="sb-r"></ul></div></div>') if buscar else ""
+    panel = ('<div class="sb-p" id="sb-p" hidden><div class="ab-in sb-in"><input type="search" id="sb-q" placeholder="Equipo, jugador o entrenador" '
+             'aria-label="Buscar equipo, jugador o entrenador" autocomplete="off"><ul id="sb-r"></ul></div></div>') if buscar else ""
     sub = f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav>{lupa}</div></div>{panel}' if tabs else ""
     return (f'<header class="appbar"><div class="ab-top"><div class="ab-in">{brand}'
             f'<nav class="lg-switch" aria-label="Secciones del Laboratorio">{league_switch(current)}</nav></div></div>{sub}</header>')
@@ -2545,7 +2554,7 @@ def old_match_html(mid: str) -> str:
         ic = "⚽" if "Goal" in t or "Penalty" in t else ("🟥" if "Red" in t else "🟨")
         extra = " (p.)" if "Penalty" in t else (" (p.p.)" if "Own" in t else "")
         h = side.get((k.get("team") or {}).get("displayName")) == "home"
-        ev.append(f"<li class='{'h' if h else 'a'}'><span class='mn'>{e((k.get('clock') or {}).get('displayValue', ''))}</span><span class='ic'>{ic}</span><b>{e(who)}{extra}</b></li>")
+        ev.append(f"<li class='{'h' if h else 'a'}'><span class='mn'>{e((k.get('clock') or {}).get('displayValue', ''))}</span><span class='ic'>{ic}</span><b>{jl(who, r.home if h else r.away)}{extra}</b></li>")
     stats = {}
     for t in d.get("boxscore", {}).get("teams", []):
         stats[t.get("homeAway") or side.get(t["team"]["displayName"])] = {x["name"]: x["displayValue"] for x in t["statistics"]}
@@ -2564,7 +2573,7 @@ def old_match_html(mid: str) -> str:
     xi = ""
     for ro in d.get("rosters", []):
         st = [p["athlete"]["displayName"] for p in ro["roster"] if p.get("starter")]
-        xi += f"<div><h4 class='an-h'>{e(ro['team']['displayName'])}{(' · ' + e(ro.get('formation'))) if ro.get('formation') else ''}</h4><ol class='xi'>" + "".join(f"<li>{e(x)}</li>" for x in st) + "</ol></div>"
+        xi += f"<div><h4 class='an-h'>{e(ro['team']['displayName'])}{(' · ' + e(ro.get('formation'))) if ro.get('formation') else ''}</h4><ol class='xi'>" + "".join(f"<li>{jl(x, r.home if side.get(ro['team']['displayName']) == 'home' else r.away)}</li>" for x in st) + "</ol></div>"
     eid = _espn_event(mid)
     n_goals = sum(1 for x in ev if "⚽" in x)
     if n_goals < int(r.fthg) + int(r.ftag):
@@ -3251,6 +3260,15 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
     return [f for _, f in sorted(facts, key=lambda x: -x[0])[:5]]
 
 
+def _fact(x: str, team: str) -> str:
+    """Un dato de «Cómo llegan», con el nombre del goleador enlazado a su ficha."""
+    k = "Su máximo goleador: "
+    if x.startswith(k) and ", con " in x:
+        quien, resto = x[len(k):].rsplit(", con ", 1)
+        return f"{k}{jl(quien, team)}, con {e(resto)}"
+    return e(x)
+
+
 def facts_html(home: str, away: str, before) -> str:
     from . import crests
     H, A = team_facts(home, before, "home"), team_facts(away, before, "away")
@@ -3264,7 +3282,7 @@ def facts_html(home: str, away: str, before) -> str:
         v = lambda n: f"{n} victoria" if n == 1 else f"{n} victorias"
         H.append(f"Contra el {away}: {v(wh)} en los últimos {len(hh)} enfrentamientos")
         A.append(f"Contra el {home}: {v(wa)} en los últimos {len(hh)} enfrentamientos")
-    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul></div>")
+    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{_fact(x, t)}</li>" for x in L) + "</ul></div>")
     return f"<div class='panel facts2'><h3>Lo que hay que saber</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
 
 
@@ -3948,7 +3966,7 @@ def llegan_html(home: str, away: str, before, n: int = 3, bare: bool = False) ->
     H, A = team_facts(home, before, "home")[:n], team_facts(away, before, "away")[:n]
     if not H and not A:
         return ""
-    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{e(x)}</li>" for x in L) + "</ul></div>")
+    col = lambda t, L: (f"<div><h4>{crests.img(t, 20)}{e(t)}</h4><ul>" + "".join(f"<li>{_fact(x, t)}</li>" for x in L) + "</ul></div>")
     if bare:
         return f"<div class='facts2 llegan'><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
     return f"<div class='panel facts2 llegan'><h3>Cómo llegan</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
