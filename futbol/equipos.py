@@ -411,11 +411,32 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     from . import report as R
     S = {t: (R.season_stats(t, today) or {}) for t in teams}
     order = sorted(teams, key=lambda t: S[t].get("pos", 99))
-    cards = "".join(f"<a class='tm-c' href='#{tslug(t)}' style='--c:{crests.color(t)}'>{crests.img(t, 44)}<b>{e(t)}</b>"
-                    f"<small>{(str(S[t]['pos']) + '.º · ' + str(S[t]['pts']) + ' pts') if S[t] else ''}</small></a>" for t in order)
-    view = f"<div class='tm-grid'>{cards}</div>"
+    view = f"<div class='tm-grid'>{''.join(_tarjeta(t, S[t], matches, season, today) for t in order)}</div>"
     return view, "\n".join(pages)
 
+
+
+def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
+    """Tarjeta de un equipo en la vista Equipos (formato «estadio», elegido el 9/12/2026): la foto de su campo con el
+    puesto en etiqueta ámbar, el escudo a caballo entre foto y cuerpo, puntos, partidos, racha y próximo rival."""
+    from . import crests, fotos
+    from . import report as R
+    fn = fotos.variante(t, 1)[0] if fotos.load().get(t) else ""
+    ph = (f"<span class='ph ft' style=\"{fotos.estilo(fn, 1.88, 1.88)}--ft:url(fotos/{fn})\"></span>" if fn
+          else f"<span class='ph' style='background:linear-gradient(135deg,{crests.color(t)},#0e1a26 80%)'></span>")
+    m = matches[matches.season == season]
+    pj = int((m.played & ((m.home == t) | (m.away == t))).sum())
+    chips = R._form_chips(t, hoy)[0]
+    nx = m[~m.played & ((m.home == t) | (m.away == t))].sort_values("date").head(1)
+    prox = ""
+    if len(nx):
+        r = nx.iloc[0]
+        casa = r.home == t
+        prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b> · {'en casa' if casa else 'fuera'}</span>"
+    pos = f"<span class='p'>{st['pos']}</span>" if st else ""
+    cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
+    return (f"<a class='tm-c' href='#{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<b>{e(t)}</b>{cifras}"
+            f"{f'<span class=fm>{chips}</span>' if chips else ''}{prox}</span></a>")
 
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -516,10 +537,25 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
 
 
 CSS = """
-.tm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.tm-c { display: grid; justify-items: center; gap: 4px; padding: 14px 10px; background: var(--surface); border: 1px solid var(--line);
-  border-top: 4px solid var(--c); border-radius: 8px; text-decoration: none; color: var(--fg); text-align: center; transition: transform .15s; }
-.tm-c:hover { transform: translateY(-2px); } .tm-c b { font: 700 14px var(--display); } .tm-c small { color: var(--muted); font-size: 12px; }
+.tm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--surface); color: var(--fg); text-decoration: none; min-width: 0;
+  box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 12px 24px -18px rgba(18,38,58,.5); }
+.tm-c .ph { display: block; aspect-ratio: 16 / 8.5; position: relative; overflow: hidden; border-bottom: 4px solid #f0b23e; isolation: isolate; }
+.tm-c .ph.ft::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: var(--ft); background-repeat: no-repeat;
+  background-size: var(--bs, cover); background-position: var(--bp, center); filter: saturate(1.2) contrast(1.07) brightness(1.05); transition: transform .5s ease; }
+.tm-c:hover .ph.ft::before { transform: scale(1.05); }
+.tm-c .ph::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8,18,30,.35), transparent 35%, transparent 60%, rgba(8,18,30,.5)); }
+.tm-c .p { position: absolute; left: 12px; top: 10px; z-index: 2; background: #f0b23e; color: #12263a; font: 400 18px/1 var(--titular); padding: 5px 9px; transform: skewX(-10deg); }
+.tm-c .bd { display: grid; gap: 6px; padding: 12px 14px 14px; position: relative; justify-items: start; }
+.tm-c .bd > .cr { position: absolute; z-index: 2; right: 14px; top: -38px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); transition: transform .25s; }
+.tm-c:hover .bd > .cr { transform: scale(1.1) rotate(-4deg); }
+.tm-c .bd > b { font: 400 21px/1.05 var(--titular); text-transform: uppercase; color: #12263a; padding-right: 70px; letter-spacing: .01em; }
+.tm-c .m { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.tm-c .m em { font: 400 22px var(--titular); font-style: normal; color: #12263a; letter-spacing: 0; }
+.tm-c .fm i { width: 16px; height: 16px; line-height: 16px; border-radius: 2px; }
+.tm-c .nx { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 2px; justify-self: stretch; }
+.tm-c .nx b { color: var(--fg); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .tm-c .ph.ft::before, .tm-c .bd > .cr { transition: none; } }
 .tm-h { display: flex; gap: 16px; align-items: center; padding: 18px 20px; background: var(--navy); color: #fff; border-radius: 10px;
   border-bottom: 5px solid var(--c); margin-bottom: 14px; }
 .tm-h h2 { margin: 0; font: 700 26px var(--display); color: #fff; } .tm-h p { margin: 2px 0 6px; color: var(--navy-ink); }

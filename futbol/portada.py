@@ -1050,4 +1050,21 @@ body .j5k-d i { color: #f0b23e !important; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
+/* la apuesta de la jornada, con el mismo bloque azul marino de Primera y Segunda (9/12/2026) */
+body .ptpick, body .stage .ptpick { gap: 8px; padding: 18px 20px 20px; border: 0; border-bottom: 4px solid #f0b23e;
+  background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%); box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); transition: transform .18s, box-shadow .18s; }
+body .ptpick:hover, body .stage .ptpick:hover { background: radial-gradient(120% 180% at 100% 0, #22507a 0%, #12263a 60%); transform: translateY(-2px); box-shadow: 0 18px 30px -20px rgba(18,38,58,.7); }
+body .ptpick .k { display: flex; align-items: center; gap: 8px; color: #f0b23e; font: 700 11.5px var(--display); letter-spacing: .16em; }
+body .ptpick .k::before { content: ""; width: 9px; height: 16px; background: #f0b23e; transform: skewX(-14deg); }
+body .pk-teams .cr { width: 48px; height: 48px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.4)); transition: transform .2s; }
+body .ptpick:hover .pk-teams .cr { transform: scale(1.08); }
+body .pk-teams i { color: #f0b23e; font: 400 15px var(--titular); }
+body .pk-teams .pk-m { color: #c9d6e2; } body .pk-m small { color: #b3c1d0; }
+body .pk-l { font: 400 clamp(26px, 3vw, 32px)/1.05 var(--titular); text-transform: uppercase; letter-spacing: .01em; color: #fff; }
+body .pk-why { color: #b3c1d0; font-size: 13.5px; text-align: justify; }
+body .pk-f { border-top: 1px solid rgba(255,255,255,.14); }
+body .pk-n { background: transparent; color: #f0b23e; border: 1px solid rgba(240,178,62,.6); }
+body .pk-btn { border: 0; background: #f0b23e; color: #12263a; transform: skewX(-10deg); padding: 8px 15px; font-weight: 700; }
+body .pk-btn::after { content: " →"; }
+body .ptpick:hover .pk-btn { background: #ffc85a; color: #12263a; }
 """
