@@ -61,6 +61,12 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   nombre de jugador o entrenador que salga en la web tiene que poder pulsarse; el buscador encuentra también entrenadores. La ficha de un portero enseña arriba cifras de portero (paradas,
   goles encajados, tiros parados, porterías a cero), no goles, asistencias y tiros (10/12/2026).
 - Toda la redacción va justificada (párrafos y viñetas de texto), salvo lo que va centrado a propósito (9/12/2026).
+- Movimiento (9/12/2026, por la noche: «todo tiene que ser muy dinámico; en todo lo que podamos poner animaciones,
+  pongámoslas»): aprobado en general, no hace falta preguntar por cada animación nueva. Va en `futbol/tema.py`
+  (`CSS_MOV` y `JS_MOV`, en las cinco páginas): filas, tarjetas y tablas que entran una detrás de otra, cifras que
+  cuentan, rachas que salen en orden con el último partido latiendo, escudos de la ficha que entran por los lados, raya
+  de las pestañas que se desliza y cuenta atrás que cae. Siempre con `prefers-reduced-motion` y con `backwards`, nunca
+  `both`, para no pisar el salto al pasar el ratón.
 - Ficha del partido (10/12/2026): los jugadores del once y los escudos solo crecen al pasar el ratón, sin subrayado ni
   contorno, y los nombres del once van en letra normal (no la estrecha). Al bajar, la barra Resumen/Análisis/Apuestas se
   queda fija con los dos escudos, los nombres y la hora o el marcador; «Leer la previa completa» lleva al principio de la
