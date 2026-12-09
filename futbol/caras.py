@@ -154,3 +154,61 @@ def actualizar(pausa: float = 1.5, limite: int | None = None, presupuesto: float
     CRED.write_text(json.dumps(cred, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"[caras] {nuevas} caras nuevas · {sum(1 for v in cred.values() if not v.get('sin'))} en total")
     return nuevas
+
+
+def entrenadores(pausa: float = 2.0) -> int:
+    """Caras de los entrenadores (la foto de su ficha de Wikidata, solo con licencia libre). Se guardan como
+    data/caras/ent-<qid>.jpg con su crédito en el mismo creditos.json. Si Commons limita el ritmo, se sigue otro día."""
+    from . import entrenadores as E
+    DIR.mkdir(parents=True, exist_ok=True)
+    cred = creditos()
+    falta = {f"ent-{b['qid']}": b["img"] for b in E.bios().values() if b.get("img") and f"ent-{b['qid']}" not in cred}
+    if not falta:
+        return 0
+    try:
+        r = requests.get(API, params={"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
+                                      "iiurlwidth": 600, "titles": "|".join("File:" + f for f in falta.values())},
+                         headers=UA, timeout=40)
+        r.raise_for_status()
+        j = r.json().get("query", {})
+    except Exception as ex:
+        print(f"[caras] Commons no responde ({ex}); se sigue otro día")
+        return 0
+    norm = {n["from"]: n["to"] for n in j.get("normalized", [])}
+    info = {}
+    for p in j.get("pages", {}).values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata") or {}
+        info[p.get("title", "")] = {"thumb": ii.get("thumburl"), "url": ii.get("descriptionurl"),
+                                   "lic": _limpio((md.get("LicenseShortName") or {}).get("value")),
+                                   "autor": _limpio((md.get("Artist") or {}).get("value")) or "Wikimedia Commons"}
+    nuevas = 0
+    for k, f in falta.items():
+        t = norm.get("File:" + f, "File:" + f)
+        d = info.get(t) or info.get(t.replace("_", " "))
+        if not d or not d["thumb"] or not any(d["lic"].upper().startswith(x.upper()) for x in LIBRES):
+            cred[k] = {"sin": 1}
+            continue
+        try:
+            rr = requests.get(d["thumb"], headers=UA, timeout=40)
+        except Exception:
+            rr = None
+        if rr is None or rr.status_code != 200:
+            if rr is not None and rr.status_code == 429:
+                print("[caras] Commons limita el ritmo; se sigue otro día")
+                break
+            continue
+        try:
+            cara = _recorte(rr.content)
+        except Exception:
+            cara = None
+        if cara:
+            (DIR / f"{k}.jpg").write_bytes(cara)
+            cred[k] = {"autor": d["autor"], "lic": d["lic"], "url": d["url"]}
+            nuevas += 1
+        else:
+            cred[k] = {"sin": 1}
+        time.sleep(pausa)
+    CRED.write_text(json.dumps(cred, ensure_ascii=False, indent=0), encoding="utf-8")
+    print(f"[caras] {nuevas} caras nuevas de entrenadores")
+    return nuevas

@@ -299,3 +299,76 @@ def cargar() -> dict:
 
 def de(team: str) -> dict | None:
     return cargar().get(team)
+
+
+# ---------------------------------------------------------------------------- ficha del entrenador
+BIO = config.ROOT / "data" / "entrenadores_bio.json"
+
+
+def bios(refrescar: bool = False) -> dict:
+    """Biografía de cada entrenador (Wikidata, CC0): nacimiento, lugar, nacionalidades, foto y clubes que ha entrenado
+    con sus fechas. Dos consultas para todos (quién es el entrenador en el club y su ficha); se guarda en
+    data/entrenadores_bio.json por equipo y se renueva cada 7 días."""
+    import time, urllib.parse
+    try:
+        guardado = json.loads(BIO.read_text(encoding="utf-8"))
+    except Exception:
+        guardado = {}
+    if guardado and not refrescar and time.time() - BIO.stat().st_mtime < 7 * 86400:
+        return guardado
+    eq = {t: v for t, v in cargar().items() if v.get("qid") and v.get("entrenador")}
+    if not eq:
+        return guardado
+    vals = " ".join(sorted({"wd:" + v["qid"] for v in eq.values()}))
+    r = _q(f'''SELECT ?club ?c ?cLabel ?ini WHERE {{ VALUES ?club {{ {vals} }}
+      ?club p:P286 ?st . ?st ps:P286 ?c . OPTIONAL {{ ?st pq:P580 ?ini }}
+      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "es,en". }} }}''')
+    if r is None:
+        return guardado
+    quien = {}
+    for t, v in eq.items():
+        nom = set(_norm(v["entrenador"]))
+        cand = [(len(nom & set(_norm(_v(b, "cLabel") or ""))), _v(b, "ini") or "", _id(_v(b, "c")))
+                for b in r if _id(_v(b, "club")) == v["qid"]]
+        cand = [c for c in cand if c[0] >= min(2, len(nom))]
+        if cand:
+            quien[t] = max(cand)[2]
+    if not quien:
+        return guardado
+    vals = " ".join(sorted({"wd:" + q for q in quien.values()}))
+    r = _q(f'''SELECT ?c ?cLabel ?nac ?lugarLabel ?paisLabel ?img ?club ?clubLabel ?ini ?fin WHERE {{
+      VALUES ?c {{ {vals} }}
+      OPTIONAL {{ ?c wdt:P569 ?nac }} OPTIONAL {{ ?c wdt:P19 ?lugar }} OPTIONAL {{ ?c wdt:P27 ?pais }} OPTIONAL {{ ?c wdt:P18 ?img }}
+      OPTIONAL {{ ?club p:P286 ?st . ?st ps:P286 ?c . OPTIONAL {{ ?st pq:P580 ?ini }} OPTIONAL {{ ?st pq:P582 ?fin }} }}
+      SERVICE wikibase:label {{ bd:serviceParam wikibase:language "es,en". }} }}''')
+    if r is None:
+        return guardado
+    por = {}
+    for b in r:
+        q = _id(_v(b, "c"))
+        d = por.setdefault(q, {"qid": q, "nombre": _v(b, "cLabel"), "nac": (_v(b, "nac") or "")[:10] or None,
+                               "lugar": _v(b, "lugarLabel"), "paises": [], "img": None, "clubes": {}})
+        if _v(b, "paisLabel") and _v(b, "paisLabel") not in d["paises"]:
+            d["paises"].append(_v(b, "paisLabel"))
+        if _v(b, "img"):
+            d["img"] = urllib.parse.unquote(_v(b, "img").rsplit("/", 1)[-1])
+        if _v(b, "club"):
+            k = (_v(b, "clubLabel"), (_v(b, "ini") or "")[:10])
+            d["clubes"][f"{k[0]}|{k[1]}"] = {"club": k[0], "ini": k[1] or None, "fin": (_v(b, "fin") or "")[:10] or None}
+    for d in por.values():
+        if isinstance(d["clubes"], dict):
+            d["clubes"] = sorted(d["clubes"].values(), key=lambda c: c["ini"] or "0000", reverse=True)
+    out = {t: por[q] for t, q in quien.items() if q in por}
+    BIO.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return out
+
+
+def ficha(team: str) -> dict | None:
+    """Entrenador del equipo con su biografía, si Wikidata la tiene y es la misma persona (el nombre coincide)."""
+    c = de(team)
+    if not c or not c.get("entrenador"):
+        return None
+    b = bios().get(team) or {}
+    if b and not (set(_norm(b.get("nombre") or "")) & set(_norm(c["entrenador"]))):
+        b = {}   # la prensa ha cambiado el banquillo y Wikidata aún no: sin biografía antes que una equivocada
+    return {**c, "bio": b}
