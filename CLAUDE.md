@@ -66,3 +66,10 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   queda fija con los dos escudos, los nombres y la hora o el marcador; «Leer la previa completa» lleva al principio de la
   pestaña. La ficha de un equipo abierta desde un partido (o un jugador) vuelve a ese partido. Las fotos de los bloques van
   a sangre con el borde ámbar, y el «Sigue» de la Portada es una línea ámbar que baja despacio.
+- Navegación y enlaces (10/12/2026): «Volver» lleva siempre al sitio desde el que se entró (partido → equipo →
+  entrenador → equipo → partido), en todo el panel. Nada se subraya ni se pone azul al pasar el ratón: lo pulsable se
+  sombrea (nombres de jugador, entrenador, equipos).
+- Estadísticas con la «tabla de pizarra» (cabecera azul marino, podio en ámbar, columnas de más solo al ordenar por
+  ellas, miles con punto: 1.117). Apuestas: se elige el partido en la rejilla de siempre y se abre su «billete» (equipos
+  en azul marino, la recomendada en grande con la cuota en etiqueta ámbar, lo más seguro en etiquetas), entrando
+  despacio. Equipos: le gustó el mosaico, pero más suave; está eligiendo entre variantes (10/12/2026).
