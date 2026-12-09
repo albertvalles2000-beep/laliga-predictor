@@ -143,14 +143,15 @@ def build() -> str:
     now = pd.Timestamp.now(tz="Europe/Madrid")
     season = df[df.date >= pd.Timestamp("2026-08-01", tz="Europe/Madrid")]
 
-    def form(t, before):
+    def form(t, before, side="h"):   # el último partido, junto al escudo y resaltado (9/12/2026)
         g = df[df.played & ((df.home == t) | (df.away == t)) & (df.date < before)].tail(5)
-        out = ""
-        for x in g.itertuples():
+        out = []
+        for i, x in enumerate(g.itertuples()):
             gf, ga = (x.hg, x.ag) if x.home == t else (x.ag, x.hg)
             r = "G" if gf > ga else ("E" if gf == ga else "P")
-            out += f"<i class='f{r}'>{r}</i>"
-        return f"<span class='fm'>{out}</span>"
+            ult = " ult" if i == len(g) - 1 else ""
+            out.append(f"<i class='f{r}{ult}' title='{'Último partido: ' if ult else ''}{e(x.home)} {int(x.hg)}-{int(x.ag)} {e(x.away)}'>{r}</i>")
+        return f"<span class='fm'>{''.join(out[::-1] if side == 'a' else out)}</span>"
 
     def rows(g, played):
         out, last = "", None
@@ -171,7 +172,7 @@ def build() -> str:
             out += (f"<a class='fx lk{' done' if played else ''}' href='#f-{x.id}'><span class='tm'>{x.date:%H:%M}</span>"
                     f"<span class='tq h'><span class='nm'><b>{e(x.home)}</b>{form(x.home, x.date)}</span>{img(x.home, 24)}</span>"
                     f"<span class='mid'>{mid}</span>"
-                    f"<span class='tq a'>{img(x.away, 24)}<span class='nm'><b>{e(x.away)}</b>{form(x.away, x.date)}</span></span></a>")
+                    f"<span class='tq a'>{img(x.away, 24)}<span class='nm'><b>{e(x.away)}</b>{form(x.away, x.date, 'a')}</span></span></a>")
         return out + ("</div>" if last else "")
 
     up = season[~season.played & (season.date >= now - pd.Timedelta(hours=3))]

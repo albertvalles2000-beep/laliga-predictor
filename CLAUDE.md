@@ -88,3 +88,8 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   Marcador, Pizarra azul e Índice): azul marino algo más claro que el fondo de la cabecera, con borde fino de luz para que
   se separen de él («que quede bien con el fondo»), nombre en letra estrecha, raya de color de cada liga abajo y flecha
   ámbar; la Quiniela en su rojo. «La apuesta de la jornada» de la Portada lleva el mismo bloque azul que la de Primera.
+- Bocetos del 9/12/2026 (por la noche): la lista de partidos de las ligas va en formato «Marcador» (opción A: hora en
+  grande sobre gris, nombres en letra estrecha, escudos el doble), **sin** la raya de color de cada club en los bordes,
+  y el último partido de cada racha (el que queda junto al escudo) va resaltado. «Cómo funciona» de la Portada, en
+  tarjetas con dibujo de pizarra (C), y el segundo paso no dice «como mucho dos». «Estás viendo» son tres pestañas
+  grandes con lo que trae cada liga (B), la elegida en azul; al quedarse fijas al bajar se encogen.

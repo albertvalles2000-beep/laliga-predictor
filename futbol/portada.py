@@ -559,15 +559,14 @@ def build() -> str:
 </div></div>
 <div class="wrap pt">
   <section><h2 class="pt-h">Cómo funciona</h2><div class="how">
-    <div><b class="n">1</b><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div>
-    <div><b class="n">2</b><h3>Dos apuestas por partido</h3><p>Como mucho dos, una sencilla y otra con más cuota, y cada una con su motivo.</p></div>
-    <div><b class="n">3</b><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div>
+    <div><div class="ill"><span class="n">1</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"><rect x="20" y="12" width="260" height="96"/><line x1="150" y1="12" x2="150" y2="108"/><circle cx="150" cy="60" r="18"/><rect x="20" y="36" width="34" height="48"/><rect x="246" y="36" width="34" height="48"/></g><g fill="none" stroke="#f0b23e" stroke-width="3" stroke-linecap="round"><path d="M80 86 C110 70 120 40 170 38" stroke-dasharray="7 6"/><path d="M164 31 L172 38 L163 44"/></g><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M200 72 l10 10 M210 72 l-10 10"/><path d="M226 46 l10 10 M236 46 l-10 10"/></g><g fill="#fff"><circle cx="80" cy="86" r="6"/><circle cx="104" cy="52" r="6"/></g></svg></div><div class="tx"><h3>Antes del partido</h3><p>Cómo llega cada equipo, quién falta y por dónde se puede decidir.</p></div></div>
+    <div><div class="ill"><span class="n">2</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(-6 150 60)"><rect x="80" y="26" width="140" height="70" fill="#fff"/><rect x="80" y="26" width="140" height="18" fill="#f0b23e"/><line x1="182" y1="44" x2="182" y2="96" stroke="#12263a" stroke-width="2" stroke-dasharray="4 4"/><rect x="92" y="54" width="70" height="8" fill="#12263a"/><rect x="92" y="70" width="48" height="6" fill="#9aa8b6"/><rect x="190" y="58" width="22" height="22" fill="#12263a"/></g></svg></div><div class="tx"><h3>Dos apuestas por partido</h3><p>Una sencilla y otra con más cuota, cada una con su motivo.</p></div></div>
+    <div><div class="ill"><span class="n">3</span><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(4 150 60)"><rect x="86" y="18" width="128" height="88" fill="#fff"/><rect x="96" y="28" width="108" height="14" fill="#12263a"/><rect x="96" y="50" width="50" height="34" fill="#f0b23e"/><g fill="#9aa8b6"><rect x="152" y="50" width="52" height="5"/><rect x="152" y="60" width="52" height="5"/><rect x="152" y="70" width="40" height="5"/><rect x="96" y="90" width="108" height="5"/></g></g></svg></div><div class="tx"><h3>Después, la crónica</h3><p>Al acabar contamos qué pasó, por qué y qué cambia para la jornada siguiente.</p></div></div>
   </div></section>
   <div class="lgsel" id="lgsel" role="group" aria-label="Elegir liga">
-    <span class="lgsel-k">Estás viendo</span>
-    <button type="button" data-lg="1" aria-pressed="true" style="--c:{LG['1'][1]}">Primera</button>
-    <button type="button" data-lg="2" aria-pressed="false" style="--c:{LG['2'][1]}">Segunda</button>
-    <button type="button" data-lg="f" aria-pressed="false" style="--c:{LG['f'][1]}">Liga F</button>
+    <button type="button" data-lg="1" aria-pressed="true" style="--c:#f0b23e"><b>Primera</b><span>Apuestas, fichas y estadísticas</span></button>
+    <button type="button" data-lg="2" aria-pressed="false" style="--c:#3fc1c9"><b>Segunda</b><span>Fichas, apuestas y clasificación</span></button>
+    <button type="button" data-lg="f" aria-pressed="false" style="--c:#b48ce6"><b>Liga F</b><span>Quién llega mejor a cada partido</span></button>
   </div>
   {cd_html}
   {f'<section><h2 class="pt-h">Próximos partidos</h2>{up_html}</section>' if up_html else ''}
@@ -640,7 +639,9 @@ document.addEventListener("click", ev => {
   let ini = "1"; try { ini = localStorage.getItem("lab-liga") || "1"; } catch (e) {}
   if (!["1", "2", "f"].includes(ini)) ini = "1";
   sel.addEventListener("click", ev => { const b = ev.target.closest("button[data-lg]"); if (b) poner(b.dataset.lg, true); });
-  alto(); window.addEventListener("resize", alto); poner(ini, false);
+  const pega = () => { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); };
+  addEventListener("scroll", pega, {passive: true});
+  alto(); window.addEventListener("resize", alto); poner(ini, false); pega();
 })();
 // cuenta atrás: el primer partido de cada liga que aún no ha empezado; al llegar a cero pasa al siguiente
 (() => {
@@ -880,12 +881,18 @@ PCSS = """
 .kr-t { margin: 0; font-size: 14.5px; line-height: 1.42; }
 .kr-go { align-self: end; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
 @media (max-width: 720px) { .j5-s { grid-auto-columns: 78%; } .strip.krs { grid-auto-columns: 86%; } .j5 header { padding: 12px 14px; gap: 12px 22px; } .j5-n b { font-size: 26px; } .j5-r { flex-basis: 100%; max-width: none; } }
-.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.how > div { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; min-width: 0; }
-.how .n { display: block; font: 700 28px var(--display); color: var(--accent); line-height: 1; }
-.how h3 { margin: 8px 0 6px; font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--fg); }
-.how p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
-@media (max-width: 720px) { .how { grid-template-columns: 1fr; gap: 8px; } }
+/* «Cómo funciona» en tarjetas con dibujo de pizarra (opción C de los bocetos, 9/12/2026) */
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.how > div { background: #fff; border: 0; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 6px 18px rgba(18,38,58,.07); overflow: hidden; display: grid;
+  grid-template-rows: auto 1fr; min-width: 0; transition: transform .2s, box-shadow .2s; }
+@media (hover: hover) { .how > div:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(18,38,58,.1), 0 12px 26px rgba(18,38,58,.12); } }
+.how .ill { height: 120px; background: var(--navy); position: relative; border-bottom: 4px solid #f0b23e; overflow: hidden; }
+.how .ill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.how .ill .n { position: absolute; left: 14px; top: 10px; z-index: 1; font: 400 40px/1 var(--titular, "Anton", sans-serif); color: #f0b23e; }
+.how .tx { padding: 18px 20px 20px; }
+.how h3 { margin: 0 0 8px; font: 400 24px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: var(--navy); }
+.how p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); text-align: justify; }
+@media (max-width: 720px) { .how { grid-template-columns: 1fr; gap: 12px; } .how .ill { height: 104px; } }
 .tl-l { position: relative; display: flex; align-items: center; gap: 6px; margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.25); font-size: 13px; }
 .tile:hover { filter: brightness(1.08); } .tile:hover .tl-n::after { content: " →"; }
 .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 220px; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
@@ -902,18 +909,25 @@ PCSS = """
 .cd-t span[hidden] { display: none; }
 .cd-t b { font: 700 32px/1 var(--display); font-variant-numeric: tabular-nums; } .cd-t small { font: 600 10.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--sky); }
 @media (max-width: 640px) { .cd { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .cd-m { font-size: 21px; } .cd-t span { flex: 1; min-width: 0; } .cd-t b { font-size: 27px; } }
-.lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: flex; align-items: center; gap: 8px; padding: 10px 0; margin: 4px 0 -6px;
-  background: var(--bg); } .lgsel-k { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 4px; }
-.lgsel button { font: 700 15px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 9px 18px; border: 2px solid var(--c); background: var(--surface);
-  color: var(--c); cursor: pointer; transition: background .18s, color .18s, transform .12s; } .lgsel button:hover { transform: translateY(-1px); }
-.lgsel button[aria-pressed="true"] { background: var(--c); color: #fff; }
+.lgsel { position: sticky; top: var(--ab, 0px); z-index: 15; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  padding: 10px 0; margin: 4px 0 -6px; background: var(--bg); }
+/* «Estás viendo» en tres pestañas grandes (opción B de los bocetos, 9/12/2026); al quedarse fijas arriba se encogen */
+.lgsel button { display: grid; gap: 3px; text-align: left; padding: 14px 18px 12px; border: 0; border-bottom: 5px solid var(--c); background: #fff; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 6px 18px rgba(18,38,58,.07); transition: transform .15s, background .18s, padding .18s; min-width: 0; }
+.lgsel button:hover { transform: translateY(-2px); } .lgsel button:focus-visible { outline: 3px solid #f0b23e; outline-offset: 2px; }
+.lgsel button b { font: 400 30px/1.1 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; }
+.lgsel button span { font: 500 13px var(--body); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lgsel button[aria-pressed="true"] { background: radial-gradient(120% 140% at 0% 0%, #24507a 0%, #163450 55%, #12263a 100%); }
+.lgsel button[aria-pressed="true"] b { color: #fff; } .lgsel button[aria-pressed="true"] span { color: #f0b23e; }
+.lgsel button[aria-pressed="true"] span::before { content: "● "; }
+.lgsel.pegado button { padding: 8px 16px 6px; } .lgsel.pegado button b { font-size: 21px; } .lgsel.pegado button span { display: none; }
 body[data-lg="1"] .pt [data-lg]:not([data-lg="1"]):not(button), body[data-lg="2"] .pt [data-lg]:not([data-lg="2"]):not(button),
 body[data-lg="f"] .pt [data-lg]:not([data-lg="f"]):not(button) { display: none; }
 body[data-lg] .tbs, body[data-lg] .gss, body[data-lg] .j5s { grid-template-columns: minmax(0, 1fr); }
 body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb > h3 { display: none; }
 .pt [data-lg]:not(button) { animation: lgin .28s ease; } @keyframes lgin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pt [data-lg]:not(button) { animation: none; } }
-@media (max-width: 560px) { .lgsel-k { display: none; } .lgsel button { flex: 1; padding: 9px 6px; font-size: 14px; } }
+@media (max-width: 560px) { .lgsel { gap: 8px; } .lgsel button { padding: 10px 10px 8px; } .lgsel button b { font-size: 21px; } .lgsel button span { font-size: 11.5px; white-space: normal; } .lgsel.pegado button b { font-size: 17px; } }
 .stw { position: relative; min-width: 0; } .strip { scrollbar-width: thin; }
 .st-b { position: absolute; top: calc(50% - 22px); z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
   color: var(--fg); font: 700 22px/1 var(--display); cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center; padding: 0 0 3px; transition: transform .15s, background .15s; }
