@@ -240,17 +240,17 @@ def build() -> str:
         t = (P.get("table") or [None])[0]
         return t
     tiles = []
-    for lg, P, hook in (("1", P1, "Jornada {md} · apuestas, fichas y estadísticas"), ("2", P2, "Jornada {md} · fichas, apuestas y clasificación")):
+    for lg, P, sub in (("1", P1, "Apuestas, fichas y estadísticas"), ("2", P2, "Fichas, apuestas y clasificación")):
         t = lead(P)
         pend = sum(1 for r in P.get("rows", []) if not r.get("score") and not r.get("otra"))
-        sub = hook.format(md=P.get("md", ""))
-        big = f"{pend} por jugar" if pend else "Jornada terminada"
+        big = (f"{pend} por jugar · " if pend else "Terminada · ") + f"Jornada {P.get('md', '')}"
         lo = league_logo(lg)
         wm = f"<img class='tl-logo tl-logo{lg}' src='{lo}' alt='{LOGOS[lg][1]}'>" if lo else ""
         bal = ""   # el recuento de apuestas no va en las páginas públicas (6/12/2026); se sigue en Interno
         tiles.append(f"<a class='tile' style='--c:{LG[lg][1]}' href='{e(_url(lg))}' target='_top'>{wm}<span class='tl-n'>{LG[lg][0]}</span>"
                      f"<span class='tl-b'>{e(big)}</span><span class='tl-s'>{e(sub)}</span>{bal}"
-                     + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "") + "</a>")
+                     + (f"<span class='tl-l'>{crests.img(t['team'], 20)}Líder: <b>{e(t['team'])}</b> · {t['pts']} pts</span>" if t else "")
+                     + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     fl = sorted(fst, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99)))
     ftop = fl[0]["team"]["displayName"] if fl else ""
     fpts = next((s["displayValue"] for s in fl[0]["stats"] if s["name"] == "points"), "") if fl else ""
@@ -258,9 +258,11 @@ def build() -> str:
     wmf = "<span class='wm wq'>F</span>"
     tiles.append(f"<a class='tile' style='--c:{LG['f'][1]}' href='{e(_url('f'))}' target='_top'>{wmf}<span class='tl-n'>Liga F</span>"
                  f"<span class='tl-b'>{fpend} por jugar</span><span class='tl-s'>Quién llega mejor a cada partido</span>"
-                 + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "") + "</a>")
+                 + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "")
+                 + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
-                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span></a>")
+                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span>"
+                 "<span class='tl-go' aria-hidden='true'>→</span></a>")
 
     # ---------- clasificaciones ----------
     def table_box(lg, rows, n=6):
@@ -1050,8 +1052,35 @@ body .j5k-d i { color: #f0b23e !important; }
 body .j5k p { text-align: justify; hyphens: auto; }
 body .j5-go { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 10px !important; padding: 10px 14px; background: #12263a; color: #fff !important; text-decoration: none !important; }
 body .j5-go:hover { background: #1d4468; }
+/* accesos a las ligas, formato «Pizarra azul» (elegido el 9/12/2026): azul marino un punto más claro que el fondo de la
+   cabecera, borde fino de luz para que se separen de él, nombre en letra estrecha y la raya de cada liga abajo */
+body .tiles { gap: 14px; }
+body .tiles .tile { --ln: #f0b23e; display: grid; align-content: start; gap: 6px; min-height: 196px; padding: 18px 18px 50px; color: #fff; min-width: 0;
+  background: radial-gradient(120% 160% at 100% 0, #24507a 0%, #163450 58%, #12263a 100%); border: 1px solid rgba(140,196,245,.28);
+  border-bottom: 5px solid var(--ln); box-shadow: 0 18px 34px -16px rgba(4,12,22,.75); transition: transform .2s, box-shadow .2s, border-color .2s; }
+body .tiles .tile:nth-child(2) { --ln: #3fc1c9; } body .tiles .tile:nth-child(3) { --ln: #b48ce6; }
+body .tiles .tile:nth-child(4) { --ln: #fff; background: #d50f25; border-color: rgba(255,255,255,.35); box-shadow: 0 18px 34px -16px rgba(60,0,8,.7), inset 0 -5px 0 #a30b1c; }
+body .tiles .tile:hover { transform: translateY(-3px); border-color: rgba(140,196,245,.5); box-shadow: 0 22px 38px -16px rgba(4,12,22,.85); }
+body .tiles .tile:nth-child(4):hover { border-color: rgba(255,255,255,.6); }
+body .tiles .tile::before { display: none; }
+body .tiles .tl-logo { top: 16px; right: 16px; height: 30px; } body .tiles .tl-logo2 { height: 22px; top: 20px; }
+body .tiles .wm.wq { font: 400 96px/1 var(--titular); opacity: .12; right: -4px; top: -10px; color: #fff; }
+body .tiles .tl-n { font: 400 40px/1 var(--titular); text-transform: uppercase; letter-spacing: .01em; margin-top: 30px; }
+body .tiles .tl-b { display: flex; align-items: center; gap: 8px; opacity: 1; color: #f0b23e; font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .14em; }
+body .tiles .tl-b::before { content: ""; flex: none; width: 8px; height: 15px; background: #f0b23e; transform: skewX(-14deg); }
+body .tiles .tile:nth-child(4) .tl-b { color: #fff; } body .tiles .tile:nth-child(4) .tl-b::before { background: #fff; }
+body .tiles .tl-s { opacity: 1; color: #c3cfdb; font-size: 13.5px; } body .tiles .tile:nth-child(4) .tl-s { color: #fff; }
+body .tiles .tl-l { position: relative; display: flex; align-items: center; gap: 7px; font-size: 13px; color: #c3cfdb; margin-top: 4px; } body .tiles .tl-l b { color: #fff; }
+body .tiles .tl-go { position: absolute; right: 16px; bottom: 14px; width: 36px; height: 28px; display: grid; place-items: center; background: #f0b23e; color: #12263a;
+  font: 700 17px/1 var(--display); transform: skewX(-12deg); transition: transform .2s; }
+body .tiles .tile:nth-child(4) .tl-go { background: #fff; color: #d50f25; }
+body .tiles .tile:hover .tl-go { transform: skewX(-12deg) translateX(4px); }
+@media (max-width: 560px) { body .tiles { gap: 10px; } body .tiles .tile { min-height: 0; padding: 14px 14px 46px; } body .tiles .tl-l, body .tiles .tl-s { display: none; }
+  body .tiles .tl-n { font-size: 28px; margin-top: 22px; } body .tiles .tl-b { font-size: 10.5px; letter-spacing: .1em; align-items: flex-start; }
+  body .tiles .tl-b::before { height: 13px; margin-top: 1px; } body .tiles .tl-logo { height: 22px; top: 12px; right: 12px; } body .tiles .tl-logo2 { height: 16px; top: 15px; } }
+@media (prefers-reduced-motion: reduce) { body .tiles .tile, body .tiles .tl-go { transition: none; } }
 /* la apuesta de la jornada, con el mismo bloque azul marino de Primera y Segunda (9/12/2026) */
-body .ptpick, body .stage .ptpick { gap: 8px; padding: 18px 20px 20px; border: 0; border-bottom: 4px solid #f0b23e;
+body .ptpick, body .stage .ptpick { gap: 8px; padding: 18px 20px 20px; border: 1px solid rgba(140,196,245,.28); border-bottom: 4px solid #f0b23e;
   background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%); box-shadow: 0 14px 30px -22px rgba(18,38,58,.6); transition: transform .18s, box-shadow .18s; }
 body .ptpick:hover, body .stage .ptpick:hover { background: radial-gradient(120% 180% at 100% 0, #22507a 0%, #12263a 60%); transform: translateY(-2px); box-shadow: 0 18px 30px -20px rgba(18,38,58,.7); }
 body .ptpick .k { display: flex; align-items: center; gap: 8px; color: #f0b23e; font: 700 11.5px var(--display); letter-spacing: .16em; }
