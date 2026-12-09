@@ -150,12 +150,12 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         tray = []
         es_portero = puesto(g[g.starter == 1].pos) == "Portero" and "saves" in g.columns and "goalsConceded" in g.columns
         if es_portero:      # lo suyo son las paradas y los goles encajados, no los goles y los tiros
-            g = g.assign(_sv=pd.to_numeric(g.saves, errors="coerce").fillna(0), _gc=pd.to_numeric(g.goalsConceded, errors="coerce").fillna(0))
-            g["_cs"] = ((g._gc == 0) & (g.minutes >= 85)).astype(int)
+            g = g.assign(sv_=pd.to_numeric(g.saves, errors="coerce").fillna(0), gc_=pd.to_numeric(g.goalsConceded, errors="coerce").fillna(0))
+            g["cs_"] = ((g.gc_ == 0) & (g.minutes >= 85)).astype(int)
         for (sea, liga, team), x in g.groupby(["season", "liga", "team"], sort=False):
             tray.append({"t": sea, "l": liga[0], "e": team, "c": _cid(team), **({"s": sl(team)} if sl(team) else {}), "pj": len(x), "ti": int(x.tit.sum()),
                          **{v: int(x[k].sum()) for k, v in COLS.items() if int(x[k].sum())},
-                         **({"sv": int(x._sv.sum()), "gc": int(x._gc.sum()), "cs": int(x._cs.sum())} if es_portero else {})})
+                         **({"sv": int(x.sv_.sum()), "gc": int(x.gc_.sum()), "cs": int(x.cs_.sum())} if es_portero else {})})
         tray.sort(key=lambda r: (r["t"], r["e"]), reverse=True)
         ult = []
         for r in g.tail(6).iloc[::-1].itertuples():
@@ -168,7 +168,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                         "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
                         "am": int(r.yellowCards), "ro": int(r.redCards),
-                        **({"sv": int(r._sv), "gc": int(r._gc)} if es_portero else {})})
+                        **({"sv": int(r.sv_), "gc": int(r.gc_)} if es_portero else {})})
         ultimo = g.iloc[-1]
         out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
                     "k": _cr.color(ultimo.team), "tm": int(pj_eq.get(ultimo.team, 0)),
