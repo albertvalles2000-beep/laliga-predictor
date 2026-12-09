@@ -609,6 +609,7 @@ CSS = """
 .jp-h::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .6;
   background-image: linear-gradient(rgba(241,230,208,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(241,230,208,.06) 1px, transparent 1px); background-size: 36px 36px; }
 .jp-ph { width: 150px; height: 150px; display: grid; place-items: center; border-radius: 50% !important; background: rgba(255,255,255,.08); box-shadow: 0 0 0 4px var(--c), 0 0 0 8px rgba(255,255,255,.12); overflow: hidden; }
+a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.05); }
 .jp-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% !important; }
 .jp-eq { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #cfd8e2; }
 .jp-tl { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; min-width: 0; } a.jp-tl:hover { color: #f0b23e; text-decoration: underline; }
