@@ -31,8 +31,8 @@
    "3": "atletico-de-madrid--3.jpg"
   },
   "barcelona": {
-   "1": "barcelona.jpg",
-   "2": "barcelona.jpg",
+   "1": "barcelona--2.jpg",
+   "2": "barcelona--2.jpg",
    "3": "barcelona.jpg"
   },
   "burgos": {
@@ -71,7 +71,7 @@
    "3": "cordoba.jpg"
   },
   "deportivo": {
-   "1": "deportivo.jpg",
+   "1": "deportivo--3.jpg",
    "2": "deportivo--2.jpg",
    "3": "deportivo.jpg"
   },
@@ -406,10 +406,10 @@
    "h": 960
   },
   "deportivo--3.jpg": {
-   "x": 0.5,
-   "y": 0.3,
-   "w": 1280,
-   "h": 960
+   "x": 0.55,
+   "y": 0.4,
+   "w": 1600,
+   "h": 914
   },
   "eibar.jpg": {
    "x": 0.5,
@@ -786,6 +786,12 @@
    "y": 0.55,
    "w": 1280,
    "h": 960
+  },
+  "barcelona--2.jpg": {
+   "x": 0.5,
+   "y": 0.5,
+   "w": 1600,
+   "h": 940
   }
  }
 }
