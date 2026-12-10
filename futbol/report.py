@@ -1450,6 +1450,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .vcard.vc-ar { margin: 12px 0 4px; max-width: 440px; }
 @media (max-width: 760px) { .vc-dos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .vcard { max-width: none; }
   .vc-mk b { font-size: 28px; } .vc-tt b { font-size: 22px; } .vc-pl { width: 62px; height: 48px; } }
+/* en el móvil estrecho: sin el nombre del canal ni la palabra YouTube (queda el icono), escudos y play más pequeños,
+   y el play un poco más abajo, entre el marcador y el título (en 320 px el subtítulo pisaba el play) */
+@media (max-width: 480px) { .vc-cn, .vc-ytn { display: none; } .vc-tt { right: 40px; bottom: 10px; } .vc-tt small { font-size: 10.5px; }
+  .vc-tt b { font-size: 21px; } .vc-mk { top: 10px; gap: 8px; } .vc-mk .cr { --s: 34px !important; } .vc-mk b { font-size: 26px; }
+  .vc-mk em { font-size: 15px; } .vc-pl { top: 50%; width: 52px; height: 40px; } .vc-pl svg { width: 20px; height: 20px; } .vc-yt { bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .vc-ph.ft::before, .vc-pl { transition: none; } }
 @media (max-width: 760px) { .lineup { grid-template-columns: 1fr !important; } .dl-b { grid-template-columns: 1fr; }
   .pm-list li { grid-template-columns: 18px 18px minmax(0, 1fr) 42px 64px; } .pm-bar { display: none; } .rg-r { grid-template-columns: minmax(0, 110px) 1fr 30px; } }
@@ -4541,7 +4546,8 @@ def video_html(r) -> str:
     except Exception:
         return ""
     canal = "LALIGA HYPERMOTION" if config.SEGUNDA else "LALIGA EA SPORTS"
-    t, sub = (("Ver el resumen", f"Vídeo oficial · {canal}") if exacto else ("Buscar el resumen", f"Búsqueda en el canal oficial · {canal}"))
+    # el canal va aparte: en el móvil se esconde para que el texto no pise el play
+    t, sub = ("Ver el resumen", "Vídeo oficial") if exacto else ("Buscar el resumen", "Canal oficial")
     # otra foto que la de la cabecera (la de la Portada), si la hay; sin foto, el azul con el color del club
     fn = fotos.variante(r.home, 2)[0] if fotos.load().get(r.home) else ""
     ph = (f"<span class='vc-ph ft' style=\"{fotos.estilo(fn, 16 / 9, 16 / 9)}--ft:url(fotos/{fn})\"></span>" if fn
@@ -4550,7 +4556,8 @@ def video_html(r) -> str:
     return (f"<a class='vcard' href='{e(url)}' target='_blank' rel='noopener' aria-label='{e(t)} {e(r.home)}-{e(r.away)} en YouTube'>{ph}"
             f"<span class='vc-mk'>{cr(r.home)}<b>{int(r.fthg)}<i></i>{int(r.ftag)}</b>{cr(r.away)}</span>"
             f"<span class='vc-pl'>{VC_PLAY}</span>"
-            f"<span class='vc-tt'><small>{e(sub)}</small><b>{e(t)}</b></span><span class='vc-yt'>YouTube {VC_SAL}</span></a>")
+            f"<span class='vc-tt'><small>{e(sub)}<span class='vc-cn'> · {e(canal)}</span></small><b>{e(t)}</b></span>"
+            f"<span class='vc-yt'><span class='vc-ytn'>YouTube</span> {VC_SAL}</span></a>")
 
 
 def como_fue_html(r, bare: bool = False) -> str:
