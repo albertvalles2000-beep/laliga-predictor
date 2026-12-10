@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Barça tendrá el balón cerca de siete de cada diez minutos y el partido se jugará en campo del Málaga. Se le esperan unos 20 remates por 10 del Málaga y ocasiones por valor de 2,26 goles esperados, más del doble que su rival. El Málaga querrá salir jugando y enfrente tendrá una de las presiones más altas de la liga, con un interino que acaba de llegar del filial. Si marca primero el Barça, lo normal es que lo cierre, y el Málaga no sería favorito ni adelantándose.\n\n## La actualidad\nEl Málaga cambia de entrenador después de tocar fondo. Perdió 6-1 en Sevilla el lunes, encadena cinco derrotas seguidas en Liga y sigue sin ganar después de 15 jornadas: es colista, con cinco puntos. La salida de Juanfran Funes está decidida y Francis Bravo, entrenador del filial, dirige al equipo desde el miércoles; salvo sorpresa, se sentará ante el Barça como interino. Ha encajado diez goles en sus dos últimos partidos de Liga y 11 en sus tres últimos en La Rosaleda. Adrián Niño ha marcado siete de los 13 goles del Málaga en Liga. Bravo no tendrá a Carlos Dotor, titular en 11 de las 15 jornadas de Liga, por una lesión en el bíceps femoral de la pierna derecha. Aaron Ochoa y Julen Lobete siguen fuera por lesiones de larga duración. Larrubia, Puga y Chupete están a una amarilla de la suspensión.\n\nEl Barça llega con nueve victorias seguidas entre Liga y Champions. El martes ganó 2-1 al Manchester City, con goles de Fermín y Raphinha, y tendrá cuatro días de descanso, uno menos que el Málaga. El Barça es líder, con 45 puntos, y ha ganado sus siete salidas de Liga. Sus únicas derrotas de la temporada fueron en París y ante el Madrid. Siguen fuera Lamine Yamal, Pedri, De Jong, Christensen, Xavi Espart y Roony Bardghji. Ante el City, Flick juntó a Olmo y Rodri en el medio, con Fermín por delante, y volvió a la defensa del Atlético: Koundé, Cubarsí, Eric García y Gerard Martín. Fermín está a una amarilla de la suspensión.\n\n## Dónde se decide\n- **La presión del Barça contra la salida del Málaga.** El Barça hace el 82 % de sus faltas en campo rival, de lo más alto de la liga. El Málaga acierta el 83 % de sus pases, en la media, y tendrá que sacar el balón ante esa presión sin Dotor en el medio y con un entrenador recién llegado. Cada pérdida cerca de su área será una ocasión.\n- **Los córners y el balón parado.** Al Barça se le esperan unos 5,8 córners, cuando lo habitual para un visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. A balón parado genera 0,39 goles esperados por encuentro, de lo más alto de la liga.\n- **Una defensa que concede mucho.** El Málaga permite 16,1 tiros y 1,82 goles esperados por partido, de lo peor de la liga, y sufre como pocos al contraataque. El Barça remata 19,7 veces por partido y el 68 % de sus tiros sale de dentro del área.\n\n## Cómo puede ir\nEl modelo da un 66 % al Barça, un 18 % al empate y un 16 % al Málaga. Hay un 69 % de que se vean tres goles o más y un 64 % de que marquen los dos.\n- **Si marca primero el Barça** (69 %), gana ocho de cada diez veces. El Málaga aprieta un 25 % más por detrás, pero con el marcador en contra también concede: 13,8 tiros por 90 minutos.\n- **Si marca primero el Málaga** (28 %), el Barça empata o remonta en el 70 % de los casos y genera un 19 % más de peligro.\n- El 0-0 es muy improbable (3 %) y el primer gol llega antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar. Los córners del Barça, que deberían ser dos o más al descanso, y si el Málaga supera la primera presión con el balón jugado.\n\n## Dónde puede fallar\n- **Las rotaciones.** El Barça juega cada tres o cuatro días y tiene Copa ante el Zaragoza tres días después de La Rosaleda. Flick puede dar descanso a parte de los que jugaron ante el City, y con seis lesionados el banquillo es más corto.\n- **El cambio de entrenador.** Bravo puede simplificar el plan y encerrar al Málaga atrás. La posesión del Barça crecería, pero los remates claros le costarían más.\n- **La puntería.** En sus últimos 19 partidos, el Barça ha marcado unos 16 goles más de lo que valían sus ocasiones y el Málaga ha encajado nueve más de lo esperado. Si los dos vuelven a la media, el marcador puede quedarse corto para lo que se vea en el campo.\n- **Un partido resuelto pronto.** Con ventaja amplia, Flick puede repartir minutos, y los remates y los córners del Barça quedarse cortos.\n",
+  "tesis": [
+    {
+      "texto": "El Málaga no pasará del 37 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 37,
+      "confianza": 0.78,
+      "p_modelo": 0.8235
+    },
+    {
+      "texto": "El Málaga caerá al menos dos veces en fuera de juego ante la línea adelantada del Barça",
+      "stat": "fueras_juego_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça hará al menos 5 faltas en campo del Málaga",
+      "stat": "faltas_campo_rival_visitante",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Las ocasiones del Barça valdrán al menos 1,5 goles esperados",
+      "stat": "xg_visitante",
+      "op": ">=",
+      "valor": 1.5,
+      "confianza": 0.74,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça sacará al menos 4 córners, aunque un partido resuelto pronto puede restarle volumen",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.8068
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": 0.6885
+    },
+    {
+      "texto": "Raphinha rematará al menos dos veces",
+      "stat": "jugador_tiros:Raphinha",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.84,
+      "p_modelo": 0.8739
+    }
+  ],
+  "revision": "22e63f6a86652f0c8974dfed2d6245c9aa04a718e559b867c17f2d0ebd15b600",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "created_at": "2026-12-10T10:23:25.654180+00:00",
+  "sha256": "e9059f62af12a26f35c204ec675e4be0494ed694d737a27ce199dea255debfa0"
+}

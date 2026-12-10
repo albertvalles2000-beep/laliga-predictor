@@ -1,0 +1,321 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Un Tenerife que fuera casi siempre cede el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de partido (ESPN, team_box): posesión fuera 35, 44, 36, 38, 45, 43, 62,5 y 31 %: por debajo del 45 % en 7 de 8"
+    },
+    {
+      "texto": "En Granada ganó encerrado con el 31 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido Granada-Tenerife (ESPN): 31,1 % de posesión del Tenerife"
+    },
+    {
+      "texto": "Sigue sin su goleador, Enric Gallego",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente (Radio Marca Tenerife: se pierde al menos las visitas a Granada y Valladolid; RTVC 08/12: el club calcula dos partidos)"
+    },
+    {
+      "texto": "La defensa del Valladolid concede mucho y por ahí pasa la opción visitante",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si marca primero el Valladolid, gana ocho de cada diez veces; si lo hace el Tenerife, el Valladolid empata o remonta en más de la mitad de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 8 de cada 10 y 57 %"
+    },
+    {
+      "texto": "El Valladolid perdió 2-0 en Girona el domingo 6",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Liga fuera ante Girona 0-2 P (6/12/2026 fue domingo)"
+    },
+    {
+      "texto": "Con solo dos tiros a puerta en Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido Girona-Valladolid: 2 tiros a puerta del Valladolid"
+    },
+    {
+      "texto": "Suma dos victorias en sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Sporting 2-1 G, Castellón 0-1 P, Celta B 1-1 E, Real Sociedad B 3-1 G, Girona 0-2 P"
+    },
+    {
+      "texto": "El día 2 cayó en la Copa ante el Zamora, en la prórroga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa fuera ante Zamora 0-1 P; gol de Juanje Rodríguez en el 104'"
+    },
+    {
+      "texto": "El presidente, Gabriel Solares, volvió a respaldar a Escribá esta semana y calificó de fracaso esa eliminación",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 09/12 «Gabriel Solares: No hay ningún contacto con Borja»: apuesta por la continuidad de Escribá una vez más y calificó la eliminación de Copa como fracaso absoluto"
+    },
+    {
+      "texto": "Tiene 22 puntos y está en la zona media",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 12.º con 22 puntos (7 por debajo del playoff, 6 por encima del descenso)"
+    },
+    {
+      "texto": "En casa no conoce el empate: cinco victorias y tres derrotas en ocho partidos de Liga, con 18 goles a favor y 12 en contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados en casa: Andorra 1-0, Oviedo 0-3, Córdoba 3-1, Albacete 5-0, Eldense 2-3, Leganés 4-3, Castellón 0-1, Real Sociedad B 3-1 (5G 3P, 18-12)"
+    },
+    {
+      "texto": "Llega con una semana entera de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Último partido el 06/12, juega el 13/12; dossier: dias_descanso 7"
+    },
+    {
+      "texto": "Julien Ponceau está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Ponceau apercibido (4); ESPN: 4 amarillas en 17 partidos"
+    },
+    {
+      "texto": "El Tenerife ganó 0-2 en Granada el miércoles, en el partido aplazado de la jornada 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 Liga fuera ante Granada 2-0 G (miércoles); AS: jornada 13"
+    },
+    {
+      "texto": "No ganaba en Granada desde 1964",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "AS 10/12: «No ganaba el Tenerife allí desde enero de 1964»"
+    },
+    {
+      "texto": "Cervera puso tres centrales y le dejó la pelota al Granada",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: formación 3-4-2-1 con Landázuri, David Rodríguez y Jorge Moreno de centrales; AS 10/12, Cervera: «Les dejamos la pelota»"
+    },
+    {
+      "texto": "Marcaron Krdzalic y Fabricio",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles (ESPN): Krdzalic 10' y Fabricio 86'"
+    },
+    {
+      "texto": "Dani Martín paró los cinco tiros a puerta del rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido: Granada 5 tiros a puerta; Dani Martín 5 paradas"
+    },
+    {
+      "texto": "Venía de tres partidos de Liga sin ganar, con un 4-0 encajado en Albacete entre medias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Mallorca 0-0 E, Albacete 0-4 P, Eldense 1-1 E; Mundo Deportivo 09/12: «tras tres jornadas sin ganar»"
+    },
+    {
+      "texto": "Tiene 23 puntos, uno más que el Valladolid",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Tenerife 23, Valladolid 22"
+    },
+    {
+      "texto": "Ha empatado ocho de sus 17 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 5G 8E 4P"
+    },
+    {
+      "texto": "El Tenerife llega con cuatro días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Jugó el 09/12 y juega el 13/12; dossier: dias_descanso 4"
+    },
+    {
+      "texto": "El jueves 17 visita al Andorra en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): jue 17/12 19:00 Copa FC Andorra - Tenerife; AS 07/12"
+    },
+    {
+      "texto": "Enric Gallego es su máximo goleador, con nueve de los 20 goles del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: 9 goles de Gallego (el siguiente, 2); Tenerife 20 goles a favor"
+    },
+    {
+      "texto": "Gallego fue titular en los 15 partidos de Liga que ha jugado",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: 15 partidos, 15 de titular"
+    },
+    {
+      "texto": "Gallego cumple sanción por la quinta amarilla y una roja directa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Radio Marca Tenerife: quinta amarilla ante el Eldense y expulsión por conducta violenta tras ser sustituido (patada a una silla); se pierde al menos Granada y Valladolid. RTVC 08/12: el club calcula dos partidos"
+    },
+    {
+      "texto": "David Rodríguez, uno de los tres centrales de Granada, también está sancionado, por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (AS 10/12: «el único lunar, la quinta amarilla de David»); ESPN: 5.ª amarilla en Granada, de central izquierdo en el 3-4-2-1; sanciones calculadas: sancionado"
+    },
+    {
+      "texto": "José León y Marc Mateu están lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente (RTVC 08/12: Mateu de baja entre tres y cuatro semanas, León con un plazo más largo); AS 08/12: Mateu se cae de la convocatoria por lesión"
+    },
+    {
+      "texto": "Jorge Moreno y Jesús Álvarez están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos Jesús Álvarez (4) y Jorge Moreno (4); ESPN: 4 amarillas cada uno, contando la de Granada"
+    },
+    {
+      "texto": "Fuera, el Tenerife se ha quedado por debajo del 45 % de posesión en siete de sus ocho partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: solo en Albacete (62,5 %) pasó del 45 %"
+    },
+    {
+      "texto": "El Valladolid solo ha pasado del 49 % en cuatro de sus ocho partidos en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: Oviedo 58,9, Albacete 56,0, Eldense 56,2 y Real Sociedad B 50,5 %; en los otros cuatro, 35 a 42 %"
+    },
+    {
+      "texto": "El Valladolid debería rondar los 15 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 15,8 (modelo) y 14,9 (guion)"
+    },
+    {
+      "texto": "El Tenerife concede casi 14 remates por partido lejos de la isla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: 110 tiros recibidos en 8 salidas = 13,75"
+    },
+    {
+      "texto": "En sus últimos partidos la defensa del Valladolid concede más de 14 remates por partido, de los registros más altos de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,1 «alto» en la lectura por momentos y 14,6 en estilo, los dos de sus últimos partidos. ESPN: 14,5 en los últimos 10 partidos (7.º de 22) y 15,8 en los últimos 5 (4.º de 22)"
+    },
+    {
+      "texto": "Ha recibido tres goles en tres de sus ocho partidos en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados: Oviedo 0-3, Eldense 2-3, Leganés 4-3"
+    },
+    {
+      "texto": "El Tenerife remata poco fuera, unas diez veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: 78 tiros en 8 salidas = 9,75"
+    },
+    {
+      "texto": "En Granada sacó seis tiros a puerta de 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido: Tenerife 13 tiros, 6 a puerta"
+    },
+    {
+      "texto": "El modelo da un 55 % al Valladolid, un 24 % al empate y un 21 % al Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 55 / 24 / 21"
+    },
+    {
+      "texto": "Si marca primero el Valladolid (63 %), gana ocho de cada diez veces; con ventaja baja el ritmo y el Tenerife aprieta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 63 %, 8 de cada 10, un 22 % menos de peligro por delante y el Tenerife un 22 % más"
+    },
+    {
+      "texto": "Si marca primero el Tenerife (31 %), se encierra todavía más; el Valladolid empata o remonta en el 57 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 31 %, 57 %, el Tenerife genera un 25 % menos de peligro por delante"
+    },
+    {
+      "texto": "El 0-0 es raro, un 6 %; en uno de cada cuatro casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 25 % de las simulaciones el primer gol llega en la segunda parte"
+    },
+    {
+      "texto": "Al descanso, un Valladolid con menos de seis remates y el balón repartido querría decir que el Tenerife ha llevado el partido a su terreno",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Es su segundo partido fuera en cuatro días y el jueves vuelve a jugar",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Granada (fuera) el 09/12, Valladolid (fuera) el 13/12 y Andorra (Copa) el jueves 17/12"
+    },
+    {
+      "texto": "Si Cervera rota, el bloque que frenó al Granada puede no repetirse",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En casa ganó tres de los cuatro partidos en los que tuvo menos del 45 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: Andorra 34,9 % (1-0), Córdoba 38,3 % (3-1), Leganés 38,7 % (4-3) y Castellón 42,2 % (0-1)"
+    },
+    {
+      "texto": "En Albacete el Tenerife pasó del 60 % de posesión y perdió 4-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: 62,5 % de posesión; Albacete 4-0 Tenerife"
+    },
+    {
+      "texto": "David Rodríguez fue titular en los 17 partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: 17 partidos, 17 de titular (1.516 minutos)"
+    },
+    {
+      "texto": "En Granada la defensa del Tenerife aguantó 20 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos del partido: Granada 20 tiros"
+    },
+    {
+      "texto": "Tesis 1: el Valladolid en casa solo ha tenido al menos el 49 % en cuatro de sus ocho partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: 58,9, 56,0, 56,2 y 50,5 %; ninguno entre 49 y 50"
+    },
+    {
+      "texto": "Tesis 3: fuera, el Tenerife solo ha pasado de 12 remates en una de sus ocho salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: 7, 5, 12, 10, 9, 11, 11 y 13 (Granada)"
+    },
+    {
+      "texto": "Tesis 7: el Tenerife juega sin Gallego",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente (Radio Marca Tenerife, RTVC)"
+    }
+  ],
+  "resumen": "52 afirmaciones comprobadas: 49 confirmadas, 3 de opinión y ninguna falsa ni sin fuente. La frase corregida sobre los remates que concede el Valladolid en sus últimos partidos es correcta, y no hay más cambios respecto al texto revisado. No hay nada que corregir.",
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "clase": "previa",
+  "huella": "e23196631518dc9f37ee36cb784dd9259e6dfd80be42c9e2906bfeed63d6caa7",
+  "hecha": "2026-12-10T10:25:18.881538+00:00"
+}

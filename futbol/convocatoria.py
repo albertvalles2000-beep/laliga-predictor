@@ -106,6 +106,39 @@ def mismo(a: str, b: str) -> bool:
     return corto <= largo and (len(corto) > 1 or max(len(x) for x in corto) >= 4)
 
 
+_NO_NOMBRE = {"sin", "con", "de", "del", "la", "el", "los", "las", "al", "y", "a", "ni", "que", "por", "para", "baja",
+              "bajas", "pierde", "ante", "como", "sus", "tras"}
+_PILA_CACHE: dict[str, set[str]] = {}
+
+
+def _nombres_de_pila(date: pd.Timestamp) -> set[str]:
+    """Nombres de pila de los jugadores de toda la liga esta temporada (onces de ESPN y bajas registradas).
+
+    Sirve para no confundir a dos jugadores con el mismo apellido: «sin batir a Dani Martín» (Tenerife) no habla de Iván
+    Martín (Girona), ni «Sin David Rodríguez» (Tenerife) de Luis Rodríguez (Valladolid). Falsos positivos del 10/12/2026."""
+    clave = f"{config.LIGA if hasattr(config, 'LIGA') else ''}|{pd.Timestamp(date).date()}"
+    if clave in _PILA_CACHE:
+        return _PILA_CACHE[clave]
+    nombres: set[str] = set()
+    try:
+        m = db.load_matches()
+        start = pd.Timestamp(m[m.season == m.season.max()].date.min())
+        day = pd.Timestamp(date).normalize()
+        while day >= start:
+            for ev in espn.events_on(day, max_age_s=None):
+                if ev.get("completed"):
+                    for lu in espn.lineup(espn.summary(ev["id"], final=True) or {}).values():
+                        nombres.update(x[0] for x in lu if x and x[0])
+            day -= pd.Timedelta(days=1)
+    except Exception:
+        pass
+    nombres.update(b.get("jugador", "") for b in B.load())
+    pila = {p[0] for p in (_plain(n).split() for n in nombres) if len(p) >= 2}
+    pila = {t for t in pila if len(t) >= 3 and t not in _NO_NOMBRE}
+    _PILA_CACHE[clave] = pila
+    return pila
+
+
 def _indice(nombres: dict[str, str]) -> dict[str, set[str]]:
     """clave → nombres completos (para descartar claves ambiguas)."""
     idx: dict[str, set[str]] = {}
@@ -215,6 +248,7 @@ def comprobar_previa(home: str, away: str, date: pd.Timestamp, texto: str) -> tu
     idx = _indice(equipo_de)
     conf = {t: [b["jugador"] for b in registradas(t)] + sancionados(t) for t in (home, away)}
     errores, avisos, vistos = [], [], set()
+    pila = _nombres_de_pila(date)
     for f in _frases(texto):
         tokens = _TOK.findall(_norm(f))
         for clave, nombres in idx.items():
@@ -225,6 +259,9 @@ def comprobar_previa(home: str, away: str, date: pd.Timestamp, texto: str) -> tu
                 if tokens[i:i + len(kt)] != kt:
                     continue
                 n = next(iter(nombres))
+                if (len(kt) == 1 and i > 0 and tokens[i - 1] in pila
+                        and tokens[i - 1] not in _plain(n).split()):
+                    continue      # «Dani Martín» no es «Iván Martín»: otro jugador con el mismo apellido
                 tipo = _ausente(tokens, i, i + len(kt))
                 if not tipo or (n, f) in vistos:
                     continue
