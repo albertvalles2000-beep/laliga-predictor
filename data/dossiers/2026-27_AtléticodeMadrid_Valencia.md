@@ -2,19 +2,19 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 72% / 17% / 11% · solo modelo (sin cuotas): 75% / 13% / 12%
-- +2,5: 58% · ambos marcan: 49%
-- Córners esperados [8.27413988104313, 3.2413808887298696] · tarjetas [1.6510456763481502, 2.6711004466630555] · faltas totales 24.412181691433528 · tiros [20.731829922486522, 9.385662630619827]
+- 1X2 final: 72% / 17% / 10% · solo modelo (sin cuotas): 75% / 13% / 12%
+- +2,5: 59% · ambos marcan: 50%
+- Córners esperados [8.520244965311813, 3.442865617697407] · tarjetas [1.6526838108742161, 2.753400980338942] · faltas totales 24.642537422290516 · tiros [20.641416572884655, 9.417724125358026]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Atlético de Madrid: 08/11 vs Barcelona 1-2 P | 22/11 en Getafe 3-0 G | 28/11 en Elche 3-2 G | 02/12 en Barcelona 1-2 P | 06/12 vs Real Betis 5-6 P
 - Valencia: 01/11 en Elche 1-0 G | 07/11 vs Real Madrid 0-3 P | 21/11 en Rayo Vallecano 1-0 G | 29/11 vs Osasuna 1-1 E | 06/12 en Getafe 3-0 G
-- Elo [1631.623708704814, 1485.8425106927177] (tendencia [-21.08650719727757, 54.348394427271614]) · posición [3.0, 15.0] · ppg [2.125, 1.0666666666666667]
-- Goles a favor/contra (10): [2.1, 1.2] / [1.4, 1.1] · tiros a puerta [6.1, 3.1] · xG 5 [2.175, 0.5800000000000001] / contra [1.37, 1.3175] · eficacia [0.3442622950819672, 0.3870967741935484]
+- Elo [1631.6674381567614, 1485.431114778842] (tendencia [-21.15008610490827, 52.97500497203282]) · posición [3.0, 15.0] · ppg [2.125, 1.0666666666666667]
+- Goles a favor/contra (10): [2.1, 1.2] / [1.4, 1.1] · tiros a puerta [6.1, 3.1] · xG 5 [2.4099999999999997, 0.8800000000000001] / contra [1.464, 1.3139999999999998] · eficacia [0.3442622950819672, 0.3870967741935484]
 
 ## Qué se juegan
-- {"Atlético de Madrid": {"puntos_sobre_Champions": 4.0, "puntos_sobre_Europa": 13.0, "puntos_sobre_descenso": 22.0, "jornadas_restantes": 22.0}, "Valencia": {"puntos_sobre_Champions": -14.0, "puntos_sobre_Europa": -5.0, "puntos_sobre_descenso": 4.0, "jornadas_restantes": 23.0}}
+- {"Atlético de Madrid": {"puntos_sobre_Champions": 4.0, "puntos_sobre_Europa": 12.0, "puntos_sobre_descenso": 22.0, "jornadas_restantes": 22.0}, "Valencia": {"puntos_sobre_Champions": -14.0, "puntos_sobre_Europa": -6.0, "puntos_sobre_descenso": 4.0, "jornadas_restantes": 23.0}}
 ## Calendario y viaje
 - {"Atlético de Madrid": {"dias_descanso": 3.7083333333333335, "viene_de_europa": true, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 1918.3626804805078}, "Valencia": {"dias_descanso": 6.8125, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 652.3515531676121}} · viaje visitante 302.0162239441777 km
 ## Clima
@@ -27,7 +27,7 @@
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Atlético de Madrid
 - **Ataque organizado**: posesión 55 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 13,6 (bajo); tiros por partido 15,3 (alto); xG por partido 1,87 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (muy alto); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 13 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 42 % (alto)
-- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)
+- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 79 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)
 - **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)
 - **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)
 - **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,2 (bajo); córners a favor 5,8 (alto)
@@ -35,25 +35,25 @@
 - **Goles frente a xG** en sus 19 partidos con narración: marcados +5,3, encajados −1,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Valencia
 - **Ataque organizado**: posesión 42 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 14,3 (bajo); tiros por partido 10,0 (muy bajo); xG por partido 1,10 (bajo); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (medio)
-- **Defensa organizada**: tiros que concede 15,8 (muy alto); xG que concede 1,49 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 65 % (muy bajo); fueras de juego que provoca (línea alta) 2,4 (alto)
+- **Defensa organizada**: tiros que concede 15,8 (muy alto); xG que concede 1,49 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (muy bajo); fueras de juego que provoca (línea alta) 2,4 (alto)
 - **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)
 - **Transición defensa→ataque**: tiros al contraataque 0,8 (alto)
 - **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,14 (bajo); tiros a balón parado que concede 2,1 (muy alto); córners a favor 3,9 (bajo)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/18,1, empatando 9,3/13,0, perdiendo 13,2/15,0
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −5,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Defensa organizada] El Atlético presiona arriba: el 80 % de sus faltas las hace en campo rival. Y al Valencia le cuesta sacar el balón jugado: acierta el 79 % de sus pases, de lo más bajo de la liga. (fuerza 0,81)
+- [Defensa organizada] El Atlético presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Valencia le cuesta sacar el balón jugado: acierta el 79 % de sus pases, de lo más bajo de la liga. (fuerza 0,82)
 - [Ataque organizado] El Atlético tendrá el balón (55 % de media), pero le cuesta pisar el área: solo el 58 % de sus tiros salen de dentro. Contra un rival que se repliega como el Valencia, le costará sacar ocasiones claras. (fuerza 0,79)
-- [Balón parado] El Atlético debería forzar más córners de lo normal: unos 7,7, cuando lo habitual para el local es 5,5. Saca 5,8 por partido y el Valencia concede 5,7. (fuerza 0,70)
+- [Balón parado] El Atlético debería forzar más córners de lo normal: unos 7,9, cuando lo habitual para el local es 5,5. Saca 5,8 por partido y el Valencia concede 5,7. (fuerza 0,72)
 ### Guion
-- Arranque: posesión esperada de Atlético de Madrid ~63 %; tiros esperados Atlético de Madrid 20,1 · Valencia 9,5.
+- Arranque: posesión esperada de Atlético de Madrid ~63 %; tiros esperados Atlético de Madrid 20,0 · Valencia 9,5.
 - Marca primero el Atlético (76 %): Lo normal es que lo cierre: el Atlético gana 9 de cada 10 veces que se adelanta. Por delante, el Atlético suele echarse atrás y genera un 22 % menos de peligro. El Valencia aprieta cuando pierde: un 17 % más de peligro.
 - Marca primero el Valencia (20 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 73 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 31 % menos de peligro.
 - Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
 - Qué vigilar: Faltas del Atlético en campo rival; Tiros del Atlético desde fuera del área; Córners del Atlético: 3 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 87 % · ≥2: 65 % · ≥3: 43 % | tiros_balon_parado_local: media 2,0 · ≥1: 84 % · ≥2: 57 % · ≥3: 33 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 7,7 · ≥5: 80 % · ≥7: 59 % · ≥9: 37 % | tiros_local: media 20,1 · ≥18: 62 % · ≥20: 50 % · ≥22: 39 % | xg_local: 1,98
-- Valencia: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 45 % · ≥3: 22 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,3 · ≥1: 94 % · ≥2: 80 % · ≥3: 60 % | tiros_visitante: media 9,5 · ≥7: 76 % · ≥9: 56 % · ≥11: 36 % | xg_visitante: 1,09
+- Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 87 % · ≥2: 65 % · ≥3: 43 % | tiros_balon_parado_local: media 2,0 · ≥1: 84 % · ≥2: 58 % · ≥3: 33 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 7,9 · ≥5: 82 % · ≥7: 61 % · ≥9: 39 % | tiros_local: media 20,0 · ≥18: 61 % · ≥20: 50 % · ≥22: 38 % | xg_local: 1,99
+- Valencia: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 45 % · ≥3: 22 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 62 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 56 % · ≥11: 37 % | xg_visitante: 1,08
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Atlético de Madrid': '4-4-2', 'Valencia': '4-4-2'}
@@ -63,6 +63,12 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Atlético de Madrid: Ademola Lookman (https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html)
+  · prensa 2026-12-09T21:42 Mundo Deportivo: Alemany rebaja la tensión: "El estilo del Atlético sigue intacto" — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261199/alemany-rebaja-tension-estilo-atletico-sigue-intacto.html
+  · prensa 2026-12-09T21:03 Mundo Deportivo: Baena activa las alarmas tras pedir el cambio en Eindhoven — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261186/baena-activa-alarmas-pedir-cambio-eindhoven.html
+  · prensa 2026-12-09T20:37 Mundo Deportivo: El Atlético se adelantó gracias a un penalti sobre Baena, revisado por el VAR — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261178/atletico-adelanto-gracias-penalti-sobre-baena-revisado-var.html
+  · prensa 2026-12-09T18:52 Mundo Deportivo: Simeone deja una sorpresa atrás y un experimento en su once ante el PSV — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261107/rotaciones-once-simeone-visitar-psv.html
+  · prensa 2026-12-09T10:45 Mundo Deportivo: La paradoja de Julián: más asistencias y más disparos, menos goles — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004260920/paradoja-julian-asistencias-disparos-goles.html
+  · prensa 2026-12-09T09:54 Mundo Deportivo: La deuda de Jonathan David en Champions con el Atlético — https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004260871/deuda-jonathan-david-champions.html
 - Bajas registradas de Valencia: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -82,24 +88,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 19% · ≥5: 8% · ≥6: 3%
-- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 19% · ≥6: 8%
-- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 20.7 · ≥16: 82% · ≥18: 70% · ≥20: 56% · ≥22: 42% · ≥24: 30% · ≥26: 20%
-- tiros_visitante: media 9.4 · ≥7: 78% · ≥8: 68% · ≥9: 57% · ≥10: 45% · ≥11: 35% · ≥12: 26%
-- tiros_puerta_local: media 8.0 · ≥5: 89% · ≥6: 79% · ≥7: 67% · ≥8: 54% · ≥9: 40% · ≥10: 28%
-- tiros_puerta_visitante: media 3.1 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 37% · ≥5: 20% · ≥6: 10%
-- corners_local: media 8.3 · ≥6: 78% · ≥7: 67% · ≥8: 55% · ≥9: 44% · ≥10: 33% · ≥11: 24%
-- corners_visitante: media 3.2 · ≥1: 95% · ≥2: 80% · ≥3: 60% · ≥4: 40% · ≥5: 24% · ≥6: 13%
-- corners_total: media 11.5 · ≥9: 76% · ≥10: 67% · ≥11: 57% · ≥12: 47% · ≥13: 38% · ≥14: 29%
+- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
+- goles_visitante: media 0.7 · ≥1: 53% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%
+- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 20.6 · ≥16: 81% · ≥18: 69% · ≥20: 55% · ≥22: 42% · ≥24: 29% · ≥26: 19%
+- tiros_visitante: media 9.4 · ≥7: 78% · ≥8: 68% · ≥9: 57% · ≥10: 46% · ≥11: 35% · ≥12: 26%
+- tiros_puerta_local: media 8.0 · ≥5: 89% · ≥6: 80% · ≥7: 68% · ≥8: 54% · ≥9: 41% · ≥10: 29%
+- tiros_puerta_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- corners_local: media 8.5 · ≥6: 79% · ≥7: 69% · ≥8: 58% · ≥9: 46% · ≥10: 36% · ≥11: 27%
+- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 83% · ≥3: 64% · ≥4: 44% · ≥5: 27% · ≥6: 16%
+- corners_total: media 12.0 · ≥9: 79% · ≥10: 71% · ≥11: 61% · ≥12: 51% · ≥13: 42% · ≥14: 33%
 - tarjetas_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
-- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
-- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%
-- faltas_total: media 24.4 · ≥20: 82% · ≥22: 70% · ≥24: 55% · ≥26: 40% · ≥28: 27% · ≥30: 17%
-- posesion_local: media 63.1 · ≥53: 90% · ≥58: 75% · ≥63: 53% · ≥68: 30% · ≥73: 13% · ≥78: 4%
-- ambos_marcan: 49%
-- resultado: 1 72% · X 17% · 2 11%
+- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- faltas_total: media 24.6 · ≥20: 83% · ≥22: 71% · ≥24: 57% · ≥26: 42% · ≥28: 29% · ≥30: 18%
+- posesion_local: media 63.0 · ≥53: 90% · ≥58: 75% · ≥63: 52% · ≥68: 29% · ≥73: 13% · ≥78: 4%
+- ambos_marcan: 50%
+- resultado: 1 72% · X 17% · 2 10%
 
 ## Cara a cara
 - 2024-01-28 Atlético de Madrid 2-0 Valencia | 2024-09-15 Atlético de Madrid 3-0 Valencia | 2025-02-22 Valencia 0-3 Atlético de Madrid | 2025-12-13 Atlético de Madrid 2-1 Valencia | 2026-05-02 Valencia 0-2 Atlético de Madrid | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
@@ -107,14 +113,14 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 ## Noticias de la semana
 - Atlético de Madrid 2026-12-06 ['lesión'] 1-2. Mijnans marca, se lesiona y el PSV gana en el 98' antes de recibir al Atlético
 - Atlético de Madrid 2026-12-04 ['regreso'] Pellegrini recupera a tres efectivos para la visita al Atlético
-- Atlético de Madrid 2026-12-07 [] Atlético de Madrid y Betis dejan un partido para el recuerdo de LaLiga en el Metropolitano
-- Atlético de Madrid 2026-12-06 [] Once goles y muchos récords en un Atleti-Betis para la historia
-- Atlético de Madrid 2026-12-06 [] Pellegrini, tras el loco Atleti-Betis: "Hace mucho tiempo que no veía un partido de esta categoría"
-- Valencia 2026-12-06 [] Bordalás: “Los jugadores me necesitan más que nunca y ahí voy a estar con ellos”
-- Valencia 2026-12-06 [] Aprobados y suspensos del Valencia: Danjuma vuelve a picar 13 meses después
-- Valencia 2026-12-06 [] Danjuma deja atrás 14 meses sin marcar con un doblete y se reencuentra con el gol tras el golpe más duro
-- Valencia 2026-12-06 [] Braulio Vázquez, sobre la inversión de Pitchwise en el Valencia: "De momento, no tengo un extra para este mercado"
-- Valencia 2026-12-06 [] Soria vuelve a medirse al Valencia, el rival con el que empezó su racha
+- Atlético de Madrid 2026-12-10 [] La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión
+- Atlético de Madrid 2026-12-09 [] El Atlético perdona en Eindhoven y pierde dos puntos clave para aspirar al top 8
+- Atlético de Madrid 2026-12-09 [] El 1x1 del Atlético ante el PSV
+- Valencia 2026-12-07 ['lesión'] El Valencia confirma la lesión de Dieng, un contratiempo para el mercado
+- Valencia 2026-12-07 ['lesión'] Aliou Dieng sufre una lesión muscular en los isquiotibiales y estará varias semanas de baja
+- Valencia 2026-12-09 [] El Valencia activa el plan Aarón Mayol hasta 2031
+- Valencia 2026-12-09 [] El Valencia sigue cuidando su cantera
+- Valencia 2026-12-09 [] Catalá, sobre las obligaciones de Valencia para ser sede del Mundial: "Vamos a analizar muy bien qué exige la FIFA"
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
