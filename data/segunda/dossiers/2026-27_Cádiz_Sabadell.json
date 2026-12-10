@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.35920202173259064,
-   0.3105783793824021,
-   0.33021959888500707
+   0.3386094885844467,
+   0.3148801640302281,
+   0.34651034738532516
   ],
-  "mas_2_5": 0.32666004756609507,
-  "ambos_marcan": 0.4246948509321051,
+  "mas_2_5": 0.3145301181730392,
+  "ambos_marcan": 0.41445409987574433,
   "corners_esperados": [
-   4.576999907265669,
-   5.155437908457264
+   4.822136946732487,
+   5.183488034004376
   ],
   "tarjetas_esperadas": [
-   2.5044090541123967,
-   3.0201907450770262
+   2.460391291940295,
+   3.042464140732094
   ],
-  "faltas_esperadas_total": 26.655651891814152,
+  "faltas_esperadas_total": 26.423883872206588,
   "tiros_esperados": [
-   12.164518884920712,
-   12.2206167590276
+   12.230946313296778,
+   11.992473370558681
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.33443075581666476,
-   0.3440609328449442,
-   0.321508311338391
+   0.324087522286357,
+   0.3376823215049408,
+   0.3382301562087022
   ]
  },
  "mercado": {
@@ -53,11 +53,11 @@
  },
  "forma": {
   "Cádiz": [
-   "02/11 en Mallorca 1-2 P",
    "07/11 vs Real Oviedo 1-2 P",
    "15/11 en Eibar 1-1 E",
    "21/11 en Real Sociedad B 3-0 G",
-   "29/11 vs Córdoba 1-3 P"
+   "29/11 vs Córdoba 1-3 P",
+   "07/12 en Burgos 3-4 P"
   ],
   "Sabadell": [
    "09/11 vs Real Sociedad B 0-0 E",
@@ -69,57 +69,57 @@
  },
  "nivel": {
   "elo": [
-   1323.6287952236737,
+   1316.737687722341,
    1413.0579434593678
   ],
   "tendencia_elo_5": [
-   0.3212142785789638,
+   0.9630533087690765,
    -23.402617546204738
   ],
   "posicion": [
-   20.0,
-   13.0
+   21.0,
+   14.0
   ],
   "puntos_por_partido": [
-   0.875,
+   0.8235294117647058,
    1.2352941176470589
   ],
   "goles_favor_10": [
-   1.5,
+   1.7,
    0.5
   ],
   "goles_contra_10": [
-   1.3,
+   1.6,
    0.8
   ],
   "tiros_puerta_10": [
-   3.8,
+   4.0,
    3.1
   ],
   "xg_5": [
-   1.082,
-   0.7449999999999999
+   1.248,
+   0.8219999999999998
   ],
   "xg_contra_5": [
-   1.424,
-   1.3425
+   1.16,
+   1.1960000000000002
   ],
   "eficacia_10": [
-   0.39473684210526316,
+   0.425,
    0.16129032258064516
   ]
  },
  "motivacion": {
   "Cádiz": {
-   "puntos_sobre_ascenso_directo": -23.0,
-   "puntos_sobre_playoff": -14.0,
-   "puntos_sobre_descenso": -1.0,
-   "jornadas_restantes": 26.0
+   "puntos_sobre_ascenso_directo": -24.0,
+   "puntos_sobre_playoff": -15.0,
+   "puntos_sobre_descenso": -2.0,
+   "jornadas_restantes": 25.0
   },
   "Sabadell": {
-   "puntos_sobre_ascenso_directo": -16.0,
-   "puntos_sobre_playoff": -7.0,
-   "puntos_sobre_descenso": 6.0,
+   "puntos_sobre_ascenso_directo": -17.0,
+   "puntos_sobre_playoff": -8.0,
+   "puntos_sobre_descenso": 5.0,
    "jornadas_restantes": 25.0
   }
  },
@@ -141,38 +141,38 @@
  },
  "viaje_visitante_km": 914.3227003829497,
  "clima": {
-  "temperatura": 16.8,
+  "temperatura": 17.4,
   "lluvia_mm": 0.0,
-  "viento_kmh": 8.4
+  "viento_kmh": 7.8
  },
  "estilo": {
   "Cádiz": {
    "propio": {
-    "possessionPct": 44.401,
-    "totalPasses": 349.614,
+    "possessionPct": 45.931,
+    "totalPasses": 364.443,
     "totalCrosses": 0.0,
-    "totalTackles": 14.791,
-    "totalClearance": 24.068,
+    "totalTackles": 13.749,
+    "totalClearance": 24.056,
     "interceptions": 0.0,
-    "foulsCommitted": 13.068,
-    "wonCorners": 3.382,
-    "totalShots": 11.725,
-    "offsides": 2.483,
-    "pass_acc": 0.77,
+    "foulsCommitted": 12.876,
+    "wonCorners": 3.314,
+    "totalShots": 11.955,
+    "offsides": 2.036,
+    "pass_acc": 0.78,
     "long_share": 0.0
    },
    "concede": {
-    "possessionPct": 55.599,
-    "totalPasses": 430.03,
+    "possessionPct": 54.069,
+    "totalPasses": 420.665,
     "totalCrosses": 0.0,
-    "totalTackles": 13.747,
-    "totalClearance": 24.929,
+    "totalTackles": 15.413,
+    "totalClearance": 25.122,
     "interceptions": 0.0,
-    "foulsCommitted": 14.448,
-    "wonCorners": 6.034,
-    "totalShots": 15.626,
-    "offsides": 1.459,
-    "pass_acc": 0.828,
+    "foulsCommitted": 14.907,
+    "wonCorners": 6.208,
+    "totalShots": 16.233,
+    "offsides": 1.377,
+    "pass_acc": 0.819,
     "long_share": 0.0
    }
   },
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.002,
-  "totalPasses": 298.229,
-  "pass_acc": 0.801,
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.678,
-  "totalClearance": 15.792,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
   "interceptions": null,
-  "foulsCommitted": 13.579,
-  "wonCorners": 4.762,
-  "totalShots": 12.323,
-  "offsides": 1.461
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -231,17 +231,31 @@
   "Cádiz": [
    {
     "jugador": "Antonio Cordero",
-    "pos": "LM",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2935,
+    "foulsCommitted": 1.012,
+    "foulsSuffered": 1.322,
+    "yellowCards": 0.114,
+    "totalShots": 2.535,
+    "shotsOnTarget": 0.893,
+    "totalGoals": 0.3,
+    "goalAssists": 0.176
+   },
+   {
+    "jugador": "Borja Vázquez",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 2888,
-    "foulsCommitted": 1.011,
-    "foulsSuffered": 1.326,
-    "yellowCards": 0.125,
-    "totalShots": 2.426,
-    "shotsOnTarget": 0.862,
-    "totalGoals": 0.287,
-    "goalAssists": 0.178
+    "banda": "R",
+    "minutos_ponderados": 799,
+    "foulsCommitted": 2.682,
+    "foulsSuffered": 2.403,
+    "yellowCards": 0.281,
+    "totalShots": 2.262,
+    "shotsOnTarget": 0.598,
+    "totalGoals": 0.315,
+    "goalAssists": 0.168
    },
    {
     "jugador": "Dilan Zárate",
@@ -258,42 +272,14 @@
     "goalAssists": 0.094
    },
    {
-    "jugador": "Ibon Sánchez",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 913,
-    "foulsCommitted": 1.045,
-    "foulsSuffered": 0.776,
-    "yellowCards": 0.138,
-    "totalShots": 0.888,
-    "shotsOnTarget": 0.241,
-    "totalGoals": 0.15,
-    "goalAssists": 0.153
-   },
-   {
-    "jugador": "Borja Vázquez",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 720,
-    "foulsCommitted": 2.617,
-    "foulsSuffered": 2.212,
-    "yellowCards": 0.295,
-    "totalShots": 1.93,
-    "shotsOnTarget": 0.473,
-    "totalGoals": 0.236,
-    "goalAssists": 0.086
-   },
-   {
     "jugador": "David Gil",
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 3179,
-    "foulsCommitted": 0.022,
-    "foulsSuffered": 0.187,
-    "yellowCards": 0.068,
+    "minutos_ponderados": 3222,
+    "foulsCommitted": 0.021,
+    "foulsSuffered": 0.183,
+    "yellowCards": 0.066,
     "totalShots": 0.001,
     "shotsOnTarget": 0.0,
     "totalGoals": 0.0,
@@ -301,87 +287,101 @@
    },
    {
     "jugador": "Sergio Arribas",
-    "pos": "LB",
-    "grupo": "DEF",
+    "pos": "LM",
+    "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 1789,
-    "foulsCommitted": 1.369,
-    "foulsSuffered": 0.458,
-    "yellowCards": 0.307,
-    "totalShots": 0.589,
-    "shotsOnTarget": 0.197,
-    "totalGoals": 0.039,
-    "goalAssists": 0.069
+    "minutos_ponderados": 1832,
+    "foulsCommitted": 1.431,
+    "foulsSuffered": 0.602,
+    "yellowCards": 0.301,
+    "totalShots": 0.715,
+    "shotsOnTarget": 0.239,
+    "totalGoals": 0.051,
+    "goalAssists": 0.076
+   },
+   {
+    "jugador": "Ibon Sánchez",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 920,
+    "foulsCommitted": 1.097,
+    "foulsSuffered": 0.767,
+    "yellowCards": 0.202,
+    "totalShots": 0.942,
+    "shotsOnTarget": 0.238,
+    "totalGoals": 0.148,
+    "goalAssists": 0.15
    },
    {
     "jugador": "García Pascual",
-    "pos": "CF-R",
+    "pos": "F",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2360,
-    "foulsCommitted": 1.532,
-    "foulsSuffered": 1.875,
-    "yellowCards": 0.23,
-    "totalShots": 2.336,
-    "shotsOnTarget": 0.853,
-    "totalGoals": 0.153,
-    "goalAssists": 0.164
+    "minutos_ponderados": 2412,
+    "foulsCommitted": 1.485,
+    "foulsSuffered": 1.849,
+    "yellowCards": 0.223,
+    "totalShots": 2.391,
+    "shotsOnTarget": 0.89,
+    "totalGoals": 0.18,
+    "goalAssists": 0.159
    },
    {
     "jugador": "Urko Izeta",
-    "pos": "CF-L",
+    "pos": "CF-R",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2026,
-    "foulsCommitted": 0.895,
+    "minutos_ponderados": 2071,
+    "foulsCommitted": 0.906,
     "foulsSuffered": 1.25,
-    "yellowCards": 0.158,
-    "totalShots": 2.404,
-    "shotsOnTarget": 1.043,
-    "totalGoals": 0.418,
-    "goalAssists": 0.123
-   },
-   {
-    "jugador": "Giorgi Gocholeishvili",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 429,
-    "foulsCommitted": 0.948,
-    "foulsSuffered": 1.414,
-    "yellowCards": 0.214,
-    "totalShots": 0.672,
-    "shotsOnTarget": 0.169,
-    "totalGoals": 0.018,
-    "goalAssists": 0.023
-   },
-   {
-    "jugador": "Damián Rodríguez",
-    "pos": "CM-R",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 1354,
-    "foulsCommitted": 1.335,
-    "foulsSuffered": 1.288,
-    "yellowCards": 0.411,
-    "totalShots": 0.595,
-    "shotsOnTarget": 0.13,
-    "totalGoals": 0.026,
-    "goalAssists": 0.063
+    "yellowCards": 0.154,
+    "totalShots": 2.403,
+    "shotsOnTarget": 1.047,
+    "totalGoals": 0.44,
+    "goalAssists": 0.12
    },
    {
     "jugador": "Noah Ukwuije",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 597,
+    "foulsCommitted": 1.034,
+    "foulsSuffered": 0.519,
+    "yellowCards": 0.184,
+    "totalShots": 0.395,
+    "shotsOnTarget": 0.059,
+    "totalGoals": 0.015,
+    "goalAssists": 0.019
+   },
+   {
+    "jugador": "Javier Castro",
     "pos": "CD-R",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 514,
-    "foulsCommitted": 1.037,
-    "foulsSuffered": 0.567,
-    "yellowCards": 0.201,
-    "totalShots": 0.431,
-    "shotsOnTarget": 0.064,
+    "minutos_ponderados": 4165,
+    "foulsCommitted": 0.846,
+    "foulsSuffered": 1.034,
+    "yellowCards": 0.185,
+    "totalShots": 0.568,
+    "shotsOnTarget": 0.186,
+    "totalGoals": 0.074,
+    "goalAssists": 0.019
+   },
+   {
+    "jugador": "Manuel Rivera Domínguez",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 476,
+    "foulsCommitted": 0.997,
+    "foulsSuffered": 0.88,
+    "yellowCards": 0.392,
+    "totalShots": 0.356,
+    "shotsOnTarget": 0.066,
     "totalGoals": 0.017,
-    "goalAssists": 0.021
+    "goalAssists": 0.022
    }
   ],
   "Sabadell": [
@@ -419,7 +419,7 @@
     "grupo": "MED",
     "banda": "C",
     "minutos_ponderados": 1239,
-    "foulsCommitted": 0.923,
+    "foulsCommitted": 0.924,
     "foulsSuffered": 0.675,
     "yellowCards": 0.157,
     "totalShots": 1.802,
@@ -434,10 +434,10 @@
     "banda": "C",
     "minutos_ponderados": 1155,
     "foulsCommitted": 1.854,
-    "foulsSuffered": 0.687,
+    "foulsSuffered": 0.688,
     "yellowCards": 0.47,
     "totalShots": 1.051,
-    "shotsOnTarget": 0.236,
+    "shotsOnTarget": 0.237,
     "totalGoals": 0.11,
     "goalAssists": 0.013
    },
@@ -475,7 +475,7 @@
     "grupo": "MED",
     "banda": "C",
     "minutos_ponderados": 1016,
-    "foulsCommitted": 1.64,
+    "foulsCommitted": 1.641,
     "foulsSuffered": 1.007,
     "yellowCards": 0.248,
     "totalShots": 1.137,
@@ -503,12 +503,12 @@
     "grupo": "DEF",
     "banda": "C",
     "minutos_ponderados": 416,
-    "foulsCommitted": 1.063,
+    "foulsCommitted": 1.062,
     "foulsSuffered": 0.525,
-    "yellowCards": 0.221,
+    "yellowCards": 0.22,
     "totalShots": 0.584,
     "shotsOnTarget": 0.071,
-    "totalGoals": 0.019,
+    "totalGoals": 0.018,
     "goalAssists": 0.023
    },
    {
@@ -547,178 +547,36 @@
  },
  "duelos_banda": [
   {
-   "atacan": "away",
+   "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
-    {
-     "jugador": "Ton Ripoll",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1159,
-     "foulsCommitted": 1.288,
-     "foulsSuffered": 0.994,
-     "yellowCards": 0.168,
-     "totalShots": 1.086,
-     "shotsOnTarget": 0.243,
-     "totalGoals": 0.029,
-     "goalAssists": 0.218
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Antonio Cordero",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2888,
-     "foulsCommitted": 1.011,
-     "foulsSuffered": 1.326,
-     "yellowCards": 0.125,
-     "totalShots": 2.426,
-     "shotsOnTarget": 0.862,
-     "totalGoals": 0.287,
-     "goalAssists": 0.178
-    },
-    {
-     "jugador": "Sergio Arribas",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 1789,
-     "foulsCommitted": 1.369,
-     "foulsSuffered": 0.458,
-     "yellowCards": 0.307,
-     "totalShots": 0.589,
-     "shotsOnTarget": 0.197,
-     "totalGoals": 0.039,
-     "goalAssists": 0.069
-    },
-    {
-     "jugador": "Giorgi Gocholeishvili",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 429,
-     "foulsCommitted": 0.948,
-     "foulsSuffered": 1.414,
-     "yellowCards": 0.214,
-     "totalShots": 0.672,
-     "shotsOnTarget": 0.169,
-     "totalGoals": 0.018,
-     "goalAssists": 0.023
-    }
-   ],
-   "intensidad_faltas": 3.31,
-   "riesgo_tarjeta": 0.642
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Miquel Codina",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 750,
-     "foulsCommitted": 1.208,
-     "foulsSuffered": 0.936,
-     "yellowCards": 0.234,
-     "totalShots": 1.236,
-     "shotsOnTarget": 0.421,
-     "totalGoals": 0.039,
-     "goalAssists": 0.035
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Ibon Sánchez",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 913,
-     "foulsCommitted": 1.045,
-     "foulsSuffered": 0.776,
-     "yellowCards": 0.138,
-     "totalShots": 0.888,
-     "shotsOnTarget": 0.241,
-     "totalGoals": 0.15,
-     "goalAssists": 0.153
-    },
     {
      "jugador": "Borja Vázquez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 720,
-     "foulsCommitted": 2.617,
-     "foulsSuffered": 2.212,
-     "yellowCards": 0.295,
-     "totalShots": 1.93,
-     "shotsOnTarget": 0.473,
-     "totalGoals": 0.236,
-     "goalAssists": 0.086
-    }
-   ],
-   "intensidad_faltas": 3.427,
-   "riesgo_tarjeta": 0.405
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Antonio Cordero",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2888,
-     "foulsCommitted": 1.011,
-     "foulsSuffered": 1.326,
-     "yellowCards": 0.125,
-     "totalShots": 2.426,
-     "shotsOnTarget": 0.862,
-     "totalGoals": 0.287,
-     "goalAssists": 0.178
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Ton Ripoll",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 1159,
-     "foulsCommitted": 1.288,
-     "foulsSuffered": 0.994,
-     "yellowCards": 0.168,
-     "totalShots": 1.086,
-     "shotsOnTarget": 0.243,
-     "totalGoals": 0.029,
-     "goalAssists": 0.218
-    }
-   ],
-   "intensidad_faltas": 1.708,
-   "riesgo_tarjeta": 0.223
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
+     "minutos_ponderados": 799,
+     "foulsCommitted": 2.682,
+     "foulsSuffered": 2.403,
+     "yellowCards": 0.281,
+     "totalShots": 2.262,
+     "shotsOnTarget": 0.598,
+     "totalGoals": 0.315,
+     "goalAssists": 0.168
+    },
     {
      "jugador": "Ibon Sánchez",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 913,
-     "foulsCommitted": 1.045,
-     "foulsSuffered": 0.776,
-     "yellowCards": 0.138,
-     "totalShots": 0.888,
-     "shotsOnTarget": 0.241,
-     "totalGoals": 0.15,
-     "goalAssists": 0.153
+     "minutos_ponderados": 920,
+     "foulsCommitted": 1.097,
+     "foulsSuffered": 0.767,
+     "yellowCards": 0.202,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.238,
+     "totalGoals": 0.148,
+     "goalAssists": 0.15
     }
    ],
    "defensores": [
@@ -737,8 +595,136 @@
      "goalAssists": 0.035
     }
    ],
-   "intensidad_faltas": 0.937,
-   "riesgo_tarjeta": 0.182
+   "intensidad_faltas": 3.83,
+   "riesgo_tarjeta": 0.742
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Miquel Codina",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 750,
+     "foulsCommitted": 1.208,
+     "foulsSuffered": 0.936,
+     "yellowCards": 0.234,
+     "totalShots": 1.236,
+     "shotsOnTarget": 0.421,
+     "totalGoals": 0.039,
+     "goalAssists": 0.035
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Borja Vázquez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 799,
+     "foulsCommitted": 2.682,
+     "foulsSuffered": 2.403,
+     "yellowCards": 0.281,
+     "totalShots": 2.262,
+     "shotsOnTarget": 0.598,
+     "totalGoals": 0.315,
+     "goalAssists": 0.168
+    },
+    {
+     "jugador": "Ibon Sánchez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 920,
+     "foulsCommitted": 1.097,
+     "foulsSuffered": 0.767,
+     "yellowCards": 0.202,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.238,
+     "totalGoals": 0.148,
+     "goalAssists": 0.15
+    }
+   ],
+   "intensidad_faltas": 3.537,
+   "riesgo_tarjeta": 0.452
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Ton Ripoll",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1159,
+     "foulsCommitted": 1.288,
+     "foulsSuffered": 0.994,
+     "yellowCards": 0.168,
+     "totalShots": 1.086,
+     "shotsOnTarget": 0.243,
+     "totalGoals": 0.029,
+     "goalAssists": 0.218
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Sergio Arribas",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1832,
+     "foulsCommitted": 1.431,
+     "foulsSuffered": 0.602,
+     "yellowCards": 0.301,
+     "totalShots": 0.715,
+     "shotsOnTarget": 0.239,
+     "totalGoals": 0.051,
+     "goalAssists": 0.076
+    }
+   ],
+   "intensidad_faltas": 1.423,
+   "riesgo_tarjeta": 0.3
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Sergio Arribas",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1832,
+     "foulsCommitted": 1.431,
+     "foulsSuffered": 0.602,
+     "yellowCards": 0.301,
+     "totalShots": 0.715,
+     "shotsOnTarget": 0.239,
+     "totalGoals": 0.051,
+     "goalAssists": 0.076
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Ton Ripoll",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1159,
+     "foulsCommitted": 1.288,
+     "foulsSuffered": 0.994,
+     "yellowCards": 0.168,
+     "totalShots": 1.086,
+     "shotsOnTarget": 0.243,
+     "totalGoals": 0.029,
+     "goalAssists": 0.218
+    }
+   ],
+   "intensidad_faltas": 0.775,
+   "riesgo_tarjeta": 0.101
   }
  ],
  "jugadores_clave": {
@@ -746,91 +732,91 @@
    "amenaza": [
     {
      "jugador": "Urko Izeta",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 2026,
-     "foulsCommitted": 0.895,
-     "foulsSuffered": 1.25,
-     "yellowCards": 0.158,
-     "totalShots": 2.404,
-     "shotsOnTarget": 1.043,
-     "totalGoals": 0.418,
-     "goalAssists": 0.123
-    },
-    {
-     "jugador": "Antonio Cordero",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2888,
-     "foulsCommitted": 1.011,
-     "foulsSuffered": 1.326,
-     "yellowCards": 0.125,
-     "totalShots": 2.426,
-     "shotsOnTarget": 0.862,
-     "totalGoals": 0.287,
-     "goalAssists": 0.178
-    },
-    {
-     "jugador": "García Pascual",
      "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2360,
-     "foulsCommitted": 1.532,
-     "foulsSuffered": 1.875,
-     "yellowCards": 0.23,
-     "totalShots": 2.336,
-     "shotsOnTarget": 0.853,
-     "totalGoals": 0.153,
-     "goalAssists": 0.164
+     "minutos_ponderados": 2071,
+     "foulsCommitted": 0.906,
+     "foulsSuffered": 1.25,
+     "yellowCards": 0.154,
+     "totalShots": 2.403,
+     "shotsOnTarget": 1.047,
+     "totalGoals": 0.44,
+     "goalAssists": 0.12
+    },
+    {
+     "jugador": "Antonio Cordero",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2935,
+     "foulsCommitted": 1.012,
+     "foulsSuffered": 1.322,
+     "yellowCards": 0.114,
+     "totalShots": 2.535,
+     "shotsOnTarget": 0.893,
+     "totalGoals": 0.3,
+     "goalAssists": 0.176
+    },
+    {
+     "jugador": "Borja Vázquez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 799,
+     "foulsCommitted": 2.682,
+     "foulsSuffered": 2.403,
+     "yellowCards": 0.281,
+     "totalShots": 2.262,
+     "shotsOnTarget": 0.598,
+     "totalGoals": 0.315,
+     "goalAssists": 0.168
     }
    ],
    "provocan_faltas": [
     {
      "jugador": "Borja Vázquez",
-     "pos": "RB",
-     "grupo": "DEF",
+     "pos": "RM",
+     "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 720,
-     "foulsCommitted": 2.617,
-     "foulsSuffered": 2.212,
-     "yellowCards": 0.295,
-     "totalShots": 1.93,
-     "shotsOnTarget": 0.473,
-     "totalGoals": 0.236,
-     "goalAssists": 0.086
+     "minutos_ponderados": 799,
+     "foulsCommitted": 2.682,
+     "foulsSuffered": 2.403,
+     "yellowCards": 0.281,
+     "totalShots": 2.262,
+     "shotsOnTarget": 0.598,
+     "totalGoals": 0.315,
+     "goalAssists": 0.168
     },
     {
      "jugador": "García Pascual",
-     "pos": "CF-R",
+     "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2360,
-     "foulsCommitted": 1.532,
-     "foulsSuffered": 1.875,
-     "yellowCards": 0.23,
-     "totalShots": 2.336,
-     "shotsOnTarget": 0.853,
-     "totalGoals": 0.153,
-     "goalAssists": 0.164
+     "minutos_ponderados": 2412,
+     "foulsCommitted": 1.485,
+     "foulsSuffered": 1.849,
+     "yellowCards": 0.223,
+     "totalShots": 2.391,
+     "shotsOnTarget": 0.89,
+     "totalGoals": 0.18,
+     "goalAssists": 0.159
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Damián Rodríguez",
-     "pos": "CM-R",
-     "grupo": "MED",
+     "jugador": "Manuel Rivera Domínguez",
+     "pos": "CD-L",
+     "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 1354,
-     "foulsCommitted": 1.335,
-     "foulsSuffered": 1.288,
-     "yellowCards": 0.411,
-     "totalShots": 0.595,
-     "shotsOnTarget": 0.13,
-     "totalGoals": 0.026,
-     "goalAssists": 0.063
+     "minutos_ponderados": 476,
+     "foulsCommitted": 0.997,
+     "foulsSuffered": 0.88,
+     "yellowCards": 0.392,
+     "totalShots": 0.356,
+     "shotsOnTarget": 0.066,
+     "totalGoals": 0.017,
+     "goalAssists": 0.022
     },
     {
      "jugador": "Dilan Zárate",
@@ -848,17 +834,17 @@
     },
     {
      "jugador": "Sergio Arribas",
-     "pos": "LB",
-     "grupo": "DEF",
+     "pos": "LM",
+     "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 1789,
-     "foulsCommitted": 1.369,
-     "foulsSuffered": 0.458,
-     "yellowCards": 0.307,
-     "totalShots": 0.589,
-     "shotsOnTarget": 0.197,
-     "totalGoals": 0.039,
-     "goalAssists": 0.069
+     "minutos_ponderados": 1832,
+     "foulsCommitted": 1.431,
+     "foulsSuffered": 0.602,
+     "yellowCards": 0.301,
+     "totalShots": 0.715,
+     "shotsOnTarget": 0.239,
+     "totalGoals": 0.051,
+     "goalAssists": 0.076
     }
    ]
   },
@@ -898,7 +884,7 @@
      "grupo": "MED",
      "banda": "C",
      "minutos_ponderados": 1239,
-     "foulsCommitted": 0.923,
+     "foulsCommitted": 0.924,
      "foulsSuffered": 0.675,
      "yellowCards": 0.157,
      "totalShots": 1.802,
@@ -945,10 +931,10 @@
      "banda": "C",
      "minutos_ponderados": 1155,
      "foulsCommitted": 1.854,
-     "foulsSuffered": 0.687,
+     "foulsSuffered": 0.688,
      "yellowCards": 0.47,
      "totalShots": 1.051,
-     "shotsOnTarget": 0.236,
+     "shotsOnTarget": 0.237,
      "totalGoals": 0.11,
      "goalAssists": 0.013
     },
@@ -972,7 +958,7 @@
      "grupo": "MED",
      "banda": "C",
      "minutos_ponderados": 1016,
-     "foulsCommitted": 1.64,
+     "foulsCommitted": 1.641,
      "foulsSuffered": 1.007,
      "yellowCards": 0.248,
      "totalShots": 1.137,
@@ -984,36 +970,43 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- goles_1a_parte: media 0.9 · ≥1: 57% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 12.2 · ≥8: 89% · ≥10: 74% · ≥12: 54% · ≥14: 35% · ≥16: 19% · ≥18: 10%",
-  "- tiros_visitante: media 12.2 · ≥8: 88% · ≥10: 73% · ≥12: 54% · ≥14: 35% · ≥16: 21% · ≥18: 11%",
-  "- tiros_puerta_local: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
-  "- corners_local: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 47% · ≥6: 32% · ≥7: 19%",
-  "- corners_visitante: media 5.2 · ≥3: 86% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%",
-  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 28%",
-  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
-  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 32% · ≥8: 19%",
-  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
-  "- posesion_local: media 52.1 · ≥42: 92% · ≥47: 77% · ≥52: 53% · ≥57: 28% · ≥62: 11% · ≥67: 3%",
-  "- ambos_marcan: 42%",
-  "- resultado: 1 36% · X 31% · 2 33%"
+  "- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%",
+  "- goles_1a_parte: media 0.8 · ≥1: 57% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 12.2 · ≥8: 89% · ≥10: 74% · ≥12: 55% · ≥14: 35% · ≥16: 20% · ≥18: 10%",
+  "- tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 62% · ≥12: 52% · ≥13: 42% · ≥14: 33%",
+  "- tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 31% · ≥6: 17%",
+  "- corners_local: media 4.8 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 52% · ≥6: 35% · ≥7: 22%",
+  "- corners_visitante: media 5.2 · ≥3: 86% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 28% · ≥8: 17%",
+  "- corners_total: media 10.0 · ≥8: 76% · ≥9: 65% · ≥10: 53% · ≥11: 42% · ≥12: 31% · ≥13: 23%",
+  "- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 70% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
+  "- faltas_total: media 26.4 · ≥22: 83% · ≥24: 71% · ≥26: 56% · ≥28: 41% · ≥30: 27% · ≥32: 16%",
+  "- posesion_local: media 52.3 · ≥42: 92% · ≥47: 78% · ≥52: 54% · ≥57: 29% · ≥62: 11% · ≥67: 3%",
+  "- ambos_marcan: 41%",
+  "- resultado: 1 34% · X 31% · 2 35%"
  ],
  "sanciones": {
   "Cádiz": {
-   "sancionados": [],
+   "sancionados": [
+    {
+     "jugador": "Damián Rodríguez",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.6,
+     "pos": "SUB"
+    }
+   ],
    "apercibidos": [
     {
-     "jugador": "Dilan Zárate",
+     "jugador": "Javier Castro",
      "amarillas": 4,
-     "titularidades": 0.9
+     "titularidades": 1.0
     },
     {
-     "jugador": "Sergio Arribas",
+     "jugador": "Dilan Zárate",
      "amarillas": 4,
      "titularidades": 0.9
     },
@@ -1023,7 +1016,7 @@
      "titularidades": 0.7
     },
     {
-     "jugador": "Damián Rodríguez",
+     "jugador": "Borja Vázquez",
      "amarillas": 4,
      "titularidades": 0.6
     }
@@ -1034,7 +1027,7 @@
     {
      "jugador": "Urri",
      "motivo": "roja (al menos 1 partido)",
-     "titularidades": 0.9,
+     "titularidades": 0.8,
      "pos": "CM-R"
     }
    ],
@@ -1047,28 +1040,33 @@
  "noticias": {
   "Cádiz": [
    {
-    "fecha": "2026-12-05",
-    "titular": "Quique Pina deberá pagar cinco millones por invadir las competencias de Manuel Vizcaíno en el Cádiz",
+    "fecha": "2026-12-09",
+    "titular": "El Cádiz celebró su tradicional comida de Navidad",
     "señales": []
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "De José González a Raúl Martínez: los 10 debutantes más jóvenes de la historia del Cádiz",
+    "fecha": "2026-12-09",
+    "titular": "Christian Septien habla claro: \"Va a haber cambios inmediatos\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "Hallan un migrante escondido en los bajos del autobús del Cádiz en Ceuta",
+    "fecha": "2026-12-09",
+    "titular": "Un 2026 de terror para el Cádiz",
     "señales": []
    },
    {
-    "fecha": "2026-12-02",
-    "titular": "Un gol en la prórroga culmina la remontada del Cádiz en Ceuta",
+    "fecha": "2026-12-09",
+    "titular": "El Sabadell saca más rendimiento a sus goles que el Cádiz",
     "señales": []
    },
    {
-    "fecha": "2026-11-30",
-    "titular": "El Cádiz piensa en Juan Carlos Cordero",
+    "fecha": "2026-12-07",
+    "titular": "Aprobados y suspensos del Cádiz: regalos de Navidad adelantados en Burgos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "4-3: El Burgos firma una remontada de locura ante el Cádiz",
     "señales": []
    }
   ],
@@ -1088,23 +1086,23 @@
     ]
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Aranbarri: \"Nos es casualidad que el Sabadell no haya perdido en casa\"",
+    "fecha": "2026-12-09",
+    "titular": "Gioacchini renueva con el Sabadell hasta 2029",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "Respeto excesivo entre Sabadell y Eibar",
+    "fecha": "2026-12-09",
+    "titular": "El Sabadell renueva a Gioacchini hasta 2029",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "0-0: El Sabadell vuelve a quedarse sin premio",
+    "fecha": "2026-12-09",
+    "titular": "Oficial: Gioacchini renueva con el Sabadell hasta 2029",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "El Sabadell quiere convertir el tropiezo copero en un punto de inflexión",
+    "fecha": "2026-12-09",
+    "titular": "El Sabadell saca más rendimiento a sus goles que el Cádiz",
     "señales": []
    }
   ]
@@ -1112,30 +1110,11 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Cádiz\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,4 (bajo)\n- **Defensa organizada**: tiros que concede 15,2 (muy alto)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 9,6 (muy bajo)\n- **Balón parado**: córners a favor 6,2 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Cádiz ni de Sabadell (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Cádiz ~51 %; tiros esperados Cádiz 11,6 · Sabadell 13,0.\n- Marca primero el Cádiz (45 %): Tendría mucho ganado (el Cádiz gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 34 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Sabadell (42 %): Tendría mucho ganado (el Sabadell gana 6 de cada 10 veces), pero el Cádiz empata o remonta en el 36 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Cádiz: corners_local: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_local: media 11,6 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %\n- Sabadell: corners_visitante: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Cádiz\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 15,4 (muy alto)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 9,6 (muy bajo)\n- **Balón parado**: córners a favor 6,2 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Cádiz ni de Sabadell (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Cádiz ~52 %; tiros esperados Cádiz 11,7 · Sabadell 13,0.\n- Marca primero el Cádiz (43 %): Tendría mucho ganado (el Cádiz gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 35 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Sabadell (44 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 34 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Cádiz: corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 11,7 · ≥9: 75 % · ≥11: 57 % · ≥13: 40 %\n- Sabadell: corners_visitante: media 5,2 · ≥3: 84 % · ≥5: 55 % · ≥7: 29 % | tiros_visitante: media 13,0 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Cádiz": [
-    {
-     "equipo": "Cádiz",
-     "jugador": "Iuri Tabatadze",
-     "pos": "DEL",
-     "importancia": "rotacion",
-     "desde": "2026-12-07",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
-     "motivo": "Lesionado"
-    },
-    {
-     "equipo": "Cádiz",
-     "jugador": "Cristian Gutiérrez",
-     "pos": "DEF",
-     "importancia": "rotacion",
-     "desde": "2026-12-07",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/12/06/el-burgos-busca-una-reaccion-para-seguir-arriba-y-el-cadiz-para-salir-del-descenso/",
-     "motivo": "Lesionado"
-    }
-   ],
+   "Cádiz": [],
    "Sabadell": [
     {
      "equipo": "Sabadell",

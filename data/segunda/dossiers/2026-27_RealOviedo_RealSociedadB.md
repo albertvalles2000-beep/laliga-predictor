@@ -2,23 +2,23 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 54% / 24% / 22% · solo modelo (sin cuotas): 54% / 25% / 21%
-- +2,5: 53% · ambos marcan: 55%
-- Córners esperados [5.136238813220137, 4.928821533817168] · tarjetas [2.616021997001119, 3.012130214692712] · faltas totales 28.98925090712145 · tiros [14.454677873215989, 12.995597608763978]
+- 1X2 final: 55% / 23% / 22% · solo modelo (sin cuotas): 55% / 24% / 21%
+- +2,5: 55% · ambos marcan: 56%
+- Córners esperados [5.375159923412876, 5.001028241473893] · tarjetas [2.6950903490913545, 3.060916378604095] · faltas totales 28.677600822185294 · tiros [14.912052471046675, 12.751850913315948]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Real Oviedo: 07/11 en Cádiz 2-1 G | 14/11 vs Girona 1-2 P | 22/11 en Córdoba 0-3 P | 30/11 vs Celta B 2-2 E | 05/12 en Andorra 0-1 P
 - Real Sociedad B: 09/11 en Sabadell 0-0 E | 14/11 vs Sporting Gijón 2-2 E | 21/11 vs Cádiz 0-3 P | 28/11 en Valladolid 1-3 P | 05/12 vs Leganés 2-0 G
-- Elo [1428.105479051042, 1326.5387570771206] (tendencia [-52.82936809296075, -18.059383219405845]) · posición [12.0, 18.0] · ppg [1.2941176470588236, 0.9411764705882353]
-- Goles a favor/contra (10): [1.5, 1.1] / [2.0, 2.0] · tiros a puerta [5.3, 4.6] · xG 5 [0.9199999999999999, 1.2774999999999999] / contra [2.245, 1.6724999999999999] · eficacia [0.2830188679245283, 0.2391304347826087]
+- Elo [1428.105479051042, 1326.5387570771206] (tendencia [-52.82936809296075, -18.059383219405845]) · posición [13.0, 19.0] · ppg [1.2941176470588236, 0.9411764705882353]
+- Goles a favor/contra (10): [1.5, 1.1] / [2.0, 2.0] · tiros a puerta [5.3, 4.6] · xG 5 [0.8379999999999999, 1.164] / contra [2.024, 1.394] · eficacia [0.2830188679245283, 0.2391304347826087]
 
 ## Qué se juegan
-- {"Real Oviedo": {"puntos_sobre_ascenso_directo": -15.0, "puntos_sobre_playoff": -6.0, "puntos_sobre_descenso": 7.0, "jornadas_restantes": 25.0}, "Real Sociedad B": {"puntos_sobre_ascenso_directo": -21.0, "puntos_sobre_playoff": -12.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 25.0}}
+- {"Real Oviedo": {"puntos_sobre_ascenso_directo": -16.0, "puntos_sobre_playoff": -7.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 25.0}, "Real Sociedad B": {"puntos_sobre_ascenso_directo": -22.0, "puntos_sobre_playoff": -13.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 25.0}}
 ## Calendario y viaje
 - {"Real Oviedo": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 611.0486894835922}, "Real Sociedad B": {"dias_descanso": 7.1875, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 291.1142608268022}} · viaje visitante 312.9878065034014 km
 ## Clima
-- {'temperatura': 11.5, 'lluvia_mm': 0.1, 'viento_kmh': 1.7}
+- {'temperatura': 10.2, 'lluvia_mm': 0.0, 'viento_kmh': 0.5}
 
 ## Estilo (media liga entre paréntesis)
 - Real Oviedo: posesión 53 % (49 %) · pases 425 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 16,0 · despejes 24,1 · faltas 15,4 · concede: tiros 15,8, córners 6,8, centros sin dato
@@ -27,24 +27,24 @@
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Real Oviedo
-- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 13,5 (medio)
+- **Ataque organizado**: posesión 51 % (alto); precisión de pase 82 % (medio); tiros por partido 13,5 (alto)
 - **Defensa organizada**: tiros que concede 14,7 (alto)
 - **Balón parado**: córners a favor 5,4 (alto)
 ### Real Sociedad B
 - **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)
-- **Defensa organizada**: tiros que concede 13,5 (alto)
+- **Defensa organizada**: tiros que concede 13,5 (medio)
 - **Balón parado**: córners a favor 5,0 (medio)
 - _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Real Oviedo ~55 %; tiros esperados Real Oviedo 14,9 · Real Sociedad B 13,1.
+- Arranque: posesión esperada de Real Oviedo ~54 %; tiros esperados Real Oviedo 15,1 · Real Sociedad B 13,0.
 - Marca primero el Oviedo (63 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero la Sanse empata o remonta en el 25 % de los casos. La Sanse aprieta cuando pierde: un 27 % más de peligro.
-- Marca primero la Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 57 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero la Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 58 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Oviedo: corners_local: media 5,3 · ≥3: 84 % · ≥5: 56 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 72 % · ≥14: 57 % · ≥16: 42 %
-- Real Sociedad B: corners_visitante: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %
+- Real Oviedo: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 %
+- Real Sociedad B: corners_visitante: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 13,0 · ≥10: 75 % · ≥12: 58 % · ≥14: 42 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Oviedo': '4-2-3-1', 'Real Sociedad B': '4-4-2'}
 - Real Oviedo: Aarón Escandell (G), Carlos Domínguez (CD-L), Mikel Goti (RM), Samu Rodríguez (LB), David Costas (CD-R), Enzo Pérez Miranda (LM), Youness Lachhab (RM), Alexandru Mihai Isfan (F), Ilyas Chaira (RF), Nacho Vidal (RB), Daniel Villahermosa (CM)
@@ -52,12 +52,16 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Oviedo: Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/)
+- Bajas registradas de Real Oviedo: Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/), Dani Calvo (https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo)
+  · prensa 2026-12-09T18:00 AS: Carlos Fernández: “Estamos dolidos con los resultados, pero veo al equipo trabajar bien” — https://as.com/futbol/segunda/carlos-fernandez-estamos-dolidos-con-los-resultados-pero-veo-al-equipo-trabajar-bien-f202612-n/
+  · prensa 2026-12-09T13:30 Marca: Carlos Fernández se ofrece para resolver problemas a Raúl — https://www.marca.com/futbol/oviedo/2026/12/09/carlos-fernandez-ofrece-resolver-problemas-raul.html
+  · prensa 2026-12-09T11:43 AS: Pablo Sáenz empieza a trabajar de nuevo con el grupo — https://as.com/futbol/segunda/pablo-saenz-empieza-a-trabajar-de-nuevo-con-el-grupo-f202612-n/
+  · prensa 2026-12-08T14:45 AS: La pelea del 9: el Oviedo busca su delantero de garantías — https://as.com/futbol/segunda/la-pelea-del-9-el-oviedo-busca-su-delantero-de-garantias-f202612-n/
 - Bajas registradas de Real Sociedad B: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Real Oviedo · sancionados: ninguno · apercibidos: Samu Rodríguez (4 am.), Enzo Pérez Miranda (4 am.), Daniel Villahermosa (4 am.)
-- Real Sociedad B · sancionados: ninguno · apercibidos: Daniel Díaz (4 am.), Tomás Carbonell (4 am.), Iñaki Rupérez (4 am.), Alex Lebarbier (4 am.), Ibai Aguirre (4 am.)
+- Real Sociedad B · sancionados: ninguno · apercibidos: Daniel Díaz (4 am.), Tomás Carbonell (4 am.), Alex Lebarbier (4 am.), Ibai Aguirre (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Real Sociedad B por banda R: Daniel Díaz 1.6 rec, Lander Astiazarán 1.0 rec  VS  Samu Rodríguez 1.3 com / 0.29 am, Enzo Pérez Miranda 1.4 com / 0.38 am (riesgo tarjeta 1.755)
@@ -72,34 +76,34 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 11% · ≥5: 3% · ≥6: 1%
 - goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 14.5 · ≥10: 87% · ≥12: 74% · ≥14: 56% · ≥16: 38% · ≥18: 24% · ≥20: 13%
-- tiros_visitante: media 13.0 · ≥8: 91% · ≥10: 79% · ≥12: 61% · ≥14: 43% · ≥16: 26% · ≥18: 15%
-- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 19%
-- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 82% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
-- corners_local: media 5.1 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 16%
-- corners_visitante: media 4.9 · ≥2: 94% · ≥3: 84% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 24%
-- corners_total: media 10.1 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 42% · ≥12: 32% · ≥13: 23%
-- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 12% · ≥6: 5%
-- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%
-- faltas_total: media 29.0 · ≥24: 85% · ≥26: 74% · ≥28: 60% · ≥30: 45% · ≥32: 31% · ≥34: 20%
-- posesion_local: media 53.6 · ≥43: 93% · ≥48: 79% · ≥53: 56% · ≥58: 30% · ≥63: 12% · ≥68: 3%
-- ambos_marcan: 55%
-- resultado: 1 54% · X 24% · 2 22%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 14.9 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%
+- tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 25% · ≥18: 13%
+- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 46% · ≥7: 31% · ≥8: 19%
+- tiros_puerta_visitante: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 42% · ≥6: 25% · ≥7: 14%
+- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- corners_visitante: media 5.0 · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25% · ≥8: 15%
+- corners_total: media 10.4 · ≥8: 79% · ≥9: 69% · ≥10: 57% · ≥11: 46% · ≥12: 35% · ≥13: 26%
+- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 28% · ≥5: 14% · ≥6: 6%
+- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%
+- faltas_total: media 28.7 · ≥24: 83% · ≥26: 72% · ≥28: 58% · ≥30: 43% · ≥32: 29% · ≥34: 18%
+- posesion_local: media 52.9 · ≥42: 93% · ≥47: 80% · ≥52: 57% · ≥57: 32% · ≥62: 13% · ≥67: 4%
+- ambos_marcan: 56%
+- resultado: 1 55% · X 23% · 2 22%
 
 ## Cara a cara
 - 2021-10-17 Real Sociedad B 1-1 Real Oviedo | 2022-02-26 Real Oviedo 0-1 Real Sociedad B | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Real Oviedo 2026-12-09 [] Carlos Fernández se ofrece para resolver problemas a Raúl
+- Real Oviedo 2026-12-09 [] Raúl agita el centro del campo del Oviedo en busca de su primera victoria
+- Real Oviedo 2026-12-08 [] La pelea del 9: el Oviedo busca su delantero de garantías
 - Real Oviedo 2026-12-06 [] El oviedismo se harta y encara al equipo tras el tropiezo en Andorra
 - Real Oviedo 2026-12-05 [] 1-0: El Andorra resucita a costa del Oviedo de Raúl
-- Real Oviedo 2026-12-05 [] El Andorra resucita a costa del Oviedo de Raúl
-- Real Oviedo 2026-12-05 [] El Oviedo de Raúl no tiene remedio
-- Real Oviedo 2026-12-04 [] Raúl, preguntado por su futuro antes de Andorra: “Serán ellos los que valoren”
 - Real Sociedad B 2026-12-05 [] El Sanse vuelve a sonreír en Zubieta y mete en apuros al Leganés
 - Real Sociedad B 2026-12-05 [] El Sanse busca la reacción ante un Leganés ‘tocado’
 

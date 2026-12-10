@@ -2,27 +2,27 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 50% / 26% / 24% · solo modelo (sin cuotas): 47% / 28% / 25%
-- +2,5: 44% · ambos marcan: 50%
-- Córners esperados [5.367958129535464, 4.252635690773454] · tarjetas [2.3659319611539957, 2.80719668585743] · faltas totales 26.622219929462446 · tiros [15.749908676110495, 10.225741111621266]
+- 1X2 final: 51% / 24% / 25% · solo modelo (sin cuotas): 49% / 26% / 25%
+- +2,5: 57% · ambos marcan: 59%
+- Córners esperados [5.307795726838913, 4.267279522852496] · tarjetas [2.518214675679322, 2.8455417030989913] · faltas totales 27.514250190578746 · tiros [15.649504456655073, 11.074126492955472]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Valladolid: 08/11 en Sporting Gijón 2-1 G | 14/11 vs Castellón 0-1 P | 22/11 en Celta B 1-1 E | 28/11 vs Real Sociedad B 3-1 G | 06/12 en Girona 0-2 P
-- Tenerife: 02/11 vs Andorra 2-2 E | 15/11 vs Ceuta 2-0 G | 21/11 vs Mallorca 0-0 E | 28/11 en Albacete 0-4 P | 05/12 vs Eldense 1-1 E
-- Elo [1390.8770901812518, 1387.6400662270744] (tendencia [16.131035151045126, -14.524716892115293]) · posición [11.0, 15.0] · ppg [1.2941176470588236, 1.25]
-- Goles a favor/contra (10): [2.0, 1.1] / [1.6, 1.4] · tiros a puerta [6.2, 3.1] · xG 5 [1.4725, 1.0775000000000001] / contra [1.8325, 1.0875] · eficacia [0.3225806451612903, 0.3548387096774194]
+- Tenerife: 15/11 vs Ceuta 2-0 G | 21/11 vs Mallorca 0-0 E | 28/11 en Albacete 0-4 P | 05/12 vs Eldense 1-1 E | 09/12 en Granada 2-0 G
+- Elo [1390.8770901812518, 1418.1364178573447] (tendencia [16.131035151045126, 18.291986704381316]) · posición [12.0, 11.0] · ppg [1.2941176470588236, 1.3529411764705883]
+- Goles a favor/contra (10): [2.0, 1.2] / [1.6, 1.3] · tiros a puerta [6.2, 3.4] · xG 5 [1.31, 1.1139999999999999] / contra [1.65, 0.9800000000000001] · eficacia [0.3225806451612903, 0.35294117647058826]
 
 ## Qué se juegan
-- {"Valladolid": {"puntos_sobre_ascenso_directo": -15.0, "puntos_sobre_playoff": -6.0, "puntos_sobre_descenso": 7.0, "jornadas_restantes": 25.0}, "Tenerife": {"puntos_sobre_ascenso_directo": -17.0, "puntos_sobre_playoff": -8.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 26.0}}
+- {"Valladolid": {"puntos_sobre_ascenso_directo": -16.0, "puntos_sobre_playoff": -7.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 25.0}, "Tenerife": {"puntos_sobre_ascenso_directo": -15.0, "puntos_sobre_playoff": -6.0, "puntos_sobre_descenso": 7.0, "jornadas_restantes": 25.0}}
 ## Calendario y viaje
 - {"Valladolid": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 712.9114514659888}, "Tenerife": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 3337.166126507601}} · viaje visitante 1799.5412888617338 km
 ## Clima
-- {'temperatura': 4.2, 'lluvia_mm': 0.0, 'viento_kmh': 2.8}
+- {'temperatura': 4.0, 'lluvia_mm': 0.0, 'viento_kmh': 2.3}
 
 ## Estilo (media liga entre paréntesis)
 - Valladolid: posesión 48 % (49 %) · pases 390 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 16,0 · despejes 21,3 · faltas 13,2 · concede: tiros 14,6, córners 5,5, centros sin dato
-- Tenerife: posesión 45 % (49 %) · pases 339 · precisión 78 % · centros sin dato · juego directo sin dato · entradas 15,6 · despejes 22,7 · faltas 13,8 · concede: tiros 12,1, córners 4,2, centros sin dato
+- Tenerife: posesión 42 % (49 %) · pases 322 · precisión 78 % · centros sin dato · juego directo sin dato · entradas 14,6 · despejes 24,0 · faltas 14,2 · concede: tiros 13,5, córners 4,4, centros sin dato
 - _ESPN no da esta temporada: centros, intercepciones, juego directo (balón largo). No escribas tesis sobre eso._
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
@@ -31,78 +31,79 @@
 - **Defensa organizada**: tiros que concede 14,1 (alto)
 - **Balón parado**: córners a favor 5,9 (muy alto)
 ### Tenerife
-- **Ataque organizado**: posesión 44 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,2 (muy bajo)
-- **Defensa organizada**: tiros que concede 11,7 (bajo)
-- **Balón parado**: córners a favor 4,9 (medio)
+- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 77 % (bajo); tiros por partido 10,4 (muy bajo)
+- **Defensa organizada**: tiros que concede 12,5 (medio)
+- **Balón parado**: córners a favor 5,0 (medio)
 - _Sin narración jugada a jugada en los últimos partidos de Valladolid ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Valladolid ~56 %; tiros esperados Valladolid 14,5 · Tenerife 10,4.
-- Marca primero el Valladolid (59 %): Tendría mucho ganado (el Valladolid gana 7 de cada 10 veces), pero el Tenerife empata o remonta en el 26 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde: un 22 % más de peligro.
-- Marca primero el Tenerife (33 %): Ni así está hecho: el Valladolid empata o remonta casi la mitad de las veces (51 %). Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. El Valladolid aprieta cuando pierde: un 14 % más de peligro.
-- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Valladolid ~56 %; tiros esperados Valladolid 14,9 · Tenerife 10,8.
+- Marca primero el Valladolid (60 %): Tendría mucho ganado (el Valladolid gana 7 de cada 10 veces), pero el Tenerife empata o remonta en el 29 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde: un 22 % más de peligro.
+- Marca primero el Tenerife (35 %): Ni así está hecho: el Valladolid empata o remonta casi la mitad de las veces (55 %). Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. El Valladolid aprieta cuando pierde: un 14 % más de peligro.
+- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Valladolid: corners_local: media 5,3 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 %
-- Tenerife: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 37 %
+- Valladolid: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %
+- Tenerife: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 59 % · ≥12: 40 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Valladolid': '4-1-3-2', 'Tenerife': '4-4-2'}
 - Valladolid: Julien Ponceau (LM), Álvaro Aceves (G), David Torres (CD-L), Adrián Arnun (CF-R), Víctor Fernández (CM), Iván Alejo (RB), Stanko Juric (SW), Iván Garriel (LB), Miguel Rubio (CD-R), Tai Abed (CF-L), Thiago Ojeda (SW)
-- Tenerife: David Rodríguez Ramos (LB), Anthony Landázuri (CD-L), Dani Martín (G), Nacho Gil (LM), Fabricio (CM-L), Christian Gomis (CF-R), César Álvarez (RB), Jesús Álvarez (CM-L), Neal Viereck (CD-R), Juanjo (CM-R), Jorge Moreno (CD-R)
+- Tenerife: Anthony Landázuri (CD), Dani Martín (G), Nacho Gil (CF-L), Enric Gallego (CF-L), César Álvarez (RM), Fabricio (CM-L), Christian Gomis (CF-R), Juanjo (CM-R), Jorge Moreno (CD-R), Jesús Álvarez (CM-L), Gerard Valentín (CF-R)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Valladolid: ninguna
-- Bajas registradas de Tenerife: Enric Gallego (https://radiomarcatenerife.com/2026/12/enric-gallego-ve-la-quinta-amarilla-le-expulsan-tras-ser-sustituido-y-se-perdera-al-menos-las-visitas-a-granada-y-valladolid/)
+- Bajas registradas de Tenerife: David Rodríguez Ramos (https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/)
+  · prensa 2026-12-09T22:44 AS: Pacheta: “Estoy dolido, me duelen muchas cosas de las que se oyen” — https://as.com/futbol/segunda/pacheta-estoy-dolido-me-duelen-muchas-cosas-de-las-que-se-oyen-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
-- Valladolid · sancionados: ninguno · apercibidos: Julien Ponceau (4 am.)
-- Tenerife · sancionados: Enric Gallego (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: David Rodríguez Ramos (4 am.)
+- Valladolid · sancionados: ninguno · apercibidos: Julien Ponceau (4 am.), Yeray Cabanzón (4 am.)
+- Tenerife · sancionados: David Rodríguez Ramos (ciclo de amarillas (5.ª), titular 100% de los últimos 10) · apercibidos: Enric Gallego (4 am.), Jesús Álvarez (4 am.), Jorge Moreno (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Tenerife por banda L: Nacho Gil 2.9 rec  VS  Iván Alejo 2.1 com / 0.41 am (riesgo tarjeta 1.209)
-- Atacan Valladolid por banda L: Julien Ponceau 1.1 rec  VS  César Álvarez 0.7 com / 0.15 am (riesgo tarjeta 0.165)
+- Atacan Tenerife por banda R: César Álvarez 0.9 rec  VS  Julien Ponceau 1.3 com / 0.27 am, Iván Garriel 1.1 com / 0.27 am (riesgo tarjeta 0.49)
+- Atacan Valladolid por banda L: Julien Ponceau 1.1 rec  VS  César Álvarez 0.9 com / 0.15 am (riesgo tarjeta 0.163)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
 - Valladolid · amenaza: Tai Abed (3.0 tiros/90, 0.29 goles/90), Víctor Fernández (2.4 tiros/90, 0.22 goles/90), Adrián Arnun (1.7 tiros/90, 0.36 goles/90) · provocan faltas: Iván Alejo (2.3 faltas recibidas/90), Víctor Fernández (2.2 faltas recibidas/90) · tarjetas: Iván Alejo (0.41 amarillas/90), Thiago Ojeda (0.40 amarillas/90), Iván Garriel (0.27 amarillas/90)
-- Tenerife · amenaza: Christian Gomis (1.7 tiros/90, 0.27 goles/90), Nacho Gil (1.3 tiros/90, 0.13 goles/90), Fabricio (1.1 tiros/90, 0.10 goles/90) · provocan faltas: Nacho Gil (2.9 faltas recibidas/90), Christian Gomis (1.6 faltas recibidas/90) · tarjetas: David Rodríguez Ramos (0.33 amarillas/90), Fabricio (0.29 amarillas/90), Jesús Álvarez (0.28 amarillas/90)
+- Tenerife · amenaza: Enric Gallego (2.6 tiros/90, 0.39 goles/90), Christian Gomis (1.8 tiros/90, 0.26 goles/90), Nacho Gil (1.4 tiros/90, 0.16 goles/90) · provocan faltas: Nacho Gil (3.0 faltas recibidas/90), Gerard Valentín (1.8 faltas recibidas/90) · tarjetas: Enric Gallego (0.35 amarillas/90), Gerard Valentín (0.33 amarillas/90), Jesús Álvarez (0.32 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
-- goles_1a_parte: media 1.0 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 15.7 · ≥11: 87% · ≥13: 75% · ≥15: 58% · ≥17: 41% · ≥19: 26% · ≥21: 15%
-- tiros_visitante: media 10.2 · ≥8: 76% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 25%
-- tiros_puerta_local: media 5.3 · ≥3: 90% · ≥4: 77% · ≥5: 61% · ≥6: 43% · ≥7: 28% · ≥8: 16%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%
-- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- goles_local: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.9 · ≥1: 94% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.6 · ≥11: 87% · ≥13: 74% · ≥15: 57% · ≥17: 40% · ≥19: 26% · ≥21: 15%
+- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 33% · ≥14: 25%
+- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%
+- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
+- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
 - corners_visitante: media 4.3 · ≥2: 91% · ≥3: 77% · ≥4: 60% · ≥5: 42% · ≥6: 27% · ≥7: 16%
-- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 37% · ≥12: 27%
-- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
-- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
-- faltas_total: media 26.6 · ≥22: 84% · ≥24: 72% · ≥26: 57% · ≥28: 42% · ≥30: 28% · ≥32: 17%
-- posesion_local: media 55.8 · ≥45: 93% · ≥50: 80% · ≥55: 57% · ≥60: 31% · ≥65: 13% · ≥70: 4%
-- ambos_marcan: 50%
-- resultado: 1 50% · X 26% · 2 24%
+- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%
+- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%
+- posesion_local: media 54.4 · ≥44: 92% · ≥49: 78% · ≥54: 55% · ≥59: 30% · ≥64: 12% · ≥69: 3%
+- ambos_marcan: 59%
+- resultado: 1 51% · X 24% · 2 25%
 
 ## Cara a cara
 - 2021-09-12 Valladolid 0-2 Tenerife | 2022-03-05 Tenerife 1-4 Valladolid | 2023-11-04 Valladolid 2-0 Tenerife | 2024-06-02 Tenerife 2-1 Valladolid | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Valladolid 2026-12-09 [] Balboa y Lachuer, listos para salir del Real Valladolid
+- Valladolid 2026-12-08 [] Temed a la niebla, en la vuelta al trabajo del Real Valladolid
+- Valladolid 2026-12-07 [] Aprobados y suspensos del Real Valladolid: ni controlado, ni igualado... ni pequeños detalles
 - Valladolid 2026-12-06 [] El Girona vence al Valladolid en un partido sólido
 - Valladolid 2026-12-06 [] 2-0: El Girona vence al Valladolid en un partido sólido
-- Valladolid 2026-12-06 [] El Girona recibe al Valladolid para hacer borrón y cuenta nueva
-- Valladolid 2026-12-05 [] Montilivi sigue siendo territorio vedado para el Real Valladolid
-- Valladolid 2026-12-02 [] Juanje clasifica en la prórroga al Zamora en el duelo regional a costa del Pucela
-- Tenerife 2026-12-06 [] Lax Franco enfada al Tenerife
-- Tenerife 2026-12-06 [] El árbitro denuncia el lanzamiento de una botella en el Tenerife - Eldense
-- Tenerife 2026-12-05 [] 1-1: Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos
-- Tenerife 2026-12-05 [] Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos
-- Tenerife 2026-12-05 [] Manso: “¿La Copa contra el Tenerife? Es un sorteo, no se puede hacer gran cosa"
+- Tenerife 2026-12-09 [] 0-2: El Tenerife rompe la racha positiva del Granada
+- Tenerife 2026-12-09 [] El Tenerife rompe la racha positiva del Granada
+- Tenerife 2026-12-09 [] Aprobados y suspensos del Granada: el Tenerife neutraliza la Pachetamicina
+- Tenerife 2026-12-09 [] El Tenerife rompe la racha
+- Tenerife 2026-12-08 [] El Atlético pone su fortín a prueba ante el Tenerife
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.
