@@ -268,5 +268,14 @@
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
     "motivo": "Lesión de larga duración"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Rodrygo",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html",
+    "motivo": "Lesión de larga duración; sigue en recuperación"
   }
 ]

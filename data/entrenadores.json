@@ -132,10 +132,10 @@
   "club": "Unión Deportiva Las Palmas"
  },
  "Leganés": {
-  "entrenador": "Carlos Martínez Fernández",
-  "desde": null,
-  "qid": "Q9196665",
-  "club": "CD Leganés B"
+  "entrenador": "Rubén Albés",
+  "desde": "2026-07-01",
+  "qid": "Q856119",
+  "club": "Club Deportivo Leganés"
  },
  "Levante": {
   "entrenador": "Luís Castro",
@@ -150,10 +150,10 @@
   "club": "Real Club Deportivo Mallorca"
  },
  "Málaga": {
-  "entrenador": "Juan Francisco Funes Arjona",
-  "desde": "2025-11-01",
-  "qid": "Q8857",
-  "club": "Málaga Club de Fútbol"
+  "entrenador": "Josep Clotet Ruiz",
+  "desde": null,
+  "qid": "Q780509",
+  "club": "Atlético Malagueño"
  },
  "Osasuna": {
   "entrenador": "Jagoba Arrasate",
