@@ -1465,6 +1465,74 @@ CSS += """
   .fxs > .fx .tm { grid-area: tm; padding: 6px; font-size: 18px; } .fxs > .fx .tm .live { display: inline; margin-left: 8px; }
   .fxs > .fx .tq.h { grid-area: h; } .fxs > .fx .tq.a { grid-area: a; } .fxs > .fx .mid { grid-area: m; justify-self: center; width: min(240px, 100%); }
   .fxs > .fx .nm b { font-size: 18px; } .fxs > .fx .tq > .cr { width: 36px; height: 36px; } }
+/* Bocetos del repaso (9/12/2026, todo en A) */
+/* Temporada · Cómo puede acabar la liga: barras de puntos */
+.box.cpls { padding: 12px 16px 8px; }
+.cpl-k { display: flex; justify-content: center; gap: 18px; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+.cpl-k i { display: inline-block; width: 14px; height: 9px; margin-right: 5px; }
+.cpl-k .k1, .cpb i.a { background: var(--navy); } .cpl-k .k2, .cpb i.f { background: repeating-linear-gradient(-45deg, #7fa3c6 0 3px, #c4d6e7 3px 6px); }
+.cpl { display: grid; grid-template-columns: 22px 22px 170px minmax(0, 1fr) 230px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.cpl:last-child { border-bottom: 0; } .cpl:hover { background: #f5f8fb; }
+.cpl .n { font: 700 12.5px var(--display); color: var(--muted); text-align: right; }
+.cpl > b { font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cpb { position: relative; height: 14px; background: #eef2f6; margin-right: 34px; }
+.cpb i { position: absolute; top: 0; bottom: 0; } .cpb i.a { left: 0; }
+.cpb em { position: absolute; top: -1px; margin-left: 6px; font: 700 13px/16px var(--display); font-style: normal; color: var(--navy); }
+.chs { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
+.ch { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .04em; padding: 3px 7px; white-space: nowrap; }
+.ch.c { background: #f0b23e; color: #12263a; } .ch.t { background: #dcebf8; color: #1d4f80; } .ch.d { background: #fbe3e1; color: #8c2219; }
+@media (prefers-reduced-motion: no-preference) {
+  .cpls.mv-on .cpb i.a { animation: cp-crece .9s cubic-bezier(.3,.8,.3,1) backwards; animation-delay: calc(var(--i, 0) * 30ms + 100ms); transform-origin: left; }
+  .cpls.mv-on .cpb i.f { animation: cp-crece .7s cubic-bezier(.3,.8,.3,1) backwards; animation-delay: calc(var(--i, 0) * 30ms + 650ms); transform-origin: left; }
+  .cpls.mv-on .cpb em { animation: mv-up .4s ease backwards; animation-delay: calc(var(--i, 0) * 30ms + 1000ms); } }
+@keyframes cp-crece { from { transform: scaleX(0); } }
+@media (max-width: 960px) { .cpl { grid-template-columns: 20px 22px 120px minmax(0, 1fr); } .cpl .chs { grid-column: 3 / -1; justify-content: flex-start; } }
+@media (max-width: 560px) { .cpl { grid-template-columns: 20px 22px minmax(0, 1fr); } .cpl .cpb { grid-column: 1 / -1; } .cpl .chs { grid-column: 1 / -1; } }
+/* Temporada · Goles y forma: el primero en grande */
+.tgrid.gls { align-items: start; }
+.box.gl { padding: 0; overflow: hidden; }
+.box.gl h4 { margin: 0; background: var(--navy); color: #fff; font: 400 17px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em;
+  padding: 10px 14px 9px; border-bottom: 4px solid #f0b23e; }
+.box.gl.mal h4 { border-bottom-color: #e0574a; }
+.box.gl h4 small { display: block; font: 500 12px var(--body); color: #b9c7d4; text-transform: none; letter-spacing: 0; margin-top: 3px; }
+.gl-1 { display: flex; align-items: center; gap: 12px; padding: 14px; background: linear-gradient(135deg, #fff5e0, #fff); border-bottom: 1px solid var(--line);
+  color: inherit; text-decoration: none; transition: background-color .15s; }
+.box.gl.mal .gl-1 { background: linear-gradient(135deg, #fdeceb, #fff); }
+.gl-1 .cr { transition: transform .2s; } .gl-1:hover .cr { transform: scale(1.08); }
+.gl-1 b { display: block; font: 700 15px var(--display); color: var(--navy); } .gl-1 em { display: block; font: 400 40px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--navy); }
+.box.gl ol { list-style: none; margin: 0; padding: 4px 0 8px; }
+.box.gl li { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 5px 14px; font-size: 13.5px; border-bottom: 1px solid #edf0f3; }
+.box.gl li:last-child { border-bottom: 0; } .box.gl li .n { color: var(--muted); font-size: 12px; }
+.box.gl li b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .box.gl li em { font: 700 15px var(--display); font-style: normal; color: var(--navy); }
+/* Jornada · Pichichi y Asistencias: el líder en grande */
+.ld1 .ld-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 14px; color: #fff; text-decoration: none;
+  background: linear-gradient(135deg, #12263a, #1f3e5c); transition: filter .15s; }
+.ld1 .ld-top:hover { filter: brightness(1.12); }
+.ld1 .ld-cr { width: 58px; height: 58px; display: grid; place-items: center; background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #f0b23e; }
+.ld1 .ld-n b { display: block; font: 400 20px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+.ld1 .ld-n small { font-size: 12.5px; color: #c9d6e2; }
+.ld1 .ld-v { font: 400 42px/1 var(--titular, "Anton", sans-serif); color: #f0b23e; text-align: right; }
+.ld1 .ld-v small { display: block; font: 700 10.5px var(--display); letter-spacing: .1em; color: #c9d6e2; text-transform: uppercase; margin-top: 2px; }
+/* Ficha · Claves en números: anillos */
+.claves .rgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 6px 0 14px; }
+.rg { position: relative; display: grid; justify-items: center; text-align: center; gap: 6px; }
+.rg svg { width: 88px; height: 88px; transform: rotate(-90deg); } .rg circle { fill: none; stroke-width: 9; }
+.rg .bg { stroke: #e6ebf0; } .rg .fg { stroke: var(--navy); stroke-dasharray: var(--L); stroke-dashoffset: var(--o); }
+.rg b { position: absolute; top: 27px; left: 0; right: 0; font: 400 27px/1 var(--titular, "Anton", sans-serif); color: var(--navy); } .rg b small { font-size: 14px; }
+.rg > span { font: 700 11.5px/1.25 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.claves .xg { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.xg-k { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.xg-r { display: grid; grid-template-columns: 26px 110px minmax(0, 1fr) 36px; align-items: center; gap: 8px; }
+.xg-r b { font: 700 14px var(--display); color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xg-b { position: relative; height: 12px; background: #eef2f6; } .xg-b i { position: absolute; left: 0; top: 0; bottom: 0; box-shadow: inset 0 0 0 1px rgba(18,38,58,.15); }
+.xg-r em { font: 400 20px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--navy); text-align: right; }
+.claves .pb-foot.mk { border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .rg .fg { animation: rg-llena 1.2s cubic-bezier(.3,.8,.3,1) backwards .25s; }
+  .rg:nth-child(2) .fg { animation-delay: .35s; } .rg:nth-child(3) .fg { animation-delay: .45s; } .rg:nth-child(4) .fg { animation-delay: .55s; }
+  .xg-b i { animation: cp-crece 1s cubic-bezier(.3,.8,.3,1) backwards .5s; transform-origin: left; } }
+@keyframes rg-llena { from { stroke-dashoffset: var(--L); } }
+@media (max-width: 560px) { .claves .rgs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; } .xg-r { grid-template-columns: 26px 90px minmax(0, 1fr) 34px; } }
 """
 
 VST_PITCH = ("<svg class='vst-pitch' viewBox='0 0 420 240' aria-hidden='true'><g fill='none' stroke='currentColor' stroke-width='2'>"
@@ -2128,14 +2196,28 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
              ("Marcan los dos", pct(g('BTTS', 'sí'))), ("Más de 9,5 córners", pct(g('C_TOT9.5', 'más'))),
              ("Más de 4,5 tarjetas", pct(g('T_TOT4.5', 'más')))]
     t_html = "".join(f"<div><span>{lab}</span><b>{v}</b></div>" for lab, v in tiles)
+    if not bar:   # «Claves en números» de la ficha (opción A de los bocetos del 9/12/2026): anillos y goles esperados en barras
+        L = 2 * np.pi * 38
+        def anillo(lab, v):
+            if v is None or v != v:
+                return ""
+            return (f"<div class='rg' title='{lab}: {pct(v)}'><svg viewBox='0 0 92 92' aria-hidden='true'><circle cx='46' cy='46' r='38' class='bg'/>"
+                    f"<circle cx='46' cy='46' r='38' class='fg' style='--L:{L:.1f};--o:{L * (1 - float(v)):.1f}'/></svg>"
+                    f"<b>{100 * float(v):.0f}<small>%</small></b><span>{lab}</span></div>")
+        rgs = "".join(anillo(lab, v) for lab, v in (("Más de 2,5 goles", g('TOT2.5', 'más')), ("Marcan los dos", g('BTTS', 'sí')),
+                                                     ("Más de 9,5 córners", g('C_TOT9.5', 'más')), ("Más de 4,5 tarjetas", g('T_TOT4.5', 'más'))))
+        mx = max(2.0, float(lh), float(la)) * 1.25
+        xg = "".join(f"<div class='xg-r'>{crests.img(t, 24)}<b>{e(t)}</b><span class='xg-b'><i style='width:{100 * float(v) / mx:.0f}%;background:{crests.color(t)}'></i></span>"
+                     f"<em>{f'{float(v):.1f}'.replace('.', ',')}</em></div>" for t, v in ((home, lh), (away, la)))
+        t_html = f"<div class='rgs'>{rgs}</div><div class='xg'><span class='xg-k'>Goles esperados</span>{xg}</div>"
     sc = " · ".join(f"<b>{e(x)}</b> {pct(v)}" for x, v in scores)
     pick = ""
     if top is not None and not config.SEGUNDA:
         pick = (f"<div class='pb-pick'><span>Lo más seguro en este partido</span><b>{e(_sel_label(top.market, top.outcome))}</b>"
                 f"<em>{nivel_p(top.prob)}</em></div>")
     return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
-<div class="pb-tiles">{t_html}</div>
-<div class="pb-foot"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
+{f'<div class="pb-tiles">{t_html}</div>' if bar else t_html}
+<div class="pb-foot{'' if bar else ' mk'}"><span>Marcadores más probables: {sc}</span><span>{e(odds)}</span></div>{pick}</div>"""
 
 
 def match_banner(home: str, away: str, center: str, sub: str = "") -> str:
@@ -2543,9 +2625,13 @@ def leaders_html(matches: pd.DataFrame) -> str:
             g = g[g.v > 0].head(5)
             if g.empty:
                 return ""
+            filas = list(g.iterrows())
+            pid0, x0 = filas[0]   # opción A de los bocetos del 9/12/2026: el líder en grande, en bloque azul
+            lider = (f"<a class='ld-top' href='#j/{_pid(pid0)}' aria-label='{e(x0.player)}, {int(x0.v)} {unit}'><span class='ld-cr'>{crests.img(x0.team, 50)}</span>"
+                     f"<span class='ld-n'><b>{e(x0.player)}</b><small>{e(x0.team)}</small></span><span class='ld-v'>{int(x0.v)}<small>{unit}</small></span></a>")
             li = "".join(f"<li><span class='n'>{i}</span>{crests.img(x.team, 16)}<a class='pl' href='#j/{_pid(pid)}'>{e(x.player)}</a><em>{int(x.v)}</em></li>"
-                         for i, (pid, x) in enumerate(g.iterrows(), 1))
-            return (f"<div class='box ldr'><h4>{title}<span>{unit}</span></h4><ol>{li}</ol>"
+                         for i, (pid, x) in enumerate(filas[1:], 2))
+            return (f"<div class='box ldr ld1'><h4>{title}<span>{unit}</span></h4>{lider}<ol>{li}</ol>"
                     f"<a class='ldr-more' href='#v-estadisticas'>Todas las estadísticas →</a></div>")
         out += top("totalGoals", "Pichichi", "goles") + top("goalAssists", "Asistencias", "asist.")
     except Exception:
@@ -3214,18 +3300,35 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
     # 1. proyección
     if sim is not None and not sim.empty:
         S = sim.sort_values("puntos_esperados", ascending=False)
-        def cell(v, kind):
-            a = min(1.0, float(v))
-            return (f"<td class='pc {kind}{' lt' if a < {'c': 0.65, 'd': 0.78}.get(kind, 0.45) else ''}' style='--a:{a:.2f}'>{'' if v < 0.005 else (f'{100 * v:.0f}%' if v < 0.995 else '✓')}</td>")
-        rows = "".join(f"<tr><td class='n'>{i}</td><td class='tn'>{crests.img(r.equipo, 18)}<span>{e(r.equipo)}</span></td><td>{r.puntos_actuales}</td>"
-                       f"<td><b>{r.puntos_esperados:.0f}</b></td>{cell(r.campeon, 'c')}{cell(r.zona1, 't')}{cell(r.descenso, 'd')}</tr>"
-                       for i, r in enumerate(S.itertuples(), 1))
-        top_lab = "Ascenso directo" if config.SEGUNDA else "Top 4"
+        # opción A de los bocetos del 9/12/2026: cada equipo, una barra con lo que tiene (oscuro) y lo que sumaría de media
+        # (rayado), y etiquetas solo con lo que se juega
+        top_lab = "Asciende" if config.SEGUNDA else "Top 4"
+        tope = max(10, int(np.ceil(float(S.puntos_esperados.max()) / 10.0)) * 10)
+        def pc_(v):
+            return "más del 99 %" if v >= 0.995 else ("menos del 1 %" if v < 0.01 else f"{100 * v:.0f} %")
+        def chips(r):
+            c, t4, de = float(r.campeon), float(r.zona1), float(r.descenso)
+            out_ = ""
+            if c >= 0.005:
+                out_ += f"<span class='ch c'>Campeón {pc_(c)}</span>"
+            elif t4 >= 0.005:
+                out_ += f"<span class='ch t'>{top_lab} {pc_(t4)}</span>"
+            if de >= 0.005:
+                out_ += f"<span class='ch d'>Desciende {pc_(de)}</span>"
+            return out_
+        rows = ""
+        for i, r in enumerate(S.itertuples(), 1):
+            a_ = 100 * float(r.puntos_actuales) / tope
+            f_ = 100 * float(r.puntos_esperados) / tope
+            rows += (f"<div class='cpl' title='{e(r.equipo)}: {int(r.puntos_actuales)} puntos ahora; {r.puntos_esperados:.0f} al final, de media'>"
+                     f"<span class='n'>{i}</span>{crests.img(r.equipo, 20)}<b>{e(r.equipo)}</b>"
+                     f"<span class='cpb'><i class='a' style='width:{a_:.1f}%'></i><i class='f' style='left:{a_:.1f}%;width:{max(0.0, f_ - a_):.1f}%'></i>"
+                     f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></div>")
         out.append(f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>
-<p class="lead2">Jugamos el resto del calendario 10.000 veces con las probabilidades de cada partido. «Puntos al final» es la media; las
-columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue campeón, {"logró una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedó entre los cuatro primeros"} o descendió.</p>
-<div class="tbl-wrap"><table class="proj"><thead><tr><th>#</th><th class="l">Equipo</th><th>Puntos ahora</th><th>Puntos al final</th><th>Campeón</th><th>{top_lab}</th><th>Descenso</th></tr></thead>
-<tbody>{rows}</tbody></table></div></section>""")
+<p class="lead2">Jugamos el resto del calendario 10.000 veces con las probabilidades de cada partido. Cada barra va de 0 a {tope} puntos: lo oscuro
+es lo que tiene cada equipo y lo rayado, lo que sumaría de media; la cifra son los puntos al final. Las etiquetas dicen en qué porcentaje de esas
+temporadas simuladas fue campeón, {"logró una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedó entre los cuatro primeros"} o descendió, y solo salen cuando hay algo en juego.</p>
+<div class="box cpls"><div class="cpl-k"><span><i class="k1"></i>Puntos ahora</span><span><i class="k2"></i>Lo que sumaría</span></div>{rows}</div></section>""")
     # 2. evolución de puntos
     if not p.empty:
         pts = {}
@@ -3253,13 +3356,17 @@ columnas dicen en qué porcentaje de esas temporadas simuladas cada equipo fue c
         form = {t: sum(v[-5:]) for t, v in pts.items()}
         hot = sorted(form, key=lambda t: -form[t])[:6]
         cold = sorted(form, key=lambda t: form[t])[:6]
-        def lst(title, ts, val, fmt):
-            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 16)}<b>{e(t)}</b><em>{fmt(val(t))}</em></li>" for i, t in enumerate(ts, 1))
-            return f"<div class='box ldr'><h4>{title}</h4><ol>{li}</ol></div>"
+        def lst(title, ts, val, fmt, sub="", mal=False):   # opción A de los bocetos del 9/12/2026: el primero en grande
+            if not ts:
+                return ""
+            t0 = ts[0]
+            li = "".join(f"<li><span class='n'>{i}</span>{crests.img(t, 18)}<b>{e(t)}</b><em>{fmt(val(t))}</em></li>" for i, t in enumerate(ts[1:], 2))
+            return (f"<div class='box gl{' mal' if mal else ''}'><h4>{title}<small>{sub}</small></h4>"
+                    f"<a class='gl-1' href='#{crests.tslug(t0)}'>{crests.img(t0, 64)}<span><b>{e(t0)}</b><em>{fmt(val(t0))}</em></span></a><ol>{li}</ol></div>")
         one = lambda v: f"{v:.1f}".replace(".", ",")
         out.append(f"""<section><div class="sub-h"><h2>Goles y forma</h2></div>
-<div class="tgrid">{lst('Más goleadores (por partido)', att, lambda t: gf[t] / pj[t], one)}{lst('Menos goleados (por partido)', dfn, lambda t: ga[t] / pj[t], one)}
-{lst('En forma (puntos en los últimos 5)', hot, lambda t: form[t], str)}{lst('En crisis (puntos en los últimos 5)', cold, lambda t: form[t], str)}</div></section>""")
+<div class="tgrid gls">{lst('Más goleadores', att, lambda t: gf[t] / pj[t], one, 'goles por partido')}{lst('Menos goleados', dfn, lambda t: ga[t] / pj[t], one, 'goles en contra por partido')}
+{lst('En forma', hot, lambda t: form[t], str, 'puntos en los últimos 5')}{lst('En crisis', cold, lambda t: form[t], str, 'puntos en los últimos 5', True)}</div></section>""")
     # archivo de «Así fue la jornada»: un bloque de tarjetas por jornada cerrada, las más recientes a la vista y el resto plegado
     from . import jornada_resumen
     res = []

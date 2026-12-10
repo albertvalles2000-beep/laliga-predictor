@@ -323,11 +323,11 @@ CSS_MOV = """
 JS_MOV = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // contenedores cuyos hijos entran uno detrás de otro
-  const GR = '.fxs, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .jp-es, .tbs, tbody, ' +
-             '.apks, .en-ps, .en-tr, .ldr > ol, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
+  const GR = '.fxs, .tz-row, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .jp-es, .tbs, tbody, ' +
+             '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
              '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
   // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)
-  const CN = '.vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
+  const CN = '.gl-1 em, .ld-v, .rg b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
   const NUM = /^(\\s*)(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4}(?:,\\d{1,2})?)(\\s?(?:%|º|\\.º)?\\s*)$/;
   const visto = el => el.getClientRects().length > 0;
   const enPantalla = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
