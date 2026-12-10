@@ -441,7 +441,11 @@ def historias_html(r, hour: str = "") -> str:
             f"<div class='fe-st-ph'><div class='fe-st-bar'>{'<i><u></u></i>' * len(S)}</div>"
             f"<button type='button' class='fe-st-x' aria-label='Cerrar las historias'>×</button>{cards}"
             "<div class='fe-st-tap'><button type='button' aria-label='Anterior'></button><button type='button' aria-label='Siguiente'></button></div>"
-            "</div></div>")
+            "</div>"
+            # 10/12/2026: «en las historias de la previa también tiene que haber flechitas» (fuera de la tarjeta en el
+            # ordenador, abajo en el móvil)
+            "<button type='button' class='fe-st-fl' data-d='-1' aria-label='Historia anterior'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>"
+            "<button type='button' class='fe-st-fl' data-d='1' aria-label='Historia siguiente'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></div>")
 
 
 def previa_extra_html(r, hour: str = "") -> str:
@@ -623,12 +627,20 @@ html.fe-st-on, html.fe-st-on body { overflow: hidden; }
 .fe-st-tap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 2fr; z-index: 2; }
 .fe-st-tap button { background: none; border: 0; cursor: pointer; }
 .fe-st-tap button:focus-visible { outline-offset: -6px; }
-@media (hover: hover) {   /* con ratón: una flecha a cada lado al pasar por encima */
-  .fe-st-tap button { position: relative; }
-  .fe-st-tap button::after { content: '‹'; position: absolute; top: 50%; left: 12px; transform: translateY(-50%); font: 400 38px/1 var(--display); color: transparent; transition: color .2s; }
-  .fe-st-tap button + button::after { content: '›'; left: auto; right: 12px; }
-  .fe-st-tap button:hover::after { color: rgba(255,255,255,.8); }
+/* flechas a la vista (10/12/2026), como las de «El dato»: a los lados de la tarjeta en el ordenador y abajo en el móvil */
+.fe-st-fl { position: absolute; z-index: 6; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(255,255,255,.45); background: rgba(18,38,58,.55); cursor: pointer; transition: background-color .2s, border-color .2s, transform .2s, opacity .2s; }
+.fe-st-fl svg { width: 24px; height: 24px; fill: none; stroke: #f0b23e; stroke-width: 2.6; stroke-linecap: square; }
+.fe-st-fl[data-d="-1"] { left: calc(50% - 210px - 68px); } .fe-st-fl[data-d="1"] { right: calc(50% - 210px - 68px); }
+.fe-st-fl:hover:not(:disabled) { background: rgba(255,255,255,.14); border-color: #f0b23e; transform: scale(1.08); }
+.fe-st-fl:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+.fe-st-fl:disabled { opacity: .3; cursor: default; }
+@media (max-width: 560px) {
+  .fe-st-fl { top: auto; margin-top: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; background: rgba(18,38,58,.8); }
+  .fe-st-fl[data-d="-1"] { left: 16px; } .fe-st-fl[data-d="1"] { right: 16px; }
+  .fe-st-s { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (prefers-reduced-motion: reduce) { .fe-st-fl { transition: none; } }
 a.fe-st-a { position: relative; z-index: 4; color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s, transform .2s; }
 a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
 .fe-st-duo a.fe-st-a { display: block; } .fe-st-duo a.fe-st-a:hover { background: none; box-shadow: none; transform: scale(1.08); }
@@ -771,7 +783,10 @@ JS = r"""<script>
       bars.forEach((b, i) => { b.className = i < k ? 'done' : ''; b.style.setProperty('--dur', DUR + 'ms'); void b.offsetWidth;
                                if (i === k) b.className = RM ? 'done' : 'now'; });
       if (!RM && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
+      fl.forEach(b => { b.disabled = +b.dataset.d < 0 ? k === 0 : k === S.length - 1; });
     }
+    const fl = [...ov.querySelectorAll('.fe-st-fl')];
+    fl.forEach(b => { b.onclick = () => ve(k + +b.dataset.d); });
     function cierra() {
       clearTimeout(tm); ov.hidden = true; document.documentElement.classList.remove('fe-st-on');
       document.removeEventListener('keydown', tecla, true); abierta = null; btn.focus({preventScroll: true});
