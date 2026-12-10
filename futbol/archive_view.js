@@ -107,8 +107,8 @@
       ${m.v ? `<a class="vcard vc-ar" href="${esc(m.v[0])}" target="_blank" rel="noopener"><span class="vc-ph"></span>
         <span class="vc-mk"><em>${esc(H)}</em><b>${m.s[0] ?? "–"}<i></i>${m.s[1] ?? "–"}</b><em>${esc(A)}</em></span>
         <span class="vc-pl"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg></span>
-        <span class="vc-tt"><small>${m.v[1] ? "Vídeo oficial · LaLiga" : "Búsqueda en el canal oficial · LaLiga"}</small><b>${m.v[1] ? "Ver el resumen" : "Buscar el resumen"}</b></span>
-        <span class="vc-yt">YouTube <svg class="vc-sal" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg></span></a>` : ""}</div>`;
+        <span class="vc-tt"><small>${m.v[1] ? "Vídeo oficial" : "Canal oficial"}<span class="vc-cn"> · LaLiga</span></small><b>${m.v[1] ? "Ver el resumen" : "Buscar el resumen"}</b></span>
+        <span class="vc-yt"><span class="vc-ytn">YouTube</span> <svg class="vc-sal" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg></span></a>` : ""}</div>`;
     el.innerHTML = `${head}
       <div class="dgrid"><div class="dcol">
         <div class="panel"><h3>Cómo esperábamos el partido y cómo fue</h3>
