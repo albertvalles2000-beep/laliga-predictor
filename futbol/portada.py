@@ -468,7 +468,7 @@ def build() -> str:
                 f"<div class='kr-top' style='--h:{ch};--a:{ca}'><span class='kr-e{' w' if w == 0 else ''}'>{crests.img(x['home'], 46)}<b>{e(nombres.corto(x['home']))}</b></span>"
                 f"<span class='kr-sc'>{g[0]}<i>-</i>{g[1]}</span>"
                 f"<span class='kr-e{' w' if w == 2 else ''}'>{crests.img(x['away'], 46)}<b>{e(nombres.corto(x['away']))}</b></span>{gl}</div>"
-                f"<div class='kr-b'>{f'<div class=kr-ds>{ds}</div>' if ds else ''}<p class='kr-t'>{e(x['_ent'])}</p><span class='kr-go'>Leer la crónica →</span></div></a>")
+                f"<div class='kr-b'><div class='kr-ds'>{ds}</div><p class='kr-t'>{e(x['_ent'])}</p><span class='kr-go'>Leer la crónica →</span></div></a>")
     cron_lg = {}
     for lg in ("1", "2"):
         xs = []
@@ -862,8 +862,13 @@ PCSS = """
 .j5k p { margin: 0; font: 400 14px/1.45 var(--body); color: var(--fg); }
 .j5-go { display: inline-block; margin-top: 4px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); text-decoration: none; } .j5-go:hover { text-decoration: underline; }
 .strip.krs { grid-auto-columns: minmax(300px, 1fr); }
-.kr { scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0;
+.kr { scroll-snap-align: start; display: grid; grid-template-rows: auto auto 1fr auto; background: var(--surface); border: 1px solid var(--line); color: var(--fg); text-decoration: none; min-width: 0;
   transition: transform .16s, box-shadow .16s; }
+/* todas las tarjetas a la misma altura: cada fila (equipos y goleadores, cifras, texto, enlace) se alinea con la de al lado */
+@supports (grid-template-rows: subgrid) { .strip.krs { grid-template-rows: repeat(4, auto); row-gap: 0; } .strip.krs > .kr { grid-row: span 4; grid-template-rows: subgrid; } }
+.kr-top { align-content: start; }
+.kr-b { display: contents; }
+.kr-ds { padding: 13px 14px 0; } .kr-t { padding: 12px 14px 0; } .kr-go { padding: 12px 14px 14px; }
 .kr:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,27,44,.14); }
 .kr-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 16px 12px 12px; color: #fff;
   background: linear-gradient(105deg, var(--h) 0 49.7%, var(--a) 50.3% 100%); }
@@ -873,7 +878,6 @@ PCSS = """
 .kr-sc { font: 700 46px/1 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.4); white-space: nowrap; } .kr-sc i { font-style: normal; margin: 0 5px; opacity: .65; }
 .kr-g { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); padding-top: 8px; border-top: 1px solid rgba(255,255,255,.22); }
 .kr-g ul { list-style: none; margin: 0; padding: 0; text-align: center; font: 500 12.5px/1.4 var(--body); color: #eef4fa; } .kr-g li i { font-style: normal; font-weight: 700; color: #fff; }
-.kr-b { display: grid; gap: 12px; align-content: start; padding: 13px 14px 14px; }
 .kr-ds { display: grid; gap: 7px; }
 .kr-d { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; grid-template-areas: ". t ." "a b c"; align-items: center; column-gap: 8px; font: 700 14px/1 var(--display); color: var(--navy); }
 .kr-d b:first-child { grid-area: a; text-align: right; } .kr-d b:nth-of-type(2) { grid-area: c; } .kr-d small { grid-area: t; text-align: center; font: 500 10.5px/1.5 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
