@@ -453,7 +453,7 @@ def _ps(p: pd.DataFrame) -> pd.DataFrame:
 
 @_seguro()
 def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
-    """Opción A, «barras»: los goles de los seis primeros, jornada a jornada. Solo se mueve al pulsar «Reproducir»."""
+    """Opción A, «barras»: los goles de los seis primeros, jornada a jornada. Se mueve con la barra o al pulsar «Reproducir», nunca solo."""
     season, p, eqs = _temporada(matches)
     ps = _ps(p) if ps is None else ps
     if ps.empty:
@@ -475,8 +475,9 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
                   f"<b>{e(x.player)}</b><em>{S[i][-1]}</em></span></a>")
     data = {"l": [c[0] for c in cortes], "s": S, "mx": mx}
     return f"""<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>
-<p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Pulsa «Reproducir» para verlo desde la jornada 1.</p>
-<div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false">▶ Reproducir</button><span class="tx-jj">{cortes[-1][0]}</span></div>
+<p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
+<div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false">▶ Reproducir</button>
+<input type="range" min="0" max="{len(cortes) - 1}" value="{len(cortes) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
 <div class="tx-race" style="height:{len(S) * 46}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
 
 
@@ -1173,6 +1174,7 @@ JS = r"""<script>(() => {
   document.querySelectorAll('.tx-race').forEach(w => {
     const D = dat(w); if (!D) return;
     const sec = w.closest('section') || w.parentNode, rows = [...w.querySelectorAll('.tx-rr')], jj = sec.querySelector('.tx-jj'), N = D.l.length;
+    const rng = sec.querySelector('.tx-ctl input[type=range]');      // la barra para elegir jornada, como en «La tabla en el tiempo» (10/12/2026)
     const fin = D.s.map(s => s[N - 1]);
     function show(k) {
       const v = D.s.map(s => s[k]), ord = v.map((_, i) => i).sort((a, b) => v[b] - v[a] || fin[b] - fin[a] || a - b);
@@ -1180,9 +1182,9 @@ JS = r"""<script>(() => {
         r.style.transform = 'translateY(' + (p * 46) + 'px)';
         r.querySelector('.tx-rb').style.width = 'calc(120px + (100% - 120px) * ' + (D.mx ? v[i] / D.mx : 0) + ')';
         r.querySelector('em').textContent = v[i]; });
-      if (jj) jj.textContent = D.l[k];
+      if (rng) rng.value = k; if (jj) jj.textContent = D.l[k];
     }
-    reproductor(sec.querySelector('.tx-play'), N, show, 650);
+    reproductor(sec.querySelector('.tx-play'), N, show, 650, rng);
   });
   // 15 · comparador de equipos
   document.querySelectorAll('.tx-cp').forEach(w => {
