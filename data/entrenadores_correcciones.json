@@ -18,5 +18,16 @@
     "motivo": "La prensa local lo cita como entrenador del Eldense (rueda de prensa del 27/11/2026).",
     "fuente": "https://alicanteplaza.es/alicanteplaza/deportesalicante/calleja-echa-en-falta-pegada-en-su-cd-eldense",
     "visto": "2026-11-27"
+  },
+  "Málaga": {
+    "entrenador": "Francis Bravo",
+    "desde": "2026-12-09",
+    "estado": "corregido",
+    "interino": true,
+    "antes": "Juanfran Funes",
+    "motivo": "La salida de Juanfran Funes está acordada aunque el club no la ha hecho oficial; Francis Bravo, entrenador del filial, dirige al equipo desde el 9/12/2026 y se sentará como interino ante el Barcelona. Wikidata daba a Josep Clotet, que no es el entrenador.",
+    "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
+    "fuente2": "https://www.mundodeportivo.com/futbol/malaga/20261209/1004261009/malaga-trabaja-tecnico-interino-sentara-camp-nou.html",
+    "visto": "2026-12-10"
   }
 }
