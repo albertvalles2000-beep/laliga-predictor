@@ -1,0 +1,903 @@
+"""Bloques nuevos de las fichas, de los bocetos que el usuario aprobó el 10/12/2026.
+
+Ficha de equipo (equipos.py):
+- 12 · «Cuándo marca y cuándo encaja», opción A: barras arriba y abajo por tramos de 15 minutos (pbp_goals).
+- 13 · «Mapa de tiros», opción A: un punto por tiro, los goles en ámbar (pbp_shots con posición; solo Primera).
+- 42 · «De dónde son», opción B: las banderas del vestuario, de más a menos minutos (jugadores_bio.json).
+
+Ficha de jugador (se pinta en el navegador con jugadores/<temporada>.json; aquí van los datos y el JS):
+- 32 · «Cómo marca», opción B: tres barras y quién le da los pases de gol, plegado: se abre si se quiere.
+- 13 · «Mapa de tiros» del jugador (el boceto lo ponía en la ficha de jugador y en la de equipo).
+- 44 · «Comparar con otro jugador», opción A: barras enfrentadas; el otro jugador se busca o se elige.
+
+Ficha del partido (report.py):
+- 17 · «El ritmo del partido», opción A: carrera de tiros; se reproduce una vez al llegar a ella (o con «Repetir»).
+- 25 · «El contexto en iconos», opción B: la tira azul debajo de la cabecera (partidos por jugar).
+- 46 · «La previa en historias», opción A: tarjetas que pasan solas, pero solo después de abrirlas con el botón.
+
+Nada se inventa: si falta el dato (Segunda no tiene tiros con posición ni el detalle de cada gol), el bloque no sale.
+"""
+from __future__ import annotations
+
+import html
+import json
+import math
+import sqlite3
+
+import pandas as pd
+
+from . import banderas as B
+from . import config, crests
+from . import nombres as N
+
+e = html.escape
+_C: dict = {}
+_UID = [0]
+
+
+def _uid() -> int:
+    _UID[0] += 1
+    return _UID[0]
+
+
+def _q(sql: str, params=(), path=None) -> pd.DataFrame:
+    con = sqlite3.connect(f"file:{path or config.DB_PATH}?mode=ro", uri=True)
+    try:
+        return pd.read_sql(sql, con, params=params)
+    finally:
+        con.close()
+
+
+def _cache(key, fn):
+    k = (str(config.DB_PATH), key)
+    if k not in _C:
+        _C[k] = fn()
+    return _C[k]
+
+
+def _mil(n) -> str:
+    return f"{int(round(float(n))):,}".replace(",", ".")
+
+
+def _coma(v, d=1) -> str:
+    return f"{float(v):.{d}f}".replace(".", ",")
+
+
+def _v(r, k):
+    """Valor numérico de una fila (None si falta)."""
+    x = getattr(r, k, None)
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if x != x else x
+
+
+def _pid(x) -> str:
+    s = str(x)
+    return s[:-2] if s.endswith(".0") else s
+
+
+def _partidos(season: str) -> pd.DataFrame:
+    return _cache(("m", season), lambda: _q(
+        "SELECT match_id, date, matchday, home, away, fthg, ftag, played, hs, as_ FROM matches WHERE season=?", (season,)))
+
+
+def _goles(season: str) -> pd.DataFrame:
+    """Minuto y lado de cada gol de la narración (el lado es el del equipo que suma el gol, también en propia puerta)."""
+    def f():
+        g = _q("SELECT match_id, minuto, side, propia FROM pbp_goals WHERE match_id LIKE ?", (f"{season}%",))
+        return g.merge(_partidos(season)[["match_id", "home", "away"]], on="match_id")
+    return _cache(("g", season), f)
+
+
+def _tiros(season: str) -> pd.DataFrame:
+    return _cache(("t", season), lambda: _q(
+        "SELECT match_id, team, side, rival, jugador, asistente, minuto, parte, x, y, cuerpo, zona, situacion, resultado "
+        "FROM pbp_shots WHERE season=?", (season,)))
+
+
+def _con_posicion(sh: pd.DataFrame) -> bool:
+    """La narración trae dónde fue cada tiro (Primera). En Segunda solo están los goles, sin posición."""
+    return bool(len(sh)) and sh.x.notna().mean() > 0.9
+
+
+# ---------------------------------------------------------------------------- 12 · cuándo marca y cuándo encaja
+TRAMOS = ("0-15'", "16-30'", "31-45'", "46-60'", "61-75'", "76'-final")
+
+
+def _tramo(m) -> int:
+    """Tramo de 15 minutos. La narración guarda el añadido de cada parte en el 45 y el 90: cuenta en su último tramo."""
+    return min(5, max(0, math.ceil(float(m) / 15) - 1))
+
+
+def cuando_marca_html(team: str, season: str) -> str:
+    m = _partidos(season)
+    pl = m[(m.played == 1) & ((m.home == team) | (m.away == team))]
+    if pl.empty:
+        return ""
+    g = _goles(season)
+    g = g[g.match_id.isin(set(pl.match_id))]
+    f, c = [0] * 6, [0] * 6
+    for r in g.itertuples():
+        marca = (r.side == "home") == (r.home == team)
+        (f if marca else c)[_tramo(r.minuto)] += 1
+    if not sum(f) + sum(c):
+        return ""
+    gf = int(sum(r.fthg if r.home == team else r.ftag for r in pl.itertuples()))
+    gc = int(sum(r.ftag if r.home == team else r.fthg for r in pl.itertuples()))
+    mx = max(f + c) or 1
+    cols = "".join(
+        f"<div class='fe-cm-c'><div class='fe-cm-b'><div class='f' style='height:{100 * f[k] / mx:.1f}%'><b>{f[k]}</b></div>"
+        f"<div class='cw'><div class='c' style='height:{100 * c[k] / mx:.1f}%'><b>{c[k]}</b></div></div></div>"
+        f"<small>{TRAMOS[k]}</small></div>" for k in range(6))
+    falta = (gf - sum(f)) + (gc - sum(c))
+    nota = "Goles de liga de esta temporada, por tramos de 15 minutos. El añadido de cada parte cuenta en su último tramo."
+    if falta > 0:
+        nota += f" Faltan los minutos de {falta} {'gol' if falta == 1 else 'goles'}: la narración de ese partido no los trae."
+    return (f"<div class='fe-cm fe-v' role='img' aria-label='Goles a favor y en contra por tramo: "
+            + "; ".join(f"{TRAMOS[k]}, {f[k]} a favor y {c[k]} en contra" for k in range(6)) + f"'>{cols}</div>"
+            "<div class='fe-k'><span><i style='background:#12263a'></i>Marca</span><span><i style='background:#b3362b'></i>Encaja</span></div>"
+            f"<p class='note'>{nota}</p>")
+
+
+# ---------------------------------------------------------------------------- 13 · mapa de tiros
+_EST = {"gol": ("g", 2.1), "puerta": ("p", 1.4), "fuera": ("f", 1.2), "palo": ("f", 1.2), "bloqueado": ("b", 1.1)}   # clase y radio
+
+
+def _campo() -> str:
+    a, p, s = (100 - 84.3) * 1.2, (100 - 94.8) * 1.2, (100 - 88.6) * 1.2
+    return (f"<rect class='lin' x='0.5' y='0.5' width='99' height='59'/><rect class='lin' x='20.4' y='0.5' width='59.2' height='{a:.2f}'/>"
+            f"<rect class='lin' x='36.8' y='0.5' width='26.4' height='{p:.2f}'/><circle class='lin' cx='50' cy='{s:.2f}' r='.5'/>"
+            f"<path class='lin' d='M41 {a:.2f} A9 9 0 0 0 59 {a:.2f}'/><path class='lin' d='M38 60 A12 12 0 0 1 62 60'/>")
+
+
+def mapa_tiros_html(team: str, season: str) -> str:
+    sh = _tiros(season)
+    if not _con_posicion(sh):
+        return ""
+    t = sh[(sh.team == team)]
+    if len(t) < 5:
+        return ""
+    res = t.resultado.value_counts().to_dict()
+    tot, gol = len(t), int(res.get("gol", 0))
+    dib = t[t.x.notna() & (t.x >= 50)].assign(_g=lambda d: d.resultado == "gol").sort_values(["_g", "minuto"])
+    n = max(1, len(dib))
+    dots, tanda = "", -1   # los puntos salen en 20 tandas (la tanda va en el <g> para no repetirla en cada punto)
+    esc_r = 0.75 if n > 120 else 1   # con muchos tiros, puntos algo más pequeños para que no se tapen
+    for i, r in enumerate(dib.itertuples()):
+        k, rad = _EST.get(r.resultado, _EST["fuera"])
+        rad = f"{rad * esc_r:.2g}"
+        if 20 * i // n != tanda:
+            dots += ("</g>" if tanda >= 0 else "") + f"<g style='--i:{3 * (20 * i // n)}'>"
+            tanda = 20 * i // n
+        tit = (f"<title>{e(r.jugador)}, {int(r.minuto) + 1}' contra {e(N.el(r.rival))}</title>" if r.resultado == "gol" else "")
+        dots += f"<circle class='d-{k}' cx='{r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'" + (f">{tit}</circle>" if tit else "/>")
+    dots += "</g>" if tanda >= 0 else ""
+    fuera_campo = int((t.x < 50).sum())
+    nota = "Cada punto es un tiro de la narración jugada a jugada de esta temporada; al pasar el ratón por un gol sale quién lo marcó."
+    if fuera_campo:
+        nota += f" {'El tiro' if fuera_campo == 1 else f'Los {fuera_campo} tiros'} desde su propio campo no {'se dibuja' if fuera_campo == 1 else 'se dibujan'}."
+    return (f"<div class='fe-mt'><div class='fe-mt-s'><span><b>{_mil(tot)}</b>tiros</span><span><b>{gol}</b>goles</span>"
+            f"<span><b>{gol + int(res.get('puerta', 0))}</b>entre los palos</span><span><b>{round(100 * gol / tot)} %</b>acaban en gol</span></div>"
+            f"<svg class='fe-v' viewBox='0 0 100 60' role='img' aria-label='Mapa de los {tot} tiros: {gol} goles'>{_campo()}{dots}</svg>"
+            "<div class='fe-mt-k'><span><i style='background:#f0b23e'></i>Gol</span><span><i style='background:#fff;box-shadow:0 0 0 1px #9aa'></i>A puerta</span>"
+            "<span><i style='background:#7fa08a'></i>Fuera o al palo</span><span><i style='background:#3d5a48'></i>Bloqueado</span></div>"
+            f"<p class='note'>{nota}</p></div>")
+
+
+# ---------------------------------------------------------------------------- 42 · de dónde son
+def vestuario_html(team: str, ps: pd.DataFrame) -> str:
+    if ps is None or ps.empty:
+        return ""
+    x = ps[(ps.team == team)].copy()
+    x["minutes"] = pd.to_numeric(x.minutes, errors="coerce").fillna(0)
+    x = x[x.minutes > 0]
+    if x.empty:
+        return ""
+    x["pid"] = x.player_id.map(_pid)
+    j = x.groupby("pid").agg(n=("player", "first"), m=("minutes", "sum")).reset_index().sort_values("m", ascending=False)
+    j["pais"] = j.pid.map(B.pais)
+    tot = float(j.m.sum())
+    con = j[j.pais != ""]
+    if con.empty:
+        return ""
+    lk = lambda r: f"<a class='pl' href='#j/{e(r.pid)}'>{e(r.n)}</a>"
+    pc = lambda v: "menos del 1 %" if 0 < 100 * v / tot < 0.5 else f"{round(100 * v / tot)} %"
+    grupos = sorted(con.groupby("pais"), key=lambda kv: -kv[1].m.sum())
+    cards = ""
+    for pais, g in grupos:
+        fl = B.emoji(pais)
+        cards += (f"<div><span class='flag' role='img' aria-label='{e(pais)}'>{fl or '<i class=fe-nofl></i>'}</span>"
+                  f"<b>{e(pais)} · {pc(g.m.sum())}</b><span>{', '.join(lk(r) for r in g.itertuples())}</span></div>")
+    es = float(con[con.pais == "España"].m.sum())
+    sub = (f"Los españoles juegan el {pc(es)} de los minutos" if es else "Ningún español ha jugado aún esta temporada")
+    sin = j[j.pais == ""]
+    nota = "Selección deportiva de cada jugador y su parte de los minutos de liga del equipo esta temporada."
+    if len(sin):
+        nota += f" No consta la de {', '.join(lk(r) for r in sin.itertuples())}."
+    npais = len(grupos)
+    return (f"<div class='fe-fg-h'>{crests.img(team, 46)}<div><b>{npais} {'país' if npais == 1 else 'países'}</b>"
+            f"<span>{sub}</span></div></div><div class='fe-fg'>{cards}</div><p class='note'>{nota}</p>")
+
+
+def equipo_tras_juego(team: str, season: str) -> list[tuple[str, str]]:
+    """Capítulos de la ficha de equipo que van después de «Cómo juega»: (título, cuerpo)."""
+    out = []
+    for tit, fn in (("Cuándo marca y cuándo encaja", cuando_marca_html), ("Mapa de tiros", mapa_tiros_html)):
+        try:
+            h = fn(team, season)
+        except Exception as ex:      # un bloque que falla no tumba la ficha
+            print(f"[aviso] {tit} ({team}): {ex}")
+            h = ""
+        if h:
+            out.append((tit, h))
+    return out
+
+
+def equipo_tras_plantilla(team: str, ps: pd.DataFrame) -> list[tuple[str, str]]:
+    try:
+        h = vestuario_html(team, ps)
+    except Exception as ex:
+        print(f"[aviso] De dónde son ({team}): {ex}")
+        h = ""
+    return [("De dónde son", h)] if h else []
+
+
+# ---------------------------------------------------------------------------- 17 · el ritmo del partido
+def ritmo_html(r) -> str:
+    """Carrera de tiros de un partido jugado: los tiros de cada uno se suman con el reloj y el marcador cambia en cada
+    gol. Solo si la narración trae los tiros con posición (Primera) y el minuto de todos los goles."""
+    season = str(r.match_id).split("_", 1)[0]
+    sh = _tiros(season)
+    sh = sh[sh.match_id == r.match_id]
+    if len(sh) < 10 or not _con_posicion(sh):
+        return ""
+    hs, as_ = _v(r, "hs"), _v(r, "as_")
+    if hs and as_ and len(sh) < 0.6 * (hs + as_):
+        return ""
+    fh, fa = _v(r, "fthg"), _v(r, "ftag")
+    if fh is None or fa is None:
+        return ""
+    gl = _goles(season)
+    gl = gl[gl.match_id == r.match_id].sort_values("minuto")
+    if (gl.side == "home").sum() != fh or (gl.side == "away").sum() != fa:
+        return ""
+    W, H = 600, 230
+    nh, na = int((sh.side == "home").sum()), int((sh.side == "away").sum())
+    top = max(nh, na) + 2
+    X = lambda m: 34 + float(m) * (W - 50) / 96
+    Y = lambda n: H - 26 - n * (H - 40) / top
+
+    def serie(side):
+        d, n = f"M{X(0):.1f} {Y(0):.1f}", 0
+        for m in sorted(sh[sh.side == side].minuto):
+            n += 1
+            d += f" H{X(m):.1f} V{Y(n):.1f}"
+        return d + f" H{X(96):.1f}"
+
+    cuenta = lambda side, m: int(((sh.side == side) & (sh.minuto <= m + 1e-9)).sum())
+    uid = _uid()
+    paso = 5 if top <= 32 else 10
+    g = f"<defs><clipPath id='fe-rtc{uid}'><rect class='fe-rt-cr' x='0' y='-10' width='{W}' height='{H + 20}'/></clipPath></defs>"
+    for k in range(0, top + 1, paso):
+        dash = " stroke-dasharray='2 4'" if k else ""
+        g += (f"<line class='ax' x1='{X(0):.1f}' x2='{X(96):.1f}' y1='{Y(k):.1f}' y2='{Y(k):.1f}'{dash}/>"
+              f"<text x='{X(0) - 6:.1f}' y='{Y(k) + 3:.1f}' text-anchor='end'>{k}</text>")
+    for m in (0, 15, 30, 45, 60, 75, 90):
+        g += f"<text x='{X(m):.1f}' y='{H - 8}' text-anchor='middle'>{m}'</text>"
+    g += (f"<line class='ax' x1='{X(45):.1f}' x2='{X(45):.1f}' y1='{Y(top):.1f}' y2='{Y(0):.1f}' stroke-dasharray='3 3'/>"
+          f"<text x='{X(45) + 4:.1f}' y='{Y(top) + 10:.1f}'>DESCANSO</text>")
+    g += (f"<g clip-path='url(#fe-rtc{uid})'><path d='{serie('home')}' fill='none' stroke='var(--home, #2563b8)' stroke-width='3'/>"
+          f"<path d='{serie('away')}' fill='none' stroke='var(--away, #7c3aed)' stroke-width='3'/></g>")
+    # quién marcó cada gol: el tiro que acabó en gol de ese equipo en ese minuto (en propia puerta no hay tiro)
+    gt = sh[sh.resultado == "gol"].copy()
+    usados, goles = set(), []
+    for q in gl.itertuples():
+        team = r.home if q.side == "home" else r.away
+        quien = "en propia puerta"
+        if not q.propia:
+            c = gt[(gt.team == team) & ((gt.minuto - q.minuto).abs() <= 1.5) & ~gt.index.isin(usados)]
+            quien = c.iloc[0].jugador if len(c) else ""
+            if len(c):
+                usados.add(c.index[0])
+        side = "h" if q.side == "home" else "a"
+        mm = float(q.minuto)
+        goles.append([round(mm, 2), side])
+        lab = f"{int(mm) + 1 if mm < 90 else 90}' · gol {N.del_(team)}" + (f" ({quien})" if quien else "")
+        g += (f"<circle class='fe-gl' data-m='{mm:.2f}' cx='{X(mm):.1f}' cy='{Y(cuenta(q.side, mm)):.1f}' r='6' fill='#f0b23e' "
+              f"stroke='#7a4f00' stroke-width='1.5'><title>{e(lab)}</title></circle>")
+    g += f"<line class='fe-rt-hd ax' x1='{X(96):.1f}' x2='{X(96):.1f}' y1='{Y(top):.1f}' y2='{Y(0):.1f}'/>"
+    sc = (f"<div class='fe-rt-sc'><a href='#{crests.tslug(r.home)}'>{crests.img(r.home, 46)}<b>{e(N.corto(r.home))}</b></a>"
+          f"<div class='mk'><strong>{int(fh)}<i>-</i>{int(fa)}</strong><small>FINAL</small></div>"
+          f"<a href='#{crests.tslug(r.away)}'><b>{e(N.corto(r.away))}</b>{crests.img(r.away, 46)}</a></div>")
+    return (f"<div class='fe-rt fe-v' data-g='{json.dumps(goles)}' data-f='{int(fh)}-{int(fa)}' data-x0='34' data-xw='{(W - 50) / 96:.4f}'>{sc}"
+            f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='Tiros acumulados minuto a minuto: {nh} {e(N.del_(r.home))} y {na} {e(N.del_(r.away))}'>{g}</svg>"
+            f"<div class='fe-k fe-rt-k'><span><i style='background:var(--home, #2563b8)'></i>{e(r.home)}</span>"
+            f"<span><i style='background:var(--away, #7c3aed)'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
+            f"<button type='button' class='fe-btn fe-rt-p'>Repetir</button></div>"
+            "<p class='note'>Tiros de cada equipo según la narración, sumados minuto a minuto. El añadido de cada parte cuenta en el 45 y en el 90.</p></div>")
+
+
+# ---------------------------------------------------------------------------- 25 · el contexto en iconos (tira azul)
+IC = {
+    "sol": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><circle cx='15' cy='15' r='5.5'/><path d='M15 3v3M15 24v3M3 15h3M24 15h3M6.5 6.5l2 2M21.5 21.5l2 2M6.5 23.5l2-2M21.5 8.5l2-2'/></svg>",
+    "cama": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M3 23V8M3 17h24v6M27 17v-3a4 4 0 0 0-4-4h-9v7'/><circle cx='8.5' cy='13' r='2.5'/></svg>",
+    "ruta": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><circle cx='7' cy='22' r='3'/><circle cx='23' cy='8' r='3'/><path d='M9.5 20.5c4-1 3-7 7-8.5s4.5-1.5 4.5-1.5' stroke-dasharray='2 3'/></svg>",
+    "pito": "<svg class='fe-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M4 13h13a7 7 0 1 1-6.6 9.4L4 19z'/><circle cx='17' cy='20' r='2'/><path d='M14 9V5M19 10l2-3M10 10L8 7'/></svg>",
+}
+
+
+def _contexto(r) -> dict:
+    """Clima, descanso, viaje y árbitro del partido, tal y como los tiene la ficha (columnas del contexto)."""
+    out = {}
+    t, rain, wind = _v(r, "wx_temp"), _v(r, "wx_rain"), _v(r, "wx_wind")
+    if t is not None:
+        lluvia = "sin lluvia" if not rain or rain < 0.1 else f"lluvia de {_coma(rain)} mm"
+        out["clima"] = (f"{t:.0f} °C", lluvia, wind)
+    dh, da = _v(r, "h_rest_all"), _v(r, "a_rest_all")
+    if dh is not None and da is not None:
+        out["descanso"] = (round(dh), round(da))
+    km = _v(r, "a_travel_km")
+    if km is not None:
+        out["viaje"] = km
+    ref = getattr(r, "referee", None)
+    out["arbitro"] = ref if isinstance(ref, str) and ref.strip() else ""
+    return out
+
+
+def tira_html(r) -> str:
+    c = _contexto(r)
+    it = []
+    if "clima" in c:
+        it.append((IC["sol"], c["clima"][0], c["clima"][1]))
+    if "descanso" in c:
+        a, b = c["descanso"]
+        it.append((IC["cama"], f"{a} y {b} días", "de descanso"))
+    if "viaje" in c:
+        it.append((IC["ruta"], f"{_mil(c['viaje'])} km", f"viaje {N.del_(r.away)}"))
+    it.append((IC["pito"], c["arbitro"] or "Por designar", "árbitro"))
+    if len(it) < 2:
+        return ""
+    return ("<div class='fe-tira' aria-label='El contexto del partido'>"
+            + "".join(f"<div style='--i:{i}'>{ic}<div><b>{e(b)}</b><span>{e(s)}</span></div></div>" for i, (ic, b, s) in enumerate(it))
+            + "</div>")
+
+
+# ---------------------------------------------------------------------------- 46 · la previa en historias
+def _racha(team: str, before, m: pd.DataFrame) -> list[tuple[str, str]]:
+    g = m[m.played.astype(bool) & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date").tail(5)
+    out = []
+    for x in g.itertuples():
+        gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
+        k = "G" if gf > ga else ("E" if gf == ga else "P")
+        out.append((k, f"{x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"))
+    return out
+
+
+def _goleadores(team: str, season: str) -> list[tuple[str, str, int]]:
+    def f():
+        ps = _q("SELECT p.team, p.player, p.player_id, p.totalGoals, p.minutes FROM player_stats p JOIN matches m ON m.match_id = p.match_id "
+                "WHERE m.season = ? AND m.played = 1", (season,))
+        ps["totalGoals"] = pd.to_numeric(ps.totalGoals, errors="coerce").fillna(0)
+        ps["minutes"] = pd.to_numeric(ps.minutes, errors="coerce").fillna(0)
+        ps["pid"] = ps.player_id.map(_pid)
+        return ps.groupby(["team", "pid"]).agg(n=("player", "first"), g=("totalGoals", "sum"), m=("minutes", "sum")).reset_index()
+    a = _cache(("gol", season), f)
+    x = a[(a.team == team) & (a.g > 0)].sort_values(["g", "m"], ascending=[False, True]).head(2)
+    return [(r.n, r.pid, int(r.g)) for r in x.itertuples()]
+
+
+def historias_html(r, hour: str = "") -> str:
+    """Botón «Ver la previa en historias» y las tarjetas (ocultas hasta que se pulsa el botón)."""
+    from . import report as R
+    m = R.MATCHES_REF.get("m")
+    if m is None:
+        return ""
+    home, away = r.home, r.away
+    season = str(r.match_id).split("_", 1)[0]
+    lk_t = lambda t, s: f"<a class='fe-st-a' href='#{crests.tslug(t)}' aria-label='{e(t)}'>{crests.img(t, s)}</a>"
+    S = []
+    sh, sa = R.season_stats(home, r.date) or {}, R.season_stats(away, r.date) or {}
+    tag = lambda st: f"<small>{st['pos']}.º · {st['pts']} pts</small>" if st else ""
+    cuando = R._day_label(pd.Timestamp(r.date)) + (f", a las {hour}" if hour else ", hora por confirmar")
+    md = f" Jornada {int(r.matchday)}." if r.matchday == r.matchday else ""
+    S.append(("El partido", f"{home}–{away}",
+              f"<div class='fe-st-duo'><div>{lk_t(home, 64)}{tag(sh)}</div><div class='fe-st-big'>VS</div><div>{lk_t(away, 64)}{tag(sa)}</div></div>"
+              f"<p>{e(cuando)}.{md}</p>"))
+    rh, ra = _racha(home, r.date, m), _racha(away, r.date, m)
+    if rh or ra:
+        fila = lambda L: "<div class='fe-st-rach'>" + "".join(
+            f"<i class='{k}{' ult' if i == len(L) - 1 else ''}' title='{e(t)}'>{k}</i>" for i, (k, t) in enumerate(L)) + "</div>"
+        S.append(("Cómo llegan", "Los últimos cinco",
+                  f"<p>{e(home)}</p>{fila(rh)}<p>{e(away)}</p>{fila(ra)}<p class='fe-st-n'>De más antiguo a más reciente: G gana, E empata, P pierde.</p>"))
+    gol = [(t, _goleadores(t, season)) for t in (home, away)]
+    if any(L for _, L in gol):
+        rows = "".join(f"<div class='fe-st-row'><span><a class='fe-st-a' href='#j/{e(pid)}'>{e(n)}</a> <small>({e(N.corto(t))})</small></span><b>{g}</b></div>"
+                       for t, L in gol for n, pid, g in L)
+        S.append(("Sus goleadores", "Quién marca", rows + "<p class='fe-st-n'>Goles de liga esta temporada.</p>"))
+    u = R.last_meeting(home, away, exclude=r.match_id)
+    if u is not None:
+        d = pd.Timestamp(u.date)
+        S.append((f"La última vez en {config.LEAGUE_SHORT}", f"{u.home} {int(u.fthg)}-{int(u.ftag)} {u.away}", f"<p>El {d.day}/{d.month}/{d.year}.</p>"))
+    c = _contexto(r)
+    rows = ""
+    if "clima" in c:
+        t, ll, w = c["clima"]
+        rows += f"<div class='fe-st-row'><span>Tiempo</span><b class='s'>{e(t)}, {e(ll)}" + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div>"
+    if "descanso" in c:
+        rows += f"<div class='fe-st-row'><span>Descanso</span><b>{c['descanso'][0]} y {c['descanso'][1]} días</b></div>"
+    if "viaje" in c:
+        rows += f"<div class='fe-st-row'><span>Viaje {e(N.del_(away))}</span><b>{_mil(c['viaje'])} km</b></div>"
+    rows += f"<div class='fe-st-row'><span>Árbitro</span><b class='s'>{e(c['arbitro'] or 'Por designar')}</b></div>"
+    S.append(("El contexto", "Antes de empezar", rows))
+    uid = f"fe-st{_uid()}"
+    cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{h}</div>" for a, b, h in S)
+    return (f"<button type='button' class='fe-st-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
+            "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
+            f"Ver la previa en historias</button>"
+            f"<div class='fe-st-ov' id='{uid}' hidden role='dialog' aria-modal='true' aria-label='La previa en historias: {e(home)}–{e(away)}'>"
+            f"<div class='fe-st-ph'><div class='fe-st-bar'>{'<i><u></u></i>' * len(S)}</div>"
+            f"<button type='button' class='fe-st-x' aria-label='Cerrar las historias'>×</button>{cards}"
+            "<div class='fe-st-tap'><button type='button' aria-label='Anterior'></button><button type='button' aria-label='Siguiente'></button></div>"
+            "</div></div>")
+
+
+def previa_extra_html(r, hour: str = "") -> str:
+    """Lo que va debajo de la cabecera de un partido por jugar: la tira del contexto y el botón de las historias."""
+    out = ""
+    for fn, args in ((tira_html, (r,)), (historias_html, (r, hour))):
+        try:
+            out += fn(*args)
+        except Exception as ex:
+            print(f"[aviso] {fn.__name__} ({r.home}-{r.away}): {ex}")
+    return f"<div class='fe-pre'>{out}</div>" if out else ""
+
+
+# ---------------------------------------------------------------------------- ficha de jugador: datos para el navegador
+def jugadores_extra(out: dict, db_path, season: str) -> None:
+    """Añade a cada jugador del JSON de las fichas (`out`, por id) la clave «fx»: sus cifras de la temporada para el
+    comparador (c: partidos, minutos, goles, asistencias, tiros, a puerta; k: paradas, encajados y porterías a cero si
+    es portero), cómo marcó cada gol (g) y dónde fue cada tiro (t), estos dos solo si la narración trae el detalle."""
+    m = _q("SELECT match_id FROM matches WHERE season=? AND played=1", (season,), db_path)
+    ps = _q("SELECT * FROM player_stats WHERE match_id LIKE ?", (f"{season}%",), db_path)
+    ps = ps[ps.match_id.isin(set(m.match_id))].copy()
+    if ps.empty:
+        return
+    ps["pid"] = ps.player_id.astype(str)
+    for c in ("minutes", "totalGoals", "goalAssists", "totalShots", "shotsOnTarget", "saves", "goalsConceded"):
+        ps[c] = pd.to_numeric(ps[c], errors="coerce").fillna(0) if c in ps else 0
+    ps = ps[ps.minutes > 0]
+    ps["cs"] = ((ps.goalsConceded == 0) & (ps.minutes >= 85)).astype(int)
+    a = ps.groupby("pid").agg(pj=("match_id", "nunique"), mi=("minutes", "sum"), g=("totalGoals", "sum"), a=("goalAssists", "sum"),
+                              s=("totalShots", "sum"), sp=("shotsOnTarget", "sum"), sv=("saves", "sum"), gc=("goalsConceded", "sum"),
+                              cs=("cs", "sum"))
+    for pid, x in a.iterrows():
+        if pid not in out:
+            continue
+        fx = {"c": [int(x.pj), int(x.mi), int(x.g), int(x.a), int(x.s), int(x.sp)]}
+        if out[pid].get("p") == "Portero":
+            fx["k"] = [int(x.sv), int(x.gc), int(x.cs)]
+        out[pid]["fx"] = fx
+    sh = _q("SELECT team, rival, jugador, asistente, minuto, x, y, cuerpo, zona, situacion, resultado FROM pbp_shots WHERE season=?",
+            (season,), db_path)
+    if not _con_posicion(sh):
+        return
+    ids = {(t, n): p for t, n, p in zip(ps.team, ps.player, ps.pid)}
+    uno = ps.groupby("player").pid.nunique()
+    ids.update({("", n): ps[ps.player == n].pid.iloc[0] for n in uno[uno == 1].index})
+    cod = {"gol": "g", "puerta": "p", "fuera": "f", "palo": "f", "bloqueado": "b"}
+    for (t, n), g in sh.groupby(["team", "jugador"]):
+        pid = ids.get((t, n)) or ids.get(("", n))
+        if not pid or pid not in out or "fx" not in out[pid]:
+            continue
+        p = g[g.x.notna()]
+        if len(p):
+            out[pid]["fx"]["t"] = [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")] for r in p.itertuples()]
+        gl = g[g.resultado == "gol"].sort_values("minuto")
+        if len(gl):
+            out[pid]["fx"]["g"] = [[int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
+                                    r.asistente if isinstance(r.asistente, str) and r.asistente else "",
+                                    (ids.get((t, r.asistente)) or "") if isinstance(r.asistente, str) else ""] for r in gl.itertuples()]
+
+
+# ---------------------------------------------------------------------------- estilos
+CSS = """
+/* ===== fichas_extra.py: bocetos aprobados el 10/12/2026 ===== */
+.fe-k { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 8px; font: 500 12.5px var(--display); color: var(--muted); }
+.fe-k i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; }
+.fe-btn { font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; border: 0; background: #12263a; color: #fff; padding: 8px 14px;
+  cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.fe-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(18,38,58,.7); }
+/* 12 · cuándo marca y cuándo encaja */
+.fe-cm { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; align-items: end; padding-top: 20px; }
+.fe-cm-c { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.fe-cm-b { width: 100%; display: grid; grid-template-rows: 110px 110px; }
+.fe-cm-b .f { align-self: end; background: #12263a; margin: 0 18%; position: relative; }
+.fe-cm-b .cw { position: relative; border-top: 1px solid #b8c3ce; }
+.fe-cm-b .c { background: #b3362b; margin: 0 18%; position: relative; }
+.fe-cm-b b { position: absolute; left: 50%; transform: translateX(-50%); font: 700 13px var(--display); background: #fff; padding: 0 3px; }   /* la cifra va fuera de la barra, sobre el blanco del bloque */
+.fe-cm-b .f b { top: -18px; color: #12263a; } .fe-cm-b .c b { bottom: -18px; color: #b3362b; }
+.fe-cm-c small { font: 700 11px var(--display); color: var(--muted); letter-spacing: .04em; margin-top: 20px; white-space: nowrap; }
+@media (max-width: 520px) { .fe-cm { gap: 4px; } .fe-cm-b { grid-template-rows: 90px 90px; } .fe-cm-c small { font-size: 10px; letter-spacing: 0; } }
+/* 13 · mapa de tiros */
+.fe-mt svg { width: 100%; height: auto; display: block; background: #2f7d45; }
+.fe-mt .lin { fill: none; stroke: rgba(255,255,255,.6); stroke-width: .35; }
+.fe-mt-s { display: flex; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
+.fe-mt-s span { font-size: 12.5px; color: var(--muted); } .fe-mt-s b { display: block; font: 400 26px/1 var(--titular, var(--display)); color: #12263a; }
+.fe-mt-k { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font: 500 12.5px var(--display); color: var(--muted); }
+.fe-mt-k i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+@media (min-width: 760px) {   /* en ancho, el campo a la izquierda y las cifras, la leyenda y la nota a su lado */
+  .fe-mt { display: grid; grid-template-columns: minmax(0, 620px) minmax(170px, 1fr); grid-template-rows: auto auto 1fr; column-gap: 28px; }
+  .fe-mt > svg { grid-column: 1; grid-row: 1 / span 3; }
+  .fe-mt > .fe-mt-s { grid-column: 2; grid-row: 1; flex-direction: column; gap: 14px; margin: 0 0 18px; }
+  .fe-mt > .fe-mt-s b { font-size: 34px; }
+  .fe-mt > .fe-mt-k { grid-column: 2; grid-row: 2; flex-direction: column; margin: 0; }
+  .fe-mt > .note { grid-column: 2; grid-row: 3; align-self: end; margin-bottom: 0; }
+}
+.fe-mt circle[class^='d-'] { stroke: rgba(0,0,0,.35); stroke-width: .25; transform-box: fill-box; transform-origin: center; }
+.fe-mt circle.d-g { fill: #f0b23e; stroke: #7a4f00; } .fe-mt circle.d-p { fill: #fff; } .fe-mt circle.d-f { fill: #7fa08a; } .fe-mt circle.d-b { fill: #3d5a48; }
+/* 42 · de dónde son */
+.fe-fg-h { display: flex; align-items: center; gap: 12px; } .fe-fg-h > div { display: grid; gap: 2px; }
+.fe-fg-h b { font: 400 34px/1 var(--titular, var(--display)); color: #12263a; } .fe-fg-h span { font: 500 13.5px var(--display); color: var(--fg); }
+.fe-fg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.fe-fg > div { background: var(--surface-2, #f1f4f8); padding: 10px; transition: transform .2s; min-width: 0; }
+.fe-fg > div:hover { transform: translateY(-3px); }
+.fe-fg .flag { font-size: 30px; line-height: 1; display: block; width: auto; text-align: left; margin-bottom: 6px; }
+.fe-fg .fe-nofl { display: block; width: 36px; height: 26px; background: #dfe5ec; }
+.fe-fg b { display: block; font: 700 13px var(--display); color: #12263a; }
+.fe-fg span:not(.flag) { display: block; font: 500 12px/1.45 var(--display); color: var(--fg); margin-top: 3px; }
+.fe-fg a.pl { color: inherit; text-decoration: none; }
+/* 17 · el ritmo del partido */
+.fe-rt-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; background: #12263a; color: #fff; padding: 12px 14px; margin-bottom: 12px; }
+.fe-rt-sc a { display: flex; align-items: center; gap: 8px; min-width: 0; color: #fff; text-decoration: none; }
+.fe-rt-sc a:last-child { justify-content: flex-end; }
+.fe-rt-sc a .cr { transition: transform .2s; } .fe-rt-sc a:hover .cr { transform: scale(1.12); }
+.fe-rt-sc b { font: 400 18px/1 var(--titular, var(--display)); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-rt-sc .mk { display: grid; justify-items: center; }
+.fe-rt-sc .mk strong { font: 400 38px/1 var(--titular, var(--display)); letter-spacing: .04em; color: #fff; }
+.fe-rt-sc .mk strong i { font-style: normal; color: #f0b23e; padding: 0 6px; }
+.fe-rt-sc .mk small { font: 700 12px var(--display); color: #f0b23e; letter-spacing: .08em; }
+@media (max-width: 480px) { .fe-rt-sc b { display: none; } .fe-rt-sc .mk strong { font-size: 34px; } }
+.fe-rt svg { width: 100%; height: auto; display: block; overflow: visible; }
+.fe-rt .ax { stroke: #c9d3dd; stroke-width: 1; } .fe-rt svg text { font: 700 9.5px var(--display); fill: var(--muted); }
+.fe-rt { max-width: 860px; margin-inline: auto; }
+@media (max-width: 560px) {   /* el dibujo se encoge: letra, líneas y goles algo más gruesos para que se lean */
+  .fe-rt svg text { font-size: 20px; } .fe-rt g[clip-path] path { stroke-width: 4.5; }
+  .fe-rt .fe-gl:not(.off) { transform: scale(1.45); }
+}
+.fe-rt .fe-rt-hd { stroke: #12263a; stroke-width: 1.5; opacity: 0; }
+.fe-rt .fe-gl { transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1), opacity .2s; }
+.fe-rt .fe-gl.off { transform: scale(0); opacity: 0; }
+.fe-rt-k { margin-top: 6px; } .fe-rt-k i { width: 14px; height: 4px; margin-right: 6px; vertical-align: 3px; }
+.fe-rt-k i.b { width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; background: #f0b23e; box-shadow: 0 0 0 1.5px #7a4f00; }
+.fe-rt-k .fe-btn { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) { .fe-rt-sc .mk strong.fe-bump { animation: fe-golazo .5s; } }
+@keyframes fe-golazo { 30% { transform: scale(1.25); color: #f0b23e; } }
+/* 25 · el contexto en iconos: la tira azul */
+.fe-pre { display: grid; gap: 10px; }
+.fe-tira { display: flex; flex-wrap: wrap; background: #12263a; color: #fff; }
+.fe-tira > div { flex: 1 1 140px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-right: 1px solid rgba(255,255,255,.12); min-width: 0; }
+.fe-tira > div:last-child { border-right: 0; }
+.fe-ic { width: 26px; height: 26px; stroke: #f0b23e; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fe-tira b { font: 400 20px/1.05 var(--titular, var(--display)); display: block; color: #fff; overflow-wrap: anywhere; }
+.fe-tira span { font: 500 12px var(--display); color: #c7d2dc; }
+@media (max-width: 560px) { .fe-tira > div { flex-basis: 42%; border-bottom: 1px solid rgba(255,255,255,.12); } }
+/* 46 · la previa en historias */
+.fe-st-btn { justify-self: start; display: inline-flex; align-items: center; gap: 9px; border: 0; cursor: pointer; background: #f0b23e; color: #12263a;
+  font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 11px 16px; transform: skewX(-8deg); transition: transform .15s, box-shadow .15s; }
+.fe-st-btn > * { transform: skewX(8deg); }
+.fe-st-btn svg { width: 18px; height: 18px; fill: none; stroke: #12263a; stroke-width: 2; } .fe-st-btn svg path { fill: #12263a; stroke: none; }
+.fe-st-btn:hover { transform: skewX(-8deg) translateY(-2px); box-shadow: 0 10px 18px -10px rgba(18,38,58,.7); }
+html.fe-st-on, html.fe-st-on body { overflow: hidden; }
+.fe-st-ov { position: fixed; inset: 0; z-index: 1000; background: rgba(8,16,28,.78); display: grid; place-items: center; }
+.fe-st-ov[hidden] { display: none !important; }
+.fe-st-ph { position: relative; width: min(100vw, 420px); height: min(100vh, 760px); height: min(100dvh, 760px); background: #12263a; overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+@media (max-width: 560px) { .fe-st-ph { width: 100vw; height: 100vh; height: 100dvh; } }
+.fe-st-bar { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 10px; right: 10px; display: flex; gap: 4px; z-index: 3; }
+.fe-st-bar i { flex: 1; height: 3px; background: rgba(255,255,255,.3); position: relative; overflow: hidden; }
+.fe-st-bar i u { position: absolute; inset: 0 100% 0 0; background: #fff; }
+.fe-st-bar i.done u { right: 0; } .fe-st-bar i.now u { animation: fe-lleno var(--dur, 4500ms) linear forwards; }
+@keyframes fe-lleno { to { right: 0; } }
+.fe-st-x { position: absolute; z-index: 5; top: calc(20px + env(safe-area-inset-top, 0px)); right: 8px; width: 40px; height: 40px; border: 0; background: none;
+  color: #fff; font: 400 32px/1 var(--display); cursor: pointer; }
+.fe-st-x:hover { color: #f0b23e; } .fe-st-x:focus-visible { outline: 2px solid #f0b23e; outline-offset: -4px; }
+.fe-st-s { position: absolute; inset: 0; padding: calc(58px + env(safe-area-inset-top, 0px)) 22px 22px; color: #fff; display: flex; flex-direction: column; opacity: 0;
+  transform: scale(1.03); transition: opacity .35s, transform .35s; pointer-events: none; overflow-y: auto; }
+.fe-st-s.on { opacity: 1; transform: none; }
+.fe-st-s h5 { margin: 0 0 6px; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; }
+.fe-st-s h3 { margin: 0 0 16px; font: 400 32px/1.05 var(--titular, var(--display)); color: #fff; text-transform: none; }
+.fe-st-s p { font: 500 14.5px/1.45 var(--display); color: #e3e9ef; margin: 6px 0; }
+.fe-st-s p.fe-st-n { color: #c7d2dc; font-size: 13px; margin-top: 12px; }
+.fe-st-duo { display: flex; justify-content: space-around; align-items: center; margin: 14px 0 20px; }
+.fe-st-duo > div { display: grid; justify-items: center; gap: 6px; } .fe-st-duo small { font: 700 12px var(--display); color: #ffd28a; letter-spacing: .06em; text-transform: uppercase; }
+.fe-st-big { font: 400 54px/1 var(--titular, var(--display)); color: #fff; }
+.fe-st-rach { display: flex; gap: 5px; margin: 4px 0 14px; }
+.fe-st-rach i { width: 36px; height: 36px; display: grid; place-items: center; font: 700 13px var(--display); font-style: normal; color: #fff; }
+.fe-st-rach .G { background: #2e7d4f; } .fe-st-rach .E { background: #5d6975; } .fe-st-rach .P { background: #b3362b; }
+.fe-st-rach i.ult { box-shadow: 0 0 0 2px #f0b23e; }
+.fe-st-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.15); font: 500 14.5px var(--display); color: #e3e9ef; }
+.fe-st-row small { color: #ffd28a; } .fe-st-row b { font: 400 20px var(--titular, var(--display)); color: #fff; text-align: right; } .fe-st-row b.s { font-size: 16px; }
+.fe-st-tap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 2fr; z-index: 2; }
+.fe-st-tap button { background: none; border: 0; cursor: pointer; }
+.fe-st-tap button:focus-visible { outline-offset: -6px; }
+@media (hover: hover) {   /* con ratón: una flecha a cada lado al pasar por encima */
+  .fe-st-tap button { position: relative; }
+  .fe-st-tap button::after { content: '‹'; position: absolute; top: 50%; left: 12px; transform: translateY(-50%); font: 400 38px/1 var(--display); color: transparent; transition: color .2s; }
+  .fe-st-tap button + button::after { content: '›'; left: auto; right: 12px; }
+  .fe-st-tap button:hover::after { color: rgba(255,255,255,.8); }
+}
+a.fe-st-a { position: relative; z-index: 4; color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s, transform .2s; }
+a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
+.fe-st-duo a.fe-st-a { display: block; } .fe-st-duo a.fe-st-a:hover { background: none; box-shadow: none; transform: scale(1.08); }
+/* 32 · cómo marca (plegado) */
+details.fe-cmj > summary { list-style: none; cursor: pointer; border-bottom: 0; padding-bottom: 0; }
+details.fe-cmj > summary::-webkit-details-marker { display: none; }
+details.fe-cmj[open] > summary { border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+details.fe-cmj > summary small { font: 500 13px var(--display); color: var(--muted); white-space: nowrap; }
+details.fe-cmj > summary .fe-tg { flex: none; display: inline-flex; align-items: center; gap: 6px; background: #12263a; color: #fff; font: 700 12px var(--display);
+  letter-spacing: .06em; text-transform: uppercase; padding: 7px 12px; transition: background-color .15s; }
+details.fe-cmj > summary .fe-tg::after { content: ""; width: 7px; height: 7px; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e; transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; }
+details.fe-cmj[open] > summary .fe-tg::after { transform: rotate(-135deg) translate(-2px, -2px); }
+details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
+.fe-gb { display: grid; gap: 14px; }
+@media (min-width: 900px) {   /* en ancho, las tres barras una al lado de otra y los pases debajo */
+  .fe-gb { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; } .fe-gb > div:nth-child(4) { grid-column: 1 / -1; }
+}
+.fe-gb h4 { margin: 0 0 6px; font: 700 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fe-gb-r { display: grid; grid-template-columns: minmax(0, 130px) minmax(0, 1fr) 28px; gap: 8px; align-items: center; margin-bottom: 4px; font: 500 13px var(--display); }
+.fe-gb-r .tr { height: 14px; background: #eef2f6; position: relative; } .fe-gb-r .tr u { position: absolute; inset: 0 auto 0 0; background: #12263a; transform-origin: left; }
+.fe-gb-r em { font: 400 16px var(--titular, var(--display)); font-style: normal; color: #12263a; text-align: right; }
+.fe-pas { display: flex; flex-wrap: wrap; gap: 8px; } .fe-pas > span { background: var(--surface-2, #f1f4f8); padding: 6px 10px; font: 500 13px var(--display); }
+.fe-pas b { font: 400 16px var(--titular, var(--display)); color: #12263a; margin-left: 6px; }
+.fe-pas a.pl { color: inherit; text-decoration: none; }
+/* 44 · comparar con otro jugador */
+.fe-pk { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 10px; }
+.fe-pk > span { font: 400 20px var(--titular, var(--display)); color: #12263a; box-shadow: inset 0 -3px 0 #f0b23e; padding: 0 2px; }
+.fe-pk-a { font: 600 13.5px var(--display); padding: 9px 10px; background: var(--surface-2, #f1f4f8); color: #12263a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-pk-b { position: relative; min-width: 0; }
+.fe-pk-b input { width: 100%; font: 600 13.5px var(--display); padding: 9px 10px; border: 0; background: var(--surface-2, #f1f4f8); color: #12263a; box-shadow: inset 0 -2px 0 #12263a; outline: none; }
+.fe-pk-b input:focus { box-shadow: inset 0 -3px 0 #f0b23e; }
+.fe-sug { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: #fff; box-shadow: 0 14px 30px -12px rgba(18,38,58,.5); max-height: 320px; overflow-y: auto; }
+.fe-sug[hidden] { display: none; }
+.fe-sug button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%; padding: 8px 10px; border: 0; background: #fff;
+  text-align: left; cursor: pointer; font: 600 13px var(--display); color: var(--fg); box-shadow: 0 1px 0 var(--line); }
+.fe-sug button small { font: 600 11.5px var(--display); color: var(--muted); }
+.fe-sug button:hover, .fe-sug button.sel { background: var(--surface-2, #f1f4f8); }
+.fe-sug p { margin: 0; padding: 10px; font: 500 13px var(--display); color: var(--muted); }
+.fe-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 14px; font: 600 12px var(--display); color: var(--muted); }
+.fe-chips button { font: 700 12px var(--display); border: 0; padding: 6px 10px; background: var(--surface-2, #f1f4f8); color: #12263a; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.fe-chips button:hover { transform: translateY(-1px); box-shadow: 0 6px 12px -8px rgba(18,38,58,.6); }
+.fe-chips button.on { background: #12263a; color: #fff; box-shadow: inset 0 -3px 0 #f0b23e; }
+.fe-vs-h { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.fe-vs-h > div { display: flex; align-items: center; gap: 8px; font: 600 14px var(--display); min-width: 0; } .fe-vs-h > div:last-child { justify-content: flex-end; text-align: right; }
+.fe-vs-h small { display: block; font: 600 11.5px var(--display); color: var(--muted); }
+.fe-vs-h a { color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
+.fe-vs-h a:hover { background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); }
+.fe-vs { display: grid; gap: 8px; }
+.fe-vs-r { display: grid; grid-template-columns: 56px minmax(0, 1fr) 108px minmax(0, 1fr) 56px; gap: 8px; align-items: center; }
+.fe-vs-r b { font: 400 19px var(--titular, var(--display)); color: #12263a; font-weight: 400; white-space: nowrap; } .fe-vs-r b.l { text-align: right; }
+.fe-vs-r b.gana { box-shadow: inset 0 -3px 0 #f0b23e; }
+.fe-vs-r small { font: 700 10.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.fe-vs-r .tr { height: 14px; position: relative; background: #eef2f6; } .fe-vs-r .tr u { position: absolute; top: 0; bottom: 0; width: 0; transition: width .6s cubic-bezier(.3,.8,.3,1); }
+.fe-vs-r .tr.l u { right: 0; background: #12263a; } .fe-vs-r .tr.r u { left: 0; background: #f0b23e; }
+@media (max-width: 560px) { .fe-vs-r { grid-template-columns: 44px minmax(0, 1fr) 80px minmax(0, 1fr) 44px; gap: 5px; } .fe-vs-r b { font-size: 16px; }
+  .fe-vs-r small { font-size: 9.5px; letter-spacing: .02em; } .fe-vs-h > div { font-size: 12.5px; } .fe-vs-h .cr { --s: 34px !important; } }
+/* movimiento: solo si el navegador no pide quietud; con backwards, nunca both */
+@media (prefers-reduced-motion: no-preference) {
+  .fe-w:not(.fe-on) .fe-cm-b .f, .fe-w:not(.fe-on) .fe-cm-b .c, svg.fe-w:not(.fe-on) circle[class^='d-'] { opacity: 0; }
+  .fe-on .fe-cm-b .f { animation: fe-growy .9s cubic-bezier(.3,.8,.3,1) backwards; transform-origin: bottom; animation-delay: calc(var(--k, 0) * 70ms); }
+  .fe-on .fe-cm-b .c { animation: fe-growy .9s cubic-bezier(.3,.8,.3,1) backwards; transform-origin: top; animation-delay: calc(var(--k, 0) * 70ms + .15s); }
+  .fe-cm-c:nth-child(2) { --k: 1; } .fe-cm-c:nth-child(3) { --k: 2; } .fe-cm-c:nth-child(4) { --k: 3; } .fe-cm-c:nth-child(5) { --k: 4; } .fe-cm-c:nth-child(6) { --k: 5; }
+  svg.fe-on circle[class^='d-'] { animation: fe-pop .4s cubic-bezier(.3,1.6,.5,1) backwards; animation-delay: calc(var(--i, 0) * 22ms + .15s); }
+  .fe-tira > div { animation: fe-up .45s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--i, 0) * 70ms + .2s); }
+  .fe-st-btn { animation: fe-up .45s cubic-bezier(.2,.7,.2,1) backwards .5s; }
+  details.fe-cmj[open] .fe-gb-r .tr u { animation: fe-grow .8s cubic-bezier(.3,.8,.3,1) backwards .1s; }
+  details.fe-cmj[open] .fe-gb > div { animation: fe-up .4s ease backwards; }
+  .fe-fg > div { transition: transform .2s; }
+}
+@keyframes fe-growy { from { transform: scaleY(0); } }
+@keyframes fe-grow { from { transform: scaleX(0); } }
+@keyframes fe-pop { from { opacity: 0; transform: scale(0); } }
+@keyframes fe-up { from { opacity: 0; transform: translateY(10px); } }
+"""
+
+
+JS = r"""<script>
+(() => {
+  // fichas_extra.py: animaciones al llegar a cada bloque, la carrera de tiros, las historias de la previa y los bloques
+  // nuevos de la ficha de jugador (cómo marca, mapa de tiros y comparador)
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IO = 'IntersectionObserver' in window && !RM;
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const mil = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const coma = (v, d = 1) => v.toFixed(d).replace('.', ',');
+  const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : '';
+  const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  // ---------- 17 · carrera de tiros: se reproduce una vez al llegar a ella o al pulsar «Repetir»; nunca en bucle
+  function carrera(el) {
+    if (el.feRt) return el.feRt;
+    const G = JSON.parse(el.dataset.g || '[]'), x0 = +el.dataset.x0, xw = +el.dataset.xw, X = m => x0 + m * xw;
+    const rect = el.querySelector('.fe-rt-cr'), hd = el.querySelector('.fe-rt-hd'), mk = el.querySelector('.mk strong'), mn = el.querySelector('.mk small');
+    const gls = [...el.querySelectorAll('.fe-gl')];
+    let raf = 0, last = '';
+    function at(m) {
+      rect.setAttribute('width', X(m)); hd.setAttribute('x1', X(m)); hd.setAttribute('x2', X(m)); hd.style.opacity = m >= 96 || m <= 0 ? 0 : 1;
+      let h = 0, a = 0; G.forEach(q => { if (q[0] <= m) q[1] === 'h' ? h++ : a++; });
+      gls.forEach(c => c.classList.toggle('off', +c.dataset.m > m));
+      const s = `${h}<i>-</i>${a}`;
+      if (s !== last) { mk.innerHTML = s; mk.classList.remove('fe-bump'); void mk.offsetWidth; if (last && m > 0) mk.classList.add('fe-bump'); last = s; }
+      mn.textContent = m >= 96 ? 'FINAL' : Math.min(90, Math.floor(m) + (m > 0 ? 1 : 0)) + "'";
+    }
+    function play() {
+      cancelAnimationFrame(raf); last = '';
+      if (RM) { at(96); return; }
+      const t0 = performance.now(), dur = 7000;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); at(96 * k); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }
+    const b = el.querySelector('.fe-rt-p'); if (b) b.addEventListener('click', play);
+    return (el.feRt = {at, play});
+  }
+
+  // ---------- bloques que se animan al aparecer (barras, puntos, carrera)
+  const io = IO ? new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    io.unobserve(en.target); en.target.classList.add('fe-on');
+    if (en.target.classList.contains('fe-rt')) carrera(en.target).play();
+  }), {threshold: .35}) : null;
+  function vigila(root) {
+    root.querySelectorAll('.fe-v').forEach(el => {
+      if (el.classList.contains('fe-w')) return;
+      el.classList.add('fe-w');
+      if (el.classList.contains('fe-rt')) { const c = carrera(el); if (io) c.at(0); }
+      if (io) io.observe(el); else el.classList.add('fe-on');
+    });
+  }
+
+  // ---------- 46 · la previa en historias: solo se abre con el botón; se cierra con la ×, con Escape o tocando fuera
+  const DUR = 4500;
+  let abierta = null;
+  function historias(btn) {
+    const ov = document.getElementById(btn.dataset.feSt); if (!ov) return;
+    if (ov.parentNode !== document.body) document.body.appendChild(ov);
+    const S = [...ov.querySelectorAll('.fe-st-s')], bars = [...ov.querySelectorAll('.fe-st-bar i')];
+    let k = 0, tm = 0;
+    function ve(n) {
+      k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm);
+      S.forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
+      bars.forEach((b, i) => { b.className = i < k ? 'done' : ''; b.style.setProperty('--dur', DUR + 'ms'); void b.offsetWidth;
+                               if (i === k) b.className = RM ? 'done' : 'now'; });
+      if (!RM && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
+    }
+    function cierra() {
+      clearTimeout(tm); ov.hidden = true; document.documentElement.classList.remove('fe-st-on');
+      document.removeEventListener('keydown', tecla, true); abierta = null; btn.focus({preventScroll: true});
+    }
+    function tecla(ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); cierra(); }
+      else if (ev.key === 'ArrowRight') ve(k + 1);
+      else if (ev.key === 'ArrowLeft') ve(k - 1);
+    }
+    const [ant, sig] = ov.querySelectorAll('.fe-st-tap button');
+    ant.onclick = () => ve(k - 1);
+    sig.onclick = () => (k === S.length - 1 ? cierra() : ve(k + 1));
+    ov.querySelector('.fe-st-x').onclick = cierra;
+    ov.onclick = ev => { if (ev.target === ov) cierra(); };
+    ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => cierra()));
+    ov.hidden = false; document.documentElement.classList.add('fe-st-on');
+    document.addEventListener('keydown', tecla, true);
+    abierta = cierra;
+    ve(0); ov.querySelector('.fe-st-x').focus({preventScroll: true});
+  }
+  document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('.fe-st-btn'); if (b) historias(b); });
+  addEventListener('hashchange', () => { if (abierta) abierta(); });
+
+  // ---------- ficha de jugador
+  const N = {izquierda: 'Pierna izquierda', derecha: 'Pierna derecha', cabeza: 'Cabeza', otra: 'Otra',
+    juego: 'Jugada', contraataque: 'Contraataque', corner: 'Córner', balon_parado: 'Balón parado', penalti: 'Penalti',
+    area_pequena: 'Área pequeña', area_centro: 'Área, centro', area_lado: 'Área, lados', fuera_area: 'Fuera del área', angulo: 'Ángulo', lejos: 'Desde lejos'};
+  function comoMarca(G) {
+    const grupo = (k, t) => { const c = {}; G.forEach(g => c[g[k]] = (c[g[k]] || 0) + 1); const mx = Math.max(...Object.values(c));
+      return `<div><h4>${t}</h4>` + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([v, n]) =>
+        `<div class="fe-gb-r"><span>${esc(N[v] || v)}</span><span class="tr"><u style="width:${(100 * n / mx).toFixed(1)}%"></u></span><em>${n}</em></div>`).join('') + '</div>'; };
+    const pas = {}; G.forEach(g => { if (g[5]) { const p = pas[g[5]] || (pas[g[5]] = [0, g[6]]); p[0]++; } });
+    const top = Object.entries(pas).sort((a, b) => b[1][0] - a[1][0]).slice(0, 4);
+    const nm = (n, id) => id ? `<a class="pl" href="#j/${esc(id)}">${esc(n)}</a>` : esc(n);
+    return `<details class="axc fe-cmj"><summary class="axc-h"><h3>Cómo marca</h3><small>${G.length === 1 ? 'su gol' : 'sus ' + G.length + ' goles'}</small><span class="fe-tg">Ver</span></summary>
+      <div class="fe-gb">${grupo(2, 'Con qué')}${grupo(3, 'De qué jugada')}${grupo(4, 'Desde dónde')}
+      ${top.length ? `<div><h4>Quién le da los pases de gol</h4><div class="fe-pas">${top.map(([n, [k, id]]) => `<span>${nm(n, id)}<b>${k}</b></span>`).join('')}</div></div>` : ''}</div>
+      <p class="note">Goles de liga de esta temporada, según la narración jugada a jugada.</p></details>`;
+  }
+  const EST = {g: 2.1, p: 1.4, f: 1.2, b: 1.1};
+  function mapaTiros(T) {
+    const a = (100 - 84.3) * 1.2, p = (100 - 94.8) * 1.2, s = (100 - 88.6) * 1.2;
+    const campo = `<rect class="lin" x="0.5" y="0.5" width="99" height="59"/><rect class="lin" x="20.4" y="0.5" width="59.2" height="${a}"/><rect class="lin" x="36.8" y="0.5" width="26.4" height="${p}"/>`
+      + `<circle class="lin" cx="50" cy="${s}" r=".5"/><path class="lin" d="M41 ${a} A9 9 0 0 0 59 ${a}"/><path class="lin" d="M38 60 A12 12 0 0 1 62 60"/>`;
+    const D = T.filter(t => t[0] >= 50).sort((x, y) => (x[2] === 'g') - (y[2] === 'g')), n = Math.max(1, D.length);
+    const dots = D.map((t, i) => { const k = EST[t[2]] ? t[2] : 'f';
+      return `<circle class="d-${k}" style="--i:${Math.round(60 * i / n)}" cx="${t[1]}" cy="${((100 - t[0]) * 1.2).toFixed(1)}" r="${EST[k]}"/>`; }).join('');
+    const tot = T.length, gol = T.filter(t => t[2] === 'g').length, pal = gol + T.filter(t => t[2] === 'p').length, lejos = T.length - D.length;
+    return `<section class="axc"><header class="axc-h"><h3>Mapa de tiros</h3></header><div class="fe-mt">
+      <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>acaban en gol</span></div>
+      <svg class="fe-v" viewBox="0 0 100 60" role="img" aria-label="Mapa de sus ${tot} tiros: ${gol} goles">${campo}${dots}</svg>
+      <div class="fe-mt-k"><span><i style="background:#f0b23e"></i>Gol</span><span><i style="background:#fff;box-shadow:0 0 0 1px #9aa"></i>A puerta</span><span><i style="background:#7fa08a"></i>Fuera o al palo</span><span><i style="background:#3d5a48"></i>Bloqueado</span></div>
+      <p class="note">Cada punto es uno de sus tiros de liga de esta temporada, según la narración jugada a jugada.${lejos ? (lejos === 1 ? ' El tiro desde su propio campo no se dibuja.' : ` Los ${lejos} tiros desde su propio campo no se dibujan.`) : ''}</p></div></section>`;
+  }
+  // 44 · comparar con otro jugador: el de la ficha a la izquierda y el elegido a la derecha
+  const FILAS = [['Goles', c => c[2], 0], ['Asistencias', c => c[3], 0], ['Goles cada 90', c => c[1] >= 270 ? 90 * c[2] / c[1] : null, 2],
+                 ['Tiros', c => c[4], 0], ['A puerta', c => c[5], 0], ['Puntería', c => c[4] ? 100 * c[5] / c[4] : null, 0, ' %'], ['Minutos', c => c[1], 0]];
+  const FILAS_GK = [['Paradas', (c, k) => k[0], 0], ['Goles encajados', (c, k) => k[1], 0, '', true],
+                    ['Encajados cada 90', (c, k) => c[1] >= 270 ? 90 * k[1] / c[1] : null, 2, '', true],
+                    ['Tiros parados', (c, k) => (k[0] + k[1]) ? 100 * k[0] / (k[0] + k[1]) : null, 0, ' %'], ['Porterías a cero', (c, k) => k[2], 0], ['Minutos', c => c[1], 0]];
+  function comparador(id, J, host, todos) {
+    const box = host.querySelector('.fe-cp'); if (!box) return;
+    const GK = !!J.fx.k;
+    const pool = Object.entries(todos).filter(([i, x]) => i !== id && x.fx && x.fx.c && (GK ? !!x.fx.k : !x.fx.k) && x.fx.c[1] > 0);
+    const ga = x => x.fx.c[2] + x.fx.c[3];
+    const sug = pool.filter(([, x]) => GK || x.p === J.p).sort((a, b) => GK ? b[1].fx.c[1] - a[1].fx.c[1] : ga(b[1]) - ga(a[1]) || b[1].fx.c[1] - a[1].fx.c[1]).slice(0, 4);
+    const inp = box.querySelector('input'), lst = box.querySelector('.fe-sug'), chips = box.querySelector('.fe-chips');
+    chips.innerHTML = sug.length ? 'Por ejemplo:' + sug.map(([i, x]) => `<button type="button" data-id="${esc(i)}">${esc(x.n)}</button>`).join('') : '';
+    function pinta(oid) {
+      const O = todos[oid]; if (!O) return;
+      inp.value = O.n; chips.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === oid));
+      const lado = (x, sl, der) => { const t = `${x.e} · ${x.fx.c[0]} ${x.fx.c[0] === 1 ? 'partido' : 'partidos'}`;
+        const nom = der ? `<a href="#j/${esc(sl)}">${esc(x.n)}</a>` : esc(x.n), cre = x.s ? `<a href="#${esc(x.s)}" aria-label="${esc(x.e)}">${cr(x.c, 46)}</a>` : cr(x.c, 46);
+        return der ? `<div><span>${nom}<small>${esc(t)}</small></span>${cre}</div>` : `<div>${cre}<span>${nom}<small>${esc(t)}</small></span></div>`; };
+      box.querySelector('.fe-vs-h').innerHTML = lado(J, id, false) + lado(O, oid, true);
+      const F = GK ? FILAS_GK : FILAS;
+      box.querySelector('.fe-vs').innerHTML = F.map(([n, f, d, suf = '', menos]) => {
+        const x = f(J.fx.c, J.fx.k || []), y = f(O.fx.c, O.fx.k || []);
+        const ok = x != null && y != null, mx = ok ? Math.max(x, y) || 1 : 1;
+        const s = v => v == null ? '–' : (d ? coma(v, d) : mil(v)) + suf;
+        const gx = ok && (menos ? x < y : x > y), gy = ok && (menos ? y < x : y > x);
+        return `<div class="fe-vs-r"><b class="l${gx ? ' gana' : ''}">${s(x)}</b><span class="tr l"><u data-w="${x == null ? 0 : (100 * x / mx).toFixed(1)}"></u></span><small>${n}</small>`
+             + `<span class="tr r"><u data-w="${y == null ? 0 : (100 * y / mx).toFixed(1)}"></u></span><b class="${gy ? 'gana' : ''}">${s(y)}</b></div>`; }).join('');
+      requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.fe-vs u').forEach(u => { u.style.width = u.dataset.w + '%'; })));
+    }
+    let sel = -1;
+    function busca() {
+      const q = norm(inp.value.trim()); sel = -1;
+      if (q.length < 2) { lst.hidden = true; return; }
+      const r = pool.filter(([, x]) => norm(x.n).includes(q)).sort((a, b) => b[1].fx.c[1] - a[1].fx.c[1]).slice(0, 8);
+      lst.innerHTML = r.length ? r.map(([i, x]) => `<button type="button" data-id="${esc(i)}">${cr(x.c, 20)}<span>${esc(x.n)}<br><small>${esc(x.e)}</small></span><small>${GK ? x.fx.k[2] + ' a cero' : x.fx.c[2] + ' goles · ' + x.fx.c[3] + ' asist.'}</small></button>`).join('')
+                           : `<p>${GK ? 'Ningún portero' : 'Nadie'} con ese nombre esta temporada.</p>`;
+      lst.hidden = false;
+    }
+    inp.addEventListener('input', busca);
+    inp.addEventListener('focus', () => inp.select());
+    inp.addEventListener('keydown', ev => {
+      const its = [...lst.querySelectorAll('button')];
+      if (ev.key === 'Escape') { lst.hidden = true; return; }
+      if (!its.length || lst.hidden) return;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); sel = (sel + (ev.key === 'ArrowDown' ? 1 : -1) + its.length) % its.length; its.forEach((b, i) => b.classList.toggle('sel', i === sel)); }
+      if (ev.key === 'Enter') { ev.preventDefault(); const b = its[Math.max(0, sel)]; if (b) { lst.hidden = true; pinta(b.dataset.id); } }
+    });
+    lst.addEventListener('mousedown', ev => ev.preventDefault());
+    lst.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) { lst.hidden = true; pinta(b.dataset.id); } });
+    inp.addEventListener('blur', () => setTimeout(() => { lst.hidden = true; }, 120));
+    chips.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) pinta(b.dataset.id); });
+    if (sug.length) pinta(sug[0][0]);
+  }
+  async function jugador(id, J, host, cargar) {
+    const ax = host.querySelector('.ax'), hero = ax && ax.querySelector('.ax-hero');
+    const fx = J && J.fx; if (!hero || !fx) return;
+    let h = '';
+    if (fx.g && fx.g.length) h += comoMarca(fx.g);
+    if (fx.t && fx.t.length >= 3) h += mapaTiros(fx.t);
+    if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header>
+      <div class="fe-pk"><div class="fe-pk-a">${esc(J.n)}</div><span>VS</span><div class="fe-pk-b"><input type="search" placeholder="Busca un ${fx.k ? 'portero' : 'jugador'} de la liga" aria-label="Jugador con el que comparar" autocomplete="off"><div class="fe-sug" hidden></div></div></div>
+      <div class="fe-chips"></div><div class="fe-vs-h"></div><div class="fe-vs"></div>
+      <p class="note">Liga de esta temporada. La cifra mejor de cada fila va subrayada en ámbar${fx.k ? '; en los goles encajados, menos es mejor' : ''}. Las cifras cada 90 minutos, desde 270 minutos jugados.</p></section>`;
+    if (!h) return;
+    hero.insertAdjacentHTML('afterend', h);   // junto a «El jugador en 30 segundos», como en el boceto
+    vigila(host);
+    if (fx.c) { try { comparador(id, J, host, (await cargar()).j); } catch (e) {} }
+  }
+  window.LabFx = {jugador, vigila};
+  const go = () => vigila(document);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>"""
