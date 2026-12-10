@@ -158,48 +158,6 @@
    ]
   },
   {
-   "home": "Andorra",
-   "away": "Mallorca",
-   "mid": "2026-27_Andorra_Mallorca",
-   "sid": "p-2026-27-andorra-mallorca",
-   "ko": "2026-12-09 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.39824772518414087,
-    0.2665766052062989,
-    0.33517566960956036
-   ],
-   "otra": 13
-  },
-  {
-   "home": "Castellón",
-   "away": "Eibar",
-   "mid": "2026-27_Castellón_Eibar",
-   "sid": "p-2026-27-castellon-eibar",
-   "ko": "2026-12-09 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.6016407302825142,
-    0.21047753640315142,
-    0.18788173331433447
-   ],
-   "otra": 13
-  },
-  {
-   "home": "Granada",
-   "away": "Tenerife",
-   "mid": "2026-27_Granada_Tenerife",
-   "sid": "p-2026-27-granada-tenerife",
-   "ko": "2026-12-09 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5125058670917079,
-    0.264594925990097,
-    0.2228992069181951
-   ],
-   "otra": 13
-  },
-  {
    "home": "Sabadell",
    "away": "Las Palmas",
    "mid": "2026-27_Sabadell_LasPalmas",
@@ -867,11 +825,11 @@
    3
   ],
   "13": [
-   8,
-   19,
-   3,
+   11,
+   24,
+   5,
    1,
-   4
+   5
   ],
   "14": [
    11,
@@ -926,100 +884,6 @@
       1
      ]
     ],
-    []
-   ]
-  },
-  "2026-27_Cádiz_Córdoba": {
-   "st": {
-    "tiros": [
-     16,
-     19
-    ],
-    "puerta": [
-     2,
-     9
-    ],
-    "corners": [
-     2,
-     7
-    ],
-    "pos": 40
-   },
-   "gol": [
-    [
-     [
-      "García Pascual",
-      1
-     ]
-    ],
-    [
-     [
-      "Rubén González",
-      1
-     ],
-     [
-      "Adnane Ghailan",
-      1
-     ],
-     [
-      "Diego Bri",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Granada_Ceuta": {
-   "st": {
-    "tiros": [
-     15,
-     8
-    ],
-    "puerta": [
-     5,
-     2
-    ],
-    "corners": [
-     0,
-     4
-    ],
-    "pos": 46
-   },
-   "gol": [
-    [
-     [
-      "Gerard Gumbau",
-      1
-     ],
-     [
-      "Jorge Pascual Medina",
-      1
-     ],
-     [
-      "José Arnaiz",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Mallorca_Castellón": {
-   "st": {
-    "tiros": [
-     6,
-     15
-    ],
-    "puerta": [
-     0,
-     3
-    ],
-    "corners": [
-     2,
-     3
-    ],
-    "pos": 25
-   },
-   "gol": [
-    [],
     []
    ]
   },
@@ -1166,27 +1030,6 @@
     ]
    ]
   },
-  "2026-27_SportingGijón_Granada": {
-   "st": {
-    "tiros": [
-     19,
-     4
-    ],
-    "puerta": [
-     6,
-     0
-    ],
-    "corners": [
-     9,
-     2
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_CeltaB_Mallorca": {
    "st": {
     "tiros": [
@@ -1258,6 +1101,27 @@
      2
     ],
     "pos": 44
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_SportingGijón_Granada": {
+   "st": {
+    "tiros": [
+     19,
+     4
+    ],
+    "puerta": [
+     6,
+     0
+    ],
+    "corners": [
+     9,
+     2
+    ],
+    "pos": 53
    },
    "gol": [
     [],
@@ -1383,9 +1247,103 @@
      ]
     ]
    ]
+  },
+  "2026-27_Castellón_Eibar": {
+   "st": {
+    "tiros": [
+     11,
+     7
+    ],
+    "puerta": [
+     4,
+     2
+    ],
+    "corners": [
+     4,
+     2
+    ],
+    "pos": 52
+   },
+   "gol": [
+    [
+     [
+      "Antonio Gala",
+      1
+     ],
+     [
+      "Israel Suero",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Andorra_Mallorca": {
+   "st": {
+    "tiros": [
+     20,
+     5
+    ],
+    "puerta": [
+     7,
+     0
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 63
+   },
+   "gol": [
+    [
+     [
+      "Hugo López",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Granada_Tenerife": {
+   "st": {
+    "tiros": [
+     20,
+     13
+    ],
+    "puerta": [
+     5,
+     6
+    ],
+    "corners": [
+     5,
+     6
+    ],
+    "pos": 69
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Anes Krdzalic",
+      1
+     ],
+     [
+      "Fabricio",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
+  {
+   "team": "Castellón",
+   "pj": 17,
+   "pts": 40,
+   "dg": 25,
+   "gf": 30,
+   "form": "GGEGG"
+  },
   {
    "team": "Almería",
    "pj": 17,
@@ -1395,20 +1353,12 @@
    "form": "GGGGP"
   },
   {
-   "team": "Castellón",
-   "pj": 16,
-   "pts": 37,
-   "dg": 23,
-   "gf": 28,
-   "form": "EGGEG"
-  },
-  {
    "team": "Granada",
-   "pj": 16,
+   "pj": 17,
    "pts": 31,
-   "dg": 9,
+   "dg": 7,
    "gf": 25,
-   "form": "GGEGE"
+   "form": "GEGEP"
   },
   {
    "team": "Girona",
@@ -1435,20 +1385,20 @@
    "form": "GEGGG"
   },
   {
-   "team": "Eibar",
-   "pj": 16,
+   "team": "Mallorca",
+   "pj": 17,
    "pts": 28,
-   "dg": 9,
-   "gf": 26,
-   "form": "EEPGE"
+   "dg": 8,
+   "gf": 19,
+   "form": "EEEGP"
   },
   {
-   "team": "Mallorca",
-   "pj": 16,
+   "team": "Eibar",
+   "pj": 17,
    "pts": 28,
-   "dg": 9,
-   "gf": 19,
-   "form": "GEEEG"
+   "dg": 7,
+   "gf": 26,
+   "form": "EPGEP"
   },
   {
    "team": "Las Palmas",
@@ -1465,6 +1415,14 @@
    "dg": -4,
    "gf": 16,
    "form": "PEPPE"
+  },
+  {
+   "team": "Tenerife",
+   "pj": 17,
+   "pts": 23,
+   "dg": -2,
+   "gf": 20,
+   "form": "GEPEG"
   },
   {
    "team": "Valladolid",
@@ -1499,14 +1457,6 @@
    "form": "PGPGE"
   },
   {
-   "team": "Tenerife",
-   "pj": 16,
-   "pts": 20,
-   "dg": -4,
-   "gf": 18,
-   "form": "EGEPE"
-  },
-  {
    "team": "Leganés",
    "pj": 17,
    "pts": 19,
@@ -1521,6 +1471,14 @@
    "dg": -7,
    "gf": 18,
    "form": "GGPGE"
+  },
+  {
+   "team": "Andorra",
+   "pj": 17,
+   "pts": 17,
+   "dg": -9,
+   "gf": 22,
+   "form": "PPPGG"
   },
   {
    "team": "Real Sociedad B",
@@ -1545,14 +1503,6 @@
    "dg": -2,
    "gf": 24,
    "form": "PEGPP"
-  },
-  {
-   "team": "Andorra",
-   "pj": 16,
-   "pts": 14,
-   "dg": -10,
-   "gf": 21,
-   "form": "EPPPG"
   },
   {
    "team": "Ceuta",
@@ -1605,14 +1555,14 @@
    "pid": "331812"
   },
   {
-   "player": "Vladyslav Vanat",
-   "team": "Girona",
+   "player": "Israel Suero",
+   "team": "Castellón",
    "goals": 7,
    "assists": 2,
-   "pj": 12,
-   "shots": 22,
-   "mpg": 123,
-   "pid": "314176"
+   "pj": 13,
+   "shots": 23,
+   "mpg": 122,
+   "pid": "278015"
   }
  ],
  "assisters": [
@@ -1635,5 +1585,5 @@
    "pid": "300285"
   }
  ],
- "updated": "2026-12-10T02:05:25.518779+01:00"
+ "updated": "2026-12-10T03:20:01.625387+01:00"
 }

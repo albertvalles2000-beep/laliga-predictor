@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-09T19:33:58.978925+01:00",
+ "hecho": "2026-12-10T03:21:39.428143+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -29,7 +29,7 @@
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 24 bajas registradas tienen su fuente."
+   "texto": "Las 7 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -52,24 +52,9 @@
    "texto": "Sin confirmar por la prensa reciente (3): Celta B, Leganés, Sabadell."
   },
   {
-   "nivel": "aviso",
-   "donde": "Primera · Rayo Vallecano - Athletic Club",
-   "texto": "Gorka Guruzeta está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Primera · Rayo Vallecano - Athletic Club",
-   "texto": "Christian Imga está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
-  },
-  {
-   "nivel": "error",
-   "donde": "Primera · Rayo Vallecano - Athletic Club",
-   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»"
-  },
-  {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "7 turnos programados en las próximas 72 horas."
+   "texto": "6 turnos programados en las próximas 72 horas."
   }
  ]
 }
