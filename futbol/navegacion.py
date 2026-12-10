@@ -1,7 +1,8 @@
 """«Sigue a tu equipo» (18A, aprobado el 10/12/2026): una franja bajo la barra de Primera y Segunda con el equipo que
 elige quien mira (puesto, puntos, partidos, su racha con el último partido delante y el próximo partido). Se elige una vez
 y el navegador lo recuerda (localStorage, una clave por liga). Sin equipo elegido sale una línea con el selector, que se
-puede cerrar; el selector está también arriba de la vista Equipos.
+puede cerrar; el selector está también arriba de la vista Equipos. Con equipo elegido, «Quitar» deja de seguirlo y
+esconde la franja (pedido el 10/12/2026); se vuelve a elegir desde Equipos.
 
 Las fichas de cada equipo se escriben aquí como <template>; el navegador solo pinta la elegida.
 
@@ -66,7 +67,8 @@ def build(matches: pd.DataFrame, fichas: set) -> tuple[str, str]:
         tpls.append(f"<template class='tu-t' data-t='{sl}'><a class='tu-cr' href='#{sl}' aria-label='{_e(t)}'>{crests.img(t, 46)}</a>"
                     f"<div class='tu-i'><small>Tu equipo</small><a class='tu-n' href='#{sl}'>{_e(t)}</a><div class='tu-d'>{cifras}</div>"
                     f"{f'<div class=fm>{chips}</div>' if chips else ''}</div>{prox}"
-                    f"<button type='button' class='tu-c'>Cambiar</button></template>")
+                    f"<div class='tu-b'><button type='button' class='tu-c'>Cambiar</button>"
+                    f"<button type='button' class='tu-q' aria-label='Dejar de seguir a {_e(t)}'>Quitar</button></div></template>")
     k = f"lab-tu-{config.LIGA}"
     franja = (f"<div class='tu' id='tu-eq' data-k='{k}' hidden><div class='tu-sel' hidden><span class='tu-l'>Sigue a tu equipo</span>"
               f"{_selector(teams)}<button type='button' class='tu-x' aria-label='Cerrar'>×</button></div><div class='tu-on' hidden></div>"
@@ -93,9 +95,12 @@ CSS = """
 .tu-pr { display: block; text-align: right; font: 500 13px var(--display); color: #dbe3ea; text-decoration: none; padding: 6px 10px; border-radius: 6px;
   transition: background .2s, box-shadow .2s; } .tu-pr b { display: block; font: 700 18px var(--display); color: #fff; }
 a.tu-pr:hover { background: rgba(255,255,255,.08); box-shadow: 0 8px 18px -10px rgba(0,0,0,.7); }
-.tu-c { align-self: start; border: 0; background: transparent; color: var(--ambar, #f0b23e); font: 700 11px var(--display); letter-spacing: .08em;
+.tu-b { align-self: start; display: grid; justify-items: end; gap: 2px; }
+.tu-c, .tu-q { border: 0; background: transparent; color: var(--ambar, #f0b23e); font: 700 11px var(--display); letter-spacing: .08em;
   text-transform: uppercase; cursor: pointer; padding: 4px 2px; }
+.tu-q { color: #c3cfda; }
 .tu-c:hover { text-shadow: 0 0 10px rgba(240,178,62,.6); }
+.tu-q:hover { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.5); }
 .tu-sel, .tu-eqv { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface, #fff); padding: 10px 14px;
   box-shadow: 0 1px 0 rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
 .tu-eqv { margin: 0 0 14px; }
@@ -107,13 +112,15 @@ a.tu-pr:hover { background: rgba(255,255,255,.08); box-shadow: 0 8px 18px -10px 
 @media (prefers-reduced-motion: no-preference) {
   .tu-on.tu-in { animation: tu-in .45s cubic-bezier(.2,.8,.2,1) backwards; }
   .tu-on.tu-in .fm i { animation: tu-chip .35s cubic-bezier(.3,1.4,.5,1) backwards; animation-delay: calc(.25s + var(--i, 0) * 70ms); }
+  .tu-on.tu-out { animation: tu-out .24s ease-in forwards; }
 }
+@keyframes tu-out { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes tu-in { from { opacity: 0; transform: translateY(-8px); } }
 @keyframes tu-chip { from { opacity: 0; transform: scale(.4); } }
 @media (max-width: 760px) {
   .tu-on { grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 12px; padding: 12px 14px; }
   .tu-n { font-size: 21px; }
-  .tu-c { grid-row: 1; grid-column: 3; }
+  .tu-b { grid-row: 1; grid-column: 3; }
   .tu-pr { grid-column: 1 / -1; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; padding: 8px 0 0; border-radius: 0;
     border-top: 1px solid rgba(255,255,255,.16); } .tu-pr b { display: inline; font-size: 15px; } .tu-pr small { display: inline; }
   a.tu-pr:hover { background: transparent; box-shadow: none; }
@@ -134,7 +141,7 @@ JS = r"""<script>(() => {
     if (T) {
       on.replaceChildren(T.content.cloneNode(true));
       on.querySelectorAll(".fm i").forEach((c, i) => c.style.setProperty("--i", i));
-      on.classList.remove("tu-in"); if (anima) { void on.offsetWidth; on.classList.add("tu-in"); }
+      on.classList.remove("tu-in", "tu-out"); if (anima) { void on.offsetWidth; on.classList.add("tu-in"); }
       on.hidden = false; sel.hidden = true; box.hidden = false;
     } else if (v === "-") box.hidden = true;
     else { on.hidden = true; sel.hidden = false; box.hidden = false; }
@@ -146,6 +153,11 @@ JS = r"""<script>(() => {
   box.addEventListener("click", ev => {
     if (ev.target.closest(".tu-c")) { cambiando = true; on.hidden = true; sel.hidden = false; const s = sel.querySelector("select"); if (s) s.focus(); }
     else if (ev.target.closest(".tu-x")) { if (cambiando) pinta(false); else { guarda("-"); pinta(false); } }
+    else if (ev.target.closest(".tu-q")) {
+      guarda("-");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) pinta(false);
+      else { on.classList.remove("tu-in"); on.classList.add("tu-out"); setTimeout(() => pinta(false), 240); }
+    }
   });
   pinta(true);
 })();</script>"""
