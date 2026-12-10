@@ -3,7 +3,7 @@
   "equipo|Segunda|Córdoba": {
    "primera_vez": "2026-12-01",
    "semanas": 2,
-   "estado": "vigilar",
+   "estado": "desaparecido",
    "ultima_vez": "2026-12-07",
    "texto": "Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos)",
    "z": 3.1,
@@ -19,9 +19,9 @@
   },
   "causa|Primera|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 1,
-   "estado": "nuevo",
-   "ultima_vez": "2026-12-07",
+   "semanas": 2,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-10",
    "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Rayo Vallecano - Levante, El Rayo tiró 24 veces con el 45 % del balón: 13 antes del 2-0 (57') y 11 después, seis de ellas a balón parado tras 10 córners. Iba por delante desde el 24', así que el marcador no explica el volumen.",
    "z": 7.0,
    "n": 7,
@@ -29,9 +29,9 @@
   },
   "causa|Primera|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 1,
-   "estado": "nuevo",
-   "ultima_vez": "2026-12-07",
+   "semanas": 2,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-10",
    "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 4 en las últimas 4 semanas. Ejemplo: Getafe - Valencia, El Getafe tuvo el 59,5 % con el tope en el 50 %. El Valencia le cedió el balón desde el inicio y con 0-0: al descanso iba 12 remates a 1 y el partido siguió empatado hasta el 65'. Acabó con 287 pases por 405 del Getafe, un 69 % de acierto y 52 despejes. Con 0-1 el Getafe, obligado a atacar, tuvo aún más balón; no hay posesión por tramos para separarlo.",
    "z": 4.0,
    "n": 4,
@@ -39,22 +39,22 @@
   },
   "causa|Segunda|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 1,
-   "estado": "nuevo",
-   "ultima_vez": "2026-12-07",
-   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Ceuta - Albacete, Siete remates con 0-0 todo el partido: el primero, un cabezazo de Lapeña cerca del 39, y solo uno a puerta, el de Anuar en el 67; Sadik, el nueve sin el lesionado Escobar, tiró dos veces y ninguna entre los tres palos.",
-   "z": 7.0,
-   "n": 7,
+   "semanas": 2,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-10",
+   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Ceuta - Albacete, El Ceuta solo remató siete veces, una a puerta, y las mejores ocasiones fueron del Albacete (13 remates, siete a puerta).",
+   "z": 10.0,
+   "n": 10,
    "tipo": "causa"
   },
   "causa|Segunda|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 1,
-   "estado": "nuevo",
-   "ultima_vez": "2026-12-07",
-   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 5 en las últimas 4 semanas. Ejemplo: Sporting Gijón - Granada, No marcó ninguno: el Granada, replegado todo el partido, acabó sin un tiro a puerta en 4 remates, y el Sporting no convirtió ninguno de sus 6 tiros a puerta ante Alberto Flores.",
-   "z": 5.0,
-   "n": 5,
+   "semanas": 2,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-10",
+   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 8 en las últimas 4 semanas. Ejemplo: Granada - Tenerife, Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.",
+   "z": 8.0,
+   "n": 8,
    "tipo": "causa"
   },
   "lectura|estirar-tiros": {
@@ -200,6 +200,16 @@
     "confianza": 0.6879874213836479
    },
    "patrones": 5
+  },
+  {
+   "fecha": "2026-12-10",
+   "puntos": 0,
+   "tesis": 200,
+   "tesis_resumen": {
+    "acierto": 0.73,
+    "confianza": 0.68965
+   },
+   "patrones": 4
   }
  ]
 }

@@ -332,6 +332,24 @@
    "argumentos": [],
    "registrado": "2026-12-07T09:19:08+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Málaga_Barcelona",
+   "partido": "Málaga - Barcelona",
+   "fecha": "2026-12-12",
+   "fuente": "Marca",
+   "url": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "Cambio de banquillo en el Málaga: la salida de Juanfran Funes está acordada aunque el club no la ha hecho oficial, y Francis Bravo, entrenador del filial, dirige los entrenamientos desde el miércoles y apunta a sentarse ante el Barcelona como interino.",
+    "El Málaga llega con quince jornadas sin ganar y tras perder 6-1 en Sevilla el lunes; el club negocia con otros técnicos para después."
+   ],
+   "registrado": "2026-12-10T09:19:03+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [

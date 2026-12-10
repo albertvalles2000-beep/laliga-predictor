@@ -223,5 +223,14 @@
     "desde": "2026-12-07",
     "fuente": "https://www.futbolfantasy.com/laliga/noticias/156319-matarazzo-calcula-otras-dos-semanas-de-baja-para-yangel-herrera",
     "motivo": "Lesión en el sóleo"
+  },
+  {
+    "equipo": "Elche",
+    "jugador": "Rubén Sánchez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
+    "motivo": "Lesión muscular; unas dos semanas fuera"
   }
 ]
