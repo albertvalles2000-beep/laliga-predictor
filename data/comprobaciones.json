@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-10T03:21:39.428143+01:00",
+ "hecho": "2026-12-10T12:01:30.650097+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,22 +14,22 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 20 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 19 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 22 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 25 bajas registradas tienen su fuente."
+   "texto": "Las 37 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 7 bajas registradas tienen su fuente."
+   "texto": "Las 20 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -44,7 +44,7 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja."
+   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja; Málaga → Francis Bravo (interino)."
   },
   {
    "nivel": "ok",
