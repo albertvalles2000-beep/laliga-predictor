@@ -1,0 +1,363 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça tendrá el balón cerca de siete de cada diez minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion: posesión esperada del Málaga ~32 % (modelo: posesion_local media 29,8)"
+    },
+    {
+      "texto": "El partido se jugará en campo del Málaga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Se le esperan unos 20 remates por 10 del Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados Barcelona 19,6-20,4 · Málaga 10,0-10,2"
+    },
+    {
+      "texto": "Ocasiones por valor de 2,26 goles esperados, más del doble que su rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xg_visitante 2,26 · xg_local 1,02"
+    },
+    {
+      "texto": "El Málaga querrá salir jugando",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Enfrente tendrá una de las presiones más altas de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 82 % (muy alto), PPDA 9,6 (bajo)"
+    },
+    {
+      "texto": "Con un interino que acaba de llegar del filial",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Marca 09/12 y Mundo Deportivo 09/12: Francis Bravo, técnico del Atlético Malagueño, dirige al equipo desde el miércoles como interino"
+    },
+    {
+      "texto": "Si marca primero el Barça, lo normal es que lo cierre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion: gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "El Málaga no sería favorito ni adelantándose",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion: el Barça empata o remonta en el 70 % de los casos"
+    },
+    {
+      "texto": "Perdió 6-1 en Sevilla el lunes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 (lunes) Liga fuera ante Sevilla 1-6"
+    },
+    {
+      "texto": "Encadena cinco derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Betis 1-2, Racing 1-2, Osasuna 0-1, Athletic 3-4, Sevilla 1-6; antes, 1-1 en Vitoria"
+    },
+    {
+      "texto": "Sigue sin ganar después de 15 jornadas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 0G 5E 10P en 15"
+    },
+    {
+      "texto": "Es colista, con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º, 5 pts en 15"
+    },
+    {
+      "texto": "La salida de Juanfran Funes está decidida",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12: «una salida que ya está acordada»; Marca 09/12: «mientras se concreta la salida de Juanfran Funes»"
+    },
+    {
+      "texto": "Francis Bravo, entrenador del filial, dirige al equipo desde el miércoles",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12: «Francis Bravo, entrenador del filial… dirige al equipo desde este miércoles»; Marca 09/12; Hechos de referencia: desde 2026-12-09"
+    },
+    {
+      "texto": "Salvo sorpresa, se sentará ante el Barça como interino",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «salvo un cambio de última hora, ocupará el banquillo… frente al FC Barcelona… en calidad de interino»"
+    },
+    {
+      "texto": "Ha encajado diez goles en sus dos últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 3-4 ante el Athletic y 1-6 en Sevilla; Mundo Deportivo 09/12: «10 de ellos en los dos últimos partidos»"
+    },
+    {
+      "texto": "Y 11 en sus tres últimos en La Rosaleda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Real Sociedad 2-5, Racing 1-2, Athletic 3-4 (5+2+4); los dos de Copa fueron fuera"
+    },
+    {
+      "texto": "Adrián Niño ha marcado siete de los 13 goles del Málaga en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 13 goles a favor; datos de jugadores (ESPN): 7 goles de Niño; Mundo Deportivo 07/12: «siete goles en diez partidos»"
+    },
+    {
+      "texto": "Bravo no tendrá a Carlos Dotor por una lesión en el bíceps femoral de la pierna derecha",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Marca 06/12: lesión en el bíceps femoral de la pierna derecha, no estará ante el Barça"
+    },
+    {
+      "texto": "Dotor, titular en 11 de las 15 jornadas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Alineaciones ESPN en la base: titular en J1-4, 6, 7 y 9-13 (11), suplente en J8 y sin jugar en J5, J14 y J15; 898 minutos. Ojo: Marca 06/12 habla de «13 titularidades y 900 minutos», pero sus minutos cuadran con los 12 partidos de ESPN y la narración de J5 y J14 no le nombra"
+    },
+    {
+      "texto": "Aaron Ochoa y Julen Lobete siguen fuera por lesiones de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 09/12: «lesionados de larga duración Aaron Ochoa, Rafita y Julen Lobete»"
+    },
+    {
+      "texto": "Larrubia, Puga y Chupete están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (sanciones): apercibidos con 4 amarillas; cuadra con ESPN y las actas de la RFEF disponibles"
+    },
+    {
+      "texto": "El Barça llega con nueve victorias seguidas entre Liga y Champions",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 9 victorias desde el 1-2 ante el Madrid (25/10); Mundo Deportivo 10/12: «nueve victorias seguidas»"
+    },
+    {
+      "texto": "El martes ganó 2-1 al Manchester City, con goles de Fermín y Raphinha",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/12 (martes) 2-1; goles de Fermín López (34') y Raphinha (78')"
+    },
+    {
+      "texto": "Tendrá cuatro días de descanso, uno menos que el Málaga",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso 3,9 (Barcelona) y 4,9 (Málaga)"
+    },
+    {
+      "texto": "El Barça es líder, con 45 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 1.º, 45 pts en 16"
+    },
+    {
+      "texto": "Ha ganado sus siete salidas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados en la base: ganó en Elche, Valencia, Levante, Sevilla, Betis, Atlético y Deportivo; clasificación calculada: 21 puntos fuera"
+    },
+    {
+      "texto": "Sus únicas derrotas de la temporada fueron en París y ante el Madrid",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: «solo han perdido en campo del campeón de Europa (4-2 ante el PSG) y ante el Madrid (1-2)»; 20 de 22 ganados"
+    },
+    {
+      "texto": "Siguen fuera Lamine Yamal, Pedri, De Jong, Christensen, Xavi Espart y Roony Bardghji",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente; Mundo Deportivo 10/12 (los cinco lesionados más Roony); Lamine y Christensen, fuera hasta 2027 (MD 03/12, Marca 05/12); Pedri, mínimo diez días desde el 06/12"
+    },
+    {
+      "texto": "Ante el City, Flick juntó a Olmo y Rodri en el medio, con Fermín por delante",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: Olmo de interior con Rodri a su lado y Fermín por delante, en la mediapunta"
+    },
+    {
+      "texto": "Ante el City volvió a la defensa del Atlético: Koundé, Cubarsí, Eric García y Gerard Martín",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: el cuarteto Koundé-Cubarsí-Eric-Gerard Martín «funcionó con solvencia contra el Atlético y contra el City»; alineación ESPN del Barcelona-Atlético del 02/12: esos cuatro titulares (ante el Celta, el 05/12, jugó Cancelo de lateral izquierdo, así que «volvió» es correcto). En el Atlético-Barça del 08/11 la defensa fue otra, pero el texto se entiende como el partido del 02/12"
+    },
+    {
+      "texto": "Fermín está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (sanciones): apercibido con 4 amarillas (ESPN: J4, J8, J9 y J15)"
+    },
+    {
+      "texto": "El Barça hace el 82 % de sus faltas en campo rival, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 82 % (muy alto)"
+    },
+    {
+      "texto": "El Málaga acierta el 83 % de sus pases, en la media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 83 % (medio)"
+    },
+    {
+      "texto": "Tendrá que sacar el balón sin Dotor en el medio y con un entrenador recién llegado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada de Dotor; Bravo desde el 09/12"
+    },
+    {
+      "texto": "Cada pérdida cerca de su área será una ocasión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Al Barça se le esperan unos 5,8 córners, cuando lo habitual para un visitante es 4,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · cruce de balón parado"
+    },
+    {
+      "texto": "Saca 6,1 córners por partido y el Málaga concede 5,4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · cruce de balón parado: 6,1 y 5,4"
+    },
+    {
+      "texto": "A balón parado genera 0,39 goles esperados por encuentro, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,39 (muy alto)"
+    },
+    {
+      "texto": "El Málaga permite 16,1 tiros y 1,82 goles esperados por partido, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 16,1 y 1,82 (muy alto)"
+    },
+    {
+      "texto": "Sufre como pocos al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 0,9 (muy alto)"
+    },
+    {
+      "texto": "El Barça remata 19,7 veces por partido y el 68 % de sus tiros sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 19,7 tiros, 68 % desde dentro del área"
+    },
+    {
+      "texto": "El modelo da un 66 % al Barça, un 18 % al empate y un 16 % al Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 16/18/66"
+    },
+    {
+      "texto": "Hay un 69 % de que se vean tres goles o más y un 64 % de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 69 %, ambos marcan 64 %"
+    },
+    {
+      "texto": "Si marca primero el Barça (69 %), gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion"
+    },
+    {
+      "texto": "El Málaga aprieta un 25 % más por detrás, pero con el marcador en contra concede 13,8 tiros por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion (+25 %) y según el marcador: perdiendo 12,8/13,8"
+    },
+    {
+      "texto": "Si marca primero el Málaga (28 %), el Barça empata o remonta en el 70 % de los casos y genera un 19 % más de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion"
+    },
+    {
+      "texto": "El 0-0 es muy improbable (3 %) y el primer gol llega antes del minuto 30 en el 62 % de las simulaciones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion"
+    },
+    {
+      "texto": "Los córners del Barça deberían ser dos o más al descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier · Guion, qué vigilar"
+    },
+    {
+      "texto": "El Barça juega cada tres o cuatro días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11, 02/12, 05/12, 08/12, 12/12, 15/12, 19/12"
+    },
+    {
+      "texto": "Tiene Copa ante el Zaragoza tres días después de La Rosaleda",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): martes 15/12, Copa, Real Zaragoza - Barcelona"
+    },
+    {
+      "texto": "Con seis lesionados el banquillo es más corto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Seis bajas registradas; Mundo Deportivo 10/12: «hasta 6 futbolistas importantes»"
+    },
+    {
+      "texto": "Bravo puede simplificar el plan y encerrar al Málaga atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En sus últimos 19 partidos, el Barça ha marcado unos 16 goles más de lo que valían sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +15,9 en sus 19 partidos con narración (los 19 últimos del perfil)"
+    },
+    {
+      "texto": "El Málaga ha encajado nueve más de lo esperado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: encajados +9,4"
+    },
+    {
+      "texto": "Con ventaja amplia, Flick puede repartir minutos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 2: «ante la línea adelantada del Barça»",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,2 (muy alto)"
+    },
+    {
+      "texto": "Tesis 1, 3-8: predicciones",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Tesis; Raphinha (tesis 8) no figura entre las bajas"
+    }
+  ],
+  "resumen": "Segunda vuelta: 59 afirmaciones comprobadas y todas las de hecho se sostienen; la frase corregida sobre la defensa ante el City («volvió a la defensa del Atlético») es correcta y el resto del texto no ha cambiado. No hay nada que corregir.",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "clase": "previa",
+  "huella": "22e63f6a86652f0c8974dfed2d6245c9aa04a718e559b867c17f2d0ebd15b600",
+  "hecha": "2026-12-10T10:23:16.918171+00:00"
+}

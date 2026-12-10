@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Valladolid tendrá el balón ante un Tenerife que fuera casi siempre lo cede, que en Granada ganó encerrado con el 31 % de posesión y que sigue sin su goleador, Enric Gallego. Los remates caerán del lado local, pero la defensa del Valladolid concede mucho y por ahí pasa la opción visitante. Si marca primero el Valladolid, gana ocho de cada diez veces; si lo hace el Tenerife, el Valladolid empata o remonta en más de la mitad de los casos.\n\n## La actualidad\nEl Valladolid perdió 2-0 en Girona el domingo 6, con solo dos tiros a puerta. Suma dos victorias en sus cinco últimos partidos de Liga y el día 2 cayó en la Copa ante el Zamora, en la prórroga. El presidente, Gabriel Solares, volvió a respaldar a Escribá esta semana y calificó de fracaso esa eliminación. Tiene 22 puntos y está en la zona media. En casa no conoce el empate: cinco victorias y tres derrotas en ocho partidos de Liga, con 18 goles a favor y 12 en contra. Llega con una semana entera de descanso. Julien Ponceau está a una amarilla de la suspensión.\n\nEl Tenerife ganó 0-2 en Granada el miércoles, en el partido aplazado de la jornada 13. No ganaba en Granada desde 1964. Cervera puso tres centrales y le dejó la pelota al Granada. Marcaron Krdzalic y Fabricio, y Dani Martín paró los cinco tiros a puerta del rival. Venía de tres partidos de Liga sin ganar, con un 4-0 encajado en Albacete entre medias. Tiene 23 puntos, uno más que el Valladolid, y ha empatado ocho de sus 17 partidos de Liga. El Tenerife llega con cuatro días de descanso y el jueves 17 visita al Andorra en la Copa. Sigue sin Enric Gallego, su máximo goleador, con nueve de los 20 goles del equipo y titular en los 15 partidos de Liga que ha jugado. Cumple sanción por la quinta amarilla y una roja directa. David Rodríguez, uno de los tres centrales de Granada, también está sancionado, por la quinta amarilla. José León y Marc Mateu están lesionados. Jorge Moreno y Jesús Álvarez están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **El balón, para el Valladolid.** Fuera, el Tenerife se ha quedado por debajo del 45 % de posesión en siete de sus ocho partidos de Liga. El Valladolid, en cambio, solo ha pasado del 49 % en cuatro de sus ocho partidos en casa: le toca un papel que no siempre ha buscado.\n- **Remates locales contra un bloque bajo.** El Valladolid debería rondar los 15 remates. El Tenerife concede casi 14 por partido lejos de la isla.\n- **La defensa del Valladolid.** En sus últimos partidos concede más de 14 remates por partido, de los registros más altos de la categoría, y ha recibido tres goles en tres de sus ocho partidos en casa. El Tenerife remata poco fuera, unas diez veces por partido, pero en Granada sacó seis tiros a puerta de 13. Sin Gallego, allí marcaron Krdzalic y Fabricio.\n\n## Cómo puede ir\nEl modelo da un 55 % al Valladolid, un 24 % al empate y un 21 % al Tenerife.\n- **Si marca primero el Valladolid** (63 %), gana ocho de cada diez veces. Con ventaja baja el ritmo y el Tenerife aprieta, pero rara vez le da la vuelta.\n- **Si marca primero el Tenerife** (31 %), se encierra todavía más. El Valladolid empata o remonta en el 57 % de los casos.\n- El 0-0 es raro, un 6 %, pero el primer gol puede tardar. En uno de cada cuatro casos no llega hasta la segunda parte.\n- Al descanso, un Valladolid con menos de seis remates y el balón repartido querría decir que el Tenerife ha llevado el partido a su terreno.\n\n## Dónde puede fallar\n- **El cansancio del Tenerife.** Es su segundo partido fuera en cuatro días y el jueves vuelve a jugar. Si Cervera rota, el bloque que frenó al Granada puede no repetirse.\n- **Un Valladolid sin balón.** En casa ganó tres de los cuatro partidos en los que tuvo menos del 45 % de posesión. Si el Tenerife se anima con la pelota, como en Albacete, donde pasó del 60 % y perdió 4-0, el guion cambia.\n- **Una pieza menos atrás.** Sin David Rodríguez, titular en los 17 partidos de Liga, el Tenerife toca una defensa que en Granada aguantó 20 remates. Si el cambio se nota, el Valladolid puede encontrar el gol antes de lo esperado.\n",
+  "tesis": [
+    {
+      "texto": "El Valladolid tendrá al menos el 49 % de la posesión, aunque en casa solo lo ha logrado en cuatro de sus ocho partidos de Liga",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.77,
+      "p_modelo": 0.8004
+    },
+    {
+      "texto": "El Valladolid rematará al menos 13 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.75,
+      "p_modelo": 0.747
+    },
+    {
+      "texto": "El Tenerife rematará como mucho 12 veces; fuera solo ha pasado de esa cifra en una de sus ocho salidas",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.74,
+      "p_modelo": 0.7436
+    },
+    {
+      "texto": "El Tenerife tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.74,
+      "p_modelo": 0.7388
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.71,
+      "p_modelo": 0.7129
+    },
+    {
+      "texto": "El Valladolid marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.821
+    },
+    {
+      "texto": "El Tenerife marcará como mucho un gol, sin Gallego",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.74,
+      "p_modelo": 0.7439
+    }
+  ],
+  "revision": "e23196631518dc9f37ee36cb784dd9259e6dfd80be42c9e2906bfeed63d6caa7",
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "created_at": "2026-12-10T10:26:54.242457+00:00",
+  "sha256": "90e9d380677921cce0289874ce74eeae803c8c382fd033e15635be1e33aa7496"
+}

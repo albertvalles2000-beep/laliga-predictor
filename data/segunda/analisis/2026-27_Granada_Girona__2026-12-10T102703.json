@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nPartido de balón repartido entre dos aspirantes al ascenso separados por un punto. El Granada rematará algo más en Los Cármenes, aunque llega sin marcar en sus dos últimos partidos de Liga, y el Girona tiene en Vanat y Asprilla el peligro más directo. Quien se adelante tendrá mucho ganado, porque los dos se echan atrás con ventaja. El modelo da un 39 % al Granada, un 35 % al Girona y un 27 % al empate.\n\n## La actualidad\nEl Granada perdió el miércoles por primera vez desde septiembre. Cayó 0-2 ante el Tenerife en el aplazado de la jornada 13, con ocho cambios en el once. Tuvo el 69 % del balón y remató 20 veces, cinco a puerta, pero Dani Martín lo paró todo. Esa derrota cortó una racha de once partidos oficiales sin perder, nueve de Liga y dos de Copa. El domingo anterior había empatado 0-0 en Gijón sin un solo tiro entre los tres palos. Sigue en puestos de playoff, con 31 puntos, y en casa ha ganado cinco de sus ocho partidos de Liga. Del once de Gijón solo repitieron el miércoles Alberto Flores, Dylan Rodríguez y Jorge Pascual. La semana que viene recibe al Athletic en la Copa. Gumbau está a una amarilla de la suspensión.\n\nEl Girona, con 30 puntos, llega con la semana limpia tras ganar 2-0 al Valladolid el domingo 6. Van de Beek abrió el marcador aquel día, pero se lesionó en el isquiotibial derecho y estará fuera entre cuatro y seis semanas. Tampoco están Mauro Furtado, lesionado para el resto de la temporada, ni Jastin García, también lesionado. Quique Álvarez puede recuperar a Bryan Gil. Lejos de Montilivi el Girona rinde bastante menos: tres victorias, un empate y tres derrotas, con 17 remates encajados por partido. En su última salida de Liga perdió 3-2 en Elda, donde le remataron 30 veces.\n\n## Dónde se decide\n- **El remate del Granada.** En casa promedia 15 tiros por partido y el Girona encaja 17 en cada salida. Jorge Pascual, con seis goles en Liga y 2,9 remates por 90 minutos, es la referencia local.\n- **Vanat y Asprilla.** Vanat lleva siete goles en 12 partidos de Liga. Asprilla remata 2,8 veces por 90 minutos y fabricó el primer gol ante el Valladolid. Sin Van de Beek, el gol visitante depende todavía más de ellos.\n- **Poco balón parado visitante.** Fuera de casa el Girona saca menos de tres córners por partido. Su peligro tendrá que llegar con el balón en juego.\n\n## Cómo puede ir\n- **Si marca primero el Granada**, algo más probable (51 %), gana seis de cada diez veces. Con ventaja se repliega y genera un tercio menos de peligro. El Girona aprieta cuando pierde y empata o remonta en el 38 % de los casos.\n- **Si marca primero el Girona** (42 %), también gana seis de cada diez veces y cede metros. El Granada empata o remonta en el 41 % de los casos.\n- El 0-0 es poco probable, un 6 %, pero el primer gol puede tardar. Uno de cada cuatro partidos así no lo ve hasta la segunda parte.\n- Qué mirar al descanso: los remates del Granada. Si no pasa de seis, el Girona le habrá quitado el balón y lo tendrá lejos de su área.\n\n## Dónde puede fallar\n- **El descanso.** El Granada llega con menos de cuatro días de reposo y el Girona, con casi una semana. Pacheta repartió minutos el miércoles, pero el tramo final puede pesar más en las piernas locales.\n- **El Girona de las salidas.** Si aparece el de Elda, el Granada puede resolver pronto. Si aparece el del domingo, que dejó al Valladolid en dos tiros a puerta, el partido se cerrará y habrá menos remates locales.\n- **La puntería local.** El Granada remató 24 veces entre Gijón y el Tenerife sin marcar. Si sigue negado, el volumen de tiros no se convertirá en goles y el partido se quedará corto.\n",
+  "tesis": [
+    {
+      "texto": "El Granada rematará al menos 12 veces; en casa promedia 15 tiros y el Girona encaja 17 por salida",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.72,
+      "p_modelo": 0.7164
+    },
+    {
+      "texto": "El Granada tirará a puerta al menos 4 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.71,
+      "p_modelo": 0.7131
+    },
+    {
+      "texto": "El Girona rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.75,
+      "p_modelo": 0.746
+    },
+    {
+      "texto": "El Girona tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.73,
+      "p_modelo": 0.7306
+    },
+    {
+      "texto": "El Granada tendrá al menos el 46 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 46,
+      "confianza": 0.78,
+      "p_modelo": 0.7784
+    },
+    {
+      "texto": "El Girona sacará como mucho 5 córners; fuera solo ha pasado de esa cifra en una de sus siete salidas",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.7,
+      "p_modelo": 0.6878
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.73,
+      "p_modelo": 0.7253
+    }
+  ],
+  "revision": "1c0ef14ed855d748ec774681c49a3278ca6aacdd7973f771132af2b0b565272e",
+  "match_id": "2026-27_Granada_Girona",
+  "created_at": "2026-12-10T10:27:03.623930+00:00",
+  "sha256": "d94692348be58043e61c3f4744c48ca67898b9eec593dfe9023012b497b8530e"
+}
