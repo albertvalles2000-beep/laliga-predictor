@@ -690,16 +690,43 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .st-mid .hsc { font: 700 54px/1 var(--display); background: var(--navy); padding: 6px 18px; } .st-mid .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
 .st-mid .hdr { display: grid; justify-items: center; font: 700 18px var(--display); background: rgba(14,26,38,.82); padding: 4px 10px; }
 .st-mid .hdr small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--sky); }
-.st-foot { display: grid; font-size: 13px; background: var(--navy); color: #fff; }
+/* datos de debajo del Partido de la jornada, plegados (opción E, 10/12/2026) */
+.st-pl { background: #fff; box-shadow: 0 12px 24px -18px rgba(18,38,58,.5); }
+.st-pl-r { display: grid; }
+.st-pl-r > * { display: flex; align-items: center; gap: 11px; padding: 12px 14px; min-width: 0; color: var(--fg); text-decoration: none; border: 0; background: none; font: inherit; text-align: left; }
+.st-pl-r > * + * { border-left: 1px solid var(--line); }
+.st-pl-r > a, .st-pl-r > button { cursor: pointer; transition: background-color .15s; }
+.st-pl-r > a:hover, .st-pl-r > button:hover { background: #f6f8fa; text-decoration: none; }
+.st-pl-ic { width: 26px; height: 26px; flex: none; }
+.st-pl-tx { display: grid; gap: 3px; min-width: 0; }
+.st-pl-tx b { font: 700 14.5px/1.2 var(--display); color: var(--navy); }
+.st-pl-tx b.q { font: 500 14px/1.3 var(--body); text-align: left; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-pl-tx small { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #4f5b67; }
+.st-pl-v { font-style: normal; margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); white-space: nowrap; }
+.st-pl-v::before { content: "Ver"; } .st-pl-b[aria-expanded="true"] .st-pl-v::before { content: "Cerrar"; }
+.st-pl-v svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; transition: transform .2s; }
+.st-pl-b[aria-expanded="true"] { background: #f1f4f7; box-shadow: inset 0 -3px 0 #f0b23e; }
+.st-pl-b[aria-expanded="true"] .st-pl-v svg { transform: rotate(180deg); }
+.st-pl-u { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.st-pl-u .cr { width: 24px; height: 24px; }
+.st-pl-s { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; background: var(--navy); color: #fff; font: 400 16px/1 var(--titular, "Anton", sans-serif); letter-spacing: .02em; padding: 5px 7px; box-shadow: inset 0 -2px 0 #f0b23e; }
+.st-pl-s i { font-style: normal; color: #ffd28a; }
+.st-pl-d { padding: 14px 16px 16px; border-top: 1px solid var(--line); }
+.st-pl-d.entra { animation: stpl-in .3s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes stpl-in { from { opacity: 0; transform: translateY(-6px); } }
+.st-pl-d .bj-f { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px 18px; }
+.st-pl-d .bjt h5 { font-size: 13.5px; gap: 7px; margin-bottom: 7px; }
+.st-pl-d .bjt h5 .cr { width: 22px; height: 22px; }
+.st-pl-d .bjt li { font-size: 14.5px; padding-left: 15px; gap: 2px; }
+.st-pl-d .bjt li b { font-weight: 700; color: var(--navy); }
+.st-pl-d .bjt li span { font-size: 13px; color: #4f5b67; line-height: 1.4; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (max-width: 960px) { .st-pl-r { grid-template-columns: 1fr !important; } .st-pl-r > * + * { border-left: 0; border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { .st-pl-d.entra { animation: none; } .st-pl-r > *, .st-pl-v svg { transition: none; } }
 .day.otras { background: var(--accent); }
 .fx-o { padding: 6px 14px 0; font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--surface); }
-.st-foot b { color: #fff; }
-.st-foot > div { padding: 10px 12px; } .st-foot > div + div { border-left: 1px solid rgba(255,255,255,.15); }
-.st-foot small { display: block; font: 700 10.5px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--sky); margin-bottom: 2px; }
-.st-foot a { color: #fff; } .st-foot a.hl { text-decoration: none; } .st-foot a.hl span { color: var(--sky); font-weight: 700; white-space: nowrap; margin-left: 4px; }
 @media (max-width: 960px) { .st-field { aspect-ratio: auto; min-height: 250px; } .st-in { position: relative; inset: auto; left: 0; right: 0; padding: 50px 26px 44px; gap: 8px; }
   .st-t .cr { width: 46px; height: 46px; } .st-t b { font-size: 15px; } .st-t em { font-size: 16px; } .st-mid .hsc { font-size: 34px; padding: 4px 10px; }
-  .st-lab { flex-direction: column; align-items: flex-start; gap: 4px; } .st-foot { grid-template-columns: 1fr !important; } .st-foot > div + div { border-left: 0; border-top: 1px solid rgba(255,255,255,.15); } }
+  .st-lab { flex-direction: column; align-items: flex-start; gap: 4px; } }
 .ldr.lk { display: block; color: inherit; text-decoration: none; } .ldr.lk:hover h4 { background: #1d3a57; }
 .ldr-more { display: block; padding: 7px 12px; font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--accent); border-top: 1px solid #edf0f3; }
 .st-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); }
@@ -1465,8 +1492,6 @@ CSS += """
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
 .bj-a { display: grid; gap: 12px; }
 .bj-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
-.st-foot .bjt h5 { color: #fff; margin-bottom: 5px; font-size: 12.5px; } .st-foot .bjt li { font-size: 13px; } .st-foot .bjt li span { color: var(--navy-ink, #c3d2e0); font-size: 12px; }
-.st-foot .bjt li::before { background: #ff8f8f; }
 .cl-tabs { display: inline-flex; border: 1px solid var(--navy); margin-bottom: 10px; max-width: 100%; }
 .cl-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
 .cl-tabs button + button { border-left: 1px solid var(--line); } .cl-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
@@ -4106,18 +4131,82 @@ def _espn_event(match_id: str) -> str:
     return _EV.get(match_id, "")
 
 
-def _headline(home: str, away: str) -> str:
-    """Titular de la semana más relevante para el partido (noticias ya recogidas)."""
+def _headline_src(home: str, away: str) -> tuple[str, str, str]:
+    """Titular de la semana más relevante para el partido (noticias ya recogidas), con su enlace y su medio."""
     import json as _json
     try:
         items = _json.loads((config.DATA_DIR / "news.json").read_text())
     except Exception:
-        return ""
+        return ("", "", "")
     from . import news as _news
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 1, "crisis": 1}
     cands = _news.relevant(items, home, away, days=7, all_teams=_league_teams())
     cands.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
-    return (cands[0]["title"], cands[0].get("link") or "") if cands else ("", "")
+    return (cands[0]["title"], cands[0].get("link") or "", cands[0].get("source") or "") if cands else ("", "", "")
+
+
+def _headline(home: str, away: str) -> tuple[str, str]:
+    """Titular de la semana más relevante para el partido y su enlace."""
+    return _headline_src(home, away)[:2]
+
+
+PL_IC_BAJA = ("<svg class='st-pl-ic' viewBox='0 0 24 24' aria-hidden='true'><g transform='rotate(-45 12 12)'>"
+              "<rect x='1.5' y='7.5' width='21' height='9' rx='4.5' fill='#fff' stroke='#12263a' stroke-width='1.8'/>"
+              "<rect x='8.5' y='7.5' width='7' height='9' fill='#f0b23e' stroke='#12263a' stroke-width='1.8'/>"
+              "<circle cx='4.6' cy='12' r='.9' fill='#12263a'/><circle cx='19.4' cy='12' r='.9' fill='#12263a'/></g></svg>")
+PL_IC_PREN = ("<svg class='st-pl-ic' viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='4' width='18' height='16' fill='none' stroke='#12263a' stroke-width='2'/>"
+              "<path d='M6 8h12M6 12h7M6 16h7' stroke='#12263a' stroke-width='2'/><rect x='14.5' y='11' width='3.5' height='6' fill='#f0b23e'/></svg>")
+PL_CHEV = "<svg viewBox='0 0 12 12' aria-hidden='true'><path d='M2.5 4.5 6 8l3.5-3.5'/></svg>"
+
+
+def plegado_html(mid: str, home: str, away: str, bj: list | None, pm, news: tuple[str, str, str]) -> str:
+    """Datos de debajo del Partido de la jornada en una franja baja (opción E, elegida el 10/12/2026): cuántas bajas
+    hay (se despliegan con su motivo al pulsar «Ver»), el último enfrentamiento y el titular de la semana.
+    `bj` es None si el partido ya se jugó (entonces no se enseñan bajas)."""
+    from . import crests
+    cells, peso, det = [], [], ""
+    if bj is not None:
+        if bj:
+            n = len(bj)
+            por = [f"{e(t)} {sum(1 for b in bj if b.get('equipo') == t)}" for t in (home, away)
+                   if any(b.get("equipo") == t for b in bj)]
+            did = "stpl-" + slug(mid)[2:]
+            cells.append(f"<button type='button' class='st-pl-b' aria-expanded='false' aria-controls='{did}'>{PL_IC_BAJA}"
+                         f"<span class='st-pl-tx'><b>{n} baja{'s' if n != 1 else ''}</b><small>{' · '.join(por)}</small></span>"
+                         f"<i class='st-pl-v'>{PL_CHEV}</i></button>")
+            det = f"<div class='st-pl-d' id='{did}' hidden><div class='bj-f'>{bajas_equipos(bj, [home, away], vacio=False)}</div></div>"
+        else:
+            cells.append(f"<div>{PL_IC_BAJA}<span class='st-pl-tx'><b>Sin bajas destacadas</b></span></div>")
+        peso.append(".9fr")
+    if pm is None:
+        cells.append("<div><span class='st-pl-tx'><small>Último enfrentamiento</small><b>Sin precedentes recientes</b></span></div>")
+    else:
+        href, ext = "", False
+        if _summary(pm.match_id):
+            CRON_NEEDED.add(pm.match_id)
+            href = f"#cr-{slug(pm.match_id)[2:]}"
+        else:
+            eid = _espn_event(pm.match_id)
+            if eid:
+                href, ext = f"https://www.espn.com/soccer/match/_/gameId/{eid}", True
+        g1, g2 = int(pm.fthg), int(pm.ftag)
+        mes = f"{MESES_L[pm.date.month - 1].capitalize()} de {pm.date.year}"
+        inner = (f"<span class='st-pl-u'>{crests.img(pm.home, 24)}<span class='st-pl-s'>{g1}<i>-</i>{g2}</span>{crests.img(pm.away, 24)}</span>"
+                 f"<span class='st-pl-tx'><small>Último enfrentamiento</small><b>{mes}{' →' if href else ''}</b></span>")
+        if href:
+            lab = f"Último enfrentamiento: {e(pm.home)} {g1}-{g2} {e(pm.away)}, {mes.lower()}. Ver la crónica"
+            cells.append(f"<a href='{e(href)}' aria-label='{lab}'" + (" target='_blank' rel='noopener'" if ext else "") + f">{inner}</a>")
+        else:
+            cells.append(f"<div>{inner}</div>")
+    peso.append("1fr")
+    tit, lk, src = news
+    if tit:
+        pie = " · ".join(x for x in (e(src), "Leer →" if lk.startswith("http") else "") if x)
+        inner = f"{PL_IC_PREN}<span class='st-pl-tx'><b class='q'>«{e(tit)}»</b>" + (f"<small>{pie}</small>" if pie else "") + "</span>"
+        cells.append(f"<a href='{e(lk)}' target='_blank' rel='noopener'>{inner}</a>" if lk.startswith("http") else f"<div>{inner}</div>")
+        peso.append("1.25fr")
+    cols = " ".join(f"minmax(0, {w})" for w in peso)
+    return f"<div class='st-pl'><div class='st-pl-r' style='grid-template-columns:{cols}'>{''.join(cells)}</div>{det}</div>"
 
 
 FEATURED = config.DATA_DIR / "partido_jornada.json"
@@ -4249,14 +4338,8 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
                     bj.append(b)
             bj = bajas_con_registro(bj, home, away, ko if ko is not None and ko == ko else pd.Timestamp.now())
         prev_m = m[m.played & (m.match_id != mid) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))].sort_values("date").tail(1)
-        last = meeting_link(prev_m.iloc[0] if len(prev_m) else None)
-        news, lk = _headline(home, away)
-        cells = ([("Bajas", f"<div class='bj-f'>{bajas_equipos(bj, [home, away], vacio=False)}</div>" if bj else "Sin bajas destacadas")] if score is None else []) + [("Último enfrentamiento", last)]
-        if news:
-            cells.append(("En la prensa", (f"<a class='hl' href='{e(lk)}' target='_blank' rel='noopener'>«{e(news)}» <span>Leer →</span></a>"
-                                           if lk.startswith("http") else f"«{e(news)}»")))
-        foot_html = (f"<div class='st-foot' style='grid-template-columns:repeat({len(cells)},1fr)'>"
-                     + "".join(f"<div><small>{k_}</small>{v_}</div>" for k_, v_ in cells) + "</div>")
+        foot_html = plegado_html(mid, home, away, bj if score is None else None, prev_m.iloc[0] if len(prev_m) else None,
+                                 _headline_src(home, away))
     attrs = (f' data-href="#{x["sid"]}" role="link" tabindex="0" aria-label="Ver la ficha de {e(home)} - {e(away)}"' if link else "")
     side_html = side if side is not None else ""
     return photo_hero(home, away, label, when, (f'<div class="hsc">{score[0]}<i>-</i>{score[1]}</div>' if score is not None else
@@ -4596,6 +4679,13 @@ DYN_JS = r"""<script>
   top.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
   document.body.appendChild(top);
   addEventListener("scroll", () => top.classList.toggle("on", scrollY > 700), {passive: true});
+  document.addEventListener("click", ev => {   // bajas plegadas debajo del Partido de la jornada (10/12/2026)
+    const b = ev.target.closest(".st-pl-b"); if (!b) return;
+    const d = document.getElementById(b.getAttribute("aria-controls")); if (!d) return;
+    const on = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(on)); d.hidden = !on;
+    if (on) { d.classList.remove("entra"); void d.offsetWidth; d.classList.add("entra"); }
+  });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
   const bars = [...document.querySelectorAll("i[style*='width'], span[style*='width']")]
     .filter(el => /(^|;)\s*width:\s*[\d.]+%/.test(el.getAttribute("style") || ""));
