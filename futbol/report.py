@@ -1489,17 +1489,21 @@ CSS += """
 @media (max-width: 960px) { .cpl { grid-template-columns: 20px 22px 120px minmax(0, 1fr); } .cpl .chs { grid-column: 3 / -1; justify-content: flex-start; } }
 @media (max-width: 560px) { .cpl { grid-template-columns: 20px 22px minmax(0, 1fr); } .cpl .cpb { grid-column: 1 / -1; } .cpl .chs { grid-column: 1 / -1; } }
 /* Temporada · Goles y forma: el primero en grande */
-.tgrid.gls { align-items: start; }
+/* los cuatro bloques a la misma altura (10/12/2026): el subtítulo va siempre debajo del título y cada fila (cabecera, el
+   primero, la lista) se alinea con la de al lado */
+.tgrid.gls { align-items: stretch; }
 .box.gl { padding: 0; overflow: hidden; }
+@supports (grid-template-rows: subgrid) { .tgrid.gls > .box.gl { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; } }
 .box.gl h4 { margin: 0; background: var(--navy); color: #fff; font: 400 17px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em;
   padding: 10px 14px 9px; border-bottom: 4px solid #f0b23e; }
 .box.gl.mal h4 { border-bottom-color: #e0574a; }
-.box.gl h4 small { display: block; font: 500 12px var(--body); color: #b9c7d4; text-transform: none; letter-spacing: 0; margin-top: 3px; }
+.box.gl h4 { flex-wrap: wrap; row-gap: 2px; align-content: center; }
+.box.gl h4 small { display: block; flex-basis: 100%; padding-left: 18px; font: 500 12px var(--body); color: #b9c7d4; text-transform: none; letter-spacing: 0; }
 .gl-1 { display: flex; align-items: center; gap: 12px; padding: 14px; background: linear-gradient(135deg, #fff5e0, #fff); border-bottom: 1px solid var(--line);
   color: inherit; text-decoration: none; transition: background-color .15s; }
 .box.gl.mal .gl-1 { background: linear-gradient(135deg, #fdeceb, #fff); }
 .gl-1 .cr { transition: transform .2s; } .gl-1:hover .cr { transform: scale(1.08); }
-.gl-1 b { display: block; font: 700 15px var(--display); color: var(--navy); } .gl-1 em { display: block; font: 400 40px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--navy); }
+.gl-1 > span { min-width: 0; } .gl-1 b { display: block; font: 700 15px var(--display); color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gl-1 em { display: block; font: 400 40px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: var(--navy); }
 .box.gl ol { list-style: none; margin: 0; padding: 4px 0 8px; }
 .box.gl li { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 5px 14px; font-size: 13.5px; border-bottom: 1px solid #edf0f3; }
 .box.gl li:last-child { border-bottom: 0; } .box.gl li .n { color: var(--muted); font-size: 12px; }

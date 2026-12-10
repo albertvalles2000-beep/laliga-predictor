@@ -64,7 +64,7 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
 - Movimiento (9/12/2026, por la noche: «todo tiene que ser muy dinámico; en todo lo que podamos poner animaciones,
   pongámoslas»): aprobado en general, no hace falta preguntar por cada animación nueva. Va en `futbol/tema.py`
   (`CSS_MOV` y `JS_MOV`, en las cinco páginas): filas, tarjetas y tablas que entran una detrás de otra, cifras que
-  cuentan, rachas que salen en orden con el último partido latiendo, escudos de la ficha que entran por los lados, raya
+  cuentan, rachas que salen en orden (el último partido va resaltado pero sin latido ni brillo: no le gustó, 10/12/2026), escudos de la ficha que entran por los lados, raya
   de las pestañas que se desliza y cuenta atrás que cae. Siempre con `prefers-reduced-motion` y con `backwards`, nunca
   `both`, para no pisar el salto al pasar el ratón.
 - Ficha del partido (10/12/2026): los jugadores del once y los escudos solo crecen al pasar el ratón, sin subrayado ni
