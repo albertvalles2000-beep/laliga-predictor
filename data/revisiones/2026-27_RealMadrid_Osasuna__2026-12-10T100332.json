@@ -1,0 +1,375 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid tendrá la pelota cerca de dos tercios del partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada ~63 %; modelo: media 64,6 %"
+    },
+    {
+      "texto": "Osasuna sale con apuros desde atrás y tira mucho de balón largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 79 % (bajo), juego directo 16 % (muy alto)"
+    },
+    {
+      "texto": "Al Madrid se le esperan unos 21 remates y ocho córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 20,8 (guion) / 21,9 (modelo); córners 7,9 (cruce) / 8,2 (modelo)"
+    },
+    {
+      "texto": "Osasuna concede cabezazos y remates a balón parado como pocos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,8 (muy alto); tiros a balón parado que concede 2,3 (muy alto)"
+    },
+    {
+      "texto": "Osasuna buscará a Budimir con centros",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el 35 % de ocasiones tras centro del dossier"
+    },
+    {
+      "texto": "Si marca primero el Madrid, lo normal es que gane; si se adelanta Osasuna, el Madrid empata o remonta ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: gana 9 de cada 10 si se adelanta; empata o remonta el 81 % si marca Osasuna"
+    },
+    {
+      "texto": "El Madrid llega de ganar 2-4 en el campo del Arsenal el miércoles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 Champions fuera ante Arsenal 4-2 G (09/12/2026 fue miércoles)"
+    },
+    {
+      "texto": "Su sexta victoria en seis jornadas de Champions",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: «18 puntos de 18 en la fase liga»; Marca 08/12: jornada 6 de la Champions"
+    },
+    {
+      "texto": "Mbappé había sido suplente en Bilbao por unas molestias musculares",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 06/12: «Mbappé, suplente en San Mamés por unas molestias musculares»; ESPN: entró en el 71'"
+    },
+    {
+      "texto": "Mbappé marcó dos goles en Londres",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: goles de Mbappé en el 2' y el 19'"
+    },
+    {
+      "texto": "Mbappé lleva 14 goles en 16 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN): 16 partidos de Liga jugados (15 de titular) y 14 goles"
+    },
+    {
+      "texto": "Vinícius no jugó ni un minuto en Londres",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12: «Vinicius calienta pero no juega»; alineación ESPN: suplente sin entrar"
+    },
+    {
+      "texto": "Mourinho puso a Güler y Diomande en las bandas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN (4-2-3-1: Diomande AM-L, Güler AM-R); Relevo: «apostar por Arda Güler y Yan Diomande en las bandas»"
+    },
+    {
+      "texto": "Konaté volvió a la convocatoria tras perderse los dos partidos anteriores de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 08/12: no estuvo disponible ante la Real Sociedad ni viajó a San Mamés; regresa en la lista para Londres"
+    },
+    {
+      "texto": "Entre un partido y otro, el Madrid tiene cuatro días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 4,0 (miércoles 9 a domingo 13)"
+    },
+    {
+      "texto": "En Liga suma 37 puntos en 16 partidos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 2.º · 37 pts en 16"
+    },
+    {
+      "texto": "Ha ganado tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Valencia G, Celta G, Alavés P, Real Sociedad G, Athletic E"
+    },
+    {
+      "texto": "Derrota en casa ante el Alavés (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 en casa ante Alavés 1-2 P"
+    },
+    {
+      "texto": "El 1-1 de San Mamés, donde jugó una hora con diez",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 1-1; ESPN: roja a Tchouaméni en el 33' (falta en el 30', VAR), final en el 90+5'"
+    },
+    {
+      "texto": "Aquella roja directa deja fuera a Tchouaméni, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Mundo Deportivo 06/12 (acta de García Verdura): roja directa por fuerza excesiva, «será sancionado con solo un encuentro»; ESPN: tarjeta mejorada por el VAR, sin amarilla previa"
+    },
+    {
+      "texto": "Tchouaméni jugó en Londres; la sanción es de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN Arsenal-Real Madrid: Tchouaméni titular"
+    },
+    {
+      "texto": "Mourinho formó la pareja del centro del campo con Tchouaméni y Camavinga ante el Arsenal",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN: 4-2-3-1 con Camavinga (puesto 4) y Tchouaméni (puesto 8) como doble pivote, Bellingham por delante"
+    },
+    {
+      "texto": "Osasuna tiene 19 puntos en 15 jornadas",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 11.º · 19 pts en 15"
+    },
+    {
+      "texto": "Osasuna tiene una semana entera para preparar el partido; llega con siete días sin competir",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido 06/12; dossier: dias_descanso 7,3"
+    },
+    {
+      "texto": "No juega desde el domingo 6, cuando ganó al Elche (2-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Liga en casa ante Elche 2-0 G"
+    },
+    {
+      "texto": "Ganó al Elche con el 29 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box ESPN Osasuna-Elche: posesión 28,6 %"
+    },
+    {
+      "texto": "No pierde desde el 2 de noviembre en Riazor",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/11 fuera ante Deportivo 1-2 P; después E, G, E, G (Copa), G"
+    },
+    {
+      "texto": "Dos victorias y dos empates en Liga desde entonces",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Athletic 1-1, Málaga 1-0, Valencia 1-1, Elche 2-0"
+    },
+    {
+      "texto": "El pase de ronda en la Copa ante el Amorebieta (0-3)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 03/12 Copa fuera ante Amorebieta 3-0 G; próximo de Copa ante Rayo Majadahonda"
+    },
+    {
+      "texto": "Ha ganado una de sus siete salidas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados de Liga: Celta 1-2 G; Alavés 5-2, Atlético 4-0, Betis 5-2, Sevilla 2-0, Deportivo 2-1 P; Valencia 1-1 E (4 puntos fuera, como la clasificación calculada)"
+    },
+    {
+      "texto": "En tres de sus salidas encajó cuatro goles o más",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Alavés 5-2, Atlético 4-0 y Betis 5-2"
+    },
+    {
+      "texto": "Budimir lleva 10 de los 16 goles del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN): 10 goles de Budimir en Liga; clasificación calculada: Osasuna 16 goles a favor"
+    },
+    {
+      "texto": "Budimir vive su mejor arranque goleador en Pamplona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN): 10 goles en las 15 primeras jornadas; su mejor marca anterior con Osasuna tras 15 jornadas era 9 (2024-25), luego 7 (2023-24) y 6 (2020-21)"
+    },
+    {
+      "texto": "Barja está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido con 4 amarillas; player_stats: amarillas ante Levante, Getafe, Espanyol y Deportivo"
+    },
+    {
+      "texto": "El 84 % de las faltas del Madrid llegan en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 84 % (muy alto)"
+    },
+    {
+      "texto": "La huella de un equipo que presiona arriba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Osasuna acierta el 79 % de sus pases, de lo más bajo de la liga, y es de los que más recurren al balón largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 79 % (bajo; el cruce dice «de lo más bajo»); juego directo 16 % (muy alto)"
+    },
+    {
+      "texto": "Al Madrid se le esperan unos ocho córners, cuando lo habitual para un local son 5,5, y unos dos remates a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: 7,9 córners frente a 5,5; 2,2 tiros a balón parado"
+    },
+    {
+      "texto": "Osasuna concede 2,3 remates a balón parado por partido, de lo más alto de la liga, y casi tres cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 (muy alto); remates de cabeza que concede 2,8 (muy alto)"
+    },
+    {
+      "texto": "En Londres, el 2-4 nació de un córner de Güler",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN 45+3': centro de Güler tras córner, cabezazo de Tchouaméni y gol de Bellingham «following a corner»; Relevo: «Tchouaméni peinó un córner de Güler»"
+    },
+    {
+      "texto": "El 35 % de las ocasiones de Osasuna llegan tras un centro y Budimir marca 0,58 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 35 % (muy alto); Budimir 0,58 goles/90"
+    },
+    {
+      "texto": "El Madrid concede poco por arriba, 1,3 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 1,3 (bajo)"
+    },
+    {
+      "texto": "En el Emirates Tchouaméni se impuso por alto junto a Cucurella",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: «Cucurella y Tchouaméni se impusieron en el juego aéreo»"
+    },
+    {
+      "texto": "El domingo no estará (Tchouaméni)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (acta, Mundo Deportivo 06/12)"
+    },
+    {
+      "texto": "Si marca primero el Madrid (81 %), gana nueve de cada diez veces; el primer gol llega antes de la media hora en el 63 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si marca primero Osasuna (16 %), seguiría sin ser favorito; por delante se echa atrás y genera un 23 % menos de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El Madrid, cuando pierde, pasa de 20 remates por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: perdiendo 20,4 tiros por 90"
+    },
+    {
+      "texto": "El 0-0 es muy improbable (3 %); el modelo da 80 % / 13 % / 7 % y un 64 % a tres goles o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: sin goles 3 %; 1X2 80/13/7; +2,5 64 %"
+    },
+    {
+      "texto": "Qué vigilar: con tres o más córners del Madrid al descanso, el partido va por donde se espera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Guion del dossier"
+    },
+    {
+      "texto": "El Madrid jugó el miércoles un partido loco, con seis goles antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: goles en el 2', 4', 13', 19', 38' y 45+3'; 2-4 al descanso"
+    },
+    {
+      "texto": "Mourinho puede repartir minutos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Vinícius, que no salió en el Emirates, llega fresco",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12 y alineación ESPN: no jugó"
+    },
+    {
+      "texto": "Tchouaméni ha sido titular en sus diez últimos partidos de Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN): titular en sus diez últimas apariciones de Liga (Elche a Athletic). Matiz: no jugó ante el Celta (21/11), así que son sus diez últimos partidos, no los diez últimos del equipo"
+    },
+    {
+      "texto": "Sin Tchouaméni el Madrid puede perder orden en la salida y altura a balón parado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "En Champions lo ha ganado todo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: 18 de 18 puntos"
+    },
+    {
+      "texto": "En Liga perdió en casa con el Alavés con el 74 % del balón, 24 remates y 13 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "team_box ESPN: posesión 74,3 %, 24 tiros, 13 córners"
+    },
+    {
+      "texto": "El Madrid lleva cuatro rojas en 16 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats (ESPN): Huijsen (Atlético), Vinícius (Villarreal), Bellingham (Alavés), Tchouaméni (Athletic)"
+    },
+    {
+      "texto": "Tesis 3: con Güler en los saques",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "pbp_shots 2026-27: Güler es quien más remates del Madrid asiste desde córner (8); en Londres sacó el córner del 2-4"
+    },
+    {
+      "texto": "Tesis 7: Mbappé de vuelta tras su doblete en Londres",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Narración ESPN: dos goles en el Emirates"
+    },
+    {
+      "texto": "Tesis 8: llega con cuatro días de descanso y sin Tchouaméni, sancionado",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Dossier: 4 días de descanso; baja registrada con fuente"
+    },
+    {
+      "texto": "Tesis 2 y 4: Osasuna concede casi tres cabezazos por partido; sus centros buscan a Budimir",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,8 remates de cabeza concedidos; 35 % de ocasiones tras centro"
+    }
+  ],
+  "resumen": "61 afirmaciones revisadas (56 de hecho, todas ok, y 5 opiniones): ninguna falsa ni sin fuente; solo un matiz sin cambio de sentido (Tchouaméni fue titular en sus diez últimas apariciones de Liga, pero no jugó ante el Celta).",
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "clase": "previa",
+  "huella": "03ddb18bdce6e3eb60a2730bc6331c106d6934155ac4d85720a3c0f934f2d16d",
+  "hecha": "2026-12-10T10:03:32.938109+00:00"
+}

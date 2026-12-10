@@ -1,0 +1,267 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Eibar llevará el peso en Ipurua",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del partido"
+    },
+    {
+      "texto": "Ipurua, donde [el Eibar] no pierde en Liga desde la primera jornada",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de la liga: J1 16/08 Eibar 1-3 Tenerife; desde entonces en casa 1-0 Valladolid, 3-0 Granada, 3-2 Las Palmas, 1-1 Mallorca, 1-1 Almería, 1-1 Cádiz, 3-0 Burgos"
+    },
+    {
+      "texto": "un Sporting que lleva tres partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 0-2 Las Palmas, 29/11 0-1 en Almería, 06/12 0-0 Granada; el 14/11 marcó dos en Zubieta"
+    },
+    {
+      "texto": "El local rematará más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción del modelo (tiros 15,3 frente a 11,5)"
+    },
+    {
+      "texto": "[El Eibar] llega con tres días y medio de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 3,71 (Castellón el 09/12 por la noche, partido el 13/12 a las 14:00)"
+    },
+    {
+      "texto": "[El Eibar llega] sin gol en sus dos últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 0-0 en Sabadell, 09/12 0-2 en Castellón"
+    },
+    {
+      "texto": "El Sporting ha tenido la semana entera para preparar el viaje",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el 06/12; dossier dias_descanso 6,8"
+    },
+    {
+      "texto": "Si marca primero el Eibar tendrá mucho ganado; si lo hace el Sporting, se echará atrás y el Eibar empata o remonta algo más de la mitad de las veces",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: el Eibar gana 7 de cada 10 si marca primero; si marca el Sporting, se echa atrás (23 % menos de peligro) y el Eibar empata o remonta el 55 %"
+    },
+    {
+      "texto": "El Eibar perdió 2-0 en Castellón el miércoles 9, en el partido aplazado de la jornada 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 0-2 en Castellón (09/12/2026 fue miércoles); AS lo da como jornada 13 y Mundo Deportivo como partido aplazado"
+    },
+    {
+      "texto": "El Castellón ya ganaba 2-0 antes del minuto 25",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles de los dos últimos partidos: Suero 6', Gala 24'"
+    },
+    {
+      "texto": "El Eibar acabó con siete remates, dos a puerta [en Castellón]",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística del partido (team_box): Eibar 7 tiros, 2 a puerta; AS 09/12 «siete remates en total, solo dos de ellos a puerta»"
+    },
+    {
+      "texto": "Venía de empatar 0-0 en Sabadell, así que suma dos partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 0-0 en Sabadell, 09/12 0-2 en Castellón"
+    },
+    {
+      "texto": "La semana anterior había caído en la Copa en el campo del Sant Andreu (3-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa, fuera ante Sant Andreu 0-3 P; AS 09/12 «la pasada semana en Sant Andreu»"
+    },
+    {
+      "texto": "[El Eibar] tiene 28 puntos y está en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º con 28; 6.º Córdoba 29 (a un punto)"
+    },
+    {
+      "texto": "Suma siete partidos de Liga sin perder en Ipurua, con un 3-0 al Burgos en el más reciente",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de la liga: 7 partidos en casa sin perder desde la J2 (4G 3E); el último, 28/11 3-0 al Burgos"
+    },
+    {
+      "texto": "Aranbarri rotó en Castalia, donde Arana jugó de lateral izquierdo en lugar de Arbilla",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineaciones (player_stats): seis cambios respecto al once de Sabadell; Arana titular como LB en Castellón, Arbilla había sido el lateral izquierdo titular en los cuatro partidos de Liga anteriores y no jugó"
+    },
+    {
+      "texto": "El Sporting tiene 24 puntos y lleva cinco jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 10.º con 24; resultados: 1-2 Valladolid, 2-2 Real Sociedad B, 0-2 Las Palmas, 0-1 Almería, 0-0 Granada; Mundo Deportivo 06/12 «alargó a cinco los partidos sin ganar en liga»"
+    },
+    {
+      "texto": "No marca en Liga desde el 14 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 2-2 en Real Sociedad B; después 0-2, 0-1 y 0-0 en Liga"
+    },
+    {
+      "texto": "El domingo 6 empató 0-0 con el Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-0 Granada (06/12/2026 fue domingo)"
+    },
+    {
+      "texto": "Después de rematar 19 veces y sacar nueve córners, sin que su rival tirara una sola vez entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística del partido (team_box): Sporting 19 tiros y 9 córners; Granada 4 tiros, 0 a puerta"
+    },
+    {
+      "texto": "Lejos de El Molinón le va mejor: ha sumado fuera 13 de sus 24 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: puntos en casa 11, fuera 13"
+    },
+    {
+      "texto": "No ha jugado entre semana y llega con una semana de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido 06/12, el siguiente en Copa es el 17/12; dossier dias_descanso 6,8"
+    },
+    {
+      "texto": "No tendrá a Corredera, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Marca 09/12: «El conjunto rojiblanco perderá a Alex Corredera para su próximo desplazamiento», nueva baja tras el empate con el Granada"
+    },
+    {
+      "texto": "Ni a Hugo Guillamón, sancionado por la expulsión ante el Granada",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca 07/12: «cumplirá sanción tras su expulsión en el tiempo de descuento del partido ante el Granada»; acta: roja a Guillamón el 06/12"
+    },
+    {
+      "texto": "Casas y Ferrari ya se entrenan con el grupo y pueden volver",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 07/12: se entrenan con el grupo y «quedan a disposición» de Larcamón; Marca 09/12: Casas más cerca de regresar en Eibar, Ferrari «podría volver»"
+    },
+    {
+      "texto": "Gelabert, que ha vuelto al trabajo tras varias semanas lesionado, no está descartado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «Gelabert volvió al trabajo tras varias semanas en fuera de juego y su presencia no está descartada para la visita a Ipurua» (último partido de Liga, 25/10)"
+    },
+    {
+      "texto": "El Eibar rondará los 15 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades del modelo: tiros_local media 15,3"
+    },
+    {
+      "texto": "El Sporting concede unos 11 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: concede tiros 11,1 (últimos partidos 11,6)"
+    },
+    {
+      "texto": "Lleva 16 goles en 17 partidos de Liga, menos de uno por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 17 partidos, goles 16-20"
+    },
+    {
+      "texto": "Otero es el que más remata del equipo, 27 veces en Liga, y solo ha marcado un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística por jugador (player_stats, Liga): Otero 27 tiros y 1 gol, el que más remata (el siguiente, 18). En Copa marcó otro al Sabadell, pero la frase habla de Liga"
+    },
+    {
+      "texto": "Al Eibar le rematan más de 13 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: concede tiros 13,6"
+    },
+    {
+      "texto": "El Eibar juega su cuarto partido en doce días, con la Copa incluida",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa, 05/12 Sabadell, 09/12 Castellón y 13/12 Sporting (del 2 al 13, doce días)"
+    },
+    {
+      "texto": "El modelo da un 51 % al Eibar, un 25 % al empate y un 24 % al Sporting, con un 54 % de opciones de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 51/25/24, ambos marcan 54 %"
+    },
+    {
+      "texto": "Si marca primero el Eibar, lo que pasa en el 59 % de los casos, gana siete de cada diez veces. El Sporting aprieta cuando pierde y empata o remonta en el 27 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 59 %, 7 de cada 10, Sporting aprieta (+18 %) y empata o remonta el 27 %"
+    },
+    {
+      "texto": "Si marca primero el Sporting, un 34 %, se echará atrás y generará menos. El Eibar empata o remonta en el 55 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 34 %, 23 % menos de peligro, 55 %"
+    },
+    {
+      "texto": "En uno de cada cuatro casos [el primer gol] no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 25 % de las simulaciones"
+    },
+    {
+      "texto": "Un Eibar con pocos remates al descanso sería señal de cansancio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Aranbarri ya movió el once en Castellón y habla de una plantilla amplia para elegir según el momento de cada jugador",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 09/12 (Aranbarri: «Por esto está el Castellón donde está»): «miramos el momento de cada uno… Somos una plantilla amplia y tengo la ventaja de que puedo escoger…»; seis cambios en el once"
+    },
+    {
+      "texto": "Si cambia mucho otra vez, el volumen local bajará",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Casas, con tres goles en cinco partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística por jugador (player_stats, Liga): 5 partidos, 3 goles (1 en Andorra, 2 al Celta B)"
+    },
+    {
+      "texto": "Con Casas y Gelabert el Sporting tendría el gol y el pase que le han faltado en las últimas semanas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Un gol temprano del Sporting le dejaría el partido como le gusta fuera, replegado y con el rival obligado a atacar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-8 (posesión ≥48, tiros local ≥13, tiros visitante ≥9, a puerta local ≥3, córners ≥8, gol local ≥1, goles visitante ≤1, tarjetas visitante ≥2)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas (0,80; 0,71; 0,76; 0,88; 0,74; 0,80; 0,73; 0,86) coinciden con las probabilidades del modelo en el dossier"
+    }
+  ],
+  "resumen": "36 afirmaciones de hecho comprobadas, todas ok (más 7 opiniones y las 8 tesis, cuyas confianzas cuadran con el modelo): no hay nada que corregir.",
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "clase": "previa",
+  "huella": "71a1e208e9914469925294591e22af6de28003816ae0048066fb1f395473a67a",
+  "hecha": "2026-12-10T10:07:06.088165+00:00"
+}
