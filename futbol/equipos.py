@@ -434,7 +434,7 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
           else f"<span class='ph' style='background:linear-gradient(135deg,{crests.color(t)},#0e1a26 80%)'></span>")
     m = matches[matches.season == season]
     pj = int((m.played & ((m.home == t) | (m.away == t))).sum())
-    chips = R._form_chips(t, hoy)[0]
+    chips = R._form_chips(t, hoy, 'h')[0]      # el más reciente a la izquierda y resaltado, como en la lista de partidos (10/12/2026)
     nx = m[~m.played & ((m.home == t) | (m.away == t))].sort_values("date").head(1)
     prox = ""
     if len(nx):
@@ -561,6 +561,8 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .tm-c .m { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .tm-c .m em { font: 400 22px var(--titular); font-style: normal; color: #12263a; letter-spacing: 0; }
 .tm-c .fm i { width: 16px; height: 16px; line-height: 16px; border-radius: 2px; }
+.tm-c .fm { display: inline-flex; align-items: center; gap: 3px; }
+.tm-c .fm i.ult { width: 20px; height: 20px; line-height: 20px; font-size: 12px; margin-right: 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
 .tm-c .nx { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 2px; justify-self: stretch; }
 .tm-c .nx b { color: var(--fg); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .tm-c .ph.ft::before, .tm-c .bd > .cr { transition: none; } }
