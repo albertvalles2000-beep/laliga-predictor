@@ -3761,7 +3761,11 @@ def baja_motivo(b: dict) -> str:
 
 
 def baja_vuelta(b: dict) -> str:
-    """«Vuelta prevista: 15 de marzo» si la fuente dio fecha de vuelta (10/12/2026). Manda el registro, que puede ser posterior a la predicción."""
+    """«Vuelta prevista: 15 de marzo» si la fuente dio fecha de vuelta (10/12/2026). Manda el registro, que puede ser posterior a la predicción.
+
+    `hasta` es el último día de baja, así que la vuelta es el día siguiente. Si `hasta` es fin de mes («fuera hasta 2027»)
+    se dice solo el mes de vuelta, y si es el final de la temporada (30 de junio) no se pone fecha: «fuera el resto de
+    la temporada», o nada si el motivo ya lo dice."""
     h = b.get("hasta")
     try:
         from . import bajas as _bj
@@ -3774,7 +3778,12 @@ def baja_vuelta(b: dict) -> str:
         return ""
     MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
     d = pd.Timestamp(h)
-    return f"Vuelta prevista: {d.day} de {MES[d.month - 1]}"
+    if (d.month, d.day) == (6, 30):
+        return "" if "temporada" in baja_motivo(b).lower() else "Fuera el resto de la temporada"
+    v = d + pd.Timedelta(days=1)
+    if v.day == 1:
+        return f"Vuelta prevista: {MES[v.month - 1]}"
+    return f"Vuelta prevista: {v.day} de {MES[v.month - 1]}"
 
 
 def bajas_con_registro(bj: list, home: str, away: str, fecha) -> list:
