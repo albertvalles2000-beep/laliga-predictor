@@ -257,6 +257,14 @@ def paquete(md: int) -> str:
         a = antes.get(t)
         mov = "" if not a or a[0] == i else (f", sube {a[0] - i}" if a[0] > i else f", baja {i - a[0]}")
         out.append(f"{i}.º ({a[0] if a else '-'}.º{mov}) · {t} · {pts} ({a[1] if a else 0}) · {pj}")
+    # partidos de jornadas anteriores (aplazados) jugados después del cierre: cambian la tabla de hoy, así que el
+    # redactor no puede dar un puesto actual sin contarlos (lo vio el redactor de la jornada 17 de Segunda, 10/12/2026)
+    luego = cur[(cur.date > fin) & ~cur.match_id.isin(jug.match_id)]
+    if len(luego):
+        out += ["", "## Jugados después de la jornada (cambian la clasificación de hoy)",
+                "La tabla de arriba es la del cierre de la jornada. Si una línea habla del puesto de ahora, ten en cuenta estos:"]
+        out += [f"- {pd.Timestamp(r.date):%d/%m}: {r.home} {int(r.fthg)}-{int(r.ftag)} {r.away} (jornada {int(r.matchday)})"
+                for r in luego.sort_values("date").itertuples()]
     return "\n".join(out)
 
 

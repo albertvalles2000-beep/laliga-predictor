@@ -1,0 +1,15 @@
+{
+  "cronica": "**Previsión:** Partido abierto, con el Andorra algo por delante (40 %, empate 27 %, Mallorca 34 %). Esperábamos que el Andorra rematara bastante más, que el Mallorca defendiera bien su área y que no se pasara de dos goles.\n\n**Resultado:** El Andorra ganó 1-0 a un Mallorca que jugó casi todo el partido con diez: Soumahoro vio la roja directa en el primer cuarto de hora por un puñetazo a Bombardó, que el VAR convirtió de amarilla en expulsión. Hugo López marcó en el 30' tras una carrera de Lautaro De León, y el Andorra acabó con 20 remates, siete a puerta y el 63 % del balón. El Mallorca solo remató cinco veces, ninguna entre los tres palos, aunque Pablo Torre estrelló un disparo lejano en el larguero al final. Arnau Tenas evitó una derrota más amplia con seis paradas. Signo de la quiniela: 1.\n\n**Comparación:** El volumen del Andorra y el partido de pocos goles salieron como se esperaba, aunque con un rival en inferioridad desde tan pronto la comparación pierde valor. Lo que no llegó fue el gol del Mallorca: con un jugador menos desde el primer cuarto de hora no tiró a puerta en todo el partido. La causa es la expulsión, no la lectura.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Andorra remató mucho más que el Mallorca y tuvo el balón",
+    "Partido de pocos goles"
+  ],
+  "fallamos": [
+    "El gol del Mallorca, que jugó con diez casi todo el partido y no tiró a puerta"
+  ],
+  "revision": "839f03dd9fdd1d251c173db8e7a3cf22e54e91a4aff255ab85aae49cb3322e9b",
+  "match_id": "2026-27_Andorra_Mallorca",
+  "created_at": "2026-12-10T09:04:04.079227+00:00",
+  "sha256": "523a3b2ff8c4e0755583cfae889cc393261ca58d1e8382ac67f5063cf4272b88"
+}

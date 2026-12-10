@@ -1752,6 +1752,229 @@
     "https://www.mundodeportivo.com/futbol/cordoba/20261207/1004260365/cordoba-golea-palmas-suena-promocion-ascenso.html"
    ],
    "registrado": "2026-12-07T22:24:01+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_Mallorca",
+   "partido": "Andorra - Mallorca",
+   "fecha": "2026-12-09",
+   "marcador": "1-0",
+   "clave": "tesis|6",
+   "categoria": "hecho",
+   "causa": "Soumahoro vio la roja directa en el primer cuarto de hora por un puñetazo a Bombardó; con diez, el Mallorca remató cinco veces y ninguna a puerta (larguero de Pablo Torre al final).",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/andorra/20261209/1004261223/andorra-sale-descenso-superar-mallorca-10-minuto-12.html"
+   ],
+   "registrado": "2026-12-10T09:02:41+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Eibar",
+   "partido": "Castellón - Eibar",
+   "fecha": "2026-12-09",
+   "marcador": "2-0",
+   "clave": "tesis|1",
+   "categoria": "marcador",
+   "causa": "El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/aranbarri-por-esto-esta-el-castellon-donde-esta-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:02:44+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Eibar",
+   "partido": "Castellón - Eibar",
+   "fecha": "2026-12-09",
+   "marcador": "2-0",
+   "clave": "tesis|2",
+   "categoria": "marcador",
+   "causa": "El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/aranbarri-por-esto-esta-el-castellon-donde-esta-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:02:46+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Eibar",
+   "partido": "Castellón - Eibar",
+   "fecha": "2026-12-09",
+   "marcador": "2-0",
+   "clave": "tesis|4",
+   "categoria": "marcador",
+   "causa": "El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/aranbarri-por-esto-esta-el-castellon-donde-esta-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:02:48+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "tesis|5",
+   "categoria": "marcador",
+   "causa": "El segundo gol, de cabeza de Fabricio, llegó en el 86' con el Granada volcado en busca del empate.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/tenerife/20261209/1004261232/tenerife-rompe-racha-positiva-granada.html"
+   ],
+   "registrado": "2026-12-10T09:02:58+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "El Granada remató 20 veces, cinco a puerta (xG 1,09), y Dani Martín paró ante Rodelas, Gimber y Marqués.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/tenerife/20261209/1004261232/tenerife-rompe-racha-positiva-granada.html"
+   ],
+   "registrado": "2026-12-10T09:03:00+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_SportingGijón_Granada",
+   "partido": "Sporting Gijón - Granada",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Tiros de Granada ~11,3",
+   "categoria": "planteamiento",
+   "causa": "El Granada se cerró atrás en El Molinón: remató cuatro veces y aguantó 19 remates del Sporting, con su portero Alberto como figura.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/alberto-mantiene-vivo-al-granada-y-evita-la-derrota-en-el-molinon-quini-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:03:34+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "resultado",
+   "categoria": "rotaciones",
+   "causa": "Pacheta cambió a ocho titulares y Cervera puso tres centrales; Krdzalic marcó en el 10'. El Granada remató 20 veces con el 69 % del balón, cinco a puerta, y Dani Martín las paró todas.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/aprobados-y-suspensos-del-granada-el-tenerife-neutraliza-la-pachetamicina-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:03:35+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "tesis|8",
+   "categoria": "rotaciones",
+   "causa": "Pacheta cambió a ocho titulares y el Tenerife, con tres centrales, marcó en el 10'. El Granada no convirtió ninguno de sus 20 remates.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/aprobados-y-suspensos-del-granada-el-tenerife-neutraliza-la-pachetamicina-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:03:38+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "tesis|3",
+   "categoria": "planteamiento",
+   "causa": "Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:03:40+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "tesis|4",
+   "categoria": "planteamiento",
+   "causa": "Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:03:42+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealSociedadB_Leganés",
+   "partido": "Real Sociedad B - Leganés",
+   "fecha": "2026-12-05",
+   "marcador": "2-0",
+   "clave": "lectura|Tiros de Leganés ~11,2",
+   "categoria": "hecho",
+   "causa": "Morata se retiró lesionado en el 20', el mismo minuto del 1-0 del Sanse, que marcó el segundo en el 41'. El Leganés tuvo el 65 % del balón pero solo remató seis veces, ninguna a puerta.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/leganes/20261206/1004259768/morata-pendiente-isquio-retirarse-zubieta.html"
+   ],
+   "registrado": "2026-12-10T09:05:17+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_CeltaB_Mallorca",
+   "partido": "Celta B - Mallorca",
+   "fecha": "2026-12-06",
+   "marcador": "0-1",
+   "clave": "lectura|Tiros de Celta B ~12,6",
+   "categoria": "lectura",
+   "causa": "El Celta B tuvo el 53 % del balón y solo remató cinco veces, una a puerta, ante un Mallorca que ganó con un gol de Valjent en el 65'.",
+   "previsible": "si",
+   "fuentes": [],
+   "registrado": "2026-12-10T09:05:18+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Castellón_Almería",
+   "partido": "Castellón - Almería",
+   "fecha": "2026-12-06",
+   "marcador": "2-0",
+   "clave": "lectura|Tiros de Almería ~8,8",
+   "categoria": "lectura",
+   "causa": "El Almería solo remató tres veces, con el 0-0 hasta el 67'. La defensa del Castellón, que concede muy poco, pesó más que el ataque del Almería.",
+   "previsible": "si",
+   "fuentes": [
+    "https://as.com/futbol/segunda/el-castellon-de-pablo-hernandez-ya-mira-de-frente-a-cualquiera-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:05:20+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Ceuta_Albacete",
+   "partido": "Ceuta - Albacete",
+   "fecha": "2026-12-06",
+   "marcador": "0-0",
+   "clave": "lectura|Tiros de Ceuta ~17,0",
+   "categoria": "lectura",
+   "causa": "El Ceuta solo remató siete veces, una a puerta, y las mejores ocasiones fueron del Albacete (13 remates, siete a puerta).",
+   "previsible": "si",
+   "fuentes": [
+    "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
+   ],
+   "registrado": "2026-12-10T09:05:22+00:00"
   }
  ]
 }

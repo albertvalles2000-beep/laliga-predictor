@@ -1,0 +1,189 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Granada era favorito (51 %, empate 26 %, Tenerife 22 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Granada 51 % · empate 26 % · Tenerife 22 %"
+    },
+    {
+      "texto": "Esperábamos que tuviera la pelota casi por obligación",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «la tendrá el Granada casi por obligación»"
+    },
+    {
+      "texto": "Esperábamos que rematara más ante un Tenerife sin Enric Gallego",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Rematará más ante un Tenerife que tira poco y que llega sin Enric Gallego»"
+    },
+    {
+      "texto": "Esperábamos que el partido tuviera pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El partido apunta a pocos goles»; tesis 7 (como mucho dos goles)"
+    },
+    {
+      "texto": "El Tenerife ganó 0-2 en Los Cármenes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Granada 0 - 2 Tenerife; Mundo Deportivo: «en el Nuevo Los Cármenes por 0-2»"
+    },
+    {
+      "texto": "Cortó una racha de once partidos sin perder del Granada entre Liga y Copa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «rompe una histórica racha de once partidos consecutivos sin perder entre liga y Copa»; AS: «terminaron con los once partidos sin perder»"
+    },
+    {
+      "texto": "Pacheta cambió a ocho titulares",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS (Aprobados y suspensos, entradilla): «Pacheta introdujo ocho cambios en su once»"
+    },
+    {
+      "texto": "Cervera puso tres centrales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Estadística oficial: sistema del Tenerife 3-4-2-1"
+    },
+    {
+      "texto": "Krdzalic marcó en el 10' tras una jugada personal",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 10' Goal, Anes Krdzalic; Mundo Deportivo: «marcara el 0-1 en el minuto 10 en una jugada personal»; AS: condujo desde el centro del campo hasta el área"
+    },
+    {
+      "texto": "En el 50' le anularon otro (a Krdzalic) por fuera de juego previo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «otro gol marcado por Kdazalic en el minuto 50 al cazar un rechace tras una falta directa al larguero [...] anuló el árbitro el tanto [...] por un fuera de juego previo»; AS: el VAR avisó y se señaló fuera de juego"
+    },
+    {
+      "texto": "El Granada se volcó",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Mundo Deportivo: «el Granada se volcó con el paso de los minutos»"
+    },
+    {
+      "texto": "El Granada tuvo el 69 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 69 %"
+    },
+    {
+      "texto": "El Granada remató 20 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 20 / 13"
+    },
+    {
+      "texto": "Solo cinco remates del Granada fueron a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 5 / 6"
+    },
+    {
+      "texto": "Dani Martín los paró todos (los cinco a puerta)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas del Tenerife 5 = 5 tiros a puerta del Granada, Granada 0 goles; Dani Martín titular en portería sin cambio; Mundo Deportivo cita sus paradas"
+    },
+    {
+      "texto": "Fabricio cerró el partido de cabeza en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 86' Goal, Fabricio; Mundo Deportivo: «Fabricio Assis sentenció el choque con la testa en el minuto 86»"
+    },
+    {
+      "texto": "El Tenerife remató 13 veces, seis a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 20 / 13 · a puerta 5 / 6"
+    },
+    {
+      "texto": "Signo de la quiniela: 2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 0-2: victoria visitante"
+    },
+    {
+      "texto": "La sorpresa de la noche",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración (el favorito, 51 %, perdió)"
+    },
+    {
+      "texto": "El balón y los remates del Granada fueron incluso más de lo previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión prevista ~57 %, real 69 %; tiros previstos ~14,5, real 20"
+    },
+    {
+      "texto": "El partido no pasó de dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: como mucho dos goles, real 2"
+    },
+    {
+      "texto": "Falló todo lo del Tenerife: rematar poco, tirar poco a puerta y no marcar más de un gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3, 4 y 5 [fallo]: tiros visitante 13 (≤11), a puerta 6 (≤3), goles 2 (≤1)"
+    },
+    {
+      "texto": "El partido cambió con las rotaciones del Granada y el plan de Cervera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; AS y Mundo Deportivo citan las rotaciones de Pacheta"
+    },
+    {
+      "texto": "El Tenerife marcó pronto",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: gol de Krdzalic en el 10'"
+    },
+    {
+      "texto": "Se cerró atrás y salió con peligro; el Granada no encontró puntería ante Dani Martín",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en 13 remates del Tenerife y 5 a puerta del Granada, todos parados; AS (entradilla): Cervera, «Les dejamos la pelota y se encontraron con un muro»"
+    },
+    {
+      "texto": "Acertamos: el Granada tuvo el balón y remató más",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] posesión ≥51 % (real 68,9) y tesis 2 [acierto] tiros ≥12 (real 20); lectura ✓ «Granada tira tanto o más que Tenerife» (20-13)"
+    },
+    {
+      "texto": "Acertamos: no se pasó de dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto], real 2"
+    },
+    {
+      "texto": "Fallamos: la victoria del Granada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 [fallo]: ganará el Granada, real 2"
+    },
+    {
+      "texto": "Fallamos: el Tenerife remató más de lo esperado y marcó dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo] (13 tiros) y tesis 5 [fallo] (2 goles); lectura ✗ tiros de Tenerife ~9,3, real 13"
+    },
+    {
+      "texto": "Fallamos: el Granada no marcó con 20 remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: goles local ≥1, real 0; estadística oficial 20 tiros"
+    }
+  ],
+  "resumen": "30 afirmaciones revisadas (26 comprobadas como ok y 4 opiniones); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Granada_Tenerife",
+  "clase": "cronica",
+  "huella": "d431aa1ae6d76a33546b27f36ad7a952d685bef8df2eccb157752886cea9d7e1",
+  "hecha": "2026-12-10T09:03:51.404740+00:00"
+}

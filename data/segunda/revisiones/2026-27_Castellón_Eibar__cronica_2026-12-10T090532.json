@@ -1,0 +1,207 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón era favorito (60 %, empate 21 %, Eibar 19 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Castellón 60 % · empate 21 % · Eibar 19 %"
+    },
+    {
+      "texto": "Esperábamos que tuviera la pelota y jugara en campo del Eibar",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «tendrá la pelota y jugará casi todo el partido en campo del Eibar»; lectura: posesión ~62 %"
+    },
+    {
+      "texto": "Esperábamos muchos más remates y córners del Castellón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Rematará bastante más y sacará más córners»; lectura: tiros ~17,5 frente a ~8,8; tesis 4 (≥5 córners) y 5 (Eibar ≤3)"
+    },
+    {
+      "texto": "Esperábamos un Eibar esperando atrás con pocas llegadas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Eibar esperará atrás, como en Sabadell, y buscará el gol con pocas llegadas»"
+    },
+    {
+      "texto": "El Castellón ganó 2-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Castellón 2 - 0 Eibar"
+    },
+    {
+      "texto": "El Castellón es líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Castellón 1.º, 40 pts; AS y Mundo Deportivo: recupera el liderato"
+    },
+    {
+      "texto": "Lo resolvió antes del descanso",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-0"
+    },
+    {
+      "texto": "Suero marcó en el 6'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 6' Goal, Israel Suero (Mundo Deportivo lo da en el 5', diferencia de un minuto)"
+    },
+    {
+      "texto": "El gol de Suero fue un disparo desde fuera del área tras un rechace",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «tras un rechace, Suero recogió el balón y, con un disparo potente y seco desde unos veinte metros»; AS directo: «balón dividido que caza Isra Suero», «disparo desde la frontal del área»"
+    },
+    {
+      "texto": "Gala hizo el segundo en el 24'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 24' Goal, Antonio Gala (Mundo Deportivo, 23')"
+    },
+    {
+      "texto": "El segundo gol llegó al final de un contragolpe que condujo el propio Suero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Suero condujo un contraataque y habilitó a Camara»; AS crónica: «tras una gran recuperación del propio Suero»"
+    },
+    {
+      "texto": "Camara sirvió el segundo gol desde la línea de fondo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: Camara «alcanzó la línea de fondo y cedió el balón atrás» (con un primer rechace de la defensa antes del remate de Gala); AS crónica: «un pase atrás de Camara»; AS directo: «asistencia de Ousmane Camara»"
+    },
+    {
+      "texto": "El Eibar tuvo una ocasión clara en el 34'",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «el Eibar tuvo la oportunidad de recortar distancias en el minuto 34»; AS crónica: «una buena doble oportunidad de recortar distancias»"
+    },
+    {
+      "texto": "Esa fue la mejor ocasión del Eibar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; AS crónica la presenta como la ocasión armera del partido (AS directo también llama «ocasión fantástica» a una volea de Magunazelaia que rozó el larguero)"
+    },
+    {
+      "texto": "En la ocasión del 34' hubo una parada de Matthys",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Matthys evitó el primer remate»; AS crónica: «Matthys frenó el intento de Eric Pérez»"
+    },
+    {
+      "texto": "Sienra bloqueó el remate de Arana en esa jugada",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Sienra se lanzó al suelo para bloquear el disparo a bocajarro de Arana»; AS crónica: «Sienra el posterior de Arana» (el directo de AS cita a Bautista, pero AS «Aprobados y suspensos» dice que Bautista se fue sin generar ningún remate)"
+    },
+    {
+      "texto": "Tras el descanso el Eibar adelantó la presión",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS crónica: «subieron una marcha en la presión»; AS directo: «Mucho más presionante el Eibar en esta segunda parte»"
+    },
+    {
+      "texto": "Tras el descanso el Eibar tuvo más el balón",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS directo: «Tras la reanudación, el Eibar fue el conjunto que llevó todo el peso del encuentro»; AS crónica: «respirar más con el balón en los pies»"
+    },
+    {
+      "texto": "El Eibar no inquietó en la segunda parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS directo: «fue incapaz de llegar con peligro a la portería»; Mundo Deportivo: su única aproximación destacada fue una falta de Iván Gil que desvió la barrera"
+    },
+    {
+      "texto": "El Eibar acabó con siete remates, dos a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 11 / 7, a puerta 4 / 2"
+    },
+    {
+      "texto": "La posesión final quedó en el 52 % para el Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 52 % (51,5 en tesis)"
+    },
+    {
+      "texto": "11 remates del Castellón frente a siete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 11 / 7"
+    },
+    {
+      "texto": "Signo de la quiniela: 1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-0, victoria local"
+    },
+    {
+      "texto": "El resultado y el poco peligro del Eibar fueron los previstos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 (gana el Castellón), 3 (Eibar ≤11 remates, real 7) y 7 (Eibar ≤1 gol) en acierto; lectura: ✓ tiros del Eibar"
+    },
+    {
+      "texto": "El Castellón no llegó a la posesión, los remates ni los córners que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 (≥56 %, real 51,5), 2 (≥14 remates, real 11) y 4 (≥5 córners, real 4) en fallo; lectura: ✗ posesión ~62 % y ✗ tiros ~17,5"
+    },
+    {
+      "texto": "Con 2-0 en el minuto 24",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: segundo gol en el 24'"
+    },
+    {
+      "texto": "El Castellón bajó el ritmo con el 2-0",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS crónica: «Con el 2-0… el aluvión de llegadas se redujo un poco»; Mundo Deportivo: «Con el encuentro más pausado»"
+    },
+    {
+      "texto": "La causa principal es el marcador",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación de quien escribe"
+    },
+    {
+      "texto": "El Eibar, obligado, le quitó el balón en la segunda parte",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS directo: «Tras la reanudación, el Eibar fue el conjunto que llevó todo el peso del encuentro» («obligado» es valoración)"
+    },
+    {
+      "texto": "Acertamos: la victoria del Castellón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 [acierto]: Ganará el Castellón"
+    },
+    {
+      "texto": "Acertamos: el Eibar remató poco y sacó pocos córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] (≤11 remates, real 7) y 5 [acierto] (≤3 córners, real 2); lectura ✓ tiros del Eibar"
+    },
+    {
+      "texto": "Fallamos: la posesión, los remates y los córners del Castellón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1, 2 y 4 [fallo] (posesión 51,5 < 56; remates 11 < 14; córners 4 < 5); lectura ✗ posesión y ✗ tiros del Castellón"
+    },
+    {
+      "texto": "Fallamos: el Castellón bajó el ritmo con 2-0 en el minuto 24",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cronología 24'; AS crónica y Mundo Deportivo (el ritmo bajó tras el 2-0)"
+    }
+  ],
+  "resumen": "Segunda vuelta, 33 afirmaciones comprobadas: 31 confirmadas, 2 opiniones y ninguna falsa ni sin fuente. Las dos frases cambiadas cuadran con las tesis 1, 2 y 4, todas en fallo (posesión 51,5, 11 remates, 4 córners), así que no hay que corregir nada. Queda una omisión que no bloquea: el directo de AS cuenta un gol de Camara anulado por fuera de juego que la crónica no menciona.",
+  "match_id": "2026-27_Castellón_Eibar",
+  "clase": "cronica",
+  "huella": "eab2bb64e69f017d3e3ca7a310e7d9e2d2e6593d693f6a742c5b596b1d73309e",
+  "hecha": "2026-12-10T09:05:32.684225+00:00"
+}
