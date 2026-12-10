@@ -105,3 +105,12 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   puntos** (lo que tiene en oscuro, lo que sumaría rayado) con etiquetas solo de lo que se juega; «Pichichi» y
   «Asistencias» llevan **el líder en grande** en bloque azul; «Claves en números» de la ficha, **anillos** para los
   porcentajes y los goles esperados en barras con el color de cada club.
+- Tanda del 10/12/2026 (respuestas a las 52 preguntas): flechas ▲▼ de la última jornada en las clasificaciones; la
+  **cuenta atrás** cae en paletas, pero **los marcadores de resultado no**; gráficos de línea que se dibujan de un trazo;
+  escudos que vuelan del listado a la ficha; tarjetas que se inclinan con brillo (solo con ratón); la pizarra de la
+  Portada se dibuja una vez y el balón sigue los pases; «Sigue a tu equipo» en franja bajo la barra (Primera y Segunda,
+  recordado en el navegador); píldora flotante con las pestañas en el móvil, que se esconde al bajar; botón Compartir en
+  cada ficha; buscador con vista previa; «El dato» en la Portada, debajo de El Laboratorio. Las **carreras** (pichichi,
+  tiros) solo se reproducen **al pulsar el botón**, una vez, nunca solas ni en bucle. «Cómo marca» en la ficha de jugador, «La liga
+  en el mapa» en Equipos y «Los rematadores» en Estadísticas van **plegados** y se abren a propósito, «para no
+  recargar»; las historias del partido se abren solo con su botón. Lo que vale para Primera se lleva a Segunda y, si tiene sentido, a Liga F.
