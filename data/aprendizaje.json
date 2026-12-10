@@ -189,6 +189,13 @@
    "estado": "adoptado",
    "nota": "Adoptado solo en Primera el 10/12/2026 con el visto bueno del usuario: 1X2 −0,0008 (2022-24), −0,0012 (2024-26), −0,0052 (2026-27); marcador exacto y ambos marcan calibrado mejores en los dos periodos. En Segunda no pasa (ambos marcan calibrado +0,0016 y +0,0034) y sigue como estaba.",
    "probado": "2026-12-10"
+  },
+  "modelo|once-probable-reciente": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Once probable con cada partido ×0,6 más un 10 % de lo habitual, ×0,35 a quien no jugó el último partido y portero aparte. 2026-27: titulares acertados 7,47 → 7,90 (Primera) y 7,16 → 8,24 (Segunda); portero 92 % y 89 %.",
+   "probado": "2026-12-10"
   }
  },
  "semanas": [
