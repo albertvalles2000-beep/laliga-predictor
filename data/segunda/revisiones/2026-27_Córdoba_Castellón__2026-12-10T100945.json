@@ -1,0 +1,291 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón querrá el balón también en El Arcángel, como en todas sus salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos ESPN (team_box): posesión del Castellón fuera 59, 54, 61, 56, 57, 64, 60, 58 y 75 %: más del 50 % en sus 9 salidas. MD 07/12 llama «El Arcángel» al estadio del Córdoba"
+    },
+    {
+      "texto": "Al Córdoba le tocará jugar con menos posesión de la habitual, en torno al 45 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Córdoba ~46 % (posesion_local media 44,7) frente a su 54 % habitual"
+    },
+    {
+      "texto": "Un Córdoba que ha marcado al menos tres goles en cada uno de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 3-0 Ceuta, 3-3 Mallorca, 3-0 Oviedo, 3-1 Cádiz, 4-1 Las Palmas"
+    },
+    {
+      "texto": "Una defensa (Castellón) que ha encajado cinco en 17 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 30-5 en 17; AS 09/12: 12.ª portería a cero en 17 jornadas"
+    },
+    {
+      "texto": "Quien marque primero tendrá mucho ganado, aunque el otro empata o remonta cuatro de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el rival empata o remonta en el 42 % (si marca el Córdoba) y el 41 % (si marca el Castellón)"
+    },
+    {
+      "texto": "Es un partido muy abierto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Córdoba goleó 4-1 a Las Palmas el lunes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 (lunes) en casa ante Las Palmas 4-1"
+    },
+    {
+      "texto": "Con una segunda parte de tres goles en un cuarto de hora",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN y MD 07/12: 0-0 al descanso; goles del Córdoba en el 54', 64' y 69' (15 minutos), con el 1-2 de Ale García en el 66' y el 4-1 en el 90+8'. Vale leído como tres goles del Córdoba en un cuarto de hora (en la segunda parte hubo cinco en total)"
+    },
+    {
+      "texto": "Percan marcó dos y Carracedo cerró la goleada con un gol y dos asistencias",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Percan 54' y 64', Carracedo 90+8'; MD 07/12: Carracedo dio los pases del primer y del tercer gol y cerró con el 4-1"
+    },
+    {
+      "texto": "El Córdoba lleva ocho jornadas de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última derrota en Liga 10/10 en Eldense; después 6G 2E. MD 07/12: «encadena ocho jornadas sin perder»"
+    },
+    {
+      "texto": "Ha ganado sus cinco últimos partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Datos: Tenerife 3-2, Eibar 2-0, Ceuta 3-0, Oviedo 3-0, Las Palmas 4-1 en casa; MD 07/12: «cinco victorias seguidas como local»"
+    },
+    {
+      "texto": "Suma 29 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 6.º, 29 pts en 17"
+    },
+    {
+      "texto": "Está en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial 6.º; dossier: 0 puntos sobre el playoff"
+    },
+    {
+      "texto": "Tiene seis días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Jugó el 07/12 a las 17:30 y juega el 13/12 a las 18:30; dossier: dias_descanso 6,0"
+    },
+    {
+      "texto": "Seis jugadores, entre ellos Carracedo, Diego Bri y Budesca, están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones: seis apercibidos con 4 amarillas (Carracedo, Budesca, Diego Bri, Eder García, Juan Gutiérrez, Álex Martín). Las amarillas fuera de las actas contrastadas también cuadran: la ficha de LaLiga de Córdoba-Tenerife (J8) da amarilla a Carracedo y a Budesca, y la de Eldense-Córdoba (J9), a Budesca"
+    },
+    {
+      "texto": "El Castellón ganó 2-0 al Almería el domingo y 2-0 al Eibar el miércoles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) 2-0 al Almería y 09/12 (miércoles) 2-0 al Eibar"
+    },
+    {
+      "texto": "En el partido aplazado de la jornada 13",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "AS 09/12 («duelo aplazado», resumen «jornada 13»); MD 09/12: aplazado por el fallecimiento de Jesús de Miguel"
+    },
+    {
+      "texto": "Con el que recuperó el liderato y llegó a 40 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 1.º, 40 pts; MD 09/12: «recupera el liderato»"
+    },
+    {
+      "texto": "Ante el Eibar lo resolvió antes del minuto 25, con goles de Suero y Gala",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Suero 6' y Gala 24'; AS y MD 09/12"
+    },
+    {
+      "texto": "Tras el descanso el rival adelantó la presión y le quitó el balón durante un buen rato",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS 09/12 (Suero y Gala ponen líder…): tras el descanso el Eibar subió la presión, adelantó metros y tuvo más balón hasta la entrada de Barri; posesión del Castellón ese día, 51,5 %, muy por debajo de su media"
+    },
+    {
+      "texto": "El Castellón lleva ocho jornadas de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última derrota en Liga 11/10 en Andorra; después 6G 2E"
+    },
+    {
+      "texto": "Y cinco seguidas sin encajar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Valladolid 1-0, Eldense 2-0, Mallorca 0-0, Almería 2-0, Eibar 2-0 (antes 1-1 en Burgos)"
+    },
+    {
+      "texto": "En toda la Liga ha recibido cinco goles y ha dejado la portería a cero en 12 partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 30-5; recuento de resultados: 12 porterías a cero; AS 09/12: «12.ª portería a cero en 17 jornadas»"
+    },
+    {
+      "texto": "Fuera ha ganado seis de sus nueve partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados: fuera 6G 2E 1P (Real Sociedad B, Celta B, Girona, Leganés, Las Palmas y Valladolid); 20 puntos fuera"
+    },
+    {
+      "texto": "Llega con menos de cuatro días de descanso, en su tercer partido en ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Partidos el 06/12, 09/12 (20:00) y 13/12 (18:30); dossier: dias_descanso 3,9"
+    },
+    {
+      "texto": "Orozco e Iñigo Córdoba están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones: apercibidos Orozco (4) e Iñigo Córdoba (4). Las amarillas más recientes, fuera de las actas contrastadas, cuadran con LaLiga: Orozco, en el 53' ante el Almería (J17), e Iñigo Córdoba, en el 83' ante el Eibar"
+    },
+    {
+      "texto": "La temporada pasada, el Córdoba ganó por 2-1 los dos partidos de Liga regular entre ambos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 05/09/2025 Córdoba 2-1 Castellón y 02/05/2026 Castellón 1-2 Córdoba"
+    },
+    {
+      "texto": "El Castellón promedia un 59 % de posesión y el Córdoba, un 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: 59 % y 54 % (media de la temporada en ESPN: 60,3 % y 54,9 %)"
+    },
+    {
+      "texto": "En casa, el Córdoba ha pasado del 50 % en seis de sus ocho partidos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos ESPN: 44,6 / 57,9 / 59,3 / 61,7 / 57,7 / 52,8 / 48,3 / 59,3 %: 6 de 8"
+    },
+    {
+      "texto": "El Castellón ha tenido más balón que su rival en sus nueve salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos ESPN: más del 50 % en las 9 salidas (54,2 % la más baja)"
+    },
+    {
+      "texto": "Lo normal es que ceda el local",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Los remates del Córdoba contra la defensa que menos concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos de la temporada: el Castellón es el que menos goles (5) y menos tiros (8,6 por partido) concede de la liga"
+    },
+    {
+      "texto": "El Córdoba tira 16,5 veces por partido en sus últimos encuentros y el Castellón concede 8,1",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros por partido del Córdoba 16,5; tiros que concede el Castellón 8,1 (últimos cinco del Córdoba: 16,2)"
+    },
+    {
+      "texto": "Se esperan unos 13 remates locales y 12 visitantes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 12,9 y 12,3 (guion: 12,9 y 11,9)"
+    },
+    {
+      "texto": "El Córdoba saca 6,6 córners por partido y el Castellón concede menos de tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor del Córdoba 6,6 (últimos partidos) y córners que concede el Castellón 2,8 (media ponderada de unos 10 partidos). En toda la temporada son 6,2 y 3,4, con el Castellón segundo que menos concede: no cambia el sentido"
+    },
+    {
+      "texto": "Percan remata 3,1 veces por 90 minutos, marca 0,49 goles por 90 y llega con ocho goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 3,1 tiros/90 y 0,49 goles/90 (perfil del motor; solo esta temporada serían 3,5 y 0,62, más todavía). MD 07/12: «su octavo gol en Liga»"
+    },
+    {
+      "texto": "Camara es el que más remata del Castellón, con 2,7 tiros por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Ousmane Camara 2,7 tiros/90, el primero del once probable; también el que más tiros suma en la temporada (35)"
+    },
+    {
+      "texto": "El modelo da un 36 % al Córdoba, un 26 % al empate y un 38 % al Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 36 / 26 / 38"
+    },
+    {
+      "texto": "Si marca primero el Castellón (49 %), gana seis de cada diez veces; por delante genera un 29 % menos de peligro y el Córdoba empata o remonta en el 41 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si se adelanta el Córdoba (46 %), gana seis de cada diez veces y el Castellón empata o remonta en el 42 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 es poco probable, un 6 %; una de cada cuatro veces el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; en el 25 % de las simulaciones el primer gol no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Si el Córdoba gana metros y suma córners pasada la hora, el cansancio del Castellón habrá entrado en el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El miércoles 16 el Castellón recibe al Albacete en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, próximos partidos: miércoles 16/12 19:00, Copa, Castellón - Albacete"
+    },
+    {
+      "texto": "Si Pablo Hernández rota más que ante el Eibar",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: Pablo Hernández (AS). Ante el Eibar hizo cuatro cambios en el once respecto al del Almería (entraron Gala, Kostis, Pablo Santiago y Álvaro Martín)"
+    },
+    {
+      "texto": "Contra el Almería, otro equipo de posesión, el Córdoba tuvo el 59 % y remató 21 veces, aunque perdió 0-2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Datos ESPN, 12/09: Córdoba 0-2 Almería, 59,3 % de posesión y 21 tiros; el Almería es el cuarto equipo con más balón de la liga (53 %)"
+    },
+    {
+      "texto": "Un partido roto: si el Córdoba marca pronto habrá más espacio y más remates",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 6: Percan rematará al menos dos veces (se da por hecho que juega)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: no hay bajas registradas del Córdoba ni noticias de que Percan no juegue"
+    }
+  ],
+  "resumen": "43 afirmaciones de hecho comprobadas, todas ok (más 4 opiniones); no hay nada que corregir.",
+  "match_id": "2026-27_Córdoba_Castellón",
+  "clase": "previa",
+  "huella": "7bd8b8d492bbbe390743322afe8429b2653b62f6e225e4d49decc4f98e29ff87",
+  "hecha": "2026-12-10T10:09:45.261062+00:00"
+}
