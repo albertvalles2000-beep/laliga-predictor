@@ -12,6 +12,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
   hacerlas, con opciones de sí o no (pedido el 6/12/2026). No se hace una mejora que no haya aprobado; los arreglos
   de fallos sí se hacen y se cuentan.
+- Cuotas de las dos apuestas (10/12/2026): no se bajan para acertar más. «La recomendada» sigue entre 1,50 y 1,80 y «con
+  más cuota» va en torno a 2 o más («es una mierda dar una cuota 1,33»; «alrededor de 2 mínimo»). No se vuelve a proponer.
 - Las crónicas no cuentan si salieron las apuestas o las combinadas; la ficha enseña las dos recomendaciones con su
   resultado y las cuatro combinadas se siguen en Interno (6/12/2026).
 - La verdad por delante, pero sin enseñar al público datos que nos perjudiquen: nada de recuentos de apuestas o
