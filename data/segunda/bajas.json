@@ -79,5 +79,23 @@
     "desde": "2026-12-10",
     "fuente": "https://as.com/futbol/segunda/el-andorra-sale-del-descenso-gracias-a-hugo-lopez-y-a-soumahoro-f202612-n/",
     "motivo": "Sancionado por roja directa"
+  },
+  {
+    "equipo": "Sporting Gijón",
+    "jugador": "Àlex Corredera",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
+    "motivo": "Lesionado; probablemente fuera lo que queda de año"
+  },
+  {
+    "equipo": "Sporting Gijón",
+    "jugador": "Hugo Guillamón",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
+    "motivo": "Sancionado por la expulsión ante el Granada"
   }
 ]
