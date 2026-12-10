@@ -263,6 +263,50 @@ def _horarios_vistos(df: pd.DataFrame, fx: pd.DataFrame, season: str) -> pd.Data
     return df
 
 
+FECHAS_REALES_DIAS = 10   # días hacia atrás en los que se busca en ESPN la fecha en que se jugó cada partido
+
+
+def fechas_reales(df: pd.DataFrame, season: str, mirar: bool = True) -> pd.DataFrame:
+    """Partidos aplazados ya jugados. football-data apunta el resultado en la fila de la fecha original (el
+    Rayo-Athletic de la jornada 8 se jugó el 9/12/2026 y quedó con fecha del 10/10): el partido salía en «Cómo llegan»
+    como uno de octubre, el descanso del Athletic no lo contaba y la ficha no encontraba sus jugadores en ESPN. Se mira en
+    ESPN qué día se jugó cada partido terminado de los últimos días y, si difiere en más de dos días, se guarda en
+    `data/fechas_reales.json` (sin caducidad) y se aplica siempre. Solo se usa la fecha que publica ESPN."""
+    import json
+    path = config.DATA_DIR / "fechas_reales.json"
+    try:
+        mem = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        mem = {}
+    antes = dict(mem)
+    if mirar:
+        from . import espn
+        hoy = pd.Timestamp.today().normalize()
+        cur = df[(df.season == season) & df.played]
+        fecha = {(h, a): pd.to_datetime(d, errors="coerce") for h, a, d in zip(cur.home, cur.away, cur.date)}
+        for k in range(FECHAS_REALES_DIAS + 1):
+            for ev in espn.events_on(hoy - pd.Timedelta(days=k), max_age_s=None if k > 3 else 6 * 3600):
+                d0 = fecha.get((ev["home"], ev["away"]))
+                if not ev["completed"] or d0 is None or pd.isna(d0):
+                    continue
+                ko = ev["date"].tz_convert("Europe/London")       # football-data usa hora del Reino Unido
+                d = ko.tz_localize(None).normalize()
+                if abs((d - d0.normalize()).days) > 2:
+                    mem[f"{season}|{ev['home']}|{ev['away']}"] = {"date": f"{d:%Y-%m-%d}", "time": f"{ko:%H:%M}",
+                                                                  "fecha_fuente": f"{d0:%Y-%m-%d}"}
+    for k, v in mem.items():
+        s, h, a = k.split("|")
+        idx = df.index[(df.season == s) & (df.home == h) & (df.away == a) & df.played]
+        if len(idx):
+            df.loc[idx[0], "date"] = pd.Timestamp(v["date"])
+            df.loc[idx[0], "time"] = v["time"]
+            if k not in antes:
+                print(f"[fechas] {h} - {a} se jugó el {v['date']} (la fuente lo tenía el {v['fecha_fuente']})")
+    if mem != antes:
+        path.write_text(json.dumps(mem, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    return df
+
+
 def _append_pending(df: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     """Añade partidos pendientes con una jornada estimada (partidos jugados del equipo + 1)."""
     season = new.season.iloc[0]
@@ -353,6 +397,10 @@ def build_matches(refresh_current: bool = True, today: date | None = None) -> pd
                 print(f"[ESPN] {n} resultados recientes añadidos")
         except Exception as ex:   # ESPN es un complemento: si falla, se sigue sin él
             print(f"[aviso] ESPN no disponible: {ex}")
+    try:
+        df = fechas_reales(df, season_label(cur), mirar=refresh_current)
+    except Exception as ex:
+        print(f"[aviso] fechas de los aplazados sin corregir: {ex}")
     if config.SEGUNDA:   # sin calendario de openfootball la jornada se estima: manda el calendario oficial si se puede leer
         try:
             from . import context
