@@ -69,5 +69,13 @@
    "2026-27_Córdoba_Castellón",
    "2026-27_Mallorca_Burgos"
   ]
+ },
+ "2026-12-13T20:00:00Z": {
+  "tarea": "trig_019eRuxB3jGoLsjcQnMNjYy2",
+  "lanza": "2026-12-13T19:10:00Z",
+  "partidos": [
+   "2026-27_RealMadrid_Osasuna",
+   "2026-27_Valladolid_Tenerife"
+  ]
  }
 }
