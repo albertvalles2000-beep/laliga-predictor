@@ -1378,6 +1378,14 @@ body { overflow-x: clip; }
 .vst-w .vst-in { grid-template-areas: "k x" "t t" "n n"; } .vst-w .vst-n { justify-self: start; justify-content: flex-start; margin-top: 12px; row-gap: 10px; }
 .vst .jnav button, .vst .jnav select { height: 30px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
 .vst .jnav button:hover:not(:disabled) { background: rgba(255,255,255,.16); } .vst .jnav select option { color: #14202b; background: #fff; }
+.jnav-w { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px 10px; }
+.jnow { height: 30px; padding: 0 12px; border: 0; border-radius: 0; background: #f0b23e; color: #12263a; font: 700 12px var(--display); letter-spacing: .06em;
+  text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background-color .15s, transform .15s; }
+.jnow:hover { background: #ffc85c; transform: translateY(-1px); } .jnow:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.jnow:not([hidden]) { animation: jnow-in .3s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes jnow-in { from { opacity: 0; transform: translateX(8px); } }
+@media (max-width: 860px) { .jnav-w { flex-direction: column; align-items: flex-end; } .jnow { height: 28px; padding: 0 10px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .jnow, .jnow:not([hidden]) { transition: none; animation: none; } }
 .vst-q { background: radial-gradient(ellipse 50% 120% at 6% -40%, rgba(255,120,130,.30), transparent 70%), linear-gradient(180deg, #5a0912 0%, #8c1020 100%); }
 .vst-q::after { background: linear-gradient(90deg, #ffd0d5, rgba(255,208,213,.2) 60%, transparent); } .vst-q .vst-k { color: #ffd0d5; } .vst-q .vst-t b { background-image: linear-gradient(90deg, #ffc2c9, #fff 60%, #ffc2c9); }
 /* títulos de sección con la barra inclinada de la portada */
@@ -4978,10 +4986,11 @@ def jornadas_html(R: pd.DataFrame) -> tuple[str, str]:
   {days}
   {jornada_summary(m, J, R)}
 </div>""")
-    nav = f"""<div class="jnav" role="group" aria-label="Elegir jornada">
+    # «Ir a la actual» (10/12/2026): sale cuando se está viendo otra jornada y devuelve a la de esta semana
+    nav = f"""<div class="jnav-w"><button type="button" class="jnow" data-j="{default}" hidden>↺ Ir a la actual</button><div class="jnav" role="group" aria-label="Elegir jornada">
   <button type="button" data-d="-1" aria-label="Jornada anterior">‹</button>
   <select id="jsel" aria-label="Jornada">{opts}</select>
-  <button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div><!--JBLOCKS-->{''.join(blocks)}"""
+  <button type="button" data-d="1" aria-label="Jornada siguiente">›</button></div></div><!--JBLOCKS-->{''.join(blocks)}"""
     bal = ""
     if R is not None and not R.empty:
         rows = []
@@ -6292,12 +6301,18 @@ document.addEventListener("keydown", ev => {
     const t = document.getElementById("jtitle"); if (t) t.innerHTML = "Jornada <b>" + (parseInt(v, 10) || "") + "</b>";
     const i = sel.selectedIndex;
     btn(-1).disabled = i <= 0; btn(1).disabled = i >= sel.options.length - 1;
+    if (now) now.hidden = !now.dataset.j || v === now.dataset.j;
   };
+  const now = document.querySelector(".jnow");
   sel.addEventListener("change", () => show(sel.value));
-  document.querySelectorAll(".jnav button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".jnav button[data-d]").forEach(b => b.addEventListener("click", () => {
     const i = sel.selectedIndex + Number(b.dataset.d);
     if (i >= 0 && i < sel.options.length) show(sel.options[i].value);
   }));
+  if (now) now.addEventListener("click", () => {
+    if ([...sel.options].some(o => o.value === now.dataset.j)) show(now.dataset.j);
+    sel.focus({ preventScroll: true });
+  });
   show(sel.value);
 })();
 </script>
