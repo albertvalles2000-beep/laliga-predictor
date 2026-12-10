@@ -1214,16 +1214,15 @@ ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-ins
 .np-c.lv-lo .np-cb i { background: var(--bad); } .np-c.lv-md .np-cb i { background: var(--warn); } .np-c.lv-hi .np-cb i { background: var(--good); }
 .np-c small { font-size: 12px; color: var(--muted); }
 /* Dinamismo: respuesta al toque, tarjetas que se elevan, transición al cambiar de vista */
-button, .pp-btn, .go-tab, .qb, .bx, .appbar a, .fnav button, .jnav button, .seg-tabs button, .legal summary, .vid, .q-file {
+button, .pp-btn, .go-tab, .qb, .bx, .appbar a, .fnav button, .jnav button, .seg-tabs button, .legal summary, .vcard, .q-file {
   transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .18s ease; }
 button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { transform: scale(.96); }
 .fx, .mrow, .tile, .rc, .nw, .gs, .tb, .ptpick, .quin, .np-c, .dl-card, .pr-card, .rg-card, .qrow.lk, .q-up1, .lab-top {
   transition: transform .18s ease, box-shadow .18s ease, border-color .15s ease, background-color .15s ease; }
 @media (hover: hover) {
-  .fx:hover, .mrow:hover, .rc:hover, .nw:hover, .gs:hover, .tb:hover, .np-c:hover, .qrow.lk:hover, .vid:hover {
+  .fx:hover, .mrow:hover, .rc:hover, .nw:hover, .gs:hover, .tb:hover, .np-c:hover, .qrow.lk:hover {
     transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 32, 52, .12); }
   .tile:hover, .ptpick:hover, .quin:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(16, 32, 52, .22); }
-  .vid:hover .vp { transform: scale(1.08); } .vid .vp { transition: transform .18s ease; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .view:not([hidden]), .ftab:not([hidden]), .jd:not([hidden]), section.detail:not([hidden]), #arch-detail > * {
@@ -1359,7 +1358,6 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .axc .surp { border: 0; padding: 0; margin: 0; background: transparent; } .axc .surp > h3 { display: none; }
 .ax-surp { border-left: 4px solid var(--bad); }
 .cf .verdict { margin: 0 0 8px; } .cf-t { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 10px; }
-.ax-hero .vid { margin-top: 4px; max-width: 520px; }
 .ar-gl { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: start; margin: 2px 0 12px; }
 .ar-gl ul { list-style: none; margin: 0; padding: 0; font-weight: 600; } .ar-gl ul.h { text-align: right; }
 .ar-gl li { padding: 2px 0; } .ar-gl > span { font-size: 18px; line-height: 1.4; opacity: .7; }
@@ -1424,10 +1422,35 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-ev li span { font-weight: 700; } .lx-ev li.ok span { color: var(--good); } .lx-ev li.ko span { color: var(--bad); }
 @media (max-width: 760px) { .lx-r { grid-template-columns: 56px 1fr 96px 1fr 56px; gap: 6px; } .lx-n { font-size: 11.5px; } .lx-e { grid-template-columns: 80px 1fr; } }
 /* Resumen en vídeo (canal oficial de LaLiga) */
-.vid { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--fg); }
-.vid:hover { border-color: var(--navy); } .vid .vp { flex: none; width: 38px; height: 38px; border-radius: 50% !important; background: #d4252a; display: grid; place-items: center; }
-.vid .vp::after { content: ""; margin-left: 3px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
-.vid b { display: block; font: 700 15px var(--display); color: var(--navy); } .vid small { font-size: 12px; color: var(--muted); }
+/* el resumen en vídeo, formato «Pantalla» (elegido el 10/12/2026): como la imagen de un vídeo, con el play ámbar */
+.vcard { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 480px; overflow: hidden; isolation: isolate; color: #fff !important; text-decoration: none;
+  background: var(--navy); border-bottom: 4px solid var(--ambar, #f0b23e); box-shadow: 0 12px 26px -16px rgba(18,38,58,.7); }
+.vc-ph { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--navy); }
+.vc-ph:not(.ft)::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 120% at 100% 0%, var(--cc, #1b3550), transparent 70%); opacity: .45; }
+.vc-ph.ft::before { content: ""; position: absolute; inset: 0; background-image: var(--ft); background-repeat: no-repeat; background-size: var(--bs, cover);
+  background-position: var(--bp, center); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.vc-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,38,58,.6) 0%, rgba(18,38,58,.18) 40%, rgba(18,38,58,.94) 100%); }
+.vc-mk { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; align-items: center; gap: 10px; }
+.vc-mk .cr { flex: none; filter: drop-shadow(0 3px 8px rgba(0,0,0,.6)); }
+.vc-mk b { font: 400 34px/1 var(--titular); display: flex; align-items: center; gap: 8px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.vc-mk b i { display: block; width: 12px; height: 4px; background: var(--ambar, #f0b23e); transform: skewX(-20deg); }
+.vc-mk em { font: 400 18px/1.05 var(--titular); font-style: normal; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.6); min-width: 0; overflow-wrap: anywhere; }
+.vc-pl { position: absolute; left: 50%; top: 47%; width: 74px; height: 58px; display: grid; place-items: center; background: var(--ambar, #f0b23e);
+  transform: translate(-50%, -50%) skewX(-8deg); box-shadow: 0 10px 24px -8px rgba(0,0,0,.7); transition: transform .25s cubic-bezier(.3,1.5,.5,1); }
+.vc-pl svg { width: 26px; height: 26px; fill: var(--navy); transform: skewX(8deg); margin-left: 4px; }
+.vc-tt { position: absolute; left: 16px; right: 104px; bottom: 12px; display: grid; gap: 3px; }
+.vc-tt small { font: 700 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ambar, #f0b23e); }
+.vc-tt b { font: 400 28px/1 var(--titular); text-transform: uppercase; letter-spacing: .01em; color: #fff; }
+.vc-yt { position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 6px; font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #dbe5ee; }
+.vc-sal { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.vcard:hover .vc-ph.ft::before, .vcard:focus-visible .vc-ph.ft::before { transform: scale(1.05); }
+.vcard:hover .vc-pl, .vcard:focus-visible .vc-pl { transform: translate(-50%, -50%) skewX(-8deg) scale(1.12); }
+.vc-dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 22px; align-items: start; }
+.vc-dos .vcard { max-width: none; margin-top: 4px; } .vc-txt { min-width: 0; }
+.vcard.vc-ar { margin: 12px 0 4px; max-width: 440px; }
+@media (max-width: 760px) { .vc-dos { grid-template-columns: minmax(0, 1fr); gap: 14px; } .vcard { max-width: none; }
+  .vc-mk b { font-size: 28px; } .vc-tt b { font-size: 22px; } .vc-pl { width: 62px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .vc-ph.ft::before, .vc-pl { transition: none; } }
 @media (max-width: 760px) { .lineup { grid-template-columns: 1fr !important; } .dl-b { grid-template-columns: 1fr; }
   .pm-list li { grid-template-columns: 18px 18px minmax(0, 1fr) 42px 64px; } .pm-bar { display: none; } .rg-r { grid-template-columns: minmax(0, 110px) 1fr 30px; } }
 """
@@ -2504,17 +2527,9 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     sc = (int(r.fthg), int(r.ftag))
     head = ficha_header(r, _day_label(pd.Timestamp(r.date)) + f", {ko:%H:%M}", score=sc)
     out = []
-    vid = video_html(r)
-    gol = ""
-    if ps is not None and not ps.empty:
-        g = ps[pd.to_numeric(ps.totalGoals, errors="coerce").fillna(0) > 0]
-        col = lambda sd: "".join(f"<li>{jl(x.player)}{f' ({int(x.totalGoals)})' if int(x.totalGoals) > 1 else ''}</li>"
-                                 for x in g[g.side == sd].sort_values("totalGoals", ascending=False).itertuples())
-        if len(g):
-            gol = (f"<div class='ar-gl'><ul class='h'>{col('home') or '<li class=nd>—</li>'}</ul>"
-                   f"<span aria-hidden='true'>⚽</span><ul class='a'>{col('away') or '<li class=nd>—</li>'}</ul></div>")
-    if vid or gol:
-        out.append(_cap("›", "Cómo fue", f"{gol}{vid}", "ax-hero"))
+    vid = video_html(r)   # los goleadores van en la cabecera, con su minuto (10/12/2026: no se repiten aquí)
+    if vid:
+        out.append(_cap("›", "Cómo fue", vid, "ax-hero"))
     rt = _fx.ritmo_html(r)   # el ritmo del partido, antes de las cifras
     if rt:
         out.append(_cap(1, "El ritmo del partido", rt))
@@ -4511,18 +4526,31 @@ def llegan_html(home: str, away: str, before, n: int = 3, bare: bool = False) ->
     return f"<div class='panel facts2 llegan'><h3>Cómo llegan</h3><div class='f2'>{col(home, H)}{col(away, A)}</div></div>"
 
 
+VC_PLAY = "<svg viewBox='0 0 20 20' aria-hidden='true'><path d='M6 4l10 6-10 6z'/></svg>"
+VC_SAL = ("<svg class='vc-sal' viewBox='0 0 20 20' aria-hidden='true'><path d='M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8'/></svg>")
+
+
 def video_html(r) -> str:
-    """Enlace al resumen en vídeo que publica LaLiga en su canal oficial de YouTube."""
-    from . import videos
+    """El resumen en vídeo que publica LaLiga en su canal oficial de YouTube, en formato «Pantalla» (elegido el 10/12/2026
+    entre Pantalla, Franja azul y En la cabecera): una tarjeta como la imagen de un vídeo, con otra foto del estadio del
+    local, los escudos con el marcador y el play ámbar en grande."""
+    import re as _re
+    from . import crests, fotos, videos
     try:
         url, exacto = videos.link(r.home, r.away, r.date, int(r.fthg), int(r.ftag))
     except Exception:
         return ""
     canal = "LALIGA HYPERMOTION" if config.SEGUNDA else "LALIGA EA SPORTS"
-    t, sub = (("Ver el resumen del partido", f"Vídeo oficial · canal de {canal} en YouTube") if exacto else
-              ("Buscar el resumen del partido", f"Se abre la búsqueda en el canal oficial de {canal} en YouTube"))
-    return (f"<a class='vid' href='{e(url)}' target='_blank' rel='noopener'><span class='vp' aria-hidden='true'></span>"
-            f"<span><b>{t}</b><small>{sub}</small></span></a>")
+    t, sub = (("Ver el resumen", f"Vídeo oficial · {canal}") if exacto else ("Buscar el resumen", f"Búsqueda en el canal oficial · {canal}"))
+    # otra foto que la de la cabecera (la de la Portada), si la hay; sin foto, el azul con el color del club
+    fn = fotos.variante(r.home, 2)[0] if fotos.load().get(r.home) else ""
+    ph = (f"<span class='vc-ph ft' style=\"{fotos.estilo(fn, 16 / 9, 16 / 9)}--ft:url(fotos/{fn})\"></span>" if fn
+          else f"<span class='vc-ph' style='--cc:{crests.color(r.home)}'></span>")
+    cr = lambda tm: _re.sub(r' data-t="[^"]*"', "", crests.img(tm, 44))   # dentro del enlace, el escudo no lleva a la ficha del equipo
+    return (f"<a class='vcard' href='{e(url)}' target='_blank' rel='noopener' aria-label='{e(t)} {e(r.home)}-{e(r.away)} en YouTube'>{ph}"
+            f"<span class='vc-mk'>{cr(r.home)}<b>{int(r.fthg)}<i></i>{int(r.ftag)}</b>{cr(r.away)}</span>"
+            f"<span class='vc-pl'>{VC_PLAY}</span>"
+            f"<span class='vc-tt'><small>{e(sub)}</small><b>{e(t)}</b></span><span class='vc-yt'>YouTube {VC_SAL}</span></a>")
 
 
 def como_fue_html(r, bare: bool = False) -> str:
@@ -5893,7 +5921,9 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
     out = []
     cf = como_fue_html(r, bare=True)
     vid = video_html(r) if sc_ else ""
-    if cf or vid:
+    if cf and vid:      # el texto y, al lado (debajo en el móvil), el vídeo
+        out.append(_cap("›", "Cómo fue", f"<div class='vc-dos'><div class='vc-txt'>{cf}</div>{vid}</div>", "ax-hero"))
+    elif cf or vid:
         out.append(_cap("›", "Cómo fue", f"{cf}{vid}", "ax-hero"))
     n = 1
     sp = surprises_html(r.match_id, d, r.home, r.away, sc_) if sc_ else ""
