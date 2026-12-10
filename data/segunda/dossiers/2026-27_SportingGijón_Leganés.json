@@ -1,0 +1,1195 @@
+{
+ "partido": {
+  "id": "2026-27_SportingGijón_Leganés",
+  "local": "Sporting Gijón",
+  "visitante": "Leganés",
+  "fecha": "2026-12-20",
+  "hora_uk": "17:30",
+  "jornada": 19.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.5567130259913378,
+   0.23142165801894193,
+   0.21186531598972022
+  ],
+  "mas_2_5": 0.5457650936231248,
+  "ambos_marcan": 0.5608978016104508,
+  "corners_esperados": [
+   5.843382140945384,
+   3.885917225435638
+  ],
+  "tarjetas_esperadas": [
+   2.7062608565690245,
+   3.090904212493609
+  ],
+  "faltas_esperadas_total": 27.277115064339455,
+  "tiros_esperados": [
+   16.151861499314958,
+   11.12296769994854
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.5679028782334015,
+   0.24186383160342523,
+   0.19023329016317342
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Sporting Gijón": [
+   "08/11 vs Valladolid 1-2 P",
+   "14/11 en Real Sociedad B 2-2 E",
+   "22/11 vs Las Palmas 0-2 P",
+   "29/11 en Almería 0-1 P",
+   "06/12 vs Granada 0-0 E"
+  ],
+  "Leganés": [
+   "07/11 vs Albacete 1-3 P",
+   "13/11 vs Burgos 3-1 G",
+   "20/11 en Andorra 3-1 G",
+   "27/11 vs Sabadell 0-0 E",
+   "05/12 en Real Sociedad B 0-2 P"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1420.0749196835975,
+   1344.5867331186528
+  ],
+  "tendencia_elo_5": [
+   -55.81092974640205,
+   13.66113696011189
+  ],
+  "posicion": [
+   10.0,
+   16.0
+  ],
+  "puntos_por_partido": [
+   1.411764705882353,
+   1.1176470588235294
+  ],
+  "goles_favor_10": [
+   1.1,
+   1.1
+  ],
+  "goles_contra_10": [
+   1.4,
+   2.0
+  ],
+  "tiros_puerta_10": [
+   4.7,
+   3.7
+  ],
+  "xg_5": [
+   1.432,
+   1.458
+  ],
+  "xg_contra_5": [
+   0.9999999999999998,
+   1.134
+  ],
+  "eficacia_10": [
+   0.23404255319148937,
+   0.2972972972972973
+  ]
+ },
+ "motivacion": {
+  "Sporting Gijón": {
+   "puntos_sobre_ascenso_directo": -14.0,
+   "puntos_sobre_playoff": -5.0,
+   "puntos_sobre_descenso": 8.0,
+   "jornadas_restantes": 25.0
+  },
+  "Leganés": {
+   "puntos_sobre_ascenso_directo": -19.0,
+   "puntos_sobre_playoff": -10.0,
+   "puntos_sobre_descenso": 3.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Sporting Gijón": {
+   "dias_descanso": 2.9791666666666665,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 1080.4848261884797
+  },
+  "Leganés": {
+   "dias_descanso": 8.1875,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 0.0
+  }
+ },
+ "viaje_visitante_km": 389.7653498230697,
+ "clima": {
+  "temperatura": 11.8,
+  "lluvia_mm": 0.30000000000000004,
+  "viento_kmh": 25.7
+ },
+ "estilo": {
+  "Sporting Gijón": {
+   "propio": {
+    "possessionPct": 49.998,
+    "totalPasses": 440.719,
+    "pass_acc": 0.833,
+    "totalCrosses": 0.0,
+    "long_share": 0.021,
+    "totalTackles": 15.376,
+    "totalClearance": 18.052,
+    "interceptions": 0.0,
+    "foulsCommitted": 14.11,
+    "wonCorners": 5.295,
+    "totalShots": 13.636,
+    "offsides": 1.79
+   },
+   "concede": {
+    "possessionPct": 50.002,
+    "totalPasses": 445.945,
+    "pass_acc": 0.833,
+    "totalCrosses": 0.0,
+    "long_share": 0.025,
+    "totalTackles": 14.713,
+    "totalClearance": 23.784,
+    "interceptions": 0.0,
+    "foulsCommitted": 13.497,
+    "wonCorners": 4.265,
+    "totalShots": 11.075,
+    "offsides": 1.09
+   }
+  },
+  "Leganés": {
+   "propio": {
+    "possessionPct": 54.547,
+    "totalPasses": 442.4,
+    "pass_acc": 0.826,
+    "totalCrosses": 0.001,
+    "long_share": 0.029,
+    "totalTackles": 14.406,
+    "totalClearance": 25.944,
+    "interceptions": 0.0,
+    "foulsCommitted": 14.839,
+    "wonCorners": 4.297,
+    "totalShots": 10.543,
+    "offsides": 1.971
+   },
+   "concede": {
+    "possessionPct": 45.453,
+    "totalPasses": 361.041,
+    "pass_acc": 0.798,
+    "totalCrosses": 0.001,
+    "long_share": 0.023,
+    "totalTackles": 14.624,
+    "totalClearance": 19.439,
+    "interceptions": 0.0,
+    "foulsCommitted": 15.954,
+    "wonCorners": 6.435,
+    "totalShots": 16.555,
+    "offsides": 1.942
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
+  "totalCrosses": null,
+  "long_share": null,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
+  "interceptions": null,
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
+ },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Sporting Gijón": [
+   {
+    "jugador": "Rubén Yáñez",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 5425,
+    "foulsCommitted": 0.023,
+    "foulsSuffered": 0.154,
+    "yellowCards": 0.046,
+    "totalShots": 0.0,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.002
+   },
+   {
+    "jugador": "Andrés Cuenca",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1654,
+    "foulsCommitted": 1.48,
+    "foulsSuffered": 0.471,
+    "yellowCards": 0.187,
+    "totalShots": 0.494,
+    "shotsOnTarget": 0.064,
+    "totalGoals": 0.008,
+    "goalAssists": 0.116
+   },
+   {
+    "jugador": "Guillermo Rosas",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 5037,
+    "foulsCommitted": 0.852,
+    "foulsSuffered": 0.646,
+    "yellowCards": 0.214,
+    "totalShots": 0.662,
+    "shotsOnTarget": 0.286,
+    "totalGoals": 0.082,
+    "goalAssists": 0.123
+   },
+   {
+    "jugador": "Gaspar Campos",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3818,
+    "foulsCommitted": 1.013,
+    "foulsSuffered": 0.904,
+    "yellowCards": 0.226,
+    "totalShots": 2.014,
+    "shotsOnTarget": 0.752,
+    "totalGoals": 0.184,
+    "goalAssists": 0.133
+   },
+   {
+    "jugador": "Jorge",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4631,
+    "foulsCommitted": 1.192,
+    "foulsSuffered": 0.792,
+    "yellowCards": 0.281,
+    "totalShots": 0.514,
+    "shotsOnTarget": 0.193,
+    "totalGoals": 0.023,
+    "goalAssists": 0.014
+   },
+   {
+    "jugador": "Juan Otero",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 4749,
+    "foulsCommitted": 1.397,
+    "foulsSuffered": 2.013,
+    "yellowCards": 0.15,
+    "totalShots": 2.681,
+    "shotsOnTarget": 0.965,
+    "totalGoals": 0.336,
+    "goalAssists": 0.165
+   },
+   {
+    "jugador": "Nikita Iosifov",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 1029,
+    "foulsCommitted": 1.064,
+    "foulsSuffered": 1.862,
+    "yellowCards": 0.127,
+    "totalShots": 0.994,
+    "shotsOnTarget": 0.388,
+    "totalGoals": 0.111,
+    "goalAssists": 0.124
+   },
+   {
+    "jugador": "Aimar Duñabeitia",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 901,
+    "foulsCommitted": 0.861,
+    "foulsSuffered": 0.998,
+    "yellowCards": 0.258,
+    "totalShots": 0.928,
+    "shotsOnTarget": 0.368,
+    "totalGoals": 0.137,
+    "goalAssists": 0.015
+   },
+   {
+    "jugador": "Ignacio Martín",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3157,
+    "foulsCommitted": 1.445,
+    "foulsSuffered": 0.74,
+    "yellowCards": 0.25,
+    "totalShots": 0.559,
+    "shotsOnTarget": 0.146,
+    "totalGoals": 0.028,
+    "goalAssists": 0.037
+   },
+   {
+    "jugador": "César Gelabert",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4227,
+    "foulsCommitted": 0.892,
+    "foulsSuffered": 1.166,
+    "yellowCards": 0.189,
+    "totalShots": 1.533,
+    "shotsOnTarget": 0.572,
+    "totalGoals": 0.189,
+    "goalAssists": 0.098
+   },
+   {
+    "jugador": "Alejo Sarco",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 611,
+    "foulsCommitted": 1.302,
+    "foulsSuffered": 1.668,
+    "yellowCards": 0.163,
+    "totalShots": 2.352,
+    "shotsOnTarget": 0.896,
+    "totalGoals": 0.346,
+    "goalAssists": 0.05
+   }
+  ],
+  "Leganés": [
+   {
+    "jugador": "Álex Sancris",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3500,
+    "foulsCommitted": 1.279,
+    "foulsSuffered": 1.005,
+    "yellowCards": 0.284,
+    "totalShots": 1.739,
+    "shotsOnTarget": 0.666,
+    "totalGoals": 0.145,
+    "goalAssists": 0.341
+   },
+   {
+    "jugador": "Luca Zidane",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 5123,
+    "foulsCommitted": 0.04,
+    "foulsSuffered": 0.102,
+    "yellowCards": 0.028,
+    "totalShots": 0.0,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Miguel Atienza",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 5196,
+    "foulsCommitted": 1.253,
+    "foulsSuffered": 1.114,
+    "yellowCards": 0.327,
+    "totalShots": 0.543,
+    "shotsOnTarget": 0.151,
+    "totalGoals": 0.043,
+    "goalAssists": 0.009
+   },
+   {
+    "jugador": "Ignasi Miquel",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4564,
+    "foulsCommitted": 1.067,
+    "foulsSuffered": 0.759,
+    "yellowCards": 0.267,
+    "totalShots": 0.397,
+    "shotsOnTarget": 0.112,
+    "totalGoals": 0.018,
+    "goalAssists": 0.019
+   },
+   {
+    "jugador": "Álvaro Morata",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 759,
+    "foulsCommitted": 2.468,
+    "foulsSuffered": 2.341,
+    "yellowCards": 0.423,
+    "totalShots": 1.98,
+    "shotsOnTarget": 0.863,
+    "totalGoals": 0.379,
+    "goalAssists": 0.116
+   },
+   {
+    "jugador": "Álex Millán",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2447,
+    "foulsCommitted": 1.503,
+    "foulsSuffered": 1.871,
+    "yellowCards": 0.279,
+    "totalShots": 2.46,
+    "shotsOnTarget": 0.991,
+    "totalGoals": 0.412,
+    "goalAssists": 0.076
+   },
+   {
+    "jugador": "Dani Rodríguez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1564,
+    "foulsCommitted": 2.33,
+    "foulsSuffered": 1.959,
+    "yellowCards": 0.307,
+    "totalShots": 1.099,
+    "shotsOnTarget": 0.342,
+    "totalGoals": 0.066,
+    "goalAssists": 0.173
+   },
+   {
+    "jugador": "Gonzalo Aguilar",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3805,
+    "foulsCommitted": 0.687,
+    "foulsSuffered": 0.588,
+    "yellowCards": 0.176,
+    "totalShots": 0.455,
+    "shotsOnTarget": 0.109,
+    "totalGoals": 0.004,
+    "goalAssists": 0.014
+   },
+   {
+    "jugador": "Unax Del Cura",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1139,
+    "foulsCommitted": 1.569,
+    "foulsSuffered": 1.357,
+    "yellowCards": 0.323,
+    "totalShots": 1.865,
+    "shotsOnTarget": 0.885,
+    "totalGoals": 0.254,
+    "goalAssists": 0.166
+   },
+   {
+    "jugador": "Ismaël Gharbi",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 919,
+    "foulsCommitted": 1.17,
+    "foulsSuffered": 1.759,
+    "yellowCards": 0.201,
+    "totalShots": 1.74,
+    "shotsOnTarget": 0.471,
+    "totalGoals": 0.146,
+    "goalAssists": 0.151
+   },
+   {
+    "jugador": "Álvaro Tejero",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4182,
+    "foulsCommitted": 0.898,
+    "foulsSuffered": 1.175,
+    "yellowCards": 0.171,
+    "totalShots": 1.117,
+    "shotsOnTarget": 0.254,
+    "totalGoals": 0.065,
+    "goalAssists": 0.135
+   }
+  ],
+  "formacion_habitual": {
+   "Sporting Gijón": "4-4-2",
+   "Leganés": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Álex Sancris",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3500,
+     "foulsCommitted": 1.279,
+     "foulsSuffered": 1.005,
+     "yellowCards": 0.284,
+     "totalShots": 1.739,
+     "shotsOnTarget": 0.666,
+     "totalGoals": 0.145,
+     "goalAssists": 0.341
+    },
+    {
+     "jugador": "Ismaël Gharbi",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 919,
+     "foulsCommitted": 1.17,
+     "foulsSuffered": 1.759,
+     "yellowCards": 0.201,
+     "totalShots": 1.74,
+     "shotsOnTarget": 0.471,
+     "totalGoals": 0.146,
+     "goalAssists": 0.151
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Guillermo Rosas",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 5037,
+     "foulsCommitted": 0.852,
+     "foulsSuffered": 0.646,
+     "yellowCards": 0.214,
+     "totalShots": 0.662,
+     "shotsOnTarget": 0.286,
+     "totalGoals": 0.082,
+     "goalAssists": 0.123
+    },
+    {
+     "jugador": "Juan Otero",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 4749,
+     "foulsCommitted": 1.397,
+     "foulsSuffered": 2.013,
+     "yellowCards": 0.15,
+     "totalShots": 2.681,
+     "shotsOnTarget": 0.965,
+     "totalGoals": 0.336,
+     "goalAssists": 0.165
+    }
+   ],
+   "intensidad_faltas": 6.215,
+   "riesgo_tarjeta": 1.006
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Juan Otero",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 4749,
+     "foulsCommitted": 1.397,
+     "foulsSuffered": 2.013,
+     "yellowCards": 0.15,
+     "totalShots": 2.681,
+     "shotsOnTarget": 0.965,
+     "totalGoals": 0.336,
+     "goalAssists": 0.165
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Álex Sancris",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3500,
+     "foulsCommitted": 1.279,
+     "foulsSuffered": 1.005,
+     "yellowCards": 0.284,
+     "totalShots": 1.739,
+     "shotsOnTarget": 0.666,
+     "totalGoals": 0.145,
+     "goalAssists": 0.341
+    },
+    {
+     "jugador": "Ismaël Gharbi",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 919,
+     "foulsCommitted": 1.17,
+     "foulsSuffered": 1.759,
+     "yellowCards": 0.201,
+     "totalShots": 1.74,
+     "shotsOnTarget": 0.471,
+     "totalGoals": 0.146,
+     "goalAssists": 0.151
+    }
+   ],
+   "intensidad_faltas": 4.928,
+   "riesgo_tarjeta": 0.974
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Unax Del Cura",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1139,
+     "foulsCommitted": 1.569,
+     "foulsSuffered": 1.357,
+     "yellowCards": 0.323,
+     "totalShots": 1.865,
+     "shotsOnTarget": 0.885,
+     "totalGoals": 0.254,
+     "goalAssists": 0.166
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Gaspar Campos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3818,
+     "foulsCommitted": 1.013,
+     "foulsSuffered": 0.904,
+     "yellowCards": 0.226,
+     "totalShots": 2.014,
+     "shotsOnTarget": 0.752,
+     "totalGoals": 0.184,
+     "goalAssists": 0.133
+    },
+    {
+     "jugador": "Nikita Iosifov",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1029,
+     "foulsCommitted": 1.064,
+     "foulsSuffered": 1.862,
+     "yellowCards": 0.127,
+     "totalShots": 0.994,
+     "shotsOnTarget": 0.388,
+     "totalGoals": 0.111,
+     "goalAssists": 0.124
+    }
+   ],
+   "intensidad_faltas": 2.819,
+   "riesgo_tarjeta": 0.479
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Gaspar Campos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3818,
+     "foulsCommitted": 1.013,
+     "foulsSuffered": 0.904,
+     "yellowCards": 0.226,
+     "totalShots": 2.014,
+     "shotsOnTarget": 0.752,
+     "totalGoals": 0.184,
+     "goalAssists": 0.133
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Unax Del Cura",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1139,
+     "foulsCommitted": 1.569,
+     "foulsSuffered": 1.357,
+     "yellowCards": 0.323,
+     "totalShots": 1.865,
+     "shotsOnTarget": 0.885,
+     "totalGoals": 0.254,
+     "goalAssists": 0.166
+    },
+    {
+     "jugador": "Álvaro Tejero",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 4182,
+     "foulsCommitted": 0.898,
+     "foulsSuffered": 1.175,
+     "yellowCards": 0.171,
+     "totalShots": 1.117,
+     "shotsOnTarget": 0.254,
+     "totalGoals": 0.065,
+     "goalAssists": 0.135
+    }
+   ],
+   "intensidad_faltas": 2.231,
+   "riesgo_tarjeta": 0.448
+  }
+ ],
+ "jugadores_clave": {
+  "Sporting Gijón": {
+   "amenaza": [
+    {
+     "jugador": "Juan Otero",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 4749,
+     "foulsCommitted": 1.397,
+     "foulsSuffered": 2.013,
+     "yellowCards": 0.15,
+     "totalShots": 2.681,
+     "shotsOnTarget": 0.965,
+     "totalGoals": 0.336,
+     "goalAssists": 0.165
+    },
+    {
+     "jugador": "Alejo Sarco",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 611,
+     "foulsCommitted": 1.302,
+     "foulsSuffered": 1.668,
+     "yellowCards": 0.163,
+     "totalShots": 2.352,
+     "shotsOnTarget": 0.896,
+     "totalGoals": 0.346,
+     "goalAssists": 0.05
+    },
+    {
+     "jugador": "Gaspar Campos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3818,
+     "foulsCommitted": 1.013,
+     "foulsSuffered": 0.904,
+     "yellowCards": 0.226,
+     "totalShots": 2.014,
+     "shotsOnTarget": 0.752,
+     "totalGoals": 0.184,
+     "goalAssists": 0.133
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Juan Otero",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 4749,
+     "foulsCommitted": 1.397,
+     "foulsSuffered": 2.013,
+     "yellowCards": 0.15,
+     "totalShots": 2.681,
+     "shotsOnTarget": 0.965,
+     "totalGoals": 0.336,
+     "goalAssists": 0.165
+    },
+    {
+     "jugador": "Nikita Iosifov",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1029,
+     "foulsCommitted": 1.064,
+     "foulsSuffered": 1.862,
+     "yellowCards": 0.127,
+     "totalShots": 0.994,
+     "shotsOnTarget": 0.388,
+     "totalGoals": 0.111,
+     "goalAssists": 0.124
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Jorge",
+     "pos": "CD",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 4631,
+     "foulsCommitted": 1.192,
+     "foulsSuffered": 0.792,
+     "yellowCards": 0.281,
+     "totalShots": 0.514,
+     "shotsOnTarget": 0.193,
+     "totalGoals": 0.023,
+     "goalAssists": 0.014
+    },
+    {
+     "jugador": "Aimar Duñabeitia",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 901,
+     "foulsCommitted": 0.861,
+     "foulsSuffered": 0.998,
+     "yellowCards": 0.258,
+     "totalShots": 0.928,
+     "shotsOnTarget": 0.368,
+     "totalGoals": 0.137,
+     "goalAssists": 0.015
+    },
+    {
+     "jugador": "Ignacio Martín",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3157,
+     "foulsCommitted": 1.445,
+     "foulsSuffered": 0.74,
+     "yellowCards": 0.25,
+     "totalShots": 0.559,
+     "shotsOnTarget": 0.146,
+     "totalGoals": 0.028,
+     "goalAssists": 0.037
+    }
+   ]
+  },
+  "Leganés": {
+   "amenaza": [
+    {
+     "jugador": "Álex Millán",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2447,
+     "foulsCommitted": 1.503,
+     "foulsSuffered": 1.871,
+     "yellowCards": 0.279,
+     "totalShots": 2.46,
+     "shotsOnTarget": 0.991,
+     "totalGoals": 0.412,
+     "goalAssists": 0.076
+    },
+    {
+     "jugador": "Álvaro Morata",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 759,
+     "foulsCommitted": 2.468,
+     "foulsSuffered": 2.341,
+     "yellowCards": 0.423,
+     "totalShots": 1.98,
+     "shotsOnTarget": 0.863,
+     "totalGoals": 0.379,
+     "goalAssists": 0.116
+    },
+    {
+     "jugador": "Unax Del Cura",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1139,
+     "foulsCommitted": 1.569,
+     "foulsSuffered": 1.357,
+     "yellowCards": 0.323,
+     "totalShots": 1.865,
+     "shotsOnTarget": 0.885,
+     "totalGoals": 0.254,
+     "goalAssists": 0.166
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Álvaro Morata",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 759,
+     "foulsCommitted": 2.468,
+     "foulsSuffered": 2.341,
+     "yellowCards": 0.423,
+     "totalShots": 1.98,
+     "shotsOnTarget": 0.863,
+     "totalGoals": 0.379,
+     "goalAssists": 0.116
+    },
+    {
+     "jugador": "Dani Rodríguez",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 1564,
+     "foulsCommitted": 2.33,
+     "foulsSuffered": 1.959,
+     "yellowCards": 0.307,
+     "totalShots": 1.099,
+     "shotsOnTarget": 0.342,
+     "totalGoals": 0.066,
+     "goalAssists": 0.173
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Álvaro Morata",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 759,
+     "foulsCommitted": 2.468,
+     "foulsSuffered": 2.341,
+     "yellowCards": 0.423,
+     "totalShots": 1.98,
+     "shotsOnTarget": 0.863,
+     "totalGoals": 0.379,
+     "goalAssists": 0.116
+    },
+    {
+     "jugador": "Miguel Atienza",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 5196,
+     "foulsCommitted": 1.253,
+     "foulsSuffered": 1.114,
+     "yellowCards": 0.327,
+     "totalShots": 0.543,
+     "shotsOnTarget": 0.151,
+     "totalGoals": 0.043,
+     "goalAssists": 0.009
+    },
+    {
+     "jugador": "Unax Del Cura",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1139,
+     "foulsCommitted": 1.569,
+     "foulsSuffered": 1.357,
+     "yellowCards": 0.323,
+     "totalShots": 1.865,
+     "shotsOnTarget": 0.885,
+     "totalGoals": 0.254,
+     "goalAssists": 0.166
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
+  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 16.2 · ≥12: 84% · ≥14: 70% · ≥16: 53% · ≥18: 37% · ≥20: 23% · ≥22: 13%",
+  "- tiros_visitante: media 11.1 · ≥9: 74% · ≥10: 64% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 26%",
+  "- tiros_puerta_local: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 20%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 48% · ≥5: 29% · ≥6: 16%",
+  "- corners_local: media 5.8 · ≥3: 91% · ≥4: 81% · ≥5: 67% · ≥6: 52% · ≥7: 37% · ≥8: 25%",
+  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 53% · ≥5: 35% · ≥6: 21%",
+  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 28%",
+  "- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
+  "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
+  "- faltas_total: media 27.3 · ≥23: 82% · ≥25: 69% · ≥27: 55% · ≥29: 40% · ≥31: 26% · ≥33: 16%",
+  "- posesion_local: media 51.0 · ≥41: 92% · ≥46: 77% · ≥51: 53% · ≥56: 28% · ≥61: 11% · ≥66: 3%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 56% · X 23% · 2 21%"
+ ],
+ "sanciones": {
+  "Sporting Gijón": {
+   "sancionados": [
+    {
+     "jugador": "Hugo Guillamón",
+     "motivo": "roja (al menos 1 partido)",
+     "titularidades": 0.375,
+     "pos": "SUB"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Gaspar Campos",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
+    {
+     "jugador": "Miguel Conde",
+     "amarillas": 4,
+     "titularidades": 0.3333333333333333
+    }
+   ]
+  },
+  "Leganés": {
+   "sancionados": [
+    {
+     "jugador": "Marvel",
+     "motivo": "roja (al menos 1 partido)",
+     "titularidades": 1.0,
+     "pos": "CD-L"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Miguel Atienza",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
+    {
+     "jugador": "Álvaro Morata",
+     "amarillas": 4,
+     "titularidades": 0.8
+    },
+    {
+     "jugador": "Álex Millán",
+     "amarillas": 4,
+     "titularidades": 0.7
+    }
+   ]
+  }
+ },
+ "cara_a_cara": [
+  "2023-02-04 Leganés 1-0 Sporting Gijón",
+  "2023-12-16 Sporting Gijón 1-1 Leganés",
+  "2024-05-18 Leganés 2-1 Sporting Gijón",
+  "2025-12-20 Leganés 0-1 Sporting Gijón",
+  "2026-03-02 Sporting Gijón 0-0 Leganés",
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
+ ],
+ "noticias": {
+  "Sporting Gijón": [
+   {
+    "fecha": "2026-12-07",
+    "titular": "Larcamón recupera a dos delanteros: Casas y Ferrari se entrenan con el grupo",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-12-10",
+    "titular": "Portugal y la Real: repaso al Benfica, dominio ante el Sporting y el patinazo del Guimaraes",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Yáñez resta importancia a las críticas por su rendimiento",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Nicolás Larcamón activa sus primeros refuerzos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-08",
+    "titular": "Diallo pide que el aficionado del Sporting que le insultó sea castigado",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-08",
+    "titular": "Los problemas que explican el atasco del Sporting de Larcamón",
+    "señales": []
+   }
+  ],
+  "Leganés": [
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés quiere llenar Butarque por Ceuta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés, líder del ‘exilio’",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Blue Crow, exdueño del Leganés, amenazado con el descenso del Le Havre",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-05",
+    "titular": "2-0: El Sanse sale del descenso con una muy sólida y necesaria victoria sobre el Leganés",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-05",
+    "titular": "El Sanse vuelve a sonreír en Zubieta y mete en apuros al Leganés",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 83 % (medio); tiros por partido 12,9 (medio)\n- **Defensa organizada**: tiros que concede 11,6 (bajo)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Leganés\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 11,0 (bajo)\n- **Defensa organizada**: tiros que concede 16,8 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~51 %; tiros esperados Sporting Gijón 16,8 · Leganés 10,3.\n- Marca primero el Sporting (62 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Leganés (33 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 59 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde: un 19 % más de peligro.\n- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 37 % | tiros_local: media 16,8 · ≥14: 69 % · ≥16: 55 % · ≥18: 42 %\n- Leganés: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 70 % | tiros_visitante: media 10,3 · ≥8: 73 % · ≥10: 54 % · ≥12: 35 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Sporting Gijón": [
+    {
+     "equipo": "Sporting Gijón",
+     "jugador": "Àlex Corredera",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
+     "motivo": "Lesionado; probablemente fuera lo que queda de año"
+    },
+    {
+     "equipo": "Sporting Gijón",
+     "jugador": "Hugo Guillamón",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
+     "motivo": "Sancionado por la expulsión ante el Granada"
+    }
+   ],
+   "Leganés": []
+  },
+  "prensa": {
+   "Sporting Gijón": [],
+   "Leganés": []
+  }
+ }
+}

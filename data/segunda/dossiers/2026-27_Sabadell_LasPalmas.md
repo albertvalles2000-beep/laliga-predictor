@@ -3,8 +3,8 @@
 
 ## Modelo y mercado
 - 1X2 final: 40% / 31% / 29% · solo modelo (sin cuotas): 41% / 30% / 29%
-- +2,5: 33% · ambos marcan: 42%
-- Córners esperados [5.39357601880453, 3.1971623790828754] · tarjetas [2.7958623825693873, 2.8352242679473827] · faltas totales 26.981047515805823 · tiros [14.326901247220622, 9.87553443216943]
+- +2,5: 33% · ambos marcan: 43%
+- Córners esperados [5.39357601880453, 3.1971623790828754] · tarjetas [2.8003165316587113, 2.8352242679473827] · faltas totales 26.981047515805823 · tiros [14.326901247220622, 9.87553443216943]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -39,8 +39,8 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Sabadell ~48 %; tiros esperados Sabadell 15,1 · Las Palmas 9,1.
-- Marca primero el Sabadell (49 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 30 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde: un 20 % más de peligro.
-- Marca primero Las Palmas (38 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 40 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Sabadell (50 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 30 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde: un 20 % más de peligro.
+- Marca primero Las Palmas (38 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 41 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Sabadell: corners_local: media 5,5 · ≥3: 86 % · ≥5: 60 % · ≥7: 33 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 %
@@ -74,8 +74,8 @@
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
-- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 14.3 · ≥10: 87% · ≥12: 73% · ≥14: 55% · ≥16: 37% · ≥18: 23% · ≥20: 12%
 - tiros_visitante: media 9.9 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 30%
 - tiros_puerta_local: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%
@@ -83,12 +83,12 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 61% · ≥6: 45% · ≥7: 30% · ≥8: 19%
 - corners_visitante: media 3.2 · ≥1: 95% · ≥2: 81% · ≥3: 60% · ≥4: 39% · ≥5: 23% · ≥6: 12%
 - corners_total: media 8.6 · ≥6: 84% · ≥7: 73% · ≥8: 61% · ≥9: 48% · ≥10: 36% · ≥11: 26%
-- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%
+- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
 - tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%
+- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 34% · ≥8: 21%
 - faltas_total: media 27.0 · ≥22: 86% · ≥24: 74% · ≥26: 60% · ≥28: 45% · ≥30: 31% · ≥32: 19%
-- posesion_local: media 47.0 · ≥36: 93% · ≥41: 80% · ≥46: 58% · ≥51: 32% · ≥56: 13% · ≥61: 4%
-- ambos_marcan: 42%
+- posesion_local: media 46.9 · ≥36: 93% · ≥41: 80% · ≥46: 57% · ≥51: 32% · ≥56: 13% · ≥61: 4%
+- ambos_marcan: 43%
 - resultado: 1 40% · X 31% · 2 29%
 
 ## Cara a cara

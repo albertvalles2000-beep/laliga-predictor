@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.48701718261183685,
-   0.26322667728347665,
-   0.2497561401046864
+   0.4774146043709692,
+   0.2623914836647051,
+   0.2601939119643257
   ],
-  "mas_2_5": 0.4545449823134771,
-  "ambos_marcan": 0.5101531805978334,
+  "mas_2_5": 0.46499722772425384,
+  "ambos_marcan": 0.5213907552325164,
   "corners_esperados": [
    4.989060182075285,
    5.322682623372228
@@ -1041,9 +1041,9 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 65% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%",
   "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%",
   "- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 30% · ≥7: 17%",
@@ -1056,8 +1056,8 @@
   "- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 27% · ≥9: 16%",
   "- faltas_total: media 29.2 · ≥25: 80% · ≥27: 68% · ≥29: 54% · ≥31: 39% · ≥33: 26% · ≥35: 16%",
   "- posesion_local: media 53.2 · ≥43: 92% · ≥48: 77% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%",
-  "- ambos_marcan: 51%",
-  "- resultado: 1 49% · X 26% · 2 25%"
+  "- ambos_marcan: 52%",
+  "- resultado: 1 48% · X 26% · 2 26%"
  ],
  "sanciones": {
   "Leganés": {
@@ -1184,7 +1184,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 11,0 (bajo)\n- **Defensa organizada**: tiros que concede 16,8 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 81 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Ceuta (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,1 · Ceuta 13,8.\n- Marca primero el Leganés (59 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 28 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Ceuta (34 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %\n- Ceuta: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,8 · ≥11: 72 % · ≥13: 57 % · ≥15: 41 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 11,0 (bajo)\n- **Defensa organizada**: tiros que concede 16,8 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 81 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Ceuta (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,1 · Ceuta 13,8.\n- Marca primero el Leganés (58 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %\n- Ceuta: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,8 · ≥11: 72 % · ≥13: 57 % · ≥15: 41 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1196,15 +1196,6 @@
      "pos": "DEL",
      "importancia": "titular",
      "desde": "2026-12-07",
-     "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
-     "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
-    },
-    {
-     "equipo": "Ceuta",
-     "jugador": "Jordi Escobar",
-     "pos": "DEL",
-     "importancia": "titular",
-     "desde": "2026-12-10",
      "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
      "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
     }

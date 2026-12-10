@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Eibar llevará el peso en Ipurua, donde no pierde en Liga desde la primera jornada, ante un Sporting que lleva tres partidos de Liga sin marcar. El local rematará más, aunque llega con tres días y medio de descanso y sin gol en sus dos últimos partidos de Liga, mientras el Sporting ha tenido la semana entera para preparar el viaje. Si marca primero el Eibar tendrá mucho ganado; si lo hace el Sporting, se echará atrás y el Eibar empata o remonta algo más de la mitad de las veces.\n\n## La actualidad\nEl Eibar perdió 2-0 en Castellón el miércoles 9, en el partido aplazado de la jornada 13. El Castellón ya ganaba 2-0 antes del minuto 25 y el Eibar acabó con siete remates, dos a puerta. Venía de empatar 0-0 en Sabadell, así que suma dos partidos de Liga sin marcar, y la semana anterior había caído en la Copa en el campo del Sant Andreu (3-0). Tiene 28 puntos y está en la pelea por el playoff. En casa es otro equipo: suma siete partidos de Liga sin perder en Ipurua, con un 3-0 al Burgos en el más reciente. Aranbarri rotó en Castalia, donde Arana jugó de lateral izquierdo en lugar de Arbilla.\n\nEl Sporting tiene 24 puntos y lleva cinco jornadas de Liga sin ganar. No marca en Liga desde el 14 de noviembre. El domingo 6 empató 0-0 con el Granada después de rematar 19 veces y sacar nueve córners, sin que su rival tirara una sola vez entre los tres palos. Lejos de El Molinón le va mejor: ha sumado fuera 13 de sus 24 puntos. No ha jugado entre semana y llega con una semana de descanso. No tendrá a Corredera, lesionado, ni a Hugo Guillamón, sancionado por la expulsión ante el Granada. Casas y Ferrari ya se entrenan con el grupo y pueden volver. Gelabert, que ha vuelto al trabajo tras varias semanas lesionado, no está descartado.\n\n## Dónde se decide\n- **El remate del Eibar contra un área bien cerrada.** El Eibar rondará los 15 remates. El Sporting concede unos 11 por partido.\n- **La pólvora del Sporting.** Lleva 16 goles en 17 partidos de Liga, menos de uno por partido. Otero es el que más remata del equipo, 27 veces en Liga, y solo ha marcado un gol. Ocasiones tendrá, porque al Eibar le rematan más de 13 veces por partido.\n- **Las piernas.** El Eibar juega su cuarto partido en doce días, con la Copa incluida. El Sporting llega con una semana de descanso.\n\n## Cómo puede ir\nEl modelo da un 51 % al Eibar, un 25 % al empate y un 24 % al Sporting, con un 54 % de opciones de que marquen los dos.\n- **Si marca primero el Eibar**, lo que pasa en el 59 % de los casos, gana siete de cada diez veces. El Sporting aprieta cuando pierde y empata o remonta en el 27 %.\n- **Si marca primero el Sporting**, un 34 %, se echará atrás y generará menos. El Eibar empata o remonta en el 55 % de los casos.\n- El primer gol puede tardar. En uno de cada cuatro casos no llega hasta la segunda parte. Un Eibar con pocos remates al descanso sería señal de cansancio.\n\n## Dónde puede fallar\n- **Las rotaciones del Eibar.** Aranbarri ya movió el once en Castellón y habla de una plantilla amplia para elegir según el momento de cada jugador. Si cambia mucho otra vez, el volumen local bajará.\n- **Los regresos del Sporting.** Si vuelven Casas, con tres goles en cinco partidos de Liga, y Gelabert, el Sporting tendría el gol y el pase que le han faltado en las últimas semanas.\n- **Un gol temprano del Sporting.** Rompería su sequía y le dejaría el partido como le gusta fuera, replegado y con el rival obligado a atacar.\n",
+  "tesis": [
+    {
+      "texto": "El Eibar tendrá al menos el 48 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 48,
+      "confianza": 0.8,
+      "p_modelo": 0.7971
+    },
+    {
+      "texto": "El Eibar rematará al menos 13 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.71,
+      "p_modelo": 0.7148
+    },
+    {
+      "texto": "El Sporting rematará al menos 9 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.76,
+      "p_modelo": 0.7628
+    },
+    {
+      "texto": "El Eibar tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.88,
+      "p_modelo": 0.8835
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos equipos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.74,
+      "p_modelo": 0.7412
+    },
+    {
+      "texto": "El Eibar marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": 0.8004
+    },
+    {
+      "texto": "El Sporting marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.73,
+      "p_modelo": 0.7268
+    },
+    {
+      "texto": "El Sporting verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.86,
+      "p_modelo": 0.8586
+    }
+  ],
+  "revision": "71a1e208e9914469925294591e22af6de28003816ae0048066fb1f395473a67a",
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "created_at": "2026-12-10T10:14:45.044344+00:00",
+  "sha256": "2e2ec086bb101f2d930497919b82640d66c5fd859a149beadc167bef18af67f5"
+}

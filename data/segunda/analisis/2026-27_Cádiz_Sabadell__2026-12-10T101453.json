@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl balón estará repartido, con el Cádiz algo por encima en su campo, y el partido se jugará a base de duelos y segundas jugadas. El Sabadell llegará más, con más remates y más córners, pero no acierta, mientras el Cádiz tira menos y aprovecha mucho mejor lo que tiene. Se espera un marcador corto, y el que marque primero tendrá mucho ganado: el Cádiz ganaría seis de cada diez veces y el Sabadell, siete.\n\n## La actualidad\nEl Cádiz vuelve tocado de Burgos. El lunes se adelantó dos veces, con goles de Borja Vázquez e Izeta, empató 3-3 con un gol de García Pascual y perdió 4-3 con un cabezazo de Karrikaburu en el descuento. Suma dos derrotas seguidas en Liga, con siete goles en contra, y está en puestos de descenso con 14 puntos y solo tres victorias. En su estadio ha ganado dos de sus nueve partidos de Liga y ha perdido cinco. El presidente, Christian Septien, admitió esta semana que el objetivo ya es la permanencia y anunció cambios en la estructura deportiva y refuerzos en el mercado de invierno. Tendrá dos días menos de descanso que su rival.\n\nEl Sabadell lleva ocho jornadas sin ganar y tres empates seguidos en Liga, los dos últimos 0-0 ante el Leganés y el Eibar. Tiene 21 puntos, siete más que el Cádiz. El Sabadell, con 13 goles en 17 jornadas, es de los que menos marcan de la categoría, y solo ha hecho tres desde su última victoria. Atrás se sostiene: ha encajado 14. Fuera de casa ha ganado uno de sus nueve partidos de Liga, en Ceuta, y ha marcado cuatro goles. No tendrá a Urri, sancionado por la roja directa que vio en el descuento ante el Eibar, ni a Gioacchini, con una lesión grave de rodilla que lo deja fuera toda la temporada. Quadri volvió a ser titular ante el Eibar después de cinco partidos fuera por una conmoción cerebral.\n\n## Dónde se decide\n- **El volumen del Sabadell contra un Cádiz que concede mucho.** El Sabadell remata 14 veces por partido en sus últimos encuentros y saca más de seis córners, de lo más alto de la categoría. Al Cádiz le rematan más de 15 veces por partido. Se esperan 12 o 13 remates visitantes.\n- **La puntería.** El Sabadell ha marcado cinco goles con 31 tiros a puerta en sus diez últimos partidos de Liga. El Cádiz, en el mismo tramo, hizo 17 con 40 tiros a puerta.\n- **La banda derecha del Cádiz.** Borja Vázquez recibe 2,4 faltas y marca 0,32 goles por 90 minutos, y en Burgos marcó y dio el gol del 3-3. Enfrente tendrá a Miquel Codina, que ve 0,23 amarillas por 90 minutos. Arriba, Izeta firma 0,44 goles por 90 minutos.\n\n## Cómo puede ir\n- **Si marca primero el Cádiz**, algo que pasa en el 43 % de los casos, gana seis de cada diez veces. Con ventaja suele echarse atrás, y el Sabadell, que aprieta cuando pierde, empata o remonta en el 35 % de los casos.\n- **Si marca primero el Sabadell** (44 %), gana siete de cada diez. Por delante también se repliega, y el Cádiz empata o remonta en el 34 % de los casos.\n- El modelo reparte el partido casi a tercios: un 34 % para el Cádiz, un 31 % para el empate y un 35 % para el Sabadell. El 0-0 tiene un 13 %, y en tres de cada diez casos el primer gol no llega antes del descanso.\n- Un descanso sin goles y con el Sabadell por delante en remates y córners entraría en lo previsto.\n\n## Dónde puede fallar\n- **El cansancio del Cádiz.** Jugó el lunes en Burgos un partido de siete goles y llega con cinco días de descanso, por siete del Sabadell.\n- **Un gol pronto.** Abriría un partido pensado para pocos goles. En cinco de los nueve partidos de Liga del Cádiz en su campo hubo tres goles o más.\n- **Que el Sabadell recupere la puntería.** Remata mucho más de lo que marca; con dos goles de los que suele fallar, el reparto se inclina hacia él.\n- **El centro del campo visitante.** Sin Urri, y con Quadri recién vuelto, el Sabadell tiene menos recambios en la medular.\n",
+  "tesis": [
+    {
+      "texto": "El Sabadell rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.71,
+      "p_modelo": 0.7136
+    },
+    {
+      "texto": "El Sabadell sacará al menos 4 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.73,
+      "p_modelo": 0.7306
+    },
+    {
+      "texto": "El Cádiz sacará como mucho 5 córners",
+      "stat": "corners_local",
+      "op": "<=",
+      "valor": 5,
+      "confianza": 0.65,
+      "p_modelo": 0.6452
+    },
+    {
+      "texto": "El Cádiz rematará como mucho 13 veces",
+      "stat": "tiros_local",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.65,
+      "p_modelo": 0.6474
+    },
+    {
+      "texto": "El Cádiz tendrá al menos el 47 % de la posesión, aunque en sus tres últimos partidos en casa se quedó por debajo",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.72,
+      "p_modelo": 0.7775
+    },
+    {
+      "texto": "Habrá como mucho dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.69,
+      "p_modelo": 0.6947
+    },
+    {
+      "texto": "El Sabadell marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.75,
+      "p_modelo": 0.7453
+    }
+  ],
+  "revision": "7f17e14c89daacbc11c5e24b3e67aa3f7f74977c4bf1d128d5ba07066823b9e4",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "created_at": "2026-12-10T10:14:53.624027+00:00",
+  "sha256": "4a0905911b76689f60da42779e2bf78af845055b070039f45fa8e4751a15e527"
+}
