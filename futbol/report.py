@@ -473,9 +473,22 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .sb-p .sb-in { display: block; padding-block: 12px 14px; }
 #sb-q { width: 100%; max-width: 520px; height: 42px; padding: 0 12px; border: 1px solid rgba(255,255,255,.3); background: #fff; color: #0b1a2a; font: 500 16px var(--body); }
 #sb-r { list-style: none; margin: 8px 0 0; padding: 0; max-width: 520px; }
-#sb-r a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px; color: #fff; text-decoration: none; border-top: 1px solid rgba(255,255,255,.08); }
-#sb-r a:hover, #sb-r a:focus-visible { background: rgba(255,255,255,.1); outline: none; }
+#sb-r a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px; color: #fff; text-decoration: none; border-top: 1px solid rgba(255,255,255,.08);
+  transition: background-color .15s, transform .15s; }
+#sb-r a:hover, #sb-r a:focus-visible, #sb-r a.sel { background: rgba(255,255,255,.1); outline: none; transform: translateX(3px); }
+#sb-r a.sel { box-shadow: inset 3px 0 0 #f0b23e; }
+#sb-r .sb-tx { display: grid; min-width: 0; }
 #sb-r b { font: 500 15px var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #sb-r small { font-size: 12.5px; color: #a9bccd; }
+#sb-r b mark { background: rgba(240,178,62,.3); color: #fff; padding: 0 1px; border-radius: 2px; }
+#sb-r .sb-h { padding: 10px 6px 4px; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #f0b23e; }
+#sb-r .sb-pv { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#sb-r .sb-pv em { font: 400 18px/1 var(--titular, "Anton", sans-serif); font-style: normal; color: #fff; }
+#sb-r .sb-fm { display: flex; gap: 2px; } #sb-r .sb-fm i { width: 15px; height: 15px; display: grid; place-items: center; font: 700 9px var(--display); font-style: normal; color: #fff; border-radius: 2px; }
+#sb-r .sb-fm i.G { background: #1b7a43; } #sb-r .sb-fm i.E { background: #6b7783; } #sb-r .sb-fm i.P { background: #b8322a; }
+#sb-r .sb-fm i.ult { width: 17px; height: 17px; box-shadow: 0 0 0 1.5px #14293f, 0 0 0 3px #f0b23e; margin-right: 2px; }
+@media (prefers-reduced-motion: no-preference) { #sb-r li[style] { animation: sb-entra .25s ease-out backwards; animation-delay: calc(var(--i, 0) * 30ms); } }
+@keyframes sb-entra { from { opacity: 0; transform: translateY(-4px); } }
+@media (max-width: 560px) { #sb-r .sb-fm { display: none; } }
 #sb-r .sb-n { padding: 8px 6px; font-size: 13.5px; color: #a9bccd; } .sb-0 { width: 22px; }
 @media (max-width: 560px) { .sb-b span { display: none; } .sb-b { padding: 0 10px; } }
 .ab-sub .tabs { display: flex; overflow-x: auto; scrollbar-width: none; margin-left: -13px; }
@@ -597,6 +610,9 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .stand td.n { color: var(--muted); width: 30px; border-left: 3px solid transparent; }
 .stand td.tn { text-align: left; display: flex; align-items: center; gap: 7px; font-weight: 500; white-space: nowrap; }
 .stand td.tn span { overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+/* flecha de puestos de la última jornada (10/12/2026) */
+.mvp { flex: none; display: inline-block; margin-left: auto; padding: 2px 5px; border-radius: 3px; font: 700 11px/1.2 var(--display); font-style: normal; white-space: nowrap; }
+.mvp.up { color: #fff; background: #1b7a43; } .mvp.dn { color: #fff; background: #b8322a; } .mvp.eq { color: #6b7785; padding: 2px 7px; }
 .stand td.p { font-weight: 700; }
 .stand tr.z1 td.n { border-left-color: var(--accent); } .stand tr.z2 td.n { border-left-color: #5fb3c9; } .stand tr.z3 td.n { border-left-color: var(--bad); }
 .stand .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; font-size: 11.5px; color: var(--muted); }
@@ -1964,7 +1980,17 @@ def busca_data_js(matches, page: str = "") -> str:
     from . import crests
     season = str(matches[matches.played].season.max())
     cur = matches[matches.season == season]
-    idx = [[t, "Equipo", crests.tslug(t), jugadores._cid(t)] for t in sorted(set(cur.home) | set(cur.away))]
+    # vista previa de cada equipo (opción A de la 45, 10/12/2026): puesto, puntos y los cinco últimos, el último primero
+    pl_ = cur[cur.played].sort_values("date")
+    st_ = {}
+    for r in pl_.itertuples():
+        for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            d = st_.setdefault(t, [0, 0, 0, ""])
+            d[0] += 3 if gf > ga else (1 if gf == ga else 0); d[1] += int(gf - ga); d[2] += int(gf)
+            d[3] = ("G" if gf > ga else ("E" if gf == ga else "P")) + d[3]
+    pos_ = {t: i for i, t in enumerate(sorted(st_, key=lambda t: (-st_[t][0], -st_[t][1], -st_[t][2], t)), 1)}
+    idx = [[t, "Equipo", crests.tslug(t), jugadores._cid(t), "",
+            {"p": pos_[t], "pt": st_[t][0], "f": st_[t][3][:5]} if t in st_ else {}] for t in sorted(set(cur.home) | set(cur.away))]
     fichas = set(_re.findall(r'id="(p-[^"]+)"', page))
     cur = cur.assign(fid=[slug(x) + ("-final" if j else "") for x, j in zip(cur.match_id, cur.played)])
     cur = cur[cur.fid.isin(fichas)].sort_values("date")
@@ -1988,7 +2014,12 @@ def busca_data_js(matches, page: str = "") -> str:
         pass
     try:
         J = json.loads((config.REPORTS_DIR / "jugadores" / f"{season}.json").read_text(encoding="utf-8"))["j"]
-        idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or ""] for pid, x in J.items()), key=lambda r: r[0])
+        def _pv(x):    # goles, asistencias y minutos de esta temporada (o paradas, si es portero)
+            tr = (x.get("tr") or [{}])[0]
+            if tr.get("t") != season:
+                return {}
+            return {k: tr[k] for k in ("gol", "asi", "min", "sv") if tr.get(k)}
+        idx += sorted(([x["n"], x["e"], f"j/{pid}", x.get("c") or "", "", _pv(x)] for pid, x in J.items()), key=lambda r: r[0])
     except (OSError, ValueError, KeyError):
         pass
     return f"<script>window.LAB_BUSCA = {json.dumps(idx, ensure_ascii=False, separators=(',', ':'))};</script>"
@@ -1996,30 +2027,65 @@ def busca_data_js(matches, page: str = "") -> str:
 
 BUSCA_JS = r"""
 <script>
-(() => {   // buscador de la cabecera: equipos, sus partidos y jugadores, sin tildes ni mayúsculas
+(() => {   // buscador de la cabecera: equipos, sus partidos, jugadores y entrenadores, sin tildes ni mayúsculas.
+           // Lista que se despliega con vista previa (opción A de la 45, 10/12/2026): puesto y racha de cada equipo,
+           // goles y minutos de cada jugador; las flechas y Enter funcionan
   const B = window.LAB_BUSCA || [], btn = document.getElementById("sb-b"), p = document.getElementById("sb-p"),
         q = document.getElementById("sb-q"), r = document.getElementById("sb-r");
   if (!btn || !p || !q || !r || !B.length) { if (btn) btn.hidden = true; return; }
-  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const mil = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
   const N = B.map(x => norm(x[4] || x[0]));
+  const tipo = x => x[1] === "Equipo" ? "e" : x[2].slice(0, 2) === "p-" ? "p" : x[2].slice(0, 2) === "j/" ? "j" : "n";
+  const GRUPO = {e: "Equipos", p: "Partidos", j: "Jugadores", n: "Entrenadores"};
+  function marca(txt, t) {     // resalta lo escrito dentro del nombre (sin tener en cuenta tildes)
+    const n = norm(txt), k = n.indexOf(t);
+    if (k < 0 || !t) return esc(txt);
+    return esc(txt.slice(0, k)) + "<mark>" + esc(txt.slice(k, k + t.length)) + "</mark>" + esc(txt.slice(k + t.length));
+  }
+  function previa(x) {
+    const v = x[5] || {};
+    if (tipo(x) === "e" && v.p) return `<span class="sb-pv"><em>${v.p}.º</em><small>${v.pt} pts</small><span class="sb-fm">${[...(v.f || "")].map((c, k) => `<i class="${c}${k ? "" : " ult"}">${c}</i>`).join("")}</span></span>`;
+    if (tipo(x) === "j") {
+      const tx = v.sv ? [`${v.sv} paradas`] : [v.gol ? `${v.gol} gol${v.gol > 1 ? "es" : ""}` : "", v.asi ? `${v.asi} asist.` : ""].filter(Boolean);
+      if (v.min) tx.push(`${mil(v.min)} min`);
+      return tx.length ? `<span class="sb-pv"><small>${tx.join(" · ")}</small></span>` : "";
+    }
+    return "";
+  }
+  let sel = -1;
+  function elige(k) {
+    const as = [...r.querySelectorAll("a")]; if (!as.length) return;
+    sel = (k + as.length) % as.length;
+    as.forEach((a, i) => a.classList.toggle("sel", i === sel));
+    as[sel].scrollIntoView({block: "nearest"});
+  }
   function pinta() {
-    const t = norm(q.value.trim());
+    const t = norm(q.value.trim()); sel = -1;
     if (t.length < 2) { r.innerHTML = "<li class='sb-n'>Escribe dos letras o más.</li>"; return; }
     const a = [], b = [];
     for (let i = 0; i < B.length; i++) { const k = N[i].indexOf(t); if (k < 0) continue; (k === 0 || N[i][k - 1] === " " ? a : b).push(B[i]); }
     const xs = []; let np = 0;   // hasta diez resultados y, entre ellos, tres partidos como mucho
-    for (const x of a.concat(b)) { if (x[2].slice(0, 2) === "p-" && ++np > 3) continue; xs.push(x); if (xs.length === 10) break; }
-    r.innerHTML = xs.length ? xs.map(x => `<li><a href="#${x[2]}">${x[3] ? `<i class="cr crx crx-${x[3]}" style="--s:22px" aria-hidden="true"></i>` : "<i class='sb-0'></i>"}<b>${esc(x[0])}</b><small>${esc(x[1])}</small></a></li>`).join("")
-      : "<li class='sb-n'>No hay ningún equipo, partido, jugador ni entrenador con ese nombre.</li>";
+    for (const x of a.concat(b)) { if (tipo(x) === "p" && ++np > 3) continue; xs.push(x); if (xs.length === 10) break; }
+    if (!xs.length) { r.innerHTML = "<li class='sb-n'>No hay ningún equipo, partido, jugador ni entrenador con ese nombre.</li>"; return; }
+    let html = "", i = 0;
+    ["e", "p", "j", "n"].forEach(g => {
+      const ys = xs.filter(x => tipo(x) === g); if (!ys.length) return;
+      html += `<li class="sb-h">${GRUPO[g]}</li>` + ys.map(x => `<li style="--i:${i++}"><a href="#${x[2]}">${x[3] ? `<i class="cr crx crx-${x[3]}" style="--s:22px" aria-hidden="true"></i>` : "<i class='sb-0'></i>"}`
+        + `<span class="sb-tx"><b>${marca(x[0], t)}</b><small>${esc(x[1])}</small></span>${previa(x)}</a></li>`).join("");
+    });
+    r.innerHTML = html;
   }
   function abre(on) { p.hidden = !on; btn.setAttribute("aria-expanded", String(on)); if (on) { q.value = ""; pinta(); q.focus(); } }
   btn.addEventListener("click", () => abre(p.hidden));
   q.addEventListener("input", pinta);
   q.addEventListener("keydown", ev => {
     if (ev.key === "Escape") { abre(false); btn.focus(); }
-    if (ev.key === "Enter") { const a = r.querySelector("a"); if (a) a.click(); }
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); elige(sel + (ev.key === "ArrowDown" ? 1 : -1) + (sel < 0 && ev.key === "ArrowUp" ? 1 : 0)); }
+    if (ev.key === "Enter") { const as = r.querySelectorAll("a"); const a = as[sel >= 0 ? sel : 0]; if (a) a.click(); }
   });
+  r.addEventListener("mousemove", ev => { const a = ev.target.closest("a"); if (!a) return; const as = [...r.querySelectorAll("a")]; const k = as.indexOf(a); if (k !== sel) elige(k); });
   r.addEventListener("click", ev => { if (ev.target.closest("a")) abre(false); });
   document.addEventListener("click", ev => { if (!p.hidden && !ev.target.closest(".appbar")) abre(false); });
 })();
@@ -2820,7 +2886,7 @@ def line_svg(series: dict, xlabels: list, unit: str = "", h: int = 260, colors: 
     every = 1 if sum(1 for l in xlabels if l) <= 14 else max(1, len(xlabels) // 8)
     xl = "".join(f"<text x='{X(i):.1f}' y='{h - 8}' text-anchor='middle'>{e(str(l))}</text>" for i, l in enumerate(xlabels) if l and i % every == 0)
     col = lambda k: (colors or {}).get(k) or PALETTE.get(k, "#555")
-    lines = "".join(f"<polyline fill='none' stroke='{col(k)}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' "
+    lines = "".join(f"<polyline class='ln' pathLength='1' fill='none' stroke='{col(k)}' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' "
                     f"points='{' '.join(f'{X(i):.1f},{Y(y):.1f}' for i, y in v)}'/>" for k, v in series.items())
     # nombre al final de cada línea (texto en color de texto; el punto de color lleva la identidad), sin solaparse
     ends = sorted(((Y(v[-1][1]), k, X(v[-1][0]), v[-1][1]) for k, v in series.items() if v), key=lambda x: x[0])
@@ -3865,6 +3931,45 @@ def played_block(home: str, away: str, p, score) -> str:
     return f"<div class='pb'>{bar1x2(home, away, p, real=real, note='Probabilidades que dimos antes del partido')}</div>"
 
 
+def movimiento_tabla(pl: pd.DataFrame) -> dict:
+    """Puestos que ha subido (+) o bajado (−) cada equipo con la última jornada jugada (opción B de los bocetos de
+    movimiento, aprobada el 10/12/2026). Los partidos aplazados que se juegan después cuentan en los dos lados. La
+    última jornada es la más alta con al menos la mitad de sus partidos jugados: los adelantados (dos de la 23 jugados
+    en diciembre, por la Supercopa) no cuentan como jornada."""
+    if pl.empty or "matchday" not in pl or pl.matchday.isna().all():
+        return {}
+    por = max(1, len(set(pl.home) | set(pl.away)) // 2)
+    n = pl.groupby("matchday").size()
+    llenas = [k for k, c in n.items() if c >= por / 2]
+    if not llenas:
+        return {}
+    md = max(llenas)
+    def orden(p):
+        st = {}
+        for r in p.itertuples():
+            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                d = st.setdefault(t, [0, 0, 0])
+                d[0] += 3 if gf > ga else (1 if gf == ga else 0); d[1] += int(gf - ga); d[2] += int(gf)
+        return {t: i for i, t in enumerate(sorted(st, key=lambda t: (-st[t][0], -st[t][1], -st[t][2], t)), 1)}
+    antes = orden(pl[pl.matchday != md])
+    if not antes:
+        return {}
+    ahora = orden(pl)
+    return {t: antes[t] - ahora[t] for t in ahora if t in antes}
+
+
+def flecha_html(d) -> str:
+    """Flecha de la clasificación: ▲2 en verde si sube, ▼1 en rojo si baja, «=» si se queda."""
+    if d is None:
+        return ""
+    d = int(d)
+    if d == 0:
+        return "<i class='mvp eq' title='Mismo puesto que antes de la última jornada'>=</i>"
+    n = abs(d)
+    q = f"{'Sube' if d > 0 else 'Baja'} {n} puesto{'s' if n > 1 else ''} en la última jornada"
+    return f"<i class='mvp {'up' if d > 0 else 'dn'}' title='{q}'>{'▲' if d > 0 else '▼'}{n}</i>"
+
+
 def standings_html(matches: pd.DataFrame) -> str:
     """Clasificación de la temporada en curso con escudos y zonas."""
     from . import crests
@@ -3881,7 +3986,8 @@ def standings_html(matches: pd.DataFrame) -> str:
     def zone(i):
         return "z1" if i <= z1 else ("z2" if i <= z1 + z2 else ("z3" if i > n - z3 else ""))
     from .equipos import tslug
-    rows = "".join(f"<tr class='{zone(i)}'><td class='n'>{i}</td><td class='tn'><a href='#{tslug(t)}'>{crests.img(t, 16)}<span>{e(t)}</span></a></td>"
+    mv = movimiento_tabla(p)
+    rows = "".join(f"<tr class='{zone(i)}'><td class='n'>{i}</td><td class='tn'><a href='#{tslug(t)}'>{crests.img(t, 16)}<span>{e(t)}</span></a>{flecha_html(mv.get(t))}</td>"
                    f"<td>{st[t]['pj']}</td><td>{st[t]['dg']:+d}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
     names = ("Ascenso directo", "Playoff", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
@@ -4740,6 +4846,10 @@ def portada_json(md: int) -> None:
                 d["pj"] += 1; d["dg"] += int(gf - ga); d["gf"] += int(gf); d["pts"] += 3 if gf > ga else (1 if gf == ga else 0)
                 d["form"] = (d["form"] + ("G" if gf > ga else ("E" if gf == ga else "P")))[-5:]
         table = sorted(st.values(), key=lambda d: (-d["pts"], -d["dg"], -d["gf"], d.get("team", "")))
+        mv_ = movimiento_tabla(pl)
+        for d in table:
+            if d["team"] in mv_:
+                d["mv"] = mv_[d["team"]]
         scorers, assisters = [], []
         try:
             ps = db.load_table("player_stats")
@@ -6176,7 +6286,10 @@ JS = r"""
     });
   };
   const show = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = decodeURIComponent(location.hash.slice(1));
+    // enlaces compartidos (ver JS_NAV en tema.py): #j-<id> es la ficha de un jugador y #x-<hex>, un partido del archivo
+    if (/^j-\d+$/.test(id)) id = "j/" + id.slice(2);
+    else if (/^x-(?:[0-9a-f]{2})+$/.test(id)) { try { id = new TextDecoder().decode(new Uint8Array(id.slice(2).match(/../g).map(h => parseInt(h, 16)))); } catch (e) {} }
     const from = prev; prev = id;
     if (pila.length && pila[pila.length - 1] === id) pila.pop();
     else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
@@ -6477,11 +6590,17 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         played_list, played_details = "", ""
     details_html += played_details + '<section class="detail" id="archivo-ver" hidden></section>'
     equipos_view = ""
+    from . import navegacion as _nav
+    tu_franja = tu_linea = ""
     try:   # ficha de cada equipo
         import re as _re
         from . import equipos as _eq
         ids_ = set(_re.findall(r'id="(p-[^"]+)"', details_html))
         equipos_view, eq_pages = _eq.build(matches, ids_)
+        try:   # «Sigue a tu equipo» (18A)
+            tu_franja, tu_linea = _nav.build(matches, ids_)
+        except Exception as ex:
+            print(f"[aviso] franja de tu equipo: {ex}")
         details_html += eq_pages + '<section class="detail" id="jugador-ver" hidden></section>'
         n_j = jugadores.build("Segunda" if config.SEGUNDA else "Primera", config.REPORTS_DIR, ids_)
         print(f"Fichas de jugador: {n_j}")
@@ -6554,12 +6673,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}
+<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
 <div class="wrap">
 <div id="inicio">
+{tu_franja}
 
 <div class="view" data-view="jornada">
   {st_jornada}
@@ -6589,7 +6709,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 <div class="view" data-view="equipos" hidden>
   {st_equipos}
-  {equipos_view}
+  {tu_linea}{equipos_view}
 </div>
 
 {f"""<!--INT--><div class="view" data-view="interno" hidden>
@@ -6625,7 +6745,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
