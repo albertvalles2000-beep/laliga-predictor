@@ -153,42 +153,6 @@
     "motivo": "Lesión grave de rodilla; fuera al menos hasta febrero"
   },
   {
-    "equipo": "Ceuta",
-    "jugador": "Jordi Escobar",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-10",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
-    "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
-  },
-  {
-    "equipo": "Sabadell",
-    "jugador": "Nicholas Gioacchini",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/",
-    "motivo": "Lesión grave de rodilla; fuera toda la temporada"
-  },
-  {
-    "equipo": "Real Oviedo",
-    "jugador": "Chris Ramos",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
-    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
-  },
-  {
-    "equipo": "Real Oviedo",
-    "jugador": "Dani Calvo",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
-    "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
-  },
-  {
     "equipo": "Tenerife",
     "jugador": "Enric Gallego",
     "pos": "DEL",
