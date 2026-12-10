@@ -10,6 +10,7 @@ import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import markets as mk
+from . import temporada_extra as _tx
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MONTHS = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -3292,7 +3293,7 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
 <div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. En negrita, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></section>"""
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
-    return f"{nav}{ptab}{gtab}{ttab}"
+    return _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
 
 
 def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
@@ -3301,6 +3302,7 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
     p = matches[matches.played & (matches.season == season)].copy()
     p["md"] = pd.to_numeric(p.matchday, errors="coerce")
     out = []
+    out.append(_tx.escalera_html(matches))
     # 1. proyección
     if sim is not None and not sim.empty:
         S = sim.sort_values("puntos_esperados", ascending=False)
@@ -3350,6 +3352,7 @@ temporadas simuladas fue campeón, {"logró una de las dos plazas de ascenso dir
         cols = {t: CAT[i] for i, t in enumerate(top)}   # paleta validada, en orden fijo (dos clubes de blanco no pueden compartir color)
         out.append(f"""<section><div class="sub-h"><h2>La carrera por arriba</h2></div>
 <p class="lead2">Puntos acumulados jornada a jornada de los seis primeros.</p>{line_svg(series, [f'J{i + 1}' for i in range(n)], '', 300, cols, zero=False, escudos=True)}</section>""")
+        out.append(_tx.tabla_tiempo_html(matches))
         # 3. ataque, defensa y forma
         gf, ga, pj = {}, {}, {}
         for r in p.itertuples():
@@ -3371,6 +3374,7 @@ temporadas simuladas fue campeón, {"logró una de las dos plazas de ascenso dir
         out.append(f"""<section><div class="sub-h"><h2>Goles y forma</h2></div>
 <div class="tgrid gls">{lst('Más goleadores', att, lambda t: gf[t] / pj[t], one, 'goles por partido')}{lst('Menos goleados', dfn, lambda t: ga[t] / pj[t], one, 'goles en contra por partido')}
 {lst('En forma', hot, lambda t: form[t], str, 'puntos en los últimos 5')}{lst('En crisis', cold, lambda t: form[t], str, 'puntos en los últimos 5', True)}</div></section>""")
+        out.append(_tx.records_html(matches) + _tx.remontadas_html(matches))
     # archivo de «Así fue la jornada»: un bloque de tarjetas por jornada cerrada, las más recientes a la vista y el resto plegado
     from . import jornada_resumen
     res = []
@@ -6554,7 +6558,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}
+<style>{CSS}{_eq_css}{_tx.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -6589,7 +6593,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 
 <div class="view" data-view="equipos" hidden>
   {st_equipos}
-  {equipos_view}
+  {_tx.mapa_html(matches)}{equipos_view}
 </div>
 
 {f"""<!--INT--><div class="view" data-view="interno" hidden>
@@ -6625,7 +6629,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
