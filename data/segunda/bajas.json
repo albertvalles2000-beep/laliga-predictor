@@ -1,50 +1,5 @@
 [
   {
-    "equipo": "Andorra",
-    "jugador": "Théo Le Normand",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/",
-    "motivo": "Lesionado de gravedad; fuera al menos hasta febrero"
-  },
-  {
-    "equipo": "Andorra",
-    "jugador": "Jesús Owono",
-    "pos": "POR",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/",
-    "motivo": "Sancionado doce partidos"
-  },
-  {
-    "equipo": "Granada",
-    "jugador": "Diego Pampín",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://grxactualidad.com/pacheta-todos-estan-preparados-para-jugar-y-eso-es-muy-positivo/",
-    "motivo": "Pequeña lesión; se pierde los próximos partidos"
-  },
-  {
-    "equipo": "Granada",
-    "jugador": "Owen Emeka",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.vavel.com/es/futbol/2026/12/05/granada-cf/1282361-previa-real-sporting-de-gijon-granada-cf-vencer-de-nuevo-a-domicilio-para-seguir-en-las-posiciones-altas.html",
-    "motivo": "Con España en el Mundial sub-17"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Enric Gallego",
-    "pos": "DEL",
-    "importancia": "clave",
-    "desde": "2026-12-07",
-    "fuente": "https://radiomarcatenerife.com/2026/12/enric-gallego-ve-la-quinta-amarilla-le-expulsan-tras-ser-sustituido-y-se-perdera-al-menos-las-visitas-a-granada-y-valladolid/",
-    "motivo": "Sancionado por quinta amarilla y roja directa"
-  },
-  {
     "equipo": "Ceuta",
     "jugador": "Jordi Escobar",
     "pos": "DEL",
@@ -52,15 +7,6 @@
     "desde": "2026-12-07",
     "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
     "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
-  },
-  {
-    "equipo": "Mallorca",
-    "jugador": "Antoniu Roca",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.cope.es/emisoras/illes-balears/baleares/mallorca/deportes-mallorca/noticias/rcd-mallorca-pierde-roca-morlanes-meses-20260930_3446403.html",
-    "motivo": "Rotura en los isquiotibiales de la pierna izquierda"
   },
   {
     "equipo": "Sabadell",
@@ -108,15 +54,6 @@
     "motivo": "Sancionado dos partidos"
   },
   {
-    "equipo": "Mallorca",
-    "jugador": "Antonio Sánchez",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/11/18/2752781/antonio-sanchez-estara-mas-mes-baja.html",
-    "motivo": "Lesión muscular"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "Dani Calvo",
     "pos": "DEF",
@@ -124,95 +61,5 @@
     "desde": "2026-12-07",
     "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
     "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
-  },
-  {
-    "equipo": "Castellón",
-    "jugador": "Alberto",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-08",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
-    "motivo": "Sancionado por quinta amarilla"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Juan Bernat",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-08",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
-    "motivo": "Lesión en el isquiotibial derecho"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Elijah Gift",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
-    "motivo": "Baja confirmada; la fuente no dice el motivo"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Imanol García de Albéniz",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/08/el-castellon-busca-el-liderato-ante-un-eibar-que-mira-a-la-promocion/",
-    "motivo": "Lesión en el sóleo de la pierna derecha"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "José León",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-08",
-    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-    "motivo": "Lesionado, con plazo largo"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Marc Mateu",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-    "motivo": "Lesionado; entre tres y cuatro semanas de baja"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Baba Diocou",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://radiomarcatenerife.com/2026/12/laprevia-el-tenerife-busca-oxigeno-en-granada/",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Granada",
-    "jugador": "Pau Casadesús",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://lagacetadegranada.es/pacheta-no-estamos-aqui-para-recibir-insultos-ni-maltratos-racistas/",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Granada",
-    "jugador": "Ángelo García Hidalgo",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-08",
-    "fuente": "https://lagacetadegranada.es/pacheta-no-estamos-aqui-para-recibir-insultos-ni-maltratos-racistas/",
-    "motivo": "Lesionado"
-  },
-  {
-    "equipo": "Mallorca",
-    "jugador": "Antonio Raíllo",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-08",
-    "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/12/08/2765755/luis-garcia.html",
-    "motivo": "No viaja por un golpe que arrastra desde hace semanas"
   }
 ]

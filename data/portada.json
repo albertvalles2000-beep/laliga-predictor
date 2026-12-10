@@ -145,20 +145,6 @@
    ]
   },
   {
-   "home": "Rayo Vallecano",
-   "away": "Athletic Club",
-   "mid": "2026-27_RayoVallecano_AthleticClub",
-   "sid": "p-2026-27-rayovallecano-athleticclub",
-   "ko": "2026-12-09 20:00:00+01:00",
-   "score": null,
-   "p": [
-    0.3967529583917999,
-    0.2669247636973635,
-    0.33632227791083674
-   ],
-   "otra": 8
-  },
-  {
    "home": "Sevilla",
    "away": "Racing",
    "mid": "2026-27_Sevilla_Racing",
@@ -827,11 +813,11 @@
    3
   ],
   "8": [
-   9,
-   31,
+   10,
+   36,
    4,
    4,
-   1
+   2
   ],
   "9": [
    10,
@@ -1141,6 +1127,76 @@
     ]
    ]
   },
+  "2026-27_Racing_Deportivo": {
+   "st": {
+    "tiros": [
+     21,
+     13
+    ],
+    "puerta": [
+     6,
+     5
+    ],
+    "corners": [
+     7,
+     11
+    ],
+    "pos": 56
+   },
+   "gol": [
+    [
+     [
+      "Sergio Canales",
+      1
+     ]
+    ],
+    [
+     [
+      "Giacomo Quagliata",
+      1
+     ],
+     [
+      "Pierre-Emerick Aubameyang",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RayoVallecano_Levante": {
+   "st": {
+    "tiros": [
+     24,
+     14
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     10,
+     6
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Álvaro García",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Etta Eyong",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Villarreal_RealSociedad": {
    "st": {
     "tiros": [
@@ -1214,76 +1270,6 @@
     [
      [
       "Williot Swedberg",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Racing_Deportivo": {
-   "st": {
-    "tiros": [
-     21,
-     13
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     7,
-     11
-    ],
-    "pos": 56
-   },
-   "gol": [
-    [
-     [
-      "Sergio Canales",
-      1
-     ]
-    ],
-    [
-     [
-      "Giacomo Quagliata",
-      1
-     ],
-     [
-      "Pierre-Emerick Aubameyang",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_RayoVallecano_Levante": {
-   "st": {
-    "tiros": [
-     24,
-     14
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     10,
-     6
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Álvaro García",
-      1
-     ],
-     [
-      "Jorge de Frutos",
-      1
-     ]
-    ],
-    [
-     [
-      "Etta Eyong",
       1
      ]
     ]
@@ -1528,6 +1514,14 @@
    "form": "PEEGG"
   },
   {
+   "team": "Athletic Club",
+   "pj": 15,
+   "pts": 23,
+   "dg": 9,
+   "gf": 25,
+   "form": "GEPGE"
+  },
+  {
    "team": "Real Sociedad",
    "pj": 16,
    "pts": 22,
@@ -1542,14 +1536,6 @@
    "dg": 4,
    "gf": 24,
    "form": "PGPGG"
-  },
-  {
-   "team": "Athletic Club",
-   "pj": 14,
-   "pts": 20,
-   "dg": 4,
-   "gf": 20,
-   "form": "GEPGE"
   },
   {
    "team": "Alavés",
@@ -1585,9 +1571,9 @@
   },
   {
    "team": "Rayo Vallecano",
-   "pj": 14,
+   "pj": 15,
    "pts": 18,
-   "dg": -5,
+   "dg": -10,
    "gf": 18,
    "form": "GPPGG"
   },
@@ -1720,5 +1706,5 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-10T02:03:41.026493+01:00"
+ "updated": "2026-12-10T03:20:49.173481+01:00"
 }
