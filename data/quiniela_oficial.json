@@ -3554,5 +3554,115 @@
     "final": true
    }
   ]
+ },
+ "2026-12-13": {
+  "fecha": "2026-12-13",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Levante",
+    "visitante": "Alavés",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Villarreal",
+    "visitante": "Rayo Vallecano",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Málaga",
+    "visitante": "Barcelona",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Real Betis",
+    "visitante": "Racing",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Atlético de Madrid",
+    "visitante": "Valencia",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Deportivo",
+    "visitante": "Athletic Club",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Real Sociedad",
+    "visitante": "Getafe",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Granada",
+    "visitante": "Girona",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Córdoba",
+    "visitante": "Castellón",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Mallorca",
+    "visitante": "Burgos",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Valencia Femenino",
+    "visitante": "Barcelona Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Alavés Femenino",
+    "visitante": "Real Madrid CF Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Real Sociedad Femenino",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Espanyol Femenino",
+    "visitante": "Sevilla Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Real Madrid",
+    "visitante": "Osasuna",
+    "goles": null,
+    "final": false
+   }
+  ]
  }
 }
