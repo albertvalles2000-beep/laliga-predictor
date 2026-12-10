@@ -44,5 +44,21 @@
    "2026-27_RealBetis_Racing",
    "2026-27_LasPalmas_CeltaB"
   ]
+ },
+ "2026-12-13T13:00:00Z": {
+  "tarea": "trig_013zvceC6E2XPSkCdE4ZyRaj",
+  "lanza": "2026-12-13T12:10:00Z",
+  "partidos": [
+   "2026-27_AtléticodeMadrid_Valencia",
+   "2026-27_Eibar_SportingGijón"
+  ]
+ },
+ "2026-12-13T15:15:00Z": {
+  "tarea": "trig_01JrdiLcVcQJBGCphQHELerg",
+  "lanza": "2026-12-13T14:25:00Z",
+  "partidos": [
+   "2026-27_Deportivo_AthleticClub",
+   "2026-27_Granada_Girona"
+  ]
  }
 }

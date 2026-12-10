@@ -113,7 +113,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   **cuenta atrás** cae en paletas, pero **los marcadores de resultado no**; gráficos de línea que se dibujan de un trazo;
   escudos que vuelan del listado a la ficha; tarjetas que se inclinan con brillo (solo con ratón); la pizarra de la
   Portada se dibuja una vez y el balón sigue los pases; «Sigue a tu equipo» en franja bajo la barra (Primera y Segunda,
-  recordado en el navegador); píldora flotante con las pestañas en el móvil, que se esconde al bajar; botón Compartir en
+  recordado en el navegador; con «Quitar» se deja de seguir y la franja se esconde, y se vuelve a elegir desde Equipos); píldora flotante con las pestañas en el móvil, que se esconde al bajar; botón Compartir en
   cada ficha; buscador con vista previa; «El dato» en la Portada, debajo de El Laboratorio. Las **carreras** (pichichi,
   tiros) solo se reproducen **al pulsar el botón**, una vez, nunca solas ni en bucle. «Cómo marca» en la ficha de jugador, «La liga
   en el mapa» en Equipos y «Los rematadores» en Estadísticas van **plegados** y se abren a propósito, «para no
