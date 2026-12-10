@@ -151,3 +151,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Cabecera «Estadio» por dentro (10/12/2026): debajo del marcador van los goleadores con su minuto (de la narración; si no
   cuadra con el marcador, de las cifras de cada jugador), la cuenta atrás en ámbar bajo la hora, la tira del contexto
   (descanso, viaje, árbitro) dentro de la cabecera y el botón «Ver la previa en historias» sobre el borde ámbar.
+- Resumen en vídeo (10/12/2026, por la noche): formato **«Pantalla» (A)**, elegido entre Pantalla, Franja azul y En la
+  cabecera: una tarjeta 16:9 con la foto del estadio, el marcador con los escudos, el botón de reproducir ámbar y
+  «Vídeo oficial» o «Búsqueda en el canal oficial» con el canal; en «Cómo fue», junto al texto en ordenador. Las fichas
+  cortas ya no repiten la lista de goleadores debajo: van en la cabecera con su minuto.
