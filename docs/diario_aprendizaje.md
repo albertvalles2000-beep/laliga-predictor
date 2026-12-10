@@ -68,16 +68,17 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 
 ### Primera
 
-Revisiones pasadas: 26 (partidos: 18). 1270 afirmaciones comprobadas (49 por revisión), 31 falsas y 5 sin fuente paradas antes de publicar.
+Revisiones pasadas: 35 (partidos: 18). 1771 afirmaciones comprobadas (51 por revisión), 32 falsas y 5 sin fuente paradas antes de publicar.
 Crónicas: 13 revisiones, 619 afirmaciones comprobadas y 6 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 0 errores publicados en 0 de 7 previas.
+- Con revisión: 1 errores publicados en 1 de 8 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
 - Por jugar: 10 revisadas y 0 sin revisar.
 
 Detalle:
+- 2026-12-09 Rayo Vallecano - Athletic Club [revisada]: Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»
 - 2026-12-04 Alavés - Espanyol [anterior]: Ander Guevara (Alavés) está CONVOCADO (banquillo): es suplente, no baja: «Pierde a Guevara, que se opera de una fractura en la cara.»
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Sergi Cardona (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la d
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Alberto Moleiro (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la
@@ -95,7 +96,7 @@ Lo último que paró el revisor:
 
 ### Segunda
 
-Revisiones pasadas: 32 (partidos: 23). 1208 afirmaciones comprobadas (38 por revisión), 45 falsas y 3 sin fuente paradas antes de publicar.
+Revisiones pasadas: 42 (partidos: 23). 1676 afirmaciones comprobadas (40 por revisión), 47 falsas y 4 sin fuente paradas antes de publicar.
 Crónicas: 18 revisiones, 693 afirmaciones comprobadas y 3 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
@@ -145,6 +146,11 @@ Lo último que paró el revisor:
 - modelo|apuerta-paradas-fuerza-cuotas · desde 2026-12-10 (0 semanas) · A puerta con la fuerza de las cuotas: Primera −0,25/−0,31 %, Segunda −0,47/−0,16 %; paradas −0,34/−0,01 % y −0,23/−0,09 %. Umbral −0,5 % en las cuatro celdas · `modelo|apuerta-paradas-fuerza-cuotas`
 - modelo|faltas-desigualdad-cuotas · desde 2026-12-10 (0 semanas) · Faltas × exp(γ·|s|): Primera −0,76/−1,27 % (γ −0,02), Segunda +0,33/+0,44 %; Primera 2015-2027 peor en 4 de 12 temporadas. Pista para Primera · `modelo|faltas-desigualdad-cuotas`
 - modelo|masmenos-tiros-corners · desde 2026-12-10 (0 semanas) · Cuotas de más/menos 2,5 en tiros (−0,24/−0,32 % y −0,09/+0,29 %; sobre los tiros con cuotas +0,05/−0,13/−0,27/+0,08 %) y córners (−0,24/−0,16/+0,05/+0,27 %); goles con la fuerza 1X2 −0,24/−0,23/+0,13/+0,51 %: el modelo ya la recoge · `modelo|masmenos-tiros-corners`
+- lectura|tiros-perfil-neutral-marcador · desde 2026-12-10 (0 semanas) · Perfil de tiros limpio del tiempo ganando o perdiendo (×0,85 y ×1,20): la lectura sola mejora −1,78/−1,17 % (2024-26 / 2022-24) y −6,1 % en 2026-27, pero mezclada con el modelo queda en −0,09/+0,14 %. Solo Primera. Umbral −0,5 % en los dos sentidos · `lectura|tiros-perfil-neutral-marcador`
+- lectura|tiros-posesion-de-hoy · desde 2026-12-10 (0 semanas) · Tiros × (posesión esperada hoy / habitual)^κ: κ −0,05 en tres ajustes y +0,05 en uno; Primera −0,04/−0,05 %, Segunda +0,05/+0,05 % de error cuadrático · `lectura|tiros-posesion-de-hoy`
+- lectura|posesion-presion-juego-largo · desde 2026-12-10 (0 semanas) · Posesión del panel + recta con PPDA, pase largo y precisión: Primera +0,42 % (2024-26) y −0,73 % (2022-24) de error absoluto; los coeficientes cambian de signo · `lectura|posesion-presion-juego-largo`
+- modelo|rejilla-empate-fijo · desde 2026-12-10 (0 semanas) · Marcadores de empate × (1+θ) con θ ajustado con resultados: Primera θ 0,06/0,04 y 1X2 −0,0000/−0,0003; Segunda θ 0,18/−0,05 y 1X2 +0,0023/+0,0017 · `modelo|rejilla-empate-fijo`
+- modelo|rejilla-empate-por-partido · desde 2026-12-10 (0 semanas) · Tercer parámetro por partido para que la rejilla dé el 1X2 objetivo (hoy se come 1,5 puntos de empate): 1X2 Primera −0,0008/−0,0012 (2026-27 −0,0052), Segunda −0,0077/−0,0008 (2026-27 +0,0031); marcador exacto mejor en las cuatro; ambos marcan calibrado Primera −0,0010/−0,0006, Segunda +0,0016/+0,0034. No pasa el umbral por Segunda; en Primera pasa todo, pendiente de decisión · `modelo|rejilla-empate-por-partido`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`

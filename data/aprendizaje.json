@@ -154,6 +154,41 @@
    "estado": "descartado",
    "nota": "Cuotas de más/menos 2,5 en tiros (−0,24/−0,32 % y −0,09/+0,29 %; sobre los tiros con cuotas +0,05/−0,13/−0,27/+0,08 %) y córners (−0,24/−0,16/+0,05/+0,27 %); goles con la fuerza 1X2 −0,24/−0,23/+0,13/+0,51 %: el modelo ya la recoge",
    "probado": "2026-12-10"
+  },
+  "lectura|tiros-perfil-neutral-marcador": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Perfil de tiros limpio del tiempo ganando o perdiendo (×0,85 y ×1,20): la lectura sola mejora −1,78/−1,17 % (2024-26 / 2022-24) y −6,1 % en 2026-27, pero mezclada con el modelo queda en −0,09/+0,14 %. Solo Primera. Umbral −0,5 % en los dos sentidos",
+   "probado": "2026-12-10"
+  },
+  "lectura|tiros-posesion-de-hoy": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tiros × (posesión esperada hoy / habitual)^κ: κ −0,05 en tres ajustes y +0,05 en uno; Primera −0,04/−0,05 %, Segunda +0,05/+0,05 % de error cuadrático",
+   "probado": "2026-12-10"
+  },
+  "lectura|posesion-presion-juego-largo": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Posesión del panel + recta con PPDA, pase largo y precisión: Primera +0,42 % (2024-26) y −0,73 % (2022-24) de error absoluto; los coeficientes cambian de signo",
+   "probado": "2026-12-10"
+  },
+  "modelo|rejilla-empate-fijo": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Marcadores de empate × (1+θ) con θ ajustado con resultados: Primera θ 0,06/0,04 y 1X2 −0,0000/−0,0003; Segunda θ 0,18/−0,05 y 1X2 +0,0023/+0,0017",
+   "probado": "2026-12-10"
+  },
+  "modelo|rejilla-empate-por-partido": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tercer parámetro por partido para que la rejilla dé el 1X2 objetivo (hoy se come 1,5 puntos de empate): 1X2 Primera −0,0008/−0,0012 (2026-27 −0,0052), Segunda −0,0077/−0,0008 (2026-27 +0,0031); marcador exacto mejor en las cuatro; ambos marcan calibrado Primera −0,0010/−0,0006, Segunda +0,0016/+0,0034. No pasa el umbral por Segunda; en Primera pasa todo, pendiente de decisión",
+   "probado": "2026-12-10"
   }
  },
  "semanas": [
