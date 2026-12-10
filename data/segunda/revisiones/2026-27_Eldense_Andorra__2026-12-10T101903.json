@@ -1,0 +1,255 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Se miden dos equipos que quieren la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: Eldense 56 % y Andorra 55 % de posesión (media de la liga 49 %)"
+    },
+    {
+      "texto": "La posesión se repartirá y el partido puede abrirse pronto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el modelo (posesión local media 50,5 %; primer gol antes del 30' en el 57 %)"
+    },
+    {
+      "texto": "El Eldense remata mucho en Elda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (matches, ESPN): 130 remates en 8 partidos de Liga en casa = 16,3 por partido"
+    },
+    {
+      "texto": "El Andorra llega con dos victorias seguidas en Liga sin encajar y Hugo López decidiendo las dos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 1-0 al Oviedo (Hugo López 23') y 09/12 1-0 al Mallorca (Hugo López 30')"
+    },
+    {
+      "texto": "Si se adelanta el Eldense tendrá mucho ganado, y si lo hace el Andorra, el Eldense empata o remonta casi la mitad de las veces",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 7 de cada 10 si marca primero; empata o remonta el 49 % si marca primero el Andorra"
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Mallorca el miércoles 9, en el partido aplazado de la jornada 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 09/12 1-0; AS 08/12: «el duelo que se aplazó tras el fallecimiento de Jesús de Miguel», el miércoles; AS 09/12: «jornada 13»"
+    },
+    {
+      "texto": "Marcó Hugo López en el minuto 30, con el rival en inferioridad desde el 12 por la expulsión de Soumahoro",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos (goles): 30' Hugo López; Mundo Deportivo 09/12: expulsión de Soumahoro en el minuto 12"
+    },
+    {
+      "texto": "Es su segunda victoria seguida en Liga, las dos por 1-0 y con gol de Hugo López",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y goles: 1-0 al Oviedo y 1-0 al Mallorca, Hugo López en los dos"
+    },
+    {
+      "texto": "Es la primera vez en la temporada que encadena dos triunfos en el campeonato",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: sus victorias anteriores (Ceuta, Granada, Castellón) fueron seguidas de derrota o empate; Mundo Deportivo 09/12: ganar dos seguidos «se les resiste desde el inicio del curso»"
+    },
+    {
+      "texto": "Con ellos salió del descenso y suma 17 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 18.º con 17 puntos; Mundo Deportivo 09/12: «El Andorra sale del descenso»"
+    },
+    {
+      "texto": "Manso repitió el once que había ganado al Oviedo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (player_stats, ESPN): los mismos once titulares ante Oviedo y Mallorca (Pau López, Serrano, Gael Alonso, Bombardó, Carrique, Solozabal, Domenech, Moró Sidibe, Diego Díaz, Hugo López, Lautaro De León)"
+    },
+    {
+      "texto": "Sigue sin el portero Jesús Owono, sancionado con doce partidos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Libertad Digital 13/11: 12 partidos); Fondo Segunda 24/11: sancionado hasta la jornada 24; AS 08/12: Owono baja"
+    },
+    {
+      "texto": "Sin Théo Le Normand, con una lesión grave de rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Fondo Segunda 24/11: rotura del ligamento cruzado de la rodilla, baja hasta febrero de 2027"
+    },
+    {
+      "texto": "Fuera solo ha ganado uno de sus ocho partidos de Liga, en Granada en septiembre, y ha encajado 17 goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: 8 partidos fuera (1G 2E 5P), victoria 2-3 en Granada el 26/09; encajados 4+1+2+0+2+2+2+4 = 17"
+    },
+    {
+      "texto": "El Andorra llega a Elda con cinco días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos: jugó el 09/12 y juega el 14/12; dossier: 4,98 días"
+    },
+    {
+      "texto": "El Eldense llega con nueve días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos: último partido 05/12, juega el 14/12; dossier: 8,98 días"
+    },
+    {
+      "texto": "El Eldense tiene 21 puntos, cuatro más que su rival",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Eldense 21, Andorra 17"
+    },
+    {
+      "texto": "Viene de empatar 1-1 en Tenerife con un penalti de Roberto López",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 05/12 Tenerife 1-1; goles: 17' Roberto López de penalti"
+    },
+    {
+      "texto": "Roberto López suma tres goles en sus dos últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 2 goles al Girona (28/11) y 1 en Tenerife (05/12); prensa (Alicante Plaza, Official Press): doblete de Roberto López ante el Girona"
+    },
+    {
+      "texto": "Roberto López es el máximo goleador del equipo en el campeonato, con cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (player_stats de Liga): Roberto López 4, Carmona 3, Rastrojo 3; suma de goleadores = 19, los goles a favor del Eldense"
+    },
+    {
+      "texto": "Dos victorias, dos derrotas y un empate en sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Las Palmas P, Sabadell G, Castellón P, Girona G, Tenerife E"
+    },
+    {
+      "texto": "En casa rinde más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 14 puntos en casa y 7 fuera"
+    },
+    {
+      "texto": "Ha ganado cuatro de sus cinco últimos partidos de Liga como local, con un 3-2 al Girona en el más reciente",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: Oviedo 4-1 G, Córdoba 2-1 G, Granada 0-2 P, Sabadell 2-0 G, Girona 3-2 G"
+    },
+    {
+      "texto": "El Eldense promedia un 56 % de posesión y el Andorra un 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo"
+    },
+    {
+      "texto": "Se espera un reparto casi a medias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión local esperada 50,5 % (guion ~49 %)"
+    },
+    {
+      "texto": "Ganó al Oviedo con el 38 % del balón y al Mallorca, con un jugador más casi todo el partido, con el 63 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (team_box, ESPN): 38,4 % ante el Oviedo y 63,2 % ante el Mallorca; roja a Soumahoro en el 12'"
+    },
+    {
+      "texto": "El Eldense en casa promedia 16 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 130 remates en 8 partidos en casa = 16,3"
+    },
+    {
+      "texto": "Esta vez se esperan unos 13 ante un Andorra que concede unos diez",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local media 13,1; Andorra concede 9,3 (temporada) y 9,9 (últimos partidos)"
+    },
+    {
+      "texto": "Hugo López remata 2,3 veces y marca 0,39 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: 2.3 tiros/90, 0.39 goles/90"
+    },
+    {
+      "texto": "El delantero del Eldense remató nueve veces entre sus dos últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Roberto López 4 remates ante el Girona y 5 en Tenerife"
+    },
+    {
+      "texto": "El modelo da un 44 % al Eldense, un 25 % al empate y un 31 % al Andorra, con un 61 % de opciones de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Modelo y mercado"
+    },
+    {
+      "texto": "Si marca primero el Eldense, un 55 %, gana siete de cada diez veces, aunque el Andorra empata o remonta en el 34 %; por delante, el Eldense suele echarse atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "Si marca primero el Andorra, un 40 %, el Eldense empata o remonta el 49 % de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "El 0-0, un 4 %; el primer gol antes del minuto 30 en el 57 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "Un Eldense por encima del 55 % querrá decir que el Andorra ha vuelto a esperar atrás, como ante el Oviedo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato de apoyo (38 % ante el Oviedo) es correcto"
+    },
+    {
+      "texto": "Manso quiere un Andorra que haga daño en las transiciones sin necesidad de tener el balón",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12: «quiere que sus futbolistas también sean capaces de explotar las transiciones y no necesiten monopolizar la posesión»"
+    },
+    {
+      "texto": "Juega su cuarto partido en catorce días, con la Copa incluida",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos: Copa 01/12, Liga 05/12 y 09/12, y el 14/12; dossier: 3 partidos en los 14 días previos"
+    },
+    {
+      "texto": "Manso no tocó el once el miércoles",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de datos (player_stats): mismo once ante Oviedo y Mallorca"
+    },
+    {
+      "texto": "El gol local pasa mucho por Roberto López",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyada en que es el máximo goleador (4) y suma 3 en los dos últimos"
+    },
+    {
+      "texto": "El 0-2 ante el Granada en noviembre, con el 59 % del balón y 13 remates",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 01/11 Eldense 0-2 Granada; base de datos (team_box): 59,0 % de posesión y 13 remates (aviso del comprobador comprobado)"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión ≥45, tiros local ≥11, tiros visitante ≥10, a puerta local ≥3, ambos marcan, ≥2 goles, Andorra ≥2 tarjetas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con el dossier (0,79; 0,72; 0,76; 0,85; 0,61; 0,78; 0,86)"
+    }
+  ],
+  "resumen": "41 afirmaciones comprobadas (37 de hecho, todas ok, y 4 opiniones): no hay nada falso ni sin fuente; el aviso del comprobador (0-2 ante el Granada con 59 % y 13 remates) cuadra con los datos.",
+  "match_id": "2026-27_Eldense_Andorra",
+  "clase": "previa",
+  "huella": "46235f7215583bb408b407933f0eed2f5574410b283a597f1f2e5f80b6143705",
+  "hecha": "2026-12-10T10:19:03.466574+00:00"
+}

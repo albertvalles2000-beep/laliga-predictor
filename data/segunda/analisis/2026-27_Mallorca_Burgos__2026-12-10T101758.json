@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Mallorca vuelve a Son Moix para llevar la iniciativa, con más balón y más remates que un Burgos que sufre lejos de El Plantío. Se espera un partido de pocos goles, porque el Mallorca es la segunda defensa menos goleada de Segunda y el Burgos marca poco fuera. Si se adelanta el local, lo normal es que lo cierre; si marca primero el Burgos, el Mallorca empata o remonta casi la mitad de las veces.\n\n## La actualidad\nEl Mallorca perdió 1-0 en Andorra el miércoles, en el partido aplazado de la jornada 13. Soumahoro vio la roja directa en el minuto 12 por una agresión, el equipo jugó casi 80 minutos con diez y no hizo un solo tiro a puerta. La derrota cortó una racha de nueve partidos de Liga sin perder, y el Mallorca solo ha marcado un gol en sus cuatro últimos partidos de Liga, el de Valjent en Vigo el domingo. Luis García calificó la expulsión de irresponsabilidad y evitó hablar de su continuidad. Tiene 28 puntos y pelea por el playoff. En Son Moix ha ganado cinco de sus ocho partidos de Liga, con 15 goles a favor y seis en contra, aunque los dos últimos acabaron en empate, 3-3 con el Córdoba y 0-0 con el Castellón. Juega su tercer partido en ocho días, con cuatro de descanso. Soumahoro, sancionado, es baja, y Luis García tendrá que buscarle pareja a Valjent en el centro de la defensa. Liso y Pablo Torre empezaron en el banquillo en Andorra. Liso y Calatayud están a una amarilla de la suspensión.\n\nEl Burgos ganó 4-3 al Cádiz el lunes en El Plantío. Fue por detrás dos veces, Forés y Galdames le dieron la vuelta en dos minutos y Karrikaburu marcó de cabeza el 4-3 en el descuento. Venía de perder 3-0 en Eibar en Liga y 5-0 en Zaragoza en la Copa, y Sergio Francisco pidió volver a ser un equipo competitivo. Tiene 30 puntos, dos más que el Mallorca, y también pelea por el playoff. En casa ha ganado siete de sus diez partidos de Liga, pero lejos de El Plantío ha ganado dos de siete y ha perdido sus dos últimas salidas de Liga, en Leganés y Eibar, con seis goles en contra. El Burgos llega con seis días de descanso.\n\n## Dónde se decide\n- **El Burgos lejos de casa.** En sus siete salidas de Liga le han rematado 16 veces por partido. Al Mallorca se le esperan unos 14 remates, y al Burgos, entre 10 y 11.\n- **La defensa del Mallorca.** Ha encajado 11 goles en 17 partidos y seis en sus ocho partidos en Son Moix. El Burgos ha marcado siete en sus siete salidas. Forés, con 2,9 tiros y 0,47 goles por 90 minutos, es su referencia y marcó ante el Cádiz.\n- **Las bandas del Mallorca.** Cerdà recibe 2,2 faltas por 90 minutos y Pablo Torre, 1,9. Enfrente de Cerdà estarán Dadie, que comete 1,9 faltas por 90 minutos, y Lizancos; a Pablo Torre le espera la banda de Llabrés. Es el camino más corto hacia las tarjetas del Burgos.\n\n## Cómo puede ir\n- **Si marca primero el Mallorca**, algo que pasa en el 56 % de los casos, gana ocho de cada diez veces. Con ventaja suele dar un paso atrás.\n- **Si marca primero el Burgos** (33 %), no está hecho. Por delante se repliega, el Mallorca aprieta cuando pierde y empata o remonta en el 49 % de los casos.\n- El modelo da un 48 % al Mallorca, un 29 % al empate y un 23 % al Burgos. El 0-0 tiene un 11 %, y en casi tres de cada diez casos el primer gol no llega antes del descanso.\n- Una señal para el descanso: si el Mallorca suma seis remates o más y el Burgos apenas tira a puerta, el partido irá por donde se espera.\n\n## Dónde puede fallar\n- **El desgaste del Mallorca.** Es su tercer partido en ocho días, después de casi 80 minutos con diez en Andorra, y el Burgos llega con dos días más de descanso.\n- **El Burgos con balón.** En tres de sus siete salidas de Liga tuvo más posesión que el rival. Si lo repite, se cae la idea de un Mallorca dominador.\n- **La falta de gol del Mallorca.** Con un gol en sus cuatro últimos partidos de Liga, cada ocasión fallada da peso al empate.\n- **El ánimo.** Son Moix recibe a un equipo y a un entrenador cuestionados, y el Burgos llega con la moral de una remontada.\n",
+  "tesis": [
+    {
+      "texto": "El Mallorca rematará al menos 12 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.72,
+      "p_modelo": 0.7153
+    },
+    {
+      "texto": "El Burgos se quedará en 12 remates o menos",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 12,
+      "confianza": 0.72,
+      "p_modelo": 0.721
+    },
+    {
+      "texto": "El Mallorca tendrá al menos el 49 % de la posesión, aunque el Burgos tuvo más balón que el rival en tres de sus siete salidas de Liga",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.74,
+      "p_modelo": 0.7768
+    },
+    {
+      "texto": "El Mallorca sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7476
+    },
+    {
+      "texto": "El Burgos verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.84,
+      "p_modelo": 0.8355
+    },
+    {
+      "texto": "El Mallorca marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.72,
+      "p_modelo": 0.7215
+    },
+    {
+      "texto": "No habrá más de dos goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": 0.6567
+    }
+  ],
+  "revision": "edaeb43c458b52bccdfa6d2c4e3d6344e6c82672b9f7237c47df2d82047697f5",
+  "match_id": "2026-27_Mallorca_Burgos",
+  "created_at": "2026-12-10T10:17:58.450566+00:00",
+  "sha256": "8dc72cd6e5c0d499d5c3d556166b8c7bc2ef16e3280b0550d6dcff1ec358b535"
+}

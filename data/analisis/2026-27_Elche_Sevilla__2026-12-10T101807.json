@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Elche tendrá el balón, alrededor del 57 %, y el Sevilla lo esperará para salir rápido y en largo. Con menos pelota, el Sevilla llegará con más peligro: sus ocasiones valen 1,45 goles esperados por 1,20 del Elche. Todo depende de que el Elche pise el área, porque cuatro de cada diez remates suyos salen desde fuera. El que marque primero gana seis de cada diez veces, y si es el Sevilla se echará atrás y dejará venir al rival.\n\n## La actualidad\nEl Elche estrena banquillo en plena caída. El club destituyó a Martín Anselmi el domingo 6, tras el 2-0 en Pamplona, y Pepe Contreras, su director deportivo, dirige al equipo como interino, con Xavi Torres de ayudante. Es penúltimo, con 11 puntos, a dos de la salvación. Ha sumado un punto de los últimos 15 en Liga y no ha ganado en el Martínez Valero esta temporada: un punto de 21. En Pamplona tuvo el 71 % del balón, remató 15 veces y sacó 11 córners, y aun así perdió. Buonanotte sigue sancionado por la roja que vio en la Copa y Rubén Sánchez está lesionado, con unas dos semanas por delante. Dituro no se entrenó con el grupo el miércoles por un proceso gripal, aunque se espera que llegue al viernes. Gonzalo Villar y Redondo están a una amarilla de la suspensión.\n\nEl Sevilla llega lanzado. Goleó 6-1 al Málaga el lunes, con dos goles de Rubén Vargas, y suma 18 goles en sus tres últimos partidos, Copa incluida: 2-4 en San Sebastián, 1-8 al Atlético Paso en La Palma y el 6-1. Es quinto, con 25 puntos, y lleva cinco partidos sin perder entre Liga y Copa. Ha tenido cuatro días de descanso, uno menos que el Elche, y el martes 15 juega la Copa ante el Cartagena. Guridi es duda por una sobrecarga en el sóleo. Miguel Sierra ya se entrena con el grupo tras dos meses lesionado, pero no se espera que juegue hasta enero. Agoumé, que jugó con molestias ante el Málaga, y Fofana se entrenaron el miércoles en el gimnasio para dosificar la carga. Juan Iglesias, Agoumé e Isaac Romero están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **La presión del Elche contra la salida del Sevilla.** El Elche hace el 77 % de sus faltas en campo rival. El Sevilla acierta el 77 % de sus pases, de lo más bajo de la liga, y tira de balón largo más que la media. Si Contreras mantiene la presión, el Sevilla perderá balones lejos de la portería del Elche y cerca de la suya.\n- **Mucho balón y poca área.** El Elche promedia un 54 % de posesión, pero solo el 60 % de sus tiros sale de dentro del área. El Sevilla concede poco y de poco valor: 11,8 remates por partido y 0,09 goles esperados por tiro.\n- **La línea adelantada del Elche.** Deja al rival en fuera de juego 3,7 veces por partido, de lo más alto de la liga, y a cambio concede 1,70 goles esperados por encuentro. Vargas, Correia y Stassin rematan más de dos veces por 90 minutos cada uno, y la espalda de esa defensa es su terreno.\n\n## Cómo puede ir\nEl modelo da un 34 % al Elche, un 27 % al empate y un 39 % al Sevilla. Hay un 47 % de que se vean tres goles o más y un 55 % de que marquen los dos.\n- **Si marca primero el Sevilla** (48 %), gana seis de cada diez veces. Con ventaja se repliega: concede 14,2 tiros por 90 minutos, por 9,3 con empate. El Elche aprieta un 18 % más cuando pierde y empata o remonta en el 36 % de los casos.\n- **Si marca primero el Elche** (45 %), también gana seis de cada diez. El Sevilla genera un 15 % más de peligro por detrás y empata o remonta en el 39 % de los casos.\n- El 0-0 es poco probable (8 %), pero el primer gol puede tardar. En el 27 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar en la primera media hora. Cuántas faltas hace el Elche en campo del Sevilla y desde dónde remata. Si sus tiros salen de fuera del área, el dominio se quedará en posesión.\n\n## Dónde puede fallar\n- **El estreno de Contreras.** Lo que se sabe del Elche es del equipo de Anselmi, de posesión larga y línea adelantada. Un interino con tres entrenamientos puede simplificar el plan, bajar la defensa o cambiar nombres.\n- **El centro del campo del Sevilla.** Si Guridi no llega y Agoumé y Fofana no están para jugar entero, García Plaza tendrá que recomponer justo la zona donde el Elche quiere presionar.\n- **La pegada del Sevilla.** En sus últimos 19 partidos ha marcado unos siete goles más de lo que valían sus ocasiones. Si esa puntería se enfría, el partido se acerca al empate.\n- **Un gol temprano del Elche.** Con ventaja remata menos, 9,0 tiros por 90 minutos, y concede 15,8. El dominio cambiaría de lado.\n",
+  "tesis": [
+    {
+      "texto": "El Elche tendrá al menos el 52 % del balón, aunque el estreno de Contreras puede cambiar el plan",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.66,
+      "p_modelo": 0.7508
+    },
+    {
+      "texto": "El Elche hará al menos 5 faltas en campo del Sevilla, si el interino mantiene la presión arriba",
+      "stat": "faltas_campo_rival_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.62,
+      "p_modelo": null
+    },
+    {
+      "texto": "Más de un tercio de los remates del Elche saldrán desde fuera del área",
+      "stat": "pct_tiros_area_local",
+      "op": "<=",
+      "valor": 66,
+      "confianza": 0.64,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla caerá al menos dos veces en fuera de juego ante la línea adelantada del Elche",
+      "stat": "fueras_juego_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.68,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "Las ocasiones del Sevilla valdrán al menos 1,0 goles esperados",
+      "stat": "xg_visitante",
+      "op": ">=",
+      "valor": 1.0,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "Lucas Cepeda rematará al menos dos veces",
+      "stat": "jugador_tiros:Lucas Cepeda",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.66,
+      "p_modelo": 0.6798
+    }
+  ],
+  "revision": "a0339a36020a1131d5d5538fd345fc7645a76b127d01a974a8ee2a06314157f5",
+  "match_id": "2026-27_Elche_Sevilla",
+  "created_at": "2026-12-10T10:18:07.164299+00:00",
+  "sha256": "bab3934759aa57ff47bcaa16ddd4900a994c4ccb1ddbc15303b5594b8e8346b0"
+}
