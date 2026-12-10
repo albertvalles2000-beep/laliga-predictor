@@ -1183,14 +1183,22 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ci-m > summary { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 4px 12px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; }
 .ci-m > summary::-webkit-details-marker { display: none; } .ci-d { color: var(--muted); font-size: 12.5px; } .ci-p { font-weight: 600; overflow-wrap: anywhere; }
 .ci-k { display: inline-flex; gap: 7px; font-size: 15px; } .ci-n { color: var(--muted); font-size: 12.5px; white-space: nowrap; } .ci-m > .sgp { padding: 0 12px 12px; }
-.apks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.apk { display: grid; justify-items: center; gap: 5px; padding: 10px 8px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid transparent;
-  font: inherit; color: var(--fg); cursor: pointer; text-align: center; transition: border-color .15s, background .15s; }
-.apk:hover { border-color: var(--navy); }
-.apk[aria-pressed="true"] { border-top-color: var(--accent); border-color: var(--navy); background: #f2f7fd; }
-.apk-c { display: flex; align-items: center; gap: 6px; } .apk-c i { font-style: normal; color: var(--muted); }
-.apk-n { font: 700 12.5px/1.2 var(--display); text-transform: uppercase; color: var(--navy); min-width: 0; overflow-wrap: anywhere; }
-.apk small { font: 500 11.5px var(--display); text-transform: uppercase; color: var(--muted); }
+/* «Elige un partido» en formato «Pizarra azul» (elegido el 10/12/2026 entre Marcador, Pizarra azul y Tira) */
+.apks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.apk { position: relative; display: grid; justify-items: center; gap: 6px; padding: 12px 8px 14px; background: #1b3550; border: 0; border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 12px 24px -18px rgba(18,38,58,.7);
+  font: inherit; color: #fff; cursor: pointer; text-align: center; transition: transform .18s, box-shadow .18s, background-color .2s; }
+.apk::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #f0b23e; transform: scaleX(0); transition: transform .25s; }
+.apk:hover { transform: translateY(-2px); background: #213f5f; }
+.apk[aria-pressed="true"] { background: #24476b; box-shadow: inset 0 0 0 2px rgba(255,255,255,.75), 0 16px 28px -16px rgba(18,38,58,.8); }
+.apk[aria-pressed="true"]::after { transform: none; }
+.apk:focus-visible { outline: 2px solid #f0b23e; outline-offset: 2px; }
+.apk-c { display: flex; align-items: center; gap: 8px; } .apk-c u { width: 10px; height: 3px; background: #f0b23e; transform: skewX(-20deg); }
+.apk-c .cr { filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+.apk-n { font: 400 14.5px/1.15 var(--titular, var(--display)); text-transform: uppercase; letter-spacing: .02em; color: #fff; min-width: 0; overflow-wrap: anywhere; }
+.apk small { font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffd28a; }
+@media (max-width: 560px) { .apks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .apk { padding: 10px 6px 12px; } .apk-c .cr { --s: 28px !important; } }
+@media (prefers-reduced-motion: reduce) { .apk, .apk::after { transition: none; } .apk:hover { transform: none; } }
 .apm { display: grid; gap: 12px; padding: 16px; background: var(--surface); border: 1px solid var(--line); margin-bottom: 12px; }
 .apm-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .apm-t b { display: block; font: 700 20px/1.15 var(--display); text-transform: uppercase; color: var(--navy); } .apm-t small { font: 500 12.5px var(--display); text-transform: uppercase; color: var(--muted); }
@@ -2631,7 +2639,7 @@ def apuestas_html(res: dict) -> str:
             when = (f"{fdate(kk)} · {kk:%H:%M}" if kk is not None and (kk.hour or kk.minute) else fdate(kk if kk is not None else r.date))
             on = k == 0
             chips += (f"<button type='button' class='apk' data-m='{sid_}' aria-pressed='{'true' if on else 'false'}'>"
-                      f"<span class='apk-c'>{crests.img(r.home, 30)}<i>–</i>{crests.img(r.away, 30)}</span>"
+                      f"<span class='apk-c'>{crests.img(r.home, 34)}<u></u>{crests.img(r.away, 34)}</span>"
                       f"<span class='apk-n'>{e(r.home)}<br>{e(r.away)}</span><small>{e(when)}</small></button>")
             recs = recomendadas(r.match_id, res)
             usadas = {(l["market"], l["outcome"]) for x in recs for l in x["legs"]}
@@ -3744,6 +3752,23 @@ def baja_motivo(b: dict) -> str:
     return "Baja confirmada"
 
 
+def baja_vuelta(b: dict) -> str:
+    """«Vuelta prevista: 15 de marzo» si la fuente dio fecha de vuelta (10/12/2026). Manda el registro, que puede ser posterior a la predicción."""
+    h = b.get("hasta")
+    try:
+        from . import bajas as _bj
+        for x in _bj.load():
+            if x.get("jugador") == b.get("jugador") and x.get("equipo") == b.get("equipo") and x.get("hasta"):
+                h = x["hasta"]
+    except Exception:
+        pass
+    if not h:
+        return ""
+    MES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+    d = pd.Timestamp(h)
+    return f"Vuelta prevista: {d.day} de {MES[d.month - 1]}"
+
+
 def bajas_con_registro(bj: list, home: str, away: str, fecha) -> list:
     """Las bajas de la predicción guardada más las que se han registrado después (el registro manda: una baja apuntada
     hoy se enseña ya, sin esperar a que se recalcule el partido). Solo para partidos por jugar."""
@@ -3773,7 +3798,7 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
                 L.append(b)
         if not L and not vacio:
             continue
-        body = "".join(f"<li><b>{jl(b['jugador'], t)}</b><span>{e(baja_motivo(b))}</span></li>" for b in L)
+        body = "".join(f"<li><b>{jl(b['jugador'], t)}</b><span>{e(' · '.join(x for x in (baja_motivo(b), baja_vuelta(b)) if x))}</span></li>" for b in L)
         out += f"<div class='bjt'><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=bjt-0>Sin bajas confirmadas</p>'}</div>"
     return out
 

@@ -265,17 +265,25 @@ def cmd_mercados(args):
 
 def cmd_bajas(args):
     if args.accion == "add":
-        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente, motivo=args.motivo)
+        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente, motivo=args.motivo, hasta=args.hasta)
         if not b.get("motivo"):
             print("[aviso] Sin --motivo: en el panel saldrá «Baja confirmada». Apunta qué tiene («Lesión en la rodilla», «Sancionado»…).")
-        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}). "
+        print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}"
+              + (f", vuelta prevista {b['hasta']}" if b.get('hasta') else "") + "). "
               f"Ejecuta `prepartido` o `predict` para recalcular.")
     elif args.accion == "list":
         items = bajas.load()
         if not items:
             print("No hay bajas registradas.")
         for b in items:
-            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}  {b.get('motivo', '—')}  {b.get('fuente', '')}")
+            print(f"  {b['equipo']:20s} {b['jugador']:25s} {b['pos']}  {b['importancia']:9s} desde {b['desde']}"
+                  + (f" hasta {b['hasta']}" if b.get("hasta") else "") + f"  {b.get('motivo', '—')}  {b.get('fuente', '')}")
+    elif args.accion == "hasta":      # bajas hasta <equipo> <jugador> <AAAA-MM-DD>: fecha de vuelta de una baja ya apuntada
+        if not (args.equipo and args.jugador and args.pos and args.pos != "DEL"):
+            print("Uso: python -m futbol bajas hasta \"<equipo>\" \"<jugador>\" AAAA-MM-DD")
+            return
+        n = bajas.set_hasta(args.equipo, args.jugador, args.pos)
+        print(f"Fecha de vuelta {args.pos} apuntada en {n} baja(s)." if n else "No encuentro esa baja (mira `bajas list`).")
     elif args.accion == "clear":
         bajas.clear(args.equipo)
         print("Bajas eliminadas.")
@@ -1129,11 +1137,12 @@ def main(argv=None):
     s.add_argument("--apuntar", nargs=2, metavar=("INICIO", "TAREA")); s.add_argument("--quitar", metavar="INICIO")
     s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
-    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "clear"])
+    s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
     s.add_argument("--fuente", help="enlace o fuente que confirma la baja (parte médico, lista del club, rueda de prensa)")
     s.add_argument("--motivo", help="qué tiene, en pocas palabras, tal como lo dice la fuente («Lesión muscular en el muslo»); se enseña en el panel")
+    s.add_argument("--hasta", metavar="AAAA-MM-DD", help="fecha de vuelta que da la fuente: la baja sigue hasta ese día aunque el equipo juegue")
     s.set_defaults(f=cmd_bajas)
     s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)

@@ -4,6 +4,8 @@ Mientras no haya una fuente automática de alineaciones accesible, las bajas se 
 (lesionados, sancionados, o titulares que no salen en el once confirmado):
 
     python -m futbol bajas add "Real Madrid" "Mbappé" DEL clave --fuente <enlace> --motivo "Lesión muscular en el muslo"
+    python -m futbol bajas add "Valencia" "Mosquera" DEF titular --fuente <enlace> --motivo "Rotura de ligamento" --hasta 2027-03-15
+    python -m futbol bajas hasta "Valencia" "Mosquera" 2027-03-15      (pone o cambia la fecha de vuelta de una baja ya apuntada)
     python -m futbol bajas list
     python -m futbol bajas clear
 
@@ -11,7 +13,8 @@ Cada baja ajusta los goles esperados del partido. Los ajustes son heurísticos (
 sobre impacto de jugadores) hasta tener histórico de alineaciones con el que estimarlos:
   - atacante (DEL) o centrocampista (MED) ausente  -> baja la producción de goles de su equipo
   - defensa (DEF) o portero (POR) ausente          -> sube la del rival
-Una baja caduca después del siguiente partido de ese equipo.
+Una baja caduca después del siguiente partido de ese equipo, salvo que lleve fecha de vuelta (`--hasta`, la que da la
+fuente): entonces sigue hasta esa fecha aunque el equipo juegue (pedido el 10/12/2026 para las lesiones largas).
 """
 from __future__ import annotations
 
@@ -45,7 +48,24 @@ def save(items: list[dict]) -> None:
     PATH.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None) -> dict:
+def _fecha(x: str) -> str:
+    try:
+        return pd.Timestamp(x).strftime("%Y-%m-%d")
+    except Exception:
+        raise ValueError(f"fecha de vuelta no válida: {x!r} (escríbela AAAA-MM-DD)")
+
+
+def sigue(b: dict, fecha) -> bool:
+    """¿Sigue de baja en esa fecha? Sin fecha de vuelta, sí (caduca con `expire`); con ella, hasta ese día incluido."""
+    if not b.get("hasta"):
+        return True
+    f = pd.Timestamp(fecha)
+    f = f.tz_localize(None) if f.tzinfo else f
+    return f.normalize() <= pd.Timestamp(b["hasta"])
+
+
+def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None,
+        hasta: str | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
     if (pos, importance) not in IMPACT:
         raise ValueError("posición: POR/DEF/MED/DEL; importancia: clave/titular/rotacion")
@@ -55,9 +75,24 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
         item["fuente"] = fuente
     if motivo:      # qué tiene, en pocas palabras («Lesión muscular en el muslo», «Fractura de tibia y peroné»): se enseña en el panel
         item["motivo"] = motivo.strip().rstrip(".")
+    if hasta:       # fecha de vuelta que da la fuente: la baja no caduca antes
+        item["hasta"] = _fecha(hasta)
     items = load() + [item]
     save(items)
     return item
+
+
+def set_hasta(team: str, player: str, hasta: str) -> int:
+    """Pone (o cambia) la fecha de vuelta de una baja ya apuntada. Devuelve cuántas entradas ha tocado."""
+    t, q, h, n = canonical(team), player.lower(), _fecha(hasta), 0
+    items = load()
+    for b in items:
+        if b["equipo"] == t and b["jugador"].lower() == q:
+            b["hasta"] = h
+            n += 1
+    if n:
+        save(items)
+    return n
 
 
 def clear(team: str | None = None) -> None:
@@ -65,7 +100,8 @@ def clear(team: str | None = None) -> None:
 
 
 def active_for(team: str, match_date: pd.Timestamp) -> list[dict]:
-    return [b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)]
+    return [b for b in load() if b["equipo"] == team and pd.Timestamp(b["desde"]) <= match_date + pd.Timedelta(days=1)
+            and sigue(b, match_date)]
 
 
 def multipliers(home: str, away: str, match_date: pd.Timestamp,
@@ -93,10 +129,16 @@ def multipliers(home: str, away: str, match_date: pd.Timestamp,
 
 
 def expire(matches: pd.DataFrame) -> int:
-    """Elimina bajas cuyo equipo ya ha jugado (con resultado) después de registrarlas."""
+    """Elimina bajas cuyo equipo ya ha jugado (con resultado) después de registrarlas. Las que llevan fecha de vuelta
+    siguen hasta ese día, juegue o no el equipo."""
     items, keep = load(), []
     played = matches[matches.played]
+    hoy = pd.Timestamp.today().normalize()
     for b in items:
+        if b.get("hasta"):
+            if hoy <= pd.Timestamp(b["hasta"]):
+                keep.append(b)
+            continue
         t, since = b["equipo"], pd.Timestamp(b["desde"])
         later = played[((played.home == t) | (played.away == t)) & (played.date >= since)]
         if later.empty:
