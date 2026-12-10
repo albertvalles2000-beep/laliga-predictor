@@ -268,6 +268,7 @@ def build() -> str:
     def table_box(lg, rows, n=6):
         if not rows:
             return ""
+        from .report import flecha_html
         mx = max(r["pts"] for r in rows) or 1
         li = ""
         for i, r in enumerate(rows[:n], 1):
@@ -275,7 +276,7 @@ def build() -> str:
             # cada equipo lleva a su ficha (Primera y Segunda); en Liga F, al panel
             href = _url(lg, crests.tslug(r["team"])) if lg in ("1", "2") else _url(lg)
             li += (f"<li><a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
-                   f"<span class='tn'>{e(r['team'])}</span>"
+                   f"<span class='tn'><span>{e(r['team'])}</span>{flecha_html(r.get('mv'))}</span>"
                    f"<span class='fm'>{form}</span><span class='pb'><i style='width:{100 * r['pts'] / mx:.0f}%'></i></span><b>{r['pts']}</b></a></li>")
         return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
                 f"<a class='more' href='{e(_url(lg, 'clasificacion'))}' target='_top'>Clasificación completa <span aria-hidden='true'>→</span></a></div>")
@@ -358,7 +359,7 @@ def build() -> str:
         det = " · ".join(p_ for p_ in (f"{lid['pj']} partidos" if lid.get("pj") else "",
                                         f"un gol cada {lid['mpg']} min" if lid.get("mpg") else "",
                                         (f"{lid['assists']} {'asistencia' if lid['assists'] == 1 else 'asistencias'}" if lid.get("assists") else "")) if p_)
-        href = lambda s_: e(_url(lg, 'j/' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
+        href = lambda s_: e(_url(lg, 'j-' + s_['pid'] if s_.get('pid') else 'v-estadisticas'))
         top = (f"<a class='gl' style='--c:{_fondo_oscuro(crests.color(lid['team']), LG[lg][1])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
@@ -370,7 +371,7 @@ def build() -> str:
         asis = P.get("assisters") or []
         mxa = max([a["assists"] for a in asis] or [1]) or 1
         asis_html = ("<div class='ga'><div class='gr-h'><span>#</span><span>Más asistencias</span><span>Asist.</span></div>" + "".join(
-            f"<a class='gr' href='{e(_url(lg, 'j/' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
+            f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(a['team'])}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for i, a in enumerate(asis, 1)) + "</div>") if asis else ""
@@ -528,6 +529,19 @@ def build() -> str:
             f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
             f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
             + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>Sigue</a></div></section>")
+    # ---------- el dato del día (47A, 10/12/2026): una tarjeta que cambia sola, con su escudo; las rayas dejan elegir ----------
+    dd_l1, dd_l2 = [("1", d) for d in (P1.get("datos") or [])], [("2", d) for d in (P2.get("datos") or [])]
+    dd_xs = [x for par in zip(dd_l1, dd_l2) for x in par] + dd_l1[len(dd_l2):] + dd_l2[len(dd_l1):]
+    dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:8]
+    dato = ""
+    if dd_xs:
+        sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
+                      f"<span class='dd-lg' style='--c:{'#f0b23e' if lg == '1' else '#3fc1c9'}'>{LG[lg][0]}</span><b>{e(d['k'])}</b>"
+                      f"<p><strong>{e(d['t'])}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
+        rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
+                        for i in range(len(dd_xs)))
+        dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
+                f"{f'<div class=dd-r>{rayas}</div>' if len(dd_xs) > 1 else ''}</section>")
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
         g = x["score"]
@@ -549,6 +563,7 @@ def build() -> str:
 {ticker}
 <div class="stage" id="pt-sigue">{PITCH_SVG}<div class="stage-in">
   {'' if full else mast}
+  {dato}
   <div class="pt-top">
   <section class="pt-hero">
     <div class="pt-hl">{hero}</div>
@@ -609,6 +624,30 @@ PITCH_SVG = ("<svg class='mast-pitch' viewBox='0 0 420 240' aria-hidden='true'><
 # selector de liga, cuenta atrás y carruseles de la portada
 PT_JS = """
 <script>
+// el dato del día: cambia cada seis segundos mientras se ve y nadie lo toca; las rayas eligen uno
+(() => {
+  const box = document.querySelector(".dd"); if (!box) return;
+  const sl = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-r button")];
+  if (sl.length < 2) return;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let k = 0, tm = 0, visto = false, encima = false;
+  const ve = n => {
+    const o = sl[k]; k = (n + sl.length) % sl.length;
+    if (o !== sl[k]) { o.classList.remove("on"); o.classList.add("out"); o.setAttribute("aria-hidden", "true"); setTimeout(() => o.classList.remove("out"), 500); }
+    sl[k].classList.add("on"); sl[k].setAttribute("aria-hidden", "false");
+    ry.forEach((b, i) => b.setAttribute("aria-pressed", i === k ? "true" : "false"));
+    sigue();
+  };
+  const sigue = () => { clearTimeout(tm); if (!quieto && visto && !encima && !document.hidden) tm = setTimeout(() => ve(k + 1), 6000); };
+  ry.forEach(b => b.addEventListener("click", () => ve(+b.dataset.i)));
+  box.addEventListener("pointerenter", () => { encima = true; clearTimeout(tm); });
+  box.addEventListener("pointerleave", () => { encima = false; sigue(); });
+  box.addEventListener("focusin", () => { encima = true; clearTimeout(tm); });
+  box.addEventListener("focusout", () => { encima = false; sigue(); });
+  document.addEventListener("visibilitychange", sigue);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visto = es[0].isIntersecting; if (visto) sigue(); else clearTimeout(tm); }).observe(box);
+  else { visto = true; sigue(); }
+})();
 // «Sigue»: baja despacio hasta la jornada en vez de saltar (10/12/2026: «no me mola que te baje tan de golpe»)
 document.addEventListener("click", ev => {
   const a = ev.target.closest(".pf-dn"); if (!a) return;
@@ -642,6 +681,15 @@ document.addEventListener("click", ev => {
   const pega = () => { const t = parseFloat(sel.style.getPropertyValue("--ab")) || 0; sel.classList.toggle("pegado", sel.getBoundingClientRect().top <= t + 1 && scrollY > 0); };
   addEventListener("scroll", pega, {passive: true});
   alto(); window.addEventListener("resize", alto); poner(ini, false); pega();
+})();
+// pizarra de la cabecera: el balón sigue los pases una sola vez y se queda junto a la portería
+(() => {
+  const b = document.querySelector(".pz-b");
+  if (!b || !b.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const P = [[0, 0], [140, -70], [280, 20], [430, -200], [600, -170]];
+  let L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  b.animate(P.map((q, i) => ({ transform: "translate(" + q[0] + "px," + q[1] + "px)", offset: L[i] / L[L.length - 1] })),
+            { duration: 1800, delay: 1550, easing: "ease-in-out", fill: "forwards" });
 })();
 // cuenta atrás: el primer partido de cada liga que aún no ha empezado; al llegar a cero pasa al siguiente
 (() => {
@@ -699,14 +747,38 @@ PIZARRA = ("<svg class='pf-pz' viewBox='0 0 1050 680' preserveAspectRatio='xMidY
            "<path d='M185 268a92 92 0 0 1 0 144' pathLength='1'/>"
            "<rect x='865' y='138' width='165' height='404' pathLength='1'/><rect x='975' y='248' width='55' height='184' pathLength='1'/>"
            "<path d='M865 268a92 92 0 0 0 0 144' pathLength='1'/></g>"
-           "<g class='pz-j' fill='none' stroke='#f0b23e' stroke-width='3' stroke-linecap='round' stroke-dasharray='2 12'>"
-           "<path d='M330 500L470 430'/><path d='M470 430L610 520'/><path d='M610 520L760 300'/><path d='M760 300L930 330'/></g>"
+           "<g class='pz-j' fill='none' stroke='#f0b23e' stroke-width='3' stroke-linecap='round'>"
+           "<path d='M330 500L470 430' pathLength='1'/><path d='M470 430L610 520' pathLength='1'/><path d='M610 520L760 300' pathLength='1'/>"
+           "<path d='M760 300L930 330' pathLength='1'/></g>"
            "<g class='pz-p' fill='#f1e6d0'><circle cx='330' cy='500' r='9'/><circle cx='470' cy='430' r='9'/><circle cx='610' cy='520' r='9'/>"
            "<circle cx='760' cy='300' r='9'/></g>"
            "<g class='pz-t' fill='#f0b23e'><circle cx='930' cy='330' r='16'/><circle cx='900' cy='250' r='8'/><circle cx='945' cy='395' r='11'/>"
-           "<circle cx='855' cy='360' r='6'/><circle cx='890' cy='440' r='7'/><circle cx='965' cy='300' r='9'/></g></svg>")
+           "<circle cx='855' cy='360' r='6'/><circle cx='890' cy='440' r='7'/><circle cx='965' cy='300' r='9'/></g>"
+           "<circle class='pz-b' cx='330' cy='500' r='7' fill='#fff'/></svg>")
 
 PCSS = """
+.dd { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 18px; padding: 18px 22px 20px; background: var(--navy, #12263a); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 18px 36px -24px rgba(0,0,0,.7); }
+.dd::after { content: ""; position: absolute; right: -40px; top: 0; bottom: 0; width: 150px; background: #f0b23e; transform: skewX(-20deg); opacity: .12; z-index: -1; }
+.dd-h { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; font: 700 11.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #ffd28a; }
+.dd-h::before { content: ""; width: 7px; height: 15px; background: #f0b23e; transform: skewX(-16deg); }
+.dd-v { display: grid; }
+.dd-s { grid-area: 1 / 1; display: flex; gap: 18px; align-items: center; min-width: 0; opacity: 0; visibility: hidden; transform: translateX(30px);
+  transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .45s; }
+.dd-s.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+.dd-s.out { transform: translateX(-30px); }
+.dd-s .crl, .dd-s > .cr, .dd-s > img { flex: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.dd-t { min-width: 0; }
+.dd-lg { display: inline-block; font: 700 10.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.dd-t b { display: block; font: 400 44px/1 var(--titular, "Anton", sans-serif); color: #fff; letter-spacing: .01em; }
+.dd-t p { margin: 6px 0 0; font: 500 14.5px/1.45 var(--body); color: #e3e9ef; text-align: justify; text-align-last: left; }
+.dd-t p strong { color: #fff; }
+.dd-r { display: flex; gap: 6px; margin-top: 14px; }
+.dd-r button { width: 24px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: background .25s, width .25s; }
+.dd-r button[aria-pressed="true"] { background: #f0b23e; width: 34px; }
+.dd-r button:hover { background: rgba(255,255,255,.6); } .dd-r button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+@media (max-width: 560px) { .dd { padding: 16px 16px 18px; } .dd-s { gap: 12px; align-items: flex-start; } .dd-t b { font-size: 34px; } .dd-t p { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { .dd-s, .dd-s.on { transition: none; transform: none; } }
 .pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 760px); display: grid;
   background: radial-gradient(120% 90% at 85% 40%, #1d4468 0%, #12263a 55%, #0c1a29 100%); color: #fff; }
 .pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
@@ -715,8 +787,10 @@ PCSS = """
 .pf-pz { position: absolute; z-index: -1; right: -6%; top: 40%; width: min(78%, 1050px); height: auto; transform: translateY(-50%) perspective(1400px) rotateX(28deg) rotateZ(-6deg);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%); }
 .pz-l { opacity: .34; } .pz-l > * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pz-traza 2.4s ease-out .15s forwards; }
-.pz-j path { opacity: 0; animation: pz-ve .5s ease-out forwards, pz-corre 1.4s linear infinite; }
-.pz-j path:nth-child(1) { animation-delay: 1.5s, 0s; } .pz-j path:nth-child(2) { animation-delay: 1.9s, 0s; } .pz-j path:nth-child(3) { animation-delay: 2.3s, 0s; } .pz-j path:nth-child(4) { animation-delay: 2.7s, 0s; }
+/* la jugada se dibuja una vez y se queda quieta (opción B de la 4, 10/12/2026): cada pase se traza con tiza y el balón lo sigue */
+.pz-j path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .9; animation: pz-traza .45s ease-out forwards; }
+.pz-j path:nth-child(1) { animation-delay: 1.5s; } .pz-j path:nth-child(2) { animation-delay: 1.95s; } .pz-j path:nth-child(3) { animation-delay: 2.4s; } .pz-j path:nth-child(4) { animation-delay: 2.85s; }
+.pz-b { opacity: 0; animation: pz-ve .3s ease-out 1.4s forwards; filter: drop-shadow(0 0 5px rgba(255,255,255,.7)); }
 .pz-p circle { opacity: 0; animation: pz-ve .4s ease-out 1.3s forwards; }
 .pz-t circle { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pz-tiro .6s cubic-bezier(.2,1.6,.4,1) forwards; }
 .pz-t circle:nth-child(1) { animation-delay: 3.1s; } .pz-t circle:nth-child(2) { animation-delay: 3.3s; } .pz-t circle:nth-child(3) { animation-delay: 3.45s; }
@@ -747,7 +821,7 @@ PCSS = """
 @keyframes pf-baja { 0% { transform: scaleY(.25); opacity: .35; } 55% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
 @media (max-width: 760px) { .pt-full { min-height: min(calc(100svh - 110px), 700px); } .pf-in { padding-block: 16px 96px; gap: 22px; }
   .pf-pz { width: 135%; right: -12%; top: 42%; opacity: .7; } .pf-cta { grid-template-columns: 1fr 1fr; } .pf-lg { padding: 12px 8px 12px 0; } .pf-lg span { display: none; } .pf-n { gap: 12px 22px; } }
-@media (prefers-reduced-motion: reduce) { .pf-dn::after, .pz-j path { animation: none; opacity: 1; } .pz-l > * { animation: none; stroke-dashoffset: 0; } .pz-p circle, .pz-t circle { animation: none; opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { .pf-dn::after, .pz-j path { animation: none; opacity: 1; stroke-dashoffset: 0; } .pz-b { animation: none; opacity: 1; transform: translate(600px, -170px); } .pz-l > * { animation: none; stroke-dashoffset: 0; } .pz-p circle, .pz-t circle { animation: none; opacity: .9; } }
 
 .pt { display: grid; gap: 34px; padding-top: 18px; }
 .pt-top { display: grid; gap: 14px; }
@@ -968,7 +1042,11 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .tb li { border-bottom: 1px solid #edf0f3; font-size: 13.5px; }
 .tb li a { display: grid; grid-template-columns: 16px 24px minmax(0, 1fr) auto 54px 26px; gap: 8px; align-items: center; padding: 6px 4px; margin: 0 -4px; color: var(--fg); text-decoration: none; }
 .tb li a:hover { background: #f3f6f9; } .tb li a:hover .tn { text-decoration: underline; }
-.tb li .n { color: var(--muted); font: 700 12px var(--display); } .tb li .tn { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb li .n { color: var(--muted); font: 700 12px var(--display); } .tb li .tn { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 500; white-space: nowrap; }
+.tb li .tn > span { overflow: hidden; text-overflow: ellipsis; }
+/* flecha de puestos de la última jornada (10/12/2026) */
+.mvp { flex: none; display: inline-block; padding: 2px 5px; border-radius: 3px; font: 700 11px/1.2 var(--display); font-style: normal; white-space: nowrap; }
+.mvp.up { color: #fff; background: #1b7a43; } .mvp.dn { color: #fff; background: #b8322a; } .mvp.eq { color: #6b7785; padding: 2px 7px; }
 .tb li b { font: 700 16px var(--display); text-align: right; color: var(--navy); }
 .tb .fm { display: flex; gap: 2px; } .tb .fm i { width: 7px; height: 7px; } .fG { background: var(--good); } .fE { background: #9aa6b2; } .fP { background: var(--bad); }
 .tb .pb { height: 6px; background: #edf0f3; } .tb .pb i { display: block; height: 100%; background: var(--c); }

@@ -308,9 +308,33 @@ CSS_MOV = """
   .mv-sl > .mv-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--mv-c, #f0b23e); pointer-events: none; z-index: 1;
     transition: transform .38s cubic-bezier(.3,.8,.3,1), width .38s cubic-bezier(.3,.8,.3,1), background-color .2s; }
   .mv-sl.mv-ok > :not(.mv-bar) { border-bottom-color: transparent !important; }
-  /* cuenta atrás: cada cifra que cambia cae a su sitio */
-  .mv-tick { animation: mv-tick .38s cubic-bezier(.3,1.3,.5,1); }
-  @keyframes mv-tick { from { opacity: 0; transform: translateY(-55%); } }
+  /* cuenta atrás en paletas (opción A de la 2, solo la cuenta atrás, 10/12/2026): cada cifra es una paleta y gira al cambiar */
+  i.mv-pl { position: relative; display: inline-block; min-width: .64em; margin: 0 1px; padding: 0 .05em; font-style: normal; text-align: center;
+    background: rgba(0,0,0,.26); border-radius: 3px; box-shadow: inset 0 -2px 0 rgba(255,255,255,.06); }
+  i.mv-pl::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.5); pointer-events: none; }
+  i.mv-pl.f { animation: mv-flap .3s ease-in; }
+  @keyframes mv-flap { 50% { transform: rotateX(85deg); filter: brightness(.55); } }
+  /* clasificación (opción B de la 1): la flecha de quien se ha movido aparece y late tres veces */
+  .mv-on > .mv-i .mvp:not(.eq) { animation: mv-pop .45s cubic-bezier(.3,1.6,.5,1) backwards, mv-lat 1.2s ease-in-out 3;
+    animation-delay: calc(var(--i, 0) * 35ms + 350ms), calc(var(--i, 0) * 35ms + 850ms); }
+  @keyframes mv-lat { 50% { transform: scale(1.18); } }
+  /* gráficos de líneas (opción B de la 3): todas las líneas se dibujan de un trazo y los escudos y cifras salen al final */
+  .lchart.mv-s .ln { stroke-dasharray: 1; }
+  .lchart.mv-s:not(.mv-on) .ln { stroke-dashoffset: 1; }
+  .lchart.mv-s:not(.mv-on) .lc-cr, .lchart.mv-s:not(.mv-on) svg circle, .lchart.mv-s:not(.mv-on) svg line, .lchart.mv-s:not(.mv-on) .el,
+  .lchart.mv-s:not(.mv-on) svg rect:not(.hv) { opacity: 0; }
+  .lchart.mv-on .ln { animation: mv-trazo 1.1s cubic-bezier(.45,.05,.3,1) backwards .1s; }
+  .lchart.mv-on .lc-cr, .lchart.mv-on svg circle, .lchart.mv-on svg line, .lchart.mv-on .el, .lchart.mv-on svg rect:not(.hv) { animation: mv-aparece .4s ease backwards 1.15s; }
+  @keyframes mv-trazo { from { stroke-dashoffset: 1; } }
+  @keyframes mv-aparece { from { opacity: 0; } }
+  /* del partido a la ficha (opción A de la 5): los escudos vuelan desde la fila hasta la cabecera */
+  .mv-vuelo { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; transform-origin: 0 0; margin: 0 !important; }
+  .fh.mv-vuela .fh-t > .cr { animation: none; visibility: hidden; }
+  /* tarjetas con relieve (opción A de la 6): se inclinan hacia el ratón con un brillo que lo sigue */
+  .mv-tl { transform-style: preserve-3d; }
+  .mv-tl > .mv-br { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .25s; mix-blend-mode: soft-light;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.5), transparent 60%); }
+  .mv-tl:hover > .mv-br { opacity: 1; }
   /* al pulsar, lo pulsable se hunde un poco */
   a.fx:active, a.tm-c:active, .lgsel button:active, .fnav button:active, .tabs a:active { transform: scale(.985); transition-duration: .06s; }
 }
@@ -320,7 +344,7 @@ JS_MOV = """<script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // contenedores cuyos hijos entran uno detrás de otro
   const GR = '.fxs, .tz-row, .tm-grid, .how, .tiles, .stat-row, .kp-row, .j5s, .lgsel, .cdw, .news, .nws, .gr, .fm-last, .jp-nums, .jp-ms-g, .jp-es, .tbs, tbody, ' +
-             '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
+             '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .tb > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
              '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
   // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)
   const CN = '.gl-1 em, .ld-v, .rg b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
@@ -390,9 +414,131 @@ JS_MOV = """<script>(() => {
       ms.forEach(m => { if (m.type !== 'childList') ok = true; else if (m.addedNodes.length) { ok = true; sucio.add(m.target); } });
       if (ok) luego(60); })
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
-  // cuenta atrás: la cifra que cambia cae a su sitio
-  document.querySelectorAll('.qcd-n b').forEach(b => new MutationObserver(() => { b.classList.remove('mv-tick'); void b.offsetWidth; b.classList.add('mv-tick'); })
-    .observe(b, { childList: true, characterData: true, subtree: true }));
+  // cuenta atrás en paletas: cada cifra es una paleta y gira la que cambia (el script de la cuenta atrás escribe el texto;
+  // aquí se reparte en paletas, y su textContent sigue siendo el mismo número)
+  document.querySelectorAll('.qcd-n b, .cd-t b').forEach(b => { let antes = '';
+    const pinta = () => { const v = b.textContent.trim(); if (v === antes && b.querySelector('i.mv-pl')) return;
+      b.innerHTML = [...v].map((c, k) => '<i class="mv-pl' + (antes && antes.length === v.length && antes[k] !== c ? ' f' : '') + '">' + c + '</i>').join('');
+      antes = v; };
+    pinta(); new MutationObserver(pinta).observe(b, { childList: true, characterData: true, subtree: true }); });
+  // gráficos de líneas: se dibujan al aparecer
+  const graficos = () => document.querySelectorAll('.lchart:not(.mv-s)').forEach(f => {
+    if (!visto(f)) return; f.classList.add('mv-s');
+    if (enPantalla(f)) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('mv-on'))); else entra.observe(f); });
+  graficos(); addEventListener('hashchange', () => setTimeout(graficos, 120)); addEventListener('click', () => setTimeout(graficos, 120));
+  // del partido a la ficha: los escudos de la fila vuelan hasta la cabecera de la ficha
+  let vuelo = null;
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest && ev.target.closest('a.fx[href^="#"]'); vuelo = null;
+    if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    const h = a.querySelector('.tq.h .cr'), w = a.querySelector('.tq.a .cr');
+    if (h && w) vuelo = { id: decodeURIComponent(a.getAttribute('href').slice(1)), h: h.getBoundingClientRect(), a: w.getBoundingClientRect(), t: Date.now() };
+  }, true);
+  addEventListener('hashchange', () => {
+    const v = vuelo; vuelo = null;
+    if (!v || Date.now() - v.t > 1500 || decodeURIComponent(location.hash.slice(1)) !== v.id) return;
+    const det = document.getElementById(v.id), fh = det && det.querySelector('.fh');
+    if (!fh || det.hidden) return;
+    fh.classList.add('mv-vuela');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      let quedan = 0;
+      [['h', v.h], ['a', v.a]].forEach(([lado, de]) => {
+        const dst = fh.querySelector('.fh-t.' + lado + ' > .cr'); if (!dst) return;
+        const r = dst.getBoundingClientRect(); if (!r.width || !de.width) return;
+        const c = dst.cloneNode(true); c.classList.add('mv-vuelo'); c.removeAttribute('data-t');
+        c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; document.body.appendChild(c); quedan++;
+        const k = de.width / r.width;
+        const an = c.animate([{ transform: 'translate(' + de.left + 'px,' + de.top + 'px) scale(' + k + ')' },
+                              { transform: 'translate(' + r.left + 'px,' + r.top + 'px) scale(1)' }],
+                             { duration: 620, easing: 'cubic-bezier(.3,.9,.25,1)' });
+        const fin = () => { c.remove(); if (--quedan <= 0) fh.classList.remove('mv-vuela'); };
+        an.onfinish = fin; an.oncancel = fin;
+      });
+      if (!quedan) fh.classList.remove('mv-vuela');
+    }));
+  });
+  // tarjetas con relieve: se inclinan hacia el ratón, con un brillo que lo sigue (solo con ratón)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const TL = 'a.tm-c, .kr, .tiles .tile';
+    document.addEventListener('pointerover', ev => {
+      const c = ev.target.closest && ev.target.closest(TL); if (!c || c.classList.contains('mv-tl')) return;
+      if (getComputedStyle(c).position === 'static') c.style.position = 'relative';
+      c.classList.add('mv-tl'); const br = document.createElement('i'); br.className = 'mv-br'; br.setAttribute('aria-hidden', 'true'); c.appendChild(br);
+      c.addEventListener('pointermove', e2 => { const r = c.getBoundingClientRect(), x = (e2.clientX - r.left) / r.width, y = (e2.clientY - r.top) / r.height;
+        c.style.transition = 'transform .12s ease-out, box-shadow .25s';
+        c.style.transform = 'perspective(800px) rotateX(' + ((.5 - y) * 7).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 9).toFixed(2) + 'deg) translateY(-3px)';
+        c.style.setProperty('--mx', (100 * x).toFixed(1) + '%'); c.style.setProperty('--my', (100 * y).toFixed(1) + '%'); });
+      c.addEventListener('pointerleave', () => { c.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .25s'; c.style.transform = ''; });
+    });
+  }
+})();</script>"""
+
+# Compartir (24, aprobado el 10/12/2026): un botón junto a «Volver» en cada ficha (partido, equipo, jugador,
+# entrenador) que copia el enlace directo. Solo en las páginas que dicen su dirección (window.LAB_URL). El jugador se
+# comparte como #j-<id> y el partido del archivo como #x-<hex>, porque entre el enlace y la página solo pasa un #nombre
+# limpio (letras, cifras y guiones); el panel los traduce al abrirse.
+CSS_NAV = """
+.detail > a.back.lab-b1 { grid-row: 1; grid-column: 1; }
+.lab-sh { grid-row: 1; grid-column: 1; justify-self: end; align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px 6px 11px;
+  border: 0; border-radius: 999px; background: var(--surface, #fff); color: var(--navy, #12263a); font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(18,38,58,.16), 0 4px 12px -6px rgba(18,38,58,.35); transition: box-shadow .2s, transform .2s; }
+.lab-sh svg { flex: none; color: #b07a12; }
+.lab-sh:hover { box-shadow: 0 2px 4px rgba(18,38,58,.2), 0 10px 22px -8px rgba(18,38,58,.5); transform: translateY(-1px); }
+.lab-sh:focus-visible { outline: 2px solid var(--ambar, #f0b23e); outline-offset: 2px; }
+.lab-toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 80; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; max-width: min(92vw, 560px); box-sizing: border-box; padding: 11px 14px 11px 12px;
+  background: var(--navy, #12263a); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.3; border-left: 5px solid var(--ambar, #f0b23e);
+  box-shadow: 0 14px 30px -12px rgba(8,16,28,.6); animation: lab-toast .28s cubic-bezier(.2,.8,.2,1) backwards; }
+.lab-toast input { flex: 1; min-width: 0; padding: 6px 8px; border: 0; border-radius: 4px; background: #fff; color: #14202b; font: 13px/1.2 ui-monospace, monospace; }
+.lab-toast button { flex: none; border: 0; background: transparent; color: #fff; font-family: inherit; font-size: 18px; font-weight: 700; line-height: 1; cursor: pointer; padding: 0 2px; }
+@keyframes lab-toast { from { opacity: 0; transform: translate(-50%, 12px); } }
+@media (max-width: 760px) { .lab-toast { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .lab-toast { animation: none; } .lab-sh { transition: none; } }
+"""
+
+JS_NAV = r"""<script>(() => {
+  const BASE = window.LAB_URL;
+  if (!BASE) return;
+  const hex = s => [...new TextEncoder().encode(s)].map(b => b.toString(16).padStart(2, "0")).join("");
+  const enlace = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id || id.startsWith("v-") || id === "inicio") return BASE;
+    if (/^j\/[A-Za-z0-9-]+$/.test(id)) return BASE + "#j-" + id.slice(2);
+    if (/^[A-Za-z0-9-]+$/.test(id)) return BASE + "#" + id;
+    return BASE + "#x-" + hex(id);
+  };
+  const ICO = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  let quita = 0;
+  const aviso = (txt, url) => {
+    document.querySelectorAll(".lab-toast").forEach(t => t.remove()); clearTimeout(quita);
+    const t = document.createElement("div"); t.className = "lab-toast"; t.setAttribute("role", "status");
+    const s = document.createElement("span"); s.textContent = txt; t.append(s);
+    if (url) {
+      const i = document.createElement("input"); i.readOnly = true; i.value = url; i.setAttribute("aria-label", "Enlace de esta ficha");
+      const x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Cerrar"); x.onclick = () => t.remove();
+      t.append(i, x); document.body.append(t); i.focus(); i.select();
+      quita = setTimeout(() => t.remove(), 12000);
+    } else { document.body.append(t); quita = setTimeout(() => t.remove(), 2200); }
+  };
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest(".lab-sh"); if (!b) return;
+    ev.preventDefault();
+    const url = enlace();
+    const mal = () => aviso("Copia el enlace:", url);
+    try { navigator.clipboard.writeText(url).then(() => aviso("Enlace copiado"), mal); } catch (e) { mal(); }
+  });
+  const pon = () => {
+    const f = [...document.querySelectorAll(".detail")].find(d => !d.hidden);
+    if (!f || f.querySelector(":scope > .lab-sh")) return;
+    const v = f.querySelector(":scope > a.back"); if (!v) return;
+    v.classList.add("lab-b1");
+    const b = document.createElement("button"); b.type = "button"; b.className = "lab-sh"; b.innerHTML = ICO + "<span>Compartir</span>";
+    b.title = "Copiar el enlace de esta ficha"; v.after(b);
+  };
+  const tarde = () => { pon(); setTimeout(pon, 0); setTimeout(pon, 400); };
+  addEventListener("hashchange", tarde); tarde();
+  const mira = new MutationObserver(pon);     // la ficha de jugador y la del archivo se dibujan al abrirlas
+  document.querySelectorAll("#jugador-ver, #archivo-ver").forEach(h => mira.observe(h, {childList: true}));
 })();</script>"""
 
 
@@ -447,14 +593,14 @@ def aplicar(html: str, oficial: bool = False) -> str:
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
-    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}</style>"
+    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_MOV
+    js = JS + JS_BARRA + JS_MOV + JS_NAV
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

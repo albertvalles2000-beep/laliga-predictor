@@ -131,7 +131,7 @@ def pct3(ph: float, pd_: float, pa: float) -> tuple[int, int, int]:
 
 
 def build() -> str:
-    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer, vstage
+    from .report import CSS, JORNADAS_JS, _day_label, league_switch, stadium_svg, appbar_html, es_decimals, site_footer, vstage, flecha_html
     from . import crests as _cr
     import html
     e = html.escape
@@ -180,15 +180,6 @@ def build() -> str:
     done = season[season.played]
     lst = done[done.date > done.date.max() - pd.Timedelta(days=4)] if len(done) else done
     st = json.loads((DIR / "clasificacion.json").read_text()) if (DIR / "clasificacion.json").exists() else []
-    trs = ""
-    for en in sorted(st, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99))):
-        S = {s["name"]: s.get("displayValue") for s in en["stats"]}
-        t = en["team"]["displayName"]
-        r = int(S.get("rank", 0) or 0)
-        z = "z1" if r <= 1 else ("z2" if r <= 3 else ("z3" if r >= len(st) - 1 else ""))
-        trs += (f"<tr class='{z}'><td class='n'>{r}</td><td class='tn'>{img(t, 16)}<span>{e(t)}</span></td><td>{S.get('gamesPlayed')}</td>"
-                f"<td>{S.get('pointDifferential')}</td><td class='p'>{S.get('points')}</td></tr>")
-
     pos = {}
     for en in st:
         S_ = {q["name"]: q.get("displayValue") for q in en["stats"]}
@@ -204,6 +195,18 @@ def build() -> str:
                 T[t] = (p_ + (3 if gf > ga else (1 if gf == ga else 0)), d_ + int(gf - ga), f_ + int(gf))
         V = list(T.values())
         return {t: (None if V.count(k) > 1 else 1 + sum(v > k for v in V), k[0]) for t, k in T.items()}
+
+    trs = ""
+    pre = tabla(lst.date.min()) if len(lst) else {}     # puesto antes de la última jornada, para la flecha (10/12/2026)
+    for en in sorted(st, key=lambda x: int(next((s["displayValue"] for s in x["stats"] if s["name"] == "rank"), 99))):
+        S = {s["name"]: s.get("displayValue") for s in en["stats"]}
+        t = en["team"]["displayName"]
+        r = int(S.get("rank", 0) or 0)
+        z = "z1" if r <= 1 else ("z2" if r <= 3 else ("z3" if r >= len(st) - 1 else ""))
+        pp = (pre.get(t) or (None,))[0]
+        trs += (f"<tr class='{z}'><td class='n'>{r}</td><td class='tn'>{img(t, 16)}<span>{e(t)}</span>{flecha_html(pp - r) if pp and r else ''}</td><td>{S.get('gamesPlayed')}</td>"
+                f"<td>{S.get('pointDifferential')}</td><td class='p'>{S.get('points')}</td></tr>")
+
 
     def color(t):
         for n in (t, t.replace(" Femenino", ""), t.replace(" Women", ""), t.replace("FC ", "").replace(" FC", "")):
@@ -348,6 +351,7 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 {site_footer("Fuentes: ESPN (calendario, resultados, clasificación y escudos). Probabilidades: modelo propio de goles.")}
 </div>
 {JORNADAS_JS}
+<script>window.LAB_URL = {json.dumps(config.PANEL_URLS.get("f", ""))};</script>
 <script>
 (function () {{
   let y0 = 0, enFicha = false;
