@@ -198,6 +198,11 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     for pid, c in correcciones.cargar().items():
         if pid in out:
             correcciones.aplicar(out[pid], c)
+    try:   # cómo marca, mapa de tiros y comparador de la ficha (fichas_extra.py, bocetos del 10/12/2026)
+        from . import fichas_extra
+        fichas_extra.jugadores_extra(out, LIGAS[liga_actual], season)
+    except Exception as ex:
+        print(f"[aviso] fichas de jugador, datos de los bloques nuevos: {ex}")
     from pathlib import Path
     od = Path(out_dir) / "jugadores"
     od.mkdir(parents=True, exist_ok=True)
@@ -326,6 +331,7 @@ VISOR_JS = r"""
         <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
       <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><ol class="jp-ss">${temporadas}</ol>
         <p class="note">La barra son los minutos de cada temporada. Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
+    if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
   }
   window.LabPlayer = {open};
 })();

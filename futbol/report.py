@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
+from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
 from . import markets as mk
 from . import temporada_extra as _tx
 
@@ -2373,16 +2374,19 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
                    f"<span aria-hidden='true'>⚽</span><ul class='a'>{col('away') or '<li class=nd>—</li>'}</ul></div>")
     if vid or gol:
         out.append(_cap("›", "Cómo fue", f"{gol}{vid}", "ax-hero"))
+    rt = _fx.ritmo_html(r)   # el ritmo del partido, antes de las cifras
+    if rt:
+        out.append(_cap(1, "El ritmo del partido", rt))
     ms = match_stats_html(r, bare=True)
     if ms:
-        out.append(_cap(1, "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>"))
+        out.append(_cap(1 + bool(rt), "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>"))
     if ps is not None and not ps.empty and (ps.starter == 1).any():
         xi = ps[ps.starter == 1]
         orden = {"G": 0, "D": 1, "M": 2, "F": 3}
         def once(sd):
             x = xi[xi.side == sd].assign(o=lambda d: d.pos.astype(str).str[:1].map(orden).fillna(2)).sort_values("o")
             return ", ".join(jl(n) for n in x.player)
-        out.append(_cap(2 if ms else 1, "Los onces", f"<p class='ar-xi'><b>{e(r.home)}:</b> {once('home')}</p>"
+        out.append(_cap((2 if ms else 1) + bool(rt), "Los onces", f"<p class='ar-xi'><b>{e(r.home)}:</b> {once('home')}</p>"
                                                      f"<p class='ar-xi'><b>{e(r.away)}:</b> {once('away')}</p>"))
     out.append(f"<p class='ar-mas'><a href='#{acta}'>Ver el acta completa →</a></p>")
     return named_html(f"""<section class="detail" id="{sid}" hidden>
@@ -5091,6 +5095,7 @@ def match_views(res) -> tuple[str, str]:
         details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
+  {_fx.previa_extra_html(r, hour)}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
@@ -5580,6 +5585,9 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
         out.append(_cap(n, "Lo que no esperábamos", sp, "ax-surp")); n += 1
     if rec:
         out.append(_cap(n, "Nuestra recomendación", rec, "ax-rec")); n += 1
+    rt = _fx.ritmo_html(r) if sc_ else ""   # el ritmo del partido, antes de las cifras
+    if rt:
+        out.append(_cap(n, "El ritmo del partido", rt)); n += 1
     ms = match_stats_html(r, bare=True) if sc_ else ""
     if ms:
         out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>")); n += 1
@@ -6686,7 +6694,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}
+<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_fx.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -6758,7 +6766,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     path = config.REPORTS_DIR / "panel.html"
