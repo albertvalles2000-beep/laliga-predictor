@@ -232,5 +232,41 @@
     "desde": "2026-12-10",
     "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
     "motivo": "Lesión muscular; unas dos semanas fuera"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Maroan Sannadi",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004260752/terzic-habla-sobre-lesionados-athletic.html",
+    "motivo": "Lesionado; todavía hace trabajo individual"
+  },
+  {
+    "equipo": "Deportivo",
+    "jugador": "Bright Ede",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
+    "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Aaron Ochoa",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
+    "motivo": "Lesión de larga duración"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Julen Lobete",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
+    "motivo": "Lesión de larga duración"
   }
 ]
