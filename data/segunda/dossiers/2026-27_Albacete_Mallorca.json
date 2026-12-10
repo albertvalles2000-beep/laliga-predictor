@@ -1,0 +1,1110 @@
+{
+ "partido": {
+  "id": "2026-27_Albacete_Mallorca",
+  "local": "Albacete",
+  "visitante": "Mallorca",
+  "fecha": "2026-12-20",
+  "hora_uk": "13:00",
+  "jornada": 19.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.35450450574292947,
+   0.2754112115774665,
+   0.3700842826796042
+  ],
+  "mas_2_5": 0.4473389352932663,
+  "ambos_marcan": 0.5226783952637523,
+  "corners_esperados": [
+   5.139587462052323,
+   4.430230906397038
+  ],
+  "tarjetas_esperadas": [
+   2.5449649907271414,
+   2.8667379323853894
+  ],
+  "faltas_esperadas_total": 26.149885439580355,
+  "tiros_esperados": [
+   13.29179973490668,
+   12.193430395960439
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.3254209807733586,
+   0.31650165741571107,
+   0.3580773618109304
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Albacete": [
+   "07/11 en Leganés 3-1 G",
+   "16/11 vs Celta B 1-0 G",
+   "22/11 en Burgos 0-1 P",
+   "28/11 vs Tenerife 4-0 G",
+   "06/12 en Ceuta 0-0 E"
+  ],
+  "Mallorca": [
+   "14/11 vs Córdoba 3-3 E",
+   "21/11 en Tenerife 0-0 E",
+   "29/11 vs Castellón 0-0 E",
+   "06/12 en Celta B 1-0 G",
+   "09/12 en Andorra 0-1 P"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1415.7427879703152,
+   1476.683114671596
+  ],
+  "tendencia_elo_5": [
+   46.99107206818712,
+   -6.551783242770398
+  ],
+  "posicion": [
+   17.0,
+   7.0
+  ],
+  "puntos_por_partido": [
+   1.0,
+   1.6470588235294117
+  ],
+  "goles_favor_10": [
+   1.4,
+   1.1
+  ],
+  "goles_contra_10": [
+   1.3,
+   0.8
+  ],
+  "tiros_puerta_10": [
+   4.3,
+   3.1
+  ],
+  "xg_5": [
+   1.7020000000000004,
+   0.766
+  ],
+  "xg_contra_5": [
+   1.284,
+   1.2559999999999998
+  ],
+  "eficacia_10": [
+   0.32558139534883723,
+   0.3548387096774194
+  ]
+ },
+ "motivacion": {
+  "Albacete": {
+   "puntos_sobre_ascenso_directo": -21.0,
+   "puntos_sobre_playoff": -12.0,
+   "puntos_sobre_descenso": 1.0,
+   "jornadas_restantes": 25.0
+  },
+  "Mallorca": {
+   "puntos_sobre_ascenso_directo": -10.0,
+   "puntos_sobre_playoff": -1.0,
+   "puntos_sobre_descenso": 12.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Albacete": {
+   "dias_descanso": 3.7916666666666665,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 896.9264262841866
+  },
+  "Mallorca": {
+   "dias_descanso": 6.8125,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 1341.4746593325635
+  }
+ },
+ "viaje_visitante_km": 393.0791476164291,
+ "clima": {
+  "temperatura": 11.9,
+  "lluvia_mm": 0.20000000000000007,
+  "viento_kmh": 28.9
+ },
+ "estilo": {
+  "Albacete": {
+   "propio": {
+    "possessionPct": 46.582,
+    "totalPasses": 353.742,
+    "pass_acc": 0.756,
+    "totalCrosses": 0.0,
+    "long_share": 0.024,
+    "totalTackles": 15.961,
+    "totalClearance": 24.951,
+    "interceptions": 0.0,
+    "foulsCommitted": 13.406,
+    "wonCorners": 5.381,
+    "totalShots": 13.792,
+    "offsides": 1.7
+   },
+   "concede": {
+    "possessionPct": 53.418,
+    "totalPasses": 400.372,
+    "pass_acc": 0.783,
+    "totalCrosses": 0.0,
+    "long_share": 0.021,
+    "totalTackles": 14.907,
+    "totalClearance": 25.207,
+    "interceptions": 0.0,
+    "foulsCommitted": 15.543,
+    "wonCorners": 5.755,
+    "totalShots": 12.765,
+    "offsides": 3.266
+   }
+  },
+  "Mallorca": {
+   "propio": {
+    "possessionPct": 46.614,
+    "totalPasses": 384.442,
+    "pass_acc": 0.799,
+    "totalTackles": 14.737,
+    "totalClearance": 21.048,
+    "foulsCommitted": 11.883,
+    "wonCorners": 5.348,
+    "totalShots": 11.22,
+    "offsides": 2.462,
+    "totalCrosses": 0.0,
+    "long_share": 0.0,
+    "interceptions": 0.0
+   },
+   "concede": {
+    "possessionPct": 53.386,
+    "totalPasses": 446.186,
+    "pass_acc": 0.835,
+    "totalTackles": 17.13,
+    "totalClearance": 27.163,
+    "foulsCommitted": 14.094,
+    "wonCorners": 4.12,
+    "totalShots": 12.447,
+    "offsides": 2.481,
+    "totalCrosses": 0.0,
+    "long_share": 0.0,
+    "interceptions": 0.0
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
+  "totalCrosses": null,
+  "long_share": null,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
+  "interceptions": null,
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
+ },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Albacete": [
+   {
+    "jugador": "Carlos Neva",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4292,
+    "foulsCommitted": 0.525,
+    "foulsSuffered": 1.123,
+    "yellowCards": 0.146,
+    "totalShots": 0.31,
+    "shotsOnTarget": 0.074,
+    "totalGoals": 0.022,
+    "goalAssists": 0.074
+   },
+   {
+    "jugador": "Lluis López",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4834,
+    "foulsCommitted": 0.869,
+    "foulsSuffered": 0.404,
+    "yellowCards": 0.15,
+    "totalShots": 0.433,
+    "shotsOnTarget": 0.113,
+    "totalGoals": 0.033,
+    "goalAssists": 0.018
+   },
+   {
+    "jugador": "Antonio Pacheco Ruiz",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3354,
+    "foulsCommitted": 0.81,
+    "foulsSuffered": 1.227,
+    "yellowCards": 0.191,
+    "totalShots": 0.642,
+    "shotsOnTarget": 0.19,
+    "totalGoals": 0.051,
+    "goalAssists": 0.017
+   },
+   {
+    "jugador": "Diego Mariño",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 4728,
+    "foulsCommitted": 0.031,
+    "foulsSuffered": 0.122,
+    "yellowCards": 0.059,
+    "totalShots": 0.0,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.006
+   },
+   {
+    "jugador": "Víctor Valverde Da Silva",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1522,
+    "foulsCommitted": 1.038,
+    "foulsSuffered": 1.31,
+    "yellowCards": 0.131,
+    "totalShots": 2.263,
+    "shotsOnTarget": 0.595,
+    "totalGoals": 0.069,
+    "goalAssists": 0.139
+   },
+   {
+    "jugador": "Ortu",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4483,
+    "foulsCommitted": 1.32,
+    "foulsSuffered": 0.623,
+    "yellowCards": 0.207,
+    "totalShots": 0.73,
+    "shotsOnTarget": 0.242,
+    "totalGoals": 0.041,
+    "goalAssists": 0.103
+   },
+   {
+    "jugador": "Jesús Vallejo",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2505,
+    "foulsCommitted": 0.739,
+    "foulsSuffered": 0.435,
+    "yellowCards": 0.186,
+    "totalShots": 0.379,
+    "shotsOnTarget": 0.137,
+    "totalGoals": 0.033,
+    "goalAssists": 0.007
+   },
+   {
+    "jugador": "Lorenzo Aguado",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1806,
+    "foulsCommitted": 1.589,
+    "foulsSuffered": 2.056,
+    "yellowCards": 0.32,
+    "totalShots": 0.942,
+    "shotsOnTarget": 0.241,
+    "totalGoals": 0.021,
+    "goalAssists": 0.13
+   },
+   {
+    "jugador": "José Corpas",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 5101,
+    "foulsCommitted": 1.375,
+    "foulsSuffered": 1.415,
+    "yellowCards": 0.289,
+    "totalShots": 1.908,
+    "shotsOnTarget": 0.73,
+    "totalGoals": 0.172,
+    "goalAssists": 0.138
+   },
+   {
+    "jugador": "Roberto González",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2536,
+    "foulsCommitted": 1.514,
+    "foulsSuffered": 3.787,
+    "yellowCards": 0.19,
+    "totalShots": 1.98,
+    "shotsOnTarget": 0.709,
+    "totalGoals": 0.223,
+    "goalAssists": 0.063
+   },
+   {
+    "jugador": "Agus Medina",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4582,
+    "foulsCommitted": 1.391,
+    "foulsSuffered": 0.913,
+    "yellowCards": 0.201,
+    "totalShots": 1.446,
+    "shotsOnTarget": 0.539,
+    "totalGoals": 0.13,
+    "goalAssists": 0.106
+   }
+  ],
+  "Mallorca": [
+   {
+    "jugador": "Arnau Tenas",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 1359,
+    "foulsCommitted": 0.004,
+    "foulsSuffered": 0.348,
+    "yellowCards": 0.06,
+    "totalShots": 0.044,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.042
+   },
+   {
+    "jugador": "Fuentes",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2897,
+    "foulsCommitted": 1.261,
+    "foulsSuffered": 1.316,
+    "yellowCards": 0.137,
+    "totalShots": 2.49,
+    "shotsOnTarget": 0.996,
+    "totalGoals": 0.414,
+    "goalAssists": 0.089
+   },
+   {
+    "jugador": "Álex Sala",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2897,
+    "foulsCommitted": 1.477,
+    "foulsSuffered": 1.407,
+    "yellowCards": 0.27,
+    "totalShots": 2.518,
+    "shotsOnTarget": 0.84,
+    "totalGoals": 0.145,
+    "goalAssists": 0.179
+   },
+   {
+    "jugador": "Martin Valjent",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1133,
+    "foulsCommitted": 0.872,
+    "foulsSuffered": 0.687,
+    "yellowCards": 0.165,
+    "totalShots": 0.32,
+    "shotsOnTarget": 0.095,
+    "totalGoals": 0.066,
+    "goalAssists": 0.013
+   },
+   {
+    "jugador": "Pablo Torre",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 992,
+    "foulsCommitted": 0.764,
+    "foulsSuffered": 1.852,
+    "yellowCards": 0.248,
+    "totalShots": 2.025,
+    "shotsOnTarget": 0.562,
+    "totalGoals": 0.195,
+    "goalAssists": 0.029
+   },
+   {
+    "jugador": "Adrián Liso",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 2678,
+    "foulsCommitted": 1.652,
+    "foulsSuffered": 1.801,
+    "yellowCards": 0.19,
+    "totalShots": 1.834,
+    "shotsOnTarget": 0.478,
+    "totalGoals": 0.122,
+    "goalAssists": 0.128
+   },
+   {
+    "jugador": "Antonio Raíllo",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1190,
+    "foulsCommitted": 0.925,
+    "foulsSuffered": 0.769,
+    "yellowCards": 0.252,
+    "totalShots": 0.823,
+    "shotsOnTarget": 0.081,
+    "totalGoals": 0.054,
+    "goalAssists": 0.012
+   },
+   {
+    "jugador": "Sergi Darder",
+    "pos": "CM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 840,
+    "foulsCommitted": 0.924,
+    "foulsSuffered": 1.052,
+    "yellowCards": 0.212,
+    "totalShots": 0.955,
+    "shotsOnTarget": 0.518,
+    "totalGoals": 0.17,
+    "goalAssists": 0.095
+   },
+   {
+    "jugador": "Josep Cerdà",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1607,
+    "foulsCommitted": 1.027,
+    "foulsSuffered": 2.23,
+    "yellowCards": 0.226,
+    "totalShots": 1.684,
+    "shotsOnTarget": 0.647,
+    "totalGoals": 0.332,
+    "goalAssists": 0.197
+   },
+   {
+    "jugador": "Zito Luvumbo",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 676,
+    "foulsCommitted": 1.224,
+    "foulsSuffered": 1.619,
+    "yellowCards": 0.154,
+    "totalShots": 1.822,
+    "shotsOnTarget": 0.607,
+    "totalGoals": 0.181,
+    "goalAssists": 0.194
+   },
+   {
+    "jugador": "Miguel Calatayud",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 801,
+    "foulsCommitted": 1.128,
+    "foulsSuffered": 0.88,
+    "yellowCards": 0.332,
+    "totalShots": 0.514,
+    "shotsOnTarget": 0.173,
+    "totalGoals": 0.013,
+    "goalAssists": 0.087
+   }
+  ],
+  "formacion_habitual": {
+   "Albacete": "3-4-2-1",
+   "Mallorca": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Víctor Valverde Da Silva",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1522,
+     "foulsCommitted": 1.038,
+     "foulsSuffered": 1.31,
+     "yellowCards": 0.131,
+     "totalShots": 2.263,
+     "shotsOnTarget": 0.595,
+     "totalGoals": 0.069,
+     "goalAssists": 0.139
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Pablo Torre",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 992,
+     "foulsCommitted": 0.764,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.248,
+     "totalShots": 2.025,
+     "shotsOnTarget": 0.562,
+     "totalGoals": 0.195,
+     "goalAssists": 0.029
+    },
+    {
+     "jugador": "Miguel Calatayud",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 801,
+     "foulsCommitted": 1.128,
+     "foulsSuffered": 0.88,
+     "yellowCards": 0.332,
+     "totalShots": 0.514,
+     "shotsOnTarget": 0.173,
+     "totalGoals": 0.013,
+     "goalAssists": 0.087
+    }
+   ],
+   "intensidad_faltas": 2.479,
+   "riesgo_tarjeta": 0.759
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Josep Cerdà",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1607,
+     "foulsCommitted": 1.027,
+     "foulsSuffered": 2.23,
+     "yellowCards": 0.226,
+     "totalShots": 1.684,
+     "shotsOnTarget": 0.647,
+     "totalGoals": 0.332,
+     "goalAssists": 0.197
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Lorenzo Aguado",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1806,
+     "foulsCommitted": 1.589,
+     "foulsSuffered": 2.056,
+     "yellowCards": 0.32,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.241,
+     "totalGoals": 0.021,
+     "goalAssists": 0.13
+    }
+   ],
+   "intensidad_faltas": 3.543,
+   "riesgo_tarjeta": 0.713
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Pablo Torre",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 992,
+     "foulsCommitted": 0.764,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.248,
+     "totalShots": 2.025,
+     "shotsOnTarget": 0.562,
+     "totalGoals": 0.195,
+     "goalAssists": 0.029
+    },
+    {
+     "jugador": "Adrián Liso",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 2678,
+     "foulsCommitted": 1.652,
+     "foulsSuffered": 1.801,
+     "yellowCards": 0.19,
+     "totalShots": 1.834,
+     "shotsOnTarget": 0.478,
+     "totalGoals": 0.122,
+     "goalAssists": 0.128
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Víctor Valverde Da Silva",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1522,
+     "foulsCommitted": 1.038,
+     "foulsSuffered": 1.31,
+     "yellowCards": 0.131,
+     "totalShots": 2.263,
+     "shotsOnTarget": 0.595,
+     "totalGoals": 0.069,
+     "goalAssists": 0.139
+    }
+   ],
+   "intensidad_faltas": 3.79,
+   "riesgo_tarjeta": 0.478
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Lorenzo Aguado",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1806,
+     "foulsCommitted": 1.589,
+     "foulsSuffered": 2.056,
+     "yellowCards": 0.32,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.241,
+     "totalGoals": 0.021,
+     "goalAssists": 0.13
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Josep Cerdà",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1607,
+     "foulsCommitted": 1.027,
+     "foulsSuffered": 2.23,
+     "yellowCards": 0.226,
+     "totalShots": 1.684,
+     "shotsOnTarget": 0.647,
+     "totalGoals": 0.332,
+     "goalAssists": 0.197
+    }
+   ],
+   "intensidad_faltas": 2.111,
+   "riesgo_tarjeta": 0.464
+  }
+ ],
+ "jugadores_clave": {
+  "Albacete": {
+   "amenaza": [
+    {
+     "jugador": "Roberto González",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2536,
+     "foulsCommitted": 1.514,
+     "foulsSuffered": 3.787,
+     "yellowCards": 0.19,
+     "totalShots": 1.98,
+     "shotsOnTarget": 0.709,
+     "totalGoals": 0.223,
+     "goalAssists": 0.063
+    },
+    {
+     "jugador": "Víctor Valverde Da Silva",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1522,
+     "foulsCommitted": 1.038,
+     "foulsSuffered": 1.31,
+     "yellowCards": 0.131,
+     "totalShots": 2.263,
+     "shotsOnTarget": 0.595,
+     "totalGoals": 0.069,
+     "goalAssists": 0.139
+    },
+    {
+     "jugador": "José Corpas",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 5101,
+     "foulsCommitted": 1.375,
+     "foulsSuffered": 1.415,
+     "yellowCards": 0.289,
+     "totalShots": 1.908,
+     "shotsOnTarget": 0.73,
+     "totalGoals": 0.172,
+     "goalAssists": 0.138
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Roberto González",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2536,
+     "foulsCommitted": 1.514,
+     "foulsSuffered": 3.787,
+     "yellowCards": 0.19,
+     "totalShots": 1.98,
+     "shotsOnTarget": 0.709,
+     "totalGoals": 0.223,
+     "goalAssists": 0.063
+    },
+    {
+     "jugador": "Lorenzo Aguado",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1806,
+     "foulsCommitted": 1.589,
+     "foulsSuffered": 2.056,
+     "yellowCards": 0.32,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.241,
+     "totalGoals": 0.021,
+     "goalAssists": 0.13
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Lorenzo Aguado",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1806,
+     "foulsCommitted": 1.589,
+     "foulsSuffered": 2.056,
+     "yellowCards": 0.32,
+     "totalShots": 0.942,
+     "shotsOnTarget": 0.241,
+     "totalGoals": 0.021,
+     "goalAssists": 0.13
+    },
+    {
+     "jugador": "José Corpas",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 5101,
+     "foulsCommitted": 1.375,
+     "foulsSuffered": 1.415,
+     "yellowCards": 0.289,
+     "totalShots": 1.908,
+     "shotsOnTarget": 0.73,
+     "totalGoals": 0.172,
+     "goalAssists": 0.138
+    },
+    {
+     "jugador": "Ortu",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 4483,
+     "foulsCommitted": 1.32,
+     "foulsSuffered": 0.623,
+     "yellowCards": 0.207,
+     "totalShots": 0.73,
+     "shotsOnTarget": 0.242,
+     "totalGoals": 0.041,
+     "goalAssists": 0.103
+    }
+   ]
+  },
+  "Mallorca": {
+   "amenaza": [
+    {
+     "jugador": "Fuentes",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2897,
+     "foulsCommitted": 1.261,
+     "foulsSuffered": 1.316,
+     "yellowCards": 0.137,
+     "totalShots": 2.49,
+     "shotsOnTarget": 0.996,
+     "totalGoals": 0.414,
+     "goalAssists": 0.089
+    },
+    {
+     "jugador": "Álex Sala",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2897,
+     "foulsCommitted": 1.477,
+     "foulsSuffered": 1.407,
+     "yellowCards": 0.27,
+     "totalShots": 2.518,
+     "shotsOnTarget": 0.84,
+     "totalGoals": 0.145,
+     "goalAssists": 0.179
+    },
+    {
+     "jugador": "Josep Cerdà",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1607,
+     "foulsCommitted": 1.027,
+     "foulsSuffered": 2.23,
+     "yellowCards": 0.226,
+     "totalShots": 1.684,
+     "shotsOnTarget": 0.647,
+     "totalGoals": 0.332,
+     "goalAssists": 0.197
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Josep Cerdà",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1607,
+     "foulsCommitted": 1.027,
+     "foulsSuffered": 2.23,
+     "yellowCards": 0.226,
+     "totalShots": 1.684,
+     "shotsOnTarget": 0.647,
+     "totalGoals": 0.332,
+     "goalAssists": 0.197
+    },
+    {
+     "jugador": "Pablo Torre",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 992,
+     "foulsCommitted": 0.764,
+     "foulsSuffered": 1.852,
+     "yellowCards": 0.248,
+     "totalShots": 2.025,
+     "shotsOnTarget": 0.562,
+     "totalGoals": 0.195,
+     "goalAssists": 0.029
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Miguel Calatayud",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 801,
+     "foulsCommitted": 1.128,
+     "foulsSuffered": 0.88,
+     "yellowCards": 0.332,
+     "totalShots": 0.514,
+     "shotsOnTarget": 0.173,
+     "totalGoals": 0.013,
+     "goalAssists": 0.087
+    },
+    {
+     "jugador": "Álex Sala",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2897,
+     "foulsCommitted": 1.477,
+     "foulsSuffered": 1.407,
+     "yellowCards": 0.27,
+     "totalShots": 2.518,
+     "shotsOnTarget": 0.84,
+     "totalGoals": 0.145,
+     "goalAssists": 0.179
+    },
+    {
+     "jugador": "Antonio Raíllo",
+     "pos": "CD",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 1190,
+     "foulsCommitted": 0.925,
+     "foulsSuffered": 0.769,
+     "yellowCards": 0.252,
+     "totalShots": 0.823,
+     "shotsOnTarget": 0.081,
+     "totalGoals": 0.054,
+     "goalAssists": 0.012
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- goles_1a_parte: media 1.0 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 13.3 · ≥9: 88% · ≥11: 74% · ≥13: 55% · ≥15: 36% · ≥17: 21% · ≥19: 11%",
+  "- tiros_visitante: media 12.2 · ≥8: 88% · ≥10: 73% · ≥12: 54% · ≥14: 35% · ≥16: 20% · ≥18: 11%",
+  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%",
+  "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 36% · ≥6: 21%",
+  "- corners_local: media 5.1 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 16%",
+  "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 29% · ≥7: 18%",
+  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
+  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 5%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- tarjetas_total: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
+  "- faltas_total: media 26.1 · ≥22: 82% · ≥24: 69% · ≥26: 54% · ≥28: 38% · ≥30: 25% · ≥32: 15%",
+  "- posesion_local: media 51.6 · ≥41: 93% · ≥46: 79% · ≥51: 55% · ≥56: 30% · ≥61: 12% · ≥66: 3%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 35% · X 28% · 2 37%"
+ ],
+ "sanciones": {
+  "Albacete": {
+   "sancionados": [],
+   "apercibidos": [
+    {
+     "jugador": "Álex Rubio",
+     "amarillas": 4,
+     "titularidades": 0.5
+    }
+   ]
+  },
+  "Mallorca": {
+   "sancionados": [
+    {
+     "jugador": "Aboubaka Soumahoro",
+     "motivo": "roja (al menos 1 partido)",
+     "titularidades": 0.8,
+     "pos": "CD-L"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Adrián Liso",
+     "amarillas": 4,
+     "titularidades": 0.8
+    },
+    {
+     "jugador": "Miguel Calatayud",
+     "amarillas": 4,
+     "titularidades": 0.4
+    }
+   ]
+  }
+ },
+ "cara_a_cara": [
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
+ ],
+ "noticias": {
+  "Albacete": [
+   {
+    "fecha": "2026-12-07",
+    "titular": "Interceptados cuatro migrantes ocultos en los bajos del autobús del Albacete",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "Cuatro migrantes localizados en el autobús del Albacete durante el regreso desde Ceuta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "El Albacete suma, el Ceuta resta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "El Ceuta se fija en el Albacete para creer en el milagro",
+    "señales": []
+   }
+  ],
+  "Mallorca": [
+   {
+    "fecha": "2026-12-09",
+    "titular": "Resumen y gol del Andorra vs Mallorca, jornada 13 de LaLiga Hypermotion",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Andorra sale del descenso al superar a un Mallorca con 10 desde el minuto 12",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Aprobados y suspensos del Mallorca: Arnau Tenas, el único que se salva en una noche para olvidar en Andorra",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Mallorca pone a prueba la reacción del Andorra",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "La Segunda se pone hoy al día con el liderato en juego y el recuerdo a Demi",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "Valjent le da oxígeno al Mallorca de Luis García",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Albacete\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 76 % (muy bajo); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 5,6 (alto)\n### Mallorca\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 12,1 (medio)\n- **Defensa organizada**: tiros que concede 11,9 (bajo)\n- **Balón parado**: córners a favor 5,4 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Albacete ni de Mallorca (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Albacete ~50 %; tiros esperados Albacete 13,8 · Mallorca 11,7.\n- Marca primero el Albacete (48 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 40 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 37 % menos de peligro. El Mallorca aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Mallorca (45 %): Tendría mucho ganado (el Mallorca gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 37 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Albacete: corners_local: media 5,2 · ≥3: 84 % · ≥5: 56 % · ≥7: 29 % | tiros_local: media 13,8 · ≥11: 72 % · ≥13: 56 % · ≥15: 41 %\n- Mallorca: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 11,7 · ≥9: 74 % · ≥11: 57 % · ≥13: 39 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Albacete": [],
+   "Mallorca": [
+    {
+     "equipo": "Mallorca",
+     "jugador": "Aboubaka Soumahoro",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-10",
+     "fuente": "https://as.com/futbol/segunda/el-andorra-sale-del-descenso-gracias-a-hugo-lopez-y-a-soumahoro-f202612-n/",
+     "motivo": "Sancionado por roja directa"
+    }
+   ]
+  },
+  "prensa": {
+   "Albacete": [],
+   "Mallorca": []
+  }
+ }
+}

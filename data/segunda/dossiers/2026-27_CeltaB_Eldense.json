@@ -1,0 +1,1118 @@
+{
+ "partido": {
+  "id": "2026-27_CeltaB_Eldense",
+  "local": "Celta B",
+  "visitante": "Eldense",
+  "fecha": "2026-12-20",
+  "hora_uk": null,
+  "jornada": 19.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.3866341292423852,
+   0.2642430316702707,
+   0.3491228390873441
+  ],
+  "mas_2_5": 0.4924584838551708,
+  "ambos_marcan": 0.5571273042730741,
+  "corners_esperados": [
+   4.915978414688538,
+   4.956574672471733
+  ],
+  "tarjetas_esperadas": [
+   2.8700946041012263,
+   3.1831275589772274
+  ],
+  "faltas_esperadas_total": 27.81404673060485,
+  "tiros_esperados": [
+   12.5159711937931,
+   11.315824521501385
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.38421363546401904,
+   0.29398445231277154,
+   0.3218019122232095
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Celta B": [
+   "07/11 en Burgos 1-2 P",
+   "16/11 en Albacete 0-1 P",
+   "22/11 vs Valladolid 1-1 E",
+   "30/11 en Real Oviedo 2-2 E",
+   "06/12 vs Mallorca 0-1 P"
+  ],
+  "Eldense": [
+   "09/11 en Las Palmas 0-2 P",
+   "15/11 vs Sabadell 2-0 G",
+   "21/11 en Castellón 0-2 P",
+   "28/11 vs Girona 3-2 G",
+   "05/12 en Tenerife 1-1 E"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1359.3195228047348,
+   1399.75013600097
+  ],
+  "tendencia_elo_5": [
+   -33.867329885878235,
+   25.00568390034482
+  ],
+  "posicion": [
+   20.0,
+   15.0
+  ],
+  "puntos_por_partido": [
+   0.8823529411764706,
+   1.2352941176470589
+  ],
+  "goles_favor_10": [
+   1.4,
+   1.5
+  ],
+  "goles_contra_10": [
+   1.9,
+   1.5
+  ],
+  "tiros_puerta_10": [
+   5.1,
+   4.8
+  ],
+  "xg_5": [
+   1.318,
+   1.028
+  ],
+  "xg_contra_5": [
+   1.748,
+   1.004
+  ],
+  "eficacia_10": [
+   0.27450980392156865,
+   0.3125
+  ]
+ },
+ "motivacion": {
+  "Celta B": {
+   "puntos_sobre_ascenso_directo": -23.0,
+   "puntos_sobre_playoff": -14.0,
+   "puntos_sobre_descenso": -1.0,
+   "jornadas_restantes": 25.0
+  },
+  "Eldense": {
+   "puntos_sobre_ascenso_directo": -17.0,
+   "puntos_sobre_playoff": -8.0,
+   "puntos_sobre_descenso": 5.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Celta B": {
+   "dias_descanso": 8.041666666666666,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 1683.5381545079883
+  },
+  "Eldense": {
+   "dias_descanso": 6.0625,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 1.0,
+   "km_14_dias": 0.0
+  }
+ },
+ "viaje_visitante_km": 790.6719758249753,
+ "clima": {
+  "temperatura": 10.6,
+  "lluvia_mm": 0.6000000000000001,
+  "viento_kmh": 13.9
+ },
+ "estilo": {
+  "Celta B": {
+   "propio": {
+    "possessionPct": 48.509,
+    "totalPasses": 423.317,
+    "pass_acc": 0.842,
+    "totalTackles": 16.591,
+    "totalClearance": 25.944,
+    "foulsCommitted": 13.551,
+    "wonCorners": 4.016,
+    "totalShots": 11.148,
+    "offsides": 2.142,
+    "totalCrosses": 0.0,
+    "long_share": 0.0,
+    "interceptions": 0.0
+   },
+   "concede": {
+    "possessionPct": 51.491,
+    "totalPasses": 443.37,
+    "pass_acc": 0.831,
+    "totalTackles": 17.619,
+    "totalClearance": 15.03,
+    "foulsCommitted": 13.6,
+    "wonCorners": 6.47,
+    "totalShots": 14.249,
+    "offsides": 2.661,
+    "totalCrosses": 0.0,
+    "long_share": 0.0,
+    "interceptions": 0.0
+   }
+  },
+  "Eldense": {
+   "propio": {
+    "possessionPct": 55.645,
+    "totalPasses": 475.405,
+    "pass_acc": 0.839,
+    "totalCrosses": 0.001,
+    "long_share": 0.045,
+    "totalTackles": 14.114,
+    "totalClearance": 21.008,
+    "interceptions": 0.0,
+    "foulsCommitted": 13.634,
+    "wonCorners": 4.286,
+    "totalShots": 13.86,
+    "offsides": 2.083
+   },
+   "concede": {
+    "possessionPct": 44.355,
+    "totalPasses": 366.55,
+    "pass_acc": 0.799,
+    "totalCrosses": 0.001,
+    "long_share": 0.032,
+    "totalTackles": 15.87,
+    "totalClearance": 23.578,
+    "interceptions": 0.0,
+    "foulsCommitted": 12.417,
+    "wonCorners": 5.159,
+    "totalShots": 11.537,
+    "offsides": 1.732
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
+  "totalCrosses": null,
+  "long_share": null,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
+  "interceptions": null,
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
+ },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Celta B": [
+   {
+    "jugador": "Coke Carrillo",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 1359,
+    "foulsCommitted": 0.004,
+    "foulsSuffered": 0.126,
+    "yellowCards": 0.015,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
+   },
+   {
+    "jugador": "Alvaro Marin",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1173,
+    "foulsCommitted": 1.293,
+    "foulsSuffered": 1.566,
+    "yellowCards": 0.214,
+    "totalShots": 2.495,
+    "shotsOnTarget": 0.969,
+    "totalGoals": 0.516,
+    "goalAssists": 0.081
+   },
+   {
+    "jugador": "Adrià Capdevila",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1178,
+    "foulsCommitted": 1.667,
+    "foulsSuffered": 1.657,
+    "yellowCards": 0.416,
+    "totalShots": 0.682,
+    "shotsOnTarget": 0.249,
+    "totalGoals": 0.075,
+    "goalAssists": 0.025
+   },
+   {
+    "jugador": "Ángel Arcos",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1053,
+    "foulsCommitted": 1.076,
+    "foulsSuffered": 1.556,
+    "yellowCards": 0.135,
+    "totalShots": 1.823,
+    "shotsOnTarget": 0.64,
+    "totalGoals": 0.085,
+    "goalAssists": 0.028
+   },
+   {
+    "jugador": "Enrique Ribes",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1162,
+    "foulsCommitted": 0.684,
+    "foulsSuffered": 1.022,
+    "yellowCards": 0.311,
+    "totalShots": 0.398,
+    "shotsOnTarget": 0.083,
+    "totalGoals": 0.01,
+    "goalAssists": 0.058
+   },
+   {
+    "jugador": "Joel Lopez Salguero",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1037,
+    "foulsCommitted": 1.363,
+    "foulsSuffered": 0.951,
+    "yellowCards": 0.337,
+    "totalShots": 0.381,
+    "shotsOnTarget": 0.093,
+    "totalGoals": 0.011,
+    "goalAssists": 0.069
+   },
+   {
+    "jugador": "Frank Germain Jonathan Miller",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 899,
+    "foulsCommitted": 0.946,
+    "foulsSuffered": 1.778,
+    "yellowCards": 0.201,
+    "totalShots": 0.707,
+    "shotsOnTarget": 0.188,
+    "totalGoals": 0.035,
+    "goalAssists": 0.137
+   },
+   {
+    "jugador": "Anxo Rodríguez",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 930,
+    "foulsCommitted": 1.449,
+    "foulsSuffered": 0.636,
+    "yellowCards": 0.367,
+    "totalShots": 0.412,
+    "shotsOnTarget": 0.159,
+    "totalGoals": 0.012,
+    "goalAssists": 0.072
+   },
+   {
+    "jugador": "Aldrine Kibet",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 695,
+    "foulsCommitted": 1.867,
+    "foulsSuffered": 1.362,
+    "yellowCards": 0.079,
+    "totalShots": 1.839,
+    "shotsOnTarget": 0.867,
+    "totalGoals": 0.319,
+    "goalAssists": 0.187
+   },
+   {
+    "jugador": "Pablo Meixús",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 640,
+    "foulsCommitted": 1.642,
+    "foulsSuffered": 0.867,
+    "yellowCards": 0.258,
+    "totalShots": 1.152,
+    "shotsOnTarget": 0.469,
+    "totalGoals": 0.043,
+    "goalAssists": 0.038
+   },
+   {
+    "jugador": "Jan Oliveras",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 444,
+    "foulsCommitted": 1.542,
+    "foulsSuffered": 0.799,
+    "yellowCards": 0.222,
+    "totalShots": 0.637,
+    "shotsOnTarget": 0.192,
+    "totalGoals": 0.053,
+    "goalAssists": 0.046
+   }
+  ],
+  "Eldense": [
+   {
+    "jugador": "Ramon Vila",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 1429,
+    "foulsCommitted": 0.004,
+    "foulsSuffered": 0.197,
+    "yellowCards": 0.014,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.044
+   },
+   {
+    "jugador": "Floris Smand",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1289,
+    "foulsCommitted": 0.8,
+    "foulsSuffered": 0.492,
+    "yellowCards": 0.111,
+    "totalShots": 0.235,
+    "shotsOnTarget": 0.035,
+    "totalGoals": 0.009,
+    "goalAssists": 0.012
+   },
+   {
+    "jugador": "Justin Smith",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2305,
+    "foulsCommitted": 1.881,
+    "foulsSuffered": 1.403,
+    "yellowCards": 0.439,
+    "totalShots": 0.613,
+    "shotsOnTarget": 0.229,
+    "totalGoals": 0.046,
+    "goalAssists": 0.015
+   },
+   {
+    "jugador": "Marcos Bustillo",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 587,
+    "foulsCommitted": 1.916,
+    "foulsSuffered": 1.355,
+    "yellowCards": 0.188,
+    "totalShots": 0.711,
+    "shotsOnTarget": 0.165,
+    "totalGoals": 0.046,
+    "goalAssists": 0.116
+   },
+   {
+    "jugador": "Iker Ortega",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2909,
+    "foulsCommitted": 1.201,
+    "foulsSuffered": 0.872,
+    "yellowCards": 0.358,
+    "totalShots": 0.363,
+    "shotsOnTarget": 0.071,
+    "totalGoals": 0.005,
+    "goalAssists": 0.026
+   },
+   {
+    "jugador": "David Ruiz Montero",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 721,
+    "foulsCommitted": 1.199,
+    "foulsSuffered": 0.386,
+    "yellowCards": 0.227,
+    "totalShots": 1.198,
+    "shotsOnTarget": 0.332,
+    "totalGoals": 0.014,
+    "goalAssists": 0.017
+   },
+   {
+    "jugador": "Álex Serra",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1084,
+    "foulsCommitted": 1.355,
+    "foulsSuffered": 1.236,
+    "yellowCards": 0.337,
+    "totalShots": 0.373,
+    "shotsOnTarget": 0.091,
+    "totalGoals": 0.01,
+    "goalAssists": 0.013
+   },
+   {
+    "jugador": "Jordi Martín",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1863,
+    "foulsCommitted": 1.816,
+    "foulsSuffered": 1.156,
+    "yellowCards": 0.364,
+    "totalShots": 0.717,
+    "shotsOnTarget": 0.252,
+    "totalGoals": 0.06,
+    "goalAssists": 0.153
+   },
+   {
+    "jugador": "Pau Cabanes",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 370,
+    "foulsCommitted": 1.489,
+    "foulsSuffered": 1.509,
+    "yellowCards": 0.239,
+    "totalShots": 1.524,
+    "shotsOnTarget": 0.411,
+    "totalGoals": 0.058,
+    "goalAssists": 0.155
+   },
+   {
+    "jugador": "Aingeru Olabarrieta",
+    "pos": "RF",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 1581,
+    "foulsCommitted": 0.915,
+    "foulsSuffered": 1.744,
+    "yellowCards": 0.241,
+    "totalShots": 2.236,
+    "shotsOnTarget": 0.588,
+    "totalGoals": 0.163,
+    "goalAssists": 0.066
+   },
+   {
+    "jugador": "Fidel",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 2737,
+    "foulsCommitted": 0.906,
+    "foulsSuffered": 1.396,
+    "yellowCards": 0.235,
+    "totalShots": 1.425,
+    "shotsOnTarget": 0.488,
+    "totalGoals": 0.162,
+    "goalAssists": 0.174
+   }
+  ],
+  "formacion_habitual": {
+   "Celta B": "3-4-3",
+   "Eldense": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Ángel Arcos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1053,
+     "foulsCommitted": 1.076,
+     "foulsSuffered": 1.556,
+     "yellowCards": 0.135,
+     "totalShots": 1.823,
+     "shotsOnTarget": 0.64,
+     "totalGoals": 0.085,
+     "goalAssists": 0.028
+    },
+    {
+     "jugador": "Jan Oliveras",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 444,
+     "foulsCommitted": 1.542,
+     "foulsSuffered": 0.799,
+     "yellowCards": 0.222,
+     "totalShots": 0.637,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.053,
+     "goalAssists": 0.046
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Álex Serra",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1084,
+     "foulsCommitted": 1.355,
+     "foulsSuffered": 1.236,
+     "yellowCards": 0.337,
+     "totalShots": 0.373,
+     "shotsOnTarget": 0.091,
+     "totalGoals": 0.01,
+     "goalAssists": 0.013
+    },
+    {
+     "jugador": "Jordi Martín",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1863,
+     "foulsCommitted": 1.816,
+     "foulsSuffered": 1.156,
+     "yellowCards": 0.364,
+     "totalShots": 0.717,
+     "shotsOnTarget": 0.252,
+     "totalGoals": 0.06,
+     "goalAssists": 0.153
+    }
+   ],
+   "intensidad_faltas": 7.468,
+   "riesgo_tarjeta": 1.65
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Jordi Martín",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1863,
+     "foulsCommitted": 1.816,
+     "foulsSuffered": 1.156,
+     "yellowCards": 0.364,
+     "totalShots": 0.717,
+     "shotsOnTarget": 0.252,
+     "totalGoals": 0.06,
+     "goalAssists": 0.153
+    },
+    {
+     "jugador": "Aingeru Olabarrieta",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1581,
+     "foulsCommitted": 0.915,
+     "foulsSuffered": 1.744,
+     "yellowCards": 0.241,
+     "totalShots": 2.236,
+     "shotsOnTarget": 0.588,
+     "totalGoals": 0.163,
+     "goalAssists": 0.066
+    },
+    {
+     "jugador": "Fidel",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 2737,
+     "foulsCommitted": 0.906,
+     "foulsSuffered": 1.396,
+     "yellowCards": 0.235,
+     "totalShots": 1.425,
+     "shotsOnTarget": 0.488,
+     "totalGoals": 0.162,
+     "goalAssists": 0.174
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Ángel Arcos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1053,
+     "foulsCommitted": 1.076,
+     "foulsSuffered": 1.556,
+     "yellowCards": 0.135,
+     "totalShots": 1.823,
+     "shotsOnTarget": 0.64,
+     "totalGoals": 0.085,
+     "goalAssists": 0.028
+    },
+    {
+     "jugador": "Jan Oliveras",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 444,
+     "foulsCommitted": 1.542,
+     "foulsSuffered": 0.799,
+     "yellowCards": 0.222,
+     "totalShots": 0.637,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.053,
+     "goalAssists": 0.046
+    }
+   ],
+   "intensidad_faltas": 11.245,
+   "riesgo_tarjeta": 1.535
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Frank Germain Jonathan Miller",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 899,
+     "foulsCommitted": 0.946,
+     "foulsSuffered": 1.778,
+     "yellowCards": 0.201,
+     "totalShots": 0.707,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.035,
+     "goalAssists": 0.137
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "David Ruiz Montero",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 721,
+     "foulsCommitted": 1.199,
+     "foulsSuffered": 0.386,
+     "yellowCards": 0.227,
+     "totalShots": 1.198,
+     "shotsOnTarget": 0.332,
+     "totalGoals": 0.014,
+     "goalAssists": 0.017
+    },
+    {
+     "jugador": "Pau Cabanes",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 370,
+     "foulsCommitted": 1.489,
+     "foulsSuffered": 1.509,
+     "yellowCards": 0.239,
+     "totalShots": 1.524,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.058,
+     "goalAssists": 0.155
+    }
+   ],
+   "intensidad_faltas": 4.778,
+   "riesgo_tarjeta": 0.828
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Pau Cabanes",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 370,
+     "foulsCommitted": 1.489,
+     "foulsSuffered": 1.509,
+     "yellowCards": 0.239,
+     "totalShots": 1.524,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.058,
+     "goalAssists": 0.155
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Frank Germain Jonathan Miller",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 899,
+     "foulsCommitted": 0.946,
+     "foulsSuffered": 1.778,
+     "yellowCards": 0.201,
+     "totalShots": 0.707,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.035,
+     "goalAssists": 0.137
+    }
+   ],
+   "intensidad_faltas": 1.427,
+   "riesgo_tarjeta": 0.303
+  }
+ ],
+ "jugadores_clave": {
+  "Celta B": {
+   "amenaza": [
+    {
+     "jugador": "Alvaro Marin",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 1173,
+     "foulsCommitted": 1.293,
+     "foulsSuffered": 1.566,
+     "yellowCards": 0.214,
+     "totalShots": 2.495,
+     "shotsOnTarget": 0.969,
+     "totalGoals": 0.516,
+     "goalAssists": 0.081
+    },
+    {
+     "jugador": "Aldrine Kibet",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 695,
+     "foulsCommitted": 1.867,
+     "foulsSuffered": 1.362,
+     "yellowCards": 0.079,
+     "totalShots": 1.839,
+     "shotsOnTarget": 0.867,
+     "totalGoals": 0.319,
+     "goalAssists": 0.187
+    },
+    {
+     "jugador": "Ángel Arcos",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1053,
+     "foulsCommitted": 1.076,
+     "foulsSuffered": 1.556,
+     "yellowCards": 0.135,
+     "totalShots": 1.823,
+     "shotsOnTarget": 0.64,
+     "totalGoals": 0.085,
+     "goalAssists": 0.028
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Frank Germain Jonathan Miller",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 899,
+     "foulsCommitted": 0.946,
+     "foulsSuffered": 1.778,
+     "yellowCards": 0.201,
+     "totalShots": 0.707,
+     "shotsOnTarget": 0.188,
+     "totalGoals": 0.035,
+     "goalAssists": 0.137
+    },
+    {
+     "jugador": "Adrià Capdevila",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 1178,
+     "foulsCommitted": 1.667,
+     "foulsSuffered": 1.657,
+     "yellowCards": 0.416,
+     "totalShots": 0.682,
+     "shotsOnTarget": 0.249,
+     "totalGoals": 0.075,
+     "goalAssists": 0.025
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Adrià Capdevila",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 1178,
+     "foulsCommitted": 1.667,
+     "foulsSuffered": 1.657,
+     "yellowCards": 0.416,
+     "totalShots": 0.682,
+     "shotsOnTarget": 0.249,
+     "totalGoals": 0.075,
+     "goalAssists": 0.025
+    },
+    {
+     "jugador": "Anxo Rodríguez",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 930,
+     "foulsCommitted": 1.449,
+     "foulsSuffered": 0.636,
+     "yellowCards": 0.367,
+     "totalShots": 0.412,
+     "shotsOnTarget": 0.159,
+     "totalGoals": 0.012,
+     "goalAssists": 0.072
+    },
+    {
+     "jugador": "Joel Lopez Salguero",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 1037,
+     "foulsCommitted": 1.363,
+     "foulsSuffered": 0.951,
+     "yellowCards": 0.337,
+     "totalShots": 0.381,
+     "shotsOnTarget": 0.093,
+     "totalGoals": 0.011,
+     "goalAssists": 0.069
+    }
+   ]
+  },
+  "Eldense": {
+   "amenaza": [
+    {
+     "jugador": "Aingeru Olabarrieta",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1581,
+     "foulsCommitted": 0.915,
+     "foulsSuffered": 1.744,
+     "yellowCards": 0.241,
+     "totalShots": 2.236,
+     "shotsOnTarget": 0.588,
+     "totalGoals": 0.163,
+     "goalAssists": 0.066
+    },
+    {
+     "jugador": "Fidel",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 2737,
+     "foulsCommitted": 0.906,
+     "foulsSuffered": 1.396,
+     "yellowCards": 0.235,
+     "totalShots": 1.425,
+     "shotsOnTarget": 0.488,
+     "totalGoals": 0.162,
+     "goalAssists": 0.174
+    },
+    {
+     "jugador": "Pau Cabanes",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 370,
+     "foulsCommitted": 1.489,
+     "foulsSuffered": 1.509,
+     "yellowCards": 0.239,
+     "totalShots": 1.524,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.058,
+     "goalAssists": 0.155
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Aingeru Olabarrieta",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 1581,
+     "foulsCommitted": 0.915,
+     "foulsSuffered": 1.744,
+     "yellowCards": 0.241,
+     "totalShots": 2.236,
+     "shotsOnTarget": 0.588,
+     "totalGoals": 0.163,
+     "goalAssists": 0.066
+    },
+    {
+     "jugador": "Pau Cabanes",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 370,
+     "foulsCommitted": 1.489,
+     "foulsSuffered": 1.509,
+     "yellowCards": 0.239,
+     "totalShots": 1.524,
+     "shotsOnTarget": 0.411,
+     "totalGoals": 0.058,
+     "goalAssists": 0.155
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Justin Smith",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2305,
+     "foulsCommitted": 1.881,
+     "foulsSuffered": 1.403,
+     "yellowCards": 0.439,
+     "totalShots": 0.613,
+     "shotsOnTarget": 0.229,
+     "totalGoals": 0.046,
+     "goalAssists": 0.015
+    },
+    {
+     "jugador": "Jordi Martín",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1863,
+     "foulsCommitted": 1.816,
+     "foulsSuffered": 1.156,
+     "yellowCards": 0.364,
+     "totalShots": 0.717,
+     "shotsOnTarget": 0.252,
+     "totalGoals": 0.06,
+     "goalAssists": 0.153
+    },
+    {
+     "jugador": "Iker Ortega",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 2909,
+     "foulsCommitted": 1.201,
+     "foulsSuffered": 0.872,
+     "yellowCards": 0.358,
+     "totalShots": 0.363,
+     "shotsOnTarget": 0.071,
+     "totalGoals": 0.005,
+     "goalAssists": 0.026
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 12.5 · ≥8: 90% · ≥10: 76% · ≥12: 57% · ≥14: 38% · ≥16: 22% · ≥18: 11%",
+  "- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 66% · ≥11: 55% · ≥12: 45% · ≥13: 36% · ≥14: 27%",
+  "- tiros_puerta_local: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 16%",
+  "- tiros_puerta_visitante: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 62% · ≥5: 43% · ≥6: 27% · ≥7: 15%",
+  "- corners_local: media 4.9 · ≥2: 94% · ≥3: 85% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 24%",
+  "- corners_visitante: media 5.0 · ≥2: 94% · ≥3: 85% · ≥4: 70% · ≥5: 54% · ≥6: 38% · ≥7: 25%",
+  "- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 52% · ≥11: 40% · ≥12: 30%",
+  "- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 39% · ≥5: 22% · ≥6: 10%",
+  "- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
+  "- faltas_total: media 27.8 · ≥23: 84% · ≥25: 73% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%",
+  "- posesion_local: media 46.7 · ≥36: 93% · ≥41: 79% · ≥46: 56% · ≥51: 31% · ≥56: 12% · ≥61: 4%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 39% · X 26% · 2 35%"
+ ],
+ "sanciones": {
+  "Celta B": {
+   "sancionados": [
+    {
+     "jugador": "Óscar Marcos",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 1.0,
+     "pos": "CF-L"
+    }
+   ],
+   "apercibidos": []
+  },
+  "Eldense": {
+   "sancionados": [],
+   "apercibidos": []
+  }
+ },
+ "cara_a_cara": [
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
+ ],
+ "noticias": {
+  "Celta B": [],
+  "Eldense": [
+   {
+    "fecha": "2026-12-06",
+    "titular": "El árbitro denuncia el lanzamiento de una botella en el Tenerife - Eldense",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-05",
+    "titular": "1-1: Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-05",
+    "titular": "Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "Tenerife y Eldense, toma dos",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n### Eldense\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 11,5 (bajo)\n- **Balón parado**: córners a favor 4,6 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Celta B ni de Eldense (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Celta B ~47 %; tiros esperados Celta B 12,6 · Eldense 12,2.\n- Marca primero el Celta B (48 %): Tendría mucho ganado (el Celta B gana 6 de cada 10 veces), pero el Eldense empata o remonta en el 37 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 21 % menos de peligro.\n- Marca primero el Eldense (46 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Celta B empata o remonta en el 43 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 35 % menos de peligro. El Celta B aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Celta B: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 12,6 · ≥10: 72 % · ≥12: 55 % · ≥14: 39 %\n- Eldense: corners_visitante: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 12,2 · ≥10: 69 % · ≥12: 52 % · ≥14: 36 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Celta B": [
+    {
+     "equipo": "Celta B",
+     "jugador": "Óscar Marcos",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-07",
+     "fuente": "https://metropolitano.gal/celta-de-vigo/el-uno-a-uno-del-celta-fortuna-ante-el-rcd-mallorca-derrota-y-puestos-de-descenso/",
+     "motivo": "Sancionado por acumulación de amarillas"
+    }
+   ],
+   "Eldense": []
+  },
+  "prensa": {
+   "Celta B": [],
+   "Eldense": []
+  }
+ }
+}

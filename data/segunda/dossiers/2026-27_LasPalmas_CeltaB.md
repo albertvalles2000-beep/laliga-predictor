@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 63% / 20% / 17% · solo modelo (sin cuotas): 64% / 19% / 17%
 - +2,5: 61% · ambos marcan: 58%
-- Córners esperados [4.888839529319592, 4.614250617047771] · tarjetas [2.1122845087147253, 3.102929009869168] · faltas totales 26.79937598856488 · tiros [13.989010276249141, 11.125212136130065]
+- Córners esperados [4.888839529319592, 4.614250617047771] · tarjetas [2.1122845087147253, 3.102929009869168] · faltas totales 26.751531582453058 · tiros [13.989010276249141, 11.125212136130065]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -87,7 +87,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%
 - tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%
 - tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%
-- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 43% · ≥30: 29% · ≥32: 18%
+- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%
 - posesion_local: media 52.3 · ≥42: 92% · ≥47: 78% · ≥52: 54% · ≥57: 29% · ≥62: 11% · ≥67: 3%
 - ambos_marcan: 58%
 - resultado: 1 63% · X 20% · 2 17%

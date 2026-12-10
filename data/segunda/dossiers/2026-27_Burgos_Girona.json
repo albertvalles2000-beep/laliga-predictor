@@ -1,0 +1,1229 @@
+{
+ "partido": {
+  "id": "2026-27_Burgos_Girona",
+  "local": "Burgos",
+  "visitante": "Girona",
+  "fecha": "2026-12-19",
+  "hora_uk": "17:30",
+  "jornada": 19.0,
+  "estadio": null,
+  "arbitro": null,
+  "arbitro_tarjetas_partido": null,
+  "arbitro_faltas_partido": null,
+  "arbitro_victorias_local": null,
+  "arbitro_partidos": 0.0,
+  "derbi": false
+ },
+ "modelo": {
+  "1X2": [
+   0.4305197065642859,
+   0.25486428683438517,
+   0.3146160066013289
+  ],
+  "mas_2_5": 0.5243323736295197,
+  "ambos_marcan": 0.5777323028278903,
+  "corners_esperados": [
+   5.263119296114118,
+   4.15027301794561
+  ],
+  "tarjetas_esperadas": [
+   2.8442963267700323,
+   2.8958677586150126
+  ],
+  "faltas_esperadas_total": 27.07247553119302,
+  "tiros_esperados": [
+   14.960371389484353,
+   11.766371539395246
+  ],
+  "solo_modelo_1X2_sin_cuotas": [
+   0.4149983868525613,
+   0.269036381324456,
+   0.31596523182298275
+  ]
+ },
+ "mercado": {
+  "cuotas_1X2": [
+   null,
+   null,
+   null
+  ],
+  "cuota_mas_2_5": null,
+  "linea_handicap_asiatico": null,
+  "movimiento": null
+ },
+ "forma": {
+  "Burgos": [
+   "07/11 vs Celta B 2-1 G",
+   "13/11 en Leganés 1-3 P",
+   "22/11 vs Albacete 1-0 G",
+   "28/11 en Eibar 0-3 P",
+   "07/12 vs Cádiz 4-3 G"
+  ],
+  "Girona": [
+   "08/11 vs Almería 0-1 P",
+   "14/11 en Real Oviedo 2-1 G",
+   "22/11 vs Eibar 2-1 G",
+   "28/11 en Eldense 2-3 P",
+   "06/12 vs Valladolid 2-0 G"
+  ]
+ },
+ "nivel": {
+  "elo": [
+   1502.568497575132,
+   1504.6739378924842
+  ],
+  "tendencia_elo_5": [
+   -26.47013857253455,
+   10.392089028621285
+  ],
+  "posicion": [
+   5.0,
+   4.0
+  ],
+  "puntos_por_partido": [
+   1.7647058823529411,
+   1.7647058823529411
+  ],
+  "goles_favor_10": [
+   1.4,
+   1.6
+  ],
+  "goles_contra_10": [
+   1.6,
+   0.9
+  ],
+  "tiros_puerta_10": [
+   5.1,
+   4.0
+  ],
+  "xg_5": [
+   1.6039999999999999,
+   1.29
+  ],
+  "xg_contra_5": [
+   1.48,
+   1.386
+  ],
+  "eficacia_10": [
+   0.27450980392156865,
+   0.4
+  ]
+ },
+ "motivacion": {
+  "Burgos": {
+   "puntos_sobre_ascenso_directo": -8.0,
+   "puntos_sobre_playoff": 1.0,
+   "puntos_sobre_descenso": 14.0,
+   "jornadas_restantes": 25.0
+  },
+  "Girona": {
+   "puntos_sobre_ascenso_directo": -8.0,
+   "puntos_sobre_playoff": 1.0,
+   "puntos_sobre_descenso": 14.0,
+   "jornadas_restantes": 25.0
+  }
+ },
+ "calendario": {
+  "Burgos": {
+   "dias_descanso": 6.0,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 2.0,
+   "km_14_dias": 615.8112555174405
+  },
+  "Girona": {
+   "dias_descanso": 2.9791666666666665,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 3.0,
+   "km_14_dias": 766.4039650041685
+  }
+ },
+ "viaje_visitante_km": 539.2933920402269,
+ "clima": {
+  "temperatura": 8.0,
+  "lluvia_mm": 0.30000000000000004,
+  "viento_kmh": 24.1
+ },
+ "estilo": {
+  "Burgos": {
+   "propio": {
+    "possessionPct": 46.329,
+    "totalPasses": 379.477,
+    "pass_acc": 0.774,
+    "totalCrosses": 0.0,
+    "long_share": 0.026,
+    "totalTackles": 19.724,
+    "totalClearance": 21.123,
+    "interceptions": 0.0,
+    "foulsCommitted": 14.629,
+    "wonCorners": 5.713,
+    "totalShots": 14.547,
+    "offsides": 2.509
+   },
+   "concede": {
+    "possessionPct": 53.671,
+    "totalPasses": 451.471,
+    "pass_acc": 0.825,
+    "totalCrosses": 0.0,
+    "long_share": 0.027,
+    "totalTackles": 14.668,
+    "totalClearance": 26.28,
+    "interceptions": 0.0,
+    "foulsCommitted": 12.097,
+    "wonCorners": 4.413,
+    "totalShots": 13.298,
+    "offsides": 1.352
+   }
+  },
+  "Girona": {
+   "propio": {
+    "possessionPct": 47.845,
+    "totalPasses": 412.431,
+    "pass_acc": 0.838,
+    "totalCrosses": 4.773,
+    "long_share": 0.018,
+    "totalTackles": 15.894,
+    "totalClearance": 21.98,
+    "interceptions": 1.903,
+    "foulsCommitted": 12.586,
+    "wonCorners": 4.645,
+    "totalShots": 13.45,
+    "offsides": 1.477
+   },
+   "concede": {
+    "possessionPct": 52.155,
+    "totalPasses": 455.133,
+    "pass_acc": 0.851,
+    "totalCrosses": 3.377,
+    "long_share": 0.036,
+    "totalTackles": 13.237,
+    "totalClearance": 19.999,
+    "interceptions": 2.016,
+    "foulsCommitted": 15.614,
+    "wonCorners": 5.456,
+    "totalShots": 14.278,
+    "offsides": 2.043
+   }
+  }
+ },
+ "estilo_media_liga": {
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
+  "totalCrosses": null,
+  "long_share": null,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
+  "interceptions": null,
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
+ },
+ "estilo_sin_dato": [
+  "interceptions",
+  "long_share",
+  "totalCrosses"
+ ],
+ "once": {
+  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "Burgos": [
+   {
+    "jugador": "Ander Cantero",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 5519,
+    "foulsCommitted": 0.001,
+    "foulsSuffered": 0.078,
+    "yellowCards": 0.013,
+    "totalShots": 0.005,
+    "shotsOnTarget": 0.005,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "Curro",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 4755,
+    "foulsCommitted": 1.241,
+    "foulsSuffered": 1.491,
+    "yellowCards": 0.2,
+    "totalShots": 1.489,
+    "shotsOnTarget": 0.65,
+    "totalGoals": 0.243,
+    "goalAssists": 0.118
+   },
+   {
+    "jugador": "Unai Vencedor",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3157,
+    "foulsCommitted": 1.671,
+    "foulsSuffered": 1.422,
+    "yellowCards": 0.189,
+    "totalShots": 0.618,
+    "shotsOnTarget": 0.129,
+    "totalGoals": 0.028,
+    "goalAssists": 0.073
+   },
+   {
+    "jugador": "Javi Llabrés",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 2047,
+    "foulsCommitted": 1.094,
+    "foulsSuffered": 0.626,
+    "yellowCards": 0.156,
+    "totalShots": 2.037,
+    "shotsOnTarget": 0.655,
+    "totalGoals": 0.141,
+    "goalAssists": 0.181
+   },
+   {
+    "jugador": "Álex Lizancos",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 2795,
+    "foulsCommitted": 1.262,
+    "foulsSuffered": 1.681,
+    "yellowCards": 0.23,
+    "totalShots": 0.993,
+    "shotsOnTarget": 0.236,
+    "totalGoals": 0.027,
+    "goalAssists": 0.079
+   },
+   {
+    "jugador": "Alex Fores",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2783,
+    "foulsCommitted": 0.787,
+    "foulsSuffered": 1.013,
+    "yellowCards": 0.097,
+    "totalShots": 2.887,
+    "shotsOnTarget": 1.221,
+    "totalGoals": 0.472,
+    "goalAssists": 0.106
+   },
+   {
+    "jugador": "Gregorio Sierra",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4950,
+    "foulsCommitted": 1.252,
+    "foulsSuffered": 0.69,
+    "yellowCards": 0.296,
+    "totalShots": 0.429,
+    "shotsOnTarget": 0.095,
+    "totalGoals": 0.036,
+    "goalAssists": 0.011
+   },
+   {
+    "jugador": "Alberto Dadie",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 2775,
+    "foulsCommitted": 1.869,
+    "foulsSuffered": 1.055,
+    "yellowCards": 0.288,
+    "totalShots": 1.244,
+    "shotsOnTarget": 0.374,
+    "totalGoals": 0.066,
+    "goalAssists": 0.088
+   },
+   {
+    "jugador": "Pablo Galdames",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 898,
+    "foulsCommitted": 1.795,
+    "foulsSuffered": 1.067,
+    "yellowCards": 0.422,
+    "totalShots": 1.366,
+    "shotsOnTarget": 0.313,
+    "totalGoals": 0.102,
+    "goalAssists": 0.031
+   },
+   {
+    "jugador": "Brais Martínez",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 2475,
+    "foulsCommitted": 0.912,
+    "foulsSuffered": 0.828,
+    "yellowCards": 0.145,
+    "totalShots": 0.321,
+    "shotsOnTarget": 0.079,
+    "totalGoals": 0.005,
+    "goalAssists": 0.007
+   },
+   {
+    "jugador": "Ignasi Vilarrasa",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 4153,
+    "foulsCommitted": 0.749,
+    "foulsSuffered": 0.592,
+    "yellowCards": 0.07,
+    "totalShots": 0.896,
+    "shotsOnTarget": 0.221,
+    "totalGoals": 0.041,
+    "goalAssists": 0.13
+   }
+  ],
+  "Girona": [
+   {
+    "jugador": "Paulo Gazzaniga",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 1320,
+    "foulsCommitted": 0.004,
+    "foulsSuffered": 0.17,
+    "yellowCards": 0.015,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.042
+   },
+   {
+    "jugador": "Fran Beltrán",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1146,
+    "foulsCommitted": 0.644,
+    "foulsSuffered": 1.206,
+    "yellowCards": 0.217,
+    "totalShots": 0.969,
+    "shotsOnTarget": 0.301,
+    "totalGoals": 0.076,
+    "goalAssists": 0.072
+   },
+   {
+    "jugador": "Álex Moreno",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 1273,
+    "foulsCommitted": 1.037,
+    "foulsSuffered": 1.391,
+    "yellowCards": 0.292,
+    "totalShots": 0.788,
+    "shotsOnTarget": 0.254,
+    "totalGoals": 0.061,
+    "goalAssists": 0.102
+   },
+   {
+    "jugador": "Izan González",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1953,
+    "foulsCommitted": 1.534,
+    "foulsSuffered": 2.117,
+    "yellowCards": 0.361,
+    "totalShots": 0.857,
+    "shotsOnTarget": 0.35,
+    "totalGoals": 0.074,
+    "goalAssists": 0.041
+   },
+   {
+    "jugador": "David López",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 966,
+    "foulsCommitted": 0.582,
+    "foulsSuffered": 0.681,
+    "yellowCards": 0.128,
+    "totalShots": 0.531,
+    "shotsOnTarget": 0.159,
+    "totalGoals": 0.011,
+    "goalAssists": 0.014
+   },
+   {
+    "jugador": "Vladyslav Vanat",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 792,
+    "foulsCommitted": 0.977,
+    "foulsSuffered": 1.22,
+    "yellowCards": 0.138,
+    "totalShots": 2.266,
+    "shotsOnTarget": 1.018,
+    "totalGoals": 0.57,
+    "goalAssists": 0.172
+   },
+   {
+    "jugador": "Mateu Morey",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 648,
+    "foulsCommitted": 1.39,
+    "foulsSuffered": 1.2,
+    "yellowCards": 0.334,
+    "totalShots": 0.37,
+    "shotsOnTarget": 0.056,
+    "totalGoals": 0.015,
+    "goalAssists": 0.093
+   },
+   {
+    "jugador": "Alejandro Francés",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4577,
+    "foulsCommitted": 0.889,
+    "foulsSuffered": 1.06,
+    "yellowCards": 0.174,
+    "totalShots": 0.628,
+    "shotsOnTarget": 0.168,
+    "totalGoals": 0.04,
+    "goalAssists": 0.027
+   },
+   {
+    "jugador": "Carles Pérez",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 943,
+    "foulsCommitted": 1.921,
+    "foulsSuffered": 1.661,
+    "yellowCards": 0.199,
+    "totalShots": 1.798,
+    "shotsOnTarget": 0.59,
+    "totalGoals": 0.201,
+    "goalAssists": 0.085
+   },
+   {
+    "jugador": "Unai Hernandez",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 426,
+    "foulsCommitted": 1.616,
+    "foulsSuffered": 2.221,
+    "yellowCards": 0.201,
+    "totalShots": 2.582,
+    "shotsOnTarget": 0.791,
+    "totalGoals": 0.33,
+    "goalAssists": 0.155
+   },
+   {
+    "jugador": "Yáser Asprilla",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 663,
+    "foulsCommitted": 1.111,
+    "foulsSuffered": 1.644,
+    "yellowCards": 0.239,
+    "totalShots": 2.791,
+    "shotsOnTarget": 1.023,
+    "totalGoals": 0.454,
+    "goalAssists": 0.204
+   }
+  ],
+  "formacion_habitual": {
+   "Burgos": "4-4-2",
+   "Girona": "4-4-2"
+  }
+ },
+ "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Izan González",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 2.117,
+     "yellowCards": 0.361,
+     "totalShots": 0.857,
+     "shotsOnTarget": 0.35,
+     "totalGoals": 0.074,
+     "goalAssists": 0.041
+    },
+    {
+     "jugador": "Unai Hernandez",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 426,
+     "foulsCommitted": 1.616,
+     "foulsSuffered": 2.221,
+     "yellowCards": 0.201,
+     "totalShots": 2.582,
+     "shotsOnTarget": 0.791,
+     "totalGoals": 0.33,
+     "goalAssists": 0.155
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Álex Lizancos",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2795,
+     "foulsCommitted": 1.262,
+     "foulsSuffered": 1.681,
+     "yellowCards": 0.23,
+     "totalShots": 0.993,
+     "shotsOnTarget": 0.236,
+     "totalGoals": 0.027,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Alberto Dadie",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2775,
+     "foulsCommitted": 1.869,
+     "foulsSuffered": 1.055,
+     "yellowCards": 0.288,
+     "totalShots": 1.244,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.066,
+     "goalAssists": 0.088
+    }
+   ],
+   "intensidad_faltas": 13.581,
+   "riesgo_tarjeta": 2.249
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Fran Beltrán",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1146,
+     "foulsCommitted": 0.644,
+     "foulsSuffered": 1.206,
+     "yellowCards": 0.217,
+     "totalShots": 0.969,
+     "shotsOnTarget": 0.301,
+     "totalGoals": 0.076,
+     "goalAssists": 0.072
+    },
+    {
+     "jugador": "Carles Pérez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 943,
+     "foulsCommitted": 1.921,
+     "foulsSuffered": 1.661,
+     "yellowCards": 0.199,
+     "totalShots": 1.798,
+     "shotsOnTarget": 0.59,
+     "totalGoals": 0.201,
+     "goalAssists": 0.085
+    },
+    {
+     "jugador": "Yáser Asprilla",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 663,
+     "foulsCommitted": 1.111,
+     "foulsSuffered": 1.644,
+     "yellowCards": 0.239,
+     "totalShots": 2.791,
+     "shotsOnTarget": 1.023,
+     "totalGoals": 0.454,
+     "goalAssists": 0.204
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Llabrés",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2047,
+     "foulsCommitted": 1.094,
+     "foulsSuffered": 0.626,
+     "yellowCards": 0.156,
+     "totalShots": 2.037,
+     "shotsOnTarget": 0.655,
+     "totalGoals": 0.141,
+     "goalAssists": 0.181
+    },
+    {
+     "jugador": "Brais Martínez",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2475,
+     "foulsCommitted": 0.912,
+     "foulsSuffered": 0.828,
+     "yellowCards": 0.145,
+     "totalShots": 0.321,
+     "shotsOnTarget": 0.079,
+     "totalGoals": 0.005,
+     "goalAssists": 0.007
+    },
+    {
+     "jugador": "Ignasi Vilarrasa",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 4153,
+     "foulsCommitted": 0.749,
+     "foulsSuffered": 0.592,
+     "yellowCards": 0.07,
+     "totalShots": 0.896,
+     "shotsOnTarget": 0.221,
+     "totalGoals": 0.041,
+     "goalAssists": 0.13
+    }
+   ],
+   "intensidad_faltas": 12.424,
+   "riesgo_tarjeta": 1.678
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Alberto Dadie",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2775,
+     "foulsCommitted": 1.869,
+     "foulsSuffered": 1.055,
+     "yellowCards": 0.288,
+     "totalShots": 1.244,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.066,
+     "goalAssists": 0.088
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Álex Moreno",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1273,
+     "foulsCommitted": 1.037,
+     "foulsSuffered": 1.391,
+     "yellowCards": 0.292,
+     "totalShots": 0.788,
+     "shotsOnTarget": 0.254,
+     "totalGoals": 0.061,
+     "goalAssists": 0.102
+    },
+    {
+     "jugador": "Izan González",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 2.117,
+     "yellowCards": 0.361,
+     "totalShots": 0.857,
+     "shotsOnTarget": 0.35,
+     "totalGoals": 0.074,
+     "goalAssists": 0.041
+    }
+   ],
+   "intensidad_faltas": 2.712,
+   "riesgo_tarjeta": 0.689
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Javi Llabrés",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2047,
+     "foulsCommitted": 1.094,
+     "foulsSuffered": 0.626,
+     "yellowCards": 0.156,
+     "totalShots": 2.037,
+     "shotsOnTarget": 0.655,
+     "totalGoals": 0.141,
+     "goalAssists": 0.181
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Fran Beltrán",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1146,
+     "foulsCommitted": 0.644,
+     "foulsSuffered": 1.206,
+     "yellowCards": 0.217,
+     "totalShots": 0.969,
+     "shotsOnTarget": 0.301,
+     "totalGoals": 0.076,
+     "goalAssists": 0.072
+    },
+    {
+     "jugador": "Mateu Morey",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 648,
+     "foulsCommitted": 1.39,
+     "foulsSuffered": 1.2,
+     "yellowCards": 0.334,
+     "totalShots": 0.37,
+     "shotsOnTarget": 0.056,
+     "totalGoals": 0.015,
+     "goalAssists": 0.093
+    },
+    {
+     "jugador": "Carles Pérez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 943,
+     "foulsCommitted": 1.921,
+     "foulsSuffered": 1.661,
+     "yellowCards": 0.199,
+     "totalShots": 1.798,
+     "shotsOnTarget": 0.59,
+     "totalGoals": 0.201,
+     "goalAssists": 0.085
+    }
+   ],
+   "intensidad_faltas": 2.475,
+   "riesgo_tarjeta": 0.47
+  }
+ ],
+ "jugadores_clave": {
+  "Burgos": {
+   "amenaza": [
+    {
+     "jugador": "Alex Fores",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2783,
+     "foulsCommitted": 0.787,
+     "foulsSuffered": 1.013,
+     "yellowCards": 0.097,
+     "totalShots": 2.887,
+     "shotsOnTarget": 1.221,
+     "totalGoals": 0.472,
+     "goalAssists": 0.106
+    },
+    {
+     "jugador": "Javi Llabrés",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2047,
+     "foulsCommitted": 1.094,
+     "foulsSuffered": 0.626,
+     "yellowCards": 0.156,
+     "totalShots": 2.037,
+     "shotsOnTarget": 0.655,
+     "totalGoals": 0.141,
+     "goalAssists": 0.181
+    },
+    {
+     "jugador": "Curro",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4755,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 1.491,
+     "yellowCards": 0.2,
+     "totalShots": 1.489,
+     "shotsOnTarget": 0.65,
+     "totalGoals": 0.243,
+     "goalAssists": 0.118
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Álex Lizancos",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2795,
+     "foulsCommitted": 1.262,
+     "foulsSuffered": 1.681,
+     "yellowCards": 0.23,
+     "totalShots": 0.993,
+     "shotsOnTarget": 0.236,
+     "totalGoals": 0.027,
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Curro",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4755,
+     "foulsCommitted": 1.241,
+     "foulsSuffered": 1.491,
+     "yellowCards": 0.2,
+     "totalShots": 1.489,
+     "shotsOnTarget": 0.65,
+     "totalGoals": 0.243,
+     "goalAssists": 0.118
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Pablo Galdames",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 898,
+     "foulsCommitted": 1.795,
+     "foulsSuffered": 1.067,
+     "yellowCards": 0.422,
+     "totalShots": 1.366,
+     "shotsOnTarget": 0.313,
+     "totalGoals": 0.102,
+     "goalAssists": 0.031
+    },
+    {
+     "jugador": "Gregorio Sierra",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 4950,
+     "foulsCommitted": 1.252,
+     "foulsSuffered": 0.69,
+     "yellowCards": 0.296,
+     "totalShots": 0.429,
+     "shotsOnTarget": 0.095,
+     "totalGoals": 0.036,
+     "goalAssists": 0.011
+    },
+    {
+     "jugador": "Alberto Dadie",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2775,
+     "foulsCommitted": 1.869,
+     "foulsSuffered": 1.055,
+     "yellowCards": 0.288,
+     "totalShots": 1.244,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.066,
+     "goalAssists": 0.088
+    }
+   ]
+  },
+  "Girona": {
+   "amenaza": [
+    {
+     "jugador": "Yáser Asprilla",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 663,
+     "foulsCommitted": 1.111,
+     "foulsSuffered": 1.644,
+     "yellowCards": 0.239,
+     "totalShots": 2.791,
+     "shotsOnTarget": 1.023,
+     "totalGoals": 0.454,
+     "goalAssists": 0.204
+    },
+    {
+     "jugador": "Vladyslav Vanat",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 792,
+     "foulsCommitted": 0.977,
+     "foulsSuffered": 1.22,
+     "yellowCards": 0.138,
+     "totalShots": 2.266,
+     "shotsOnTarget": 1.018,
+     "totalGoals": 0.57,
+     "goalAssists": 0.172
+    },
+    {
+     "jugador": "Unai Hernandez",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 426,
+     "foulsCommitted": 1.616,
+     "foulsSuffered": 2.221,
+     "yellowCards": 0.201,
+     "totalShots": 2.582,
+     "shotsOnTarget": 0.791,
+     "totalGoals": 0.33,
+     "goalAssists": 0.155
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Unai Hernandez",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 426,
+     "foulsCommitted": 1.616,
+     "foulsSuffered": 2.221,
+     "yellowCards": 0.201,
+     "totalShots": 2.582,
+     "shotsOnTarget": 0.791,
+     "totalGoals": 0.33,
+     "goalAssists": 0.155
+    },
+    {
+     "jugador": "Izan González",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 2.117,
+     "yellowCards": 0.361,
+     "totalShots": 0.857,
+     "shotsOnTarget": 0.35,
+     "totalGoals": 0.074,
+     "goalAssists": 0.041
+    }
+   ],
+   "candidatos_tarjeta": [
+    {
+     "jugador": "Izan González",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 2.117,
+     "yellowCards": 0.361,
+     "totalShots": 0.857,
+     "shotsOnTarget": 0.35,
+     "totalGoals": 0.074,
+     "goalAssists": 0.041
+    },
+    {
+     "jugador": "Mateu Morey",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 648,
+     "foulsCommitted": 1.39,
+     "foulsSuffered": 1.2,
+     "yellowCards": 0.334,
+     "totalShots": 0.37,
+     "shotsOnTarget": 0.056,
+     "totalGoals": 0.015,
+     "goalAssists": 0.093
+    },
+    {
+     "jugador": "Álex Moreno",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1273,
+     "foulsCommitted": 1.037,
+     "foulsSuffered": 1.391,
+     "yellowCards": 0.292,
+     "totalShots": 0.788,
+     "shotsOnTarget": 0.254,
+     "totalGoals": 0.061,
+     "goalAssists": 0.102
+    }
+   ]
+  }
+ },
+ "prob_modelo": [
+  "- goles_local: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.0 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 43% · ≥18: 27% · ≥20: 16%",
+  "- tiros_visitante: media 11.8 · ≥9: 78% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 40% · ≥14: 31%",
+  "- tiros_puerta_local: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
+  "- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 25% · ≥6: 13%",
+  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
+  "- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 40% · ≥6: 25% · ≥7: 14%",
+  "- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%",
+  "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- tarjetas_total: media 5.7 · ≥3: 93% · ≥4: 82% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
+  "- faltas_total: media 27.1 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%",
+  "- posesion_local: media 48.2 · ≥38: 92% · ≥43: 77% · ≥48: 54% · ≥53: 29% · ≥58: 11% · ≥63: 3%",
+  "- ambos_marcan: 58%",
+  "- resultado: 1 43% · X 25% · 2 31%"
+ ],
+ "sanciones": {
+  "Burgos": {
+   "sancionados": [
+    {
+     "jugador": "Oier Luengo",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 1.0,
+     "pos": "CD-R"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Alberto Dadie",
+     "amarillas": 4,
+     "titularidades": 0.7
+    },
+    {
+     "jugador": "Pablo Galdames",
+     "amarillas": 4,
+     "titularidades": 0.7
+    },
+    {
+     "jugador": "José Gragera",
+     "amarillas": 4,
+     "titularidades": 0.4
+    }
+   ]
+  },
+  "Girona": {
+   "sancionados": [],
+   "apercibidos": []
+  }
+ },
+ "cara_a_cara": [
+  "2021-12-17 Girona 3-1 Burgos",
+  "2022-05-29 Burgos 0-0 Girona",
+  "(solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)"
+ ],
+ "noticias": {
+  "Burgos": [
+   {
+    "fecha": "2026-12-07",
+    "titular": "Un Burgos en crisis prueba la recuperación gaditana",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "4-3: El Burgos firma una remontada de locura ante el Cádiz",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-04",
+    "titular": "El Real Ávila tumba al Getafe y el Zaragoza le endosa una manita al Burgos en la Copa",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-03",
+    "titular": "5-0: El Zaragoza arrolla al Burgos",
+    "señales": []
+   }
+  ],
+  "Girona": [
+   {
+    "fecha": "2026-12-09",
+    "titular": "Van de Beek estará de baja entre cuatro y seis semanas",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Un Girona de doble cara",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "Holmes Jr. y Mayans: los dos niños del Reus que hoy son el cerrojo de España",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "El Girona vence al Valladolid en un partido sólido",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "2-0: El Girona vence al Valladolid en un partido sólido",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-06",
+    "titular": "Asprilla dibuja y Van de Beek y Portu colorean el triunfo del Girona",
+    "señales": []
+   }
+  ]
+ },
+ "lecciones_cuaderno": [
+  "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
+ ],
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Burgos\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,5 (medio)\n- **Balón parado**: córners a favor 4,9 (medio)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,2 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,0 · Girona 12,2.\n- Marca primero el Burgos (55 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Girona empata o remonta en el 35 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero el Girona (40 %): Ni así está hecho: el Burgos empata o remonta casi la mitad de las veces (47 %). Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Burgos: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 15,0 · ≥12: 72 % · ≥14: 57 % · ≥16: 43 %\n- Girona: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 %",
+ "convocatoria": {
+  "oficial": {},
+  "registradas": {
+   "Burgos": [],
+   "Girona": [
+    {
+     "equipo": "Girona",
+     "jugador": "Donny van de Beek",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+     "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas"
+    },
+    {
+     "equipo": "Girona",
+     "jugador": "Mauro Furtado",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+     "motivo": "Lesionado; baja para el resto de la temporada"
+    },
+    {
+     "equipo": "Girona",
+     "jugador": "Jastin García",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+     "motivo": "Lesionado"
+    }
+   ]
+  },
+  "prensa": {
+   "Burgos": [],
+   "Girona": []
+  }
+ }
+}

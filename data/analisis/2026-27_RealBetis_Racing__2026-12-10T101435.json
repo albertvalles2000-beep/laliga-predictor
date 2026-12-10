@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Betis tendrá algo más de balón y rematará mucho más, unas 20 veces por 12 del Racing. Su peligro saldrá sobre todo de los córners y del balón parado, justo donde más sufre un Racing que llega sin sus dos laterales derechos. El Racing también tiene gol, así que el partido apunta a marcador alto. Si se adelanta el Betis, lo normal es que lo cierre; si golpea primero el Racing, le espera un asedio largo.\n\n## La actualidad\nEl Betis juega su tercer partido en siete días. El domingo ganó 5-6 en el Metropolitano y el miércoles empató 0-0 con el Como en la Champions, con tres balones a la madera: dos de Bernal y un córner directo de Isco. Con ese empate se aseguró un puesto en las eliminatorias europeas. Pellegrini se quejó del calendario, porque el equipo volvió de Madrid a las tres de la mañana del lunes, y contó que Natan, Ceballos y Antony acabaron con problemas musculares y que Fornals jugó con molestias. Antony es duda. Se marchó en el minuto 49 tocado en la parte de atrás del muslo derecho y está pendiente de pruebas. Lo Celso sigue de baja por una distensión de ligamento en la rodilla, y Bellerín no jugó el miércoles por un golpe. En Liga es cuarto, con 30 puntos, y como local ha ganado cinco de sus siete partidos, aunque perdió el último, 0-1 con el Rayo. El martes juega la Copa ante el Zamora.\n\nEl Racing perdió 1-2 con el Dépor el sábado en El Sardinero, una derrota que le cortó una racha de tres victorias seguidas en Liga. Cuatro días antes había caído 3-1 en Reus y se despidió de la Copa. Suma 20 puntos y ha tenido la semana entera para preparar el viaje. Es el equipo más goleado de Primera, con 35 goles en contra, 20 de ellos en sus siete salidas, aunque ganó las dos últimas, en Málaga y en Levante. Llega con la defensa en cuadro. No están Mantilla, con el cruzado roto, ni Pablo Ramón, con una lesión muscular, los dos laterales derechos que venía usando. José Alberto ha probado en ese puesto a Hugo Pérez, del filial, y a centrales como Manu Hernando, y a quien juegue le tocará frenar a Abde, que marcó dos goles en el Metropolitano. Tampoco están Pablo García, Andrés Martín ni Maguette Gueye, los tres con roturas de fibras en los isquiotibiales. Iñigo Vicente y Zabiri están a una amarilla de la suspensión.\n\n## Dónde se decide\n- **Los córners del Betis.** Saca 5,3 por partido y el Racing concede 8,3. Se le esperan casi ocho, cuando lo habitual para un local son 5,5.\n- **El balón parado y el juego aéreo.** El Betis remata dos veces por partido a balón parado y el Racing concede 2,7, de lo más alto de Primera. Al Racing le rematan además 3,3 cabezazos por partido.\n- **El intercambio de ocasiones.** El Racing concede 18 remates por partido y ocasiones por valor de 2,25 goles, de lo peor de la liga. El Betis también deja tirar, unas 15 veces por partido, y enfrente estará Zabiri, con 0,78 goles por 90 minutos.\n\n## Cómo puede ir\nEl modelo da un 76 % al Betis, un 14 % al empate y un 10 % al Racing. Más de 2,5 goles, un 76 %; que marquen los dos, un 63 %.\n- **Marca primero el Betis (76 %).** Gana 9 de cada 10 veces que se adelanta.\n- **Marca primero el Racing (22 %).** Con ventaja se echa atrás y genera un 22 % menos de peligro, mientras el Betis aprieta un 20 % más cuando va perdiendo. Empata o remonta en el 82 % de los casos.\n- **El 0-0 casi no existe (1 %).** El primer gol suele llegar pronto, antes de la media hora en siete de cada diez casos.\n- **Qué vigilar.** Tres córners o más del Betis al descanso y al menos un remate suyo a balón parado en la primera parte.\n\n## Dónde puede fallar\n- **Las piernas del Betis.** Llega con tres días de descanso y el martes vuelve a jugar. Si Pellegrini reparte minutos, el equipo pierde ritmo de remate.\n- **Antony.** Con 3,3 tiros por 90 minutos, es el que más remata de los titulares habituales. Si no llega, el Betis pierde desborde por la derecha.\n- **La defensa del Betis.** Encajó cinco goles en Madrid y concede casi 15 remates por partido. El Racing tira más de 14 veces y sus ocasiones son de las buenas, 0,12 goles esperados por tiro.\n- **La puntería verdiblanca.** El 43 % de los tiros del Betis sale de fuera del área y esta temporada lleva 2,1 goles más de los que valen sus ocasiones. Ante el Como ya se quedó a cero pese a los tres palos.\n",
+  "tesis": [
+    {
+      "texto": "El Betis rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Betis rematará de cabeza al menos dos veces ante un Racing que concede 3,3 cabezazos por partido",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.7,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Racing también rematará al menos una vez a balón parado, porque el Betis concede más de dos por partido",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Racing rematará de cabeza al menos una vez",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Betis sacará al menos seis córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.75,
+      "p_modelo": 0.7907
+    },
+    {
+      "texto": "Habrá al menos tres goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.74,
+      "p_modelo": 0.7457
+    },
+    {
+      "texto": "Ganará el Betis, aunque juega su tercer partido en siete días y Antony es duda",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.73,
+      "p_modelo": 0.7649
+    }
+  ],
+  "revision": "f1b64c2da09448ac7e56e539c6ec478907e14638c33a4bf4263e4248d339e119",
+  "match_id": "2026-27_RealBetis_Racing",
+  "created_at": "2026-12-10T10:14:35.769281+00:00",
+  "sha256": "72fd6a6a4fd11a7c18a02a4a87b357ecb4360be75d4060b7f71dae170e2b8f97"
+}
