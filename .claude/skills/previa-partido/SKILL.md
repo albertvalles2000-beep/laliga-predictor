@@ -123,6 +123,10 @@ JSON `{"previa": "<markdown>", "tesis": [{"texto", "stat", "op", "valor", "confi
 
 - `op`: `>=`, `<=`, `==`. `confianza` entre 0,5 y 0,99: parte del número del modelo o de los «Números esperados por
   canal» y solo se aparta con un motivo concreto escrito en el `texto`.
+- **Umbrales para acertar 4 de cada 5** (pedido por el usuario el 10/12/2026): se elige el umbral que el modelo dé
+  entre el 75 y el 92 % (en la tabla del dossier, el «≥» de esa franja; para «≤», 1 menos el «≥» del siguiente).
+  Ninguna tesis por debajo del 70 %: si la idea solo se sostiene con un umbral más arriesgado, se cuenta en el texto de
+  la previa y no se hace tesis. Nada de tesis regaladas por encima del 95 % (no dicen nada).
 - **Al menos la mitad, de lectura** (cómo se juega). `stat` de lectura, con sufijo `_local` / `_visitante`:
   `tiros_cabeza_`, `tiros_balon_parado_`, `tiros_contraataque_`, `xg_`, `pct_tiros_area_`, `faltas_campo_rival_`,
   `fueras_juego_`, `tiros_tras_centro_`; además `posesion_local`, `centros_local`, `centros_visitante`.

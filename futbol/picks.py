@@ -170,10 +170,8 @@ def _ah_profit(margin: np.ndarray, line: float, odds: float) -> np.ndarray:
     return np.where(r > 0, odds - 1, np.where(r == 0, 0.0, -1.0))
 
 
-def margin_dist(lh: float, la: float, kmax: int = 12):
-    from scipy.stats import poisson
-    k = np.arange(kmax + 1)
-    P = np.outer(poisson.pmf(k, lh), poisson.pmf(k, la))
+def margin_dist(lh: float, la: float, th: float = 0.0):
+    P = mk.rejilla(lh, la, th)
     h, a = np.indices(P.shape)
     return (h - a).ravel(), P.ravel() / P.sum()
 
@@ -205,7 +203,7 @@ def ah_value(params: pd.DataFrame, matches: pd.DataFrame, lo=2.0, hi=4.0, edge=V
         if pd.isna(line) or pd.isna(oh) or pd.isna(oa):
             continue
         p = dict(zip(g.outcome, g.prob_raw))
-        d, w = margin_dist(p["lh"], p["la"])
+        d, w = margin_dist(p["lh"], p["la"], p.get("th", 0.0))
         for side, odds, ln, mar in (("local", oh, line, d), ("visitante", oa, -line, -d)):
             if lo <= odds <= hi:
                 ev = float((w * _ah_profit(mar, ln, odds)).sum())
@@ -309,13 +307,12 @@ def _sgp_found(cm: pd.DataFrame, max_legs: int = 4) -> list[tuple[float, list]]:
         return []
     raw = {(a, b): v for a, b, v in zip(cm.market, cm.outcome, cm.prob_raw)}
     try:
-        lh = -np.log(max(raw[("L_TOT0.5", "menos")], 1e-9))
-        la = -np.log(max(raw[("V_TOT0.5", "menos")], 1e-9))
+        lh, la, th = mk.params_de_probs(raw[("L_TOT0.5", "menos")], raw[("V_TOT0.5", "menos")], raw.get(("1X2", "X")))
         p_h1_0 = raw.get(("H1_TOT0.5", "menos"))
         f = float(np.clip(-np.log(max(p_h1_0, 1e-9)) / (lh + la), 0.3, 0.6)) if p_h1_0 else 0.44
     except KeyError:
         return []
-    P = mk.goals_grid(lh, la, f, f).ravel()
+    P = mk.goals_grid(lh, la, f, f, th).ravel()
     c = cm[(cm.prob >= 0.45) & (cm.prob <= 0.93)].copy()
     c = c[[mk.bettable(a, b) and mk.BY_KEY.get(a) is not None for a, b in zip(c.market, c.outcome)]]
     c["grp"] = [{**SGP_GOALS_GROUPS, **SGP_OTHER_GROUPS}.get(mk.BY_KEY[a].group) for a in c.market]
