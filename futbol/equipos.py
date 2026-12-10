@@ -282,6 +282,9 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                         f" · {P.get(f'min_{k}', 0) / 90:.0f} partidos enteros en ese estado</p></div>")
         if est:
             out.append(R._cap(n, "Según el marcador", f"<div class='es-grid'>{est}</div>")); n += 1
+    from . import fichas_extra as FX   # cuándo marca y encaja, mapa de tiros y de dónde son (bocetos del 10/12/2026)
+    for tit, body in FX.equipo_tras_juego(team, season):
+        out.append(R._cap(n, tit, body)); n += 1
     # 2 · la plantilla
     g = ps[(ps.team == team)] if ps is not None and not ps.empty else pd.DataFrame()
     if not g.empty:
@@ -320,6 +323,8 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
         out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}"
                           f"<p class='note'>Los que han jugado con el equipo esta temporada en liga, de más a menos minutos. Pulsa un nombre para ver su ficha.</p>")); n += 1
+    for tit, body in FX.equipo_tras_plantilla(team, ps):
+        out.append(R._cap(n, tit, body)); n += 1
     # 3 · sus partidos: la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
     # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
     m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
