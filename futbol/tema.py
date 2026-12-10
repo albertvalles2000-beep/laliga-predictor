@@ -277,15 +277,11 @@ CSS_MOV = """
   tbody.mv-on > .mv-i { animation-name: mv-izq-s; animation-duration: .42s; animation-delay: calc(var(--i, 0) * 30ms); }
   @keyframes mv-up { from { opacity: 0; transform: translateY(16px); } }
   @keyframes mv-izq-s { from { opacity: 0; transform: translateX(-12px); } }
-  /* rachas: las casillas salen en orden y la del último partido late dos veces */
+  /* rachas: las casillas salen en orden (la del último partido va resaltada, sin latido: no le gustó, 10/12/2026) */
   .fm > i:nth-child(2) { --k: 1; } .fm > i:nth-child(3) { --k: 2; } .fm > i:nth-child(4) { --k: 3; } .fm > i:nth-child(5) { --k: 4; }
   .mv-on > .mv-i .fm > i, .fh .fm > i { animation: mv-pop .34s cubic-bezier(.3,1.5,.5,1) backwards;
     animation-delay: calc(var(--i, 0) * 45ms + 220ms + var(--k, 0) * 55ms); }
-  .fxs.mv-on > .fx .fm > i.ult { animation: mv-pop .34s cubic-bezier(.3,1.5,.5,1) backwards, mv-late 1.3s ease-out 2;
-    animation-delay: calc(var(--i, 0) * 45ms + 220ms + var(--k, 0) * 55ms), calc(var(--i, 0) * 45ms + 700ms); }
   @keyframes mv-pop { from { opacity: 0; transform: scale(.3); } }
-  @keyframes mv-late { from { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #12263a, 0 0 0 3.5px rgba(240,178,62,.95); }
-                       to { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #12263a, 0 0 0 13px rgba(240,178,62,0); } }
   /* ficha del partido: los escudos entran por los lados, la hora o el marcador crece y la barra de probabilidades se llena */
   .fh-t.h > .cr { animation: mv-izq .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
   .fh-t.a > .cr { animation: mv-der .6s cubic-bezier(.2,.7,.2,1) backwards .05s; }
