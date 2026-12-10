@@ -3,14 +3,14 @@
 
 ## Modelo y mercado
 - 1X2 final: 57% / 23% / 19% · solo modelo (sin cuotas): 58% / 23% / 19%
-- +2,5: 50% · ambos marcan: 53%
-- Córners esperados [6.257926990276203, 3.57707430810267] · tarjetas [2.0321146233427587, 2.7447302942350293] · faltas totales 26.864313692117715 · tiros [17.80763769116964, 10.512573322862321]
+- +2,5: 49% · ambos marcan: 52%
+- Córners esperados [6.245868906375611, 3.58614463671354] · tarjetas [2.0010557461321277, 2.762591617895327] · faltas totales 27.066753221010043 · tiros [17.971041629360226, 10.671777988446294]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Real Sociedad: 08/11 vs Rayo Vallecano 1-0 G | 22/11 en Racing 2-3 P | 29/11 vs Sevilla 2-4 P | 02/12 vs Real Madrid 0-4 P | 05/12 en Villarreal 1-3 P
 - Getafe: 01/11 vs Sevilla 3-1 G | 08/11 en Villarreal 0-2 P | 22/11 vs Atlético de Madrid 0-3 P | 30/11 en Espanyol 0-0 E | 06/12 vs Valencia 0-3 P
-- Elo [1442.5558281435783, 1400.3773658206114] (tendencia [-61.965916709146995, -31.514247133537992]) · posición [7.0, 17.0] · ppg [1.375, 0.8666666666666667]
+- Elo [1442.4821605920795, 1399.370198027683] (tendencia [-60.51678644915023, -31.19508815913514]) · posición [7.0, 17.0] · ppg [1.375, 0.8666666666666667]
 - Goles a favor/contra (10): [2.0, 0.5] / [2.3, 1.8] · tiros a puerta [5.1, 2.9] · xG 5 [1.5240000000000002, 0.9259999999999999] / contra [1.92, 2.138] · eficacia [0.39215686274509803, 0.1724137931034483]
 
 ## Qué se juegan
@@ -45,14 +45,14 @@
 - [Defensa organizada] La Real Sociedad presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Getafe le cuesta sacar el balón jugado: acierta el 72 % de sus pases, de lo más bajo de la liga. (fuerza 0,87)
 - [Ataque organizado] La Real Sociedad tendrá el balón (53 % de media), pero le cuesta pisar el área: solo el 58 % de sus tiros salen de dentro. Contra un rival que se repliega como el Getafe, le costará sacar ocasiones claras. (fuerza 0,78)
 ### Guion
-- Arranque: posesión esperada de Real Sociedad ~64 %; tiros esperados Real Sociedad 17,5 · Getafe 10,8.
+- Arranque: posesión esperada de Real Sociedad ~64 %; tiros esperados Real Sociedad 17,7 · Getafe 10,9.
 - Marca primero la Real Sociedad (66 %): Lo normal es que lo cierre: la Real Sociedad gana 8 de cada 10 veces que se adelanta. Por delante, la Real Sociedad suele echarse atrás y genera un 29 % menos de peligro. El Getafe aprieta cuando pierde: un 15 % más de peligro.
-- Marca primero el Getafe (28 %): Ni con el gol a favor sería favorito: la Real Sociedad empata o remonta en el 58 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 22 % menos de peligro.
-- Sin goles (5 %): El primer gol puede tardar: en el 24 % de las simulaciones no llega hasta la segunda parte.
+- Marca primero el Getafe (28 %): Ni con el gol a favor sería favorito: la Real Sociedad empata o remonta en el 57 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 22 % menos de peligro.
+- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas de la Real Sociedad en campo rival; Tiros de la Real Sociedad desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Sociedad: tiros_cabeza_local: media 2,0 · ≥1: 83 % · ≥2: 56 % · ≥3: 33 % | tiros_balon_parado_local: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 17,5 · ≥15: 66 % · ≥17: 53 % · ≥19: 40 % | xg_local: 1,77
-- Getafe: tiros_cabeza_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,5 · ≥1: 36 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,10
+- Real Sociedad: tiros_cabeza_local: media 2,0 · ≥1: 83 % · ≥2: 56 % · ≥3: 33 % | tiros_balon_parado_local: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 6,2 · ≥4: 80 % · ≥6: 55 % · ≥8: 31 % | tiros_local: media 17,7 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 % | xg_local: 1,77
+- Getafe: tiros_cabeza_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,5 · ≥1: 36 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,9 · ≥8: 77 % · ≥10: 59 % · ≥12: 41 % | xg_visitante: 1,10
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Sociedad': '4-4-2', 'Getafe': '4-4-2'}
@@ -84,23 +84,23 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 23% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.8 · ≥13: 85% · ≥15: 72% · ≥17: 57% · ≥19: 42% · ≥21: 29% · ≥23: 18%
-- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
-- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 21%
-- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 44% · ≥5: 26% · ≥6: 13%
-- corners_local: media 6.3 · ≥4: 83% · ≥5: 70% · ≥6: 56% · ≥7: 43% · ≥8: 31% · ≥9: 21%
+- goles_local: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 18.0 · ≥13: 85% · ≥15: 73% · ≥17: 59% · ≥19: 43% · ≥21: 30% · ≥23: 19%
+- tiros_visitante: media 10.7 · ≥8: 78% · ≥9: 69% · ≥10: 59% · ≥11: 49% · ≥12: 39% · ≥13: 30%
+- tiros_puerta_local: media 5.6 · ≥3: 91% · ≥4: 80% · ≥5: 66% · ≥6: 49% · ≥7: 34% · ≥8: 21%
+- tiros_puerta_visitante: media 3.5 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 45% · ≥5: 27% · ≥6: 14%
+- corners_local: media 6.2 · ≥4: 83% · ≥5: 70% · ≥6: 56% · ≥7: 43% · ≥8: 31% · ≥9: 21%
 - corners_visitante: media 3.6 · ≥1: 96% · ≥2: 84% · ≥3: 66% · ≥4: 47% · ≥5: 30% · ≥6: 17%
 - corners_total: media 9.8 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 30%
-- tarjetas_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%
-- tarjetas_visitante: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%
-- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 21%
-- faltas_total: media 26.9 · ≥22: 83% · ≥24: 71% · ≥26: 58% · ≥28: 44% · ≥30: 31% · ≥32: 20%
-- posesion_local: media 63.1 · ≥53: 90% · ≥58: 75% · ≥63: 53% · ≥68: 30% · ≥73: 13% · ≥78: 4%
-- ambos_marcan: 53%
+- tarjetas_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 20%
+- faltas_total: media 27.1 · ≥23: 78% · ≥25: 66% · ≥27: 52% · ≥29: 39% · ≥31: 26% · ≥33: 17%
+- posesion_local: media 64.7 · ≥54: 91% · ≥59: 77% · ≥64: 56% · ≥69: 32% · ≥74: 14% · ≥79: 5%
+- ambos_marcan: 52%
 - resultado: 1 57% · X 23% · 2 19%
 
 ## Cara a cara

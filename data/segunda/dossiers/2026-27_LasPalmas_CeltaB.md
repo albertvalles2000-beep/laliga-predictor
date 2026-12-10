@@ -3,8 +3,8 @@
 
 ## Modelo y mercado
 - 1X2 final: 63% / 20% / 17% · solo modelo (sin cuotas): 64% / 19% / 17%
-- +2,5: 62% · ambos marcan: 59%
-- Córners esperados [4.888839529319592, 4.614250617047771] · tarjetas [2.1122845087147253, 3.102929009869168] · faltas totales 26.751531582453058 · tiros [13.989010276249141, 11.125212136130065]
+- +2,5: 61% · ambos marcan: 58%
+- Córners esperados [4.888839529319592, 4.614250617047771] · tarjetas [2.1122845087147253, 3.102929009869168] · faltas totales 26.79937598856488 · tiros [13.989010276249141, 11.125212136130065]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -39,9 +39,9 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Las Palmas ~53 %; tiros esperados Las Palmas 13,9 · Celta B 11,1.
-- Marca primero Las Palmas (68 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Celta B (28 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 68 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
+- Marca primero Las Palmas (69 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Celta B (27 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 68 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.
+- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Las Palmas: corners_local: media 5,1 · ≥3: 83 % · ≥5: 54 % · ≥7: 28 % | tiros_local: media 13,9 · ≥11: 73 % · ≥13: 58 % · ≥15: 42 %
 - Celta B: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 %
@@ -52,7 +52,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Las Palmas: ninguna
+- Bajas registradas de Las Palmas: Valentín Pezzolesi (https://as.com/futbol/percan-y-carracedo-martirizan-a-las-palmas-f202612-n/), Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html)
   · prensa 2026-12-08T19:18 AS: Albert Sánchez pierde a Pezzolesi para la última cita del año en el Gran Canaria — https://as.com/futbol/albert-sanchez-pierde-a-pezzolesi-para-la-ultima-cita-del-ano-en-el-gran-canaria-f202612-n/
 - Bajas registradas de Celta B: Óscar Marcos (https://metropolitano.gal/celta-de-vigo/el-uno-a-uno-del-celta-fortuna-ante-el-rcd-mallorca-derrota-y-puestos-de-descenso/)
 
@@ -73,10 +73,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 6% · ≥6: 2%
-- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 21% · ≥6: 10%
-- goles_1a_parte: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
+- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.0 · ≥9: 91% · ≥11: 78% · ≥13: 61% · ≥15: 43% · ≥17: 27% · ≥19: 15%
 - tiros_visitante: media 11.1 · ≥9: 74% · ≥10: 64% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 26%
 - tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
@@ -87,9 +87,9 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%
 - tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%
 - tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%
-- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 58% · ≥28: 43% · ≥30: 29% · ≥32: 18%
+- faltas_total: media 26.8 · ≥22: 85% · ≥24: 73% · ≥26: 59% · ≥28: 43% · ≥30: 29% · ≥32: 18%
 - posesion_local: media 52.3 · ≥42: 92% · ≥47: 78% · ≥52: 54% · ≥57: 29% · ≥62: 11% · ≥67: 3%
-- ambos_marcan: 59%
+- ambos_marcan: 58%
 - resultado: 1 63% · X 20% · 2 17%
 
 ## Cara a cara

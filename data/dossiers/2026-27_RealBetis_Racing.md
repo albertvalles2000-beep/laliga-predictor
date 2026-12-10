@@ -2,15 +2,15 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 76% / 14% / 10% · solo modelo (sin cuotas): 73% / 16% / 11%
+- 1X2 final: 76% / 14% / 10% · solo modelo (sin cuotas): 73% / 16% / 10%
 - +2,5: 76% · ambos marcan: 63%
-- Córners esperados [8.052938746879336, 3.844669988755305] · tarjetas [1.9370520465390129, 2.258449059466413] · faltas totales 23.85422075356382 · tiros [19.898638623312173, 11.915176731497787]
+- Córners esperados [8.469211927572125, 3.9452124094518637] · tarjetas [1.9182029834344005, 2.3361196592109774] · faltas totales 23.518463944647145 · tiros [19.600746255139953, 12.095655907611679]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Real Betis: 31/10 vs Málaga 2-1 G | 08/11 en Elche 2-0 G | 21/11 en Sevilla 1-1 E | 28/11 vs Rayo Vallecano 0-1 P | 06/12 en Atlético de Madrid 6-5 G
 - Racing: 01/11 vs Real Madrid 0-3 P | 07/11 en Málaga 2-1 G | 22/11 vs Real Sociedad 3-2 G | 27/11 en Levante 3-1 G | 05/12 vs Deportivo 1-2 P
-- Elo [1606.5484688168926, 1394.0507565866315] (tendencia [13.243488686784303, 38.63358135163867]) · posición [4.0, 10.0] · ppg [2.0, 1.3333333333333333]
+- Elo [1607.481666757592, 1393.9634235114424] (tendencia [14.176686627483605, 38.54624827644966]) · posición [4.0, 10.0] · ppg [2.0, 1.3333333333333333]
 - Goles a favor/contra (10): [2.0, 1.5] / [1.6, 2.6] · tiros a puerta [5.8, 5.9] · xG 5 [1.35, 1.9400000000000002] / contra [1.732, 2.352] · eficacia [0.3448275862068966, 0.2542372881355932]
 
 ## Qué se juegan
@@ -42,17 +42,17 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,8/22,1, empatando 14,7/14,7, perdiendo 11,9/15,5
 - **Goles frente a xG** en sus 15 partidos con narración: marcados 0,0, encajados +1,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Betis debería forzar más córners de lo normal: unos 7,9, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,71)
+- [Balón parado] El Betis debería forzar más córners de lo normal: unos 8,2, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,74)
 - [Balón parado] El Betis debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,0 veces por partido a balón parado y el Racing concede 2,7. (fuerza 0,61)
 ### Guion
-- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,9 · Racing 12,4.
-- Marca primero el Betis (76 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.
+- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,7 · Racing 12,5.
+- Marca primero el Betis (77 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.
 - Marca primero el Racing (22 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 82 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.
 - Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 69 % de las simulaciones.
-- Qué vigilar: Córners del Betis: 3 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.
+- Qué vigilar: Córners del Betis: 4 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 7,9 · ≥5: 81 % · ≥7: 60 % · ≥9: 39 % | tiros_local: media 19,9 · ≥17: 67 % · ≥19: 55 % · ≥21: 43 % | xg_local: 2,34
-- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 37 % | xg_visitante: 1,57
+- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 8,2 · ≥6: 74 % · ≥8: 52 % · ≥10: 33 % | tiros_local: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_local: 2,34
+- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,5 · ≥10: 72 % · ≥12: 55 % · ≥14: 38 % | xg_visitante: 1,57
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Betis': '4-2-3-1', 'Racing': '4-2-3-1'}
@@ -70,7 +70,7 @@
   · prensa 2026-12-08T14:37 Marca: Morante regresa a la lista frente al Como: Bellerín y Lo Celso, ausentes — https://www.marca.com/futbol/betis/2026/12/08/morante-regresa-lista-frente-bellerin-celso-ausentes.html
   · prensa 2026-12-08T12:20 AS: Pellegrini: “¿Cesc? Su carrera lo avala para ser un gran técnico" — https://as.com/futbol/champions/pellegrini-cesc-su-carrera-lo-avala-para-ser-un-gran-tecnico-f202612-n/
   · prensa 2026-12-08T11:16 Marca: Bellerín se pierde la última sesión de entrenamiento antes de recibir al Como y apunta a baja — https://www.marca.com/futbol/betis/2026/12/08/bellerin-pierde-ultima-sesion-entrenamiento-recibir-apunta-baja.html
-- Bajas registradas de Racing: Pablo Ramon (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/)
+- Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/)
   · prensa 2026-12-09T12:51 AS: El Racing cocina su plan anti Abde — https://as.com/futbol/el-racing-cocina-su-plan-anti-abde-f202612-n/
   · prensa 2026-12-09T12:08 Marca: Pablo Ramón, otra baja en el Racing hastra 2027 — https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html
 
@@ -91,22 +91,22 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
 - goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- tiros_local: media 19.9 · ≥15: 83% · ≥17: 71% · ≥19: 57% · ≥21: 43% · ≥23: 30% · ≥25: 20%
-- tiros_visitante: media 11.9 · ≥9: 78% · ≥10: 70% · ≥11: 60% · ≥12: 51% · ≥13: 41% · ≥14: 33%
-- tiros_puerta_local: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 58% · ≥8: 44% · ≥9: 31% · ≥10: 21%
-- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%
-- corners_local: media 8.1 · ≥6: 76% · ≥7: 65% · ≥8: 53% · ≥9: 41% · ≥10: 31% · ≥11: 22%
-- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 52% · ≥5: 34% · ≥6: 21%
-- corners_total: media 11.9 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 32%
-- tarjetas_local: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%
-- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
-- tarjetas_total: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 13%
-- faltas_total: media 23.9 · ≥19: 84% · ≥21: 73% · ≥23: 59% · ≥25: 43% · ≥27: 30% · ≥29: 19%
-- posesion_local: media 53.9 · ≥43: 92% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%
+- tiros_local: media 19.6 · ≥15: 82% · ≥17: 70% · ≥19: 55% · ≥21: 41% · ≥23: 28% · ≥25: 18%
+- tiros_visitante: media 12.1 · ≥8: 87% · ≥10: 71% · ≥12: 52% · ≥14: 34% · ≥16: 20% · ≥18: 11%
+- tiros_puerta_local: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 59% · ≥8: 44% · ≥9: 31% · ≥10: 21%
+- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 76% · ≥4: 56% · ≥5: 38% · ≥6: 22% · ≥7: 12%
+- corners_local: media 8.5 · ≥6: 79% · ≥7: 69% · ≥8: 57% · ≥9: 46% · ≥10: 35% · ≥11: 26%
+- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 72% · ≥4: 53% · ≥5: 36% · ≥6: 22%
+- corners_total: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%
+- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%
+- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%
+- faltas_total: media 23.5 · ≥19: 83% · ≥21: 71% · ≥23: 56% · ≥25: 41% · ≥27: 28% · ≥29: 17%
+- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%
 - ambos_marcan: 63%
 - resultado: 1 76% · X 14% · 2 10%
 
@@ -117,8 +117,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - Real Betis 2026-12-09 ['lesión'] Saltan las alarmas en el Betis: Antony, lesionado y con cara de mucho dolor
 - Real Betis 2026-12-09 ['lesión'] Antony, lesionado frente al Como
 - Real Betis 2026-12-08 ['regreso'] Morante regresa a la lista frente al Como: Bellerín y Lo Celso, ausentes
-- Real Betis 2026-12-03 ['sanción'] Sanción de UEFA al Slovan de Bratislava por lo ocurrido ante el Betis
 - Real Betis 2026-12-10 [] El Betis se cita con dos 'gigantes' para intentar certificar el top 8
+- Real Betis 2026-12-09 [] Al Betis le bastaría una victoria más para estar prácticamente en octavos de la Champions
 - Racing 2026-12-09 [] El Racing cocina su plan anti Abde
 - Racing 2026-12-09 [] Pablo Ramón, otra baja en el Racing hastra 2027
 - Racing 2026-12-05 [] Aprobados y suspensos del Racing contra el Depor: Canales vuelve a ser Canales

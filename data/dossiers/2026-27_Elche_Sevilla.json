@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.3386217143926451,
-   0.27084552306980103,
-   0.3905327625375538
+   0.342568301677518,
+   0.2659489449262892,
+   0.3914827533961927
   ],
-  "mas_2_5": 0.4472432469418745,
-  "ambos_marcan": 0.5341990828719717,
+  "mas_2_5": 0.4688409714217985,
+  "ambos_marcan": 0.5514517351872347,
   "corners_esperados": [
-   5.096106558253609,
-   4.661374246144566
+   5.070883538884095,
+   4.585607422613505
   ],
   "tarjetas_esperadas": [
-   2.291614641657528,
-   2.902438750928346
+   2.266167067208208,
+   2.906274921650718
   ],
-  "faltas_esperadas_total": 27.454904658621412,
+  "faltas_esperadas_total": 27.218789635760128,
   "tiros_esperados": [
-   12.79043088299898,
-   13.857762495889073
+   12.687174585866716,
+   13.515911956488667
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.33994138596755097,
-   0.27921293348014703,
-   0.38084568055230206
+   0.33793985316160574,
+   0.2802119652404203,
+   0.381848181597974
   ]
  },
  "mercado": {
@@ -69,12 +69,12 @@
  },
  "nivel": {
   "elo": [
-   1398.497262164255,
-   1505.14409885742
+   1400.0111113079133,
+   1505.025932716978
   ],
   "tendencia_elo_5": [
-   -61.022397022105224,
-   13.943112585950757
+   -61.58002467653705,
+   13.824946445508886
   ],
   "posicion": [
    19.0,
@@ -1022,23 +1022,23 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 13%",
-  "- tiros_visitante: media 13.9 · ≥9: 88% · ≥11: 75% · ≥13: 59% · ≥15: 42% · ≥17: 27% · ≥19: 16%",
-  "- tiros_puerta_local: media 4.3 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%",
-  "- tiros_puerta_visitante: media 4.7 · ≥2: 94% · ≥3: 84% · ≥4: 68% · ≥5: 50% · ≥6: 33% · ≥7: 20%",
-  "- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 40% · ≥7: 27% · ≥8: 17%",
-  "- corners_visitante: media 4.7 · ≥2: 92% · ≥3: 80% · ≥4: 65% · ≥5: 48% · ≥6: 33% · ≥7: 21%",
-  "- corners_total: media 9.8 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 50% · ≥11: 39% · ≥12: 29%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 42% · ≥7: 27% · ≥8: 15%",
-  "- faltas_total: media 27.5 · ≥23: 80% · ≥25: 69% · ≥27: 55% · ≥29: 41% · ≥31: 29% · ≥33: 19%",
-  "- posesion_local: media 57.0 · ≥46: 92% · ≥51: 78% · ≥56: 57% · ≥61: 33% · ≥66: 15% · ≥71: 5%",
-  "- ambos_marcan: 53%",
+  "- goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 12.7 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 24% · ≥18: 13%",
+  "- tiros_visitante: media 13.5 · ≥9: 87% · ≥11: 73% · ≥13: 56% · ≥15: 39% · ≥17: 24% · ≥19: 14%",
+  "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 78% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 14%",
+  "- tiros_puerta_visitante: media 4.8 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 51% · ≥6: 35% · ≥7: 21%",
+  "- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 17%",
+  "- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 47% · ≥6: 32% · ≥7: 20%",
+  "- corners_total: media 9.7 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 49% · ≥11: 38% · ≥12: 28%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- faltas_total: media 27.2 · ≥23: 79% · ≥25: 67% · ≥27: 53% · ≥29: 40% · ≥31: 27% · ≥33: 18%",
+  "- posesion_local: media 57.1 · ≥47: 90% · ≥52: 75% · ≥57: 53% · ≥62: 30% · ≥67: 13% · ≥72: 4%",
+  "- ambos_marcan: 55%",
   "- resultado: 1 34% · X 27% · 2 39%"
  ],
  "sanciones": {
@@ -1168,7 +1168,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,2 (medio); tiros por partido 11,2 (bajo); xG por partido 1,13 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 14,1 (medio); xG que concede 1,70 (alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 77 % (medio); fueras de juego que provoca (línea alta) 3,7 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,17 (bajo); tiros a balón parado que concede 1,9 (alto); córners a favor 5,0 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 8,9/13,9, perdiendo 13,4/10,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Sevilla\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 15 % (alto); centros por partido 16,1 (medio); tiros por partido 13,8 (alto); xG por partido 1,47 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,14 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 76 % (medio); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/14,2, empatando 12,5/9,3, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,1, encajados +4,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Elche presiona arriba: el 77 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga. (fuerza 0,78)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 60 % de sus tiros salen de dentro. Contra un rival que se repliega como el Sevilla, le costará sacar ocasiones claras. (fuerza 0,69)\n### Guion\n- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 12,7 · Sevilla 13,5.\n- Marca primero el Elche (44 %): Tendría mucho ganado (el Elche gana 6 de cada 10 veces), pero el Sevilla empata o remonta en el 39 % de los casos. El Sevilla aprieta cuando pierde: un 15 % más de peligro.\n- Marca primero el Sevilla (48 %): Tendría mucho ganado (el Sevilla gana 6 de cada 10 veces), pero el Elche empata o remonta en el 35 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Elche en campo rival; Tiros del Elche desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,7 · ≥10: 73 % · ≥12: 56 % · ≥14: 40 % | xg_local: 1,20\n- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 13,5 · ≥11: 70 % · ≥13: 54 % · ≥15: 39 % | xg_visitante: 1,45\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,2 (medio); tiros por partido 11,2 (bajo); xG por partido 1,13 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 14,1 (medio); xG que concede 1,70 (alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 77 % (medio); fueras de juego que provoca (línea alta) 3,7 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,17 (bajo); tiros a balón parado que concede 1,9 (alto); córners a favor 5,0 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 8,9/13,9, perdiendo 13,4/10,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Sevilla\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 15 % (alto); centros por partido 16,1 (medio); tiros por partido 13,8 (alto); xG por partido 1,47 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,14 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 76 % (medio); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/14,2, empatando 12,5/9,3, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,1, encajados +4,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Elche presiona arriba: el 77 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga. (fuerza 0,78)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 60 % de sus tiros salen de dentro. Contra un rival que se repliega como el Sevilla, le costará sacar ocasiones claras. (fuerza 0,69)\n### Guion\n- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 12,6 · Sevilla 13,3.\n- Marca primero el Elche (45 %): Tendría mucho ganado (el Elche gana 6 de cada 10 veces), pero el Sevilla empata o remonta en el 39 % de los casos. El Sevilla aprieta cuando pierde: un 15 % más de peligro.\n- Marca primero el Sevilla (48 %): Tendría mucho ganado (el Sevilla gana 6 de cada 10 veces), pero el Elche empata o remonta en el 36 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Elche en campo rival; Tiros del Elche desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,6 · ≥10: 72 % · ≥12: 56 % · ≥14: 39 % | xg_local: 1,20\n- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_visitante: 1,45\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1192,7 +1192,17 @@
      "motivo": "Lesión muscular; unas dos semanas fuera"
     }
    ],
-   "Sevilla": []
+   "Sevilla": [
+    {
+     "equipo": "Sevilla",
+     "jugador": "Miguel Sierra",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
+     "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero"
+    }
+   ]
   },
   "prensa": {
    "Elche": [],

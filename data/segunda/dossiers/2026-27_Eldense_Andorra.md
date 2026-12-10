@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 44% / 25% / 31% · solo modelo (sin cuotas): 42% / 29% / 29%
-- +2,5: 57% · ambos marcan: 61%
+- +2,5: 56% · ambos marcan: 61%
 - Córners esperados [4.58485551092789, 4.5273476813439375] · tarjetas [2.944466577107711, 3.4753652868439655] · faltas totales 28.551496387492538 · tiros [13.127673819308745, 12.617511743977618]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -40,7 +40,7 @@
 ### Guion
 - Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,8 · Andorra 12,3.
 - Marca primero el Eldense (55 %): Tendría mucho ganado (el Eldense gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 34 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde: un 13 % más de peligro.
-- Marca primero el Andorra (41 %): Ni así está hecho: el Eldense empata o remonta casi la mitad de las veces (49 %). Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.
+- Marca primero el Andorra (40 %): Ni así está hecho: el Eldense empata o remonta casi la mitad de las veces (49 %). Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.
 - Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Eldense: corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,8 · ≥10: 73 % · ≥12: 57 % · ≥14: 40 %
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Eldense: ninguna
-- Bajas registradas de Andorra: ninguna
+- Bajas registradas de Andorra: Jesús Owono (https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/), Théo Le Normand (https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Eldense · sancionados: ninguno · apercibidos: ninguno relevante
@@ -73,8 +73,8 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%
 - goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%
 - tiros_visitante: media 12.6 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 39% · ≥16: 23% · ≥18: 13%

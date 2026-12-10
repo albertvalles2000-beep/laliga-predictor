@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 55% / 23% / 22% · solo modelo (sin cuotas): 55% / 24% / 21%
-- +2,5: 55% · ambos marcan: 56%
+- 1X2 final: 54% / 23% / 22% · solo modelo (sin cuotas): 55% / 24% / 21%
+- +2,5: 54% · ambos marcan: 56%
 - Córners esperados [5.375159923412876, 5.001028241473893] · tarjetas [2.6950903490913545, 3.060916378604095] · faltas totales 28.677600822185294 · tiros [14.912052471046675, 12.751850913315948]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -40,7 +40,7 @@
 ### Guion
 - Arranque: posesión esperada de Real Oviedo ~54 %; tiros esperados Real Oviedo 15,1 · Real Sociedad B 13,0.
 - Marca primero el Oviedo (63 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero la Sanse empata o remonta en el 25 % de los casos. La Sanse aprieta cuando pierde: un 27 % más de peligro.
-- Marca primero la Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 58 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero la Sanse (32 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 58 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Real Oviedo: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 15,1 · ≥13: 66 % · ≥15: 51 % · ≥17: 37 %
@@ -52,7 +52,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Oviedo: Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/), Dani Calvo (https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo)
+- Bajas registradas de Real Oviedo: Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/), Dani Calvo (https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo), Chris Ramos (https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/), Dani Calvo (https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo)
   · prensa 2026-12-09T18:00 AS: Carlos Fernández: “Estamos dolidos con los resultados, pero veo al equipo trabajar bien” — https://as.com/futbol/segunda/carlos-fernandez-estamos-dolidos-con-los-resultados-pero-veo-al-equipo-trabajar-bien-f202612-n/
   · prensa 2026-12-09T13:30 Marca: Carlos Fernández se ofrece para resolver problemas a Raúl — https://www.marca.com/futbol/oviedo/2026/12/09/carlos-fernandez-ofrece-resolver-problemas-raul.html
   · prensa 2026-12-09T11:43 AS: Pablo Sáenz empieza a trabajar de nuevo con el grupo — https://as.com/futbol/segunda/pablo-saenz-empieza-a-trabajar-de-nuevo-con-el-grupo-f202612-n/
@@ -76,10 +76,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 11% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.9 · ≥10: 89% · ≥12: 77% · ≥14: 60% · ≥16: 42% · ≥18: 27% · ≥20: 15%
 - tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 25% · ≥18: 13%
 - tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 46% · ≥7: 31% · ≥8: 19%
@@ -93,7 +93,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 28.7 · ≥24: 83% · ≥26: 72% · ≥28: 58% · ≥30: 43% · ≥32: 29% · ≥34: 18%
 - posesion_local: media 52.9 · ≥42: 93% · ≥47: 80% · ≥52: 57% · ≥57: 32% · ≥62: 13% · ≥67: 4%
 - ambos_marcan: 56%
-- resultado: 1 55% · X 23% · 2 22%
+- resultado: 1 54% · X 23% · 2 22%
 
 ## Cara a cara
 - 2021-10-17 Real Sociedad B 1-1 Real Oviedo | 2022-02-26 Real Oviedo 0-1 Real Sociedad B | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

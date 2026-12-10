@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 48% / 26% / 26% · solo modelo (sin cuotas): 49% / 26% / 26%
-- +2,5: 46% · ambos marcan: 52%
-- Córners esperados [4.998241745343335, 5.322682623372228] · tarjetas [3.0128008904784984, 3.0434159553612328] · faltas totales 29.15510064340558 · tiros [13.136460669089084, 12.469647280037831]
+- 1X2 final: 49% / 26% / 25% · solo modelo (sin cuotas): 49% / 26% / 26%
+- +2,5: 45% · ambos marcan: 51%
+- Córners esperados [4.989060182075285, 5.322682623372228] · tarjetas [3.02250596538612, 3.0434159553612328] · faltas totales 29.15510064340558 · tiros [13.136460669089084, 12.469647280037831]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -39,8 +39,8 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,1 · Ceuta 13,8.
-- Marca primero el Leganés (58 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Ceuta (35 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.
+- Marca primero el Leganés (59 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 28 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Ceuta (34 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.
 - Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Leganés: ninguna
-- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/)
+- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/), Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/)
   · prensa 2026-12-09T09:49 Mundo Deportivo: Luhay Hamido podrá seguir ocupando su localidad pese a la durísima sanción que le impusieron — https://www.mundodeportivo.com/futbol/ceuta/20261209/1004260876/luhay-hamido-podra-seguir-ocupando-localidad-pese-durisima-sancion-le-impusieron.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -74,23 +74,23 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 65% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%
 - tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%
 - tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 30% · ≥7: 17%
 - tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 54% · ≥5: 35% · ≥6: 20%
-- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 38% · ≥7: 25%
+- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%
 - corners_visitante: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 30% · ≥8: 19%
 - corners_total: media 10.3 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 45% · ≥12: 35% · ≥13: 25%
 - tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
 - tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
+- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 27% · ≥9: 16%
 - faltas_total: media 29.2 · ≥25: 80% · ≥27: 68% · ≥29: 54% · ≥31: 39% · ≥33: 26% · ≥35: 16%
 - posesion_local: media 53.2 · ≥43: 92% · ≥48: 77% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%
-- ambos_marcan: 52%
-- resultado: 1 48% · X 26% · 2 26%
+- ambos_marcan: 51%
+- resultado: 1 49% · X 26% · 2 25%
 
 ## Cara a cara
 - 2025-11-16 Ceuta 1-2 Leganés | 2026-03-21 Leganés 5-2 Ceuta | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
