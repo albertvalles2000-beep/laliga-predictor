@@ -267,8 +267,9 @@ FECHAS_REALES_DIAS = 10   # días hacia atrás en los que se busca en ESPN la fe
 
 
 def fechas_reales(df: pd.DataFrame, season: str, mirar: bool = True) -> pd.DataFrame:
-    """Partidos aplazados ya jugados. football-data apunta el resultado en la fila de la fecha original (el
-    Rayo-Athletic de la jornada 8 se jugó el 9/12/2026 y quedó con fecha del 10/10): el partido salía en «Cómo llegan»
+    """Partidos aplazados o reanudados ya jugados. football-data apunta el resultado en la fila de la fecha original
+    (el Rayo-Athletic de la jornada 8, suspendido en el 24' el 10/10, se terminó el 9/12/2026 y quedó con fecha del
+    10/10): el partido salía en «Cómo llegan»
     como uno de octubre, el descanso del Athletic no lo contaba y la ficha no encontraba sus jugadores en ESPN. Se mira en
     ESPN qué día se jugó cada partido terminado de los últimos días y, si difiere en más de dos días, se guarda en
     `data/fechas_reales.json` (sin caducidad) y se aplica siempre. Solo se usa la fecha que publica ESPN."""
