@@ -1,0 +1,211 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón ganó 2-0 al Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Castellón 2-0 Almería (06/12); futbol.db J17",
+      "correccion": ""
+    },
+    {
+      "texto": "El Almería era el líder",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Almería 1.º antes y después de la jornada (38). Tras el Castellón 2-0 Eibar del 9/12 el líder es el Castellón (40), pero la frase se refiere al rival en el momento del partido",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón, siete partidos sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Castellón, 7 partidos sin perder»; futbol.db: sin perder de J10 a J17 desde la derrota en Andorra (J9). Con el 2-0 al Eibar del 9/12 ahora son 8, pero la frase va en pasado y ligada a este partido",
+      "correccion": ""
+    },
+    {
+      "texto": "Goles de Gala y Camara",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete, goleadores: Ousmane Camara y Antonio Gala (Castellón)",
+      "correccion": ""
+    },
+    {
+      "texto": "Los goles del Castellón llegaron en la segunda parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: descanso 0-0; goles en el 67' y el 75'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón cerró la jornada a un punto del Almería, 37 por 38",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Almería 38, Castellón 37 después de la jornada",
+      "correccion": ""
+    },
+    {
+      "texto": "El Castellón cerró la jornada con un partido menos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Castellón 16 partidos jugados, Almería 17. Con el aplazado del 9/12 ya tiene 17 y es líder, pero la frase va anclada al cierre de la jornada («cerró la jornada»)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos ganó 4-3 al Cádiz",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Burgos 4-3 Cádiz (07/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Karrikaburu marcó el gol de la victoria en el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: último gol del Burgos en el 90' y crónica: «gol de Karrikaburu en el minuto 90+5»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos fue dos veces por detrás",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete: Cádiz 5' (0-1), Burgos 27' (1-1), Cádiz 29' (1-2), Burgos 59' y 61' (3-2), Cádiz 78' (3-3), Burgos 90' (4-3); crónica: «El Cádiz se adelantó dos veces»",
+      "correccion": ""
+    },
+    {
+      "texto": "El Burgos sube al quinto puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Burgos 5.º (6.º, sube 1). Sigue 5.º después de los aplazados del 9/12 (Eibar y Mallorca perdieron)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Cádiz sigue en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Cádiz 19.º antes y 20.º después (descenso del 19.º al 22.º). Tras el 9/12 es 21.º, sigue en descenso",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba ganó 4-1 a Las Palmas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Córdoba 4-1 Las Palmas (07/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Dos goles de Percan",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete, goleadores: Percan (Córdoba, 2); crónica: 54' y 64'",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba suma tres victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Córdoba, 3 victorias seguidas»; futbol.db: G en J15, J16 y J17 tras el empate en Mallorca (J14)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Córdoba entra en el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Córdoba 6.º (7.º, sube 1); playoff del 3.º al 6.º. Sigue 6.º tras el 9/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar sale del playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Eibar 7.º (5.º, baja 2). Tras perder 2-0 en Castellón el 9/12 es 8.º, sigue fuera",
+      "correccion": ""
+    },
+    {
+      "texto": "El Eibar empató 0-0 en Sabadell",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Sabadell 0-0 Eibar (05/12), en la Nova Creu Alta",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse ganó 2-0 al Leganés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Real Sociedad B 2-0 Leganés (05/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Sanse adelanta al Celta B",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Real Sociedad B 18.º con 16 (antes 20.º), Celta B 19.º con 15 (antes 18.º). Tras el 1-0 del Andorra al Mallorca del 9/12 son 19.º y 20.º: el Sanse sigue por delante",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B perdió 0-1 con el Mallorca",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Celta B 0-1 Mallorca (06/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B lleva ocho partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Paquete, rachas tras el partido: «Celta B, 8 partidos sin ganar»; futbol.db: última victoria en J9; no ha vuelto a jugar",
+      "correccion": ""
+    },
+    {
+      "texto": "El Celta B cae al descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Celta B 19.º (18.º, baja 1); descenso del 19.º al 22.º. Tras el 9/12 es 20.º, sigue en descenso",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta es colista con 6 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación del paquete: Ceuta 22.º con 6. No jugó el 9/12",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta empató 0-0 con el Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Ceuta 0-0 Albacete (06/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Ceuta cortó una racha de ocho derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «cortó una racha de ocho derrotas seguidas en Liga»; futbol.db: derrotas de J9 a J16",
+      "correccion": ""
+    },
+    {
+      "texto": "Primera portería a cero del Ceuta en la temporada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica del paquete: «dejó su portería a cero por primera vez en la temporada»; futbol.db: encajó en sus 16 partidos de Liga anteriores",
+      "correccion": ""
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Oviedo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Paquete: Andorra 1-0 Real Oviedo (05/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Gol de Hugo López",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Paquete, goleadores: Hugo López (Andorra), 23'",
+      "correccion": ""
+    }
+  ],
+  "resumen": "29 afirmaciones comprobadas, todas ok: nada que corregir. Ninguna línea queda en falso por los aplazados del 9/12. Las dos frases sobre el Castellón (siete sin perder; un punto menos y un partido menos) van en pasado y ligadas al cierre de la jornada, aunque hoy el Castellón es líder con 40 y lleva ocho sin perder. El Sanse vuelve a estar en descenso (19.º) tras ganar el Andorra, pero la línea no dice que haya salido de él.",
+  "jornada": 17,
+  "huella": "52541d49320f7f30b4ca166a326f2656cdd8e8f2bd0b4e5cefebe04857e751ee",
+  "hecha": "2026-12-10T09:12:06.303755+00:00"
+}

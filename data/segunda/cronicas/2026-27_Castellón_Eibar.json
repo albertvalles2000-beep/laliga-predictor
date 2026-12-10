@@ -1,0 +1,15 @@
+{
+  "cronica": "**Previsión:** El Castellón era favorito (60 %, empate 21 %, Eibar 19 %). Esperábamos que tuviera la pelota y jugara en campo del Eibar, con muchos más remates y córners, y un Eibar esperando atrás con pocas llegadas.\n\n**Resultado:** El Castellón ganó 2-0 y es líder. Lo resolvió antes del descanso: Suero marcó en el 6' con un disparo desde fuera del área tras un rechace y Gala hizo el segundo en el 24', al final de un contragolpe que condujo el propio Suero y que Camara sirvió desde la línea de fondo. El Eibar tuvo su mejor ocasión en el 34', con una parada de Matthys y un remate de Arana que bloqueó Sienra. Tras el descanso el Eibar adelantó la presión y tuvo más el balón, pero no inquietó: acabó con siete remates, dos a puerta. La posesión final quedó en el 52 % para el Castellón, con 11 remates frente a siete. Signo de la quiniela: 1.\n\n**Comparación:** El resultado y el poco peligro del Eibar fueron los previstos. El dominio no: el Castellón no llegó a la posesión, los remates ni los córners que esperábamos. La causa principal es el marcador: con 2-0 en el minuto 24 bajó el ritmo y el Eibar, obligado, le quitó el balón en la segunda parte.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "La victoria del Castellón",
+    "El Eibar remató poco y sacó pocos córners"
+  ],
+  "fallamos": [
+    "La posesión, los remates y los córners del Castellón, que bajó el ritmo con 2-0 en el minuto 24"
+  ],
+  "revision": "eab2bb64e69f017d3e3ca7a310e7d9e2d2e6593d693f6a742c5b596b1d73309e",
+  "match_id": "2026-27_Castellón_Eibar",
+  "created_at": "2026-12-10T09:05:34.595323+00:00",
+  "sha256": "7a0b8bab67add9706ddce597b4820dd5d2f250a96172215cd64a21ed051eef80"
+}

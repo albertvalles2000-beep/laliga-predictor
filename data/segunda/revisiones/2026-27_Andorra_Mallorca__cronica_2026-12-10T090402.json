@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto, con el Andorra algo por delante (40 %, empate 27 %, Mallorca 34 %)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Andorra 40 % · empate 27 % · Mallorca 34 %. Ojo: el texto de la previa sellada el 7/12 daba otras cifras (Mallorca 41 %, Andorra 31 %, empate 28 %), pero la crónica cita las publicadas, que son las que cuentan"
+    },
+    {
+      "texto": "Esperábamos que el Andorra rematara bastante más",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Andorra rematará más»; lectura: tiros Andorra ~14,6 frente a Mallorca ~10,8; tesis 1 (Andorra >= 11 remates)"
+    },
+    {
+      "texto": "Esperábamos que el Mallorca defendiera bien su área",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Mallorca defenderá mejor», tres porterías a cero seguidas, diez goles encajados en 16 partidos"
+    },
+    {
+      "texto": "Esperábamos que no se pasara de dos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 7: habrá como mucho dos goles (goles_total <= 2); previa: «Lo más probable es un partido de dos goles o menos»"
+    },
+    {
+      "texto": "El Andorra ganó 1-0 al Mallorca",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Andorra 1 - 0 Mallorca"
+    },
+    {
+      "texto": "El Mallorca jugó casi todo el partido con diez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 15' Red Card, Soumahoro; AS y Mundo Deportivo: expulsión en el minuto 12"
+    },
+    {
+      "texto": "Soumahoro vio la roja directa en el primer cuarto de hora",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 15' Red Card (segundo 872, 14:32); Mundo Deportivo: «roja directa» en el minuto 12; AS: minuto 12"
+    },
+    {
+      "texto": "La roja fue por un puñetazo a Bombardó",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "AS (crónica): «El puñetazo que le propinó a Bomba»; Bomba es el apodo de Marc Bombardó (Wikipedia), titular del Andorra según el once de ESPN"
+    },
+    {
+      "texto": "El VAR convirtió la amarilla en expulsión",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "AS: «De primeras, el colegiado le mostró la amarilla. Pero el VAR le advirtió que era una agresión»; Mundo Deportivo: «La decisión fue tomada por el VAR»"
+    },
+    {
+      "texto": "Hugo López marcó en el 30'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 30' Goal, Hugo López (FC Andorra)"
+    },
+    {
+      "texto": "El gol llegó tras una carrera de Lautaro De León",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: pase largo de Gael Alonso a De León, que superó en velocidad a David López y asistió a Hugo López; AS: Lautaro ganó el cuerpo a cuerpo y asistió"
+    },
+    {
+      "texto": "El Andorra acabó con 20 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 20 / 5"
+    },
+    {
+      "texto": "El Andorra tiró siete veces a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 7 / 0"
+    },
+    {
+      "texto": "El Andorra tuvo el 63 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 63 %"
+    },
+    {
+      "texto": "El Mallorca solo remató cinco veces, ninguna entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 20 / 5, a puerta 7 / 0"
+    },
+    {
+      "texto": "Pablo Torre estrelló un disparo lejano en el larguero al final",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «tiro lejano de Pablo Torre que fue al travesaño en el minuto 89»; AS: Pablo Torre estrelló un balón en el larguero en el 90'; entró en el 65' según la cronología"
+    },
+    {
+      "texto": "Arnau Tenas hizo seis paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 0 / 6; Arnau Tenas, portero titular del Mallorca (once ESPN)"
+    },
+    {
+      "texto": "Arnau Tenas evitó una derrota más amplia",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; AS lo señala como el mejor de su equipo y cita varias paradas (Solozábal antes del descanso, Lautaro en el 83')"
+    },
+    {
+      "texto": "Signo de la quiniela: 1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-0, victoria local"
+    },
+    {
+      "texto": "El volumen del Andorra salió como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] (20 remates >= 11) y tesis 5 [acierto] (7 a puerta >= 4)"
+    },
+    {
+      "texto": "El partido de pocos goles salió como se esperaba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: real 1 gol"
+    },
+    {
+      "texto": "Con un rival en inferioridad desde tan pronto la comparación pierde valor",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Lo que no llegó fue el gol del Mallorca",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: el Mallorca marcará al menos un gol · real 0"
+    },
+    {
+      "texto": "Con un jugador menos desde el primer cuarto de hora el Mallorca no tiró a puerta en todo el partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Roja en el 15' (ESPN) / 12' (prensa); estadística oficial: a puerta Mallorca 0"
+    },
+    {
+      "texto": "La causa es la expulsión, no la lectura",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: el Andorra remató mucho más que el Mallorca y tuvo el balón",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1, 2 y 3 [acierto] (20 remates, 63,2 % de posesión, Mallorca 5 remates); lectura: ✓ Andorra tira tanto o más que Mallorca (20-5)"
+    },
+    {
+      "texto": "Acertamos: partido de pocos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto]: como mucho dos goles · real 1"
+    },
+    {
+      "texto": "Fallamos: el gol del Mallorca",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo]: goles_visitante >= 1 · real 0"
+    },
+    {
+      "texto": "El Mallorca jugó con diez casi todo el partido y no tiró a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Cronología: roja en el 15'; estadística oficial: a puerta 7 / 0"
+    }
+  ],
+  "resumen": "29 afirmaciones revisadas (26 de hecho, 3 de opinión): todas las de hecho están confirmadas y no hay que corregir nada; solo como aviso, las probabilidades publicadas (Andorra 40 %) no coinciden con las del texto de la previa sellada (Mallorca 41 %), y la crónica usa bien las publicadas.",
+  "match_id": "2026-27_Andorra_Mallorca",
+  "clase": "cronica",
+  "huella": "839f03dd9fdd1d251c173db8e7a3cf22e54e91a4aff255ab85aae49cb3322e9b",
+  "hecha": "2026-12-10T09:04:02.075230+00:00"
+}

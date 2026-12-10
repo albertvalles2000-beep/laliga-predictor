@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** El Granada era favorito (51 %, empate 26 %, Tenerife 22 %). Esperábamos que tuviera la pelota casi por obligación, que rematara más ante un Tenerife sin Enric Gallego y que el partido tuviera pocos goles.\n\n**Resultado:** El Tenerife ganó 0-2 en Los Cármenes y cortó una racha de once partidos sin perder del Granada entre Liga y Copa. Pacheta cambió a ocho titulares y Cervera puso tres centrales. Krdzalic marcó en el 10' tras una jugada personal y en el 50' le anularon otro por fuera de juego previo. El Granada se volcó, con el 69 % del balón y 20 remates, pero solo cinco fueron a puerta y Dani Martín los paró todos. Fabricio cerró el partido de cabeza en el 86'. El Tenerife remató 13 veces, seis a puerta. Signo de la quiniela: 2, la sorpresa de la noche.\n\n**Comparación:** El balón y los remates del Granada fueron incluso más de lo previsto, y el partido no pasó de dos goles. Falló todo lo del Tenerife: rematar poco, tirar poco a puerta y no marcar más de un gol. El partido cambió con las rotaciones del Granada y el plan de Cervera: el Tenerife marcó pronto, se cerró atrás y salió con peligro, y el Granada no encontró puntería ante Dani Martín.",
+  "veredicto": "errada",
+  "acertamos": [
+    "El Granada tuvo el balón y remató más",
+    "No se pasó de dos goles"
+  ],
+  "fallamos": [
+    "La victoria del Granada",
+    "El Tenerife remató más de lo esperado y marcó dos goles",
+    "El Granada no marcó con 20 remates"
+  ],
+  "revision": "d431aa1ae6d76a33546b27f36ad7a952d685bef8df2eccb157752886cea9d7e1",
+  "match_id": "2026-27_Granada_Tenerife",
+  "created_at": "2026-12-10T09:03:53.143133+00:00",
+  "sha256": "287b09eec6bfa1304d6d634567f57afa6aa7c5f80fbc0bff032d8dac079d05e5"
+}

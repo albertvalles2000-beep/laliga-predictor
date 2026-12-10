@@ -1,0 +1,15 @@
+{
+  "liga": "Segunda",
+  "temporada": "2026-27",
+  "jornada": 17,
+  "estilo": "futbol",
+  "lineas": [
+    "El Castellón, siete partidos sin perder, ganó 2-0 al líder, el Almería, con goles de Gala y Camara en la segunda parte y cerró la jornada a un punto, 37 por 38, con un partido menos.",
+    "El Burgos ganó 4-3 al Cádiz con un gol de Karrikaburu en el añadido, después de ir dos veces por detrás, y sube al quinto puesto; el Cádiz sigue en descenso.",
+    "El Córdoba ganó 4-1 a Las Palmas con dos goles de Percan, suma tres victorias seguidas y entra en el playoff, del que sale el Eibar tras empatar 0-0 en Sabadell.",
+    "El Sanse ganó 2-0 al Leganés y adelanta al Celta B, que perdió 0-1 con el Mallorca, lleva ocho partidos sin ganar y cae al descenso.",
+    "El Ceuta, colista con 6 puntos, cortó con un 0-0 ante el Albacete una racha de ocho derrotas seguidas y dejó su primera portería a cero de la temporada; el Andorra ganó 1-0 al Oviedo con un gol de Hugo López."
+  ],
+  "revision": "52541d49320f7f30b4ca166a326f2656cdd8e8f2bd0b4e5cefebe04857e751ee",
+  "created_at": "2026-12-10T09:12:08.541946+00:00"
+}
