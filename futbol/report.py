@@ -1551,26 +1551,33 @@ CSS += """
   .estado .es-pp { padding: 9px 8px 10px; } .estado .es-pp b { font-size: 26px; } .estado .es-pp small { font-size: 11px; }
   .estado .es-l li { grid-template-columns: 20px 16px 46px minmax(0, 1fr) 46px; }
 }
-/* lista de partidos en formato «Marcador» (opción A de los bocetos, 9/12/2026, sin la raya de color de los clubes):
-   hora en grande, nombres en letra estrecha, escudos el doble y el último partido de la racha resaltado junto al escudo */
-.fxs > .fx { grid-template-columns: 78px minmax(0, 1fr) 186px minmax(0, 1fr); gap: 16px; padding: 0 18px 0 0; min-height: 74px; }
+/* lista de partidos en formato «Suave fina» (opción G, elegida el 10/12/2026 tras tres tandas de bocetos; sustituye al
+   «Marcador» del 9/12): en espejo, fila baja, racha en cuadritos sin letras (nada de puntos redondos: no le gustan) con el
+   último junto al escudo, y los tres porcentajes en casillas claras con el favorito sobre ámbar claro */
+.fxs > .fx { grid-template-columns: 64px minmax(0, 1fr) 156px minmax(0, 1fr); gap: 12px; padding: 0 16px 0 0; min-height: 50px; }
 .fxs > .fx .tm { align-self: stretch; display: grid; place-content: center; justify-items: center; background: #f1f4f7;
-  font: 400 24px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; }
-.fxs > .fx .nm { gap: 6px; }
-.fxs > .fx .nm b { font: 400 22px/1.2 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; padding-top: 2px; }
-.fxs > .fx .tq > .cr { width: 40px; height: 40px; transition: transform .15s; }
+  font: 400 17px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; }
+.fxs > .fx .nm { gap: 5px; }
+.fxs > .fx .nm b { font: 400 16px/1.2 var(--titular, "Anton", sans-serif); color: var(--navy); text-transform: uppercase; letter-spacing: .02em; padding-top: 0; }
+.fxs > .fx .tq > .cr { width: 28px; height: 28px; transition: transform .15s; }
 @media (hover: hover) { .fxs > .fx:hover .tq > .cr { transform: scale(1.08); } }
-.fxs > .fx .fm { align-items: center; }
-.fxs > .fx .fm i { width: 16px; height: 16px; font: 700 10px/16px var(--display); }
-.fxs > .fx .mid .sc { display: inline-flex; align-items: center; gap: 2px; font: 400 30px/1 var(--titular, "Anton", sans-serif); color: #fff; background: var(--navy);
-  padding: 7px 16px 8px; box-shadow: inset 0 -4px 0 #f0b23e; letter-spacing: .02em; }
-.fxs > .fx .mid .sc i { color: #f0b23e; padding: 0 6px; }
-.fxs > .fx .fm i.ult { width: 21px; height: 21px; font-size: 12.5px; line-height: 21px; margin: 0 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
+.fxs > .fx .fm { align-items: center; gap: 3px; }
+.fxs > .fx .fm i { width: 8px; height: 8px; font-size: 0; line-height: 0; opacity: .85; margin: 0; }
+.fxs > .fx .fm i.ult { width: 10px; height: 10px; opacity: 1; margin: 0 2px; box-shadow: 0 0 0 1.5px #fff, 0 0 0 2.5px var(--navy); }
+.fxs > .fx .ox { border: 0; gap: 3px; }
+.fxs > .fx .ox .o { padding: 3px 0 4px; font: 700 13px var(--display); color: #4f5b67; background: #f3f5f8; border: 0; }
+.fxs > .fx .ox .o small { font: 500 10px var(--body); color: #5b6875; }
+.fxs > .fx .ox .o.on, .fxs > .fx .ox .o.on.f1, .fxs > .fx .ox .o.on.f2, .fxs > .fx .ox .o.on.f3 { background: #fdecc8; color: var(--navy); box-shadow: inset 0 -2px 0 #e0a030; }
+.fxs > .fx .ox .o.on small { color: #6b4a08; font-weight: 700; }
+.fxs > .fx .mid .sc { display: inline-flex; align-items: center; gap: 2px; font: 400 21px/1 var(--titular, "Anton", sans-serif); color: #fff; background: var(--navy);
+  padding: 5px 12px 6px; box-shadow: inset 0 -3px 0 #f0b23e; letter-spacing: .02em; }
+.fxs > .fx .mid .sc i { color: #f0b23e; padding: 0 5px; }
 @media (max-width: 960px) {
-  .fxs > .fx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tm tm" "h a" "m m"; gap: 10px 6px; padding: 0 0 12px; min-height: 0; }
-  .fxs > .fx .tm { grid-area: tm; padding: 6px; font-size: 18px; } .fxs > .fx .tm .live { display: inline; margin-left: 8px; }
-  .fxs > .fx .tq.h { grid-area: h; } .fxs > .fx .tq.a { grid-area: a; } .fxs > .fx .mid { grid-area: m; justify-self: center; width: min(240px, 100%); }
-  .fxs > .fx .nm b { font-size: 18px; } .fxs > .fx .tq > .cr { width: 36px; height: 36px; } }
+  .fxs > .fx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tm tm" "h a" "m m"; gap: 6px 6px; padding: 0 0 10px; min-height: 0; }
+  .fxs > .fx .tm { grid-area: tm; padding: 3px; font-size: 15px; } .fxs > .fx .tm .live { display: inline; margin-left: 8px; }
+  .fxs > .fx .tq.h { grid-area: h; } .fxs > .fx .tq.a { grid-area: a; } .fxs > .fx .tq { gap: 3px; }
+  .fxs > .fx .mid { grid-area: m; justify-self: center; width: min(210px, 100%); }
+  .fxs > .fx .nm b { font-size: 15px; } .fxs > .fx .tq > .cr { width: 24px; height: 24px; } }
 /* Bocetos del repaso (9/12/2026, todo en A) */
 /* Temporada · Cómo puede acabar la liga: barras de puntos */
 .box.cpls { padding: 12px 16px 8px; }

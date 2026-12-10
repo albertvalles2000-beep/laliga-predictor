@@ -94,8 +94,8 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   Marcador, Pizarra azul e Índice): azul marino algo más claro que el fondo de la cabecera, con borde fino de luz para que
   se separen de él («que quede bien con el fondo»), nombre en letra estrecha, raya de color de cada liga abajo y flecha
   ámbar; la Quiniela en su rojo. «La apuesta de la jornada» de la Portada lleva el mismo bloque azul que la de Primera.
-- Bocetos del 9/12/2026 (por la noche): la lista de partidos de las ligas va en formato «Marcador» (opción A: hora en
-  grande sobre gris, nombres en letra estrecha, escudos el doble), **sin** la raya de color de cada club en los bordes,
+- Bocetos del 9/12/2026 (por la noche): la lista de partidos de las ligas iba en formato «Marcador» (cambiado el
+  10/12, ver abajo), **sin** la raya de color de cada club en los bordes,
   y el último partido de cada racha (el que queda junto al escudo) va resaltado. «Cómo funciona» de la Portada, en
   tarjetas con dibujo de pizarra (C), y el segundo paso no dice «como mucho dos». «Estás viendo» son tres pestañas
   grandes con lo que trae cada liga (B), la elegida en azul; al quedarse fijas al bajar se encogen.
@@ -114,3 +114,10 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   tiros) solo se reproducen **al pulsar el botón**, una vez, nunca solas ni en bucle. «Cómo marca» en la ficha de jugador, «La liga
   en el mapa» en Equipos y «Los rematadores» en Estadísticas van **plegados** y se abren a propósito, «para no
   recargar»; las historias del partido se abren solo con su botón. Lo que vale para Primera se lleva a Segunda y, si tiene sentido, a Liga F.
+- Jornada (10/12/2026, por la tarde, tras tres tandas de bocetos): la fila de cada partido va en formato **«Suave
+  fina» (G)**: en espejo (local a la izquierda, visitante a la derecha), fila baja, racha en **cuadritos** sin letras con
+  el último junto al escudo, y los tres porcentajes en casillas claras con el favorito sobre ámbar claro. **Nada de
+  puntos redondos** para la racha («las redonditas no me molan») ni casillas azul oscuro. Los datos de debajo del
+  Partido de la jornada van **plegados** (E): una franja blanca con cuántas bajas hay (se despliegan con «Ver»), el
+  último enfrentamiento con escudos y marcador y el titular con su medio. «Cómo llegan» va en formato A con las dos
+  columnas alineadas fila a fila («que esté todo bien encuadrado»). Las historias de la previa llevan flechas a los lados.
