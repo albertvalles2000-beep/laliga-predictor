@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nLas Palmas tendrá algo más de balón, en torno al 53 %, ante un Celta Fortuna que lleva ocho jornadas sin ganar; los dos llegan con un titular sancionado, Pezzolesi en el local y Óscar Marcos en el filial. El local llega tocado por el 4-1 de Córdoba, pero en casa ha ganado sus tres últimos partidos de Liga y el filial concede más de 14 remates por partido. Si se adelanta Las Palmas, lo normal es que lo cierre. Si marca primero el filial, se echará atrás y Las Palmas tendrá tiempo para darle la vuelta.\n\n## La actualidad\nLas Palmas perdió 4-1 en Córdoba el lunes. Aguantó el 0-0 hasta el descanso y en la segunda parte encajó tres goles en un cuarto de hora. Con Albert Sánchez había recibido cuatro goles en sus cinco primeros partidos de Liga, y en El Arcángel volvió a abrirse atrás. Esta temporada ha perdido con siete de los ocho primeros clasificados; el Almería es el único al que aún no se ha enfrentado. En casa, en cambio, ha ganado sus tres últimos partidos de Liga, con un 4-1 al Andorra en el más reciente. Tiene 26 puntos y juega cinco días después del viaje a Córdoba. No estará Pezzolesi, sancionado por la quinta amarilla, que vio en Córdoba. Es el lateral derecho y ha sido titular en los 16 partidos de Liga que ha jugado. Tampoco Recoba, que cumple seis partidos de sanción por insultar al asistente en un partido de Copa. Jesé y Bonfanti siguen a una amarilla de la suspensión.\n\nEl Celta Fortuna está en puestos de descenso, con 15 puntos. No gana en Liga desde el 10 de octubre: en las ocho jornadas siguientes suma cuatro empates y cuatro derrotas. El domingo 6 perdió 0-1 con el Mallorca y solo tiró una vez a puerta. Fuera de casa ha ganado uno de sus ocho partidos de Liga. No estará Óscar Marcos, sancionado por acumulación de amarillas. Es el que más dispara a puerta del equipo y el socio de Álvaro Marín, autor de nueve de los 22 goles del filial.\n\n## Dónde se decide\n- **Los remates que concede el filial.** Las Palmas tira poco en sus últimos partidos, unas 11 veces por encuentro, pero el Celta Fortuna concede más de 14. Se esperan unos 14 remates locales y 11 visitantes. En córners pasa algo parecido: los rivales del filial le sacan 6,5 por partido.\n- **El filial sin Óscar Marcos.** Todo el peso del ataque cae en Álvaro Marín, que remata 2,5 veces por 90 minutos y marca 0,52 goles por 90. Sin su socio, le costará más recibir cerca del área.\n- **El costado derecho de Las Palmas.** Sin Pezzolesi, Albert Sánchez tiene que recomponer el lateral por el que ataca Ángel Arcos, que juega por la izquierda del filial y remata 1,8 veces por 90 minutos. Las Palmas pierde además a un lateral que llega arriba: Pezzolesi suma tres goles en Liga.\n\n## Cómo puede ir\nEl modelo da a Las Palmas un 63 % de opciones de ganar, un 20 % al empate y un 17 % al filial.\n- **Si marca primero Las Palmas**, lo que pasa en el 69 % de los casos, gana ocho de cada diez veces. Con ventaja suele echarse atrás, y el filial aprieta cuando pierde: un 18 % más de peligro.\n- **Si marca primero el Celta Fortuna**, Las Palmas empata o remonta en el 68 % de los casos. El filial también se repliega cuando va por delante.\n- El 0-0 es poco probable, un 4 %, y el primer gol suele llegar pronto: seis de cada diez veces, antes de la media hora. Un descanso sin goles y con Las Palmas lejos del área sería la mejor noticia para el Fortuna.\n\n## Dónde puede fallar\n- **La defensa retocada.** Las Palmas se descompuso en un cuarto de hora en El Arcángel y ahora pierde a su lateral derecho. Si el filial encuentra ese costado y aguanta el 0-0, el partido se le hará largo.\n- **El descaro del filial.** En su última salida, en Oviedo, perdía 2-0 pasada la hora de juego y empató con diez tiros a puerta. Si repite ese partido, Las Palmas sufrirá atrás.\n- **La puntería.** Las Palmas vive de acertar mucho con pocos remates. Una noche normal de puntería deja el marcador más corto de lo que parece.",
+  "tesis": [
+    {
+      "texto": "Las Palmas tendrá al menos el 47 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.78,
+      "p_modelo": 0.7765
+    },
+    {
+      "texto": "Las Palmas rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.78,
+      "p_modelo": 0.7833
+    },
+    {
+      "texto": "El Celta Fortuna rematará como mucho 13 veces",
+      "stat": "tiros_visitante",
+      "op": "<=",
+      "valor": 13,
+      "confianza": 0.74,
+      "p_modelo": 0.7444
+    },
+    {
+      "texto": "Las Palmas tirará a puerta al menos 4 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7565
+    },
+    {
+      "texto": "Las Palmas sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.7,
+      "p_modelo": 0.6972
+    },
+    {
+      "texto": "Las Palmas marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": 0.8777
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.81,
+      "p_modelo": 0.8116
+    },
+    {
+      "texto": "Ganará Las Palmas",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.63,
+      "p_modelo": 0.6333
+    }
+  ],
+  "revision": "c96cd1d02298cc0dacc9ab718ea9a2c52415b84d4e57a0812d11757372cb69a8",
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "created_at": "2026-12-10T10:20:38.997334+00:00",
+  "sha256": "affc861871daa8074def94f476acf36282a58f34491acc5cabe09171ff661669"
+}

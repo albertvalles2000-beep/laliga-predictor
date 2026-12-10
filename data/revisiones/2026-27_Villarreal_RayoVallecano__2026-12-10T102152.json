@@ -1,0 +1,351 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal tendrá algo más el balón, en torno al 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo (10/12 10:11): guion, posesión esperada ~55 %; posesion_local media 55,7"
+    },
+    {
+      "texto": "jugará en campo del Rayo con pocos centros, muchos córners y tiros de mucho valor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Villarreal: centros 14,2 (bajo), córners a favor 6,3 (alto), xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "El Rayo, con menos de tres días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso Rayo 2,84; jugó el 09/12 a las 20:00 y juega el 12/12 a las 16:15"
+    },
+    {
+      "texto": "el 0-5 del miércoles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 (miércoles) en casa ante Athletic 0-5 P"
+    },
+    {
+      "texto": "El Rayo apretará arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Rayo: PPDA 10,0 (bajo = presiona más), faltas en campo rival 82 % (muy alto)"
+    },
+    {
+      "texto": "buscará el tiro lejano, la carrera al contraataque y el balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Rayo: tiros desde fuera 46 % (muy alto), tiros al contraataque 1,1 (muy alto), tiros a balón parado 2,5 (muy alto)"
+    },
+    {
+      "texto": "El partido se decide en los córners del Villarreal",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura (apoyada en el cruce de córners del dossier)"
+    },
+    {
+      "texto": "justo donde el Rayo encajó dos goles ante el Athletic",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: 64' Galarreta y 73' Laporte, ambos 'following a corner'; AS 09/12 y Beñat en MD: «los dos saques de esquina nos mataron»"
+    },
+    {
+      "texto": "Si marca primero el Villarreal lo normal es que gane; si se adelanta el Rayo, el Villarreal empata o remonta en el 58 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: con el Villarreal por delante gana 7 de cada 10; con el Rayo por delante, el Villarreal empata o remonta en el 58 %"
+    },
+    {
+      "texto": "El Villarreal llega con cinco victorias seguidas entre todas las competiciones",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Slavia 25/11, Celta 29/11, Sestao 02/12, Real Sociedad 05/12, Sabah 08/12, todas G (antes, derrota en Barcelona 22/11)"
+    },
+    {
+      "texto": "La última, el martes 8 ante el Sabah en la Champions (4-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/12 (martes) Champions en casa ante Sabah 4-2 G"
+    },
+    {
+      "texto": "ganaba 2-0 a los doce minutos con dos goles de Ayoze, se dejó empatar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN: 10' y 12' Ayoze Pérez; 27' Simic y 65' Solvet (2-2)"
+    },
+    {
+      "texto": "lo resolvieron un zurdazo de Pape Gueye desde fuera del área y una falta directa de Mikautadze",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN: 71' Pape Gueye left footed shot from outside the box; 90+5' Mikautadze from a free kick"
+    },
+    {
+      "texto": "Iñigo Pérez admitió después que el equipo se desconectó tras el 2-0, como ya le pasó esta temporada ante el Dépor y el Atlético",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 08/12 (Iñigo Pérez): «Hasta el 2-0 hicimos un partido brillante. A partir de ahí nos alejamos…»; «En otros encuentros, como ante el Deportivo o el Atlético, ese tipo de desconexiones nos costaron puntos»"
+    },
+    {
+      "texto": "En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 fuera ante Celta 2-1 G (Celta 1-2 Villarreal); 05/12 en casa ante Real Sociedad 3-1 G"
+    },
+    {
+      "texto": "y suma 21 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Villarreal 8.º, 21 pts en 15"
+    },
+    {
+      "texto": "Es su quinto partido en catorce días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11, 02/12, 05/12, 08/12 y 12/12"
+    },
+    {
+      "texto": "Buchanan es duda: según su entrenador, notó un pequeño espasmo y, a falta de pruebas, no sabía si podría contar con él antes del parón de Navidad",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 08/12, Iñigo Pérez: «A falta de las pruebas médicas… Ha notado un pequeño espasmo… no sé si podremos contar con él antes de las vacaciones». Sin bajas registradas ni parte o lista posterior en la prensa recogida (última pieza 10/12 08:54) ni en una búsqueda pública"
+    },
+    {
+      "texto": "El Rayo jugó el miércoles 9, a puerta cerrada en Vallecas, los 66 minutos que faltaban del partido aplazado en octubre ante el Athletic, y perdió 0-5",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: se reanuda desde el minuto 24, sin público, «estos 66 minutos»; Marca 09/12: reanudado desde el minuto 24; hechos: 09/12 0-5 P"
+    },
+    {
+      "texto": "Remató más que el Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN y MD directo: remates 15-9"
+    },
+    {
+      "texto": "encajó dos goles antes del descanso y dos más de córner en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN: 37' y 45+2' (0-2 al descanso); 64' y 73' tras córner"
+    },
+    {
+      "texto": "Beñat San José reconoció que su estilo es arriesgado y pidió corregir los desajustes a balón parado sin renunciar a su idea",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «Es una idea arriesgada la nuestra… buscar las alternativas para seguir con nuestra identidad», «analizar esos desbarajustes»; MD 09/12: autocrítica «para no volver a encajar goles a pelota parada»"
+    },
+    {
+      "texto": "Repitió el once que había ganado al Levante con un solo cambio, Camello arriba en lugar de Pedro Díaz",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "MD directo 09/12, once de la reanudación: Audero; Ratiu, Lejeune, Pathé Ciss, Pedrosa; Unai López, Bouaré; De Frutos, Isi, Álvaro García; Camello. ESPN ante el Levante: el mismo once con Pedro Díaz en lugar de Camello (sancionado)"
+    },
+    {
+      "texto": "y mantuvo a Pathé Ciss de central y a Bouaré junto a Unai López en el medio",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "MD directo 09/12 (once de la reanudación) y ESPN ante el Levante (Ciss CD-L, Bouaré y Unai López en el doble pivote)"
+    },
+    {
+      "texto": "Antes de esa noche había ganado sus dos partidos de Liga anteriores, 0-1 en el campo del Betis y 2-1 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Betis 1-0 G; 05/12 en casa ante Levante 2-1 G"
+    },
+    {
+      "texto": "Tiene 18 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Rayo 13.º, 18 pts en 15"
+    },
+    {
+      "texto": "llega a La Cerámica con menos de tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 2,84"
+    },
+    {
+      "texto": "en su cuarto partido en doce días contando la Copa del día 1",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa, 05/12 Levante, 09/12 Athletic, 12/12 Villarreal"
+    },
+    {
+      "texto": "Saca 6,3 córners por partido y el Rayo concede 6,2: se le esperan cerca de siete, cuando lo normal para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, cruce de balón parado: 6,3 y 6,2, unos 6,9 frente a 5,5; corners_local media 6,8"
+    },
+    {
+      "texto": "El Rayo concede además 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Rayo: remates de cabeza que concede 2,4"
+    },
+    {
+      "texto": "Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "solo el 11 % de sus ocasiones llegan tras un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 11 % (muy bajo)"
+    },
+    {
+      "texto": "Ante un Rayo que concede 14,4 remates por partido, se le esperan unos 17 tiros y cerca de 1,9 goles esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo: tiros que concede 14,4; tiros_local 17,1; xg_local 1,87 (sin cambios)"
+    },
+    {
+      "texto": "El 46 % de sus tiros salen de fuera del área y remata 1,1 veces por partido al contraataque, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Rayo: tiros desde fuera 46 % (muy alto); tiros al contraataque 1,1 (muy alto)"
+    },
+    {
+      "texto": "El Villarreal solo concede 0,3 tiros así",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Villarreal: tiros que concede al contraataque 0,3"
+    },
+    {
+      "texto": "Con ventaja, el Villarreal baja a 8 tiros por 90 minutos y concede 17,2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando 8,0/17,2"
+    },
+    {
+      "texto": "El Rayo, cuando pierde, genera un 26 % más de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: «El Rayo aprieta cuando pierde: un 26 % más de peligro» (sin cambios)"
+    },
+    {
+      "texto": "El modelo da un 56 % al Villarreal, un 22 % al empate y un 23 % al Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo: 1X2 final 56/22/23; resultado 1 56 % · X 22 % · 2 23 %"
+    },
+    {
+      "texto": "Se esperan unos 17 tiros del Villarreal por 11 del Rayo, y tres goles o más en el 61 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo: tiros 17,1 y 11,2; goles_total ≥3 61 % (el +2,5 final del bloque de mercado da 62 %, redondeo razonable)"
+    },
+    {
+      "texto": "Si marca primero el Villarreal (64 %), gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: marca primero el Villarreal (64 %), gana 7 de cada 10"
+    },
+    {
+      "texto": "El Rayo aprieta cuando pierde y tendrá más tiros en el tramo final",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Inferencia del guion («el Rayo aprieta cuando pierde»)"
+    },
+    {
+      "texto": "Si marca primero el Rayo (32 %), ni así sería favorito: el Villarreal empata o remonta en el 58 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: marca primero el Rayo (32 %), el Villarreal empata o remonta en el 58 %"
+    },
+    {
+      "texto": "El 0-0 es raro (4 %). El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: sin goles 4 %, primer gol antes del 30' en el 57 % (sin cambios)"
+    },
+    {
+      "texto": "Tres córners del Villarreal al descanso dicen que su plan funciona. En la última media hora, las piernas del Rayo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Qué vigilar del dossier (3 o más córners al descanso)"
+    },
+    {
+      "texto": "Ante el Sabah dejó escapar un 2-0 y su entrenador avisó de que esos bajones ya le han costado puntos",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Goles ESPN (2-0 a 2-2); Marca 08/12, Iñigo Pérez: «ese tipo de desconexiones nos costaron puntos»"
+    },
+    {
+      "texto": "Por delante se echa atrás y deja rematar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando, 8,0 tiros a favor y 17,2 en contra por 90"
+    },
+    {
+      "texto": "Tras la goleada, Beñat busca retoques para no conceder tantos espacios",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 09/12, Beñat: «hemos mostrado esa debilidad y ese desbarajuste… Hay que pulir de nuevo… Tengo que buscar las alternativas para seguir con nuestra identidad»"
+    },
+    {
+      "texto": "Si el Rayo se protege más, el Villarreal tendrá el balón con menos sitio y el partido puede ir con menos goles",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Villarreal ya movió el once ante el Sabah, con Luiz Júnior en la portería",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, once ante el Sabah: Luiz Júnior, Logan Costa, Pau Navarro, Cardona, Freeman, Comesaña, Gueye, Buchanan, Pépé, Ayoze, Gerard Moreno (ante la Real: Gulácsi y siete cambios más)"
+    },
+    {
+      "texto": "y Buchanan es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 08/12, Iñigo Pérez (pequeño espasmo, a la espera de pruebas, no sabe si podrá contar con él antes del parón); nada posterior que lo cambie"
+    },
+    {
+      "texto": "Con cinco partidos en dos semanas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 a 12/12, cinco partidos"
+    },
+    {
+      "texto": "En sus últimos 19 partidos de Liga ha marcado 3,5 goles menos de lo que valían sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo: goles frente a xG en sus 19 partidos con narración, −3,5; son los últimos 19 de Liga (15 de esta temporada y 4 de la anterior), comprobado en lectura_tm: −3,48"
+    },
+    {
+      "texto": "Tesis 2: … ante un Rayo que concede 14,4 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 14,4"
+    },
+    {
+      "texto": "Tesis 3: … porque es de los que más disparan de lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier Rayo: tiros desde fuera 46 % (muy alto), desde dentro del área 53 % (muy bajo)"
+    },
+    {
+      "texto": "Tesis 4: … ante un Rayo que concede 2,4 cabezazos por partido; … el Villarreal centra poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Rayo concede 2,4 remates de cabeza; Villarreal centros 14,2 (bajo)"
+    },
+    {
+      "texto": "Tesis 5: … si se adelanta pronto ese volumen baja",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Apoyada en el dossier (ganando, 8,0 tiros por 90)"
+    },
+    {
+      "texto": "Tesis 1, 6 y 7 (posesión ≥49 %, ambos marcan, gana el Villarreal), confianzas 0,78, 0,63 y 0,56",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas en línea con el dossier nuevo: posesión ≥45 % 91 % y ≥50 % 77 %, ambos marcan 63 %, gana el Villarreal 56 %"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 5c12a24a32ee): 57 afirmaciones revisadas (51 hechos, 6 opiniones o predicciones). Comparado el texto con el anterior, solo cambian las seis cifras del modelo y las tres confianzas indicadas, y todas cuadran con el dossier nuevo de las 10:11 (55 %, 58 %, 56/22/23, 61 %, 64 % y siete de cada diez, 32 % y 58 %). El resto de cifras del modelo no ha cambiado o sigue dentro del redondeo (córners 6,8-6,9, tiros 17,1 y 11,2, xG 1,87, 0-0 4 %, 57 %, 26 %), y Buchanan sigue sin bajas registradas ni noticias posteriores. No hay nada que corregir.",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "clase": "previa",
+  "huella": "5c12a24a32eec45b5a032fd9fd8068c78ad2d2f36071907b23921b9b59d332d6",
+  "hecha": "2026-12-10T10:21:52.728568+00:00"
+}

@@ -1,0 +1,261 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Las Palmas tendrá algo más de balón, en torno al 53 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada de Las Palmas ~53 % (posesion_local media 52,3)"
+    },
+    {
+      "texto": "Un Celta Fortuna que lleva ocho jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y base de datos: última victoria 10/10 (4-1 a la Real Sociedad B); J10-J17: 4E y 4P"
+    },
+    {
+      "texto": "Los dos llegan con un titular sancionado, Pezzolesi en el local y Óscar Marcos en el filial",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente; AS 08/12 (Pezzolesi, quinta amarilla); metropolitano.gal: Óscar Marcos «se llevó antes una amarilla que le hará perderse el partido ante la UD Las Palmas»; ficha de LaLiga del partido: Pezzolesi 5 y Óscar Marcos 5 amarillas. Ambos titulares habituales (Pezzolesi 16 de 16, Óscar Marcos 14 de 16)"
+    },
+    {
+      "texto": "El local llega tocado por el 4-1 de Córdoba",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 Liga fuera ante Córdoba 1-4 P"
+    },
+    {
+      "texto": "En casa ha ganado sus tres últimos partidos de Liga, con un 4-1 al Andorra en el más reciente",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 24/10 1-0 Real Sociedad B, 09/11 2-0 Eldense, 28/11 4-1 Andorra (antes, 17/10 0-3 Castellón)"
+    },
+    {
+      "texto": "El filial concede más de 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede tiros 14,2 (temporada) y 14,6 (últimos); base de datos: 252 en 17 = 14,8"
+    },
+    {
+      "texto": "Las Palmas perdió 4-1 en Córdoba el lunes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12/2026 (lunes) Córdoba 4-1 Las Palmas; MD 05/12 «jugará el próximo lunes en Córdoba»"
+    },
+    {
+      "texto": "Aguantó el 0-0 hasta el descanso y en la segunda parte encajó tres goles en un cuarto de hora",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: descanso 0-0; goles de ESPN: Córdoba marca en el 54', 64' y 69'"
+    },
+    {
+      "texto": "Con Albert Sánchez había recibido cuatro goles en sus cinco primeros partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marca 29/10: Las Palmas hace oficial a Albert Sánchez (el interino dirigió el 24/10 y la Copa del 27/10). Sus cinco primeros de Liga: Oviedo 3-2, Eldense 2-0, Granada 0-1, Sporting 2-0, Andorra 4-1 = 4 goles en contra"
+    },
+    {
+      "texto": "En El Arcángel volvió a abrirse atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; El Arcángel es el estadio del Córdoba"
+    },
+    {
+      "texto": "Esta temporada ha perdido con siete de los ocho primeros clasificados; el Almería es el único al que aún no se ha enfrentado",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «Ha perdido ante siete de los ocho conjuntos que le superan en la tabla… el Almería»; tabla calculada: perdió con Castellón, Granada, Burgos, Girona, Córdoba, Mallorca y Eibar"
+    },
+    {
+      "texto": "Tiene 26 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 9.º, 26 pts en 17"
+    },
+    {
+      "texto": "Juega cinco días después del viaje a Córdoba",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "07/12 en Córdoba; partido el sábado 12/12 21:00 (ESPN y ficha de LaLiga); dossier: 5,1 días de descanso"
+    },
+    {
+      "texto": "No estará Pezzolesi, sancionado por la quinta amarilla, que vio en Córdoba",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 08/12: «El lateral derecho vio la quinta tarjeta amarilla»; ESPN: amarilla en Córdoba (J17), la quinta (J7, J9, J15, J16, J17); ficha de LaLiga: 5 amarillas"
+    },
+    {
+      "texto": "Es el lateral derecho y ha sido titular en los 16 partidos de Liga que ha jugado",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 08/12 («el lateral derecho»); base de datos: 16 partidos, 16 titular (solo faltó en Granada, J14)"
+    },
+    {
+      "texto": "Tampoco Recoba, que cumple seis partidos de sanción por insultar al asistente en un partido de Copa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 05/12: seis partidos (art. 99) por insultar al asistente n.º 1 en el Albacete-Las Palmas de Copa; al estar eliminado los cumple en Liga y no vuelve hasta el 24/01"
+    },
+    {
+      "texto": "Jesé y Bonfanti siguen a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos Jesé (4) y Bonfanti (4); ficha de LaLiga del partido: Jese 4 y Bonfanti 4 amarillas"
+    },
+    {
+      "texto": "El Celta Fortuna está en puestos de descenso, con 15 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º, 15 pts (descienden del 19.º al 22.º)"
+    },
+    {
+      "texto": "No gana en Liga desde el 10 de octubre: en las ocho jornadas siguientes suma cuatro empates y cuatro derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 10/10 4-1 Real Sociedad B; luego E, P, E, P, P, E, E, P"
+    },
+    {
+      "texto": "El domingo 6 perdió 0-1 con el Mallorca y solo tiró una vez a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) en casa ante Mallorca 0-1; base de datos (ESPN): Celta B 5 tiros, 1 a puerta"
+    },
+    {
+      "texto": "Fuera de casa ha ganado uno de sus ocho partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: fuera Cádiz 0-0, Ceuta 0-2 G, Almería 2-0, Sporting 3-2, Girona 5-1, Burgos 2-1, Albacete 1-0, Oviedo 2-2 (1G 2E 5P, 5 pts fuera según la tabla calculada)"
+    },
+    {
+      "texto": "No estará Óscar Marcos, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (metropolitano.gal: la amarilla ante el Mallorca «le hará perderse el partido ante la UD Las Palmas»); ficha de LaLiga: 5 amarillas; actas J2, J10, J12 + ESPN J9 y J17"
+    },
+    {
+      "texto": "Óscar Marcos es el que más dispara a puerta del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): Óscar Marcos 20 tiros a puerta, Álvaro Marín 15, Ángel Arcos 10"
+    },
+    {
+      "texto": "Óscar Marcos es el socio de Álvaro Marín",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración del papel en el ataque"
+    },
+    {
+      "texto": "Álvaro Marín, autor de nueve de los 22 goles del filial",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Álvaro Marín 9 goles; clasificación calculada: Celta B 22 goles a favor"
+    },
+    {
+      "texto": "Las Palmas tira poco en sus últimos partidos, unas 11 veces por encuentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Lectura por momentos: tiros por partido 10,8 (bajo); temporada 10,5"
+    },
+    {
+      "texto": "Se esperan unos 14 remates locales y 11 visitantes",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 13,9 y 11,1"
+    },
+    {
+      "texto": "Los rivales del filial le sacan 6,5 córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: Celta B concede córners 6,5"
+    },
+    {
+      "texto": "Álvaro Marín remata 2,5 veces por 90 minutos y marca 0,52 goles por 90",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave: 2.5 tiros/90, 0.52 goles/90"
+    },
+    {
+      "texto": "Sin su socio, le costará más recibir cerca del área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Albert Sánchez tiene que recomponer el lateral derecho",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: entrenador Albert Sánchez (AS 07/12); Marca 29/10 lo hace oficial"
+    },
+    {
+      "texto": "Ángel Arcos juega por la izquierda del filial y remata 1,8 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: once probable Ángel Arcos (LM), duelos por banda izquierda del Celta B; Jugadores clave: 1.8 tiros/90"
+    },
+    {
+      "texto": "Pezzolesi suma tres goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN): 3 goles (J7 Eibar, J8 Valladolid, J16 Andorra)"
+    },
+    {
+      "texto": "El modelo da a Las Palmas un 63 % de opciones de ganar, un 20 % al empate y un 17 % al filial",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 63/20/17"
+    },
+    {
+      "texto": "Si marca primero Las Palmas (69 %), gana ocho de cada diez veces; con ventaja se echa atrás y el filial aprieta cuando pierde: un 18 % más de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "Si marca primero el Celta Fortuna, Las Palmas empata o remonta en el 68 % de los casos; el filial también se repliega cuando va por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 68 %; el Celta B por delante genera un 29 % menos de peligro"
+    },
+    {
+      "texto": "El 0-0 es poco probable, un 4 %, y el primer gol suele llegar pronto: seis de cada diez veces, antes de la media hora",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 4 %; primer gol antes del 30' en el 58 %"
+    },
+    {
+      "texto": "Un descanso sin goles y con Las Palmas lejos del área sería la mejor noticia para el Fortuna",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Las Palmas se descompuso en un cuarto de hora en El Arcángel y ahora pierde a su lateral derecho",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles de ESPN 54'-69'; AS 08/12 sobre Pezzolesi"
+    },
+    {
+      "texto": "En su última salida, en Oviedo, perdía 2-0 pasada la hora de juego y empató con diez tiros a puerta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30/11 Real Oviedo 2-2 (goles locales 22' y 67', del Celta B 75' y 89'); base de datos (ESPN): Celta B 19 tiros, 10 a puerta; el 06/12 jugó en casa"
+    },
+    {
+      "texto": "Las Palmas vive de acertar mucho con pocos remates",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el dossier (tiros por partido bajos, eficacia 0,36)"
+    },
+    {
+      "texto": "Confianzas de las tesis (0.78, 0.78, 0.74, 0.76, 0.70, 0.88, 0.81, 0.63)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Probabilidades del modelo: posesión ≥47 78 %, tiros local ≥11 78 %, tiros visitante ≤13 74 % (≥14 26 %), a puerta ≥4 76 %, córners ≥4 70 %, goles local ≥1 88 %, total ≥2 81 %, gana local 63 %"
+    }
+  ],
+  "resumen": "42 afirmaciones comprobadas (37 hechos ok, 5 opiniones); no hay nada falso ni sin fuente: las tres bajas (Pezzolesi y Óscar Marcos por amarillas, Recoba por sanción de Copa que cumple en Liga) y los apercibidos Jesé y Bonfanti están confirmados por prensa y por la ficha de LaLiga, y rachas, resultados, clasificación y cifras cuadran con los datos y el dossier.",
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "clase": "previa",
+  "huella": "c96cd1d02298cc0dacc9ab718ea9a2c52415b84d4e57a0812d11757372cb69a8",
+  "hecha": "2026-12-10T10:20:30.882056+00:00"
+}

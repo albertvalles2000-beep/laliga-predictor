@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Villarreal tendrá algo más el balón, en torno al 55 %, y jugará en campo del Rayo con pocos centros, muchos córners y tiros de mucho valor. El Rayo, con menos de tres días de descanso y el 0-5 del miércoles todavía encima, apretará arriba y buscará el tiro lejano, la carrera al contraataque y el balón parado. El partido se decide en los córners del Villarreal, justo donde el Rayo encajó dos goles ante el Athletic. Si marca primero el Villarreal lo normal es que gane; si se adelanta el Rayo, el Villarreal empata o remonta en el 58 % de los casos.\n\n## La actualidad\nEl Villarreal llega con cinco victorias seguidas entre todas las competiciones. La última, el martes 8 ante el Sabah en la Champions (4-2), le costó más de lo previsto: ganaba 2-0 a los doce minutos con dos goles de Ayoze, se dejó empatar y lo resolvieron un zurdazo de Pape Gueye desde fuera del área y una falta directa de Mikautadze. Iñigo Pérez admitió después que el equipo se desconectó tras el 2-0, como ya le pasó esta temporada ante el Dépor y el Atlético. En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad, y suma 21 puntos. Es su quinto partido en catorce días. Buchanan es duda: según su entrenador, notó un pequeño espasmo y, a falta de pruebas, no sabía si podría contar con él antes del parón de Navidad.\n\nEl Rayo jugó el miércoles 9, a puerta cerrada en Vallecas, los 66 minutos que faltaban del partido aplazado en octubre ante el Athletic, y perdió 0-5. Remató más que el Athletic, pero encajó dos goles antes del descanso y dos más de córner en la segunda parte. Beñat San José reconoció que su estilo es arriesgado y pidió corregir los desajustes a balón parado sin renunciar a su idea. Repitió el once que había ganado al Levante con un solo cambio, Camello arriba en lugar de Pedro Díaz, y mantuvo a Pathé Ciss de central y a Bouaré junto a Unai López en el medio. Antes de esa noche había ganado sus dos partidos de Liga anteriores, 0-1 en el campo del Betis y 2-1 al Levante. Tiene 18 puntos y llega a La Cerámica con menos de tres días para recuperarse, en su cuarto partido en doce días contando la Copa del día 1.\n\n## Dónde se decide\n- **Los córners del Villarreal.** Saca 6,3 por partido y el Rayo concede 6,2: se le esperan cerca de siete, cuando lo normal para un local son 5,5. El Rayo concede además 2,4 remates de cabeza por partido.\n- **El valor de las ocasiones.** Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga, y solo el 11 % de sus ocasiones llegan tras un centro. Ante un Rayo que concede 14,4 remates por partido, se le esperan unos 17 tiros y cerca de 1,9 goles esperados.\n- **El Rayo, de lejos y a la carrera.** El 46 % de sus tiros salen de fuera del área y remata 1,1 veces por partido al contraataque, de lo más alto de Primera. El Villarreal solo concede 0,3 tiros así.\n- **El marcador.** Con ventaja, el Villarreal baja a 8 tiros por 90 minutos y concede 17,2. El Rayo, cuando pierde, genera un 26 % más de peligro.\n\n## Cómo puede ir\nEl modelo da un 56 % al Villarreal, un 22 % al empate y un 23 % al Rayo. Se esperan unos 17 tiros del Villarreal por 11 del Rayo, y tres goles o más en el 61 % de los casos.\n- **Si marca primero el Villarreal (64 %)**, gana siete de cada diez veces. El Rayo aprieta cuando pierde y tendrá más tiros en el tramo final.\n- **Si marca primero el Rayo (32 %)**, ni así sería favorito: el Villarreal empata o remonta en el 58 % de los casos.\n- **El 0-0 es raro (4 %).** El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n- **Qué vigilar.** Tres córners del Villarreal al descanso dicen que su plan funciona. En la última media hora, las piernas del Rayo.\n\n## Dónde puede fallar\n- **Las desconexiones del Villarreal.** Ante el Sabah dejó escapar un 2-0 y su entrenador avisó de que esos bajones ya le han costado puntos. Por delante se echa atrás y deja rematar.\n- **La respuesta del Rayo.** Tras la goleada, Beñat busca retoques para no conceder tantos espacios. Si el Rayo se protege más, el Villarreal tendrá el balón con menos sitio y el partido puede ir con menos goles de los esperados.\n- **Las rotaciones.** El Villarreal ya movió el once ante el Sabah, con Luiz Júnior en la portería, y Buchanan es duda. Con cinco partidos en dos semanas, Iñigo Pérez puede volver a cambiar piezas.\n- **La puntería del Villarreal.** En sus últimos 19 partidos de Liga ha marcado 3,5 goles menos de lo que valían sus ocasiones. Puede dominar y quedarse corto.\n",
+  "tesis": [
+    {
+      "texto": "El Villarreal tendrá al menos el 49 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.78,
+      "p_modelo": 0.8093
+    },
+    {
+      "texto": "El Villarreal generará al menos 1,5 goles esperados ante un Rayo que concede 14,4 remates por partido",
+      "stat": "xg_local",
+      "op": ">=",
+      "valor": 1.5,
+      "confianza": 0.63,
+      "p_modelo": null
+    },
+    {
+      "texto": "Como mucho el 65 % de los tiros del Rayo saldrán de dentro del área, porque es de los que más disparan de lejos",
+      "stat": "pct_tiros_area_visitante",
+      "op": "<=",
+      "valor": 65,
+      "confianza": 0.66,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal rematará de cabeza al menos una vez ante un Rayo que concede 2,4 cabezazos por partido; va algo por debajo de lo esperado porque el Villarreal centra poco",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal sacará al menos seis córners, aunque si se adelanta pronto ese volumen baja",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.6,
+      "p_modelo": 0.6335
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.63,
+      "p_modelo": 0.6323
+    },
+    {
+      "texto": "Ganará el Villarreal",
+      "stat": "resultado",
+      "op": "==",
+      "valor": "1",
+      "confianza": 0.56,
+      "p_modelo": 0.5557
+    }
+  ],
+  "revision": "5c12a24a32eec45b5a032fd9fd8068c78ad2d2f36071907b23921b9b59d332d6",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "created_at": "2026-12-10T10:22:02.904381+00:00",
+  "sha256": "4955b20e3662d00b7dafe6e2f32cbf9efb0c9d2c3a3e9329b8d4bbf1e470d5dd"
+}
