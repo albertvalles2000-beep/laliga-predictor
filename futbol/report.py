@@ -1479,6 +1479,53 @@ CSS += """
 @media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
   .cl-t td, .cl-t th { padding: 6px 5px; } }
 @media (max-width: 760px) { .estado .es-g, .bj2-g { grid-template-columns: 1fr; } .es-l li { grid-template-columns: 22px 18px 62px minmax(0, 1fr) auto; } .ek-d { display: none; } }
+/* «Cómo llegan» en formato Pizarra (opción A de los bocetos, 10/12/2026, «que esté todo bien encuadrado»): cabecera azul
+   por equipo, los tres puestos en casillas iguales con la que toca en azul, empates y Copa en la misma línea y la lista
+   apretada. Las dos columnas comparten filas (subgrid), así cada bloque empieza a la misma altura en los dos equipos y
+   los resultados caen en la misma columna. */
+.estado .es-g { grid-template-rows: repeat(5, auto) 1fr; column-gap: 22px; row-gap: 0; }
+.estado .es-t { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: auto minmax(0, 1fr); column-gap: 8px; align-content: start; }
+.estado .es-t > * { grid-column: 1 / -1; min-width: 0; }
+.estado .es-t > h4 { grid-row: 1; margin: 0 0 10px; background: var(--navy); padding: 10px 12px; font: 400 19px/1 var(--titular, "Anton", sans-serif);
+  text-transform: uppercase; letter-spacing: .03em; box-shadow: inset 0 -3px 0 #f0b23e; flex-wrap: nowrap; }
+.estado .es-t > h4 a { color: #fff; gap: 10px; min-width: 0; } .estado .es-t > h4 .cr { width: 28px !important; height: 28px !important; flex: none; }
+.estado .es-tag { color: #ffd28a; font-size: 11px; letter-spacing: .07em; white-space: nowrap; }
+.estado .es-ps { grid-row: 2; gap: 6px; margin: 0 0 10px; }
+.estado .es-pp { background: #f1f4f7; border: 0; padding: 10px 12px 11px; align-content: start; }
+.estado .es-pp b { font: 700 30px/1 var(--display); color: var(--navy); letter-spacing: -.01em; }
+.estado .es-pp span { color: #4f5b67; margin-top: 5px; }
+.estado .es-pp small { color: #2a3642; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.estado .es-pp.on { background: var(--navy); box-shadow: inset 0 -4px 0 #f0b23e; }
+.estado .es-pp.on b { color: #fff; } .estado .es-pp.on span { color: #ffd28a; } .estado .es-pp.on small { color: #dbe6f0; }
+.estado .es-e { grid-row: 3; grid-column: 1; align-self: stretch; margin: 0 0 10px; background: #f1f4f7; padding: 7px 14px; display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; font: 500 13.5px var(--body); color: #2a3642; }
+.estado .es-e:not(:has(+ .es-cp)) { grid-column: 1 / -1; }
+.estado .es-e b { font: 700 22px/1 var(--display); color: var(--navy); }
+.estado .es-cp { grid-row: 3; grid-column: 2; align-self: stretch; margin: 0 0 10px; }
+.estado .es-ps + .es-cp { grid-column: 1 / -1; }
+.estado .es-cp li { border-left: 0; background: #f1f4f7; box-shadow: inset 4px 0 0 var(--navy); padding: 7px 10px 7px 14px; height: 100%; align-content: center; }
+.estado .es-cp li.si { box-shadow: inset 4px 0 0 var(--good); } .estado .es-cp li.no { box-shadow: inset 4px 0 0 var(--bad); }
+.estado .es-cp small { color: #4f5b67; }
+.estado .es-f { grid-row: 4; list-style: none; padding-left: 0; margin: 0 0 4px; align-content: start; }
+.estado .es-f li { position: relative; padding-left: 16px; }
+.estado .es-f li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; background: #f0b23e; transform: skewX(-14deg); }
+.estado .es-t > h5 { grid-row: 5; align-self: end; margin: 12px 0 6px; font: 400 15px/1 var(--titular, "Anton", sans-serif); letter-spacing: .03em;
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.estado .es-t > h5 small { font: 500 11.5px var(--body); color: #5b6875; }
+.estado .es-l { grid-row: 6; align-self: start; }
+.estado .es-l li { grid-template-columns: 20px 16px 50px minmax(0, 1fr) 48px 40px; min-height: 34px; padding: 4px 4px; font-size: 13.5px; }
+.estado .es-l .fr { width: 18px; height: 18px; font-size: 10.5px; }
+.estado .es-l .ek-s { font: 400 16px/1 var(--titular, "Anton", sans-serif); color: var(--navy); letter-spacing: .02em; text-align: right; }
+.estado .es-l .ek-s small { display: block; margin-top: 2px; font: 500 10px var(--body); color: #5b6875; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .estado .es-g { grid-template-rows: none; row-gap: 22px; }
+  .estado .es-t { grid-row: auto; grid-template-rows: none; }
+  .estado .es-t > * { grid-row: auto !important; }
+  .estado .es-e, .estado .es-cp { grid-column: 1 / -1; }
+  .estado .es-e { margin-bottom: 6px; padding: 6px 12px; }
+  .estado .es-pp { padding: 9px 8px 10px; } .estado .es-pp b { font-size: 26px; } .estado .es-pp small { font-size: 11px; }
+  .estado .es-l li { grid-template-columns: 20px 16px 46px minmax(0, 1fr) 46px; }
+}
 /* lista de partidos en formato «Marcador» (opción A de los bocetos, 9/12/2026, sin la raya de color de los clubes):
    hora en grande, nombres en letra estrecha, escudos el doble y el último partido de la racha resaltado junto al escudo */
 .fxs > .fx { grid-template-columns: 78px minmax(0, 1fr) 186px minmax(0, 1fr); gap: 16px; padding: 0 18px 0 0; min-height: 74px; }
