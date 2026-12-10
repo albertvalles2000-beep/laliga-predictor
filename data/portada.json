@@ -1479,7 +1479,8 @@
    "pts": 45,
    "dg": 44,
    "gf": 62,
-   "form": "GGGGG"
+   "form": "GGGGG",
+   "mv": 0
   },
   {
    "team": "Real Madrid",
@@ -1487,7 +1488,8 @@
    "pts": 37,
    "dg": 25,
    "gf": 39,
-   "form": "GGPGE"
+   "form": "GGPGE",
+   "mv": 0
   },
   {
    "team": "Atlético de Madrid",
@@ -1495,7 +1497,8 @@
    "pts": 34,
    "dg": 15,
    "gf": 35,
-   "form": "PGGPP"
+   "form": "PGGPP",
+   "mv": 0
   },
   {
    "team": "Real Betis",
@@ -1503,7 +1506,8 @@
    "pts": 30,
    "dg": 5,
    "gf": 27,
-   "form": "GGEPG"
+   "form": "GGEPG",
+   "mv": 0
   },
   {
    "team": "Sevilla",
@@ -1511,7 +1515,8 @@
    "pts": 25,
    "dg": 5,
    "gf": 28,
-   "form": "PEEGG"
+   "form": "PEEGG",
+   "mv": 0
   },
   {
    "team": "Athletic Club",
@@ -1519,7 +1524,8 @@
    "pts": 23,
    "dg": 9,
    "gf": 25,
-   "form": "GEPGE"
+   "form": "GEPGE",
+   "mv": 0
   },
   {
    "team": "Real Sociedad",
@@ -1527,7 +1533,8 @@
    "pts": 22,
    "dg": -8,
    "gf": 26,
-   "form": "GPPPP"
+   "form": "GPPPP",
+   "mv": 0
   },
   {
    "team": "Villarreal",
@@ -1535,7 +1542,8 @@
    "pts": 21,
    "dg": 4,
    "gf": 24,
-   "form": "PGPGG"
+   "form": "PGPGG",
+   "mv": 0
   },
   {
    "team": "Alavés",
@@ -1543,7 +1551,8 @@
    "pts": 20,
    "dg": 1,
    "gf": 22,
-   "form": "PEGGE"
+   "form": "PEGGE",
+   "mv": 0
   },
   {
    "team": "Racing",
@@ -1551,7 +1560,8 @@
    "pts": 20,
    "dg": -11,
    "gf": 24,
-   "form": "PGGGP"
+   "form": "PGGGP",
+   "mv": 0
   },
   {
    "team": "Osasuna",
@@ -1559,7 +1569,8 @@
    "pts": 19,
    "dg": -8,
    "gf": 16,
-   "form": "PEGEG"
+   "form": "PEGEG",
+   "mv": 0
   },
   {
    "team": "Deportivo",
@@ -1567,7 +1578,8 @@
    "pts": 18,
    "dg": -4,
    "gf": 19,
-   "form": "GEPPG"
+   "form": "GEPPG",
+   "mv": 0
   },
   {
    "team": "Rayo Vallecano",
@@ -1575,7 +1587,8 @@
    "pts": 18,
    "dg": -10,
    "gf": 18,
-   "form": "GPPGG"
+   "form": "GPPGG",
+   "mv": 0
   },
   {
    "team": "Espanyol",
@@ -1583,7 +1596,8 @@
    "pts": 17,
    "dg": 0,
    "gf": 16,
-   "form": "GEGEE"
+   "form": "GEGEE",
+   "mv": 0
   },
   {
    "team": "Valencia",
@@ -1591,7 +1605,8 @@
    "pts": 16,
    "dg": -8,
    "gf": 13,
-   "form": "GPGEG"
+   "form": "GPGEG",
+   "mv": 0
   },
   {
    "team": "Celta de Vigo",
@@ -1599,7 +1614,8 @@
    "pts": 13,
    "dg": -5,
    "gf": 13,
-   "form": "PEPPP"
+   "form": "PEPPP",
+   "mv": 0
   },
   {
    "team": "Getafe",
@@ -1607,7 +1623,8 @@
    "pts": 13,
    "dg": -16,
    "gf": 8,
-   "form": "GPPEP"
+   "form": "GPPEP",
+   "mv": 0
   },
   {
    "team": "Levante",
@@ -1615,7 +1632,8 @@
    "pts": 12,
    "dg": -8,
    "gf": 19,
-   "form": "PEEPP"
+   "form": "PEEPP",
+   "mv": 0
   },
   {
    "team": "Elche",
@@ -1623,7 +1641,8 @@
    "pts": 11,
    "dg": -9,
    "gf": 17,
-   "form": "PPEPP"
+   "form": "PPEPP",
+   "mv": 0
   },
   {
    "team": "Málaga",
@@ -1631,7 +1650,8 @@
    "pts": 5,
    "dg": -21,
    "gf": 13,
-   "form": "PPPPP"
+   "form": "PPPPP",
+   "mv": 0
   }
  ],
  "scorers": [
@@ -1706,5 +1726,5 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-10T03:20:49.173481+01:00"
+ "updated": "2026-12-10T09:47:09.611107+01:00"
 }
