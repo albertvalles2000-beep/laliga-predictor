@@ -4884,6 +4884,15 @@ def portada_json(md: int) -> None:
                # los últimos partidos jugados (la portada los saca de la base por fecha, sean de la jornada que sean)
                "jugados": {mid_: jugado(mid_) for mid_ in pl.sort_values("date").tail(16).match_id},
                "table": table, "scorers": scorers, "assisters": assisters, "updated": pd.Timestamp.now(tz="Europe/Madrid").isoformat()}
+        # «El dato» (47A) y el muro de cifras de la temporada (28A), aprobados el 10/12/2026: si fallan, la portada sigue sin ellos
+        try:
+            out["datos"] = _tx.datos_del_dia(m)
+        except Exception as ex_:
+            print(f"[portada] sin «El dato»: {ex_}")
+        try:
+            out["cifras"] = _tx.cifras_temporada(m)
+        except Exception as ex_:
+            print(f"[portada] sin las cifras de la temporada: {ex_}")
         (config.DATA_DIR / "portada.json").write_text(_json.dumps(out, ensure_ascii=False, indent=1))
     except Exception as ex:
         print(f"[portada] no se pudo guardar el resumen: {ex}")

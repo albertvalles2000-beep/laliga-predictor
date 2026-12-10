@@ -542,6 +542,13 @@ def build() -> str:
                         for i in range(len(dd_xs)))
         dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
                 f"{f'<div class=dd-r>{rayas}</div>' if len(dd_xs) > 1 else ''}</section>")
+    # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
+    try:
+        from . import temporada_extra as _tx
+        cifras_pt = _tx.cifras_html(P1.get("cifras") or {}, "1") + _tx.cifras_html(P2.get("cifras") or {}, "2")
+    except Exception as ex_:
+        print(f"[portada] sin las cifras de la temporada: {ex_}")
+        cifras_pt = ""
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
         g = x["score"]
@@ -589,6 +596,7 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Así fue la jornada</h2><div class="j5s">{cinco_html}</div></section>' if cinco_html else ''}
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
+  {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_pt}</section>' if cifras_pt else ''}
   {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div>{mas_html}</section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
@@ -1227,4 +1235,22 @@ body .pk-n { background: transparent; color: #f0b23e; border: 1px solid rgba(240
 body .pk-btn { border: 0; background: #f0b23e; color: #12263a; transform: skewX(-10deg); padding: 8px 15px; font-weight: 700; }
 body .pk-btn::after { content: " →"; }
 body .ptpick:hover .pk-btn { background: #ffc85a; color: #12263a; }
+/* la Quiniela y el Partido de la jornada se mueven como la apuesta al pasar el ratón: suben, crece la sombra y lo
+   importante se agranda (pedido el 10/12/2026). La Quiniela sigue en su rojo sobre blanco. */
+body .quin { transition: transform .18s, box-shadow .18s; box-shadow: 0 14px 30px -22px rgba(18,38,58,.45); }
+body .quin:hover { transform: translateY(-2px); box-shadow: 0 18px 30px -20px rgba(18,38,58,.6); }
+body .quin .qm-r i { transition: transform .2s; }
+body .quin:hover .qm-r i.on { transform: scale(1.12); }
+body .quin-f span:last-child { display: inline-block; transition: transform .2s; }
+body .quin:hover .quin-f span:last-child { transform: translateX(3px); }
+body .hero-a { transition: transform .18s; }
+body .hero-a .ph-hero { transition: box-shadow .18s; }
+body .hero-a:hover { transform: translateY(-2px); }
+body .hero-a:hover .ph-hero { box-shadow: 0 30px 56px -22px rgba(0,0,0,.65); }
+body .hero-a .ph-t .cr { transition: transform .2s; }
+body .hero-a:hover .ph-t .cr { transform: scale(1.08); }
+body .hero-a:hover .ph-img.ft::before { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) {
+  body .quin, body .quin .qm-r i, body .quin-f span:last-child, body .hero-a, body .hero-a .ph-t .cr, body .hero-a .ph-img.ft::before { transition: none; }
+  body .quin:hover, body .hero-a:hover, body .quin:hover .qm-r i.on, body .quin:hover .quin-f span:last-child, body .hero-a:hover .ph-t .cr { transform: none; } }
 """
