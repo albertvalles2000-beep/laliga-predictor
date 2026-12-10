@@ -4250,9 +4250,12 @@ def featured_match(md: int, J: dict) -> dict | None:
             for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
                 pts[t] = pts.get(t, 0) + (3 if gf > ga else (1 if gf == ga else 0))
     x = max(infos, key=lambda x: (pts.get(x["home"], 0) + pts.get(x["away"], 0), -abs((x["p"] or (0, 0, 0))[0] - (x["p"] or (0, 0, 0))[2])))
-    saved[key] = x["mid"]
-    FEATURED.parent.mkdir(parents=True, exist_ok=True)
-    FEATURED.write_text(_json.dumps(saved, ensure_ascii=False, indent=1))
+    # solo se fija cuando todos los partidos de la jornada tienen ya su predicción: el 1/12 se fijó el Elche-Sevilla
+    # para la 16 porque era el único dentro del horizonte del modelo (arreglado el 10/12/2026)
+    if len(infos) == len(J["up"]) + len(J["done"]):
+        saved[key] = x["mid"]
+        FEATURED.parent.mkdir(parents=True, exist_ok=True)
+        FEATURED.write_text(_json.dumps(saved, ensure_ascii=False, indent=1))
     return vigente(x)
 
 
@@ -4769,10 +4772,10 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
     kb = crests.kit(home)[0]
     fn = fotos.variante(home, 1)[0] if cred else ""
     # la foto va en su propia capa (::before) con el encuadre de `encuadres.json`; el velo oscuro, en ::after
-    bg = (f"{fotos.estilo(fn, 2.4 if big else 3.0, 1.2)}--ft:url(fotos/{fn})" if cred
+    bg = (f"{fotos.estilo(fn, 2.4 if big else 3.0, 1.2)}--ft:url(fotos/{fn})" if fn
           else f"background:linear-gradient(135deg,{crests.color(home)},#0e1a26 75%)")
     st = fotos.name(home)
-    img = (f"<div class='ph-img{' ft' if cred else ''}' style=\"{bg}\"><div class='ph-ov'>"
+    img = (f"<div class='ph-img{' ft' if fn else ''}' style=\"{bg}\"><div class='ph-ov'>"
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
            f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
            f"<div class='ph-mid'>{mid}</div>"

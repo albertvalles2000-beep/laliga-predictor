@@ -15,6 +15,26 @@ def corto(t: str) -> str:
     return CORTO.get(t, t)
 
 
+# Nombre con el que LaLiga presenta a cada club (no el legal entero): va en las cabeceras de equipo y de partido, las
+# tarjetas de Equipos y el buscador (decidido el 10/12/2026). En tablas, listados y el móvil, el corto; en los textos,
+# como se habla. Los que no están aquí se quedan como están (Celta B, Real Sociedad B…).
+OFICIAL = {
+    "Alavés": "Deportivo Alavés", "Barcelona": "FC Barcelona", "Celta de Vigo": "RC Celta", "Deportivo": "RC Deportivo",
+    "Elche": "Elche CF", "Espanyol": "RCD Espanyol", "Getafe": "Getafe CF", "Levante": "Levante UD", "Málaga": "Málaga CF",
+    "Osasuna": "CA Osasuna", "Racing": "Real Racing Club", "Sevilla": "Sevilla FC", "Valencia": "Valencia CF",
+    "Villarreal": "Villarreal CF",
+    "Albacete": "Albacete BP", "Almería": "UD Almería", "Andorra": "FC Andorra", "Burgos": "Burgos CF", "Cádiz": "Cádiz CF",
+    "Castellón": "CD Castellón", "Ceuta": "AD Ceuta FC", "Córdoba": "Córdoba CF", "Eibar": "SD Eibar", "Eldense": "CD Eldense",
+    "Girona": "Girona FC", "Granada": "Granada CF", "Las Palmas": "UD Las Palmas", "Leganés": "CD Leganés",
+    "Mallorca": "RCD Mallorca", "Sabadell": "CE Sabadell", "Sporting Gijón": "Real Sporting", "Tenerife": "CD Tenerife",
+    "Valladolid": "Real Valladolid",
+}
+
+
+def oficial(t: str) -> str:
+    return OFICIAL.get(t, t)
+
+
 def el(t: str, mayus: bool = False) -> str:
     """«el Athletic», «la Real Sociedad», «Osasuna»."""
     n = corto(t)

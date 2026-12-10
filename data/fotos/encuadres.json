@@ -33,7 +33,7 @@
   "barcelona": {
    "1": "barcelona--2.jpg",
    "2": "barcelona--2.jpg",
-   "3": "barcelona.jpg"
+   "3": "barcelona--2.jpg"
   },
   "burgos": {
    "1": "burgos--2.jpg",
@@ -41,9 +41,9 @@
    "3": "burgos--2.jpg"
   },
   "cadiz": {
-   "1": "cadiz.jpg",
-   "2": "cadiz.jpg",
-   "3": "cadiz.jpg"
+   "1": "",
+   "2": "",
+   "3": ""
   },
   "castellon": {
    "1": "castellon.jpg",
@@ -53,7 +53,7 @@
   "celta-de-vigo": {
    "1": "celta-de-vigo.jpg",
    "2": "celta-de-vigo--2.jpg",
-   "3": "celta-de-vigo--3.jpg"
+   "3": "celta-de-vigo--2.jpg"
   },
   "celta-b": {
    "1": "celta-b.jpg",
@@ -132,8 +132,8 @@
   },
   "mallorca": {
    "1": "mallorca--2.jpg",
-   "2": "mallorca.jpg",
-   "3": "mallorca--3.jpg"
+   "2": "mallorca--2.jpg",
+   "3": "mallorca--2.jpg"
   },
   "osasuna": {
    "1": "osasuna.jpg",
@@ -152,8 +152,8 @@
   },
   "real-betis": {
    "1": "real-betis.jpg",
-   "2": "real-betis--2.jpg",
-   "3": "real-betis--3.jpg"
+   "2": "real-betis.jpg",
+   "3": "real-betis.jpg"
   },
   "real-madrid": {
    "1": "real-madrid.jpg",
@@ -167,8 +167,8 @@
   },
   "real-sociedad": {
    "1": "real-sociedad.jpg",
-   "2": "real-sociedad--2.jpg",
-   "3": "real-sociedad--3.jpg"
+   "2": "real-sociedad--3.jpg",
+   "3": "real-sociedad.jpg"
   },
   "real-sociedad-b": {
    "1": "real-sociedad-b.jpg",
@@ -351,7 +351,7 @@
   },
   "celta-de-vigo--2.jpg": {
    "x": 0.5,
-   "y": 0.78,
+   "y": 0.55,
    "w": 1280,
    "h": 960
   },
@@ -443,7 +443,7 @@
   },
   "eldense.jpg": {
    "x": 0.5,
-   "y": 0.3,
+   "y": 0.45,
    "w": 1280,
    "h": 716
   },
@@ -663,7 +663,7 @@
   },
   "real-sociedad.jpg": {
    "x": 0.5,
-   "y": 0.42,
+   "y": 0.6,
    "w": 1280,
    "h": 960
   },
@@ -675,7 +675,7 @@
   },
   "real-sociedad--3.jpg": {
    "x": 0.5,
-   "y": 0.42,
+   "y": 0.62,
    "w": 1280,
    "h": 591
   },
@@ -692,10 +692,11 @@
    "h": 960
   },
   "sabadell.jpg": {
-   "x": 0.5,
+   "x": 0.45,
    "y": 0.5,
    "w": 1280,
-   "h": 720
+   "h": 720,
+   "zoom": 1.3
   },
   "sevilla.jpg": {
    "x": 0.5,

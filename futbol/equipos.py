@@ -234,7 +234,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
     from . import fotos as _fotos
     fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)
-    fbg = f";{_fotos.estilo(fn, 6.5, 1.3)}--ft:url(fotos/{fn})" if fn else ""
+    fbg = f";{_fotos.estilo(fn, 6.5, 2.0)}--ft:url(fotos/{fn})" if fn else ""
     head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(team)}</h2>"
             + (f"<p class='tm-meta'>{meta}</p>" if meta else "")
             + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
@@ -579,8 +579,10 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
   background-position: var(--bp, center); filter: saturate(1.2) contrast(1.07) brightness(1.05); }
 .tm-h.ft::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,16,28,.9) 0%, rgba(8,16,28,.62) 38%, rgba(8,16,28,.12) 72%, rgba(8,16,28,.3) 100%); }
 .tm-h.ft h2, .tm-h.ft p { text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-@media (max-width: 760px) { .tm-h.ft::before { background-size: var(--bsm, cover); background-position: var(--bpm, center); }
-  .tm-h.ft::after { background: linear-gradient(180deg, rgba(8,16,28,.82) 0%, rgba(8,16,28,.6) 60%, rgba(8,16,28,.78) 100%); } }
+/* en el móvil la foto va arriba, viva, y se funde en el azul marino donde empieza el texto (10/12/2026: con el velo
+   oscuro sobre toda la cabecera las fotos no se veían) */
+@media (max-width: 760px) { .tm-h.ft::before { bottom: auto; height: 50%; background-size: var(--bsm, cover); background-position: var(--bpm, center); }
+  .tm-h.ft::after { background: linear-gradient(180deg, rgba(8,16,28,.1) 0%, rgba(8,16,28,.3) 26%, rgba(18,38,58,.88) 44%, var(--navy) 52%); } }
 .tm-hi { flex: 1; min-width: 0; } .tm-h .tm-meta { margin: 2px 0 4px; color: #fff; font-size: 14px; } .tm-h .tm-meta b { font-weight: 600; }
 .tm-h .fm { display: inline-flex; align-items: center; gap: 3px; }
 .tm-h .fm i { display: inline-grid; place-items: center; width: 18px; height: 18px; font: 700 11px/1 var(--display); font-style: normal; color: #fff; opacity: .45; }

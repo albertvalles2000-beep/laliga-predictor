@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-10T18:58:03.300137+01:00",
+ "hecho": "2026-12-10T20:08:51.977323+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,7 +24,7 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 9 h (límite 6 h)."
+   "texto": "Datos de hace 10 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -57,9 +57,9 @@
    "texto": "Sin confirmar por la prensa reciente (3): Celta B, Leganés, Sabadell."
   },
   {
-   "nivel": "aviso",
+   "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "Falta programar el prepartido automático del turno de las 13/12 18:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+   "texto": "9 turnos programados en las próximas 72 horas."
   }
  ]
 }
