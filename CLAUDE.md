@@ -141,3 +141,13 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   qué y cómo, y quién dio el pase. **«De dónde son»** va en fichas por jugador: un bloque por país (los de cuatro o más
   jugadores, a lo ancho) con bandera, parte de los minutos en etiqueta ámbar y una ficha por jugador con su línea, sus
   minutos y una barra; no vuelve el listado de nombres seguidos («es poco atractivo visualmente»).
+- Ficha de jugador, trayectoria (10/12/2026, por la noche): «De dónde viene» va en formato **«Recorrido» (B)**: una etapa
+  por club, de la de ahora a la más antigua, con el año, el escudo (si no hay, una etiqueta con las siglas), las etiquetas
+  Ahora, Cesión («Cedido por el …»), Filial y Cantera, y los partidos y goles con su barra; el mismo club dos veces seguidas
+  va en una sola etapa. «Con la selección» es un bloque azul marino con la bandera, partidos y goles en grande y la
+  escalera de las inferiores hasta la absoluta. Escudos de fuera de LaLiga: los de las ligas de Inglaterra, Italia,
+  Alemania, Francia, Portugal y Países Bajos (ESPN, `crests.refresh_fuera()` → `data/escudos_fuera.json`). No se cita
+  Wikidata en la ficha (lo pidió así).
+- Cabecera «Estadio» por dentro (10/12/2026): debajo del marcador van los goleadores con su minuto (de la narración; si no
+  cuadra con el marcador, de las cifras de cada jugador), la cuenta atrás en ámbar bajo la hora, la tira del contexto
+  (descanso, viaje, árbitro) dentro de la cabecera y el botón «Ver la previa en historias» sobre el borde ámbar.

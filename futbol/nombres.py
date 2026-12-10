@@ -35,6 +35,15 @@ def oficial(t: str) -> str:
     return OFICIAL.get(t, t)
 
 
+def doble(t: str) -> str:
+    """HTML con el nombre oficial (ordenador) y el corto (móvil): clases .nm-of y .nm-ct del tema (tema.CSS)."""
+    import html
+    of, ct = oficial(t), corto(t)
+    if of == ct:
+        return html.escape(of)
+    return f"<span class='nm-of'>{html.escape(of)}</span><span class='nm-ct'>{html.escape(ct)}</span>"
+
+
 def el(t: str, mayus: bool = False) -> str:
     """«el Athletic», «la Real Sociedad», «Osasuna»."""
     n = corto(t)

@@ -122,6 +122,190 @@ def etapas(cl: list[dict]) -> list[dict]:
     return out
 
 
+# ---- «De dónde viene» y «Con la selección», formato «Recorrido» (boceto B, elegido el 10/12/2026) ----
+import re as _re
+
+# nombre del club como se dice (Wikidata trae a veces el nombre legal, el de otro idioma o con siglas)
+_LIMPIO = {"S.L. Benfica B": "Benfica B", "F. C. Bayern Múnich": "Bayern de Múnich", "Lille Olympique Sporting Club": "Lille",
+           "A.S. Monaco": "Mónaco", "AS Monaco FC II": "Mónaco B", "A.S. Roma": "Roma", "Paris Saint-Germain FC": "PSG", "Rosenborg Ballklub": "Rosenborg",
+           "F.K. Bodø/Glimt": "Bodø/Glimt", "KAA Gent": "Gante", "Stade Lavallois Mayenne": "Laval", "Dijon Côte d'Or": "Dijon",
+           "A.S. Saint-Étienne": "Saint-Étienne", "A.C. Milan": "Milan", "Sport Clube Beira-Mar": "Beira-Mar", "Sporting Clube Olhanense": "Olhanense",
+           "União Desportiva de Leiria": "União de Leiria", "NK Olimpija Ljubljana": "Olimpija de Liubliana", "Laguna S.A.D": "Laguna",
+           "Olympique de Marsella": "Marsella", "Celta de Vigo B": "Celta B", "1. FSV Mainz 05": "Mainz", "TSG 1899 Hoffenheim": "Hoffenheim",
+           "TSG 1899 Hoffenheim II": "Hoffenheim B", "Società Sportiva Lazio": "Lazio", "Società Sportiva Napoli": "Nápoles", "SSC Napoli": "Nápoles",
+           "Napoli": "Nápoles", "Unione Sportiva Sassuolo": "Sassuolo", "Genoa Cricket &": "Genoa", "Atalanta Bergamasca": "Atalanta",
+           "Bologna 1909": "Bolonia", "Parma 1913": "Parma", "Centre d'Esports Sabadell": "Sabadell", "Centre d'Esports Sabadell B": "Sabadell B",
+           "Asociación Deportiva Ceuta": "Ceuta", "Agrupación Deportiva Alcorcón SAD": "Alcorcón", "Real Club Recreativo de Huelva": "Recreativo de Huelva",
+           "Club Lleida Esportiu": "Lleida", "Royal Sporting Club Anderlecht": "Anderlecht", "Training Center of Racing Club of Strasbourg": "Estrasburgo B",
+           "Manchester City Reserves and Academy": "Manchester City B", "Albacete Balompié": "Albacete", "Stade Brestois 29": "Brest",
+           "Lorient-Bretagne Sud": "Lorient", "FC Red Bull Salzburgo": "Salzburgo", "Willem II Tilburg": "Willem II", "Bayer 04 Leverkusen": "Bayer Leverkusen",
+           "Sporting Clube de Braga": "Braga", "S.C. Braga B": "Braga B", "Club Atlético River Plate": "River Plate", "Excelsior Rotterdam": "Excelsior",
+           "Feyenoord Rotterdam": "Feyenoord", "Ajax de Ámsterdam": "Ajax", "Inter de Milán": "Inter", "ACF Fiorentina": "Fiorentina", "U.S. Lecce": "Lecce",
+           "Sevilla Atlético Club": "Sevilla Atlético", "Real Betis cantera": "Real Betis (cantera)", "Barcelona Juvenil \"A\"": "Barcelona (juvenil)",
+           "Villarreal \"Juvenil\"": "Villarreal (juvenil)", "Numancia de Soria": "Numancia", "Numancia de Soria B": "Numancia B"}
+_SIG = {"Manchester City": "MCI", "Manchester United": "MUN", "Borussia Dortmund": "BVB", "Saint-Étienne": "ASSE", "PSG": "PSG", "Marsella": "OM",
+        "Bayern de Múnich": "FCB", "River Plate": "RIV", "Boca Juniors": "BOC"}
+_GENW = _re.compile(r"^(real|club|sporting|olympique|stade|sport|clube|atl[eé]tico|uni[oó]n|uni[aã]o|deportivo|ad|cd|ud|sd|de|del|la|el|fc|cf|ss|ssc|as|ac)$", _re.I)
+_FIL = _re.compile(r'\s+(B|C|"C"|II|"A"|"B")$|\s+(Promesas|Mestalla|Castilla|Atlètic|Vetusta|Fortuna|Ilicitano|Atlético|Atlético Club|cantera)$'
+                   r'|\bJuvenil\b|Reserves and Academy|^(Bilbao Athletic|Basconia)$|^Training Center')
+_REG = _re.compile(r"Euskadi|Cataluña|Galicia|Andalucía|País Vasco|Canarias|Asturias")
+_EN = {"Turkey": "Turquía", "United States": "Estados Unidos", "Georgia": "Georgia", "British Virgin Islands": "Islas Vírgenes Británicas",
+       "England": "Inglaterra", "France": "Francia", "Germany": "Alemania", "Netherlands": "Países Bajos", "Belgium": "Bélgica"}
+
+
+def nombre_club(e: str) -> str:
+    e = str(e).strip()
+    if e in _LIMPIO:
+        return _LIMPIO[e]
+    e = _re.sub(r"^(S\.L\.|A\.S\.|A\.C\.|F\. ?C\.|FC|F\.K\.|NK|KAA|KRC|GNK|AFC|U\.S\.|SC)\s+", "", e)
+    return _re.sub(r"\s+(FC|CF|S\.A\.D\.?|SAD|Ballklub)$", "", e)
+
+
+def nombre_sel(e: str) -> str:
+    """«Masculina de fútbol sub-19 de España» -> «España sub-19»; «Turkey national under-16 football team» -> «Turquía sub-16»."""
+    e = str(e).strip()
+    m = _re.match(r"^Masculina de fútbol (sub-\d\d) de (.+)$", e)
+    if m:
+        return f"{m[2]} {m[1]}"
+    m = _re.match(r"^(.+?) (?:men's )?national under-(\d\d) (?:football|soccer) team$", e)
+    if m:
+        return f"{_EN.get(m[1], m[1])} sub-{m[2]}"
+    m = _re.match(r"^(.+?) (?:men's )?national (?:football|soccer) team$", e)
+    return _EN.get(m[1], m[1]) if m else _EN.get(e, e)
+
+
+def sigla(n: str) -> str:
+    """Siglas de la placa de un club sin escudo: tres letras de su palabra distintiva («TEG», «OLH», «HIL»)."""
+    import unicodedata
+    if n in _SIG:
+        return _SIG[n]
+    w = [x for x in _re.split(r"[\s\-/]+", _re.sub(r"^Al-", "", n)) if x and not _GENW.match(x)]
+    b = "".join(c for c in unicodedata.normalize("NFKD", (w[0] if w else n)) if not unicodedata.combining(c))
+    return _re.sub(r"[^A-Za-z0-9]", "", b)[:3].upper() or n[:3].upper()
+
+
+def _anio(v) -> int | None:
+    """Año de una fecha de Wikidata o de una temporada de ESPN («2018-19» -> 2018); None si no hay o es «valor desconocido»."""
+    m = _re.match(r"^(\d{4})", str(v or ""))
+    return int(m[1]) if m else None
+
+
+def _plano(t: str) -> str:
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD", str(t)) if not unicodedata.combining(c)).lower()
+
+
+AHORA = 2026   # año en curso de la temporada 2026-27 (los pasos abiertos llegan hasta aquí para ver qué cae dentro de qué)
+
+
+def recorrido(B: dict, actual: str, fn: str | None, esc: dict) -> list[dict]:
+    """Etapas de «De dónde viene», de la más antigua a la de ahora: {n nombre, c escudo, sg siglas, d, h, pj, gol, lg ligas,
+    t etiqueta (hoy, fil, ces, can), de club que lo cedió}. `esc` recoge los escudos usados (id -> data URI)."""
+    from . import crests as _cr
+    if B.get("wcl"):
+        xs = [{"e": x["e"], "d": _anio(x.get("d")), "h": _anio(x.get("h")), "pj": x.get("pj"), "gol": x.get("gol")} for x in B["wcl"]]
+    else:       # sin Wikidata, las ligas de clubes de ESPN (temporadas «2018-19»: la etapa acaba el año siguiente)
+        xs = [{"e": x["e"], "d": _anio(x.get("d")), "h": (_anio(x.get("h")) or 0) + (1 if "-" in str(x.get("h")) else 0) or None,
+               "lg": [l for l in (x.get("l") or []) if l]} for x in (B.get("et") or [])]
+    by = _anio(fn)
+    out: list[dict] = []
+    for x in xs:
+        x["n"] = nombre_club(x["e"])
+        p = out[-1] if out else None
+        # el mismo club dos veces seguidas y una sin cifras (Cancelo: Barcelona 2026-2026 y 2026-…): una sola etapa
+        if p and p["n"] == x["n"] and (p.get("pj") is None or x.get("pj") is None) and (p["h"] is None or x["d"] is None or x["d"] <= p["h"]):
+            p["d"] = p["d"] if p["d"] is not None else x["d"]
+            p["h"] = x["h"]
+            for k in ("pj", "gol"):
+                v = (p.get(k) or 0) + (x.get(k) or 0)
+                p[k] = v if (p.get(k) is not None or x.get(k) is not None) else None
+            continue
+        out.append(x)
+    ya = _plano(actual)
+    es_actual = lambda x: ya in _plano(x["n"]) or _plano(x["n"]) in ya or _cr.club(x["e"])[0] == _cr.club(actual)[0] is not None
+    if out and not B.get("wcl") and es_actual(out[-1]):
+        out[-1]["h"] = None                          # ESPN: la temporada de ahora sigue abierta
+    if not any(es_actual(x) for x in out[-2:]):     # Wikidata aún no tiene su club de ahora
+        out.append({"e": actual, "n": actual, "d": None, "h": None})
+    fin = lambda x: x["h"] if x["h"] is not None else AHORA
+    fil = lambda x: bool(_FIL.search(x["e"])) or x.get("_fp")
+    joven = lambda x: by and x["d"] and x["d"] - by < 18 and not x.get("pj")
+    for x in out:
+        k, uri, padre = _cr.club(x["e"])
+        x["_fp"] = padre
+        if k:
+            cid = _cid(k)
+            esc[cid] = uri
+            x["c"] = cid
+        else:
+            x["sg"] = sigla(x["n"])
+    for i, x in enumerate(out):
+        hoy = i == len(out) - 1 and x["h"] is None and es_actual(x)
+        # cedido: la etapa cae dentro de la de otro club (que no es su filial ni su cantera) y empieza antes de que acabe; si empiezan
+        # el mismo año, el otro club tiene que seguir dos años más (Oblak al Beira-Mar sí; Aubameyang al Barça, que luego fue al
+        # Chelsea, no); si es la de ahora, el club que lo cedió tiene que seguir abierto (Cancelo y Aubameyang no están cedidos)
+        pa = None if x["d"] is None else next((o for o in out if o is not x and not fil(o) and not joven(o) and o["n"] != x["n"] and o["d"] is not None
+                                                 and o["d"] <= x["d"] and (o["h"] is None if hoy else
+                                                 (x["d"] < fin(o) and fin(x) <= fin(o) and (o["d"] < x["d"] or fin(o) - fin(x) >= 2)))), None)
+        x["t"] = "hoy" if hoy else "fil" if fil(x) else "ces" if pa else "can" if joven(x) else ""
+        if pa and (x["t"] in ("ces", "hoy")):
+            x["de"] = pa["n"]
+    # ya con las etiquetas puestas, el mismo club dos veces seguidas, una a continuación de la otra, va en una sola etapa
+    # (Cancelo: Valencia 2014-2015 y 2015-2018), con las cifras sumadas, o la mayor si es la misma etapa repetida
+    res: list[dict] = []
+    for x in out:
+        p = res[-1] if res else None
+        if (p and p["n"] == x["n"] and p["h"] is not None and x["d"] is not None and x["d"] <= p["h"]
+                and p["t"] in ("", "ces") and x["t"] in ("", "ces", "hoy")):
+            igual = (p["d"], p["h"]) == (x["d"], x["h"])
+            for k in ("pj", "gol"):
+                a, b = p.get(k), x.get(k)
+                p[k] = None if a is None and b is None else (max(a or 0, b or 0) if igual else (a or 0) + (b or 0))
+            p["h"] = x["h"]
+            if x["t"] == "hoy":
+                p["t"], de = "hoy", x.get("de")
+            else:
+                p["t"] = p["t"] if p["t"] == x["t"] and p.get("de") == x.get("de") else ""
+                de = p.get("de") if p["t"] == "ces" else None
+            p.pop("de", None)
+            if de:
+                p["de"] = de
+            continue
+        res.append(x)
+    return [{k: v for k, v in x.items() if k not in ("e", "_fp") and v not in (None, "", [])} for x in res]
+
+
+def seleccion(B: dict) -> dict | None:
+    """«Con la selección»: {p país, fl bandera, a absoluta {d, h, pj, gol, t}, i inferiores [{c, d, h, pj, gol, t}], o otras [{n, pj, gol}]}."""
+    from . import banderas
+    if B.get("wsel"):
+        xs = [{"n": nombre_sel(x["e"]), "d": _anio(x.get("d")), "h": _anio(x.get("h")), "pj": x.get("pj"), "gol": x.get("gol")} for x in B["wsel"]]
+    else:
+        xs = [{"n": nombre_sel(x["e"]), "d": _anio(x.get("desde")), "h": None, "t": x.get("t") or []} for x in (B.get("sel") or [])]
+    if not xs:
+        return None
+    cat = lambda n: (int(m[1]) if (m := _re.search(r"sub-(\d\d)", n)) else 23.5 if _re.search(r"olímpica", n, _re.I) else 99)
+    pais = lambda n: _re.sub(r"\s+(sub-\d\d|olímpica)$", "", n, flags=_re.I)
+    G: dict = {}
+    for x in xs:
+        if not _REG.search(x["n"]):
+            G.setdefault(pais(x["n"]), []).append({**x, "k": cat(x["n"])})
+    if not G:
+        return None
+    paises = []
+    for p_, v in G.items():
+        a = next((x for x in v if x["k"] == 99), None)
+        paises.append((p_, a, sorted((x for x in v if x["k"] != 99), key=lambda x: x["k"]), sum(x.get("pj") or 0 for x in v)))
+    paises.sort(key=lambda t: (t[1] is None, -((t[1] or {}).get("pj") or 0), -t[3]))
+    p_, a, inf, _ = paises[0]
+    limpio = lambda x: {k: v for k, v in x.items() if k in ("d", "h", "pj", "gol", "t") and v not in (None, "", [])}
+    otros = [{"n": q if qa else ", ".join(x["n"] for x in qi), "pj": tot, "gol": sum(x.get("gol") or 0 for x in ([qa] if qa else []) + qi)}
+             for q, qa, qi, tot in paises[1:]] + [{"n": x["n"], "pj": x.get("pj"), "gol": x.get("gol")} for x in xs if _REG.search(x["n"])]
+    return {k: v for k, v in {"p": p_, "fl": banderas.emoji(p_), "a": limpio(a) if a else None,
+            "i": [{"c": "Olímpica" if x["k"] == 23.5 else f"Sub-{x['k']}", **limpio(x)} for x in inf],
+            "o": [{k: v for k, v in o.items() if v not in (None, "", 0) or k == "n"} for o in otros]}.items() if v}
+
+
 def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     """Escribe el JSON de los jugadores que han jugado esta temporada en `liga_actual`. Devuelve cuántos."""
     D = _cargar()
@@ -198,6 +382,23 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     for pid, c in correcciones.cargar().items():
         if pid in out:
             correcciones.aplicar(out[pid], c)
+    esc: dict = {}   # escudos de los clubes de las trayectorias (van en el JSON: el panel solo trae los de LaLiga)
+    for pid, rec in out.items():
+        B = rec.get("b")
+        if not B:
+            continue
+        try:
+            rc = recorrido(B, rec["e"], B.get("fn"), esc) if (B.get("wcl") or B.get("et")) else []
+            sx = seleccion(B)
+        except Exception as ex:
+            print(f"[aviso] trayectoria de {rec.get('n')}: {ex}")
+            continue
+        for k in ("wcl", "et", "wsel", "sel"):
+            B.pop(k, None)
+        if rc:
+            B["rc"] = rc
+        if sx:
+            B["sx"] = sx
     try:   # cómo marca, mapa de tiros y comparador de la ficha (fichas_extra.py, bocetos del 10/12/2026)
         from . import fichas_extra
         fichas_extra.jugadores_extra(out, LIGAS[liga_actual], season)
@@ -206,7 +407,7 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
     from pathlib import Path
     od = Path(out_dir) / "jugadores"
     od.mkdir(parents=True, exist_ok=True)
-    (od / f"{season}.json").write_text(json.dumps({"temporada": season, "j": out}, ensure_ascii=False, separators=(",", ":")),
+    (od / f"{season}.json").write_text(json.dumps({"temporada": season, "j": out, "cr": esc}, ensure_ascii=False, separators=(",", ":")),
                                        encoding="utf-8")
     return len(out)
 
@@ -225,7 +426,10 @@ VISOR_JS = r"""
 (() => {
   // Ficha de jugador: se carga jugadores/<temporada>.json solo al abrir una (#j/<id>)
   let datos = null;
-  const cargar = () => datos = datos || fetch("jugadores/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const cargar = () => datos = datos || fetch("jugadores/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => {   // escudos de los clubes de las trayectorias (los de fuera de LaLiga no vienen en la página)
+      if (d.cr) { const st = document.createElement("style"); st.textContent = Object.entries(d.cr).map(([k, v]) => `.crx-${k}{background-image:url(${v})}`).join(""); document.head.appendChild(st); }
+      return d; });
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const cr = (c, s) => c ? `<i class="cr crx crx-${c}" style="--s:${s}px" aria-hidden="true"></i>` : "";
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y.slice(2)}`; };
@@ -278,20 +482,16 @@ VISOR_JS = r"""
     const B = J.b || {};
     const edad = B.fn ? Math.floor((Date.now() - new Date(B.fn + "T12:00:00")) / 31557600000) : null;
     const fdl = d => { const [y, m, dd] = d.split("-"); return `${+dd}/${+m}/${y}`; };
-    const wcl = B.wcl || [];
-    const et = wcl.length ? wcl.map(x => ({e: x.e, c: x.c, l: [], d: x.d || "", h: x.h || (x.d ? "hoy" : ""), pj: x.pj, gol: x.gol})) : (B.et || []);
-    const norm = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const actual = x => norm(x.e).includes(norm(J.e)) || norm(J.e).includes(norm(x.e));
-    const antes = [...new Map(et.filter(x => !actual(x) && !/ B$/.test(x.e)).map(x => [x.e, x])).values()];   // sin repetir clubes ni filiales
-    const selW = (B.wsel || []).map(x => ({e: x.e, desde: x.d, h: x.h, pj: x.pj, gol: x.gol, t: []}));
-    const sels = selW.length ? selW : (B.sel || []);
-    const selA = sels.filter(x => !/sub-\d\d|olímpica/.test(x.e) && !/Euskadi|Cataluña|Galicia|Andalucía/.test(x.e));
+    const RC = B.rc || [], SX = B.sx || null;   // «De dónde viene» y «Con la selección» (jugadores.recorrido y jugadores.seleccion)
+    const antes = [...new Map(RC.filter(x => x.t !== "hoy" && x.t !== "fil" && x.t !== "can").map(x => [x.n, x])).values()];   // sin repetir clubes
+    const cifras = (pj, gol) => [pj ? pn(pj, "partido", "partidos") : "", !GK && gol ? pn(gol, "gol", "goles") : ""].filter(Boolean).join(" y ");
     const resumen = [
       `${esc(J.n)} juega en el ${esc(J.e)}${J.p ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
       (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
       B.nac ? `Nacionalidad${/ y /.test(B.nac) ? "es" : ""}: ${esc(B.nac)}${B.cm ? ` · ${B.cm} cm` : ""}.` : "",
-      antes.length ? `Antes jugó en ${antes.slice(-5).map(x => esc(x.e) + ((x.l || [])[0] && !/Primera|Segunda/.test(x.l[0]) ? ` (${esc(x.l[0])})` : "")).join(", ")}.` : "",
-      selA.length ? `Internacional con ${selA.map(x => esc(x.e) + (x.pj ? ` (${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""})` : (x.t && x.t.length ? ` (${x.t.map(esc).join(", ")})` : ""))).join(" y ")}.` : "",
+      antes.length ? `Antes jugó en ${antes.slice(-5).map(x => esc(x.n) + ((x.lg || [])[0] && !/Primera|Segunda/.test(x.lg[0]) ? ` (${esc(x.lg[0])})` : "")).join(", ")}.` : "",
+      SX && SX.a ? `Internacional absoluto con ${esc(SX.p)}${SX.a.pj ? ` (${cifras(SX.a.pj, SX.a.gol)})` : (SX.a.t || []).length ? ` (${SX.a.t.map(esc).join(", ")})` : ""}.`
+        : SX && SX.i ? `Ha jugado con las inferiores de ${esc(SX.p)} (${SX.i.map(x => x.c.toLowerCase()).join(", ")}).` : "",
       GK ? `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${pn(s.sv, "parada", "paradas")}, ${pn(s.gc, "gol encajado", "goles encajados")} y ${pn(s.cs, "portería a cero", "porterías a cero")}.`
          : `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${s.min.toLocaleString("es-ES")} minutos, con ${s.gol} gol${s.gol === 1 ? "" : "es"} y ${s.asi} asistencia${s.asi === 1 ? "" : "s"}.`,
       J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${GK ? `${tot.gc} goles encajados y ${pn(tot.cs, "portería a cero", "porterías a cero")}` : `${tot.gol} goles y ${tot.asi} asistencias`}${equipos.length > 1 ? `, en ${equipos.length} equipos (${equipos.map(esc).join(", ")})` : ""}.` : "",
@@ -313,8 +513,25 @@ VISOR_JS = r"""
       <span class="jp-bar" title="${u.min} minutos"><i style="width:${Math.min(100, 100 * u.min / 90).toFixed(0)}%"></i></span>
       <span class="jp-mm">${u.min}' ${u.tit ? "de titular" : "saliendo del banquillo"}</span>
       <span class="jp-mi">${GK && u.sv != null ? `<em>${pn(u.sv, "parada", "paradas")}${u.gc === 0 && u.min >= 85 ? " · a cero" : ""}</em>` : ""}${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` <em>${u.asi} asist.</em>` : ""}${u.am ? " 🟨" : ""}${u.ro ? " 🟥" : ""}</span></a>`; }).join("");
-    const pasos = et.map(x => `<li class="jp-e${actual(x) ? " jp-e-hoy" : ""}">${cr(x.c, 34) || "<i class='jp-e0'></i>"}<b>${esc(x.e)}</b><span>${esc(x.d)}${x.h && x.h !== x.d ? " – " + esc(x.h) : ""}</span>
-      <small>${[...(x.l || []).map(esc), x.n > 1 ? `${x.n} temporadas` : "", x.pj ? `${pn(x.pj, "partido", "partidos")}${x.gol != null ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""].filter(Boolean).join(" · ")}</small></li>`).join("");
+    // «De dónde viene», formato «Recorrido» (boceto B, 10/12/2026): del club de ahora hacia atrás, con los años en grande, partidos y
+    // goles con barra; las cesiones, metidas hacia dentro. Sin escudo, una placa con las siglas del club.
+    const mxPj = Math.max(1, ...RC.map(x => x.pj || 0));
+    const escR = (x, px) => x.c ? `<i class="cr crx crx-${x.c}" style="--s:${px}px" aria-hidden="true"></i>` : `<span class="jp-bdg" style="--s:${px}px" aria-hidden="true"><b>${esc(x.sg || "")}</b></span>`;
+    const ETQ = {hoy: "Ahora", ces: "Cesión", fil: "Filial", can: "Cantera"};
+    const pasos = RC.slice().reverse().map((x, i) => `<li class="jp-rc${x.t ? " jp-rc-" + x.t : ""}" style="--i:${i}"><div class="jp-rc-y"><b>${x.d ?? ""}</b><span>${x.t === "hoy" ? "hoy" : x.h && x.h !== x.d ? x.h : ""}</span></div>
+      <div class="jp-rc-c">${escR(x, x.t === "hoy" ? 52 : 40)}<div class="jp-rc-t"><p class="jp-rc-n"><b>${esc(x.n)}</b>${x.t ? `<em class="jp-tag jp-tag-${x.t}">${ETQ[x.t]}</em>` : ""}</p>
+      ${x.de ? `<p class="jp-rc-s">Cedido por el ${esc(x.de)}</p>` : (x.lg || []).length ? `<p class="jp-rc-s">${x.lg.map(esc).join(" · ")}</p>` : ""}
+      ${x.pj ? `<p class="jp-rc-k"><span><b>${x.pj}</b> ${x.pj === 1 ? "partido" : "partidos"}</span>${!GK && x.gol ? `<span><b>${x.gol}</b> ${x.gol === 1 ? "gol" : "goles"}</span>` : ""}</p><i class="jp-rc-bar" style="--w:${(x.pj / mxPj).toFixed(3)}"></i>`
+        : x.t === "can" ? `<p class="jp-rc-s">En las categorías inferiores</p>` : x.t === "fil" ? `<p class="jp-rc-s">En el filial</p>` : ""}</div></div></li>`).join("");
+    // «Con la selección»: bloque azul marino con la bandera, partidos y goles en grande y la escalera de las inferiores
+    const sxA = SX && SX.a, sxI = (SX && SX.i) || [];
+    const per = a => a.d ? (a.h ? (a.h === a.d ? `En ${a.d}` : `De ${a.d} a ${a.h}`) : `Desde ${a.d}`) : "";
+    const seleccion = SX ? `<section class="axc"><header class="axc-h"><h3>Con la selección</h3></header>
+      <div class="jp-sx"><div class="jp-sx-h">${SX.fl ? `<span class="flag jp-sx-fl" role="img" aria-label="${esc(SX.p)}">${SX.fl}</span>` : ""}<div><small>${sxA ? "Internacional absoluto" : "Internacional en categorías inferiores"}</small><b>${esc(SX.p)}</b>${sxA && per(sxA) ? `<span>${per(sxA)}</span>` : ""}</div></div>
+      ${sxA && sxA.pj ? `<div class="jp-sx-k"><div><b>${sxA.pj}</b><span>${sxA.pj === 1 ? "partido" : "partidos"}</span></div>${GK ? "" : `<div><b>${sxA.gol || 0}</b><span>${sxA.gol === 1 ? "gol" : "goles"}</span></div>`}</div>` : ""}
+      ${sxA && !sxA.pj && (sxA.t || []).length ? `<p class="jp-sx-t">${sxA.t.map(esc).join(" · ")}</p>` : ""}
+      ${sxI.length ? `<div class="jp-sx-i"><p>${sxA ? "Antes, en las inferiores" : "Sus categorías"}</p><ol class="jp-esc">${sxI.map((x, i) => `<li style="--h:${i}"><b>${esc(x.c)}</b><span>${x.pj ? pn(x.pj, "partido", "partidos") : (x.t || []).length ? x.t.map(esc).join(", ") : per(x) || "–"}${!GK && x.gol ? ` · ${pn(x.gol, "gol", "goles")}` : ""}</span></li>`).join("")}${sxA ? `<li class="jp-esc-a" style="--h:${sxI.length}"><b>Absoluta</b><span>${sxA.pj ? pn(sxA.pj, "partido", "partidos") : per(sxA)}</span></li>` : ""}</ol></div>` : ""}
+      ${(SX.o || []).length ? `<p class="jp-sx-o">También: ${SX.o.map(o => esc(o.n) + (o.pj ? ` (${cifras(o.pj, o.gol)})` : "")).join("; ")}.</p>` : ""}</div></section>` : "";
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
         ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver el ${esc(J.e)}" aria-label="Ver el ${esc(J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
@@ -326,9 +543,9 @@ VISOR_JS = r"""
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header><ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul></section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}
-      ${et.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-es">${pasos}</ol>
-        ${sels.length ? `<h4 class="an-h">Selecciones</h4><ul class="jv-sel">${sels.map(x => `<li><b>${esc(x.e)}</b>${x.desde ? ` desde ${x.desde}` : ""}${x.h && x.h !== x.desde ? ` hasta ${x.h}` : ""}${x.pj ? ` · ${pn(x.pj, "partido", "partidos")}${x.gol ? `, ${pn(x.gol, "gol", "goles")}` : ""}` : ""}${x.t && x.t.length ? ` · ${x.t.map(esc).join(", ")}` : ""}</li>`).join("")}</ul>` : ""}
-        <p class="note">${B.corr ? "Con datos corregidos a mano. " : ""}${B.mano ? "" : wcl.length ? "Trayectoria de Wikidata (base de datos abierta detrás de Wikipedia), con cantera, filiales y cesiones; las cifras de cada club, cuando constan." : "Ligas de clubes según ESPN (las temporadas más antiguas pueden faltar)."}</p></section>` : ""}
+      ${RC.length ? `<section class="axc"><header class="axc-h"><h3>De dónde viene</h3></header><ol class="jp-rcs">${pasos}</ol>
+        ${!B.mano && RC.some(x => x.lg) ? `<p class="note">Las temporadas más antiguas pueden faltar.</p>` : ""}</section>` : ""}
+      ${seleccion}
       <section class="axc"><header class="axc-h"><h3>En Primera y Segunda, temporada a temporada</h3></header><ol class="jp-ss">${temporadas}</ol>
         <p class="note">La barra son los minutos de cada temporada. Primera desde 2015-16 y Segunda desde 2021-22 (lo que hay en nuestras fuentes).</p></section></div>`;
     if (window.LabFx) window.LabFx.jugador(id, J, host, cargar);   // cómo marca, mapa de tiros y comparador (fichas_extra.py)
