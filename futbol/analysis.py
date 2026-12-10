@@ -26,6 +26,16 @@ GENERIC_POS = {"", "G", "D", "M", "F", "SUB"}
 PRIOR_MIN = 450.0         # minutos de "prior" hacia la media de la posición (5 partidos)
 DECAY = 0.985             # por partido del jugador: lo reciente pesa más
 STYLE_ALPHA = 0.18        # media exponencial del estilo (~ últimos 10 partidos)
+# Once probable (10/12/2026, tras «las formaciones fallan mucho»). Titularidades con mucho más peso a lo reciente
+# (cada partido ×0,6 en vez de ×0,85), el que no jugó ni un minuto el último partido ×0,35 (lesión, sanción o
+# descarte que aún no hemos apuntado) y el portero aparte. Elegido en 2024-26 y comprobado en 2026-27: titulares
+# acertados por partido 7,47 → 7,87 en Primera y 7,16 → 8,26 en Segunda; partidos con 9 o más, 28 → 40 % y 26 → 51 %;
+# portero 91,6 → 92,3 % y 79,9 → 88,6 %. Se suma un 10 % de las titularidades habituales (×0,85) para no dejar fuera a
+# una figura por un solo partido de suplente (en la prueba, 7,90 en Primera y 8,24 en Segunda: lo mismo). Las
+# habituales siguen solas para la variable regulars_out.
+ONCE_RECIENTE = 0.6
+ONCE_AUSENTE = 0.35
+ONCE_HABITUAL = 0.1
 
 
 def group(pos) -> str:
@@ -79,6 +89,8 @@ class Analyzer:
         self.attack_usual = defaultdict(float)
         self.formations = defaultdict(list)
         self.start_min = defaultdict(_pair)   # jugador -> [minutos como titular, titularidades]
+        self.recent = defaultdict(_ddf)       # equipo -> jugador -> titularidades con peso a lo reciente (once probable)
+        self.played_last = {}                 # equipo -> jugadores con minutos en su último partido
 
     # ------------------------------------------------------------------ perfiles
     def per90(self, pid, stat: str) -> float:
@@ -93,11 +105,25 @@ class Analyzer:
                 **{s: round(self.per90(pid, s), 3) for s in RATES}}
 
     def probable_xi(self, team: str, exclude: set | None = None) -> list:
-        """Once probable: los 11 con más titularidades recientes (ponderadas), sin las bajas conocidas."""
+        """Los 11 habituales: más titularidades (×0,85 por partido), sin las bajas conocidas. Para la variable
+        regulars_out; el once que se enseña y con el que se predice es once_probable()."""
         st = self.starts[team]
         ex = {x.lower() for x in (exclude or set())}
         cand = [k for k in sorted(st, key=lambda k: -st[k]) if self.name.get(k, str(k)).lower() not in ex]
         return cand[:11]
+
+    def once_probable(self, team: str, exclude: set | None = None) -> list:
+        """Once probable: portero y diez de campo con más titularidades recientes (ONCE_RECIENTE), con menos peso
+        para quien no jugó el último partido (ONCE_AUSENTE) y sin las bajas conocidas."""
+        rec, hab = self.recent.get(team) or {}, self.starts[team]
+        last = self.played_last.get(team)
+        w = {k: (rec.get(k, 0.0) + ONCE_HABITUAL * v) * (ONCE_AUSENTE if last is not None and k not in last else 1.0)
+             for k, v in hab.items()}
+        ex = {x.lower() for x in (exclude or set())}
+        cand = [k for k in sorted(w, key=lambda k: -w[k]) if self.name.get(k, str(k)).lower() not in ex]
+        gk = [k for k in cand if self.pos.get(k) == "G"]
+        campo = [k for k in cand if self.pos.get(k) != "G"]
+        return (gk[:1] + campo[:10]) if gk else cand[:11]
 
     # ------------------------------------------------------------------ variables
     def features(self, home: str, away: str, xi: dict, formation: dict) -> dict:
@@ -217,10 +243,14 @@ class Analyzer:
             ids = list(pm[(pm.side == sd) & pm.starter].player_id)
             if len(ids) >= 10:
                 self.last_xi[team] = set(ids)
+                self.played_last[team] = set(pm[(pm.side == sd) & (pm.minutes.fillna(0) > 0)].player_id)
                 for k in list(self.starts[team]):
                     self.starts[team][k] *= 0.85
+                for k in list(self.recent[team]):
+                    self.recent[team][k] *= ONCE_RECIENTE
                 for i in ids:
                     self.starts[team][i] += 1
+                    self.recent[team][i] += 1
                 att = sum(self.per90(i, "totalGoals") + 0.7 * self.per90(i, "goalAssists") for i in ids)
                 self.attack_usual[team] = att if not self.attack_usual[team] else 0.8 * self.attack_usual[team] + 0.2 * att
             if tbm is not None and sd in tbm.index and opp_sd in tbm.index:
@@ -248,7 +278,7 @@ def prepare(ps: pd.DataFrame, tb: pd.DataFrame):
 
 REAL_COLS = ["minutes", "yellowCards", "redCards", "totalGoals", "shotsOnTarget", "totalShots",
              "foulsCommitted", "foulsSuffered"]
-CACHE_VERSION = "an-v3"
+CACHE_VERSION = "an-v4"   # v4: once probable con peso a lo reciente (10/12/2026)
 
 
 def build_played(ps: pd.DataFrame, tb: pd.DataFrame, matches: pd.DataFrame):
@@ -291,7 +321,7 @@ def pending_rows(an: "Analyzer", matches: pd.DataFrame, lineups: dict | None, ou
             lu["home"], lu["away"] = xi["home"], xi["away"]
             fm = lu.get("formation", {})
         else:
-            xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, (out_players or {}).get(t))]
+            xi = {sd: [(i, an.pos.get(i)) for i in an.once_probable(t, (out_players or {}).get(t))]
                   for sd, t in (("home", r.home), ("away", r.away))}
             fm = {sd: (usual_formation(an.formations[t]) if an.formations[t] else None)
                   for sd, t in (("home", r.home), ("away", r.away))}

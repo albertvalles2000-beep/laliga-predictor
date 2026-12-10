@@ -5254,7 +5254,7 @@ def match_views(res) -> tuple[str, str]:
             xi = {"home": lu["home"], "away": lu["away"]}; src = "Once confirmado"
         elif an is not None:
             ex = LAST.get("out_players", {})
-            xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
+            xi = {sd: [(i, an.pos.get(i)) for i in an.once_probable(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
             src = "Once probable (aún no hay alineación oficial)"
         else:
             xi, src = {}, ""

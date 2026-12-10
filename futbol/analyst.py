@@ -386,7 +386,7 @@ def dossier(match_id: str, state: dict | None = None) -> tuple[dict, str]:
     else:
         from .features import LAST as _L
         ex = _L.get("out_players", {})
-        xi = {sd: [(i, an.pos.get(i)) for i in an.probable_xi(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
+        xi = {sd: [(i, an.pos.get(i)) for i in an.once_probable(t, ex.get(t))] for sd, t in (("home", r.home), ("away", r.away))}
         xi_src = "once probable (titulares más habituales; aún no hay alineación oficial)"
     cat = db.query("SELECT market, outcome, prob, run_id FROM catalog WHERE kind='live' AND match_id=?", (match_id,))
     cat = cat[cat.run_id == cat.run_id.max()] if not cat.empty else cat
