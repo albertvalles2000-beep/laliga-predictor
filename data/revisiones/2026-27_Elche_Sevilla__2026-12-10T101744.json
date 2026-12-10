@@ -1,0 +1,309 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Elche tendrá el balón, alrededor del 57 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo: posesion_local media 57,1 (guion ~58 %)"
+    },
+    {
+      "texto": "El Sevilla lo esperará para salir rápido y en largo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyada en dossier: juego directo del Sevilla 15 % (alto), posesión 45 %"
+    },
+    {
+      "texto": "Sus ocasiones valen 1,45 goles esperados por 1,20 del Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, números esperados por canal: xg_visitante 1,45; xg_local 1,20"
+    },
+    {
+      "texto": "Cuatro de cada diez remates del Elche salen desde fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Elche tiros desde fuera 40 % (alto)"
+    },
+    {
+      "texto": "El que marque primero gana seis de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Elche gana 6 de cada 10 si marca primero; el Sevilla, 6 de cada 10"
+    },
+    {
+      "texto": "Si marca primero el Sevilla se echará atrás y dejará venir al rival",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyada en dossier: Sevilla ganando concede 14,2 tiros/90 por 9,3 empatando"
+    },
+    {
+      "texto": "El club destituyó a Martín Anselmi el domingo 6, tras el 2-0 en Pamplona",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12 (Dituro se ausenta…): «tras la destitución de Martín Anselmi el pasado domingo»; Hechos: 06/12 Osasuna 2-0 Elche; 06/12/2026 fue domingo"
+    },
+    {
+      "texto": "Pepe Contreras, su director deportivo, dirige al equipo como interino",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (entrenadores); Mundo Deportivo 09/12 y AS (Así es Pepe Contreras): director deportivo, interino"
+    },
+    {
+      "texto": "Con Xavi Torres de ayudante",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 09/12: «El técnico interino ha fichado al exjugador franjiverde como segundo»"
+    },
+    {
+      "texto": "Es penúltimo, con 11 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Elche 19.º, 11 pts en 15"
+    },
+    {
+      "texto": "A dos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 17.º Getafe 13 pts; 13-11 = 2"
+    },
+    {
+      "texto": "Ha sumado un punto de los últimos 15 en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Valencia P, Betis P, Levante E, Atlético P, Osasuna P"
+    },
+    {
+      "texto": "No ha ganado en el Martínez Valero esta temporada: un punto de 21",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: puntos en casa 1; base de datos: 7 partidos en casa (Barcelona, Real Sociedad, Real Madrid, Celta, Valencia, Betis, Atlético), solo empate ante el Celta"
+    },
+    {
+      "texto": "En Pamplona tuvo el 71 % del balón, remató 15 veces y sacó 11 córners, y aun así perdió",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística del partido Osasuna-Elche (ESPN, futbol.db): posesión Elche 71,4 %, 15 tiros, 11 córners; 2-0"
+    },
+    {
+      "texto": "Buonanotte sigue sancionado por la roja que vio en la Copa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (FutbolFantasy): tres partidos de liga por la expulsión en Copa ante el Cartagena; se pierde Osasuna, Sevilla y Alavés. FutbolFantasy 10/12: cumple el segundo de tres"
+    },
+    {
+      "texto": "Rubén Sánchez está lesionado, con unas dos semanas por delante",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Mundo Deportivo 09/12: «arrastra una lesión muscular, todavía tardará alrededor de dos semanas»"
+    },
+    {
+      "texto": "Dituro no se entrenó con el grupo el miércoles por un proceso gripal",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12 y AS 09/12 (miércoles 9)"
+    },
+    {
+      "texto": "Se espera que Dituro llegue al viernes",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 09/12: «el guardameta debe estar en el partido del viernes»"
+    },
+    {
+      "texto": "Gonzalo Villar y Redondo están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibidos Gonzalo Villar (4), Federico Redondo (4)"
+    },
+    {
+      "texto": "Goleó 6-1 al Málaga el lunes, con dos goles de Rubén Vargas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 07/12 (lunes) Sevilla 6-1 Málaga; goles de Vargas en el 8' y el 68'"
+    },
+    {
+      "texto": "Suma 18 goles en sus tres últimos partidos, Copa incluida: 2-4 en San Sebastián, 1-8 al Atlético Paso en La Palma y el 6-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 29/11 4-2 en la Real Sociedad, 03/12 8-1 al Atlético Paso, 07/12 6-1; Mundo Deportivo 03/12: «festín en La Palma»"
+    },
+    {
+      "texto": "Es quinto, con 25 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Sevilla 5.º, 25 pts"
+    },
+    {
+      "texto": "Lleva cinco partidos sin perder entre Liga y Copa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Alavés E, Betis E, Real Sociedad G, Atlético Paso G, Málaga G; antes, derrota en Getafe 01/11"
+    },
+    {
+      "texto": "Ha tenido cuatro días de descanso, uno menos que el Elche",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, calendario: descanso Sevilla 4,0 días, Elche 5,3"
+    },
+    {
+      "texto": "El martes 15 juega la Copa ante el Cartagena",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Tue 15/12 21:00 Copa: FC Cartagena - Sevilla"
+    },
+    {
+      "texto": "Guridi es duda por una sobrecarga en el sóleo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Parte médico oficial del Sevilla (sevillafc.es): sobrecarga en el sóleo, pendiente de evolución; García Plaza: «Va a ser duda para Elche» (Muchodeporte 08/12); FutbolFantasy 10/12: «pendiente de evolución». Aún no hay lista de convocados"
+    },
+    {
+      "texto": "Miguel Sierra ya se entrena con el grupo tras dos meses lesionado, pero no se espera que juegue hasta enero",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Marca 09/12: «ya había probado con el grupo el martes tras dos meses apartado por lesión y hoy se ha integrado como uno más… aunque no se espera que regrese a los terrenos de juego hasta el mes de enero»; FutbolFantasy 10/12: sigue de baja y no se espera que compita hasta enero"
+    },
+    {
+      "texto": "Agoumé, que jugó con molestias ante el Málaga, y Fofana se entrenaron el miércoles en el gimnasio para dosificar la carga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «Agoumé -que ya jugó con molestias frente al conjunto malaguista- y Fofana realizaron trabajo en el gimnasio por gestión de cargas»"
+    },
+    {
+      "texto": "Juan Iglesias, Agoumé e Isaac Romero están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibidos Juan Iglesias (4), Lucien Agoumé (4), Isaac Romero (4); Romero jugó la J11 tras su amarilla de la J10, coherente con 4 tras el ajuste del acta de la J2"
+    },
+    {
+      "texto": "El Elche hace el 77 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 77 %"
+    },
+    {
+      "texto": "El Sevilla acierta el 77 % de sus pases, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 77 % (muy bajo)"
+    },
+    {
+      "texto": "El Sevilla tira de balón largo más que la media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: juego directo 15 % (alto)"
+    },
+    {
+      "texto": "El Elche promedia un 54 % de posesión, pero solo el 60 % de sus tiros sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 54 %; tiros desde dentro del área 60 % (bajo)"
+    },
+    {
+      "texto": "El Sevilla concede 11,8 remates por partido y 0,09 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 11,8; calidad de lo que concede 0,09"
+    },
+    {
+      "texto": "El Elche deja al rival en fuera de juego 3,7 veces por partido, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,7 (muy alto)"
+    },
+    {
+      "texto": "El Elche concede 1,70 goles esperados por encuentro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG que concede 1,70"
+    },
+    {
+      "texto": "Vargas, Correia y Stassin rematan más de dos veces por 90 minutos cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 2,3, 2,1 y 2,5 tiros/90"
+    },
+    {
+      "texto": "El modelo da un 34 % al Elche, un 27 % al empate y un 39 % al Sevilla; 47 % de tres goles o más y 55 % de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo (10/12 10:11): 1X2 34/27/39; +2,5 47 %; ambos marcan 55 % (goles_total ≥3: 47 %)"
+    },
+    {
+      "texto": "Si marca primero el Sevilla (48 %), gana seis de cada diez veces; con ventaja concede 14,2 tiros por 90, por 9,3 con empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: marca primero el Sevilla 48 %, gana 6 de cada 10; según el marcador del Sevilla: ganando 11,6/14,2, empatando 12,5/9,3"
+    },
+    {
+      "texto": "El Elche aprieta un 18 % más cuando pierde y empata o remonta en el 36 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: «el Elche empata o remonta en el 36 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro»"
+    },
+    {
+      "texto": "Si marca primero el Elche (45 %), también gana seis de cada diez; el Sevilla genera un 15 % más de peligro por detrás y empata o remonta en el 39 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: «Marca primero el Elche (45 %)… gana 6 de cada 10… el Sevilla empata o remonta en el 39 %… un 15 % más de peligro»"
+    },
+    {
+      "texto": "El 0-0 es poco probable (8 %); en el 27 % de las simulaciones el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier nuevo, guion: sin goles 8 % (goles_total ≥1: 92 %); «en el 27 % de las simulaciones no llega hasta la segunda parte»"
+    },
+    {
+      "texto": "Qué vigilar: faltas del Elche en campo del Sevilla y desde dónde remata",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, guion: qué vigilar"
+    },
+    {
+      "texto": "Lo que se sabe del Elche es del equipo de Anselmi, de posesión larga y línea adelantada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; dossier: posesión 54-55 %, fueras de juego provocados 3,7"
+    },
+    {
+      "texto": "Un interino con tres entrenamientos",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS (Así es Pepe Contreras): primera sesión el martes; Mundo Deportivo 09/12: el del miércoles «fue el segundo dirigido por Pepe Contreras»; FutbolFantasy 10/12: último entrenamiento el jueves por la tarde"
+    },
+    {
+      "texto": "Si Guridi no llega y Agoumé y Fofana no están para jugar entero, García Plaza tendrá que recomponer el centro del campo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Hipótesis; el dato de base (Guridi duda, Agoumé y Fofana dosificados) está confirmado arriba"
+    },
+    {
+      "texto": "En sus últimos 19 partidos el Sevilla ha marcado unos siete goles más de lo que valían sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG en sus 19 partidos con narración, marcados +7,1"
+    },
+    {
+      "texto": "El Elche con ventaja remata 9,0 tiros por 90 minutos y concede 15,8",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador del Elche: ganando 9,0/15,8"
+    },
+    {
+      "texto": "Tesis 4: el Sevilla caerá en fuera de juego ante la línea adelantada del Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dato de apoyo: el Elche provoca 3,7 fueras de juego (muy alto)"
+    },
+    {
+      "texto": "Tesis 7: Lucas Cepeda rematará al menos dos veces (supone que juega)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: Cepeda en el once probable, 2,8 tiros/90; no figura en bajas registradas ni en la prensa de la semana"
+    }
+  ],
+  "resumen": "Segunda vuelta (paquete a0339a36020a): 50 afirmaciones comprobadas (45 ok, 5 opinión), ninguna falsa ni sin fuente: las cinco frases cambiadas cuadran con el dossier nuevo y con las fuentes (parte del Sevilla y Marca 09/12).",
+  "match_id": "2026-27_Elche_Sevilla",
+  "clase": "previa",
+  "huella": "a0339a36020a1131d5d5538fd345fc7645a76b127d01a974a8ee2a06314157f5",
+  "hecha": "2026-12-10T10:17:44.009777+00:00"
+}

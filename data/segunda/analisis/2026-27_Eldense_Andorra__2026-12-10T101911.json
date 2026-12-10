@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nSe miden dos equipos que quieren la pelota, así que la posesión se repartirá y el partido puede abrirse pronto. El Eldense remata mucho en Elda y el Andorra llega lanzado, con dos victorias seguidas en Liga sin encajar y Hugo López decidiendo las dos. Lo esperable son goles en las dos porterías: si se adelanta el Eldense tendrá mucho ganado, y si lo hace el Andorra, el Eldense empata o remonta casi la mitad de las veces.\n\n## La actualidad\nEl Andorra ganó 1-0 al Mallorca el miércoles 9, en el partido aplazado de la jornada 13. Marcó Hugo López en el minuto 30, con el rival en inferioridad desde el 12 por la expulsión de Soumahoro. Es su segunda victoria seguida en Liga, las dos por 1-0 y con gol de Hugo López, y la primera vez en la temporada que encadena dos triunfos en el campeonato. Con ellos salió del descenso y suma 17 puntos. Manso repitió el once que había ganado al Oviedo. Sigue sin el portero Jesús Owono, sancionado con doce partidos, y sin Théo Le Normand, con una lesión grave de rodilla. Fuera solo ha ganado uno de sus ocho partidos de Liga, en Granada en septiembre, y ha encajado 17 goles. Llega a Elda con cinco días de descanso.\n\nEl Eldense llega con nueve días de descanso. Tiene 21 puntos, cuatro más que su rival. Viene de empatar 1-1 en Tenerife con un penalti de Roberto López, que suma tres goles en sus dos últimos partidos de Liga y es el máximo goleador del equipo en el campeonato, con cuatro. Alterna resultados, con dos victorias, dos derrotas y un empate en sus cinco últimos partidos de Liga. En casa rinde más. Ha ganado cuatro de sus cinco últimos partidos de Liga como local, con un 3-2 al Girona en el más reciente.\n\n## Dónde se decide\n- **El balón, sin dueño claro.** El Eldense promedia un 56 % de posesión y el Andorra un 55 %. Se espera un reparto casi a medias. El Andorra ha enseñado dos caras en sus dos últimas victorias: ganó al Oviedo con el 38 % del balón y al Mallorca, con un jugador más casi todo el partido, con el 63 %.\n- **Los remates del Eldense.** En casa promedia 16 por partido. Esta vez se esperan unos 13 ante un Andorra que concede unos diez.\n- **Hugo López frente a Roberto López.** El atacante del Andorra remata 2,3 veces y marca 0,39 goles por 90 minutos. El delantero del Eldense remató nueve veces entre sus dos últimos partidos de Liga.\n\n## Cómo puede ir\nEl modelo da un 44 % al Eldense, un 25 % al empate y un 31 % al Andorra, con un 61 % de opciones de que marquen los dos.\n- **Si marca primero el Eldense**, un 55 %, gana siete de cada diez veces, aunque el Andorra empata o remonta en el 34 % de los casos. Por delante, el Eldense suele echarse atrás.\n- **Si marca primero el Andorra**, un 40 %, nada está hecho. El Eldense empata o remonta el 49 % de las veces.\n- El 0-0 es muy poco probable, un 4 %. El primer gol suele llegar pronto, antes del minuto 30 en el 57 % de los casos.\n- Al descanso conviene mirar la posesión. Un Eldense por encima del 55 % querrá decir que el Andorra ha vuelto a esperar atrás, como ante el Oviedo.\n\n## Dónde puede fallar\n- **El plan de Manso.** El técnico quiere un Andorra que haga daño en las transiciones sin necesidad de tener el balón. Si lo cede como ante el Oviedo, el Eldense tendrá más posesión de la prevista y el partido será más cerrado.\n- **Las piernas del Andorra.** Juega su cuarto partido en catorce días, con la Copa incluida, y Manso no tocó el once el miércoles. Un bajón en la segunda parte abriría el partido para el Eldense.\n- **La pegada del Eldense.** El gol local pasa mucho por Roberto López. Sin su acierto, el dominio puede quedarse sin premio, como en el 0-2 ante el Granada en noviembre, con el 59 % del balón y 13 remates.\n",
+  "tesis": [
+    {
+      "texto": "El Eldense tendrá al menos el 45 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.79,
+      "p_modelo": 0.7865
+    },
+    {
+      "texto": "El Eldense rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.72,
+      "p_modelo": 0.7226
+    },
+    {
+      "texto": "El Andorra rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.76,
+      "p_modelo": 0.7602
+    },
+    {
+      "texto": "El Eldense tirará a puerta al menos 3 veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8537
+    },
+    {
+      "texto": "Marcarán los dos equipos",
+      "stat": "ambos_marcan",
+      "op": "==",
+      "valor": 1,
+      "confianza": 0.61,
+      "p_modelo": 0.6052
+    },
+    {
+      "texto": "Habrá al menos dos goles",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7815
+    },
+    {
+      "texto": "El Andorra verá al menos 2 tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.86,
+      "p_modelo": 0.8615
+    }
+  ],
+  "revision": "46235f7215583bb408b407933f0eed2f5574410b283a597f1f2e5f80b6143705",
+  "match_id": "2026-27_Eldense_Andorra",
+  "created_at": "2026-12-10T10:19:11.137027+00:00",
+  "sha256": "37f5eac825943f07c4a70f20a80abf736f9bf285c77ffe5469cdeeb9cee556a6"
+}
