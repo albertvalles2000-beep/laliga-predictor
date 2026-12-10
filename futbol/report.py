@@ -1509,8 +1509,8 @@ CSS += """
   background: linear-gradient(135deg, #12263a, #1f3e5c); transition: filter .15s; }
 .ld1 .ld-top:hover { filter: brightness(1.12); }
 .ld1 .ld-cr { width: 58px; height: 58px; display: grid; place-items: center; background: #fff; border-radius: 50%; box-shadow: 0 0 0 3px #f0b23e; }
-.ld1 .ld-n b { display: block; font: 400 20px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
-.ld1 .ld-n small { font-size: 12.5px; color: #c9d6e2; }
+.ld1 .ld-nm b { display: block; font: 400 20px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: #fff; }
+.ld1 .ld-nm small { font-size: 12.5px; color: #c9d6e2; }
 .ld1 .ld-v { font: 400 42px/1 var(--titular, "Anton", sans-serif); color: #f0b23e; text-align: right; }
 .ld1 .ld-v small { display: block; font: 700 10.5px var(--display); letter-spacing: .1em; color: #c9d6e2; text-transform: uppercase; margin-top: 2px; }
 /* Ficha · Claves en números: anillos */
@@ -2628,7 +2628,7 @@ def leaders_html(matches: pd.DataFrame) -> str:
             filas = list(g.iterrows())
             pid0, x0 = filas[0]   # opción A de los bocetos del 9/12/2026: el líder en grande, en bloque azul
             lider = (f"<a class='ld-top' href='#j/{_pid(pid0)}' aria-label='{e(x0.player)}, {int(x0.v)} {unit}'><span class='ld-cr'>{crests.img(x0.team, 50)}</span>"
-                     f"<span class='ld-n'><b>{e(x0.player)}</b><small>{e(x0.team)}</small></span><span class='ld-v'>{int(x0.v)}<small>{unit}</small></span></a>")
+                     f"<span class='ld-nm'><b>{e(x0.player)}</b><small>{e(x0.team)}</small></span><span class='ld-v'>{int(x0.v)}<small>{unit}</small></span></a>")
             li = "".join(f"<li><span class='n'>{i}</span>{crests.img(x.team, 16)}<a class='pl' href='#j/{_pid(pid)}'>{e(x.player)}</a><em>{int(x.v)}</em></li>"
                          for i, (pid, x) in enumerate(filas[1:], 2))
             return (f"<div class='box ldr ld1'><h4>{title}<span>{unit}</span></h4>{lider}<ol>{li}</ol>"
@@ -3311,7 +3311,7 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
             out_ = ""
             if c >= 0.005:
                 out_ += f"<span class='ch c'>Campeón {pc_(c)}</span>"
-            elif t4 >= 0.005:
+            if t4 >= 0.005 and (c < 0.005 or config.SEGUNDA):     # en Segunda, el ascenso importa aunque pueda ser campeón
                 out_ += f"<span class='ch t'>{top_lab} {pc_(t4)}</span>"
             if de >= 0.005:
                 out_ += f"<span class='ch d'>Desciende {pc_(de)}</span>"
