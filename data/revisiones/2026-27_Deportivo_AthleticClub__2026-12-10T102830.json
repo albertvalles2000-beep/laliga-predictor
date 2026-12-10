@@ -1,0 +1,363 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic tendrá el balón, en torno al 56 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, probabilidades del modelo: posesion_local media 44,0 (Athletic ~56 %)"
+    },
+    {
+      "texto": "Jugará en campo del Dépor con muchos centros, córners y presión sobre su salida; el Dépor esperará más atrás y buscará el área con centros y balón parado, con Aubameyang como referencia",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del partido"
+    },
+    {
+      "texto": "El Dépor, con ocho días de descanso frente a los menos de cuatro del Athletic",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, calendario: días de descanso 8,09 y 3,84; hechos de referencia: Dépor 05/12, Athletic 09/12 (20:00) y partido el 13/12 a las 16:15"
+    },
+    {
+      "texto": "El área del Dépor, que concede más de 15 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Dépor: tiros que concede 15,6"
+    },
+    {
+      "texto": "Si marca primero el Athletic, gana siete de cada diez veces; si se adelanta el Dépor, el Athletic empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: Athletic gana 7 de cada 10; empata o remonta el 46 %"
+    },
+    {
+      "texto": "El Dépor ganó 1-2 en Santander el sábado 5 y cortó tres jornadas de Liga sin ganar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Racing 2-1 G (fuera); antes 0-0 Espanyol, 1-3 Alavés, 1-5 Barcelona. El 5/12/2026 fue sábado. Mundo Deportivo 05/12: «cortó una dinámica de tres partidos consecutivos sin ganar en Liga»"
+    },
+    {
+      "texto": "Hidalgo jugó con tres mediocentros, Amatucci, Soriano y Casadó",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 05/12 (Hidalgo): «Los tres mediocentros se han encontrado muy cómodos», con Amatucci, Soriano y Casadó; ESPN: los tres titulares"
+    },
+    {
+      "texto": "Dejó a Yeremay en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN (suplente, entró en el 81'); AS 06/12: «dejar a Yeremay en el banquillo»"
+    },
+    {
+      "texto": "Remontó el gol de Canales con un zurdazo lejano de Quagliata y un remate de Aubameyang al segundo palo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Canales 26', Quagliata 38' (zurda desde fuera del área), Aubameyang 47' tras córner; Mundo Deportivo 05/12: Aubameyang «anticipándose en el segundo palo»; AS directo: córner «peinado al segundo» palo"
+    },
+    {
+      "texto": "Su séptimo gol en Liga (Aubameyang)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS 06/12: «Anota su séptimo gol en Liga en sólo 12 partidos»; base de datos: 7 goles en 12 partidos"
+    },
+    {
+      "texto": "Aguantó al final con el Racing volcado: le remataron 21 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN, estadísticas del partido: Racing 21 tiros; Mundo Deportivo 05/12: el Racing «embotelló por completo al Dépor»"
+    },
+    {
+      "texto": "Hidalgo apunta a repetir ese once, en el que Mella se ha ganado el puesto",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 09/12 «Sin refuerzos desde la enfermería»: Hidalgo «planea repetir el mismo once que venció al Racing»; AS 09/12 «Hidalgo encuentra su once…»: «Mella se ganó su lugar en el equipo»"
+    },
+    {
+      "texto": "El Dépor tiene 18 puntos y llega con ocho días de descanso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 12.º, 18 pts; dossier: 8,09 días de descanso"
+    },
+    {
+      "texto": "Bright Ede, que ha recaído de su lesión en el bíceps femoral, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; AS 09/12: lesión muscular en el bíceps femoral, «Una recaída» a mediados de noviembre, «queda descartado para medirse al Athletic Club»"
+    },
+    {
+      "texto": "El Athletic jugó el miércoles 9 en Vallecas, a puerta cerrada, los 66 minutos que faltaban del partido aplazado en octubre, y ganó 0-5 al Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 Rayo 0-5; Relevo 09/12: se reanuda desde el minuto 24, sin público, «66 minutos por jugar»; Mundo Deportivo 09/12: saque de centro con el reloj en 24:16 («partido aplazado»). Marca habló de 77 minutos, pero ESPN y Relevo coinciden con el minuto 24"
+    },
+    {
+      "texto": "Sancet marcó uno y dio otro, y dos de los goles llegaron a balón parado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: Sancet asiste el 0-1 y marca el 0-2; 0-3 y 0-4 tras córner; AS 09/12: «encajó dos tantos a balón parado»"
+    },
+    {
+      "texto": "Terzic movió el once por la carga del partido ante el Madrid, tres días antes",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12, Terzic en DAZN: «El último partido fue muy intenso y fue el domingo. Solo ha habido tres días de por medio. Tenemos algunos cambios»; cuatro cambios respecto al Madrid (Mundo Deportivo, crónica)"
+    },
+    {
+      "texto": "Nico Williams empezó en el banquillo y salió en la segunda parte",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: entra en el 60' por Robert Navarro; Mundo Deportivo 1x1: «Empezó en el banquillo»"
+    },
+    {
+      "texto": "Hugo Rincón y Canales fueron suplentes (empezaron en el banquillo)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12 (crónica): «Areso y Johaneko reemplazaron a Hugo Rincón y Yuri… Galarreta a Canales»; los dos estaban en la lista de 23 (AS y Mundo Deportivo). Nota: ESPN mantiene a Canales como titular del tramo del 10/10 y lo da por sustituido en el 25', al reanudarse; el 9/12 no jugó"
+    },
+    {
+      "texto": "Yuri se quedó en Bilbao, sin parte médico del club",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12: Yuri no está entre los 23 y Terzic dijo que «se ha quedado en Bilbao»; Marca 09/12: «El club no ha ofrecido parte médico alguno respecto a la situación de Yuri»"
+    },
+    {
+      "texto": "Galarreta volvió tras su sanción y marcó de cabeza el tercero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Acta RFEF de la jornada 14 (1 partido por acumulación, cumplido ante el Madrid); Mundo Deportivo 09/12: vuelve a la lista; ESPN: gol de cabeza en el 64' (0-3)"
+    },
+    {
+      "texto": "El Athletic lleva tres partidos de Liga sin perder, con diez goles en ellos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga 4-3 G, Real Madrid 1-1 E, Rayo 5-0 G (4+1+5 = 10); antes, 0-1 ante el Espanyol"
+    },
+    {
+      "texto": "Tiene 23 puntos, en la pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 6.º, 23 pts; Mundo Deportivo 10/12: «en posiciones de Conference»"
+    },
+    {
+      "texto": "Riazor será su tercer partido en ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Madrid, 09/12 Rayo, 13/12 Dépor"
+    },
+    {
+      "texto": "Gerenabarrena, titular en diez de sus trece partidos de Liga, Vallecas incluido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: 12 partidos y 9 titularidades hasta el del Madrid; ESPN (resumen del Rayo-Athletic, consultado el 10/12) y Mundo Deportivo 1x1: titular en Vallecas → 10 de 13"
+    },
+    {
+      "texto": "Gerenabarrena es baja: allí, poco después de marcar el 0-1, vio la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Mundo Deportivo 09/12: quinta amarilla del ciclo en Vallecas, «poco después de anotar el 0-1»; ESPN: gol 37', amarilla 44'"
+    },
+    {
+      "texto": "Guruzeta, con el cruzado roto, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Mundo Deportivo 09/12: «intervenido de una rotura del ligamento cruzado que le impedirá jugar lo que resta de temporada»"
+    },
+    {
+      "texto": "Maroan Sannadi, que todavía se entrena aparte, también es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente; Mundo Deportivo 09/12, Terzic: «Maroan está haciendo su trabajo individual… quizá la próxima semana pueda empezar a entrenar de nuevo con nosotros»"
+    },
+    {
+      "texto": "Imga, que se recupera de una lesión en los isquiotibiales, no estaba listo el martes según Terzic",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 21/11: lesión en los isquiotibiales en el Mundial Sub-17; Mundo Deportivo 09/12, Terzic el martes en Lezama: «empezó el lunes a entrenar con el equipo… pero no está listo»"
+    },
+    {
+      "texto": "Vivian es duda: puede volver a entrenar con el grupo el viernes",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12, Terzic: «Quizá pueda empezar el viernes a entrenar con el equipo y entonces quizá sea una opción para Riazor». El Athletic publica la lista el día del partido, así que aún no la hay (aviso del comprobador revisado)"
+    },
+    {
+      "texto": "Saca 6,2 córners por partido y el Dépor concede 5,8: se le esperan 5,6, cuando lo normal para un visitante son 4,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces (balón parado)"
+    },
+    {
+      "texto": "Remata 2,6 veces por partido a balón parado, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado 2,6 (muy alto)"
+    },
+    {
+      "texto": "El Athletic hace en campo rival el 79 % de sus faltas y provoca 3,2 fueras de juego por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Athletic: 79 % y 3,2 (muy alto)"
+    },
+    {
+      "texto": "El Dépor acierta el 83 % de sus pases, pero apenas remata al contraataque, 0,1 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura del Dépor: precisión 83 %; tiros al contraataque 0,1 (muy bajo)"
+    },
+    {
+      "texto": "Tendrá que salir jugando",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Dépor concede 15,6 tiros y 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Dépor"
+    },
+    {
+      "texto": "El Athletic pone más de 20 centros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Athletic: 20,5 centros (muy alto)"
+    },
+    {
+      "texto": "El 30 % de las ocasiones del Dépor llegan tras un centro, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 30 % (muy alto)"
+    },
+    {
+      "texto": "Aubameyang marca 0,68 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave (0,68 goles/90)"
+    },
+    {
+      "texto": "El Athletic solo concede 1,5 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 1,5 (bajo)"
+    },
+    {
+      "texto": "El modelo da un 43 % al Athletic, un 31 % al Dépor y un 26 % al empate; unos 14 tiros por equipo; marcan los dos en el 57 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: 1X2 31/26/43; tiros 13,8 y 14,2; ambos marcan 57 %"
+    },
+    {
+      "texto": "Si marca primero el Athletic (51 %), gana siete de cada diez veces; el Dépor empata o remonta en el 34 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Si marca primero el Dépor (43 %), se echa atrás, genera un 29 % menos de peligro y el Athletic empata o remonta en el 46 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 se queda en un 6 %; en una de cada cuatro simulaciones no hay goles hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 6 %; 26 % sin gol hasta la segunda parte"
+    },
+    {
+      "texto": "Qué vigilar: dos córners del Athletic al descanso y sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion (qué vigilar)"
+    },
+    {
+      "texto": "Viaja el sábado tras jugar el miércoles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Marca 09/12: el equipo va a «viajar a Coruña el sábado por la tarde»; jugó el miércoles 9"
+    },
+    {
+      "texto": "Buena parte del once jugó ante el Madrid y ante el Rayo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN y Mundo Deportivo 09/12: cuatro cambios respecto al Madrid; repitieron 7 (Simón, Paredes, Laporte, Gerenabarrena, Sancet, Berenguer, Iñaki Williams)"
+    },
+    {
+      "texto": "Terzic tiene que recomponer el medio sin Gerenabarrena",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 09/12 (baja registrada)"
+    },
+    {
+      "texto": "Con tres mediocentros, el Dépor cedió el balón en Santander y acabó encerrado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: posesión del Dépor 44,4 %, 21 tiros del Racing; Mundo Deportivo 05/12: «embotelló por completo al Dépor»"
+    },
+    {
+      "texto": "Si Yeremay vuelve al once, el Dépor gana salida por fuera",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Hasta Vallecas, en 19 partidos de Liga había encajado 6,4 goles más de lo que valían las ocasiones que concedía",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: «en sus 19 partidos con narración… encajados +6,4». Base de datos (lectura_tm): son los 19 partidos de Liga seguidos antes de Vallecas (los 14 de esta temporada hasta el Madrid, 06/12, y los 5 últimos de la 2025-26, del Alavés del 02/05 al Madrid del 23/05), todos con narración; goles encajados menos xG concedido = +6,37"
+    },
+    {
+      "texto": "Un centro bien rematado de Aubameyang cambia el partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Leo Román ya sostuvo al Dépor en Santander",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "ESPN: 5 paradas; Mundo Deportivo 05/12: «Leo Román se hizo gigante ante Iván Martín» y paró el disparo de Almeida"
+    },
+    {
+      "texto": "El Athletic puede dominar sin traducirlo en goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 2: … ante la defensa que más tiros concede de las dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Dépor concede 15,6 tiros; Athletic 10,9"
+    },
+    {
+      "texto": "Tesis 3: … ante un Dépor que concede 2,4 cabezazos por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,4"
+    },
+    {
+      "texto": "Tesis 4: … el Athletic concede poco por arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1,5 remates de cabeza concedidos (bajo)"
+    },
+    {
+      "texto": "Tesis 5: … ante la línea adelantada del Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,2 (muy alto)"
+    },
+    {
+      "texto": "Tesis 6: … si se adelanta pronto ese volumen baja",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (lección del cuaderno sobre tesis de volumen)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 59 afirmaciones revisadas (53 ok, 6 opiniones) y ninguna por corregir. La frase cambiada («Hasta Vallecas, en 19 partidos de Liga… 6,4») ya es correcta, y el resto del texto es igual al que se revisó en la primera vuelta.",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "clase": "previa",
+  "huella": "5071f3cb1f087194ef6eecbf1684b61933d81ec18b3d223d5a41dccaa16726e9",
+  "hecha": "2026-12-10T10:28:30.465270+00:00"
+}
