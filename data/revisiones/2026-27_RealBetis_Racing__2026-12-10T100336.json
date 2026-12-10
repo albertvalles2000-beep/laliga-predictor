@@ -1,0 +1,339 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Betis tendrá algo más de balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Betis ~53 % (modelo 53,9)"
+    },
+    {
+      "texto": "rematará mucho más, unas 20 veces por 12 del Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 19,9 frente a 11,9-12,4"
+    },
+    {
+      "texto": "Su peligro saldrá sobre todo de los córners y del balón parado, justo donde más sufre un Racing",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en el dossier (Racing concede 2,7 remates a balón parado, muy alto, y 8,3-8,8 córners)"
+    },
+    {
+      "texto": "un Racing que llega sin sus dos laterales derechos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (Mantilla, Pablo Ramón); AS 09/12: «las lesiones de los dos que habían estado ocupando esa demarcación principalmente (Mantilla y Pablo Ramón)»"
+    },
+    {
+      "texto": "El Racing también tiene gol, así que el partido apunta a marcador alto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; Racing 24 goles a favor en 15 jornadas, +2,5 al 76 % en el modelo"
+    },
+    {
+      "texto": "Si se adelanta el Betis, lo normal es que lo cierre; si golpea primero el Racing, le espera un asedio largo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del guion del dossier"
+    },
+    {
+      "texto": "El Betis juega su tercer partido en siete días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Atlético, 09/12 Como, 12/12 Racing"
+    },
+    {
+      "texto": "El domingo ganó 5-6 en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Atlético 6-5 G"
+    },
+    {
+      "texto": "el miércoles empató 0-0 con el Como en la Champions",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 Champions en casa ante Como 0-0"
+    },
+    {
+      "texto": "con tres balones a la madera: dos de Bernal y un córner directo de Isco",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: «Bernal estrelló un balón en el larguero y otro en el poste, e Isco mandó un córner directo a la madera»; MD 09/12 igual"
+    },
+    {
+      "texto": "Con ese empate se aseguró un puesto en las eliminatorias europeas",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: asegura matemáticamente estar entre los 24 mejores de la fase liga; Marca 10/12: «con el pase asegurado»"
+    },
+    {
+      "texto": "Pellegrini se quejó del calendario, porque el equipo volvió de Madrid a las tres de la mañana del lunes",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "MD 09/12 y Marca 09/12: «llegamos el lunes a las tres de la mañana de Madrid»"
+    },
+    {
+      "texto": "contó que Natan, Ceballos y Antony acabaron con problemas musculares y que Fornals jugó con molestias",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "MD 09/12: «Salió Natan, salió Dani Ceballos, salió Antony y Pablo Fornals también jugó con problemas»"
+    },
+    {
+      "texto": "Antony es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12: pendiente de pruebas médicas; FutbolFantasy 10/12: «en riesgo de titularidad», Pellegrini ve muy difícil recuperar a los tocados, revisión el jueves; aún no hay parte ni lista. Volver a mirar la lista del viernes"
+    },
+    {
+      "texto": "Se marchó en el minuto 49 tocado en la parte de atrás del muslo derecho y está pendiente de pruebas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Relevo 09/12: Riquelme sustituyó a Antony en el 49; Marca 09/12: molestia en la parte posterior del muslo derecho, pendiente de pruebas"
+    },
+    {
+      "texto": "Lo Celso sigue de baja por una distensión de ligamento en la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca 08/12: distensión ligamentosa en la rodilla, 4-5 semanas, fuera de la lista ante el Como; FutbolFantasy 10/12: baja"
+    },
+    {
+      "texto": "Bellerín no jugó el miércoles por un golpe",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 08/12: fuera de la lista ante el Como por el golpe sufrido ante el Atlético; Relevo 09/12: el Betis acusó su baja"
+    },
+    {
+      "texto": "En Liga es cuarto, con 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 4.º, 30 pts"
+    },
+    {
+      "texto": "como local ha ganado cinco de sus siete partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados de Liga en casa: R. Sociedad, R. Madrid, Getafe, Osasuna, Málaga (G); Barcelona, Rayo (P); 15 puntos en casa"
+    },
+    {
+      "texto": "aunque perdió el último, 0-1 con el Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 en casa ante Rayo 0-1 P"
+    },
+    {
+      "texto": "El martes juega la Copa ante el Zamora",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: martes 15/12 Copa, Zamora - Betis"
+    },
+    {
+      "texto": "El Racing perdió 1-2 con el Dépor el sábado en El Sardinero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 en casa ante Deportivo 1-2 P"
+    },
+    {
+      "texto": "una derrota que le cortó una racha de tres victorias seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Liga: 07/11 Málaga G, 22/11 R. Sociedad G, 27/11 Levante G; AS 05/12: sigue sin ganar cuatro seguidos"
+    },
+    {
+      "texto": "Cuatro días antes había caído 3-1 en Reus y se despidió de la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa, segunda ronda, fuera ante Reus 1-3 P"
+    },
+    {
+      "texto": "Suma 20 puntos y ha tenido la semana entera para preparar el viaje",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial 20 pts; dossier: 7,3 días de descanso, sin partido entre semana"
+    },
+    {
+      "texto": "Es el equipo más goleado de Primera, con 35 goles en contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 24-35; siguientes Málaga y R. Sociedad con 34"
+    },
+    {
+      "texto": "20 de ellos en sus siete salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados fuera: Getafe 1, Rayo 3, Barcelona 7, Celta 5, Osasuna 2, Málaga 1, Levante 1 = 20 en 7"
+    },
+    {
+      "texto": "aunque ganó las dos últimas, en Málaga y en Levante",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Liga: 07/11 en Málaga 2-1 G, 27/11 en Levante 3-1 G (la derrota en Reus fue de Copa)"
+    },
+    {
+      "texto": "No están Mantilla, con el cruzado roto, ni Pablo Ramón, con una lesión muscular, los dos laterales derechos que venía usando",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; parte de Mantilla (rotura del cruzado); Marca 09/12: Pablo Ramón, rotura de fibras, se pierde Betis y Sevilla; AS 09/12: los dos que ocupaban el lateral derecho"
+    },
+    {
+      "texto": "José Alberto ha probado en ese puesto a Hugo Pérez, del filial, y a centrales como Manu Hernando",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 09/12: el técnico hace pruebas en el lateral derecho con Íñigo, Hugo Pérez (carrilero del filial) y el central Manu Hernando"
+    },
+    {
+      "texto": "a quien juegue le tocará frenar a Abde, que marcó dos goles en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles ESPN 06/12: Abde 46' y 90+9'"
+    },
+    {
+      "texto": "Tampoco están Pablo García, Andrés Martín ni Maguette Gueye, los tres con roturas de fibras en los isquiotibiales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 03/12 (Pablo García, isquios izquierdo); parte del Racing 03/11 (Andrés Martín, isquios izquierdo) e Infobae 20/11 (Maguette, isquios derecho); Marca y AS 09/12 los siguen dando de baja"
+    },
+    {
+      "texto": "Iñigo Vicente y Zabiri están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: 4 amarillas cada uno (la única amarilla del Racing en la jornada 15 fue la quinta de Pablo Ramón); Jornada Perfecta 08/12, apercibidos de la jornada 16: «Iñigo Vicente, Zabiri»"
+    },
+    {
+      "texto": "El Betis saca 5,3 córners por partido y el Racing concede 8,3; se le esperan casi ocho, cuando lo habitual para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: 5,3; 8,3; 7,9; 5,5"
+    },
+    {
+      "texto": "El Betis remata dos veces por partido a balón parado y el Racing concede 2,7, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,0 (alto) y 2,7 (muy alto)"
+    },
+    {
+      "texto": "Al Racing le rematan además 3,3 cabezazos por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 3,3 (muy alto)"
+    },
+    {
+      "texto": "El Racing concede 18 remates por partido y ocasiones por valor de 2,25 goles, de lo peor de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 18,1 tiros y 2,25 xG concedidos (muy alto)"
+    },
+    {
+      "texto": "El Betis también deja tirar, unas 15 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 15,0-15,2 tiros"
+    },
+    {
+      "texto": "enfrente estará Zabiri, con 0,78 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 0,78 goles/90; sin baja registrada"
+    },
+    {
+      "texto": "El modelo da un 76 % al Betis, un 14 % al empate y un 10 % al Racing. Más de 2,5 goles, un 76 %; que marquen los dos, un 63 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado"
+    },
+    {
+      "texto": "Marca primero el Betis (76 %): gana 9 de cada 10 veces que se adelanta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Marca primero el Racing (22 %): se echa atrás y genera un 22 % menos de peligro, el Betis aprieta un 20 % más; empata o remonta en el 82 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 casi no existe (1 %); primer gol antes de la media hora en siete de cada diez casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 1 % y 69 %"
+    },
+    {
+      "texto": "Qué vigilar: tres córners o más del Betis al descanso y al menos un remate suyo a balón parado en la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Llega con tres días de descanso y el martes vuelve a jugar",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 3,1 días de descanso; próximos partidos: martes 15/12 Copa"
+    },
+    {
+      "texto": "Si Pellegrini reparte minutos, el equipo pierde ritmo de remate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Antony, con 3,3 tiros por 90 minutos, es el que más remata de los titulares habituales",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Antony 3,3, Cucho 2,8, Abde 2,6"
+    },
+    {
+      "texto": "Si no llega, el Betis pierde desborde por la derecha",
+      "tipo": "baja",
+      "estado": "opinion",
+      "fuente": "Lectura; Antony figura como extremo derecho (AM-R) en el once habitual del dossier; su duda está confirmada arriba"
+    },
+    {
+      "texto": "Encajó cinco goles en Madrid y concede casi 15 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 06/12 6-5; dossier: concede 15,0-15,2 tiros"
+    },
+    {
+      "texto": "El Racing tira más de 14 veces y sus ocasiones son de las buenas, 0,12 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,3 tiros, 0,12 xG por tiro (alto)"
+    },
+    {
+      "texto": "El 43 % de los tiros del Betis sale de fuera del área y esta temporada lleva 2,1 goles más de los que valen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 43 %; goles frente a xG +2,1 en 19 partidos"
+    },
+    {
+      "texto": "Ante el Como ya se quedó a cero pese a los tres palos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 09/12 0-0; Relevo y MD 09/12: tres palos"
+    },
+    {
+      "texto": "Tesis 2: el Racing concede 3,3 cabezazos por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,3"
+    },
+    {
+      "texto": "Tesis 3: el Betis concede más de dos remates a balón parado por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,1"
+    },
+    {
+      "texto": "Tesis 7: juega su tercer partido en siete días y Antony es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Calendario (06/12, 09/12, 12/12); Marca 09/12 y FutbolFantasy 10/12 sobre Antony"
+    }
+  ],
+  "resumen": "55 afirmaciones comprobadas (50 ok, 5 opiniones): ninguna falsa ni sin fuente; solo conviene volver a mirar a Antony cuando salgan las pruebas o la lista del viernes.",
+  "match_id": "2026-27_RealBetis_Racing",
+  "clase": "previa",
+  "huella": "f1b64c2da09448ac7e56e539c6ec478907e14638c33a4bf4263e4248d339e119",
+  "hecha": "2026-12-10T10:03:36.401394+00:00"
+}
