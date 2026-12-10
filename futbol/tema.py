@@ -121,6 +121,9 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
 """
 
 CSS = """
+/* nombres de los clubes (10/12/2026): el que usa LaLiga («FC Barcelona») en el ordenador y el corto («Barça») en el móvil */
+.nm-ct { display: none; }
+@media (max-width: 640px) { .nm-of { display: none; } .nm-ct { display: inline; } }
 /* la clasificación a la que lleva la Portada no se queda debajo de la barra */
 /* el texto ocupa todo el bloque que lo contiene: sin cortes a media pantalla (9/12/2026, «cambiamos de línea antes de tiempo») */
 .note, .lede, .sec-head p, .np-lead, .lead2, .ax-fallar, footer { max-width: none !important; }

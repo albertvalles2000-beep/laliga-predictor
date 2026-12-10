@@ -877,23 +877,79 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
 .b3-bar i.on { background: var(--navy); }
 .b3-n { margin: 0; font-size: 12px; color: var(--muted); }
 .pb-tiles div { padding: 7px 14px; } .pb-tiles b { font-size: 18px !important; }
-/* ficha: cabecera fija y resumen en dos columnas */
-.fh { background: var(--navy); color: #fff; padding: 14px 20px 12px; display: grid; gap: 10px; }
-.fh-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
-.fh-t { display: flex; align-items: center; gap: 12px; min-width: 0; } .fh-t.a { flex-direction: row-reverse; text-align: right; }
-.fh-t .cr { width: 56px; height: 56px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
-.fh-t b { display: block; font: 700 24px/1.05 var(--display); text-transform: uppercase; }
-.fh-t small { display: block; font-size: 12.5px; color: #c9d6e2; margin: 2px 0 4px; }
-.fh-t .fm { display: inline-flex; gap: 2px; } .fh-t .fm i { font: 700 10px/16px var(--display); font-style: normal; width: 16px; text-align: center; color: #fff; }
-.fh-t .fm i.fG { background: var(--good); } .fh-t .fm i.fE { background: #8a97a5; } .fh-t .fm i.fP { background: var(--bad); }
-.fh-c { display: grid; justify-items: center; gap: 2px; text-align: center; }
-.fh-c > span { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--sky); }
-.fh-c .mvs { font: 700 34px/1 var(--display); } .fh-c .hsc { font: 700 42px/1 var(--display); } .fh-c .hsc i { font-style: normal; padding: 0 6px; color: var(--sky); }
-.fh-c .msc { font: 700 26px var(--display); }
-.fh-c small { font-size: 12px; color: #c9d6e2; max-width: 380px; }
-.fh .b3 { padding: 0; } .fh .b3-l { color: #c9d6e2; } .fh .b3-l b { color: #fff; } .fh .b3-l.on span, .fh .b3-l.real span { color: #fff; }
-.fh .b3-bar .s0, .fh .b3-bar .s2 { background: rgba(255,255,255,.28); } .fh .b3-bar .s1 { background: rgba(255,255,255,.16); }
-.fh .b3-bar i.on { background: var(--sky); } .fh .b3-l em { background: var(--sky); color: var(--navy); } .fh .b3-n { color: #c9d6e2; }
+/* ficha: cabecera «Estadio» (A, elegida el 10/12/2026): la foto del estadio del local con el césped en el centro y azul marino a los lados */
+.fh { position: relative; color: #fff; background: var(--navy); border-bottom: 4px solid var(--ambar, #f0b23e); }
+.fh.fh-h { margin-bottom: 22px; }
+.fh-ph { position: absolute; inset: 0; overflow: hidden; background: var(--navy); }
+.fh-ph:not(.ft)::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 130% at 0% 0%, var(--cc, #1b3550), transparent 70%), radial-gradient(90% 130% at 100% 100%, var(--cc, #1b3550), transparent 70%); opacity: .4; }
+.fh-ph.ft { background: #0a1420; }
+.fh-ph.ft::before { content: ""; position: absolute; inset: 0; background-image: var(--ft); background-repeat: no-repeat; background-size: var(--bs, cover); background-position: var(--bp, center); }
+.fh-ph::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,38,58,.94) 0%, rgba(18,38,58,.62) 26%, rgba(18,38,58,.18) 44%, rgba(18,38,58,.18) 56%, rgba(18,38,58,.62) 74%, rgba(18,38,58,.94) 100%),
+              linear-gradient(180deg, rgba(18,38,58,.5) 0%, rgba(18,38,58,0) 22%, rgba(18,38,58,0) 48%, rgba(18,38,58,.9) 70%, #12263a 100%); }
+.fh-in { position: relative; display: grid; gap: 14px; padding: 16px 24px 18px; }
+.fh-top { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.fh-j { display: inline-block; background: var(--ambar, #f0b23e); color: var(--navy); font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; transform: skewX(-10deg); }
+.fh-lu { display: inline-flex; align-items: center; gap: 6px; font: 500 13px var(--display); text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+.fh-ic { width: 18px; height: 18px; stroke: var(--ambar, #f0b23e); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fh-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 18px; min-height: 150px; }
+.fh-t { display: flex; align-items: center; gap: 16px; min-width: 0; } .fh-t.a { flex-direction: row-reverse; text-align: right; }
+.fh-t > .cr { flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.55)); transition: transform .2s ease; } .fh-t > .cr:hover { transform: scale(1.08); }
+.fh-tx { min-width: 0; display: grid; justify-items: start; } .fh-t.a .fh-tx { justify-items: end; }
+.fh-n b { display: block; font-size: 36px !important; line-height: 1; text-shadow: 0 2px 10px rgba(0,0,0,.5); overflow-wrap: anywhere; }
+.fh-ps { display: block; font: 500 13px var(--display); color: #c9d6e2; margin: 3px 0 6px; } .fh-ps em { font-style: normal; font-weight: 700; color: var(--ambar, #f0b23e); }
+.fh .fm { display: inline-flex; gap: 3px; align-items: center; }
+.fh .fm i { display: block; width: 11px; height: 11px; font-size: 0; color: transparent; }
+.fh .fm i.fG { background: #3a9a63; } .fh .fm i.fE { background: #a3afbb; } .fh .fm i.fP { background: #c8473b; }
+.fh .fm i.ult { width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--navy), 0 0 0 3.5px #fff; }
+.fh-gl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; font: 500 13px var(--display); color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+.fh-gl li { display: flex; align-items: center; gap: 6px; } .fh-t.a .fh-gl li { flex-direction: row-reverse; }
+.fh-gl a.pl { color: #fff !important; font-weight: 700; padding: 0 3px; margin: 0 -3px; }
+.fh a.pl:hover, .fh a.pl:focus-visible { background: rgba(255,255,255,.2) !important; box-shadow: 0 0 0 3px rgba(255,255,255,.2) !important; }
+.fh-bal { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; flex: none; } .fh-bal path { fill: currentColor; }
+.fh-c { display: grid; justify-items: center; text-align: center; gap: 2px; padding: 8px 18px; }
+.fh-c small { font: 500 14px var(--display); color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.8); max-width: 240px; }
+.fh-c .mvs { font: 400 76px/1 var(--titular); letter-spacing: .02em; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+.fh-c .hsc { font: 400 84px/1 var(--titular); display: flex; align-items: center; gap: 16px; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+.fh-c .hsc i { display: block; width: 26px; height: 8px; background: var(--ambar, #f0b23e); transform: skewX(-20deg); font-size: 0; color: transparent; }
+.fh-c .msc { font: 400 30px/1.1 var(--titular); text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.fh-fin { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--navy); background: #fff; padding: 2px 9px; }
+.fh-cd { font: 700 12px var(--display) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--ambar, #f0b23e); margin-top: 4px; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.fh-bot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 20px; align-items: end; }
+.fh-bot.solo { grid-template-columns: minmax(0, 1fr); } .fh-bot.solo .fh-cx { justify-self: center; min-width: min(100%, 360px); }
+.fh-nota { grid-column: 1 / -1; margin: 0 0 -6px; font: 500 12px var(--display); letter-spacing: .04em; color: #c9d6e2; }
+.fh-p3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.fh-p { background: #fff; color: var(--fg); padding: 8px 12px; display: grid; position: relative; min-width: 0; }
+.fh-p.fav { background: #fcefd2; box-shadow: inset 0 3px 0 var(--ambar, #f0b23e); }
+.fh-p.real { box-shadow: inset 0 3px 0 var(--navy); }
+.fh-p > span { display: flex; align-items: center; gap: 6px; font: 500 12.5px var(--display); color: #4a5866; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fh-p > span .cr { flex: none; }
+.fh-p b { font: 400 30px/1.05 var(--titular); color: var(--navy); } .fh-p b small { font: 700 15px var(--display); margin-left: 2px; }
+.fh-p em { position: absolute; top: 8px; right: 8px; font: 700 10px var(--display); font-style: normal; letter-spacing: .08em; text-transform: uppercase; background: var(--navy); color: #fff; padding: 2px 6px; }
+.fh-cx { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: rgba(10,24,38,.78); backdrop-filter: blur(4px); }
+.fh-cx > div { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-width: 0; border-left: 1px solid rgba(255,255,255,.12); }
+.fh-cx > div:first-child { border-left: 0; } .fh-cx > div > span { min-width: 0; }
+.fh-cx b { display: block; font: 400 19px/1.05 var(--titular); color: #fff; overflow-wrap: anywhere; } .fh-cx small { display: block; font: 500 12px var(--display); color: #c9d6e2; }
+.fh-cx .fe-ic { width: 24px; height: 24px; }
+.fh > .fe-st-btn { position: absolute; right: 24px; bottom: -4px; transform: translateY(50%) skewX(-8deg); z-index: 2; animation: none; }
+.fh > .fe-st-btn:hover { transform: translateY(calc(50% - 2px)) skewX(-8deg); }
+@media (max-width: 860px) { .fh-ph.ft::before { background-size: var(--bsm, cover); background-position: var(--bpm, center); } }
+@media (max-width: 640px) {
+  .fh-in { padding: 12px 14px 14px; gap: 10px; } .fh-lu { font-size: 12px; }
+  .fh-row { gap: 6px; min-height: 0; align-items: start; }
+  .fh-t, .fh-t.a { flex-direction: column; text-align: center; gap: 6px; } .fh-tx, .fh-t.a .fh-tx { justify-items: center; }
+  .fh-t > .cr { --s: 64px !important; } .fh-n b { font-size: 22px !important; } .fh-co { display: none !important; } .fh-ps { margin: 2px 0 4px; font-size: 12px; }
+  .fh-c { padding: 14px 0 0; } .fh-c .mvs { font-size: 46px; } .fh-c .hsc { font-size: 52px; gap: 8px; } .fh-c .hsc i { width: 16px; height: 6px; }
+  .fh-c .msc { font-size: 20px; } .fh-c small { font-size: 12px; max-width: 110px; }
+  .fh-cd { max-width: 112px; font-size: 10.5px !important; letter-spacing: .06em; line-height: 1.25; }
+  .fh-gl { font-size: 11.5px; justify-items: center; } .fh-gl li, .fh-t.a .fh-gl li { display: block; text-align: center; line-height: 1.3; }
+  .fh-gl .fh-bal { display: inline-block; vertical-align: -2px; margin-right: 4px; width: 11px; height: 11px; }
+  .fh-bot { grid-template-columns: minmax(0, 1fr); }
+  .fh-p { padding: 6px 8px; } .fh-p b { font-size: 24px; } .fh-p > span { font-size: 11.5px; } .fh-p > span .cr { display: none; }
+  .fh-p em { position: static; justify-self: start; margin-top: 2px; }
+  .fh-cx > div { flex-direction: column; text-align: center; gap: 4px; padding: 8px 6px; }
+  .fh-cx b { font-size: 15px; } .fh-cx small { font-size: 11px; } .fh-cx .fe-ic { width: 20px; height: 20px; }
+  .fh > .fe-st-btn { right: 14px; } }
 .fr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .fr-r { display: grid; gap: 14px; }
 .lu-card { padding-bottom: 10px; } .lu-card .lu-h { background: transparent; }
@@ -916,11 +972,6 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
 .fm-last { margin: 8px 0 0; font-size: 13.5px; }
 footer, footer p, footer .note { max-width: none !important; }
 @media (max-width: 960px) { .fr-grid { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .fh { padding: 12px; }
-  .fh-row { grid-template-columns: 1fr 1fr; gap: 10px; } .fh-c { grid-column: 1 / -1; grid-row: 1; }
-  .fh-t, .fh-t.a { flex-direction: column; text-align: center; gap: 4px; } .fh-t > div { display: grid; justify-items: center; }
-  .fh-t .cr { width: 40px; height: 40px; } .fh-t b { font-size: 15px; } .fh-t small { font-size: 11px; margin: 1px 0 3px; }
-  .fh-c .mvs { font-size: 26px; } .fh-c .hsc { font-size: 32px; } .fh-c small { font-size: 11px; } }
 .np { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); padding: 16px 20px 12px; margin-top: 18px !important; }
 .np-kick { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .np h3 { margin: 4px 0 6px; font: 700 clamp(24px, 3vw, 32px)/1.05 var(--display); color: var(--navy); text-transform: none; letter-spacing: -.01em; }
@@ -1103,7 +1154,6 @@ body, button, input, select, textarea { font-family: var(--body); }
 /* lo más seguro dentro de «Claves»: en vertical, sin cortar el texto */
 .claves .pb-pick { grid-template-columns: 1fr !important; text-align: left; gap: 2px; }
 .claves .pb-pick em { justify-self: start; }
-.fh-c small { max-width: 480px; }
 /* prepartido: discreto, una línea */
 .pp-panel { padding: 10px 14px !important; }
 .pp-panel .pp { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -1430,9 +1480,6 @@ body { overflow-x: clip; }
 """
 CSS += VCSS
 CSS += """
-.fh-t .fm { align-items: center; gap: 3px; }
-.fh-t .fm i { display: inline-grid; place-items: center; width: 17px; height: 17px; font: 700 10.5px/1 var(--display); opacity: .45; }
-.fh-t .fm i.ult { opacity: 1; width: 22px; height: 22px; font-size: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
 .combo-head .big:empty, .rc-p:empty, .pb-pick em:empty, .ab-ch em:empty, .sc-g span:empty { display: none; }
 .fh-t .fh-co, .fh-t .fh-co b { text-transform: none; letter-spacing: 0; } .fh-t .fh-co { display: block; font-size: 13px; color: #c9d6e2; margin: 2px 0 3px; }
 /* el entrenador en una línea, nítido y en blanco; el sombreado cubre todo el nombre (9/12/2026) */
@@ -2087,7 +2134,8 @@ def busca_data_js(matches, page: str = "") -> str:
             d[0] += 3 if gf > ga else (1 if gf == ga else 0); d[1] += int(gf - ga); d[2] += int(gf)
             d[3] = ("G" if gf > ga else ("E" if gf == ga else "P")) + d[3]
     pos_ = {t: i for i, t in enumerate(sorted(st_, key=lambda t: (-st_[t][0], -st_[t][1], -st_[t][2], t)), 1)}
-    idx = [[t, "Equipo", crests.tslug(t), jugadores._cid(t), "",
+    # el equipo, con el nombre con que lo presenta LaLiga («FC Barcelona»); se encuentra también por el de siempre y el corto
+    idx = [[nombres.oficial(t), "Equipo", crests.tslug(t), jugadores._cid(t), f"{nombres.oficial(t)} {t} {nombres.corto(t)}",
             {"p": pos_[t], "pt": st_[t][0], "f": st_[t][3][:5]} if t in st_ else {}] for t in sorted(set(cur.home) | set(cur.away))]
     fichas = set(_re.findall(r'id="(p-[^"]+)"', page))
     cur = cur.assign(fid=[slug(x) + ("-final" if j else "") for x, j in zip(cur.match_id, cur.played)])
@@ -2105,7 +2153,7 @@ def busca_data_js(matches, page: str = "") -> str:
         from . import entrenadores as _en
         from .equipos import ent_id
         E = _en.cargar()
-        eq = [x[0] for x in idx if x[1] == "Equipo"]
+        eq = sorted(set(matches[matches.season == season].home) | set(matches[matches.season == season].away))
         idx += sorted([[(E.get(t) or {})["entrenador"], f"Entrenador · {nombres.corto(t)}", ent_id(t), jugadores._cid(t)]
                        for t in eq if (E.get(t) or {}).get("entrenador") and f"id='{ent_id(t)}'" in page], key=lambda r: r[0])
     except Exception:
@@ -2454,10 +2502,7 @@ ARCH_FICHAS: list[str] = []
 def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     """Ficha corta de un partido jugado sin previa en vivo: marcador, vídeo, goles, cifras y onces, y el acta entera."""
     sc = (int(r.fthg), int(r.ftag))
-    sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + f", {ko:%H:%M}", stadium_name(r.home),
-                                 ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
-    head = ficha_header(r.home, r.away, f"<div class='hsc'>{sc[0]}<i>-</i>{sc[1]}</div>", f"Final · Jornada {int(r.matchday)}",
-                        sub, r.date)
+    head = ficha_header(r, _day_label(pd.Timestamp(r.date)) + f", {ko:%H:%M}", score=sc)
     out = []
     vid = video_html(r)
     gol = ""
@@ -2579,10 +2624,8 @@ def fill_future_jornadas(matches: pd.DataFrame) -> int:
                                        "info": {"home": r.home, "away": r.away, "p": None, "mid": r.match_id, "sid": sid,
                                                 "ko": k, "score": None},
                                        "html": fx_row(sid, hora, r.home, r.away, None, r.date)})
-        sub = " · ".join(x for x in [_day_label(k) + (f", {k:%H:%M}" if conf else " · fecha y hora por confirmar"),
-                                     stadium_name(r.home)] if x)
-        head = ficha_header(r.home, r.away, "<div class='hsc fut'>vs</div>", f"Jornada {int(r.matchday)}", sub,
-                            min(pd.Timestamp(r.date), pd.Timestamp.today().normalize()))
+        head = ficha_header(r, _day_label(k) if conf else f"{_day_label(k)} (fecha por confirmar)", hora=hora if conf else "", ko=k,
+                            before=min(pd.Timestamp(r.date), pd.Timestamp.today().normalize()))
         FUT_FICHAS.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {head}
@@ -4508,29 +4551,113 @@ def como_fue_html(r, bare: bool = False) -> str:
     return f"<div class='cf'>{inner}</div>" if bare else f"<div class='panel plan'><h3>Cómo fue</h3>{inner}</div>"
 
 
-def ficha_header(home: str, away: str, center: str, top: str, sub: str, before, p=None, real: int | None = None,
-                 note: str = "") -> str:
-    """Cabecera de la ficha, igual en todas las pestañas: equipos con su posición y forma, hora o marcador,
-    dónde y quién pita, y el 1 X 2 en una barra."""
-    from . import crests
+FH_PIN = ("<svg class='fh-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M15 27s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z'/>"
+          "<circle cx='15' cy='13' r='3'/></svg>")
+FH_BAL = "<svg class='fh-bal' viewBox='0 0 20 20' aria-hidden='true'><circle cx='10' cy='10' r='8.2'/><path d='M10 5.6l3.4 2.5-1.3 4h-4.2l-1.3-4z'/></svg>"
 
-    def team(t, side):
+
+def _goles_cabecera(mid: str, home: str, away: str, score) -> tuple[list[str], list[str]]:
+    """Quién marcó cada gol, para la cabecera: de la narración jugada a jugada (minuto, penalti, en propia puerta) y,
+    si no la hay o no cuadra con el marcador, de las cifras de cada jugador (sin minuto)."""
+    def minuto(m, parte=None):
+        k = int(float(m)) + 1
+        return f"{min(k, 45) if parte == 1 else min(k, 90)}'"      # el descuento llega como 45 o 90 justos
+    try:
+        sh = db.query("SELECT jugador, minuto, parte, side, situacion FROM pbp_shots WHERE match_id = ? AND resultado = 'gol'", (mid,))
+        og = db.query("SELECT minuto, side FROM pbp_goals WHERE match_id = ? AND propia = 1", (mid,))
+    except Exception:
+        sh = og = None
+    if sh is not None and og is not None and (len(sh[sh.side == "home"]) + len(og[og.side == "home"]), len(sh[sh.side == "away"]) + len(og[og.side == "away"])) == tuple(score):
+        out = []
+        for sd, t in (("home", home), ("away", away)):
+            por: dict = {}
+            for x in sh[sh.side == sd].sort_values("minuto").itertuples():
+                por.setdefault(x.jugador, []).append(minuto(x.minuto, x.parte) + (" (p.)" if x.situacion == "penalti" else ""))
+            L = [(min(float(m.split("'")[0]) for m in v), f"{jl(n, t)} {', '.join(e(m) for m in v)}") for n, v in por.items()]
+            L += [(float(x.minuto), f"En propia puerta {e(minuto(x.minuto))}") for x in og[og.side == sd].itertuples()]
+            out.append([txt for _, txt in sorted(L, key=lambda z: z[0])])
+        return out[0], out[1]
+    try:
+        ps = db.query("SELECT player, team, totalGoals FROM player_stats WHERE match_id = ?", (mid,))
+        ps["totalGoals"] = pd.to_numeric(ps.totalGoals, errors="coerce").fillna(0)
+        ps = ps[ps.totalGoals > 0].sort_values("totalGoals", ascending=False)
+        col = lambda t: [jl(x.player, t) + (f" ×{int(x.totalGoals)}" if x.totalGoals > 1 else "") for x in ps[ps.team == t].itertuples()]
+        return col(home), col(away)
+    except Exception:
+        return [], []
+
+
+def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: str = "", p=None, real: int | None = None,
+                 note: str = "", before=None, hist: str = "") -> str:
+    """Cabecera de la ficha del partido, formato «Estadio» (elegido el 10/12/2026 entre Estadio, Videomarcador y Cartel): la foto
+    del estadio del local a lo ancho con el césped en el centro y el azul marino a los lados, los escudos grandes, la hora (con
+    la cuenta atrás) o el marcador con quién marcó, y abajo el 1 X 2 en tres casillas y la tira del contexto. `hist` es el
+    botón «Ver la previa en historias», que va sobre el borde ámbar."""
+    from . import crests, fotos
+    from .equipos import tslug
+    home, away = r.home, r.away
+    before = r.date if before is None else before
+
+    def team(t, side, gl):
         chips, S = _form_chips(t, before, side)
-        info = f"{S['pos']}.º · {S['pts']} pts" if S else ""
-        from .equipos import tslug
         try:
             from . import entrenadores
             co = (entrenadores.cargar().get(t) or {}).get("entrenador")
         except Exception:
             co = None
         coach = f"<small class='fh-co'>Entrenador: <a class='en-a' href='#ent-{tslug(t)}'><b>{e(co)}</b></a></small>" if co else ""
-        return (f"<div class='fh-t {side}'>{crests.img(t, 56)}<div><a class='fh-n' href='#{tslug(t)}'><b>{e(t)}</b></a>{coach}<small>{info}</small>"
-                f"<span class='fm'>{chips}</span></div></div>")
-    bar = ""
+        ps = f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} pts</small>" if S else ""
+        gls = "<ul class='fh-gl'>" + "".join(f"<li>{FH_BAL}<span>{x}</span></li>" for x in gl) + "</ul>" if gl else ""
+        return (f"<div class='fh-t {side}'>{crests.img(t, 96)}<div class='fh-tx'><a class='fh-n' href='#{tslug(t)}'><b>{nombres.doble(t)}</b></a>"
+                f"{coach}{ps}<span class='fm' aria-label='Sus últimos cinco partidos'>{chips}</span>{gls}</div></div>")
+
+    gh, ga = _goles_cabecera(r.match_id, home, away, score) if score is not None else ([], [])
+    if score is not None:
+        cen = (f"<div class='fh-c'><span class='fh-fin'>Final</span><div class='hsc'>{score[0]}<i>-</i>{score[1]}</div>"
+               f"<small>{e(dia)}</small></div>")
+    elif estado:
+        cen = f"<div class='fh-c'><small>{e(dia)}</small><strong class='msc'>{e(estado)}</strong></div>"
+    else:
+        iso = ""
+        if hora and ko is not None and ko is not pd.NaT:
+            try:
+                iso = f"{pd.Timestamp(ko).tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}"
+            except (TypeError, ValueError):
+                iso = ""
+        cd = f"<span class='fh-cd' data-ko='{iso}' hidden></span>" if iso else ""
+        cen = (f"<div class='fh-c'><small>{e(dia)}</small><strong class='mvs'>{e(hora or 'VS')}</strong>{cd}"
+               f"{'' if hora else '<small>Hora por confirmar</small>'}</div>")
+    tiles = ""
     if p is not None and all(v == v for v in p):
-        bar = bar1x2(home, away, p, fav=None if real is not None else int(np.argmax(p)), real=real, note=note)
-    return (f"<header class='fh'><div class='fh-row'>{team(home, 'h')}<div class='fh-c'><span>{e(top)}</span>{center}"
-            f"<small>{e(sub)}</small></div>{team(away, 'a')}</div>{bar}</header>")
+        fav = None if real is not None else int(np.argmax(p))
+        labs = [(crests.img(home, 22), nombres.corto(home)), ("", "Empate"), (crests.img(away, 22), nombres.corto(away))]
+        tiles = ("<div class='fh-p3'>" + "".join(
+            f"<div class='fh-p{' fav' if i == fav else ''}{' real' if i == real else ''}' style='--i:{i}'><span>{c}{e(l)}</span>"
+            f"<b>{100 * p[i]:.0f}<small>%</small></b>{'<em>Resultado</em>' if i == real else ''}</div>" for i, (c, l) in enumerate(labs))
+            + "</div>")
+    try:
+        it = _fx.tira_items(r)
+    except Exception as ex:
+        print(f"[aviso] contexto de la cabecera ({home}-{away}): {ex}")
+        it = []
+    if score is not None or estado:      # ya jugado: si no consta el árbitro, no está «por designar»
+        it = [x for x in it if x[1] != "Por designar"]
+    if len(it) == 1 and it[0][1] == "Por designar":     # solo «árbitro por designar»: no dice nada
+        it = []
+    cx = ("<div class='fh-cx' aria-label='El contexto del partido'>" + "".join(
+        f"<div style='--i:{i}'>{ic}<span><b>{e(b)}</b><small>{e(s_)}</small></span></div>" for i, (ic, b, s_) in enumerate(it))
+        + "</div>") if it else ""
+    nota = f"<p class='fh-nota'>{e(note)}</p>" if note and tiles else ""
+    bot = f"<div class='fh-bot{' solo' if not (tiles and cx) else ''}'>{nota}{tiles}{cx}</div>" if (tiles or cx) else ""
+    fn = fotos.variante(home, 1)[0] if fotos.load().get(home) else ""
+    ph = (f"<div class='fh-ph ft' style=\"{fotos.estilo(fn, 3.4, 0.95)}--ft:url(fotos/{fn})\"></div>" if fn
+          else f"<div class='fh-ph' style='--cc:{crests.color(home)}'></div>")
+    md = f"Jornada {int(r.matchday)}" if r.matchday == r.matchday and r.matchday is not None else config.LEAGUE_SHORT
+    st = stadium_name(home)
+    lugar = f"<span class='fh-lu'>{FH_PIN}{e(st)}</span>" if st else ""
+    return (f"<header class='fh{' fh-h' if hist else ''}'>{ph}<div class='fh-in'>"
+            f"<div class='fh-top'><span class='fh-j'>{e(md)}</span>{lugar}</div>"
+            f"<div class='fh-row'>{team(home, 'h', gh)}{cen}{team(away, 'a', ga)}</div>{bot}</div>{hist}</header>")
 
 
 def lineup_card(home: str, away: str, xi: dict, names: dict, formation: dict, title: str, uid: str) -> str:
@@ -4777,9 +4904,9 @@ def photo_hero(home: str, away: str, label: str, when: str, mid: str, lh: str, l
     st = fotos.name(home)
     img = (f"<div class='ph-img{' ft' if fn else ''}' style=\"{bg}\"><div class='ph-ov'>"
            f"<div class='ph-lab'><span>{e(label)}</span><span>{e(when)}</span></div>"
-           f"<div class='ph-t'>{crests.img(home, 76)}<b>{e(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
+           f"<div class='ph-t'>{crests.img(home, 76)}<b>{nombres.doble(home)}</b>{f'<em>{lh}</em>' if lh else ''}</div>"
            f"<div class='ph-mid'>{mid}</div>"
-           f"<div class='ph-t'>{crests.img(away, 76)}<b>{e(away)}</b>{f'<em>{la}</em>' if la else ''}</div>"
+           f"<div class='ph-t'>{crests.img(away, 76)}<b>{nombres.doble(away)}</b>{f'<em>{la}</em>' if la else ''}</div>"
            f"{prob_strip(home, away, probs) if probs is not None else ''}</div>"
            f"{f'<span class=ph-st>{e(st)}</span>' if st and cred else ''}</div>")
     return (f"<div class='ph-hero{' lnk' if link else ''}{' big' if big else ''}{' noside' if not side else ''}'{attrs}>{img}"
@@ -5275,10 +5402,9 @@ def match_views(res) -> tuple[str, str]:
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
-        _sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + (f", {hour}" if hour else ", hora por confirmar"), stadium_name(r.home),
-                                       ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
-        _head = ficha_header(r.home, r.away, f"<span class='mvs'>{e(hour or 'vs')}</span>", f"Jornada {int(r.matchday)}", _sub, r.date,
-                             p=(h, dr, a) if h == h else None)
+        _hb, _hov = _fx.historias_partes(r, hour)   # el botón va sobre el borde de la cabecera; la capa, fuera
+        _head = ficha_header(r, _day_label(pd.Timestamp(r.date)), hora=hour, ko=ko_es.get(r.match_id),
+                             p=(h, dr, a) if h == h else None, hist=_hb) + _hov
         _lu = lineup_card(r.home, r.away, xi, (an.name if an is not None else {}), fm_xi, (src.split(" (")[0] if src else "Alineaciones"),
                           slug(r.match_id)[2:])
         _quini = (f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>'
@@ -5286,7 +5412,6 @@ def match_views(res) -> tuple[str, str]:
         details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
-  {_fx.previa_extra_html(r, hour)}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
@@ -6051,12 +6176,10 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                 body.append(f"<!--INT--><h4 class='an-h'>Jugadores (los 3 más probables de cada mercado)</h4><ul class='news'>{li}</ul><!--/INT-->")
         sc_ = (int(r.fthg), int(r.ftag)) if r.played else None
         _rk = ko_es.get(r.match_id, r.date)
-        _sub = " · ".join(x for x in [_day_label(pd.Timestamp(r.date)) + (f", {pd.Timestamp(_rk):%H:%M}" if sc_ else ""), stadium_name(r.home),
-                                       ("Árbitro: " + r.referee) if isinstance(r.referee, str) and r.referee else ""] if x)
         _real = (0 if sc_[0] > sc_[1] else (1 if sc_[0] == sc_[1] else 2)) if sc_ else None
-        _center = (f"<div class='hsc'>{sc_[0]}<i>-</i>{sc_[1]}</div>" if sc_ else f"<span class='msc'>{e(status)}</span>")
-        _head = ficha_header(r.home, r.away, _center, ("Final" if sc_ else f"Jornada {int(r.matchday)}"), _sub, r.date,
-                             p=tuple(d["pred_1x2"]) if d else None, real=_real, note="Lo que dimos antes del partido")
+        _head = ficha_header(r, _day_label(pd.Timestamp(r.date)) + (f", {pd.Timestamp(_rk):%H:%M}" if sc_ else ""), score=sc_,
+                             estado="" if sc_ else "Sin resultado aún", p=tuple(d["pred_1x2"]) if d else None, real=_real,
+                             note="Lo que dimos antes del partido")
         _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
         _lu = lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f")
         details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
@@ -6300,6 +6423,17 @@ RELDATE_JS = r"""<script>
     em.textContent = now < t + 135 * 60000 ? "En juego" : "Terminado";
     em.hidden = false;
   });
+  // la cuenta atrás de la cabecera del partido: «Empieza en 2 días y 5 h», «en 40 min», «En juego»; luego se esconde
+  const cuenta = () => document.querySelectorAll(".fh-cd[data-ko]").forEach(x => {
+    const t = Date.parse(x.dataset.ko), d = t - Date.now(); let s = "";
+    if (!isNaN(t) && d > 0) {
+      const m = Math.max(1, Math.round(d / 60000)), h = Math.floor(m / 60), dd = Math.floor(h / 24);
+      s = "Empieza en " + (dd >= 1 ? dd + (dd > 1 ? " días" : " día") + (h % 24 ? " y " + (h % 24) + " h" : "")
+                         : h >= 1 ? h + " h" + (m % 60 ? " y " + (m % 60) + " min" : "") : m + " min");
+    } else if (!isNaN(t) && d > -135 * 60000) s = "En juego";
+    x.textContent = s; x.hidden = !s;
+  });
+  cuenta(); setInterval(cuenta, 30000);
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });
 })();
@@ -6357,7 +6491,7 @@ window.LabFtTop = (d, force) => {
     const ts = fh.querySelectorAll(".fh-t"); if (ts.length < 2) return;
     const crest = t => { const c = t.querySelector(".cr"); const x = c ? c.cloneNode(true) : document.createElement("i"); x.removeAttribute("data-t"); return x; };
     const el = (tag, txt) => { const x = document.createElement(tag); x.textContent = txt; return x; };
-    const name = t => ((t.querySelector(".fh-n b") || {}).textContent || "").trim();
+    const name = t => ((t.querySelector(".fh-n .nm-ct") || t.querySelector(".fh-n b") || {}).textContent || "").trim();   // en la barra, el corto
     const fc = fh.querySelector(".fh-c");
     const cen = fc ? [...fc.children].filter(x => !["SPAN", "SMALL"].includes(x.tagName)).map(x => x.textContent.trim()).filter(Boolean).join(" ") : "";
     const m = document.createElement("span"); m.className = "fmini"; m.setAttribute("aria-hidden", "true");
@@ -6893,7 +7027,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 {_flag_font}
 <style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_fx.CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
-.fh-n {{ color: inherit; text-decoration: none; }} .fh-n:hover b {{ text-decoration: underline; }}</style>
+.fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
 <div class="wrap">
 <div id="inicio">

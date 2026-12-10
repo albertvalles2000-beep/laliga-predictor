@@ -235,7 +235,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     from . import fotos as _fotos
     fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)
     fbg = f";{_fotos.estilo(fn, 6.5, 2.0)}--ft:url(fotos/{fn})" if fn else ""
-    head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(team)}</h2>"
+    head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(N.oficial(team))}</h2>"
             + (f"<p class='tm-meta'>{meta}</p>" if meta else "")
             + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
@@ -448,7 +448,7 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
         prox = f"<span class='nx'>Próximo: <b>{e(r.away if casa else r.home)}</b> · {'en casa' if casa else 'fuera'}</span>"
     pos = f"<span class='p'>{st['pos']}</span>" if st else ""
     cifras = f"<span class='m'><em>{st['pts']}</em> pts · {pj} PJ</span>" if st else ""
-    return (f"<a class='tm-c' href='#{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<b>{e(t)}</b>{cifras}"
+    return (f"<a class='tm-c' href='#{tslug(t)}'>{ph}{pos}<span class='bd'>{crests.img(t, 64)}<b>{N.doble(t)}</b>{cifras}"
             f"{f'<span class=fm>{chips}</span>' if chips else ''}{prox}</span></a>")
 
 
@@ -685,10 +685,43 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
 .jp-mr { display: flex; align-items: center; gap: 9px; min-width: 0; } .jp-mr b { font: 700 16px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .jp-ms { font: 400 30px/1 "Anton", var(--display); } .jp-mm { font-size: 12.5px; color: var(--muted); } .jp-mi { min-height: 18px; font-size: 13.5px; } .jp-mi em { font-style: normal; color: var(--muted); }
 .jp-bar { display: block; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; } .jp-bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
-.jp-es { list-style: none; margin: 0 0 10px; padding: 4px 0 8px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; }
-.jp-e { flex: 0 0 150px; scroll-snap-align: start; display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); text-align: center; }
-.jp-e-hoy { border-color: var(--accent); } .jp-e b { font: 700 14.5px/1.15 var(--display); } .jp-e span { font: 700 12px var(--display); color: var(--accent); } .jp-e small { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
-.jp-e0 { width: 34px; height: 34px; border-radius: 50% !important; background: var(--line); }
+/* «De dónde viene», formato «Recorrido» (boceto B, elegido el 10/12/2026) */
+.jp-rcs { list-style: none; margin: 0; padding: 0; position: relative; }
+.jp-rcs::before { content: ""; position: absolute; left: 77px; top: 8px; bottom: 8px; width: 3px; background: #dbe3eb; }
+.jp-rc { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 34px; padding: 7px 0; position: relative; }
+.jp-rc::before { content: ""; position: absolute; left: 73px; top: 21px; width: 11px; height: 18px; background: #9fb2c4; transform: skewX(-14deg); }
+.jp-rc-hoy::before { background: var(--ambar, #f0b23e); height: 24px; top: 25px; }
+.jp-rc-y { text-align: right; padding-top: 8px; display: grid; align-content: start; }
+.jp-rc-y b { font: 400 26px/1 "Anton", var(--display); color: #12263a; }
+.jp-rc-y span { font: 700 12px var(--display); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 3px; }
+.jp-rc-c { display: flex; gap: 14px; align-items: flex-start; padding: 10px 14px 12px; background: #f4f7fa; min-width: 0; }
+.jp-rc-hoy .jp-rc-c { background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%); color: #fff; border-bottom: 4px solid var(--ambar, #f0b23e); padding: 14px 16px; }
+.jp-rc-ces .jp-rc-c { margin-left: 26px; background: #fff; box-shadow: inset 3px 0 0 #23425f, 0 0 0 1px #e3e9ef; }
+.jp-rc-fil .jp-rc-c, .jp-rc-can .jp-rc-c { background: #fff; box-shadow: 0 0 0 1px #e3e9ef; }
+.jp-rc-c .crx { filter: none; margin-top: 2px; }
+.jp-rc-t { flex: 1; min-width: 0; }
+.jp-rc-n { margin: 0; text-align: left !important; } .jp-rc-n b { font: 700 16px var(--body, Roboto, sans-serif); }
+.jp-rc-hoy .jp-rc-n b { font: 400 26px/1.1 "Anton", var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.jp-rc-s { margin: 2px 0 0; color: var(--muted); font-size: 13px; text-align: left !important; } .jp-rc-hoy .jp-rc-s { color: #b3c1d0; }
+.jp-rc-k { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); text-align: left !important; }
+.jp-rc-k b { font: 400 20px "Anton", var(--display); color: #12263a; margin-right: 3px; }
+.jp-rc-hoy .jp-rc-k { color: #b3c1d0; } .jp-rc-hoy .jp-rc-k b { color: #fff; font-size: 26px; }
+.jp-rc-bar { display: block; height: 6px; background: #e3e9ef; position: relative; overflow: hidden; }
+.jp-rc-bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--w) * 100%); background: #1b3550; }
+.jp-rc-hoy .jp-rc-bar { background: rgba(255,255,255,.14); } .jp-rc-hoy .jp-rc-bar::after { background: var(--ambar, #f0b23e); }
+.jp-tag { font: 700 10.5px var(--display); letter-spacing: .1em; text-transform: uppercase; font-style: normal; padding: 2px 7px; margin-left: 8px;
+  vertical-align: 2px; background: #eef2f6; color: #4a5866; white-space: nowrap; }
+.jp-tag-hoy { background: var(--ambar, #f0b23e); color: #12263a; } .jp-tag-ces { background: #fff; color: #12263a; box-shadow: inset 0 0 0 1.5px #23425f; }
+.jp-bdg { flex: none; width: var(--s); height: calc(var(--s) * 1.1); display: inline-grid; place-items: center; padding-top: calc(var(--s) * .08); box-sizing: border-box;
+  background: linear-gradient(var(--ambar, #f0b23e) 0 13%, #1b3550 13%); clip-path: polygon(50% 0, 100% 10%, 100% 60%, 50% 100%, 0 60%, 0 10%); }
+.jp-bdg b { font: 400 calc(var(--s) * .32)/1 "Anton", var(--display); color: #fff; letter-spacing: .03em; }
+@media (prefers-reduced-motion: no-preference) { .jp-rc-bar::after { animation: jp-crece .8s .15s cubic-bezier(.2,.7,.2,1) backwards; transform-origin: left; }
+  .jp-esc li { animation: jp-sube .5s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: calc(var(--h) * 70ms); transform-origin: bottom; }
+  @keyframes jp-crece { from { transform: scaleX(0); } } @keyframes jp-sube { from { transform: scaleY(.2); opacity: 0; } } }
+@media (max-width: 760px) {
+  .jp-rcs::before { left: 51px; } .jp-rc { grid-template-columns: 40px minmax(0, 1fr); gap: 22px; } .jp-rc::before { left: 47px; }
+  .jp-rc-y b { font-size: 19px; } .jp-rc-y span { font-size: 10.5px; }
+  .jp-rc-c { padding: 9px 10px; gap: 10px; } .jp-rc-ces .jp-rc-c { margin-left: 12px; } .jp-rc-hoy .jp-rc-n b { font-size: 21px; } }
 .jp-ss { list-style: none; margin: 0 0 8px; padding: 0; display: grid; }
 .jp-s { display: grid; grid-template-columns: 74px minmax(120px, 1.1fr) 76px minmax(80px, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .jp-st { font: 700 14px var(--display); color: var(--muted); } .jp-s .jp-tl { font: 700 15px var(--display); } .jp-lg { font-size: 12.5px; color: var(--muted); }
@@ -729,7 +762,33 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
 .jv-tl li::before { content: ""; position: absolute; left: -21px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); }
 .jv-a { font: 700 13px var(--display); color: var(--muted); } .jv-tl b { display: inline-flex; gap: 6px; align-items: center; font: 700 15px var(--display); }
 .jv-tl small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
-.jv-sel { margin: 0; padding-left: 18px; font-size: 14px; } .jv-sel li { padding: 2px 0; }
+/* «Con la selección»: bloque azul marino con la bandera y la escalera de las inferiores (boceto B, 10/12/2026) */
+.jp-sx { background: radial-gradient(120% 180% at 100% 0, #1d4468 0%, #12263a 60%); color: #fff; padding: 20px 22px 18px; border-bottom: 4px solid var(--ambar, #f0b23e);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 24px; align-items: center; }
+.jp-sx-h { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.jp-sx-fl { font-size: 46px !important; width: auto !important; }
+.jp-sx-h small { display: flex; align-items: center; gap: 8px; color: var(--ambar, #f0b23e); font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.jp-sx-h small::before { content: ""; width: 8px; height: 15px; background: var(--ambar, #f0b23e); transform: skewX(-14deg); }
+.jp-sx-h b { display: block; font: 400 34px/1.05 "Anton", var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.jp-sx-h span { color: #b3c1d0; font-size: 13.5px; }
+.jp-sx-k { display: flex; gap: 26px; }
+.jp-sx-k div { display: grid; justify-items: center; }
+.jp-sx-k b { font: 400 54px/1 "Anton", var(--display); }
+.jp-sx-k span { font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ambar, #f0b23e); }
+.jp-sx-t { grid-column: 1 / -1; margin: 0; color: #c9d6e2; font-size: 13.5px; }
+.jp-sx-i { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; }
+.jp-sx-i > p { margin: 0 0 10px; font: 700 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #b3c1d0; }
+.jp-esc { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-end; gap: 6px; }
+.jp-esc li { flex: 1 1 0; min-width: 0; height: calc(46px + var(--h) * 14px); background: rgba(255,255,255,.1); padding: 8px; box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: flex-end; }
+.jp-esc li b { font: 400 16px "Anton", var(--display); text-transform: uppercase; letter-spacing: .03em; color: #fff; }
+.jp-esc li span { font-size: 11.5px; color: #c9d6e2; overflow-wrap: anywhere; }
+.jp-esc li.jp-esc-a { background: var(--ambar, #f0b23e); color: #12263a; } .jp-esc li.jp-esc-a span { color: #12263a; }
+.jp-sx-o { grid-column: 1 / -1; color: #c9d6e2; margin: 0; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .jp-sx { grid-template-columns: minmax(0, 1fr); padding: 16px; } .jp-sx-k { justify-content: flex-start; } .jp-sx-k b { font-size: 44px; }
+  .jp-sx-h b { font-size: 28px; } .jp-sx-fl { font-size: 38px !important; }
+  .jp-esc { flex-wrap: wrap; align-items: stretch; } .jp-esc li { flex: 1 1 calc(50% - 6px); height: auto; min-height: 50px; } }
 .jv-w { display: inline-block; margin-top: 6px; color: var(--sky); font-size: 13px; }
 @media (max-width: 760px) { .jv-tl li { grid-template-columns: 1fr; } .jv-tl small { grid-column: 1; } .tm-h { flex-direction: column; align-items: flex-start; } .tm-nx { width: 100%; box-sizing: border-box; min-width: 0; }
   .tm-v span { display: none; } .rs { min-width: 0; padding: 2px 5px; font-size: 10.5px; } .rs-m { min-width: 30px; margin-left: 4px; font-size: 14px; }

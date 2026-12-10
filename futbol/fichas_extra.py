@@ -376,7 +376,8 @@ def _contexto(r) -> dict:
     return out
 
 
-def tira_html(r) -> str:
+def tira_items(r) -> list[tuple[str, str, str]]:
+    """Lo que enseña la tira del contexto: (icono, dato, explicación). Va en la cabecera del partido desde el 10/12/2026."""
     c = _contexto(r)
     it = []
     if "clima" in c:
@@ -387,6 +388,11 @@ def tira_html(r) -> str:
     if "viaje" in c:
         it.append((IC["ruta"], f"{_mil(c['viaje'])} km", f"viaje {N.del_(r.away)}"))
     it.append((IC["pito"], c["arbitro"] or "Por designar", "árbitro"))
+    return it
+
+
+def tira_html(r) -> str:
+    it = tira_items(r)
     if len(it) < 2:
         return ""
     return ("<div class='fe-tira' aria-label='El contexto del partido'>"
@@ -475,6 +481,18 @@ def historias_html(r, hour: str = "") -> str:
             # ordenador, abajo en el móvil)
             "<button type='button' class='fe-st-fl' data-d='-1' aria-label='Historia anterior'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>"
             "<button type='button' class='fe-st-fl' data-d='1' aria-label='Historia siguiente'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></div>")
+
+
+def historias_partes(r, hour: str = "") -> tuple[str, str]:
+    """El botón de las historias y la capa que abre, por separado: el botón va sobre el borde de la cabecera y la capa,
+    fuera de ella."""
+    try:
+        h = historias_html(r, hour)
+    except Exception as ex:
+        print(f"[aviso] historias ({r.home}-{r.away}): {ex}")
+        return "", ""
+    i = h.find("<div class='fe-st-ov'")
+    return (h[:i], h[i:]) if i > 0 else ("", "")
 
 
 def previa_extra_html(r, hour: str = "") -> str:
