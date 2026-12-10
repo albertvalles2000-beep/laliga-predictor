@@ -3526,7 +3526,10 @@
     "n": 12,
     "local": "Marseille",
     "visitante": "Celta de Vigo",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
@@ -3540,7 +3543,10 @@
     "n": 14,
     "local": "Getafe",
     "visitante": "Inter Club D Escaldes",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
