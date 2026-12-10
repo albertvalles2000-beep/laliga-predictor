@@ -36,6 +36,9 @@ intervenido de una fractura facial» y salió en el 67'). Reglas:
    está claro, no se escribe.
 4. Cada baja que vaya en la previa se registra antes con su fuente, copiando el enlace tal cual de la noticia (nunca
    uno escrito de memoria): `python -m futbol [--liga 2] bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace> --motivo "<qué tiene>"`.
+   Si la fuente da fecha o plazo de vuelta («hasta 2027», «toda la temporada», «de cuatro a seis semanas» desde una fecha
+   clara), se añade `--hasta AAAA-MM-DD` con el último día que seguro sigue fuera (el plazo corto, contado desde la fecha de
+   la noticia); sin fecha de vuelta, la baja caduca cuando juega su equipo (10/12/2026).
    El motivo va siempre (lo pidió el usuario el 6/12/2026): pocas palabras y solo lo que diga la fuente («Lesión muscular en el
    muslo», «Fractura de tibia y peroné», «Lesión en la rodilla; fuera hasta 2027»). Si la fuente no concreta, «Lesionado». En el
    panel las bajas salen por equipo, con una viñeta por jugador y ese motivo debajo.

@@ -6,7 +6,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro",
-    "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada"
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Athletic Club",
@@ -15,7 +16,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html",
-    "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas"
+    "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas",
+    "hasta": "2026-12-18"
   },
   {
     "equipo": "Levante",
@@ -24,7 +26,8 @@
     "importancia": "titular",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/levante/2026/11/24/manu-sanchez-sufre-rotura-ligamento-cruzado.html",
-    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; seis meses como mínimo"
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; seis meses como mínimo",
+    "hasta": "2027-05-23"
   },
   {
     "equipo": "Levante",
@@ -42,7 +45,8 @@
     "importancia": "clave",
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html",
-    "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027"
+    "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Barcelona",
@@ -51,7 +55,8 @@
     "importancia": "clave",
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html",
-    "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días"
+    "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días",
+    "hasta": "2026-12-15"
   },
   {
     "equipo": "Barcelona",
@@ -69,7 +74,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
-    "motivo": "Lesión muscular; no se le espera hasta 2027"
+    "motivo": "Lesión muscular; no se le espera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Racing",
@@ -78,7 +84,8 @@
     "importancia": "titular",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
-    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; fuera hasta 2027"
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; fuera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Racing",
@@ -96,7 +103,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html",
-    "motivo": "Rotura de fibras en los isquiotibiales del muslo izquierdo; fuera hasta 2027"
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo izquierdo; fuera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Racing",
@@ -105,7 +113,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
-    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027"
+    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Racing",
@@ -114,7 +123,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
-    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027"
+    "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Real Betis",
@@ -123,7 +133,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html",
-    "motivo": "Distensión de ligamento; cuatro o cinco semanas"
+    "motivo": "Distensión de ligamento; cuatro o cinco semanas",
+    "hasta": "2027-01-01"
   },
   {
     "equipo": "Atlético de Madrid",
@@ -132,7 +143,8 @@
     "importancia": "titular",
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html",
-    "motivo": "Esguince de rodilla; vuelta prevista hacia el 10 de enero"
+    "motivo": "Esguince de rodilla; vuelta prevista hacia el 10 de enero",
+    "hasta": "2027-01-09"
   },
   {
     "equipo": "Real Sociedad",
@@ -195,7 +207,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html",
-    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; fuera toda la temporada"
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; fuera toda la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Espanyol",
@@ -204,7 +217,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
-    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada"
+    "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Elche",
@@ -231,7 +245,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
-    "motivo": "Lesión muscular; unas dos semanas fuera"
+    "motivo": "Lesión muscular; unas dos semanas fuera",
+    "hasta": "2026-12-22"
   },
   {
     "equipo": "Athletic Club",
@@ -249,7 +264,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
-    "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre"
+    "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Málaga",
@@ -294,7 +310,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.mundodeportivo.com/futbol/valencia/20261207/1004260369/valencia-confirma-lesion-dieng-contratiempo-mercado.html",
-    "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha; más de un mes fuera"
+    "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha; más de un mes fuera",
+    "hasta": "2027-01-06"
   },
   {
     "equipo": "Málaga",
@@ -303,7 +320,8 @@
     "importancia": "titular",
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
-    "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027"
+    "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Barcelona",
@@ -330,6 +348,7 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
-    "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero"
+    "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero",
+    "hasta": "2026-12-31"
   }
 ]

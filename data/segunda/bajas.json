@@ -6,7 +6,8 @@
     "importancia": "titular",
     "desde": "2026-12-07",
     "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
-    "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
+    "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Sabadell",
@@ -24,7 +25,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-07",
     "fuente": "https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/",
-    "motivo": "Lesión grave de rodilla; fuera toda la temporada"
+    "motivo": "Lesión grave de rodilla; fuera toda la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Real Oviedo",
@@ -60,7 +62,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
-    "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas"
+    "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas",
+    "hasta": "2027-01-05"
   },
   {
     "equipo": "Tenerife",
@@ -87,7 +90,8 @@
     "importancia": "titular",
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
-    "motivo": "Lesionado; probablemente fuera lo que queda de año"
+    "motivo": "Lesionado; probablemente fuera lo que queda de año",
+    "hasta": "2026-12-31"
   },
   {
     "equipo": "Sporting Gijón",
@@ -114,7 +118,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html",
-    "motivo": "Sancionado seis partidos por insultar al asistente en la Copa; vuelve el 24 de enero"
+    "motivo": "Sancionado seis partidos por insultar al asistente en la Copa; vuelve el 24 de enero",
+    "hasta": "2027-01-23"
   },
   {
     "equipo": "Girona",
@@ -123,7 +128,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
-    "motivo": "Lesionado; baja para el resto de la temporada"
+    "motivo": "Lesionado; baja para el resto de la temporada",
+    "hasta": "2027-06-30"
   },
   {
     "equipo": "Girona",
@@ -150,7 +156,8 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/",
-    "motivo": "Lesión grave de rodilla; fuera al menos hasta febrero"
+    "motivo": "Lesión grave de rodilla; fuera al menos hasta febrero",
+    "hasta": "2027-01-31"
   },
   {
     "equipo": "Tenerife",
@@ -177,6 +184,7 @@
     "importancia": "rotacion",
     "desde": "2026-12-10",
     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-    "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre"
+    "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre",
+    "hasta": "2026-12-28"
   }
 ]
