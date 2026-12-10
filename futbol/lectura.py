@@ -653,6 +653,29 @@ MEZCLA = {"tiros": 0.7, "corners": 0.7, "posesion": 0.5}
 if config.SEGUNDA:
     MEZCLA = {**MEZCLA, "tiros": 0.4}
 
+# Tiros con la fuerza que dicen las cuotas (motor11, 10/12/2026). En los partidos desiguales el favorito tira más, y el
+# débil menos, de lo que dicen la lectura y el modelo mezclados. Sobre la cifra ya mezclada: local × exp(β·s) y
+# visitante × exp(−β·s), con s = ln(P local / P visitante) de las cuotas del partido (Bet365; si faltan, odds_*).
+# β elegido en un periodo y comprobado en el otro, error cuadrático de los tiros de cada equipo (recuento oficial):
+# Primera β 0,03 en los dos ajustes, −1,01 % (2024-26) y −0,81 % (2022-24), 2026-27 −5,1 %; Segunda β 0,04 en los dos,
+# −0,97 % y −0,77 %, 2026-27 +0,6 %. Log-verosimilitud (binomial negativa, r 15) mejor en las cuatro celdas. La
+# ganancia está en el cuarto de partidos más desigual (−3,1 % y −2,4 %). En córners no pasa (−0,5/−0,35 % y +0,1/−0,3 %).
+BETA_CUOTAS_TIROS = 0.03
+if config.SEGUNDA:
+    BETA_CUOTAS_TIROS = 0.04
+
+
+def _fuerza_cuotas(r) -> float | None:
+    """ln(P local / P visitante) según las cuotas del partido (el margen de la casa se cancela en el cociente)."""
+    for h, a in (("b365_h", "b365_a"), ("odds_h", "odds_a")):
+        try:
+            oh, oa = float(r.get(h)), float(r.get(a))
+        except (TypeError, ValueError):
+            continue
+        if oh == oh and oa == oa and oh > 1 and oa > 1:
+            return float(np.log(oa / oh))
+    return None
+
 
 def modelo_exp(match_id: str) -> dict:
     """Lo que esperaba el modelo de mercados antes del partido: tiros, córners y posesión de cada lado
@@ -762,6 +785,12 @@ def lectura(match_id: str, once: dict | None = None) -> dict | None:
             E = gu["esperado"][t]
             E["tiros"] = _mezcla(E.get("tiros"), mod.get(f"{sd}s"), "tiros")
             E["corners"] = _mezcla(E.get("corners"), mod.get(f"{sd}c"), "corners")
+        s_cuotas = _fuerza_cuotas(r)   # el favorito según las cuotas tira algo más (ver BETA_CUOTAS_TIROS)
+        if s_cuotas is not None:
+            for t, signo in ((r.home, 1.0), (r.away, -1.0)):
+                E = gu["esperado"][t]
+                if E.get("tiros") == E.get("tiros") and E.get("tiros") is not None:
+                    E["tiros"] = E["tiros"] * float(np.exp(signo * BETA_CUOTAS_TIROS * s_cuotas))
         gu["tiros_a"], gu["tiros_b"] = gu["esperado"][r.home]["tiros"], gu["esperado"][r.away]["tiros"]
         if mod.get("hposs") is not None:
             gu["posesion_a"] = _mezcla(gu["posesion_a"], mod["hposs"], "posesion")
@@ -989,7 +1018,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 12  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026)
+LECTURA_VERSION = 13  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS)
 
 
 def _tipo(p: dict, L: dict) -> str:
