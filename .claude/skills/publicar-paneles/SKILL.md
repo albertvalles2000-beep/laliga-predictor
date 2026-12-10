@@ -64,7 +64,9 @@ actualizan ni se publican; no se borran salvo que el usuario lo pida.
 - Publicar un panel con errores de `comprobar` que dependan de nosotros, o con probabilidades incoherentes.
 - Pasar `capabilities` al publicar, o publicar sin `url` (crearía un artifact nuevo).
 - Con la web montada (`PANEL_UNICO = False`): publicar el panel interno en un artifact público, compartirlo o enlazarlo.
-- `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables.
+- `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables. Las dos cosas, y tocar a mano una previa o
+  crónica sellada, las corta el guardián (`.claude/hooks/guarda.py`): si una orden sale rechazada con «Regla del
+  Laboratorio», se corrige la orden; no se rodea.
 - Inventar un resultado que la fuente no trae, o completar un dato a ojo.
 - Cambiar tareas programadas (salvo crear y borrar las de un solo uso «Prepartido automático …», como manda su skill), compartir un panel, enviar nada fuera o gastar créditos sin que el usuario lo pida.
 - Saltarse una acción bloqueada o denegada por otro camino.

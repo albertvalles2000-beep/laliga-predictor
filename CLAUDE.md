@@ -3,6 +3,10 @@
 Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre>/SKILL.md`) y el método, en
 `docs/manual_analista.md`.
 
+Tres reglas fijas las hace cumplir un guardián (`.claude/settings.json` → `.claude/hooks/guarda.py`, 10/12/2026): commits
+con la lista de ficheros a mano, nada de `rm -r` con variables y nada de tocar a mano previas o crónicas selladas. Si se
+cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
+
 ## Cómo quiere trabajar el usuario
 
 - Pensar mejoras de forma continua, tanto visuales como de análisis, y **preguntarle cuáles quiere** antes de
