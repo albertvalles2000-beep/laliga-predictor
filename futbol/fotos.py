@@ -186,7 +186,7 @@ _enc: dict = {}
 def encuadres() -> dict:
     """Qué foto va en cada sitio y dónde mira cada una (data/fotos/encuadres.json, hecho a mano el 9/12/2026):
     «usos» dice la foto de la ficha de partido (1), la Portada (2) y la ficha de equipo (3), siempre interiores con
-    césped y grada cuando los hay; «foco» es el punto de interés de cada foto (x, y en fracción: la línea donde se
+    césped y grada cuando los hay (una cadena vacía es «sin foto»: mejor el color del club que una fachada); «foco» es el punto de interés de cada foto (x, y en fracción: la línea donde se
     juntan grada y césped), con «zoom» y «techo» (parte de arriba que no se enseña) si hacen falta."""
     if not _enc and ENC.exists():
         _enc.update(json.loads(ENC.read_text()))
@@ -199,7 +199,10 @@ def variante(team: str, n: int) -> tuple[str, dict | None]:
     c = load().get(team)
     if not c:
         return "", None
-    fn = (encuadres().get("usos", {}).get(slug(team)) or {}).get(str(n))
+    us = encuadres().get("usos", {}).get(slug(team)) or {}
+    fn = us.get(str(n))
+    if fn == "":   # «sin foto»: la única que hay no sirve (una fachada, por ejemplo); va el color del club
+        return "", None
     if fn and (DIR / fn).exists():
         k = re.search(r"--(\d)\.jpg$", fn)
         return fn, ((c.get("otras") or {}).get(k.group(1)) or c) if k else c

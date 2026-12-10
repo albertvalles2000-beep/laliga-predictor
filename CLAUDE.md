@@ -127,6 +127,15 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Partido de la jornada van **plegados** (E): una franja blanca con cuántas bajas hay (se despliegan con «Ver»), el
   último enfrentamiento con escudos y marcador y el titular con su medio. «Cómo llegan» va en formato A con las dos
   columnas alineadas fila a fila («que esté todo bien encuadrado»). Las historias de la previa llevan flechas a los lados.
+- Nombres de los clubes (10/12/2026, por la noche): el que usa LaLiga («FC Barcelona», «Sevilla FC», «Elche CF», «RC
+  Celta», «Real Betis»), nunca el legal entero, en las cabeceras de equipo y de partido, las tarjetas de Equipos y el
+  buscador; el corto (Barça, Atlético) en tablas, listados de partidos y el móvil; en los textos, como se habla («el Barça»).
+- Cabecera de la ficha del partido (10/12/2026, por la noche): formato **«Estadio» (A)**, elegido entre Estadio,
+  Videomarcador y Cartel: la foto del estadio del local a lo ancho con el césped a la vista en el centro y el azul marino a
+  los lados, escudos grandes, la hora o el marcador en la letra estrecha, y abajo el 1 X 2 en tres casillas claras (el
+  favorito sobre ámbar claro) con el descanso, el viaje y el árbitro en la misma franja; borde ámbar abajo.
+- Fotos revisadas una a una (10/12/2026): fuera la del Camp Nou granulada; el Cádiz va sin foto (solo hay fachadas) con el
+  color del club (`"usos"` vacío en `encuadres.json`); en el móvil la foto de la cabecera de equipo va arriba y viva.
 - Fichas (10/12/2026, por la noche): en el **mapa de tiros** (equipo y jugador, solo Primera, que es donde hay narración
   jugada a jugada) cada gol enseña una tarjeta azul marino al pasar el ratón o tocarlo: minuto, quién marcó, rival, con
   qué y cómo, y quién dio el pase. **«De dónde son»** va en fichas por jugador: un bloque por país (los de cuatro o más

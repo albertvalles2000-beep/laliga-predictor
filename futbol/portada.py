@@ -328,6 +328,8 @@ def build() -> str:
         if not hay_foto(t):
             return ""
         fn = _fotos.variante(t, 2)[0]   # la portada enseña la segunda foto del estadio; la ficha de partido, la principal
+        if not fn:
+            return ""
         FOTOS_USADAS.add(fn)
         return f"background-image:url('fotos/{fn}');background-position:{_fotos.pos(fn, 16 / 9)[1]};--bpm:{_fotos.pos(fn, 0.9)[1]}"
 
