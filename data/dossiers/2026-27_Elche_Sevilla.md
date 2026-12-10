@@ -3,14 +3,14 @@
 
 ## Modelo y mercado
 - 1X2 final: 34% / 27% / 39% · solo modelo (sin cuotas): 34% / 28% / 38%
-- +2,5: 45% · ambos marcan: 53%
-- Córners esperados [5.096106558253609, 4.661374246144566] · tarjetas [2.291614641657528, 2.902438750928346] · faltas totales 27.454904658621412 · tiros [12.79043088299898, 13.857762495889073]
+- +2,5: 47% · ambos marcan: 55%
+- Córners esperados [5.070883538884095, 4.585607422613505] · tarjetas [2.266167067208208, 2.906274921650718] · faltas totales 27.218789635760128 · tiros [12.687174585866716, 13.515911956488667]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Elche: 01/11 vs Valencia 0-1 P | 08/11 vs Real Betis 0-2 P | 23/11 en Levante 1-1 E | 28/11 vs Atlético de Madrid 2-3 P | 06/12 en Osasuna 0-2 P
 - Sevilla: 01/11 en Getafe 1-3 P | 06/11 vs Alavés 0-0 E | 21/11 vs Real Betis 1-1 E | 29/11 en Real Sociedad 4-2 G | 07/12 vs Málaga 6-1 G
-- Elo [1398.497262164255, 1505.14409885742] (tendencia [-61.022397022105224, 13.943112585950757]) · posición [19.0, 5.0] · ppg [0.7333333333333333, 1.6666666666666667]
+- Elo [1400.0111113079133, 1505.025932716978] (tendencia [-61.58002467653705, 13.824946445508886]) · posición [19.0, 5.0] · ppg [0.7333333333333333, 1.6666666666666667]
 - Goles a favor/contra (10): [1.1, 2.0] / [1.3, 1.7] · tiros a puerta [3.6, 5.5] · xG 5 [0.9119999999999999, 1.6619999999999997] / contra [1.48, 0.8860000000000001] · eficacia [0.3055555555555556, 0.36363636363636365]
 
 ## Qué se juegan
@@ -45,14 +45,14 @@
 - [Defensa organizada] El Elche presiona arriba: el 77 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga. (fuerza 0,78)
 - [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 60 % de sus tiros salen de dentro. Contra un rival que se repliega como el Sevilla, le costará sacar ocasiones claras. (fuerza 0,69)
 ### Guion
-- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 12,7 · Sevilla 13,5.
-- Marca primero el Elche (44 %): Tendría mucho ganado (el Elche gana 6 de cada 10 veces), pero el Sevilla empata o remonta en el 39 % de los casos. El Sevilla aprieta cuando pierde: un 15 % más de peligro.
-- Marca primero el Sevilla (48 %): Tendría mucho ganado (el Sevilla gana 6 de cada 10 veces), pero el Elche empata o remonta en el 35 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.
+- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 12,6 · Sevilla 13,3.
+- Marca primero el Elche (45 %): Tendría mucho ganado (el Elche gana 6 de cada 10 veces), pero el Sevilla empata o remonta en el 39 % de los casos. El Sevilla aprieta cuando pierde: un 15 % más de peligro.
+- Marca primero el Sevilla (48 %): Tendría mucho ganado (el Sevilla gana 6 de cada 10 veces), pero el Elche empata o remonta en el 36 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.
 - Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Elche en campo rival; Tiros del Elche desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,7 · ≥10: 73 % · ≥12: 56 % · ≥14: 40 % | xg_local: 1,20
-- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 13,5 · ≥11: 70 % · ≥13: 54 % · ≥15: 39 % | xg_visitante: 1,45
+- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,6 · ≥10: 72 % · ≥12: 56 % · ≥14: 39 % | xg_local: 1,20
+- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_visitante: 1,45
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Elche': '4-3-3', 'Sevilla': '4-2-3-1'}
@@ -62,7 +62,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Elche: Facundo Buonanotte (https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa), Rubén Sánchez (https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html)
-- Bajas registradas de Sevilla: ninguna
+- Bajas registradas de Sevilla: Miguel Sierra (https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html)
   · prensa 2026-12-09T23:43 AS: El Sevilla pretende hacer dos fichajes en enero — https://as.com/futbol/el-sevilla-pretende-hacer-dos-fichajes-en-enero-f202612-n/
   · prensa 2026-12-09T12:22 Marca: El Sevilla prepara la visita a Elche sin Agoumé, Fofana y Guridi — https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html
   · prensa 2026-12-08T12:56 Marca: Miguel Sierra ya prueba con el grupo — https://www.marca.com/futbol/sevilla/2026/12/08/miguel-sierra-prueba-grupo.html
@@ -89,23 +89,23 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 13%
-- tiros_visitante: media 13.9 · ≥9: 88% · ≥11: 75% · ≥13: 59% · ≥15: 42% · ≥17: 27% · ≥19: 16%
-- tiros_puerta_local: media 4.3 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%
-- tiros_puerta_visitante: media 4.7 · ≥2: 94% · ≥3: 84% · ≥4: 68% · ≥5: 50% · ≥6: 33% · ≥7: 20%
-- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 40% · ≥7: 27% · ≥8: 17%
-- corners_visitante: media 4.7 · ≥2: 92% · ≥3: 80% · ≥4: 65% · ≥5: 48% · ≥6: 33% · ≥7: 21%
-- corners_total: media 9.8 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 50% · ≥11: 39% · ≥12: 29%
-- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
-- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 42% · ≥7: 27% · ≥8: 15%
-- faltas_total: media 27.5 · ≥23: 80% · ≥25: 69% · ≥27: 55% · ≥29: 41% · ≥31: 29% · ≥33: 19%
-- posesion_local: media 57.0 · ≥46: 92% · ≥51: 78% · ≥56: 57% · ≥61: 33% · ≥66: 15% · ≥71: 5%
-- ambos_marcan: 53%
+- goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 12.7 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 24% · ≥18: 13%
+- tiros_visitante: media 13.5 · ≥9: 87% · ≥11: 73% · ≥13: 56% · ≥15: 39% · ≥17: 24% · ≥19: 14%
+- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 78% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 14%
+- tiros_puerta_visitante: media 4.8 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 51% · ≥6: 35% · ≥7: 21%
+- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 17%
+- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 47% · ≥6: 32% · ≥7: 20%
+- corners_total: media 9.7 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 49% · ≥11: 38% · ≥12: 28%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
+- faltas_total: media 27.2 · ≥23: 79% · ≥25: 67% · ≥27: 53% · ≥29: 40% · ≥31: 27% · ≥33: 18%
+- posesion_local: media 57.1 · ≥47: 90% · ≥52: 75% · ≥57: 53% · ≥62: 30% · ≥67: 13% · ≥72: 4%
+- ambos_marcan: 55%
 - resultado: 1 34% · X 27% · 2 39%
 
 ## Cara a cara

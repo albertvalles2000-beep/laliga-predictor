@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.5137931122470593,
-   0.23580909220038274,
-   0.25039779555255803
+   0.5482060843282405,
+   0.23813999466718797,
+   0.2136539210045715
   ],
-  "mas_2_5": 0.5676760469016979,
-  "ambos_marcan": 0.5937243653865002,
+  "mas_2_5": 0.5195918687430648,
+  "ambos_marcan": 0.5427006937639335,
   "corners_esperados": [
-   5.307795726838913,
+   5.267563930480952,
    4.267279522852496
   ],
   "tarjetas_esperadas": [
-   2.518214675679322,
+   2.3065298715554143,
    2.8455417030989913
   ],
-  "faltas_esperadas_total": 27.514250190578746,
+  "faltas_esperadas_total": 27.346183429548873,
   "tiros_esperados": [
-   15.649504456655073,
-   11.074126492955472
+   15.761982061513116,
+   10.257210834095318
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.49414294085163624,
@@ -428,20 +428,6 @@
     "goalAssists": 0.202
    },
    {
-    "jugador": "Enric Gallego",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 4094,
-    "foulsCommitted": 3.404,
-    "foulsSuffered": 1.015,
-    "yellowCards": 0.352,
-    "totalShots": 2.609,
-    "shotsOnTarget": 0.842,
-    "totalGoals": 0.388,
-    "goalAssists": 0.071
-   },
-   {
     "jugador": "César Álvarez",
     "pos": "RM",
     "grupo": "MED",
@@ -538,6 +524,20 @@
     "shotsOnTarget": 0.327,
     "totalGoals": 0.054,
     "goalAssists": 0.116
+   },
+   {
+    "jugador": "Neal Viereck",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 557,
+    "foulsCommitted": 1.262,
+    "foulsSuffered": 0.365,
+    "yellowCards": 0.278,
+    "totalShots": 0.41,
+    "shotsOnTarget": 0.232,
+    "totalGoals": 0.103,
+    "goalAssists": 0.02
    }
   ],
   "formacion_habitual": {
@@ -761,20 +761,6 @@
   "Tenerife": {
    "amenaza": [
     {
-     "jugador": "Enric Gallego",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 4094,
-     "foulsCommitted": 3.404,
-     "foulsSuffered": 1.015,
-     "yellowCards": 0.352,
-     "totalShots": 2.609,
-     "shotsOnTarget": 0.842,
-     "totalGoals": 0.388,
-     "goalAssists": 0.071
-    },
-    {
      "jugador": "Christian Gomis",
      "pos": "CF-R",
      "grupo": "DEL",
@@ -801,6 +787,20 @@
      "shotsOnTarget": 0.47,
      "totalGoals": 0.157,
      "goalAssists": 0.202
+    },
+    {
+     "jugador": "Fabricio",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 785,
+     "foulsCommitted": 1.619,
+     "foulsSuffered": 0.641,
+     "yellowCards": 0.286,
+     "totalShots": 1.113,
+     "shotsOnTarget": 0.531,
+     "totalGoals": 0.171,
+     "goalAssists": 0.166
     }
    ],
    "provocan_faltas": [
@@ -835,20 +835,6 @@
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Enric Gallego",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 4094,
-     "foulsCommitted": 3.404,
-     "foulsSuffered": 1.015,
-     "yellowCards": 0.352,
-     "totalShots": 2.609,
-     "shotsOnTarget": 0.842,
-     "totalGoals": 0.388,
-     "goalAssists": 0.071
-    },
-    {
      "jugador": "Gerard Valentín",
      "pos": "CF-R",
      "grupo": "DEL",
@@ -875,29 +861,43 @@
      "shotsOnTarget": 0.203,
      "totalGoals": 0.044,
      "goalAssists": 0.015
+    },
+    {
+     "jugador": "Jorge Moreno",
+     "pos": "CD-R",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 2768,
+     "foulsCommitted": 1.061,
+     "foulsSuffered": 0.31,
+     "yellowCards": 0.293,
+     "totalShots": 0.333,
+     "shotsOnTarget": 0.102,
+     "totalGoals": 0.025,
+     "goalAssists": 0.027
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 79% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.6 · ≥11: 87% · ≥13: 74% · ≥15: 57% · ≥17: 40% · ≥19: 26% · ≥21: 15%",
-  "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 33% · ≥14: 25%",
-  "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
-  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
+  "- goles_local: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.8 · ≥11: 88% · ≥13: 75% · ≥15: 58% · ≥17: 41% · ≥19: 27% · ≥21: 15%",
+  "- tiros_visitante: media 10.3 · ≥8: 76% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 26%",
+  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 47% · ≥7: 32% · ≥8: 19%",
+  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 54% · ≥5: 34% · ≥6: 19%",
   "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
   "- corners_visitante: media 4.3 · ≥2: 91% · ≥3: 77% · ≥4: 60% · ≥5: 42% · ≥6: 27% · ≥7: 16%",
-  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
-  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
   "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%",
-  "- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%",
-  "- posesion_local: media 54.4 · ≥44: 92% · ≥49: 78% · ≥54: 55% · ≥59: 30% · ≥64: 12% · ≥69: 3%",
-  "- ambos_marcan: 59%",
-  "- resultado: 1 51% · X 24% · 2 25%"
+  "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
+  "- faltas_total: media 27.3 · ≥23: 82% · ≥25: 70% · ≥27: 55% · ≥29: 40% · ≥31: 27% · ≥33: 16%",
+  "- posesion_local: media 54.9 · ≥44: 93% · ≥49: 80% · ≥54: 57% · ≥59: 32% · ≥64: 13% · ≥69: 4%",
+  "- ambos_marcan: 54%",
+  "- resultado: 1 55% · X 24% · 2 21%"
  ],
  "sanciones": {
   "Valladolid": {
@@ -1024,7 +1024,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Valladolid\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,2 (medio)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 5,9 (muy alto)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 77 % (bajo); tiros por partido 10,4 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,5 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Valladolid ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Valladolid ~56 %; tiros esperados Valladolid 14,9 · Tenerife 10,8.\n- Marca primero el Valladolid (60 %): Tendría mucho ganado (el Valladolid gana 7 de cada 10 veces), pero el Tenerife empata o remonta en el 29 % de los casos. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde: un 22 % más de peligro.\n- Marca primero el Tenerife (35 %): Ni así está hecho: el Valladolid empata o remonta casi la mitad de las veces (55 %). Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. El Valladolid aprieta cuando pierde: un 14 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Valladolid: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %\n- Tenerife: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 59 % · ≥12: 40 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Valladolid\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,2 (medio)\n- **Defensa organizada**: tiros que concede 14,1 (alto)\n- **Balón parado**: córners a favor 5,9 (muy alto)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 77 % (bajo); tiros por partido 10,4 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,5 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Valladolid ni de Tenerife (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Valladolid ~56 %; tiros esperados Valladolid 14,9 · Tenerife 10,5.\n- Marca primero el Valladolid (63 %): Lo normal es que lo cierre: el Valladolid gana 8 de cada 10 veces que se adelanta. Por delante, el Valladolid suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde: un 22 % más de peligro.\n- Marca primero el Tenerife (31 %): Ni con el gol a favor sería favorito: el Valladolid empata o remonta en el 57 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 25 % menos de peligro. El Valladolid aprieta cuando pierde: un 14 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Valladolid: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 14,9 · ≥12: 72 % · ≥14: 57 % · ≥16: 42 %\n- Tenerife: corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1038,6 +1038,33 @@
      "desde": "2026-12-10",
      "fuente": "https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/",
      "motivo": "Sancionado por acumulación de amarillas"
+    },
+    {
+     "equipo": "Tenerife",
+     "jugador": "Enric Gallego",
+     "pos": "DEL",
+     "importancia": "clave",
+     "desde": "2026-12-10",
+     "fuente": "https://radiomarcatenerife.com/2026/12/enric-gallego-ve-la-quinta-amarilla-le-expulsan-tras-ser-sustituido-y-se-perdera-al-menos-las-visitas-a-granada-y-valladolid/",
+     "motivo": "Sancionado por la quinta amarilla y una roja directa; se pierde como mínimo las visitas a Granada y Valladolid"
+    },
+    {
+     "equipo": "Tenerife",
+     "jugador": "José León",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-10",
+     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+     "motivo": "Lesionado, con plazo largo"
+    },
+    {
+     "equipo": "Tenerife",
+     "jugador": "Marc Mateu",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+     "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre"
     }
    ]
   },

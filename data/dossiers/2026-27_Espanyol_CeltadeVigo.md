@@ -2,15 +2,15 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 39% / 29% / 33% · solo modelo (sin cuotas): 37% / 34% / 29%
-- +2,5: 39% · ambos marcan: 48%
-- Córners esperados [4.962493161645252, 4.231101715248753] · tarjetas [2.554985746054017, 2.572727802113294] · faltas totales 27.889227417835826 · tiros [12.77691146468518, 10.787784560909682]
+- 1X2 final: 40% / 29% / 31% · solo modelo (sin cuotas): 39% / 34% / 27%
+- +2,5: 37% · ambos marcan: 47%
+- Córners esperados [5.011386012761658, 4.217195771284832] · tarjetas [2.5673109098781595, 2.5664942857933433] · faltas totales 27.77834712805927 · tiros [12.81162634858969, 10.50845018652923]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Espanyol: 30/10 en Villarreal 1-0 G | 07/11 vs Deportivo 0-0 E | 20/11 en Athletic Club 1-0 G | 30/11 vs Getafe 0-0 E | 04/12 en Alavés 2-2 E
 - Celta de Vigo: 31/10 en Rayo Vallecano 0-3 P | 08/11 vs Levante 0-0 E | 21/11 en Real Madrid 1-2 P | 29/11 vs Villarreal 1-2 P | 05/12 en Barcelona 1-4 P
-- Elo [1443.7637742208337, 1439.2563623678154] (tendencia [49.49784982578785, -50.055112703518944]) · posición [14.0, 16.0] · ppg [1.1333333333333333, 0.8666666666666667]
+- Elo [1442.68063153382, 1441.1468228880058] (tendencia [48.41470713877402, -48.1646521833286]) · posición [14.0, 16.0] · ppg [1.1333333333333333, 0.8666666666666667]
 - Goles a favor/contra (10): [0.8, 1.1] / [1.1, 1.3] · tiros a puerta [3.4, 4.1] · xG 5 [0.8559999999999999, 1.636] / contra [1.1199999999999999, 1.9760000000000002] · eficacia [0.23529411764705882, 0.2682926829268293]
 
 ## Qué se juegan
@@ -44,14 +44,14 @@
 ### Dónde se decide (cruces)
 - [Defensa organizada] El Celta presiona arriba: el 80 % de sus faltas las hace en campo rival. Y el Espanyol acierta el 80 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)
 ### Guion
-- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 13,2 · Celta de Vigo 10,8.
-- Marca primero el Espanyol (49 %): Tendría mucho ganado (el Espanyol gana 7 de cada 10 veces), pero el Celta empata o remonta en el 34 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Celta (41 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 40 % de los casos. El Espanyol aprieta cuando pierde: un 20 % más de peligro.
-- Sin goles (10 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 13,3 · Celta de Vigo 10,6.
+- Marca primero el Espanyol (50 %): Tendría mucho ganado (el Espanyol gana 7 de cada 10 veces), pero el Celta empata o remonta en el 32 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Celta (39 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 41 % de los casos. El Espanyol aprieta cuando pierde: un 20 % más de peligro.
+- Sin goles (11 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Celta en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 13,2 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_local: 1,48
-- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,12
+- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 13,3 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_local: 1,48
+- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 % | xg_visitante: 1,12
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Espanyol': '4-2-3-1', 'Celta de Vigo': '3-4-3'}
@@ -78,24 +78,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
-- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 59% · ≥14: 41% · ≥16: 24% · ≥18: 13%
-- tiros_visitante: media 10.8 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 50% · ≥12: 40% · ≥13: 31%
-- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 13%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 49% · ≥5: 30% · ≥6: 17%
-- corners_local: media 5.0 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 53% · ≥6: 38% · ≥7: 25%
-- corners_visitante: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 58% · ≥5: 41% · ≥6: 27% · ≥7: 16%
-- corners_total: media 9.2 · ≥7: 77% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 33% · ≥12: 24%
-- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
+- goles_local: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 2%
+- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 13%
+- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
+- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
+- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 32% · ≥6: 18%
+- corners_local: media 5.0 · ≥3: 84% · ≥4: 70% · ≥5: 54% · ≥6: 38% · ≥7: 26% · ≥8: 16%
+- corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%
+- corners_total: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 44% · ≥11: 33% · ≥12: 24%
+- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
 - tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
 - tarjetas_total: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%
-- faltas_total: media 27.9 · ≥23: 82% · ≥25: 71% · ≥27: 58% · ≥29: 44% · ≥31: 31% · ≥33: 21%
-- posesion_local: media 50.7 · ≥40: 91% · ≥45: 78% · ≥50: 56% · ≥55: 33% · ≥60: 14% · ≥65: 5%
-- ambos_marcan: 48%
-- resultado: 1 39% · X 29% · 2 33%
+- faltas_total: media 27.8 · ≥23: 82% · ≥25: 71% · ≥27: 57% · ≥29: 43% · ≥31: 31% · ≥33: 20%
+- posesion_local: media 50.6 · ≥40: 91% · ≥45: 77% · ≥50: 55% · ≥55: 32% · ≥60: 14% · ≥65: 5%
+- ambos_marcan: 47%
+- resultado: 1 40% · X 29% · 2 31%
 
 ## Cara a cara
 - 2023-03-18 Espanyol 1-3 Celta de Vigo | 2024-11-30 Espanyol 3-1 Celta de Vigo | 2025-04-12 Celta de Vigo 0-2 Espanyol | 2025-11-30 Celta de Vigo 0-1 Espanyol | 2026-02-14 Espanyol 2-2 Celta de Vigo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

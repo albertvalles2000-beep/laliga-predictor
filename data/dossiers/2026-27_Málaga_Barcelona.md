@@ -2,15 +2,15 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 16% / 18% / 65% · solo modelo (sin cuotas): 13% / 15% / 73%
-- +2,5: 68% · ambos marcan: 64%
-- Córners esperados [4.1517988422523, 5.92019083083382] · tarjetas [2.4418382592370396, 1.8853605476298818] · faltas totales 24.210237790610087 · tiros [10.256077273597462, 20.567612165235953]
+- 1X2 final: 16% / 18% / 66% · solo modelo (sin cuotas): 12% / 15% / 73%
+- +2,5: 69% · ambos marcan: 64%
+- Córners esperados [4.238175486737901, 6.087905279110384] · tarjetas [2.494596281681961, 1.9005173319194182] · faltas totales 23.954549034228155 · tiros [10.162575849109928, 20.38625827614489]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Málaga: 31/10 en Real Betis 1-2 P | 07/11 vs Racing 1-2 P | 22/11 en Osasuna 0-1 P | 28/11 vs Athletic Club 3-4 P | 07/12 en Sevilla 1-6 P
 - Barcelona: 08/11 en Atlético de Madrid 2-1 G | 22/11 vs Villarreal 3-2 G | 29/11 en Deportivo 5-1 G | 02/12 vs Atlético de Madrid 2-1 G | 05/12 vs Celta de Vigo 4-1 G
-- Elo [1259.922611500246, 1809.6283228376844] (tendencia [-49.66042139726915, 37.785878384379885]) · posición [20.0, 1.0] · ppg [0.3333333333333333, 2.8125]
+- Elo [1258.8371728691052, 1809.6567588746298] (tendencia [-50.74586002840988, 37.81431442132521]) · posición [20.0, 1.0] · ppg [0.3333333333333333, 2.8125]
 - Goles a favor/contra (10): [1.1, 3.4] / [2.6, 1.2] · tiros a puerta [4.0, 7.6] · xG 5 [1.224, 2.804] / contra [2.218, 1.002] · eficacia [0.275, 0.4473684210526316]
 
 ## Qué se juegan
@@ -42,30 +42,30 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,5, empatando 18,1/9,1, perdiendo 20,5/4,9
 - **Goles frente a xG** en sus 19 partidos con narración: marcados +15,9, encajados +6,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
+- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,8, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,63)
 - [Defensa organizada] El Barça presiona arriba: el 82 % de sus faltas las hace en campo rival. El Málaga acierta el 83 % de sus pases. (fuerza 0,62)
-- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,7, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,61)
 ### Guion
-- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 10,1 · Barcelona 19,7.
-- Marca primero el Málaga (28 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 69 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.
+- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 10,0 · Barcelona 19,6.
+- Marca primero el Málaga (28 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 70 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.
 - Marca primero el Barça (69 %): Lo normal es que lo cierre: el Barça gana 8 de cada 10 veces que se adelanta. El Málaga aprieta cuando pierde: un 25 % más de peligro.
 - Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.
-- Qué vigilar: Faltas del Barça en campo rival; Córners del Barça: 2 o más al descanso.
+- Qué vigilar: Córners del Barça: 2 o más al descanso; Faltas del Barça en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_local: media 10,1 · ≥8: 72 % · ≥10: 52 % · ≥12: 33 % | xg_local: 1,02
-- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_visitante: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_visitante: 2,26
+- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_local: media 10,0 · ≥8: 71 % · ≥10: 51 % · ≥12: 33 % | xg_local: 1,02
+- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_visitante: media 19,6 · ≥17: 65 % · ≥19: 53 % · ≥21: 41 % | xg_visitante: 2,26
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Málaga': '4-1-4-1', 'Barcelona': '4-3-3'}
-- Málaga: Alfonso Herrero (G), David Larrubia (RM), Ángel Recio (CD-L), Adrián Niño (CF-L), Carlos Puga (CD-R), Joaquín Muñoz (LM), Carlos Dotor (CF-R), Daniel Lorenzo (LM), Rafa Garrido (RB), Chupete (CF-R), Izan Merino (AM)
+- Málaga: Alfonso Herrero (G), David Larrubia (RM), Ángel Recio (CD-L), Adrián Niño (CF-L), Carlos Puga (CD-R), Joaquín Muñoz (LM), Daniel Lorenzo (LM), Rafa Garrido (RB), Chupete (CF-R), Izan Merino (AM), Pablo Martínez (CM-L)
 - Barcelona: Joan García (G), Pau Cubarsí (CD-R), Gerard Martín (LB), Eric García (CD-L), Raphinha (F), Anthony Gordon (LF), João Cancelo (LB), Fermín López (RM), Rodri (CM), Jules Koundé (RB), Karim Adeyemi (RF)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Málaga: Aaron Ochoa (https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html), Julen Lobete (https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html)
+- Bajas registradas de Málaga: Aaron Ochoa (https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html), Julen Lobete (https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html), Carlos Dotor (https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html)
   · prensa 2026-12-09T14:36 Mundo Deportivo: El Málaga ya trabaja con un técnico interino que se sentará ante el Barça — https://www.mundodeportivo.com/futbol/malaga/20261209/1004261009/malaga-trabaja-tecnico-interino-sentara-camp-nou.html
   · prensa 2026-12-08T17:35 Marca: Reunión en Martiricos para el futuro de Funes — https://www.marca.com/futbol/malaga/2026/12/08/reunion-martiricos-futuro-funes.html
   · prensa 2026-12-08T13:36 Mundo Deportivo: A punto de caer un entrenador de Primera: reunión de urgencia — https://www.mundodeportivo.com/futbol/malaga/20261208/1004260567/punto-caer-entrenador-primera.html
-- Bajas registradas de Barcelona: Lamine Yamal (https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html), Pedri (https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html), Frenkie de Jong (https://www.mundodeportivo.com/futbol/fc-barcelona/20261201/1004257837/barca-confirma-lesion-jong-gemelo-interno.html), Andreas Christensen (https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html)
+- Bajas registradas de Barcelona: Lamine Yamal (https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html), Pedri (https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html), Frenkie de Jong (https://www.mundodeportivo.com/futbol/fc-barcelona/20261201/1004257837/barca-confirma-lesion-jong-gemelo-interno.html), Andreas Christensen (https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html), Xavi Espart (https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html), Roony Bardghji (https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html)
   · prensa 2026-12-10T08:19 Mundo Deportivo: El Barça mira el calendario y la enfermería: los 5 lesionados — https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html
   · prensa 2026-12-09T23:30 Mundo Deportivo: Dani Olmo-Rodri-Fermín: otro tridente para Flick — https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261097/dani-olmo-rodri-fermin-tridente-flick.html
   · prensa 2026-12-09T22:33 Mundo Deportivo: Al Barça le basta un punto para ir a 1/8: el calendario de las dos últimas jornadas — https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261226/barca-le-basta-punto-1-8-calendario-dos-ultimas-jornadas.html
@@ -87,29 +87,29 @@
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Málaga · amenaza: Adrián Niño (3.1 tiros/90, 0.63 goles/90), Chupete (2.6 tiros/90, 0.16 goles/90), Carlos Dotor (1.2 tiros/90, 0.17 goles/90) · provocan faltas: Joaquín Muñoz (2.1 faltas recibidas/90), Daniel Lorenzo (1.6 faltas recibidas/90) · tarjetas: Carlos Puga (0.37 amarillas/90), David Larrubia (0.28 amarillas/90), Carlos Dotor (0.27 amarillas/90)
+- Málaga · amenaza: Adrián Niño (3.1 tiros/90, 0.63 goles/90), Chupete (2.6 tiros/90, 0.16 goles/90), Pablo Martínez (1.4 tiros/90, 0.07 goles/90) · provocan faltas: Joaquín Muñoz (2.1 faltas recibidas/90), Daniel Lorenzo (1.6 faltas recibidas/90) · tarjetas: Carlos Puga (0.37 amarillas/90), David Larrubia (0.28 amarillas/90), Chupete (0.24 amarillas/90)
 - Barcelona · amenaza: Raphinha (3.7 tiros/90, 0.82 goles/90), Fermín López (2.9 tiros/90, 0.43 goles/90), Karim Adeyemi (3.1 tiros/90, 0.29 goles/90) · provocan faltas: Karim Adeyemi (2.4 faltas recibidas/90), Fermín López (1.2 faltas recibidas/90) · tarjetas: Karim Adeyemi (0.24 amarillas/90), Fermín López (0.24 amarillas/90), João Cancelo (0.23 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
-- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
+- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%
+- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 27% · ≥6: 14%
 - goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 45% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%
-- tiros_local: media 10.3 · ≥8: 77% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 25%
-- tiros_visitante: media 20.6 · ≥16: 79% · ≥18: 67% · ≥20: 54% · ≥22: 41% · ≥24: 30% · ≥26: 20%
-- tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 54% · ≥5: 35% · ≥6: 20%
-- tiros_puerta_visitante: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 58% · ≥8: 44% · ≥9: 31% · ≥10: 21%
-- corners_local: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 57% · ≥5: 40% · ≥6: 25% · ≥7: 15%
-- corners_visitante: media 5.9 · ≥3: 90% · ≥4: 79% · ≥5: 66% · ≥6: 52% · ≥7: 38% · ≥8: 27%
-- corners_total: media 10.1 · ≥8: 75% · ≥9: 64% · ≥10: 53% · ≥11: 42% · ≥12: 33% · ≥13: 24%
-- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%
-- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%
-- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%
-- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%
-- posesion_local: media 29.6 · ≥19: 91% · ≥24: 77% · ≥29: 55% · ≥34: 32% · ≥39: 14% · ≥44: 5%
+- tiros_local: media 10.2 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 25%
+- tiros_visitante: media 20.4 · ≥16: 78% · ≥18: 66% · ≥20: 53% · ≥22: 40% · ≥24: 29% · ≥26: 20%
+- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%
+- tiros_puerta_visitante: media 7.2 · ≥5: 83% · ≥6: 71% · ≥7: 57% · ≥8: 43% · ≥9: 30% · ≥10: 20%
+- corners_local: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 59% · ≥5: 41% · ≥6: 27% · ≥7: 16%
+- corners_visitante: media 6.1 · ≥4: 81% · ≥5: 68% · ≥6: 54% · ≥7: 40% · ≥8: 29% · ≥9: 19%
+- corners_total: media 10.3 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 35% · ≥13: 26%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
+- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%
+- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- faltas_total: media 24.0 · ≥19: 85% · ≥21: 73% · ≥23: 59% · ≥25: 44% · ≥27: 30% · ≥29: 19%
+- posesion_local: media 29.8 · ≥19: 91% · ≥24: 78% · ≥29: 56% · ≥34: 33% · ≥39: 15% · ≥44: 5%
 - ambos_marcan: 64%
-- resultado: 1 16% · X 18% · 2 65%
+- resultado: 1 16% · X 18% · 2 66%
 
 ## Cara a cara
 - 2016-01-23 Málaga 1-2 Barcelona | 2016-11-19 Barcelona 0-0 Málaga | 2017-04-08 Málaga 2-0 Barcelona | 2017-10-21 Barcelona 2-0 Málaga | 2018-03-10 Málaga 0-2 Barcelona | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

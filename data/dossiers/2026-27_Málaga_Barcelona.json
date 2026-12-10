@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.16293628164974902,
-   0.18374842937528438,
-   0.6533152889749666
+   0.1594998533585325,
+   0.18189514897488027,
+   0.6586049976665871
   ],
-  "mas_2_5": 0.6849194574698276,
-  "ambos_marcan": 0.6421615318423076,
+  "mas_2_5": 0.6871637184352077,
+  "ambos_marcan": 0.640945780713156,
   "corners_esperados": [
-   4.1517988422523,
-   5.92019083083382
+   4.238175486737901,
+   6.087905279110384
   ],
   "tarjetas_esperadas": [
-   2.4418382592370396,
-   1.8853605476298818
+   2.494596281681961,
+   1.9005173319194182
   ],
-  "faltas_esperadas_total": 24.210237790610087,
+  "faltas_esperadas_total": 23.954549034228155,
   "tiros_esperados": [
-   10.256077273597462,
-   20.567612165235953
+   10.162575849109928,
+   20.38625827614489
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.12553949120939334,
-   0.1459627272507787,
-   0.7284977815398279
+   0.1212172138816553,
+   0.14786802076067893,
+   0.7309147653576659
   ]
  },
  "mercado": {
@@ -69,12 +69,12 @@
  },
  "nivel": {
   "elo": [
-   1259.922611500246,
-   1809.6283228376844
+   1258.8371728691052,
+   1809.6567588746298
   ],
   "tendencia_elo_5": [
-   -49.66042139726915,
-   37.785878384379885
+   -50.74586002840988,
+   37.81431442132521
   ],
   "posicion": [
    20.0,
@@ -310,20 +310,6 @@
     "goalAssists": 0.044
    },
    {
-    "jugador": "Carlos Dotor",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1360,
-    "foulsCommitted": 1.455,
-    "foulsSuffered": 1.206,
-    "yellowCards": 0.265,
-    "totalShots": 1.244,
-    "shotsOnTarget": 0.505,
-    "totalGoals": 0.172,
-    "goalAssists": 0.034
-   },
-   {
     "jugador": "Daniel Lorenzo",
     "pos": "LM",
     "grupo": "MED",
@@ -378,6 +364,20 @@
     "shotsOnTarget": 0.164,
     "totalGoals": 0.047,
     "goalAssists": 0.047
+   },
+   {
+    "jugador": "Pablo Martínez",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2312,
+    "foulsCommitted": 1.42,
+    "foulsSuffered": 0.779,
+    "yellowCards": 0.168,
+    "totalShots": 1.436,
+    "shotsOnTarget": 0.286,
+    "totalGoals": 0.071,
+    "goalAssists": 0.217
    }
   ],
   "Barcelona": [
@@ -811,18 +811,18 @@
      "goalAssists": 0.045
     },
     {
-     "jugador": "Carlos Dotor",
-     "pos": "CF-R",
-     "grupo": "DEL",
+     "jugador": "Pablo Martínez",
+     "pos": "CM-L",
+     "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 1360,
-     "foulsCommitted": 1.455,
-     "foulsSuffered": 1.206,
-     "yellowCards": 0.265,
-     "totalShots": 1.244,
-     "shotsOnTarget": 0.505,
-     "totalGoals": 0.172,
-     "goalAssists": 0.034
+     "minutos_ponderados": 2312,
+     "foulsCommitted": 1.42,
+     "foulsSuffered": 0.779,
+     "yellowCards": 0.168,
+     "totalShots": 1.436,
+     "shotsOnTarget": 0.286,
+     "totalGoals": 0.071,
+     "goalAssists": 0.217
     }
    ],
    "provocan_faltas": [
@@ -885,18 +885,18 @@
      "goalAssists": 0.089
     },
     {
-     "jugador": "Carlos Dotor",
+     "jugador": "Chupete",
      "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 1360,
-     "foulsCommitted": 1.455,
-     "foulsSuffered": 1.206,
-     "yellowCards": 0.265,
-     "totalShots": 1.244,
-     "shotsOnTarget": 0.505,
-     "totalGoals": 0.172,
-     "goalAssists": 0.034
+     "minutos_ponderados": 912,
+     "foulsCommitted": 1.328,
+     "foulsSuffered": 1.046,
+     "yellowCards": 0.239,
+     "totalShots": 2.608,
+     "shotsOnTarget": 0.837,
+     "totalGoals": 0.159,
+     "goalAssists": 0.045
     }
    ]
   },
@@ -1023,23 +1023,23 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
-  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
+  "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%",
+  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
   "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 45% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 10.3 · ≥8: 77% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 25%",
-  "- tiros_visitante: media 20.6 · ≥16: 79% · ≥18: 67% · ≥20: 54% · ≥22: 41% · ≥24: 30% · ≥26: 20%",
-  "- tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 54% · ≥5: 35% · ≥6: 20%",
-  "- tiros_puerta_visitante: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 58% · ≥8: 44% · ≥9: 31% · ≥10: 21%",
-  "- corners_local: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 57% · ≥5: 40% · ≥6: 25% · ≥7: 15%",
-  "- corners_visitante: media 5.9 · ≥3: 90% · ≥4: 79% · ≥5: 66% · ≥6: 52% · ≥7: 38% · ≥8: 27%",
-  "- corners_total: media 10.1 · ≥8: 75% · ≥9: 64% · ≥10: 53% · ≥11: 42% · ≥12: 33% · ≥13: 24%",
-  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
-  "- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%",
-  "- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%",
-  "- posesion_local: media 29.6 · ≥19: 91% · ≥24: 77% · ≥29: 55% · ≥34: 32% · ≥39: 14% · ≥44: 5%",
+  "- tiros_local: media 10.2 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 25%",
+  "- tiros_visitante: media 20.4 · ≥16: 78% · ≥18: 66% · ≥20: 53% · ≥22: 40% · ≥24: 29% · ≥26: 20%",
+  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
+  "- tiros_puerta_visitante: media 7.2 · ≥5: 83% · ≥6: 71% · ≥7: 57% · ≥8: 43% · ≥9: 30% · ≥10: 20%",
+  "- corners_local: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 59% · ≥5: 41% · ≥6: 27% · ≥7: 16%",
+  "- corners_visitante: media 6.1 · ≥4: 81% · ≥5: 68% · ≥6: 54% · ≥7: 40% · ≥8: 29% · ≥9: 19%",
+  "- corners_total: media 10.3 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 35% · ≥13: 26%",
+  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
+  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
+  "- faltas_total: media 24.0 · ≥19: 85% · ≥21: 73% · ≥23: 59% · ≥25: 44% · ≥27: 30% · ≥29: 19%",
+  "- posesion_local: media 29.8 · ≥19: 91% · ≥24: 78% · ≥29: 56% · ≥34: 33% · ≥39: 15% · ≥44: 5%",
   "- ambos_marcan: 64%",
-  "- resultado: 1 16% · X 18% · 2 65%"
+  "- resultado: 1 16% · X 18% · 2 66%"
  ],
  "sanciones": {
   "Málaga": {
@@ -1178,7 +1178,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Málaga\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 12 % (medio); centros por partido 15,8 (medio); tiros por partido 11,1 (bajo); xG por partido 1,12 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 64 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 16,1 (muy alto); xG que concede 1,82 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,9 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 2,0 (alto); córners a favor 4,8 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/23,4, empatando 8,0/14,8, perdiendo 12,8/13,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −7,9, encajados +9,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,3 (muy bajo); tiros por partido 19,7 (muy alto); xG por partido 2,56 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 68 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (alto); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,1 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 82 % (muy alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,0 (muy bajo); córners a favor 6,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,5, empatando 18,1/9,1, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +15,9, encajados +6,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Barça presiona arriba: el 82 % de sus faltas las hace en campo rival. El Málaga acierta el 83 % de sus pases. (fuerza 0,62)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,7, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 10,1 · Barcelona 19,7.\n- Marca primero el Málaga (28 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 69 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Barça (69 %): Lo normal es que lo cierre: el Barça gana 8 de cada 10 veces que se adelanta. El Málaga aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar: Faltas del Barça en campo rival; Córners del Barça: 2 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_local: media 10,1 · ≥8: 72 % · ≥10: 52 % · ≥12: 33 % | xg_local: 1,02\n- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_visitante: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_visitante: 2,26\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Málaga\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 12 % (medio); centros por partido 15,8 (medio); tiros por partido 11,1 (bajo); xG por partido 1,12 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 64 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 16,1 (muy alto); xG que concede 1,82 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,9 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 2,0 (alto); córners a favor 4,8 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/23,4, empatando 8,0/14,8, perdiendo 12,8/13,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −7,9, encajados +9,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,3 (muy bajo); tiros por partido 19,7 (muy alto); xG por partido 2,56 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 68 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (alto); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,1 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 82 % (muy alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,0 (muy bajo); córners a favor 6,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,5, empatando 18,1/9,1, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +15,9, encajados +6,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,8, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,63)\n- [Defensa organizada] El Barça presiona arriba: el 82 % de sus faltas las hace en campo rival. El Málaga acierta el 83 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 10,0 · Barcelona 19,6.\n- Marca primero el Málaga (28 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 70 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Barça (69 %): Lo normal es que lo cierre: el Barça gana 8 de cada 10 veces que se adelanta. El Málaga aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar: Córners del Barça: 2 o más al descanso; Faltas del Barça en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_local: media 10,0 · ≥8: 71 % · ≥10: 51 % · ≥12: 33 % | xg_local: 1,02\n- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_visitante: media 19,6 · ≥17: 65 % · ≥19: 53 % · ≥21: 41 % | xg_visitante: 2,26\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1200,6 +1200,15 @@
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
      "motivo": "Lesión de larga duración"
+    },
+    {
+     "equipo": "Málaga",
+     "jugador": "Carlos Dotor",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
+     "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027"
     }
    ],
    "Barcelona": [
@@ -1238,6 +1247,24 @@
      "desde": "2026-12-07",
      "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
      "motivo": "Lesión muscular; no se le espera hasta 2027"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Xavi Espart",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-10",
+     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html",
+     "motivo": "Lesionado; el club no ha detallado la lesión"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Roony Bardghji",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html",
+     "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; operado en agosto"
     }
    ]
   },

@@ -2,7 +2,7 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 34% / 31% / 35% · solo modelo (sin cuotas): 32% / 34% / 34%
+- 1X2 final: 34% / 32% / 34% · solo modelo (sin cuotas): 32% / 34% / 34%
 - +2,5: 31% · ambos marcan: 41%
 - Córners esperados [4.822136946732487, 5.183488034004376] · tarjetas [2.460391291940295, 3.042464140732094] · faltas totales 26.423883872206588 · tiros [12.230946313296778, 11.992473370558681]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
@@ -39,8 +39,8 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Cádiz ~52 %; tiros esperados Cádiz 11,7 · Sabadell 13,0.
-- Marca primero el Cádiz (43 %): Tendría mucho ganado (el Cádiz gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 35 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Sabadell (44 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 34 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Cádiz (43 %): Tendría mucho ganado (el Cádiz gana 7 de cada 10 veces), pero el Sabadell empata o remonta en el 35 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 21 % menos de peligro. El Sabadell aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Sabadell (43 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 34 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 29 % menos de peligro. El Cádiz aprieta cuando pierde: un 21 % más de peligro.
 - Sin goles (13 %): El primer gol puede tardar: en el 30 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Cádiz: corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 11,7 · ≥9: 75 % · ≥11: 57 % · ≥13: 40 %
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Cádiz: ninguna
-- Bajas registradas de Sabadell: Urri (https://as.com/futbol/segunda/puerta-giratoria-para-urri-f202612-n/), Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
+- Bajas registradas de Sabadell: Urri (https://as.com/futbol/segunda/puerta-giratoria-para-urri-f202612-n/), Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/), Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Cádiz · sancionados: Damián Rodríguez (ciclo de amarillas (5.ª), titular 60% de los últimos 10) · apercibidos: Javier Castro (4 am.), Dilan Zárate (4 am.), García Pascual (4 am.), Borja Vázquez (4 am.)
@@ -73,9 +73,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%
-- goles_1a_parte: media 0.8 · ≥1: 57% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%
+- goles_1a_parte: media 0.8 · ≥1: 56% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 12.2 · ≥8: 89% · ≥10: 74% · ≥12: 55% · ≥14: 35% · ≥16: 20% · ≥18: 10%
 - tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 62% · ≥12: 52% · ≥13: 42% · ≥14: 33%
 - tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
@@ -89,7 +89,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 26.4 · ≥22: 83% · ≥24: 71% · ≥26: 56% · ≥28: 41% · ≥30: 27% · ≥32: 16%
 - posesion_local: media 52.3 · ≥42: 92% · ≥47: 78% · ≥52: 54% · ≥57: 29% · ≥62: 11% · ≥67: 3%
 - ambos_marcan: 41%
-- resultado: 1 34% · X 31% · 2 35%
+- resultado: 1 34% · X 32% · 2 34%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

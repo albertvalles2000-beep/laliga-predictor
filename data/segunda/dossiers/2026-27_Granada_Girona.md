@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 38% / 26% / 35% · solo modelo (sin cuotas): 37% / 27% / 35%
-- +2,5: 49% · ambos marcan: 56%
+- 1X2 final: 39% / 27% / 35% · solo modelo (sin cuotas): 37% / 27% / 35%
+- +2,5: 49% · ambos marcan: 55%
 - Córners esperados [5.046296693903252, 4.552841653314041] · tarjetas [2.8610270124109913, 2.8078621050238994] · faltas totales 27.294044570301885 · tiros [14.181335838875109, 12.417162105169298]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -40,7 +40,7 @@
 ### Guion
 - Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,7 · Girona 12,4.
 - Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.
-- Marca primero el Girona (43 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 40 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
+- Marca primero el Girona (42 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 41 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
 - Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %
@@ -54,7 +54,7 @@
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Granada: ninguna
   · prensa 2026-12-09T22:44 AS: Pacheta: “Estoy dolido, me duelen muchas cosas de las que se oyen” — https://as.com/futbol/segunda/pacheta-estoy-dolido-me-duelen-muchas-cosas-de-las-que-se-oyen-f202612-n/
-- Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html)
+- Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Mauro Furtado (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Jastin García (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html)
   · prensa 2026-12-10T06:00 Mundo Deportivo: Van de Beek vuelve a lesionarse y frena en seco su protagonismo — https://www.mundodeportivo.com/futbol/girona-fc/20261210/1004260841/beek-busca-oportunidad-fija.html
   · prensa 2026-12-09T15:48 Marca: Van de Beek estará de baja entre cuatro y seis semanas — https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html
   · prensa 2026-12-09T10:59 AS: Van de Beek vuelve a la enfermería — https://as.com/futbol/segunda/van-de-beek-vuelve-a-la-enfermeria-f202612-n/
@@ -78,9 +78,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.2 · ≥10: 86% · ≥12: 72% · ≥14: 54% · ≥16: 36% · ≥18: 22% · ≥20: 12%
 - tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%
 - tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%
@@ -93,8 +93,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%
 - faltas_total: media 27.3 · ≥23: 82% · ≥25: 70% · ≥27: 55% · ≥29: 40% · ≥31: 26% · ≥33: 16%
 - posesion_local: media 51.3 · ≥41: 92% · ≥46: 78% · ≥51: 54% · ≥56: 29% · ≥61: 11% · ≥66: 3%
-- ambos_marcan: 56%
-- resultado: 1 38% · X 26% · 2 35%
+- ambos_marcan: 55%
+- resultado: 1 39% · X 27% · 2 35%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

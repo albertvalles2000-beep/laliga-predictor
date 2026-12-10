@@ -2,16 +2,16 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 58% / 21% / 21% · solo modelo (sin cuotas): 57% / 23% / 20%
-- +2,5: 61% · ambos marcan: 61%
-- Córners esperados [6.696531601462189, 3.8907457253602424] · tarjetas [1.9076703800178763, 2.4451298920626043] · faltas totales 23.916284548087646 · tiros [17.11858499410881, 11.127655318222235]
+- 1X2 final: 56% / 22% / 23% · solo modelo (sin cuotas): 54% / 25% / 21%
+- +2,5: 62% · ambos marcan: 63%
+- Córners esperados [6.812040730163642, 3.7604165338668505] · tarjetas [1.9109904304702319, 2.416527687523891] · faltas totales 23.9140199854232 · tiros [17.095095179367966, 11.184605434469745]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Villarreal: 30/10 vs Espanyol 0-1 P | 08/11 vs Getafe 2-0 G | 22/11 en Barcelona 2-3 P | 29/11 en Celta de Vigo 2-1 G | 05/12 vs Real Sociedad 3-1 G
-- Rayo Vallecano: 31/10 vs Celta de Vigo 3-0 G | 08/11 en Real Sociedad 0-1 P | 21/11 vs Valencia 0-1 P | 28/11 en Real Betis 1-0 G | 05/12 vs Levante 2-1 G
-- Elo [1556.7893558680537, 1470.0647449072453] (tendencia [11.445432547999417, 29.63390951415431]) · posición [8.0, 13.0] · ppg [1.4, 1.2]
-- Goles a favor/contra (10): [1.7, 1.0] / [1.0, 1.4] · tiros a puerta [5.0, 4.7] · xG 5 [1.3579999999999999, 1.402] / contra [1.178, 1.06] · eficacia [0.34, 0.2127659574468085]
+- Rayo Vallecano: 08/11 en Real Sociedad 0-1 P | 21/11 vs Valencia 0-1 P | 28/11 en Real Betis 1-0 G | 05/12 vs Levante 2-1 G | 09/12 vs Athletic Club 0-5 P
+- Elo [1556.7820978123882, 1461.4663109833198] (tendencia [11.487346341431703, -31.722056770167455]) · posición [8.0, 13.0] · ppg [1.4, 1.2]
+- Goles a favor/contra (10): [1.7, 1.0] / [1.0, 1.4] · tiros a puerta [5.0, 4.7] · xG 5 [1.3579999999999999, 1.346] / contra [1.178, 1.182] · eficacia [0.34, 0.2127659574468085]
 
 ## Qué se juegan
 - {"Villarreal": {"puntos_sobre_Champions": -9.0, "puntos_sobre_Europa": -1.0, "puntos_sobre_descenso": 9.0, "jornadas_restantes": 23.0}, "Rayo Vallecano": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -4.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 23.0}}
@@ -42,16 +42,16 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,4/13,7, empatando 13,9/13,2, perdiendo 15,8/15,0
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −2,4, encajados −3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,8, cuando lo habitual para el local es 5,5. Saca 6,3 por partido y el Rayo concede 6,2. (fuerza 0,61)
+- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,9, cuando lo habitual para el local es 5,5. Saca 6,3 por partido y el Rayo concede 6,2. (fuerza 0,62)
 ### Guion
-- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,0 · Rayo Vallecano 11,6.
-- Marca primero el Villarreal (65 %): Lo normal es que lo cierre: el Villarreal gana 8 de cada 10 veces que se adelanta. El Rayo aprieta cuando pierde: un 26 % más de peligro.
-- Marca primero el Rayo (30 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 60 % de los casos. El Villarreal aprieta cuando pierde: un 13 % más de peligro.
+- Arranque: posesión esperada de Villarreal ~55 %; tiros esperados Villarreal 17,0 · Rayo Vallecano 11,6.
+- Marca primero el Villarreal (64 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero el Rayo empata o remonta en el 26 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.
+- Marca primero el Rayo (32 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 58 % de los casos. El Villarreal aprieta cuando pierde: un 13 % más de peligro.
 - Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.
 - Qué vigilar: Córners del Villarreal: 3 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Villarreal: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,5 · ≥1: 38 % · ≥2: 8 % · ≥3: 1 % | corners_local: media 6,8 · ≥4: 84 % · ≥6: 61 % · ≥8: 38 % | tiros_local: media 17,0 · ≥15: 63 % · ≥17: 50 % · ≥19: 37 % | xg_local: 1,87
-- Rayo Vallecano: tiros_cabeza_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 44 % · ≥2: 11 % · ≥3: 2 % | corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 39 % | xg_visitante: 1,28
+- Villarreal: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,5 · ≥1: 38 % · ≥2: 8 % · ≥3: 1 % | corners_local: media 6,9 · ≥4: 85 % · ≥6: 62 % · ≥8: 38 % | tiros_local: media 17,0 · ≥14: 70 % · ≥16: 56 % · ≥18: 43 % | xg_local: 1,87
+- Rayo Vallecano: tiros_cabeza_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 44 % · ≥2: 11 % · ≥3: 2 % | corners_visitante: media 4,0 · ≥1: 97 % · ≥2: 87 % · ≥3: 71 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 39 % | xg_visitante: 1,28
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Villarreal': '4-4-2', 'Rayo Vallecano': '4-2-3-1'}
@@ -88,24 +88,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%
-- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%
+- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%
+- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.2 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%
 - goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 17.1 · ≥13: 82% · ≥15: 68% · ≥17: 52% · ≥19: 37% · ≥21: 24% · ≥23: 15%
-- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 26%
-- tiros_puerta_local: media 6.1 · ≥4: 84% · ≥5: 71% · ≥6: 56% · ≥7: 40% · ≥8: 27% · ≥9: 17%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%
-- corners_local: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 36% · ≥9: 26%
-- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 52% · ≥5: 35% · ≥6: 22%
-- corners_total: media 10.6 · ≥8: 79% · ≥9: 69% · ≥10: 59% · ≥11: 48% · ≥12: 38% · ≥13: 29%
+- tiros_local: media 17.1 · ≥13: 82% · ≥15: 68% · ≥17: 52% · ≥19: 37% · ≥21: 24% · ≥23: 14%
+- tiros_visitante: media 11.2 · ≥9: 73% · ≥10: 64% · ≥11: 54% · ≥12: 44% · ≥13: 35% · ≥14: 27%
+- tiros_puerta_local: media 6.2 · ≥4: 85% · ≥5: 73% · ≥6: 57% · ≥7: 42% · ≥8: 28% · ≥9: 18%
+- tiros_puerta_visitante: media 3.5 · ≥1: 96% · ≥2: 85% · ≥3: 66% · ≥4: 45% · ≥5: 27% · ≥6: 14%
+- corners_local: media 6.8 · ≥4: 87% · ≥5: 76% · ≥6: 63% · ≥7: 50% · ≥8: 38% · ≥9: 27%
+- corners_visitante: media 3.8 · ≥1: 96% · ≥2: 86% · ≥3: 69% · ≥4: 50% · ≥5: 33% · ≥6: 20%
+- corners_total: media 10.6 · ≥8: 79% · ≥9: 69% · ≥10: 58% · ≥11: 48% · ≥12: 38% · ≥13: 29%
 - tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%
-- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%
-- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 44% · ≥6: 27% · ≥7: 15%
+- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
+- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%
 - faltas_total: media 23.9 · ≥19: 85% · ≥21: 73% · ≥23: 59% · ≥25: 44% · ≥27: 30% · ≥29: 19%
-- posesion_local: media 54.2 · ≥44: 90% · ≥49: 75% · ≥54: 53% · ≥59: 30% · ≥64: 13% · ≥69: 4%
-- ambos_marcan: 61%
-- resultado: 1 58% · X 21% · 2 21%
+- posesion_local: media 55.7 · ≥45: 91% · ≥50: 77% · ≥55: 56% · ≥60: 32% · ≥65: 14% · ≥70: 5%
+- ambos_marcan: 63%
+- resultado: 1 56% · X 22% · 2 23%
 
 ## Cara a cara
 - 2024-04-28 Villarreal 3-0 Rayo Vallecano | 2024-12-18 Villarreal 1-1 Rayo Vallecano | 2025-02-22 Rayo Vallecano 0-1 Villarreal | 2025-11-01 Villarreal 4-0 Rayo Vallecano | 2026-05-17 Rayo Vallecano 2-0 Villarreal | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

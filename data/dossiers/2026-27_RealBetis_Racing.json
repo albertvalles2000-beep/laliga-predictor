@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.7604330635603403,
-   0.13844733764459982,
-   0.1011195987950599
+   0.7648683007528667,
+   0.13686597752133772,
+   0.0982657217257956
   ],
-  "mas_2_5": 0.7604719335100875,
-  "ambos_marcan": 0.6335201757311856,
+  "mas_2_5": 0.7592491748337555,
+  "ambos_marcan": 0.6278731618733021,
   "corners_esperados": [
-   8.052938746879336,
-   3.844669988755305
+   8.469211927572125,
+   3.9452124094518637
   ],
   "tarjetas_esperadas": [
-   1.9370520465390129,
-   2.258449059466413
+   1.9182029834344005,
+   2.3361196592109774
   ],
-  "faltas_esperadas_total": 23.85422075356382,
+  "faltas_esperadas_total": 23.518463944647145,
   "tiros_esperados": [
-   19.898638623312173,
-   11.915176731497787
+   19.600746255139953,
+   12.095655907611679
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.7293376249165507,
-   0.1646336279944326,
-   0.10602874708901676
+   0.7334765782378083,
+   0.16482631892170926,
+   0.10169710284048245
   ]
  },
  "mercado": {
@@ -69,12 +69,12 @@
  },
  "nivel": {
   "elo": [
-   1606.5484688168926,
-   1394.0507565866315
+   1607.481666757592,
+   1393.9634235114424
   ],
   "tendencia_elo_5": [
-   13.243488686784303,
-   38.63358135163867
+   14.176686627483605,
+   38.54624827644966
   ],
   "posicion": [
    4.0,
@@ -1022,22 +1022,22 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
   "- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
   "- goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
-  "- tiros_local: media 19.9 · ≥15: 83% · ≥17: 71% · ≥19: 57% · ≥21: 43% · ≥23: 30% · ≥25: 20%",
-  "- tiros_visitante: media 11.9 · ≥9: 78% · ≥10: 70% · ≥11: 60% · ≥12: 51% · ≥13: 41% · ≥14: 33%",
-  "- tiros_puerta_local: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 58% · ≥8: 44% · ≥9: 31% · ≥10: 21%",
-  "- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%",
-  "- corners_local: media 8.1 · ≥6: 76% · ≥7: 65% · ≥8: 53% · ≥9: 41% · ≥10: 31% · ≥11: 22%",
-  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 52% · ≥5: 34% · ≥6: 21%",
-  "- corners_total: media 11.9 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 32%",
-  "- tarjetas_local: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_total: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 13%",
-  "- faltas_total: media 23.9 · ≥19: 84% · ≥21: 73% · ≥23: 59% · ≥25: 43% · ≥27: 30% · ≥29: 19%",
-  "- posesion_local: media 53.9 · ≥43: 92% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%",
+  "- tiros_local: media 19.6 · ≥15: 82% · ≥17: 70% · ≥19: 55% · ≥21: 41% · ≥23: 28% · ≥25: 18%",
+  "- tiros_visitante: media 12.1 · ≥8: 87% · ≥10: 71% · ≥12: 52% · ≥14: 34% · ≥16: 20% · ≥18: 11%",
+  "- tiros_puerta_local: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 59% · ≥8: 44% · ≥9: 31% · ≥10: 21%",
+  "- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 76% · ≥4: 56% · ≥5: 38% · ≥6: 22% · ≥7: 12%",
+  "- corners_local: media 8.5 · ≥6: 79% · ≥7: 69% · ≥8: 57% · ≥9: 46% · ≥10: 35% · ≥11: 26%",
+  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 72% · ≥4: 53% · ≥5: 36% · ≥6: 22%",
+  "- corners_total: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
+  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%",
+  "- faltas_total: media 23.5 · ≥19: 83% · ≥21: 71% · ≥23: 56% · ≥25: 41% · ≥27: 28% · ≥29: 17%",
+  "- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%",
   "- ambos_marcan: 63%",
   "- resultado: 1 76% · X 14% · 2 10%"
  ],
@@ -1099,13 +1099,6 @@
     ]
    },
    {
-    "fecha": "2026-12-03",
-    "titular": "Sanción de UEFA al Slovan de Bratislava por lo ocurrido ante el Betis",
-    "señales": [
-     "sanción"
-    ]
-   },
-   {
     "fecha": "2026-12-10",
     "titular": "El Betis se cita con dos 'gigantes' para intentar certificar el top 8",
     "señales": []
@@ -1113,6 +1106,11 @@
    {
     "fecha": "2026-12-09",
     "titular": "Al Betis le bastaría una victoria más para estar prácticamente en octavos de la Champions",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Cesc: \"Este es el nivel que me gustaría alcanzar regularmente algún día como entrenador\"",
     "señales": []
    }
   ],
@@ -1159,7 +1157,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Betis\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,2 (alto); xG por partido 1,61 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 56 % (muy bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 43 % (muy alto)\n- **Defensa organizada**: tiros que concede 15,0 (alto); xG que concede 1,71 (alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (bajo); fueras de juego que provoca (línea alta) 2,7 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,1 (alto); córners a favor 5,3 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,1/14,7, empatando 15,7/13,6, perdiendo 12,6/14,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,1, encajados −2,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 13,6 (bajo); tiros por partido 14,3 (alto); xG por partido 1,67 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (alto); tiros desde dentro del área 63 % (medio); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 37 % (medio)\n- **Defensa organizada**: tiros que concede 18,1 (muy alto); xG que concede 2,25 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,3 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta, % de las ubicadas) 78 % (alto); fueras de juego que provoca (línea alta) 2,7 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,23 (medio); tiros a balón parado que concede 2,7 (muy alto); córners a favor 5,2 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,8/22,1, empatando 14,7/14,7, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 15 partidos con narración: marcados 0,0, encajados +1,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Betis debería forzar más córners de lo normal: unos 7,9, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,71)\n- [Balón parado] El Betis debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,0 veces por partido a balón parado y el Racing concede 2,7. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,9 · Racing 12,4.\n- Marca primero el Betis (76 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.\n- Marca primero el Racing (22 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 82 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.\n- Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 69 % de las simulaciones.\n- Qué vigilar: Córners del Betis: 3 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 7,9 · ≥5: 81 % · ≥7: 60 % · ≥9: 39 % | tiros_local: media 19,9 · ≥17: 67 % · ≥19: 55 % · ≥21: 43 % | xg_local: 2,34\n- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 37 % | xg_visitante: 1,57\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Betis\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 15,8 (medio); tiros por partido 15,2 (alto); xG por partido 1,61 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 56 % (muy bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 43 % (muy alto)\n- **Defensa organizada**: tiros que concede 15,0 (alto); xG que concede 1,71 (alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (medio); faltas en campo rival (presión alta, % de las ubicadas) 72 % (bajo); fueras de juego que provoca (línea alta) 2,7 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,1 (alto); córners a favor 5,3 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,1/14,7, empatando 15,7/13,6, perdiendo 12,6/14,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,1, encajados −2,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 13,6 (bajo); tiros por partido 14,3 (alto); xG por partido 1,67 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (alto); tiros desde dentro del área 63 % (medio); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 37 % (medio)\n- **Defensa organizada**: tiros que concede 18,1 (muy alto); xG que concede 2,25 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,3 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta, % de las ubicadas) 78 % (alto); fueras de juego que provoca (línea alta) 2,7 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,23 (medio); tiros a balón parado que concede 2,7 (muy alto); córners a favor 5,2 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,8/22,1, empatando 14,7/14,7, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 15 partidos con narración: marcados 0,0, encajados +1,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Betis debería forzar más córners de lo normal: unos 8,2, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,74)\n- [Balón parado] El Betis debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,0 veces por partido a balón parado y el Racing concede 2,7. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,7 · Racing 12,5.\n- Marca primero el Betis (77 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.\n- Marca primero el Racing (22 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 82 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.\n- Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 69 % de las simulaciones.\n- Qué vigilar: Córners del Betis: 4 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 8,2 · ≥6: 74 % · ≥8: 52 % · ≥10: 33 % | tiros_local: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_local: 2,34\n- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,5 · ≥10: 72 % · ≥12: 55 % · ≥14: 38 % | xg_visitante: 1,57\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1181,8 +1179,8 @@
      "pos": "DEF",
      "importancia": "titular",
      "desde": "2026-12-07",
-     "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
-     "motivo": "Sancionado por acumulación de amarillas y con una lesión muscular"
+     "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
+     "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; fuera hasta 2027"
     },
     {
      "equipo": "Racing",

@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.38077696985405385,
-   0.2645017738890153,
-   0.35472125625693063
+   0.38616122244364454,
+   0.2659018376433837,
+   0.34793693991297175
   ],
-  "mas_2_5": 0.49191035640213016,
-  "ambos_marcan": 0.556930944617547,
+  "mas_2_5": 0.48534900643435774,
+  "ambos_marcan": 0.5516718095589088,
   "corners_esperados": [
    5.046296693903252,
    4.552841653314041
@@ -1097,9 +1097,9 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 14.2 · ≥10: 86% · ≥12: 72% · ≥14: 54% · ≥16: 36% · ≥18: 22% · ≥20: 12%",
   "- tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
   "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%",
@@ -1112,8 +1112,8 @@
   "- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
   "- faltas_total: media 27.3 · ≥23: 82% · ≥25: 70% · ≥27: 55% · ≥29: 40% · ≥31: 26% · ≥33: 16%",
   "- posesion_local: media 51.3 · ≥41: 92% · ≥46: 78% · ≥51: 54% · ≥56: 29% · ≥61: 11% · ≥66: 3%",
-  "- ambos_marcan: 56%",
-  "- resultado: 1 38% · X 26% · 2 35%"
+  "- ambos_marcan: 55%",
+  "- resultado: 1 39% · X 27% · 2 35%"
  ],
  "sanciones": {
   "Granada": {
@@ -1203,7 +1203,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,2 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,7 · Girona 12,4.\n- Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero el Girona (43 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 40 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %\n- Girona: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,2 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,7 · Girona 12,4.\n- Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero el Girona (42 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 41 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %\n- Girona: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1217,6 +1217,24 @@
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
      "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas"
+    },
+    {
+     "equipo": "Girona",
+     "jugador": "Mauro Furtado",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+     "motivo": "Lesionado; baja para el resto de la temporada"
+    },
+    {
+     "equipo": "Girona",
+     "jugador": "Jastin García",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-10",
+     "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+     "motivo": "Lesionado"
     }
    ]
   },

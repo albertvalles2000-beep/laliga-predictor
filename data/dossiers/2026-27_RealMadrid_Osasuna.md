@@ -4,13 +4,13 @@
 ## Modelo y mercado
 - 1X2 final: 80% / 13% / 7% · solo modelo (sin cuotas): 82% / 11% / 7%
 - +2,5: 64% · ambos marcan: 46%
-- Córners esperados [8.24899618021062, 2.942192699923261] · tarjetas [1.6112734539472533, 2.397897463400348] · faltas totales 24.829421587700743 · tiros [21.932168018358162, 9.028769715935713]
+- Córners esperados [8.217640724142841, 2.9361650978305165] · tarjetas [1.5852862077658916, 2.4624054187244844] · faltas totales 24.396513866956745 · tiros [21.99396002002022, 9.18931389103835]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Real Madrid: 07/11 en Valencia 3-0 G | 21/11 vs Celta de Vigo 2-1 G | 28/11 vs Alavés 1-2 P | 02/12 en Real Sociedad 4-0 G | 06/12 en Athletic Club 1-1 E
 - Osasuna: 02/11 en Deportivo 1-2 P | 07/11 vs Athletic Club 1-1 E | 22/11 vs Málaga 1-0 G | 29/11 en Valencia 1-1 E | 06/12 vs Elche 2-0 G
-- Elo [1713.3792598405983, 1428.6145820676732] (tendencia [-3.3134226476202002, 17.036341512538]) · posición [2.0, 11.0] · ppg [2.3125, 1.2666666666666666]
+- Elo [1712.7795963072715, 1428.0167321885906] (tendencia [-3.913086180946948, 16.438491633455442]) · posición [2.0, 11.0] · ppg [2.3125, 1.2666666666666666]
 - Goles a favor/contra (10): [2.2, 1.1] / [0.8, 1.6] · tiros a puerta [6.4, 3.6] · xG 5 [2.0799999999999996, 1.1019999999999999] / contra [0.842, 1.434] · eficacia [0.34375, 0.3055555555555556]
 
 ## Qué se juegan
@@ -46,14 +46,14 @@
 - [Balón parado] El Madrid debería forzar más córners de lo normal: unos 7,9, cuando lo habitual para el local es 5,5. Saca 6,8 por partido y Osasuna concede 5,6. (fuerza 0,71)
 - [Balón parado] El Madrid debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,3 veces por partido a balón parado y Osasuna concede 2,3. (fuerza 0,62)
 ### Guion
-- Arranque: posesión esperada de Real Madrid ~63 %; tiros esperados Real Madrid 20,8 · Osasuna 9,4.
+- Arranque: posesión esperada de Real Madrid ~63 %; tiros esperados Real Madrid 20,8 · Osasuna 9,5.
 - Marca primero el Madrid (81 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta.
-- Marca primero Osasuna (16 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 81 % de los casos. Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Madrid aprieta cuando pierde: un 13 % más de peligro.
-- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 63 % de las simulaciones.
+- Marca primero Osasuna (16 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 80 % de los casos. Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Madrid aprieta cuando pierde: un 13 % más de peligro.
+- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.
 - Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso; Tiros a balón parado del Madrid: 1 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Madrid: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 62 % · ≥3: 37 % | tiros_contraataque_local: media 0,6 · ≥1: 43 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 7,9 · ≥5: 81 % · ≥7: 60 % · ≥9: 39 % | tiros_local: media 20,8 · ≥18: 65 % · ≥20: 54 % · ≥22: 43 % | xg_local: 1,99
-- Osasuna: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,4 · ≥1: 30 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 77 % · ≥3: 57 % | tiros_visitante: media 9,4 · ≥7: 76 % · ≥9: 55 % · ≥11: 35 % | xg_visitante: 1,04
+- Real Madrid: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 62 % · ≥3: 37 % | tiros_contraataque_local: media 0,6 · ≥1: 43 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 7,9 · ≥5: 81 % · ≥7: 60 % · ≥9: 39 % | tiros_local: media 20,8 · ≥18: 66 % · ≥20: 54 % · ≥22: 43 % | xg_local: 1,99
+- Osasuna: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,4 · ≥1: 30 % · ≥2: 5 % · ≥3: 1 % | corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 77 % · ≥3: 56 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 56 % · ≥11: 37 % | xg_visitante: 1,04
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Madrid': '4-2-3-1', 'Osasuna': '4-3-3'}
@@ -62,7 +62,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Real Madrid: Aurélien Tchouaméni (https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html)
+- Bajas registradas de Real Madrid: Aurélien Tchouaméni (https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html), Rodrygo (https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html)
   · prensa 2026-12-09T20:36 Marca: Mbappé desata la estampida: una víctima, una camiseta rota y un gol de otro planeta — https://www.marca.com/futbol/real-madrid/2026/12/09/mbappe-desata-estampida-victima-camiseta-rota-gol-planeta.html
 - Bajas registradas de Osasuna: ninguna
 
@@ -85,20 +85,20 @@
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
 - goles_visitante: media 0.6 · ≥1: 47% · ≥2: 13% · ≥3: 3% · ≥4: 0% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 23% · ≥6: 11%
-- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- tiros_local: media 21.9 · ≥17: 81% · ≥19: 70% · ≥21: 57% · ≥23: 44% · ≥25: 32% · ≥27: 22%
-- tiros_visitante: media 9.0 · ≥7: 75% · ≥8: 64% · ≥9: 53% · ≥10: 41% · ≥11: 31% · ≥12: 23%
-- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 61% · ≥9: 48% · ≥10: 35% · ≥11: 25%
-- tiros_puerta_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%
-- corners_local: media 8.2 · ≥6: 77% · ≥7: 66% · ≥8: 55% · ≥9: 43% · ≥10: 33% · ≥11: 24%
+- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
+- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- tiros_local: media 22.0 · ≥17: 82% · ≥19: 70% · ≥21: 57% · ≥23: 44% · ≥25: 32% · ≥27: 22%
+- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%
+- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 60% · ≥9: 47% · ≥10: 35% · ≥11: 24%
+- tiros_puerta_visitante: media 2.9 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 33% · ≥5: 17% · ≥6: 8%
+- corners_local: media 8.2 · ≥6: 77% · ≥7: 66% · ≥8: 54% · ≥9: 43% · ≥10: 33% · ≥11: 24%
 - corners_visitante: media 2.9 · ≥1: 93% · ≥2: 76% · ≥3: 54% · ≥4: 34% · ≥5: 19% · ≥6: 10%
-- corners_total: media 11.2 · ≥9: 74% · ≥10: 64% · ≥11: 54% · ≥12: 44% · ≥13: 35% · ≥14: 26%
-- tarjetas_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
-- tarjetas_total: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%
-- faltas_total: media 24.8 · ≥20: 84% · ≥22: 72% · ≥24: 58% · ≥26: 43% · ≥28: 30% · ≥30: 19%
-- posesion_local: media 64.6 · ≥54: 91% · ≥59: 77% · ≥64: 56% · ≥69: 32% · ≥74: 14% · ≥79: 5%
+- corners_total: media 11.2 · ≥9: 73% · ≥10: 64% · ≥11: 54% · ≥12: 43% · ≥13: 34% · ≥14: 26%
+- tarjetas_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
+- tarjetas_visitante: media 2.5 · ≥1: 91% · ≥2: 70% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%
+- tarjetas_total: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 22% · ≥7: 12%
+- faltas_total: media 24.4 · ≥20: 82% · ≥22: 69% · ≥24: 55% · ≥26: 40% · ≥28: 27% · ≥30: 17%
+- posesion_local: media 63.8 · ≥53: 91% · ≥58: 78% · ≥63: 56% · ≥68: 33% · ≥73: 15% · ≥78: 5%
 - ambos_marcan: 46%
 - resultado: 1 80% · X 13% · 2 7%
 
