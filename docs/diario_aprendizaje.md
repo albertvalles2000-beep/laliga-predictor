@@ -77,7 +77,7 @@ Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lis
 - Con revisión: 0 errores publicados en 0 de 7 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
-- Por jugar: 11 revisadas y 0 sin revisar.
+- Por jugar: 10 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-04 Alavés - Espanyol [anterior]: Ander Guevara (Alavés) está CONVOCADO (banquillo): es suplente, no baja: «Pierde a Guevara, que se opera de una fractura en la cara.»
@@ -101,10 +101,10 @@ Revisiones pasadas: 32 (partidos: 23). 1208 afirmaciones comprobadas (38 por rev
 Crónicas: 15 revisiones, 601 afirmaciones comprobadas y 3 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 9 previas.
+- Con revisión: 3 errores publicados en 2 de 12 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 2 errores publicados en 1 de 2 previas.
-- Por jugar: 14 revisadas y 0 sin revisar.
+- Por jugar: 11 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-05 Andorra - Real Oviedo [revisada]: Youness Lachhab (Real Oviedo) está CONVOCADO (banquillo): es suplente, no baja: «No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.»
@@ -135,6 +135,7 @@ Lo último que paró el revisor:
 ## Probados y adoptados
 - lectura|faltas-presion · desde 2026-12-08 (0 semanas) · Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo) · `lectura|faltas-presion`
 - lectura|faltas-recuento-campo-rival · desde 2026-12-08 (0 semanas) · Punto de presión con el número de faltas en campo rival (perfil contraído 0,6 × cruce con lo que recibe el rival ^0,4) en vez del porcentaje: habilidad frente a la media de la liga +7,0 % (ajuste 22-24, prueba 24-26) y +8,5 % (al revés), +5,1 % en 2026-27; el porcentaje daba +1,1 y +0,7 %. Intervalo a +2,5 y −1,2 puntos de lo previsto. · `lectura|faltas-recuento-campo-rival`
+- lectura|tiros-fuerza-cuotas · desde 2026-12-10 (0 semanas) · Tiros del panel con la fuerza de las cuotas (local × exp(β·s), visitante × exp(−β·s), s = ln(P local / P visitante) de Bet365): β 0,03 en Primera y 0,04 en Segunda; error cuadrático Primera −1,01/−0,81 %, Segunda −0,97/−0,77 % (2024-26 / 2022-24), log-verosimilitud mejor en las cuatro; 2026-27 −5,1 % y +0,6 %. La ganancia está en los partidos desiguales. En córners no pasa (−0,52/−0,35 %, +0,10/−0,31 %) · `lectura|tiros-fuerza-cuotas`
 
 ## Probados y descartados
 - lectura|posesion-extremos · desde 2026-12-02 (0 semanas) · Estirar la posesión en choques extremos: Primera −0,6/+0,6 %, Segunda +0,6/−0,5 % de error absoluto fuera de muestra (la real se va 1-1,6 puntos más lejos en los partidos más desequilibrados, pero es ruido frente al error típico de 6,5) · `lectura|posesion-extremos`
@@ -142,3 +143,10 @@ Lo último que paró el revisor:
 - lectura|tiros-titulares-ausentes · desde 2026-12-08 (0 semanas) · Rebajar los tiros por los titulares que no salen: sin efecto (α entre −0,05 y +0,02; error ±0,1 %) en las dos ligas y los dos periodos; el equipo tira lo mismo sin ellos · `lectura|tiros-titulares-ausentes`
 - lectura|tiros-a-puerta-mezclados · desde 2026-12-08 (0 semanas) · Tiros a puerta con los tiros mezclados × puntería del modelo: Primera −0,29/−0,10 %, Segunda −1,21/−0,60 %; en 2026-27 empeora (+0,4/+0,6 %). Umbral −0,5 % en las cuatro celdas · `lectura|tiros-a-puerta-mezclados`
 - lectura|faltas-banda-campo-propio · desde 2026-12-08 (0 semanas) · Contar las faltas «en la banda» como de campo propio en el % de presión: habilidad frente a la media de la liga +1,06 → +1,80 % (ajuste 22-24, prueba 24-26) pero +0,67 → +0,27 % al revés; 2026-27 −0,17 → +0,03 % con el intervalo 6,8 puntos fuera. No mejora en los dos periodos. · `lectura|faltas-banda-campo-propio`
+- lectura|tarjetas-cruce · desde 2026-12-10 (0 semanas) · Tarjetas con el cruce de la lectura (lo mío × lo que provoca el rival, contraído y con factor de campo) mezclado con el modelo: Primera +0,16/−0,27 %, Segunda −0,28/−1,16 % de error cuadrático fuera de muestra (2024-26 / 2022-24); en 2026-27 Segunda +2,65/+1,38 %. El modelo ya usa las tarjetas recientes y el árbitro. Umbral −0,5 % en las cuatro celdas · `lectura|tarjetas-cruce`
+- lectura|posesion-fuerza-cuotas · desde 2026-12-10 (0 semanas) · Posesión del panel + γ·s puntos (s = ln(P local / P visitante) de Bet365): Primera −0,86/−0,95 % de error absoluto (γ 0,9-1,0), pero Segunda +0,81/+0,16 % (γ 1,55 y −0,15), fuera de muestra (2024-26 / 2022-24); 2026-27 Primera −2,1/−2,3 %, Segunda +0,1/+0,05 %. Umbral −0,5 % en las cuatro celdas. Pista para Primera: repetir con la temporada que viene · `lectura|posesion-fuerza-cuotas`
+- lectura|tarjetas-fuerza-cuotas · desde 2026-12-10 (0 semanas) · Tarjetas del modelo × exp(∓δ·s) con la fuerza de las cuotas (el débil ve más): δ 0,00-0,02; error cuadrático Primera 0,00/+0,04 %, Segunda +0,05/0,00 % (2024-26 / 2022-24), log-verosimilitud igual o peor; 2026-27 entre −0,14 y +0,20 %. El modelo ya sabe la fuerza de los equipos. Umbral −0,5 % en las cuatro celdas · `lectura|tarjetas-fuerza-cuotas`
+- modelo|tiros-factor-campo · desde 2026-12-10 (0 semanas) · Tiros × factor fijo por lado: Primera +0,21/+0,12 %, Segunda −0,12/−0,07 % de error cuadrático (2024-26 / 2022-24). La mejora de los tiros con cuotas viene de las cuotas, no de quedarse corto en casa · `modelo|tiros-factor-campo`
+- modelo|apuerta-paradas-fuerza-cuotas · desde 2026-12-10 (0 semanas) · A puerta con la fuerza de las cuotas: Primera −0,25/−0,31 %, Segunda −0,47/−0,16 %; paradas −0,34/−0,01 % y −0,23/−0,09 %. Umbral −0,5 % en las cuatro celdas · `modelo|apuerta-paradas-fuerza-cuotas`
+- modelo|faltas-desigualdad-cuotas · desde 2026-12-10 (0 semanas) · Faltas × exp(γ·|s|): Primera −0,76/−1,27 % (γ −0,02), Segunda +0,33/+0,44 %; Primera 2015-2027 peor en 4 de 12 temporadas. Pista para Primera · `modelo|faltas-desigualdad-cuotas`
+- modelo|masmenos-tiros-corners · desde 2026-12-10 (0 semanas) · Cuotas de más/menos 2,5 en tiros (−0,24/−0,32 % y −0,09/+0,29 %; sobre los tiros con cuotas +0,05/−0,13/−0,27/+0,08 %) y córners (−0,24/−0,16/+0,05/+0,27 %); goles con la fuerza 1X2 −0,24/−0,23/+0,13/+0,51 %: el modelo ya la recoge · `modelo|masmenos-tiros-corners`

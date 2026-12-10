@@ -98,6 +98,62 @@
    "estado": "adoptado",
    "nota": "Punto de presión con el número de faltas en campo rival (perfil contraído 0,6 × cruce con lo que recibe el rival ^0,4) en vez del porcentaje: habilidad frente a la media de la liga +7,0 % (ajuste 22-24, prueba 24-26) y +8,5 % (al revés), +5,1 % en 2026-27; el porcentaje daba +1,1 y +0,7 %. Intervalo a +2,5 y −1,2 puntos de lo previsto.",
    "probado": "2026-12-08"
+  },
+  "lectura|tarjetas-cruce": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tarjetas con el cruce de la lectura (lo mío × lo que provoca el rival, contraído y con factor de campo) mezclado con el modelo: Primera +0,16/−0,27 %, Segunda −0,28/−1,16 % de error cuadrático fuera de muestra (2024-26 / 2022-24); en 2026-27 Segunda +2,65/+1,38 %. El modelo ya usa las tarjetas recientes y el árbitro. Umbral −0,5 % en las cuatro celdas",
+   "probado": "2026-12-10"
+  },
+  "lectura|tiros-fuerza-cuotas": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "adoptado",
+   "nota": "Tiros del panel con la fuerza de las cuotas (local × exp(β·s), visitante × exp(−β·s), s = ln(P local / P visitante) de Bet365): β 0,03 en Primera y 0,04 en Segunda; error cuadrático Primera −1,01/−0,81 %, Segunda −0,97/−0,77 % (2024-26 / 2022-24), log-verosimilitud mejor en las cuatro; 2026-27 −5,1 % y +0,6 %. La ganancia está en los partidos desiguales. En córners no pasa (−0,52/−0,35 %, +0,10/−0,31 %)",
+   "probado": "2026-12-10"
+  },
+  "lectura|posesion-fuerza-cuotas": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Posesión del panel + γ·s puntos (s = ln(P local / P visitante) de Bet365): Primera −0,86/−0,95 % de error absoluto (γ 0,9-1,0), pero Segunda +0,81/+0,16 % (γ 1,55 y −0,15), fuera de muestra (2024-26 / 2022-24); 2026-27 Primera −2,1/−2,3 %, Segunda +0,1/+0,05 %. Umbral −0,5 % en las cuatro celdas. Pista para Primera: repetir con la temporada que viene",
+   "probado": "2026-12-10"
+  },
+  "lectura|tarjetas-fuerza-cuotas": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tarjetas del modelo × exp(∓δ·s) con la fuerza de las cuotas (el débil ve más): δ 0,00-0,02; error cuadrático Primera 0,00/+0,04 %, Segunda +0,05/0,00 % (2024-26 / 2022-24), log-verosimilitud igual o peor; 2026-27 entre −0,14 y +0,20 %. El modelo ya sabe la fuerza de los equipos. Umbral −0,5 % en las cuatro celdas",
+   "probado": "2026-12-10"
+  },
+  "modelo|tiros-factor-campo": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tiros × factor fijo por lado: Primera +0,21/+0,12 %, Segunda −0,12/−0,07 % de error cuadrático (2024-26 / 2022-24). La mejora de los tiros con cuotas viene de las cuotas, no de quedarse corto en casa",
+   "probado": "2026-12-10"
+  },
+  "modelo|apuerta-paradas-fuerza-cuotas": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "A puerta con la fuerza de las cuotas: Primera −0,25/−0,31 %, Segunda −0,47/−0,16 %; paradas −0,34/−0,01 % y −0,23/−0,09 %. Umbral −0,5 % en las cuatro celdas",
+   "probado": "2026-12-10"
+  },
+  "modelo|faltas-desigualdad-cuotas": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Faltas × exp(γ·|s|): Primera −0,76/−1,27 % (γ −0,02), Segunda +0,33/+0,44 %; Primera 2015-2027 peor en 4 de 12 temporadas. Pista para Primera",
+   "probado": "2026-12-10"
+  },
+  "modelo|masmenos-tiros-corners": {
+   "primera_vez": "2026-12-10",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Cuotas de más/menos 2,5 en tiros (−0,24/−0,32 % y −0,09/+0,29 %; sobre los tiros con cuotas +0,05/−0,13/−0,27/+0,08 %) y córners (−0,24/−0,16/+0,05/+0,27 %); goles con la fuerza 1X2 −0,24/−0,23/+0,13/+0,51 %: el modelo ya la recoge",
+   "probado": "2026-12-10"
   }
  },
  "semanas": [
