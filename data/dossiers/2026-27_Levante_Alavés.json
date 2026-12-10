@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4145562688355933,
-   0.2564039614529257,
-   0.3290397697114809
+   0.4099332897900562,
+   0.2611170058111982,
+   0.32894970439874566
   ],
-  "mas_2_5": 0.5085968812997175,
-  "ambos_marcan": 0.5808915976806329,
+  "mas_2_5": 0.4873066052244545,
+  "ambos_marcan": 0.5645791581009946,
   "corners_esperados": [
-   5.713413241993248,
-   3.891573864506265
+   5.715732268772754,
+   4.08510461312401
   ],
   "tarjetas_esperadas": [
-   2.3327196127179204,
-   2.658508515816531
+   2.3896204777344012,
+   2.6798716244285057
   ],
-  "faltas_esperadas_total": 27.083925079693124,
+  "faltas_esperadas_total": 27.36185619765931,
   "tiros_esperados": [
-   15.815860422574259,
-   12.836925223184478
+   15.980704993342007,
+   12.149653664042463
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.41310953564891134,
-   0.3039820643866198,
-   0.2829083999644689
+   0.4172958180991882,
+   0.2895191763994084,
+   0.2931850055014034
   ]
  },
  "mercado": {
@@ -69,12 +69,12 @@
  },
  "nivel": {
   "elo": [
-   1407.7378784497823,
-   1483.1662898983593
+   1408.0842209680948,
+   1483.1970378977474
   ],
   "tendencia_elo_5": [
-   -53.594850953537616,
-   39.508907855840334
+   -55.21245019023877,
+   39.539655855228375
   ],
   "posicion": [
    18.0,
@@ -97,12 +97,12 @@
    3.9
   ],
   "xg_5": [
-   0.9675,
-   1.4725
+   0.958,
+   1.7
   ],
   "xg_contra_5": [
-   1.4975,
-   1.7749999999999997
+   1.768,
+   1.7079999999999997
   ],
   "eficacia_10": [
    0.34285714285714286,
@@ -112,13 +112,13 @@
  "motivacion": {
   "Levante": {
    "puntos_sobre_Champions": -18.0,
-   "puntos_sobre_Europa": -9.0,
+   "puntos_sobre_Europa": -10.0,
    "puntos_sobre_descenso": 0.0,
    "jornadas_restantes": 23.0
   },
   "Alavés": {
    "puntos_sobre_Champions": -10.0,
-   "puntos_sobre_Europa": -1.0,
+   "puntos_sobre_Europa": -2.0,
    "puntos_sobre_descenso": 8.0,
    "jornadas_restantes": 23.0
   }
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 48.986,
-  "totalPasses": 436.028,
+  "possessionPct": 49.024,
+  "totalPasses": 435.928,
   "pass_acc": 0.816,
-  "totalCrosses": 18.3,
+  "totalCrosses": 18.318,
   "long_share": 0.133,
-  "totalTackles": 16.556,
-  "totalClearance": 22.75,
-  "interceptions": 8.723,
-  "foulsCommitted": 12.413,
+  "totalTackles": 16.543,
+  "totalClearance": 22.734,
+  "interceptions": 8.766,
+  "foulsCommitted": 12.421,
   "wonCorners": 4.956,
-  "totalShots": 13.114,
-  "offsides": 1.931
+  "totalShots": 13.115,
+  "offsides": 1.926
  },
  "estilo_sin_dato": [],
  "once": {
@@ -914,23 +914,23 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.8 · ≥11: 87% · ≥13: 74% · ≥15: 58% · ≥17: 42% · ≥19: 27% · ≥21: 16%",
-  "- tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 76% · ≥12: 59% · ≥14: 41% · ≥16: 26% · ≥18: 15%",
-  "- tiros_puerta_local: media 5.2 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 42% · ≥7: 27% · ≥8: 16%",
-  "- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 75% · ≥4: 56% · ≥5: 37% · ≥6: 22% · ≥7: 12%",
+  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- goles_1a_parte: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 16.0 · ≥11: 88% · ≥13: 75% · ≥15: 60% · ≥17: 43% · ≥19: 28% · ≥21: 17%",
+  "- tiros_visitante: media 12.1 · ≥8: 87% · ≥10: 72% · ≥12: 53% · ≥14: 35% · ≥16: 21% · ≥18: 11%",
+  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 40% · ≥7: 26% · ≥8: 15%",
+  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 55% · ≥5: 36% · ≥6: 21%",
   "- corners_local: media 5.7 · ≥3: 89% · ≥4: 78% · ≥5: 64% · ≥6: 49% · ≥7: 35% · ≥8: 24%",
-  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 52% · ≥5: 35% · ≥6: 22%",
-  "- corners_total: media 9.6 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 28%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_total: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%",
-  "- faltas_total: media 27.1 · ≥23: 79% · ≥25: 66% · ≥27: 52% · ≥29: 39% · ≥31: 27% · ≥33: 17%",
-  "- posesion_local: media 54.1 · ≥44: 90% · ≥49: 75% · ≥54: 53% · ≥59: 30% · ≥64: 13% · ≥69: 4%",
-  "- ambos_marcan: 58%",
+  "- corners_visitante: media 4.1 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 24% · ≥7: 14%",
+  "- corners_total: media 9.8 · ≥7: 82% · ≥8: 72% · ≥9: 62% · ≥10: 50% · ≥11: 39% · ≥12: 30%",
+  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 4%",
+  "- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 6%",
+  "- tarjetas_total: media 5.1 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
+  "- faltas_total: media 27.4 · ≥23: 80% · ≥25: 68% · ≥27: 54% · ≥29: 41% · ≥31: 28% · ≥33: 18%",
+  "- posesion_local: media 53.0 · ≥43: 90% · ≥48: 75% · ≥53: 53% · ≥58: 29% · ≥63: 13% · ≥68: 4%",
+  "- ambos_marcan: 56%",
   "- resultado: 1 41% · X 26% · 2 33%"
  ],
  "sanciones": {
@@ -971,11 +971,28 @@
  "noticias": {
   "Levante": [
    {
+    "fecha": "2026-12-09",
+    "titular": "Luís Castro decidido a romper con su primera \"crisis\"",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
     "fecha": "2026-12-03",
     "titular": "El Levante recupera a Iván Romero, Ratkov y Sotelo",
     "señales": [
      "regreso"
     ]
+   },
+   {
+    "fecha": "2026-12-10",
+    "titular": "Etta Eyong, en 365 días: de un 'boom' a perder la mitad de su valor de mercado",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-08",
+    "titular": "La falacia de la falta de gol del Levante",
+    "señales": []
    },
    {
     "fecha": "2026-12-05",
@@ -986,24 +1003,29 @@
     "fecha": "2026-12-05",
     "titular": "Aprobados y suspensos del Levante: Etta Eyong, un destello en la niebla",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "Vean el 2-1 del Levante si es que pueden... Increíble lo de la niebla hoy en Vallecas",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "2-1: El Rayo se mueve mejor que el Levante en las tinieblas de Vallecas",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "De Frutos se reencuentra con el Levante tras firmar el gol del triunfo en La Cartuja",
-    "señales": []
    }
   ],
   "Alavés": [
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Alavés se propone retener a Ángel Pérez en el mercado invernal",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Pendientes de Boyé",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-08",
+    "titular": "Ángel Pérez, un negocio a la vista",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "El regreso goleador de Toni Martínez",
+    "señales": []
+   },
    {
     "fecha": "2026-12-05",
     "titular": "Monchi: “El VAR es socio del Alavés, como mínimo”",
@@ -1012,26 +1034,6 @@
    {
     "fecha": "2026-12-05",
     "titular": "\"El VAR es socio del Alavés, como mínimo\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Pena máxima",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Caótico añadido del Alavés-Espanyol: penalti, roja, gol anulado y enfado con Hernández Hernández",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "El 1x1 del Espanyol ante el Alavés",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Toni Martínez: \"No entiendo la falta de Mariano, es puro fútbol\"",
     "señales": []
    }
   ]
@@ -1046,7 +1048,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Levante\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 82 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 21,9 (muy alto); tiros por partido 14,2 (alto); xG por partido 1,39 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 0 % (muy bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 15,4 (muy alto); xG que concede 1,78 (muy alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,9 (alto); faltas en campo rival (presión alta, % de las ubicadas) 73 % (medio); fueras de juego que provoca (línea alta) 2,1 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,25 (medio); tiros a balón parado que concede 1,8 (medio); córners a favor 4,7 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 13,2/13,5, empatando 12,5/15,6, perdiendo 15,3/12,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Alavés\n- **Ataque organizado**: posesión 39 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,0 (alto); tiros por partido 13,1 (medio); xG por partido 1,58 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (alto); tiros desde dentro del área 64 % (medio); ocasiones tras centro 25 % (alto); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 13,1 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (bajo); fueras de juego que provoca (línea alta) 1,6 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,5 (medio); córners a favor 4,6 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,5/12,1, empatando 11,7/12,5, perdiendo 15,7/9,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,7, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Levante presiona arriba: el 73 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 76 % de sus pases, de lo más bajo de la liga. (fuerza 0,60)\n### Guion\n- Arranque: posesión esperada de Levante ~56 %; tiros esperados Levante 15,7 · Alavés 12,9.\n- Marca primero el Levante (50 %): Tendría mucho ganado (el Levante gana 6 de cada 10 veces), pero el Alavés empata o remonta en el 36 % de los casos. El Alavés aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Alavés (43 %): Tendría mucho ganado (el Alavés gana 6 de cada 10 veces), pero el Levante empata o remonta en el 44 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Levante en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Levante: tiros_cabeza_local: media 2,7 · ≥1: 89 % · ≥2: 69 % · ≥3: 47 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_local: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 % | xg_local: 1,59\n- Alavés: tiros_cabeza_visitante: media 1,9 · ≥1: 81 % · ≥2: 53 % · ≥3: 30 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 76 % · ≥2: 44 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 4,0 · ≥1: 97 % · ≥2: 87 % · ≥3: 71 % | tiros_visitante: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 % | xg_visitante: 1,57\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Levante\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 82 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 21,9 (muy alto); tiros por partido 14,2 (alto); xG por partido 1,39 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 0 % (muy bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 15,4 (muy alto); xG que concede 1,78 (muy alto); calidad de lo que concede 0,12 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,9 (alto); faltas en campo rival (presión alta, % de las ubicadas) 74 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,25 (medio); tiros a balón parado que concede 1,8 (medio); córners a favor 4,7 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 13,2/13,5, empatando 12,5/15,6, perdiendo 15,3/12,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Alavés\n- **Ataque organizado**: posesión 39 % (muy bajo); precisión de pase 76 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,0 (alto); tiros por partido 13,1 (medio); xG por partido 1,58 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (alto); tiros desde dentro del área 64 % (medio); ocasiones tras centro 25 % (alto); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 13,1 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,6 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,5 (medio); córners a favor 4,6 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,5/12,1, empatando 11,7/12,5, perdiendo 15,7/9,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,7, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Guion\n- Arranque: posesión esperada de Levante ~55 %; tiros esperados Levante 15,8 · Alavés 12,4.\n- Marca primero el Levante (50 %): Tendría mucho ganado (el Levante gana 6 de cada 10 veces), pero el Alavés empata o remonta en el 35 % de los casos. El Alavés aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Alavés (43 %): Tendría mucho ganado (el Alavés gana 6 de cada 10 veces), pero el Levante empata o remonta en el 44 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Levante: tiros_cabeza_local: media 2,7 · ≥1: 89 % · ≥2: 69 % · ≥3: 47 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_local: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 15,8 · ≥13: 70 % · ≥15: 56 % · ≥17: 42 % | xg_local: 1,59\n- Alavés: tiros_cabeza_visitante: media 1,9 · ≥1: 81 % · ≥2: 53 % · ≥3: 30 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 76 % · ≥2: 44 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 % | xg_visitante: 1,57\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1074,7 +1076,14 @@
   },
   "prensa": {
    "Levante": [],
-   "Alavés": []
+   "Alavés": [
+    {
+     "fecha": "2026-12-08T14:07",
+     "medio": "AS",
+     "titular": "Lucas Boyé no volverá a jugar en lo que queda de año",
+     "enlace": "https://as.com/futbol/primera/lucas-boye-no-volvera-a-jugar-en-lo-que-queda-de-ano-f202612-n/"
+    }
+   ]
   }
  }
 }

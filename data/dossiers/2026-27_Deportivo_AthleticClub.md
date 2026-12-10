@@ -2,19 +2,19 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 31% / 26% / 43% · solo modelo (sin cuotas): 30% / 27% / 43%
-- +2,5: 49% · ambos marcan: 56%
-- Córners esperados [5.144314585747871, 5.704991194864165] · tarjetas [2.3138056635557227, 2.486128210066328] · faltas totales 25.800627003092114 · tiros [13.223825727879513, 14.300201469187494]
+- 1X2 final: 31% / 26% / 43% · solo modelo (sin cuotas): 30% / 26% / 44%
+- +2,5: 50% · ambos marcan: 58%
+- Córners esperados [5.276306423775601, 5.859771750118283] · tarjetas [2.463384420248989, 2.699405659035368] · faltas totales 26.063036305956818 · tiros [14.022477113399136, 14.27478235176857]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Deportivo: 02/11 vs Osasuna 2-1 G | 07/11 en Espanyol 0-0 E | 21/11 en Alavés 1-3 P | 29/11 vs Barcelona 1-5 P | 05/12 en Racing 2-1 G
 - Athletic Club: 01/11 vs Real Sociedad 2-1 G | 07/11 en Osasuna 1-1 E | 20/11 vs Espanyol 0-1 P | 28/11 en Málaga 4-3 G | 06/12 vs Real Madrid 1-1 E
-- Elo [1413.4547481574646, 1486.7589268094625] (tendencia [15.095106929764597, 6.7399708450786875]) · posición [12.0, 8.0] · ppg [1.2, 1.4285714285714286]
-- Goles a favor/contra (10): [1.0, 1.4] / [1.7, 1.1] · tiros a puerta [4.7, 4.5] · xG 5 [1.0525, 2.5549999999999997] / contra [2.02, 1.0625] · eficacia [0.2127659574468085, 0.3111111111111111]
+- Elo [1413.4593333184775, 1511.5851167895958] (tendencia [15.09969209077758, 1.697463114127686]) · posición [12.0, 6.0] · ppg [1.2, 1.5333333333333334]
+- Goles a favor/contra (10): [1.0, 1.8] / [1.7, 1.0] · tiros a puerta [4.7, 4.8] · xG 5 [1.1039999999999999, 2.2459999999999996] / contra [1.932, 1.002] · eficacia [0.2127659574468085, 0.375]
 
 ## Qué se juegan
-- {"Deportivo": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -3.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 23.0}, "Athletic Club": {"puntos_sobre_Champions": -10.0, "puntos_sobre_Europa": -1.0, "puntos_sobre_descenso": 8.0, "jornadas_restantes": 24.0}}
+- {"Deportivo": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -4.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 23.0}, "Athletic Club": {"puntos_sobre_Champions": -7.0, "puntos_sobre_Europa": 1.0, "puntos_sobre_descenso": 11.0, "jornadas_restantes": 23.0}}
 ## Calendario y viaje
 - {"Deportivo": {"dias_descanso": 8.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 805.5364977241816}, "Athletic Club": {"dias_descanso": 3.84375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 493.75856451947845}} · viaje visitante 442.6774700451716 km
 ## Clima
@@ -27,7 +27,7 @@
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Deportivo
 - **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (bajo)
-- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 58 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)
+- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 72 % (bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)
 - **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)
 - **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)
 - **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)
@@ -42,17 +42,17 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,6/13,1, empatando 15,5/9,3, perdiendo 14,5/8,8
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −4,5, encajados +6,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Athletic debería forzar más córners de lo normal: unos 5,6, cuando lo habitual para el visitante es 4,3. Saca 6,2 por partido y el Dépor concede 5,8. (fuerza 0,60)
-- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. El Dépor acierta el 83 % de sus pases. (fuerza 0,59)
+- [Balón parado] El Athletic debería forzar más córners de lo normal: unos 5,7, cuando lo habitual para el visitante es 4,3. Saca 6,2 por partido y el Dépor concede 5,8. (fuerza 0,62)
+- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. El Dépor acierta el 83 % de sus pases. (fuerza 0,57)
 ### Guion
-- Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 12,9 · Athletic Club 14,4.
-- Marca primero el Dépor (43 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (45 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.
-- Marca primero el Athletic (50 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.
-- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 13,5 · Athletic Club 14,4.
+- Marca primero el Dépor (43 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (46 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.
+- Marca primero el Athletic (51 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.
+- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.
 - Qué vigilar: Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 % | xg_local: 1,20
-- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_visitante: media 14,4 · ≥12: 68 % · ≥14: 53 % · ≥16: 38 % | xg_visitante: 1,55
+- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,5 · ≥3: 85 % · ≥5: 59 % · ≥7: 32 % | tiros_local: media 13,5 · ≥11: 70 % · ≥13: 54 % · ≥15: 38 % | xg_local: 1,20
+- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 35 % | tiros_visitante: media 14,4 · ≥12: 68 % · ≥14: 53 % · ≥16: 38 % | xg_visitante: 1,55
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Deportivo': '4-4-2', 'Athletic Club': '4-2-3-1'}
@@ -61,8 +61,17 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Deportivo: ninguna
-- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Christian Imga (https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html)
+- Bajas registradas de Deportivo: Bright Ede (https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/)
+  · prensa 2026-12-09T12:29 AS: Sin refuerzos desde la enfermería en el Depor — https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/
+- Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Christian Imga (https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html), Maroan Sannadi (https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004260752/terzic-habla-sobre-lesionados-athletic.html)
+  · prensa 2026-12-10T07:00 Mundo Deportivo: Sancet saca su mejor repertorio — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261210/1004261069/sancet-saca-mejor-repertorio.html
+  · prensa 2026-12-10T06:00 Mundo Deportivo: Una fotografía para la historia del Athletic — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261210/1004261261/fotografia-historia-athletic.html
+  · prensa 2026-12-09T22:55 Mundo Deportivo: Terzic tendrá una baja muy importante para visitar Riazor — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004261067/terzic-tendra-baja-importante-visitar-riazor.html
+  · prensa 2026-12-09T20:36 AS: Aprobados y suspensos del Athletic: con Sancet siempre hay partido — https://as.com/futbol/aprobados-y-suspensos-del-athletic-con-sancet-siempre-hay-partido-f202612-n/
+  · prensa 2026-12-09T18:43 Mundo Deportivo: Terzic explica la suplencia de Nico Williams — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004261063/terzic-explica-suplencia-nico-williams.html
+  · prensa 2026-12-09T11:16 Relevo: Vallecas vacío y 66 minutos por jugar: el Rayo-Athletic vuelve dos meses después — https://www.relevo.com/futbol/vallecas-vacio-y-66-minutos-por-jugar-el-rayo-athletic-vuelve-dos-meses-despues.html
+  · prensa 2026-12-09T09:18 Mundo Deportivo: Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic — https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004260491/yuri-causa-baja-athletic-visitar-rayo-regresa-galarreta.html
+  · prensa 2026-12-09T09:16 AS: Sin Yuri Berchiche al vacío de Vallecas — https://as.com/futbol/sin-yuri-berchiche-al-vacio-de-vallecas-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Deportivo · sancionados: ninguno · apercibidos: Giacomo Quagliata (4 am.), Lorenzo Amatucci (4 am.)
@@ -81,39 +90,39 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.2 · ≥9: 87% · ≥11: 72% · ≥13: 54% · ≥15: 36% · ≥17: 21% · ≥19: 11%
-- tiros_visitante: media 14.3 · ≥10: 84% · ≥12: 70% · ≥14: 54% · ≥16: 37% · ≥18: 24% · ≥20: 14%
+- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 14.0 · ≥10: 85% · ≥12: 70% · ≥14: 52% · ≥16: 35% · ≥18: 21% · ≥20: 11%
+- tiros_visitante: media 14.3 · ≥10: 84% · ≥12: 70% · ≥14: 53% · ≥16: 37% · ≥18: 24% · ≥20: 14%
 - tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%
-- tiros_puerta_visitante: media 5.0 · ≥2: 95% · ≥3: 86% · ≥4: 72% · ≥5: 54% · ≥6: 38% · ≥7: 24%
-- corners_local: media 5.1 · ≥3: 85% · ≥4: 72% · ≥5: 56% · ≥6: 41% · ≥7: 27% · ≥8: 17%
-- corners_visitante: media 5.7 · ≥3: 89% · ≥4: 77% · ≥5: 63% · ≥6: 49% · ≥7: 35% · ≥8: 24%
-- corners_total: media 10.8 · ≥8: 81% · ≥9: 71% · ≥10: 61% · ≥11: 51% · ≥12: 40% · ≥13: 31%
-- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
-- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 52% · ≥6: 35% · ≥7: 21%
-- faltas_total: media 25.8 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 43% · ≥29: 30% · ≥31: 19%
-- posesion_local: media 44.3 · ≥34: 90% · ≥39: 76% · ≥44: 54% · ≥49: 31% · ≥54: 13% · ≥59: 4%
-- ambos_marcan: 56%
+- tiros_puerta_visitante: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 72% · ≥5: 54% · ≥6: 37% · ≥7: 24%
+- corners_local: media 5.3 · ≥3: 86% · ≥4: 73% · ≥5: 58% · ≥6: 43% · ≥7: 29% · ≥8: 19%
+- corners_visitante: media 5.9 · ≥3: 89% · ≥4: 79% · ≥5: 65% · ≥6: 51% · ≥7: 37% · ≥8: 26%
+- corners_total: media 11.1 · ≥9: 74% · ≥10: 64% · ≥11: 54% · ≥12: 43% · ≥13: 34% · ≥14: 26%
+- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 71% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%
+- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%
+- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%
+- faltas_total: media 26.1 · ≥22: 79% · ≥24: 67% · ≥26: 52% · ≥28: 38% · ≥30: 26% · ≥32: 16%
+- posesion_local: media 44.5 · ≥34: 91% · ≥39: 76% · ≥44: 55% · ≥49: 31% · ≥54: 14% · ≥59: 4%
+- ambos_marcan: 58%
 - resultado: 1 31% · X 26% · 2 43%
 
 ## Cara a cara
 - 2016-03-02 Athletic Club 4-1 Deportivo | 2016-09-11 Deportivo 0-1 Athletic Club | 2017-02-11 Athletic Club 2-1 Deportivo | 2017-11-26 Deportivo 2-2 Athletic Club | 2018-04-14 Athletic Club 2-3 Deportivo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Deportivo 2026-12-06 [] De Manuel Pablo a Quaglita, Santander inspira a los laterales del Depor
-- Deportivo 2026-12-06 [] De Manuel Pablo a Quagliata, Santander inspira a los laterales del Depor
-- Deportivo 2026-12-06 [] El Depor de Hidalgo siempre vuelve
-- Deportivo 2026-12-06 [] Aubameyang, colmillo y faro del Depor
-- Deportivo 2026-12-05 [] José Alberto: "Hemos tenido más ocasiones claras que el Deportivo"
+- Deportivo 2026-12-09 [] Sin refuerzos desde la enfermería en el Depor
+- Deportivo 2026-12-09 [] El Depor cambia de dueños el día de su 120 aniversario
+- Deportivo 2026-12-08 [] Scaloni: “El Depor es mágico, sería un sueño volver el día de mañana”
+- Deportivo 2026-12-08 [] La familia Escotet acuerda con Abanca la compra del Deportivo
+- Deportivo 2026-12-08 [] La familia Escotet compra el Deportivo
+- Athletic Club 2026-12-09 ['regreso'] Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic
+- Athletic Club 2026-12-09 ['lesión'] Terzic habla sobre los lesionados del Athletic
 - Athletic Club 2026-12-06 ['lesión'] Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un '9'
-- Athletic Club 2026-12-01 ['rotaciones'] El Athletic tira de rotación total hoy frente al Numancia
-- Athletic Club 2026-12-07 [] Terzic sigue erre que erre en el Athletic
-- Athletic Club 2026-12-06 [] 10-man Real Madrid salvage a point vs. Athletic Club
-- Athletic Club 2026-12-06 [] El milagro Espí no llegó... por poco
+- Athletic Club 2026-12-10 [] La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión
+- Athletic Club 2026-12-10 [] Una fotografía para la historia del Athletic
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

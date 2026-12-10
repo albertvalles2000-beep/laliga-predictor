@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5525360041044866,
-   0.22235413175083424,
-   0.22510986414467918
+   0.579676775114287,
+   0.21436351839115078,
+   0.2059597064945623
   ],
-  "mas_2_5": 0.5932801969463685,
-  "ambos_marcan": 0.6139471254733615,
+  "mas_2_5": 0.606404919707557,
+  "ambos_marcan": 0.6133101371201046,
   "corners_esperados": [
-   6.892050109278412,
-   3.803246451145728
+   6.696531601462189,
+   3.8907457253602424
   ],
   "tarjetas_esperadas": [
-   1.8902200691143076,
-   2.39462312062158
+   1.9076703800178763,
+   2.4451298920626043
   ],
-  "faltas_esperadas_total": 23.987749845744418,
+  "faltas_esperadas_total": 23.916284548087646,
   "tiros_esperados": [
-   17.259239687117176,
-   11.426418940355083
+   17.11858499410881,
+   11.127655318222235
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5439872871633908,
-   0.24075108169065035,
-   0.21526163114595875
+   0.571865931292811,
+   0.2313743634349583,
+   0.19675970527223072
   ]
  },
  "mercado": {
@@ -69,58 +69,58 @@
  },
  "nivel": {
   "elo": [
-   1556.7820978123882,
-   1495.1986878089579
+   1556.7893558680537,
+   1470.0647449072453
   ],
   "tendencia_elo_5": [
-   11.487346341431703,
-   22.576346035228426
+   11.445432547999417,
+   29.63390951415431
   ],
   "posicion": [
-   7.0,
+   8.0,
    13.0
   ],
   "puntos_por_partido": [
    1.4,
-   1.2857142857142858
+   1.2
   ],
   "goles_favor_10": [
    1.7,
-   1.1
+   1.0
   ],
   "goles_contra_10": [
    1.0,
-   1.3
+   1.4
   ],
   "tiros_puerta_10": [
    5.0,
-   4.8
+   4.7
   ],
   "xg_5": [
-   1.1175,
-   1.04
+   1.3579999999999999,
+   1.402
   ],
   "xg_contra_5": [
-   1.285,
-   1.095
+   1.178,
+   1.06
   ],
   "eficacia_10": [
    0.34,
-   0.22916666666666666
+   0.2127659574468085
   ]
  },
  "motivacion": {
   "Villarreal": {
    "puntos_sobre_Champions": -9.0,
-   "puntos_sobre_Europa": 0.0,
+   "puntos_sobre_Europa": -1.0,
    "puntos_sobre_descenso": 9.0,
    "jornadas_restantes": 23.0
   },
   "Rayo Vallecano": {
    "puntos_sobre_Champions": -12.0,
-   "puntos_sobre_Europa": -3.0,
+   "puntos_sobre_Europa": -4.0,
    "puntos_sobre_descenso": 6.0,
-   "jornadas_restantes": 24.0
+   "jornadas_restantes": 23.0
   }
  },
  "calendario": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 48.986,
-  "totalPasses": 436.028,
+  "possessionPct": 49.024,
+  "totalPasses": 435.928,
   "pass_acc": 0.816,
-  "totalCrosses": 18.3,
+  "totalCrosses": 18.318,
   "long_share": 0.133,
-  "totalTackles": 16.556,
-  "totalClearance": 22.75,
-  "interceptions": 8.723,
-  "foulsCommitted": 12.413,
+  "totalTackles": 16.543,
+  "totalClearance": 22.734,
+  "interceptions": 8.766,
+  "foulsCommitted": 12.421,
   "wonCorners": 4.956,
-  "totalShots": 13.114,
-  "offsides": 1.931
+  "totalShots": 13.115,
+  "offsides": 1.926
  },
  "estilo_sin_dato": [],
  "once": {
@@ -1022,29 +1022,34 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
-  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
-  "- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 17.3 · ≥13: 82% · ≥15: 69% · ≥17: 53% · ≥19: 38% · ≥21: 25% · ≥23: 15%",
-  "- tiros_visitante: media 11.4 · ≥9: 75% · ≥10: 66% · ≥11: 56% · ≥12: 46% · ≥13: 37% · ≥14: 29%",
-  "- tiros_puerta_local: media 6.0 · ≥3: 93% · ≥4: 84% · ≥5: 70% · ≥6: 54% · ≥7: 39% · ≥8: 26%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 30% · ≥6: 16%",
-  "- corners_local: media 6.9 · ≥4: 87% · ≥5: 77% · ≥6: 64% · ≥7: 51% · ≥8: 39% · ≥9: 28%",
-  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 70% · ≥4: 51% · ≥5: 34% · ≥6: 20%",
-  "- corners_total: media 10.7 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 39% · ≥13: 30%",
-  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 62% · ≥5: 43% · ≥6: 26% · ≥7: 14%",
-  "- faltas_total: media 24.0 · ≥19: 85% · ≥21: 74% · ≥23: 59% · ≥25: 44% · ≥27: 31% · ≥29: 19%",
-  "- posesion_local: media 54.4 · ≥44: 91% · ≥49: 76% · ≥54: 55% · ≥59: 31% · ≥64: 14% · ≥69: 4%",
+  "- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%",
+  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 17.1 · ≥13: 82% · ≥15: 68% · ≥17: 52% · ≥19: 37% · ≥21: 24% · ≥23: 15%",
+  "- tiros_visitante: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 26%",
+  "- tiros_puerta_local: media 6.1 · ≥4: 84% · ≥5: 71% · ≥6: 56% · ≥7: 40% · ≥8: 27% · ≥9: 17%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%",
+  "- corners_local: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 36% · ≥9: 26%",
+  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 52% · ≥5: 35% · ≥6: 22%",
+  "- corners_total: media 10.6 · ≥8: 79% · ≥9: 69% · ≥10: 59% · ≥11: 48% · ≥12: 38% · ≥13: 29%",
+  "- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 44% · ≥6: 27% · ≥7: 15%",
+  "- faltas_total: media 23.9 · ≥19: 85% · ≥21: 73% · ≥23: 59% · ≥25: 44% · ≥27: 30% · ≥29: 19%",
+  "- posesion_local: media 54.2 · ≥44: 90% · ≥49: 75% · ≥54: 53% · ≥59: 30% · ≥64: 13% · ≥69: 4%",
   "- ambos_marcan: 61%",
-  "- resultado: 1 55% · X 22% · 2 23%"
+  "- resultado: 1 58% · X 21% · 2 21%"
  ],
  "sanciones": {
   "Villarreal": {
    "sancionados": [],
    "apercibidos": [
+    {
+     "jugador": "Renato Veiga",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
     {
      "jugador": "Santi Comesaña",
      "amarillas": 4,
@@ -1055,6 +1060,11 @@
   "Rayo Vallecano": {
    "sancionados": [],
    "apercibidos": [
+    {
+     "jugador": "Pathé Ciss",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
     {
      "jugador": "Unai López",
      "amarillas": 4,
@@ -1081,60 +1091,62 @@
     ]
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "El Villarreal se agarra al efecto Costa",
+    "fecha": "2026-12-09",
+    "titular": "La calculadora de la Champions: se definen el top8 y los primeros cruces",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Mouriño: “Si ganamos el martes tenemos media clasificación”",
+    "fecha": "2026-12-09",
+    "titular": "Gerard se queda con el traje de “diez”",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "El Villarreal encadena cuatro victorias un año y medio después y enderaza su rumbo",
+    "fecha": "2026-12-08",
+    "titular": "Iñigo Pérez: “Algo de vida he perdido seguro”, tras el sufrimiento del Villarreal ante el Sabah",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "300 millones de diferencia entre el tercero de LaLiga y el siguiente",
+    "fecha": "2026-12-08",
+    "titular": "Ayoze se estrena a lo grande en Champions",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "Iñigo Pérez: “Hemos hecho el mejor partido de la temporada”",
+    "fecha": "2026-12-08",
+    "titular": "El cañonazo de Pape Gueye que rescató al Villarreal en Champions: \"Un gol bueno, la verdad”",
     "señales": []
    }
   ],
   "Rayo Vallecano": [
    {
-    "fecha": "2026-12-06",
-    "titular": "El nuevo descubrimiento del Rayo: \"Hay que tener mucha exigencia con él, merece la pena\"",
+    "fecha": "2026-12-09",
+    "titular": "Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic",
+    "señales": [
+     "regreso"
+    ]
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Terzic: \"La intensidad ha sido clave\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "El nuevo descubrimiento del Rayo: \"Hay que tener mucha exigencia con él, merece la pena tenerla\"",
+    "fecha": "2026-12-09",
+    "titular": "Beñat: \"Para el Athletic era una gozada venir aquí sin público\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "González Fuertes desvela que el Rayo-Levante se podría haber suspendido por la niebla: \"Cuando no se ve de una portería a otra...\"",
+    "fecha": "2026-12-09",
+    "titular": "El 1x1 del Athletic frente al Rayo Vallecano",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "Beñat San José: \"Da gusto ver a este equipo\"",
+    "fecha": "2026-12-09",
+    "titular": "Manotazo en el partido más largo del año",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "La 'Vida Pirata' volvió a sonar en Vallecas",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "De Frutos despeja balones en la niebla: \"Estoy centrado en ayudar al Rayo a ganar\"",
+    "fecha": "2026-12-09",
+    "titular": "Sancet: \"Ha sido brillante\"",
     "señales": []
    }
   ]
@@ -1149,7 +1161,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Villarreal\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,2 (bajo); tiros por partido 14,4 (alto); xG por partido 1,79 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,32 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,4 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 68 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (medio); córners a favor 6,3 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,0/17,2, empatando 16,0/9,9, perdiendo 13,5/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −3,5, encajados +1,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Rayo Vallecano\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 20,5 (alto); tiros por partido 15,7 (alto); xG por partido 1,58 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 53 % (muy bajo); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 46 % (muy alto)\n- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 81 % (alto); fueras de juego que provoca (línea alta) 1,6 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,1 (muy alto)\n- **Balón parado**: tiros a balón parado 2,5 (muy alto); xG a balón parado 0,34 (muy alto); tiros a balón parado que concede 1,7 (medio); córners a favor 5,3 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,4/13,7, empatando 13,9/13,2, perdiendo 15,8/15,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,4, encajados −3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,9, cuando lo habitual para el local es 5,5. Saca 6,3 por partido y el Rayo concede 6,2. (fuerza 0,63)\n### Guion\n- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,1 · Rayo Vallecano 11,8.\n- Marca primero el Villarreal (63 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero el Rayo empata o remonta en el 25 % de los casos. El Rayo aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Rayo (32 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 57 % de los casos. El Villarreal aprieta cuando pierde: un 13 % más de peligro.\n- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.\n- Qué vigilar: Córners del Villarreal: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Villarreal: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,5 · ≥1: 38 % · ≥2: 8 % · ≥3: 1 % | corners_local: media 6,9 · ≥4: 85 % · ≥6: 63 % · ≥8: 39 % | tiros_local: media 17,1 · ≥15: 64 % · ≥17: 50 % · ≥19: 38 % | xg_local: 1,87\n- Rayo Vallecano: tiros_cabeza_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 44 % · ≥2: 11 % · ≥3: 2 % | corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 11,8 · ≥9: 75 % · ≥11: 58 % · ≥13: 40 % | xg_visitante: 1,28\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Villarreal\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,2 (bajo); tiros por partido 14,4 (alto); xG por partido 1,80 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,32 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,4 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (medio); córners a favor 6,3 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,0/17,2, empatando 16,0/9,9, perdiendo 13,5/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −3,5, encajados +1,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Rayo Vallecano\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 20,5 (alto); tiros por partido 15,7 (alto); xG por partido 1,58 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 53 % (muy bajo); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 46 % (muy alto)\n- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 82 % (muy alto); fueras de juego que provoca (línea alta) 1,6 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)\n- **Transición defensa→ataque**: tiros al contraataque 1,1 (muy alto)\n- **Balón parado**: tiros a balón parado 2,5 (muy alto); xG a balón parado 0,34 (muy alto); tiros a balón parado que concede 1,7 (medio); córners a favor 5,3 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,4/13,7, empatando 13,9/13,2, perdiendo 15,8/15,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,4, encajados −3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Villarreal debería forzar más córners de lo normal: unos 6,8, cuando lo habitual para el local es 5,5. Saca 6,3 por partido y el Rayo concede 6,2. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Villarreal ~54 %; tiros esperados Villarreal 17,0 · Rayo Vallecano 11,6.\n- Marca primero el Villarreal (65 %): Lo normal es que lo cierre: el Villarreal gana 8 de cada 10 veces que se adelanta. El Rayo aprieta cuando pierde: un 26 % más de peligro.\n- Marca primero el Rayo (30 %): Ni con el gol a favor sería favorito: el Villarreal empata o remonta en el 60 % de los casos. El Villarreal aprieta cuando pierde: un 13 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n- Qué vigilar: Córners del Villarreal: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Villarreal: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,5 · ≥1: 38 % · ≥2: 8 % · ≥3: 1 % | corners_local: media 6,8 · ≥4: 84 % · ≥6: 61 % · ≥8: 38 % | tiros_local: media 17,0 · ≥15: 63 % · ≥17: 50 % · ≥19: 37 % | xg_local: 1,87\n- Rayo Vallecano: tiros_cabeza_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 20 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 44 % · ≥2: 11 % · ≥3: 2 % | corners_visitante: media 4,1 · ≥2: 87 % · ≥4: 55 % · ≥6: 25 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 39 % | xg_visitante: 1,28\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1157,8 +1169,58 @@
    "Rayo Vallecano": []
   },
   "prensa": {
-   "Villarreal": [],
-   "Rayo Vallecano": []
+   "Villarreal": [
+    {
+     "fecha": "2026-12-08T19:43",
+     "medio": "Mundo Deportivo",
+     "titular": "4-2: Trabajado triunfo del Villarreal ante un buen Sabah",
+     "enlace": "https://www.mundodeportivo.com/futbol/champions-league/20261208/1004260703/trabajado-triunfo-villarreal-buen-sabah.html"
+    }
+   ],
+   "Rayo Vallecano": [
+    {
+     "fecha": "2026-12-09T20:36",
+     "medio": "AS",
+     "titular": "Aprobados y suspensos del Athletic: con Sancet siempre hay partido",
+     "enlace": "https://as.com/futbol/aprobados-y-suspensos-del-athletic-con-sancet-siempre-hay-partido-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-09T11:16",
+     "medio": "Relevo",
+     "titular": "Vallecas vacío y 66 minutos por jugar: el Rayo-Athletic vuelve dos meses después",
+     "enlace": "https://www.relevo.com/futbol/vallecas-vacio-y-66-minutos-por-jugar-el-rayo-athletic-vuelve-dos-meses-despues.html"
+    },
+    {
+     "fecha": "2026-12-09T09:18",
+     "medio": "Mundo Deportivo",
+     "titular": "Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004260491/yuri-causa-baja-athletic-visitar-rayo-regresa-galarreta.html"
+    },
+    {
+     "fecha": "2026-12-09T09:16",
+     "medio": "AS",
+     "titular": "Sin Yuri Berchiche al vacío de Vallecas",
+     "enlace": "https://as.com/futbol/sin-yuri-berchiche-al-vacio-de-vallecas-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-09T09:15",
+     "medio": "Marca",
+     "titular": "El Athletic viaja a Vallecas sin Yuri",
+     "enlace": "https://www.marca.com/futbol/athletic/2026/12/09/athletic-viaja-vallecas-yuri.html"
+    },
+    {
+     "fecha": "2026-12-09T00:45",
+     "medio": "Marca",
+     "titular": "Rayo-Athletic | Un puente que vuelve en un salto a octubre: previa, análisis, pronóstico y predicción",
+     "enlace": "https://www.marca.com/futbol/primera-division/2026/12/09/rayo-athletic-puente-vuelve-salto-octubre-previa-analisis-pronostico-prediccion.html"
+    },
+    {
+     "fecha": "2026-12-08T13:07",
+     "medio": "Marca",
+     "titular": "Borja Vázquez llama a las puertas de Primera",
+     "enlace": "https://www.marca.com/futbol/rayo/2026/12/08/borja-vazquez-llama-puertas-primera.html"
+    }
+   ]
   }
  }
 }
