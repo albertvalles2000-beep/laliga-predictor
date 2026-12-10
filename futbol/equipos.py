@@ -733,14 +733,14 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
 .tz-sum b { font: 400 26px/1 var(--titular, "Anton", sans-serif); color: var(--navy); margin-right: 4px; }
 .tz-ley { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tz-ley i { width: 12px; height: 12px; display: inline-block; margin-left: 8px; }
-.tz-ley .rG { background: #2e7d4f; } .tz-ley .rE { background: #6f7c89; } .tz-ley .rP { background: #b3362b; } .tz-ley .pend { background: #fff; box-shadow: inset 0 0 0 1.5px #c4ced8; }
+.tz-ley .rG { background: #2e7d4f; } .tz-ley .rE { background: #5d6975; } .tz-ley .rP { background: #b3362b; } .tz-ley .pend { background: #fff; box-shadow: inset 0 0 0 1.5px #c4ced8; }
 .tz-row { display: grid; grid-template-columns: repeat(var(--n, 19), minmax(0, 1fr)); gap: 5px; }
 a.tz { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 7px 2px 6px; background: #fff; box-shadow: inset 0 0 0 1.5px #d5dde5;
   color: var(--navy); text-decoration: none; min-width: 0; transition: transform .15s ease, box-shadow .15s ease; }
 a.tz small { font: 700 10.5px var(--display); letter-spacing: .04em; color: var(--muted); }
 a.tz b { font: 400 16px/1 var(--titular, "Anton", sans-serif); color: var(--navy); white-space: nowrap; }
 a.tz em { display: block; line-height: 0; color: var(--muted); } a.tz em .ico { width: 11px; height: 11px; fill: currentColor; }
-a.tz.rG { background: #2e7d4f; } a.tz.rE { background: #6f7c89; } a.tz.rP { background: #b3362b; }
+a.tz.rG { background: #2e7d4f; } a.tz.rE { background: #5d6975; } a.tz.rP { background: #b3362b; }
 a.tz.rG, a.tz.rE, a.tz.rP { box-shadow: none; } a.tz.rG *, a.tz.rE *, a.tz.rP * { color: #fff; }
 a.tz.pend b { font: 700 12px/16px var(--display); color: var(--fg); }
 a.tz.nx { box-shadow: inset 0 0 0 3px #f0b23e; }
