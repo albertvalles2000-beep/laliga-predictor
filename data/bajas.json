@@ -77,8 +77,8 @@
     "pos": "DEF",
     "importancia": "titular",
     "desde": "2026-12-07",
-    "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
-    "motivo": "Sancionado por acumulación de amarillas y con una lesión muscular"
+    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
+    "motivo": "Rotura de fibras en los isquiotibiales del muslo derecho; fuera hasta 2027"
   },
   {
     "equipo": "Racing",
@@ -277,5 +277,59 @@
     "desde": "2026-12-10",
     "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html",
     "motivo": "Lesión de larga duración; sigue en recuperación"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Beñat Gerenabarrena",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004261067/terzic-tendra-baja-importante-visitar-riazor.html",
+    "motivo": "Sancionado por acumulación de amarillas"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Aliou Dieng",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/valencia/20261207/1004260369/valencia-confirma-lesion-dieng-contratiempo-mercado.html",
+    "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha; más de un mes fuera"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Carlos Dotor",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
+    "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Xavi Espart",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html",
+    "motivo": "Lesionado; el club no ha detallado la lesión"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Roony Bardghji",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html",
+    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha; operado en agosto"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Miguel Sierra",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
+    "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero"
   }
 ]
