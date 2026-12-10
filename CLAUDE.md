@@ -125,3 +125,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Partido de la jornada van **plegados** (E): una franja blanca con cuántas bajas hay (se despliegan con «Ver»), el
   último enfrentamiento con escudos y marcador y el titular con su medio. «Cómo llegan» va en formato A con las dos
   columnas alineadas fila a fila («que esté todo bien encuadrado»). Las historias de la previa llevan flechas a los lados.
+- Fichas (10/12/2026, por la noche): en el **mapa de tiros** (equipo y jugador, solo Primera, que es donde hay narración
+  jugada a jugada) cada gol enseña una tarjeta azul marino al pasar el ratón o tocarlo: minuto, quién marcó, rival, con
+  qué y cómo, y quién dio el pase. **«De dónde son»** va en fichas por jugador: un bloque por país (los de cuatro o más
+  jugadores, a lo ancho) con bandera, parte de los minutos en etiqueta ámbar y una ficha por jugador con su línea, sus
+  minutos y una barra; no vuelve el listado de nombres seguidos («es poco atractivo visualmente»).
