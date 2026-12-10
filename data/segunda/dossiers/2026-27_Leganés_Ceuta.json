@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.47578995376977445,
-   0.2653552297616733,
-   0.25885481646855213
+   0.4774146043709692,
+   0.2623914836647051,
+   0.2601939119643257
   ],
-  "mas_2_5": 0.45319069533539175,
-  "ambos_marcan": 0.5122686043416715,
+  "mas_2_5": 0.46499722772425384,
+  "ambos_marcan": 0.5213907552325164,
   "corners_esperados": [
-   4.9535596490110585,
-   5.239420385443541
+   4.998241745343335,
+   5.322682623372228
   ],
   "tarjetas_esperadas": [
-   3.0689834038385526,
-   3.1867134612156893
+   3.0128008904784984,
+   3.0434159553612328
   ],
-  "faltas_esperadas_total": 29.125600546124314,
+  "faltas_esperadas_total": 29.15510064340558,
   "tiros_esperados": [
-   12.767652190435737,
-   12.593411530376782
+   13.136460669089084,
+   12.469647280037831
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4827013223559339,
-   0.26038820427170806,
-   0.25691047337235823
+   0.4850609560202839,
+   0.2559120195020488,
+   0.25902702447766734
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    4.2
   ],
   "xg_5": [
-   1.7525,
-   1.4175
+   1.458,
+   1.294
   ],
   "xg_contra_5": [
-   1.24,
-   2.065
+   1.134,
+   1.9600000000000002
   ],
   "eficacia_10": [
    0.2972972972972973,
@@ -111,15 +111,15 @@
  },
  "motivacion": {
   "Leganés": {
-   "puntos_sobre_ascenso_directo": -18.0,
-   "puntos_sobre_playoff": -9.0,
-   "puntos_sobre_descenso": 4.0,
+   "puntos_sobre_ascenso_directo": -19.0,
+   "puntos_sobre_playoff": -10.0,
+   "puntos_sobre_descenso": 3.0,
    "jornadas_restantes": 25.0
   },
   "Ceuta": {
-   "puntos_sobre_ascenso_directo": -31.0,
-   "puntos_sobre_playoff": -22.0,
-   "puntos_sobre_descenso": -9.0,
+   "puntos_sobre_ascenso_directo": -32.0,
+   "puntos_sobre_playoff": -23.0,
+   "puntos_sobre_descenso": -10.0,
    "jornadas_restantes": 25.0
   }
  },
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 511.9116665415119,
  "clima": {
-  "temperatura": 10.8,
+  "temperatura": 12.4,
   "lluvia_mm": 0.0,
-  "viento_kmh": 2.4
+  "viento_kmh": 1.5
  },
  "estilo": {
   "Leganés": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.002,
-  "totalPasses": 298.229,
-  "pass_acc": 0.801,
+  "possessionPct": 49.012,
+  "totalPasses": 299.011,
+  "pass_acc": 0.802,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.678,
-  "totalClearance": 15.792,
+  "totalTackles": 11.636,
+  "totalClearance": 15.794,
   "interceptions": null,
-  "foulsCommitted": 13.579,
-  "wonCorners": 4.762,
-  "totalShots": 12.323,
-  "offsides": 1.461
+  "foulsCommitted": 13.567,
+  "wonCorners": 4.734,
+  "totalShots": 12.364,
+  "offsides": 1.445
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -282,7 +282,7 @@
     "yellowCards": 0.267,
     "totalShots": 0.397,
     "shotsOnTarget": 0.112,
-    "totalGoals": 0.019,
+    "totalGoals": 0.018,
     "goalAssists": 0.019
    },
    {
@@ -308,7 +308,7 @@
     "foulsCommitted": 1.503,
     "foulsSuffered": 1.871,
     "yellowCards": 0.279,
-    "totalShots": 2.459,
+    "totalShots": 2.46,
     "shotsOnTarget": 0.991,
     "totalGoals": 0.412,
     "goalAssists": 0.076
@@ -347,7 +347,7 @@
     "grupo": "MED",
     "banda": "R",
     "minutos_ponderados": 1139,
-    "foulsCommitted": 1.568,
+    "foulsCommitted": 1.569,
     "foulsSuffered": 1.357,
     "yellowCards": 0.323,
     "totalShots": 1.865,
@@ -409,7 +409,7 @@
     "foulsSuffered": 0.668,
     "yellowCards": 0.191,
     "totalShots": 0.885,
-    "shotsOnTarget": 0.214,
+    "shotsOnTarget": 0.215,
     "totalGoals": 0.083,
     "goalAssists": 0.022
    },
@@ -422,7 +422,7 @@
     "foulsCommitted": 1.743,
     "foulsSuffered": 1.886,
     "yellowCards": 0.291,
-    "totalShots": 1.091,
+    "totalShots": 1.092,
     "shotsOnTarget": 0.263,
     "totalGoals": 0.018,
     "goalAssists": 0.081
@@ -625,7 +625,7 @@
      "foulsCommitted": 1.743,
      "foulsSuffered": 1.886,
      "yellowCards": 0.291,
-     "totalShots": 1.091,
+     "totalShots": 1.092,
      "shotsOnTarget": 0.263,
      "totalGoals": 0.018,
      "goalAssists": 0.081
@@ -652,7 +652,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1139,
-     "foulsCommitted": 1.568,
+     "foulsCommitted": 1.569,
      "foulsSuffered": 1.357,
      "yellowCards": 0.323,
      "totalShots": 1.865,
@@ -741,7 +741,7 @@
      "goalAssists": 0.099
     }
    ],
-   "intensidad_faltas": 7.766,
+   "intensidad_faltas": 7.767,
    "riesgo_tarjeta": 1.359
   },
   {
@@ -754,7 +754,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1139,
-     "foulsCommitted": 1.568,
+     "foulsCommitted": 1.569,
      "foulsSuffered": 1.357,
      "yellowCards": 0.323,
      "totalShots": 1.865,
@@ -773,7 +773,7 @@
      "foulsCommitted": 1.743,
      "foulsSuffered": 1.886,
      "yellowCards": 0.291,
-     "totalShots": 1.091,
+     "totalShots": 1.092,
      "shotsOnTarget": 0.263,
      "totalGoals": 0.018,
      "goalAssists": 0.081
@@ -809,7 +809,7 @@
      "foulsCommitted": 1.503,
      "foulsSuffered": 1.871,
      "yellowCards": 0.279,
-     "totalShots": 2.459,
+     "totalShots": 2.46,
      "shotsOnTarget": 0.991,
      "totalGoals": 0.412,
      "goalAssists": 0.076
@@ -834,7 +834,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1139,
-     "foulsCommitted": 1.568,
+     "foulsCommitted": 1.569,
      "foulsSuffered": 1.357,
      "yellowCards": 0.323,
      "totalShots": 1.865,
@@ -908,7 +908,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1139,
-     "foulsCommitted": 1.568,
+     "foulsCommitted": 1.569,
      "foulsSuffered": 1.357,
      "yellowCards": 0.323,
      "totalShots": 1.865,
@@ -1017,7 +1017,7 @@
      "foulsCommitted": 1.743,
      "foulsSuffered": 1.886,
      "yellowCards": 0.291,
-     "totalShots": 1.091,
+     "totalShots": 1.092,
      "shotsOnTarget": 0.263,
      "totalGoals": 0.018,
      "goalAssists": 0.081
@@ -1040,24 +1040,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 40% · ≥16: 24% · ≥18: 13%",
-  "- tiros_visitante: media 12.6 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 39% · ≥16: 23% · ≥18: 13%",
-  "- tiros_puerta_local: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%",
-  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 78% · ≥4: 59% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
-  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%",
-  "- corners_visitante: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 18%",
-  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 67% · ≥10: 55% · ≥11: 44% · ≥12: 33% · ≥13: 24%",
-  "- tarjetas_local: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 39% · ≥5: 22% · ≥6: 10%",
-  "- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 59% · ≥7: 43% · ≥8: 29% · ≥9: 18%",
-  "- faltas_total: media 29.1 · ≥25: 80% · ≥27: 68% · ≥29: 53% · ≥31: 39% · ≥33: 26% · ≥35: 16%",
-  "- posesion_local: media 52.7 · ≥42: 93% · ≥47: 79% · ≥52: 56% · ≥57: 31% · ≥62: 12% · ≥67: 4%",
-  "- ambos_marcan: 51%",
-  "- resultado: 1 48% · X 27% · 2 26%"
+  "- goles_local: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%",
+  "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%",
+  "- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 30% · ≥7: 17%",
+  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 54% · ≥5: 35% · ≥6: 20%",
+  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 38% · ≥7: 25%",
+  "- corners_visitante: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 30% · ≥8: 19%",
+  "- corners_total: media 10.3 · ≥8: 78% · ≥9: 68% · ≥10: 57% · ≥11: 45% · ≥12: 35% · ≥13: 25%",
+  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
+  "- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
+  "- faltas_total: media 29.2 · ≥25: 80% · ≥27: 68% · ≥29: 54% · ≥31: 39% · ≥33: 26% · ≥35: 16%",
+  "- posesion_local: media 53.2 · ≥43: 92% · ≥48: 77% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 48% · X 26% · 2 26%"
  ],
  "sanciones": {
   "Leganés": {
@@ -1074,6 +1074,16 @@
      "jugador": "Miguel Atienza",
      "amarillas": 4,
      "titularidades": 1.0
+    },
+    {
+     "jugador": "Álvaro Morata",
+     "amarillas": 4,
+     "titularidades": 0.8
+    },
+    {
+     "jugador": "Álex Millán",
+     "amarillas": 4,
+     "titularidades": 0.7
     }
    ]
   },
@@ -1081,9 +1091,19 @@
    "sancionados": [],
    "apercibidos": [
     {
+     "jugador": "Kuki Zalazar",
+     "amarillas": 4,
+     "titularidades": 1.0
+    },
+    {
      "jugador": "Carlos Hernández",
      "amarillas": 4,
      "titularidades": 0.9
+    },
+    {
+     "jugador": "Alejandro Camacho",
+     "amarillas": 4,
+     "titularidades": 0.3
     }
    ]
   }
@@ -1096,6 +1116,26 @@
  "noticias": {
   "Leganés": [
    {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés quiere llenar Butarque por Ceuta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés, líder del ‘exilio’",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-09",
+    "titular": "Blue Crow, exdueño del Leganés, amenazado con el descenso del Le Havre",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-05",
     "titular": "2-0: El Sanse sale del descenso con una muy sólida y necesaria victoria sobre el Leganés",
     "señales": []
@@ -1103,21 +1143,6 @@
    {
     "fecha": "2026-12-05",
     "titular": "El Sanse vuelve a sonreír en Zubieta y mete en apuros al Leganés",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "El Sanse busca la reacción ante un Leganés ‘tocado’",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Ojalá más jugadores como Álvaro Morata: el último detalle que nadie conocía",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-02",
-    "titular": "Otra noche histórica de Copa para el Mirandés",
     "señales": []
    }
   ],
@@ -1130,23 +1155,28 @@
     ]
    },
    {
+    "fecha": "2026-12-09",
+    "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-08",
+    "titular": "El Ceuta busca otro Rodri Ríos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "El Ceuta retrasa su milagro",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-07",
+    "titular": "Cuatro migrantes localizados en el autobús del Albacete durante el regreso desde Ceuta",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-06",
     "titular": "Aprobados y suspensos del Ceuta: Marino Illescas, luz entre las sombras",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "El Ceuta se queda con la miel en los labios en el Alfonso Murube",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "El Albacete suma, el Ceuta resta",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "El Ceuta se fija en el Albacete para creer en el milagro",
     "señales": []
    }
   ]
@@ -1154,7 +1184,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 11,0 (bajo)\n- **Defensa organizada**: tiros que concede 16,8 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 81 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Ceuta (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 12,9 · Ceuta 13,9.\n- Marca primero el Leganés (58 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (50 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %\n- Ceuta: corners_visitante: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_visitante: media 13,9 · ≥11: 73 % · ≥13: 57 % · ≥15: 42 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Leganés\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 82 % (medio); tiros por partido 11,0 (bajo)\n- **Defensa organizada**: tiros que concede 16,8 (muy alto)\n- **Balón parado**: córners a favor 4,1 (bajo)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 81 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Leganés ni de Ceuta (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,1 · Ceuta 13,8.\n- Marca primero el Leganés (58 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,1 · ≥11: 68 % · ≥13: 51 % · ≥15: 36 %\n- Ceuta: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,8 · ≥11: 72 % · ≥13: 57 % · ≥15: 41 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1173,7 +1203,14 @@
   },
   "prensa": {
    "Leganés": [],
-   "Ceuta": []
+   "Ceuta": [
+    {
+     "fecha": "2026-12-09T09:49",
+     "medio": "Mundo Deportivo",
+     "titular": "Luhay Hamido podrá seguir ocupando su localidad pese a la durísima sanción que le impusieron",
+     "enlace": "https://www.mundodeportivo.com/futbol/ceuta/20261209/1004260876/luhay-hamido-podra-seguir-ocupando-localidad-pese-durisima-sancion-le-impusieron.html"
+    }
+   ]
   }
  }
 }
