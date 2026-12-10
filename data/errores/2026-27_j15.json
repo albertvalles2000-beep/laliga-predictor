@@ -1,0 +1,246 @@
+{
+ "jornada": 15,
+ "temporada": "2026-27",
+ "partidos": 10,
+ "con_prediccion_real": 10,
+ "resultado": {
+  "favorito_gana": 5,
+  "esperado_fav": 5.695950925400934,
+  "sorpresas": [
+   {
+    "partido": "Athletic Club - Real Madrid",
+    "marcador": "1-1",
+    "p": 0.14509608020651063
+   },
+   {
+    "partido": "Atlético de Madrid - Real Betis",
+    "marcador": "5-6",
+    "p": 0.21446931763027055
+   },
+   {
+    "partido": "Racing - Deportivo",
+    "marcador": "1-2",
+    "p": 0.23891866216518648
+   }
+  ]
+ },
+ "fallos_grandes": [
+  {
+   "partido": "Atlético de Madrid - Real Betis",
+   "stat": "Goles visitante",
+   "esperado": 1.0,
+   "real": 6.0,
+   "z": 4.9
+  },
+  {
+   "partido": "Osasuna - Elche",
+   "stat": "Córners visitante",
+   "esperado": 3.8,
+   "real": 11.0,
+   "z": 3.3
+  },
+  {
+   "partido": "Sevilla - Málaga",
+   "stat": "Goles local",
+   "esperado": 2.0,
+   "real": 6.0,
+   "z": 2.8
+  },
+  {
+   "partido": "Racing - Deportivo",
+   "stat": "Córners visitante",
+   "esperado": 4.6,
+   "real": 11.0,
+   "z": 2.6
+  },
+  {
+   "partido": "Getafe - Valencia",
+   "stat": "Goles visitante",
+   "esperado": 0.8,
+   "real": 3.0,
+   "z": 2.4
+  },
+  {
+   "partido": "Atlético de Madrid - Real Betis",
+   "stat": "Goles local",
+   "esperado": 1.8,
+   "real": 5.0,
+   "z": 2.3
+  },
+  {
+   "partido": "Atlético de Madrid - Real Betis",
+   "stat": "Tiros a puerta visitante",
+   "esperado": 4.3,
+   "real": 9.0,
+   "z": 2.2
+  },
+  {
+   "partido": "Athletic Club - Real Madrid",
+   "stat": "Faltas totales",
+   "esperado": 23.7,
+   "real": 35.0,
+   "z": 2.1
+  },
+  {
+   "partido": "Athletic Club - Real Madrid",
+   "stat": "Tarjetas local",
+   "esperado": 2.6,
+   "real": 6.0,
+   "z": 2.1
+  },
+  {
+   "partido": "Barcelona - Celta de Vigo",
+   "stat": "Tarjetas visitante",
+   "esperado": 2.0,
+   "real": 5.0,
+   "z": 2.1
+  }
+ ],
+ "fallos_grandes_esperados": 5.0,
+ "fallos_grandes_n": 10,
+ "sesgos": [
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": 0.6635848543434917,
+   "temporada": 0.22333648292748995,
+   "n": 152,
+   "t": 2.335916276714038,
+   "rel": 0.18444237379351525,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": 1.5746857710657345,
+   "temporada": 0.8370817947155339,
+   "n": 152,
+   "t": 2.181940935101517,
+   "rel": 0.05776218323708167,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": 0.12013843692405501,
+   "temporada": 0.6615704431670448,
+   "n": 152,
+   "t": 1.625616266064568,
+   "rel": 0.05831378997398254,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": 0.29251277134789283,
+   "temporada": 0.26274385428002217,
+   "n": 152,
+   "t": 1.3842789950948373,
+   "rel": 0.06666589363814829,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": -0.23941635670407352,
+   "temporada": -0.15072242685672524,
+   "n": 152,
+   "t": -1.3270932476875534,
+   "rel": -0.05983082269190178,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": 0.4164380294101215,
+   "temporada": 0.2070714346164431,
+   "n": 152,
+   "t": 1.1344890261174942,
+   "rel": 0.041223080070155425,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": 0.018158440309246182,
+   "temporada": 0.13035222184687456,
+   "n": 152,
+   "t": 1.0998753737338125,
+   "rel": 0.05773403061744684,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": 0.9297694076664239,
+   "temporada": -0.44848668859939506,
+   "n": 152,
+   "t": -1.0563748599497864,
+   "rel": -0.017849422016717423,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": 1.3929280515130942,
+   "temporada": 0.2153588202000767,
+   "n": 152,
+   "t": 1.0094586682970006,
+   "rel": 0.05057359418547807,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": 0.3521471348852791,
+   "temporada": -0.11001989165907484,
+   "n": 152,
+   "t": -0.48524647292943174,
+   "rel": -0.019542565844671945,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": 0.8695870813819514,
+   "temporada": 0.025909196456564754,
+   "n": 152,
+   "t": 0.2414161584411516,
+   "rel": 0.016269389992985633,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {
+  "n": 65,
+  "aciertos": 51,
+  "esperado": 44.480000000000004,
+  "falladas_confianza_alta": [
+   {
+    "partido": "Osasuna - Elche",
+    "tesis": "Osasuna tendrá al menos un remate a balón parado",
+    "confianza": 0.76,
+    "real": 0.0
+   }
+  ]
+ },
+ "conclusiones": [
+  "Favorito: ganó 5 de 10 (lo esperable era 5.7).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 10, frente a 5.0 esperables por azar.",
+  "A vigilar: goles visitante +0.22 por partido (+18%, t = 2.3, 152 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "A vigilar: tiros local +0.84 por partido (+6%, t = 2.2, 152 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, goles visitante (+0.22 por partido, t = 2.3, 152 partidos).",
+  "Tesis: 51 de 65 (esperado 44.5); 1 falladas con confianza ≥ 75 %."
+ ],
+ "creado": "2026-12-10T10:51:06.689287+00:00"
+}

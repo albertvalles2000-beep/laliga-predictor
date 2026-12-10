@@ -79,6 +79,20 @@ def records(matches: pd.DataFrame | None = None, kind: str = "live") -> pd.DataF
     return pd.DataFrame(rows)
 
 
+def _ultima_jornada(R: pd.DataFrame) -> int:
+    """La última jornada de verdad: entre las que tienen al menos la mitad de sus partidos jugados, la de fecha mediana
+    más reciente. No vale la jornada de número más alto: Real Sociedad-Real Madrid (J23) se adelantó al 6/12/2026 por
+    la Supercopa y la revisión del lunes 7/12 salió con dos partidos en vez de la J15. Tampoco la de la fecha máxima: el
+    Rayo-Athletic de la J8 se terminó el 9/12."""
+    u = R.drop_duplicates("match_id").dropna(subset=["jornada"]).copy()
+    if u.empty:
+        return int(R.jornada.max())
+    u["fecha"] = pd.to_datetime(u.fecha, errors="coerce")
+    g = u.groupby("jornada").agg(n=("match_id", "size"), f=("fecha", "median"))
+    g = g[g.n >= max(3, g.n.max() / 2)]
+    return int(g.f.idxmax()) if not g.empty else int(R.jornada.max())
+
+
 def review(matches: pd.DataFrame | None = None, jornada: int | None = None) -> dict:
     matches = db.load_matches() if matches is None else matches
     R = records(matches)
@@ -87,7 +101,7 @@ def review(matches: pd.DataFrame | None = None, jornada: int | None = None) -> d
     R["jornada"] = pd.to_numeric(R.jornada, errors="coerce")
     season = matches[matches.played].season.max()
     R = R[R.match_id.str.startswith(season)]
-    jornada = int(R.jornada.max()) if jornada is None else jornada
+    jornada = _ultima_jornada(R) if jornada is None else jornada
     # sesgo de temporada: predicciones reales previas al partido y, donde no las hay, el backtest
     # (también fuera de muestra: cada partido se predijo solo con lo anterior)
     B = records(matches, "backtest")
@@ -171,6 +185,7 @@ def conclusions(o: dict) -> list[str]:
 def save(o: dict) -> str:
     OUT.mkdir(parents=True, exist_ok=True)
     p = OUT / f"{o['temporada']}_j{o['jornada']:02d}.json"
+    o = {**o, "creado": pd.Timestamp.now(tz="UTC").isoformat()}
     p.write_text(json.dumps(o, ensure_ascii=False, indent=1, default=str))
     return str(p)
 
@@ -178,8 +193,10 @@ def save(o: dict) -> str:
 def latest() -> dict | None:
     if not OUT.exists():
         return None
-    fs = sorted(OUT.glob("*.json"))
-    return json.loads(fs[-1].read_text()) if fs else None
+    # la guardada más reciente; por nombre «j9» iría detrás de «j14» y la J23 adelantada, detrás de la J15
+    os_ = [json.loads(f.read_text()) for f in OUT.glob("*.json")]
+    os_.sort(key=lambda o: (str(o.get("temporada", "")), str(o.get("creado", "")), int(o.get("jornada") or 0)))
+    return os_[-1] if os_ else None
 
 
 def to_markdown(o: dict) -> str:
