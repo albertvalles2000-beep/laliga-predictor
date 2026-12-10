@@ -45,15 +45,6 @@
     "motivo": "Sancionado por acumulación de amarillas"
   },
   {
-    "equipo": "Girona",
-    "jugador": "Oleksandr Pishchur",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.infobae.com/espana/agencias/2026/12/01/cinco-jugadores-de-laliga-ea-sports-sancionados-con-un-partido/",
-    "motivo": "Sancionado dos partidos"
-  },
-  {
     "equipo": "Real Oviedo",
     "jugador": "Dani Calvo",
     "pos": "DEF",
@@ -61,5 +52,32 @@
     "desde": "2026-12-07",
     "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
     "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
+  },
+  {
+    "equipo": "Girona",
+    "jugador": "Donny van de Beek",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-10",
+    "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
+    "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas"
+  },
+  {
+    "equipo": "Tenerife",
+    "jugador": "David Rodríguez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/",
+    "motivo": "Sancionado por acumulación de amarillas"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Aboubaka Soumahoro",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-10",
+    "fuente": "https://as.com/futbol/segunda/el-andorra-sale-del-descenso-gracias-a-hugo-lopez-y-a-soumahoro-f202612-n/",
+    "motivo": "Sancionado por roja directa"
   }
 ]
