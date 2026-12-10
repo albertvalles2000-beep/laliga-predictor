@@ -320,29 +320,37 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             grupos += f"<h4 class='an-h pl-gh'>{e(NOMG.get(gname, 'Otros'))}</h4><div class='pj-grid'>{cards}</div>"
         out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}"
                           f"<p class='note'>Los que han jugado con el equipo esta temporada en liga, de más a menos minutos. Pulsa un nombre para ver su ficha.</p>")); n += 1
-    # 3 · sus partidos
-    rows = ""
-    m_ = m.sort_values("date")   # toda la temporada: jugados y por jugar
+    # 3 · sus partidos: la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
+    # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
+    m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
+    cas, pts_, jug_, nx_ = "", 0, 0, False
     for r in m_.itertuples():
         home = r.home == team
         riv = r.away if home else r.home
+        md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
+        donde = "en casa" if home else "fuera"
         if r.played:
             gf_, ga_ = (r.fthg, r.ftag) if home else (r.ftag, r.fthg)
             k = "G" if gf_ > ga_ else ("E" if gf_ == ga_ else "P")
-            res = f"<span class='rs rs-{k}'>{ {'G': 'Victoria', 'E': 'Empate', 'P': 'Derrota'}[k] }</span><b class='rs-m'>{int(gf_)}-{int(ga_)}</b>"
+            pts_ += {"G": 3, "E": 1, "P": 0}[k]; jug_ += 1
             hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
+            pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
+            cls, txt = f"tz r{k}", f"{int(gf_)}-{int(ga_)}"
+            tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra el' if home else 'en el campo del'} {riv} ({pd.Timestamp(r.date):%d/%m})"
         else:
-            res = "<span class='rs rs-n'>Por jugar</span>"
             hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
-        md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
-        cell = f"<a class='rv' href='{hr}'>{crests.img(riv, 18)}<span>{e(riv)}</span></a>"
-        k_ = "n" if not r.played else k
-        rows += (f"<tr class='mr-{k_}'><td class='l'>{md}</td><td class='l'>{pd.Timestamp(r.date):%d/%m}</td>"
-                 f"<td class='l tm-v' title='{'En casa' if home else 'Fuera'}'>{R.ICO_CASA if home else R.ICO_AVION}<span>{'Casa' if home else 'Fuera'}</span></td>"
-                 f"<td class='l tm-r'>{cell}</td><td class='tm-res'>{res}</td></tr>")
-    if rows:
-        out.append(R._cap(n, "Sus partidos", f"<div class='tbl-wrap'><table class='tm-t tm-p'><thead><tr><th class='l'>J</th><th class='l'>Fecha</th>"
-                          f"<th class='l'></th><th class='l'>Rival</th><th>Resultado</th></tr></thead><tbody>{rows}</tbody></table></div>")); n += 1
+            cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
+            tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
+            nx_ = True
+        cas += (f"<a class='{cls}' href='{hr}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{crests.img(riv, 26)}"
+                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em></a>")
+    if cas:
+        quedan = len(m_) - jug_
+        cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
+               f"<span><b>{quedan}</b> por jugar</span><span class='tz-ley'><i class='rG'></i>Victoria <i class='rE'></i>Empate "
+               f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
+        out.append(R._cap(n, "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
+                          "<p class='note'>Una casilla por jornada, con el marcador del equipo primero. Pulsa una para abrir el partido.</p>")); n += 1
     # 4 · en casa y fuera
     def split(side):
         x = pl[(pl.home == team)] if side == "home" else pl[(pl.away == team)]
@@ -720,4 +728,25 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
   .w-l { display: none; } .w-s { display: inline; } .tm-js td, .tm-js th, .tm-ju td, .tm-ju th { padding: 7px 4px; font-size: 13px; } .tm-js th, .tm-ju th { font-size: 9.5px; letter-spacing: 0; }
   .tm-ju td { white-space: normal; } .tm-ju td.tm-r { white-space: nowrap; }
   .tm-js th:nth-child(3), .tm-js td:nth-child(3), .tm-js th:nth-child(5), .tm-js td:nth-child(5), .tm-js th:nth-child(9), .tm-js td:nth-child(9) { display: none; } .pj-grid { grid-template-columns: 1fr; } .tp-grid { grid-template-columns: 1fr; } }
+/* «Sus partidos»: la tira de la temporada (9/12/2026) */
+.tz-sum { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; margin-bottom: 14px; font-size: 13.5px; color: var(--muted); }
+.tz-sum b { font: 400 26px/1 var(--titular, "Anton", sans-serif); color: var(--navy); margin-right: 4px; }
+.tz-ley { margin-left: auto; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tz-ley i { width: 12px; height: 12px; display: inline-block; margin-left: 8px; }
+.tz-ley .rG { background: #2e7d4f; } .tz-ley .rE { background: #6f7c89; } .tz-ley .rP { background: #b3362b; } .tz-ley .pend { background: #fff; box-shadow: inset 0 0 0 1.5px #c4ced8; }
+.tz-row { display: grid; grid-template-columns: repeat(var(--n, 19), minmax(0, 1fr)); gap: 5px; }
+a.tz { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 7px 2px 6px; background: #fff; box-shadow: inset 0 0 0 1.5px #d5dde5;
+  color: var(--navy); text-decoration: none; min-width: 0; transition: transform .15s ease, box-shadow .15s ease; }
+a.tz small { font: 700 10.5px var(--display); letter-spacing: .04em; color: var(--muted); }
+a.tz b { font: 400 16px/1 var(--titular, "Anton", sans-serif); color: var(--navy); white-space: nowrap; }
+a.tz em { display: block; line-height: 0; color: var(--muted); } a.tz em .ico { width: 11px; height: 11px; fill: currentColor; }
+a.tz.rG { background: #2e7d4f; } a.tz.rE { background: #6f7c89; } a.tz.rP { background: #b3362b; }
+a.tz.rG, a.tz.rE, a.tz.rP { box-shadow: none; } a.tz.rG *, a.tz.rE *, a.tz.rP * { color: #fff; }
+a.tz.pend b { font: 700 12px/16px var(--display); color: var(--fg); }
+a.tz.nx { box-shadow: inset 0 0 0 3px #f0b23e; }
+a.tz:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px rgba(18,38,58,.6); } a.tz.nx:hover { box-shadow: inset 0 0 0 3px #f0b23e, 0 8px 16px -10px rgba(18,38,58,.6); }
+@media (max-width: 960px) { .tz-row { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) { .tz-row.mv-on > a.tz { animation-name: tz-pop; animation-duration: .4s; animation-delay: calc(var(--i, 0) * 25ms); } }
+@keyframes tz-pop { from { opacity: 0; transform: translateY(10px) scale(.8); } }
 """

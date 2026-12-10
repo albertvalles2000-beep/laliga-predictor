@@ -99,3 +99,9 @@ Las reglas de trabajo están en las skills del proyecto (`.claude/skills/<nombre
   y el último partido de cada racha (el que queda junto al escudo) va resaltado. «Cómo funciona» de la Portada, en
   tarjetas con dibujo de pizarra (C), y el segundo paso no dice «como mucho dos». «Estás viendo» son tres pestañas
   grandes con lo que trae cada liga (B), la elegida en azul; al quedarse fijas al bajar se encogen.
+- Bocetos del repaso (9/12/2026, todo en A): «Sus partidos» de la ficha de equipo es la **tira de la temporada** (una
+  casilla por jornada con el color del resultado y el próximo partido en ámbar, en dos filas); «Goles y forma» de
+  Temporada lleva **el primero en grande** (escudo y cifra) y el resto debajo; «Cómo puede acabar la liga» son **barras de
+  puntos** (lo que tiene en oscuro, lo que sumaría rayado) con etiquetas solo de lo que se juega; «Pichichi» y
+  «Asistencias» llevan **el líder en grande** en bloque azul; «Claves en números» de la ficha, **anillos** para los
+  porcentajes y los goles esperados en barras con el color de cada club.
