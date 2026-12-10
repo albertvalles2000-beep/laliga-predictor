@@ -21,6 +21,8 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.stats import nbinom, poisson
 
+from . import config
+
 HALF_MAX = 8          # goles máximos por equipo y mitad en la rejilla
 PAIR_MAX = {"corners": 24, "cards": 12, "sot": 22, "shots": 45, "offsides": 15, "saves": 16}
 POSS_MAX = 100        # posesión del local en % (entero)
@@ -265,7 +267,7 @@ def _normal_pmf(mu: float, sd: float, kmax: int) -> np.ndarray:
     return p / p.sum()
 
 
-def first_goal_grid(lh: float, la: float, fh: float, fa: float) -> np.ndarray:
+def first_goal_grid(lh: float, la: float, fh: float, fa: float, th: float = 0.0) -> np.ndarray:
     """P(quién marca primero, en qué tramo): procesos de Poisson por equipo con intensidad distinta en cada
     mitad (la misma hipótesis que la rejilla de goles por mitades). Fila 0 = sin goles."""
     P = np.zeros((3, len(FG_BUCKETS)))
@@ -281,15 +283,78 @@ def first_goal_grid(lh: float, la: float, fh: float, fa: float) -> np.ndarray:
         S *= np.exp(-tot * d)
         t0 = t1
     P[0, 0] = S
+    if th:   # con más empates, más 0-0: el «sin goles» sale de la misma rejilla y el resto se reparte en proporción
+        p00 = float(rejilla(lh, la, th)[0, 0])
+        if S < 1:
+            P[1:] *= (1 - p00) / (1 - S)
+        P[0, 0] = p00
     return P
 
 
-def goals_grid(lh: float, la: float, fh: float, fa: float) -> np.ndarray:
+def goals_grid(lh: float, la: float, fh: float, fa: float, th: float = 0.0) -> np.ndarray:
+    """Rejilla de marcadores por mitades. `th`: los marcadores finales de empate × (1 + th) (ver fit_rejilla)."""
     k = np.arange(HALF_MAX + 1)
     ph1, pa1 = poisson.pmf(k, lh * fh), poisson.pmf(k, la * fa)
     ph2, pa2 = poisson.pmf(k, lh * (1 - fh)), poisson.pmf(k, la * (1 - fa))
     P = np.einsum("i,j,k,l->ijkl", ph1, pa1, ph2, pa2)
+    if th:
+        h1, a1, h2, a2 = np.indices(P.shape)
+        P = P * (1 + th * (h1 + h2 == a1 + a2))
     return P / P.sum()
+
+
+# Empate en la rejilla (motor14, 10/12/2026; adoptado solo en Primera, aprobado por el usuario). Con dos λ de Poisson
+# independientes y tres objetivos (local, visitante y más de 2,5) la rejilla no reproduce el 1X2 que se le pide (las
+# cuotas, porque el peso del modelo frente al mercado sale 0,00-0,10 en todo el backtest): se come 1,5 puntos de empate
+# (24,5 % frente al 26,0 % de Bet365, todas las temporadas). Un tercer parámetro por partido, th (marcadores de empate
+# × (1 + th), th medio 0,10), resuelto para dar exactamente los tres objetivos; nada ajustado con resultados.
+# Prueba (backtest, sin tocar el total de goles): log-loss del 1X2 −0,0008 (2022-24) y −0,0012 (2024-26), −0,0052 en
+# 2026-27; marcador exacto −0,0004 y −0,0008; ambos marcan calibrado −0,0010 y −0,0006. En Segunda no pasa (ambos
+# marcan calibrado +0,0016 y +0,0034): allí la rejilla sigue como estaba.
+EMPATE_REJILLA = not config.SEGUNDA
+_KR = np.arange(13)
+_HR, _AR = np.indices((13, 13))
+
+
+def rejilla(lh: float, la: float, th: float = 0.0) -> np.ndarray:
+    """Marcador final (13 × 13): Poisson independientes con los empates × (1 + th)."""
+    P = np.outer(poisson.pmf(_KR, lh), poisson.pmf(_KR, la))
+    if th:
+        P = P * (1 + th * (_HR == _AR))
+    return P / P.sum()
+
+
+def fit_rejilla(p_home: float, p_away: float, p_over25: float, lam0: tuple[float, float]) -> tuple[float, float, float]:
+    """λ local, λ visitante y th de empate que reproducen 1X2 y +2,5 (th = 0 en Segunda: ver EMPATE_REJILLA)."""
+    lh, la = fit_lambdas(p_home, p_away, p_over25, lam0)
+    if not EMPATE_REJILLA or not all(v == v for v in (p_home, p_away, p_over25)):
+        return lh, la, 0.0
+    win, loss, over = _HR > _AR, _HR < _AR, _HR + _AR > 2.5
+
+    def loss_fn(x):
+        P = rejilla(np.exp(x[0]), np.exp(x[1]), 0.9 * np.tanh(x[2]))
+        return (P[win].sum() - p_home) ** 2 + (P[loss].sum() - p_away) ** 2 + (P[over].sum() - p_over25) ** 2
+
+    res = minimize(loss_fn, [np.log(lh), np.log(la), 0.1], method="Nelder-Mead",
+                   options={"xatol": 1e-6, "fatol": 1e-12, "maxiter": 3000})
+    return float(np.exp(res.x[0])), float(np.exp(res.x[1])), float(0.9 * np.tanh(res.x[2]))
+
+
+def params_de_probs(p_h0: float, p_a0: float, p_x: float | None = None) -> tuple[float, float, float]:
+    """λ local, λ visitante y th a partir de lo que guarda el catálogo: P(el local no marca), P(el visitante no marca)
+    y P(empate) en crudo. Sin th (Segunda, o sin empate guardado), λ = −ln P(no marca)."""
+    lh0, la0 = -np.log(max(p_h0, 1e-9)), -np.log(max(p_a0, 1e-9))
+    if not EMPATE_REJILLA or p_x is None or p_x != p_x:
+        return float(lh0), float(la0), 0.0
+    diag = _HR == _AR
+
+    def loss_fn(x):
+        P = rejilla(np.exp(x[0]), np.exp(x[1]), 0.9 * np.tanh(x[2]))
+        return (P[0].sum() - p_h0) ** 2 + (P[:, 0].sum() - p_a0) ** 2 + (P[diag].sum() - p_x) ** 2
+
+    res = minimize(loss_fn, [np.log(max(lh0, 1e-3)), np.log(max(la0, 1e-3)), 0.1], method="Nelder-Mead",
+                   options={"xatol": 1e-6, "fatol": 1e-12, "maxiter": 3000})
+    return float(np.exp(res.x[0])), float(np.exp(res.x[1])), float(0.9 * np.tanh(res.x[2]))
 
 
 def fit_lambdas(p_home: float, p_away: float, p_over25: float, lam0: tuple[float, float]) -> tuple[float, float]:
@@ -308,15 +373,15 @@ def fit_lambdas(p_home: float, p_away: float, p_over25: float, lam0: tuple[float
     return tuple(np.exp(res.x))
 
 
-def match_catalog(lh: float, la: float, fh: float, fa: float, stats: dict) -> list[tuple[str, str, float]]:
-    """Probabilidad de cada selección del catálogo. `stats`: {nombre: (media, alpha)}."""
-    grids = {"goals": goals_grid(lh, la, fh, fa)}
+def match_catalog(lh: float, la: float, fh: float, fa: float, stats: dict, th: float = 0.0) -> list[tuple[str, str, float]]:
+    """Probabilidad de cada selección del catálogo. `stats`: {nombre: (media, alpha)}; `th`: empates (fit_rejilla)."""
+    grids = {"goals": goals_grid(lh, la, fh, fa, th)}
     pairs = {"corners": ("hc", "ac"), "cards": ("hcards", "acards"), "sot": ("hst", "ast"), "shots": ("hs", "as"),
              "offsides": ("hoff", "aoff"), "saves": ("hsav", "asav")}
     if "hposs" in stats:
         grids["poss"] = _normal_pmf(*stats["hposs"], POSS_MAX)
     if lh == lh and la == la:
-        grids["first"] = first_goal_grid(lh, la, fh, fa)
+        grids["first"] = first_goal_grid(lh, la, fh, fa, th)
     for g, (kh, ka) in pairs.items():
         if kh in stats and ka in stats:
             grids[g] = np.outer(_nb_pmf(*stats[kh], PAIR_MAX[g]), _nb_pmf(*stats[ka], PAIR_MAX[g]))

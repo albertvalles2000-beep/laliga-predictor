@@ -186,8 +186,8 @@
   "modelo|rejilla-empate-por-partido": {
    "primera_vez": "2026-12-10",
    "semanas": 0,
-   "estado": "descartado",
-   "nota": "Tercer parámetro por partido para que la rejilla dé el 1X2 objetivo (hoy se come 1,5 puntos de empate): 1X2 Primera −0,0008/−0,0012 (2026-27 −0,0052), Segunda −0,0077/−0,0008 (2026-27 +0,0031); marcador exacto mejor en las cuatro; ambos marcan calibrado Primera −0,0010/−0,0006, Segunda +0,0016/+0,0034. No pasa el umbral por Segunda; en Primera pasa todo, pendiente de decisión",
+   "estado": "adoptado",
+   "nota": "Adoptado solo en Primera el 10/12/2026 con el visto bueno del usuario: 1X2 −0,0008 (2022-24), −0,0012 (2024-26), −0,0052 (2026-27); marcador exacto y ambos marcan calibrado mejores en los dos periodos. En Segunda no pasa (ambos marcan calibrado +0,0016 y +0,0034) y sigue como estaba.",
    "probado": "2026-12-10"
   }
  },

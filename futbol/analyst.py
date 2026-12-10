@@ -147,6 +147,9 @@ def validate(doc: dict) -> list[str]:
     return errs
 
 
+TESIS_MIN = 0.70   # 10/12/2026, pedido por el usuario: las tesis se escriben para acertar unas 4 de cada 5
+
+
 def _model_table(match_id: str) -> list[str]:
     try:
         from . import thesis_model
@@ -194,6 +197,9 @@ def save(match_id: str, doc: dict, sin_revision: str | None = None) -> str:
         for t in doc.get("tesis", []):
             pm = thesis_model.prob(t, Dm)
             t["p_modelo"] = None if pm is None else round(pm, 4)
+            if pm is not None and pm < TESIS_MIN:
+                print(f"[aviso] tesis «{t['texto'][:60]}»: el modelo le da {pm:.0%}. Las tesis van entre el 75 y el 92 % "
+                      "(acertar 4 de cada 5): busca un umbral más seguro.")
             if pm is not None and abs(float(t["confianza"]) - pm) > 0.15:
                 print(f"[aviso] tesis «{t['texto'][:60]}»: confianza {float(t['confianza']):.0%} frente a {pm:.0%} del modelo. "
                       "Si no hay un motivo concreto, ajústala.")

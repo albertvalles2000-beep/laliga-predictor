@@ -172,7 +172,7 @@ def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
         if not np.isnan(mm.mO):
             w = mkt_w["OU25"]
             pO = w * pO + (1 - w) * mm.mO
-        lh, la = mk.fit_lambdas(pH, pA, pO, lam0)
+        lh, la, th = mk.fit_rejilla(pH, pA, pO, lam0)
         if use_bajas:
             mh, ma, used = bajas.multipliers(r.home, r.away, r.date, (auto or {}).get(r.match_id))
             lh, la = lh * mh, la * ma
@@ -183,9 +183,9 @@ def catalog_rows(rows: pd.DataFrame, target: pd.DataFrame, fh: float, fa: float,
             mu, al = g("ml", "EXP", k), g("ml", "DISP", k)
             if mu == mu:
                 stats[k] = (max(mu, 0.01), al if al == al else 0.0)
-        for mkey, oc, pr in mk.match_catalog(lh, la, fh, fa, stats):
+        for mkey, oc, pr in mk.match_catalog(lh, la, fh, fa, stats, th):
             out.append((r.match_id, mkey, oc, pr))
-        for k, v in (("lh", lh), ("la", la), ("fh", fh), ("fa", fa)):
+        for k, v in (("lh", lh), ("la", la), ("fh", fh), ("fa", fa), ("th", th)):
             out.append((r.match_id, "_PARAM", k, v))
     return pd.DataFrame(out, columns=["match_id", "market", "outcome", "prob_raw"]), bajas_used
 
@@ -297,14 +297,72 @@ def backtest(first_season: int = config.FIRST_BACKTEST_SEASON, retrain_every: in
     return out
 
 
+def replay_backtest(verbose: bool = True) -> pd.DataFrame:
+    """Rehace el catálogo, la calibración y las apuestas del backtest con las predicciones ya guardadas, sin volver a
+    entrenar los modelos (minutos en vez de hora y media). Para cuando cambia la rejilla o el catálogo y no los
+    modelos. Mismo orden y mismas reglas que backtest(): cada semana solo usa lo anterior."""
+    matches = db.load_matches()
+    pred = db.query("SELECT match_id, model, market, outcome, value, created_at FROM predictions WHERE kind='backtest'")
+    if pred.empty:
+        raise SystemExit("No hay predicciones del backtest guardadas: hace falta `python -m futbol backtest`.")
+    cat_hist, pick_rows, blend_hist = [], [], []
+    mkt_w = {"1X2": 1.0, "OU25": 1.0}
+    cal, rel, cal_season = {}, None, None
+    run_id = f"backtest-replay-{pd.Timestamp.now():%Y%m%d-%H%M%S}"
+    weeks = sorted(pred.created_at.unique())
+    for i, created in enumerate(weeks):
+        rows = pred[pred.created_at == created]
+        ids = rows.match_id.unique()
+        block = matches[matches.match_id.isin(ids)].sort_values(["date", "match_id"])
+        start = pd.Timestamp(created)
+        season = block.season.iloc[0]
+        if season != cal_season and cat_hist:
+            h = pd.concat(cat_hist, ignore_index=True)
+            cal = learning.fit_calibrators(h)
+            rel = learning.reliability(h)
+            cal_season = season
+            mkt_w = learn_market_weights(pd.concat(blend_hist), matches)
+        blend_hist.append(rows[(rows.model == "blend") & rows.market.isin(["1X2", "OU25"])])
+        fh, fa = half_fractions(matches, start)
+        cat, _ = catalog_rows(rows, block, fh, fa, mkt_w=mkt_w)
+        cat = learning.apply_calibration(cat, cal)
+        params = cat[cat.market == "_PARAM"]
+        cat = learning.settle_catalog(cat[cat.market != "_PARAM"], matches)
+        cat["created_at"] = created
+        cat_hist.append(cat)
+        c, safe, combo_list, vals, sgp = make_picks(pd.concat([cat, params]), matches, rel, mkt_w=mkt_w)
+        pr = picks.to_rows(safe, combo_list, vals, sgp, picks.recomendada(c))
+        pr["created_at"] = created
+        pick_rows.append(pr)
+        if verbose and (i % 40 == 0 or i == len(weeks) - 1):
+            print(f"  [{i + 1}/{len(weeks)}] {created[:10]} {season} | calibrados {len(cal)} | "
+                  f"modelo/mercado 1X2 {mkt_w['1X2']:.2f} OU {mkt_w['OU25']:.2f}", flush=True)
+    catalog = pd.concat(cat_hist, ignore_index=True).assign(kind="backtest", run_id=run_id)
+    db.clear_table_kind("catalog", "backtest")
+    db.append("catalog", catalog[["match_id", "kind", "run_id", "created_at", "market", "outcome",
+                                  "prob_raw", "prob", "result"]])
+    allp = pd.concat(pick_rows, ignore_index=True).assign(kind="backtest", run_id=run_id)
+    allp = recap.settle_picks(allp, matches)
+    db.clear_table_kind("picks", "backtest")
+    db.append("picks", allp[["kind", "run_id", "created_at", "ptype", "match_id", "legs", "odds", "prob",
+                             "result", "profit"]])
+    try:
+        picks.fit_sgp_calibration()
+    except Exception as ex:
+        print(f"[aviso] calibración de combinadas: {ex}")
+    return allp
+
+
 def params_from_catalog(cat: pd.DataFrame) -> pd.DataFrame:
-    """Reconstruye λ local/visitante del catálogo: P(local no marca) = exp(-λ_local)."""
-    z = cat[cat.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cat.outcome == "menos")]
-    w = z.pivot_table(index="match_id", columns="market", values="prob_raw")
+    """Reconstruye λ local/visitante (y el empate de la rejilla, th) del catálogo guardado: P(local no marca),
+    P(visitante no marca) y P(empate) en crudo (markets.params_de_probs)."""
+    z = cat[(cat.market.isin(["L_TOT0.5", "V_TOT0.5"]) & (cat.outcome == "menos"))
+            | ((cat.market == "1X2") & (cat.outcome == "X"))]
+    w = z.assign(k=z.market + z.outcome).pivot_table(index="match_id", columns="k", values="prob_raw")
     rows = []
     for mid, r in w.iterrows():
-        rows += [(mid, "_PARAM", "lh", -np.log(max(r["L_TOT0.5"], 1e-9))),
-                 (mid, "_PARAM", "la", -np.log(max(r["V_TOT0.5"], 1e-9)))]
+        lh, la, th = mk.params_de_probs(r["L_TOT0.5menos"], r["V_TOT0.5menos"], r.get("1X2X"))
+        rows += [(mid, "_PARAM", "lh", lh), (mid, "_PARAM", "la", la), (mid, "_PARAM", "th", th)]
     out = pd.DataFrame(rows, columns=["match_id", "market", "outcome", "prob_raw"])
     out["prob"] = out.prob_raw
     return out

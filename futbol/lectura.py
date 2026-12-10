@@ -376,17 +376,24 @@ def _dist(mu: float, col: str = ""):
     return nbinom(r, r / (r + mu)) if r else poisson(mu)
 
 
-def cobertura(mu: float, col: str = "", cover: float = 0.6) -> tuple[float, float, float]:
+# Márgenes de la lectura (10/12/2026, pedido por el usuario: «que acierten 4 de cada 5»). Hasta entonces los
+# intervalos eran del 60 % y la posesión ±8 (prometían 2 de cada 3 y cumplían eso: 66,7 % frente a 66,9 % en Primera
+# 2026-27). No cambia lo que se espera de cada equipo, solo lo ancho que es el margen que damos por bueno.
+COBERTURA = 0.8
+POS_MARGEN = 11      # puntos de posesión: con POS_SD 8,9, ±11 cubre el 78 %
+
+
+def cobertura(mu: float, col: str = "", cover: float = COBERTURA) -> tuple[float, float, float]:
     """Intervalo central (lo, hi) y su probabilidad exacta de contener el valor real. Con recuentos bajos, un
-    intervalo «del 60 %» de números enteros cubre más (con 0,7 de media, 0-1 cubre el 84 %): por eso cada
-    punto de la lectura lleva su probabilidad, y la nota se compara con lo esperado y no con un 60 % fijo."""
+    intervalo «del 80 %» de números enteros cubre más (con 0,7 de media, 0-2 cubre el 97 %): por eso cada
+    punto de la lectura lleva su probabilidad, y la nota se compara con lo esperado y no con un 80 % fijo."""
     D = _dist(mu, col)
     lo, hi = D.ppf((1 - cover) / 2), D.ppf(1 - (1 - cover) / 2)
     return float(lo), float(hi), float(D.cdf(hi) - (D.cdf(lo - 1) if lo > 0 else 0.0))
 
 
-def poisson_ok(real: float, mu: float, cover: float = 0.6, col: str = "") -> bool:
-    """¿Cae el valor real dentro del intervalo central (60 %) esperado?"""
+def poisson_ok(real: float, mu: float, cover: float = COBERTURA, col: str = "") -> bool:
+    """¿Cae el valor real dentro del intervalo central (80 %) esperado?"""
     if mu != mu or real != real or mu <= 0:
         return False
     lo, hi, _ = cobertura(mu, col, cover)
@@ -918,8 +925,8 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
     g = L["guion"]
     from scipy.stats import norm
     if g["posesion_a"] == g["posesion_a"] and R[na].posesion == R[na].posesion and R[na].posesion > 0:
-        puntos.append({"punto": f"Posesión de {na} ~{_f(g['posesion_a'], 0)} % (±8)", "real": f"{_f(R[na].posesion, 0)} %",
-                       "ok": abs(R[na].posesion - g["posesion_a"]) <= 8, "p": float(2 * norm.cdf(8 / POS_SD) - 1)})
+        puntos.append({"punto": f"Posesión de {na} ~{_f(g['posesion_a'], 0)} % (±{POS_MARGEN})", "real": f"{_f(R[na].posesion, 0)} %",
+                       "ok": abs(R[na].posesion - g["posesion_a"]) <= POS_MARGEN, "p": float(2 * norm.cdf(POS_MARGEN / POS_SD) - 1)})
     for nm, esp in ((na, g["tiros_a"]), (nb, g["tiros_b"])):
         puntos.append({"punto": f"Tiros de {nm} ~{_f(esp)}", "real": str(R[nm].tiros), "ok": poisson_ok(R[nm].tiros, esp, col="tiros"),
                        "p": cobertura(esp, "tiros")[2]})
@@ -944,7 +951,7 @@ def evaluate(match_id: str, L: dict | None = None, T: pd.DataFrame | None = None
             if p0 is None or p0 != p0 or v != v or n_ < 4:
                 continue
             Bb = betabinom(n_, max(p0, 0.01) * K_PRESION, max(1 - p0, 0.01) * K_PRESION)
-            lo, hi = Bb.ppf(0.2), Bb.ppf(0.8)
+            lo, hi = Bb.ppf((1 - COBERTURA) / 2), Bb.ppf(1 - (1 - COBERTURA) / 2)
             k_ = round(v * n_)
             rot = c['vigilar'].replace("Faltas ", "De las faltas ", 1).replace(" en campo rival", ", las que hace en campo rival")
             puntos.append({"punto": f"{rot} ~{_f(100 * p0, 0)} %", "real": f"{_f(100 * v, 0)} %",
@@ -1018,7 +1025,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 13  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS)
+LECTURA_VERSION = 14  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
 
 
 def _tipo(p: dict, L: dict) -> str:
