@@ -1,0 +1,300 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca vuelve a Son Moix",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido en casa el 29/11 (Castellón), luego Vigo 06/12 y Andorra 09/12"
+    },
+    {
+      "texto": "Con más balón y más remates que un Burgos que sufre lejos de El Plantío",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del modelo (posesión esperada ~54 %, tiros 14,2 frente a 10,5); el Burgos suma 7 puntos de 21 fuera"
+    },
+    {
+      "texto": "El Mallorca es la segunda defensa menos goleada de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27: Castellón 5 goles en contra, Mallorca 11, Sabadell 14"
+    },
+    {
+      "texto": "El Burgos marca poco fuera",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Dato de base: 7 goles en 7 salidas de Liga"
+    },
+    {
+      "texto": "Si se adelanta el local lo normal es que lo cierre; si marca primero el Burgos, el Mallorca empata o remonta casi la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 8 de cada 10 cuando se adelanta; empata o remonta el 49 %"
+    },
+    {
+      "texto": "El Mallorca perdió 1-0 en Andorra el miércoles, en el partido aplazado de la jornada 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 en Andorra 0-1 P; Marca 09/12: aplazados de la jornada 13; 13/12 es domingo, así que el 09/12 fue miércoles"
+    },
+    {
+      "texto": "Soumahoro vio la roja directa en el minuto 12 por una agresión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 09/12 (crónica): puñetazo a Bomba, amarilla de primeras y roja tras el aviso del VAR por agresión, minuto 12; ESPN: 0 amarillas y 1 roja"
+    },
+    {
+      "texto": "El equipo jugó casi 80 minutos con diez",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Expulsión en el 12' (AS) y partido de 90' más el añadido"
+    },
+    {
+      "texto": "No hizo un solo tiro a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos (ESPN): Andorra-Mallorca, 5 tiros del Mallorca y 0 a puerta (el larguero de Pablo Torre no cuenta)"
+    },
+    {
+      "texto": "La derrota cortó una racha de nueve partidos de Liga sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de partidos: tras perder con el Almería el 27/09, Girona, Las Palmas, Eibar, Leganés, Cádiz, Córdoba, Tenerife, Castellón y Celta B sin perder (9)"
+    },
+    {
+      "texto": "El Mallorca solo ha marcado un gol en sus cuatro últimos partidos de Liga, el de Valjent en Vigo el domingo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Tenerife, 0-0 Castellón, 1-0 en Celta B (Valjent 65', domingo 06/12, Balaídos según Mundo Deportivo), 0-1 Andorra"
+    },
+    {
+      "texto": "Luis García calificó la expulsión de irresponsabilidad y evitó hablar de su continuidad",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 09/12: «Es una irresponsabilidad y una falta de respeto…»; «¿Mi continuidad? No pienso en eso…»"
+    },
+    {
+      "texto": "Tiene 28 puntos y pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 7.º con 28 puntos; 6.º Córdoba con 29"
+    },
+    {
+      "texto": "En Son Moix ha ganado cinco de sus ocho partidos de Liga, con 15 goles a favor y seis en contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: Valladolid 2-0, Ceuta 3-0, Sabadell 2-0, Almería 0-1, Las Palmas 3-1, Cádiz 2-1, Córdoba 3-3, Castellón 0-0 (5G 2E 1P, 15-6)"
+    },
+    {
+      "texto": "Los dos últimos en casa acabaron en empate, 3-3 con el Córdoba y 0-0 con el Castellón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 Córdoba 3-3; 29/11 Castellón 0-0"
+    },
+    {
+      "texto": "Juega su tercer partido en ocho días, con cuatro de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Partidos el 06/12, 09/12 y 13/12; dossier: 3,9 días de descanso"
+    },
+    {
+      "texto": "Soumahoro, sancionado, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (AS 09/12) y sanción calculada por roja directa"
+    },
+    {
+      "texto": "Luis García tendrá que buscarle pareja a Valjent en el centro de la defensa",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: Soumahoro (CD-L) y Valjent (CD-R) fueron titulares en Vigo y en Andorra"
+    },
+    {
+      "texto": "Liso y Pablo Torre empezaron en el banquillo en Andorra",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Base de jugadores (ESPN), Andorra-Mallorca: los dos salen como suplentes (Liso 45', Torre 25')"
+    },
+    {
+      "texto": "Liso y Calatayud están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos con 4 amarillas (Liso: J4, J9, J15, J16; Calatayud: J1, J2, J7, J16)"
+    },
+    {
+      "texto": "El Burgos ganó 4-3 al Cádiz el lunes en El Plantío",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 en casa ante Cádiz 4-3; Mundo Deportivo: «este lunes»"
+    },
+    {
+      "texto": "Fue por detrás dos veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN: 0-1 (5'), 1-1 (27'), 1-2 (29'); AS: «El Cádiz se adelantó dos veces»"
+    },
+    {
+      "texto": "Forés y Galdames le dieron la vuelta en un minuto",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "ESPN: goles en el 59' y el 61'; crónica del Burgos CF (burgoscf.es): «en apenas dos minutos… en el 59' y en el 61'» (Mundo Deportivo dice «apenas un minuto después», pero el club y ESPN dan dos)",
+      "correccion": "«en dos minutos» (59' y 61')"
+    },
+    {
+      "texto": "Karrikaburu marcó de cabeza el 4-3 en el descuento",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN 90'+5'; Mundo Deportivo: «cabeceó a la red un centro de Llabrés»; burgoscf.es: «de un cabezazo»"
+    },
+    {
+      "texto": "Venía de perder 3-0 en Eibar en Liga y 5-0 en Zaragoza en la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 Liga en Eibar 0-3; 03/12 Copa en Zaragoza 0-5"
+    },
+    {
+      "texto": "Sergio Francisco habló de las malas sensaciones de las tres últimas semanas",
+      "tipo": "declaracion",
+      "estado": "sin_fuente",
+      "fuente": "No aparece en ninguna fuente accesible: AS 06/12 (titular y entradilla) recoge «Tenemos que volver a ser un equipo competitivo» y que quiere «revertir la situación de los últimos partidos»; Burgos Conecta 05/12 («volver a competir», «A nivel mental no supimos darle la vuelta» sobre Zaragoza) y 07/12 no dicen «tres semanas» ni «malas sensaciones». «Malas sensaciones» es lo que dijo Borja Jiménez, entrenador del Cádiz, tras el partido (AS 07/12)",
+      "correccion": "Quitarlo o decir que Sergio Francisco pidió volver a ser un equipo competitivo (AS 06/12)"
+    },
+    {
+      "texto": "Tiene 30 puntos, dos más que el Mallorca, y también pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Burgos 5.º con 30, Mallorca 7.º con 28"
+    },
+    {
+      "texto": "En casa ha ganado siete de sus diez partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: Córdoba, Ceuta, Eldense, Sabadell, Celta B, Albacete y Cádiz ganados; RSB y Castellón empate; Granada derrota (23 puntos en casa)"
+    },
+    {
+      "texto": "Lejos de El Plantío ha ganado dos de siete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: ganó en Las Palmas (1-2) y Andorra (2-3); 7 puntos fuera"
+    },
+    {
+      "texto": "Ha perdido sus dos últimas salidas de Liga, en Leganés y Eibar, con seis goles en contra",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/11 en Leganés 1-3; 28/11 en Eibar 0-3"
+    },
+    {
+      "texto": "El Burgos llega con seis días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Último partido el 07/12; dossier: 6,1 días"
+    },
+    {
+      "texto": "En sus siete salidas de Liga le han rematado 16 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: 10+21+13+25+20+7+18 = 114 tiros en 7 salidas (16,3)"
+    },
+    {
+      "texto": "Al Mallorca se le esperan unos 14 remates, y al Burgos, entre 10 y 11",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 14,2 y 10,5 (10,9 en el guion)"
+    },
+    {
+      "texto": "Ha encajado 11 goles en 17 partidos y seis en sus ocho partidos en Son Moix",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 19-11 en 17; en casa 15-6 en 8"
+    },
+    {
+      "texto": "El Burgos ha marcado siete en sus siete salidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: 0+0+2+1+3+1+0 = 7"
+    },
+    {
+      "texto": "Forés, con 2,9 tiros y 0,47 goles por 90 minutos, es su referencia y marcó ante el Cádiz",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave; ESPN: gol de Alex Forés en el 59' ante el Cádiz"
+    },
+    {
+      "texto": "Cerdà recibe 2,2 faltas por 90 minutos y Pablo Torre, 1,9",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Jugadores clave y Duelos por banda"
+    },
+    {
+      "texto": "Enfrente [de Cerdà y Pablo Torre] estarán Dadie, que comete 1,9 faltas por 90 minutos, y Lizancos",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "Dossier, Duelos por banda: Dadie (1,9 cometidas/90) y Lizancos defienden la banda de Cerdà (izquierda del Mallorca); a Pablo Torre, por la derecha, le esperan Llabrés, Brais Martínez y Vilarrasa. Los dos están en el once probable",
+      "correccion": "Enfrente de Cerdà estarán Dadie, que comete 1,9 faltas por 90 minutos, y Lizancos; a Pablo Torre le espera la banda de Llabrés"
+    },
+    {
+      "texto": "Es el camino más corto hacia las tarjetas del Burgos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el riesgo de tarjeta de los duelos por banda del dossier"
+    },
+    {
+      "texto": "Si marca primero el Mallorca, algo que pasa en el 56 % de los casos, gana ocho de cada diez veces; con ventaja suele dar un paso atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "Si marca primero el Burgos (33 %), se repliega, el Mallorca aprieta y empata o remonta en el 49 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "El modelo da un 48 % al Mallorca, un 29 % al empate y un 23 % al Burgos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 48/29/23"
+    },
+    {
+      "texto": "El 0-0 tiene un 11 %, y en casi tres de cada diez casos el primer gol no llega antes del descanso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «Sin goles (11 %)» y 29 % de simulaciones con el primer gol en la segunda parte (la tabla de probabilidades da goles_total ≥1 del 87 %, un 13 % de 0-0)"
+    },
+    {
+      "texto": "Una señal para el descanso: seis remates o más del Mallorca",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Burgos llega con dos días más de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 6,1 frente a 3,9 días"
+    },
+    {
+      "texto": "En tres de sus siete salidas de Liga el Burgos tuvo más posesión que el rival (también en la tesis 3)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos (ESPN): 56 % en Gijón, 60 % en Oviedo y 60 % en Leganés; menos en Las Palmas, Almería, Andorra y Eibar"
+    },
+    {
+      "texto": "Son Moix recibe a un equipo y a un entrenador cuestionados, y el Burgos llega con la moral de una remontada",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Apoyada en AS 09/12 (la derrota «puede costarle caro» a Luis García) y la remontada ante el Cádiz"
+    },
+    {
+      "texto": "Tesis 1-7 (tiros, posesión, córners, tarjetas, goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas cuadran con el modelo (72, 72, 78→0,74 con motivo escrito, 75, 84, 72, 66)"
+    }
+  ],
+  "resumen": "48 afirmaciones comprobadas: 2 falsas (la remontada fue en dos minutos, 59' y 61', no en uno; Dadie y Lizancos están enfrente de Cerdà, no de Pablo Torre) y 1 sin fuente (las «malas sensaciones de las tres últimas semanas» de Sergio Francisco); el resto cuadra con los datos y la prensa.",
+  "match_id": "2026-27_Mallorca_Burgos",
+  "clase": "previa",
+  "huella": "92dabc43abb7cc4fdecac6ae4b2470b15111d08388473ffb3a45fc7d4714d158",
+  "hecha": "2026-12-10T10:09:20.319272+00:00"
+}
