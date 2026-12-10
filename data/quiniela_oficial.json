@@ -3527,16 +3527,19 @@
     "local": "Marseille",
     "visitante": "Celta de Vigo",
     "goles": [
-     0,
-     0
+     1,
+     1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 13,
     "local": "Real Sociedad",
     "visitante": "SCU Torreense",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
@@ -3544,10 +3547,10 @@
     "local": "Getafe",
     "visitante": "Inter Club D Escaldes",
     "goles": [
-     0,
+     4,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 15,

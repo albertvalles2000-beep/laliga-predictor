@@ -1515,11 +1515,33 @@
     "corners": [
      3,
      7
-    ]
+    ],
+    "pos": 50
    },
    "gol": [
     [],
-    []
+    [
+     [
+      "Iñigo Ruiz de Galarreta",
+      1
+     ],
+     [
+      "Beñat Gerenabarrena",
+      1
+     ],
+     [
+      "Álex Berenguer",
+      1
+     ],
+     [
+      "Oihan Sancet",
+      1
+     ],
+     [
+      "Aymeric Laporte",
+      1
+     ]
+    ]
    ]
   }
  },
@@ -1777,7 +1799,7 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-10T21:11:08.681815+01:00",
+ "updated": "2026-12-10T21:47:49.520506+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1811,7 +1833,7 @@
   "cero": 76,
   "goleadas": 33,
   "remontadas": 20,
-  "descuento": 28,
-  "con_minuto": 138
+  "descuento": 29,
+  "con_minuto": 139
  }
 }

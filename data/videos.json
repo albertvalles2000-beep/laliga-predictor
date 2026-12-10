@@ -398,5 +398,45 @@
   "away": "Málaga",
   "hg": 6,
   "ag": 1
+ },
+ {
+  "id": "Nr88QY81XCA",
+  "liga": 1,
+  "title": "RAYO VALLECANO 0 - 5 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-09T22:18:07+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Athletic Club",
+  "hg": 0,
+  "ag": 5
+ },
+ {
+  "id": "UpJFHwiXHxQ",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 0 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-09T22:38:35+00:00",
+  "home": "Andorra",
+  "away": "Mallorca",
+  "hg": 1,
+  "ag": 0
+ },
+ {
+  "id": "OZK1Veom8lc",
+  "liga": 2,
+  "title": "GRANADA CF 0 - 2 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-09T22:32:38+00:00",
+  "home": "Granada",
+  "away": "Tenerife",
+  "hg": 0,
+  "ag": 2
+ },
+ {
+  "id": "NHnwx-lB7ws",
+  "liga": 2,
+  "title": "CD CASTELLÓN 2 - 0 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-09T22:22:47+00:00",
+  "home": "Castellón",
+  "away": "Eibar",
+  "hg": 2,
+  "ag": 0
  }
 ]
