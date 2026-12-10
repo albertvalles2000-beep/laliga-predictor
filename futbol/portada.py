@@ -529,7 +529,7 @@ def build() -> str:
             f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
             f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
             + "<a class='pf-dn' href='#pt-sigue' aria-label='Bajar'>Sigue</a></div></section>")
-    # ---------- el dato del día (47A, 10/12/2026): una tarjeta que cambia sola, con su escudo; las rayas dejan elegir ----------
+    # ---------- el dato del día (47A, 10/12/2026): una tarjeta que cambia sola, con su escudo; las rayas y las flechas dejan elegir ----------
     dd_l1, dd_l2 = [("1", d) for d in (P1.get("datos") or [])], [("2", d) for d in (P2.get("datos") or [])]
     dd_xs = [x for par in zip(dd_l1, dd_l2) for x in par] + dd_l1[len(dd_l2):] + dd_l2[len(dd_l1):]
     dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:8]
@@ -540,8 +540,10 @@ def build() -> str:
                       f"<p><strong>{e(d['t'])}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
         rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
                         for i in range(len(dd_xs)))
+        flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'>‹</button>"
+                   "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'>›</button></span>")   # 10/12/2026: «una flechita para ir pasando»
         dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
-                f"{f'<div class=dd-r>{rayas}</div>' if len(dd_xs) > 1 else ''}</section>")
+                f"{f'<div class=dd-r><div class=dd-ry>{rayas}</div>{flechas}</div>' if len(dd_xs) > 1 else ''}</section>")
     # ---------- la temporada en cifras (28A, 10/12/2026): debajo de la clasificación, se cuentan solas al llegar ----------
     try:
         from . import temporada_extra as _tx
@@ -635,11 +637,12 @@ PT_JS = """
 // el dato del día: cambia cada seis segundos mientras se ve y nadie lo toca; las rayas eligen uno
 (() => {
   const box = document.querySelector(".dd"); if (!box) return;
-  const sl = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-r button")];
+  const sl = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-ry button")];
   if (sl.length < 2) return;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let k = 0, tm = 0, visto = false, encima = false;
-  const ve = n => {
+  const ve = (n, d = 1) => {
+    box.classList.toggle("atras", d < 0);           // hacia atrás, el dato entra por la izquierda
     const o = sl[k]; k = (n + sl.length) % sl.length;
     if (o !== sl[k]) { o.classList.remove("on"); o.classList.add("out"); o.setAttribute("aria-hidden", "true"); setTimeout(() => o.classList.remove("out"), 500); }
     sl[k].classList.add("on"); sl[k].setAttribute("aria-hidden", "false");
@@ -647,7 +650,8 @@ PT_JS = """
     sigue();
   };
   const sigue = () => { clearTimeout(tm); if (!quieto && visto && !encima && !document.hidden) tm = setTimeout(() => ve(k + 1), 6000); };
-  ry.forEach(b => b.addEventListener("click", () => ve(+b.dataset.i)));
+  ry.forEach(b => b.addEventListener("click", () => ve(+b.dataset.i, +b.dataset.i < k ? -1 : 1)));
+  box.querySelectorAll(".dd-f").forEach(b => b.addEventListener("click", () => ve(k + +b.dataset.d, +b.dataset.d)));
   box.addEventListener("pointerenter", () => { encima = true; clearTimeout(tm); });
   box.addEventListener("pointerleave", () => { encima = false; sigue(); });
   box.addEventListener("focusin", () => { encima = true; clearTimeout(tm); });
@@ -781,12 +785,19 @@ PCSS = """
 .dd-t b { display: block; font: 400 44px/1 var(--titular, "Anton", sans-serif); color: #fff; letter-spacing: .01em; }
 .dd-t p { margin: 6px 0 0; font: 500 14.5px/1.45 var(--body); color: #e3e9ef; text-align: justify; text-align-last: left; }
 .dd-t p strong { color: #fff; }
-.dd-r { display: flex; gap: 6px; margin-top: 14px; }
-.dd-r button { width: 24px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: background .25s, width .25s; }
-.dd-r button[aria-pressed="true"] { background: #f0b23e; width: 34px; }
-.dd-r button:hover { background: rgba(255,255,255,.6); } .dd-r button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+.dd-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.dd-ry { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.dd-ry button { width: 24px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: background .25s, width .25s; }
+.dd-ry button[aria-pressed="true"] { background: #f0b23e; width: 34px; }
+.dd-ry button:hover { background: rgba(255,255,255,.6); } .dd-ry button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+.dd-fl { display: flex; gap: 8px; flex: none; }
+.dd-f { width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: transparent;
+  color: #f0b23e; font: 400 26px/1 var(--titular, "Anton", sans-serif); cursor: pointer; transition: background-color .2s, border-color .2s, transform .2s; }
+.dd-f:hover { background: rgba(255,255,255,.12); border-color: #f0b23e; transform: scale(1.08); }
+.dd-f:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+.dd.atras .dd-s:not(.on) { transform: translateX(-30px); } .dd.atras .dd-s.out { transform: translateX(30px); }
 @media (max-width: 560px) { .dd { padding: 16px 16px 18px; } .dd-s { gap: 12px; align-items: flex-start; } .dd-t b { font-size: 34px; } .dd-t p { font-size: 13.5px; } }
-@media (prefers-reduced-motion: reduce) { .dd-s, .dd-s.on { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dd-s, .dd-s.on, .dd.atras .dd-s:not(.on), .dd.atras .dd-s.out { transition: none; transform: none; } .dd-f { transition: none; } }
 .pt-full { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 96px), 760px); display: grid;
   background: radial-gradient(120% 90% at 85% 40%, #1d4468 0%, #12263a 55%, #0c1a29 100%); color: #fff; }
 .pt-full::before { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .5;
