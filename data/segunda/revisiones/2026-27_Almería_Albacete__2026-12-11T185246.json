@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería tendrá el balón, cerca del 59 %, y el partido se jugará en campo del Albacete",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Predicción del modelo: dossier, posesion_local media 58,9 (guion ~58 %)"
+    },
+    {
+      "texto": "El local rematará unas 14 veces y el Albacete llegará menos",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Predicción del modelo: dossier, tiros esperados 14,4-14,6 frente a 11,6-11,9"
+    },
+    {
+      "texto": "Con Álex Rubio, Munir y Corpas arriba (el Albacete sale con Rubio, Munir y Corpas)",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: once del Albacete con Munir El Haddadi, Álex Rubio y José Corpas (F/CF en el dossier)"
+    },
+    {
+      "texto": "Si marca primero el Almería, lo normal es que gane; si se adelanta el Albacete, se echará atrás y tocará asedio local",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Guion del dossier (simulaciones)"
+    },
+    {
+      "texto": "El Almería llega segundo, a dos puntos del Castellón",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 1.º Castellón 40, 2.º Almería 38"
+    },
+    {
+      "texto": "El Castellón le quitó el liderato el miércoles al ganar al Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "data/segunda/raw/fd_2627.csv: miércoles 09/12/2026 Castellón 2-0 Eibar; antes Castellón 37 y Almería 38 (MD 06/12: «recorta a un solo punto»; AS 06/12: aplazado del miércoles)"
+    },
+    {
+      "texto": "Viene de perder 2-0 en Castellón, después de cuatro victorias seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/11 Girona 1-0 G, 14/11 Andorra 2-1 G, 23/11 Ceuta 3-2 G, 29/11 Sporting 1-0 G, 06/12 Castellón 0-2 P (la derrota de Copa con el Granada queda fuera por «en Liga»)"
+    },
+    {
+      "texto": "Jorge Pulido empieza en el banquillo, igual que Javi Muñoz, Dzodic y Cipenga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: banquillo del Almería con Jorge Pulido, Javi Muñoz, Stefan Dzodic y Brian Cipenga"
+    },
+    {
+      "texto": "Arriba juega Miguel de la Fuente, con Arribas, Morcillo y Quim Junyent por detrás",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: once; dossier: de la Fuente (F), Arribas (AM), Morcillo (AM-L), Junyent (AM-R)"
+    },
+    {
+      "texto": "El Albacete ha ganado tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Leganés G, Celta B G, Burgos P, Tenerife G, Ceuta E"
+    },
+    {
+      "texto": "Viene de empatar 0-0 en Ceuta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Ceuta 0-0"
+    },
+    {
+      "texto": "Tiene 17 puntos y está justo por encima del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 17.º con 17 pts; 19.º Real Sociedad B 16 (un punto sobre el descenso)"
+    },
+    {
+      "texto": "Fuera de casa solo ha ganado en Leganés",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db, Liga 2026-27 fuera: Las Palmas 2-1 P, Castellón 2-0 P, Granada 1-1, Girona 2-0 P, Valladolid 5-0 P, Sporting 2-1 P, Leganés 1-3 G, Burgos 1-0 P, Ceuta 0-0. Matiz: en Copa ganó 0-3 en Puertollano (12/11); el párrafo habla de Liga, así que vale, pero «fuera, en Liga» lo dejaría exacto"
+    },
+    {
+      "texto": "Higinio vuelve a una convocatoria y empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 10/12 (Etxeberria: «le recuperamos y va a venir convocado»); Convocatoria y bajas: Higinio Marín en el banquillo"
+    },
+    {
+      "texto": "La temporada pasada empataron los dos partidos de Liga entre ambos, con un 4-4 en Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier y futbol.db 2025-26: 18/08/2025 Almería 4-4 Albacete; 27/02/2026 Albacete 1-1 Almería"
+    },
+    {
+      "texto": "El Almería acierta el 86 % de sus pases y el Albacete se queda en el 76 %, de lo más bajo de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 86 % (alto) y 76 % (muy bajo)"
+    },
+    {
+      "texto": "El local rondará el 59 % de posesión",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Modelo: posesion_local media 58,9"
+    },
+    {
+      "texto": "El Almería concede más de 14 remates por partido, muchos para un equipo de arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 14,6 tiros (estilo) y 14,4 (alto); temporada en futbol.db: 244 en 17 partidos = 14,4"
+    },
+    {
+      "texto": "El Albacete rondará los 12 remates",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Modelo: tiros_visitante media 11,6-11,9"
+    },
+    {
+      "texto": "Álex Rubio tira 3,3 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Álex Rubio 3,3 tiros/90 (cifra ponderada del motor; solo esta temporada da ~3,0)"
+    },
+    {
+      "texto": "Sergio Arribas tira 2,6 veces por 90 minutos y Miguel de la Fuente, 2,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Arribas 2,6 y de la Fuente 2,5 tiros/90 (minutos ponderados). Nota: con solo los partidos de esta temporada con el Almería, Arribas sale a ~2,1 y de la Fuente a ~2,6; no cambia el sentido (son los dos que más amenazan)"
+    },
+    {
+      "texto": "Entre los dos sostienen el gol del Almería",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db 2026-27: de la Fuente 9 goles y Arribas 5, los dos máximos goleadores del Almería (14 de 30)"
+    },
+    {
+      "texto": "Si marca primero el Almería, que es lo más probable, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion del dossier: marca primero el Almería 56 %, gana 7 de cada 10"
+    },
+    {
+      "texto": "Si marca primero el Albacete, se replegará y generará bastante menos; aun así, el Almería empata o remonta algo más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion del dossier: 41 % menos de peligro; el Almería empata o remonta el 54 %"
+    },
+    {
+      "texto": "El modelo da un 51 % a la victoria local, un 24 % al empate y un 25 % al Albacete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 51 / 24 / 25"
+    },
+    {
+      "texto": "Más de la mitad de las veces el primer gol llega antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion del dossier: antes del 30 en el 56 % de las simulaciones"
+    },
+    {
+      "texto": "Pulido, Javi Muñoz y Dzodic empiezan fuera",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: los tres en el banquillo"
+    },
+    {
+      "texto": "El Almería saca pocos córners últimamente, unos tres por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 3,4 (muy bajo); últimos cinco de Liga en futbol.db: 2, 0, 3, 2, 4"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión ≥53, tiros local ≥11, tiros visitante ≥9, córners visitante ≥3, marca el Almería, ≥2 goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas en línea con el dossier (80 %, ~81 %, 77 %, 77 %, 82 %, 79 %)"
+    }
+  ],
+  "resumen": "29 afirmaciones repasadas (23 de hecho, todas ok; 6 de modelo u opinión); no hay nada falso ni sin fuente. Matiz opcional: «Fuera de casa solo ha ganado en Leganés» es exacto en Liga, pero ganó en Copa en Puertollano.",
+  "match_id": "2026-27_Almería_Albacete",
+  "clase": "previa",
+  "huella": "0d378040b79b8eed53184ea6ca9f35b2c65961ff89c423c290232004ad7aea9f",
+  "hecha": "2026-12-11T18:52:46.647379+00:00"
+}

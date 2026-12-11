@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-11T17:55:11.819974+01:00",
+ "hecho": "2026-12-11T19:48:12.912832+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -55,6 +55,11 @@
    "nivel": "ok",
    "donde": "Entrenadores",
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Almería - Albacete",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
