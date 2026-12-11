@@ -607,6 +607,10 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
     cl = [c for c in (b.get("clubes") or []) if c.get("club") and (c.get("ini") or c.get("fin"))
           and not re.fullmatch(r"Q\d+", c["club"]) and not c["club"].startswith(("Anexo:", "Temporada "))]
     # la etapa de ahora, si Wikidata aún no la tiene y sabemos cuándo llegó (Ferran Costa en el Sabadell, Lobera en su vuelta al Ceuta)
+    # y si Wikidata la tiene con otro año (Carles Manso: «2026 – hoy» cuando llegó en noviembre de 2025), manda la fecha con fuente
+    if desde is not None:
+        cl = [{**c, "ini": str(desde.date())} if not c.get("fin") and J._mismo(c["club"], team) and (c.get("ini") or "")[:4] != str(desde.year)
+              else c for c in cl]
     if desde is not None and not any(not c.get("fin") and J._mismo(c["club"], team) for c in cl):
         cl.insert(0, {"club": team, "ini": str(desde.date()), "fin": None})   # la lista va de la etapa más reciente a la más antigua
     if cl:
