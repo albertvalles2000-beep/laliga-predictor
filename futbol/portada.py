@@ -20,6 +20,11 @@ OUT = config.ROOT / "reports" / "portada" / "panel.html"
 FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
 e = html.escape
 TZ = "Europe/Madrid"
+def _nc(t: str, lg: str) -> str:
+    """Nombre corto en listados y marcadores (Barça, Atlético); Liga F, sin «Femenino» (11/12/2026)."""
+    return nombres.corto(t) if lg in ("1", "2", "q") else str(t).replace(" Femenino", "")
+
+
 LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
 
 
@@ -165,8 +170,8 @@ def build() -> str:
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span data-day='{k:%Y-%m-%d}'>{when}</span>{otra}</div>"
-                f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(x['home'])}</b></span><em>vs</em>"
-                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(x['away'])}</b></span></div>{probs}</a>")
+                f"<div class='mc-t'><span>{img(x['home'], 44, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span><em>vs</em>"
+                f"<span>{img(x['away'], 44, x['lg'])}<b>{e(_nc(x['away'], x['lg']))}</b></span></div>{probs}</a>")
 
     def card_done(x):
         g = x["score"]
@@ -177,9 +182,9 @@ def build() -> str:
             dia = f"{k.day} de {_day_label(k).split(' de ')[-1]}"
         pron = ""   # sin ✓/✗ de «nuestro favorito» por partido: los recuentos nuestros no van en las páginas públicas
         return (f"<a class='ur' href='{e(x['href'])}' target='_top'><div class='ur-m'>"
-                f"<span class='ur-t{' w' if w == 0 else ''}'>{img(x['home'], 30, x['lg'])}<b>{e(x['home'])}</b></span>"
+                f"<span class='ur-t{' w' if w == 0 else ''}'>{img(x['home'], 30, x['lg'])}<b>{e(_nc(x['home'], x['lg']))}</b></span>"
                 f"<span class='ur-s'>{g[0]}<i>-</i>{g[1]}</span>"
-                f"<span class='ur-t a{' w' if w == 2 else ''}'><b>{e(x['away'])}</b>{img(x['away'], 30, x['lg'])}</span></div>"
+                f"<span class='ur-t a{' w' if w == 2 else ''}'><b>{e(_nc(x['away'], x['lg']))}</b>{img(x['away'], 30, x['lg'])}</span></div>"
                 f"<div class='ur-f'><span>{e(dia)}</span>{pron}</div></a>")
 
     # ---------- hero: partido de la jornada de Primera ----------
@@ -276,7 +281,7 @@ def build() -> str:
             # cada equipo lleva a su ficha (Primera y Segunda); en Liga F, al panel
             href = _url(lg, crests.tslug(r["team"])) if lg in ("1", "2") else _url(lg)
             li += (f"<li><a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
-                   f"<span class='tn'><span>{e(r['team'])}</span>{flecha_html(r.get('mv'))}</span>"
+                   f"<span class='tn'><span>{e(_nc(r['team'], lg))}</span>{flecha_html(r.get('mv'))}</span>"
                    f"<span class='fm'>{form}</span><span class='pb'><i style='width:{100 * r['pts'] / mx:.0f}%'></i></span><b>{r['pts']}</b></a></li>")
         return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
                 f"<a class='more' href='{e(_url(lg, 'clasificacion'))}' target='_top'>Clasificación completa <span aria-hidden='true'>→</span></a></div>")
@@ -289,36 +294,38 @@ def build() -> str:
         frows.append({"team": t, "pts": int(S.get("points") or 0), "form": form})
     tables = table_box("1", P1.get("table", [])) + table_box("2", P2.get("table", [])) + table_box("f", frows)
 
-    # ---------- prensa ----------
-    news = _load(config.ROOT / "data" / "news.json") or []
+    # ---------- prensa (una lista por liga: sigue al selector de la Portada, 11/12/2026) ----------
     lim = (now - pd.Timedelta(days=4)).strftime("%Y-%m-%d")
     pri = {"sanción": 3, "lesión": 3, "regreso": 2, "entrenador": 2, "crisis": 2}
     from .news import _OFF, mostrable
     from .news import nombra as _nombra
-    _eqs = sorted({x.get("team") for x in news if x.get("team")})
 
-    def _suya(x):      # fuera la noticia que nombra a otro equipo de la liga y no al suyo (canal del equipo con noticias del rival)
-        t = x.get("title") or ""
-        return _nombra(x["team"], t) or not any(_nombra(o, t) for o in _eqs if o != x["team"])
-    cand = [x for x in news if lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M") and x.get("title")
-            and x.get("link", "").startswith("http") and not _OFF.search(x["title"]) and not _OFF.search(x.get("summary") or "") and mostrable(x) and _suya(x)]
-    cand.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
-    seen, press = set(), []
-    for x in cand:
-        if x["team"] in seen or x["title"] in seen:
-            continue
-        seen.update((x["team"], x["title"]))
-        press.append(x)
-        if len(press) == 4:
-            break
-    vistos_t = {x["title"] for x in press}
-    mas = []
-    for x in cand:
-        if x["title"] not in vistos_t:
-            vistos_t.add(x["title"])
-            mas.append(x)
-        if len(mas) == 20:
-            break
+    def _prensa(news):
+        _eqs = sorted({x.get("team") for x in news if x.get("team")})
+
+        def _suya(x):      # fuera la noticia que nombra a otro equipo de la liga y no al suyo (canal del equipo con noticias del rival)
+            t = x.get("title") or ""
+            return _nombra(x["team"], t) or not any(_nombra(o, t) for o in _eqs if o != x["team"])
+        cand = [x for x in news if lim <= x.get("date", "") <= now.strftime("%Y-%m-%dT%H:%M") and x.get("title")
+                and x.get("link", "").startswith("http") and not _OFF.search(x["title"]) and not _OFF.search(x.get("summary") or "") and mostrable(x) and _suya(x)]
+        cand.sort(key=lambda x: (max([pri.get(s, 0) for s in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
+        seen, press = set(), []
+        for x in cand:
+            if x["team"] in seen or x["title"] in seen:
+                continue
+            seen.update((x["team"], x["title"]))
+            press.append(x)
+            if len(press) == 4:
+                break
+        vistos_t = {x["title"] for x in press}
+        mas = []
+        for x in cand:
+            if x["title"] not in vistos_t:
+                vistos_t.add(x["title"])
+                mas.append(x)
+            if len(mas) == 20:
+                break
+        return press, mas
     from . import fotos as _fotos
     _cred = _fotos.load()
     hay_foto = lambda t: t in _cred and (OUT.parent / "fotos" / f"{_fotos.slug(t)}.jpg").exists()
@@ -339,16 +346,22 @@ def build() -> str:
             return f"<span data-rel='{k.isoformat()}'>{k:%d/%m %H:%M}</span>"
         except Exception:
             return ""
-    press_html = "".join(
-        f"<a class='nw' href='{e(x['link'])}' target='_blank' rel='noopener'>"
-        f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
-        f"<span class='nw-b'><span class='nw-t'>{e(x['team'])}</span><b>{e(x['title'])}</b>"
-        f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>" for x in press)
-    mas_html = ("<details class='nwm'><summary><span class='nwm-a'>Ver más noticias</span><span class='nwm-z'>Ver menos</span>"
-                f"<span class='nwm-c'>{len(mas)}</span></summary><ul>" + "".join(
-        f"<li><a href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 22)}"
-        f"<span class='nwm-b'><b>{e(x['title'])}</b><small>{e(x['team'])} · {e(x.get('source', ''))} · {cuando_n(x)}</small></span></a></li>"
-        for x in mas) + "</ul></details>") if mas else ""
+    press_html, mas_html, press = "", "", []
+    for lg_, ruta in (("1", config.ROOT / "data" / "news.json"), ("2", config.ROOT / "data" / "segunda" / "news.json")):
+        pr_, mas = _prensa(_load(ruta) or [])
+        if not pr_:
+            continue
+        press += pr_
+        press_html += f"<div class='nws' data-lg='{lg_}'>" + "".join(
+            f"<a class='nw' href='{e(x['link'])}' target='_blank' rel='noopener'>"
+            f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
+            f"<span class='nw-b'><span class='nw-t'>{e(nombres.corto(x['team']))}</span><b>{e(x['title'])}</b>"
+            f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>" for x in pr_) + "</div>"
+        mas_html += (f"<details class='nwm' data-lg='{lg_}'><summary><span class='nwm-a'>Ver más noticias</span><span class='nwm-z'>Ver menos</span>"
+                     f"<span class='nwm-c'>{len(mas)}</span></summary><ul>" + "".join(
+            f"<li><a href='{e(x['link'])}' target='_blank' rel='noopener'>{crests.img(x['team'], 22)}"
+            f"<span class='nwm-b'><b>{e(x['title'])}</b><small>{e(nombres.corto(x['team']))} · {e(x.get('source', ''))} · {cuando_n(x)}</small></span></a></li>"
+            for x in mas) + "</ul></details>") if mas else ""
 
     # ---------- goleadores ----------
     sc = ""
@@ -557,15 +570,15 @@ def build() -> str:
     def tk(x):
         g = x["score"]
         return (f"<a class='tk-i' href='{e(x['href'])}' target='_top'><span class='tk-l' style='--c:{LG[x['lg']][1]}'></span>"
-                f"{img(x['home'], 20, x['lg'])}<span class='tk-n'>{e(x['home'])}</span>"
-                f"<b class='tk-s'>{g[0]}<i>-</i>{g[1]}</b><span class='tk-n'>{e(x['away'])}</span>{img(x['away'], 20, x['lg'])}</a>")
+                f"{img(x['home'], 20, x['lg'])}<span class='tk-n'>{e(_nc(x['home'], x['lg']))}</span>"
+                f"<b class='tk-s'>{g[0]}<i>-</i>{g[1]}</b><span class='tk-n'>{e(_nc(x['away'], x['lg']))}</span>{img(x['away'], 20, x['lg'])}</a>")
     tk_items = "".join(tk(x) for x in done[:18])
     ticker = (f"<div class='tick' role='region' aria-label='Últimos resultados'><span class='tk-k'>Resultados</span>"
               f"<div class='tk-v'><div class='tk-r'>{tk_items}<span class='tk-dup' aria-hidden='true'>{tk_items}</span></div></div></div>") if tk_items else ""
     page = f"""<meta charset="utf-8"><title>El Laboratorio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 {PCSS}
 </style>
@@ -601,7 +614,7 @@ def build() -> str:
   {f'<section><h2 class="pt-h">Las crónicas</h2>{cron_html}</section>' if cron_html else ''}
   <section><h2 class="pt-h">Clasificaciones</h2><div class="tbs">{tables}</div></section>
   {f'<section><h2 class="pt-h">La temporada en cifras</h2>{cifras_pt}</section>' if cifras_pt else ''}
-  {f'<section><h2 class="pt-h">En la prensa</h2><div class="nws">{press_html}</div>{mas_html}</section>' if press else ''}
+  {f'<section><h2 class="pt-h">En la prensa</h2>{press_html}{mas_html}</section>' if press else ''}
   {f'<section><h2 class="pt-h">Goleadores</h2><div class="gss">{sc}</div></section>' if sc else ''}
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
@@ -609,8 +622,9 @@ def build() -> str:
 {RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
-    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
     from . import fotos
+    page = fotos.solo_usadas(page)   # solo el crédito de las fotos que enseña la Portada
+    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
     fotos.copy_to(OUT.parent)
     return str(OUT)
 
@@ -788,10 +802,11 @@ PCSS = """
 .dd-t p { margin: 6px 0 0; font: 500 14.5px/1.45 var(--body); color: #e3e9ef; text-align: justify; text-align-last: left; }
 .dd-t p strong { color: #fff; }
 .dd-r { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-.dd-ry { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-.dd-ry button { width: 24px; height: 4px; padding: 0; border: 0; background: rgba(255,255,255,.3); cursor: pointer; transition: background .25s, width .25s; }
-.dd-ry button[aria-pressed="true"] { background: #f0b23e; width: 34px; }
-.dd-ry button:hover { background: rgba(255,255,255,.6); } .dd-ry button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
+.dd-ry { display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0; }   /* una sola fila; la raya se ve fina pero se pulsa en 28 px de alto */
+.dd-ry button { flex: 0 1 24px; min-width: 10px; height: 28px; padding: 0; border: 0; cursor: pointer;
+  background: linear-gradient(rgba(255,255,255,.3), rgba(255,255,255,.3)) center / 100% 4px no-repeat; transition: flex-basis .25s; }
+.dd-ry button[aria-pressed="true"] { background-image: linear-gradient(#f0b23e, #f0b23e); flex-basis: 34px; }
+.dd-ry button:hover { background-image: linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)); } .dd-ry button:focus-visible { outline: 2px solid #f0b23e; outline-offset: 3px; }
 .dd-fl { display: flex; gap: 8px; flex: none; }
 .dd-f { width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 3px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: transparent;
   color: #f0b23e; font: 400 26px/1 var(--titular, "Anton", sans-serif); cursor: pointer; transition: background-color .2s, border-color .2s, transform .2s; }
@@ -987,7 +1002,8 @@ PCSS = """
 @media (hover: hover) { .how > div:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(18,38,58,.1), 0 12px 26px rgba(18,38,58,.12); } }
 .how .ill { height: 120px; background: var(--navy); position: relative; border-bottom: 4px solid #f0b23e; overflow: hidden; }
 .how .ill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.how .ill .n { position: absolute; left: 14px; top: 10px; z-index: 1; font: 400 40px/1 var(--titular, "Anton", sans-serif); color: #f0b23e; }
+.how .ill .n { position: absolute; left: 14px; top: 10px; z-index: 1; font: 400 40px/1 var(--titular, "Anton", sans-serif); color: #f0b23e;
+  background: var(--navy); padding: 0 6px 2px; box-shadow: 0 0 0 4px var(--navy); }   /* el número no se pisa con el dibujo */
 .how .tx { padding: 18px 20px 20px; }
 .how h3 { margin: 0 0 8px; font: 400 24px/1.1 var(--titular, "Anton", sans-serif); text-transform: uppercase; letter-spacing: .02em; color: var(--navy); }
 .how p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); text-align: justify; }

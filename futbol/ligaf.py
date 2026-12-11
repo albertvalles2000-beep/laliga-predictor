@@ -278,7 +278,7 @@ def build() -> str:
         else:
             midh = f"<div class='hdr'><small>Empate</small>{tx}</div>" if ok else f"<div class='hdr'>{x.date:%H:%M}</div>"
             lh_, la_ = t1, t2
-        stad = (f"<div class='stad'><div class='st-field lf-bg' style='background:linear-gradient(135deg,{color(x.home)},#0e1a26 78%)'><div class='st-in'>"
+        stad = (f"<div class='stad'><div class='st-field lf-bg' style='background:radial-gradient(120% 150% at 0% 0%,{color(x.home)}55,transparent 58%),linear-gradient(135deg,#1b3550,#0e1a26 78%);border-bottom:4px solid #f0b23e'><div class='st-in'>"
                 f"<div class='st-lab'><span>Liga F</span><span>{e(when)}</span></div>"
                 f"<div class='st-t'>{img(x.home, 72)}<b>{e(x.home)}</b><em>{lh_}</em></div><div class='st-mid'>{midh}</div>"
                 f"<div class='st-t'>{img(x.away, 72)}<b>{e(x.away)}</b><em>{la_}</em></div></div></div></div>")
@@ -318,7 +318,7 @@ def build() -> str:
     page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 .ox .o {{ padding: 8px 4px; }}
 @media (max-width: 960px) {{ .fx {{ grid-template-columns: minmax(0, 1fr) 138px minmax(0, 1fr); column-gap: 9px; }} .nm b {{ white-space: normal; text-align: center; line-height: 1.15; }} }}
@@ -386,5 +386,7 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 </script>"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
+    from . import fotos
+    page = fotos.solo_usadas(page)   # Liga F no enseña fotos de estadios: sin sus créditos
     OUT.write_text(tema.aplicar(es_decimals(page)), encoding="utf-8")
     return str(OUT)

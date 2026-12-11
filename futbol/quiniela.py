@@ -117,9 +117,85 @@ def _liga_de(team: str, fecha) -> str | None:
     return None
 
 
-def copa_prob(local: str, visitante: str, fecha) -> dict:
+def _norm_f(s: str) -> str:
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"\b(femenino|femenina|fem|women|cf|fc|club|sad|cd|ud|sd|rcd|ca|rc)\b", " ", s)
+    return re.sub(r"[^a-z]+", " ", s).strip()
+
+
+def ligaf_prob(local: str, visitante: str, fecha) -> dict | None:
+    """Partido de Liga F: el mismo modelo que el panel de Liga F (ataque y defensa con los partidos anteriores)."""
+    from . import ligaf
+    try:
+        df = pd.read_json(ligaf.DIR / "partidos.json", orient="records")
+    except (OSError, ValueError):
+        return None
+    df["date"] = pd.to_datetime(df.date, utc=True).dt.tz_convert("Europe/Madrid")
+    ix = {_norm_f(t): t for t in set(df.home) | set(df.away)}
+    h, a = ix.get(_norm_f(local)), ix.get(_norm_f(visitante))
+    if not h or not a:
+        return None
+    g = df[(df.home == h) & (df.away == a)]
+    if g.empty:
+        return None
+    f = pd.Timestamp(fecha)
+    f = f.tz_localize("Europe/Madrid") if f.tzinfo is None else f
+    x = g.loc[(g.date - f).abs().idxmin()]
+    if abs((x.date - f).days) > 6:
+        return None
+    M = ligaf.model(df, x.date)
+    if not M:
+        return None
+    ph, pd_, pa, lh, la = ligaf.probs(M, h, a)
+    return {"p": [float(ph), float(pd_), float(pa)], "lh": float(lh), "la": float(la), "ligaf": True}
+
+
+_SCHED: dict = {}
+
+
+def _europeo(espanol: str, rival: str, fecha) -> bool:
+    """¿Partido europeo? Si el rival es un club europeo conocido o si, en el calendario de ESPN en caché, el equipo
+    español juega ese día (±1) en la Champions, la Europa League o la Conference."""
+    from .quiniela_src import EUROPEOS
+    from .teams import canonical
+    if rival in EUROPEOS:
+        return True
+    f = pd.Timestamp(fecha).normalize()
+    y = f.year if f.month >= 7 else f.year - 1
+    if y not in _SCHED:
+        ev = []
+        for base in (config.ROOT / "data" / "raw" / "context", config.ROOT / "data" / "segunda" / "raw" / "context"):
+            for p in base.glob(f"espn_sched_*_{y}.json"):
+                try:
+                    d = json.loads(p.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                for e in d.get("events", []):
+                    lg = (e.get("league") or {}).get("name") or ""
+                    if not any(k in lg for k in ("Champions", "Europa", "Conference")):
+                        continue
+                    eqs = [canonical(c["team"]["displayName"]) for c in e["competitions"][0].get("competitors", [])]
+                    ev.append((pd.Timestamp(e["date"]).tz_convert("Europe/Madrid").tz_localize(None).normalize(), set(eqs)))
+        _SCHED[y] = ev
+    return any(espanol in eqs and abs((d - f).days) <= 1 for d, eqs in _SCHED[y])
+
+
+def noche_europea(partidos: list[dict]) -> bool:
+    """Jornada de copas europeas: tres o más clubes europeos conocidos entre los equipos (como en quiniela_src)."""
+    from .quiniela_src import EUROPEOS
+    return len({x[k] for x in partidos for k in ("local", "visitante")} & EUROPEOS) >= 3
+
+
+def copa_prob(local: str, visitante: str, fecha, europea: bool = False) -> dict:
     h, a = canon(local), canon(visitante)
     lh, la = _liga_de(h, fecha), _liga_de(a, fecha)
+    if lh is None and la is None:   # ninguno juega Primera ni Segunda: Liga F con su modelo; si no, sin pronóstico
+        r = ligaf_prob(local, visitante, fecha)   # (el de Copa, sin categoría ni puntos, daba siempre 37/27/36; 11/12/2026)
+        return {"local": h, "visitante": a, **(r or {"p": None, "sin_modelo": True})}
+    if europea or _europeo(h if lh else a, a if lh else h, fecha):   # noche europea: el rival no es de una categoría inferior
+        return {"local": h, "visitante": a, "p": None, "sin_modelo": True}   # (salía Arsenal-Madrid 5/17/79; 11/12/2026)
     ph = (_ppg(lh, h, fecha) if lh else None)
     pa = (_ppg(la, a, fecha) if la else None)
     x = (NIVEL.get(lh, 0) - NIVEL.get(la, 0), (ph - 1.35) if ph is not None else 0.0, (pa - 1.35) if pa is not None else 0.0)
@@ -192,11 +268,12 @@ def pleno(lh: float, la: float) -> list[tuple[str, float]]:
 
 def build(spec: dict, dobles: int = 4, triples: int = 0) -> dict:
     probs = pd.concat([_league_probs("1"), _league_probs("2")], ignore_index=True)
+    eu = noche_europea(spec.get("partidos", []))
     rows = []
     for i, x in enumerate(spec.get("partidos", [])[:15], 1):
         r = _find(probs, x["local"], x["visitante"], spec.get("fecha")) if not probs.empty else None
         if r is None:   # fuera de la Liga (Copa): modelo de categoría y fuerza
-            r = copa_prob(x["local"], x["visitante"], spec.get("fecha") or pd.Timestamp.today())
+            r = copa_prob(x["local"], x["visitante"], spec.get("fecha") or pd.Timestamp.today(), eu)
         rows.append({"n": i, "local": x["local"], "visitante": x["visitante"], **(r or {})})
     choose_signs(rows, dobles, triples)
     ok = [r["p_acierto"] for r in rows[:14] if r.get("p_acierto")]
@@ -234,7 +311,14 @@ def _board_of(d: dict, fecha: str) -> dict:
     """Jornada que aún no ha empezado: se recalcula con la última predicción. Ya empezada: el tablero tal como
     se guardó antes de los partidos (no se reescribe con información posterior)."""
     if pd.Timestamp(fecha) <= pd.Timestamp.today().normalize():
-        return d["tablero"]
+        t = d["tablero"]
+        eu = noche_europea(d.get("spec", {}).get("partidos", []))
+        for r in t.get("partidos", []):   # el modelo de Copa no servía aquí: daba 37/27/36 a dos equipos de fuera de la Liga
+            if r.get("copa") and (eu or r.get("categorias") == ["inferior", "inferior"]):   # o trataba a un club europeo como
+                r["p"], r["sin_modelo"] = None, True                                       # de categoría inferior (11/12/2026)
+                for k in ("signo", "p_acierto", "tipo", "orden"):
+                    r.pop(k, None)
+        return t
     return build(d["spec"], d["tablero"].get("dobles", 4), d["tablero"].get("triples", 0))
 
 
