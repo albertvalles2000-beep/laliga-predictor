@@ -1,0 +1,191 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Esperábamos un Almería con el balón, cerca del 59 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Almería tendrá el balón, cerca del 59 %»"
+    },
+    {
+      "texto": "Esperábamos unos 14 remates locales",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El local rematará unas 14 veces»"
+    },
+    {
+      "texto": "Un Albacete que llegaría menos, pero con Álex Rubio, Munir y Corpas arriba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Albacete llegará menos, aunque con Álex Rubio, Munir y Corpas arriba tiene con qué hacer daño»"
+    },
+    {
+      "texto": "El Almería salía favorito con un 51 %, por un 24 % del empate y un 25 % del Albacete",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Almería 51 % · empate 24 % · Albacete 25 %"
+    },
+    {
+      "texto": "El Almería y el Albacete empataron 3-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Almería 3 - 3 Albacete"
+    },
+    {
+      "texto": "El partido se jugó en el Power Horse Stadium",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "AS (directo y resumen, 11/12/2026) y Marca (2/12/2026): «UD Almería Stadium». El nombre Power Horse Stadium se dejó de usar en agosto de 2024, cuando acabó el patrocinio (web del club, udalmeriasad.com: «El estadio pasa a denominarse UD Almería Stadium»)",
+      "correccion": "en el UD Almería Stadium (o «en el estadio del Almería»)"
+    },
+    {
+      "texto": "Ortu adelantó al Albacete en el 6'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 6' Goal, Ortu (Albacete); AS: Sergio Ortuño «a los 5 minutos»"
+    },
+    {
+      "texto": "Guilherme empató en el 20'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 20' Goal, Guilherme Borges Guedes (Almería)"
+    },
+    {
+      "texto": "Chirino puso el 2-1 en el añadido de la primera parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 45'+3' Goal, Daijiro Chirino; al descanso 2-1; AS: «en la última acción de la primera parte»"
+    },
+    {
+      "texto": "Agus Medina, que acababa de entrar, empató de penalti en el 62'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 58' Agus Medina entra por José Corpas; 62' Penalty - Scored, Agus Medina"
+    },
+    {
+      "texto": "Jon Morcillo devolvió la ventaja al Almería dos minutos después",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 64' Goal, Jon Morcillo (Almería)"
+    },
+    {
+      "texto": "Pepe Sánchez, que había salido en el 76', firmó el 3-3 en el 83'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: 76' Pepe Sanchez entra por Lluis López; 83' Goal, Pepe Sanchez"
+    },
+    {
+      "texto": "El Almería tuvo el 58 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 58 %"
+    },
+    {
+      "texto": "El Almería remató 10 veces por 11 del Albacete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 10 / 11"
+    },
+    {
+      "texto": "5 tiros a puerta del Almería por 4 del visitante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 5 / 4"
+    },
+    {
+      "texto": "El balón fue para el Almería, como esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesión ≥ 53, real 58; lectura: ✓ posesión ~58 %, real 58 %"
+    },
+    {
+      "texto": "El Albacete llegó lo previsto, con 11 remates y 8 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] tiros visitante ≥ 9, real 11; tesis 4 [acierto] córners visitante ≥ 3, real 8; lectura: ✓ tiros del Albacete ~11,9, real 11; estadística: córners 3 / 8"
+    },
+    {
+      "texto": "Lo que no salió fue el volumen local: el Almería se quedó en 10 tiros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros local ≥ 11, real 10; previa «unas 14 veces» (la lectura punto por punto marca ✓ los tiros por su banda, pero la tesis comprobable fue fallo)"
+    },
+    {
+      "texto": "El Almería pasó más de media hora por delante en el marcador",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Cronología: por delante del 45'+3' al 62' y del 64' al 83' (unos 37 minutos)"
+    },
+    {
+      "texto": "El Albacete marcó tres goles con cuatro tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador 3-3; estadística oficial: a puerta del Albacete 4"
+    },
+    {
+      "texto": "Uno de los goles del Albacete fue de penalti y otro de un suplente",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: penalti de Agus Medina (62'); gol de Pepe Sánchez (83'), que entró en el 76'. (Medina también era suplente: dos de los tres goles fueron de suplentes)"
+    },
+    {
+      "texto": "El resultado lo decidió la pegada del Albacete",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "La pegada del Albacete fue el riesgo que la previa veía en sus tres hombres arriba (Rubio, Munir y Corpas)",
+      "tipo": "otro",
+      "estado": "falso",
+      "fuente": "Narración: Corpas y Munir se fueron en el 58' (por Agus Medina y Roberto González) y Rubio en el 76' (por Higinio Marín). Los goles fueron de Ortuño (centrocampista), Agus Medina de penalti (lo provocó Rober González, según AS) y Pepe Sánchez tras un córner de Rober González peinado por Higinio (AS). Ninguno de los tres de arriba marcó ni intervino en los goles; además, la previa ligaba ese riesgo a que el Albacete llegara más de lo previsto, y la propia crónica dice que llegó lo previsto",
+      "correccion": "Quitar la atribución a los tres hombres arriba: los goles salieron de Ortuño y de dos suplentes (Medina, de penalti, y Pepe Sánchez)"
+    },
+    {
+      "texto": "En la quiniela salió la X, con el empate en el 83'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 3-3; cronología: 83' gol de Pepe Sanchez"
+    },
+    {
+      "texto": "El modelo daba el 1",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Almería 51 %, el más probable"
+    },
+    {
+      "texto": "Acertamos: El Almería tuvo el balón (58 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 58"
+    },
+    {
+      "texto": "Acertamos: El Albacete remató lo previsto y sacó 8 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 11 tiros; tesis 4 [acierto], real 8 córners"
+    },
+    {
+      "texto": "Acertamos: Partido con goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] el Almería marca, real 3; tesis 6 [acierto] al menos dos goles, real 6"
+    },
+    {
+      "texto": "Fallamos: El Almería se quedó en 10 remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros local ≥ 11, real 10"
+    },
+    {
+      "texto": "Fallamos: El Albacete puntuó con tres goles en cuatro tiros a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Resultado 3-3 frente al 1 que daba el modelo (51 %); causas apuntadas: resultado · azar; estadística: 4 tiros a puerta del Albacete"
+    }
+  ],
+  "resumen": "30 afirmaciones comprobadas: 27 ok, 1 opinión y 2 falsas que hay que corregir: el estadio ya no se llama Power Horse Stadium (es el UD Almería Stadium desde agosto de 2024) y los goles del Albacete no salieron de Rubio, Munir y Corpas, sino de Ortuño y de dos suplentes.",
+  "match_id": "2026-27_Almería_Albacete",
+  "clase": "cronica",
+  "huella": "04ec9af641658517137c1d8c8343185eabe5668daee8b11286653cae713a1683",
+  "hecha": "2026-12-11T22:30:26.692649+00:00"
+}
