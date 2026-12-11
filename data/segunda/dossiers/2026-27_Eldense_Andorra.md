@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 44% / 25% / 31% · solo modelo (sin cuotas): 42% / 29% / 29%
 - +2,5: 56% · ambos marcan: 61%
-- Córners esperados [4.58485551092789, 4.5273476813439375] · tarjetas [2.944466577107711, 3.4753652868439655] · faltas totales 28.551496387492538 · tiros [13.127673819308745, 12.617511743977618]
+- Córners esperados [4.658624138324664, 4.5273476813439375] · tarjetas [2.9617259409940573, 3.4753652868439655] · faltas totales 28.62252877140401 · tiros [13.328086568414884, 12.4757557036105]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Eldense": {"dias_descanso": 8.979166666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1811.0521052672518}, "Andorra": {"dias_descanso": 4.979166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 664.936639490285}} · viaje visitante 488.87254619631176 km
 ## Clima
-- {'temperatura': 10.4, 'lluvia_mm': 0.0, 'viento_kmh': 3.5}
+- {'temperatura': 10.2, 'lluvia_mm': 0.0, 'viento_kmh': 2.4}
 
 ## Estilo (media liga entre paréntesis)
 - Eldense: posesión 56 % (49 %) · pases 475 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 14,1 · despejes 21,0 · faltas 13,6 · concede: tiros 11,5, córners 5,2, centros sin dato
@@ -38,17 +38,17 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,8 · Andorra 12,3.
+- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,8 · Andorra 12,2.
 - Marca primero el Eldense (55 %): Tendría mucho ganado (el Eldense gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 34 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde: un 13 % más de peligro.
 - Marca primero el Andorra (40 %): Ni así está hecho: el Eldense empata o remonta casi la mitad de las veces (49 %). Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.
 - Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Eldense: corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,8 · ≥10: 73 % · ≥12: 57 % · ≥14: 40 %
-- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 31 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 37 %
+- Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 %
+- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Eldense': '4-4-2', 'Andorra': '4-3-3'}
-- Eldense: Ramon Vila (G), Floris Smand (CD-R), Justin Smith (CM-L), Marcos Bustillo (CM-R), Iker Ortega (CD-L), David Ruiz Montero (LB), Álex Serra (RB), Jordi Martín (RM), Pau Cabanes (LM), Aingeru Olabarrieta (RF), Fidel (AM-R)
-- Andorra: Thomas Carrique (LB), Marc Domenech (LM), Moró Sidibe (AM-L), Marc Bombardó (CD-L), Lautaro De León (F), Pau López (G), Hugo López (AM), Efe Akman (CM), Diego Diaz (AM-R), Juan Sebastian Serrano (RB), Hugo Solozabal (RM)
+- Eldense: Ramon Vila (G), Justin Smith (CM-L), Floris Smand (CD-R), Marcos Bustillo (CM-R), Iker Ortega (CD-L), David Ruiz Montero (LB), Jordi Martín (RM), Pau Cabanes (LM), Roberto López (CF-L), Álex Ibarrondo (RB), Manuel Nieto (CF-R)
+- Andorra: Pau López (G), Thomas Carrique (LB), Moró Sidibe (AM-L), Marc Domenech (LM), Marc Bombardó (CD-L), Lautaro De León (F), Hugo López (AM), Juan Sebastian Serrano (RB), Gael Alonso (CD-R), Diego Diaz (AM-R), Hugo Solozabal (RM)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
@@ -60,34 +60,34 @@
 - Andorra · sancionados: ninguno · apercibidos: Hugo Solozabal (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Eldense por banda R: Jordi Martín 1.2 rec, Aingeru Olabarrieta 1.7 rec, Fidel 1.4 rec  VS  Thomas Carrique 0.9 com / 0.13 am, Marc Domenech 1.9 com / 0.32 am (riesgo tarjeta 1.963)
-- Atacan Andorra por banda L: Marc Domenech 1.2 rec, Moró Sidibe 0.8 rec  VS  Álex Serra 1.4 com / 0.34 am, Jordi Martín 1.8 com / 0.36 am (riesgo tarjeta 1.384)
 - Atacan Andorra por banda R: Diego Diaz 0.9 rec, Hugo Solozabal 1.9 rec  VS  David Ruiz Montero 1.2 com / 0.23 am, Pau Cabanes 1.5 com / 0.24 am (riesgo tarjeta 1.303)
+- Atacan Andorra por banda L: Moró Sidibe 0.8 rec, Marc Domenech 1.2 rec  VS  Jordi Martín 1.8 com / 0.36 am, Álex Ibarrondo 0.9 com / 0.29 am (riesgo tarjeta 1.292)
 - Atacan Eldense por banda L: Pau Cabanes 1.5 rec  VS  Juan Sebastian Serrano 1.5 com / 0.21 am, Hugo Solozabal 1.6 com / 0.34 am (riesgo tarjeta 0.824)
+- Atacan Eldense por banda R: Jordi Martín 1.2 rec  VS  Thomas Carrique 0.9 com / 0.13 am, Marc Domenech 1.9 com / 0.32 am (riesgo tarjeta 0.528)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Eldense · amenaza: Aingeru Olabarrieta (2.2 tiros/90, 0.16 goles/90), Fidel (1.4 tiros/90, 0.16 goles/90), Pau Cabanes (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Aingeru Olabarrieta (1.7 faltas recibidas/90), Pau Cabanes (1.5 faltas recibidas/90) · tarjetas: Justin Smith (0.44 amarillas/90), Jordi Martín (0.36 amarillas/90), Iker Ortega (0.36 amarillas/90)
-- Andorra · amenaza: Hugo López (2.3 tiros/90, 0.39 goles/90), Lautaro De León (2.1 tiros/90, 0.30 goles/90), Diego Diaz (2.4 tiros/90, 0.13 goles/90) · provocan faltas: Lautaro De León (2.2 faltas recibidas/90), Hugo Solozabal (1.9 faltas recibidas/90) · tarjetas: Hugo Solozabal (0.34 amarillas/90), Marc Domenech (0.32 amarillas/90), Efe Akman (0.32 amarillas/90)
+- Eldense · amenaza: Manuel Nieto (3.2 tiros/90, 0.26 goles/90), Roberto López (2.7 tiros/90, 0.30 goles/90), Pau Cabanes (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Pau Cabanes (1.5 faltas recibidas/90), Manuel Nieto (1.5 faltas recibidas/90) · tarjetas: Justin Smith (0.44 amarillas/90), Jordi Martín (0.36 amarillas/90), Iker Ortega (0.36 amarillas/90)
+- Andorra · amenaza: Hugo López (2.3 tiros/90, 0.39 goles/90), Lautaro De León (2.1 tiros/90, 0.30 goles/90), Diego Diaz (2.4 tiros/90, 0.13 goles/90) · provocan faltas: Lautaro De León (2.2 faltas recibidas/90), Hugo Solozabal (1.9 faltas recibidas/90) · tarjetas: Hugo Solozabal (0.34 amarillas/90), Marc Domenech (0.32 amarillas/90), Gael Alonso (0.28 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
 - goles_visitante: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
 - goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%
-- tiros_visitante: media 12.6 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 39% · ≥16: 23% · ≥18: 13%
-- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 20%
-- tiros_puerta_visitante: media 4.0 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 22% · ≥7: 11%
-- corners_local: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 48% · ≥6: 32% · ≥7: 19%
+- tiros_local: media 13.3 · ≥9: 88% · ≥11: 74% · ≥13: 55% · ≥15: 37% · ≥17: 22% · ≥19: 11%
+- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%
+- tiros_puerta_local: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%
+- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 37% · ≥6: 21%
+- corners_local: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%
 - corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%
-- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 32% · ≥12: 22%
-- tarjetas_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%
+- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 43% · ≥11: 32% · ≥12: 23%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%
 - tarjetas_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
 - tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 32% · ≥9: 20%
-- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 28% · ≥34: 18%
-- posesion_local: media 50.5 · ≥40: 93% · ≥45: 79% · ≥50: 55% · ≥55: 30% · ≥60: 12% · ≥65: 3%
+- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%
+- posesion_local: media 51.0 · ≥41: 92% · ≥46: 77% · ≥51: 53% · ≥56: 28% · ≥61: 11% · ≥66: 3%
 - ambos_marcan: 61%
 - resultado: 1 44% · X 25% · 2 31%
 

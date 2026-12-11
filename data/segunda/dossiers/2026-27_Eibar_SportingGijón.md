@@ -4,7 +4,7 @@
 ## Modelo y mercado
 - 1X2 final: 51% / 25% / 24% · solo modelo (sin cuotas): 49% / 26% / 25%
 - +2,5: 50% · ambos marcan: 54%
-- Córners esperados [5.003950948815083, 4.833414799217444] · tarjetas [2.271117894561292, 3.4489291338606938] · faltas totales 25.927107289296195 · tiros [15.289963962681515, 11.463330105714524]
+- Córners esperados [5.0197790671647935, 4.833414799217444] · tarjetas [2.4914922134522857, 3.4489291338606938] · faltas totales 26.065746502836816 · tiros [15.199360487483888, 11.405407985777385]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Eibar": {"dias_descanso": 3.7083333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 1257.0063436749087}, "Sporting Gijón": {"dias_descanso": 6.8125, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 1466.475131405121}} · viaje visitante 260.804814233332 km
 ## Clima
-- {'temperatura': 14.1, 'lluvia_mm': 0.0, 'viento_kmh': 4.7}
+- {'temperatura': 14.0, 'lluvia_mm': 0.0, 'viento_kmh': 3.2}
 
 ## Estilo (media liga entre paréntesis)
 - Eibar: posesión 49 % (49 %) · pases 444 · precisión 81 % · centros sin dato · juego directo sin dato · entradas 15,0 · despejes 31,2 · faltas 11,5 · concede: tiros 13,6, córners 6,0, centros sin dato
@@ -38,21 +38,22 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Eibar ~52 %; tiros esperados Eibar 14,1 · Sporting Gijón 12,4.
+- Arranque: posesión esperada de Eibar ~52 %; tiros esperados Eibar 14,1 · Sporting Gijón 12,3.
 - Marca primero el Eibar (59 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Sporting empata o remonta en el 27 % de los casos. El Sporting aprieta cuando pierde: un 18 % más de peligro.
 - Marca primero el Sporting (34 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (55 %). Por delante, el Sporting suele echarse atrás y genera un 23 % menos de peligro. El Eibar aprieta cuando pierde: un 25 % más de peligro.
 - Sin goles (7 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Eibar: corners_local: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 14,1 · ≥12: 67 % · ≥14: 51 % · ≥16: 36 %
-- Sporting Gijón: corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 37 %
+- Eibar: corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 %
+- Sporting Gijón: corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_visitante: media 12,3 · ≥10: 71 % · ≥12: 53 % · ≥14: 37 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Eibar': '4-2-3-1', 'Sporting Gijón': '4-4-2'}
-- Eibar: Jon Mikel Magunagoitia (G), Ander Madariaga (LM), Malcom Adu Ares (AM-R), Aleix Garrido (RM), Anaitz Arbilla (LB), Jon Guruzeta (AM-L), Peru Nolaskoain (CD-R), Álvaro Rodríguez Pérez (RB), Unai Elgezabel (CD-L), Jon Magunacelaya (AM), Jon Bautista (F)
-- Sporting Gijón: Rubén Yáñez (G), Andrés Cuenca (CD-L), Guillermo Rosas (RB), Gaspar Campos (LM), Jorge (CD), Juan Otero (RM), Nikita Iosifov (LB), Aimar Duñabeitia (CD-R), Ignacio Martín (CM-R), César Gelabert (CF-R), Alejo Sarco (F)
+- Eibar: Jon Mikel Magunagoitia (G), Ander Madariaga (LM), Malcom Adu Ares (AM-R), Peru Nolaskoain (CD-R), Aleix Garrido (RM), Unai Elgezabel (CD-L), Jon Magunacelaya (AM), Jon Guruzeta (AM-L), Jon Bautista (F), Arana (LB), Sergio Cubero (RB)
+- Sporting Gijón: Rubén Yáñez (G), Andrés Cuenca (CD-L), Gaspar Campos (LM), Jorge (CD), Nikita Iosifov (LB), Ignacio Martín (CM-R), Guillermo Rosas (RB), Juan Otero (RM), Aimar Duñabeitia (CD-R), Alejo Sarco (F), Enol Prendes (RM)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Eibar: ninguna
+  · prensa 2026-12-10T09:31 AS: Pablo Hernández, orgulloso: “Son datos para estar contentos del trabajo que se está haciendo” — https://as.com/futbol/segunda/pablo-hernandez-orgulloso-son-datos-para-estar-contentos-del-trabajo-que-se-esta-haciendo-f202612-n/
   · prensa 2026-12-09T22:24 Mundo Deportivo: 2-0: El Castellón se impone con autoridad al Eibar y recupera el liderato — https://www.mundodeportivo.com/futbol/castellon/20261209/1004261220/castellon-impone-autoridad-eibar-recupera-liderato.html
   · prensa 2026-12-09T22:24 Mundo Deportivo: El Castellón se impone con autoridad al Eibar y recupera el liderato — https://www.mundodeportivo.com/futbol/castellon/20261209/1004261220/castellon-impone-autoridad-eibar-recupera-liderato.html
 - Bajas registradas de Sporting Gijón: Àlex Corredera (https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html), Hugo Guillamón (https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html)
@@ -63,34 +64,34 @@
 - Sporting Gijón · sancionados: Hugo Guillamón (roja (al menos 1 partido), titular 38% de los últimos 10) · apercibidos: Gaspar Campos (4 am.), Miguel Conde (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
+- Atacan Eibar por banda L: Ander Madariaga 1.3 rec, Jon Guruzeta 1.5 rec  VS  Guillermo Rosas 0.9 com / 0.21 am, Juan Otero 1.4 com / 0.15 am, Enol Prendes 1.2 com / 0.23 am (riesgo tarjeta 1.615)
 - Atacan Eibar por banda R: Malcom Adu Ares 2.1 rec, Aleix Garrido 0.8 rec  VS  Gaspar Campos 1.0 com / 0.23 am, Nikita Iosifov 1.1 com / 0.13 am (riesgo tarjeta 1.026)
-- Atacan Eibar por banda L: Ander Madariaga 1.3 rec, Jon Guruzeta 1.5 rec  VS  Guillermo Rosas 0.9 com / 0.21 am, Juan Otero 1.4 com / 0.15 am (riesgo tarjeta 0.993)
-- Atacan Sporting Gijón por banda R: Juan Otero 2.0 rec  VS  Ander Madariaga 1.3 com / 0.13 am, Anaitz Arbilla 0.9 com / 0.23 am (riesgo tarjeta 0.726)
-- Atacan Sporting Gijón por banda L: Gaspar Campos 0.9 rec  VS  Aleix Garrido 1.2 com / 0.22 am, Álvaro Rodríguez Pérez 1.0 com / 0.20 am (riesgo tarjeta 0.383)
+- Atacan Sporting Gijón por banda R: Juan Otero 2.0 rec, Enol Prendes 2.2 rec  VS  Ander Madariaga 1.3 com / 0.13 am, Arana 0.6 com / 0.10 am (riesgo tarjeta 0.977)
+- Atacan Sporting Gijón por banda L: Gaspar Campos 0.9 rec  VS  Aleix Garrido 1.2 com / 0.22 am, Sergio Cubero 1.2 com / 0.13 am (riesgo tarjeta 0.32)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
 - Eibar · amenaza: Jon Bautista (3.0 tiros/90, 0.32 goles/90), Jon Guruzeta (2.0 tiros/90, 0.19 goles/90), Malcom Adu Ares (2.0 tiros/90, 0.15 goles/90) · provocan faltas: Malcom Adu Ares (2.1 faltas recibidas/90), Jon Magunacelaya (1.7 faltas recibidas/90) · tarjetas: Malcom Adu Ares (0.42 amarillas/90), Unai Elgezabel (0.28 amarillas/90), Peru Nolaskoain (0.24 amarillas/90)
-- Sporting Gijón · amenaza: Juan Otero (2.7 tiros/90, 0.34 goles/90), Alejo Sarco (2.4 tiros/90, 0.35 goles/90), Gaspar Campos (2.0 tiros/90, 0.18 goles/90) · provocan faltas: Juan Otero (2.0 faltas recibidas/90), Nikita Iosifov (1.9 faltas recibidas/90) · tarjetas: Jorge (0.28 amarillas/90), Aimar Duñabeitia (0.26 amarillas/90), Ignacio Martín (0.25 amarillas/90)
+- Sporting Gijón · amenaza: Juan Otero (2.7 tiros/90, 0.34 goles/90), Alejo Sarco (2.4 tiros/90, 0.35 goles/90), Gaspar Campos (2.0 tiros/90, 0.18 goles/90) · provocan faltas: Enol Prendes (2.2 faltas recibidas/90), Juan Otero (2.0 faltas recibidas/90) · tarjetas: Jorge (0.28 amarillas/90), Aimar Duñabeitia (0.26 amarillas/90), Ignacio Martín (0.25 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%
 - goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.3 · ≥11: 85% · ≥13: 71% · ≥15: 54% · ≥17: 37% · ≥19: 23% · ≥21: 13%
-- tiros_visitante: media 11.5 · ≥9: 76% · ≥10: 67% · ≥11: 57% · ≥12: 47% · ≥13: 37% · ≥14: 29%
-- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%
-- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
-- corners_local: media 5.0 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 38% · ≥7: 25% · ≥8: 15%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.2 · ≥11: 85% · ≥13: 71% · ≥15: 54% · ≥17: 37% · ≥19: 23% · ≥21: 13%
+- tiros_visitante: media 11.4 · ≥9: 76% · ≥10: 66% · ≥11: 56% · ≥12: 46% · ≥13: 37% · ≥14: 28%
+- tiros_puerta_local: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 57% · ≥6: 39% · ≥7: 24% · ≥8: 14%
+- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 37% · ≥6: 21%
+- corners_local: media 5.0 · ≥3: 86% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%
 - corners_visitante: media 4.8 · ≥2: 94% · ≥3: 83% · ≥4: 68% · ≥5: 52% · ≥6: 36% · ≥7: 23%
-- corners_total: media 9.8 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%
-- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
 - tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 14%
-- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%
-- faltas_total: media 25.9 · ≥21: 86% · ≥23: 74% · ≥25: 60% · ≥27: 44% · ≥29: 30% · ≥31: 18%
-- posesion_local: media 53.8 · ≥43: 93% · ≥48: 80% · ≥53: 57% · ≥58: 31% · ≥63: 13% · ≥68: 4%
+- tarjetas_total: media 5.9 · ≥3: 94% · ≥4: 84% · ≥5: 71% · ≥6: 54% · ≥7: 38% · ≥8: 25%
+- faltas_total: media 26.1 · ≥22: 81% · ≥24: 68% · ≥26: 53% · ≥28: 38% · ≥30: 24% · ≥32: 14%
+- posesion_local: media 54.1 · ≥44: 92% · ≥49: 77% · ≥54: 53% · ≥59: 28% · ≥64: 11% · ≥69: 3%
 - ambos_marcan: 54%
 - resultado: 1 51% · X 25% · 2 24%
 

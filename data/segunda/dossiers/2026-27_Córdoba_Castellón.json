@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.3596272206459977,
-   0.2569218114643553,
-   0.38345096788964694
+   0.3591476252084709,
+   0.25784577556057714,
+   0.38300659923095204
   ],
-  "mas_2_5": 0.5253038734344341,
-  "ambos_marcan": 0.5823114251323771,
+  "mas_2_5": 0.5211521068031242,
+  "ambos_marcan": 0.5791759761920292,
   "corners_esperados": [
-   5.456324235926975,
+   5.361226559078935,
    4.794188772969728
   ],
   "tarjetas_esperadas": [
-   3.4922842637055536,
+   3.488345290721117,
    3.0268026983832206
   ],
-  "faltas_esperadas_total": 28.100048745245903,
+  "faltas_esperadas_total": 27.884715098114178,
   "tiros_esperados": [
-   12.930530372826672,
-   12.317744366655205
+   12.962568054971364,
+   12.253171294757182
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.35791612996061095,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 470.12986696721345,
  "clima": {
-  "temperatura": 15.2,
+  "temperatura": 15.6,
   "lluvia_mm": 0.0,
-  "viento_kmh": 3.4
+  "viento_kmh": 2.8
  },
  "estilo": {
   "Córdoba": {
@@ -230,6 +230,20 @@
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Córdoba": [
    {
+    "jugador": "Iker Álvarez",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 4664,
+    "foulsCommitted": 0.012,
+    "foulsSuffered": 0.122,
+    "yellowCards": 0.087,
+    "totalShots": 0.024,
+    "shotsOnTarget": 0.009,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
     "jugador": "Percan",
     "pos": "F",
     "grupo": "DEL",
@@ -272,20 +286,6 @@
     "goalAssists": 0.19
    },
    {
-    "jugador": "Isma Ruiz",
-    "pos": "CM",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4420,
-    "foulsCommitted": 1.07,
-    "foulsSuffered": 1.544,
-    "yellowCards": 0.206,
-    "totalShots": 1.055,
-    "shotsOnTarget": 0.33,
-    "totalGoals": 0.08,
-    "goalAssists": 0.056
-   },
-   {
     "jugador": "Daniel Budesca",
     "pos": "RB",
     "grupo": "DEF",
@@ -314,46 +314,18 @@
     "goalAssists": 0.215
    },
    {
-    "jugador": "Rubén González",
-    "pos": "CD-L",
-    "grupo": "DEF",
+    "jugador": "Isma Ruiz",
+    "pos": "CM",
+    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4598,
-    "foulsCommitted": 1.175,
-    "foulsSuffered": 0.855,
-    "yellowCards": 0.248,
-    "totalShots": 0.54,
-    "shotsOnTarget": 0.198,
-    "totalGoals": 0.105,
-    "goalAssists": 0.013
-   },
-   {
-    "jugador": "Iker Álvarez",
-    "pos": "G",
-    "grupo": "POR",
-    "banda": "C",
-    "minutos_ponderados": 4664,
-    "foulsCommitted": 0.012,
-    "foulsSuffered": 0.122,
-    "yellowCards": 0.087,
-    "totalShots": 0.024,
-    "shotsOnTarget": 0.009,
-    "totalGoals": 0.0,
-    "goalAssists": 0.0
-   },
-   {
-    "jugador": "Dani Tasende",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3972,
-    "foulsCommitted": 1.102,
-    "foulsSuffered": 1.504,
-    "yellowCards": 0.303,
-    "totalShots": 0.972,
-    "shotsOnTarget": 0.288,
-    "totalGoals": 0.034,
-    "goalAssists": 0.156
+    "minutos_ponderados": 4420,
+    "foulsCommitted": 1.07,
+    "foulsSuffered": 1.544,
+    "yellowCards": 0.206,
+    "totalShots": 1.055,
+    "shotsOnTarget": 0.33,
+    "totalGoals": 0.08,
+    "goalAssists": 0.056
    },
    {
     "jugador": "Juan Gutiérrez",
@@ -370,6 +342,20 @@
     "goalAssists": 0.049
    },
    {
+    "jugador": "Rubén González",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4598,
+    "foulsCommitted": 1.175,
+    "foulsSuffered": 0.855,
+    "yellowCards": 0.248,
+    "totalShots": 0.54,
+    "shotsOnTarget": 0.198,
+    "totalGoals": 0.105,
+    "goalAssists": 0.013
+   },
+   {
     "jugador": "Cristian Carracedo",
     "pos": "RF",
     "grupo": "DEL",
@@ -382,6 +368,20 @@
     "shotsOnTarget": 0.621,
     "totalGoals": 0.135,
     "goalAssists": 0.361
+   },
+   {
+    "jugador": "Carlos Albarrán",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 3302,
+    "foulsCommitted": 1.924,
+    "foulsSuffered": 0.441,
+    "yellowCards": 0.281,
+    "totalShots": 0.608,
+    "shotsOnTarget": 0.22,
+    "totalGoals": 0.066,
+    "goalAssists": 0.026
    }
   ],
   "Castellón": [
@@ -442,46 +442,18 @@
     "goalAssists": 0.12
    },
    {
-    "jugador": "Diego Hernández Barriuso",
+    "jugador": "Matías Orozco",
     "pos": "CM-L",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 2971,
-    "foulsCommitted": 1.685,
-    "foulsSuffered": 0.855,
-    "yellowCards": 0.224,
-    "totalShots": 0.985,
-    "shotsOnTarget": 0.204,
-    "totalGoals": 0.099,
-    "goalAssists": 0.053
-   },
-   {
-    "jugador": "Adam Jakobsen",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 2131,
-    "foulsCommitted": 1.114,
-    "foulsSuffered": 1.197,
-    "yellowCards": 0.173,
-    "totalShots": 2.286,
-    "shotsOnTarget": 0.867,
-    "totalGoals": 0.261,
-    "goalAssists": 0.118
-   },
-   {
-    "jugador": "Alberto",
-    "pos": "CD",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4241,
-    "foulsCommitted": 0.928,
-    "foulsSuffered": 1.927,
-    "yellowCards": 0.312,
-    "totalShots": 0.476,
-    "shotsOnTarget": 0.135,
-    "totalGoals": 0.028,
-    "goalAssists": 0.036
+    "minutos_ponderados": 655,
+    "foulsCommitted": 1.879,
+    "foulsSuffered": 1.564,
+    "yellowCards": 0.405,
+    "totalShots": 1.799,
+    "shotsOnTarget": 0.671,
+    "totalGoals": 0.115,
+    "goalAssists": 0.342
    },
    {
     "jugador": "Ousmane Camara",
@@ -498,18 +470,46 @@
     "goalAssists": 0.095
    },
    {
-    "jugador": "Matías Orozco",
+    "jugador": "Israel Suero",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2393,
+    "foulsCommitted": 0.854,
+    "foulsSuffered": 1.416,
+    "yellowCards": 0.193,
+    "totalShots": 2.215,
+    "shotsOnTarget": 0.99,
+    "totalGoals": 0.502,
+    "goalAssists": 0.228
+   },
+   {
+    "jugador": "Álvaro Martín",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2024,
+    "foulsCommitted": 1.734,
+    "foulsSuffered": 2.083,
+    "yellowCards": 0.21,
+    "totalShots": 1.685,
+    "shotsOnTarget": 0.447,
+    "totalGoals": 0.071,
+    "goalAssists": 0.156
+   },
+   {
+    "jugador": "Diego Hernández Barriuso",
     "pos": "CM-L",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 655,
-    "foulsCommitted": 1.879,
-    "foulsSuffered": 1.564,
-    "yellowCards": 0.405,
-    "totalShots": 1.799,
-    "shotsOnTarget": 0.671,
-    "totalGoals": 0.115,
-    "goalAssists": 0.342
+    "minutos_ponderados": 2971,
+    "foulsCommitted": 1.685,
+    "foulsSuffered": 0.855,
+    "yellowCards": 0.224,
+    "totalShots": 0.985,
+    "shotsOnTarget": 0.204,
+    "totalGoals": 0.099,
+    "goalAssists": 0.053
    },
    {
     "jugador": "Pablo Santiago",
@@ -526,18 +526,18 @@
     "goalAssists": 0.201
    },
    {
-    "jugador": "Álvaro Martín",
-    "pos": "CM-R",
+    "jugador": "Juanjo",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 2024,
-    "foulsCommitted": 1.734,
-    "foulsSuffered": 2.083,
-    "yellowCards": 0.21,
-    "totalShots": 1.685,
-    "shotsOnTarget": 0.447,
-    "totalGoals": 0.071,
-    "goalAssists": 0.156
+    "banda": "R",
+    "minutos_ponderados": 2464,
+    "foulsCommitted": 1.263,
+    "foulsSuffered": 1.821,
+    "yellowCards": 0.314,
+    "totalShots": 0.733,
+    "shotsOnTarget": 0.198,
+    "totalGoals": 0.035,
+    "goalAssists": 0.067
    }
   ],
   "formacion_habitual": {
@@ -563,6 +563,20 @@
      "shotsOnTarget": 0.497,
      "totalGoals": 0.182,
      "goalAssists": 0.201
+    },
+    {
+     "jugador": "Juanjo",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2464,
+     "foulsCommitted": 1.263,
+     "foulsSuffered": 1.821,
+     "yellowCards": 0.314,
+     "totalShots": 0.733,
+     "shotsOnTarget": 0.198,
+     "totalGoals": 0.035,
+     "goalAssists": 0.067
     }
    ],
    "defensores": [
@@ -581,22 +595,88 @@
      "goalAssists": 0.19
     },
     {
-     "jugador": "Dani Tasende",
+     "jugador": "Carlos Albarrán",
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 3972,
-     "foulsCommitted": 1.102,
-     "foulsSuffered": 1.504,
-     "yellowCards": 0.303,
-     "totalShots": 0.972,
-     "shotsOnTarget": 0.288,
-     "totalGoals": 0.034,
-     "goalAssists": 0.156
+     "minutos_ponderados": 3302,
+     "foulsCommitted": 1.924,
+     "foulsSuffered": 0.441,
+     "yellowCards": 0.281,
+     "totalShots": 0.608,
+     "shotsOnTarget": 0.22,
+     "totalGoals": 0.066,
+     "goalAssists": 0.026
     }
    ],
-   "intensidad_faltas": 3.824,
-   "riesgo_tarjeta": 0.85
+   "intensidad_faltas": 10.987,
+   "riesgo_tarjeta": 1.743
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Diego Bri",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 1742,
+     "foulsCommitted": 1.773,
+     "foulsSuffered": 1.877,
+     "yellowCards": 0.191,
+     "totalShots": 2.244,
+     "shotsOnTarget": 0.954,
+     "totalGoals": 0.281,
+     "goalAssists": 0.259
+    },
+    {
+     "jugador": "Eder García",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1066,
+     "foulsCommitted": 1.284,
+     "foulsSuffered": 1.378,
+     "yellowCards": 0.228,
+     "totalShots": 1.748,
+     "shotsOnTarget": 0.651,
+     "totalGoals": 0.238,
+     "goalAssists": 0.19
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Pablo Santiago",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2040,
+     "foulsCommitted": 1.423,
+     "foulsSuffered": 1.603,
+     "yellowCards": 0.112,
+     "totalShots": 1.708,
+     "shotsOnTarget": 0.497,
+     "totalGoals": 0.182,
+     "goalAssists": 0.201
+    },
+    {
+     "jugador": "Juanjo",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2464,
+     "foulsCommitted": 1.263,
+     "foulsSuffered": 1.821,
+     "yellowCards": 0.314,
+     "totalShots": 0.733,
+     "shotsOnTarget": 0.198,
+     "totalGoals": 0.035,
+     "goalAssists": 0.067
+    }
+   ],
+   "intensidad_faltas": 8.744,
+   "riesgo_tarjeta": 1.385
   },
   {
    "atacan": "away",
@@ -701,58 +781,6 @@
    ],
    "intensidad_faltas": 2.494,
    "riesgo_tarjeta": 0.491
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Diego Bri",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1742,
-     "foulsCommitted": 1.773,
-     "foulsSuffered": 1.877,
-     "yellowCards": 0.191,
-     "totalShots": 2.244,
-     "shotsOnTarget": 0.954,
-     "totalGoals": 0.281,
-     "goalAssists": 0.259
-    },
-    {
-     "jugador": "Eder García",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 1066,
-     "foulsCommitted": 1.284,
-     "foulsSuffered": 1.378,
-     "yellowCards": 0.228,
-     "totalShots": 1.748,
-     "shotsOnTarget": 0.651,
-     "totalGoals": 0.238,
-     "goalAssists": 0.19
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Pablo Santiago",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2040,
-     "foulsCommitted": 1.423,
-     "foulsSuffered": 1.603,
-     "yellowCards": 0.112,
-     "totalShots": 1.708,
-     "shotsOnTarget": 0.497,
-     "totalGoals": 0.182,
-     "goalAssists": 0.201
-    }
-   ],
-   "intensidad_faltas": 4.633,
-   "riesgo_tarjeta": 0.365
   }
  ],
  "jugadores_clave": {
@@ -847,20 +875,6 @@
      "goalAssists": 0.049
     },
     {
-     "jugador": "Dani Tasende",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 3972,
-     "foulsCommitted": 1.102,
-     "foulsSuffered": 1.504,
-     "yellowCards": 0.303,
-     "totalShots": 0.972,
-     "shotsOnTarget": 0.288,
-     "totalGoals": 0.034,
-     "goalAssists": 0.156
-    },
-    {
      "jugador": "Cristian Carracedo",
      "pos": "RF",
      "grupo": "DEL",
@@ -873,6 +887,20 @@
      "shotsOnTarget": 0.621,
      "totalGoals": 0.135,
      "goalAssists": 0.361
+    },
+    {
+     "jugador": "Carlos Albarrán",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 3302,
+     "foulsCommitted": 1.924,
+     "foulsSuffered": 0.441,
+     "yellowCards": 0.281,
+     "totalShots": 0.608,
+     "shotsOnTarget": 0.22,
+     "totalGoals": 0.066,
+     "goalAssists": 0.026
     }
    ]
   },
@@ -893,18 +921,18 @@
      "goalAssists": 0.095
     },
     {
-     "jugador": "Adam Jakobsen",
-     "pos": "CF-L",
+     "jugador": "Israel Suero",
+     "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2131,
-     "foulsCommitted": 1.114,
-     "foulsSuffered": 1.197,
-     "yellowCards": 0.173,
-     "totalShots": 2.286,
-     "shotsOnTarget": 0.867,
-     "totalGoals": 0.261,
-     "goalAssists": 0.118
+     "minutos_ponderados": 2393,
+     "foulsCommitted": 0.854,
+     "foulsSuffered": 1.416,
+     "yellowCards": 0.193,
+     "totalShots": 2.215,
+     "shotsOnTarget": 0.99,
+     "totalGoals": 0.502,
+     "goalAssists": 0.228
     },
     {
      "jugador": "Pablo Santiago",
@@ -937,18 +965,18 @@
      "goalAssists": 0.156
     },
     {
-     "jugador": "Alberto",
-     "pos": "CD",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4241,
-     "foulsCommitted": 0.928,
-     "foulsSuffered": 1.927,
-     "yellowCards": 0.312,
-     "totalShots": 0.476,
-     "shotsOnTarget": 0.135,
-     "totalGoals": 0.028,
-     "goalAssists": 0.036
+     "jugador": "Juanjo",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2464,
+     "foulsCommitted": 1.263,
+     "foulsSuffered": 1.821,
+     "yellowCards": 0.314,
+     "totalShots": 0.733,
+     "shotsOnTarget": 0.198,
+     "totalGoals": 0.035,
+     "goalAssists": 0.067
     }
    ],
    "candidatos_tarjeta": [
@@ -967,18 +995,18 @@
      "goalAssists": 0.342
     },
     {
-     "jugador": "Alberto",
-     "pos": "CD",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4241,
-     "foulsCommitted": 0.928,
-     "foulsSuffered": 1.927,
-     "yellowCards": 0.312,
-     "totalShots": 0.476,
-     "shotsOnTarget": 0.135,
-     "totalGoals": 0.028,
-     "goalAssists": 0.036
+     "jugador": "Juanjo",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2464,
+     "foulsCommitted": 1.263,
+     "foulsSuffered": 1.821,
+     "yellowCards": 0.314,
+     "totalShots": 0.733,
+     "shotsOnTarget": 0.198,
+     "totalGoals": 0.035,
+     "goalAssists": 0.067
     },
     {
      "jugador": "Diego Hernández Barriuso",
@@ -998,21 +1026,21 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
   "- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 76% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
   "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 12.9 · ≥8: 92% · ≥10: 79% · ≥12: 61% · ≥14: 42% · ≥16: 25% · ≥18: 14%",
-  "- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 74% · ≥12: 55% · ≥14: 36% · ≥16: 21% · ≥18: 11%",
-  "- tiros_puerta_local: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%",
-  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 31% · ≥6: 17%",
-  "- corners_local: media 5.5 · ≥3: 89% · ≥4: 77% · ≥5: 62% · ≥6: 46% · ≥7: 31% · ≥8: 20%",
+  "- tiros_local: media 13.0 · ≥8: 92% · ≥10: 79% · ≥12: 62% · ≥14: 42% · ≥16: 26% · ≥18: 14%",
+  "- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 73% · ≥12: 54% · ≥14: 36% · ≥16: 21% · ≥18: 11%",
+  "- tiros_puerta_local: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 34% · ≥7: 20%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 88% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 17%",
+  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%",
   "- corners_visitante: media 4.8 · ≥2: 94% · ≥3: 83% · ≥4: 68% · ≥5: 51% · ≥6: 35% · ≥7: 22%",
-  "- corners_total: media 10.3 · ≥8: 78% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 34% · ≥13: 25%",
+  "- corners_total: media 10.2 · ≥8: 77% · ≥9: 66% · ≥10: 55% · ≥11: 43% · ≥12: 33% · ≥13: 24%",
   "- tarjetas_local: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
   "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
   "- tarjetas_total: media 6.5 · ≥4: 89% · ≥5: 78% · ≥6: 63% · ≥7: 48% · ≥8: 33% · ≥9: 21%",
-  "- faltas_total: media 28.1 · ≥24: 81% · ≥26: 68% · ≥28: 53% · ≥30: 38% · ≥32: 25% · ≥34: 15%",
+  "- faltas_total: media 27.9 · ≥23: 85% · ≥25: 73% · ≥27: 59% · ≥29: 44% · ≥31: 30% · ≥33: 19%",
   "- posesion_local: media 44.7 · ≥34: 93% · ≥39: 79% · ≥44: 56% · ≥49: 31% · ≥54: 12% · ≥59: 4%",
   "- ambos_marcan: 58%",
   "- resultado: 1 36% · X 26% · 2 38%"
@@ -1079,6 +1107,11 @@
  "noticias": {
   "Córdoba": [
    {
+    "fecha": "2026-12-10",
+    "titular": "Juanito y el impulso del Córdoba",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-09",
     "titular": "El Córdoba dispara un 163% sus opciones de subir y ya es el equipo que más crece de la categoría",
     "señales": []
@@ -1102,14 +1135,14 @@
     "fecha": "2026-12-07",
     "titular": "Aprobados y suspensos del Córdoba: SuperPercan y el boss Carracedo",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "Alineación posible de Las Palmas contra el Córdoba en LaLiga Hypermotion",
-    "señales": []
    }
   ],
   "Castellón": [
+   {
+    "fecha": "2026-12-10",
+    "titular": "El Castellón tantea a Urri, uno de los pilares del Sabadell",
+    "señales": []
+   },
    {
     "fecha": "2026-12-09",
     "titular": "Aranbarri: “Por esto está el Castellón donde está”",
@@ -1134,18 +1167,13 @@
     "fecha": "2026-12-08",
     "titular": "Aranbarri avisa al Castellón: “Queremos llevar la iniciativa”",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-08",
-    "titular": "Pablo Hernández pide al Castellón mantener los pies en el suelo",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,5 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 6,6 (muy alto)\n### Castellón\n- **Ataque organizado**: posesión 60 % (muy alto); precisión de pase 87 % (alto); tiros por partido 13,5 (alto)\n- **Defensa organizada**: tiros que concede 8,1 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Castellón (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~46 %; tiros esperados Córdoba 12,9 · Castellón 11,9.\n- Marca primero el Córdoba (46 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero el Castellón empata o remonta en el 42 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. El Castellón aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Castellón (49 %): Tendría mucho ganado (el Castellón gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 41 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %\n- Castellón: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 32 % | tiros_visitante: media 11,9 · ≥9: 76 % · ≥11: 59 % · ≥13: 41 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,5 (muy alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 6,6 (muy alto)\n### Castellón\n- **Ataque organizado**: posesión 60 % (muy alto); precisión de pase 87 % (alto); tiros por partido 13,5 (alto)\n- **Defensa organizada**: tiros que concede 8,1 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Córdoba ni de Castellón (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Córdoba ~46 %; tiros esperados Córdoba 12,9 · Castellón 11,9.\n- Marca primero el Córdoba (46 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero el Castellón empata o remonta en el 42 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 21 % menos de peligro. El Castellón aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Castellón (48 %): Tendría mucho ganado (el Castellón gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 41 % de los casos. Por delante, el Castellón suele echarse atrás y genera un 29 % menos de peligro. El Córdoba aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Córdoba: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 %\n- Castellón: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 32 % | tiros_visitante: media 11,9 · ≥9: 76 % · ≥11: 58 % · ≥13: 41 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1155,6 +1183,18 @@
   "prensa": {
    "Córdoba": [],
    "Castellón": [
+    {
+     "fecha": "2026-12-10T09:31",
+     "medio": "AS",
+     "titular": "Pablo Hernández, orgulloso: “Son datos para estar contentos del trabajo que se está haciendo”",
+     "enlace": "https://as.com/futbol/segunda/pablo-hernandez-orgulloso-son-datos-para-estar-contentos-del-trabajo-que-se-esta-haciendo-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-10T09:24",
+     "medio": "AS",
+     "titular": "El Castellón tantea a Urri, uno de los pilares del Sabadell",
+     "enlace": "https://as.com/futbol/segunda/el-castellon-tantea-a-urri-uno-de-los-pilares-del-sabadell-f202612-n/"
+    },
     {
      "fecha": "2026-12-09T22:24",
      "medio": "Mundo Deportivo",
