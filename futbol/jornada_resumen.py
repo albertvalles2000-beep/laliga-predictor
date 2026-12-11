@@ -110,13 +110,61 @@ def dato_html(txt: str) -> str:
     return f"<b class='j5k-d'>{m_.group(1)}<small>{m_.group(2)}</small></b>" if m_ else ""
 
 
-def tarjetas_html(lineas, equipos, img, esc) -> str:
+_JUGADOS: dict = {}
+
+
+def _jugados(equipos) -> list[tuple]:
+    """Partidos jugados de la temporada en curso de la liga de esos equipos: (jornada, fecha, local, visitante, goles,
+    goles). La Portada pinta las dos ligas en la misma pasada, así que se mira en las dos bases y vale la que los tiene."""
+    import sqlite3
+    if not _JUGADOS:
+        for nombre, p in (("1", config.ROOT / "data" / "futbol.db"), ("2", config.ROOT / "data" / "segunda" / "futbol.db")):
+            try:
+                with sqlite3.connect(p) as con:
+                    rs = con.execute("SELECT season, matchday, date, home, away, fthg, ftag FROM matches WHERE played = 1").fetchall()
+            except sqlite3.Error:
+                rs = []
+            if rs:
+                t = max(r[0] for r in rs)
+                _JUGADOS[nombre] = [(r[1], r[2], r[3], r[4], int(r[5]), int(r[6])) for r in rs if r[0] == t and r[5] is not None]
+    eq = set(equipos)
+    mejor = max(_JUGADOS.values(), key=lambda L: sum(1 for x in L[:400] if x[2] in eq), default=[])
+    return mejor
+
+
+def partido_de(txt: str, equipos, md: int | None = None) -> tuple | None:
+    """El partido del marcador de una frase («El Valencia ganó 0-3 en Getafe» → Getafe 0-3 Valencia): local, visitante y
+    goles en el orden del partido, aunque la frase ponga primero al ganador."""
+    m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt)
+    if not m_:
+        return None
+    a, b = int(m_.group(1)), int(m_.group(2))
+    nom = set(equipos_en(txt, equipos))
+    c = [x for x in _jugados(equipos) if x[2] in nom and x[3] in nom and {(x[4], x[5]), (x[5], x[4])} & {(a, b)}
+         and (md is None or x[0] is None or x[0] != x[0] or int(x[0]) == int(md))]
+    if not c:
+        return None
+    x = max(c, key=lambda x: ((x[4], x[5]) == (a, b), str(x[1])))   # mejor el que cuadra en el orden escrito; si no, el último
+    return x[2], x[3], x[4], x[5]
+
+
+def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None) -> str:
     """Las líneas del resumen, una tarjeta por línea: escudos de los equipos que nombra, la cifra en grande y la frase.
-    `img(equipo)` pinta el escudo y `esc` escapa el texto (cada página tiene los suyos)."""
+    `img(equipo)` pinta el escudo y `esc` escapa el texto (cada página tiene los suyos); `enlaza`, si se da, pinta la
+    frase con los nombres de los jugadores enlazados a su ficha. Si la cifra es un marcador, sus dos escudos van en el
+    orden del partido (local y visitante) y un tercer equipo que nombre la frase va aparte y más pequeño (11/12/2026:
+    «Valencia, Getafe y Levante · 0-3» se leía como si el Valencia hubiera perdido 0-3)."""
     out = ""
     for i, l in enumerate(lineas, 1):
-        cr = "".join(img(t) for t in equipos_en(l, equipos)[:3])
-        out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato_html(l)}<p>{esc(l)}</p></div>"
+        nom = equipos_en(l, equipos)
+        p = partido_de(l, equipos, md)
+        if p:
+            otros = [t for t in nom if t not in p[:2]][:1]
+            cr = (img(p[0]) + img(p[1]) + (f"<span class='j5k-x' title='También sale: {esc(otros[0])}'>{img(otros[0])}</span>" if otros else ""))
+            dato = f"<b class='j5k-d'>{p[2]}<i>-</i>{p[3]}</b>"
+        else:
+            cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l)
+        out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato}<p>{enlaza(l) if enlaza else esc(l)}</p></div>"
     return out
 
 
