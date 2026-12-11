@@ -552,7 +552,7 @@ def build() -> str:
     if dd_xs:
         sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
                       f"<span class='dd-lg' style='--c:{'#f0b23e' if lg == '1' else '#3fc1c9'}'>{LG[lg][0]}</span><b>{e(d['k'])}</b>"
-                      f"<p><strong>{e(d['t'])}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
+                      f"<p><strong>{e(_nc(d['t'], lg))}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
         rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
                         for i in range(len(dd_xs)))
         flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'>‹</button>"
