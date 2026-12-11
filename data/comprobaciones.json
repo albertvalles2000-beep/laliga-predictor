@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-10T21:51:24.868951+01:00",
+ "hecho": "2026-12-11T07:31:19.001789+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,6 +20,11 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 22 partidos (última predicción)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Noticias de Primera",
+   "texto": "Datos de hace 10 h (límite 6 h)."
   },
   {
    "nivel": "ok",
@@ -44,7 +49,7 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja; Málaga → Francis Bravo (interino)."
+   "texto": "Corregidos a mano con fuente: Elche → Pepe Contreras (interino); Eldense → Javi Calleja; Málaga → Francis Bravo (interino); Real Sociedad B → Jon Ansotegi."
   },
   {
    "nivel": "ok",
