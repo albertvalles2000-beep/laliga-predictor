@@ -152,6 +152,9 @@ Lo último que paró el revisor:
 - lectura|tiros-posesion-de-hoy · desde 2026-12-10 (0 semanas) · Tiros × (posesión esperada hoy / habitual)^κ: κ −0,05 en tres ajustes y +0,05 en uno; Primera −0,04/−0,05 %, Segunda +0,05/+0,05 % de error cuadrático · `lectura|tiros-posesion-de-hoy`
 - lectura|posesion-presion-juego-largo · desde 2026-12-10 (0 semanas) · Posesión del panel + recta con PPDA, pase largo y precisión: Primera +0,42 % (2024-26) y −0,73 % (2022-24) de error absoluto; los coeficientes cambian de signo · `lectura|posesion-presion-juego-largo`
 - modelo|rejilla-empate-fijo · desde 2026-12-10 (0 semanas) · Marcadores de empate × (1+θ) con θ ajustado con resultados: Primera θ 0,06/0,04 y 1X2 −0,0000/−0,0003; Segunda θ 0,18/−0,05 y 1X2 +0,0023/+0,0017 · `modelo|rejilla-empate-fijo`
+- modelo|calibracion-reciente · desde 2026-12-11 (0 semanas) · Calibración con pesos λ^edad por temporada: Primera −0,019 % y −0,002 % de log-loss (λ 0,85 y 0,7), 2026-27 −0,03/−0,05 %; en Segunda la mejora de 2026-27 (−2,6 %) es de los fueras de juego. Umbral 0,1 % en las cuatro celdas · `modelo|calibracion-reciente`
+- modelo|calibrador-fj-segunda · desde 2026-12-11 (0 semanas) · Calibrador de fueras de juego de Segunda sin las filas predichas con los ceros de ESPN: 0,5800 de log-loss frente a 0,5752 el de hoy (aplastado, pendiente 0,3) y 0,5793 sin calibrar, en 2026-27 · `modelo|calibrador-fj-segunda`
+- modelo|dispersion-fuera-de-muestra · desde 2026-12-11 (0 semanas) · α de los recuentos fuera de muestra: en crudo mejora fueras de juego, paradas y córners del local (+0,3 a +1,2 % de log-verosimilitud), pero con el calibrador de cada mercado queda entre −0,15 y +0,08 %: la calibración ya lo recoge · `modelo|dispersion-fuera-de-muestra`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`
