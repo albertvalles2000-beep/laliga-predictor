@@ -302,7 +302,7 @@ def build() -> str:
         cols = "".join(f"<div class='panel lf-tm'><h3>{img(t, 22)} {e(t)}</h3><ul class='lf-f'>{facts(t, x.date, played)}</ul>"
                        f"<h4 class='an-h'>{'Partidos anteriores' if played else 'Últimos partidos'}</h4><ul class='lf-r'>{recent(t, x.date)}</ul></div>" for t in (x.home, x.away))
         return (f"<section class='detail' id='f-{x.id}' hidden><a class='back' href='#inicio'>← Todos los partidos</a>{stad}{blk}"
-                f"<div class='dgrid'>{cols}</div>"
+                f"<div class='dgrid lf-2'>{cols}</div>"
                 + (f"<div class='panel'><h3>Últimos enfrentamientos</h3><ul class='lf-r'>{h2}</ul></div>" if h2 else "") + "</section>")
 
     fichas = "".join(ficha(x, False) for x in nxt.itertuples()) + "".join(ficha(x, True) for x in lst.itertuples())
@@ -320,6 +320,10 @@ def build() -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
+/* las dos columnas de equipo, alineadas fila a fila (11/12/2026), como «Cómo llegan» de Primera */
+.dgrid.lf-2 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }}
+.dgrid.lf-2 > .lf-tm {{ display: grid; grid-row: span 4; grid-template-rows: subgrid; align-content: start; row-gap: 0; margin-bottom: 14px; }}
+@media (max-width: 860px) {{ .dgrid.lf-2 {{ grid-template-columns: minmax(0, 1fr); }} }}
 .ox .o {{ padding: 8px 4px; }}
 @media (max-width: 960px) {{ .fx {{ grid-template-columns: minmax(0, 1fr) 138px minmax(0, 1fr); column-gap: 9px; }} .nm b {{ white-space: normal; text-align: center; line-height: 1.15; }} }}
 a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:hover {{ background: #f2f6fa; }}
