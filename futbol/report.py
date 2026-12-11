@@ -1989,6 +1989,15 @@ def ranges_html(ps: list[dict]) -> str:
             "<i class='lg-w'></i>margen amplio (los números de los extremos)</p>")
 
 
+def _nm_mk(n: str) -> str:
+    """Nombre de un mercado como se dice en la web («Marcan los dos», no «Ambos marcan»). Solo lo que se enseña: la
+    etiqueta de origen se queda igual, porque con ella se reconocen las apuestas apuntadas en Interno."""
+    import re as _re
+    n = _re.sub(r"^Ambos marcan y (más|menos) de (\d+,5)$", r"Marcan los dos y \1 de \2 goles", str(n))
+    n = _re.sub(r"^Ambos marcan", "Marcan los dos", n)
+    return n.replace("ª parte", ".ª parte").replace("..ª", ".ª")
+
+
 def condensed_html(ps: list[dict]) -> str:
     """Un pronóstico por mercado, en tarjetas por grupo con su probabilidad en barra."""
     others = [x for x in ps if x["tipo"] != "rango"]
@@ -1997,7 +2006,7 @@ def condensed_html(ps: list[dict]) -> str:
         groups.setdefault(x["grupo"], []).append(x)
     cards = []
     for gname, xs in groups.items():
-        rows = "".join(f"<div class='pr-r'><span class='pr-n'>{e(x['nombre'])}</span><b class='pr-s'>{e(x['texto'])}</b>"
+        rows = "".join(f"<div class='pr-r'><span class='pr-n'>{e(_nm_mk(x['nombre']))}</span><b class='pr-s'>{e(x['texto'])}</b>"
                        f"<span class='pr-b'><i style='width:{100 * x['prob']:.0f}%'></i></span><em>{pct(x['prob'])}</em></div>" for x in xs)
         cards.append(f"<div class='pr-card'><h4 class='an-h'>{e(gname)}</h4>{rows}</div>")
     return f"<div class='pr-grid'>{''.join(cards)}</div>"
@@ -2018,7 +2027,7 @@ def all_markets_html(cm: pd.DataFrame) -> str:
         opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(lab)} <b>{pct(d[(m.key, c)])}</b></span>"
                         for c, lab, _ in m.outcomes)
         tag = "" if mk.in_bet365(m.key) else " <span class='nd'>· las casas no suelen ofrecerlo</span>"
-        parts.append(f"<div class='mk-row'><span>{e(m.name)}{tag}</span><span class='opts'>{opts}</span></div>")
+        parts.append(f"<div class='mk-row'><span>{e(_nm_mk(m.name))}{tag}</span><span class='opts'>{opts}</span></div>")
     parts.append("</div>")
     return "".join(parts)
 
