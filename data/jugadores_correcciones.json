@@ -1,3 +1,11 @@
 {
- "_ayuda": "Viven en data/jugadores_correcciones.json, por id de ESPN del jugador (el de la ficha, #j/<id>). Campos:\n  nac, fn (AAAA-MM-DD), lugar, pais_nac, cm, wiki, pos     → sustituyen el dato\n  clubes: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]                    → sustituye la trayectoria entera\n  añadir_clubes: [...]                                      → añade etapas\n  quitar_clubes: [\"Huachipato\", ...]                        → quita etapas (basta parte del nombre)\n  selecciones: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]               → sustituye las selecciones\n  quitar_selecciones: [\"Euskadi\", ...]\n  nota: «por qué» (queda en el fichero, no en la ficha)\nSe añaden con `python -m futbol corregir-jugador <id o nombre> ...` o editando el fichero."
+ "_ayuda": "Viven en data/jugadores_correcciones.json, por id de ESPN del jugador (el de la ficha, #j/<id>). Campos:\n  nac, fn (AAAA-MM-DD), lugar, pais_nac, cm, wiki, pos     → sustituyen el dato\n  clubes: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]                    → sustituye la trayectoria entera\n  añadir_clubes: [...]                                      → añade etapas\n  quitar_clubes: [\"Huachipato\", ...]                        → quita etapas (basta parte del nombre)\n  selecciones: [{\"e\", \"d\", \"h\", \"pj\", \"gol\"}]               → sustituye las selecciones\n  quitar_selecciones: [\"Euskadi\", ...]\n  quitar_temporadas: [\"2015-16 Granada\", ...]               → quita filas de «Temporada a temporada» (otro jugador con\n                                                              el mismo id de ESPN); basta la temporada o temporada y club\n  nota: «por qué» (queda en el fichero, no en la ficha)\nSe añaden con `python -m futbol corregir-jugador <id o nombre> ...` o editando el fichero.",
+ "101307": {
+  "nombre": "Javier Moreno",
+  "nota": "ESPN junta en este id a otro Javier Moreno: el del Granada de 2015-17 no es este (nacido en 2000, cantera del Oviedo según Wikidata)",
+  "quitar_temporadas": [
+   "2015-16 Granada",
+   "2016-17 Granada"
+  ]
+ }
 }

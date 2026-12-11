@@ -7,6 +7,8 @@ Viven en data/jugadores_correcciones.json, por id de ESPN del jugador (el de la 
   quitar_clubes: ["Huachipato", ...]                        → quita etapas (basta parte del nombre)
   selecciones: [{"e", "d", "h", "pj", "gol"}]               → sustituye las selecciones
   quitar_selecciones: ["Euskadi", ...]
+  quitar_temporadas: ["2015-16 Granada", ...]               → quita filas de «Temporada a temporada» (otro jugador con
+                                                              el mismo id de ESPN); basta la temporada o temporada y club
   nota: «por qué» (queda en el fichero, no en la ficha)
 Se añaden con `python -m futbol corregir-jugador <id o nombre> ...` o editando el fichero."""
 from __future__ import annotations
@@ -71,6 +73,9 @@ def aplicar(rec: dict, c: dict | None) -> dict:
     for q in c.get("quitar_selecciones") or []:
         for k in ("wsel", "sel"):
             B[k] = [x for x in B.get(k) or [] if _n(q) not in _n(x["e"])]
+    for q in c.get("quitar_temporadas") or []:
+        t, _, e = str(q).partition(" ")
+        rec["tr"] = [x for x in rec.get("tr") or [] if not (x.get("t") == t and (not e or _n(e) in _n(x.get("e", ""))))]
     B["corr"] = 1
     return rec
 

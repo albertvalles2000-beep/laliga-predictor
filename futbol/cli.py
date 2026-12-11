@@ -760,6 +760,8 @@ def cmd_corregir_jugador(args):
         c["selecciones"] = [etapa(t) for t in args.seleccion]
     if args.quitar_seleccion:
         c["quitar_selecciones"] = sorted(set(c.get("quitar_selecciones", []) + args.quitar_seleccion))
+    if args.quitar_temporada:
+        c["quitar_temporadas"] = sorted(set(c.get("quitar_temporadas", []) + args.quitar_temporada))
     todas[pid] = c
     C.guardar(todas)
     print(f"Guardado para {nombre} ({equipo}, id {pid}): " + json.dumps({k: v for k, v in c.items() if k != "nombre"}, ensure_ascii=False))
@@ -1185,6 +1187,8 @@ def main(argv=None):
     s.add_argument("--quitar-club", action="append", help="quita las etapas de ese club (basta parte del nombre)")
     s.add_argument("--seleccion", action="append", help="sustituye las selecciones: «Selección|desde|hasta|partidos|goles»")
     s.add_argument("--quitar-seleccion", action="append", help="quita esa selección")
+    s.add_argument("--quitar-temporada", action="append",
+                   help="quita filas de «Temporada a temporada» que son de otro jugador con el mismo id: «2015-16 Granada»")
     s.add_argument("--borrar", action="store_true", help="borra todas las correcciones de ese jugador")
     s.set_defaults(f=cmd_corregir_jugador)
     s = sub.add_parser("refrescar", help="refresco ligero de datos y paneles + comprobaciones"); s.set_defaults(f=cmd_refrescar)
