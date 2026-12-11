@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-11T13:55:34.895434+01:00",
+ "hecho": "2026-12-11T17:55:11.819974+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -20,6 +20,11 @@
    "nivel": "ok",
    "donde": "Segunda",
    "texto": "Probabilidades coherentes en 22 partidos (última predicción)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera",
+   "texto": "Lejos del mercado, revisar bajas y datos: Málaga-Barcelona (nosotros 16/18/66, mercado 6/9/85)"
   },
   {
    "nivel": "ok",
@@ -49,7 +54,7 @@
   {
    "nivel": "ok",
    "donde": "Entrenadores",
-   "texto": "Sin confirmar por la prensa reciente (2): Celta B, Leganés."
+   "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
    "nivel": "ok",
