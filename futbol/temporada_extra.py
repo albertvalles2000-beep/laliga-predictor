@@ -375,8 +375,8 @@ def remontadas_html(matches: pd.DataFrame) -> str:
                 f"<ul class='tx-rm-list'>{''.join(li(x, signo) for x in lista)}</ul></div>")
     duo = (bloque("g", "El que más remonta", g, _pl(R[g]["g"], "punto", "puntos"), R[g]["gp"], "+")
            + bloque("p", "Al que más se le escapa", q, _pl(R[q]["p"], "punto", "puntos"), R[q]["pp"], "−"))
-    nota = (f"Solo cuentan los {len(G)} partidos de los {len(p)} jugados en los que tenemos el minuto de cada gol."
-            if len(G) < len(p) else "Cuentan todos los partidos jugados, con el minuto de cada gol.")
+    nota = (f"Contamos {len(G)} de los {len(p)} partidos jugados, los que tienen el minuto de cada gol."
+            if len(G) < len(p) else "Cuentan todos los partidos jugados.")
     return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>
 <p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en
 partidos en los que fue por delante.</p>
@@ -765,8 +765,8 @@ def cifras_html(c: dict, lg: str = "") -> str:
                f"<em style='flex:{c['fuera']}'>Gana el visitante</em></div></div>")
     nota = ""
     if "con_minuto" in c and c["con_minuto"] < n:
-        nota = (f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: en los {c['con_minuto']} partidos de los {n} jugados en los que "
-                f"tenemos el minuto de cada gol.</p>")
+        nota = (f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: contamos {c['con_minuto']} de los {n} partidos, "
+                f"los que tienen el minuto de cada gol.</p>")
     return (f"<style>{CSS_CIFRAS}</style><div class='tx-cf'{f' data-lg={chr(39)}{e(lg)}{chr(39)}' if lg else ''}><div class='tx-cf-grid'>{''.join(cel)}</div>{nota}</div>"
             f"{JS_CIFRAS}")
 

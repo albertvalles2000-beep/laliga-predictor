@@ -258,3 +258,38 @@ def copy_to(folder) -> list[str]:
             shutil.copy2(f, dst)
         names.append(f.name)
     return names
+
+
+def solo_usadas(page: str) -> str:
+    """Deja en el pie de `page` el crédito de las fotos que la página enseña de verdad (11/12/2026): el pie común las
+    citaba todas, también en Liga F y la Quiniela, que no llevan ninguna."""
+    from html import escape as e
+    from .report import fotos_credits
+    todas = fotos_credits()
+    if not todas or f"<p>{todas}</p>" not in page:
+        return page
+    usadas = set(re.findall(r"fotos/([\w.-]+\.jpg)", page))
+    partes = []
+    for t, v in sorted(load().items()):
+        sl = slug(t)
+        fs = ([v] if f"{sl}.jpg" in usadas else []) + [o for k, o in sorted((v.get("otras") or {}).items())
+                                                        if f"{sl}--{k}.jpg" in usadas]
+        vistos, out = set(), []
+        for f in fs:
+            k = f.get("url") or (f["autor"], f["lic"])
+            if k in vistos:
+                continue
+            vistos.add(k)
+            lic = e(f["lic"]).replace(".", "&#46;")
+            if f.get("lic_url"):
+                lic = f"<a href='{e(f['lic_url'])}' target='_blank' rel='noopener license'>{lic}</a>"
+            aut = f"<a href='{e(f['url'])}' target='_blank' rel='noopener'>{e(f['autor'])}</a>" if f.get("url") else e(f["autor"])
+            out.append(f"{aut} ({lic}{', ' + e(f['cambios']) if f.get('cambios') else ''})")
+        if out:
+            partes.append(f"{e(name(t) or t)}, " + " y ".join(out))
+    nuevo = ("<p>Fotos de estadios (Wikimedia Commons y Flickr), que se enseñan recortadas y con el color ajustado: "
+             + "; ".join(partes) + ".</p>") if partes else ""
+    page = page.replace(f"<p>{todas}</p>", nuevo)
+    if not partes:   # y sin la frase del aviso legal que remite a esos créditos
+        page = page.replace(" Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.", "")
+    return page

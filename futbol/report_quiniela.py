@@ -7,7 +7,7 @@ import html
 import numpy as np
 import pandas as pd
 
-from . import config, crests, quiniela
+from . import config, crests, nombres, quiniela
 from .report import CSS, league_switch, slug, appbar_html, es_decimals, site_footer, vstage
 
 e = html.escape
@@ -25,8 +25,31 @@ def _p_fina(p: float) -> str:
 OUT = config.ROOT / "reports" / "quiniela" / "panel.html"
 
 
+# nombres abreviados o en otro idioma de la fuente oficial de la quiniela, como se dicen aquí
+_QN = {"Bodoglimt": "Bodø/Glimt", "Inter De Milán": "Inter", "Manch. United": "Manchester United", "Manch. City": "Manchester City",
+       "B. Dortmund": "Dortmund", "Bayern M.": "Bayern", "Marseille": "Marsella", "R. Unión Sg": "Union Saint-Gilloise",
+       "Sl. Bratislava": "Slovan Bratislava", "Rep. Irlanda": "Irlanda", "Repub. Checa": "Chequia", "S. Marino": "San Marino",
+       "R. Zaragoza": "Zaragoza", "R. Sociedad B": "Real Sociedad B", "Lille Losc": "Lille", "Lillestroem": "Lillestrøm",
+       "Lask Linz": "LASK", "Jaen": "Jaén", "Hacken": "Häcken", "Ol Lyonnes": "OL Lyonnes", "Paris SG": "PSG", "Plzen": "Viktoria Plzeň",
+       "Inter Club D Escaldes": "Inter Club d'Escaldes", "SCU Torreense": "Torreense", "CSU Craiova": "Universitatea Craiova"}
+
+
+def _nq(n) -> str:
+    """Nombre corto para los listados (11/12/2026): «Barça», «Atlético», «Real Madrid Femenino», «Bodø/Glimt»."""
+    import re as _re
+    n = _re.sub(r" (FEM|F)$", " Femenino", str(n or "").strip())
+    fem = n.endswith(" Femenino")
+    n = _re.sub(r" Femenino$", "", n)
+    n = _re.sub(r"^(CD|Cd) ", "", n)
+    n = _re.sub(r" (CF|FC)$", "", n)
+    n = _QN.get(n, n)
+    if fem:   # en femenino, el nombre de siempre del club, salvo los dos que se acortan en todas partes
+        return {"Atlético Madrid": "Atlético", "Atlético de Madrid": "Atlético", "Barcelona": "Barça"}.get(n, n) + " Femenino"
+    return nombres.corto(n)
+
+
 def _link(r: dict) -> str:
-    name = f"{e(r['local'])} – {e(r['visitante'])}"
+    name = f"{e(_nq(r['local']))} – {e(_nq(r['visitante']))}"
     url = config.PANEL_URLS.get(r.get("liga") or "")
     return f'<a href="{e(url)}#{slug(r["match_id"])}" target="_top">{name}</a>' if url and r.get("match_id") else name
 
@@ -37,7 +60,7 @@ def board_html(B: dict, A: dict) -> str:
         lg = {"1": "1ª", "2": "2ª"}.get(r.get("liga"), "–")
         real = A["real"][i] if i < len(A["real"]) else None
         if not r.get("p"):
-            rows.append(f"<tr><td>{r['n']}</td><td class='l'>{e(r['local'])} – {e(r['visitante'])}</td><td colspan='5' class='l nd'>sin pronóstico</td></tr>")
+            rows.append(f"<tr><td>{r['n']}</td><td class='l'>{e(_nq(r['local']))} – {e(_nq(r['visitante']))}</td><td colspan='5' class='l nd'>sin pronóstico</td></tr>")
             continue
         sel = set(r.get("signo", "")) if r["n"] <= 14 else set()
         cells = "".join(f"<td class='{'qs' if k in sel else ''}{' qr' if real == k else ''}'>{pct(r['p'][j])}</td>" for j, k in enumerate("1X2"))
@@ -84,9 +107,7 @@ def ticket_html(B: dict, A: dict, T: dict | None) -> str:
         if A["jugados"]:
             summary += (f"<p class='an-p'>Fallos evitables (el resultado tenía un 40 % o más y no lo cubriste): {ev or 'ninguno'}.</p>"
                         f"<p class='an-p'>Sorpresas (el resultado tenía menos de un 20 %): {su or 'ninguna'}.</p>")
-            ours = A.get("nuestra")
-            if ours:
-                summary += f"<p class='an-p'>La propuesta del análisis ({B['dobles']} dobles) llevaba {ours['aciertos']} aciertos.</p>"
+            # sin «la propuesta del análisis llevaba N aciertos»: la Quiniela no enseña recuentos nuestros (6/12/2026)
         out.append(f"""<div class="panel"><h3>Columna {k} · {col['apuestas']} apuesta{'s' if col['apuestas'] != 1 else ''}</h3>{summary}
 <div class="tbl-wrap"><table><thead><tr><th>#</th><th class="l">Partido</th><th>Tu signo</th><th>Prob.</th><th>Real</th><th></th></tr></thead><tbody>{rows}</tbody></table></div></div>""")
     if T.get("pleno"):
@@ -141,7 +162,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
                      "real": A["real"][i] if i < len(A["real"]) else None,
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
     data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
-    return f"""<div class="panel" id="q-form"><h3>Marca tu quiniela</h3>
+    return f"""<div class="panel" id="q-form">
 <p class="note">Toca 1, X o 2 en cada partido (dos o tres signos = doble o triple). Bajo cada botón, la probabilidad del análisis. El análisis se actualiza al momento; «Guardar» la deja registrada para revisarla tras la jornada.</p>
 <div class="tbl-wrap"><table class="qform"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th>Real</th></tr></thead><tbody></tbody></table></div>
 <p class="q-pleno an-p"></p>
@@ -175,7 +196,7 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
 
 
 def upload_html() -> str:
-    return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}"><h3>Foto o texto de tu quiniela</h3>
+    return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}">
 <p class="note">Sube una foto de tu quiniela o pega tus signos. Se lee sola en la siguiente revisión automática (cada 2 horas, de 10:00 a 24:00)
 y aparece en la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
 <div class="q-ups" aria-live="polite"></div>
@@ -313,7 +334,8 @@ def _q_jornadas() -> list[dict]:
         t = str(g.iloc[0].time or "")[:5]
         if not _re.fullmatch(r"\d\d:\d\d", t):
             return None
-        return pd.Timestamp(f"{g.iloc[0].date:%Y-%m-%d} {t}").tz_localize("Europe/Madrid").isoformat()
+        # la hora de los partidos viene en hora del Reino Unido (football-data), como en recap.kickoff_utc
+        return pd.Timestamp(f"{g.iloc[0].date:%Y-%m-%d} {t}").tz_localize("Europe/London").tz_convert("Europe/Madrid").isoformat()
 
     def live(home, away, d):
         g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
@@ -343,7 +365,7 @@ def _q_jornadas() -> list[dict]:
                 pr = find(x["local"], x["visitante"], d)
             if not pr and x["n"] <= 15:   # Copa u otro partido fuera de la Liga
                 try:
-                    pr = quiniela.copa_prob(x["local"], x["visitante"], d)["p"]
+                    pr = quiniela.copa_prob(x["local"], x["visitante"], d, quiniela.noche_europea(src))["p"]
                 except Exception:
                     pr = None
             signo = (br or {}).get("signo") if br else None
@@ -358,11 +380,15 @@ def _q_jornadas() -> list[dict]:
                     x, g, de_bd = {**x, "goles": gb}, gb, True
             real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
             # la fuente oficial a veces deja «final» sin marcar: con marcador y la jornada de hace 3 días o más, está terminado
-            viejo = (pd.Timestamp.now().normalize() - pd.Timestamp(d)).days >= 3
+            # (o, si sabemos la hora, pasadas tres horas del inicio; sin hora, Copa o Europa, a los dos días)
+            ko_ = ko_of(x["local"], x["visitante"], d)
+            dias = (pd.Timestamp.now().normalize() - pd.Timestamp(d)).days
+            viejo = (dias >= 3 or (ko_ is None and dias >= 2)
+                     or (ko_ is not None and pd.Timestamp.now(tz="Europe/Madrid") > pd.Timestamp(ko_) + pd.Timedelta(hours=3)))
             fin = (bool(x.get("final")) or de_bd or (viejo and real is not None)) if j else real is not None
             mid_, liga_ = mid_of(x["local"], x["visitante"], d)
             rows.append({**x, "p": pr, "signo": signo, "real": real, "final": fin, "mid": mid_, "liga": liga_,
-                         "href": href(x["local"], x["visitante"], d), "ko": ko_of(x["local"], x["visitante"], d)})
+                         "href": href(x["local"], x["visitante"], d), "ko": ko_})
         mk = next((k for k, v in asign.items() if v == d), None)
         res_ = None
         if B is not None:
@@ -474,19 +500,10 @@ def mia_analisis(j: dict) -> str:
         else:
             tu = "Tu signo seguía al análisis; salió lo menos probable." if p_tuyo is not None else "Sin probabilidad de este partido."
             cls = "az"
-        # la lectura del partido
-        if lec and lec.get("n"):
-            rate = lec["ok"] / lec["n"]
-            lect = (f"Nuestra lectura se cumplió en {lec['ok']} de {lec['n']} puntos: "
-                    + ("el partido se jugó como esperábamos; lo que se torció fue el resultado." if rate >= 0.6 else
-                       "el partido tampoco se jugó como esperábamos" + (f" ({e(lec['fallados'][0])})" if lec.get("fallados") else "") + "."
-                       if rate < 0.45 else "la lectura se cumplió a medias."))
-        else:
-            lect = "Sin lectura del motor para este partido."
-        cr = f" Crónica: lectura {e(lec['veredicto'])}." if lec and lec.get("veredicto") else ""
+        # sin «nuestra lectura se cumplió en N de M» ni el veredicto de la crónica: la Quiniela no enseña recuentos nuestros
         link = (f"<a href='{e(r['href'])}' target='_top'>Previa, lectura y crónica →</a>" if r.get("href") else "")
         fx += (f"<li class='qf {cls}'><b>{e(nom(r))}</b> · pusiste {e(sg)}, salió {r['real']}"
-               f"{f' ({pct_(pr_real)})' if pr_real is not None else ''}<p>{tu}</p><p class='ql'>{lect}{cr}</p>{link}</li>")
+               f"{f' ({pct_(pr_real)})' if pr_real is not None else ''}<p>{tu}</p>{link}</li>")
     fallos_html = f"<h4 class='qa-h'>Tus fallos, uno a uno</h4><ul class='qfl'>{fx}</ul>" if fx else ""
     # ---- consejos para la próxima
     tips = []
@@ -511,6 +528,9 @@ def mia_analisis(j: dict) -> str:
         tips.append("Mantén el criterio: esta jornada no hay un patrón claro que corregir.")
     tips_html = "<h4 class='qa-h'>En qué fijarte la próxima</h4><ul class='qtips'>" + "".join(f"<li>{t}</li>" for t in tips) + "</ul>"
     com = (j["mia"] or {}).get("comentario")
+    if com:   # fuera las frases con lo que hizo nuestra propuesta (sin recuentos nuestros en público)
+        import re as _re
+        com = " ".join(x for x in _re.split(r"(?<=[.!?])\s+", com) if "propuesta del análisis" not in x.lower() and "nuestra propuesta" not in x.lower())
     return ("<section class='qa'><h3>Análisis de tu quiniela</h3>" + stats + (f"<ul>{''.join(li)}</ul>" if li else "")
             + fallos_html + tips_html
             + (f"<div class='tk-c'><b>Comentario del análisis</b><p>{e(com)}</p></div>" if com else "") + "</section>")
@@ -547,10 +567,10 @@ def jornadas_q_html() -> str:
             jug += bool(r.get("final"))
             if pl:
                 hs, as_ = (pl_sign(g[0]), pl_sign(g[1])) if done else ("", "")
-                boxes = ("<span class='qbx pl'>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
+                boxes = ("<span class='qbx pl'><i class='qlab'>Pleno</i>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
                          + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
-                boxes = "<span class='qbx'>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
+                boxes = "<span class='qbx'><i class='qlab'>Resultado</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
             score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else ' title="En juego"'}>{g[0]}<i>-</i>{g[1]}</span>"
                      if done else "<span class='qsc pend'>–</span>")
             mine = ""
@@ -581,8 +601,8 @@ def jornadas_q_html() -> str:
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
             rows += (f"<{tag_} class='qrow{' pleno' if pl else ''}{' mine' if mia else ''}{' lk' if hr_ else ''}'{hr_}><span class='qn'>{'P15' if pl else r['n']}</span>"
-                     f"<span class='qt h'><b>{e(r['local'])}</b>{crests.img(r['local'], 22)}</span>{score}"
-                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(r['visitante'])}</b></span>{pron}{boxes}{mine}</{tag_}>")
+                     f"<span class='qt h'><b>{e(_nq(r['local']))}</b>{crests.img(r['local'], 22)}</span>{score}"
+                     f"<span class='qt a'>{crests.img(r['visitante'], 22)}<b>{e(_nq(r['visitante']))}</b></span>{pron}{boxes}{mine}</{tag_}>")
         state = "Jornada terminada" if jug == 15 else (f"{jug} de 15 partidos jugados" if jug else "Por jugar")
         head = (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")
@@ -594,7 +614,7 @@ def jornadas_q_html() -> str:
             k0, r0 = kos[0]
             t0 = pd.Timestamp(k0)
             dia = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"][t0.weekday()]
-            cuenta = (f"<div class='qcd' data-ko='{k0}'><div class='qcd-t'><b>Empieza en</b><span>Primer partido: {e(r0['local'])} – {e(r0['visitante'])}, "
+            cuenta = (f"<div class='qcd' data-ko='{k0}'><div class='qcd-t'><b>Empieza en</b><span>Primer partido: {e(_nq(r0['local']))} – {e(_nq(r0['visitante']))}, "
                       f"{dia} {t0.day} a las {t0:%H:%M}</span></div><div class='qcd-n' aria-live='off'>"
                       + "".join(f"<div><b data-u='{u}'>–</b><span>{l}</span></div>" for u, l in (("d", "días"), ("h", "horas"), ("m", "min"), ("s", "seg")))
                       + "</div></div>")
@@ -666,7 +686,7 @@ def build() -> str:
     page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 .qform td {{ padding: 6px 8px; }} .qform td:nth-child(n+3), .qform th:nth-child(n+3) {{ text-align: center; }} .qform td .qb {{ margin-inline: auto; }}   /* 1, X y 2 encima de su botón */
 .qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
@@ -705,7 +725,7 @@ def build() -> str:
 .tk-c p {{ margin: 0; font-size: 14px; line-height: 1.5; }}
 .q-actions .q-read {{ background: var(--navy) !important; color: #fff !important; border-color: var(--navy) !important; }}
 .q-actions .q-read:disabled {{ opacity: .6; }}
-.qtab td.qr {{ text-decoration: underline; }}
+.qtab td.qr {{ font-weight: 700; box-shadow: inset 0 -2px 0 #d50f25; }}
 .qsum {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); margin-bottom: 10px; }}
 .qsum div {{ padding: 10px 14px; display: grid; }} .qsum div + div {{ border-left: 1px solid var(--line); }}
 .qsum b {{ font: 700 30px/1 var(--display); color: var(--navy); }} .qsum b small {{ font-size: 16px; color: var(--muted); }}
@@ -743,7 +763,7 @@ def build() -> str:
 .qp-r:last-child {{ border-bottom: 0; }} .qp-r .qn {{ font-size: 14px; }} .qp-r .pt {{ font: 500 14px var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .qp-r .why {{ font-size: 13px; color: var(--muted); }}
 .sg {{ font: 700 15px var(--display); text-align: center; padding: 4px 0; border: 1.5px solid var(--line-2); }}
-.sg.doble {{ background: #1d4f91; border-color: #1d4f91; color: #fff; }} .sg.triple {{ background: #d50f25; border-color: #d50f25; color: #fff; }}
+.sg.doble {{ background: var(--navy); border-color: var(--navy); color: #fff; }} .sg.triple {{ background: #d50f25; border-color: #d50f25; color: #fff; }}
 .qp-r.doble, .qp-r.triple {{ background: #f6f8fb; }}
 .qp-why summary {{ cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--navy); }}
 .qp-why p, .qp-why li {{ font-size: 14px; line-height: 1.55; }} .qp-why ul {{ padding-left: 18px; display: grid; gap: 6px; }}
@@ -758,13 +778,13 @@ def build() -> str:
 .qseal small {{ font: 500 11px/1.2 var(--display); text-transform: uppercase; letter-spacing: .12em; opacity: .85; margin-top: 2px; }}
 .tk-st {{ background: #fff; color: var(--lae); padding: 3px 9px; font-size: 12px; }}
 .qrow {{ display: grid; grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 176px; gap: 12px; align-items: center; padding: 9px 18px; border-bottom: 1px solid #edf0f3; }}
-.qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ text-decoration: underline; }}
+.qrow.lk {{ text-decoration: none; color: inherit; }} .qrow.lk:hover {{ background: #f6f8fb; }} .qrow.lk:hover .qt b {{ background: rgba(213,15,37,.07); box-shadow: 0 0 0 3px rgba(213,15,37,.07); border-radius: 3px; }}
 .qrow {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px; }}
 .qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px 44px; }}
-.pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: #1d4f91; }}
+.pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: var(--navy); }}
 .pr small {{ font-size: 11px; color: var(--muted); }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
 .pr-h {{ text-align: center; }} .qlab {{ display: none; }}
-.tk-pr {{ padding: 9px 18px; font-size: 14px; background: #eef4fb; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #1d4f91; }}
+.tk-pr {{ padding: 9px 18px; font-size: 14px; background: #fdf3f4; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #a01818; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}
 .qrow.qcols .qsc {{ font: inherit; color: inherit; }} .qbx-h, .me-h {{ text-align: center; }}
 .qrow.pleno {{ border-top: 2px solid var(--lae); border-bottom: 0; background: #fdf3f4; }}
@@ -787,7 +807,9 @@ def build() -> str:
   .pr {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 6px; align-items: baseline; }} .pr.e, .me.e {{ display: none; }}
   .qt {{ gap: 6px; }} .qt b {{ font-size: 13.5px; line-height: 1.15; white-space: normal; overflow: visible; overflow-wrap: break-word; }}
   .qt .cr {{ width: 18px; height: 18px; flex: none; }} .qsc {{ font-size: 17px; }}
-  .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 210px; justify-self: center; }}
+  .qbx {{ grid-column: 2 / -1; width: 100%; max-width: 240px; justify-self: center; display: flex; align-items: center; gap: 4px; }}
+  .qbx .qlab {{ margin-right: 6px; }} .qbx .bx {{ flex: 1; height: 24px; border: 0; background: #f6eeef; color: #a01818; font-size: 13px; }}
+  .qbx .bx.on {{ background: var(--lae); color: #fff; }} .qbx.pl .bx {{ height: 22px; font-size: 11px; }}
   .me {{ grid-column: 2 / -1; justify-self: center; display: flex; gap: 8px; align-items: center; }} .me b {{ width: 60px; }} .qrow.qcols {{ display: none; }} }}
 @media (max-width: 600px) {{
   .qform thead {{ display: none; }}
@@ -796,7 +818,14 @@ def build() -> str:
   .qform td:nth-child(2) {{ grid-column: 2 / -1; text-align: left; }}
   .qform td:nth-child(3) {{ grid-column: 2; }}
   .qb {{ width: 100%; }}
+  .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 10px; }}
 }}
+/* colores oficiales de la Quiniela: rojo sobre blanco, sin el azul del resto del panel (11/12/2026) */
+html:root {{ --accent: #c8102e; --accent-ink: #fff; }}
+.view > section > .sec-head h2, section > .sec-head h2 {{ font-family: var(--titular) !important; font-weight: 400 !important; letter-spacing: .02em; text-transform: uppercase; }}
+.view > section > .sec-head h2::before {{ background: #d50f25 !important; }}
+td.l a, .qtab a, .qtab2 a, .qform a {{ color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s; }}
+td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qform a:hover {{ background: rgba(213,15,37,.07); box-shadow: 0 0 0 3px rgba(213,15,37,.07); }}
 </style>
 {appbar_html("q")}
 <div class="wrap"><div id="inicio"><div class="view">
@@ -808,5 +837,7 @@ def build() -> str:
 {JORNADAS_JS}{QJS}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
+    from . import fotos
+    page = fotos.solo_usadas(page)   # sin fotos de estadios en la Quiniela: sin sus créditos
     OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page)), oficial=True), encoding="utf-8")   # la Quiniela, con sus colores: rojo sobre blanco
     return str(OUT)
