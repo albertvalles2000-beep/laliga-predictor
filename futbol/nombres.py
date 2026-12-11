@@ -66,3 +66,27 @@ def al(t: str) -> str:
     if t in SIN_ARTICULO:
         return f"a {n}"
     return f"a la {n}" if t in FEMENINO else f"al {n}"
+
+
+# Clubes de fuera de España que llegan con el nombre en inglés (ESPN): en la web van como se dicen en español
+# (10/12/2026: «Partizan Belgrade» en una página pública). Solo nombres que no se confunden con palabras corrientes.
+EXTRANJEROS = {
+    "Partizan Belgrade": "Partizán de Belgrado", "Red Star Belgrade": "Estrella Roja", "Crvena Zvezda": "Estrella Roja",
+    "Bayern Munich": "Bayern de Múnich", "Inter Milan": "Inter de Milán", "Sporting CP": "Sporting de Portugal",
+    "Olympique Marseille": "Olympique de Marsella", "Marseille": "Marsella", "Red Bull Salzburg": "Salzburgo",
+    "Shakhtar Donetsk": "Shajtar Donetsk", "Dynamo Kyiv": "Dinamo de Kiev", "Dynamo Kiev": "Dinamo de Kiev",
+    "Dinamo Zagreb": "Dinamo de Zagreb", "Slavia Prague": "Slavia de Praga", "Sparta Prague": "Sparta de Praga",
+    "AEK Athens": "AEK de Atenas", "Legia Warsaw": "Legia de Varsovia", "Rapid Vienna": "Rapid de Viena",
+    "Austria Vienna": "Austria de Viena", "FC Copenhagen": "Copenhague", "Club Brugge": "Brujas",
+    "Union St.-Gilloise": "Union Saint-Gilloise", "Strasbourg": "Estrasburgo", "Fenerbahce": "Fenerbahçe",
+    "Besiktas": "Beşiktaş", "Ferencvaros": "Ferencváros", "Malmo FF": "Malmö", "Bodo/Glimt": "Bodø/Glimt",
+    "Omonia Nicosia": "Omonia de Nicosia", "Slovan Bratislava": "Slovan de Bratislava", "Lech Poznan": "Lech Poznań",
+    "Viktoria Plzen": "Viktoria Plzeň", "Jagiellonia Bialystok": "Jagiellonia Białystok",
+    "Rakow Czestochowa": "Raków Częstochowa", "Lausanne-Sport": "Lausana", "Basel": "Basilea", "Bologna": "Bolonia",
+    "Napoli": "Nápoles", "Mainz": "Maguncia", "Freiburg": "Friburgo", "Cologne": "Colonia",
+    "Maccabi Tel-Aviv": "Maccabi Tel Aviv",
+}
+
+
+def extranjero(t: str) -> str:
+    return EXTRANJEROS.get(t, t)

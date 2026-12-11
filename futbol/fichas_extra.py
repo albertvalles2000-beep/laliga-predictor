@@ -245,7 +245,8 @@ def vestuario_html(team: str, ps: pd.DataFrame) -> str:
     nota = ("Selección deportiva de cada jugador. La cifra de cada país es su parte de los minutos de liga del equipo esta "
             "temporada, y la barra de cada jugador, lo que ha jugado frente al que más.")
     if len(sin):
-        nota += f" No consta la de {', '.join(lk(r) for r in sin.itertuples())}."
+        _ns = [lk(r) for r in sin.itertuples()]
+        nota += f" No consta la de {_ns[0] if len(_ns) == 1 else ', '.join(_ns[:-1]) + ' ni ' + _ns[-1]}."
     npais = len(grupos)
     return (f"<div class='fe-fg-h'>{crests.img(team, 46)}<div><b>{npais} {'país' if npais == 1 else 'países'}</b>"
             f"<span>{sub}</span></div></div><div class='fe-fg'>{cards}</div><p class='note'>{nota}</p>")
@@ -376,6 +377,9 @@ def _contexto(r) -> dict:
     return out
 
 
+ARB_PEND = "Árbitro: por designar"     # sin árbitro: va en pequeño, sin dato grande (10/12/2026)
+
+
 def tira_items(r) -> list[tuple[str, str, str]]:
     """Lo que enseña la tira del contexto: (icono, dato, explicación). Va en la cabecera del partido desde el 10/12/2026."""
     c = _contexto(r)
@@ -387,7 +391,7 @@ def tira_items(r) -> list[tuple[str, str, str]]:
         it.append((IC["cama"], f"{a} y {b} días", "de descanso"))
     if "viaje" in c:
         it.append((IC["ruta"], f"{_mil(c['viaje'])} km", f"viaje {N.del_(r.away)}"))
-    it.append((IC["pito"], c["arbitro"] or "Por designar", "árbitro"))
+    it.append((IC["pito"], c["arbitro"], "árbitro") if c["arbitro"] else (IC["pito"], "", ARB_PEND))
     return it
 
 
@@ -396,11 +400,14 @@ def tira_html(r) -> str:
     if len(it) < 2:
         return ""
     return ("<div class='fe-tira' aria-label='El contexto del partido'>"
-            + "".join(f"<div style='--i:{i}'>{ic}<div><b>{e(b)}</b><span>{e(s)}</span></div></div>" for i, (ic, b, s) in enumerate(it))
+            + "".join(f"<div style='--i:{i}'>{ic}<div>{f'<b>{e(b)}</b>' if b else ''}<span>{e(s)}</span></div></div>" for i, (ic, b, s) in enumerate(it))
             + "</div>")
 
 
 # ---------------------------------------------------------------------------- 46 · la previa en historias
+_PAL = {"G": "Gana", "E": "Empata", "P": "Pierde"}
+
+
 def _racha(team: str, before, m: pd.DataFrame) -> list[tuple[str, str]]:
     g = m[m.played.astype(bool) & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date").tail(5)
     out = []
@@ -438,15 +445,16 @@ def historias_html(r, hour: str = "") -> str:
     tag = lambda st: f"<small>{st['pos']}.º · {st['pts']} pts</small>" if st else ""
     cuando = R._day_label(pd.Timestamp(r.date)) + (f", a las {hour}" if hour else ", hora por confirmar")
     md = f" Jornada {int(r.matchday)}." if r.matchday == r.matchday else ""
-    S.append(("El partido", f"{home}–{away}",
+    S.append(("El partido", f"{home} – {away}",
               f"<div class='fe-st-duo'><div>{lk_t(home, 64)}{tag(sh)}</div><div class='fe-st-big'>VS</div><div>{lk_t(away, 64)}{tag(sa)}</div></div>"
               f"<p>{e(cuando)}.{md}</p>"))
     rh, ra = _racha(home, r.date, m), _racha(away, r.date, m)
     if rh or ra:
         fila = lambda L: "<div class='fe-st-rach'>" + "".join(
-            f"<i class='{k}{' ult' if i == len(L) - 1 else ''}' title='{e(t)}'>{k}</i>" for i, (k, t) in enumerate(L)) + "</div>"
+            f"<i class='{k}{' ult' if i == len(L) - 1 else ''}' role='img' title='{_PAL[k]}: {e(t)}' aria-label='{_PAL[k]}: {e(t)}'></i>"
+            for i, (k, t) in enumerate(L)) + "</div>"
         S.append(("Cómo llegan", "Los últimos cinco",
-                  f"<p>{e(home)}</p>{fila(rh)}<p>{e(away)}</p>{fila(ra)}<p class='fe-st-n'>De más antiguo a más reciente: G gana, E empata, P pierde.</p>"))
+                  f"<p>{e(home)}</p>{fila(rh)}<p>{e(away)}</p>{fila(ra)}<p class='fe-st-n fe-st-ley'>De más antiguo a más reciente: <i class='G'></i>gana <i class='E'></i>empata <i class='P'></i>pierde</p>"))
     gol = [(t, _goleadores(t, season)) for t in (home, away)]
     if any(L for _, L in gol):
         rows = "".join(f"<div class='fe-st-row'><span><a class='fe-st-a' href='#j/{e(pid)}'>{e(n)}</a> <small>({e(N.corto(t))})</small></span><b>{g}</b></div>"
@@ -465,14 +473,15 @@ def historias_html(r, hour: str = "") -> str:
         rows += f"<div class='fe-st-row'><span>Descanso</span><b>{c['descanso'][0]} y {c['descanso'][1]} días</b></div>"
     if "viaje" in c:
         rows += f"<div class='fe-st-row'><span>Viaje {e(N.del_(away))}</span><b>{_mil(c['viaje'])} km</b></div>"
-    rows += f"<div class='fe-st-row'><span>Árbitro</span><b class='s'>{e(c['arbitro'] or 'Por designar')}</b></div>"
+    rows += (f"<div class='fe-st-row'><span>Árbitro</span><b class='s'>{e(c['arbitro'])}</b></div>" if c["arbitro"]
+             else "<div class='fe-st-row'><span>Árbitro: por designar</span></div>")
     S.append(("El contexto", "Antes de empezar", rows))
     uid = f"fe-st{_uid()}"
     cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{h}</div>" for a, b, h in S)
     return (f"<button type='button' class='fe-st-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
             "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
             f"Ver la previa en historias</button>"
-            f"<div class='fe-st-ov' id='{uid}' hidden role='dialog' aria-modal='true' aria-label='La previa en historias: {e(home)}–{e(away)}'>"
+            f"<div class='fe-st-ov' id='{uid}' hidden role='dialog' aria-modal='true' aria-label='La previa en historias: {e(home)} – {e(away)}'>"
             f"<div class='fe-st-ph'><div class='fe-st-bar'>{'<i><u></u></i>' * len(S)}</div>"
             f"<button type='button' class='fe-st-x' aria-label='Cerrar las historias'>×</button>{cards}"
             "<div class='fe-st-tap'><button type='button' aria-label='Anterior'></button><button type='button' aria-label='Siguiente'></button></div>"
@@ -643,7 +652,7 @@ CSS = """
 .fe-rt-sc a { display: flex; align-items: center; gap: 8px; min-width: 0; color: #fff; text-decoration: none; }
 .fe-rt-sc a:last-child { justify-content: flex-end; }
 .fe-rt-sc a .cr { transition: transform .2s; } .fe-rt-sc a:hover .cr { transform: scale(1.12); }
-.fe-rt-sc b { font: 400 18px/1 var(--titular, var(--display)); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-rt-sc b { font: 400 18px/1.25 var(--titular, var(--display)); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fe-rt-sc .mk { display: grid; justify-items: center; }
 .fe-rt-sc .mk strong { font: 400 38px/1 var(--titular, var(--display)); letter-spacing: .04em; color: #fff; }
 .fe-rt-sc .mk strong i { font-style: normal; color: #f0b23e; padding: 0 6px; }
@@ -707,6 +716,8 @@ html.fe-st-on, html.fe-st-on body { overflow: hidden; }
 .fe-st-rach i { width: 36px; height: 36px; display: grid; place-items: center; font: 700 13px var(--display); font-style: normal; color: #fff; }
 .fe-st-rach .G { background: #2e7d4f; } .fe-st-rach .E { background: #5d6975; } .fe-st-rach .P { background: #b3362b; }
 .fe-st-rach i.ult { box-shadow: 0 0 0 2px #f0b23e; }
+.fe-st-ley i { display: inline-block; width: 11px; height: 11px; margin: 0 4px 0 8px; vertical-align: -1px; }
+.fe-st-ley .G { background: #2e7d4f; } .fe-st-ley .E { background: #5d6975; } .fe-st-ley .P { background: #b3362b; }
 .fe-st-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.15); font: 500 14.5px var(--display); color: #e3e9ef; }
 .fe-st-row small { color: #ffd28a; } .fe-st-row b { font: 400 20px var(--titular, var(--display)); color: #fff; text-align: right; } .fe-st-row b.s { font-size: 16px; }
 .fe-st-tap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 2fr; z-index: 2; }
@@ -920,7 +931,7 @@ JS = r"""<script>
       return `<circle class="d-${k}" style="--i:${Math.round(60 * i / n)}" cx="${t[1]}" cy="${((100 - t[0]) * 1.2).toFixed(1)}" r="${EST[k]}"${k === 'g' && t[3] ? ` data-g="${esc(t[3])}"` : ''}/>`; }).join('');
     const tot = T.length, gol = T.filter(t => t[2] === 'g').length, pal = gol + T.filter(t => t[2] === 'p').length, lejos = T.length - D.length;
     return `<section class="axc"><header class="axc-h"><h3>Mapa de tiros</h3></header><div class="fe-mt">
-      <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>acaban en gol</span></div>
+      <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>acaban en gol</span></div>
       <svg class="fe-v" viewBox="0 0 100 60" role="img" aria-label="Mapa de sus ${tot} tiros: ${gol} goles">${campo}${dots}</svg>
       <div class="fe-mt-k"><span><i style="background:#f0b23e"></i>Gol</span><span><i style="background:#fff;box-shadow:0 0 0 1px #9aa"></i>A puerta</span><span><i style="background:#7fa08a"></i>Fuera o al palo</span><span><i style="background:#3d5a48"></i>Bloqueado</span></div>
       <p class="note">Cada punto es uno de sus tiros de liga de esta temporada, según la narración jugada a jugada.${gol ? ' Pasa el ratón por un gol, o tócalo, y sale cómo fue.' : ''}${lejos ? (lejos === 1 ? ' El tiro desde su propio campo no se dibuja.' : ` Los ${lejos} tiros desde su propio campo no se dibujan.`) : ''}</p></div></section>`;

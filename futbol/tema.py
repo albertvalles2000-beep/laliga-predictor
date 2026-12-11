@@ -118,6 +118,44 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
   .ph-img.ft::after { background: linear-gradient(0deg, rgba(11,24,38,.94) 0%, rgba(11,24,38,.55) 55%, rgba(11,24,38,.45) 100%) !important; }
   .tm-h.ft::after { background: linear-gradient(180deg, rgba(11,24,38,.82) 0%, rgba(11,24,38,.6) 60%, rgba(11,24,38,.8) 100%) !important; }
 }
+/* repaso visual del 11/12/2026: los bloques de las fichas (partido, equipo, jugador, entrenador) con el formato de .panel:
+   blancos, sin borde, con la sombra y la marca ámbar inclinada en el título (sin el cuadrado numerado) */
+.axc { background: var(--surface) !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 14px 30px -22px rgba(18,38,58,.45); }
+.axc .axc { box-shadow: none; }
+.ax-hero { background: var(--surface) !important; border-top: 0 !important; }
+.axc-n { display: none !important; }
+.axc-h { border-bottom: 0 !important; padding-bottom: 2px !important; }
+.axc-h h3 { position: relative; padding-left: 22px; }
+.axc-h h3::before { content: ""; position: absolute; left: 2px; top: 2px; width: 9px; height: 20px; background: var(--ambar); transform: skewX(-16deg); }
+.axc .panel > h3:first-child, .detail .axc .panel > h3:first-child, .axc .surp > h3 { display: none !important; }
+/* la marca no encoge ni se va al medio cuando el título ocupa dos líneas */
+.panel > h3:first-child::before, .detail .panel > h3:first-child::before { align-self: flex-start; margin-top: 1px; }
+.sub-h h2, .st-sec > h2 { line-height: 1.15 !important; }
+.sub-h h2::before { align-self: flex-start; margin-top: 4px; }
+.st-sec > h2 { display: flex; align-items: center; gap: 10px; }
+.st-sec > h2::before { content: ""; flex: none; align-self: flex-start; margin-top: 4px; width: 9px; height: 22px; background: var(--ambar); transform: skewX(-16deg); }
+/* viñetas de «30 segundos» y tarjetas de «Así fue cada jornada»: ámbar, sin el azul de antes */
+.ax-bul li::before { width: 6px !important; height: 11px !important; border-radius: 0 !important; background: var(--ambar) !important; transform: skewX(-16deg); top: .45em !important; }
+.j5k { border-color: transparent !important; border-top: 3px solid var(--ambar) !important; box-shadow: 0 1px 2px rgba(18,38,58,.08), 0 10px 22px -18px rgba(18,38,58,.45); }
+.j5k-d i { color: var(--ambar) !important; }
+/* tabla Equipos de Estadísticas: la celda del nombre sigue siendo celda (con flex se descuadraba la fila) */
+.sortt td.pn { display: table-cell !important; }
+.sortt td.pn .pn-in { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; vertical-align: middle; }
+.st-sec .sortt td.pn .pn-in { gap: 10px; }
+/* enlaces de paso («← Todos los partidos», «Todas las estadísticas →», «Leer la previa completa →», «Ver el acta completa →»…):
+   azul marino con la flecha en ámbar, sin subrayado y con sombra al pasar el ratón; nada del azul de antes */
+a.back, .ldr a.ldr-more, .go-tab, p.ar-mas > a, a.q-lnk { color: var(--navy) !important; text-decoration: none !important; }
+details:not(.tx-fold):not(.axc) > summary { color: var(--navy) !important; text-decoration: none !important; }   /* «▶ Noticias de la semana»; los plegados con botón propio, no */
+a.back, .ldr a.ldr-more, .go-tab, p.ar-mas > a, a.q-lnk { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
+a.back:hover, a.back:focus-visible, .go-tab:hover, p.ar-mas > a:hover, p.ar-mas > a:focus-visible, a.q-lnk:hover, a.q-lnk:focus-visible {
+  background: rgba(18,38,58,.08); box-shadow: 0 0 0 5px rgba(18,38,58,.08); }
+.ldr a.ldr-more:hover, .ldr a.ldr-more:focus-visible { background: rgba(18,38,58,.07); }
+i.fl { font-style: normal; }
+a.back i.fl, .ldr-more i.fl, .go-tab i.fl, p.ar-mas > a i.fl, a.q-lnk i.fl, a.hl i.fl, .press i.fl { color: #e9a52a; font-weight: 700; }
+a.potd .pgo i.fl, .apm-go i.fl { color: inherit; }
+.press li a:hover { color: var(--navy) !important; background: rgba(18,38,58,.07); box-shadow: 0 0 0 3px rgba(18,38,58,.07); border-radius: 3px; }
+.ar-mas a { font-weight: 700; }
 """
 
 CSS = """
@@ -136,6 +174,20 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
 .fh a.en-a:hover, .fh a.en-a:focus-visible, .fh a.fh-n:hover, .fh a.fh-n:focus-visible, .tm-h a.en-a:hover, .tm-h a.en-a:focus-visible {
   background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); color: #fff !important; }
 .go-tab { border-radius: 3px; transition: background-color .15s, box-shadow .15s; } .go-tab:hover { background: rgba(18,38,58,.08); box-shadow: 0 0 0 5px rgba(18,38,58,.08); }
+/* cortes de línea: el minuto del goleador con su nombre, el porcentaje con su marcador */
+.nw { white-space: nowrap; }
+/* «Así fue la jornada»: los dos escudos del marcador (local y visitante) y, aparte y más pequeño, el tercero que se nombra */
+.j5k-x { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 9px; border-left: 1px solid rgba(18,38,58,.18); opacity: .85; }
+.j5k-x .cr { --s: 22px !important; width: 22px !important; height: 22px !important; }
+/* zonas táctiles de al menos 40 px en el móvil (11/12/2026): crece la zona que se puede pulsar, no lo que se ve */
+@media (max-width: 760px) {
+  button.tu-x, .go-tab, .stand td.tn a, a.back, .lab-sh, .jnav button { position: relative; }
+  button.tu-x::after, .go-tab::after, .stand td.tn a::after, a.back::after, .lab-sh::after, .jnav button::after, button.tx-pin::after {
+    content: ""; position: absolute; inset: -6px; }
+  button.tu-x::after { inset: -10px -9px; } .go-tab::after { inset: -13px -4px; } .stand td.tn a::after { inset: -12px -2px; }
+  a.back::after { inset: -11px -8px; } .lab-sh::after { inset: -7px -3px; } .jnav button::after { inset: -6px -3px; }
+  button.tx-pin::after { inset: -12px; border-radius: 50%; }
+}
 
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
 /* el nombre en la barra, con la letra y el ámbar de la portada */
@@ -160,6 +212,7 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
 :focus-visible { outline: 3px solid #2f6fbf; outline-offset: 2px; }
 /* redacción justificada (9/12/2026): lo marca el script en los párrafos y viñetas de texto largo alineados a la izquierda */
 .just { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.just a.pl, .just a.en-a, .just .nw { hyphens: manual; -webkit-hyphens: manual; }   /* los nombres no se parten («Rap-hinha») */
 /* bloques que entran al bajar */
 @media (prefers-reduced-motion: no-preference) {
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
@@ -206,13 +259,16 @@ JS = """<script>(() => {
   const just = root => root.querySelectorAll('p, li, blockquote, dd').forEach(el => {
     if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg')) return;
     const t = (el.textContent || '').trim();
-    if (t.length < 40 || el.clientWidth < 420) return;   // en columnas estrechas (o aún ocultas) justificar abre huecos
+    if (t.length < 40 || el.clientWidth < 170) return;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
     const a = getComputedStyle(el).textAlign;
     if (a === 'start' || a === 'left') el.classList.add('just');
   });
-  const pasa = () => just(document);
+  const pasa = () => just(document), luego = ms => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, ms); };
   addEventListener('load', pasa); addEventListener('hashchange', () => setTimeout(pasa, 400));
-  new MutationObserver(() => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, 250); }).observe(document.body || document.documentElement, { childList: true, subtree: true });
+  // también al cambiar de pestaña dentro de una ficha o de apartado: lo que estaba oculto (hidden) no se había medido
+  addEventListener('click', () => luego(120)); addEventListener('resize', () => luego(300));
+  new MutationObserver(() => luego(250)).observe(document.body || document.documentElement,
+    { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open'] });
 })();</script><script>(() => {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
@@ -350,7 +406,7 @@ JS_MOV = """<script>(() => {
              '.apks, .en-ps, .en-tr, .ldr > ol, .gl > ol, .tb > ol, .cpls, .apm ul, .axc > ul, .axc > ol, .panel > ul, ' +
              '[class$="-grid"], [class*="-grid "], [class$="-list"], [class*="-list "]';
   // cifras que cuentan desde cero al aparecer (el número es el primer texto del elemento)
-  const CN = '.gl-1 em, .ld-v, .rg b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
+  const CN = '.gl-1 em, .ld-v, .rng b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
   const NUM = /^(\\s*)(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4}(?:,\\d{1,2})?)(\\s?(?:%|º|\\.º)?\\s*)$/;
   const visto = el => el.getClientRects().length > 0;
   const enPantalla = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
