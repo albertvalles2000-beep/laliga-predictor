@@ -601,6 +601,9 @@ def seleccion(B: dict) -> dict | None:
         y["d"] = min((v for v in (y.get("d"), x.get("d")) if v is not None), default=None)
         y["h"] = max((v for v in (y.get("h"), x.get("h")) if v is not None), default=None)
     inf = sorted(jun.values(), key=lambda x: x["k"])
+    if a and a.get("t"):        # un torneo de las inferiores no es de la absoluta (Tsitaishvili: la Eurocopa sub-21 de 2023)
+        de_inf = {t for x in inf for t in (x.get("t") or [])}
+        a["t"] = [t for t in a["t"] if t not in de_inf]
     limpio = lambda x: {k: v for k, v in x.items() if k in ("d", "h", "pj", "gol", "t") and v not in (None, "", [])}
     otros = [{"n": q if qa else ", ".join(x["n"] for x in qi), "pj": tot, "gol": sum(x.get("gol") or 0 for x in ([qa] if qa else []) + qi)}
              for q, qa, qi, tot in paises[1:]] + [{"n": x["n"], "pj": x.get("pj"), "gol": x.get("gol")} for x in xs if _REG.search(x["n"])]
