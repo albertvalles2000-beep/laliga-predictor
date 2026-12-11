@@ -254,7 +254,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     from . import fotos as _fotos
     fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)
     fbg = f";{_fotos.estilo(fn, 6.5, 2.0)}--ft:url(fotos/{fn})" if fn else ""
-    head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{e(N.oficial(team))}</h2>"
+    head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{N.doble(team)}</h2>"
             + (f"<p class='tm-meta'>{meta}</p>" if meta else "")
             + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
@@ -556,7 +556,7 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             f"<p class='en-k'>Entrenador</p><h2>{e(nom)}</h2><p class='tm-meta'>{sub}</p>"
             + "".join(f"<p>{x}</p>" for x in datos) + f"</div>"
             f"<a class='tm-nx' href='#{tslug(team)}'><span class='tm-nx-l'>Su equipo</span>"
-            f"<span class='tm-nx-m'>{crests.img(team, 34)}<b>{e(N.oficial(team))}</b></span><span class='tm-nx-go'>Ver el equipo <i class='fl'>→</i></span></a></header>")
+            f"<span class='tm-nx-m'>{crests.img(team, 34)}<b>{N.doble(team)}</b></span><span class='tm-nx-go'>Ver el equipo <i class='fl'>→</i></span></a></header>")
     out = [head]
     # › con el equipo desde que llegó (partidos de liga que tenemos). Sin fecha de llegada no se cuentan los partidos del club
     # (salían los 101 del Cádiz para Borja Jiménez); con la fecha sin día, solo lo que seguro es suyo

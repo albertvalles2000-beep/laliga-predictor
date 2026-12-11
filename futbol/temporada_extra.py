@@ -22,7 +22,7 @@ import json
 
 import pandas as pd
 
-from . import config, db
+from . import config, db, nombres
 
 e = html.escape
 NAVY = "#12263a"
@@ -74,8 +74,13 @@ def _cr(t: str, s: int = 22, link: bool = False) -> str:
     return f"<a class='tx-cra' href='#{_slug(t)}' aria-label='{e(t)}'>{i}</a>" if link else i
 
 
+def _c(t: str) -> str:
+    """Nombre corto para tablas y listados («Barça», «Atlético»), escapado."""
+    return e(nombres.corto(t))
+
+
 def _eq(t: str) -> str:
-    return f"<a class='tx-a' href='#{_slug(t)}'>{e(t)}</a>"
+    return f"<a class='tx-a' href='#{_slug(t)}'>{_c(t)}</a>"
 
 
 def _pid(x) -> str:
@@ -90,12 +95,8 @@ def _jug(pid, nombre: str) -> str:
 
 
 def _de(t: str) -> str:
-    """«del Sevilla», «de la Real Sociedad», «de Las Palmas»."""
-    if t.startswith(("Las ", "Los ")):
-        return "de " + t
-    if t.startswith("Real Sociedad"):
-        return "de la " + t
-    return "del " + t
+    """«del Sevilla», «de la Real Sociedad», «de Las Palmas», «del Barça»: como se habla."""
+    return nombres.del_(t)
 
 
 def _lum(c: str) -> float:
@@ -329,14 +330,14 @@ def records_html(matches: pd.DataFrame) -> str:
     def gana(r):
         return r.home if r.fthg >= r.ftag else r.away
     tarjetas = [
-        ("Más victorias seguidas", rv[0], str(rv[1]), f"{e(rv[0])} · {rv[2]}", None),
-        ("Más partidos sin perder", rs[0], str(rs[1]), f"{e(rs[0])} · {rs[2]}", None),
-        ("Mayor goleada", gana(g1), f"{int(g1.fthg)}-{int(g1.ftag)}", f"{e(g1.home)} - {e(g1.away)}", g1.match_id),
-        ("Partido con más goles", gana(g2), f"{int(g2.fthg)}-{int(g2.ftag)}", f"{e(g2.home)} - {e(g2.away)}", g2.match_id),
-        ("Mejor en casa", bc, str(casa[bc][0]), f"{e(bc)} · puntos de {3 * casa[bc][1]}", None),
-        ("Mejor fuera", bf, str(fuera[bf][0]), f"{e(bf)} · puntos de {3 * fuera[bf][1]}", None),
-        ("Más porterías a cero", bz, str(cero[bz]), f"{e(bz)} · en {len(res[bz])} partidos", None),
-        ("Más partidos sin ganar", rn[0], str(rn[1]), f"{e(rn[0])} · {rn[2]}", None),
+        ("Más victorias seguidas", rv[0], str(rv[1]), f"{_c(rv[0])} · {rv[2]}", None),
+        ("Más partidos sin perder", rs[0], str(rs[1]), f"{_c(rs[0])} · {rs[2]}", None),
+        ("Mayor goleada", gana(g1), f"{int(g1.fthg)}-{int(g1.ftag)}", f"{_c(g1.home)} - {_c(g1.away)}", g1.match_id),
+        ("Partido con más goles", gana(g2), f"{int(g2.fthg)}-{int(g2.ftag)}", f"{_c(g2.home)} - {_c(g2.away)}", g2.match_id),
+        ("Mejor en casa", bc, str(casa[bc][0]), f"{_c(bc)} · puntos de {3 * casa[bc][1]}", None),
+        ("Mejor fuera", bf, str(fuera[bf][0]), f"{_c(bf)} · puntos de {3 * fuera[bf][1]}", None),
+        ("Más porterías a cero", bz, str(cero[bz]), f"{_c(bz)} · en {len(res[bz])} partidos", None),
+        ("Más partidos sin ganar", rn[0], str(rn[1]), f"{_c(rn[0])} · {rn[2]}", None),
     ]
     cards = ""
     for k, t, v, u, mid in tarjetas:
@@ -365,7 +366,7 @@ def remontadas_html(matches: pd.DataFrame) -> str:
 
     def li(x, signo):
         mid, h, a_, b_, aw, n = x
-        txt = f"{e(h)} {a_}-{b_} {e(aw)}"
+        txt = f"{_c(h)} {a_}-{b_} {_c(aw)}"
         if sids.get(mid):
             txt = f"<a class='tx-a' href='#{e(sids[mid])}'>{txt}</a>"
         return f"<li><span>{txt}</span><em>{signo}{n}</em></li>"
@@ -573,7 +574,7 @@ def comparador_html(matches: pd.DataFrame) -> str:
     V = {t: [round(acc[t][k][0] / acc[t][k][1], 2) for k, _, _ in K] for t in orden}
     mx = [max(V[t][j] for t in orden) or 1 for j in range(len(K))]
     a, b = orden[0], orden[1]
-    opts = lambda sel: "".join(f"<option{' selected' if t == sel else ''}>{e(t)}</option>" for t in orden)
+    opts = lambda sel: "".join(f"<option value='{e(t)}'{' selected' if t == sel else ''}>{_c(t)}</option>" for t in orden)
 
     def f(v, d):
         return _coma(v, d)
@@ -584,7 +585,7 @@ def comparador_html(matches: pd.DataFrame) -> str:
         filas += (f"<div class='tx-cp-r'><em class='{'w' if wa else ''}'>{f(va, d)}</em><span class='l'><i style='width:{100 * va / mx[j]:.1f}%;background:{_barra(a)}'></i></span>"
                   f"<small>{k}</small><span class='r'><i style='width:{100 * vb / mx[j]:.1f}%;background:{_barra(b)}'></i></span><em class='{'w' if wb else ''}'>{f(vb, d)}</em></div>")
     data = {"k": [[k, d, menos] for k, d, menos in K], "v": V, "mx": mx, "c": {t: _barra(t) for t in orden},
-            "cr": {t: crests.img(t, 46) for t in orden}, "s": {t: _slug(t) for t in orden}}
+            "cr": {t: crests.img(t, 46) for t in orden}, "s": {t: _slug(t) for t in orden}, "n": {t: nombres.corto(t) for t in orden}}
     menos_txt = " y ".join(f"«{k}»" for k, _, m in K if m)
     return f"""<section class="panel st-sec" id="est-comparador"><h2>Comparador de equipos</h2>
 <div class="tx-cp"><div class="tx-cp-sel"><select aria-label="Primer equipo">{opts(a)}</select><span>VS</span><select aria-label="Segundo equipo">{opts(b)}</select></div>
@@ -698,7 +699,7 @@ def mapa_html(matches: pd.DataFrame) -> str:
     for t in T:
         L = V.get(t, [])
         lejos = max(L, key=lambda v: v[1]) if L else None
-        D[t] = {"c": [round(pos[t][2], 1), round(pos[t][3], 1)], "km": sum(v[1] for v in L), "v": L, "s": _slug(t),
+        D[t] = {"c": [round(pos[t][2], 1), round(pos[t][3], 1)], "km": sum(v[1] for v in L), "v": L, "s": _slug(t), "nm": nombres.corto(t),
                 "n": _pl(len(L), "viaje", "viajes"), "far": (f"el más largo, al campo {_de(lejos[0])} ({_mil(lejos[1])} km)" if lejos else "")}
     data = {"W": W, "H": H, "e": D, "crb": {t: crests.img(t, 46) for t in T}}
     nota = "En línea recta de ciudad a ciudad y solo en partidos de Liga ya jugados fuera de casa; las copas y Europa no cuentan."
@@ -1192,7 +1193,7 @@ JS = r"""<script>(() => {
     const [sa, sb] = w.querySelectorAll('select'), head = w.querySelector('.tx-cp-h'), rows = [...w.querySelectorAll('.tx-cp-r')];
     const f = (v, d) => v.toFixed(d).replace('.', ',');
     const lado = t => '<a class="tx-cra" href="#' + D.s[t] + '" aria-label="' + esc(t) + '">' + D.cr[t] + '</a>';
-    const nom = t => '<a class="tx-a" href="#' + D.s[t] + '">' + esc(t) + '</a>';
+    const nom = t => '<a class="tx-a" href="#' + D.s[t] + '">' + esc((D.n || {})[t] || t) + '</a>';
     function pinta() {
       const a = sa.value, b = sb.value, A = D.v[a], B = D.v[b]; if (!A || !B) return;
       head.innerHTML = '<div>' + lado(a) + nom(a) + '</div><div>' + nom(b) + lado(b) + '</div>';
@@ -1217,7 +1218,7 @@ JS = r"""<script>(() => {
         const [x2, y2] = R.c, d = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / d, ny = (x2 - x1) / d, o = d * .18, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2;
         const sg = Math.hypot(cx + nx * o - D.W / 2, cy + ny * o - D.H / 2) < Math.hypot(cx - nx * o - D.W / 2, cy - ny * o - D.H / 2) ? 1 : -1;   // la curva se dobla hacia el centro
         return '<path class="tx-ln" style="--l:' + (Math.round(d * 1.15) + 2) + ';--i:' + i + '" d="M' + x1 + ',' + y1 + ' Q' + (cx + sg * nx * o).toFixed(1) + ',' + (cy + sg * ny * o).toFixed(1) + ' ' + x2 + ',' + y2 + '"/>'; }).join('');
-      info.innerHTML = '<a class="tx-cra" href="#' + M.s + '" aria-label="' + esc(t) + '">' + D.crb[t] + '</a><div><b>' + mil(M.km) + ' km</b><span><a class="tx-a" href="#' + M.s + '">' + esc(t) + '</a>: ' + M.n + (M.far ? ' · ' + M.far : '') + '</span></div>';
+      info.innerHTML = '<a class="tx-cra" href="#' + M.s + '" aria-label="' + esc(t) + '">' + D.crb[t] + '</a><div><b>' + mil(M.km) + ' km</b><span><a class="tx-a" href="#' + M.s + '">' + esc(M.nm || t) + '</a>: ' + M.n + (M.far ? ' · ' + M.far : '') + '</span></div>';
     }));
   });
 })();</script>"""
