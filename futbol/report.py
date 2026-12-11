@@ -4117,7 +4117,8 @@ def press_html(home: str, away: str, n: int = 6, por_equipo: bool = False) -> st
     c.sort(key=lambda x: (max([pri.get(s_, 0) for s_ in x.get("signals") or []] or [0]), x.get("date", "")), reverse=True)
     seen, cand = set(), []
     for x in c:
-        k = x["title"][:60]
+        # el mismo titular con y sin el marcador delante («2-0: El Castellón se impone…») es una sola noticia
+        k = re.sub(r"^\s*\d{1,2}\s*-\s*\d{1,2}\s*[:.,]\s*", "", x["title"]).strip().lower()[:60]
         if k not in seen:
             seen.add(k)
             cand.append(x)
@@ -5334,6 +5335,43 @@ def _acentos(nombre, pid=None) -> str:
             return w
         return "".join(a if a.isascii() and a.lower() == b.lower() else (b.upper() if a.isupper() else b.lower()) for a, b in zip(w, x))
     return " ".join(una(w) for w in n.split())
+
+
+_MAPA_ACENTOS: dict = {}
+
+
+def mapa_acentos() -> dict:
+    """«Alvaro Marin» → «Álvaro Marín» para los jugadores de la base de esta liga cuyo nombre en las actas pierde las
+    tildes (las de su biografía, `_acentos`). Solo nombres de dos palabras o más y sin dudas: si el mismo nombre sin tildes
+    es de dos jugadores que lo escriben distinto, no se toca."""
+    if _MAPA_ACENTOS.get(config.LIGA) is None:
+        m, dudas = {}, set()
+        try:
+            ps = db.query("SELECT DISTINCT player_id, player FROM player_stats WHERE minutes > 0")
+        except Exception:
+            ps = pd.DataFrame(columns=["player_id", "player"])
+        quien: dict = {}
+        for pid, n in zip(ps.player_id, ps.player):
+            n = str(n or "")
+            quien.setdefault(n, set()).add(_pid(pid))
+            a = _acentos(n, pid)
+            if a != n and len(n.split()) >= 2:
+                if m.get(n, a) != a:
+                    dudas.add(n)
+                m[n] = a
+        dudas |= {n for n in m if len(quien.get(n, ())) > 1}   # dos jugadores con ese nombre: no se sabe de cuál se habla
+        _MAPA_ACENTOS[config.LIGA] = {k: v for k, v in m.items() if k not in dudas}
+    return _MAPA_ACENTOS[config.LIGA]
+
+
+def con_acentos(texto: str, mapa: dict | None = None) -> str:
+    """Pone las tildes a los nombres de `mapa_acentos` en todo el texto (página o JSON), como palabras enteras: así el
+    mismo jugador sale igual en Estadísticas, en la carrera del pichichi, en la plantilla y en su ficha (11/12/2026)."""
+    mapa = mapa_acentos() if mapa is None else mapa
+    if not mapa or not texto:
+        return texto
+    rx = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in sorted(mapa, key=len, reverse=True)) + r")(?![\w-])")
+    return rx.sub(lambda m_: mapa[m_.group(1)], texto)
 
 
 def jornada_actual() -> int:
@@ -6902,7 +6940,8 @@ JS = r"""
     const pe = document.getElementById(from);
     if (!pe) return "← Volver";
     if (pe.classList.contains("coach")) return "← Volver al entrenador";
-    if (pe.classList.contains("team")) { const n = pe.querySelector("h2"); return "← Volver a " + (n ? n.textContent.trim() : "el equipo"); }
+    if (pe.classList.contains("team")) { const n = pe.querySelector("h2"), c = n && n.querySelector(".nm-ct");   // el nombre corto (el h2 lleva los dos)
+      return "← Volver a " + (c ? c.textContent.trim() : n ? n.textContent.trim() : "el equipo"); }
     if (pe.classList.contains("detail")) return "← Volver al partido";
     return "← Volver";
   };
@@ -6918,6 +6957,8 @@ JS = r"""
     // enlaces compartidos (ver JS_NAV en tema.py): #j-<id> es la ficha de un jugador y #x-<hex>, un partido del archivo
     if (/^j-\d+$/.test(id)) id = "j/" + id.slice(2);
     else if (/^x-(?:[0-9a-f]{2})+$/.test(id)) { try { id = new TextDecoder().decode(new Uint8Array(id.slice(2).match(/../g).map(h => parseInt(h, 16)))); } catch (e) {} }
+    // un enlace guardado antes del partido (la Quiniela, uno compartido) lleva a la ficha del partido ya jugado
+    if (id && !document.getElementById(id) && document.getElementById(id + "-final")) id += "-final";
     const from = prev; prev = id;
     if (pila.length && pila[pila.length - 1] === id) pila.pop();
     else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
@@ -6983,7 +7024,8 @@ JS = r"""
   window.addEventListener("hashchange", show);
   show();
   // los escudos llevan a la ficha de su equipo (si está en este panel)
-  document.querySelectorAll("[data-t]").forEach(c => { if (document.getElementById(c.dataset.t)) { c.classList.add("crl"); c.setAttribute("title", "Ver la ficha del equipo"); } });
+  // salvo dentro de una casilla de «Sus partidos» (a.tz): la casilla entera abre el partido
+  document.querySelectorAll("[data-t]").forEach(c => { if (!c.closest("a.tz") && document.getElementById(c.dataset.t)) { c.classList.add("crl"); c.setAttribute("title", "Ver la ficha del equipo"); } });
   document.addEventListener("click", ev => {
     const c = ev.target.closest(".crl[data-t]");
     if (!c) return;
@@ -7220,10 +7262,18 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     equipos_view = ""
     from . import navegacion as _nav
     tu_franja = tu_linea = ""
+    _jornadas_ok = False
+    try:   # fichas cortas de lo jugado y fichas de lo que falta: antes que las de equipo, jugador y entrenador, para que
+        # sus partidos lleven a la ficha corta y no al archivo (que enseña la simulación y nuestros recuentos)
+        fill_played_jornadas(matches)
+        fill_future_jornadas(matches)
+        _jornadas_ok = True
+    except Exception as ex:
+        print(f"[aviso] jornadas: {ex}")
     try:   # ficha de cada equipo
         import re as _re
         from . import equipos as _eq
-        ids_ = set(_re.findall(r'id="(p-[^"]+)"', details_html))
+        ids_ = set(_re.findall(r'id="(p-[^"]+)"', details_html + "\n".join(ARCH_FICHAS) + "\n".join(FUT_FICHAS)))
         equipos_view, eq_pages = _eq.build(matches, ids_)
         try:   # «Sigue a tu equipo» (18A)
             tu_franja, tu_linea = _nav.build(matches, ids_)
@@ -7239,9 +7289,9 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     try:   # navegador de jornadas, análisis de cada jornada y balance acumulado
         from . import jornadas as _jor
         _R = _jor.records(matches, res.get("autopsy"))
-        fill_played_jornadas(matches)
+        if not _jornadas_ok:
+            raise RuntimeError("no se pudieron montar las jornadas")
         details_html += "\n".join(ARCH_FICHAS)
-        fill_future_jornadas(matches)
         details_html += "\n".join(FUT_FICHAS)
         jnav_html, bal_html = jornadas_html(_R)
     except Exception as ex:
@@ -7384,6 +7434,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
     from . import tema
     page = tema.aplicar(_cr.with_crests(es_texto(es_decimals(page))))   # barra y cabeceras de marca, lectura sobre claro
+    page = con_acentos(page)                                               # «Álvaro Marín» en todas partes, no «Alvaro Marin»
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
     if PANEL_UNICO:
         path.write_text(completo, encoding="utf-8")
@@ -7548,7 +7599,7 @@ def pitch_svg(an, xi: dict, home: str, away: str, formation: dict | None = None,
                         b["dy"] = 39
             for q in fila:
                 pid, pos, x, name, short = q["pid"], q["pos"], q["x"], q["name"], q["short"]
-                parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)} · {e(str(pos or ''))} · ver su ficha</title>"
+                parts.append(f"<a href='#j/{_pid(pid)}' class='lu-a'><g><title>{e(name)}{' · ' + jugadores.POS[pos] if jugadores.POS.get(pos) else ''} · ver su ficha</title>"
                              f"<path d='{shirt}' transform='translate({x:.0f} {y:.0f})' fill='{gk[sd] if (pos or '') == 'G' else f'url(#kit-{sd}-{uid})'}' stroke='rgba(0,0,0,.45)' stroke-width='1'/>"
                              f"<text x='{x:.0f}' y='{y + q['dy']:.0f}' text-anchor='middle' class='pl'>{e(short)}</text></g></a>")
         fm = formation.get(sd) or "–"

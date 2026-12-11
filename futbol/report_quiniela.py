@@ -570,7 +570,7 @@ def jornadas_q_html() -> str:
                 boxes = ("<span class='qbx pl'><i class='qlab'>Pleno</i>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
                          + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
-                boxes = "<span class='qbx'><i class='qlab'>Resultado</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
+                boxes = "<span class='qbx'><i class='qlab'>Signo</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
             score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else ' title="En juego"'}>{g[0]}<i>-</i>{g[1]}</span>"
                      if done else "<span class='qsc pend'>–</span>")
             mine = ""
@@ -607,7 +607,7 @@ def jornadas_q_html() -> str:
         head = (f"<div class='tk-h'><span class='tk-logo'>{Q_SEAL}</span><span>{e(_day_label(pd.Timestamp(j['fecha'])))}</span>"
                 f"<span class='tk-st'>{e(state)}</span></div>")
         colh = (f"<div class='qrow qcols{' mine' if mia else ''}'><span></span><span class='qt h'>Local</span><span class='qsc'>Resultado</span>"
-                f"<span class='qt a'>Visitante</span><span class='pr-h'>Pronóstico</span><span class='qbx-h'>Resultado</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
+                f"<span class='qt a'>Visitante</span><span class='pr-h'>{'Pronóstico' if any(r.get('signo') and r.get('p') for r in j['filas']) else ''}</span><span class='qbx-h'>Signo</span>{'<span class=\"me-h\">Tú</span>' if mia else ''}</div>")
         kos = sorted(((r["ko"], r) for r in j["filas"] if r.get("ko")), key=lambda x: x[0])
         cuenta = ""
         if kos and jug == 0 and pd.Timestamp(kos[0][0]) > pd.Timestamp.now(tz="Europe/Madrid"):
@@ -619,7 +619,8 @@ def jornadas_q_html() -> str:
                       + "".join(f"<div><b data-u='{u}'>–</b><span>{l}</span></div>" for u, l in (("d", "días"), ("h", "horas"), ("m", "min"), ("s", "seg")))
                       + "</div></div>")
         R_ = j.get("resumen")
-        if R_ and R_.get("esperados") is not None:
+        con_pron = any(r.get("signo") and r.get("p") for r in j["filas"] if r["n"] <= 14)
+        if R_ and R_.get("esperados") is not None and con_pron:   # sin signos (jornada de partidos europeos) no hay resumen
             doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
             resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
                             f"aciertos esperados {R_['esperados']:.1f} de {R_['n']}".replace(".", ",")

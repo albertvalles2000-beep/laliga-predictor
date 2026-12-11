@@ -100,10 +100,10 @@ def equipos_en(txt: str, equipos) -> list[str]:
     return [t for t, _ in sorted(pos.items(), key=lambda x: x[1])]
 
 
-def dato_html(txt: str) -> str:
-    """La cifra que se enseña en grande en la tarjeta: el primer marcador de la frase o, si no hay, su primera cifra con
-    unidad."""
-    m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt)
+def dato_html(txt: str, marcador: bool = True) -> str:
+    """La cifra que se enseña en grande en la tarjeta: el primer marcador de la frase o, si no hay (o no vale: `marcador`
+    falso), su primera cifra con unidad."""
+    m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt) if marcador else None
     if m_:
         return f"<b class='j5k-d'>{m_.group(1)}<i>-</i>{m_.group(2)}</b>"
     m_ = re.search(r"(?<![\d,.])(\d+(?:,\d+)?) (goles|puntos|victorias|derrotas|empates|partidos|tiros)", txt)
@@ -143,9 +143,24 @@ def partido_de(txt: str, equipos, md: int | None = None) -> tuple | None:
     c = [x for x in _jugados(equipos) if x[2] in nom and x[3] in nom and {(x[4], x[5]), (x[5], x[4])} & {(a, b)}
          and (md is None or x[0] is None or x[0] != x[0] or int(x[0]) == int(md))]
     if not c:
-        return None
+        # el marcador de la frase no es el final de ningún partido («igualó un 2-0 en Oviedo»): si la jornada tiene un solo
+        # partido entre dos equipos que nombra la frase, va su resultado real (Oviedo 2-2 Celta B), no el «2-0»
+        if md is None:
+            return None
+        c = [x for x in _jugados(equipos) if x[2] in nom and x[3] in nom and x[0] == x[0] and x[0] is not None and int(x[0]) == int(md)]
+        return (c[0][2], c[0][3], c[0][4], c[0][5]) if len(c) == 1 else None
     x = max(c, key=lambda x: ((x[4], x[5]) == (a, b), str(x[1])))   # mejor el que cuadra en el orden escrito; si no, el último
     return x[2], x[3], x[4], x[5]
+
+
+def _es_final(txt: str, nom, equipos, md) -> bool:
+    """¿El primer marcador de la frase es el resultado final de un partido de esa jornada de alguno de los equipos que nombra?"""
+    m_ = re.search(r"(?<![\d,.])(\d{1,2})-(\d{1,2})(?![\d'])", txt)
+    if not m_:
+        return False
+    a, b = int(m_.group(1)), int(m_.group(2))
+    return any((x[2] in nom or x[3] in nom) and {(x[4], x[5]), (x[5], x[4])} & {(a, b)}
+               for x in _jugados(equipos) if x[0] == x[0] and x[0] is not None and int(x[0]) == int(md))
 
 
 def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None) -> str:
@@ -162,8 +177,8 @@ def tarjetas_html(lineas, equipos, img, esc, md: int | None = None, enlaza=None)
             otros = [t for t in nom if t not in p[:2]][:1]
             cr = (img(p[0]) + img(p[1]) + (f"<span class='j5k-x' title='También sale: {esc(otros[0])}'>{img(otros[0])}</span>" if otros else ""))
             dato = f"<b class='j5k-d'>{p[2]}<i>-</i>{p[3]}</b>"
-        else:
-            cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l)
+        else:   # con la jornada sabida, un marcador que no es el final de un partido de los equipos que nombra no va en grande
+            cr, dato = "".join(img(t) for t in nom[:3]), dato_html(l, marcador=md is None or _es_final(l, nom, equipos, md))
         out += f"<div class='j5k'><span class='j5k-t'><span class='j5k-c'>{cr}</span><em>{i}</em></span>{dato}<p>{enlaza(l) if enlaza else esc(l)}</p></div>"
     return out
 

@@ -789,7 +789,7 @@ details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
 .fe-vs-r b { font: 400 19px var(--titular, var(--display)); color: #12263a; font-weight: 400; white-space: nowrap; } .fe-vs-r b.l { text-align: right; }
 .fe-vs-r b.gana { box-shadow: inset 0 -3px 0 #f0b23e; }
 .fe-vs-r small { font: 700 10.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; }
-.fe-vs-r .tr { height: 14px; position: relative; background: #eef2f6; } .fe-vs-r .tr u { position: absolute; top: 0; bottom: 0; width: 0; transition: width .6s cubic-bezier(.3,.8,.3,1); }
+.fe-vs-r .tr { height: 14px; position: relative; background: #eef2f6; overflow: hidden; } .fe-vs-r .tr u { position: absolute; top: 0; bottom: 0; width: 0; transition: width .6s cubic-bezier(.3,.8,.3,1); }
 .fe-vs-r .tr.l u { right: 0; background: #12263a; } .fe-vs-r .tr.r u { left: 0; background: #f0b23e; }
 @media (max-width: 560px) { .fe-vs-r { grid-template-columns: 44px minmax(0, 1fr) 80px minmax(0, 1fr) 44px; gap: 5px; } .fe-vs-r b { font-size: 16px; }
   .fe-vs-r small { font-size: 9.5px; letter-spacing: .02em; } .fe-vs-h > div { font-size: 12.5px; } .fe-vs-h .cr { --s: 34px !important; } }
@@ -997,7 +997,7 @@ JS = r"""<script>
       const F = GK ? FILAS_GK : FILAS;
       box.querySelector('.fe-vs').innerHTML = F.map(([n, f, d, suf = '', menos]) => {
         const x = f(J.fx.c, J.fx.k || []), y = f(O.fx.c, O.fx.k || []);
-        const ok = x != null && y != null, mx = ok ? Math.max(x, y) || 1 : 1;
+        const ok = x != null && y != null, mx = Math.max(x || 0, y || 0) || 1;   // sin dato en un lado, la barra del otro se mide contra sí misma (antes salía al 4.000 %)
         const s = v => v == null ? '–' : (d ? coma(v, d) : mil(v)) + suf;
         const gx = ok && (menos ? x < y : x > y), gy = ok && (menos ? y < x : y > x);
         return `<div class="fe-vs-r"><b class="l${gx ? ' gana' : ''}">${s(x)}</b><span class="tr l"><u data-w="${x == null ? 0 : (100 * x / mx).toFixed(1)}"></u></span><small>${n}</small>`

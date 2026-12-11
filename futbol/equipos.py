@@ -255,7 +255,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)
     fbg = f";{_fotos.estilo(fn, 6.5, 2.0)}--ft:url(fotos/{fn})" if fn else ""
     head = (f"<header class='tm-h{' ft' if fn else ''}' style='--c:{crests.color(team)}{fbg}'>{crests.img(team, 72)}<div class='tm-hi'><h2>{N.doble(team)}</h2>"
-            + (f"<p class='tm-meta'>{meta}</p>" if meta else "")
+            + (f"<p class='tm-meta nojust'>{meta}</p>" if meta else "")
             + f"<p>{(str(st['pos']) + '.º · ' + str(st['pts']) + ' puntos · ') if st else ''}{pl_(st.get('g', 0), 'victoria', 'victorias')}, "
             f"{pl_(st.get('e', 0), 'empate', 'empates')}, {pl_(st.get('p', 0), 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
             f"<span class='fm'>{chips}</span></div>{nx_html}</header>")
@@ -587,10 +587,11 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         ppp = (3 * g + em) / n
         def chip(k, r):
             riv = r.away if r.home == team else r.home
-            res = f"{int(r.fthg)}-{int(r.ftag)}"
+            a_, c_ = (r.fthg, r.ftag) if r.home == team else (r.ftag, r.fthg)
+            res = f"{int(a_)}-{int(c_)}"            # el del equipo primero, como en «Sus partidos»
             sl = R.slug(r.match_id)
             href = f"#{sl}" if sl in fichas else (f"#{sl}-final" if f"{sl}-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}")
-            return (f"<a class='en-p f{k}' href='{href}' title='{e(r.home)} {res} {e(r.away)}'>{crests.img(riv, 22)}"
+            return (f"<a class='en-p f{k}' href='{href}' title='{e(r.home)} {int(r.fthg)}-{int(r.ftag)} {e(r.away)}'>{crests.img(riv, 22)}"
                     f"<b>{res}</b><small>{'casa' if r.home == team else 'fuera'}</small></a>")
         ult = "".join(chip(k, r) for k, r in seq[-10:][::-1])
         w = lambda x: f"{100 * x / n:.1f}%"

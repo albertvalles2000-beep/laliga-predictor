@@ -205,7 +205,7 @@ def build() -> str:
         z = "z1" if r <= 1 else ("z2" if r <= 3 else ("z3" if r >= len(st) - 1 else ""))
         pp = (pre.get(t) or (None,))[0]
         trs += (f"<tr class='{z}'><td class='n'>{r}</td><td class='tn'>{img(t, 16)}<span>{e(t)}</span>{flecha_html(pp - r) if pp and r else ''}</td><td>{S.get('gamesPlayed')}</td>"
-                f"<td>{S.get('pointDifferential')}</td><td class='p'>{S.get('points')}</td></tr>")
+                f"<td>{'0' if str(S.get('pointDifferential')) in ('+0', '-0') else S.get('pointDifferential')}</td><td class='p'>{S.get('points')}</td></tr>")
 
 
     def color(t):

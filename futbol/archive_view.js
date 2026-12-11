@@ -7,7 +7,7 @@
   const load = name => (cache[name] = cache[name] || fetch("archivo/" + name + ".json").then(r => {
     if (!r.ok) throw new Error(r.status); return r.json(); }));
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-  const pct = p => p == null ? "–" : Math.round(100 * p) + "%";
+  const pct = p => p == null ? "–" : Math.round(100 * p) + "\u202f%";   // «53 %», como en el resto del panel
   const fd = d => { const [y, m, dd] = d.split("-"); return `${dd}/${m}/${y}`; };
   const slug = id => "p-" + id.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").toLowerCase();
   const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -38,7 +38,7 @@
       const [es, rs] = sh, side = x => x > 0.55 ? H : x < 0.45 ? A : null;
       const same = side(es) === side(rs), d = Math.abs(es - rs);
       const v = same && d < 0.12 ? 2 : (d < 0.2 ? 1 : 0);
-      const desc = x => side(x) ? `dominio del ${side(x)} (${Math.round(100 * Math.max(x, 1 - x))}% de los tiros)` : "un partido repartido";
+      const desc = x => side(x) ? `dominio del ${side(x)} (${Math.round(100 * Math.max(x, 1 - x))}\u202f% de los tiros)` : "un partido repartido";
       out.push({k: "Guion", v, t: `Esperábamos ${desc(es)}; fue ${desc(rs)}: ${st[0]}–${st[1]} en tiros.`});
     }
     const tot = (a, b) => (a == null || b == null) ? null : a + b;
@@ -96,7 +96,7 @@
     const surpr = valid.filter(x => x.p < 0.25 && x.r === 1), big = valid.filter(x => x.p >= 0.75 && x.r === 0);
     const buckets = [[0.9, 1.01], [0.75, 0.9], [0.6, 0.75], [0.5, 0.6]].map(([a, b]) => {
       const g = valid.filter(x => x.p >= a && x.p < b);
-      return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${d1(g.reduce((s, x) => s + x.p, 0))}</td></tr>`;
+      return `<tr><td class="l">${Math.round(100 * a)}–${Math.min(100, Math.round(100 * b))}\u202f%</td><td>${g.length}</td><td>${g.filter(x => x.r === 1).length}</td><td>${d1(g.reduce((s, x) => s + x.p, 0))}</td></tr>`;
     }).join("");
     const head = opts.header === false ? "" : `${INT ? '<a class="back" href="#archivo-sec">← Archivo</a>' : '<a class="back" href="#v-equipos" onclick="history.back(); return false">← Volver</a>'}
       <div class="dhead"><span class="eyebrow">${fd(date)} · ${esc(season)} · Jornada ${md ?? "–"}${m.ref ? " · " + esc(m.ref) : ""}</span>
@@ -117,7 +117,7 @@
           <p class="note">1X2 previo: 1 ${pct(m.p[0])} · X ${pct(m.p[1])} · 2 ${pct(m.p[2])}</p></div>
         <div class="panel"><h3>Lo que pasó frente a lo esperado</h3><div class="tbl-wrap"><table><thead><tr><th class="l"></th><th>Real</th><th>Esperado</th></tr></thead><tbody>
           <tr><td class="l">Goles</td><td>${fmt(m.s[0], m.s[1])}</td><td>${m.lam && m.lam[0] != null ? fmt1(m.lam[0], m.lam[1]) : "–"}</td></tr>
-          ${m.pos ? `<tr><td class="l">Posesión</td><td>${fmt(Math.round(m.pos[0]), Math.abs(m.pos[0] + m.pos[1] - 100) < 1.5 ? 100 - Math.round(m.pos[0]) : Math.round(m.pos[1]))}%</td><td></td></tr>` : ""}
+          ${m.pos ? `<tr><td class="l">Posesión</td><td>${fmt(Math.round(m.pos[0]), Math.abs(m.pos[0] + m.pos[1] - 100) < 1.5 ? 100 - Math.round(m.pos[0]) : Math.round(m.pos[1]))}\u202f%</td><td></td></tr>` : ""}
           <tr><td class="l">Tiros</td><td>${fmt(st[0], st[1])}</td><td>${fmt1(e[0], e[1])}</td></tr>
           <tr><td class="l">Tiros a puerta</td><td>${fmt(st[2], st[3])}</td><td>${fmt1(e[2], e[3])}</td></tr>
           <tr><td class="l">Córners</td><td>${fmt(st[4], st[5])}</td><td>${fmt1(e[4], e[5])}</td></tr>

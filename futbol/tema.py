@@ -264,7 +264,7 @@ JS = """<script>(() => {
     baja(document.body, 0); return r; };
   // redacción justificada: párrafos y viñetas con texto largo que van alineados a la izquierda (lo centrado no se toca)
   const just = () => window.__vivo('p, li, blockquote, dd').forEach(el => {
-    if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg')) return;
+    if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg, .nojust')) return;   // .nojust: rótulos de una línea (Entrenador · Estadio)
     const t = (el.textContent || '').trim();
     if (t.length < 40 || el.clientWidth < 170) return;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
     const a = getComputedStyle(el).textAlign;
