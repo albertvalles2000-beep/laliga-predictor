@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Esperábamos un Elche con el balón, cerca del 57 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El Elche tendrá el balón, cerca del 57 %»"
+    },
+    {
+      "texto": "y un Sevilla replegado que rematara más",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Sevilla le esperará replegado. El Sevilla rematará más, unas 14 veces»"
+    },
+    {
+      "texto": "El Sevilla salía favorito, con un 49 % frente al 27 % del empate y el 24 % del Elche",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Elche 24 % · empate 27 % · Sevilla 49 %"
+    },
+    {
+      "texto": "La clave era quién marcaba primero: si lo hacía el Sevilla, lo normal era que se lo llevara",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si marca primero el Sevilla, lo normal es que se lo lleve»; «Cómo puede ir»: gana siete de cada diez veces"
+    },
+    {
+      "texto": "El Elche y el Sevilla empataron 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Elche 0 - 0 Sevilla"
+    },
+    {
+      "texto": "en el Martínez Valero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS, crónica «Contreras pone una tirita» y directo: «¡Reparto de puntos en el Martínez Valero!»"
+    },
+    {
+      "texto": "en el debut de Pepe Contreras en el banquillo local",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Previa: «El Elche estrena banquillo: Pepe Contreras»; AS: «El entrenador del Elche debuta con un empate ante el Sevilla»"
+    },
+    {
+      "texto": "El Elche tuvo el 61 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 61 % (tesis 1: real 61,1)"
+    },
+    {
+      "texto": "remató 14 veces por 9 del Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 9"
+    },
+    {
+      "texto": "solo 2 de sus tiros fueron a puerta, por 3 del visitante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 2 / 3"
+    },
+    {
+      "texto": "Tete Morente tuvo una ocasión en la primera parte que sacó el portero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración ESPN 29': tiro de Tete Morente desde el área pequeña «saved … by Odysseas Vlachodimos»; AS: «lanza un disparo que despeja Odysseas»"
+    },
+    {
+      "texto": "al final, un disparo suyo se marchó rozando el poste",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS, directo (último minuto): «¡Disparo de Tete Morente que se marcha rozando el poste!»; ESPN 90+1': tiro de Morente fuera por la izquierda"
+    },
+    {
+      "texto": "Isaac Romero entró en el 61'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 61' Isaac Romero replaces Lucas Stassin"
+    },
+    {
+      "texto": "El Sevilla dio un paso adelante tras la entrada de Isaac Romero, sin encontrar el gol",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: «el Sevilla intentó dar un paso adelante en la segunda mitad, especialmente con la entrada de Isaac Romero»; «Ha reactivado el ‘16’ al Sevilla desde su ingreso». Narración: 5 de sus tiros y 2 de sus 3 a puerta, después del 61'"
+    },
+    {
+      "texto": "Hubo tres amarillas: Suazo en el Sevilla y Aguado y Redondo en el Elche",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 42' Suazo, 54' Aguado, 65' Redondo; estadística oficial: amarillas 2 / 1"
+    },
+    {
+      "texto": "El dibujo del partido fue el previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "el Elche presionó arriba, con diez faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: «Faltas del Elche en campo rival ~7,1 · real 10» (✓); narración: 10 faltas del Elche con el rival sacando en su campo"
+    },
+    {
+      "texto": "el Elche remató de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] tiros de cabeza del Elche, real 2; tesis 3 [acierto] tiros a balón parado, real 3"
+    },
+    {
+      "texto": "el Sevilla llegaba con 18 goles en sus tres últimos partidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "AS, directo: «venía de anotar 18 goles en sus últimos tres partidos»"
+    },
+    {
+      "texto": "el Sevilla se quedó en 9 remates y sin marcar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 9 tiros; marcador 0-0"
+    },
+    {
+      "texto": "ante un Elche mucho más ordenado atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; coincide con AS: «una versión mucho más sólida, especialmente en defensa… mantuvo el orden»"
+    },
+    {
+      "texto": "el riesgo que la previa veía en el cambio de entrenador",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «El cambio de entrenador… el equipo puede responder con un plus que los números no recogen»"
+    },
+    {
+      "texto": "Tampoco tiró el Elche desde lejos como esperábamos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «buscará el disparo lejano y el centro»; lectura: ✗ «Tiros del Elche desde fuera del área»"
+    },
+    {
+      "texto": "el 64 % de sus tiros salieron de dentro del área, por encima de su media del 60 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura: «real 64 (su media 60)»; narración: 9 de 14 tiros del Elche desde dentro del área (64 %)"
+    },
+    {
+      "texto": "Sin goles, la idea de que el primero decidiría el partido no llegó a ponerse a prueba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en el 0-0"
+    },
+    {
+      "texto": "Acertamos: El Elche tuvo el balón (61 %) y presionó arriba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] posesión ≥ 52, real 61,1; lectura ✓ posesión y ✓ faltas en campo rival (10)"
+    },
+    {
+      "texto": "Acertamos: El Elche remató de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 [acierto]"
+    },
+    {
+      "texto": "Fallamos: El Sevilla remató menos que el Elche y no marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] (9 tiros) y 6 [fallo] (0 goles); lectura ✗ «Sevilla tira tanto o más que Elche» (9-14)"
+    },
+    {
+      "texto": "Fallamos: El Elche no tiró más desde fuera del área",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✗ «Tiros del Elche desde fuera del área · real 64 (su media 60)»"
+    }
+  ],
+  "resumen": "29 afirmaciones revisadas (26 comprobadas como ok y 3 opiniones); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Elche_Sevilla",
+  "clase": "cronica",
+  "huella": "a7f278217be3ed21393c22baedccf753a4af929ea23bbfc4471bf898033da19b",
+  "hecha": "2026-12-11T22:29:16.383431+00:00"
+}
