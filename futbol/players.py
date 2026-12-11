@@ -264,6 +264,23 @@ def first_goals() -> pd.DataFrame:
     return pd.DataFrame(out, columns=["match_id", "fg_w", "fg_t"])
 
 
+def _fueras_sin_dato(df: pd.DataFrame) -> pd.DataFrame:
+    """Fueras de juego que ESPN no dio: en Segunda 2024-25 y 2025-26 los deja a 0 en todos los partidos (lo normal es
+    que acaben 0-0 un 4 %). En una temporada con más de la mitad de partidos 0-0 en fueras de juego, esos ceros pasan a
+    «sin dato» y el modelo no aprende de ellos. Prueba (11/12/2026, E4b del manual; entreno hasta julio de 2026 y prueba en
+    2026-27): error cuadrático de los fueras de juego de Segunda −62 % (local) y −42 % (visitante); en Primera no cambia nada."""
+    if "hoff" not in df or "aoff" not in df:
+        return df
+    jug = df.hoff.notna() & df.aoff.notna()
+    cero = jug & (df.hoff == 0) & (df.aoff == 0)
+    parte = cero[jug].groupby(df.season[jug]).mean()
+    malas = set(parte.index[parte > 0.5])
+    if malas:
+        df = df.copy()
+        df.loc[cero & df.season.isin(malas), ["hoff", "aoff"]] = np.nan
+    return df
+
+
 def enrich_matches(df: pd.DataFrame) -> pd.DataFrame:
     """Añade a los partidos: fueras de juego, paradas y posesión (ESPN) y el primer gol (quién y cuándo)."""
     df = df.drop(columns=[c for c in ("hoff", "aoff", "hsav", "asav", "hposs", "fg_w", "fg_t") if c in df.columns])
@@ -275,6 +292,7 @@ def enrich_matches(df: pd.DataFrame) -> pd.DataFrame:
             df[f"{p}sav"] = df.match_id.map(t.saves)
             if side == "home":
                 df["hposs"] = df.match_id.map(t.possessionPct)
+        df = _fueras_sin_dato(df)
     fg = first_goals()
     if not fg.empty:
         fg = fg.set_index("match_id")
