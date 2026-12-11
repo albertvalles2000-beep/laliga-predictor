@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Almería",
-   "away": "Albacete",
-   "mid": "2026-27_Almería_Albacete",
-   "sid": "p-2026-27-almeria-albacete",
-   "ko": "2026-12-11 20:30:00+01:00",
-   "score": null,
-   "p": [
-    0.5098417587367059,
-    0.23630208042370066,
-    0.2538561608395936
-   ]
-  },
-  {
    "home": "Leganés",
    "away": "Ceuta",
    "mid": "2026-27_Leganés_Ceuta",
@@ -155,6 +142,67 @@
     0.4051750634663835,
     0.261600404239666,
     0.3332245322939505
+   ]
+  },
+  {
+   "home": "Almería",
+   "away": "Albacete",
+   "mid": "2026-27_Almería_Albacete",
+   "sid": "p-2026-27-almeria-albacete-final",
+   "ko": "2026-12-11 20:30:00+01:00",
+   "score": [
+    3,
+    3
+   ],
+   "p": [
+    0.5098417587367059,
+    0.23630208042370066,
+    0.2538561608395936
+   ],
+   "st": {
+    "tiros": [
+     10,
+     11
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     3,
+     8
+    ],
+    "pos": 58
+   },
+   "gol": [
+    [
+     [
+      "Daijiro Chirino",
+      1
+     ],
+     [
+      "Guilherme Borges Guedes",
+      1
+     ],
+     [
+      "Jon Morcillo",
+      1
+     ]
+    ],
+    [
+     [
+      "Agus Medina",
+      1
+     ],
+     [
+      "Pepe Sánchez",
+      1
+     ],
+     [
+      "Ortu",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -803,8 +851,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 27,
-   "w": 14
+   "n": 29,
+   "w": 16
   },
   "prueba": {
    "partido2": {
@@ -817,10 +865,10 @@
    }
   },
   "jornada": {
-   "md": 17,
-   "n": 21,
-   "w": 11,
-   "pend": 0
+   "md": 18,
+   "n": 2,
+   "w": 2,
+   "pend": 10
   }
  },
  "jstats": {
@@ -942,35 +990,16 @@
    6,
    4,
    1
+  ],
+  "18": [
+   1,
+   6,
+   0,
+   1,
+   0
   ]
  },
  "jugados": {
-  "2026-27_Almería_SportingGijón": {
-   "st": {
-    "tiros": [
-     9,
-     8
-    ],
-    "puerta": [
-     3,
-     3
-    ],
-    "corners": [
-     2,
-     4
-    ],
-    "pos": 58
-   },
-   "gol": [
-    [
-     [
-      "Quim Junyent",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_RealOviedo_CeltaB": {
    "st": {
     "tiros": [
@@ -1004,6 +1033,63 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Tenerife_Eldense": {
+   "st": {
+    "tiros": [
+     13,
+     12
+    ],
+    "puerta": [
+     4,
+     2
+    ],
+    "corners": [
+     5,
+     5
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Enric Gallego",
+      1
+     ]
+    ],
+    [
+     [
+      "Roberto López",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Andorra_RealOviedo": {
+   "st": {
+    "tiros": [
+     18,
+     9
+    ],
+    "puerta": [
+     8,
+     2
+    ],
+    "corners": [
+     7,
+     8
+    ],
+    "pos": 38
+   },
+   "gol": [
+    [
+     [
+      "Hugo López",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_RealSociedadB_Leganés": {
@@ -1055,63 +1141,6 @@
    "gol": [
     [],
     []
-   ]
-  },
-  "2026-27_Andorra_RealOviedo": {
-   "st": {
-    "tiros": [
-     18,
-     9
-    ],
-    "puerta": [
-     8,
-     2
-    ],
-    "corners": [
-     7,
-     8
-    ],
-    "pos": 38
-   },
-   "gol": [
-    [
-     [
-      "Hugo López",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Tenerife_Eldense": {
-   "st": {
-    "tiros": [
-     13,
-     12
-    ],
-    "puerta": [
-     4,
-     2
-    ],
-    "corners": [
-     5,
-     5
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Enric Gallego",
-      1
-     ]
-    ],
-    [
-     [
-      "Roberto López",
-      1
-     ]
-    ]
    ]
   },
   "2026-27_CeltaB_Mallorca": {
@@ -1242,6 +1271,45 @@
     []
    ]
   },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Burgos_Cádiz": {
    "st": {
     "tiros": [
@@ -1293,45 +1361,6 @@
     ]
    ]
   },
-  "2026-27_Córdoba_LasPalmas": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     3,
-     3
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
-      1
-     ],
-     [
-      "Kevin Villodres",
-      1
-     ]
-    ],
-    [
-     [
-      "Ale García",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Castellón_Eibar": {
    "st": {
     "tiros": [
@@ -1356,32 +1385,6 @@
      ],
      [
       "Israel Suero",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Andorra_Mallorca": {
-   "st": {
-    "tiros": [
-     20,
-     5
-    ],
-    "puerta": [
-     7,
-     0
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Hugo López",
       1
      ]
     ],
@@ -1417,6 +1420,79 @@
      ]
     ]
    ]
+  },
+  "2026-27_Andorra_Mallorca": {
+   "st": {
+    "tiros": [
+     20,
+     5
+    ],
+    "puerta": [
+     7,
+     0
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 63
+   },
+   "gol": [
+    [
+     [
+      "Hugo López",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Almería_Albacete": {
+   "st": {
+    "tiros": [
+     10,
+     11
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     3,
+     8
+    ],
+    "pos": 58
+   },
+   "gol": [
+    [
+     [
+      "Daijiro Chirino",
+      1
+     ],
+     [
+      "Guilherme Borges Guedes",
+      1
+     ],
+     [
+      "Jon Morcillo",
+      1
+     ]
+    ],
+    [
+     [
+      "Agus Medina",
+      1
+     ],
+     [
+      "Pepe Sánchez",
+      1
+     ],
+     [
+      "Ortu",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -1431,11 +1507,11 @@
   },
   {
    "team": "Almería",
-   "pj": 17,
-   "pts": 38,
+   "pj": 18,
+   "pts": 39,
    "dg": 15,
-   "gf": 30,
-   "form": "GGGGP",
+   "gf": 33,
+   "form": "GGGPE",
    "mv": -1
   },
   {
@@ -1566,11 +1642,11 @@
   },
   {
    "team": "Albacete",
-   "pj": 17,
-   "pts": 17,
+   "pj": 18,
+   "pts": 18,
    "dg": -7,
-   "gf": 18,
-   "form": "GGPGE",
+   "gf": 21,
+   "form": "GPGEE",
    "mv": 0
   },
   {
@@ -1645,9 +1721,9 @@
    "team": "Almería",
    "goals": 9,
    "assists": 1,
-   "pj": 17,
-   "shots": 39,
-   "mpg": 151,
+   "pj": 18,
+   "shots": 40,
+   "mpg": 161,
    "pid": "277717"
   },
   {
@@ -1691,7 +1767,7 @@
    "pid": "300285"
   }
  ],
- "updated": "2026-12-11T21:52:13.295699+01:00",
+ "updated": "2026-12-11T23:42:51.543279+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1704,11 +1780,6 @@
    "txt": "recorridos en sus 9 partidos fuera: nadie ha viajado más esta temporada."
   },
   {
-   "t": "Almería",
-   "k": "+7,1",
-   "txt": "goles por encima de lo que daban sus ocasiones: 30 marcados con 22,9 esperados."
-  },
-  {
    "t": "Albacete",
    "k": "29,0 años",
    "txt": "de edad media contando los minutos: la plantilla más veterana de Segunda."
@@ -1717,15 +1788,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 187,
-  "goles": 498,
+  "partidos": 188,
+  "goles": 504,
   "local": 88,
-  "empates": 44,
+  "empates": 45,
   "fuera": 55,
   "cero": 109,
   "goleadas": 23,
   "remontadas": 26,
   "descuento": 31,
-  "con_minuto": 171
+  "con_minuto": 172
  }
 }

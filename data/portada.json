@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Elche",
-   "away": "Sevilla",
-   "mid": "2026-27_Elche_Sevilla",
-   "sid": "p-2026-27-elche-sevilla",
-   "ko": "2026-12-11 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.24119678917930076,
-    0.2674987385855086,
-    0.49130447223519047
-   ]
-  },
-  {
    "home": "Levante",
    "away": "Alavés",
    "mid": "2026-27_Levante_Alavés",
@@ -142,6 +129,41 @@
     0.3535847306482087,
     0.29709748640736355,
     0.34931778294442795
+   ]
+  },
+  {
+   "home": "Elche",
+   "away": "Sevilla",
+   "mid": "2026-27_Elche_Sevilla",
+   "sid": "p-2026-27-elche-sevilla-final",
+   "ko": "2026-12-11 21:00:00+01:00",
+   "score": [
+    0,
+    0
+   ],
+   "p": [
+    0.24119678917930076,
+    0.2674987385855086,
+    0.49130447223519047
+   ],
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [],
+    []
    ]
   },
   {
@@ -831,8 +853,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 26,
-   "w": 13
+   "n": 28,
+   "w": 14
   },
   "prueba": {
    "partido2": {
@@ -845,10 +867,10 @@
    }
   },
   "jornada": {
-   "md": 15,
-   "n": 20,
-   "w": 10,
-   "pend": 0
+   "md": 16,
+   "n": 2,
+   "w": 1,
+   "pend": 9
   }
  },
  "jstats": {
@@ -957,6 +979,13 @@
    2,
    3
   ],
+  "16": [
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
   "23": [
    2,
    7,
@@ -966,37 +995,6 @@
   ]
  },
  "jugados": {
-  "2026-27_CeltadeVigo_Villarreal": {
-   "st": {
-    "tiros": [
-     11,
-     5
-    ],
-    "puerta": [
-     3,
-     2
-    ],
-    "corners": [
-     3,
-     2
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Ferran Jutglà",
-      1
-     ]
-    ],
-    [
-     [
-      "Georges Mikautadze",
-      2
-     ]
-    ]
-   ]
-  },
   "2026-27_RealSociedad_Sevilla": {
    "st": {
     "tiros": [
@@ -1065,6 +1063,41 @@
     []
    ]
   },
+  "2026-27_Barcelona_AtléticodeMadrid": {
+   "st": {
+    "tiros": [
+     13,
+     10
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     5,
+     7
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "Raphinha",
+      1
+     ],
+     [
+      "Lamine Yamal",
+      1
+     ]
+    ],
+    [
+     [
+      "Jonathan David",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_RealSociedad_RealMadrid": {
    "st": {
     "tiros": [
@@ -1098,41 +1131,6 @@
      ],
      [
       "Vinícius Júnior",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Barcelona_AtléticodeMadrid": {
-   "st": {
-    "tiros": [
-     13,
-     10
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     5,
-     7
-    ],
-    "pos": 57
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      1
-     ],
-     [
-      "Lamine Yamal",
-      1
-     ]
-    ],
-    [
-     [
-      "Jonathan David",
       1
      ]
     ]
@@ -1172,45 +1170,6 @@
      ],
      [
       "Roberto Fernández",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Barcelona_CeltadeVigo": {
-   "st": {
-    "tiros": [
-     21,
-     8
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     2,
-     3
-    ],
-    "pos": 64
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "Gavi",
-      1
-     ],
-     [
-      "Anthony Gordon",
-      1
-     ]
-    ],
-    [
-     [
-      "Williot Swedberg",
       1
      ]
     ]
@@ -1325,34 +1284,73 @@
     ]
    ]
   },
-  "2026-27_Getafe_Valencia": {
+  "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
-     19,
-     5
+     21,
+     8
     ],
     "puerta": [
-     4,
-     3
+     6,
+     5
     ],
     "corners": [
-     6,
-     1
+     2,
+     3
     ],
-    "pos": 60
+    "pos": 64
    },
    "gol": [
-    [],
     [
      [
-      "Arnaut Danjuma",
+      "Raphinha",
       2
      ],
      [
-      "Pepelu",
+      "Gavi",
+      1
+     ],
+     [
+      "Anthony Gordon",
+      1
+     ]
+    ],
+    [
+     [
+      "Williot Swedberg",
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Osasuna_Elche": {
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     1,
+     11
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_AthleticClub_RealMadrid": {
@@ -1449,34 +1447,34 @@
     ]
    ]
   },
-  "2026-27_Osasuna_Elche": {
+  "2026-27_Getafe_Valencia": {
    "st": {
     "tiros": [
-     11,
-     15
+     19,
+     5
     ],
     "puerta": [
      4,
-     4
+     3
     ],
     "corners": [
-     1,
-     11
+     6,
+     1
     ],
-    "pos": 29
+    "pos": 60
    },
    "gol": [
+    [],
     [
      [
-      "Aimar Oroz",
-      1
+      "Arnaut Danjuma",
+      2
      ],
      [
-      "Ante Budimir",
+      "Pepelu",
       1
      ]
-    ],
-    []
+    ]
    ]
   },
   "2026-27_Sevilla_Málaga": {
@@ -1567,6 +1565,27 @@
      ]
     ]
    ]
+  },
+  "2026-27_Elche_Sevilla": {
+   "st": {
+    "tiros": [
+     14,
+     9
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [],
+    []
+   ]
   }
  },
  "table": [
@@ -1608,12 +1627,12 @@
   },
   {
    "team": "Sevilla",
-   "pj": 15,
-   "pts": 25,
+   "pj": 16,
+   "pts": 26,
    "dg": 5,
    "gf": 28,
-   "form": "PEEGG",
-   "mv": 1
+   "form": "EEGGE",
+   "mv": 0
   },
   {
    "team": "Athletic Club",
@@ -1622,7 +1641,7 @@
    "dg": 9,
    "gf": 25,
    "form": "GEPGE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Real Sociedad",
@@ -1734,11 +1753,11 @@
   },
   {
    "team": "Elche",
-   "pj": 15,
-   "pts": 11,
+   "pj": 16,
+   "pts": 12,
    "dg": -9,
    "gf": 17,
-   "form": "PPEPP",
+   "form": "PEPPE",
    "mv": 0
   },
   {
@@ -1823,7 +1842,7 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-11T21:49:23.730727+01:00",
+ "updated": "2026-12-11T23:39:57.295792+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1836,25 +1855,25 @@
    "txt": "recorridos en sus 8 partidos fuera: nadie ha viajado más esta temporada."
   },
   {
-   "t": "Sevilla",
-   "k": "+9,1",
-   "txt": "goles por encima de lo que daban sus ocasiones: 28 marcados con 18,9 esperados."
-  },
-  {
    "t": "Rayo Vallecano",
    "k": "30,3 años",
    "txt": "de edad media contando los minutos: la plantilla más veterana de Primera."
+  },
+  {
+   "t": "Atlético de Madrid",
+   "k": "7 porterías a cero",
+   "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
   }
  ],
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 152,
+  "partidos": 153,
   "goles": 464,
   "local": 63,
-  "empates": 37,
+  "empates": 38,
   "fuera": 52,
-  "cero": 76,
+  "cero": 78,
   "goleadas": 33,
   "remontadas": 20,
   "descuento": 29,
