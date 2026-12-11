@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Elche tendrá el balón, cerca del 57 %, pero le cuesta pisar el área y el Sevilla le esperará replegado. El Sevilla rematará más, unas 14 veces, y llega afinado de cara a puerta. Si marca primero el Sevilla, lo normal es que se lo lleve; si se adelanta el Elche, el partido queda abierto.\n\n## La actualidad\nEl Elche estrena banquillo: Pepe Contreras, director deportivo del club, dirige al equipo tras el cese de Anselmi. Llega en puestos de descenso, a dos puntos de la salvación, y ha sumado un punto de los últimos doce. En casa no ha ganado ningún partido de Liga. Dituro, que se perdió un entrenamiento por un proceso gripal, es titular, y Bigas entra en el once. Redondo, Cepeda y Morcillo empiezan en el banquillo. Buonanotte cumple sanción por su expulsión en Copa.\n\nEl Sevilla es quinto y no pierde en Liga desde el 1 de noviembre en Getafe. Viene de golear 6-1 al Málaga y antes ganó 2-4 en Anoeta. Agoumé y Fofana son titulares, y Guridi vuelve a una convocatoria y empieza en el banquillo. Arriba juega Stassin, con Vargas, Correia y Kochorashvili por detrás. La temporada pasada empataron 2-2 los dos partidos de Liga.\n\n## Dónde se decide\n- **La presión del Elche.** Hace el 77 % de sus faltas en campo rival, y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga.\n- **El área.** El Elche tendrá el balón, pero solo el 60 % de sus tiros salen de dentro del área. Ante un rival replegado, buscará el disparo lejano y el centro.\n- **La pegada del Sevilla.** Ha marcado siete goles más de lo que dicen sus ocasiones. Felix Correia marca 0,33 goles por 90 minutos y Rubén Vargas tira 2,3 veces por 90 minutos.\n\n## Cómo puede ir\n- **Si marca primero el Sevilla**, que es lo más probable, gana siete de cada diez veces. El Elche aprieta cuando pierde, pero le cuesta convertir.\n- **Si marca primero el Elche**, el Sevilla empata o remonta la mitad de las veces.\n- El modelo da un 24 % al Elche, un 27 % al empate y un 49 % al Sevilla. Una de cada cuatro veces el primer gol no llega hasta la segunda parte.\n\n## Dónde puede fallar\n- **El cambio de entrenador.** Contreras anunció cambios en el once y el equipo puede responder con un plus que los números no recogen.\n- **La pegada del Sevilla.** Marca por encima de lo que genera. Si vuelve a lo normal, el partido se iguala.\n- **El balón parado local.** El Sevilla concede poco de cabeza, pero el Elche saca cinco córners por partido y es por donde más puede hacer daño.\n",
+  "tesis": [
+    {
+      "texto": "El Elche tendrá al menos el 52 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.76,
+      "p_modelo": 0.7569
+    },
+    {
+      "texto": "El Elche rematará al menos una vez de cabeza",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Elche tendrá al menos un tiro a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla rematará al menos una vez de cabeza",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.8,
+      "p_modelo": 0.8133
+    },
+    {
+      "texto": "El Sevilla marcará",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": 0.8022
+    },
+    {
+      "texto": "El Sevilla verá al menos dos amarillas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.78,
+      "p_modelo": 0.7833
+    }
+  ],
+  "revision": "1f3c3499b4372711cecdd73d4b4e785af7586ba8704cab551ea20df46d2bc699",
+  "match_id": "2026-27_Elche_Sevilla",
+  "created_at": "2026-12-11T19:22:10.288611+00:00",
+  "sha256": "29a2e3135e8bdce0d0c3efc78a6171dcd73b4ea05b893cc1464852deeb26d1dd"
+}

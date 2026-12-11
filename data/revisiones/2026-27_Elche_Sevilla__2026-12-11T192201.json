@@ -1,0 +1,243 @@
+{
+  "huella": "1f3c3499b4372711cecdd73d4b4e785af7586ba8704cab551ea20df46d2bc699",
+  "afirmaciones": [
+    {
+      "texto": "El Elche tendrá el balón, cerca del 57 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 57,3; arranque ~58 %"
+    },
+    {
+      "texto": "le cuesta pisar el área y el Sevilla le esperará replegado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura del dossier (60 % de tiros dentro del área, Sevilla posesión 45 %)"
+    },
+    {
+      "texto": "El Sevilla rematará más, unas 14 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados Sevilla 13,7 frente a 11,6 del Elche"
+    },
+    {
+      "texto": "y llega afinado de cara a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Sevilla goles frente a xG +7,1 en marcados"
+    },
+    {
+      "texto": "Si marca primero el Sevilla, lo normal es que se lo lleve; si se adelanta el Elche, el partido queda abierto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (guion): marca primero el Sevilla, gana 7 de cada 10; marca primero el Elche, el Sevilla empata o remonta el 50 %"
+    },
+    {
+      "texto": "El Elche estrena banquillo: Pepe Contreras, director deportivo del club, dirige al equipo tras el cese de Anselmi",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (Entrenadores, AS); Marca 10/12 y MD 09/12 y 10/12: director deportivo, interino tras la destitución de Anselmi"
+    },
+    {
+      "texto": "Llega en puestos de descenso, a dos puntos de la salvación",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Elche 19.º con 11; 17.º Getafe 13"
+    },
+    {
+      "texto": "ha sumado un punto de los últimos doce",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados ESPN, últimos 4 de Liga: 08/11 0-2 Betis P, 23/11 1-1 Levante E, 28/11 2-3 Atlético P, 06/12 0-2 Osasuna P"
+    },
+    {
+      "texto": "En casa no ha ganado ningún partido de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: puntos en casa 1; MD 11/12: estadio donde el Elche todavía no ha ganado esta temporada"
+    },
+    {
+      "texto": "Dituro, que se perdió un entrenamiento por un proceso gripal, es titular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial: Matías Dituro titular. MD 09/12: no participó en la sesión del miércoles por un proceso gripal (fuentes del club); AS 09/12: «atraviesa un proceso gripal», no estuvo en la sesión; Marca 10/12 (Contreras): «En principio, Dituro estará en el entrenamiento de hoy». Solo consta un entrenamiento perdido"
+    },
+    {
+      "texto": "y Bigas entra en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Pedro Bigas titular; no fue titular en Osasuna 06/12 (ESPN, once: Dituro, Chust, Redondo, Revivo, Sangaré, Morcillo, Neto, Villar, Fer Niño, Valera, Cepeda)"
+    },
+    {
+      "texto": "Redondo, Cepeda y Morcillo empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: los tres en el banquillo"
+    },
+    {
+      "texto": "Buonanotte cumple sanción por su expulsión en Copa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada (Futbolfantasy: tres partidos de Liga tras su expulsión en Copa); Marca 10/12, Contreras: «Facu está sancionado»; no está en la lista"
+    },
+    {
+      "texto": "El Sevilla es quinto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 5.º, 25 pts"
+    },
+    {
+      "texto": "no pierde en Liga desde el 1 de noviembre en Getafe",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados ESPN: 01/11 1-3 en Getafe P; después E, E, G, G"
+    },
+    {
+      "texto": "Viene de golear 6-1 al Málaga y antes ganó 2-4 en Anoeta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Resultados ESPN: 07/12 6-1 al Málaga; 29/11 4-2 en Real Sociedad (2-4 en Anoeta). Entre ambos jugó Copa (8-1 al Atlético Paso), pero en Liga es correcto"
+    },
+    {
+      "texto": "Agoumé y Fofana son titulares",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial"
+    },
+    {
+      "texto": "Guridi vuelve a una convocatoria y empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Jon Guridi en el banquillo; Marca 07/12: descartado ante el Málaga por molestias"
+    },
+    {
+      "texto": "Arriba juega Stassin, con Vargas, Correia y Kochorashvili por detrás",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: los cuatro titulares; ESPN: Stassin F, Vargas AM-R, Correia AM-L, Kochorashvili RM"
+    },
+    {
+      "texto": "La temporada pasada empataron 2-2 los dos partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier (precedentes): 12/09/2025 Sevilla 2-2 Elche; 19/01/2026 Elche 2-2 Sevilla"
+    },
+    {
+      "texto": "Hace el 77 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Elche faltas en campo rival 77 %"
+    },
+    {
+      "texto": "al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase Sevilla 77 % (muy bajo)"
+    },
+    {
+      "texto": "solo el 60 % de sus tiros salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 60 % (bajo)"
+    },
+    {
+      "texto": "Ante un rival replegado, buscará el disparo lejano y el centro",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (dossier: tiros desde fuera 40 %, alto)"
+    },
+    {
+      "texto": "Ha marcado siete goles más de lo que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados +7,1"
+    },
+    {
+      "texto": "Felix Correia marca 0,33 goles por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Correia 0,33 goles/90"
+    },
+    {
+      "texto": "Rubén Vargas tira 2,3 veces por 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Vargas 2,3 tiros/90"
+    },
+    {
+      "texto": "Si marca primero el Sevilla, que es lo más probable, gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: marca primero el Sevilla 58 %; gana 7 de cada 10"
+    },
+    {
+      "texto": "El Elche aprieta cuando pierde, pero le cuesta convertir",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Elche aprieta cuando pierde (+18 % de peligro; 13,4 tiros/90 perdiendo); eficacia 0,31 frente a 0,36 del Sevilla"
+    },
+    {
+      "texto": "Si marca primero el Elche, el Sevilla empata o remonta la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 50 %"
+    },
+    {
+      "texto": "El modelo da un 24 % al Elche, un 27 % al empate y un 49 % al Sevilla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 24/27/49"
+    },
+    {
+      "texto": "Una de cada cuatro veces el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 26 % de las simulaciones"
+    },
+    {
+      "texto": "Contreras anunció cambios en el once",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "MD 10/12: «adelantó que habrá cambios en la alineación y matices tácticos»"
+    },
+    {
+      "texto": "el equipo puede responder con un plus que los números no recogen",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Marca por encima de lo que genera. Si vuelve a lo normal, el partido se iguala",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +7,1 goles sobre xG (la segunda frase es lectura)"
+    },
+    {
+      "texto": "El Sevilla concede poco de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 1,6 (bajo)"
+    },
+    {
+      "texto": "el Elche saca cinco córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 5,0"
+    },
+    {
+      "texto": "es por donde más puede hacer daño",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión, cabezazos, balón parado, tiros, gol y amarillas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con el dossier (posesión ≥52: 76 %; cabeza local ≥1: 83 %; balón parado local ≥1: 80 %; cabeza visitante ≥1: 78 %)"
+    }
+  ],
+  "resumen": "39 afirmaciones comprobadas (segunda vuelta, huella 1f3c3499b437): la frase corregida de Dituro está confirmada y no queda nada falso ni sin fuente.",
+  "match_id": "2026-27_Elche_Sevilla",
+  "clase": "previa",
+  "hecha": "2026-12-11T19:22:01.651037+00:00"
+}

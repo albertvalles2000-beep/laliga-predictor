@@ -350,6 +350,24 @@
    ],
    "registrado": "2026-12-10T09:19:03+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "fuente": "Marca",
+   "url": "https://www.marca.com/futbol/primera-division/2026/12/11/elche-sevilla-garcia-plaza-examinan-efecto-contreras-previa-analisis-pronostico-prediccion.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "Primer partido del Elche con Pepe Contreras, director deportivo, en el banquillo tras el cese de Anselmi",
+    "Contreras anunció cambios en el once; Dituro llega tras un proceso febril"
+   ],
+   "registrado": "2026-12-11T19:18:47+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [
