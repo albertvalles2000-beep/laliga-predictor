@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-11T07:31:19.001789+01:00",
+ "hecho": "2026-12-11T08:46:00.581459+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -24,7 +24,7 @@
   {
    "nivel": "aviso",
    "donde": "Noticias de Primera",
-   "texto": "Datos de hace 10 h (límite 6 h)."
+   "texto": "Datos de hace 11 h (límite 6 h)."
   },
   {
    "nivel": "ok",
