@@ -157,13 +157,74 @@ def ficha(pid: str, eq: dict) -> dict | None:
     return out
 
 
+MEZCLA = "La fecha de nacimiento no cuadra con su trayectoria: ESPN mezcla a dos jugadores con el mismo nombre."
+
+
+def _año(v) -> int | None:
+    m = re.match(r"^(\d{4})", str(v or ""))
+    return int(m[1]) if m else None
+
+
+def coherencia(b: dict, base: tuple[int, int] | None = None) -> str:
+    """¿Cuadra la fecha de nacimiento con lo que jugó? ESPN junta a veces a dos jugadores del mismo nombre en una ficha
+    (Andrés Fernández, portero del Almería: nacido en 1998, en Chile, y en la liga uruguaya desde 2006).
+    `base`: (primera, última) temporada en que juega en nuestra base de Primera y Segunda.
+    «ok»; «trayectoria» (las temporadas de ESPN empiezan antes de los 15 años, pero Wikidata tiene a un futbolista con
+    ese nombre y esa fecha: valen los datos personales, no la trayectoria de ESPN) o «descartar» (no vale nada)."""
+    by = _año(b.get("fn"))
+    if not by:
+        return "ok"
+    if base and (base[0] - by < 15 or base[1] - by > 45):     # en Primera o Segunda con 14 años, o con 46
+        return "descartar"
+    ys = [a for c in b.get("cl") or [] if (a := _año(c.get("t")))]
+    if ys and min(ys) - by < 15:                                # en una liga de mayores antes de los 15 años
+        return "trayectoria" if (b.get("wd") or {}).get("q") else "descartar"
+    return "ok"
+
+
+def depurar(bio: dict, bases: dict | None = None) -> list[str]:
+    """Aplica `coherencia` a lo guardado: lo que no vale se marca como descartado (así no se vuelve a pedir ni lo usa
+    ninguna página, tampoco las banderas) y a lo que solo falla la trayectoria se le quita. Devuelve los ids tocados."""
+    tocados = []
+    for pid, b in bio.items():
+        if not isinstance(b, dict) or not b or b.get("descartado"):
+            continue
+        c = coherencia(b, (bases or {}).get(pid))
+        if c == "descartar":
+            bio[pid] = {"descartado": MEZCLA}
+            tocados.append(pid)
+        elif c == "trayectoria" and (b.get("cl") or b.get("sel")):
+            b["cl"], b["sel"] = [], []
+            tocados.append(pid)
+    return tocados
+
+
+def bases() -> dict[str, tuple[int, int]]:
+    """id → (primera, última) temporada con minutos en nuestra base de Primera y Segunda."""
+    import sqlite3
+    out: dict = {}
+    for path in (config.ROOT / "data" / "futbol.db", config.ROOT / "data" / "segunda" / "futbol.db"):
+        if not path.exists():
+            continue
+        with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as con:
+            for pid, a, z in con.execute("SELECT player_id, MIN(substr(match_id, 1, 4)), MAX(substr(match_id, 1, 4)) FROM player_stats "
+                                         "WHERE minutes > 0 GROUP BY player_id"):
+                k, a, z = str(pid), int(a), int(z)
+                o = out.get(k)
+                out[k] = (min(a, o[0]), max(z, o[1])) if o else (a, z)
+    return out
+
+
 def actualizar(ids: list[str], pausa: float = 0.25, verbose: bool = True) -> int:
     """Pide la biografía de los jugadores que falten. Devuelve cuántos se han añadido."""
     bio, eq = _load(BIO), _load(EQUIPOS)
     falta = [str(i) for i in ids if str(i) not in bio]
     n = 0
+    bs = bases() if falta else {}
     for k, pid in enumerate(falta, 1):
         f = ficha(pid, eq)
+        if f and coherencia(f, bs.get(pid)) == "descartar":
+            f = {"descartado": MEZCLA}
         bio[pid] = f or {}
         n += bool(f)
         time.sleep(pausa)
