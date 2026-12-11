@@ -84,7 +84,9 @@ def build(seasons: list[str] | None = None, verbose: bool = True) -> dict:
     if tb is not None and not tb.empty:
         for mid, g in tb.groupby("match_id"):
             s = dict(zip(g.side, g.possessionPct))
-            poss[mid] = [_num(s.get("home"), 1), _num(s.get("away"), 1)]
+            pr = [_num(s.get("home"), 1), _num(s.get("away"), 1)]
+            if all(x is not None and x > 0 for x in pr):   # ESPN deja la caja vacía (posesión 0) en unos 45 partidos: sin dato
+                poss[mid] = pr
     live = _live_catalog(matches)
     pn_path = OUT / "pron.json"
     pn = json.loads(pn_path.read_text(encoding="utf-8")) if pn_path.exists() else []
