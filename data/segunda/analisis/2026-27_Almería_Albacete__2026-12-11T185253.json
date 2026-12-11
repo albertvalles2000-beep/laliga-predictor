@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Almería tendrá el balón, cerca del 59 %, y el partido se jugará en campo del Albacete. El local rematará unas 14 veces y el Albacete llegará menos, aunque con Álex Rubio, Munir y Corpas arriba tiene con qué hacer daño. Si marca primero el Almería, lo normal es que gane; si se adelanta el Albacete, se echará atrás y tocará asedio local.\n\n## La actualidad\nEl Almería llega segundo, a dos puntos del Castellón, que le quitó el liderato el miércoles al ganar al Eibar. Viene de perder 2-0 en Castellón, después de cuatro victorias seguidas en Liga. Jorge Pulido empieza en el banquillo, igual que Javi Muñoz, Dzodic y Cipenga. Arriba juega Miguel de la Fuente, con Arribas, Morcillo y Quim Junyent por detrás.\n\nEl Albacete ha ganado tres de sus cinco últimos partidos de Liga y viene de empatar 0-0 en Ceuta. Tiene 17 puntos y está justo por encima del descenso. Fuera de casa solo ha ganado en Leganés. Higinio vuelve a una convocatoria y empieza en el banquillo. La temporada pasada empataron los dos partidos de Liga entre ambos, con un 4-4 en Almería.\n\n## Dónde se decide\n- **El balón.** El Almería acierta el 86 % de sus pases y el Albacete se queda en el 76 %, de lo más bajo de la categoría. El local rondará el 59 % de posesión.\n- **Las llegadas del Albacete.** El Almería concede más de 14 remates por partido, muchos para un equipo de arriba. El Albacete rondará los 12 y Álex Rubio tira 3,3 veces por 90 minutos.\n- **La pegada local.** Sergio Arribas tira 2,6 veces por 90 minutos y Miguel de la Fuente, 2,5. Entre los dos sostienen el gol del Almería.\n\n## Cómo puede ir\n- **Si marca primero el Almería**, que es lo más probable, gana siete de cada diez veces.\n- **Si marca primero el Albacete**, se replegará y generará bastante menos. Aun así, el Almería empata o remonta algo más de la mitad de las veces.\n- El modelo da un 51 % a la victoria local, un 24 % al empate y un 25 % al Albacete. Más de la mitad de las veces el primer gol llega antes del minuto 30.\n\n## Dónde puede fallar\n- **Tres hombres arriba.** El Albacete sale con Rubio, Munir y Corpas, y el Almería concede mucho. Si llega más de lo previsto, el partido se abre.\n- **El banquillo local.** Pulido, Javi Muñoz y Dzodic empiezan fuera. Si el partido se alarga sin gol, el Almería dependerá de lo que den los cambios.\n- **Pocos córners.** El Almería saca pocos últimamente, unos tres por partido, y pierde una vía de gol ante un rival que se encierra.\n",
+  "tesis": [
+    {
+      "texto": "El Almería tendrá al menos el 53 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 53,
+      "confianza": 0.8,
+      "p_modelo": 0.8013
+    },
+    {
+      "texto": "El Almería rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.81,
+      "p_modelo": 0.8181
+    },
+    {
+      "texto": "El Albacete rematará al menos 9 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.77,
+      "p_modelo": 0.7732
+    },
+    {
+      "texto": "El Albacete sacará al menos 3 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.77,
+      "p_modelo": 0.7673
+    },
+    {
+      "texto": "El Almería marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8247
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.79,
+      "p_modelo": 0.7856
+    }
+  ],
+  "revision": "0d378040b79b8eed53184ea6ca9f35b2c65961ff89c423c290232004ad7aea9f",
+  "match_id": "2026-27_Almería_Albacete",
+  "created_at": "2026-12-11T18:52:53.883440+00:00",
+  "sha256": "1a66c6bbb05fe5324d057db6d16e2c24d6105784d0e9a90378fc3799b9c8901b"
+}
