@@ -448,5 +448,25 @@
   "away": "Barcelona",
   "hg": 2,
   "ag": 0
+ },
+ {
+  "id": "YPHi_6Afj34",
+  "liga": 1,
+  "title": "ELCHE CF 0 - 0 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-11T22:07:26+00:00",
+  "home": "Elche",
+  "away": "Sevilla",
+  "hg": 0,
+  "ag": 0
+ },
+ {
+  "id": "3a__vYNz4GQ",
+  "liga": 2,
+  "title": "UD ALMERÍA 3 - 3 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-11T21:46:00+00:00",
+  "home": "Almería",
+  "away": "Albacete",
+  "hg": 3,
+  "ag": 3
  }
 ]
