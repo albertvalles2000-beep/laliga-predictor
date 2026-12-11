@@ -5778,7 +5778,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>Ninguna selección llega al umbral para recomendarla.</p>"}
     </div>
     <div class="panel"><h3>Otras selecciones probables · estimaciones</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
-    <div class="panel"><h3>Combinadas del partido · estimaciones, cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
+    <div class="panel"><h3>Combinadas del partido · estimaciones, cuatro niveles de riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
@@ -5810,13 +5810,23 @@ def _cb_ctl(gid: str | None) -> str:
             "<button type='button' class='cb-reset' hidden>Volver a la recomendada</button><span class='cb-msg' aria-live='polite'></span></div>")
 
 
-def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "") -> str:
+def _leg_vis(l: dict, home: str = "", away: str = "") -> str:
+    """Una selección de combinada dicha como en el resto de la web («Marcan los dos», «Gana la Real Sociedad»)."""
+    try:
+        if home and away and l["market"] in mk.BY_KEY:
+            return _sel_text(l["market"], l["outcome"], home, away)
+    except Exception:
+        pass
+    return _sel_label(l["market"], l["outcome"])
+
+
+def sgp_html(lst: list[dict], gid: str | None = None, mid: str = "", home: str = "", away: str = "") -> str:
     """Las cuatro combinadas del mismo partido (una por escalón de riesgo)."""
     if not lst:
         return "<p class='note'>No hay combinaciones del partido en los tramos de cuota.</p>"
     out = []
     for cb in lst:
-        legs = "".join(f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}</span>"
+        legs = "".join(f"<div class='leg'><span>{e(_leg_vis(l, home, away))}</span>"
                        f"<span class='num'>{nivel_p(l['prob'])}{_leg_x(_sel_label(l['market'], l['outcome'])) if gid else ''}</span></div>"
                        for l in cb["legs"])
         out.append(f"""<div class="combo"{f' data-lad="{gid}" data-lo="{cb["tramo"][0]}" data-hi="{cb["tramo"][1]}" data-name="{e(cb["perfil"])}"' if gid else ''}><div class="cb-body"><div class="combo-head"><span class="eyebrow">{e(cb['perfil'])} · cuota entre {_c(cb['tramo'][0])} y {_c(cb['tramo'][1])}</span></div>
@@ -5980,14 +5990,15 @@ def combos_played_html(mid: str, matches: pd.DataFrame, p: pd.DataFrame | None =
             ic, cl = {"win": ("✓", "res-win"), "lose": ("✗", "res-lose"), "void": ("↺", "nd")}.get(r_, ("·", "nd"))
             who = (f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small>"
                    if multi and l["match_id"] in info.index else "")
-            li.append(f"<div class='leg'><span><span class='{cl}'>{ic}</span> {e(_sel_label(l['market'], l['outcome']))}{who}</span>"
+            hl, al_ = (info.loc[l["match_id"]].home, info.loc[l["match_id"]].away) if l["match_id"] in info.index else ("", "")
+            li.append(f"<div class='leg'><span><span class='{cl}'>{ic}</span> {e(_leg_vis(l, hl, al_))}{who}</span>"
                       f"<span class='num'>{nivel_p(l['prob'])}</span></div>")
         res = x.result if isinstance(x.result, str) else None
         badge = ({"win": "<span class='chip ok'>Acertada</span>", "lose": "<span class='chip warn'>Fallada</span>",
                   "void": "<span class='chip'>Nula</span>"}.get(res, "<span class='chip'>Pendiente de otros partidos</span>"))
         gain = (f" · {'+' if x.profit > 0 else ''}{x.profit:.2f} u." if res in ("win", "lose") and x.profit == x.profit else "")
         cards.append(f"""<div class="combo"><div class="combo-head"><span class="eyebrow">{PROFILE.get(x.ptype[-1], x.ptype)}{' · varios partidos' if multi else ''}</span>{badge}</div>
-  <div class="combo-head"><span class="big">@ {x.odds:.2f}</span><span class="sub">{nivel_p(x.prob)}{gain}</span></div>{''.join(li)}</div>""")
+  <div class="combo-head"><span class="big"><small>cuota </small>{_c(x.odds)}</span><span class="sub">{nivel_p(x.prob)}{gain}</span></div>{''.join(li)}</div>""")
     own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result == "win")
     n_own = sum(1 for x in p.itertuples() if x.ptype.startswith("partido") and x.result in ("win", "lose"))
     if bare:
@@ -6579,7 +6590,7 @@ def combos_html(res) -> str:
     out = []
     for i, cb in enumerate(res["combos"], 1):
         legs = "".join(
-            f"<div class='leg'><span>{e(_sel_label(l['market'], l['outcome']))}"
+            f"<div class='leg'><span>{e(_leg_vis(l, info.loc[l['match_id']].home, info.loc[l['match_id']].away))}"
             f"<small>{e(info.loc[l['match_id']].home)} – {e(info.loc[l['match_id']].away)}</small></span>"
             f"<span class='num'>{nivel_p(l['prob'])}{_leg_x(key(l)) if gid else ''}</span></div>" for l in cb["legs"])
         tr = cb.get("tramo", ("", ""))

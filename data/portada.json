@@ -339,7 +339,12 @@
       1
      ]
     ],
-    []
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -652,7 +657,7 @@
     ],
     [
      [
-      "Luka Sucic",
+      "Luka Sučić",
       1
      ]
     ]
@@ -1011,7 +1016,7 @@
    "gol": [
     [
      [
-      "Luka Sucic",
+      "Luka Sučić",
       1
      ],
      [
@@ -1025,7 +1030,7 @@
       1
      ],
      [
-      "Felix Correia",
+      "Félix Correia",
       1
      ],
      [
@@ -1314,7 +1319,7 @@
     ],
     [
      [
-      "Luka Sucic",
+      "Luka Sučić",
       1
      ]
     ]
@@ -1513,7 +1518,12 @@
       1
      ]
     ],
-    []
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_RayoVallecano_AthleticClub": {
@@ -1801,7 +1811,7 @@
    "pid": "362150"
   },
   {
-   "player": "Javi Hernandez",
+   "player": "Javi Hernández",
    "team": "Espanyol",
    "assists": 7,
    "pid": "367946"
@@ -1813,7 +1823,7 @@
    "pid": "354334"
   }
  ],
- "updated": "2026-12-11T07:27:02.021232+01:00",
+ "updated": "2026-12-11T08:17:02.443155+01:00",
  "datos": [
   {
    "t": "Barcelona",
