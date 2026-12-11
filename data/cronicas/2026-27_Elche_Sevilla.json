@@ -1,0 +1,16 @@
+{
+  "cronica": "**Previsión:** Esperábamos un Elche con el balón, cerca del 57 %, y un Sevilla replegado que rematara más y saliera favorito, con un 49 % frente al 27 % del empate y el 24 % del Elche. La clave era quién marcaba primero: si lo hacía el Sevilla, lo normal era que se lo llevara.\n\n**Resultado:** El Elche y el Sevilla empataron 0-0 en el Martínez Valero, en el debut de Pepe Contreras en el banquillo local. El Elche tuvo el 61 % del balón y remató 14 veces por 9 del Sevilla, aunque solo 2 de sus tiros fueron a puerta, por 3 del visitante. Tete Morente tuvo una ocasión en la primera parte que sacó el portero y, al final, un disparo suyo se marchó rozando el poste. El Sevilla dio un paso adelante tras la entrada de Isaac Romero en el 61', sin encontrar el gol. Hubo tres amarillas: Suazo en el Sevilla y Aguado y Redondo en el Elche.\n\n**Comparación:** El dibujo del partido fue el previsto: el Elche tuvo el balón, presionó arriba, con diez faltas en campo rival, y remató de cabeza y a balón parado. Lo que falló fue el Sevilla, que llegaba con 18 goles en sus tres últimos partidos y se quedó en 9 remates y sin marcar ante un Elche mucho más ordenado atrás, el riesgo que la previa veía en el cambio de entrenador. Tampoco tiró el Elche desde lejos como esperábamos: el 64 % de sus tiros salieron de dentro del área, por encima de su media del 60 %. Sin goles, la idea de que el primero decidiría el partido no llegó a ponerse a prueba.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Elche tuvo el balón (61 %) y presionó arriba",
+    "El Elche remató de cabeza y a balón parado"
+  ],
+  "fallamos": [
+    "El Sevilla remató menos que el Elche y no marcó",
+    "El Elche no tiró más desde fuera del área"
+  ],
+  "revision": "a7f278217be3ed21393c22baedccf753a4af929ea23bbfc4471bf898033da19b",
+  "match_id": "2026-27_Elche_Sevilla",
+  "created_at": "2026-12-11T22:29:18.260052+00:00",
+  "sha256": "714a5fd6ece3a711da68fe9ddf83e4c0845944f7b8be93e82e0887900f06e22a"
+}
