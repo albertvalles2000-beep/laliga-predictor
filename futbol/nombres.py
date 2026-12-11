@@ -83,6 +83,26 @@ def el_club(n: str) -> str:
     return ("la " if n in FEMENINO or n in FEM_FUERA else "el ") + n
 
 
+def articulo(n: str) -> str:
+    """Artículo de un club escrito de cualquier forma (de la casa, corto u oficial): «el», «la» o «» (Osasuna, Las Palmas)."""
+    n = str(n or "").strip()
+    if n in FEMENINO or n in FEM_FUERA:
+        return "la"
+    t = next((k for k in set(CORTO) | set(OFICIAL) if n in (k, CORTO.get(k), OFICIAL.get(k))), n)
+    if t in SIN_ARTICULO or n.split(" ")[0] in ("Las", "Los", "La", "El"):
+        return ""
+    return "la" if t in FEMENINO or n in FEMENINO or n in FEM_FUERA else "el"
+
+
+def con_art(n: str, prep: str = "") -> str:
+    """El club tal como viene, con su artículo y la preposición contraída: con_art("Real Sociedad", "de") → «de la Real
+    Sociedad»; con_art("Getafe", "a") → «al Getafe»; con_art("Las Palmas", "de") → «de Las Palmas»."""
+    a = articulo(n)
+    if prep in ("de", "a") and a == "el":
+        return f"{'del' if prep == 'de' else 'al'} {n}"
+    return " ".join(x for x in (prep, a, n) if x)
+
+
 def al(t: str) -> str:
     n = corto(t)
     if t in SIN_ARTICULO:
@@ -106,7 +126,9 @@ EXTRANJEROS = {
     "Viktoria Plzen": "Viktoria Plzeň", "Jagiellonia Bialystok": "Jagiellonia Białystok",
     "Rakow Czestochowa": "Raków Częstochowa", "Lausanne-Sport": "Lausana", "Basel": "Basilea", "Bologna": "Bolonia",
     "Napoli": "Nápoles", "Mainz": "Maguncia", "Freiburg": "Friburgo", "Cologne": "Colonia",
-    "Maccabi Tel-Aviv": "Maccabi Tel Aviv",
+    "Maccabi Tel-Aviv": "Maccabi Tel Aviv", "Lillestrom": "Lillestrøm",
+    # rivales de Copa de categorías inferiores que ESPN escribe sin tildes (11/12/2026)
+    "Real Jaen CF": "Real Jaén", "CD Tarancon": "CD Tarancón", "CD Artistico Navalcarnero": "Artístico Navalcarnero",
 }
 
 

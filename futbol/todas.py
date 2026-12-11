@@ -142,11 +142,13 @@ def tabla_europa(comp: str) -> dict:
     y = _season_start()
     d = _get(f"https://site.api.espn.com/apis/v2/sports/soccer/{lg}/standings?season={y}", f"espn_st_{lg}_{y}.json", 6 * 3600)
     out = {}
+    por_id = {v: k for k, v in ids().items()}   # por id, no por nombre: «Sporting CP» no es el Sporting de Gijón
     for ch in (d or {}).get("children") or []:
         es = (ch.get("standings") or {}).get("entries") or []
         for e_ in es:
             s = {x["name"]: x.get("value") for x in e_.get("stats", [])}
-            out[canonical(e_["team"]["displayName"])] = {
+            t_ = e_.get("team") or {}
+            out[por_id.get(str(t_.get("id"))) or (t_.get("displayName") or "").strip()] = {
                 "pos": int(s.get("rank") or 0), "n": len(es), "pts": int(s.get("points") or 0), "pj": int(s.get("gamesPlayed") or 0),
                 "g": int(s.get("wins") or 0), "e": int(s.get("ties") or 0), "p": int(s.get("losses") or 0),
                 "gf": int(s.get("pointsFor") or 0), "gc": int(s.get("pointsAgainst") or 0),
@@ -185,7 +187,7 @@ def competiciones(team: str) -> list[dict]:
                 estado = f"{tab['pos']}.º de {tab['n']}"
                 z = _zona(tab["zona"], cerrada)
                 detalle = (f"{tab['pts']} puntos en {tab['pj']} partidos" + (f" · {z}" if z else "")
-                           + ("" if cerrada else f" · le quedan {EURO_PJ[comp] - tab['pj']}"))
+                           + ("" if cerrada else (lambda q: f" · le queda{'' if q == 1 else 'n'} {q}")(EURO_PJ[comp] - tab['pj'])))
                 ok = (False if "eliminat" in tab["zona"] else True) if cerrada else None
         elif ult is not None:
             g = ganador(ult)

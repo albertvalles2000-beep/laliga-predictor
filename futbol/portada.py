@@ -32,6 +32,12 @@ def pct(v) -> str:
     return f"{100 * v:.0f}%"
 
 
+def _pct3(p) -> tuple[int, int, int]:
+    """Los tres porcentajes del 1X2 en enteros que suman 100 (no 81/12/8)."""
+    from .ligaf import pct3
+    return pct3(*[float(v) for v in p[:3]])
+
+
 def _load(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -159,14 +165,15 @@ def build() -> str:
         if not p:
             return ""
         return ("<span class='pbar'>" + "".join(f"<i class='{k}' style='flex:{v:.3f}'></i>" for k, v in zip(("h", "d", "a"), p)) + "</span>"
-                f"<span class='pnums'><b>{pct(p[0])}</b><b>{pct(p[1])}</b><b>{pct(p[2])}</b></span>")
+                "<span class='pnums'>" + "".join(f"<b>{v}%</b>" for v in _pct3(p)) + "</span>")
 
     def card_up(x):
         k = x["ko"]
         when = (f"<span class='dl'>{e(_day_label(k).split(' de ')[0])}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
         p = x.get("p")
         fav = int(np.argmax(p)) if p else -1
-        pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{pct(p[i])}</em>" if p else "")
+        q3 = _pct3(p) if p else None      # los tres suman 100
+        pc = lambda i: (f"<em class='pc{' fav' if i == fav else ''}'>{q3[i]}%</em>" if p else "")
         otra = f"<span class='mc-o'>Jornada {x['otra']}</span>" if x.get("otra") else ""
         probs = (f"<div class='mc-p'><span>{pc(0)}</span><span><small>Empate</small>{pc(1)}</span><span>{pc(2)}</span></div>" if p else "")
         return (f"<a class='mc' href='{e(x['href'])}' target='_top'><div class='mc-top'><span data-day='{k:%Y-%m-%d}'>{when}</span>{otra}</div>"
@@ -354,7 +361,7 @@ def build() -> str:
             continue
         press += pr_
         press_html += f"<div class='nws' data-lg='{lg_}'>" + "".join(
-            f"<a class='nw' href='{e(x['link'])}' target='_blank' rel='noopener'>"
+            f"<a class='nwc' href='{e(x['link'])}' target='_blank' rel='noopener'>"
             f"<span class='nw-img' style=\"--c:{crests.color(x['team'])};{foto(x['team'])}\">{crests.img(x['team'], 40)}</span>"
             f"<span class='nw-b'><span class='nw-t'>{e(nombres.corto(x['team']))}</span><b>{e(x['title'])}</b>"
             f"<span class='nw-s'>{e(x.get('source', ''))} · {cuando_n(x)}</span></span></a>" for x in pr_) + "</div>"
@@ -379,16 +386,16 @@ def build() -> str:
         top = (f"<a class='gl' style='--c:{_fondo_oscuro(crests.color(lid['team']), LG[lg][1])}' href='{href(lid)}' target='_top'>{crests.img(lid['team'], 150, 'wm')}"
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
-               f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(lid['team'])}</span><small>{e(det)}</small></span></a>")
+               f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(nombres.corto(lid['team']))}</span><small>{e(det)}</small></span></a>")
         resto = "<div class='gr-h'><span>#</span><span>Jugador</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'><span class='gr-i'>{i}</span>{crests.img(s_['team'], 26)}"
-                        f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(s_['team'])}</small></span>"
+                        f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(nombres.corto(s_['team']))}</small></span>"
                         f"<span class='gr-b'><i style='width:{100 * s_['goals'] / mx:.0f}%'></i></span><em>{s_['goals']}</em></a>"
                         for i, s_ in enumerate(S_[1:], 2))
         asis = P.get("assisters") or []
         mxa = max([a["assists"] for a in asis] or [1]) or 1
         asis_html = ("<div class='ga'><div class='gr-h'><span>#</span><span>Más asistencias</span><span>Asist.</span></div>" + "".join(
             f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
-            f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(a['team'])}</small></span>"
+            f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(nombres.corto(a['team']))}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
             for i, a in enumerate(asis, 1)) + "</div>") if asis else ""
         sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
@@ -453,8 +460,15 @@ def build() -> str:
             txt = json.loads(f.read_text(encoding="utf-8")).get("cronica", "")
         except (OSError, ValueError):
             return ""
-        m_ = re.search(r"\*\*Resultado:\*\*\s*(.+?[.!?])(?=\s|$)", txt, re.S)
-        return re.sub(r"[*_]", "", m_.group(1)).strip() if m_ else ""
+        m_ = re.search(r"\*\*Resultado:\*\*\s*(.+?[.!?])(?=\s|$)(\s*(.+?[.!?])(?=\s|$))?", txt, re.S)
+        if not m_:
+            return ""
+        t = m_.group(1).strip()
+        sig = (m_.group(3) or "").strip()
+        # «El Sevilla ganó 6-1.» sola se queda corta: va con la frase siguiente si cuenta el partido (no «Goles: …»)
+        if len(t) < 60 and sig and "**" not in sig and not re.match(r"^[\wÁÉÍÓÚáéíóúñÑ ]{1,12}:", sig) and not sig.startswith("Tiros") and len(t) + len(sig) < 300:
+            t = f"{t} {sig}"
+        return re.sub(r"[*_]", "", t).strip()
 
     def card_cron(x):
         g = x["score"]
@@ -464,7 +478,7 @@ def build() -> str:
         ch, ca = (_fondo_oscuro(crests.color(t), LG[x["lg"]][1]) for t in (x["home"], x["away"]))
         def goles(k):
             L = (x.get("gol") or [[], []])[k]
-            return "".join(f"<li>{e(n.split()[-1] if len(n) > 16 else n)}{f' <i>×{c}</i>' if c > 1 else ''}</li>" for n, c in L[:4])
+            return "".join(f"<li>{e(n.split()[-1] if len(n) > 16 else n)}{f' <i>×{c}</i>' if c > 1 else ''}</li>" for n, c in L[:6])   # todos los que marcaron
         gl = (f"<div class='kr-g'><ul>{goles(0)}</ul><span aria-hidden='true'></span><ul>{goles(1)}</ul></div>" if (goles(0) or goles(1)) else "")
         st = x.get("st") or {}
         def duelo(t, a, b, pc=False):
@@ -1094,16 +1108,16 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .tb .more span { transition: transform .15s; } .tb .more:hover, .tb .more:focus-visible { background: var(--c); color: #fff; } .tb .more:hover span { transform: translateX(4px); }
 .tb:hover { border-color: var(--c); }
 .nws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.nw { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }
+.nwc { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }
 .nw-img { position: relative; display: block; aspect-ratio: 16 / 9; max-width: 100%; background-color: var(--c); background-size: cover; background-position: center;
   background-image: linear-gradient(135deg, var(--c), #0e1a26); transition: transform .3s; }
 .nw-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,20,32,0) 35%, rgba(10,20,32,.7)); }
 .nw-img .cr { position: absolute; left: 12px; bottom: 10px; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,.55)); }
 .nw-b { display: grid; align-content: start; gap: 6px; padding: 12px 14px 14px; }
 .nw-t { font: 700 11.5px var(--display); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
-.nw b { font: 700 17px/1.2 var(--display); color: var(--navy); }
+.nwc b { font: 700 17px/1.2 var(--display); color: var(--navy); white-space: normal; }
 .nw-s { margin-top: auto; font-size: 12.5px; color: var(--muted); }
-.nw:hover { border-color: var(--navy); } .nw:hover b { text-decoration: underline; } .nw:hover .nw-img { transform: scale(1.03); }
+.nwc { transition: box-shadow .2s, border-color .2s; } .nwc:hover { border-color: var(--navy); box-shadow: 0 8px 22px rgba(18,38,58,.14); } .nwc:hover .nw-img { transform: scale(1.03); }
 .nwm { margin-top: 14px; }
 .nwm summary { display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 11px 16px;
   border: 1.5px solid var(--navy); color: var(--navy); font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .05em; transition: background .15s, color .15s; }
@@ -1151,7 +1165,7 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
   .mast { grid-template-columns: 1fr; grid-template-areas: "k" "t" "s" "n"; row-gap: 0; } .mast-n { margin-top: 18px; } .mast-n div { flex: 1; width: auto; } }
 @media (max-width: 860px) { .pt-hero { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .tile .tl-logo { height: 24px; top: 10px; right: 10px; } .tile .tl-logo2 { height: 18px; top: 13px; } .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 12px; } .tl-n { font-size: 22px; } .tl-s, .tl-l { display: none; } .tl-a { font-size: 12px; }
-  .nws { grid-template-columns: 1fr; } .nw { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; background-position: var(--bpm, center) !important; } .nw b { font-size: 15.5px; }
+  .nws { grid-template-columns: 1fr; } .nwc { grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: none; } .nw-img { aspect-ratio: auto; min-height: 100%; background-position: var(--bpm, center) !important; } .nwc b { font-size: 15.5px; }
   .rgrid { grid-template-columns: 1fr; }
   .stage-in { padding-top: 24px; gap: 18px; } .mast-t b { display: block; } .mast { gap: 18px; } .mast-t { font-size: 46px; } .mast-s { font-size: 14.5px; } .stage .mast-pitch { width: 700px; transform: translateX(-40%) rotate(-6deg); }
   .mast-n { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mast-n div { padding: 10px 12px 12px; } .mast-n b { font-size: 28px; } .mast-n span { font-size: 11.5px; } .tk-i { padding: 0 14px; font-size: 12.5px; } .tk-k { font-size: 11.5px; }
