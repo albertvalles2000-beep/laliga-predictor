@@ -391,6 +391,8 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
     from . import fotos
+    from . import report as _rp
+    page = _rp.es_texto(page, flechas=False)   # «53 %» como en Primera y Segunda (un solo formato en todo el panel)
     page = fotos.solo_usadas(page)   # Liga F no enseña fotos de estadios: sin sus créditos
     OUT.write_text(tema.aplicar(es_decimals(page)), encoding="utf-8")
     return str(OUT)
