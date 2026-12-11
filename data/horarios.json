@@ -1,6 +1,46 @@
 {
+"2026-27|Atlético de Madrid|Valencia": {
+"date": "2026-12-13",
+"time": "13:00"
+},
+"2026-27|Deportivo|Athletic Club": {
+"date": "2026-12-13",
+"time": "15:15"
+},
+"2026-27|Elche|Sevilla": {
+"date": "2026-12-11",
+"time": "20:00"
+},
+"2026-27|Espanyol|Celta de Vigo": {
+"date": "2026-12-14",
+"time": "20:00"
+},
+"2026-27|Levante|Alavés": {
+"date": "2026-12-12",
+"time": "13:00"
+},
+"2026-27|Málaga|Barcelona": {
+"date": "2026-12-12",
+"time": "17:30"
+},
 "2026-27|Rayo Vallecano|Athletic Club": {
 "date": "2026-12-09",
 "time": "19:00"
+},
+"2026-27|Real Betis|Racing": {
+"date": "2026-12-12",
+"time": "20:00"
+},
+"2026-27|Real Madrid|Osasuna": {
+"date": "2026-12-13",
+"time": "20:00"
+},
+"2026-27|Real Sociedad|Getafe": {
+"date": "2026-12-13",
+"time": "17:30"
+},
+"2026-27|Villarreal|Rayo Vallecano": {
+"date": "2026-12-12",
+"time": "15:15"
 }
 }
