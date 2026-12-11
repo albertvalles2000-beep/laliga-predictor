@@ -1,18 +1,4 @@
 {
- "2026-12-11T19:30:00Z": {
-  "tarea": "trig_01FpHYzLnbpjNAUsbQcGeeKR",
-  "lanza": "2026-12-11T18:40:00Z",
-  "partidos": [
-   "2026-27_Almería_Albacete"
-  ]
- },
- "2026-12-11T20:00:00Z": {
-  "tarea": "trig_01EzPa9qzCshCH6V52mRCcZk",
-  "lanza": "2026-12-11T19:10:00Z",
-  "partidos": [
-   "2026-27_Elche_Sevilla"
-  ]
- },
  "2026-12-12T13:00:00Z": {
   "tarea": "trig_01KWRZc32uK2KJk1CBUtreSf",
   "lanza": "2026-12-12T12:10:00Z",
@@ -76,6 +62,20 @@
   "partidos": [
    "2026-27_RealMadrid_Osasuna",
    "2026-27_Valladolid_Tenerife"
+  ]
+ },
+ "2026-12-14T19:30:00Z": {
+  "tarea": "trig_01L3KEhK5wR4fQgEhwjkMY7B",
+  "lanza": "2026-12-14T18:40:00Z",
+  "partidos": [
+   "2026-27_Eldense_Andorra"
+  ]
+ },
+ "2026-12-14T20:00:00Z": {
+  "tarea": "trig_01X5Mv2pAVnqDawiArmxBrVB",
+  "lanza": "2026-12-14T19:10:00Z",
+  "partidos": [
+   "2026-27_Espanyol_CeltadeVigo"
   ]
  }
 }
