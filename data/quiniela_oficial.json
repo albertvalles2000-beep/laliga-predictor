@@ -3537,10 +3537,10 @@
     "local": "Real Sociedad",
     "visitante": "SCU Torreense",
     "goles": [
-     0,
-     1
+     3,
+     2
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 14,
