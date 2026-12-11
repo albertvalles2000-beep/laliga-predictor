@@ -1,5 +1,5 @@
 {
- "_nota": "Fecha de llegada del entrenador cuando Wikidata no la tiene o la da sin día; solo la lee futbol/equipos.py (ficha del entrenador) y solo vale si el entrenador es el mismo. Sale de los titulares de prensa que ya recoge el panel (data/segunda/news.json) o del anuncio del club y la prensa (revisado el 11/12/2026). Es la fecha del anuncio oficial; en Castellón, el día que cogió el banquillo. Andorra queda fuera: no hay fecha segura.",
+ "_nota": "Fecha de llegada del entrenador cuando Wikidata no la tiene o la da sin día; solo la lee futbol/equipos.py (ficha del entrenador) y solo vale si el entrenador es el mismo. Sale de los titulares de prensa que ya recoge el panel (data/segunda/news.json) o del anuncio del club y la prensa (revisado el 11/12/2026). Es la fecha del anuncio oficial; en Castellón, el día que cogió el banquillo. En Andorra solo es seguro el mes («2025-11»: las fuentes dan el 20 o el 25 de noviembre).",
  "Cádiz": {
   "entrenador": "Borja Jiménez",
   "desde": "2026-10-22",
@@ -77,5 +77,11 @@
   "desde": "2025-05-29",
   "fuente": "https://www.realsociedad.eus/es/noticias/detalle/jon-ansotegi-dirigira-al-sanse",
   "titular": "«Jon Ansotegi dirigirá al Sanse» (web de la Real Sociedad, 29/05/2025)"
+ },
+ "Andorra": {
+  "entrenador": "Carles Manso",
+  "desde": "2025-11",
+  "fuente": "https://www.alto.ad/sports/2025/12/fc-andorra-sticks-with-carles-manso-as-head",
+  "titular": "El Andorra mantiene a Carles Manso hasta final de temporada (Alto, 16/12/2025): dirigía al equipo como interino desde finales de noviembre, tras la salida de Ibai Gómez"
  }
 }

@@ -509,7 +509,7 @@ def _llegada(team: str, nom: str, desde: str | None) -> tuple[pd.Timestamp | Non
         x = {}
     plano = lambda t: unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower().split()
     if x.get("desde") and set(plano(x.get("entrenador"))) <= set(plano(nom)):
-        return pd.Timestamp(x["desde"]), "dia"
+        return pd.Timestamp(x["desde"]), ("mes" if len(str(x["desde"])) == 7 else "dia")   # «2025-11»: solo se sabe el mes
     if not desde:
         return None, None
     t = pd.Timestamp(desde)

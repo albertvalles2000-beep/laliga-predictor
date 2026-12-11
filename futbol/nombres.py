@@ -7,7 +7,8 @@ CORTO = {
     "Rayo Vallecano": "Rayo", "Real Betis": "Betis", "Deportivo": "Dépor", "Sporting Gijón": "Sporting",
     "Real Oviedo": "Oviedo", "Real Sociedad B": "Sanse", "Real Madrid": "Madrid",
 }
-FEMENINO = {"Real Sociedad", "Real Sociedad B", "Cultural Leonesa", "Ponferradina", "Gimnástica", "UD Las Palmas"}
+# la Real Sociedad B se nombra «el Sanse» (así lo escribe el club: «dirigirá al Sanse»), no va aquí
+FEMENINO = {"Real Sociedad", "Cultural Leonesa", "Ponferradina", "Gimnástica", "UD Las Palmas"}
 SIN_ARTICULO = {"Las Palmas", "Osasuna"}   # «Osasuna» suele ir sin artículo; «Las Palmas» ya lo lleva
 
 
