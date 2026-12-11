@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Esperábamos un Almería con el balón, cerca del 59 %, y unos 14 remates locales ante un Albacete que llegaría menos, pero con Álex Rubio, Munir y Corpas arriba. El Almería salía favorito con un 51 %, por un 24 % del empate y un 25 % del Albacete.\n\n**Resultado:** El Almería y el Albacete empataron 3-3 en el UD Almería Stadium. Ortu adelantó al Albacete en el 6', Guilherme empató en el 20' y Chirino puso el 2-1 en el añadido de la primera parte. Agus Medina, que acababa de entrar, empató de penalti en el 62'; Jon Morcillo devolvió la ventaja al Almería dos minutos después y Pepe Sánchez, que había salido en el 76', firmó el 3-3 en el 83'. El Almería tuvo el 58 % del balón, pero remató 10 veces por 11 del Albacete, con 5 tiros a puerta por 4 del visitante.\n\n**Comparación:** El balón fue para el Almería, como esperábamos, y el Albacete llegó lo previsto, con 11 remates y 8 córners. Lo que no salió fue el volumen local: el Almería pasó más de media hora por delante en el marcador y se quedó en 10 tiros. El resultado lo decidió la pegada del Albacete, que marcó tres goles con cuatro tiros a puerta: el de Ortu y dos de suplentes, Agus Medina de penalti y Pepe Sánchez. En la quiniela salió la X, con el empate en el 83', y el modelo daba el 1.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Almería tuvo el balón (58 %)",
+    "El Albacete remató lo previsto y sacó 8 córners",
+    "Partido con goles"
+  ],
+  "fallamos": [
+    "El Almería se quedó en 10 remates",
+    "El Albacete puntuó con tres goles en cuatro tiros a puerta"
+  ],
+  "revision": "0451b09d5cf3a68060a5e9be60891502a4fa57573752bff8888b23af1055609b",
+  "match_id": "2026-27_Almería_Albacete",
+  "created_at": "2026-12-11T22:31:07.966056+00:00",
+  "sha256": "1b8beed7683eee92472263a5f087a615001ae0006a7027131fd33a0cec2bd3c6"
+}
