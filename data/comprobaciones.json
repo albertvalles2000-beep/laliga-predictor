@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-11T20:18:04.867358+01:00",
+ "hecho": "2026-12-11T21:53:26.440937+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -52,19 +52,14 @@
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
-   "nivel": "ok",
-   "donde": "Primera · Elche - Sevilla",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Almería - Albacete",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
+   "nivel": "aviso",
    "donde": "Prepartidos",
-   "texto": "10 turnos programados en las próximas 72 horas."
+   "texto": "Falta programar el prepartido automático del turno de las 14/12 20:30 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Prepartidos",
+   "texto": "Falta programar el prepartido automático del turno de las 14/12 21:00 (`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."
   }
  ]
 }
