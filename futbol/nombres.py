@@ -28,7 +28,7 @@ OFICIAL = {
     "Castellón": "CD Castellón", "Ceuta": "AD Ceuta FC", "Córdoba": "Córdoba CF", "Eibar": "SD Eibar", "Eldense": "CD Eldense",
     "Girona": "Girona FC", "Granada": "Granada CF", "Las Palmas": "UD Las Palmas", "Leganés": "CD Leganés",
     "Mallorca": "RCD Mallorca", "Sabadell": "CE Sabadell", "Sporting Gijón": "Real Sporting", "Tenerife": "CD Tenerife",
-    "Valladolid": "Real Valladolid",
+    "Valladolid": "Real Valladolid", "Racing Ferrol": "Racing Club Ferrol",
 }
 
 
@@ -60,6 +60,27 @@ def del_(t: str) -> str:
     if t in SIN_ARTICULO:
         return f"de {n}"
     return f"de la {n}" if t in FEMENINO else f"del {n}"
+
+
+# clubes de fuera (o de otras categorías) que se nombran en femenino: «cedido por la Roma», «antes jugó en la Juventus»
+FEM_FUERA = {"Roma", "Juventus", "Fiorentina", "Lazio", "Sampdoria", "Atalanta", "Salernitana", "Cremonese", "Spezia",
+             "Reggina", "Reggina 1914", "Ternana", "Reggiana", "Triestina", "Sambenedettese", "Cultural Leonesa", "Ponferradina",
+             "Gimnástica", "Gimnástica Segoviana", "Arandina", "Balona", "Real Sociedad", "UD Logroñés", "Unión Deportiva Logroñés"}
+
+
+def el_club(n: str) -> str:
+    """Cualquier club, como se dice en un texto: «el Barça», «la Real Sociedad», «Las Palmas», «la Roma», «el Metz»."""
+    n = str(n or "").strip()
+    if n.startswith("de "):           # «de Metz» (del «FC de Metz» de Wikidata)
+        n = n[3:]
+    if not n:
+        return n
+    for t, c in CORTO.items():        # nombre de la casa (Barcelona -> el Barça) o su corto
+        if n in (t, c):
+            return el(t)
+    if n in SIN_ARTICULO or n.split(" ")[0] in ("Las", "Los", "La", "El"):
+        return n
+    return ("la " if n in FEMENINO or n in FEM_FUERA else "el ") + n
 
 
 def al(t: str) -> str:

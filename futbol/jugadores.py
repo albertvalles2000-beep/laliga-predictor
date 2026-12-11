@@ -126,7 +126,10 @@ def etapas(cl: list[dict]) -> list[dict]:
 import re as _re
 
 # nombre del club como se dice (Wikidata trae a veces el nombre legal, el de otro idioma o con siglas)
-_LIMPIO = {"S.L. Benfica B": "Benfica B", "F. C. Bayern Múnich": "Bayern de Múnich", "Lille Olympique Sporting Club": "Lille",
+_LIMPIO = {"Athletic Club Sparta Praga": "Sparta de Praga", "AC Sparta Praga": "Sparta de Praga", "AC Sparta Praha": "Sparta de Praga",
+           "Football Club de Metz": "Metz", "de Metz": "Metz", "Racing de Ferrol": "Racing Ferrol", "Racing Club de Lens": "Lens",
+           "Racing Club de Montevideo": "Racing de Montevideo", "Club de Foot Montréal": "CF Montréal",
+           "S.L. Benfica B": "Benfica B", "F. C. Bayern Múnich": "Bayern de Múnich", "Lille Olympique Sporting Club": "Lille",
            "A.S. Monaco": "Mónaco", "AS Monaco FC II": "Mónaco B", "A.S. Roma": "Roma", "Paris Saint-Germain FC": "PSG", "Rosenborg Ballklub": "Rosenborg",
            "F.K. Bodø/Glimt": "Bodø/Glimt", "KAA Gent": "Gante", "Stade Lavallois Mayenne": "Laval", "Dijon Côte d'Or": "Dijon",
            "A.S. Saint-Étienne": "Saint-Étienne", "A.C. Milan": "Milan", "Sport Clube Beira-Mar": "Beira-Mar", "Sporting Clube Olhanense": "Olhanense",
@@ -150,7 +153,7 @@ _LIMPIO = {"S.L. Benfica B": "Benfica B", "F. C. Bayern Múnich": "Bayern de Mú
            "Tottenham Hotspur": "Tottenham", "West Ham United": "West Ham", "Associazione ChievoVerona": "Chievo", "Olympique de Lyon": "Lyon",
            "Club Brujas": "Brujas", "K.A.S. Eupen": "Eupen", "Club Atlas de Guadalajara": "Atlas", "Club Bolívar": "Bolívar",
            "Federación Mexicana de Fútbol": "Selección de México", "Club Atlético de Ceuta": "Atlético de Ceuta",
-           "Cultural y Deportiva Leonesa": "Cultural Leonesa", "Club Gimnàstic de Tarragona": "Nàstic", "Racing Club de Ferrol": "Racing de Ferrol",
+           "Cultural y Deportiva Leonesa": "Cultural Leonesa", "Club Gimnàstic de Tarragona": "Nàstic", "Racing Club de Ferrol": "Racing Ferrol",
            "Real Unión Club": "Real Unión", "Arenas Club de Getxo": "Arenas de Getxo", "Sociedad Cultural Deportiva Durango": "Durango",
            "Unió Esportiva Cornellá": "Cornellà", "Unió Esportiva Cornellà": "Cornellà", "Extremadura UD": "Extremadura",
            "Club Recreativo Granada": "Recreativo Granada", "Gernika Club": "Gernika", "Sestao River Club": "Sestao River",
@@ -171,8 +174,16 @@ _SUF = _re.compile(r"\s+(Club de Fútbol|Club de Futbol|Fútbol Club|Futbol Club
 _FIL = _re.compile(r'\s+(B|C|"C"|II|"A"|"B")$|\s+(Promesas|Mestalla|Castilla|Atlètic|Vetusta|Fortuna|Ilicitano|Atlético|Atlético Club|cantera)$'
                    r'|\bJuvenil\b|Reserves and Academy|^(Bilbao Athletic|Basconia)$|^Training Center')
 _REG = _re.compile(r"Euskadi|Cataluña|Galicia|Andalucía|País Vasco|Canarias|Asturias")
-_EN = {"Turkey": "Turquía", "United States": "Estados Unidos", "Georgia": "Georgia", "British Virgin Islands": "Islas Vírgenes Británicas",
-       "England": "Inglaterra", "France": "Francia", "Germany": "Alemania", "Netherlands": "Países Bajos", "Belgium": "Bélgica"}
+_EN = {"Martinique": "Martinica", "Turkey": "Turquía", "United States": "Estados Unidos", "Georgia": "Georgia", "British Virgin Islands": "Islas Vírgenes Británicas",
+       "England": "Inglaterra", "France": "Francia", "Germany": "Alemania", "Netherlands": "Países Bajos", "Belgium": "Bélgica",
+       "Spain": "España", "Portugal": "Portugal", "Brazil": "Brasil", "Argentina": "Argentina", "Italy": "Italia", "Morocco": "Marruecos",
+       "Scotland": "Escocia", "Wales": "Gales", "Republic of Ireland": "Irlanda", "Northern Ireland": "Irlanda del Norte",
+       "Switzerland": "Suiza", "Austria": "Austria", "Denmark": "Dinamarca", "Sweden": "Suecia", "Norway": "Noruega",
+       "Poland": "Polonia", "Croatia": "Croacia", "Serbia": "Serbia", "Romania": "Rumanía", "Ukraine": "Ucrania", "Greece": "Grecia",
+       "Japan": "Japón", "South Korea": "Corea del Sur", "Mexico": "México", "Colombia": "Colombia", "Uruguay": "Uruguay",
+       "Ivory Coast": "Costa de Marfil", "Cameroon": "Camerún", "Senegal": "Senegal", "Nigeria": "Nigeria", "Ghana": "Ghana",
+       "Algeria": "Argelia", "Tunisia": "Túnez", "Egypt": "Egipto", "Czech Republic": "Chequia", "Slovakia": "Eslovaquia",
+       "Slovenia": "Eslovenia", "Hungary": "Hungría", "Finland": "Finlandia", "Iceland": "Islandia", "Canada": "Canadá"}
 
 
 import functools as _ft
@@ -238,6 +249,14 @@ def nombre_sel(e: str) -> str:
     m = _re.match(r"^Masculina de fútbol (sub-\d\d) de (.+)$", e)
     if m:
         return f"{m[2]} {m[1]}"
+    # «Selección de fútbol Sub20 de Colombia», «Sub-20 de Colombia» → «Colombia sub-20»
+    m = _re.match(r"^(?:[Ss]elecci[oó]n (?:de f[uú]tbol )?)?[Ss]ub-?(\d\d) (?:de |del )?(.+)$", e)
+    if m:
+        return f"{_EN.get(m[2], m[2])} sub-{m[1]}"
+    # «Selección de Fútbol de Brasil», «Fútbol de Brasil» → «Brasil»
+    m = _re.match(r"^(?:[Ss]elecci[oó]n (?:absoluta )?(?:de )?)?[Ff][uú]tbol (?:de |del )(.+)$", e)
+    if m:
+        return _EN.get(m[1], m[1])
     m = _re.match(r"^(.+?) (?:men's )?national under-(\d\d) (?:football|soccer) team$", e)
     if m:
         return f"{_EN.get(m[1], m[1])} sub-{m[2]}"
@@ -277,22 +296,56 @@ _PAIS = {"Reino de los Países Bajos": "Países Bajos", "Reino de Dinamarca": "D
          "Qatar": "Catar"}
 
 
-def pais(nac: str) -> str:
-    """«Reino de los Países Bajos y Nigeria» → «Países Bajos y Nigeria»; «selección de fútbol de España» → «España»."""
+def lista_es(xs) -> str:
+    """«España», «España y Gabón», «España, Francia y Gabón»; «e» delante de i- («Georgia e Israel»)."""
+    xs = [x for x in xs if x]
+    if len(xs) < 2:
+        return "".join(xs)
+    # el país que ya lleva «y» va al final: «Croacia y Bosnia y Herzegovina», no «Bosnia y Herzegovina y Croacia»
+    xs = [x for x in xs if " y " not in x] + [x for x in xs if " y " in x]
+    ult = xs[-1]
+    y = "e" if _re.match(r"(?i)(i|hi)(?!e)", ult) else "y"
+    return f"{', '.join(xs[:-1])} {y} {ult}"
+
+
+def paises(nac: str) -> list[str]:
+    """«Reino de los Países Bajos y Nigeria» → [«Países Bajos», «Nigeria»]; «Bosnia y Herzegovina» es un país, no dos;
+    «selección de fútbol de España» → [«España»]; «Dinamarca (Reino de Dinamarca)» → [«Dinamarca»]."""
     t = _re.sub(r"^selecci[oó]n (?:de f[uú]tbol )?(?:de |del )?", "", str(nac or "").strip(), flags=_re.I)
-    return " y ".join(dict.fromkeys(_PAIS.get(x.strip(), x.strip()) for x in t.split(" y ")))
+    trozos = [_re.sub(r"\s*\([^)]*\)$", "", x.strip()) for x in _re.split(r",\s*|\s+[ye]\s+", t) if x.strip()]
+    out, i = [], 0
+    while i < len(trozos):
+        j = next((j for j in range(len(trozos), i + 1, -1) if " y ".join(trozos[i:j]) in _GENT), i + 1)
+        x = " y ".join(trozos[i:j])
+        out.append(_PAIS.get(x, x))
+        i = j
+    return [x for x in dict.fromkeys(out) if x and not _re.fullmatch(r"Q\d+", x)]
+
+
+def pais(nac: str) -> str:
+    """«Reino de los Países Bajos y Nigeria» → «Países Bajos y Nigeria»; «España y Francia y Gabón» → «España, Francia y Gabón»."""
+    return lista_es(paises(nac))
 
 
 def gentilicio(nac: str) -> str:
-    """«Turquía» → «turco»; «España y Marruecos» → «español y marroquí»; "" si falta alguno (la ficha lo dice de otra forma)."""
-    trozos, gs, i = [p.strip() for p in str(nac or "").split(" y ")], [], 0
-    while i < len(trozos):   # «Bosnia y Herzegovina» es un país, no dos
-        j = next((j for j in range(len(trozos), i, -1) if " y ".join(trozos[i:j]) in _GENT), None)
-        if j is None:
-            return ""
-        gs.append(_GENT[" y ".join(trozos[i:j])])
-        i = j
-    return " y ".join(dict.fromkeys(gs))
+    """«Turquía» → «turco»; «España y Marruecos» → «español y marroquí»; «español, francés y gabonés»; "" si falta alguno."""
+    gs = [_GENT.get(x) for x in paises(nac)]
+    return "" if not gs or None in gs else lista_es(list(dict.fromkeys(gs)))
+
+
+_ORD = r"(?:Primer|Segundo|Tercer|Cuarto|Quinto|Sexto|S[eé]ptimo|Octavo|Noveno|D[eé]cimo)\w*"
+
+
+def lugar(t) -> str:
+    """El sitio donde nació, como se dice: «XVI Distrito de París» → «París», «Municipio de Denville» → «Denville»,
+    «Arnsberg (Sauerland)» → «Arnsberg»; fuera las etiquetas que son un id de Wikidata («Q10509»)."""
+    t = str(t or "").strip()
+    if not t or _re.fullmatch(r"Q\d+", t):
+        return ""
+    t = _re.sub(rf"^(?:[IVXLC]+|{_ORD}|\d+\.?º?)\s+(?:Distrito|Arrondissement|distrito)\s+(?:de\s+)?", "", t)
+    t = _re.sub(r"^(?:Municipio|Comuna|Distrito|Concejo|Ayuntamiento)\s+de\s+", "", t)
+    t = _re.sub(r"\s*\([^)]*\)$", "", t)
+    return t.strip()
 
 
 def sigla(n: str) -> str:
@@ -409,6 +462,11 @@ def _con_tabla(xs: list[dict], tr: list[dict], actual: str, ligas: bool) -> list
                                                x["h"] if x.get("h") is not None else 9999))
 
 
+def _N_el_club(n: str) -> str:
+    from . import nombres as N
+    return N.el_club(n)
+
+
 def recorrido(B: dict, actual: str, fn: str | None, esc: dict, tr: list[dict] | None = None) -> list[dict]:
     """Etapas de «De dónde viene», de la más antigua a la de ahora: {n nombre, nh como se dice en un texto, c escudo, sg siglas,
     d, h, pj, gol, lg ligas, t etiqueta (hoy, fil, ces, can), de club que lo cedió}. `esc` recoge los escudos usados (id -> data
@@ -473,6 +531,7 @@ def recorrido(B: dict, actual: str, fn: str | None, esc: dict, tr: list[dict] | 
         x["t"] = "hoy" if hoy else "fil" if fil(x) else "ces" if pa else "can" if joven(x) else ""
         if pa and (x["t"] in ("ces", "hoy")):
             x["de"] = pa.get("nh") or pa["n"]
+            x["dea"] = _N_el_club(x["de"])
     # ya con las etiquetas puestas, el mismo club dos veces seguidas, una a continuación de la otra, va en una sola etapa
     # (Cancelo: Valencia 2014-2015 y 2015-2018), con las cifras sumadas, o la mayor si es la misma etapa repetida
     res: list[dict] = []
@@ -492,11 +551,13 @@ def recorrido(B: dict, actual: str, fn: str | None, esc: dict, tr: list[dict] | 
             else:
                 p["t"] = p["t"] if p["t"] == x["t"] and p.get("de") == x.get("de") else ""
                 de = p.get("de") if p["t"] == "ces" else None
-            p.pop("de", None)
+            p.pop("de", None); p.pop("dea", None)
             if de:
-                p["de"] = de
+                p["de"], p["dea"] = de, _N_el_club(de)
             continue
         res.append(x)
+    for x in res:                                    # «Antes jugó en la Real Sociedad, el Athletic y la Roma»
+        x["nha"] = _N_el_club(x.get("nh") or x["n"])
     return [{k: v for k, v in x.items() if k != "e" and not k.startswith("_") and v not in (None, "", [])} for x in res]
 
 
@@ -523,6 +584,23 @@ def seleccion(B: dict) -> dict | None:
         paises.append((p_, a, sorted((x for x in v if x["k"] != 99), key=lambda x: x["k"]), sum(x.get("pj") or 0 for x in v)))
     paises.sort(key=lambda t: (t[1] is None, -((t[1] or {}).get("pj") or 0), -t[3]))
     p_, a, inf, _ = paises[0]
+    # años imposibles (Wikidata: «1120»; o antes de cumplir 14), fuera
+    by = _anio(B.get("fn"))
+    ok_y = lambda y: y if y is not None and 1900 < y <= AHORA + 1 and (by is None or y >= by + 14) else None
+    for x in ([a] if a else []) + inf:
+        x["d"], x["h"] = ok_y(x.get("d")), ok_y(x.get("h"))
+    # la misma categoría dos veces (Wikidata la repite a veces: Lamine Yamal, sub-15 y sub-15): una sola, con las cifras sumadas
+    jun: dict = {}
+    for x in inf:
+        y = jun.get(x["k"])
+        if y is None:
+            jun[x["k"]] = dict(x)
+            continue
+        for k in ("pj", "gol"):
+            y[k] = None if y.get(k) is None and x.get(k) is None else (y.get(k) or 0) + (x.get(k) or 0)
+        y["d"] = min((v for v in (y.get("d"), x.get("d")) if v is not None), default=None)
+        y["h"] = max((v for v in (y.get("h"), x.get("h")) if v is not None), default=None)
+    inf = sorted(jun.values(), key=lambda x: x["k"])
     limpio = lambda x: {k: v for k, v in x.items() if k in ("d", "h", "pj", "gol", "t") and v not in (None, "", [])}
     otros = [{"n": q if qa else ", ".join(x["n"] for x in qi), "pj": tot, "gol": sum(x.get("gol") or 0 for x in ([qa] if qa else []) + qi)}
              for q, qa, qi, tot in paises[1:]] + [{"n": x["n"], "pj": x.get("pj"), "gol": x.get("gol")} for x in xs if _REG.search(x["n"])]
@@ -590,8 +668,13 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
                         "am": int(r.yellowCards), "ro": int(r.redCards),
                         **({"sv": None if r.match_id in sin_sv else int(r.sv_), "gc": int(r.gc_)} if es_portero else {})})
-        ultimo = g.iloc[-1]
-        out[pid] = {"n": ultimo.player, "e": ultimo.team, "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
+        # su equipo es el del último partido en la liga del panel: en Segunda, un chico del Sanse que debuta con la Real Sociedad
+        # sigue siendo del Sanse (Daniel Díaz), y en Primera, de la Real Sociedad
+        en_liga = g[g.liga == liga_actual]
+        ultimo = (en_liga if len(en_liga) else g).iloc[-1]
+        from . import nombres as _N
+        out[pid] = {"n": str(ultimo.player).strip(), "e": ultimo.team, "eh": _N.el(ultimo.team), "eo": _N.oficial(ultimo.team),
+                    "ek": _N.corto(ultimo.team), "c": _cid(ultimo.team), "l": ultimo.liga, "s": sl(ultimo.team),
                     "k": _cr.color(ultimo.team), "tm": int(pj_eq.get(ultimo.team, 0)),
                     "p": puesto(g[g.starter == 1].pos), "tr": tray, "ul": ult}
         b = bios.get(pid)
@@ -644,8 +727,17 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         if sx:
             B["sx"] = sx
         if B.get("nac"):
-            B["nac"] = pais(B["nac"])
             B["gn"] = gentilicio(B["nac"])
+            B["nac"] = pais(B["nac"])
+            if not B["nac"]:
+                B.pop("nac"); B.pop("gn", None)
+        for k in ("lu", "pl"):          # el sitio y el país donde nació, como se dicen, y sin ids de Wikidata
+            if B.get(k):
+                B[k] = lugar(B[k]) if k == "lu" else pais(B[k])
+                if not B[k]:
+                    B.pop(k)
+        if B.get("sx") and _re.fullmatch(r"Q\d+", str(B["sx"].get("p") or "")):
+            B.pop("sx")                 # una selección sin nombre (solo el id de Wikidata) no se enseña
         if B:
             rec["b"] = B
     try:   # cómo marca, mapa de tiros y comparador de la ficha (fichas_extra.py, bocetos del 10/12/2026)
@@ -733,32 +825,46 @@ VISOR_JS = r"""
       <td>${u.min}'${u.tit ? "" : ' <span class="w-l">(suplente)</span><span class="w-s">sup.</span>'}</td><td>${u.gol ? "⚽".repeat(Math.min(u.gol, 4)) : ""}${u.asi ? ` ${u.asi} asist.` : ""}</td>
       <td>${u.am ? "🟨" : ""}${u.ro ? "🟥" : ""}</td></tr>`).join("");
     const B = J.b || {};
-    const edad = B.fn ? Math.floor((Date.now() - new Date(B.fn + "T12:00:00")) / 31557600000) : null;
+    // la edad con el calendario, no con días entre 365,25: el día del cumpleaños ya cuenta el año nuevo
+    const edad = B.fn ? (() => { const [y, m, d] = B.fn.split("-").map(Number), h = new Date();
+      return h.getFullYear() - y - ((h.getMonth() + 1 < m || (h.getMonth() + 1 === m && h.getDate() < d)) ? 1 : 0); })() : null;
     const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
     const fdl = d => { const [y, m, dd] = d.split("-"); return `${+dd} de ${MES[+m - 1]} de ${y}`; };   // como en la ficha del entrenador
-    const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a.join("");
+    const lista = a => a.length > 1 ? a.slice(0, -1).join(", ") + (/^(i|hi)(?!e)/i.test(a[a.length - 1]) ? " e " : " y ") + a[a.length - 1] : a.join("");
+    const minTxt = n => `${mil(n)} ${n === 1 ? "minuto" : "minutos"}`;
+    // «(8 de titular)», «(todos de titular)», «(ninguno de titular)», «, de titular», «, saliendo del banquillo»
+    const titTxt = (pj, ti) => pj === 1 ? (ti ? " de titular" : " saliendo del banquillo") : ti === 0 ? " (ninguno de titular)" : ti === pj ? " (todos de titular)" : ` (${ti} de titular)`;
+    // portero: «con 12 paradas, 9 goles encajados y 2 porterías a cero», «sin encajar goles»
+    const gkTxt = (r, nosv) => { const a = [!nosv && r.sv ? pn(r.sv, "parada", "paradas") : "", r.gc ? pn(r.gc, "gol encajado", "goles encajados") : "", r.cs ? pn(r.cs, "portería a cero", "porterías a cero") : ""].filter(Boolean);
+      return a.length ? "con " + lista(a) : "sin encajar goles"; };
     // «con 3 goles y 2 asistencias», «con 1 gol y sin asistencias», «sin goles ni asistencias»
     const golAsi = (g, a) => g && a ? `con ${pn(g, "gol", "goles")} y ${pn(a, "asistencia", "asistencias")}` : g ? `con ${pn(g, "gol", "goles")} y sin asistencias`
       : a ? `sin goles y con ${pn(a, "asistencia", "asistencias")}` : "sin goles ni asistencias";
     const alto = B.cm ? (B.cm / 100).toFixed(2).replace(".", ",") + " m" : "";
     const RC = B.rc || [], SX = B.sx || null;   // «De dónde viene» y «Con la selección» (jugadores.recorrido y jugadores.seleccion)
-    const antes = [...new Map(RC.filter(x => x.t !== "hoy" && x.t !== "fil" && x.t !== "can").map(x => [x.n, x])).values()];   // sin repetir clubes
+    // sin repetir clubes, y sin el de ahora con otro nombre (el Sanse y la Real Sociedad, el Athletic y el «Athletic Club»)
+    const hoyR = RC.find(x => x.t === "hoy") || {};
+    const plano = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\b(fc|cf|sad|club|de|b)\b/g, "").replace(/\s+/g, " ").trim();
+    const yaE = new Set([plano(J.e), plano(J.ek), plano(hoyR.n), plano(hoyR.nh)].filter(Boolean));
+    const antes = [...new Map(RC.filter(x => x.t !== "hoy" && x.t !== "fil" && x.t !== "can" && !yaE.has(plano(x.nh || x.n)) && !yaE.has(plano(x.n)))
+      .map(x => [x.n, x])).values()];
     const cifras = (pj, gol) => [pj ? pn(pj, "partido", "partidos") : "", !GK && gol ? pn(gol, "gol", "goles") : ""].filter(Boolean).join(" y ");
     const resumen = [
-      `${esc(J.n)} juega en el ${esc(J.e)}${J.p ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
-      (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu && !(B.gn && B.pl === B.nac) ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
+      `${esc(J.n)} juega en ${esc(J.eh || "el " + J.e)}${J.p && !GK ? ", sobre todo como " + esc(J.p.toLowerCase()) : ""}.`,
+      (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu && !(B.gn && (B.pl === B.nac || String(B.nac || "").split(/, | y | e /).includes(B.pl))) ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
       B.gn ? `Es ${esc(B.gn)}${B.cm ? ` y mide ${alto}` : ""}.`
         : B.nac ? `Tiene la nacionalidad de ${esc(B.nac)}${B.cm ? ` y mide ${alto}` : ""}.` : B.cm ? `Mide ${alto}.` : "",
-      antes.length ? `Antes jugó en ${lista(antes.slice(-5).map(x => esc(x.nh || x.n) + ((x.lg || [])[0] && !/Primera|Segunda/.test(x.lg[0]) ? ` (${esc(x.lg[0])})` : "")))}.` : "",
-      SX && SX.a ? `Internacional absoluto con ${esc(SX.p)}${SX.a.pj ? ` (${cifras(SX.a.pj, SX.a.gol)})` : (SX.a.t || []).length ? ` (${SX.a.t.map(esc).join(", ")})` : ""}.`
-        : SX && SX.i ? `Ha jugado con las inferiores de ${esc(SX.p)} (${SX.i.map(x => x.c.toLowerCase()).join(", ")}).` : "",
-      GK ? `Esta temporada: ${s.pj} partidos (${s.ti} de titular) y ${mil(s.min)} minutos, con ${s.nosv ? "" : pn(s.sv, "parada", "paradas") + ", "}${pn(s.gc, "gol encajado", "goles encajados")} y ${pn(s.cs, "portería a cero", "porterías a cero")}.`
-         : `Esta temporada: ${pn(s.pj, "partido", "partidos")} (${s.ti} de titular) y ${mil(s.min)} minutos, ${golAsi(s.gol, s.asi)}.`,
-      J.tr.length > act.length ? `En Primera y Segunda (desde 2015): ${tot.pj} partidos, ${GK ? `${pn(tot.gc, "gol encajado", "goles encajados")} y ${pn(tot.cs, "portería a cero", "porterías a cero")}` : golAsi(tot.gol, tot.asi).replace(/^con /, "")}${equipos.length > 1 ? `, en ${equipos.length} equipos (${lista(equipos.map(esc))})` : ""}.` : "",
+      antes.length ? `Antes jugó en ${lista(antes.slice(-5).map(x => esc(x.nha || x.nh || x.n) + ((x.lg || [])[0] && !/Primera|Segunda/.test(x.lg[0]) ? ` (${esc(x.lg[0])})` : "")))}.` : "",
+      SX && SX.a ? `Internacional absoluto con ${esc(SX.p)}${SX.a.pj ? ` (${cifras(SX.a.pj, SX.a.gol)})` : (SX.a.t || []).length ? ` (${lista(SX.a.t.map(esc))})` : ""}.`
+        : SX && SX.i ? `Ha jugado con las inferiores de ${esc(SX.p)} (${lista([...new Set(SX.i.map(x => x.c.toLowerCase()))])}).` : "",
+      `Esta temporada: ${pn(s.pj, "partido", "partidos")}${titTxt(s.pj, s.ti)} y ${minTxt(s.min)}, ${GK ? gkTxt(s, s.nosv) : golAsi(s.gol, s.asi)}.`,
+      // desde la primera temporada que tenemos de él (Primera desde 2015-16 y Segunda desde 2021-22: no siempre es 2015)
+      J.tr.length > act.length ? `En Primera y Segunda desde ${esc(J.tr[J.tr.length - 1].t)}: ${pn(tot.pj, "partido", "partidos")}, ${GK ? gkTxt(tot, true).replace(/^con /, "") : golAsi(tot.gol, tot.asi).replace(/^con /, "")}${equipos.length > 1 ? `, en ${equipos.length} equipos (${lista(equipos.map(esc))})` : ""}.` : "",
     ].filter(Boolean);
     const tl = (e_, s_, c, px) => s_ ? `<a class="jp-tl" href="#${s_}">${cr(c, px)}${esc(e_)}</a>` : `<span class="jp-tl">${cr(c, px)}${esc(e_)}</span>`;
-    const pct = J.tm ? Math.min(100, Math.round(100 * s.min / (J.tm * 90))) : null;
-    const anillo = pct == null ? "" : `<div class="jp-ring" title="${mil(s.min)} minutos de ${mil(J.tm * 90)} posibles">
+    const minE = act.filter(r => r.e === J.e).reduce((a, r) => a + r.min, 0);   // solo los de su equipo (no los del filial o el primer equipo)
+    const pct = J.tm ? Math.min(100, Math.round(100 * minE / (J.tm * 90))) : null;
+    const anillo = pct == null ? "" : `<div class="jp-ring" title="${minTxt(minE)} de ${mil(J.tm * 90)} posibles con ${esc(J.eh || J.e)}">
       <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="jp-r0"/><circle cx="60" cy="60" r="50" class="jp-r1" pathLength="100" stroke-dasharray="${pct} 100"/></svg>
       <b>${pct}<small>&#8239;%</small></b><span>de los minutos de su equipo</span></div>`;
     const chips = [J.p, edad ? edad + " años" : "", B.nac, alto, B.lu ? "Nacido en " + B.lu : ""].filter(Boolean);
@@ -766,7 +872,7 @@ VISOR_JS = r"""
     const maxMin = Math.max(1, ...J.tr.map(r => r.min));
     const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
       <span class="jp-bar" title="${mil(r.min)} minutos"><i style="width:${Math.max(2, 100 * r.min / maxMin).toFixed(0)}%"></i></span>
-      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `<span><b>${sv(r)}</b> paradas</span><span><b>${r.gc}</b> encajados</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `<span><b>${sv(r)}</b> ${r.sv === 1 && !r.nosv ? "parada" : "paradas"}</span><span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
     const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
       return `<a class="jp-m jp-m-${g}" href="#${u.fi || "a/" + encodeURIComponent(u.m)}"><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
       <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>
@@ -780,7 +886,7 @@ VISOR_JS = r"""
     const ETQ = {hoy: "Ahora", ces: "Cesión", fil: "Filial", can: "Cantera"};
     const pasos = RC.slice().reverse().map((x, i) => `<li class="jp-rc${x.t ? " jp-rc-" + x.t : ""}" style="--i:${i}"><div class="jp-rc-y"><b>${x.d ?? ""}</b><span>${x.t === "hoy" ? "hoy" : x.h && x.h !== x.d ? x.h : ""}</span></div>
       <div class="jp-rc-c">${escR(x, x.t === "hoy" ? 52 : 40)}<div class="jp-rc-t"><p class="jp-rc-n"><b>${esc(x.n)}</b>${x.t ? `<em class="jp-tag jp-tag-${x.t}">${ETQ[x.t]}</em>` : ""}</p>
-      ${x.de ? `<p class="jp-rc-s">Cedido por el ${esc(x.de)}</p>` : (x.lg || []).length ? `<p class="jp-rc-s">${x.lg.map(esc).join(" · ")}</p>` : ""}
+      ${x.de ? `<p class="jp-rc-s">Cedido por ${esc(x.dea || "el " + x.de)}</p>` : (x.lg || []).length ? `<p class="jp-rc-s">${x.lg.map(esc).join(" · ")}</p>` : ""}
       ${x.pj ? `<p class="jp-rc-k"><span><b>${x.pj}</b> ${x.pj === 1 ? "partido" : "partidos"}</span>${!GK && x.gol ? `<span><b>${x.gol}</b> ${x.gol === 1 ? "gol" : "goles"}</span>` : ""}</p><i class="jp-rc-bar" style="--w:${(x.pj / mxPj).toFixed(3)}"></i>`
         : x.t === "can" ? `<p class="jp-rc-s">En las categorías inferiores</p>` : x.t === "fil" ? `<p class="jp-rc-s">En el filial</p>` : ""}</div></div></li>`).join("");
     // «Con la selección»: bloque azul marino con la bandera, partidos y goles en grande y la escalera de las inferiores
@@ -794,12 +900,12 @@ VISOR_JS = r"""
       ${(SX.o || []).length ? `<p class="jp-sx-o">También: ${SX.o.map(o => esc(o.n) + (o.pj ? ` (${cifras(o.pj, o.gol)})` : "")).join("; ")}.</p>` : ""}</div></section>` : "";
     host.innerHTML = `<a class="back" href="#v-equipos" onclick="history.back(); return false;">← Volver</a>
       <header class="jp-h" style="--c:${esc(J.k || "#f0b23e")}">
-        ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver el ${esc(J.e)}" aria-label="Ver el ${esc(J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
-        <div class="jp-id"><p class="jp-eq">${tl(J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span></p><h2 class="jp-n">${esc(J.n)}</h2>
+        ${J.s ? `<a class="jp-ph" href="#${J.s}" title="Ver ${esc(J.eh || J.e)}" aria-label="Ver ${esc(J.eh || J.e)}">` : `<div class="jp-ph">`}${J.f ? `<img src="${J.f}" width="150" height="150" alt="" title="Foto: ${esc(J.fc || "Wikimedia Commons")}">` : cr(J.c, 110)}${J.s ? "</a>" : "</div>"}
+        <div class="jp-id"><p class="jp-eq">${tl(J.eo || J.e, J.s, J.c, 22)}<span>${esc(J.l)}</span></p><h2 class="jp-n">${esc(J.n)}</h2>
           <p class="jp-ch">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</p></div>${anillo}</header>
-      <div class="jp-kp">${kpi("Partidos", s.pj, s.ti + " de titular")}${kpi("Minutos", mil(s.min), "")}${GK
-        ? kpi("Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi("Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + " %" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi("Porterías a cero", s.cs, "")
-        : kpi("Goles", s.gol, p90(s.gol, s.min)) + kpi("Asistencias", s.asi, p90(s.asi, s.min)) + kpi("Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
+      <div class="jp-kp">${kpi(s.pj === 1 ? "Partido" : "Partidos", s.pj, s.ti + " de titular")}${kpi(s.min === 1 ? "Minuto" : "Minutos", mil(s.min), "")}${GK
+        ? kpi(s.sv === 1 && !s.nosv ? "Parada" : "Paradas", sv(s), s.nosv ? "" : p90(s.sv, s.min)) + kpi(s.gc === 1 ? "Gol encajado" : "Goles encajados", s.gc, p90(s.gc, s.min)) + kpi("Tiros parados", !s.nosv && (s.sv + s.gc) ? Math.round(100 * s.sv / (s.sv + s.gc)) + "&#8239;%" : "–", !s.nosv && (s.sv + s.gc) ? `de ${s.sv + s.gc} a puerta` : "") + kpi(s.cs === 1 ? "Portería a cero" : "Porterías a cero", s.cs, "")
+        : kpi(s.gol === 1 ? "Gol" : "Goles", s.gol, p90(s.gol, s.min)) + kpi(s.asi === 1 ? "Asistencia" : "Asistencias", s.asi, p90(s.asi, s.min)) + kpi(s.tir === 1 ? "Tiro" : "Tiros", s.tir, p90(s.tir, s.min)) + kpi(s.am + (s.ro || 0) === 1 ? "Tarjeta" : "Tarjetas", s.am + (s.ro ? " · " + s.ro + " R" : ""), "")}</div>
       <div class="ax">
       <section class="axc ax-hero"><header class="axc-h"><h3>El jugador en 30 segundos</h3></header><ul class="ax-bul">${resumen.map(x => `<li>${x}</li>`).join("")}</ul></section>
       ${partidos ? `<section class="axc"><header class="axc-h"><h3>Sus últimos partidos</h3></header><div class="jp-ms-g">${partidos}</div></section>` : ""}

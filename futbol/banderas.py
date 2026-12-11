@@ -29,6 +29,15 @@ ISO = {
     "Arabia Saudí": "SA", "Emiratos Árabes Unidos": "AE", "Libia": "LY", "Sudán": "SD", "Etiopía": "ET", "Tanzania": "TZ",
     "Uganda": "UG", "Comoras": "KM", "Madagascar": "MG", "Guadalupe": "GP", "Guayana Francesa": "GF", "Surinam": "SR",
     "El Salvador": "SV", "Nicaragua": "NI", "Trinidad y Tobago": "TT", "Corea del Norte": "KP", "Australia ": "AU",
+    # los que faltaban en las fichas de jugador (11/12/2026) y otros de selecciones pequeñas
+    "Rumania": "RO", "Catar": "QA", "Bosnia": "BA", "Mali": "ML", "Islas Vírgenes Británicas": "VG", "Islas Feroe": "FO",
+    "Liechtenstein": "LI", "San Marino": "SM", "Gibraltar": "GI", "Bermudas": "BM", "Puerto Rico": "PR", "Santo Tomé y Príncipe": "ST",
+    "Mauricio": "MU", "Ruanda": "RW", "Burundi": "BI", "Namibia": "NA", "Botsuana": "BW", "Líbano": "LB", "Siria": "SY",
+    "Jordania": "JO", "Irak": "IQ", "Kuwait": "KW", "Baréin": "BH", "Omán": "OM", "Uzbekistán": "UZ", "Guinea Bisáu": "GW",
+    "Sudán del Sur": "SS", "Chad": "TD", "Níger": "NE", "República Centroafricana": "CF", "Liberia": "LR", "Malaui": "MW",
+    "Belice": "BZ", "Aruba": "AW", "Antigua y Barbuda": "AG", "San Cristóbal y Nieves": "KN", "Santa Lucía": "LC", "Barbados": "BB",
+    "Islas Caimán": "KY", "República Democrática del Congo": "CD", "India": "IN", "Tailandia": "TH", "Vietnam": "VN",
+    "Malasia": "MY", "Singapur": "SG", "Hong Kong": "HK", "Taiwán": "TW", "Pakistán": "PK", "Afganistán": "AF",
 }
 _SUB = {"GB-ENG": "eng", "GB-SCT": "sct", "GB-WLS": "wls"}
 _BIO: dict | None = None
