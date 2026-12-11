@@ -1,0 +1,15 @@
+{
+  "_nota": "Fecha de llegada del entrenador cuando Wikidata no la tiene o la da sin día; solo la lee futbol/equipos.py (ficha del entrenador) y solo vale si el entrenador es el mismo. Sale de los titulares de prensa que ya recoge el panel (data/segunda/news.json).",
+  "Cádiz": {
+    "entrenador": "Borja Jiménez",
+    "desde": "2026-10-22",
+    "fuente": "https://www.marca.com/futbol/cadiz/2026/10/22/borja-jimenez-coge-riendas-cadiz.html",
+    "titular": "Borja Jiménez coge las riendas del Cádiz (Marca, 22/10/2026): «Ya es oficial el acuerdo con el técnico abulense que sustituye a Albert Celades»"
+  },
+  "Las Palmas": {
+    "entrenador": "Albert Sánchez",
+    "desde": "2026-10-29",
+    "fuente": "https://www.marca.com/futbol/las-palmas/2026/10/29/palmas-oficial-incorporacion-albert-sanchez-banquillo.html",
+    "titular": "Las Palmas hace oficial la incorporación de Albert Sánchez a su banquillo (Marca, 29/10/2026)"
+  }
+}

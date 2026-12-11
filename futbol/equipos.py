@@ -109,18 +109,31 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
         b = mejor(buenas, True)
         b2 = mejor({k: v for k, v in buenas.items() if not b or k != b[1]}, True) if b else None
         m_ = mejor(malas, False)
+        atras = None     # dónde va la frase de lo que concede atrás, para que la de los goles encajados la siga sin contradecirla
         for x in (b, b2):
             if x and x[0] <= 2 or (x is b and x):
                 out.append(x[2])
+                if x[1] in ("xg_c", "tiros_c"):
+                    atras = (len(out), "poco")
         if m_ and (not b or m_[1] != b[1]):
             out.append(m_[2])
+            if m_[1] in ("xg_c", "tiros_c"):
+                atras = (len(out), "mucho")
         d = P.get("goles_vs_xg")
         if d is not None and d == d and abs(d) >= 3:
             out.append(f"Está marcando {'más' if d > 0 else 'menos'} de lo que genera ({'+' if d > 0 else '−'}{abs(d):.0f} goles "
                        f"sobre su xG en los últimos {P.get('n', 19)} partidos), y eso suele {'corregirse' if d > 0 else 'acabar llegando'}.")
         d = P.get("goles_c_vs_xg")
         if d is not None and d == d and abs(d) >= 3:
-            out.append(f"Atrás encaja {'más' if d > 0 else 'menos'} de lo que concede ({'+' if d > 0 else '−'}{abs(d):.0f} goles frente a su xG en contra).")
+            # «Atrás concede poco» y luego «encaja más»: no se contradicen, pero hay que decirlo así («aun así»)
+            giro = atras and atras[1] == ("poco" if d > 0 else "mucho")
+            frase = (f"{'Aun así, encaja' if giro else 'Encaja'} {'más' if d > 0 else 'menos'} de lo que dicen "
+                     f"{'esas ocasiones' if giro else 'las ocasiones que concede'}: {abs(d):.0f} goles "
+                     f"{'por encima' if d > 0 else 'por debajo'} de su xG en contra.")
+            if atras:
+                out.insert(atras[0], frase)
+            else:
+                out.append(frase)
     return out
 
 
@@ -192,15 +205,21 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     # clasificación
     S = R.season_stats(team, today + pd.Timedelta(days=1)) or {}
     g_ = e_ = p_ = 0
-    seq = []
+    seq, tits = [], []
     for r in pl.itertuples():
-        gf, ga = (r.fthg, r.ftag) if r.home == team else (r.ftag, r.fthg)
+        casa = r.home == team
+        gf, ga = (r.fthg, r.ftag) if casa else (r.ftag, r.fthg)
         k = "G" if gf > ga else ("E" if gf == ga else "P")
         seq.append(k)
+        riv = r.away if casa else r.home
+        tits.append(f"{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]} {int(gf)}-{int(ga)} "
+                    f"{'contra ' + N.el(riv) if casa else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})")
         g_ += k == "G"; e_ += k == "E"; p_ += k == "P"
     st = {**S, "pj": len(pl), "g": g_, "e": e_, "p": p_} if S else {}
     form5 = sum(3 if k == "G" else 1 if k == "E" else 0 for k in seq[-5:]) if seq else None
-    chips = "".join(f"<i class='f{k}{' ult' if i == 0 else ''}'>{k}</i>" for i, k in enumerate(seq[-5:][::-1]))
+    # racha: solo el color (la letra y el partido, en el title), el último junto al escudo y resaltado, como en Jornada
+    chips = "".join(f"<i class='f{k}{' ult' if i == 0 else ''}' role='img' title='{e(t)}' aria-label='{e(t)}'></i>"
+                    for i, (k, t) in enumerate(list(zip(seq, tits))[-5:][::-1]))
     P = LE.profile(T, team, today + pd.Timedelta(days=1)) or {}
     P = {k: (v if (k not in dict((c, 1) for c, *_ in PERFIL) or k in tab.columns) else np.nan) for k, v in P.items()}
     if not (P.get("xg") == P.get("xg") and (P.get("xg") or 0) > 0.3):   # sin xG no hay «marca más de lo que genera»
@@ -221,12 +240,12 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         nx_html = (f"<a class='tm-nx' href='{hr}'><span class='tm-nx-l'>Próximo partido</span>"
                    f"<span class='tm-nx-m'>{crests.img(riv, 34)}<b>{e(riv)}</b></span>"
                    f"<span class='tm-nx-d'>{R.ICO_CASA if casa else R.ICO_AVION} {'En casa' if casa else 'Fuera'} · {e(R._day_label(pd.Timestamp(r.date)))}{hora}</span>"
-                   f"<span class='tm-nx-go'>Ver el partido →</span></a>")
+                   f"<span class='tm-nx-go'>Ver el partido <i class='fl'>→</i></span></a>")
     gf = int(sum((r.fthg if r.home == team else r.ftag) for r in pl.itertuples()))
     gc = int(sum((r.ftag if r.home == team else r.fthg) for r in pl.itertuples()))
     try:
         from . import entrenadores
-        coach = (entrenadores.cargar().get(team) or {}).get("entrenador")
+        coach = nombre_entrenador((entrenadores.cargar().get(team) or {}).get("entrenador")) or None
     except Exception:
         coach = None
     estadio = R.stadium_name(team)
@@ -440,6 +459,8 @@ def _tarjeta(t: str, st: dict, matches: pd.DataFrame, season: str, hoy) -> str:
     m = matches[matches.season == season]
     pj = int((m.played & ((m.home == t) | (m.away == t))).sum())
     chips = R._form_chips(t, hoy, 'h')[0]      # el más reciente a la izquierda y resaltado, como en la lista de partidos (10/12/2026)
+    # solo el color: la letra sale del cuadrito y queda, con el partido, en el title y en la etiqueta para lectores de pantalla
+    chips = re.sub(r"(<i [^>]*?title='([^']*)'[^>]*)>[GEP]</i>", r"\1 role='img' aria-label='\2'></i>", chips)
     nx = m[~m.played & ((m.home == t) | (m.away == t))].sort_values("date").head(1)
     prox = ""
     if len(nx):
@@ -463,6 +484,38 @@ def _fecha_larga(d: str | None) -> str:
         return ""
 
 
+# nombre con el que se conoce al entrenador cuando Wikidata da el legal entero (10/12/2026)
+CONOCIDO = {"Sergio Francisco Ramos": "Sergio Francisco", "Ferran Costa Pinazo": "Ferran Costa",
+            "Francisco Javier García Pimienta": "García Pimienta", "José Rojo Martín": "Pacheta", "Raúl González Blanco": "Raúl",
+            "Claudio Giráldez González": "Claudio Giráldez", "Antonio Hidalgo Morilla": "Antonio Hidalgo",
+            "José Alberto López Menéndez": "José Alberto", "Luis García Fernández": "Luis García", "Borja Jiménez Sáez": "Borja Jiménez",
+            "Josep Clotet Ruiz": "Josep Clotet", "Alberto González Fernández": "Alberto González", "Alfredo Álvarez Paredes": "Alfredo Álvarez"}
+
+
+def nombre_entrenador(n: str | None) -> str:
+    return CONOCIDO.get(str(n or "").strip(), str(n or "").strip())
+
+
+LLEGADA = config.ROOT / "data" / "entrenadores_llegada.json"
+
+
+def _llegada(team: str, nom: str, desde: str | None) -> tuple[pd.Timestamp | None, str | None]:
+    """Cuándo llegó y con qué precisión: «dia», «mes» o «año». Wikidata guarda las fechas sin día como el 1 del mes y las
+    que solo tienen año como el 1 de enero: eso no es una fecha de llegada («desde el 1 de enero de 2026»)."""
+    import json
+    try:
+        x = json.loads(LLEGADA.read_text(encoding="utf-8")).get(team) or {}
+    except Exception:
+        x = {}
+    plano = lambda t: unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().lower().split()
+    if x.get("desde") and set(plano(x.get("entrenador"))) <= set(plano(nom)):
+        return pd.Timestamp(x["desde"]), "dia"
+    if not desde:
+        return None, None
+    t = pd.Timestamp(desde)
+    return t, ("dia" if t.day != 1 else "mes" if t.month != 1 else "año")
+
+
 def ent_id(team: str) -> str:
     return "ent-" + tslug(team)
 
@@ -470,12 +523,13 @@ def ent_id(team: str) -> str:
 def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
     """Ficha del entrenador: quién es, cómo le va con el equipo desde que llegó (liga) y los banquillos que ha tenido."""
     from . import crests, entrenadores, caras
+    from . import jugadores as J
     from . import report as R
     f = entrenadores.ficha(team)
     if not f:
         return ""
     b = f.get("bio") or {}
-    nom = f["entrenador"]
+    nom = nombre_entrenador(f["entrenador"])
     today = pd.Timestamp.today().normalize()
     # cara (solo foto libre, con su autor y licencia) o el escudo
     cara = caras.data_uri(f"ent-{b['qid']}") if b.get("qid") else None
@@ -485,22 +539,43 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
            + (f"<figcaption>{e(fc)}</figcaption>" if fc else "") + "</figure>") if cara else crests.img(team, 72)
     datos = []
     if b.get("nac"):
-        edad = int((today - pd.Timestamp(b["nac"])).days // 365.2425)
-        datos.append(f"Nació el {_fecha_larga(b['nac'])}" + (f" en {e(b['lugar'])}" if b.get("lugar") else "") + f" · {edad} años")
+        tn = pd.Timestamp(b["nac"])
+        lugar = f" en {e(b['lugar'])}" if b.get("lugar") else ""
+        if (tn.month, tn.day) == (1, 1):   # solo el año (Wikidata lo guarda como 1 de enero): ni día ni edad exacta
+            datos.append(f"Nació{lugar} en {tn.year}")
+        else:
+            edad = int((today - tn).days // 365.2425)
+            datos.append(f"Nació el {_fecha_larga(b['nac'])}{lugar} · {edad} años")
     if b.get("paises"):
         datos.append(" y ".join(e(x) for x in b["paises"][:2]))
-    desde = pd.Timestamp(f["desde"]) if f.get("desde") else None
-    sub = f"Entrenador del {e(team)}" + (f" desde el {_fecha_larga(f['desde'])}" if desde is not None else "")
+    desde, prec = _llegada(team, f["entrenador"], f.get("desde"))
+    cuando = ("" if desde is None else f" desde el {_fecha_larga(str(desde.date()))}" if prec == "dia"
+              else f" desde {MESES[desde.month - 1]} de {desde.year}" if prec == "mes" else f" desde {desde.year}")
+    sub = f"Entrenador {e(N.del_(team))}{cuando}"
     head = (f"<header class='tm-h en-h' style='--c:{crests.color(team)}'>{img}<div class='tm-hi'>"
             f"<p class='en-k'>Entrenador</p><h2>{e(nom)}</h2><p class='tm-meta'>{sub}</p>"
             + "".join(f"<p>{x}</p>" for x in datos) + f"</div>"
             f"<a class='tm-nx' href='#{tslug(team)}'><span class='tm-nx-l'>Su equipo</span>"
-            f"<span class='tm-nx-m'>{crests.img(team, 34)}<b>{e(team)}</b></span><span class='tm-nx-go'>Ver el equipo →</span></a></header>")
+            f"<span class='tm-nx-m'>{crests.img(team, 34)}<b>{e(N.oficial(team))}</b></span><span class='tm-nx-go'>Ver el equipo <i class='fl'>→</i></span></a></header>")
     out = [head]
-    # › con el equipo, desde que llegó (partidos de liga que tenemos)
+    # › con el equipo desde que llegó (partidos de liga que tenemos). Sin fecha de llegada no se cuentan los partidos del club
+    # (salían los 101 del Cádiz para Borja Jiménez); con la fecha sin día, solo lo que seguro es suyo
     m = matches[matches.played & ((matches.home == team) | (matches.away == team))].sort_values("date")
+    titulo = None
     if desde is not None:
-        m = m[m.date >= desde]
+        hi = (desde if prec == "dia" else desde + pd.offsets.MonthEnd(0) if prec == "mes" else desde + pd.offsets.YearEnd(0))
+        dentro = m[(m.date >= desde) & (m.date <= hi)] if prec != "dia" else m.iloc[:0]
+        ini_t = m[m.season == m.season.max()].date.min() if len(m) else None
+        if not len(dentro):                      # el día exacto, o un mes o un año en el que el equipo no jugó
+            antes = m[m.date < desde]
+            m = m[m.date > hi]
+            titulo = f"Con {N.el(team)}" + (" desde que llegó" if len(antes) else "")
+            nota = "" if len(antes) or not len(m) else f"Sus partidos de liga desde la temporada {m.season.iloc[0]} (lo que hay en nuestras fuentes)."
+        elif ini_t is not None and hi < ini_t:   # llegó antes de que empezara esta temporada: solo esta
+            m = m[m.date >= ini_t]
+            titulo, nota = f"Con {N.el(team)} esta temporada", ""
+    if titulo is None:
+        m = m.iloc[:0]
     if len(m):
         seq, gf, gc = [], 0, 0
         for r in m.itertuples():
@@ -519,14 +594,14 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
                     f"<b>{res}</b><small>{'casa' if r.home == team else 'fuera'}</small></a>")
         ult = "".join(chip(k, r) for k, r in seq[-10:][::-1])
         w = lambda x: f"{100 * x / n:.1f}%"
-        kp = (f"<div class='en-k4'><div><b>{n}</b><small>partidos</small></div><div><b>{ppp:.2f}</b><small>puntos por partido</small></div>"
+        kp = (f"<div class='en-k4'><div><b>{n}</b><small>partidos</small></div><div><b>{f"{ppp:.2f}".replace(".", ",")}</b><small>puntos por partido</small></div>"
               f"<div><b>{gf}-{gc}</b><small>goles</small></div></div>"
               f"<div class='en-bar' role='img' aria-label='{g} victorias, {em} empates, {pe} derrotas'>"
               f"<i class='fG' style='width:{w(g)}'>{g or ''}</i><i class='fE' style='width:{w(em)}'>{em or ''}</i><i class='fP' style='width:{w(pe)}'>{pe or ''}</i></div>"
               f"<p class='en-ley'><span class='fG'></span>{g} {'victoria' if g == 1 else 'victorias'} <span class='fE'></span>{em} {'empate' if em == 1 else 'empates'} "
               f"<span class='fP'></span>{pe} {'derrota' if pe == 1 else 'derrotas'}</p>")
-        t = "Con el " + team + (" desde que llegó" if desde is not None else "")
-        out.append(R._cap("", t, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>"))
+        out.append(R._cap("", titulo, kp + f"<h4 class='en-h4'>Últimos partidos</h4><div class='en-ps'>{ult}</div>"
+                          + (f"<p class='note'>{e(nota)}</p>" if nota else "")))
     # › trayectoria en los banquillos (Wikidata)
     cl = [c for c in (b.get("clubes") or []) if c.get("club") and (c.get("ini") or c.get("fin"))
           and not re.fullmatch(r"Q\d+", c["club"]) and not c["club"].startswith(("Anexo:", "Temporada "))]
@@ -538,14 +613,18 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
             ini, fin = c.get("ini"), c.get("fin")
             a = ini[:4] if ini else "?"
             z = fin[:4] if fin else "hoy"
-            ahora = not fin
+            # abierta en Wikidata pero en otro club que el de ahora (Ferran Costa, «2024 – hoy FC Andorra» entrenando al Sabadell):
+            # no es «hoy», solo se sabe cuándo empezó
+            ahora = not fin and J._mismo(c["club"], team)
+            if not fin and not ahora:
+                z = a
             x0 = (int(ini[:4]) - y0) / span * 100 if ini else 0
-            x1 = ((int(fin[:4]) + 1 if fin else today.year + 1) - y0) / span * 100
-            li.append(f"<li class='{'now' if ahora else ''}'><span class='en-y'>{a}{'' if a == z else ' – ' + z}</span><b>{e(c['club'])}</b>"
+            x1 = ((int(fin[:4]) + 1 if fin else today.year + 1 if ahora else int(a) + 1 if ini else today.year + 1) - y0) / span * 100
+            li.append(f"<li class='{'now' if ahora else ''}'><span class='en-y'>{a}{'' if a == z else ' – ' + z}</span><b>{e(J.nombre_club(c['club']))}</b>"
                       f"<span class='en-tl'><i style='left:{x0:.1f}%;width:{max(1.5, x1 - x0):.1f}%'></i></span></li>")
         out.append(R._cap("", "Su trayectoria en los banquillos",
-                          f"<ol class='en-tr'>{''.join(li)}</ol><p class='note'>Clubes y fechas: Wikidata. Puede faltar alguna etapa corta o de cantera.</p>"))
-    return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← {e(team)}</a>"
+                          f"<ol class='en-tr'>{''.join(li)}</ol><p class='note'>Puede faltar alguna etapa corta o de cantera.</p>"))
+    return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← {e(N.corto(team))}</a>"
             + "".join(out) + "</section>")
 
 
@@ -565,9 +644,9 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .tm-c .bd > b { font: 400 21px/1.05 var(--titular); text-transform: uppercase; color: #12263a; padding-right: 70px; letter-spacing: .01em; }
 .tm-c .m { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .tm-c .m em { font: 400 22px var(--titular); font-style: normal; color: #12263a; letter-spacing: 0; }
-.tm-c .fm i { width: 16px; height: 16px; line-height: 16px; border-radius: 2px; }
+.tm-c .fm i { width: 16px; height: 16px; line-height: 16px; border-radius: 2px; font-size: 0; color: transparent; }
 .tm-c .fm { display: inline-flex; align-items: center; gap: 3px; }
-.tm-c .fm i.ult { width: 20px; height: 20px; line-height: 20px; font-size: 12px; margin-right: 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
+.tm-c .fm i.ult { width: 20px; height: 20px; line-height: 20px; margin-right: 3px; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--navy); }
 .tm-c .nx { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 2px; justify-self: stretch; }
 .tm-c .nx b { color: var(--fg); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .tm-c .ph.ft::before, .tm-c .bd > .cr { transition: none; } }
@@ -585,14 +664,16 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
   .tm-h.ft::after { background: linear-gradient(180deg, rgba(8,16,28,.1) 0%, rgba(8,16,28,.3) 26%, rgba(18,38,58,.88) 44%, var(--navy) 52%); } }
 .tm-hi { flex: 1; min-width: 0; } .tm-h .tm-meta { margin: 2px 0 4px; color: #fff; font-size: 14px; } .tm-h .tm-meta b { font-weight: 600; }
 .tm-h .fm { display: inline-flex; align-items: center; gap: 3px; }
-.tm-h .fm i { display: inline-grid; place-items: center; width: 18px; height: 18px; font: 700 11px/1 var(--display); font-style: normal; color: #fff; opacity: .45; }
-.tm-h .fm i.ult { opacity: 1; width: 23px; height: 23px; font-size: 13px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.tm-h .fm i { display: block; width: 14px; height: 14px; border-radius: 2px; font-size: 0; color: transparent; }
+.tm-h .fm i.fG { background: #3a9a63; } .tm-h .fm i.fE { background: #a3afbb; } .tm-h .fm i.fP { background: #c8473b; }
+.tm-h .fm i.ult { width: 18px; height: 18px; margin-right: 3px; box-shadow: 0 0 0 2px var(--navy), 0 0 0 3.5px #fff; }
+.tm-meta a.en-a, .tm-h a.en-a { border-bottom: 0; text-decoration: none; }
 .tm-nx { display: grid; gap: 4px; min-width: 230px; padding: 12px 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25);
   color: #fff; text-decoration: none; transition: background .15s; } .tm-nx:hover { background: rgba(255,255,255,.16); }
 .tm-h.ft .tm-nx { background: rgba(10,20,32,.72); } .tm-h.ft .tm-nx:hover { background: rgba(10,20,32,.88); }
 .tm-nx-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
 .tm-nx-m { display: flex; align-items: center; gap: 10px; } .tm-nx-m b { font: 700 18px var(--display); }
-.tm-nx-d { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .tm-nx-go { font: 700 12.5px var(--display); color: var(--sky, #9cc8ff); }
+.tm-nx-d { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; } .tm-nx-go { font: 700 12.5px var(--display); color: #fff; } .tm-h .tm-nx-go i.fl { color: #f0b23e; font-style: normal; }
 .ld-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 8px; }
 .ld { display: flex; gap: 12px; align-items: center; padding: 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); color: var(--fg); text-decoration: none; }
 .ld:hover .ld-t b { text-decoration: underline; }
@@ -665,7 +746,9 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.05); }
 .jp-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 50% !important; }
 .jp-eq { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #cfd8e2; }
-.jp-tl { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; min-width: 0; } a.jp-tl:hover { color: #f0b23e; text-decoration: underline; }
+.jp-tl { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; min-width: 0; } a.jp-tl { border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
+a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); }
+.jp-h a.jp-tl:hover, .jp-h a.jp-tl:focus-visible { background: rgba(255,255,255,.2); box-shadow: 0 0 0 3px rgba(255,255,255,.2); }
 .jp-n { margin: 0; font: 400 clamp(34px, 6vw, 72px)/.92 "Anton", var(--display) !important; text-transform: uppercase; letter-spacing: .01em; color: #fff; overflow-wrap: anywhere; }
 .jp-ch { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; } .jp-ch span { padding: 5px 11px; border: 1px solid rgba(241,230,208,.35); border-radius: 999px !important; font-size: 13px; color: #f1e6d0; }
 .jp-ring { position: relative; width: 132px; display: grid; justify-items: center; gap: 6px; text-align: center; } .jp-ring svg { width: 116px; height: 116px; transform: rotate(-90deg); }
@@ -723,13 +806,17 @@ a.jp-ph { transition: transform .16s ease; } a.jp-ph:hover { transform: scale(1.
   .jp-rc-y b { font-size: 19px; } .jp-rc-y span { font-size: 10.5px; }
   .jp-rc-c { padding: 9px 10px; gap: 10px; } .jp-rc-ces .jp-rc-c { margin-left: 12px; } .jp-rc-hoy .jp-rc-n b { font-size: 21px; } }
 .jp-ss { list-style: none; margin: 0 0 8px; padding: 0; display: grid; }
-.jp-s { display: grid; grid-template-columns: 74px minmax(120px, 1.1fr) 76px minmax(80px, 1fr) auto; gap: 6px 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-.jp-st { font: 700 14px var(--display); color: var(--muted); } .jp-s .jp-tl { font: 700 15px var(--display); } .jp-lg { font-size: 12.5px; color: var(--muted); }
-.jp-nums { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
+/* columnas fijas: todas las filas iguales, sin que el contenido de una mueva las demás */
+.jp-s { display: grid; grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 342px; gap: 6px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.jp-ss-gk .jp-s { grid-template-columns: 64px minmax(0, 1.25fr) 70px minmax(48px, 1fr) 440px; }
+.jp-st { font: 700 14px var(--display); color: var(--muted); } .jp-s .jp-tl { font: 700 15px var(--display); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .jp-lg { font-size: 12.5px; color: var(--muted); }
+.jp-nums { display: grid; grid-template-columns: 42px 74px 62px 64px 64px; gap: 4px 9px; font-size: 13px; color: var(--muted); white-space: nowrap; } .jp-nums b { color: var(--fg); font: 700 14.5px var(--display); }
+.jp-ss-gk .jp-nums { grid-template-columns: 42px 74px 84px 94px 66px 50px; }
 @media (max-width: 760px) { .jp-h { grid-template-columns: 1fr; justify-items: start; padding: 20px 18px; gap: 14px; } .jp-ph { width: 104px; height: 104px; } .jp-ring { width: auto; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 12px; }
   .jp-ring svg { width: 84px; height: 84px; } .jp-ring b { top: 28px; left: 0; right: auto; width: 84px; text-align: center; font-size: 25px; } .jp-kp { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .jp-k1 { padding: 10px; }
   .jp-ms-g { grid-template-columns: 1fr 1fr; gap: 8px; } .jp-m { padding: 10px; } .jp-ms { font-size: 24px; }
-  .jp-s { grid-template-columns: 62px minmax(0, 1fr) auto; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; } }
+  .jp-s, .jp-ss-gk .jp-s { grid-template-columns: 62px minmax(0, 1fr) 64px; } .jp-s .jp-bar, .jp-s .jp-nums { grid-column: 1 / -1; }
+  .jp-nums { grid-template-columns: 40px 72px repeat(3, minmax(0, 1fr)); gap: 4px 8px; } .jp-ss-gk .jp-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .jp-r1 { animation: none; } }
 .jv-f { width: 72px; height: 72px; border-radius: 50% !important; border: 3px solid rgba(255,255,255,.85); object-fit: cover; flex: none; }
 .kp1 { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; }
