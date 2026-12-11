@@ -158,7 +158,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
     rows = []
     for i, r in enumerate(B["partidos"]):
         url = config.PANEL_URLS.get(r.get("liga") or "")
-        rows.append({"n": r["n"], "local": r["local"], "visitante": r["visitante"], "p": r.get("p"),
+        rows.append({"n": r["n"], "local": _nq(r["local"]), "visitante": _nq(r["visitante"]), "p": r.get("p"),   # solo para enseñar
                      "real": A["real"][i] if i < len(A["real"]) else None,
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
     data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
