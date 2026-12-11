@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.38616122244364454,
-   0.2659018376433837,
-   0.34793693991297175
+   0.386942751666748,
+   0.2644178281760079,
+   0.34863942015724414
   ],
-  "mas_2_5": 0.48534900643435774,
-  "ambos_marcan": 0.5516718095589088,
+  "mas_2_5": 0.4916635600180468,
+  "ambos_marcan": 0.5565016146687134,
   "corners_esperados": [
-   5.046296693903252,
+   5.070662840856514,
    4.552841653314041
   ],
   "tarjetas_esperadas": [
-   2.8610270124109913,
+   2.989500665927789,
    2.8078621050238994
   ],
-  "faltas_esperadas_total": 27.294044570301885,
+  "faltas_esperadas_total": 28.34891217583502,
   "tiros_esperados": [
-   14.181335838875109,
-   12.417162105169298
+   14.638949256616952,
+   12.535305200951166
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.3741394848843224,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 766.4039650041685,
  "clima": {
-  "temperatura": 15.2,
+  "temperatura": 15.5,
   "lluvia_mm": 0.0,
-  "viento_kmh": 5.8
+  "viento_kmh": 4.8
  },
  "estilo": {
   "Granada": {
@@ -230,32 +230,18 @@
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Granada": [
    {
-    "jugador": "Rubén Alcaraz",
-    "pos": "CM-R",
-    "grupo": "MED",
+    "jugador": "Alberto Flores",
+    "pos": "G",
+    "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 3633,
-    "foulsCommitted": 1.969,
-    "foulsSuffered": 1.397,
-    "yellowCards": 0.378,
-    "totalShots": 1.208,
-    "shotsOnTarget": 0.279,
-    "totalGoals": 0.117,
-    "goalAssists": 0.066
-   },
-   {
-    "jugador": "Manu Lama",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 3535,
-    "foulsCommitted": 0.969,
-    "foulsSuffered": 1.36,
-    "yellowCards": 0.183,
-    "totalShots": 0.563,
-    "shotsOnTarget": 0.135,
-    "totalGoals": 0.087,
-    "goalAssists": 0.067
+    "minutos_ponderados": 842,
+    "foulsCommitted": 0.006,
+    "foulsSuffered": 0.048,
+    "yellowCards": 0.021,
+    "totalShots": 0.002,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
    },
    {
     "jugador": "Jorge Pascual Medina",
@@ -272,18 +258,18 @@
     "goalAssists": 0.09
    },
    {
-    "jugador": "Alberto Flores",
-    "pos": "G",
-    "grupo": "POR",
+    "jugador": "Rubén Alcaraz",
+    "pos": "CM-R",
+    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 842,
-    "foulsCommitted": 0.006,
-    "foulsSuffered": 0.048,
-    "yellowCards": 0.021,
-    "totalShots": 0.002,
-    "shotsOnTarget": 0.001,
-    "totalGoals": 0.0,
-    "goalAssists": 0.001
+    "minutos_ponderados": 3633,
+    "foulsCommitted": 1.969,
+    "foulsSuffered": 1.397,
+    "yellowCards": 0.378,
+    "totalShots": 1.208,
+    "shotsOnTarget": 0.279,
+    "totalGoals": 0.117,
+    "goalAssists": 0.066
    },
    {
     "jugador": "Gerard Gumbau",
@@ -328,20 +314,6 @@
     "goalAssists": 0.227
    },
    {
-    "jugador": "Juanjo",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 1080,
-    "foulsCommitted": 1.233,
-    "foulsSuffered": 0.406,
-    "yellowCards": 0.277,
-    "totalShots": 0.311,
-    "shotsOnTarget": 0.04,
-    "totalGoals": 0.01,
-    "goalAssists": 0.013
-   },
-   {
     "jugador": "Pedro Alemañ",
     "pos": "RM",
     "grupo": "MED",
@@ -354,6 +326,20 @@
     "shotsOnTarget": 0.382,
     "totalGoals": 0.203,
     "goalAssists": 0.114
+   },
+   {
+    "jugador": "Dylan Rodríguez Vellisca",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 195,
+    "foulsCommitted": 1.389,
+    "foulsSuffered": 1.4,
+    "yellowCards": 0.451,
+    "totalShots": 1.021,
+    "shotsOnTarget": 0.266,
+    "totalGoals": 0.073,
+    "goalAssists": 0.064
    },
    {
     "jugador": "José Arnaiz",
@@ -370,18 +356,32 @@
     "goalAssists": 0.08
    },
    {
-    "jugador": "Diego Pampín",
-    "pos": "RB",
-    "grupo": "DEF",
+    "jugador": "Mario Jiménez Gambin",
+    "pos": "RM",
+    "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 4306,
-    "foulsCommitted": 0.679,
-    "foulsSuffered": 1.333,
-    "yellowCards": 0.128,
-    "totalShots": 0.77,
-    "shotsOnTarget": 0.176,
-    "totalGoals": 0.023,
-    "goalAssists": 0.067
+    "minutos_ponderados": 509,
+    "foulsCommitted": 1.889,
+    "foulsSuffered": 1.253,
+    "yellowCards": 0.377,
+    "totalShots": 1.559,
+    "shotsOnTarget": 0.533,
+    "totalGoals": 0.13,
+    "goalAssists": 0.043
+   },
+   {
+    "jugador": "Benedikt Gimber",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 392,
+    "foulsCommitted": 0.987,
+    "foulsSuffered": 0.847,
+    "yellowCards": 0.23,
+    "totalShots": 0.705,
+    "shotsOnTarget": 0.18,
+    "totalGoals": 0.019,
+    "goalAssists": 0.024
    }
   ],
   "Girona": [
@@ -414,32 +414,18 @@
     "goalAssists": 0.072
    },
    {
-    "jugador": "Álex Moreno",
-    "pos": "LB",
+    "jugador": "Mateu Morey",
+    "pos": "RB",
     "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 1273,
-    "foulsCommitted": 1.037,
-    "foulsSuffered": 1.391,
-    "yellowCards": 0.292,
-    "totalShots": 0.788,
-    "shotsOnTarget": 0.254,
-    "totalGoals": 0.061,
-    "goalAssists": 0.102
-   },
-   {
-    "jugador": "Izan González",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 1953,
-    "foulsCommitted": 1.534,
-    "foulsSuffered": 2.117,
-    "yellowCards": 0.361,
-    "totalShots": 0.857,
-    "shotsOnTarget": 0.35,
-    "totalGoals": 0.074,
-    "goalAssists": 0.041
+    "banda": "R",
+    "minutos_ponderados": 648,
+    "foulsCommitted": 1.39,
+    "foulsSuffered": 1.2,
+    "yellowCards": 0.334,
+    "totalShots": 0.37,
+    "shotsOnTarget": 0.056,
+    "totalGoals": 0.015,
+    "goalAssists": 0.093
    },
    {
     "jugador": "David López",
@@ -470,18 +456,46 @@
     "goalAssists": 0.172
    },
    {
-    "jugador": "Mateu Morey",
-    "pos": "RB",
+    "jugador": "Álex Moreno",
+    "pos": "LB",
     "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 648,
-    "foulsCommitted": 1.39,
-    "foulsSuffered": 1.2,
-    "yellowCards": 0.334,
-    "totalShots": 0.37,
-    "shotsOnTarget": 0.056,
-    "totalGoals": 0.015,
-    "goalAssists": 0.093
+    "banda": "L",
+    "minutos_ponderados": 1273,
+    "foulsCommitted": 1.037,
+    "foulsSuffered": 1.391,
+    "yellowCards": 0.292,
+    "totalShots": 0.788,
+    "shotsOnTarget": 0.254,
+    "totalGoals": 0.061,
+    "goalAssists": 0.102
+   },
+   {
+    "jugador": "Unai Hernandez",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 426,
+    "foulsCommitted": 1.616,
+    "foulsSuffered": 2.221,
+    "yellowCards": 0.201,
+    "totalShots": 2.582,
+    "shotsOnTarget": 0.791,
+    "totalGoals": 0.33,
+    "goalAssists": 0.155
+   },
+   {
+    "jugador": "Izan González",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1953,
+    "foulsCommitted": 1.534,
+    "foulsSuffered": 2.117,
+    "yellowCards": 0.361,
+    "totalShots": 0.857,
+    "shotsOnTarget": 0.35,
+    "totalGoals": 0.074,
+    "goalAssists": 0.041
    },
    {
     "jugador": "Alejandro Francés",
@@ -512,20 +526,6 @@
     "goalAssists": 0.085
    },
    {
-    "jugador": "Unai Hernandez",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 426,
-    "foulsCommitted": 1.616,
-    "foulsSuffered": 2.221,
-    "yellowCards": 0.201,
-    "totalShots": 2.582,
-    "shotsOnTarget": 0.791,
-    "totalGoals": 0.33,
-    "goalAssists": 0.155
-   },
-   {
     "jugador": "Yáser Asprilla",
     "pos": "AM-R",
     "grupo": "DEL",
@@ -551,20 +551,6 @@
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Izan González",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 1953,
-     "foulsCommitted": 1.534,
-     "foulsSuffered": 2.117,
-     "yellowCards": 0.361,
-     "totalShots": 0.857,
-     "shotsOnTarget": 0.35,
-     "totalGoals": 0.074,
-     "goalAssists": 0.041
-    },
-    {
      "jugador": "Unai Hernandez",
      "pos": "AM-L",
      "grupo": "DEL",
@@ -577,6 +563,20 @@
      "shotsOnTarget": 0.791,
      "totalGoals": 0.33,
      "goalAssists": 0.155
+    },
+    {
+     "jugador": "Izan González",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1953,
+     "foulsCommitted": 1.534,
+     "foulsSuffered": 2.117,
+     "yellowCards": 0.361,
+     "totalShots": 0.857,
+     "shotsOnTarget": 0.35,
+     "totalGoals": 0.074,
+     "goalAssists": 0.041
     }
    ],
    "defensores": [
@@ -609,22 +609,22 @@
      "goalAssists": 0.114
     },
     {
-     "jugador": "Diego Pampín",
-     "pos": "RB",
-     "grupo": "DEF",
+     "jugador": "Mario Jiménez Gambin",
+     "pos": "RM",
+     "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 4306,
-     "foulsCommitted": 0.679,
-     "foulsSuffered": 1.333,
-     "yellowCards": 0.128,
-     "totalShots": 0.77,
-     "shotsOnTarget": 0.176,
-     "totalGoals": 0.023,
-     "goalAssists": 0.067
+     "minutos_ponderados": 509,
+     "foulsCommitted": 1.889,
+     "foulsSuffered": 1.253,
+     "yellowCards": 0.377,
+     "totalShots": 1.559,
+     "shotsOnTarget": 0.533,
+     "totalGoals": 0.13,
+     "goalAssists": 0.043
     }
    ],
-   "intensidad_faltas": 11.135,
-   "riesgo_tarjeta": 2.158
+   "intensidad_faltas": 16.386,
+   "riesgo_tarjeta": 3.237
   },
   {
    "atacan": "home",
@@ -657,6 +657,20 @@
      "shotsOnTarget": 0.382,
      "totalGoals": 0.203,
      "goalAssists": 0.114
+    },
+    {
+     "jugador": "Mario Jiménez Gambin",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 509,
+     "foulsCommitted": 1.889,
+     "foulsSuffered": 1.253,
+     "yellowCards": 0.377,
+     "totalShots": 1.559,
+     "shotsOnTarget": 0.533,
+     "totalGoals": 0.13,
+     "goalAssists": 0.043
     }
    ],
    "defensores": [
@@ -689,8 +703,8 @@
      "goalAssists": 0.041
     }
    ],
-   "intensidad_faltas": 7.655,
-   "riesgo_tarjeta": 1.945
+   "intensidad_faltas": 10.877,
+   "riesgo_tarjeta": 2.763
   },
   {
    "atacan": "home",
@@ -931,6 +945,20 @@
    ],
    "candidatos_tarjeta": [
     {
+     "jugador": "Dylan Rodríguez Vellisca",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 195,
+     "foulsCommitted": 1.389,
+     "foulsSuffered": 1.4,
+     "yellowCards": 0.451,
+     "totalShots": 1.021,
+     "shotsOnTarget": 0.266,
+     "totalGoals": 0.073,
+     "goalAssists": 0.064
+    },
+    {
      "jugador": "Rubén Alcaraz",
      "pos": "CM-R",
      "grupo": "MED",
@@ -945,32 +973,18 @@
      "goalAssists": 0.066
     },
     {
-     "jugador": "Juanjo",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 1080,
-     "foulsCommitted": 1.233,
-     "foulsSuffered": 0.406,
-     "yellowCards": 0.277,
-     "totalShots": 0.311,
-     "shotsOnTarget": 0.04,
-     "totalGoals": 0.01,
-     "goalAssists": 0.013
-    },
-    {
-     "jugador": "Sergio Rodelas",
-     "pos": "RF",
-     "grupo": "DEL",
+     "jugador": "Mario Jiménez Gambin",
+     "pos": "RM",
+     "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 1554,
-     "foulsCommitted": 1.258,
-     "foulsSuffered": 1.312,
-     "yellowCards": 0.261,
-     "totalShots": 2.166,
-     "shotsOnTarget": 0.65,
-     "totalGoals": 0.12,
-     "goalAssists": 0.227
+     "minutos_ponderados": 509,
+     "foulsCommitted": 1.889,
+     "foulsSuffered": 1.253,
+     "yellowCards": 0.377,
+     "totalShots": 1.559,
+     "shotsOnTarget": 0.533,
+     "totalGoals": 0.13,
+     "goalAssists": 0.043
     }
    ]
   },
@@ -1096,24 +1110,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 14.2 · ≥10: 86% · ≥12: 72% · ≥14: 54% · ≥16: 36% · ≥18: 22% · ≥20: 12%",
-  "- tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 18%",
-  "- corners_local: media 5.0 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 15%",
+  "- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 14.6 · ≥10: 88% · ≥12: 75% · ≥14: 58% · ≥16: 40% · ≥18: 25% · ≥20: 14%",
+  "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 38% · ≥16: 23% · ≥18: 12%",
+  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%",
+  "- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
+  "- corners_local: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 40% · ≥7: 26% · ≥8: 16%",
   "- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 81% · ≥4: 64% · ≥5: 47% · ≥6: 31% · ≥7: 19%",
-  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
-  "- tarjetas_local: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 37% · ≥12: 27%",
+  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
   "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
-  "- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 34% · ≥8: 21%",
-  "- faltas_total: media 27.3 · ≥23: 82% · ≥25: 70% · ≥27: 55% · ≥29: 40% · ≥31: 26% · ≥33: 16%",
-  "- posesion_local: media 51.3 · ≥41: 92% · ≥46: 78% · ≥51: 54% · ≥56: 29% · ≥61: 11% · ≥66: 3%",
-  "- ambos_marcan: 55%",
-  "- resultado: 1 39% · X 27% · 2 35%"
+  "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
+  "- faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%",
+  "- posesion_local: media 51.4 · ≥41: 92% · ≥46: 78% · ≥51: 55% · ≥56: 30% · ≥61: 12% · ≥66: 3%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 39% · X 26% · 2 35%"
  ],
  "sanciones": {
   "Granada": {
@@ -1203,7 +1217,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,2 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,7 · Girona 12,4.\n- Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero el Girona (42 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 41 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %\n- Girona: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,4 (medio)\n- **Defensa organizada**: tiros que concede 13,3 (medio)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n### Girona\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 14,0 (alto)\n- **Defensa organizada**: tiros que concede 13,2 (medio)\n- **Balón parado**: córners a favor 4,4 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Granada ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,9 · Girona 12,5.\n- Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.\n- Marca primero el Girona (43 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 41 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %\n- Girona: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,5 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1216,7 +1230,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
-     "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas"
+     "motivo": "Lesión en el isquiotibial de la pierna derecha; de cuatro a seis semanas",
+     "hasta": "2027-01-05"
     },
     {
      "equipo": "Girona",
@@ -1225,7 +1240,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html",
-     "motivo": "Lesionado; baja para el resto de la temporada"
+     "motivo": "Lesionado; baja para el resto de la temporada",
+     "hasta": "2027-06-30"
     },
     {
      "equipo": "Girona",
@@ -1248,6 +1264,12 @@
     }
    ],
    "Girona": [
+    {
+     "fecha": "2026-12-10T09:41",
+     "medio": "AS",
+     "titular": "La cruz de Van de Beek",
+     "enlace": "https://as.com/futbol/segunda/la-cruz-de-van-de-beek-f202612-n/"
+    },
     {
      "fecha": "2026-12-10T06:00",
      "medio": "Mundo Deportivo",
