@@ -655,11 +655,16 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .mban .mvs { font: 700 26px var(--display); color: var(--sky); } .mban .msc { font: 700 44px/1 var(--display); letter-spacing: .03em; }
 .mban small { color: var(--navy-ink); font-size: 12.5px; max-width: 34ch; }
 .cmp { gap: 12px; }
-.cmp-r { display: grid; grid-template-columns: 48px 1fr 48px; gap: 2px 10px; align-items: center; }
-.cmp-r small { grid-column: 1 / -1; grid-row: 1; text-align: center; font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
-.cmp-r .va, .cmp-r .vb { font: 700 16px var(--display); color: var(--muted); } .cmp-r .vb { text-align: right; } .cmp-r .w { color: var(--navy); }
-.cmp-r .bars { display: flex; gap: 2px; height: 10px; } .cmp-r .ba { background: var(--home); margin-left: auto; } .cmp-r .bb { background: var(--away); }
+.cmp-r { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; grid-template-rows: auto auto; gap: 5px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.cmp-r small { grid-column: 2; grid-row: 1; text-align: center; font: 700 11px var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.cmp-r .va, .cmp-r .vb { grid-row: 1 / span 2; font: 400 20px/1 var(--titular, var(--display)); color: var(--fg); white-space: nowrap; } .cmp-r .va { grid-column: 1; } .cmp-r .vb { grid-column: 3; text-align: right; } .cmp-r .w { color: var(--navy); }
+.cmp-r .bars { grid-column: 2; grid-row: 2; display: flex; gap: 2px; height: 8px; } .cmp-r .bars i { display: block; height: 100%; }
+.cmp-r .ba { background: var(--ch, var(--home)); margin-left: auto; } .cmp-r .bb { background: var(--ca, var(--away)); }
 .cmp-r .bars { justify-content: center; }
+.cmp-hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 4px; }
+.cmp-hd span { display: flex; align-items: center; gap: 7px; min-width: 0; } .cmp-hd span.a { justify-content: flex-end; }
+.cmp-hd b { font: 400 17px/1 var(--titular, var(--display)); text-transform: uppercase; color: var(--navy); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-hd i.sw { flex: none; width: 12px; height: 12px; display: inline-block; background: var(--ch, var(--home)); } .cmp-hd i.sw.a { background: var(--ca, var(--away)); }
 @media (max-width: 960px) { .mban { padding: 16px; gap: 10px; } .mban .mbt { flex-direction: column; text-align: center; gap: 6px; } .mban .mbt.a { flex-direction: column; text-align: center; }
   .mban .mbt .cr { width: 48px; height: 48px; } .mban .msc { font-size: 32px; } .hero .hmid { position: static; transform: none; grid-column: 1 / -1; margin: 8px 0; }
   .hero .t { flex-direction: column; gap: 6px; text-align: center; } .hero .t.r { flex-direction: column-reverse; text-align: center; justify-content: center; } .hero .t .cr { width: 44px; height: 44px; } .hero .t b { font-size: 16px; } }
@@ -1393,7 +1398,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .kp-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .kp-v { display: flex; justify-content: space-between; font: 700 20px var(--display); } .kp-v b { color: var(--fg); }
 .kp-v.kp-1 { justify-content: center; font-size: 17px; text-align: center; }
-.kp-b { display: flex; height: 8px; gap: 2px; } .kp-b i { display: block; height: 100%; } .kp-b .h { background: var(--home); } .kp-b .a { background: var(--away); }
+.kp-b { display: flex; height: 8px; gap: 2px; } .kp-b i { display: block; height: 100%; } .kp-b .h { background: var(--ch, var(--home)); } .kp-b .a { background: var(--ca, var(--away)); }
 .kp-t { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); } .kp-t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kp small { font-size: 11.5px; color: var(--muted); }
 .axc .lx { padding: 0; border: 0; }
@@ -1421,7 +1426,9 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .axc .ctx { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .axc .ctx li { padding: 10px 12px; background: var(--surface-2); border-radius: 6px; font-size: 13.5px; }
 .axc .ctx li b { display: block; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
-.cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 28px; }
+.cmp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; align-items: start; }
+.cmp-grid > .cmp-hd { grid-column: 1 / -1; }
+@media (max-width: 720px) { .cmp-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .axc { padding: 14px; } .ax-xi, .axc-st { grid-template-columns: 1fr; } .kp-row { grid-template-columns: 1fr 1fr; }
   .ts-c { grid-template-columns: 46px 1fr; } .ts-b { display: none; } .ax-pitch { position: static; } .axc-h h3 { font-size: 16px; } }
 .ax-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -2546,6 +2553,33 @@ def _color_barra(t: str) -> str:
     return "#12263a"
 
 
+_GRIS_VIS = "#9aa5b1"
+
+
+def colores_partido(home: str, away: str) -> tuple[str, str]:
+    """Colores de las barras de un partido (opción B, aprobada el 11/12/2026): cada equipo con el de su escudo; si los dos
+    se parecen, el visitante en gris."""
+    ch, ca = _color_barra(home), _color_barra(away)
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    near = lambda x, y: sum((p - q) ** 2 for p, q in zip(rgb(x), rgb(y))) ** .5 < 110
+    if near(ch, ca):
+        ca = _GRIS_VIS if not near(ch, _GRIS_VIS) else "#c9d2db"
+    return ch, ca
+
+
+def cc_style(home: str, away: str) -> str:
+    ch, ca = colores_partido(home, away)
+    return f"--ch:{ch};--ca:{ca}"
+
+
+def cmp_head(home: str, away: str, lh: str = "", la: str = "") -> str:
+    """Cabecera de las barras enfrentadas: el color, el escudo y el nombre de cada uno."""
+    from . import crests
+    lh, la = lh or e(nombres.corto(home)), la or e(nombres.corto(away))
+    return (f"<div class='cmp-hd'><span><i class='sw'></i>{crests.img(home, 24)}<b>{lh}</b></span>"
+            f"<span class='a'><b>{la}</b>{crests.img(away, 24)}<i class='sw a'></i></span></div>")
+
+
 def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = True) -> str:
     """Bloque principal de la ficha: 1 X 2 con escudos, cifras clave y la apuesta más segura."""
     from . import crests
@@ -2644,6 +2678,9 @@ def fx_row(sid: str, hour: str, home: str, away: str, probs, date, score=None, e
 ARCH_FICHAS: list[str] = []
 
 
+ONCES_LAZY: dict = {}   # match_id → once dibujado de las fichas cortas (se escribe en onces/<temporada>.json)
+
+
 def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     """Ficha corta de un partido jugado sin previa en vivo: marcador, vídeo, goles, cifras y onces, y el acta entera."""
     sc = (int(r.fthg), int(r.ftag))
@@ -2657,17 +2694,26 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
         out.append(_cap(1, "El ritmo del partido", rt))
     ms = match_stats_html(r, bare=True)
     if ms:
-        out.append(_cap(1 + bool(rt), "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>"))
+        out.append(_cap(1 + bool(rt), "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>"))
     if ps is not None and not ps.empty and (ps.starter == 1).any():
         xi = ps[ps.starter == 1]
         orden = {"G": 0, "D": 1, "M": 2, "F": 3}
         def once(sd):
             x = xi[xi.side == sd].assign(o=lambda d: d.pos.astype(str).str[:1].map(orden).fillna(2)).sort_values("o")
             return ", ".join(jl(n) for n in x.player)
-        out.append(_cap((2 if ms else 1) + bool(rt), "Los onces", f"<p class='ar-xi'><b>{e(r.home)}:</b> {once('home')}</p>"
-                                                     f"<p class='ar-xi'><b>{e(r.away)}:</b> {once('away')}</p>"))
+        texto = f"<p class='ar-xi'><b>{e(r.home)}:</b> {once('home')}</p><p class='ar-xi'><b>{e(r.away)}:</b> {once('away')}</p>"
+        # los onces dibujados en el campo, como en las fichas completas (aprobado por el usuario el 11/12/2026). Pesan unos 23 KB
+        # cada uno: van en onces/<temporada>.json, que se descarga al abrir la primera ficha corta; hasta entonces, la lista
+        try:
+            X = played_xi(r.match_id)
+            if X[0] and X[0].get("home") and X[0].get("away"):
+                ONCES_LAZY[r.match_id] = lineup_card(r.home, r.away, X[0], X[1], X[2], "Once inicial", slug(r.match_id)[2:] + "z")
+        except Exception as ex:
+            print(f"[aviso] once dibujado de {r.match_id}: {ex}")
+        body = (f"<div class='lu-lazy' data-m='{e(r.match_id)}'>{texto}</div>" if r.match_id in ONCES_LAZY else texto)
+        out.append(_cap((2 if ms else 1) + bool(rt), "Los onces", body, "ax-lu" if r.match_id in ONCES_LAZY else ""))
     out.append(f"<p class='ar-mas'><a href='#{acta}'>Ver el acta completa →</a></p>")
-    return named_html(f"""<section class="detail" id="{sid}" hidden>
+    return named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {head}
   <div class='ax'>{''.join(out)}</div>
@@ -2714,6 +2760,7 @@ def fill_played_jornadas(matches: pd.DataFrame) -> int:
     except Exception:
         ps = pd.DataFrame()
     ARCH_FICHAS.clear()
+    ONCES_LAZY.clear()
     for r, k in zip(m.itertuples(), ko):
         sid = slug(r.match_id) + "-final"
         sc = (int(r.fthg), int(r.ftag))
@@ -2763,7 +2810,7 @@ def fill_future_jornadas(matches: pd.DataFrame) -> int:
                                        "html": fx_row(sid, hora, r.home, r.away, None, r.date)})
         head = ficha_header(r, _day_label(k) if conf else f"{_day_label(k)} (fecha por confirmar)", hora=hora if conf else "", ko=k,
                             before=min(pd.Timestamp(r.date), pd.Timestamp.today().normalize()))
-        FUT_FICHAS.append(named_html(f"""<section class="detail" id="{sid}" hidden>
+        FUT_FICHAS.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {head}
   <p class='fut-n'>La previa, el pronóstico y las bajas, la semana del partido.</p>
@@ -3104,11 +3151,11 @@ def old_match_html(mid: str) -> str:
     n_goals = sum(1 for x in ev if "⚽" in x)
     if n_goals < int(r.fthg) + int(r.ftag):
         ev.append("<li class='nd'>Algún gol de este partido no tiene el detalle de autor en los datos disponibles.</li>")
-    return f"""<section class="detail" id="cr-{slug(mid)[2:]}" hidden>
+    return f"""<section class="detail" id="cr-{slug(mid)[2:]}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="javascript:history.back()">← Volver</a>
   {match_banner(r.home, r.away, f"<span class='msc'>{int(r.fthg)}-{int(r.ftag)}</span>", f"{fdate(r.date)} · Temporada {e(str(r.season))}")}
   <div class="dgrid"><div class="dcol"><div class="panel"><h3>El partido</h3><ul class="tl">{''.join(ev) or '<li>Sin goles ni tarjetas registrados.</li>'}</ul></div>
-    <div class="panel cmp"><h3>Estadísticas</h3>{rows}</div></div>
+    <div class="panel cmp"><h3>Estadísticas</h3>{cmp_head(r.home, r.away) if rows else ""}{rows}</div></div>
     <div class="dcol"><div class="panel"><h3>Alineaciones</h3><div class="xis">{xi}</div></div></div></div>
   {f'<p class="note">Datos: ESPN · <a href="https://www.espn.com/soccer/match/_/gameId/{eid}" target="_blank" rel="noopener">ver en ESPN</a></p>' if eid else ''}
 </section>"""
@@ -4885,7 +4932,7 @@ def match_stats_html(r, bare: bool = False) -> str:
                    f"<i class='bb' style='width:{100 * b / tot:.0f}%'></i></span><span class='vb{' w' if b > a else ''}'>{fmt(b)}</span><small>{e(lab)}</small></div>")
     if bare:
         return "".join(out)
-    return f"<div class='panel cmp'><h3>El partido en cifras</h3>{''.join(out)}</div>" if out else ""
+    return f"<div class='panel cmp' style='{cc_style(r.home, r.away)}'><h3>El partido en cifras</h3>{cmp_head(r.home, r.away)}{''.join(out)}</div>" if out else ""
 
 
 _PARTICULAS = {"de", "del", "da", "dos", "di", "van", "von", "ter", "ten", "le", "la", "el", "al", "ben", "bin", "mac", "st."}
@@ -5760,7 +5807,7 @@ def match_views(res) -> tuple[str, str]:
                           slug(r.match_id)[2:])
         _quini = (f'<p class="verdict v2"><b>Quiniela: {quiniela_sign(h, dr, a)[0]}</b> · {pct(quiniela_sign(h, dr, a)[1])} de acertar</p>'
                   if config.SEGUNDA and h == h else "")
-        details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
+        details.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
@@ -6286,7 +6333,7 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
         out.append(_cap(n, "El ritmo del partido", rt)); n += 1
     ms = match_stats_html(r, bare=True) if sc_ else ""
     if ms:
-        out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{ms}</div>")); n += 1
+        out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
     out.append(_cap(n, "Los onces", lu, "ax-lu")); n += 1
     lg = llegan_html(r.home, r.away, r.date, bare=True)
     pr = press_html(r.home, r.away, 4, por_equipo=True)
@@ -6381,7 +6428,7 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
     act = (f"<div class='ax-plan'><h4 class='an-h'>La actualidad</h4>{_md(S['plan'])}</div>"
            if S["plan"] and (S["lectura"] or frases) else "")
     out.append(cap(n, "El contexto", "",
-                   f"{act}{context_html(r)}{f'<div class=cmp-grid>{cmp_}</div>' if cmp_ else ''}{news_html(r)}"))
+                   f"{act}{context_html(r)}{f'<div class=cmp-grid>{cmp_head(home, away)}{cmp_}</div>' if cmp_ else ''}{news_html(r)}"))
     return "<div class='ax'>" + "".join(out) + "</div>"
 
 
@@ -6562,7 +6609,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              note="Lo que dimos antes del partido")
         _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
         _lu = lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f")
-        details.append(named_html(f"""<section class="detail" id="{sid}" hidden>
+        details.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
   <nav class="fnav" role="tablist" aria-label="Secciones del partido">
@@ -7052,6 +7099,12 @@ JS = r"""
       // la pestaña de la ficha: equipo y entrenador, Equipos; partido, Jornada (también al entrar por un enlace directo)
       const tabDe = target.classList.contains("team") || target.classList.contains("coach") ? "equipos" : "jornada";
       document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === tabDe ? "page" : "false"));
+      const lz = target.querySelector(".lu-lazy");      // ficha corta: los onces en el campo se cargan al abrirla
+      if (lz && !lz.dataset.done) {
+        lz.dataset.done = "1";
+        window.LabOnces = window.LabOnces || fetch("onces/" + window.LAB_TEMPORADA + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+        window.LabOnces.then(d => { const h = d[lz.dataset.m]; if (h) lz.innerHTML = h; }).catch(() => { window.LabOnces = null; });
+      }
       const emb = target.querySelector(".arch-embed");
       if (emb && window.LabArchive && !emb.dataset.done) { emb.dataset.done = "1"; window.LabArchive.open(emb.dataset.mid, emb, {header: false}); }
     } else {
@@ -7502,6 +7555,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 """ + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
+        _od = config.REPORTS_DIR / "onces"
+        _od.mkdir(parents=True, exist_ok=True)
+        _ss = str(matches[matches.played].season.max())
+        (_od / f"{_ss}.json").write_text(con_acentos(json.dumps(ONCES_LAZY, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8")
+    except Exception as ex:
+        print(f"[aviso] onces de las fichas cortas: {ex}")
     path = config.REPORTS_DIR / "panel.html"
     from . import crests as _cr
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página

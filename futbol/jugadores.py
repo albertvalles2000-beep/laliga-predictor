@@ -730,8 +730,15 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
         if sx:
             B["sx"] = sx
         if B.get("nac"):
-            B["gn"] = gentilicio(B["nac"])
-            B["nac"] = pais(B["nac"])
+            # Wikidata da a ingleses, escoceses y galeses como del «Reino Unido»: si juega con Inglaterra (o Escocia, Gales,
+            # Irlanda del Norte) se dice «inglés» (pedido por el usuario el 11/12/2026); con otra selección se queda «británico»
+            ps = paises(B["nac"])
+            casa = _re.sub(r"\s+sub-\d+$", "", str((sx or {}).get("p") or ""))
+            if casa in ("Inglaterra", "Escocia", "Gales", "Irlanda del Norte") and "Reino Unido" in ps:
+                ps = list(dict.fromkeys(casa if x == "Reino Unido" else x for x in ps))
+            gs = [_GENT.get(x) for x in ps]
+            B["gn"] = "" if not gs or None in gs else lista_es(list(dict.fromkeys(gs)))
+            B["nac"] = lista_es(ps) if ps else ""
             if not B["nac"]:
                 B.pop("nac"); B.pop("gn", None)
         for k in ("lu", "pl"):          # el sitio y el país donde nació, como se dicen, y sin ids de Wikidata
@@ -857,7 +864,8 @@ VISOR_JS = r"""
       (B.lu || B.fn) ? `Nació${B.lu ? ` en ${esc(B.lu)}${B.pl && B.pl !== B.lu && !(B.gn && (B.pl === B.nac || String(B.nac || "").split(/, | y | e /).includes(B.pl))) ? ` (${esc(B.pl)})` : ""}` : ""}${B.fn ? ` el ${fdl(B.fn)}` : ""}${edad ? ` y tiene ${edad} años` : ""}.` : "",
       B.gn ? `Es ${esc(B.gn)}${B.cm ? ` y mide ${alto}` : ""}.`
         : B.nac ? `Tiene la nacionalidad de ${esc(B.nac)}${B.cm ? ` y mide ${alto}` : ""}.` : B.cm ? `Mide ${alto}.` : "",
-      antes.length ? `Antes jugó en ${lista(antes.slice(-5).map(x => esc(x.nha || x.nh || x.n) + ((x.lg || [])[0] && !/Primera|Segunda/.test(x.lg[0]) ? ` (${esc(x.lg[0])})` : "")))}.` : "",
+      // sin la liga entre paréntesis («el Benfica», no «el Benfica (Primeira Liga)»: pedido por el usuario el 11/12/2026)
+      antes.length ? `Antes jugó en ${lista(antes.slice(-5).map(x => esc(x.nha || x.nh || x.n)))}.` : "",
       SX && SX.a ? `Internacional absoluto con ${esc(SX.p)}${SX.a.pj ? ` (${cifras(SX.a.pj, SX.a.gol)})` : (SX.a.t || []).length ? ` (${lista(SX.a.t.map(esc))})` : ""}.`
         : SX && SX.i ? `Ha jugado con las inferiores de ${esc(SX.p)} (${lista([...new Set(SX.i.map(x => x.c.toLowerCase()))])}).` : "",
       `Esta temporada: ${pn(s.pj, "partido", "partidos")}${titTxt(s.pj, s.ti)} y ${minTxt(s.min)}, ${GK ? gkTxt(s, s.nosv) : golAsi(s.gol, s.asi)}.`,

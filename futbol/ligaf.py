@@ -305,6 +305,15 @@ def build() -> str:
                 f"<div class='dgrid lf-2'>{cols}</div>"
                 + (f"<div class='panel'><h3>Últimos enfrentamientos</h3><ul class='lf-r'>{h2}</ul></div>" if h2 else "") + "</section>")
 
+    def num_jornada(g):
+        """Número de jornada de un grupo de partidos: cada equipo juega una vez por jornada, así que es 1 + sus partidos de
+        la temporada antes de ese; se toma el valor más repetido para que un aplazado no lo mueva (11/12/2026)."""
+        from collections import Counter
+        ks = [1 + int((((season.home == tm) | (season.away == tm)) & (season.date < x.date)).sum())
+              for x in g.itertuples() for tm in (x.home, x.away)]
+        return Counter(ks).most_common(1)[0][0] if ks else None
+    jn_nxt, jn_lst = num_jornada(nxt), num_jornada(lst)
+
     fichas = "".join(ficha(x, False) for x in nxt.itertuples()) + "".join(ficha(x, True) for x in lst.itertuples())
     cif = []
     if st:
@@ -314,7 +323,9 @@ def build() -> str:
     if len(done):
         cif.append((str(len(done)), "partidos jugados esta temporada"))
         cif.append((f"{(done.hg.sum() + done.ag.sum()) / len(done):.1f}".replace(".", ","), "goles por partido"))
-    st_html = vstage(f"Liga F · {(now.year if now.month >= 8 else now.year - 1)}-{(now.year + (1 if now.month >= 8 else 0)) % 100:02d}", "Liga <b>F</b>", cif)
+    _jn = jn_nxt or jn_lst
+    st_html = vstage(f"Liga F · {(now.year if now.month >= 8 else now.year - 1)}-{(now.year + (1 if now.month >= 8 else 0)) % 100:02d}"
+                     + (f" · Jornada {_jn}" if _jn else ""), "Liga <b>F</b>", cif)
     page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,8 +356,8 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 <div class="wrap"><div id="inicio"><div class="view">
 {st_html}
 <div class="jgrid"><div class="jmain">
-  {('<div class="sub-h"><h2>Próxima jornada</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
-  {('<div class="sub-h"><h2>Última jornada</h2></div>' + rows(lst, True)) if len(lst) else ''}
+  {(f'<div class="sub-h"><h2>{f"Próxima: jornada {jn_nxt}" if jn_nxt else "Próxima jornada"}</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
+  {(f'<div class="sub-h"><h2>{f"Última: jornada {jn_lst}" if jn_lst else "Última jornada"}</h2></div>' + rows(lst, True)) if len(lst) else ''}
   <p class="note">Probabilidades con un modelo sencillo de goles (ataque y defensa recientes de cada equipo y ventaja de jugar en casa). Datos: ESPN.</p>
 </div>
 <aside class="jside"><div class="box stand" id="clasificacion"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>

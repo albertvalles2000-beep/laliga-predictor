@@ -3673,5 +3673,115 @@
     "final": false
    }
   ]
+ },
+ "2026-12-16": {
+  "fecha": "2026-12-16",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Antequera",
+    "visitante": "Villarreal B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "R. Zaragoza",
+    "visitante": "Barcelona B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Cartagena",
+    "visitante": "Sevilla Ath.",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Castellón",
+    "visitante": "Albacete",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Arosa SC",
+    "visitante": "Atlético Madrid Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Rayo Majadahonda",
+    "visitante": "Osasuna B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Sant Andreu",
+    "visitante": "Valencia B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Mirandés",
+    "visitante": "Deportivo B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Cádiz",
+    "visitante": "Sporting B",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Granada Femenino",
+    "visitante": "Athletic de Bilbao Femenino",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Real Ávila CF",
+    "visitante": "Real Madrid C",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Panathinaik",
+    "visitante": "Brighton",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Atalanta",
+    "visitante": "Mjallby Aif",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Gent",
+    "visitante": "Brann",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Ajax",
+    "visitante": "Getafe B",
+    "goles": null,
+    "final": false
+   }
+  ]
  }
 }

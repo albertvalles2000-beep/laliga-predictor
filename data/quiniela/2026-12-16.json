@@ -1,0 +1,240 @@
+{
+ "spec": {
+  "fecha": "2026-12-16",
+  "jornada": null,
+  "fuente": null,
+  "partidos": [
+   {
+    "local": "Antequera",
+    "visitante": "Villarreal B"
+   },
+   {
+    "local": "R. Zaragoza",
+    "visitante": "Barcelona B"
+   },
+   {
+    "local": "Cartagena",
+    "visitante": "Sevilla Ath."
+   },
+   {
+    "local": "Castellón",
+    "visitante": "Albacete"
+   },
+   {
+    "local": "Arosa SC",
+    "visitante": "Atlético Madrid Femenino"
+   },
+   {
+    "local": "Rayo Majadahonda",
+    "visitante": "Osasuna B"
+   },
+   {
+    "local": "Sant Andreu",
+    "visitante": "Valencia B"
+   },
+   {
+    "local": "Mirandés",
+    "visitante": "Deportivo B"
+   },
+   {
+    "local": "Cádiz",
+    "visitante": "Sporting B"
+   },
+   {
+    "local": "Granada Femenino",
+    "visitante": "Athletic de Bilbao Femenino"
+   },
+   {
+    "local": "Real Ávila CF",
+    "visitante": "Real Madrid C"
+   },
+   {
+    "local": "Panathinaik",
+    "visitante": "Brighton"
+   },
+   {
+    "local": "Atalanta",
+    "visitante": "Mjallby Aif"
+   },
+   {
+    "local": "Gent",
+    "visitante": "Brann"
+   },
+   {
+    "local": "Ajax",
+    "visitante": "Getafe B"
+   }
+  ]
+ },
+ "tablero": {
+  "jornada": null,
+  "fecha": "2026-12-16",
+  "fuente": null,
+  "dobles": 4,
+  "triples": 0,
+  "apuestas": 16,
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Antequera",
+    "visitante": "Villarreal B",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 2,
+    "local": "Zaragoza",
+    "visitante": "Barcelona B",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 3,
+    "local": "Cartagena",
+    "visitante": "Sevilla Ath.",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 4,
+    "local": "Castellón",
+    "visitante": "Albacete",
+    "p": [
+     0.6603320953284968,
+     0.17402650045668028,
+     0.1656414042148229
+    ],
+    "copa": true,
+    "categorias": [
+     "Segunda",
+     "Segunda"
+    ],
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1X",
+    "p_acierto": 0.8343585957851771,
+    "tipo": "doble"
+   },
+   {
+    "n": 5,
+    "local": "Arosa SC",
+    "visitante": "Atlético Madrid Femenino",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 6,
+    "local": "Rayo Majadahonda",
+    "visitante": "Osasuna B",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 7,
+    "local": "Sant Andreu",
+    "visitante": "Valencia B",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 8,
+    "local": "Mirandés",
+    "visitante": "Deportivo B",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 9,
+    "local": "Cádiz",
+    "visitante": "Sporting B",
+    "p": [
+     0.4424475637396754,
+     0.28071491148712724,
+     0.2768375247731973
+    ],
+    "copa": true,
+    "categorias": [
+     "Segunda",
+     "inferior"
+    ],
+    "orden": [
+     0,
+     1,
+     2
+    ],
+    "signo": "1X",
+    "p_acierto": 0.7231624752268027,
+    "tipo": "doble"
+   },
+   {
+    "n": 10,
+    "local": "Granada Femenino",
+    "visitante": "Athletic de Bilbao Femenino",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 11,
+    "local": "Real Ávila CF",
+    "visitante": "Real Madrid C",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 12,
+    "local": "Panathinaik",
+    "visitante": "Brighton",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 13,
+    "local": "Atalanta",
+    "visitante": "Mjallby Aif",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 14,
+    "local": "Gent",
+    "visitante": "Brann",
+    "p": null,
+    "sin_modelo": true
+   },
+   {
+    "n": 15,
+    "local": "Ajax",
+    "visitante": "Getafe B",
+    "p": null,
+    "sin_modelo": true
+   }
+  ],
+  "aciertos": {
+   "esperados": 1.5575210710119798,
+   "n": 2,
+   "al_menos": {
+    "0": 1.0,
+    "1": 0.9541442436572118,
+    "2": 0.603376827354768
+   }
+  },
+  "faltan": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ]
+ }
+}

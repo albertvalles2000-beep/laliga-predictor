@@ -39,8 +39,8 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 | Panel | Fichero | Artifact | files |
 |---|---|---|---|
-| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json` |
-| Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json` |
+| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json` |
+| Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json` |
 | Quiniela | `reports/quiniela/panel.html` | https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ | — |
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | — |
 | Portada | `reports/portada/panel.html` | https://claude.ai/artifact/W6hoLAXbx7qz45Zkb2Zet5 | cada `fotos/<equipo>.jpg` que nombre la página (las noticias llevan la foto del estadio del equipo): `grep -o "fotos/[a-z0-9-]*\.jpg" reports/portada/panel.html \| sort -u`, desde `reports/portada/fotos/` |

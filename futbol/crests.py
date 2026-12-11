@@ -56,12 +56,15 @@ def load() -> dict:
 # Los de las ligas grandes de Europa salen de la misma fuente pública (ESPN) y se guardan aparte, más pequeños, para no
 # mezclarlos con los de LaLiga (que se buscan por el nombre canónico del equipo).
 FUERA = config.ROOT / "data" / "escudos_fuera.json"
-LIGAS_FUERA = ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1")
+LIGAS_FUERA = ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1",
+               # 11/12/2026 (el usuario: «¿no se pueden buscar los escudos?»): más ligas de ESPN para las trayectorias
+               "eng.2", "ita.2", "ger.2", "fra.2", "ned.2", "bel.1", "tur.1", "sco.1", "aut.1", "gre.1", "den.1", "sui.1",
+               "nor.1", "rou.1", "isr.1", "arg.1", "bra.1", "uru.1", "chi.1", "col.1", "mex.1", "usa.1", "ksa.1", "aus.1")
 _F: dict | None = None
 
 
 def refresh_fuera(verbose: bool = True) -> int:
-    """Descarga una vez los escudos de las ligas de Inglaterra, Italia, Alemania, Francia, Portugal y Países Bajos."""
+    """Descarga una vez los escudos de las ligas de LIGAS_FUERA (las que ESPN da con sus equipos y escudos)."""
     from PIL import Image
     out = load_fuera()
     for lg in LIGAS_FUERA:
@@ -90,6 +93,65 @@ def refresh_fuera(verbose: bool = True) -> int:
     return len(out)
 
 
+# 11/12/2026: los clubes que ya no están en esas ligas (el Mirandés, el Lugo, el Leicester…) salen de las temporadas pasadas
+# de ESPN (su API «core» sí da los equipos de cada temporada; la de siempre solo da los de ahora)
+PASADAS = {**{lg: range(2003, 2026) for lg in ("esp.1", "esp.2")},
+           **{lg: range(2010, 2026) for lg in ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "bel.1")},
+           **{lg: range(2012, 2026) for lg in ("eng.2", "ita.2", "ger.2", "fra.2")}}
+
+
+def refresh_pasadas(verbose: bool = True) -> int:
+    """Añade a los escudos de fuera los de los equipos que jugaron esas ligas en temporadas pasadas (una vez; sin prisa)."""
+    import time
+    from PIL import Image
+    out = dict(load_fuera())
+    ua = {"User-Agent": "laliga-predictor"}
+    get = lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=30))
+    vistos: dict[str, str] = {}
+    for lg, anios in PASADAS.items():
+        for a in anios:
+            try:
+                d = get(f"https://sports.core.api.espn.com/v2/sports/soccer/leagues/{lg}/seasons/{a}/teams?limit=100")
+            except Exception as ex:
+                if verbose:
+                    print(f"[escudos] {lg} {a}: {ex}")
+                continue
+            for it in d.get("items", []):
+                m = re.search(r"/teams/(\d+)", it.get("$ref", ""))
+                if m:
+                    vistos.setdefault(m.group(1), lg)
+            time.sleep(0.2)
+    nuevos = 0
+    for tid, lg in vistos.items():
+        try:
+            t = get(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/teams/{tid}")["team"]
+        except Exception:
+            continue
+        name, logos = t.get("displayName"), t.get("logos") or []
+        time.sleep(0.15)
+        if not name or not logos or name in out or _FEM.search(name):
+            continue
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(logos[0]["href"], headers=ua), timeout=30).read()
+            im = Image.open(io.BytesIO(raw)).convert("RGBA")
+            im.thumbnail((64, 64))
+            b = io.BytesIO()
+            im.save(b, "PNG", optimize=True)
+            out[name] = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
+            nuevos += 1
+        except Exception as ex:
+            if verbose:
+                print(f"[escudos] {name}: {ex}")
+    tmp = FUERA.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False))
+    tmp.replace(FUERA)
+    global _F, _IDX
+    _F, _IDX = out, None
+    if verbose:
+        print(f"[escudos] {len(vistos)} equipos vistos, {nuevos} escudos nuevos; {len(out)} de fuera en total")
+    return nuevos
+
+
 def load_fuera() -> dict:
     global _F
     if _F is None:
@@ -111,7 +173,14 @@ _ALIAS = {"Zaragoza": "R. Zaragoza", "Borussia Dortmund": "B. Dortmund", "F. C. 
           "Napoli": "Nápoles", "SSC Napoli": "Nápoles", "Inter de Milán": "Inter De Milán", "Sporting de Gijón": "Sporting Gijón",
           "Olympique de Marsella": "Marseille", "Eintracht Fráncfort": "Eintracht Frankfurt", "Stade Brestois 29": "Brest", "1. FC Colonia": "1. FC Cologne",
           "Hamburgo SV": "Hamburg SV", "Fútbol Club Oporto": "Porto", "Sporting Clube de Braga": "Braga", "Royal Sporting Club Anderlecht": "Anderlecht",
-          "Lorient-Bretagne Sud": "Lorient"}
+          "Lorient-Bretagne Sud": "Lorient",
+          # 11/12/2026: con las ligas nuevas de ESPN
+          "Salzburgo": "RB Salzburg", "Red Bull Salzburgo": "RB Salzburg", "Genk": "Racing Genk", "KRC Genk": "Racing Genk",
+          "Copenhague": "F.C. København", "FC Copenhague": "F.C. København", "Gante": "KAA Gent", "Oporto": "FC Porto",
+          "West Ham": "West Ham United", "Sociedade Esportiva Palmeiras": "Palmeiras", "Clube de Regatas do Flamengo": "Flamengo",
+          "Brøndby": "Brøndby IF"}
+# nombres que se parecen a un escudo guardado pero son de otro club: se quedan con las siglas
+_NO_ES = {"Vitoria", "CD Vitoria", "Club Deportivo Vitoria"}   # filial del Eibar, no el Vitória portugués
 # filiales con nombre propio -> primer equipo (se usa su escudo)
 _PADRE = {"Bilbao Athletic": "Athletic Club", "Basconia": "Athletic Club", "Barcelona Atlètic": "Barcelona", "Real Madrid Castilla": "Real Madrid",
           "Valencia Mestalla": "Valencia", "Osasuna Promesas": "Osasuna", "Español B": "Espanyol", "Sevilla Atlético": "Sevilla"}
@@ -143,6 +212,11 @@ def _indice() -> dict:
     return _IDX
 
 
+# palabras que no distinguen a un club español: «Real Valladolid», «Unión Deportiva Almería», «Deportivo de La Coruña»
+# (11/12/2026: salían con siglas en las trayectorias); la palabra que lo distingue tiene que ser del club
+_GEN_ES = {"real", "club", "union", "deportiva", "deportivo", "sociedad", "la", "balompie", "futbol", "agrupacion", "atletico", "ad", "ce", "cd", "ud", "sd"}
+
+
 def _canon_seguro(e: str):
     """canonical() busca palabras sueltas («sporting», «atlético»): solo vale si todas las palabras del nombre son de ese club
     (si no, el Olhanense saldría con el escudo del Sporting de Gijón)."""
@@ -150,7 +224,7 @@ def _canon_seguro(e: str):
     r = FD_NAMES.get(e) or canonical(e)
     if not r or r == e:
         return r
-    ok = set(_nk(r).split()) | {w for kw, cn in _KEYWORDS if cn == r for w in kw.split()}
+    ok = set(_nk(r).split()) | {w for kw, cn in _KEYWORDS if cn == r for w in kw.split()} | _GEN_ES
     return r if all(w in ok for w in _nk(e).split()) else None
 
 
@@ -162,6 +236,9 @@ def _busca(e: str):
     k = _nk(e)
     if k in idx:
         return idx[k]
+    k2 = " ".join(w for w in k.split() if w not in _GEN_ES)   # «Sociedad Deportiva Huesca» -> «huesca»
+    if k2 and k2 != k and k2 in idx:
+        return idx[k2]
     # «Atalanta Bergamasca» -> «Atalanta»: el nombre empieza por la palabra del escudo y le sobra como mucho otra, y esa palabra
     # no la comparte ningún otro escudo (así el Inter no sale con el del Milan, ni el Círculo de Brujas con el del Brujas)
     ws, w0 = set(k.split()), (k.split() or [""])[0]
@@ -178,6 +255,8 @@ def _busca(e: str):
 def club(e: str):
     """Escudo de un club de la trayectoria: (nombre del escudo, data URI, es filial) o (None, None, filial)."""
     fil = bool(FILIAL.search(e))
+    if e in _NO_ES or _nk(e) == "vitoria":
+        return (None, None, fil)
     r = _busca(e)
     if not r:
         padre = _PADRE.get(e) or (FILIAL.sub("", e) if fil else None)

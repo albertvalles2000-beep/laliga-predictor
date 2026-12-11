@@ -69,8 +69,10 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
     if form5 is not None:
         out.append(f"En los cinco últimos ha sumado {form5} de 15 puntos.")
     if P:
+        # las cifras del texto, de la temporada (como el puesto y la fila de cifras de debajo: 11/12/2026)
+        val = lambda c: tab.at[team, c] if (c in tab.columns and team in tab.index) else P.get(c)
         bits = []
-        pos = P.get("posesion")
+        pos = val("posesion")
         if pos == pos and pos is not None:
             bits.append(f"juega con el balón ({pos:.0f} % de posesión)" if pos >= 55 else
                         f"juega con poco balón ({pos:.0f} %)" if pos <= 45 else f"reparte el balón ({pos:.0f} % de posesión)")
@@ -104,7 +106,7 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
                 pos_, n = rk
                 q = pos_ if bueno else n - pos_ + 1     # 1 = lo mejor (bueno) / lo peor (malo)
                 if q <= max(3, n // 5) and (best is None or q < best[0]):
-                    best = (q, col, txt.format(v=_fmt(col, P.get(col))))
+                    best = (q, col, txt.format(v=_fmt(col, val(col))))
             return best
         b = mejor(buenas, True)
         b2 = mejor({k: v for k, v in buenas.items() if not b or k != b[1]}, True) if b else None
@@ -267,15 +269,19 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     kp = ""
     for col, lab, mas in (("posesion", "Posesión", None), ("tiros", "Tiros por partido", True), ("xg", "xG a favor", True),
                           ("xg_c", "xG en contra", False), ("corners", "Córners a favor", True)):
-        v = P.get(col)
+        # la media de la temporada, como en Estadísticas y como el puesto de al lado (pedido por el usuario el 11/12/2026:
+        # antes era la media ponderada del modelo y la Real salía con 6,2 córners aquí y 6,6 en Estadísticas)
+        v = tab.at[team, col] if (col in tab.columns and team in tab.index) else P.get(col)
         if v is None or v != v:
             continue
         rk = _rank(tab, col, team, mas)
-        p = LE.pct(ref, col, v)
+        p = LE.pct(ref, col, v) if col in ref.columns else np.nan
+        if p != p and col in tab.columns:   # sin historia en la liga (el xG de Segunda): contra los de esta temporada
+            p = LE.pct(tab, col, v)
         kp += (f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{_fmt(col, v)}</b>{_bar1(col, p, mas)}"
                f"<small>{f'{rk[0]}.º de {rk[1]}' if rk else ''}</small></div>")
     out.append(R._cap("", "El equipo en 30 segundos", (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "")
-                      + (f"<div class='kp-row'>{kp}</div>" if kp else ""), "ax-hero"))
+                      + (f"<div class='kp-row'>{kp}</div><p class='note'>Media de la temporada y puesto en la liga.</p>" if kp else ""), "ax-hero"))
     n = 1
     # 1 · cómo juega
     if P:
@@ -400,8 +406,9 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             fm = (lambda v: _f(v, 2)) if k.startswith("xG") or k.startswith("Puntos") else (lambda v: _f(v, 1))
             cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
                      f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
-        out.append(R._cap(n, "En casa y fuera", f"<div class='tm-cf'><span>En casa · {H['n']} partidos</span><span>Fuera · {A['n']} partidos</span></div>"
-                          f"<div class='cmp-grid'>{cmp_}</div>")); n += 1
+        cc = R._color_barra(team)   # opción B (11/12/2026): en casa con el color del club y fuera en gris
+        out.append(R._cap(n, "En casa y fuera", f"<div class='cmp-grid' style='--ch:{cc};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
+                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>")); n += 1
     # 5 · en la prensa
     pr = R.press_html(team, team, 6)
     if pr:
@@ -424,6 +431,14 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     cols = [c for c, *_ in PERFIL if c in cur]
     tab = cur.groupby("team")[cols].mean()
     tab = tab[[c for c in tab.columns if (tab[c].fillna(0) != 0).sum() >= 5]]   # sin datos en la liga: fuera
+    if "xg" not in tab.columns and {"hxg", "axg"} <= set(matches.columns):
+        # Segunda no tiene narración jugada a jugada desde 2024-25, pero los partidos de esta temporada traen los goles
+        # esperados de cada equipo (aprobado por el usuario el 11/12/2026: «Claves en números» con xG donde haya datos)
+        mm = matches[(matches.season == season) & matches.played & matches.hxg.notna() & matches.axg.notna()]
+        if len(mm) >= 10:
+            lado = pd.concat([pd.DataFrame({"team": mm.home, "xg": mm.hxg, "xg_c": mm.axg}),
+                              pd.DataFrame({"team": mm.away, "xg": mm.axg, "xg_c": mm.hxg})])
+            tab = tab.join(lado.groupby("team")[["xg", "xg_c"]].mean().astype(float), how="outer")
     try:
         ids = set(matches[matches.season == season].match_id)
         ps = db.query("SELECT * FROM player_stats")
@@ -628,24 +643,59 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
     if desde is not None and not any(not c.get("fin") and J._mismo(c["club"], team) for c in cl):
         cl.insert(0, {"club": team, "ini": str(desde.date()), "fin": None})   # la lista va de la etapa más reciente a la más antigua
     if cl:
-        y0 = min(int((c.get("ini") or "9999")[:4]) for c in cl if c.get("ini")) if any(c.get("ini") for c in cl) else today.year
-        span = max(1, today.year + 1 - y0)
+        # formato «Recorrido», como «De dónde viene» de los jugadores (aprobado por el usuario el 11/12/2026): una etapa por
+        # banquillo, de la de ahora a la más antigua, con el año en grande, el escudo (o una placa con las siglas), la etiqueta
+        # «Ahora» o «Filial» y lo que duró con su barra
+        MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+        def _fecha(s):
+            try:
+                return pd.Timestamp(s) if s and len(s) >= 7 else None
+            except Exception:
+                return None
+
+        def _meses(c):
+            a_, b_ = _fecha(c.get("ini")), _fecha(c.get("fin")) if c.get("fin") else today
+            return max(1, round((b_ - a_).days / 30.44)) if a_ is not None and b_ is not None and b_ >= a_ else None
+
+        def _dura(m):
+            an, me = divmod(m, 12)
+            bits = ([f"<span><b>{an}</b> {'año' if an == 1 else 'años'}</span>"] if an else []) + \
+                   ([f"<span><b>{me}</b> {'mes' if me == 1 else 'meses'}</span>"] if me else [])
+            return "".join(bits)
+
+        mx = max([_meses(c) or 0 for c in cl] + [1])
         li = []
-        for c in cl:
+        for i, c in enumerate(cl):
             ini, fin = c.get("ini"), c.get("fin")
-            a = ini[:4] if ini else "?"
-            z = fin[:4] if fin else "hoy"
+            a = ini[:4] if ini else ""
             # abierta en Wikidata pero en otro club que el de ahora (Ferran Costa, «2024 – hoy FC Andorra» entrenando al Sabadell):
             # no es «hoy», solo se sabe cuándo empezó
             ahora = not fin and J._mismo(c["club"], team)
-            if not fin and not ahora:
-                z = a
-            x0 = (int(ini[:4]) - y0) / span * 100 if ini else 0
-            x1 = ((int(fin[:4]) + 1 if fin else today.year + 1 if ahora else int(a) + 1 if ini else today.year + 1) - y0) / span * 100
-            li.append(f"<li class='{'now' if ahora else ''}'><span class='en-y'>{a}{'' if a == z else ' – ' + z}</span><b>{e(J.nombre_club(c['club']))}</b>"
-                      f"<span class='en-tl'><i style='left:{x0:.1f}%;width:{max(1.5, x1 - x0):.1f}%'></i></span></li>")
+            z = "hoy" if ahora else (fin[:4] if fin else "")
+            fil = bool(J._FIL.search(J._limpio(c["club"]))) and not ahora
+            k = crests.club(c["club"])
+            px = 52 if ahora else 40
+            nom = J.nombre_club(c["club"])
+            ms = re.match(r"^Selecci[oó]n (?:de |del )?(.+?)(?: sub-\d+)?$", nom)        # una selección: su bandera
+            from . import banderas as _bd
+            fl = _bd.emoji(ms[1]) if ms else ""
+            cr = (crests.img(k[0], px) if k and k[0] else
+                  f"<span class='flag' style='font-size:{px - 6}px;width:{px}px' role='img' aria-label='{e(ms[1])}'>{fl}</span>" if fl else
+                  f"<span class='jp-bdg' style='--s:{px}px' aria-hidden='true'><b>{e(J.sigla(J._limpio(c['club'])))}</b></span>")
+            fi = _fecha(ini)
+            sub = (f"Desde {MES[fi.month - 1]} de {fi.year}" if ahora and fi is not None and len(ini) >= 10 else
+                   "En el filial" if fil else "")
+            m = _meses(c)
+            tag = "hoy" if ahora else ("fil" if fil else "")
+            li.append(f"<li class='jp-rc{(' jp-rc-' + tag) if tag else ''}' style='--i:{i}'><div class='jp-rc-y'><b>{a}</b><span>{z if z != a else ''}</span></div>"
+                      f"<div class='jp-rc-c'>{cr}<div class='jp-rc-t'><p class='jp-rc-n'><b>{e(nom)}</b>"
+                      + (f"<em class='jp-tag jp-tag-{tag}'>{'Ahora' if ahora else 'Filial'}</em>" if tag else "") + "</p>"
+                      + (f"<p class='jp-rc-s'>{sub}</p>" if sub else "")
+                      + (f"<p class='jp-rc-k'>{_dura(m)}</p><i class='jp-rc-bar' style='--w:{m / mx:.3f}'></i>" if m else "")
+                      + "</div></div></li>")
         out.append(R._cap("", "Su trayectoria en los banquillos",
-                          f"<ol class='en-tr'>{''.join(li)}</ol><p class='note'>Puede faltar alguna etapa corta o de cantera.</p>"))
+                          f"<ol class='jp-rcs'>{''.join(li)}</ol><p class='note'>Puede faltar alguna etapa corta o de cantera. La barra es lo que duró cada etapa.</p>"))
     return (f"<section class='detail team coach' id='{ent_id(team)}' hidden><a class='back' href='#{tslug(team)}'>← {e(N.corto(team))}</a>"
             + "".join(out) + "</section>")
 
@@ -859,7 +909,6 @@ a.jp-tl:hover, a.jp-tl:focus-visible { background: rgba(18,38,58,.09); box-shado
 .pl-t .pl-n a { display: inline-flex; align-items: center; gap: 8px; color: var(--fg); text-decoration: none; } .pl-t .pl-n a:hover { text-decoration: underline; }
 .cara { width: 28px; height: 28px; border-radius: 50% !important; background: #e3e7ec center / cover no-repeat; flex: none; display: inline-block; }
 .cara:empty:not([style]) { background: #e3e7ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='11' r='5' fill='%23b6c0cb'/%3E%3Cpath d='M4 26c1-6 5-9 10-9s9 3 10 9' fill='%23b6c0cb'/%3E%3C/svg%3E") center / cover; }
-.team .cmp-grid { grid-template-columns: 1fr; max-width: 680px; }
 .eqtop { display: block; } .eqtop .an-h { margin: 0 0 6px; } .eqtop ol { margin: 0; padding: 0; list-style: none; counter-reset: q; }
 .eqtop li { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid var(--line); counter-increment: q; }
 .eqtop li::before { content: counter(q) "."; color: var(--muted); min-width: 18px; } .eqtop li span, .eqtop li a { flex: 1; } .eqtop li b { font-family: var(--display); }

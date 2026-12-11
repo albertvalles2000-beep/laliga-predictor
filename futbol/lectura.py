@@ -380,7 +380,7 @@ def _dist(mu: float, col: str = ""):
 # intervalos eran del 60 % y la posesión ±8 (prometían 2 de cada 3 y cumplían eso: 66,7 % frente a 66,9 % en Primera
 # 2026-27). No cambia lo que se espera de cada equipo, solo lo ancho que es el margen que damos por bueno.
 COBERTURA = 0.8
-POS_MARGEN = 11      # puntos de posesión: con POS_SD 8,9, ±11 cubre el 78 %
+POS_MARGEN = 11      # puntos de posesión: ±11 cubre el 83 % en Primera (POS_SD 8,1) y el 78 % en Segunda (8,9)
 
 
 def cobertura(mu: float, col: str = "", cover: float = COBERTURA) -> tuple[float, float, float]:
@@ -407,7 +407,11 @@ def p_mas(mu_a: float, mu_b: float, col: str = "tiros") -> float:
     return float(np.sum(Db.pmf(k) * Da.sf(k - 1)))
 
 
-POS_SD = 8.9          # error típico de la posesión prevista (mezcla con el modelo, Primera 2024-26)
+# error típico de la posesión prevista (la cifra del panel, mitad lectura y mitad modelo). Primera, 8,1 desde el 11/12/2026
+# (aprobado por el usuario): el residuo medido es 8,18 (2022-24) y 8,08 (2024-26); con 8,9, ±11 prometía 78,4 % y cumplía
+# 82,6 %, 81,4 % y 81,5 % (2024-26, 2022-24, 2026-27); con 8,1 queda a +0,4, −1,2 y −0,6 puntos y la log-verosimilitud
+# mejora en las tres. Segunda se queda en 8,9: en 2026-27 el residuo es 9,3 y con menos prometería de más (manual, sección 6).
+POS_SD = 8.9 if config.SEGUNDA else 8.1
 K_PRESION = 50.0      # concentración beta-binomial del % de faltas en campo rival. Reajustada el 8/12/2026 con las faltas
                       # bien leídas (una vez cada una y todas con su ubicación; antes venían dobles y la mitad sin sitio,
                       # y el 6 de entonces tapaba ese ruido). Máxima verosimilitud 40 (2022-24) y 72 (2024-26); con 50, lo
@@ -1025,7 +1029,7 @@ def valor_lectura(seasons: list[str], shrink: dict | None = None) -> pd.DataFram
 
 
 # ============================================================================ nota de la temporada
-LECTURA_VERSION = 14  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
+LECTURA_VERSION = 15  # súbelo al cambiar el motor: se recalculan las evaluaciones guardadas (15: POS_SD 8,1 en Primera, 11/12/2026; 11: faltas bien leídas, K_PRESION 50 y presión acercada a la media, 8/12/2026; 13: tiros con la fuerza de las cuotas, BETA_CUOTAS_TIROS; 14: márgenes del 80 % en vez del 60 % y posesión ±11, 10/12/2026)
 
 
 def _tipo(p: dict, L: dict) -> str:

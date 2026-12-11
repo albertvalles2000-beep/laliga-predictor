@@ -220,6 +220,37 @@ def _tabla(p: pd.DataFrame) -> dict:
     return {t: (i, st[t]["pts"], st[t]["pj"]) for i, t in enumerate(orden, 1)}
 
 
+def tabla_jornada(m: pd.DataFrame, md: int) -> tuple[dict, dict]:
+    """Clasificación antes y después de la jornada `md` (la temporada en curso de `m`), con el mismo corte que el paquete
+    del resumen: un partido adelantado suelto no mueve el «antes»."""
+    cur = m[(m.season == _temporada(m)) & m.played]
+    jug = cur[cur.matchday == md]
+    if jug.empty:
+        return {}, {}
+    fin = jug.date.max()
+    ini = jug[jug.date >= fin - pd.Timedelta(days=5)].date.min()
+    antes = _tabla(cur[(cur.date < ini) & ~cur.match_id.isin(jug.match_id)])
+    return antes, _tabla(cur[(cur.date <= fin) | cur.match_id.isin(jug.match_id)])
+
+
+def historia_tag(txt: str, p: tuple | None, lider: str = "") -> str:
+    """La etiqueta de una historia de la jornada, por lo que cuenta la frase."""
+    low = txt.lower()
+    if p and ("después de ir perdiendo" in low or "remont" in low):
+        return "La remontada"
+    if lider and p and lider in p[:2] and "líder" in low:
+        return "El líder"
+    if p and abs(p[2] - p[3]) >= 3:
+        return "La goleada"
+    if "descenso" in low or "último" in low or "colista" in low:
+        return "Abajo"
+    if "seguidas" in low or "sin perder" in low or "sin ganar" in low:
+        return "La racha"
+    if "sube" in low:
+        return "Sube"
+    return "La jornada"
+
+
 def _racha(cur: pd.DataFrame, team: str) -> str:
     """La racha del equipo con sus partidos jugados (los dados): victorias, derrotas, sin ganar o sin perder seguidos."""
     g = cur[(cur.home == team) | (cur.away == team)].sort_values("date")
