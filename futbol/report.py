@@ -5101,8 +5101,6 @@ DYN_JS = r"""<script>
     if (on) { d.classList.remove("entra"); void d.offsetWidth; d.classList.add("entra"); }
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const bars = [...document.querySelectorAll("i[style*='width'], span[style*='width']")]
-    .filter(el => /(^|;)\s*width:\s*[\d.]+%/.test(el.getAttribute("style") || ""));
   const io = new IntersectionObserver(ents => ents.forEach(en => {
     if (!en.isIntersecting) return;
     const el = en.target; io.unobserve(el);
@@ -5117,13 +5115,19 @@ DYN_JS = r"""<script>
       requestAnimationFrame(step);
     }
   }), {threshold: 0.2});
-  bars.forEach(el => { el.dataset.w = el.style.width; el.style.width = "0"; io.observe(el); });
-  document.querySelectorAll(".stat .v, .qa-s b, .np-m b, .pk-p, .tl-b, .hdr, .mast-n b").forEach(el => {
-    if (el.children.length) return;
-    const m = (el.textContent || "").trim().match(/^(\d{1,3}(?:\.\d{3})+|\d{1,4}(?:,\d{1,2})?)(\s?%)?$/);
-    if (!m || m[1] === "0") return;
-    el.dataset.n = m[1]; el.dataset.s = m[2] || ""; io.observe(el);
-  });
+  const prepara = root => {   // en todo el documento al cargar y en cada ficha que se monta al abrirla (window.__secIni)
+    root.querySelectorAll("i[style*='width'], span[style*='width']").forEach(el => {
+      if (el.dataset.w || !/(^|;)\s*width:\s*[\d.]+%/.test(el.getAttribute("style") || "")) return;
+      el.dataset.w = el.style.width; el.style.width = "0"; io.observe(el);
+    });
+    root.querySelectorAll(".stat .v, .qa-s b, .np-m b, .pk-p, .tl-b, .hdr, .mast-n b").forEach(el => {
+      if (el.children.length || el.dataset.n) return;
+      const m = (el.textContent || "").trim().match(/^(\d{1,3}(?:\.\d{3})+|\d{1,4}(?:,\d{1,2})?)(\s?%)?$/);
+      if (!m || m[1] === "0") return;
+      el.dataset.n = m[1]; el.dataset.s = m[2] || ""; io.observe(el);
+    });
+  };
+  prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
 })();
 </script>"""
 
@@ -6843,16 +6847,18 @@ RELDATE_JS = r"""<script>
     if (dl && lab) dl.textContent = lab;
     el.classList.toggle("today", lab === "Hoy");
   });
-  const now = Date.now();   // partido empezado y todavía sin resultado en el panel
-  document.querySelectorAll(".pp-auto[data-ko]").forEach(x => { const t = Date.parse(x.dataset.ko); if (!isNaN(t) && now > t - 50 * 60000) x.hidden = true; });
-  document.querySelectorAll("a.fx[data-ko]").forEach(a => {
-    const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
-    if (!em || isNaN(t) || now < t) return;
-    em.textContent = now < t + 135 * 60000 ? "En juego" : "Terminado";
-    em.hidden = false;
-  });
+  const vivos = root => { const now = Date.now();   // partido empezado y todavía sin resultado en el panel
+    root.querySelectorAll(".pp-auto[data-ko]").forEach(x => { const t = Date.parse(x.dataset.ko); if (!isNaN(t) && now > t - 50 * 60000) x.hidden = true; });
+    root.querySelectorAll("a.fx[data-ko]").forEach(a => {
+      const t = Date.parse(a.dataset.ko), em = a.querySelector(".live");
+      if (!em || isNaN(t) || now < t) return;
+      em.textContent = now < t + 135 * 60000 ? "En juego" : "Terminado";
+      em.hidden = false;
+    });
+  };
+  vivos(document);
   // la cuenta atrás de la cabecera del partido: «Empieza en 2 días y 5 h», «en 40 min», «En juego»; luego se esconde
-  const cuenta = () => document.querySelectorAll(".fh-cd[data-ko]").forEach(x => {
+  const cuenta = (root = document) => root.querySelectorAll(".fh-cd[data-ko]").forEach(x => {
     const t = Date.parse(x.dataset.ko), d = t - Date.now(); let s = "";
     if (!isNaN(t) && d > 0) {
       const m = Math.max(1, Math.round(d / 60000)), h = Math.floor(m / 60), dd = Math.floor(h / 24);
@@ -6863,6 +6869,7 @@ RELDATE_JS = r"""<script>
     x.textContent = s; x.hidden = !s;
   });
   cuenta(); setInterval(cuenta, 30000);
+  (window.__secIni = window.__secIni || []).push(root => { vivos(root); cuenta(root); });   // fichas que se montan al abrirlas
   const D = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], M = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   document.querySelectorAll("[data-today]").forEach(el => { el.textContent = D[d0.getDay()] + " " + d0.getDate() + " de " + M[d0.getMonth()]; });
 })();
@@ -6915,7 +6922,7 @@ window.LabFtTop = (d, force) => {
   scrollTo({top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 };
 (() => {
-  document.querySelectorAll(".detail").forEach(d => {
+  const mini = d => {
     const fh = d.querySelector(":scope > .fh"), nav = d.querySelector(":scope > .fnav"); if (!fh || !nav || nav.querySelector(".fmini")) return;
     const ts = fh.querySelectorAll(".fh-t"); if (ts.length < 2) return;
     const crest = t => { const c = t.querySelector(".cr"); const x = c ? c.cloneNode(true) : document.createElement("i"); x.removeAttribute("data-t"); return x; };
@@ -6927,7 +6934,9 @@ window.LabFtTop = (d, force) => {
     const hora = fc ? (fc.textContent.match(/\b\d{1,2}:\d{2}\b/) || [""])[0] : "";
     m.append(crest(ts[0]), el("b", name(ts[0])), el("em", cen || hora || "–"), el("b", name(ts[1])), crest(ts[1]));
     nav.prepend(m);
-  });
+  };
+  document.querySelectorAll(".detail").forEach(mini);
+  (window.__secIni = window.__secIni || []).push(d => { if (d.matches(".detail")) mini(d); });   // fichas que se montan al abrirlas
   let raf = 0;
   const check = () => { raf = 0;
     const abh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ab-h")) || 0;
@@ -7073,7 +7082,8 @@ JS = r"""
     if (/^j-\d+$/.test(id)) id = "j/" + id.slice(2);
     else if (/^x-(?:[0-9a-f]{2})+$/.test(id)) { try { id = new TextDecoder().decode(new Uint8Array(id.slice(2).match(/../g).map(h => parseInt(h, 16)))); } catch (e) {} }
     // un enlace guardado antes del partido (la Quiniela, uno compartido) lleva a la ficha del partido ya jugado
-    if (id && !document.getElementById(id) && document.getElementById(id + "-final")) id += "-final";
+    const hay = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);   // la ficha puede seguir en su <template>
+    if (id && !hay(id) && hay(id + "-final")) id += "-final";
     const from = prev; prev = id;
     if (pila.length && pila[pila.length - 1] === id) pila.pop();
     else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
@@ -7093,7 +7103,7 @@ JS = r"""
       if (window.LabArchive) window.LabArchive.open(id.slice(2), v, {});
       return;
     }
-    const target = id && document.getElementById(id);
+    const target = id && (window.LabSec ? window.LabSec(id) : document.getElementById(id));
     if (target && target.classList.contains("detail")) {
       home.hidden = true; target.hidden = false; arriba(); vuelta(target, ret);
       // la pestaña de la ficha: equipo y entrenador, Equipos; partido, Jornada (también al entrar por un enlace directo)
@@ -7151,7 +7161,9 @@ JS = r"""
   show();
   // los escudos llevan a la ficha de su equipo (si está en este panel)
   // salvo dentro de una casilla de «Sus partidos» (a.tz): la casilla entera abre el partido
-  document.querySelectorAll("[data-t]").forEach(c => { if (!c.closest("a.tz") && document.getElementById(c.dataset.t)) { c.classList.add("crl"); c.setAttribute("title", "Ver la ficha del equipo"); } });
+  const hayT = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);
+  const escudos = root => root.querySelectorAll("[data-t]").forEach(c => { if (!c.classList.contains("crl") && !c.closest("a.tz") && hayT(c.dataset.t)) { c.classList.add("crl"); c.setAttribute("title", "Ver la ficha del equipo"); } });
+  escudos(document); (window.__secIni = window.__secIni || []).push(escudos);   // y en cada ficha que se monta al abrirla
   document.addEventListener("click", ev => {
     const c = ev.target.closest(".crl[data-t]");
     if (!c) return;
@@ -7192,8 +7204,8 @@ JS = r"""
       const out = box.querySelector("output"); out.textContent += " · guardada, el modelo aprende de ella";
     } catch (_) { /* sin permiso o sin conexión: el veredicto sigue funcionando */ }
   });
-  const LAD = {};
-  document.querySelectorAll('script[id^="lad-"]').forEach(sc => { try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
+  const LAD = {}, hecho = new WeakSet();   // en todo el documento al cargar y en cada ficha que se monta al abrirla
+  const leeLad = root => root.querySelectorAll('script[id^="lad-"]').forEach(sc => { if (LAD[sc.id.slice(4)]) return; try { LAD[sc.id.slice(4)] = JSON.parse(sc.textContent); } catch (_) {} });
   const pct = p => "";   // sin palabras de probabilidad: todo lo que se recomienda ya es probable
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const keyset = o => o.legs.map(l => l[0]).sort().join("|");
@@ -7210,8 +7222,9 @@ JS = r"""
   };
 
   // Combinadas recomendadas: cambiar por otra del mismo tramo o quitar una selección
-  document.querySelectorAll(".combo[data-lad]").forEach(card => {
-    const data = LAD[card.dataset.lad]; if (!data) return;
+  const combos = root => root.querySelectorAll(".combo[data-lad]").forEach(card => {
+    const data = LAD[card.dataset.lad]; if (!data || hecho.has(card)) return;
+    hecho.add(card);
     const lo = parseFloat(card.dataset.lo), hi = parseFloat(card.dataset.hi);
     const body = card.querySelector(".cb-body"), orig = body.innerHTML, msg = card.querySelector(".cb-msg");
     const origKeys = [...body.querySelectorAll(".leg-x")].map(b => b.dataset.key);
@@ -7240,8 +7253,9 @@ JS = r"""
   });
 
   // Generador a la carta
-  document.querySelectorAll(".gen").forEach(g => {
-    const data = LAD[g.dataset.gen]; if (!data || !data.length) return;
+  const gens = root => root.querySelectorAll(".gen").forEach(g => {
+    const data = LAD[g.dataset.gen]; if (!data || !data.length || hecho.has(g)) return;
+    hecho.add(g);
     const input = g.querySelector("input"), out = g.querySelector(".gen-out"), mark = g.querySelector(".gen-meter i");
     const btn = a => g.querySelector(`[data-act="${a}"]`);
     const near = t => data.reduce((b, x, i) => Math.abs(Math.log(x.t / t)) < Math.abs(Math.log(data[b].t / t)) ? i : b, 0);
@@ -7268,6 +7282,8 @@ JS = r"""
     input.addEventListener("change", () => { const v = parseFloat(String(input.value).replace(",", ".")); if (v > 1) { i = near(v); j = 0; show(); } });
     show();
   });
+  const prepara = root => { leeLad(root); combos(root); gens(root); };
+  prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
 })();
 </script>
 """
@@ -7308,6 +7324,74 @@ _re_int = re.compile(r"<!--INT-->.*?<!--/INT-->", re.S)
 # se monte la web se pone a False: la salida pública vuelve a ir sin lo que hay entre las marcas INT y la completa se
 # escribe aparte en `interno/panel.html`.
 PANEL_UNICO = True
+
+# Fichas montadas al abrirlas (punto 29, aprobado el 11/12/2026). Cada ficha cerrada (partido, crónica, equipo,
+# entrenador) va dentro de un <template data-sec="id"> y el navegador no la monta hasta que se abre: en un móvil con el
+# procesador frenado, Primera pasó de 5,4 s a 4,2 s hasta estar lista y de 223.000 a 61.000 elementos vivos.
+# Lo que preparaba las fichas al cargar se apunta en window.__secIni y se repite con cada ficha que se monta.
+FICHAS_DIFERIDAS = True
+
+LAB_SEC_JS = r"""<script>
+(() => {   // fichas montadas al abrirlas: window.LabSec(id) devuelve la ficha y, si sigue en su <template>, la monta antes
+  const tp = new Map(); let listo = false;
+  const busca = id => listo ? tp.get(id) : document.querySelector('template[data-sec="' + CSS.escape(id) + '"]');
+  const LabSec = window.LabSec = id => {
+    if (!id) return null;
+    const el = document.getElementById(id); if (el) return el;
+    const t = busca(id); if (!t || !t.isConnected) return null;
+    tp.delete(id);
+    const f = t.content, sec = f.firstElementChild;
+    t.replaceWith(f);
+    (window.__secIni || []).forEach(fn => { try { fn(sec); } catch (e) { console.error(e); } });   // lo que se preparaba al cargar
+    return sec;
+  };
+  LabSec.hay = id => !!(id && (document.getElementById(id) || busca(id)));
+  LabSec.listo = () => { document.querySelectorAll("template[data-sec]").forEach(t => tp.set(t.dataset.sec, t)); listo = true; };
+  // al cambiar el #, antes que nadie: los demás scripts ya encuentran la ficha montada
+  addEventListener("hashchange", () => {
+    let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (id && !LabSec(id)) LabSec(id + "-final");
+  });
+})();
+</script>"""
+
+_re_sec_tag = re.compile(r"<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<!--.*?-->|<section\b[^>]*>|</section\s*>",
+                         re.S | re.I)
+_re_sec_id = re.compile(r"""\bid=(["'])([^"']+)\1""")
+_re_sec_cls = re.compile(r"""\bclass=(["'])([^"']*)\1""")
+_SEC_FIJAS = {"jugador-ver", "archivo-ver"}   # contenedores que se rellenan al abrir un jugador o un partido del archivo
+
+
+def diferir_fichas(page: str) -> str:
+    """Envuelve cada ficha cerrada de primer nivel (<section class="detail…" id=… hidden>) en un <template data-sec>,
+    pone LAB_SEC_JS antes de la primera y avisa al acabar la última (LabSec.listo)."""
+    out, pos, depth, start, sid, n = [], 0, 0, -1, "", 0
+    for m in _re_sec_tag.finditer(page):
+        tok = m.group(0)
+        if not tok.startswith("<section") and not tok.startswith("</section"):
+            continue
+        if tok.startswith("</"):
+            depth -= 1
+            if depth == 0 and start >= 0:
+                if n == 0:
+                    out.append(page[pos:start] + LAB_SEC_JS)
+                else:
+                    out.append(page[pos:start])
+                out.append(f'<template data-sec="{sid}">' + page[start:m.end()] + "</template>")
+                pos, start, n = m.end(), -1, n + 1
+            continue
+        if depth == 0:
+            c, i = _re_sec_cls.search(tok), _re_sec_id.search(tok)
+            if (c and "detail" in c.group(2).split() and i and i.group(2) not in _SEC_FIJAS
+                    and re.search(r"\shidden(?=[\s>=/])", tok)):
+                start, sid = m.start(), i.group(2)
+        depth += 1
+    if not n:
+        return page
+    out.append(page[pos:])
+    page = "".join(out)
+    k = page.rfind("</template>") + len("</template>")
+    return page[:k] + "<script>LabSec.listo();</script>" + page[k:]
 
 
 def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: dict | None = None,
@@ -7568,6 +7652,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     from . import tema
     page = tema.aplicar(_cr.with_crests(es_texto(es_decimals(page))))   # barra y cabeceras de marca, lectura sobre claro
     page = con_acentos(page)                                               # «Álvaro Marín» en todas partes, no «Alvaro Marin»
+    if FICHAS_DIFERIDAS:
+        page = diferir_fichas(page)
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
     if PANEL_UNICO:
         path.write_text(completo, encoding="utf-8")

@@ -11,6 +11,14 @@ description: Revisión de un panel del Laboratorio antes de publicarlo, después
 
 ## 2. Capturas y comprobaciones automáticas
 
+**Fichas montadas al abrirlas** (`FICHAS_DIFERIDAS` en `futbol/report.py`, 11/12/2026): en Primera y Segunda cada ficha
+cerrada (partido, crónica, equipo, entrenador) va en un `<template data-sec="id">` y no existe en la página hasta que se
+abre. Un script que prepare algo dentro de las fichas al cargar tiene que hacerlo con una función que reciba la raíz,
+llamarla con `document` y apuntarla en `window.__secIni` (`(window.__secIni = window.__secIni || []).push(fn)`), sin
+repetir el trabajo si ya se hizo; para buscar una ficha por su id se usa `LabSec(id)` (la monta si hace falta) o
+`LabSec.hay(id)`, no `document.getElementById`. Para comprobar un cambio así, se abren las mismas fichas en la versión
+anterior y en la nueva y se compara lo que queda en pantalla.
+
 ```
 node .claude/skills/revision-panel/revisar.js reports <scratchpad>/rev v-jornada v-apuestas v-resultados v-lectura v-equipos <ficha>@analisis <ficha>@apuestas <ficha-final> t-<equipo>
 ```

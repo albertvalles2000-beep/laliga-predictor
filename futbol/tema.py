@@ -289,6 +289,7 @@ JS = """<script>(() => {
   });
   const go = () => requestAnimationFrame(() => marca(document));
   addEventListener('load', go); addEventListener('hashchange', () => setTimeout(go, 60));
+  (window.__secIni = window.__secIni || []).push(marca);   // fichas que se montan al abrirlas (aún ocultas: entran al aparecer)
 })();</script>"""
 
 JS_BARRA = """<script>(() => {      // barra que se comprime al bajar y barra de la Portada (ver CSS)
