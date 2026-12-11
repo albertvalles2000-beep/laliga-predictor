@@ -1061,6 +1061,7 @@ JS = r"""<script>
     if (fx.c) { try { comparador(id, J, host, (await cargar()).j); } catch (e) {} }
   }
   window.LabFx = {jugador, vigila};
+  (window.__secIni = window.__secIni || []).push(vigila);   // fichas que se montan al abrirlas
   const go = () => vigila(document);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
