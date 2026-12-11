@@ -1,15 +1,81 @@
 {
-  "_nota": "Fecha de llegada del entrenador cuando Wikidata no la tiene o la da sin día; solo la lee futbol/equipos.py (ficha del entrenador) y solo vale si el entrenador es el mismo. Sale de los titulares de prensa que ya recoge el panel (data/segunda/news.json).",
-  "Cádiz": {
-    "entrenador": "Borja Jiménez",
-    "desde": "2026-10-22",
-    "fuente": "https://www.marca.com/futbol/cadiz/2026/10/22/borja-jimenez-coge-riendas-cadiz.html",
-    "titular": "Borja Jiménez coge las riendas del Cádiz (Marca, 22/10/2026): «Ya es oficial el acuerdo con el técnico abulense que sustituye a Albert Celades»"
-  },
-  "Las Palmas": {
-    "entrenador": "Albert Sánchez",
-    "desde": "2026-10-29",
-    "fuente": "https://www.marca.com/futbol/las-palmas/2026/10/29/palmas-oficial-incorporacion-albert-sanchez-banquillo.html",
-    "titular": "Las Palmas hace oficial la incorporación de Albert Sánchez a su banquillo (Marca, 29/10/2026)"
-  }
+ "_nota": "Fecha de llegada del entrenador cuando Wikidata no la tiene o la da sin día; solo la lee futbol/equipos.py (ficha del entrenador) y solo vale si el entrenador es el mismo. Sale de los titulares de prensa que ya recoge el panel (data/segunda/news.json) o del anuncio del club y la prensa (revisado el 11/12/2026). Es la fecha del anuncio oficial; en Castellón, el día que cogió el banquillo. Andorra queda fuera: no hay fecha segura.",
+ "Cádiz": {
+  "entrenador": "Borja Jiménez",
+  "desde": "2026-10-22",
+  "fuente": "https://www.marca.com/futbol/cadiz/2026/10/22/borja-jimenez-coge-riendas-cadiz.html",
+  "titular": "Borja Jiménez coge las riendas del Cádiz (Marca, 22/10/2026): «Ya es oficial el acuerdo con el técnico abulense que sustituye a Albert Celades»"
+ },
+ "Las Palmas": {
+  "entrenador": "Albert Sánchez",
+  "desde": "2026-10-29",
+  "fuente": "https://www.marca.com/futbol/las-palmas/2026/10/29/palmas-oficial-incorporacion-albert-sanchez-banquillo.html",
+  "titular": "Las Palmas hace oficial la incorporación de Albert Sánchez a su banquillo (Marca, 29/10/2026)"
+ },
+ "Real Madrid": {
+  "entrenador": "José Mourinho",
+  "desde": "2026-06-11",
+  "fuente": "https://www.infobae.com/espana/deportes/2026/06/11/el-real-madrid-hace-oficial-el-fichaje-de-jose-mourinho-como-nuevo-entrenador/",
+  "titular": "«El Real Madrid hace oficial el fichaje de José Mourinho como nuevo entrenador» (Infobae, 11/06/2026)"
+ },
+ "Almería": {
+  "entrenador": "García Pimienta",
+  "desde": "2026-06-30",
+  "fuente": "https://vivirediciones.es/?p=1084956",
+  "titular": "«García Pimienta, nuevo entrenador del Almería» (EFE, 30/06/2026)"
+ },
+ "Burgos": {
+  "entrenador": "Sergio Francisco",
+  "desde": "2026-06-16",
+  "fuente": "https://kirolakeitb.eus/en/football/competitions/laliga-hypermotion/2026/06/16/former-royal-society-coach-sergio-francisco-new-burgos-cf-coach/",
+  "titular": "Sergio Francisco, nuevo entrenador del Burgos (EITB Kirolak, 16/06/2026)"
+ },
+ "Albacete": {
+  "entrenador": "Etxeberria",
+  "desde": "2026-10-04",
+  "fuente": "https://www.albacetebalompie.es/noticias/joseba-etxeberria-nuevo-entrenador-del-albacete-balompie",
+  "titular": "«Joseba Etxeberria, nuevo entrenador del Albacete Balompié» (web del club; fecha en El Gol Digital, 05/10/2026)"
+ },
+ "Castellón": {
+  "entrenador": "Pablo Hernández",
+  "desde": "2025-09-16",
+  "fuente": "https://www.cdcastellon.com/?p=41540",
+  "titular": "«Pablo Hernández continúa como entrenador del primer equipo del CD Castellón» (web del club, 12/11/2025): cogió el banquillo el 16/09/2025"
+ },
+ "Ceuta": {
+  "entrenador": "Sergio Lobera",
+  "desde": "2026-11-08",
+  "fuente": "https://elfarodeceuta.es/actualidad/sergio-lobera-nuevo-entrenador-ad-ceuta-fc/",
+  "titular": "«Sergio Lobera, nuevo entrenador de la AD Ceuta FC» (El Faro de Ceuta, 08/11/2026)"
+ },
+ "Eibar": {
+  "entrenador": "Aranbarri",
+  "desde": "2026-06-20",
+  "fuente": "https://www.sdeibar.com/noticias/jokin-aranbarri-nuevo-entrenador-de-la-sd-eibar",
+  "titular": "«Jokin Aranbarri, nuevo entrenador de la SD Eibar» (web del club; fecha en El Gol Digital, 20/06/2026)"
+ },
+ "Eldense": {
+  "entrenador": "Javi Calleja",
+  "desde": "2026-09-16",
+  "fuente": "https://www.bastillepost.com/global/article/6162829-messi-linked-eldense-hires-coach-javi-calleja-until-2028",
+  "titular": "El Eldense contrata a Javi Calleja hasta 2028 (AP, 17/09/2026: anunciado el miércoles 16)"
+ },
+ "Sabadell": {
+  "entrenador": "Ferran Costa",
+  "desde": "2025-06-23",
+  "fuente": "https://www.cesabadellfc.com/es/ferran-costa-nuevo-entrenador-del-centre-desports-sabadell/",
+  "titular": "«Ferran Costa, nuevo entrenador del Centre d'Esports Sabadell» (web del club, 23/06/2025)"
+ },
+ "Sporting Gijón": {
+  "entrenador": "Nico Larcamón",
+  "desde": "2026-05-25",
+  "fuente": "https://www.record.com.mx/historia/oficial-nicolas-larcamon-sera-entrenador-del-sporting-de-gijon-para-la-proxima-temporada-2026052514043516212",
+  "titular": "«Oficial: Nicolás Larcamón será entrenador del Sporting de Gijón para la próxima temporada» (Récord, 25/05/2026)"
+ },
+ "Real Sociedad B": {
+  "entrenador": "Ansotegi",
+  "desde": "2025-05-29",
+  "fuente": "https://www.realsociedad.eus/es/noticias/detalle/jon-ansotegi-dirigira-al-sanse",
+  "titular": "«Jon Ansotegi dirigirá al Sanse» (web de la Real Sociedad, 29/05/2025)"
+ }
 }
