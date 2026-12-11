@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.342568301677518,
-   0.2659489449262892,
-   0.3914827533961927
+   0.24119678917930076,
+   0.2674987385855086,
+   0.49130447223519047
   ],
-  "mas_2_5": 0.4688409714217985,
-  "ambos_marcan": 0.5514517351872347,
+  "mas_2_5": 0.4982081651216174,
+  "ambos_marcan": 0.5648921494258156,
   "corners_esperados": [
-   5.070883538884095,
-   4.585607422613505
+   5.02694132313161,
+   4.492988400685547
   ],
   "tarjetas_esperadas": [
-   2.266167067208208,
-   2.906274921650718
+   2.284183375910166,
+   2.886950129801709
   ],
-  "faltas_esperadas_total": 27.218789635760128,
+  "faltas_esperadas_total": 27.47894511587583,
   "tiros_esperados": [
-   12.687174585866716,
-   13.515911956488667
+   11.631254714727959,
+   13.66504406040734
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.33793985316160574,
-   0.2802119652404203,
-   0.381848181597974
+   0.33797777972917675,
+   0.2803729690425598,
+   0.3816492512282634
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   3.85,
+   3.51,
+   1.92
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.86,
+  "linea_handicap_asiatico": 0.5,
+  "movimiento": {
+   "desde": "2026-12-11T16:42",
+   "hasta": "2026-12-11T19:12",
+   "cuota_local": [
+    3.85,
+    3.85
+   ],
+   "cuota_empate": [
+    3.51,
+    3.51
+   ],
+   "cuota_visitante": [
+    1.92,
+    1.92
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Elche": [
@@ -208,22 +224,22 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.024,
-  "totalPasses": 435.928,
+  "possessionPct": 48.984,
+  "totalPasses": 435.411,
   "pass_acc": 0.816,
-  "totalCrosses": 18.318,
+  "totalCrosses": 18.362,
   "long_share": 0.133,
-  "totalTackles": 16.543,
-  "totalClearance": 22.734,
-  "interceptions": 8.766,
-  "foulsCommitted": 12.421,
-  "wonCorners": 4.956,
-  "totalShots": 13.115,
-  "offsides": 1.926
+  "totalTackles": 16.528,
+  "totalClearance": 22.682,
+  "interceptions": 8.789,
+  "foulsCommitted": 12.419,
+  "wonCorners": 4.945,
+  "totalShots": 13.066,
+  "offsides": 1.96
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Elche": [
    {
     "jugador": "Matías Dituro",
@@ -240,18 +256,18 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Germán Valera",
-    "pos": "LF",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 3005,
-    "foulsCommitted": 1.199,
-    "foulsSuffered": 2.09,
-    "yellowCards": 0.159,
-    "totalShots": 1.04,
-    "shotsOnTarget": 0.334,
-    "totalGoals": 0.147,
-    "goalAssists": 0.126
+    "jugador": "Buba Sangaré",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 1372,
+    "foulsCommitted": 1.625,
+    "foulsSuffered": 0.784,
+    "yellowCards": 0.223,
+    "totalShots": 0.249,
+    "shotsOnTarget": 0.124,
+    "totalGoals": 0.1,
+    "goalAssists": 0.012
    },
    {
     "jugador": "Víctor Chust",
@@ -268,18 +284,18 @@
     "goalAssists": 0.03
    },
    {
-    "jugador": "Gonzalo Villar",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 2714,
-    "foulsCommitted": 1.987,
-    "foulsSuffered": 2.805,
-    "yellowCards": 0.352,
-    "totalShots": 0.837,
-    "shotsOnTarget": 0.274,
-    "totalGoals": 0.05,
-    "goalAssists": 0.083
+    "jugador": "Pedro Bigas",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4523,
+    "foulsCommitted": 0.96,
+    "foulsSuffered": 0.728,
+    "yellowCards": 0.157,
+    "totalShots": 0.587,
+    "shotsOnTarget": 0.185,
+    "totalGoals": 0.046,
+    "goalAssists": 0.05
    },
    {
     "jugador": "Roy Revivo",
@@ -296,74 +312,18 @@
     "goalAssists": 0.135
    },
    {
-    "jugador": "Javier Morcillo",
-    "pos": "CM",
+    "jugador": "Gonzalo Villar",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 1043,
-    "foulsCommitted": 1.29,
-    "foulsSuffered": 0.836,
-    "yellowCards": 0.347,
-    "totalShots": 0.619,
-    "shotsOnTarget": 0.222,
-    "totalGoals": 0.032,
-    "goalAssists": 0.032
-   },
-   {
-    "jugador": "Fer Niño",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1832,
-    "foulsCommitted": 1.492,
-    "foulsSuffered": 1.724,
-    "yellowCards": 0.149,
-    "totalShots": 2.211,
-    "shotsOnTarget": 1.023,
-    "totalGoals": 0.384,
-    "goalAssists": 0.027
-   },
-   {
-    "jugador": "Buba Sangaré",
-    "pos": "RB",
-    "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 1372,
-    "foulsCommitted": 1.625,
-    "foulsSuffered": 0.784,
-    "yellowCards": 0.223,
-    "totalShots": 0.249,
-    "shotsOnTarget": 0.124,
-    "totalGoals": 0.1,
-    "goalAssists": 0.012
-   },
-   {
-    "jugador": "Federico Redondo",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 983,
-    "foulsCommitted": 1.576,
-    "foulsSuffered": 1.145,
-    "yellowCards": 0.308,
-    "totalShots": 0.621,
-    "shotsOnTarget": 0.22,
-    "totalGoals": 0.07,
-    "goalAssists": 0.015
-   },
-   {
-    "jugador": "Lucas Cepeda",
-    "pos": "RF",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 975,
-    "foulsCommitted": 1.092,
-    "foulsSuffered": 1.914,
-    "yellowCards": 0.216,
-    "totalShots": 2.788,
-    "shotsOnTarget": 1.083,
-    "totalGoals": 0.148,
-    "goalAssists": 0.151
+    "minutos_ponderados": 2714,
+    "foulsCommitted": 1.987,
+    "foulsSuffered": 2.805,
+    "yellowCards": 0.352,
+    "totalShots": 0.837,
+    "shotsOnTarget": 0.274,
+    "totalGoals": 0.05,
+    "goalAssists": 0.083
    },
    {
     "jugador": "Martim Neto",
@@ -378,6 +338,62 @@
     "shotsOnTarget": 0.36,
     "totalGoals": 0.142,
     "goalAssists": 0.191
+   },
+   {
+    "jugador": "Marc Aguado",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2151,
+    "foulsCommitted": 1.124,
+    "foulsSuffered": 0.945,
+    "yellowCards": 0.19,
+    "totalShots": 0.381,
+    "shotsOnTarget": 0.152,
+    "totalGoals": 0.077,
+    "goalAssists": 0.072
+   },
+   {
+    "jugador": "José Antonio Morente",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3302,
+    "foulsCommitted": 1.668,
+    "foulsSuffered": 1.139,
+    "yellowCards": 0.199,
+    "totalShots": 1.535,
+    "shotsOnTarget": 0.42,
+    "totalGoals": 0.146,
+    "goalAssists": 0.163
+   },
+   {
+    "jugador": "Germán Valera",
+    "pos": "LF",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 3005,
+    "foulsCommitted": 1.199,
+    "foulsSuffered": 2.09,
+    "yellowCards": 0.159,
+    "totalShots": 1.04,
+    "shotsOnTarget": 0.334,
+    "totalGoals": 0.147,
+    "goalAssists": 0.126
+   },
+   {
+    "jugador": "Fer Niño",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1832,
+    "foulsCommitted": 1.492,
+    "foulsSuffered": 1.724,
+    "yellowCards": 0.149,
+    "totalShots": 2.21,
+    "shotsOnTarget": 1.023,
+    "totalGoals": 0.384,
+    "goalAssists": 0.027
    }
   ],
   "Sevilla": [
@@ -394,20 +410,6 @@
     "shotsOnTarget": 0.0,
     "totalGoals": 0.0,
     "goalAssists": 0.0
-   },
-   {
-    "jugador": "Lucien Agoumé",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3881,
-    "foulsCommitted": 1.918,
-    "foulsSuffered": 0.57,
-    "yellowCards": 0.312,
-    "totalShots": 0.558,
-    "shotsOnTarget": 0.111,
-    "totalGoals": 0.03,
-    "goalAssists": 0.099
    },
    {
     "jugador": "Gabriel Suazo",
@@ -452,6 +454,20 @@
     "goalAssists": 0.074
    },
    {
+    "jugador": "Andrés Castrín",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1926,
+    "foulsCommitted": 0.843,
+    "foulsSuffered": 0.594,
+    "yellowCards": 0.293,
+    "totalShots": 0.613,
+    "shotsOnTarget": 0.179,
+    "totalGoals": 0.037,
+    "goalAssists": 0.009
+   },
+   {
     "jugador": "Youssouf Fofana",
     "pos": "AM",
     "grupo": "MED",
@@ -480,32 +496,18 @@
     "goalAssists": 0.262
    },
    {
-    "jugador": "Andrés Castrín",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 1926,
-    "foulsCommitted": 0.843,
-    "foulsSuffered": 0.594,
-    "yellowCards": 0.293,
-    "totalShots": 0.613,
-    "shotsOnTarget": 0.179,
-    "totalGoals": 0.037,
-    "goalAssists": 0.009
-   },
-   {
-    "jugador": "Lucas Stassin",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 626,
-    "foulsCommitted": 1.36,
-    "foulsSuffered": 1.393,
-    "yellowCards": 0.078,
-    "totalShots": 2.467,
-    "shotsOnTarget": 0.758,
-    "totalGoals": 0.205,
-    "goalAssists": 0.218
+    "jugador": "Lucien Agoumé",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3881,
+    "foulsCommitted": 1.918,
+    "foulsSuffered": 0.57,
+    "yellowCards": 0.312,
+    "totalShots": 0.558,
+    "shotsOnTarget": 0.111,
+    "totalGoals": 0.03,
+    "goalAssists": 0.099
    },
    {
     "jugador": "Rubén Vargas",
@@ -522,18 +524,32 @@
     "goalAssists": 0.204
    },
    {
-    "jugador": "Jon Guridi",
-    "pos": "AM",
+    "jugador": "Giorgi Kochorashvili",
+    "pos": "RM",
     "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 421,
+    "foulsCommitted": 1.34,
+    "foulsSuffered": 1.802,
+    "yellowCards": 0.326,
+    "totalShots": 1.172,
+    "shotsOnTarget": 0.192,
+    "totalGoals": 0.055,
+    "goalAssists": 0.148
+   },
+   {
+    "jugador": "Lucas Stassin",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 3171,
-    "foulsCommitted": 1.238,
-    "foulsSuffered": 0.821,
-    "yellowCards": 0.201,
-    "totalShots": 1.066,
-    "shotsOnTarget": 0.414,
-    "totalGoals": 0.096,
-    "goalAssists": 0.052
+    "minutos_ponderados": 626,
+    "foulsCommitted": 1.36,
+    "foulsSuffered": 1.393,
+    "yellowCards": 0.078,
+    "totalShots": 2.467,
+    "shotsOnTarget": 0.758,
+    "totalGoals": 0.205,
+    "goalAssists": 0.218
    }
   ],
   "formacion_habitual": {
@@ -559,37 +575,9 @@
      "shotsOnTarget": 0.274,
      "totalGoals": 0.05,
      "goalAssists": 0.083
-    },
-    {
-     "jugador": "Lucas Cepeda",
-     "pos": "RF",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 975,
-     "foulsCommitted": 1.092,
-     "foulsSuffered": 1.914,
-     "yellowCards": 0.216,
-     "totalShots": 2.788,
-     "shotsOnTarget": 1.083,
-     "totalGoals": 0.148,
-     "goalAssists": 0.151
     }
    ],
    "defensores": [
-    {
-     "jugador": "Lucien Agoumé",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3881,
-     "foulsCommitted": 1.918,
-     "foulsSuffered": 0.57,
-     "yellowCards": 0.312,
-     "totalShots": 0.558,
-     "shotsOnTarget": 0.111,
-     "totalGoals": 0.03,
-     "goalAssists": 0.099
-    },
     {
      "jugador": "Gabriel Suazo",
      "pos": "LB",
@@ -603,15 +591,7 @@
      "shotsOnTarget": 0.173,
      "totalGoals": 0.035,
      "goalAssists": 0.025
-    }
-   ],
-   "intensidad_faltas": 15.908,
-   "riesgo_tarjeta": 2.634
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
+    },
     {
      "jugador": "Lucien Agoumé",
      "pos": "LM",
@@ -625,73 +605,15 @@
      "shotsOnTarget": 0.111,
      "totalGoals": 0.03,
      "goalAssists": 0.099
-    },
-    {
-     "jugador": "Felix Correia",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 756,
-     "foulsCommitted": 1.118,
-     "foulsSuffered": 1.45,
-     "yellowCards": 0.205,
-     "totalShots": 2.135,
-     "shotsOnTarget": 0.833,
-     "totalGoals": 0.328,
-     "goalAssists": 0.262
     }
    ],
-   "defensores": [
-    {
-     "jugador": "Gonzalo Villar",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2714,
-     "foulsCommitted": 1.987,
-     "foulsSuffered": 2.805,
-     "yellowCards": 0.352,
-     "totalShots": 0.837,
-     "shotsOnTarget": 0.274,
-     "totalGoals": 0.05,
-     "goalAssists": 0.083
-    },
-    {
-     "jugador": "Buba Sangaré",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1372,
-     "foulsCommitted": 1.625,
-     "foulsSuffered": 0.784,
-     "yellowCards": 0.223,
-     "totalShots": 0.249,
-     "shotsOnTarget": 0.124,
-     "totalGoals": 0.1,
-     "goalAssists": 0.012
-    }
-   ],
-   "intensidad_faltas": 7.294,
-   "riesgo_tarjeta": 1.161
+   "intensidad_faltas": 9.455,
+   "riesgo_tarjeta": 1.565
   },
   {
    "atacan": "home",
    "banda_ataque": "L",
    "atacantes": [
-    {
-     "jugador": "Germán Valera",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 3005,
-     "foulsCommitted": 1.199,
-     "foulsSuffered": 2.09,
-     "yellowCards": 0.159,
-     "totalShots": 1.04,
-     "shotsOnTarget": 0.334,
-     "totalGoals": 0.147,
-     "goalAssists": 0.126
-    },
     {
      "jugador": "Martim Neto",
      "pos": "LM",
@@ -705,6 +627,20 @@
      "shotsOnTarget": 0.36,
      "totalGoals": 0.142,
      "goalAssists": 0.191
+    },
+    {
+     "jugador": "Germán Valera",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 3005,
+     "foulsCommitted": 1.199,
+     "foulsSuffered": 2.09,
+     "yellowCards": 0.159,
+     "totalShots": 1.04,
+     "shotsOnTarget": 0.334,
+     "totalGoals": 0.147,
+     "goalAssists": 0.126
     }
    ],
    "defensores": [
@@ -721,10 +657,90 @@
      "shotsOnTarget": 0.206,
      "totalGoals": 0.028,
      "goalAssists": 0.074
+    },
+    {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 421,
+     "foulsCommitted": 1.34,
+     "foulsSuffered": 1.802,
+     "yellowCards": 0.326,
+     "totalShots": 1.172,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.055,
+     "goalAssists": 0.148
     }
    ],
-   "intensidad_faltas": 4.566,
-   "riesgo_tarjeta": 0.551
+   "intensidad_faltas": 8.61,
+   "riesgo_tarjeta": 1.535
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Felix Correia",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 756,
+     "foulsCommitted": 1.118,
+     "foulsSuffered": 1.45,
+     "yellowCards": 0.205,
+     "totalShots": 2.135,
+     "shotsOnTarget": 0.833,
+     "totalGoals": 0.328,
+     "goalAssists": 0.262
+    },
+    {
+     "jugador": "Lucien Agoumé",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3881,
+     "foulsCommitted": 1.918,
+     "foulsSuffered": 0.57,
+     "yellowCards": 0.312,
+     "totalShots": 0.558,
+     "shotsOnTarget": 0.111,
+     "totalGoals": 0.03,
+     "goalAssists": 0.099
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Buba Sangaré",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1372,
+     "foulsCommitted": 1.625,
+     "foulsSuffered": 0.784,
+     "yellowCards": 0.223,
+     "totalShots": 0.249,
+     "shotsOnTarget": 0.124,
+     "totalGoals": 0.1,
+     "goalAssists": 0.012
+    },
+    {
+     "jugador": "Gonzalo Villar",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2714,
+     "foulsCommitted": 1.987,
+     "foulsSuffered": 2.805,
+     "yellowCards": 0.352,
+     "totalShots": 0.837,
+     "shotsOnTarget": 0.274,
+     "totalGoals": 0.05,
+     "goalAssists": 0.083
+    }
+   ],
+   "intensidad_faltas": 7.294,
+   "riesgo_tarjeta": 1.161
   },
   {
    "atacan": "away",
@@ -743,6 +759,20 @@
      "shotsOnTarget": 0.709,
      "totalGoals": 0.289,
      "goalAssists": 0.204
+    },
+    {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 421,
+     "foulsCommitted": 1.34,
+     "foulsSuffered": 1.802,
+     "yellowCards": 0.326,
+     "totalShots": 1.172,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.055,
+     "goalAssists": 0.148
     }
    ],
    "defensores": [
@@ -775,8 +805,8 @@
      "goalAssists": 0.191
     }
    ],
-   "intensidad_faltas": 2.523,
-   "riesgo_tarjeta": 0.44
+   "intensidad_faltas": 6.511,
+   "riesgo_tarjeta": 1.135
   }
  ],
  "jugadores_clave": {
@@ -791,24 +821,24 @@
      "foulsCommitted": 1.492,
      "foulsSuffered": 1.724,
      "yellowCards": 0.149,
-     "totalShots": 2.211,
+     "totalShots": 2.21,
      "shotsOnTarget": 1.023,
      "totalGoals": 0.384,
      "goalAssists": 0.027
     },
     {
-     "jugador": "Lucas Cepeda",
-     "pos": "RF",
+     "jugador": "José Antonio Morente",
+     "pos": "CF-R",
      "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 975,
-     "foulsCommitted": 1.092,
-     "foulsSuffered": 1.914,
-     "yellowCards": 0.216,
-     "totalShots": 2.788,
-     "shotsOnTarget": 1.083,
-     "totalGoals": 0.148,
-     "goalAssists": 0.151
+     "banda": "C",
+     "minutos_ponderados": 3302,
+     "foulsCommitted": 1.668,
+     "foulsSuffered": 1.139,
+     "yellowCards": 0.199,
+     "totalShots": 1.535,
+     "shotsOnTarget": 0.42,
+     "totalGoals": 0.146,
+     "goalAssists": 0.163
     },
     {
      "jugador": "Germán Valera",
@@ -871,32 +901,32 @@
      "goalAssists": 0.083
     },
     {
-     "jugador": "Javier Morcillo",
-     "pos": "CM",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 1043,
-     "foulsCommitted": 1.29,
-     "foulsSuffered": 0.836,
-     "yellowCards": 0.347,
-     "totalShots": 0.619,
-     "shotsOnTarget": 0.222,
-     "totalGoals": 0.032,
-     "goalAssists": 0.032
+     "jugador": "Buba Sangaré",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1372,
+     "foulsCommitted": 1.625,
+     "foulsSuffered": 0.784,
+     "yellowCards": 0.223,
+     "totalShots": 0.249,
+     "shotsOnTarget": 0.124,
+     "totalGoals": 0.1,
+     "goalAssists": 0.012
     },
     {
-     "jugador": "Federico Redondo",
-     "pos": "CD-R",
+     "jugador": "Roy Revivo",
+     "pos": "LB",
      "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 983,
-     "foulsCommitted": 1.576,
-     "foulsSuffered": 1.145,
-     "yellowCards": 0.308,
-     "totalShots": 0.621,
-     "shotsOnTarget": 0.22,
-     "totalGoals": 0.07,
-     "goalAssists": 0.015
+     "banda": "L",
+     "minutos_ponderados": 889,
+     "foulsCommitted": 1.058,
+     "foulsSuffered": 1.137,
+     "yellowCards": 0.207,
+     "totalShots": 0.872,
+     "shotsOnTarget": 0.302,
+     "totalGoals": 0.077,
+     "goalAssists": 0.135
     }
    ]
   },
@@ -947,6 +977,20 @@
    ],
    "provocan_faltas": [
     {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 421,
+     "foulsCommitted": 1.34,
+     "foulsSuffered": 1.802,
+     "yellowCards": 0.326,
+     "totalShots": 1.172,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.055,
+     "goalAssists": 0.148
+    },
+    {
      "jugador": "Juan Iglesias",
      "pos": "RB",
      "grupo": "DEF",
@@ -959,23 +1003,23 @@
      "shotsOnTarget": 0.206,
      "totalGoals": 0.028,
      "goalAssists": 0.074
-    },
-    {
-     "jugador": "Felix Correia",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 756,
-     "foulsCommitted": 1.118,
-     "foulsSuffered": 1.45,
-     "yellowCards": 0.205,
-     "totalShots": 2.135,
-     "shotsOnTarget": 0.833,
-     "totalGoals": 0.328,
-     "goalAssists": 0.262
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Giorgi Kochorashvili",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 421,
+     "foulsCommitted": 1.34,
+     "foulsSuffered": 1.802,
+     "yellowCards": 0.326,
+     "totalShots": 1.172,
+     "shotsOnTarget": 0.192,
+     "totalGoals": 0.055,
+     "goalAssists": 0.148
+    },
     {
      "jugador": "Lucien Agoumé",
      "pos": "LM",
@@ -1003,43 +1047,29 @@
      "shotsOnTarget": 0.179,
      "totalGoals": 0.037,
      "goalAssists": 0.009
-    },
-    {
-     "jugador": "Gabriel Suazo",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 2568,
-     "foulsCommitted": 1.453,
-     "foulsSuffered": 0.953,
-     "yellowCards": 0.246,
-     "totalShots": 0.395,
-     "shotsOnTarget": 0.173,
-     "totalGoals": 0.035,
-     "goalAssists": 0.025
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 12.7 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 24% · ≥18: 13%",
-  "- tiros_visitante: media 13.5 · ≥9: 87% · ≥11: 73% · ≥13: 56% · ≥15: 39% · ≥17: 24% · ≥19: 14%",
-  "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 78% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 14%",
-  "- tiros_puerta_visitante: media 4.8 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 51% · ≥6: 35% · ≥7: 21%",
-  "- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 17%",
-  "- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 47% · ≥6: 32% · ≥7: 20%",
-  "- corners_total: media 9.7 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 49% · ≥11: 38% · ≥12: 28%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
+  "- goles_local: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 11.6 · ≥9: 78% · ≥10: 69% · ≥11: 59% · ≥12: 48% · ≥13: 39% · ≥14: 30%",
+  "- tiros_visitante: media 13.7 · ≥9: 87% · ≥11: 74% · ≥13: 57% · ≥15: 40% · ≥17: 25% · ≥19: 15%",
+  "- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 13%",
+  "- tiros_puerta_visitante: media 4.7 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 49% · ≥6: 33% · ≥7: 20%",
+  "- corners_local: media 5.0 · ≥3: 84% · ≥4: 70% · ≥5: 54% · ≥6: 39% · ≥7: 26% · ≥8: 16%",
+  "- corners_visitante: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 31% · ≥7: 19%",
+  "- corners_total: media 9.5 · ≥7: 80% · ≥8: 70% · ≥9: 59% · ≥10: 47% · ≥11: 36% · ≥12: 27%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
   "- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
-  "- faltas_total: media 27.2 · ≥23: 79% · ≥25: 67% · ≥27: 53% · ≥29: 40% · ≥31: 27% · ≥33: 18%",
-  "- posesion_local: media 57.1 · ≥47: 90% · ≥52: 75% · ≥57: 53% · ≥62: 30% · ≥67: 13% · ≥72: 4%",
-  "- ambos_marcan: 55%",
-  "- resultado: 1 34% · X 27% · 2 39%"
+  "- faltas_total: media 27.5 · ≥23: 80% · ≥25: 69% · ≥27: 55% · ≥29: 41% · ≥31: 29% · ≥33: 19%",
+  "- posesion_local: media 57.3 · ≥47: 90% · ≥52: 76% · ≥57: 54% · ≥62: 30% · ≥67: 13% · ≥72: 4%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 24% · X 27% · 2 49%"
  ],
  "sanciones": {
   "Elche": {
@@ -1103,27 +1133,34 @@
     ]
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Ya se sabe quién dirigirá al Elche ante el Sevilla",
+    "fecha": "2026-12-11",
+    "titular": "Elche - Sevilla | Los de García Plaza examinan el 'efecto Contreras': previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "Germán Valera, en la agenda de Atleti y Real Sociedad",
+    "fecha": "2026-12-11",
+    "titular": "La lista de convocados del Sevilla para el partido ante el Elche",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "El Atlético de Madrid mueve ficha en el mercado: “Germán Valera encaja en el perfil que busca Alemany”",
+    "fecha": "2026-12-10",
+    "titular": "La afición no se rinde: “Luchad a lo Elche”",
     "señales": []
    },
    {
-    "fecha": "2026-12-07",
-    "titular": "Estos son los principales candidatos al banquillo del Elche",
+    "fecha": "2026-12-10",
+    "titular": "Germán Valera, entre el Atlético, la Premier y la cláusula que tiene el Elche para él",
     "señales": []
    }
   ],
   "Sevilla": [
+   {
+    "fecha": "2026-12-10",
+    "titular": "Guridi vuelve con el grupo y apura sus opciones para viajar a Elche",
+    "señales": [
+     "regreso"
+    ]
+   },
    {
     "fecha": "2026-12-07",
     "titular": "Luis García Plaza descarta a Guridi por molestias",
@@ -1132,28 +1169,23 @@
     ]
    },
    {
-    "fecha": "2026-12-10",
-    "titular": "Atlético de Madrid y Sevilla se suben al barco del Athletic frente al Real Madrid: \"#StopAcosoArbitralYa\"",
+    "fecha": "2026-12-11",
+    "titular": "Elche - Sevilla | Los de García Plaza examinan el 'efecto Contreras': previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Sevilla pretende hacer dos fichajes en enero",
+    "fecha": "2026-12-11",
+    "titular": "El Sevilla aprueba su sexto ejercicio con pérdidas: 27,4 millones",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Ya se sabe quién dirigirá al Elche ante el Sevilla",
+    "fecha": "2026-12-11",
+    "titular": "La lista de convocados del Sevilla para el partido ante el Elche",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Contreras piensa en el Sevilla sin Dituro y ficha a Xavi Torres",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Sevilla prepara la visita a Elche sin Agoumé, Fofana y Guridi",
+    "fecha": "2026-12-11",
+    "titular": "La racha del Sevilla, primer examen para Contreras",
     "señales": []
    }
   ]
@@ -1168,9 +1200,68 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,2 (medio); tiros por partido 11,2 (bajo); xG por partido 1,13 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 14,1 (medio); xG que concede 1,70 (alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 77 % (medio); fueras de juego que provoca (línea alta) 3,7 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,17 (bajo); tiros a balón parado que concede 1,9 (alto); córners a favor 5,0 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 8,9/13,9, perdiendo 13,4/10,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Sevilla\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 15 % (alto); centros por partido 16,1 (medio); tiros por partido 13,8 (alto); xG por partido 1,47 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,14 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 76 % (medio); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/14,2, empatando 12,5/9,3, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,1, encajados +4,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Elche presiona arriba: el 77 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga. (fuerza 0,78)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 60 % de sus tiros salen de dentro. Contra un rival que se repliega como el Sevilla, le costará sacar ocasiones claras. (fuerza 0,69)\n### Guion\n- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 12,6 · Sevilla 13,3.\n- Marca primero el Elche (45 %): Tendría mucho ganado (el Elche gana 6 de cada 10 veces), pero el Sevilla empata o remonta en el 39 % de los casos. El Sevilla aprieta cuando pierde: un 15 % más de peligro.\n- Marca primero el Sevilla (48 %): Tendría mucho ganado (el Sevilla gana 6 de cada 10 veces), pero el Elche empata o remonta en el 36 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 27 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Elche en campo rival; Tiros del Elche desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,6 · ≥10: 72 % · ≥12: 56 % · ≥14: 39 % | xg_local: 1,20\n- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 27 % | tiros_visitante: media 13,3 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_visitante: 1,45\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,2 (medio); tiros por partido 11,2 (bajo); xG por partido 1,13 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (medio); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 40 % (alto)\n- **Defensa organizada**: tiros que concede 14,1 (medio); xG que concede 1,70 (alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 77 % (medio); fueras de juego que provoca (línea alta) 3,7 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,17 (bajo); tiros a balón parado que concede 1,9 (alto); córners a favor 5,0 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 8,9/13,9, perdiendo 13,4/10,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Sevilla\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 15 % (alto); centros por partido 16,1 (medio); tiros por partido 13,8 (alto); xG por partido 1,47 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 33 % (medio)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,14 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 76 % (medio); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,7 (alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/14,2, empatando 12,5/9,3, perdiendo 14,6/10,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,1, encajados +4,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Elche presiona arriba: el 77 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de lo más bajo de la liga. (fuerza 0,78)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 60 % de sus tiros salen de dentro. Contra un rival que se repliega como el Sevilla, le costará sacar ocasiones claras. (fuerza 0,69)\n### Guion\n- Arranque: posesión esperada de Elche ~58 %; tiros esperados Elche 11,6 · Sevilla 13,7.\n- Marca primero el Elche (36 %): Ni así está hecho: el Sevilla empata o remonta casi la mitad de las veces (50 %). El Sevilla aprieta cuando pierde: un 15 % más de peligro.\n- Marca primero el Sevilla (58 %): Tendría mucho ganado (el Sevilla gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. El Elche aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Elche en campo rival; Tiros del Elche desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Elche: tiros_cabeza_local: media 2,1 · ≥1: 83 % · ≥2: 57 % · ≥3: 34 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,6 · ≥1: 42 % · ≥2: 11 % · ≥3: 2 % | corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 39 % | xg_local: 1,20\n- Sevilla: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 78 % · ≥2: 47 % · ≥3: 23 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 13,7 · ≥11: 71 % · ≥13: 56 % · ≥15: 40 % | xg_visitante: 1,45\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Elche": {
+    "once": [
+     "Matías Dituro",
+     "Buba Sangaré",
+     "Víctor Chust",
+     "Pedro Bigas",
+     "Roy Revivo",
+     "Gonzalo Villar",
+     "Martim Neto",
+     "Marc Aguado",
+     "José Antonio Morente",
+     "Germán Valera",
+     "Fer Niño"
+    ],
+    "banquillo": [
+     "Abiel Osorio",
+     "Federico Redondo",
+     "Grady Diangana",
+     "Ezequiel Ponce",
+     "Ali Houary",
+     "Kevin Lomónaco",
+     "Matia Barzic",
+     "Bambo Diaby",
+     "Josan",
+     "Alejandro Iturbe",
+     "Lucas Cepeda",
+     "Javier Morcillo"
+    ]
+   },
+   "Sevilla": {
+    "once": [
+     "Odisseas Vlachodimos",
+     "Gabriel Suazo",
+     "Enrique Salas",
+     "Juan Iglesias",
+     "Andrés Castrín",
+     "Youssouf Fofana",
+     "Felix Correia",
+     "Lucien Agoumé",
+     "Rubén Vargas",
+     "Giorgi Kochorashvili",
+     "Lucas Stassin"
+    ],
+    "banquillo": [
+     "Julio Díaz",
+     "Fran González",
+     "Peque",
+     "Chidera Ejuke",
+     "Fábio Cardoso",
+     "Arouna Sangante",
+     "Jon Guridi",
+     "Marc Scuri Martí",
+     "Robbie Ure",
+     "Manu Bueno",
+     "Adrián Francisco Pérez Monreal",
+     "Isaac Romero"
+    ]
+   }
+  },
   "registradas": {
    "Elche": [
     {
@@ -1189,7 +1280,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
-     "motivo": "Lesión muscular; unas dos semanas fuera"
+     "motivo": "Lesión muscular; unas dos semanas fuera",
+     "hasta": "2026-12-22"
     }
    ],
    "Sevilla": [
@@ -1200,13 +1292,57 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
-     "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero"
+     "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero",
+     "hasta": "2026-12-31"
     }
    ]
   },
   "prensa": {
-   "Elche": [],
+   "Elche": [
+    {
+     "fecha": "2026-12-11T08:47",
+     "medio": "Mundo Deportivo",
+     "titular": "La lista de convocados del Sevilla para el partido ante el Elche",
+     "enlace": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html"
+    },
+    {
+     "fecha": "2026-12-10T11:33",
+     "medio": "AS",
+     "titular": "Luis García: “Si no pisamos el acelerador a tope, no nos da”",
+     "enlace": "https://as.com/futbol/luis-garcia-si-no-pisamos-el-acelerador-a-tope-no-nos-da-f202612-n/"
+    }
+   ],
    "Sevilla": [
+    {
+     "fecha": "2026-12-11T08:47",
+     "medio": "Mundo Deportivo",
+     "titular": "La lista de convocados del Sevilla para el partido ante el Elche",
+     "enlace": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html"
+    },
+    {
+     "fecha": "2026-12-10T17:35",
+     "medio": "AS",
+     "titular": "Bálsamo en Nervión: Del Nido padre ni se presenta en la Junta",
+     "enlace": "https://as.com/futbol/balsamo-en-nervion-del-nido-padre-ni-se-presenta-en-la-junta-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-10T12:48",
+     "medio": "Marca",
+     "titular": "Luis García Plaza: \"Tenemos que ser nosotros más que nunca\"",
+     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/10/luis-garcia-plaza-nosotros-nunca.html"
+    },
+    {
+     "fecha": "2026-12-10T11:33",
+     "medio": "AS",
+     "titular": "Luis García: “Si no pisamos el acelerador a tope, no nos da”",
+     "enlace": "https://as.com/futbol/luis-garcia-si-no-pisamos-el-acelerador-a-tope-no-nos-da-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-10T11:30",
+     "medio": "Marca",
+     "titular": "Guridi vuelve con el grupo y apura sus opciones para viajar a Elche",
+     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/10/guridi-vuelve-grupo-apura-opciones-viajar-elche.html"
+    },
     {
      "fecha": "2026-12-09T23:43",
      "medio": "AS",
@@ -1224,36 +1360,6 @@
      "medio": "Marca",
      "titular": "Miguel Sierra ya prueba con el grupo",
      "enlace": "https://www.marca.com/futbol/sevilla/2026/12/08/miguel-sierra-prueba-grupo.html"
-    },
-    {
-     "fecha": "2026-12-08T12:24",
-     "medio": "AS",
-     "titular": "Miguel Sierra, ‘fichajazo’ de invierno",
-     "enlace": "https://as.com/futbol/primera/miguel-sierra-fichajazo-de-invierno-f202612-n/"
-    },
-    {
-     "fecha": "2026-12-08T12:12",
-     "medio": "Marca",
-     "titular": "ADN Sevilla FC",
-     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/08/adn-sevilla-fc.html"
-    },
-    {
-     "fecha": "2026-12-08T10:05",
-     "medio": "Mundo Deportivo",
-     "titular": "​El Como de Cesc llega a Sevilla entre bajas y con el pase directo a octavos en juego",
-     "enlace": "https://www.mundodeportivo.com/futbol/betis/20261208/1004260503/cesc-llega-sevilla-bajas-pase-directo-octavos-juego.html"
-    },
-    {
-     "fecha": "2026-12-07T21:59",
-     "medio": "Mundo Deportivo",
-     "titular": "El Sevilla no tiene piedad con un Málaga sin pulso",
-     "enlace": "https://www.mundodeportivo.com/futbol/sevilla/20261207/1004260382/sevilla-no-piedad-malaga-pulso.html"
-    },
-    {
-     "fecha": "2026-12-07T20:11",
-     "medio": "Marca",
-     "titular": "Luis García Plaza descarta a Guridi por molestias",
-     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/07/luis-garcia-plaza-descarta-guridi-molestias.html"
     }
    ]
   }
