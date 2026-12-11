@@ -242,8 +242,10 @@ def _q_jornadas() -> list[dict]:
         if not path.exists():
             continue
         with sqlite3.connect(path) as con:
-            q = pd.read_sql("SELECT p.match_id, p.kind, p.outcome, p.value, p.created_at, m.home, m.away, m.date FROM predictions p "
-                            "JOIN matches m ON m.match_id = p.match_id WHERE p.model='blend' AND p.market='1X2' AND m.date >= '2026-08-01'", con)
+            # solo lo que se dijo antes del partido: nada de las pruebas internas (kind='backtest'), que nunca se publicaron
+            q = pd.read_sql("SELECT p.match_id, p.kind, p.outcome, p.value, p.created_at, m.home, m.away, m.date, m.time FROM predictions p "
+                            "JOIN matches m ON m.match_id = p.match_id WHERE p.model='blend' AND p.market='1X2' AND p.kind='live' "
+                            "AND m.date >= '2026-08-01'", con)
         if q.empty:
             continue
         q["liga"] = liga
@@ -251,6 +253,9 @@ def _q_jornadas() -> list[dict]:
     PP = pd.concat(P, ignore_index=True) if P else pd.DataFrame()
     if not PP.empty:
         PP["date"] = pd.to_datetime(PP.date)
+        ko_ = PP.date + pd.to_timedelta(PP.time.fillna("12:00").astype(str).str.slice(0, 5) + ":00", errors="coerce").fillna(pd.Timedelta(hours=12))
+        PP = PP[pd.to_datetime(PP.created_at, utc=True, errors="coerce").dt.tz_localize(None) < ko_].copy()
+    if not PP.empty:
         PP["rank"] = (PP.kind == "live").astype(int)
         PP = PP.sort_values(["rank", "created_at"]).groupby(["match_id", "outcome"]).tail(1)
         W = PP.pivot_table(index=["match_id", "home", "away", "date"], columns="outcome", values="value", aggfunc="last").reset_index()
@@ -356,14 +361,16 @@ def _q_jornadas() -> list[dict]:
         j = off.get(d)
         bk = d if d in boards else next((k for k in boards if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
         B = boards.get(bk)
+        # jornada ya jugada sin tablero guardado antes: no hubo pronóstico nuestro y no se calcula ahora (no se inventa)
+        sin_previa = B is None and pd.Timestamp(d).normalize() < pd.Timestamp.today().normalize()
         rows = []
         src = j["partidos"] if j else [{"n": r["n"], "local": r["local"], "visitante": r["visitante"], "goles": None, "final": False} for r in B["partidos"]]
         for x in src:
             br = next((r for r in (B or {}).get("partidos", []) if r["local"] == x["local"] and r["visitante"] == x["visitante"]), None)
             pr = (br or {}).get("p")
-            if not pr:
+            if not pr and not sin_previa:
                 pr = find(x["local"], x["visitante"], d)
-            if not pr and x["n"] <= 15:   # Copa u otro partido fuera de la Liga
+            if not pr and not sin_previa and x["n"] <= 15:   # Copa u otro partido fuera de la Liga
                 try:
                     pr = quiniela.copa_prob(x["local"], x["visitante"], d, quiniela.noche_europea(src))["p"]
                 except Exception:
