@@ -196,6 +196,27 @@
    "estado": "adoptado",
    "nota": "Once probable con cada partido ×0,6 más un 10 % de lo habitual, ×0,35 a quien no jugó el último partido y portero aparte. 2026-27: titulares acertados 7,47 → 7,90 (Primera) y 7,16 → 8,24 (Segunda); portero 92 % y 89 %.",
    "probado": "2026-12-10"
+  },
+  "modelo|calibracion-reciente": {
+   "primera_vez": "2026-12-11",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Calibración con pesos λ^edad por temporada: Primera −0,019 % y −0,002 % de log-loss (λ 0,85 y 0,7), 2026-27 −0,03/−0,05 %; en Segunda la mejora de 2026-27 (−2,6 %) es de los fueras de juego. Umbral 0,1 % en las cuatro celdas",
+   "probado": "2026-12-11"
+  },
+  "modelo|calibrador-fj-segunda": {
+   "primera_vez": "2026-12-11",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Calibrador de fueras de juego de Segunda sin las filas predichas con los ceros de ESPN: 0,5800 de log-loss frente a 0,5752 el de hoy (aplastado, pendiente 0,3) y 0,5793 sin calibrar, en 2026-27",
+   "probado": "2026-12-11"
+  },
+  "modelo|dispersion-fuera-de-muestra": {
+   "primera_vez": "2026-12-11",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "α de los recuentos fuera de muestra: en crudo mejora fueras de juego, paradas y córners del local (+0,3 a +1,2 % de log-verosimilitud), pero con el calibrador de cada mercado queda entre −0,15 y +0,08 %: la calibración ya lo recoge",
+   "probado": "2026-12-11"
   }
  },
  "semanas": [
