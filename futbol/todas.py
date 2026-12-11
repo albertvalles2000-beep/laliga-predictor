@@ -195,7 +195,7 @@ def competiciones(team: str) -> list[dict]:
                 estado, detalle = f"Ida de {r}", f"{marc} ante {ult.rival}"
             elif g == "yo":
                 sig = SIGUIENTE.get(r, "")
-                estado = "Campeón" if r == "final" else (f"Sigue: a {sig}" if sig else "Sigue vivo")
+                estado = "Campeón" if r == "final" else (f"Pasa a {sig}" if sig else "Sigue vivo")
                 detalle, ok = f"Pasó la {r} ante {ult.rival} ({marc})" if r and not r.startswith("la ") else f"Ganó a {ult.rival} ({marc})", True
             elif g == "rival":
                 estado = "Subcampeón" if r == "final" else "Eliminado"

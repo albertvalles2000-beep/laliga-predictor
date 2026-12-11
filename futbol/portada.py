@@ -317,11 +317,12 @@ def build() -> str:
             press.append(x)
             if len(press) == 4:
                 break
-        vistos_t = {x["title"] for x in press}
+        _k = lambda t: re.sub(r"^\s*\d{1,2}\s*-\s*\d{1,2}\s*[:.,]\s*", "", t).strip().lower()   # «2-0: …» y «…» son la misma
+        vistos_t = {_k(x["title"]) for x in press}
         mas = []
         for x in cand:
-            if x["title"] not in vistos_t:
-                vistos_t.add(x["title"])
+            if _k(x["title"]) not in vistos_t:
+                vistos_t.add(_k(x["title"]))
                 mas.append(x)
             if len(mas) == 20:
                 break

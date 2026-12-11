@@ -211,7 +211,7 @@ def tslug(team: str) -> str:
 
 
 def img(team: str, size: int = 24, cls: str = "cr") -> str:
-    src = load().get(team)
+    src = load().get(team) or load_fuera().get(team) or load_fuera().get(_ALIAS.get(team, ""))   # los de fuera: Quiniela europea
     if not src:   # equipos modestos sin escudo en las fuentes: escudo genérico con iniciales
         words = [w for w in re.sub(r"^(CD|CF|UD|SD|RC|CD\.)\s+", "", team).split() if w[0].isalpha()]
         ini = "".join(w[0] for w in words[:2]).upper() or team[:2].upper()

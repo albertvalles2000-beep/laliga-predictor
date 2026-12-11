@@ -502,9 +502,9 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
     A["pct"] = 100 * A.sv / (A.sv + A.gc)
     A = A.sort_values(["pct", "m"], ascending=[False, False])
     pid0, t = next(A.iterrows())
-    top = (f"<div class='top'>{_cr(t.team, 46, True)}<div><small>El que más para</small><b>{_jug(pid0, t.player)}</b>"
+    top = (f"<div class='top'>{_cr(t.team, 46, True)}<div><small>El de mejor porcentaje de paradas</small><b>{_jug(pid0, t.player)}</b>"
            f"<span>{_eq(t.team)} · {_mil(t.m)} minutos en {_pl(int(t.pj), 'partido', 'partidos')}</span>"
-           f"<div class='cf'><div><small>Paradas</small><b>{_coma(t.pct)} %</b></div><div><small>Encajados</small><b>{int(t.gc)}</b></div>"
+           f"<div class='cf'><div><small>% de paradas</small><b>{_coma(t.pct)} %</b></div><div><small>Encajados</small><b>{int(t.gc)}</b></div>"
            f"<div><small>A cero</small><b>{int(t.cero)}</b></div></div></div></div>")
     resto = "".join(f"<div><span class='n'>{i}</span>{_cr(x.team, 22, True)}<span class='nm'>{_jug(pid, x.player)}</span><em>{_coma(x.pct)} %</em></div>"
                     for i, (pid, x) in enumerate(list(A.iloc[1:5].iterrows()), 2))
@@ -1049,7 +1049,7 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro-list { display: grid; gap: 4px; }
 .tx-muro-list > div { display: grid; grid-template-columns: 22px 22px minmax(0,1fr) 64px; gap: 8px; align-items: center; padding: 6px 8px; background: #f1f4f7; font: 500 13px var(--display); }
 .tx-muro-list .n { font: 400 16px var(--titular); color: #12263a; text-align: center; }
-.tx-muro-list .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-muro-list .nm { min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tx-muro-list em { font-style: normal; font-weight: 700; text-align: right; }
 
 /* 49 · los rematadores */
