@@ -429,6 +429,64 @@ def build() -> str:
         f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
         for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
 
+    # ---------- la jornada en historias (aprobada el 11/12/2026, boceto 3): las líneas del resumen, una pantalla cada una ----------
+    def historias(lg, P, J, equipos):
+        import sqlite3
+        from . import jornada_resumen as JR
+        from . import nombres as N
+        md = int(J["jornada"])
+        dbp = config.ROOT / "data" / ("segunda/futbol.db" if lg == "2" else "futbol.db")
+        with sqlite3.connect(dbp) as con:
+            m = pd.read_sql("SELECT match_id, season, matchday, date, home, away, fthg, ftag, played FROM matches", con)
+        m["date"], m["played"] = pd.to_datetime(m.date), m.played.fillna(0).astype(bool)
+        antes, despues = JR.tabla_jornada(m, md)
+        lider = next((t for t, v in despues.items() if v[0] == 1), "")
+        S = []
+        js = (P.get("jstats") or {}).get(str(md))
+        if js and js[0]:
+            n_, g_, L_, E_, V_ = js
+            S.append((f"{LG[lg][0]} · Jornada {md}", "Así fue la jornada",
+                      f"<div class='hj-n'><span><b>{g_}</b>goles</span><span><b>{n_}</b>partidos</span></div>"
+                      f"<div class='fe-st-row'><span>Gana el local</span><b>{L_}</b></div><div class='fe-st-row'><span>Empate</span><b>{E_}</b></div>"
+                      f"<div class='fe-st-row'><span>Gana el visitante</span><b>{V_}</b></div>"
+                      f"<p class='fe-st-n'>Toca a la derecha para seguir y a la izquierda para volver.</p>"))
+        lk = lambda tm, s: f"<a class='fe-st-a' href='{e(_url(lg, crests.tslug(tm)))}' target='_top' aria-label='{e(tm)}'>{crests.img(tm, s)}</a>"
+        for i, l in enumerate(J["lineas"], 1):
+            pt = JR.partido_de(l, equipos, md)
+            tag = JR.historia_tag(l, pt, lider)
+            if pt:
+                h, a_, gh, ga = pt[:4]
+                tit = (f"{N.el(h, True)} gana {N.al(a_)}" if gh > ga else f"{N.el(a_, True)} gana {N.al(h)}" if ga > gh
+                       else f"{N.el(h, True)} y {N.el(a_)} empatan")
+                cuerpo = (f"<div class='hj-res'><div>{lk(h, 84)}<b>{e(N.corto(h))}</b></div><em>{gh}<i>-</i>{ga}</em>"
+                          f"<div>{lk(a_, 84)}<b>{e(N.corto(a_))}</b></div></div>")
+            else:
+                nom = JR.equipos_en(l, equipos)[:3]
+                tit = tag if tag != "La jornada" else f"Historia {i}"
+                cuerpo = f"<div class='hj-cr'>{''.join(lk(x, 48) for x in nom)}</div>{JR.dato_html(l, marcador=False)}"
+            S.append((tag, tit, cuerpo + f"<p>{e(l)}</p>"))
+        mov = sorted(((antes[x][0] - v[0], x, v) for x, v in despues.items() if x in antes and antes[x][0] != v[0]),
+                     key=lambda z: (-abs(z[0]), z[2][0]))[:6]
+        if mov:
+            filas = "".join(f"<li>{crests.img(x, 30)}<b>{e(N.corto(x))}</b><span class='{'up' if d > 0 else 'dn'}'>{'▲' if d > 0 else '▼'} {abs(d)}</span>"
+                            f"<em>{v[0]}.º</em></li>" for d, x, v in sorted(mov, key=lambda z: z[2][0]))
+            S.append(("La tabla se mueve", "Quién sube y quién baja", f"<ul class='hj-mov'>{filas}</ul>"
+                      f"<p class='fe-st-n'>Puestos que gana o pierde cada uno con la jornada.</p>"))
+        if len(S) < 3:
+            return ""
+        S[-1] = (S[-1][0], S[-1][1], S[-1][2] + f"<a class='fe-st-a hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>")
+        uid = f"hj-{lg}"
+        cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{c}</div>" for a, b, c in S)
+        return (f"<button type='button' class='fe-st-btn hj-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
+                "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
+                "La jornada en historias</button>"
+                f"<div class='fe-st-ov' id='{uid}' hidden role='dialog' aria-modal='true' aria-label='La jornada {md} de {LG[lg][0]} en historias'>"
+                f"<div class='fe-st-ph'><div class='fe-st-bar'>{'<i><u></u></i>' * len(S)}</div>"
+                f"<button type='button' class='fe-st-x' aria-label='Cerrar las historias'>×</button>{cards}"
+                "<div class='fe-st-tap'><button type='button' aria-label='Anterior'></button><button type='button' aria-label='Siguiente'></button></div></div>"
+                "<button type='button' class='fe-st-fl' data-d='-1' aria-label='Historia anterior'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>"
+                "<button type='button' class='fe-st-fl' data-d='1' aria-label='Historia siguiente'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></div>")
+
     # ---------- así fue la jornada: el último resumen guardado de cada liga (jornada_resumen.py), en cinco tarjetas ----------
     def cinco(lg, P):
         d = config.ROOT / "data" / ("segunda/jornadas" if lg == "2" else "jornadas")
@@ -448,8 +506,13 @@ def build() -> str:
         tarjetas = jornada_resumen.tarjetas_html(J["lineas"], equipos, lambda t: img(t, 34, lg), e)
         # la jornada en cifras: goles y cómo se repartieron los resultados
         cif = jornada_resumen.cifras_html((P.get("jstats") or {}).get(str(int(J["jornada"]))))
+        try:
+            hist = historias(lg, P, J, equipos)
+        except Exception as ex:   # las historias no pueden tumbar la Portada
+            print(f"[aviso] historias de la jornada ({lg}): {ex}")
+            hist = ""
         return (f"<article class='j5' data-lg='{lg}' style='--c:{LG[lg][1]}'><header><div class='j5-tt'><b>{LG[lg][0]}</b><span>Jornada {int(J['jornada'])}</span></div>{cif}</header>"
-                f"<div class='j5-s' tabindex='0'>{tarjetas}</div>"
+                f"{hist}<div class='j5-s' tabindex='0'>{tarjetas}</div>"
                 f"<a class='j5-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a></article>")
     cinco_html = cinco("1", P1) + cinco("2", P2)
 
@@ -590,12 +653,14 @@ def build() -> str:
     tk_items = "".join(tk(x) for x in done[:18])
     ticker = (f"<div class='tick' role='region' aria-label='Últimos resultados'><span class='tk-k'>Resultados</span>"
               f"<div class='tk-v'><div class='tk-r'>{tk_items}<span class='tk-dup' aria-hidden='true'>{tk_items}</span></div></div></div>") if tk_items else ""
+    from . import fichas_extra as _fxh   # el visor de las historias (el mismo de la previa)
     page = f"""<meta charset="utf-8"><title>El Laboratorio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 {PCSS}
+{_fxh.hist_css()}{HJ_CSS}
 </style>
 {appbar_html("h")}
 {full}
@@ -634,7 +699,7 @@ def build() -> str:
   {site_footer("Fuentes: ESPN (resultados, calendario, clasificaciones, goleadores, escudos y logotipos), football-data.co.uk, "
                "combinacionganadora.com (quiniela) y las noticias de Marca, AS, Mundo Deportivo, Relevo y ESPN.")}
 </div>
-{RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}"""
+{RELDATE_JS}{CRL_JS}{REL_JS}{PT_JS}{_fxh.hist_js()}"""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
     from . import fotos
@@ -800,6 +865,33 @@ PIZARRA = ("<svg class='pf-pz' viewBox='0 0 1050 680' preserveAspectRatio='xMidY
            "<g class='pz-t' fill='#f0b23e'><circle cx='930' cy='330' r='16'/><circle cx='900' cy='250' r='8'/><circle cx='945' cy='395' r='11'/>"
            "<circle cx='855' cy='360' r='6'/><circle cx='890' cy='440' r='7'/><circle cx='965' cy='300' r='9'/></g>"
            "<circle class='pz-b' cx='330' cy='500' r='7' fill='#fff'/></svg>")
+
+# «La jornada en historias» (aprobada el 11/12/2026): el botón en «Así fue la jornada» y lo de dentro de cada pantalla
+HJ_CSS = """
+.j5 > .hj-btn { margin: 14px 18px 4px; }
+.fe-st-ov[id^="hj-"] .fe-st-s { justify-content: center; }
+.fe-st-ov[id^="hj-"] .hj-res { margin: 18px 0 26px; }
+.hj-n { display: flex; gap: 30px; margin: 4px 0 18px; }
+.hj-n span { display: grid; gap: 4px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; }
+.hj-n b { font: 400 64px/1 var(--titular, var(--display)); color: #fff; letter-spacing: 0; }
+.hj-res { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; text-align: center; margin: 6px 0 18px; }
+.hj-res > div { display: grid; justify-items: center; gap: 8px; min-width: 0; }
+.hj-res b { font: 600 14px var(--display); color: #fff; overflow-wrap: anywhere; }
+.hj-res em { font: 400 76px/1 var(--titular, var(--display)); font-style: normal; color: #fff; white-space: nowrap; }
+.hj-res em i { color: #f0b23e; font-style: normal; margin: 0 6px; }
+.hj-cr { display: flex; gap: 10px; margin: 6px 0 12px; }
+.fe-st-s .j5k-d { display: block; font: 400 56px/1 var(--titular, var(--display)); color: #fff; margin: 0 0 10px; }
+.fe-st-s .j5k-d small { font: 700 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; margin-left: 8px; }
+.fe-st-s p { text-align: justify; }
+.hj-mov { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hj-mov li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 46px; gap: 10px; align-items: center; background: rgba(255,255,255,.07); padding: 8px 10px; }
+.hj-mov b { font: 600 14.5px var(--display); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hj-mov em { font: 400 20px var(--titular, var(--display)); font-style: normal; color: #fff; text-align: right; }
+.hj-mov .up { color: #8fe0b0; font: 700 13px var(--display); } .hj-mov .dn { color: #ffb4a3; font: 700 13px var(--display); }
+a.fe-st-a.hj-go { align-self: flex-start; margin-top: 18px; background: #f0b23e; color: #12263a; font: 700 13px var(--display); letter-spacing: .08em;
+  text-transform: uppercase; padding: 10px 14px; border-radius: 0; }
+a.fe-st-a.hj-go:hover { background: #ffc85a; box-shadow: none; }
+"""
 
 PCSS = """
 .dd { position: relative; overflow: hidden; isolation: isolate; margin: 0 0 18px; padding: 18px 22px 20px; background: var(--navy, #12263a); color: #fff;

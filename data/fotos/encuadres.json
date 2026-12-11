@@ -36,9 +36,9 @@
    "3": "barcelona--2.jpg"
   },
   "burgos": {
-   "1": "burgos--2.jpg",
-   "2": "burgos--2.jpg",
-   "3": "burgos--2.jpg"
+   "1": "burgos--4.jpg",
+   "2": "burgos--4.jpg",
+   "3": "burgos--4.jpg"
   },
   "cadiz": {
    "1": "",
@@ -47,7 +47,7 @@
   },
   "castellon": {
    "1": "castellon.jpg",
-   "2": "castellon--2.jpg",
+   "2": "castellon.jpg",
    "3": "castellon.jpg"
   },
   "celta-de-vigo": {
@@ -116,7 +116,7 @@
    "3": "las-palmas--2.jpg"
   },
   "leganes": {
-   "1": "leganes--2.jpg",
+   "1": "leganes--4.jpg",
    "2": "leganes--3.jpg",
    "3": "leganes.jpg"
   },
@@ -799,6 +799,18 @@
    "y": 0.5,
    "w": 1600,
    "h": 1025
+  },
+  "burgos--4.jpg": {
+   "x": 0.55,
+   "y": 0.58,
+   "w": 1280,
+   "h": 960
+  },
+  "leganes--4.jpg": {
+   "x": 0.55,
+   "y": 0.55,
+   "w": 1280,
+   "h": 960
   }
  }
 }

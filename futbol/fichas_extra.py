@@ -319,8 +319,8 @@ def ritmo_html(r) -> str:
         g += f"<text x='{X(m):.1f}' y='{H - 8}' text-anchor='middle'>{m}'</text>"
     g += (f"<line class='ax' x1='{X(45):.1f}' x2='{X(45):.1f}' y1='{Y(top):.1f}' y2='{Y(0):.1f}' stroke-dasharray='3 3'/>"
           f"<text x='{X(45) + 4:.1f}' y='{Y(top) + 10:.1f}'>DESCANSO</text>")
-    g += (f"<g clip-path='url(#fe-rtc{uid})'><path d='{serie('home')}' fill='none' stroke='var(--home, #2563b8)' stroke-width='3'/>"
-          f"<path d='{serie('away')}' fill='none' stroke='var(--away, #7c3aed)' stroke-width='3'/></g>")
+    g += (f"<g clip-path='url(#fe-rtc{uid})'><path d='{serie('home')}' fill='none' stroke='var(--ch, var(--home, #2563b8))' stroke-width='3'/>"
+          f"<path d='{serie('away')}' fill='none' stroke='var(--ca, var(--away, #7c3aed))' stroke-width='3'/></g>")
     # quién marcó cada gol: el tiro que acabó en gol de ese equipo en ese minuto (en propia puerta no hay tiro)
     gt = sh[sh.resultado == "gol"].copy()
     usados, goles = set(), []
@@ -344,8 +344,8 @@ def ritmo_html(r) -> str:
           f"<a href='#{crests.tslug(r.away)}'><b>{e(N.corto(r.away))}</b>{crests.img(r.away, 46)}</a></div>")
     return (f"<div class='fe-rt fe-v' data-g='{json.dumps(goles)}' data-f='{int(fh)}-{int(fa)}' data-x0='34' data-xw='{(W - 50) / 96:.4f}'>{sc}"
             f"<svg viewBox='0 0 {W} {H}' role='img' aria-label='Tiros acumulados minuto a minuto: {nh} {e(N.del_(r.home))} y {na} {e(N.del_(r.away))}'>{g}</svg>"
-            f"<div class='fe-k fe-rt-k'><span><i style='background:var(--home, #2563b8)'></i>{e(r.home)}</span>"
-            f"<span><i style='background:var(--away, #7c3aed)'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
+            f"<div class='fe-k fe-rt-k'><span><i style='background:var(--ch, var(--home, #2563b8))'></i>{e(r.home)}</span>"
+            f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
             f"<button type='button' class='fe-btn fe-rt-p'>▶ Reproducir</button></div>"
             "<p class='note'>Tiros de cada equipo según la narración, sumados minuto a minuto. El añadido de cada parte cuenta en el 45 y en el 90.</p></div>")
 
@@ -502,6 +502,23 @@ def historias_partes(r, hour: str = "") -> tuple[str, str]:
         return "", ""
     i = h.find("<div class='fe-st-ov'")
     return (h[:i], h[i:]) if i > 0 else ("", "")
+
+
+def hist_css() -> str:
+    """El CSS de las historias (la capa, las barras, las flechas), suelto: lo usa también la Portada."""
+    i, j = CSS.find("/* 46 · la previa en historias */"), CSS.find("/* 32 · cómo marca")
+    return CSS[i:j] if 0 <= i < j else ""
+
+
+def hist_js() -> str:
+    """El JS que abre las historias con su botón, suelto para la Portada."""
+    i = JS.find("  // ---------- 46 · la previa en historias")
+    k = JS.find("closest('.fe-st-btn'); if (b) historias(b); });", i)
+    if i < 0 or k < 0:
+        return ""
+    k += len("closest('.fe-st-btn'); if (b) historias(b); });")
+    return ("<script>(function () {\n  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;\n"
+            + JS[i:k] + "\n})();</script>")
 
 
 def previa_extra_html(r, hour: str = "") -> str:

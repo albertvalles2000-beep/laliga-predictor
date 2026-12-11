@@ -32,7 +32,9 @@ Después **mira las capturas** (Read de los .png) con esta lista:
       `--away` #7c3aed, empate `--draw` #6b7783 (texto blanco legible encima), «la recomendada» #2563b8 y «con más
       cuota» #7c3aed, y la paleta `CAT` de `futbol/report.py` para varias series en orden fijo. El verde, el ámbar y el
       rojo (`--good`, `--warn`, `--bad`) son de estado (mejor, aviso, peor) y no se usan para series. Un color nuevo
-      se valida antes de usarlo; nunca colores de club para distinguir series (dos equipos de blanco salen iguales).
+      se valida antes de usarlo; nunca colores de club para distinguir series (dos equipos de blanco salen iguales), salvo
+      en las barras de comparar dos equipos («El partido en cifras», «El contexto», «En casa y fuera», aprobado el 11/12/2026):
+      ahí van el color de cada club (`colores_partido` en `futbol/report.py`) y, si se parecen, el visitante pasa a gris.
 - [ ] Las líneas llevan el nombre de cada serie al final y, al pasar el ratón, los valores (`line_svg`).
 - [ ] Ningún bloque dice «pendiente» o está vacío sin explicar por qué.
 
