@@ -360,7 +360,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
             pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
             cls, txt = f"tz r{k}", f"{int(gf_)}-{int(ga_)}"
-            tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra el' if home else 'en el campo del'} {riv} ({pd.Timestamp(r.date):%d/%m})"
+            tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra ' + N.el(riv) if home else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})"
         else:
             hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
             cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
@@ -538,16 +538,17 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
     img = (f"<figure class='en-f'><img src='{cara}' alt='{e(nom)}' width='96' height='96'>"
            + (f"<figcaption>{e(fc)}</figcaption>" if fc else "") + "</figure>") if cara else crests.img(team, 72)
     datos = []
+    from .jugadores import lugar as _lugar, lista_es as _lista
     if b.get("nac"):
         tn = pd.Timestamp(b["nac"])
-        lugar = f" en {e(b['lugar'])}" if b.get("lugar") else ""
+        lugar = f" en {e(_lugar(b['lugar']))}" if _lugar(b.get("lugar")) else ""
         if (tn.month, tn.day) == (1, 1):   # solo el año (Wikidata lo guarda como 1 de enero): ni día ni edad exacta
             datos.append(f"Nació{lugar} en {tn.year}")
         else:
-            edad = int((today - tn).days // 365.2425)
+            edad = today.year - tn.year - ((today.month, today.day) < (tn.month, tn.day))   # el día del cumpleaños ya cuenta
             datos.append(f"Nació el {_fecha_larga(b['nac'])}{lugar} · {edad} años")
     if b.get("paises"):
-        datos.append(" y ".join(e(x) for x in b["paises"][:2]))
+        datos.append(e(_lista(b["paises"][:2])))
     desde, prec = _llegada(team, f["entrenador"], f.get("desde"))
     cuando = ("" if desde is None else f" desde el {_fecha_larga(str(desde.date()))}" if prec == "dia"
               else f" desde {MESES[desde.month - 1]} de {desde.year}" if prec == "mes" else f" desde {desde.year}")
@@ -567,13 +568,26 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
         dentro = m[(m.date >= desde) & (m.date <= hi)] if prec != "dia" else m.iloc[:0]
         ini_t = m[m.season == m.season.max()].date.min() if len(m) else None
         if not len(dentro):                      # el día exacto, o un mes o un año en el que el equipo no jugó
-            antes = m[m.date < desde]
             m = m[m.date > hi]
-            titulo = f"Con {N.el(team)}" + (" desde que llegó" if len(antes) else "")
-            nota = "" if len(antes) or not len(m) else f"Sus partidos de liga desde la temporada {m.season.iloc[0]} (lo que hay en nuestras fuentes)."
+            # ¿están todos sus partidos? El primero tiene que llegar poco después de su llegada (un verano como mucho) y sin
+            # huecos de más de una temporada en medio: si no, el equipo jugó en otra categoría (o antes de nuestros datos) y lo
+            # que hay no es «desde que llegó» (Racing desde 2022, Sabadell desde 2025, Mallorca sí: llegó en junio y juega desde agosto)
+            hueco = m.date.diff().dt.days.fillna(0)
+            corte = hueco[hueco > 150].index
+            if len(m) and (m.date.iloc[0] - desde).days <= 100 and not len(corte):
+                titulo, nota = f"Con {N.el(team)} desde que llegó", ""
+            elif len(m):
+                if len(corte):
+                    m = m.iloc[list(m.index).index(corte[-1]):]
+                liga = "Segunda" if config.SEGUNDA else "Primera"
+                cu = (f"el {desde.day} de {MESES[desde.month - 1]} de {desde.year}" if prec == "dia"
+                      else f"en {MESES[desde.month - 1]} de {desde.year}" if prec == "mes" else f"en {desde.year}")
+                titulo = f"Con {N.el(team)} " + ("esta temporada" if ini_t is not None and m.date.iloc[0] >= ini_t else f"en {liga}")
+                nota = f"Llegó {cu}; aquí solo cuentan sus partidos de liga en {liga}."
         elif ini_t is not None and hi < ini_t:   # llegó antes de que empezara esta temporada: solo esta
             m = m[m.date >= ini_t]
-            titulo, nota = f"Con {N.el(team)} esta temporada", ""
+            cu = f"en {MESES[desde.month - 1]} de {desde.year}" if prec == "mes" else f"en {desde.year}"
+            titulo, nota = f"Con {N.el(team)} esta temporada", f"Llegó {cu}; sin el día exacto, aquí solo cuentan sus partidos de esta temporada."
     if titulo is None:
         m = m.iloc[:0]
     if len(m):

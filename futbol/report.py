@@ -4577,7 +4577,7 @@ def _form_chips(team: str, before, side: str = "a") -> tuple[str, dict]:
         gf, ga = (int(r.fthg), int(r.ftag)) if casa else (int(r.ftag), int(r.fthg))
         x = "G" if gf > ga else ("E" if gf == ga else "P")
         verb = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[x]
-        tit = f"{verb} {gf}-{ga} {'contra el' if casa else 'en el campo del'} {r.away if casa else r.home} ({r.date:%d/%m})"
+        tit = f"{verb} {gf}-{ga} {'contra ' + nombres.el(r.away) if casa else 'en el campo ' + nombres.del_(r.home)} ({r.date:%d/%m})"
         # solo el color: la letra iba dentro y se escondía con CSS; ahora va en el título y en la etiqueta (10/12/2026)
         out.append(f"<i class='f{x}{' ult' if i == len(g) - 1 else ''}' role='img' title='{e(tit)}' aria-label='{e(tit)}'></i>")
     chips = "".join(out[::-1] if side == "h" else out)   # el más reciente, junto al escudo

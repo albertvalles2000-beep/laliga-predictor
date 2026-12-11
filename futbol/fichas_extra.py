@@ -186,7 +186,7 @@ def mapa_tiros_html(team: str, season: str) -> str:
     nota = "Cada punto es un tiro de la narración jugada a jugada de esta temporada. Pasa el ratón por un gol, o tócalo, y sale quién lo marcó y cómo."
     if fuera_campo:
         nota += f" {'El tiro' if fuera_campo == 1 else f'Los {fuera_campo} tiros'} desde su propio campo no {'se dibuja' if fuera_campo == 1 else 'se dibujan'}."
-    return (f"<div class='fe-mt'><div class='fe-mt-s'><span><b>{_mil(tot)}</b>tiros</span><span><b>{gol}</b>goles</span>"
+    return (f"<div class='fe-mt'><div class='fe-mt-s'><span><b>{_mil(tot)}</b>{'tiro' if tot == 1 else 'tiros'}</span><span><b>{gol}</b>{'gol' if gol == 1 else 'goles'}</span>"
             f"<span><b>{gol + int(res.get('puerta', 0))}</b>entre los palos</span><span><b>{round(100 * gol / tot)} %</b>acaban en gol</span></div>"
             f"<svg class='fe-v' viewBox='0 0 100 60' role='img' aria-label='Mapa de los {tot} tiros: {gol} goles'>{_campo()}{dots}</svg>"
             "<div class='fe-mt-k'><span><i style='background:#f0b23e'></i>Gol</span><span><i style='background:#fff;box-shadow:0 0 0 1px #9aa'></i>A puerta</span>"
@@ -931,8 +931,8 @@ JS = r"""<script>
       return `<circle class="d-${k}" style="--i:${Math.round(60 * i / n)}" cx="${t[1]}" cy="${((100 - t[0]) * 1.2).toFixed(1)}" r="${EST[k]}"${k === 'g' && t[3] ? ` data-g="${esc(t[3])}"` : ''}/>`; }).join('');
     const tot = T.length, gol = T.filter(t => t[2] === 'g').length, pal = gol + T.filter(t => t[2] === 'p').length, lejos = T.length - D.length;
     return `<section class="axc"><header class="axc-h"><h3>Mapa de tiros</h3></header><div class="fe-mt">
-      <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>acaban en gol</span></div>
-      <svg class="fe-v" viewBox="0 0 100 60" role="img" aria-label="Mapa de sus ${tot} tiros: ${gol} goles">${campo}${dots}</svg>
+      <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>${tot === 1 ? 'acaba' : 'acaban'} en gol</span></div>
+      <svg class="fe-v" viewBox="0 0 100 60" role="img" aria-label="Mapa de sus ${tot} ${tot === 1 ? 'tiro' : 'tiros'}: ${gol} ${gol === 1 ? 'gol' : 'goles'}">${campo}${dots}</svg>
       <div class="fe-mt-k"><span><i style="background:#f0b23e"></i>Gol</span><span><i style="background:#fff;box-shadow:0 0 0 1px #9aa"></i>A puerta</span><span><i style="background:#7fa08a"></i>Fuera o al palo</span><span><i style="background:#3d5a48"></i>Bloqueado</span></div>
       <p class="note">Cada punto es uno de sus tiros de liga de esta temporada, según la narración jugada a jugada.${gol ? ' Pasa el ratón por un gol, o tócalo, y sale cómo fue.' : ''}${lejos ? (lejos === 1 ? ' El tiro desde su propio campo no se dibuja.' : ` Los ${lejos} tiros desde su propio campo no se dibujan.`) : ''}</p></div></section>`;
   }
@@ -1009,7 +1009,7 @@ JS = r"""<script>
       const q = norm(inp.value.trim()); sel = -1;
       if (q.length < 2) { lst.hidden = true; return; }
       const r = pool.filter(([, x]) => norm(x.n).includes(q)).sort((a, b) => b[1].fx.c[1] - a[1].fx.c[1]).slice(0, 8);
-      lst.innerHTML = r.length ? r.map(([i, x]) => `<button type="button" data-id="${esc(i)}">${cr(x.c, 20)}<span>${esc(x.n)}<br><small>${esc(x.e)}</small></span><small>${GK ? x.fx.k[2] + ' a cero' : x.fx.c[2] + ' goles · ' + x.fx.c[3] + ' asist.'}</small></button>`).join('')
+      lst.innerHTML = r.length ? r.map(([i, x]) => `<button type="button" data-id="${esc(i)}">${cr(x.c, 20)}<span>${esc(x.n)}<br><small>${esc(x.e)}</small></span><small>${GK ? x.fx.k[2] + (x.fx.k[2] === 1 ? ' portería a cero' : ' porterías a cero') : x.fx.c[2] + (x.fx.c[2] === 1 ? ' gol · ' : ' goles · ') + x.fx.c[3] + ' asist.'}</small></button>`).join('')
                            : `<p>${GK ? 'Ningún portero' : 'Nadie'} con ese nombre esta temporada.</p>`;
       lst.hidden = false;
     }
