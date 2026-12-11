@@ -250,7 +250,7 @@ def tabla_tiempo_html(matches: pd.DataFrame) -> str:
     for _, fin in cortes:
         orden, st = _tabla(p[p.date <= fin], eqs)
         pasos.append([[t, st[t]["pts"]] for t in orden])
-    z = [2, 4, 4] if config.SEGUNDA else [4, 2, 3]
+    z = list(config.ZONAS_TABLA)
     n = len(pasos[-1])
 
     def zona(i):
@@ -312,6 +312,9 @@ def records_html(matches: pd.DataFrame) -> str:
             cuando = f"del {dia(L[i1][1])} al {dia(L[i2][1])}"
         else:
             cuando = _pl(m, "partido", "partidos")
+        otros = [k for k in best if k != t and m and best[k][0] == m]      # empatados (11/12/2026: Albacete y Ceuta, 10)
+        if 0 < len(otros) <= 2:
+            cuando += " · igual que " + " y ".join(nombres.el(k) for k in sorted(otros, key=lambda k: pos.get(k, 99)))
         return t, m, cuando
     q = p.assign(dif=(p.fthg - p.ftag).abs(), tot=p.fthg + p.ftag)
     g1 = q.sort_values(["dif", "tot", "date"], ascending=False).iloc[0]
@@ -1038,7 +1041,7 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro { display: grid; gap: 10px; margin-bottom: 14px; }
 .tx-muro .top { background: #12263a; color: #fff; padding: 16px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 14px; align-items: center; }
 .tx-muro .top small { display: block; font: 700 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #ffd28a; }
-.tx-muro .top > div > b { display: block; font: 400 30px/1.05 var(--titular); color: #fff; text-transform: uppercase; }
+.tx-muro .top > div > b { display: block; margin-top: 3px; font: 400 30px/1.2 var(--titular); color: #fff; text-transform: uppercase; }   /* la tilde de «Á» no toca la etiqueta */
 .tx-muro .top a.pl { color: #fff !important; font: inherit; letter-spacing: inherit; }
 .tx-muro .top a.pl:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
 .tx-muro .top span { font: 500 13.5px var(--display); color: #e3e9ef; }
@@ -1046,7 +1049,7 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro .cf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 10px; }
 .tx-muro .cf div { background: rgba(255,255,255,.08); padding: 8px; } .tx-muro .cf b { display: block; font: 400 24px/1.1 var(--titular); color: #fff; }
 .tx-muro .cf small { color: #d6dee6; letter-spacing: .04em; }
-.tx-muro-list { display: grid; gap: 4px; }
+.tx-muro-list { display: grid; gap: 4px; } .tx-muro-list .nm { min-width: 0; text-align: left; justify-self: start; }
 .tx-muro-list > div { display: grid; grid-template-columns: 22px 22px minmax(0,1fr) 64px; gap: 8px; align-items: center; padding: 6px 8px; background: #f1f4f7; font: 500 13px var(--display); }
 .tx-muro-list .n { font: 400 16px var(--titular); color: #12263a; text-align: center; }
 .tx-muro-list .nm { min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

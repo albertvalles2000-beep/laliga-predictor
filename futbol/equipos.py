@@ -63,7 +63,7 @@ def _resumen(team: str, st: dict, P: dict, tab: pd.DataFrame, form5: int | None)
     out = []
     if st:
         cuenta = lambda k, uno, varios: (f"ningún {uno}" if k == 0 else f"1 {uno}" if k == 1 else f"{k} {varios}")
-        out.append(f"{N.el(team, True)} es {st['pos']}.º con {st['pts']} puntos en {st['pj']} partidos "
+        out.append(f"{N.el(team, True)} es {st['pos']}.{'ª' if team in N.FEMENINO or N.oficial(team) in N.FEMENINO else 'º'} con {st['pts']} puntos en {st['pj']} partidos "
                    f"({cuenta(st['g'], 'victoria', 'victorias').replace('ningún victoria', 'ninguna victoria')}, "
                    f"{cuenta(st['e'], 'empate', 'empates')} y {cuenta(st['p'], 'derrota', 'derrotas').replace('ningún derrota', 'ninguna derrota')}).")
     if form5 is not None:
@@ -157,7 +157,7 @@ def comp_html(team: str, m: pd.DataFrame, st: dict) -> str:
     if st and st.get("pos"):
         n_eq = len(set(m.home) | set(m.away)) if len(m) else 0
         n_eq = max(n_eq, 20 if not config.SEGUNDA else 22)
-        z0, z1, z2 = config.ZONES
+        z0, z1, z2 = config.ZONAS_TABLA   # las mismas zonas que la clasificación
         pos = int(st["pos"])
         zona = (f"En puestos de {config.ZONE_NAMES[0]}" if pos <= z0 else f"En puestos de {config.ZONE_NAMES[1]}" if pos <= z0 + z1
                 else "En puestos de descenso" if pos > n_eq - z2 else "")

@@ -71,6 +71,10 @@ _NO_NOTICIA = re.compile(
 # Otras secciones del club (no el primer equipo masculino)
 _OTRA = re.compile(r"\bf[uú]tbol sala\b|\bfutsal\b|\bbalonmano\b|\bbaloncesto\b|\bbasket\b|\bhockey\b|\bfemenin[oa]s?\b|\bfemen[ií]\b"
                    r"|\bLiga F\b|\bjuvenil(?:es)?\b|\bcadetes?\b", re.I)
+# El equipo femenino contado sin la palabra (11/12/2026: «La Real reacciona a tiempo… en Abegondo», de Liga F, salía en la
+# ficha de la Real Sociedad): se mira también la entradilla, pero solo con señales claras del equipo femenino
+_ELLAS = re.compile(r"\bequipo femenino\b|\bsecci[oó]n femenina\b|\bf[uú]tbol femenino\b|\bLiga F\b|\bjugadoras\b"
+                    r"|\blas (?:locales|visitantes|futbolistas)\b", re.I)
 # Filiales con nombre propio: un titular del filial no es noticia del primer equipo (el «… B» se resuelve en `_rx_equipo`)
 _FILIAL = {"Real Madrid": r"\bCastilla\b(?! y Le[oó]n|[- ]La Mancha)", "Barcelona": r"\bBar[çc]a Atl[eè]tic\b|\bBarcelona Atl[eè]tic\b",
            "Atlético de Madrid": r"\bAtl[eé]tico Madrile[ñn]o\b|\bAtleti B\b", "Athletic Club": r"\bBilbao Athletic\b",
@@ -126,11 +130,15 @@ def nombra(team: str, title: str) -> bool:
 PROPIAS = ("Marca",)
 
 
+def _ellas(sm: str) -> bool:
+    return bool(_ELLAS.search(sm)) and not re.search(r"\bprimer equipo\b", sm, re.I)
+
+
 def mostrable(x: dict) -> bool:
     """¿Se puede enseñar esta noticia como noticia de su equipo? Fuera las páginas de servicio, las otras secciones y
     filiales, y, en los canales generales, las que no nombran al equipo en el titular."""
     t, team = limpia(x.get("title") or ""), x.get("team") or ""
-    if not t or _NO_NOTICIA.search(t) or _OTRA.search(t):
+    if not t or _NO_NOTICIA.search(t) or _OTRA.search(t) or _ellas(limpia(x.get("summary") or "")):
         return False
     if x.get("source") in PROPIAS:      # del canal del equipo solo se quita lo que habla de su filial
         return not (team in _FILIAL and re.search(_FILIAL[team], t) and not nombra(team, t))

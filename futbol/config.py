@@ -46,6 +46,9 @@ FIRST_BACKTEST_SEASON = 2022 if SEGUNDA else 2015
 # directo), 6º (playoff), 19º (descenso).
 ZONES = (1, 5, 4) if SEGUNDA else (3, 6, 3)
 ZONE_NAMES = ("ascenso directo", "playoff", "descenso") if SEGUNDA else ("Champions", "Europa", "descenso")
+# Lo que enseñan las clasificaciones de los paneles (cuántos equipos hay en cada zona): Primera, 4 de Champions, 2 de
+# Europa y 3 de descenso; Segunda, 2 de ascenso directo, 4 de playoff y 4 de descenso. ZONES (arriba) es del modelo.
+ZONAS_TABLA = (2, 4, 4) if SEGUNDA else (4, 2, 3)
 
 
 def es_filial(equipo: str) -> bool:
