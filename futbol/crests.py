@@ -59,7 +59,8 @@ FUERA = config.ROOT / "data" / "escudos_fuera.json"
 LIGAS_FUERA = ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1",
                # 11/12/2026 (el usuario: «¿no se pueden buscar los escudos?»): más ligas de ESPN para las trayectorias
                "eng.2", "ita.2", "ger.2", "fra.2", "ned.2", "bel.1", "tur.1", "sco.1", "aut.1", "gre.1", "den.1", "sui.1",
-               "nor.1", "rou.1", "isr.1", "arg.1", "bra.1", "uru.1", "chi.1", "col.1", "mex.1", "usa.1", "ksa.1", "aus.1")
+               "nor.1", "rou.1", "isr.1", "arg.1", "bra.1", "uru.1", "chi.1", "col.1", "mex.1", "usa.1", "ksa.1", "aus.1",
+               "swe.1", "rus.1", "jpn.1")
 _F: dict | None = None
 
 
@@ -69,7 +70,12 @@ def refresh_fuera(verbose: bool = True) -> int:
     out = load_fuera()
     for lg in LIGAS_FUERA:
         u = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/teams"
-        d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "laliga-predictor"}), timeout=30))
+        try:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "laliga-predictor"}), timeout=30))
+        except Exception as ex:   # una liga que ESPN ya no da no para las demás
+            if verbose:
+                print(f"[escudos] {lg}: {ex}")
+            continue
         for t in d["sports"][0]["leagues"][0]["teams"]:
             t = t["team"]
             name, logos = t["displayName"], t.get("logos") or []
@@ -179,7 +185,8 @@ _ALIAS = {"Zaragoza": "R. Zaragoza", "Borussia Dortmund": "B. Dortmund", "F. C. 
           "Copenhague": "F.C. København", "FC Copenhague": "F.C. København", "Gante": "KAA Gent", "Oporto": "FC Porto",
           "West Ham": "West Ham United", "Sociedade Esportiva Palmeiras": "Palmeiras", "Clube de Regatas do Flamengo": "Flamengo",
           "Brøndby": "Brøndby IF", "Girondins de Burdeos": "Bordeaux", "Burdeos": "Bordeaux", "Nàstic": "Gimnàstic de Tarragona",
-          "Nàstic de Tarragona": "Gimnàstic de Tarragona", "Reus": "Reus Deportiu", "CF Reus Deportiu": "Reus Deportiu"}
+          "Nàstic de Tarragona": "Gimnàstic de Tarragona", "Reus": "Reus Deportiu", "CF Reus Deportiu": "Reus Deportiu",
+          "FC Red Bull Salzburgo": "RB Salzburg", "FC Girondins de Burdeos": "Bordeaux"}
 _SIGLAS = {"ad", "cd", "ud", "sd", "ce", "cf", "fc", "cp", "sad"}
 # nombres que se parecen a un escudo guardado pero son de otro club: se quedan con las siglas
 _NO_ES = {"Vitoria", "CD Vitoria", "Club Deportivo Vitoria"}   # filial del Eibar, no el Vitória portugués
