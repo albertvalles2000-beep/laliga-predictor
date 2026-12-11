@@ -221,15 +221,6 @@
     "hasta": "2027-06-30"
   },
   {
-    "equipo": "Elche",
-    "jugador": "Facundo Buonanotte",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa",
-    "motivo": "Sancionado tres partidos por una roja en la Copa"
-  },
-  {
     "equipo": "Real Sociedad",
     "jugador": "Yangel Herrera",
     "pos": "MED",
@@ -350,5 +341,15 @@
     "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
     "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero",
     "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Elche",
+    "jugador": "Facundo Buonanotte",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-11",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa",
+    "motivo": "Sancionado tres partidos por una roja en la Copa",
+    "hasta": "2027-01-09"
   }
 ]
