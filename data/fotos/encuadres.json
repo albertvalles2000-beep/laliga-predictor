@@ -36,9 +36,9 @@
    "3": "barcelona--2.jpg"
   },
   "burgos": {
-   "1": "burgos--4.jpg",
-   "2": "burgos--4.jpg",
-   "3": "burgos--4.jpg"
+   "1": "burgos--5.jpg",
+   "2": "burgos--5.jpg",
+   "3": "burgos--5.jpg"
   },
   "cadiz": {
    "1": "",
@@ -811,6 +811,13 @@
    "y": 0.55,
    "w": 1280,
    "h": 960
+  },
+  "burgos--5.jpg": {
+   "x": 0.5,
+   "y": 0.47,
+   "w": 1280,
+   "h": 721,
+   "techo": 0.15
   }
  }
 }
