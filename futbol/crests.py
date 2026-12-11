@@ -178,7 +178,9 @@ _ALIAS = {"Zaragoza": "R. Zaragoza", "Borussia Dortmund": "B. Dortmund", "F. C. 
           "Salzburgo": "RB Salzburg", "Red Bull Salzburgo": "RB Salzburg", "Genk": "Racing Genk", "KRC Genk": "Racing Genk",
           "Copenhague": "F.C. København", "FC Copenhague": "F.C. København", "Gante": "KAA Gent", "Oporto": "FC Porto",
           "West Ham": "West Ham United", "Sociedade Esportiva Palmeiras": "Palmeiras", "Clube de Regatas do Flamengo": "Flamengo",
-          "Brøndby": "Brøndby IF"}
+          "Brøndby": "Brøndby IF", "Girondins de Burdeos": "Bordeaux", "Burdeos": "Bordeaux", "Nàstic": "Gimnàstic de Tarragona",
+          "Nàstic de Tarragona": "Gimnàstic de Tarragona", "Reus": "Reus Deportiu", "CF Reus Deportiu": "Reus Deportiu"}
+_SIGLAS = {"ad", "cd", "ud", "sd", "ce", "cf", "fc", "cp", "sad"}
 # nombres que se parecen a un escudo guardado pero son de otro club: se quedan con las siglas
 _NO_ES = {"Vitoria", "CD Vitoria", "Club Deportivo Vitoria"}   # filial del Eibar, no el Vitória portugués
 # filiales con nombre propio -> primer equipo (se usa su escudo)
@@ -209,6 +211,13 @@ def _indice() -> dict:
         for k, v in list(load_fuera().items()) + list(load().items()):   # LaLiga manda si coinciden
             if not _FEM.search(k) and k not in selecciones:   # los escudos de las selecciones no son de ningún club
                 _IDX[_nk(k)] = (k, v)
+        # «AD Alcorcón» también como «alcorcon» (solo siglas delante, y si nadie más se llama así)
+        for nk_, par in list(_IDX.items()):
+            t = nk_.split()
+            if len(t) >= 2 and t[0] in _SIGLAS:
+                k2 = " ".join(t[1:])
+                if k2 not in _COMUN:
+                    _IDX.setdefault(k2, par)
     return _IDX
 
 
