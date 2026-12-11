@@ -2011,6 +2011,142 @@
     "https://as.com/futbol/el-albacete-suma-el-ceuta-resta-f202612-n/"
    ],
    "registrado": "2026-12-10T09:05:22+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "marcador": "0-0",
+   "clave": "resultado",
+   "categoria": "contexto",
+   "causa": "Debut de Pepe Contreras en el banquillo del Elche: el equipo cerró mejor atrás que en sus partidos anteriores, tuvo el 61 % del balón y 14 tiros, y el Sevilla se quedó en 9 tiros y 3 a puerta; 0-0 sin que el marcador se moviera",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/elche-sevilla-hoy-en-directo-ultima-hora-de-laliga-ea-sports-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-11T22:24:27+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "marcador": "0-0",
+   "clave": "tesis|5",
+   "categoria": "contexto",
+   "causa": "Con el 0-0 todo el partido, el Elche de Contreras tuvo el 61 % del balón y concedió poco: el Sevilla tiró 9 veces, una menos del umbral",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/elche-sevilla-hoy-en-directo-ultima-hora-de-laliga-ea-sports-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-11T22:24:29+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "marcador": "0-0",
+   "clave": "tesis|6",
+   "categoria": "contexto",
+   "causa": "El Sevilla, que llegaba con 18 goles en tres partidos, tiró 3 veces a puerta y no marcó; el Elche se mostró mucho más ordenado atrás en el debut de Contreras",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/elche-sevilla-hoy-en-directo-ultima-hora-de-laliga-ea-sports-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-11T22:24:30+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "marcador": "0-0",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "Solo Suazo vio amarilla en el Sevilla (42'); sin más datos",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:24:31+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Albacete",
+   "partido": "Almería - Albacete",
+   "fecha": "2026-12-11",
+   "marcador": "3-3",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "Partido abierto: el Albacete marcó en el 6' (Ortu), de penalti en el 62' (Agus Medina, recién entrado) y en el 83' (Pepe Sánchez, que había entrado en el 76'), con 4 tiros a puerta; el Almería fue ganando 2-1 y 3-2",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:24:36+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Albacete",
+   "partido": "Almería - Albacete",
+   "fecha": "2026-12-11",
+   "marcador": "3-3",
+   "clave": "tesis|2",
+   "categoria": "marcador",
+   "causa": "El Almería pasó más de media hora por delante (del 45+3' al 62' y del 64' al 83') y se quedó en 10 tiros, uno menos del umbral",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:24:37+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Andorra_Mallorca",
+   "partido": "Andorra - Mallorca",
+   "fecha": "2026-12-09",
+   "marcador": "1-0",
+   "clave": "lectura|Tiros de Mallorca ~10,8",
+   "categoria": "hecho",
+   "causa": "Soumahoro vio la roja en el 15' y el Mallorca jugó con diez más de 75 minutos: 5 tiros",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:24:38+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Tenerife",
+   "partido": "Granada - Tenerife",
+   "fecha": "2026-12-09",
+   "marcador": "0-2",
+   "clave": "lectura|Posesión de Granada ~57 % (±11)",
+   "categoria": "marcador",
+   "causa": "El Tenerife marcó en el 10' y el Granada pasó el partido por detrás con el balón (69 %); el 0-2 llegó en el 86'",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:24:40+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_AthleticClub",
+   "partido": "Rayo Vallecano - Athletic Club",
+   "fecha": "2026-12-09",
+   "marcador": "0-5",
+   "clave": "tesis|6",
+   "categoria": "marcador",
+   "causa": "El Athletic marcó en el 37' y en el 45+2'; con 0-2 llegaron tres goles más en la segunda parte, dos de cabeza (64' y 73') y otro en el 90+2'",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:25:52+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RayoVallecano_AthleticClub",
+   "partido": "Rayo Vallecano - Athletic Club",
+   "fecha": "2026-12-09",
+   "marcador": "0-5",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "Dos goles del Athletic antes del descanso, en el 37' y en el 45+2'",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-11T22:25:53+00:00"
   }
  ]
 }
