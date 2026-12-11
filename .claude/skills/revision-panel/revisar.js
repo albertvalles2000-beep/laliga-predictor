@@ -6,6 +6,8 @@
 // Salida: capturas <salida>/<hash>-escritorio.png y -movil.png, y una línea por página con los problemas.
 const { chromium } = require('playwright');
 const path = require('path');
+const fs = require('fs');
+const ENVOLTORIO = '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">';
 const [, , dir, out, ...hashes] = process.argv;
 if (!dir || !out || !hashes.length) { console.log('uso: node revisar.js <reports|reports/segunda> <salida> <hash>...'); process.exit(1); }
 const ROOT = path.resolve(dir);
@@ -20,7 +22,10 @@ const ROOT = path.resolve(dir);
       p.on('pageerror', e => { if (!/claude is not defined/.test(e.message)) errores.push(e.message); });
       await p.route('http://lab.test/**', r => {
         const u = decodeURIComponent(new URL(r.request().url()).pathname);
-        r.fulfill({ path: path.join(ROOT, u) }).catch(() => r.abort());
+        const f = path.join(ROOT, u);
+        // el panel se publica dentro de un envoltorio con doctype y viewport: sin ellos el móvil se pinta a 980 px y en modo quirks
+        if (u.endsWith('.html') && fs.existsSync(f)) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: ENVOLTORIO + fs.readFileSync(f, 'utf8') });
+        r.fulfill({ path: f }).catch(() => r.abort());
       });
       await p.goto('http://lab.test/panel.html#' + hash);
       await p.waitForTimeout(1000);
