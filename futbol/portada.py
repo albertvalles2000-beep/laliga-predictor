@@ -623,6 +623,8 @@ def build() -> str:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
     from . import fotos
+    from . import report as _rp
+    page = _rp.es_texto(page, flechas=False)   # «53 %» como en Primera y Segunda (un solo formato en todo el panel)
     page = fotos.solo_usadas(page)   # solo el crédito de las fotos que enseña la Portada
     OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page))), encoding="utf-8")
     fotos.copy_to(OUT.parent)

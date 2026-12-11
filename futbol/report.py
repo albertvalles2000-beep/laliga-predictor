@@ -254,7 +254,7 @@ summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outli
 .an-h { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .an-p { margin: 0 0 6px; font-size: 13px; line-height: 1.55; }
 .an-ul { margin: 0 0 6px; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
-.pl { font-size: 12px; fill: var(--fg); font-family: var(--body); font-weight: 600; paint-order: stroke; stroke: var(--pitch); stroke-width: 3px; }
+text.pl { font-size: 12px; fill: var(--fg); font-family: var(--body); font-weight: 600; paint-order: stroke; stroke: var(--pitch); stroke-width: 3px; }
 .pf { font-size: 12px; font-family: var(--mono); font-weight: 600; }
 .pitch { max-width: 420px; display: block; margin: 0 auto; }
 .stys { display: grid; gap: 4px; font-size: 12px; }
@@ -1788,7 +1788,7 @@ def es_decimals(html_: str) -> str:
     return "".join(parts)
 
 
-def es_texto(html_: str) -> str:
+def es_texto(html_: str, flechas: bool = True) -> str:
     """Última pasada por el texto visible de los paneles de liga (10/12/2026). Solo toca nodos de texto, nunca <style>,
     <script> ni atributos: un solo formato de porcentaje («53 %», con espacio fino que no parte la línea), el singular
     tras un 1 («1 punto»), los clubes extranjeros en español («Partizán de Belgrado») y la flecha de los enlaces de paso
@@ -1811,8 +1811,9 @@ def es_texto(html_: str) -> str:
     for i in range(0, len(parts), 2):
         h = _re.sub(r">([^<]+)<", lambda m_: ">" + txt(m_.group(1)) + "<", parts[i])
         h = _re.sub(r"(\d)<small>%", "\\1<small>\u202f%", h)       # «53<small>%</small>» de los anillos y las casillas
-        h = _re.sub(r"([ \u00a0])→(\s*</(?:a|button|span)>)", r'\1<i class="fl">→</i>\2', h)
-        h = _re.sub(r"(<(?:a|button)\b[^>]*>\s*)←([ \u00a0])", r'\1<i class="fl">←</i>\2', h)
+        if flechas:     # la Portada y Liga F llevan sus flechas con su propio estilo
+            h = _re.sub(r"([ \u00a0])→(\s*</(?:a|button|span)>)", r'\1<i class="fl">→</i>\2', h)
+            h = _re.sub(r"(<(?:a|button)\b[^>]*>\s*)←([ \u00a0])", r'\1<i class="fl">←</i>\2', h)
         parts[i] = h
     return "".join(parts)
 
