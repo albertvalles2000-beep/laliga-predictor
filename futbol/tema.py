@@ -255,15 +255,22 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
 
 JS = """<script>(() => {
   if (!document.documentElement.lang) document.documentElement.lang = 'es';
+  // lo que casa con «sel» en las ramas a la vista: se baja desde <body> saltando lo oculto ([hidden]), para no recorrer
+  // las fichas cerradas (en Primera son más de 300.000 elementos y cada repaso costaba medio segundo en un móvil)
+  window.__vivo = sel => { const r = [];
+    const baja = (el, d) => { for (const k of el.children) { if (k.hidden || /^(SCRIPT|STYLE|TEMPLATE|LINK|META)$/.test(k.tagName)) continue;
+      if (k.matches(sel)) r.push(k);
+      if (d < 4 && [...k.children].some(x => x.hidden)) baja(k, d + 1); else k.querySelectorAll(sel).forEach(x => r.push(x)); } };
+    baja(document.body, 0); return r; };
   // redacción justificada: párrafos y viñetas con texto largo que van alineados a la izquierda (lo centrado no se toca)
-  const just = root => root.querySelectorAll('p, li, blockquote, dd').forEach(el => {
+  const just = () => window.__vivo('p, li, blockquote, dd').forEach(el => {
     if (el.classList.contains('just') || el.closest('nav, button, table, .tabs, .appbar, svg')) return;
     const t = (el.textContent || '').trim();
     if (t.length < 40 || el.clientWidth < 170) return;   // en columnas muy estrechas (o aún ocultas) justificar abre huecos; con guiones, desde 170 px va bien
     const a = getComputedStyle(el).textAlign;
     if (a === 'start' || a === 'left') el.classList.add('just');
   });
-  const pasa = () => just(document), luego = ms => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, ms); };
+  const pasa = () => just(), luego = ms => { clearTimeout(window.__jt); window.__jt = setTimeout(pasa, ms); };
   addEventListener('load', pasa); addEventListener('hashchange', () => setTimeout(pasa, 400));
   // también al cambiar de pestaña dentro de una ficha o de apartado: lo que estaba oculto (hidden) no se había medido
   addEventListener('click', () => luego(120)); addEventListener('resize', () => luego(300));
@@ -274,7 +281,7 @@ JS = """<script>(() => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
                                       { rootMargin: '0px 0px -8% 0px' });
   const SEL = '.panel, .box, .cap, .qi, .po-sec, .card, section.j5b, .ax-hero, .kp-row';
-  const marca = root => root.querySelectorAll(SEL).forEach(el => {
+  const marca = root => root.querySelectorAll(SEL).forEach(el => {   // todo el documento: lo oculto queda marcado y entra al aparecer
     if (el.classList.contains('rv') || el.closest('.rv')) return;
     const r = el.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) return;          // lo que ya se ve no se anima
@@ -409,6 +416,7 @@ JS_MOV = """<script>(() => {
   const CN = '.gl-1 em, .ld-v, .rng b, .xg-r em, .tz-sum b, .vst-n b, .ox .o, .b3-l b, .tm-c .m em, .jp-k1 b, .kp-v, .tm-p b, .es-c b, .en-k b, .rg-v, .ld-n, .sc-g b, .pr-n, .tp-n';
   const NUM = /^(\\s*)(\\d{1,3}(?:\\.\\d{3})+|\\d{1,4}(?:,\\d{1,2})?)(\\s?(?:%|º|\\.º)?\\s*)$/;
   const visto = el => el.getClientRects().length > 0;
+  const busca = sel => window.__vivo ? window.__vivo(sel) : [...document.querySelectorAll(sel)];   // solo lo que está a la vista
   const enPantalla = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
   const entra = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('mv-on'); entra.unobserve(e.target); } }),
                                          { rootMargin: '0px 0px -6% 0px' });
@@ -451,19 +459,19 @@ JS_MOV = """<script>(() => {
   }
   function repasa() {
     const cambiados = sucio; sucio = new Set();
-    document.querySelectorAll(GR).forEach(c => {
+    busca(GR).forEach(c => {
       const nuevo = !c.classList.contains('mv-s');
       if (!nuevo) { if (cambiados.has(c)) hijos(c); return; }
       if (c.closest('.appbar, svg, .mv-no') || !visto(c) || !hijos(c)) return;
       c.classList.add('mv-s');
       if (enPantalla(c)) requestAnimationFrame(() => c.classList.add('mv-on')); else entra.observe(c);
     });
-    document.querySelectorAll(CN).forEach(el => {
+    busca(CN).forEach(el => {
       if (el.dataset.mvn || el.dataset.n || !visto(el)) return;
       const t = texto(el); if (!t || !NUM.test(t.nodeValue) || /^\\s*0\\s*%?\\s*$/.test(t.nodeValue)) return;
       el.dataset.mvn = '1'; cuenta.observe(el);
     });
-    document.querySelectorAll(TABS).forEach(c => { if (visto(c)) raya(c); });
+    busca(TABS).forEach(c => { if (visto(c)) raya(c); });
   }
   let tm = 0, sucio = new Set(); const luego = (ms = 50) => { clearTimeout(tm); tm = setTimeout(repasa, ms); };
   repasa(); addEventListener('load', () => luego(0)); addEventListener('hashchange', () => luego(80));
@@ -481,7 +489,7 @@ JS_MOV = """<script>(() => {
       antes = v; };
     pinta(); new MutationObserver(pinta).observe(b, { childList: true, characterData: true, subtree: true }); });
   // gráficos de líneas: se dibujan al aparecer
-  const graficos = () => document.querySelectorAll('.lchart:not(.mv-s)').forEach(f => {
+  const graficos = () => busca('.lchart:not(.mv-s)').forEach(f => {
     if (!visto(f)) return; f.classList.add('mv-s');
     if (enPantalla(f)) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('mv-on'))); else entra.observe(f); });
   graficos(); addEventListener('hashchange', () => setTimeout(graficos, 120)); addEventListener('click', () => setTimeout(graficos, 120));
