@@ -1,0 +1,226 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 51 % al Leganés, un 24 % al empate y un 25 % al Ceuta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Leganés 51 % · empate 24 % · Ceuta 25 %"
+    },
+    {
+      "texto": "Un partido abierto por lo mucho que conceden los dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «en un partido abierto por lo mucho que conceden los dos»"
+    },
+    {
+      "texto": "La previa esperaba un Leganés con algo más de balón, cerca del 52 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Leganés tendrá algo más de balón, cerca del 52 %»; lectura: posesión ~52 %"
+    },
+    {
+      "texto": "Un Ceuta que llegara y sacara córners ante una defensa a la que rematan casi 17 veces por partido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Al Leganés le rematan casi 17 veces por partido y el Ceuta llegará y sacará córners»"
+    },
+    {
+      "texto": "El Leganés y el Ceuta empataron 3-3 en Butarque",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Leganés 3 - 3 Ceuta; Mundo Deportivo y Marca sitúan el partido en Butarque"
+    },
+    {
+      "texto": "Gol de Álex Camacho en el 90' (el del empate)",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90' Goal, Alejandro Camacho (Ceuta); Mundo Deportivo lo llama Álex Camacho; Marca da el 91' (un minuto de diferencia)"
+    },
+    {
+      "texto": "El Ceuta se adelantó en el 21' con un gol de Anuar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 21' Goal, Anuar (Ceuta)"
+    },
+    {
+      "texto": "El gol de Anuar lo anuló el árbitro y el VAR lo validó",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: anulado de inicio por fuera de juego, subió al marcador tras revisarlo el videoarbitraje"
+    },
+    {
+      "texto": "Sancris empató de falta directa en el 42'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 42' Goal, Álex Sancris; Mundo Deportivo: empate en un libre directo al filo del descanso"
+    },
+    {
+      "texto": "Sancris adelantó al Leganés en el 48'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 48' Goal, Álex Sancris (Leganés)"
+    },
+    {
+      "texto": "Kuki Zalazar igualó con un tiro desde lejos en el 51'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Goal, Kuki Zalazar; Mundo Deportivo: intento lejano que botó y superó a Luca Zidane"
+    },
+    {
+      "texto": "Ignasi Miquel hizo el 3-2 de cabeza en el 67', en un córner sacado por Sancris",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 67' Goal, Ignasi Miquel; Mundo Deportivo: el 3-2 nació en un saque de esquina con Sancris de asistente y fue un cabezazo de Miquel"
+    },
+    {
+      "texto": "Camacho, recién entrado, empató tras un mal control de Atienza en la frontal",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: Camacho entra en el 83' y marca en el 90'; Mundo Deportivo: fallo en el control de Miguel Atienza al borde del área; causa apuntada (AS) igual"
+    },
+    {
+      "texto": "Morata se retiró lesionado antes del descanso",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración: 36' cambio Dani Rodríguez por Álvaro Morata; Mundo Deportivo: se retiró en el 36' por una lesión muscular; AS: «Morata se fue lesionado»"
+    },
+    {
+      "texto": "El Leganés tuvo el 58 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 58 %"
+    },
+    {
+      "texto": "El Leganés remató 13 veces, 7 a puerta, por 10 del Ceuta, 5 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 10, a puerta 7 / 5"
+    },
+    {
+      "texto": "Los córners acabaron 6-5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 5"
+    },
+    {
+      "texto": "El partido se jugó como esperábamos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "El Leganés tuvo el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 58 % de posesión"
+    },
+    {
+      "texto": "Los dos remataron al menos diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13 / 10"
+    },
+    {
+      "texto": "El Ceuta sacó cinco córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners del Ceuta 5"
+    },
+    {
+      "texto": "Los dos encajaron con facilidad",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; el hecho (tres goles cada uno) lo confirma el marcador 3-3"
+    },
+    {
+      "texto": "El Leganés ganaba desde el 67'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 67' gol de Ignasi Miquel (3-2) y nadie marca hasta el 90'"
+    },
+    {
+      "texto": "Encajó el empate en el 90' tras un error individual",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90' gol de Camacho; Mundo Deportivo: fallo en el control de Atienza"
+    },
+    {
+      "texto": "Sin que el Ceuta hubiera dominado",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; coherente con 58 % de posesión y 13-10 en tiros del Leganés"
+    },
+    {
+      "texto": "Morata era el riesgo que señalaba la previa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Morata… Si no aguanta, el Leganés pierde a su delantero de referencia»"
+    },
+    {
+      "texto": "Morata no aguantó la primera parte",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración: sustituido en el 36' por Dani Rodríguez; Mundo Deportivo: lesión muscular en el 36'"
+    },
+    {
+      "texto": "El Leganés marcó tres goles sin Morata",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: Morata sale en el 36'; goles del Leganés en el 42', 48' y 67'"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo al que el modelo daba menos probabilidad",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Marcador 3-3 (X); probabilidades publicadas: empate 24 %, el más bajo de los tres (51 / 24 / 25)"
+    },
+    {
+      "texto": "La X salió por un gol en el último minuto",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90' gol de Camacho; Mundo Deportivo: «sobre la bocina»; Marca: minuto 91"
+    },
+    {
+      "texto": "Acertamos: el Leganés tuvo el balón (58 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesión local >= 47, real 57.8; lectura: ✓ posesión ~52 %, real 58 %"
+    },
+    {
+      "texto": "Acertamos: los dos remataron al menos diez veces (13 y 10)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 4 [acierto]: tiros local >= 10 (real 13) y tiros visitante >= 10 (real 10)"
+    },
+    {
+      "texto": "Acertamos: el Ceuta sacó al menos tres córners (5)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: córners visitante >= 3, real 5"
+    },
+    {
+      "texto": "Acertamos: el Leganés marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: goles local >= 1, real 3"
+    },
+    {
+      "texto": "Acertamos: hubo más de dos goles",
+      "tipo": "tesis",
+      "estado": "falso",
+      "fuente": "Tesis 6 [acierto]: «Habrá al menos dos goles en el partido» (goles_total >= 2), real 6. La tesis era «al menos dos», no «más de dos»; el hecho (6 goles) es cierto, pero el «Acertamos» atribuye a la previa un umbral que no dio",
+      "correccion": "«El Leganés marcó y hubo al menos dos goles (6)»"
+    },
+    {
+      "texto": "Fallamos: el Leganés no ganó: encajó el 3-3 en el 90' tras ir por delante desde el 67'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Probabilidades: Leganés favorito (51 %); marcador 3-3; cronología: 3-2 en el 67' y 3-3 en el 90'; causas apuntadas: resultado · azar"
+    }
+  ],
+  "resumen": "36 afirmaciones comprobadas (32 ok, 3 opinión): todos los hechos del partido cuadran con la cronología, la estadística y Mundo Deportivo; solo hay que corregir en «Acertamos» «hubo más de dos goles», porque la tesis era «al menos dos goles».",
+  "match_id": "2026-27_Leganés_Ceuta",
+  "clase": "cronica",
+  "huella": "7b674d2aae5a6d97aca3c068021af66e5f552486e32090a6122e9cede4b3ed6f",
+  "hecha": "2026-12-12T17:23:49.402118+00:00"
+}
