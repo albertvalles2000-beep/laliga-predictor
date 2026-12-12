@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Dábamos un 51 % al Leganés, un 24 % al empate y un 25 % al Ceuta en un partido abierto por lo mucho que conceden los dos. La previa esperaba un Leganés con algo más de balón, cerca del 52 %, y un Ceuta que llegara y sacara córners ante una defensa a la que rematan casi 17 veces por partido.\n\n**Resultado:** El Leganés y el Ceuta empataron 3-3 en Butarque con un gol de Álex Camacho en el 90'. El Ceuta se adelantó en el 21' con un gol de Anuar que el árbitro anuló y el VAR validó; Sancris empató de falta directa en el 42' y adelantó al Leganés en el 48', Kuki Zalazar igualó con un tiro desde lejos en el 51' e Ignasi Miquel hizo el 3-2 de cabeza en el 67', en un córner sacado por Sancris. Camacho, recién entrado, empató tras un mal control de Atienza en la frontal. Morata se retiró lesionado antes del descanso. El Leganés tuvo el 58 % del balón y remató 13 veces, 7 a puerta, por 10 del Ceuta, 5 a puerta; los córners acabaron 6-5.\n\n**Comparación:** El partido se jugó como esperábamos: el Leganés tuvo el balón, los dos remataron al menos diez veces, el Ceuta sacó cinco córners y los dos encajaron con facilidad. El resultado se escapó al final: el Leganés ganaba desde el 67' y encajó el empate en el 90' tras un error individual, sin que el Ceuta hubiera dominado. Morata, el riesgo que señalaba la previa, no aguantó la primera parte, aunque el Leganés marcó tres goles sin él. En la quiniela salió la X, el signo al que el modelo daba menos probabilidad, por un gol en el último minuto.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Leganés tuvo el balón (58 %)",
+    "Los dos remataron al menos diez veces (13 y 10)",
+    "El Ceuta sacó al menos tres córners (5)",
+    "El Leganés marcó y hubo al menos dos goles (6)"
+  ],
+  "fallamos": [
+    "El Leganés no ganó: encajó el 3-3 en el 90' tras ir por delante desde el 67'"
+  ],
+  "revision": "8b6c6a2c400366879e5321bb3ab855d1f9127dfc231450ac0d2899c68770b4c2",
+  "match_id": "2026-27_Leganés_Ceuta",
+  "created_at": "2026-12-12T17:24:16.801738+00:00",
+  "sha256": "54c0f7d249451c2094c76ae78ace67cb7adb6f5956bcff971e90480030982dba"
+}
