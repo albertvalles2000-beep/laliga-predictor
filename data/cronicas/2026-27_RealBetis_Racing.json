@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** Dábamos un 64 % al Betis, un 19 % al empate y un 17 % al Racing. La previa esperaba un Betis con algo más de balón que rematara unas 20 veces por 12 del Racing, con su peligro en los córners y el balón parado, y un partido de marcador alto.\n\n**Resultado:** El Racing se adelantó en el 30' con un gol de Zabiri tras un error de Marc Roca, e Isco empató en el 66' a pase de Aitor Ruibal: 1-1 en La Cartuja. El Betis tuvo el 60 % del balón y remató 23 veces, 6 a puerta, por 8 del Racing, 4 a puerta; sacó 7 córners por 2.\n\n**Comparación:** El partido se jugó como esperaba la lectura: el Betis tuvo la pelota, remató casi el triple que el Racing, sacó siete córners y remató seis veces de cabeza y tres a balón parado. Falló la puntería: con 23 remates marcó uno, Agirrezabala le sacó un cabezazo a Cucho y otros dos remates de cabeza del colombiano se fueron fuera. Por eso no llegaron los tres goles ni la victoria del Betis. El Racing remató ocho veces y ninguna de cabeza.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Betis tuvo el balón (60 %) y remató casi el triple que el Racing (23 por 8)",
+    "El Betis sacó siete córners y remató de cabeza y a balón parado",
+    "El Racing también remató a balón parado"
+  ],
+  "fallamos": [
+    "No hubo tres goles: el Betis remató 23 veces y marcó uno",
+    "No ganó el Betis",
+    "El Racing no remató de cabeza"
+  ],
+  "revision": "9c9491cc4fd469158c5af1d9e20846c435a8946eb97141666e805e105c0fb1a1",
+  "match_id": "2026-27_RealBetis_Racing",
+  "created_at": "2026-12-12T22:34:09.822532+00:00",
+  "sha256": "44b98d12e4aedab6274f948a7800381eb714fe0a69aad8fea137d1bc9bed0ebd"
+}

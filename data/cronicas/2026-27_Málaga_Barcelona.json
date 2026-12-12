@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** Dábamos un 81 % al Barça, un 12 % al empate y un 8 % al Málaga. La previa esperaba un Barça con el balón cerca de siete de cada diez minutos, unos 20 remates por 10 del Málaga y el partido en campo malaguista, ante un colista que estrenaba entrenador interino.\n\n**Resultado:** El Barça ganó 0-6 en La Rosaleda. Fermín López marcó en el 15' y en el 33', el segundo de cabeza; Raphinha hizo el 0-3 de penalti en el 45+4, Gabriel Jesus marcó en el 76' y en el 80' y Adeyemi cerró la goleada en el 85'. El Barça tuvo el 80 % del balón y remató 21 veces, 12 a puerta, por 7 del Málaga, 2 a puerta.\n\n**Comparación:** El partido fue el que esperaba la lectura: el Barça tuvo la pelota, remató el triple que el Málaga y sus ocasiones valieron más de tres goles esperados. El Málaga cayó siete veces en fuera de juego ante la línea adelantada del Barça. No salió el balón parado: el Barça sacó cinco córners y no remató ninguno, y se quedó en cuatro faltas en campo del Málaga, cuando esperábamos al menos cinco, en un partido en el que apenas tuvo que recuperar arriba. El Málaga tuvo aún menos balón del esperado, un 20 % por un 32 % previsto, y eso que perdía desde el 15': el marcador no lo explica.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Barça tuvo el balón (80 %) y remató el triple que el Málaga (21 por 7)",
+    "Las ocasiones del Barça valieron más de tres goles esperados",
+    "El Málaga cayó siete veces en fuera de juego",
+    "El Barça sacó cinco córners y marcó más de dos goles"
+  ],
+  "fallamos": [
+    "El Barça no remató a balón parado pese a sus cinco córners",
+    "El Barça hizo cuatro faltas en campo del Málaga; esperábamos al menos cinco",
+    "El Málaga tuvo el 20 % del balón, menos del 32 % previsto"
+  ],
+  "revision": "000919b410117bec82ad6bc34c02ef055e9e2854975b6ca6a1dbcd018bdf825c",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "created_at": "2026-12-12T22:36:23.071989+00:00",
+  "sha256": "6ec4913d607ea76c80530f4163f526f2b8881f0ff0a8c68a29f73eb46965f0b7"
+}

@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Dábamos un 52 % al Oviedo, un 24 % al empate y un 24 % a la Sanse. La previa esperaba un Oviedo con el balón y en campo de la Sanse, pero con llegadas en las dos áreas, porque el filial se siente cómodo sin la pelota y remataría casi tanto como el local.\n\n**Resultado:** El Oviedo ganó 2-1 en el Tartiere. Carlos Fernández marcó de cabeza en el 43' tras un córner de Goti e Ilyas Chaira hizo el 2-0 en el 81' tras un despeje atrás de Rupérez. Carlos Domínguez vio la roja en el 87' y Mariezkurrena recortó de falta en el 89'. El Oviedo tuvo el 53 % del balón y remató 18 veces, 9 a puerta, por 11 de la Sanse, 5 a puerta.\n\n**Comparación:** Se cumplió lo que esperaba la lectura: el Oviedo tuvo algo más de balón y remató más, la Sanse llegó lo suficiente para tirar cinco veces a puerta y hubo 11 córners entre los dos. Chaira remató cuatro veces y marcó. Solo falló una tesis: la Sanse vio una amarilla, no las dos que esperábamos, mientras el Oviedo vio tres y una roja. En la quiniela salió el 1, el signo que veíamos más probable.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Oviedo tuvo más balón (53 %) y remató más que la Sanse (18 por 11)",
+    "La Sanse tiró cinco veces a puerta",
+    "Hubo 11 córners entre los dos",
+    "Ilyas Chaira remató cuatro veces y el Oviedo marcó"
+  ],
+  "fallamos": [
+    "La Sanse vio una sola tarjeta, no las dos que esperábamos"
+  ],
+  "revision": "ac84b7fd44b5c8dc18e53114219817ab782da17bd990058d3416e27f2de410c2",
+  "match_id": "2026-27_RealOviedo_RealSociedadB",
+  "created_at": "2026-12-12T22:34:12.634436+00:00",
+  "sha256": "b52f0d23588cd3ad893ea186dcced999645dd664dcb41ff90e36abccc4c42779"
+}

@@ -1,0 +1,165 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 52 % al Oviedo, un 24 % al empate y un 24 % a la Sanse",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Oviedo 52 % · empate 24 % · Real Sociedad B 24 %"
+    },
+    {
+      "texto": "La previa esperaba un Oviedo con el balón y en campo de la Sanse, pero con llegadas en las dos áreas, porque el filial se siente cómodo sin la pelota y remataría casi tanto como el local",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El Oviedo tendrá el balón y jugará en campo de la Sanse… El filial se siente cómodo sin la pelota y rematará casi tanto como el local, así que habrá llegadas en las dos áreas»"
+    },
+    {
+      "texto": "El Oviedo ganó 2-1 en el Tartiere",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Real Oviedo 2 - 1 Real Sociedad B; Marca: «estadio Carlos Tartiere»; AS: «se impone 2-1 a la Real B en el Tartiere»"
+    },
+    {
+      "texto": "Carlos Fernández marcó de cabeza en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 43' Goal, Carlos Fernández; Mundo Deportivo: «un testarazo brutal… en el 43'»"
+    },
+    {
+      "texto": "El gol de Carlos Fernández llegó tras un córner de Goti",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: Goti puso «un balón tenso desde la esquina al primer palo» y «asistió a Carlos Fernández en el primer tanto»"
+    },
+    {
+      "texto": "Ilyas Chaira hizo el 2-0 en el 81'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 81' Goal, Ilyas Chaira (Mundo Deportivo dice 82', diferencia de un minuto)"
+    },
+    {
+      "texto": "El 2-0 de Chaira llegó tras un despeje atrás de Rupérez",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «Un despeje atrás incomprensible de Iñaki Rupérez al que no llegó Fraga fue aprovechado por Ilyas Chaira»"
+    },
+    {
+      "texto": "Carlos Domínguez vio la roja en el 87'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 87' Red Card, Carlos Domínguez (Real Oviedo); AS: «Carlos Domínguez vio la tarjeta roja»"
+    },
+    {
+      "texto": "Mariezkurrena recortó de falta en el 89'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 89' Goal, Arkaitz Mariezkurrena; Mundo Deportivo: la falta desde la frontal tras la expulsión acabó en el 2-1; AS: «Mariezkurrena maquilló el resultado en el último minuto»"
+    },
+    {
+      "texto": "El orden de los goles: 1-0 Carlos Fernández, 2-0 Chaira, 2-1 Mariezkurrena",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles en 43', 81' y 89'; al descanso 1-0"
+    },
+    {
+      "texto": "El Oviedo tuvo el 53 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 53 % (tesis 1: real 53.3)"
+    },
+    {
+      "texto": "El Oviedo remató 18 veces, 9 a puerta, por 11 de la Sanse, 5 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 18 / 11, a puerta 9 / 5"
+    },
+    {
+      "texto": "Se cumplió lo que esperaba la lectura: el Oviedo tuvo algo más de balón y remató más",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto 4 de 4: posesión ~55 % real 53 %, Oviedo tira tanto o más (18-11); tesis 1 y 3 acierto"
+    },
+    {
+      "texto": "La Sanse llegó lo suficiente para tirar cinco veces a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 5 (visitante); tesis 4 acierto (real 5.0)"
+    },
+    {
+      "texto": "Hubo 11 córners entre los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 5; tesis 5 acierto (real 11.0)"
+    },
+    {
+      "texto": "Chaira remató cuatro veces y marcó",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 7: jugador_tiros Ilyas Chaira real 4.0; cronología 81' Goal, Ilyas Chaira"
+    },
+    {
+      "texto": "Solo falló una tesis",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis y cómo quedaron: 7 aciertos y un fallo (tesis 8)"
+    },
+    {
+      "texto": "La Sanse vio una amarilla, no las dos que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 [fallo]: tarjetas_visitante >= 2, real 1.0; estadística oficial amarillas visitante 1, rojas 0; cronología: Marchal 26'"
+    },
+    {
+      "texto": "El Oviedo vio tres amarillas y una roja",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 3, rojas 1 (local); cronología: Juan Cruz 32', Diego Menéndez 40', David Jiménez 86', roja Carlos Domínguez 87'"
+    },
+    {
+      "texto": "En la quiniela salió el 1, el signo que veíamos más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Resultado 2-1 (signo 1); probabilidades publicadas: Real Oviedo 52 %, el más alto de los tres"
+    },
+    {
+      "texto": "Veredicto sobre la lectura: acertada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración de la lectura (no se discute)"
+    },
+    {
+      "texto": "Acertamos: El Oviedo tuvo más balón (53 %) y remató más que la Sanse (18 por 11)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 y 3 acierto (posesión 53.3, tiros local 18); estadística oficial tiros 18 / 11"
+    },
+    {
+      "texto": "Acertamos: La Sanse tiró cinco veces a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 acierto (tiros_puerta_visitante >= 3, real 5.0)"
+    },
+    {
+      "texto": "Acertamos: Hubo 11 córners entre los dos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 acierto (corners_total >= 8, real 11.0)"
+    },
+    {
+      "texto": "Acertamos: Ilyas Chaira remató cuatro veces y el Oviedo marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 acierto (real 4.0) y tesis 6 acierto (goles_local real 2.0)"
+    },
+    {
+      "texto": "Fallamos: La Sanse vio una sola tarjeta, no las dos que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 [fallo]: tarjetas_visitante >= 2, real 1.0"
+    }
+  ],
+  "resumen": "26 afirmaciones revisadas (25 de hecho y 1 opinión): todas confirmadas por la cronología y la estadística de ESPN, las tesis publicadas y la crónica de Mundo Deportivo; no hay nada que corregir.",
+  "match_id": "2026-27_RealOviedo_RealSociedadB",
+  "clase": "cronica",
+  "huella": "ac84b7fd44b5c8dc18e53114219817ab782da17bd990058d3416e27f2de410c2",
+  "hecha": "2026-12-12T22:34:11.215533+00:00"
+}

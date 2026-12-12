@@ -1,0 +1,177 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 64 % al Betis, un 19 % al empate y un 17 % al Racing",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Betis 64 % · empate 19 % · Racing 17 %"
+    },
+    {
+      "texto": "La previa esperaba un Betis con algo más de balón que rematara unas 20 veces por 12 del Racing",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «algo más de balón y rematará mucho más, unas 20 veces por 12 del Racing»"
+    },
+    {
+      "texto": "La previa esperaba su peligro en los córners y el balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Su peligro saldrá sobre todo de los córners y del balón parado»"
+    },
+    {
+      "texto": "La previa esperaba un partido de marcador alto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el partido apunta a marcador alto»; más de 2,5 goles, 76 %"
+    },
+    {
+      "texto": "El Racing se adelantó en el 30' con un gol de Zabiri",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 30' Goal, Yassir Zabiri (Racing), 0-1"
+    },
+    {
+      "texto": "El gol de Zabiri llegó tras un error de Marc Roca",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS, directo (descanso): «llegó un error de Marc Roca que aprovechó Zabiri»"
+    },
+    {
+      "texto": "Isco empató en el 66' a pase de Aitor Ruibal",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 66' Goal, Isco (Real Betis), «Assisted by Aitor Ruibal», 1-1"
+    },
+    {
+      "texto": "1-1 en La Cartuja",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Real Betis 1 - 1 Racing; AS: «se disputa hoy, 12 de diciembre, en La Cartuja»"
+    },
+    {
+      "texto": "El Betis tuvo el 60 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 60 %"
+    },
+    {
+      "texto": "El Betis remató 23 veces, 6 a puerta, por 8 del Racing, 4 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 23 / 8, a puerta 6 / 4"
+    },
+    {
+      "texto": "El Betis sacó 7 córners por 2",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 7 / 2"
+    },
+    {
+      "texto": "El partido se jugó como esperaba la lectura",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en la lectura punto por punto: 6 de 6"
+    },
+    {
+      "texto": "El Betis tuvo la pelota",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión 60 %; lectura ✓ posesión Betis ~53 %"
+    },
+    {
+      "texto": "El Betis remató casi el triple que el Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 23 / 8 (2,9 veces)"
+    },
+    {
+      "texto": "El Betis sacó siete córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 7; tesis 5 real 7.0"
+    },
+    {
+      "texto": "El Betis remató seis veces de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2 real 6.0; narración: cabezazos de Abde (2', 64', 85') y Cucho (24', 45+1', 72')"
+    },
+    {
+      "texto": "El Betis remató tres veces a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 1 real 3.0; narración: remates tras córner en 2', 24' y 52'"
+    },
+    {
+      "texto": "Con 23 remates marcó uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 23 tiros; marcador 1-1"
+    },
+    {
+      "texto": "Agirrezabala le sacó un cabezazo a Cucho",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración 45+1': header de Cucho Hernández «saved … by Julen Agirrezabala»; AS: «La más clara del Betis estuvo en la cabeza del Cucho, pero Agirrezabala reaccionó con un paradón»"
+    },
+    {
+      "texto": "Otros dos remates de cabeza del colombiano se fueron fuera",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: 24' header de Cucho «misses to the right» y 72' header «just a bit too high»; AS: «ROZANDO EL PALO SU REMATE DE CABEZA» y «MANDÓ ARRIBA EL CABEZAZO»"
+    },
+    {
+      "texto": "Por eso no llegaron los tres goles ni la victoria del Betis",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Explicación; el hecho (2 goles, empate) está en el marcador"
+    },
+    {
+      "texto": "El Racing remató ocho veces y ninguna de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 8 tiros del Racing; tesis 4 real 0.0; en la narración ningún remate del Racing es «header»"
+    },
+    {
+      "texto": "Acertamos: El Betis tuvo el balón (60 %) y remató casi el triple que el Racing (23 por 8)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ posesión Betis (real 60 %), ✓ tiros Betis (23), ✓ Betis tira tanto o más (23-8)"
+    },
+    {
+      "texto": "Acertamos: El Betis sacó siete córners y remató de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto] real 7.0; tesis 2 [acierto] real 6.0; tesis 1 [acierto] real 3.0"
+    },
+    {
+      "texto": "Acertamos: El Racing también remató a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] real 1.0; narración 58' remate de Zabiri «following a corner»"
+    },
+    {
+      "texto": "Fallamos: No hubo tres goles: el Betis remató 23 veces y marcó uno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] real 2.0; estadística oficial 23 tiros; marcador 1-1"
+    },
+    {
+      "texto": "Fallamos: No ganó el Betis",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [fallo] real X"
+    },
+    {
+      "texto": "Fallamos: El Racing no remató de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo] real 0.0"
+    }
+  ],
+  "resumen": "26 afirmaciones de hecho comprobadas, todas ok (más 2 de opinión); no hay nada que corregir.",
+  "match_id": "2026-27_RealBetis_Racing",
+  "clase": "cronica",
+  "huella": "9c9491cc4fd469158c5af1d9e20846c435a8946eb97141666e805e105c0fb1a1",
+  "hecha": "2026-12-12T22:34:07.941932+00:00"
+}

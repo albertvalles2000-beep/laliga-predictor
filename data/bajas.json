@@ -71,15 +71,6 @@
   },
   {
     "equipo": "Racing",
-    "jugador": "Alvaro Mantilla",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano",
-    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
-  },
-  {
-    "equipo": "Racing",
     "jugador": "Pablo García",
     "pos": "DEL",
     "importancia": "rotacion",

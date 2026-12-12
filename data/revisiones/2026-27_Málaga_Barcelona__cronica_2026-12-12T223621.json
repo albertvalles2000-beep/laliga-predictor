@@ -1,0 +1,207 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 81 % al Barça, un 12 % al empate y un 8 % al Málaga",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Málaga 8 % · empate 12 % · Barcelona 81 %"
+    },
+    {
+      "texto": "La previa esperaba un Barça con el balón cerca de siete de cada diez minutos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El Barça tendrá el balón cerca de siete de cada diez minutos»"
+    },
+    {
+      "texto": "unos 20 remates por 10 del Málaga",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se le esperan unos 20 remates por 10 del Málaga»"
+    },
+    {
+      "texto": "y el partido en campo malaguista",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el partido se jugará en campo del Málaga»"
+    },
+    {
+      "texto": "ante un colista",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Previa: «es colista, con cinco puntos»; clasificación ESPN: Málaga 20.º; Relevo: «último clasificado»"
+    },
+    {
+      "texto": "que estrenaba entrenador interino",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Previa: Francis Bravo dirige desde el miércoles y se sentará como interino; Relevo: «con Francis Bravo como técnico interino tras la salida de Juanfran Funes solo dos días antes del duelo»"
+    },
+    {
+      "texto": "El Barça ganó 0-6 en La Rosaleda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Málaga 0 - 6 Barcelona; prensa (Relevo, MD): La Rosaleda"
+    },
+    {
+      "texto": "Fermín López marcó en el 15'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 15' Goal, Fermín López, asistencia de Raphinha"
+    },
+    {
+      "texto": "y en el 33', el segundo de cabeza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 33' Goal - Header, Fermín López (0-2)"
+    },
+    {
+      "texto": "Raphinha hizo el 0-3 de penalti en el 45+4",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 45'+4' Penalty - Scored, Raphinha, 0-3"
+    },
+    {
+      "texto": "Gabriel Jesus marcó en el 76' y en el 80'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 76' Goal (0-4) y 80' Goal (0-5), Gabriel Jesus"
+    },
+    {
+      "texto": "Adeyemi cerró la goleada en el 85'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 85' Goal, Karim Adeyemi, 0-6 (último gol)"
+    },
+    {
+      "texto": "El Barça tuvo el 80 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 20 % (tesis 1: real 19,8)"
+    },
+    {
+      "texto": "remató 21 veces, 12 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 7 / 21, a puerta 2 / 12"
+    },
+    {
+      "texto": "por 7 del Málaga, 2 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 7 / 21, a puerta 2 / 12"
+    },
+    {
+      "texto": "El partido fue el que esperaba la lectura",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "el Barça tuvo la pelota, remató el triple que el Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 21 tiros por 7 (exactamente el triple); posesión 80 %"
+    },
+    {
+      "texto": "sus ocasiones valieron más de tres goles esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 5: xg_visitante real 3,37 (el xG oficial ESPN figura sin dato)"
+    },
+    {
+      "texto": "El Málaga cayó siete veces en fuera de juego",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: fueras de juego 7 / 2; tesis 2 real 7; narración: 31', 40', 47', 49', 51', 74', 87'"
+    },
+    {
+      "texto": "ante la línea adelantada del Barça",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación (recoge la formulación de la tesis 2)"
+    },
+    {
+      "texto": "No salió el balón parado: el Barça sacó cinco córners y no remató ninguno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 2 / 5; tesis 4 [fallo]: tiros a balón parado del Barça real 0; la narración no marca ningún remate tras córner (córners en 23', 26', 48', 62', 70')"
+    },
+    {
+      "texto": "y se quedó en cuatro faltas en campo del Málaga, cuando esperábamos al menos cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: «El Barça hará al menos 5 faltas en campo del Málaga», real 4; narración: de las 6 faltas del Barça (oficial: 6), 4 en campo del Málaga (25', 29', 72', 75'); la lectura también esperaba más (~6,4)"
+    },
+    {
+      "texto": "en un partido en el que apenas tuvo que recuperar arriba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación"
+    },
+    {
+      "texto": "El Málaga tuvo aún menos balón del esperado, un 20 % por un 32 % previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Posesión de Málaga ~32 % (±11), real 20 %"
+    },
+    {
+      "texto": "y eso que perdía desde el 15'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 15' 0-1 de Fermín López"
+    },
+    {
+      "texto": "el marcador no lo explica",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: El Barça tuvo el balón (80 %) y remató el triple que el Málaga (21 por 7)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesión del Málaga ≤ 37 %, real 19,8; lectura: ✓ tiros del Barça ~21,7 (real 21) y ✓ Barcelona tira tanto o más (21-7)"
+    },
+    {
+      "texto": "Acertamos: Las ocasiones del Barça valieron más de tres goles esperados",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: xG del Barça ≥ 1,5, real 3,37"
+    },
+    {
+      "texto": "Acertamos: El Málaga cayó siete veces en fuera de juego",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto]: fueras de juego del Málaga ≥ 2, real 7"
+    },
+    {
+      "texto": "Acertamos: El Barça sacó cinco córners y marcó más de dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: córners ≥ 4, real 5; tesis 7 [acierto]: goles ≥ 2, real 6; lectura ✓ córners ~5,9"
+    },
+    {
+      "texto": "Fallamos: El Barça no remató a balón parado pese a sus cinco córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo]: tiros a balón parado del Barça ≥ 1, real 0 (la métrica de la tesis no cuenta el penalti de Raphinha); córners 5"
+    },
+    {
+      "texto": "Fallamos: El Barça hizo cuatro faltas en campo del Málaga; esperábamos al menos cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: al menos 5 faltas en campo del Málaga, real 4"
+    },
+    {
+      "texto": "Fallamos: El Málaga tuvo el 20 % del balón, menos del 32 % previsto",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Posesión de Málaga ~32 % (±11), real 20 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 33 afirmaciones revisadas (29 confirmadas y 4 opiniones), con las dos frases nuevas sobre las faltas en campo del Málaga («esperábamos al menos cinco») confirmadas por la tesis 3; no hay nada falso ni sin fuente y no hay que corregir nada.",
+  "match_id": "2026-27_Málaga_Barcelona",
+  "clase": "cronica",
+  "huella": "000919b410117bec82ad6bc34c02ef055e9e2854975b6ca6a1dbcd018bdf825c",
+  "hecha": "2026-12-12T22:36:21.210991+00:00"
+}

@@ -2253,6 +2253,178 @@
     "https://as.com/futbol/segunda/cadiz-sabadell-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
    ],
    "registrado": "2026-12-12T17:34:41+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Levante_Alavés",
+   "partido": "Levante - Alavés",
+   "fecha": "2026-12-12",
+   "marcador": "3-3",
+   "clave": "lectura|Posesión de Levante ~56 % (±11)",
+   "categoria": "marcador",
+   "causa": "El Levante marcó en el 5', el 18' y el 51' y llegó al 3-0 con menos de una hora jugada: con ventaja cedió el balón (43 %) y el Alavés se volcó hasta el 3-3 del 102'",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/laliga/20261212/1004262220/levante-alaves-empatan-intercambio-hat-tricks-gol-minuto-102.html"
+   ],
+   "registrado": "2026-12-12T22:29:54+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Málaga_Barcelona",
+   "partido": "Málaga - Barcelona",
+   "fecha": "2026-12-12",
+   "marcador": "0-6",
+   "clave": "lectura|Posesión de Málaga ~32 % (±11)",
+   "categoria": "lectura",
+   "causa": "El Málaga tuvo el 20 % del balón, un punto por debajo de la horquilla (21-43 %). Perdía desde el 15' y fue 0-3 al descanso: ir por detrás suele dar más balón, así que el marcador no lo explica",
+   "previsible": "en-parte",
+   "fuentes": [],
+   "registrado": "2026-12-12T22:29:55+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Málaga_Barcelona",
+   "partido": "Málaga - Barcelona",
+   "fecha": "2026-12-12",
+   "marcador": "0-6",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "El Barça hizo 4 faltas en campo del Málaga, una menos que la línea; con el 80 % del balón para el Barça hubo pocas pérdidas que cortar arriba",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-12T22:29:57+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Málaga_Barcelona",
+   "partido": "Málaga - Barcelona",
+   "fecha": "2026-12-12",
+   "marcador": "0-6",
+   "clave": "tesis|4",
+   "categoria": "azar",
+   "causa": "El Barça sacó 5 córners y no remató ninguna vez a balón parado; sin más datos",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-12T22:29:58+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealBetis_Racing",
+   "partido": "Real Betis - Racing",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Betis remató 23 veces (6 a puerta) por 8 del Racing y solo marcó una: el 0-1 del 30' llegó tras un error de Marc Roca, Agirrezabala paró un cabezazo de Cucho y otros dos remates de cabeza suyos se fueron fuera; Isco empató en el 66'",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/real-betis-racing-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-12T22:30:00+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealBetis_Racing",
+   "partido": "Real Betis - Racing",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "El Betis remató 23 veces (6 a puerta) por 8 del Racing y solo marcó una: el 0-1 del 30' llegó tras un error de Marc Roca, Agirrezabala paró un cabezazo de Cucho y otros dos remates de cabeza suyos se fueron fuera; Isco empató en el 66'",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/real-betis-racing-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-12T22:30:01+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealBetis_Racing",
+   "partido": "Real Betis - Racing",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "Hubo 31 remates (23 del Betis) y solo dos goles: Agirrezabala paró un cabezazo de Cucho y otros dos remates de cabeza del Betis se fueron fuera",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/real-betis-racing-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-12T22:30:03+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealBetis_Racing",
+   "partido": "Real Betis - Racing",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "tesis|4",
+   "categoria": "azar",
+   "causa": "El Racing remató 8 veces en todo el partido y ninguna de cabeza; sin más datos",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-12T22:30:04+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_LasPalmas_CeltaB",
+   "partido": "Las Palmas - Celta B",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "Partido parejo: 17 remates por equipo, 4 a puerta cada uno y 50 % de balón. Iván Jaime dio en el poste con 0-0, el Celta B marcó en el 86' (Ángel Arcos) y Jefté empató de cabeza tras un córner en el 90'",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/las-palmas-celta-fortuna-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
+   ],
+   "registrado": "2026-12-12T22:30:07+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_LasPalmas_CeltaB",
+   "partido": "Las Palmas - Celta B",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "tesis|8",
+   "categoria": "azar",
+   "causa": "Partido parejo: 17 remates por equipo, 4 a puerta cada uno y 50 % de balón. Iván Jaime dio en el poste con 0-0, el Celta B marcó en el 86' (Ángel Arcos) y Jefté empató de cabeza tras un córner en el 90'",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/las-palmas-celta-fortuna-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
+   ],
+   "registrado": "2026-12-12T22:30:08+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_RealOviedo_RealSociedadB",
+   "partido": "Real Oviedo - Real Sociedad B",
+   "fecha": "2026-12-12",
+   "marcador": "2-1",
+   "clave": "tesis|8",
+   "categoria": "azar",
+   "causa": "La Sanse vio una sola amarilla (Marchal, 26'); el Oviedo vio tres y una roja (Carlos Domínguez, 87'). Mundo Deportivo habla de un Sanse blando",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/real-sociedad/20261212/1004262271/cronica-oviedo-sanse.html"
+   ],
+   "registrado": "2026-12-12T22:31:47+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_LasPalmas_CeltaB",
+   "partido": "Las Palmas - Celta B",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "tesis|3",
+   "categoria": "lectura",
+   "causa": "El Celta B remató 17 veces (esperábamos unas 11): 13 con el 0-0, incluido el gol del 86', y 4 más ya con 1-1, tras el empate del 90'. Con el marcador igualado ya había superado lo previsto",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/segunda/las-palmas-celta-fortuna-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
+   ],
+   "registrado": "2026-12-12T22:35:27+00:00"
   }
  ]
 }

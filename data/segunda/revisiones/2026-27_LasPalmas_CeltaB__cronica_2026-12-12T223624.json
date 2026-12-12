@@ -1,0 +1,153 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 56 % a Las Palmas, un 22 % al empate y un 22 % al Celta Fortuna",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Las Palmas 56 % · empate 22 % · Celta B 22 %"
+    },
+    {
+      "texto": "La previa esperaba una Las Palmas con algo más de balón, en torno al 53 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «Las Palmas tendrá algo más de balón, en torno al 53 %»"
+    },
+    {
+      "texto": "un filial que llevaba ocho jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: no gana en Liga desde el 10 de octubre; en las ocho jornadas siguientes, cuatro empates y cuatro derrotas"
+    },
+    {
+      "texto": "[el filial] concede más de 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Previa: «el filial concede más de 14 remates por partido»"
+    },
+    {
+      "texto": "Empate a uno",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Las Palmas 1 - 1 Celta B (0-0 al descanso)"
+    },
+    {
+      "texto": "Ángel Arcos adelantó al Celta Fortuna en el 86'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 86' Goal, Ángel Arcos (RC Celta Fortuna); AS: «Las Palmas 0, Celta de Vigo B 1. Ángel Arcos»"
+    },
+    {
+      "texto": "Jefté empató de cabeza tras un córner en el 90'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 90' Goal, Jefté (Las Palmas); narración de AS: remate de cabeza desde muy cerca, asistencia de Andrés Rodríguez tras un saque de esquina"
+    },
+    {
+      "texto": "Con 0-0, Iván Jaime había dado en el poste",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración de AS: «Iván Jaime (Las Palmas) remata al poste derecho», en la segunda parte (después del cambio de Olmedo en el 45' y antes de la amarilla a Joel López en el 56'), con 0-0"
+    },
+    {
+      "texto": "Los dos equipos remataron 17 veces, 4 a puerta cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 17 / 17, a puerta 4 / 4"
+    },
+    {
+      "texto": "se repartieron el balón (50 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 50 % (tesis 1: real 50,1)"
+    },
+    {
+      "texto": "y los córners (6 por bando)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 6 / 6"
+    },
+    {
+      "texto": "Las Palmas hizo lo que esperábamos: tuvo la mitad del balón, remató 17 veces y tiró cuatro a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 (posesión ≥ 47, real 50,1), 2 (tiros ≥ 11, real 17) y 4 (a puerta ≥ 4, real 4): las tres [acierto]; lectura: posesión y tiros de Las Palmas ✓"
+    },
+    {
+      "texto": "esperábamos unos 11 remates suyos [del filial]",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se esperan unos 14 remates locales y 11 visitantes»; lectura: tiros de Celta B ~10,7"
+    },
+    {
+      "texto": "el marcador estuvo 0-0 hasta el 86'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: primer gol, Ángel Arcos en el 86'"
+    },
+    {
+      "texto": "[el filial] llegó a 17: 13 con el 0-0 en el marcador, incluido el gol del 86', y 4 más ya con 1-1, tras el empate del 90'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración de AS, remate a remate (17 por equipo, como la estadística oficial): 12 remates del Celta B con 0-0 más el gol de Arcos en el 86' (13), ninguno con 0-1, y 4 (Kibet, Arcos, Pérez-Lafuente y Quique Ribes) con 1-1 después del gol de Jefté en el 90' de la cronología de ESPN"
+    },
+    {
+      "texto": "Con el marcador igualado ya había superado lo previsto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración de AS: el Celta B remató 13 veces con 0-0 (12 sin contar el gol) y todos sus remates llegaron con empate en el marcador; la previsión era de unos 11 (previa) o ~10,7 (lectura)"
+    },
+    {
+      "texto": "así que el partido fue más igualado de lo que esperábamos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en los remates con el marcador igualado, que están comprobados"
+    },
+    {
+      "texto": "En un partido así el empate entra dentro de lo normal",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "en la quiniela salió la X, a la que dábamos un 22 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Resultado 1-1 (X); probabilidades publicadas: empate 22 %"
+    },
+    {
+      "texto": "Acertamos: Las Palmas tuvo la mitad del balón y remató 17 veces, 4 a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1, 2 y 4 [acierto] (posesión 50,1; tiros 17; a puerta 4)"
+    },
+    {
+      "texto": "Acertamos: Las Palmas sacó seis córners y marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 (córners ≥ 4, real 6) y 6 (goles ≥ 1, real 1) [acierto]"
+    },
+    {
+      "texto": "Acertamos: Hubo al menos dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 (goles ≥ 2, real 2) [acierto]"
+    },
+    {
+      "texto": "Fallamos: El Celta Fortuna remató 17 veces, muchas más de las 11 que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 (tiros visitante ≤ 13, real 17) [fallo]; previa: 11 remates visitantes; lectura: ~10,7 ✗"
+    },
+    {
+      "texto": "Fallamos: No ganó Las Palmas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 (ganará Las Palmas, real X) [fallo]"
+    }
+  ],
+  "resumen": "24 afirmaciones revisadas: 22 ok y 2 de opinión, sin falsas ni sin fuente. La frase corregida (13 remates del Celta B con 0-0, gol incluido, y 4 con 1-1 tras el 90') cuadra con la narración de AS y con el total oficial de 17.",
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "clase": "cronica",
+  "huella": "8b2c7b43f65f046cc622878fda6e464d44d953ebbdc9c325bac37f3bebc90e1a",
+  "hecha": "2026-12-12T22:36:24.550041+00:00"
+}

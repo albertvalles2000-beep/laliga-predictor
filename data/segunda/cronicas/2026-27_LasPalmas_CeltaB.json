@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Dábamos un 56 % a Las Palmas, un 22 % al empate y un 22 % al Celta Fortuna. La previa esperaba una Las Palmas con algo más de balón, en torno al 53 %, ante un filial que llevaba ocho jornadas sin ganar y concede más de 14 remates por partido.\n\n**Resultado:** Empate a uno. Ángel Arcos adelantó al Celta Fortuna en el 86' y Jefté empató de cabeza tras un córner en el 90'. Con 0-0, Iván Jaime había dado en el poste. Los dos equipos remataron 17 veces, 4 a puerta cada uno, y se repartieron el balón (50 %) y los córners (6 por bando).\n\n**Comparación:** Las Palmas hizo lo que esperábamos: tuvo la mitad del balón, remató 17 veces y tiró cuatro a puerta. Lo que no se cumplió fue lo del filial: esperábamos unos 11 remates suyos y llegó a 17: 13 con el 0-0 en el marcador, incluido el gol del 86', y 4 más ya con 1-1, tras el empate del 90'. Con el marcador igualado ya había superado lo previsto, así que el partido fue más igualado de lo que esperábamos. En un partido así el empate entra dentro de lo normal; en la quiniela salió la X, a la que dábamos un 22 %.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Las Palmas tuvo la mitad del balón y remató 17 veces, 4 a puerta",
+    "Las Palmas sacó seis córners y marcó",
+    "Hubo al menos dos goles"
+  ],
+  "fallamos": [
+    "El Celta Fortuna remató 17 veces, muchas más de las 11 que esperábamos",
+    "No ganó Las Palmas"
+  ],
+  "revision": "8b2c7b43f65f046cc622878fda6e464d44d953ebbdc9c325bac37f3bebc90e1a",
+  "match_id": "2026-27_LasPalmas_CeltaB",
+  "created_at": "2026-12-12T22:36:26.125044+00:00",
+  "sha256": "4d0f038335da14dbf9cc4eb7a1b036b61ef146fd8e307662c3a73959d729b19e"
+}
