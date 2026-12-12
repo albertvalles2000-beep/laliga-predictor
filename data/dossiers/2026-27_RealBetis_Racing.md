@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 76% / 14% / 10% · solo modelo (sin cuotas): 73% / 16% / 10%
-- +2,5: 76% · ambos marcan: 63%
-- Córners esperados [8.469211927572125, 3.9452124094518637] · tarjetas [1.9182029834344005, 2.3361196592109774] · faltas totales 23.518463944647145 · tiros [19.600746255139953, 12.095655907611679]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 64% / 19% / 17% · solo modelo (sin cuotas): 73% / 16% / 11%
+- +2,5: 76% · ambos marcan: 71%
+- Córners esperados [8.236510469269861, 3.9636970502022266] · tarjetas [1.9441007226643716, 2.411602386235678] · faltas totales 25.118923176945458 · tiros [19.415761672685658, 12.065067233096027]
+- Cuotas 1X2 [1.42, 5.15, 5.94] · +2,5 1.26 · movimiento: {'desde': '2026-12-11T16:42', 'hasta': '2026-12-12T19:13', 'cuota_local': [np.float64(1.42), np.float64(1.42)], 'cuota_empate': [np.float64(5.15), np.float64(5.15)], 'cuota_visitante': [np.float64(5.94), np.float64(5.94)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Real Betis: 31/10 vs Málaga 2-1 G | 08/11 en Elche 2-0 G | 21/11 en Sevilla 1-1 E | 28/11 vs Rayo Vallecano 0-1 P | 06/12 en Atlético de Madrid 6-5 G
@@ -40,37 +40,47 @@
 - **Transición defensa→ataque**: tiros al contraataque 1,0 (muy alto)
 - **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,23 (medio); tiros a balón parado que concede 2,7 (muy alto); córners a favor 5,2 (medio)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,8/22,1, empatando 14,7/14,7, perdiendo 11,9/15,5
-- **Goles frente a xG** en sus 15 partidos con narración: marcados 0,0, encajados +1,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Goles frente a xG** en sus 15 partidos con narración: marcados 0,0, encajados +1,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Betis debería forzar más córners de lo normal: unos 8,2, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,74)
+- [Balón parado] El Betis debería forzar más córners de lo normal: unos 8,0, cuando lo habitual para el local es 5,5. Saca 5,3 por partido y el Racing concede 8,3. (fuerza 0,72)
 - [Balón parado] El Betis debería tirar más a balón parado de lo normal: unos 2,2, cuando lo habitual para el local es 1,8. Tira 2,0 veces por partido a balón parado y el Racing concede 2,7. (fuerza 0,61)
 ### Guion
-- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 19,7 · Racing 12,5.
-- Marca primero el Betis (77 %): Lo normal es que lo cierre: el Betis gana 9 de cada 10 veces que se adelanta.
-- Marca primero el Racing (22 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 82 % de los casos. Por delante, el Racing suele echarse atrás y genera un 22 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.
-- Sin goles (1 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 69 % de las simulaciones.
+- Arranque: posesión esperada de Real Betis ~53 %; tiros esperados Real Betis 20,5 · Racing 11,9.
+- Marca primero el Betis (68 %): Lo normal es que lo cierre: el Betis gana 8 de cada 10 veces que se adelanta.
+- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Betis empata o remonta en el 71 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Betis aprieta cuando pierde: un 20 % más de peligro.
+- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 67 % de las simulaciones.
 - Qué vigilar: Córners del Betis: 4 o más al descanso; Tiros a balón parado del Betis: 1 o más al descanso.
+- Once de Real Betis: sin Antony (14 % del xG), Pablo Fornals (8 % del xG), Natan (3 % del xG); xG esperado de 2,34 a 2,17.
+- Once de Racing: sin Pablo Ramon (3 % del xG), Alvaro Mantilla (3 % del xG), Jeanuël Belocian (3 % del xG), Iván Martín (1 % del xG); xG esperado de 1,57 a 1,52.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 8,2 · ≥6: 74 % · ≥8: 52 % · ≥10: 33 % | tiros_local: media 19,7 · ≥17: 66 % · ≥19: 54 % · ≥21: 42 % | xg_local: 2,34
-- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 12,5 · ≥10: 72 % · ≥12: 55 % · ≥14: 38 % | xg_visitante: 1,57
+- Real Betis: tiros_cabeza_local: media 2,8 · ≥1: 90 % · ≥2: 71 % · ≥3: 49 % | tiros_balon_parado_local: media 2,2 · ≥1: 86 % · ≥2: 61 % · ≥3: 36 % | tiros_contraataque_local: media 0,8 · ≥1: 54 % · ≥2: 18 % · ≥3: 4 % | corners_local: media 8,0 · ≥5: 82 % · ≥7: 62 % · ≥9: 40 % | tiros_local: media 20,5 · ≥18: 64 % · ≥20: 52 % · ≥22: 41 % | xg_local: 2,17
+- Racing: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,7 · ≥1: 48 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 11,9 · ≥9: 76 % · ≥11: 59 % · ≥13: 41 % | xg_visitante: 1,52
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Real Betis': '4-2-3-1', 'Racing': '4-2-3-1'}
-- Real Betis: Álvaro Valles (G), Abde Ezzalzouli (AM-L), Natan (CD-L), Pablo Fornals (AM-R), Héctor Bellerín (RB), Marc Roca (LM), Isco (AM), Marc Bartra (CD-R), Fran García (LB), Antony (AM-R), Cucho Hernández (F)
-- Racing: Julen Agirrezabala (G), Iñigo Vicente (AM-L), Sergio Canales (AM), Iván Martín (LM), Yassir Zabiri (F), Matteo Prati (RM), Jorge Salinas (LB), Jeanuël Belocian (CD-L), Iker Luque (AM-R), Pedro Felipe  (CD-R), André Almeida (AM)
+## Once (once confirmado (ESPN)) · formación habitual {'Real Betis': '4-2-3-1', 'Racing': '4-2-3-1'}
+- Real Betis: Álvaro Valles (G), Diego Llorente (CD-R), Ángel Ortiz (RB), Marc Bartra (CD-R), Fran García (LB), Marc Roca (LM), Isco (AM), Nelson Deossa (RM), Abde Ezzalzouli (AM-L), Rodrigo Riquelme (AM-R), Cucho Hernández (F)
+- Racing: Julen Agirrezabala (G), Pedro Felipe  (CD-R), Aarón Martín (LB), Facundo González (CD-L), Jorge Salinas (LB), Sergio Canales (AM), Matteo Prati (RM), Iñigo Vicente (AM-L), André Almeida (AM), Iker Luque (AM-R), Yassir Zabiri (F)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Real Betis · once: Álvaro Valles, Diego Llorente, Ángel Ortiz, Marc Bartra, Fran García, Marc Roca, Isco, Nelson Deossa, Abde Ezzalzouli, Rodrigo Riquelme, Cucho Hernández
+  banquillo: Troy Parrott, Iker Losada, Héctor Bellerín, José Morante, Álvaro Fidalgo, Aitor Ruibal, Manu González, Facundo Bernal, Diego Conde, Junior Firpo
+- Racing · once: Julen Agirrezabala, Pedro Felipe , Aarón Martín, Facundo González, Jorge Salinas, Sergio Canales, Matteo Prati, Iñigo Vicente, André Almeida, Iker Luque, Yassir Zabiri
+  banquillo: Giorgi Guliashvili, Íñigo Sainz, Simon Eriksson, Jeanuël Belocian, Asier Villalibre, Hugo Pérez Sañudo, Juan Carlos Arana, Manu, Jorge Castellanos Del Olmo, Iván Martín
 - Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html)
-  · prensa 2026-12-09T19:02 Mundo Deportivo: Saltan las alarmas en el Betis: Antony, lesionado y con cara de mucho dolor — https://www.mundodeportivo.com/futbol/betis/20261209/1004261137/saltan-alarmas-betis-antony-lesionado-cara-dolor.html
-  · prensa 2026-12-09T18:54 Marca: Antony, lesionado frente al Como — https://www.marca.com/futbol/betis/2026/12/09/antony-lesionado-frente.html
-  · prensa 2026-12-09T16:21 Marca: Las botas más virales de Abde: con Oliver Atom... ¡y Shin Chan! — https://www.marca.com/futbol/betis/2026/12/09/botas-virales-abde-oliver-atom-shin-chan.html
-  · prensa 2026-12-09T12:51 AS: El Racing cocina su plan anti Abde — https://as.com/futbol/el-racing-cocina-su-plan-anti-abde-f202612-n/
-  · prensa 2026-12-08T19:59 Marca: Moise Kean y Luis Milla, bajas confirmadas en el Como ante el Betis — https://www.marca.com/futbol/champions-league/2026/12/08/moise-kean-luis-milla-bajas-confirmadas-betis.html
-  · prensa 2026-12-08T14:37 Marca: Morante regresa a la lista frente al Como: Bellerín y Lo Celso, ausentes — https://www.marca.com/futbol/betis/2026/12/08/morante-regresa-lista-frente-bellerin-celso-ausentes.html
-  · prensa 2026-12-08T12:20 AS: Pellegrini: “¿Cesc? Su carrera lo avala para ser un gran técnico" — https://as.com/futbol/champions/pellegrini-cesc-su-carrera-lo-avala-para-ser-un-gran-tecnico-f202612-n/
-  · prensa 2026-12-08T11:16 Marca: Bellerín se pierde la última sesión de entrenamiento antes de recibir al Como y apunta a baja — https://www.marca.com/futbol/betis/2026/12/08/bellerin-pierde-ultima-sesion-entrenamiento-recibir-apunta-baja.html
+  · prensa 2026-12-11T23:31 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-11T14:15 Marca: Bellerín se recupera a tiempo y entra en una lista con cinco ausencias — https://www.marca.com/futbol/betis/2026/12/11/bellerin-recupera-entra-lista-cinco-ausencias.html
+  · prensa 2026-12-11T12:34 Mundo Deportivo: Las pruebas confirman las lesiones de Antony y Ceballos — https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html
+  · prensa 2026-12-11T12:11 AS: Antony y Ceballos, bajas hasta 2027 — https://as.com/futbol/primera/antony-y-ceballos-bajas-hasta-2027-f202612-n/
+  · prensa 2026-12-11T12:04 Mundo Deportivo: Pellegrini: "El 1 de enero tengo libertad para hacer lo que creo que es mejor para mi futuro" — https://www.mundodeportivo.com/futbol/betis/20261211/1004261807/pellegrini-1-enero-libertad-creo-mejor-mi-futuro.html
+  · prensa 2026-12-11T11:26 Mundo Deportivo: Bellerín se recupera y Natan se ejercita parcialmente este viernes — https://www.mundodeportivo.com/futbol/betis/20261211/1004261785/bellerin-recupera-fornals-no-descartado-racing.html
+  · prensa 2026-12-11T08:58 Mundo Deportivo: Casi 15 años después, el Racing vuelve a visitar al Betis en Primera — https://www.mundodeportivo.com/futbol/betis/20261211/1004261715/15-anos-racing-vuelve-visitar-betis-primera.html
+  · prensa 2026-12-11T07:25 Mundo Deportivo: El Betis respira con Natan: las primeras pruebas descartan una lesión importante — https://www.mundodeportivo.com/futbol/betis/20261211/1004261693/betis-respira-natan-primeras-pruebas-descartan-lesion-importante.html
 - Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Alvaro Mantilla (https://www.futbolfantasy.com/laliga/noticias/153992-parte-medico-oficial-mantilla-se-rompe-el-cruzado-y-tendra-que-pasar-por-quirofano), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/)
+  · prensa 2026-12-11T23:31 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-11T12:11 AS: Antony y Ceballos, bajas hasta 2027 — https://as.com/futbol/primera/antony-y-ceballos-bajas-hasta-2027-f202612-n/
+  · prensa 2026-12-11T08:58 Mundo Deportivo: Casi 15 años después, el Racing vuelve a visitar al Betis en Primera — https://www.mundodeportivo.com/futbol/betis/20261211/1004261715/15-anos-racing-vuelve-visitar-betis-primera.html
+  · prensa 2026-12-10T13:21 AS: Canales: “Soy aficionado del Betis, solo quiero que pierdan estos dos partidos” — https://as.com/futbol/canales-soy-aficionado-del-betis-solo-quiero-que-pierdan-estos-dos-partidos-f202612-n/
   · prensa 2026-12-09T12:51 AS: El Racing cocina su plan anti Abde — https://as.com/futbol/el-racing-cocina-su-plan-anti-abde-f202612-n/
   · prensa 2026-12-09T12:08 Marca: Pablo Ramón, otra baja en el Racing hastra 2027 — https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html
 
@@ -79,51 +89,51 @@
 - Racing · sancionados: ninguno · apercibidos: Pablo Ramon (4 am.), Iñigo Vicente (4 am.), Yassir Zabiri (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Real Betis por banda R: Pablo Fornals 1.1 rec, Antony 1.7 rec  VS  Iván Martín 1.0 com / 0.13 am, Jorge Salinas 1.2 com / 0.34 am (riesgo tarjeta 1.264)
-- Atacan Racing por banda R: Matteo Prati 1.0 rec, Iker Luque 1.3 rec  VS  Marc Roca 1.9 com / 0.19 am, Fran García 0.6 com / 0.06 am (riesgo tarjeta 0.587)
-- Atacan Racing por banda L: Iñigo Vicente 1.9 rec, Iván Martín 1.0 rec  VS  Héctor Bellerín 0.9 com / 0.14 am (riesgo tarjeta 0.399)
-- Atacan Real Betis por banda L: Abde Ezzalzouli 2.1 rec, Marc Roca 1.0 rec  VS  Matteo Prati 1.2 com / 0.09 am (riesgo tarjeta 0.279)
+- Atacan Real Betis por banda R: Nelson Deossa 2.0 rec, Rodrigo Riquelme 1.5 rec  VS  Aarón Martín 1.3 com / 0.14 am, Jorge Salinas 1.2 com / 0.34 am (riesgo tarjeta 1.695)
+- Atacan Racing por banda L: Iñigo Vicente 1.9 rec  VS  Ángel Ortiz 1.3 com / 0.18 am, Nelson Deossa 2.0 com / 0.32 am (riesgo tarjeta 0.966)
+- Atacan Racing por banda R: Matteo Prati 1.0 rec, Iker Luque 1.3 rec  VS  Fran García 0.6 com / 0.06 am, Marc Roca 1.9 com / 0.19 am (riesgo tarjeta 0.587)
+- Atacan Real Betis por banda L: Marc Roca 1.0 rec, Abde Ezzalzouli 2.1 rec  VS  Matteo Prati 1.2 com / 0.09 am (riesgo tarjeta 0.279)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Real Betis · amenaza: Antony (3.3 tiros/90, 0.26 goles/90), Cucho Hernández (2.8 tiros/90, 0.33 goles/90), Abde Ezzalzouli (2.6 tiros/90, 0.32 goles/90) · provocan faltas: Isco (2.6 faltas recibidas/90), Abde Ezzalzouli (2.1 faltas recibidas/90) · tarjetas: Isco (0.26 amarillas/90), Natan (0.22 amarillas/90), Marc Roca (0.19 amarillas/90)
+- Real Betis · amenaza: Cucho Hernández (2.8 tiros/90, 0.33 goles/90), Abde Ezzalzouli (2.6 tiros/90, 0.32 goles/90), Isco (2.2 tiros/90, 0.31 goles/90) · provocan faltas: Isco (2.6 faltas recibidas/90), Abde Ezzalzouli (2.1 faltas recibidas/90) · tarjetas: Nelson Deossa (0.32 amarillas/90), Diego Llorente (0.26 amarillas/90), Isco (0.26 amarillas/90)
 - Racing · amenaza: Yassir Zabiri (3.3 tiros/90, 0.78 goles/90), Iker Luque (2.5 tiros/90, 0.30 goles/90), Sergio Canales (1.8 tiros/90, 0.18 goles/90) · provocan faltas: Iñigo Vicente (1.9 faltas recibidas/90), André Almeida (1.7 faltas recibidas/90) · tarjetas: Iker Luque (0.34 amarillas/90), Jorge Salinas (0.34 amarillas/90), Pedro Felipe  (0.31 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
+- goles_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 20%
 - goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- tiros_local: media 19.6 · ≥15: 82% · ≥17: 70% · ≥19: 55% · ≥21: 41% · ≥23: 28% · ≥25: 18%
-- tiros_visitante: media 12.1 · ≥8: 87% · ≥10: 71% · ≥12: 52% · ≥14: 34% · ≥16: 20% · ≥18: 11%
-- tiros_puerta_local: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 59% · ≥8: 44% · ≥9: 31% · ≥10: 21%
-- tiros_puerta_visitante: media 4.0 · ≥2: 90% · ≥3: 76% · ≥4: 56% · ≥5: 38% · ≥6: 22% · ≥7: 12%
-- corners_local: media 8.5 · ≥6: 79% · ≥7: 69% · ≥8: 57% · ≥9: 46% · ≥10: 35% · ≥11: 26%
-- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 72% · ≥4: 53% · ≥5: 36% · ≥6: 22%
-- corners_total: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%
-- tarjetas_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%
-- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
-- tarjetas_total: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 61% · ≥5: 42% · ≥6: 26% · ≥7: 14%
-- faltas_total: media 23.5 · ≥19: 83% · ≥21: 71% · ≥23: 56% · ≥25: 41% · ≥27: 28% · ≥29: 17%
-- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 33% · ≥63: 15% · ≥68: 5%
-- ambos_marcan: 63%
-- resultado: 1 76% · X 14% · 2 10%
+- tiros_local: media 19.4 · ≥15: 81% · ≥17: 68% · ≥19: 54% · ≥21: 40% · ≥23: 27% · ≥25: 18%
+- tiros_visitante: media 12.1 · ≥8: 86% · ≥10: 71% · ≥12: 52% · ≥14: 34% · ≥16: 20% · ≥18: 11%
+- tiros_puerta_local: media 7.2 · ≥5: 83% · ≥6: 71% · ≥7: 57% · ≥8: 43% · ≥9: 30% · ≥10: 20%
+- tiros_puerta_visitante: media 3.8 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 52% · ≥5: 33% · ≥6: 19%
+- corners_local: media 8.2 · ≥6: 77% · ≥7: 66% · ≥8: 55% · ≥9: 43% · ≥10: 33% · ≥11: 24%
+- corners_visitante: media 4.0 · ≥1: 97% · ≥2: 88% · ≥3: 72% · ≥4: 54% · ≥5: 36% · ≥6: 23%
+- corners_total: media 12.2 · ≥8: 88% · ≥10: 73% · ≥12: 54% · ≥14: 35% · ≥16: 21% · ≥18: 11%
+- tarjetas_local: media 1.9 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 13% · ≥5: 5% · ≥6: 1%
+- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
+- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 44% · ≥6: 27% · ≥7: 15%
+- faltas_total: media 25.1 · ≥21: 80% · ≥23: 67% · ≥25: 53% · ≥27: 39% · ≥29: 26% · ≥31: 16%
+- posesion_local: media 53.8 · ≥43: 91% · ≥48: 78% · ≥53: 56% · ≥58: 32% · ≥63: 14% · ≥68: 5%
+- ambos_marcan: 71%
+- resultado: 1 64% · X 19% · 2 17%
 
 ## Cara a cara
 - 2008-03-09 Racing 3-0 Real Betis | 2008-11-16 Real Betis 3-1 Racing | 2009-04-12 Racing 2-3 Real Betis | 2011-10-30 Racing 1-0 Real Betis | 2012-03-25 Real Betis 1-1 Racing | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Real Betis 2026-12-11 ['regreso'] Bellerín se recupera a tiempo y entra en una lista con cinco ausencias
+- Real Betis 2026-12-11 ['lesión'] El Betis respira con Natan: las primeras pruebas descartan una lesión importante
+- Real Betis 2026-12-10 ['lesión'] Las lesiones amenazan al Betis: Antony, Natan y Ceballos caen
 - Real Betis 2026-12-09 ['lesión'] Saltan las alarmas en el Betis: Antony, lesionado y con cara de mucho dolor
 - Real Betis 2026-12-09 ['lesión'] Antony, lesionado frente al Como
-- Real Betis 2026-12-08 ['regreso'] Morante regresa a la lista frente al Como: Bellerín y Lo Celso, ausentes
-- Real Betis 2026-12-10 [] El Betis se cita con dos 'gigantes' para intentar certificar el top 8
-- Real Betis 2026-12-09 [] Al Betis le bastaría una victoria más para estar prácticamente en octavos de la Champions
-- Racing 2026-12-09 [] El Racing cocina su plan anti Abde
-- Racing 2026-12-09 [] Pablo Ramón, otra baja en el Racing hastra 2027
-- Racing 2026-12-05 [] Aprobados y suspensos del Racing contra el Depor: Canales vuelve a ser Canales
-- Racing 2026-12-05 [] José Alberto: "La contundencia ha determinado el resultado"
-- Racing 2026-12-05 [] Manolo Higuera, sobre Zabiri: "Estará en el Racing hasta final de temporada, pero vamos a tener un mes de enero..."
+- Racing 2026-12-12 [] Canales: "El Betis es el club que más quiero fuera del Racing"
+- Racing 2026-12-12 [] Betis - Racing de Santander | Cruce de caminos entre dos leyendas: previa, análisis y pronóstico
+- Racing 2026-12-11 [] Casi 15 años después, el Racing vuelve a visitar al Betis en Primera
+- Racing 2026-12-11 [] Iker Luque, el dueño de la banda derecha del Racing... que apunta a la Sub 21
+- Racing 2026-12-10 [] Canales: "Junto al Racing, el Betis es el equipo más importante de mi carrera"
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
