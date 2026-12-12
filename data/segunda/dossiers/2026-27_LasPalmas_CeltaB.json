@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.6331592679244689,
-   0.20193228427879006,
-   0.16490844779674121
+   0.5626101875914292,
+   0.22232731042228857,
+   0.21506250198628227
   ],
-  "mas_2_5": 0.6047765820491208,
-  "ambos_marcan": 0.5733542708646299,
+  "mas_2_5": 0.5910518392008112,
+  "ambos_marcan": 0.5957599164058566,
   "corners_esperados": [
-   4.956296541574016,
-   4.614250617047771
+   4.991399339332373,
+   4.41279100943671
   ],
   "tarjetas_esperadas": [
-   2.2336123584895757,
-   3.102929009869168
+   2.1932855161337876,
+   3.1732395974680037
   ],
-  "faltas_esperadas_total": 27.01288875128773,
+  "faltas_esperadas_total": 26.66948406988116,
   "tiros_esperados": [
-   13.893576060856676,
-   11.294060627542418
+   14.07600935930886,
+   11.409157587496196
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.6381860335668421,
-   0.18891167292182526,
-   0.17290229351133266
+   0.6489257811624852,
+   0.18585600534838698,
+   0.16521821348912777
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.56,
+   4.0,
+   4.87
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.58,
+  "linea_handicap_asiatico": -1.0,
+  "movimiento": {
+   "desde": "2026-12-11T16:43",
+   "hasta": "2026-12-12T19:34",
+   "cuota_local": [
+    1.56,
+    1.56
+   ],
+   "cuota_empate": [
+    4.0,
+    4.0
+   ],
+   "cuota_visitante": [
+    4.87,
+    4.87
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Las Palmas": [
@@ -111,13 +127,13 @@
  },
  "motivacion": {
   "Las Palmas": {
-   "puntos_sobre_ascenso_directo": -12.0,
+   "puntos_sobre_ascenso_directo": -13.0,
    "puntos_sobre_playoff": -3.0,
    "puntos_sobre_descenso": 10.0,
    "jornadas_restantes": 25.0
   },
   "Celta B": {
-   "puntos_sobre_ascenso_directo": -23.0,
+   "puntos_sobre_ascenso_directo": -24.0,
    "puntos_sobre_playoff": -14.0,
    "puntos_sobre_descenso": -1.0,
    "jornadas_restantes": 25.0
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 1683.5381545079883,
  "clima": {
-  "temperatura": 20.3,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 4.9
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Las Palmas": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 299.011,
-  "pass_acc": 0.802,
+  "possessionPct": 49.018,
+  "totalPasses": 299.717,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.636,
-  "totalClearance": 15.794,
+  "totalTackles": 11.698,
+  "totalClearance": 15.888,
   "interceptions": null,
-  "foulsCommitted": 13.567,
-  "wonCorners": 4.734,
-  "totalShots": 12.364,
-  "offsides": 1.445
+  "foulsCommitted": 13.538,
+  "wonCorners": 4.75,
+  "totalShots": 12.359,
+  "offsides": 1.438
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -361,7 +377,7 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 312,
-    "foulsCommitted": 1.469,
+    "foulsCommitted": 1.47,
     "foulsSuffered": 1.268,
     "yellowCards": 0.478,
     "totalShots": 1.507,
@@ -379,7 +395,7 @@
     "foulsSuffered": 1.661,
     "yellowCards": 0.106,
     "totalShots": 1.525,
-    "shotsOnTarget": 0.565,
+    "shotsOnTarget": 0.566,
     "totalGoals": 0.289,
     "goalAssists": 0.131
    }
@@ -425,7 +441,7 @@
     "totalShots": 0.682,
     "shotsOnTarget": 0.249,
     "totalGoals": 0.075,
-    "goalAssists": 0.025
+    "goalAssists": 0.026
    },
    {
     "jugador": "Anxo Rodríguez",
@@ -439,7 +455,7 @@
     "totalShots": 0.412,
     "shotsOnTarget": 0.159,
     "totalGoals": 0.012,
-    "goalAssists": 0.072
+    "goalAssists": 0.073
    },
    {
     "jugador": "Frank Germain Jonathan Miller",
@@ -518,7 +534,7 @@
     "banda": "L",
     "minutos_ponderados": 444,
     "foulsCommitted": 1.542,
-    "foulsSuffered": 0.799,
+    "foulsSuffered": 0.798,
     "yellowCards": 0.222,
     "totalShots": 0.637,
     "shotsOnTarget": 0.192,
@@ -586,7 +602,7 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 312,
-     "foulsCommitted": 1.469,
+     "foulsCommitted": 1.47,
      "foulsSuffered": 1.268,
      "yellowCards": 0.478,
      "totalShots": 1.507,
@@ -604,7 +620,7 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.565,
+     "shotsOnTarget": 0.566,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
@@ -653,7 +669,7 @@
      "banda": "L",
      "minutos_ponderados": 444,
      "foulsCommitted": 1.542,
-     "foulsSuffered": 0.799,
+     "foulsSuffered": 0.798,
      "yellowCards": 0.222,
      "totalShots": 0.637,
      "shotsOnTarget": 0.192,
@@ -674,7 +690,7 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 312,
-     "foulsCommitted": 1.469,
+     "foulsCommitted": 1.47,
      "foulsSuffered": 1.268,
      "yellowCards": 0.478,
      "totalShots": 1.507,
@@ -692,7 +708,7 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.565,
+     "shotsOnTarget": 0.566,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
@@ -741,7 +757,7 @@
      "banda": "L",
      "minutos_ponderados": 444,
      "foulsCommitted": 1.542,
-     "foulsSuffered": 0.799,
+     "foulsSuffered": 0.798,
      "yellowCards": 0.222,
      "totalShots": 0.637,
      "shotsOnTarget": 0.192,
@@ -765,7 +781,7 @@
      "goalAssists": 0.301
     }
    ],
-   "intensidad_faltas": 2.452,
+   "intensidad_faltas": 2.451,
    "riesgo_tarjeta": 0.545
   }
  ],
@@ -810,7 +826,7 @@
      "foulsSuffered": 1.661,
      "yellowCards": 0.106,
      "totalShots": 1.525,
-     "shotsOnTarget": 0.565,
+     "shotsOnTarget": 0.566,
      "totalGoals": 0.289,
      "goalAssists": 0.131
     }
@@ -852,7 +868,7 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 312,
-     "foulsCommitted": 1.469,
+     "foulsCommitted": 1.47,
      "foulsSuffered": 1.268,
      "yellowCards": 0.478,
      "totalShots": 1.507,
@@ -978,7 +994,7 @@
      "totalShots": 0.682,
      "shotsOnTarget": 0.249,
      "totalGoals": 0.075,
-     "goalAssists": 0.025
+     "goalAssists": 0.026
     },
     {
      "jugador": "Hugo Cuenca",
@@ -1006,30 +1022,30 @@
      "totalShots": 0.412,
      "shotsOnTarget": 0.159,
      "totalGoals": 0.012,
-     "goalAssists": 0.072
+     "goalAssists": 0.073
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.1 · ≥1: 88% · ≥2: 62% · ≥3: 35% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
-  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 13.9 · ≥9: 90% · ≥11: 78% · ≥13: 60% · ≥15: 42% · ≥17: 26% · ≥19: 14%",
-  "- tiros_visitante: media 11.3 · ≥9: 75% · ≥10: 65% · ≥11: 55% · ≥12: 45% · ≥13: 35% · ≥14: 27%",
-  "- tiros_puerta_local: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%",
-  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%",
-  "- corners_visitante: media 4.6 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 48% · ≥6: 32% · ≥7: 20%",
-  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
-  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 60% · ≥4: 38% · ≥5: 20% · ≥6: 9%",
-  "- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 44% · ≥7: 29% · ≥8: 17%",
-  "- faltas_total: media 27.0 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%",
+  "- goles_local: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
+  "- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
+  "- goles_1a_parte: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 14.1 · ≥10: 86% · ≥12: 71% · ≥14: 53% · ≥16: 35% · ≥18: 21% · ≥20: 11%",
+  "- tiros_visitante: media 11.4 · ≥9: 76% · ≥10: 66% · ≥11: 56% · ≥12: 46% · ≥13: 37% · ≥14: 28%",
+  "- tiros_puerta_local: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 44% · ≥7: 29% · ≥8: 17%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 88% · ≥3: 70% · ≥4: 49% · ≥5: 30% · ≥6: 16%",
+  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%",
+  "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 29% · ≥7: 17%",
+  "- corners_total: media 9.4 · ≥7: 80% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%",
+  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 2%",
+  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%",
+  "- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%",
+  "- faltas_total: media 26.7 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
   "- posesion_local: media 52.2 · ≥42: 92% · ≥47: 77% · ≥52: 54% · ≥57: 29% · ≥62: 11% · ≥67: 3%",
-  "- ambos_marcan: 57%",
-  "- resultado: 1 63% · X 20% · 2 16%"
+  "- ambos_marcan: 60%",
+  "- resultado: 1 56% · X 22% · 2 22%"
  ],
  "sanciones": {
   "Las Palmas": {
@@ -1072,18 +1088,14 @@
  "noticias": {
   "Las Palmas": [
    {
-    "fecha": "2026-12-05",
-    "titular": "Albert Sánchez, resignado: \"La sanción a Recoba y la mía son un poco excesivas\"",
-    "señales": [
-     "sanción"
-    ]
+    "fecha": "2026-12-11",
+    "titular": "Alineación posible de Las Palmas contra el Celta Fortuna en LaLiga Hypermotion",
+    "señales": []
    },
    {
-    "fecha": "2026-12-04",
-    "titular": "Seis partidos de sanción a Recoba por su \"sos un hijo de puta\"",
-    "señales": [
-     "sanción"
-    ]
+    "fecha": "2026-12-11",
+    "titular": "El derbi canario se juega también en las taquillas",
+    "señales": []
    },
    {
     "fecha": "2026-12-10",
@@ -1106,14 +1118,77 @@
     "señales": []
    }
   ],
-  "Celta B": []
+  "Celta B": [
+   {
+    "fecha": "2026-12-11",
+    "titular": "Alineación posible de Las Palmas contra el Celta Fortuna en LaLiga Hypermotion",
+    "señales": []
+   }
+  ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 84 % (medio); tiros por partido 10,8 (bajo)\n- **Defensa organizada**: tiros que concede 13,4 (medio)\n- **Balón parado**: córners a favor 4,3 (bajo)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~52 %; tiros esperados Las Palmas 13,9 · Celta B 11,2.\n- Marca primero Las Palmas (69 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta B (27 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 68 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 58 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 13,9 · ≥11: 73 % · ≥13: 57 % · ≥15: 42 %\n- Celta B: corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 11,2 · ≥9: 71 % · ≥11: 52 % · ≥13: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 84 % (medio); tiros por partido 10,8 (bajo)\n- **Defensa organizada**: tiros que concede 13,4 (medio)\n- **Balón parado**: córners a favor 4,3 (bajo)\n### Celta B\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 83 % (medio); tiros por partido 11,7 (bajo)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 3,9 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Las Palmas ni de Celta B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Las Palmas ~52 %; tiros esperados Las Palmas 14,7 · Celta B 10,7.\n- Marca primero Las Palmas (63 %): Lo normal es que lo cierre: Las Palmas gana 8 de cada 10 veces que se adelanta. Por delante, Las Palmas suele echarse atrás y genera un 20 % menos de peligro. El Celta B aprieta cuando pierde: un 18 % más de peligro.\n- Marca primero el Celta B (33 %): Ni con el gol a favor sería favorito: Las Palmas empata o remonta en el 61 % de los casos. Por delante, el Celta B suele echarse atrás y genera un 29 % menos de peligro. Las Palmas aprieta cuando pierde: un 22 % más de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Las Palmas: corners_local: media 5,2 · ≥3: 84 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 14,7 · ≥12: 70 % · ≥14: 55 % · ≥16: 41 %\n- Celta B: corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 57 % · ≥6: 27 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 57 % · ≥12: 39 %",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Las Palmas": {
+    "once": [
+     "Iván Jaime",
+     "Kirian Rodríguez",
+     "Ale García",
+     "Marvin",
+     "Álex Suárez",
+     "Enzo Loiodice",
+     "Manu Fuster",
+     "Juanma Herzog",
+     "Caro",
+     "Adrián Rodríguez Del Rosario",
+     "Jesé"
+    ],
+    "banquillo": [
+     "Sergio Ruiz",
+     "Giovanni Bonfanti",
+     "Andrés Rodríguez",
+     "Jeredian José López Méndez",
+     "Mateo Acimovic",
+     "Elias Romero",
+     "Nicholas Opoku",
+     "Iñaki González",
+     "Jefté",
+     "Aboubacar Bassinga",
+     "Iván Medina",
+     "Adri Suárez"
+    ]
+   },
+   "Celta B": {
+    "once": [
+     "Coke Carrillo",
+     "Enrique Ribes",
+     "Joel Lopez Salguero",
+     "Anxo Rodríguez",
+     "Jan Oliveras",
+     "Frank Germain Jonathan Miller",
+     "Pablo Meixús",
+     "Adrià Capdevila",
+     "Ángel Arcos",
+     "Aldrine Kibet",
+     "Alvaro Marin"
+    ],
+    "banquillo": [
+     "Stefan Bajcetic",
+     "David Sueiro Muiños",
+     "Marcos González",
+     "Caio Albado Barone",
+     "Angel Davila Outerelo",
+     "Hugo López",
+     "Noah Rodríguez Guallar",
+     "Alexis Olmedo",
+     "Vladimir Silva",
+     "Jorge Pérez-Lafuente Rey"
+    ]
+   }
+  },
   "registradas": {
    "Las Palmas": [
     {
@@ -1151,6 +1226,12 @@
   "prensa": {
    "Las Palmas": [
     {
+     "fecha": "2026-12-11T21:43",
+     "medio": "AS",
+     "titular": "Alineación posible de Las Palmas contra el Celta Fortuna en LaLiga Hypermotion",
+     "enlace": "https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-celta-fortuna-en-laliga-hypermotion-f202612-n/"
+    },
+    {
      "fecha": "2026-12-10T15:10",
      "medio": "Marca",
      "titular": "La vida en Las Palmas sin Valentín Pezzolesi",
@@ -1163,7 +1244,14 @@
      "enlace": "https://as.com/futbol/albert-sanchez-pierde-a-pezzolesi-para-la-ultima-cita-del-ano-en-el-gran-canaria-f202612-n/"
     }
    ],
-   "Celta B": []
+   "Celta B": [
+    {
+     "fecha": "2026-12-11T21:43",
+     "medio": "AS",
+     "titular": "Alineación posible de Las Palmas contra el Celta Fortuna en LaLiga Hypermotion",
+     "enlace": "https://as.com/futbol/segunda/alineacion-posible-de-las-palmas-contra-el-celta-fortuna-en-laliga-hypermotion-f202612-n/"
+    }
+   ]
   }
  }
 }

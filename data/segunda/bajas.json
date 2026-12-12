@@ -20,15 +20,6 @@
     "hasta": "2027-06-30"
   },
   {
-    "equipo": "Real Oviedo",
-    "jugador": "Chris Ramos",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
-    "motivo": "Rotura del ligamento cruzado anterior de la rodilla derecha"
-  },
-  {
     "equipo": "Celta B",
     "jugador": "Óscar Marcos",
     "pos": "MED",
@@ -36,15 +27,6 @@
     "desde": "2026-12-07",
     "fuente": "https://metropolitano.gal/celta-de-vigo/el-uno-a-uno-del-celta-fortuna-ante-el-rcd-mallorca-derrota-y-puestos-de-descenso/",
     "motivo": "Sancionado por acumulación de amarillas"
-  },
-  {
-    "equipo": "Real Oviedo",
-    "jugador": "Dani Calvo",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.realoviedo.es/noticias/alcance-de-la-lesion-de-dani-calvo",
-    "motivo": "Lesión en la rodilla izquierda, pendiente de operación"
   },
   {
     "equipo": "Girona",
