@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.5506120282199007,
-   0.23316221400829837,
-   0.21622575777180092
+   0.515533305059159,
+   0.24439433451440953,
+   0.24007236042643143
   ],
-  "mas_2_5": 0.5435469741311236,
-  "ambos_marcan": 0.5615168436519041,
+  "mas_2_5": 0.521415664252021,
+  "ambos_marcan": 0.5560494377084975,
   "corners_esperados": [
-   5.478495202249287,
-   5.001028241473893
+   5.215239702435242,
+   4.894859571135295
   ],
   "tarjetas_esperadas": [
-   2.6751312659465434,
-   3.060916378604095
+   2.6624402799958604,
+   3.064840687311976
   ],
-  "faltas_esperadas_total": 28.82404565309277,
+  "faltas_esperadas_total": 28.497664546002554,
   "tiros_esperados": [
-   15.443317439363389,
-   12.725279933770068
+   14.458971759871384,
+   12.548644827531382
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5526976363036266,
-   0.2415067119227432,
-   0.20579565177363035
+   0.5479564854959477,
+   0.24570750837909977,
+   0.20633600612495256
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.87,
+   3.44,
+   3.71
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.81,
+  "linea_handicap_asiatico": -0.5,
+  "movimiento": {
+   "desde": "2026-12-11T16:43",
+   "hasta": "2026-12-12T16:41",
+   "cuota_local": [
+    1.87,
+    1.87
+   ],
+   "cuota_empate": [
+    3.44,
+    3.44
+   ],
+   "cuota_visitante": [
+    3.71,
+    3.71
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Real Oviedo": [
@@ -111,13 +127,13 @@
  },
  "motivacion": {
   "Real Oviedo": {
-   "puntos_sobre_ascenso_directo": -16.0,
+   "puntos_sobre_ascenso_directo": -17.0,
    "puntos_sobre_playoff": -7.0,
    "puntos_sobre_descenso": 6.0,
    "jornadas_restantes": 25.0
   },
   "Real Sociedad B": {
-   "puntos_sobre_ascenso_directo": -22.0,
+   "puntos_sobre_ascenso_directo": -23.0,
    "puntos_sobre_playoff": -13.0,
    "puntos_sobre_descenso": 0.0,
    "jornadas_restantes": 25.0
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 312.9878065034014,
  "clima": {
-  "temperatura": 12.0,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 5.2
+  "temperatura": null,
+  "lluvia_mm": null,
+  "viento_kmh": null
  },
  "estilo": {
   "Real Oviedo": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 299.011,
-  "pass_acc": 0.802,
+  "possessionPct": 48.995,
+  "totalPasses": 299.225,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.636,
-  "totalClearance": 15.794,
+  "totalTackles": 11.669,
+  "totalClearance": 15.811,
   "interceptions": null,
-  "foulsCommitted": 13.567,
-  "wonCorners": 4.734,
-  "totalShots": 12.364,
-  "offsides": 1.445
+  "foulsCommitted": 13.585,
+  "wonCorners": 4.747,
+  "totalShots": 12.349,
+  "offsides": 1.443
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -227,7 +243,7 @@
   "totalCrosses"
  ],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Real Oviedo": [
    {
     "jugador": "Aarón Escandell",
@@ -244,32 +260,32 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Mikel Goti",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1516,
-    "foulsCommitted": 1.423,
-    "foulsSuffered": 1.375,
-    "yellowCards": 0.213,
-    "totalShots": 2.131,
-    "shotsOnTarget": 0.774,
-    "totalGoals": 0.138,
-    "goalAssists": 0.06
+    "jugador": "Samu Rodríguez",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 1020,
+    "foulsCommitted": 1.313,
+    "foulsSuffered": 1.565,
+    "yellowCards": 0.287,
+    "totalShots": 0.605,
+    "shotsOnTarget": 0.202,
+    "totalGoals": 0.066,
+    "goalAssists": 0.074
    },
    {
-    "jugador": "Carlos Domínguez",
-    "pos": "CD-L",
+    "jugador": "David Jiménez",
+    "pos": "RB",
     "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 1144,
-    "foulsCommitted": 0.874,
-    "foulsSuffered": 0.75,
-    "yellowCards": 0.313,
-    "totalShots": 0.765,
-    "shotsOnTarget": 0.343,
-    "totalGoals": 0.263,
-    "goalAssists": 0.013
+    "banda": "R",
+    "minutos_ponderados": 545,
+    "foulsCommitted": 1.094,
+    "foulsSuffered": 0.882,
+    "yellowCards": 0.532,
+    "totalShots": 0.671,
+    "shotsOnTarget": 0.144,
+    "totalGoals": 0.016,
+    "goalAssists": 0.188
    },
    {
     "jugador": "David Costas",
@@ -286,32 +302,46 @@
     "goalAssists": 0.032
    },
    {
-    "jugador": "Alexandru Mihai Isfan",
-    "pos": "F",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 642,
-    "foulsCommitted": 1.173,
-    "foulsSuffered": 1.223,
-    "yellowCards": 0.308,
-    "totalShots": 2.266,
-    "shotsOnTarget": 1.023,
-    "totalGoals": 0.271,
-    "goalAssists": 0.122
+    "jugador": "Juan Cruz",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 430,
+    "foulsCommitted": 0.755,
+    "foulsSuffered": 0.418,
+    "yellowCards": 0.221,
+    "totalShots": 0.274,
+    "shotsOnTarget": 0.07,
+    "totalGoals": 0.018,
+    "goalAssists": 0.023
    },
    {
-    "jugador": "Enzo Pérez Miranda",
-    "pos": "LM",
+    "jugador": "Diego Menéndez",
+    "pos": null,
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 755,
-    "foulsCommitted": 1.433,
-    "foulsSuffered": 1.835,
-    "yellowCards": 0.384,
-    "totalShots": 0.95,
-    "shotsOnTarget": 0.415,
-    "totalGoals": 0.104,
-    "goalAssists": 0.236
+    "banda": "C",
+    "minutos_ponderados": 29,
+    "foulsCommitted": 1.694,
+    "foulsSuffered": 1.515,
+    "yellowCards": 0.24,
+    "totalShots": 1.557,
+    "shotsOnTarget": 0.541,
+    "totalGoals": 0.099,
+    "goalAssists": 0.087
+   },
+   {
+    "jugador": "Aritz Aldasoro",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3852,
+    "foulsCommitted": 1.914,
+    "foulsSuffered": 1.366,
+    "yellowCards": 0.372,
+    "totalShots": 0.999,
+    "shotsOnTarget": 0.211,
+    "totalGoals": 0.041,
+    "goalAssists": 0.067
    },
    {
     "jugador": "Ilyas Chaira",
@@ -328,34 +358,6 @@
     "goalAssists": 0.124
    },
    {
-    "jugador": "Nacho Vidal",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1668,
-    "foulsCommitted": 1.188,
-    "foulsSuffered": 1.238,
-    "yellowCards": 0.292,
-    "totalShots": 1.015,
-    "shotsOnTarget": 0.255,
-    "totalGoals": 0.143,
-    "goalAssists": 0.01
-   },
-   {
-    "jugador": "Samu Rodríguez",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 1020,
-    "foulsCommitted": 1.313,
-    "foulsSuffered": 1.565,
-    "yellowCards": 0.287,
-    "totalShots": 0.605,
-    "shotsOnTarget": 0.202,
-    "totalGoals": 0.066,
-    "goalAssists": 0.074
-   },
-   {
     "jugador": "Daniel Villahermosa",
     "pos": "CM",
     "grupo": "MED",
@@ -370,18 +372,32 @@
     "goalAssists": 0.166
    },
    {
-    "jugador": "Jacobo González",
-    "pos": "LF",
+    "jugador": "Mikel Goti",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1516,
+    "foulsCommitted": 1.423,
+    "foulsSuffered": 1.375,
+    "yellowCards": 0.213,
+    "totalShots": 2.131,
+    "shotsOnTarget": 0.774,
+    "totalGoals": 0.138,
+    "goalAssists": 0.06
+   },
+   {
+    "jugador": "Carlos Fernández",
+    "pos": "F",
     "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 4083,
-    "foulsCommitted": 1.993,
-    "foulsSuffered": 1.149,
-    "yellowCards": 0.21,
-    "totalShots": 3.286,
-    "shotsOnTarget": 1.034,
-    "totalGoals": 0.238,
-    "goalAssists": 0.119
+    "banda": "C",
+    "minutos_ponderados": 2756,
+    "foulsCommitted": 1.824,
+    "foulsSuffered": 1.334,
+    "yellowCards": 0.293,
+    "totalShots": 2.02,
+    "shotsOnTarget": 0.795,
+    "totalGoals": 0.378,
+    "goalAssists": 0.063
    }
   ],
   "Real Sociedad B": [
@@ -400,34 +416,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Tomás Carbonell",
-    "pos": "CM-R",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 3008,
-    "foulsCommitted": 1.577,
-    "foulsSuffered": 1.257,
-    "yellowCards": 0.319,
-    "totalShots": 0.746,
-    "shotsOnTarget": 0.22,
-    "totalGoals": 0.029,
-    "goalAssists": 0.08
-   },
-   {
-    "jugador": "Luken Beitia",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 2276,
-    "foulsCommitted": 0.874,
-    "foulsSuffered": 0.443,
-    "yellowCards": 0.181,
-    "totalShots": 0.433,
-    "shotsOnTarget": 0.107,
-    "totalGoals": 0.036,
-    "goalAssists": 0.029
-   },
-   {
     "jugador": "Jon Balda",
     "pos": "LB",
     "grupo": "DEF",
@@ -442,46 +430,18 @@
     "goalAssists": 0.069
    },
    {
-    "jugador": "Ibai Aguirre",
-    "pos": "CM-L",
-    "grupo": "MED",
+    "jugador": "Iker Calderon",
+    "pos": "CD-L",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 1874,
-    "foulsCommitted": 1.739,
-    "foulsSuffered": 0.778,
-    "yellowCards": 0.383,
-    "totalShots": 0.727,
-    "shotsOnTarget": 0.24,
-    "totalGoals": 0.02,
-    "goalAssists": 0.075
-   },
-   {
-    "jugador": "Javier Soroeta",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 461,
-    "foulsCommitted": 2.704,
-    "foulsSuffered": 2.009,
-    "yellowCards": 0.373,
-    "totalShots": 2.662,
-    "shotsOnTarget": 0.95,
-    "totalGoals": 0.412,
-    "goalAssists": 0.153
-   },
-   {
-    "jugador": "Alex Marchal",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 1352,
-    "foulsCommitted": 0.842,
-    "foulsSuffered": 1.687,
-    "yellowCards": 0.098,
-    "totalShots": 1.161,
-    "shotsOnTarget": 0.475,
-    "totalGoals": 0.061,
-    "goalAssists": 0.101
+    "minutos_ponderados": 958,
+    "foulsCommitted": 1.296,
+    "foulsSuffered": 0.379,
+    "yellowCards": 0.136,
+    "totalShots": 0.295,
+    "shotsOnTarget": 0.044,
+    "totalGoals": 0.011,
+    "goalAssists": 0.014
    },
    {
     "jugador": "Kazunari Kita",
@@ -512,6 +472,48 @@
     "goalAssists": 0.086
    },
    {
+    "jugador": "Ibai Aguirre",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1874,
+    "foulsCommitted": 1.739,
+    "foulsSuffered": 0.778,
+    "yellowCards": 0.383,
+    "totalShots": 0.727,
+    "shotsOnTarget": 0.241,
+    "totalGoals": 0.02,
+    "goalAssists": 0.075
+   },
+   {
+    "jugador": "Tomás Carbonell",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3008,
+    "foulsCommitted": 1.577,
+    "foulsSuffered": 1.257,
+    "yellowCards": 0.319,
+    "totalShots": 0.746,
+    "shotsOnTarget": 0.22,
+    "totalGoals": 0.029,
+    "goalAssists": 0.08
+   },
+   {
+    "jugador": "Gorka Gorosabel",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1948,
+    "foulsCommitted": 2.787,
+    "foulsSuffered": 1.003,
+    "yellowCards": 0.328,
+    "totalShots": 1.848,
+    "shotsOnTarget": 0.646,
+    "totalGoals": 0.192,
+    "goalAssists": 0.163
+   },
+   {
     "jugador": "Lander Astiazarán",
     "pos": "RM",
     "grupo": "MED",
@@ -535,9 +537,23 @@
     "foulsSuffered": 1.573,
     "yellowCards": 0.291,
     "totalShots": 2.2,
-    "shotsOnTarget": 0.958,
+    "shotsOnTarget": 0.959,
     "totalGoals": 0.38,
     "goalAssists": 0.065
+   },
+   {
+    "jugador": "Alex Marchal",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 1352,
+    "foulsCommitted": 0.842,
+    "foulsSuffered": 1.687,
+    "yellowCards": 0.098,
+    "totalShots": 1.161,
+    "shotsOnTarget": 0.475,
+    "totalGoals": 0.061,
+    "goalAssists": 0.101
    }
   ],
   "formacion_habitual": {
@@ -548,88 +564,8 @@
  "duelos_banda": [
   {
    "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Enzo Pérez Miranda",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 755,
-     "foulsCommitted": 1.433,
-     "foulsSuffered": 1.835,
-     "yellowCards": 0.384,
-     "totalShots": 0.95,
-     "shotsOnTarget": 0.415,
-     "totalGoals": 0.104,
-     "goalAssists": 0.236
-    },
-    {
-     "jugador": "Jacobo González",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 4083,
-     "foulsCommitted": 1.993,
-     "foulsSuffered": 1.149,
-     "yellowCards": 0.21,
-     "totalShots": 3.286,
-     "shotsOnTarget": 1.034,
-     "totalGoals": 0.238,
-     "goalAssists": 0.119
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Iñaki Rupérez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 712,
-     "foulsCommitted": 1.502,
-     "foulsSuffered": 0.91,
-     "yellowCards": 0.375,
-     "totalShots": 1.088,
-     "shotsOnTarget": 0.197,
-     "totalGoals": 0.082,
-     "goalAssists": 0.086
-    },
-    {
-     "jugador": "Lander Astiazarán",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2580,
-     "foulsCommitted": 1.207,
-     "foulsSuffered": 0.975,
-     "yellowCards": 0.186,
-     "totalShots": 2.272,
-     "shotsOnTarget": 0.621,
-     "totalGoals": 0.177,
-     "goalAssists": 0.147
-    }
-   ],
-   "intensidad_faltas": 8.083,
-   "riesgo_tarjeta": 1.675
-  },
-  {
-   "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
-    {
-     "jugador": "Mikel Goti",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1516,
-     "foulsCommitted": 1.423,
-     "foulsSuffered": 1.375,
-     "yellowCards": 0.213,
-     "totalShots": 2.131,
-     "shotsOnTarget": 0.774,
-     "totalGoals": 0.138,
-     "goalAssists": 0.06
-    },
     {
      "jugador": "Ilyas Chaira",
      "pos": "RF",
@@ -643,6 +579,20 @@
      "shotsOnTarget": 0.76,
      "totalGoals": 0.215,
      "goalAssists": 0.124
+    },
+    {
+     "jugador": "Mikel Goti",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1516,
+     "foulsCommitted": 1.423,
+     "foulsSuffered": 1.375,
+     "yellowCards": 0.213,
+     "totalShots": 2.131,
+     "shotsOnTarget": 0.774,
+     "totalGoals": 0.138,
+     "goalAssists": 0.06
     }
    ],
    "defensores": [
@@ -675,7 +625,7 @@
      "goalAssists": 0.101
     }
    ],
-   "intensidad_faltas": 6.789,
+   "intensidad_faltas": 6.79,
    "riesgo_tarjeta": 1.373
   },
   {
@@ -699,6 +649,20 @@
    ],
    "defensores": [
     {
+     "jugador": "David Jiménez",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 545,
+     "foulsCommitted": 1.094,
+     "foulsSuffered": 0.882,
+     "yellowCards": 0.532,
+     "totalShots": 0.671,
+     "shotsOnTarget": 0.144,
+     "totalGoals": 0.016,
+     "goalAssists": 0.188
+    },
+    {
      "jugador": "Mikel Goti",
      "pos": "RM",
      "grupo": "MED",
@@ -711,24 +675,10 @@
      "shotsOnTarget": 0.774,
      "totalGoals": 0.138,
      "goalAssists": 0.06
-    },
-    {
-     "jugador": "Nacho Vidal",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1668,
-     "foulsCommitted": 1.188,
-     "foulsSuffered": 1.238,
-     "yellowCards": 0.292,
-     "totalShots": 1.015,
-     "shotsOnTarget": 0.255,
-     "totalGoals": 0.143,
-     "goalAssists": 0.01
     }
    ],
-   "intensidad_faltas": 4.403,
-   "riesgo_tarjeta": 0.852
+   "intensidad_faltas": 4.245,
+   "riesgo_tarjeta": 1.257
   },
   {
    "atacan": "away",
@@ -751,18 +701,98 @@
    ],
    "defensores": [
     {
-     "jugador": "Enzo Pérez Miranda",
-     "pos": "LM",
-     "grupo": "MED",
+     "jugador": "Samu Rodríguez",
+     "pos": "LB",
+     "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 755,
-     "foulsCommitted": 1.433,
-     "foulsSuffered": 1.835,
-     "yellowCards": 0.384,
-     "totalShots": 0.95,
-     "shotsOnTarget": 0.415,
-     "totalGoals": 0.104,
-     "goalAssists": 0.236
+     "minutos_ponderados": 1020,
+     "foulsCommitted": 1.313,
+     "foulsSuffered": 1.565,
+     "yellowCards": 0.287,
+     "totalShots": 0.605,
+     "shotsOnTarget": 0.202,
+     "totalGoals": 0.066,
+     "goalAssists": 0.074
+    },
+    {
+     "jugador": "Juan Cruz",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 430,
+     "foulsCommitted": 0.755,
+     "foulsSuffered": 0.418,
+     "yellowCards": 0.221,
+     "totalShots": 0.274,
+     "shotsOnTarget": 0.07,
+     "totalGoals": 0.018,
+     "goalAssists": 0.023
+    }
+   ],
+   "intensidad_faltas": 2.016,
+   "riesgo_tarjeta": 0.496
+  }
+ ],
+ "jugadores_clave": {
+  "Real Oviedo": {
+   "amenaza": [
+    {
+     "jugador": "Carlos Fernández",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2756,
+     "foulsCommitted": 1.824,
+     "foulsSuffered": 1.334,
+     "yellowCards": 0.293,
+     "totalShots": 2.02,
+     "shotsOnTarget": 0.795,
+     "totalGoals": 0.378,
+     "goalAssists": 0.063
+    },
+    {
+     "jugador": "Ilyas Chaira",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 3353,
+     "foulsCommitted": 1.766,
+     "foulsSuffered": 1.597,
+     "yellowCards": 0.267,
+     "totalShots": 2.364,
+     "shotsOnTarget": 0.76,
+     "totalGoals": 0.215,
+     "goalAssists": 0.124
+    },
+    {
+     "jugador": "Mikel Goti",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1516,
+     "foulsCommitted": 1.423,
+     "foulsSuffered": 1.375,
+     "yellowCards": 0.213,
+     "totalShots": 2.131,
+     "shotsOnTarget": 0.774,
+     "totalGoals": 0.138,
+     "goalAssists": 0.06
+    }
+   ],
+   "provocan_faltas": [
+    {
+     "jugador": "Ilyas Chaira",
+     "pos": "RF",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 3353,
+     "foulsCommitted": 1.766,
+     "foulsSuffered": 1.597,
+     "yellowCards": 0.267,
+     "totalShots": 2.364,
+     "shotsOnTarget": 0.76,
+     "totalGoals": 0.215,
+     "goalAssists": 0.124
     },
     {
      "jugador": "Samu Rodríguez",
@@ -779,147 +809,53 @@
      "goalAssists": 0.074
     }
    ],
-   "intensidad_faltas": 2.677,
-   "riesgo_tarjeta": 0.655
-  }
- ],
- "jugadores_clave": {
-  "Real Oviedo": {
-   "amenaza": [
-    {
-     "jugador": "Jacobo González",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 4083,
-     "foulsCommitted": 1.993,
-     "foulsSuffered": 1.149,
-     "yellowCards": 0.21,
-     "totalShots": 3.286,
-     "shotsOnTarget": 1.034,
-     "totalGoals": 0.238,
-     "goalAssists": 0.119
-    },
-    {
-     "jugador": "Alexandru Mihai Isfan",
-     "pos": "F",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 642,
-     "foulsCommitted": 1.173,
-     "foulsSuffered": 1.223,
-     "yellowCards": 0.308,
-     "totalShots": 2.266,
-     "shotsOnTarget": 1.023,
-     "totalGoals": 0.271,
-     "goalAssists": 0.122
-    },
-    {
-     "jugador": "Ilyas Chaira",
-     "pos": "RF",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 3353,
-     "foulsCommitted": 1.766,
-     "foulsSuffered": 1.597,
-     "yellowCards": 0.267,
-     "totalShots": 2.364,
-     "shotsOnTarget": 0.76,
-     "totalGoals": 0.215,
-     "goalAssists": 0.124
-    }
-   ],
-   "provocan_faltas": [
-    {
-     "jugador": "Enzo Pérez Miranda",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 755,
-     "foulsCommitted": 1.433,
-     "foulsSuffered": 1.835,
-     "yellowCards": 0.384,
-     "totalShots": 0.95,
-     "shotsOnTarget": 0.415,
-     "totalGoals": 0.104,
-     "goalAssists": 0.236
-    },
-    {
-     "jugador": "Ilyas Chaira",
-     "pos": "RF",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 3353,
-     "foulsCommitted": 1.766,
-     "foulsSuffered": 1.597,
-     "yellowCards": 0.267,
-     "totalShots": 2.364,
-     "shotsOnTarget": 0.76,
-     "totalGoals": 0.215,
-     "goalAssists": 0.124
-    }
-   ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Enzo Pérez Miranda",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 755,
-     "foulsCommitted": 1.433,
-     "foulsSuffered": 1.835,
-     "yellowCards": 0.384,
-     "totalShots": 0.95,
-     "shotsOnTarget": 0.415,
-     "totalGoals": 0.104,
-     "goalAssists": 0.236
-    },
-    {
-     "jugador": "Carlos Domínguez",
-     "pos": "CD-L",
+     "jugador": "David Jiménez",
+     "pos": "RB",
      "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 1144,
-     "foulsCommitted": 0.874,
-     "foulsSuffered": 0.75,
-     "yellowCards": 0.313,
-     "totalShots": 0.765,
-     "shotsOnTarget": 0.343,
-     "totalGoals": 0.263,
-     "goalAssists": 0.013
+     "banda": "R",
+     "minutos_ponderados": 545,
+     "foulsCommitted": 1.094,
+     "foulsSuffered": 0.882,
+     "yellowCards": 0.532,
+     "totalShots": 0.671,
+     "shotsOnTarget": 0.144,
+     "totalGoals": 0.016,
+     "goalAssists": 0.188
     },
     {
-     "jugador": "Alexandru Mihai Isfan",
+     "jugador": "Aritz Aldasoro",
+     "pos": "CM-R",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 3852,
+     "foulsCommitted": 1.914,
+     "foulsSuffered": 1.366,
+     "yellowCards": 0.372,
+     "totalShots": 0.999,
+     "shotsOnTarget": 0.211,
+     "totalGoals": 0.041,
+     "goalAssists": 0.067
+    },
+    {
+     "jugador": "Carlos Fernández",
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 642,
-     "foulsCommitted": 1.173,
-     "foulsSuffered": 1.223,
-     "yellowCards": 0.308,
-     "totalShots": 2.266,
-     "shotsOnTarget": 1.023,
-     "totalGoals": 0.271,
-     "goalAssists": 0.122
+     "minutos_ponderados": 2756,
+     "foulsCommitted": 1.824,
+     "foulsSuffered": 1.334,
+     "yellowCards": 0.293,
+     "totalShots": 2.02,
+     "shotsOnTarget": 0.795,
+     "totalGoals": 0.378,
+     "goalAssists": 0.063
     }
    ]
   },
   "Real Sociedad B": {
    "amenaza": [
-    {
-     "jugador": "Javier Soroeta",
-     "pos": "CF-R",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 461,
-     "foulsCommitted": 2.704,
-     "foulsSuffered": 2.009,
-     "yellowCards": 0.373,
-     "totalShots": 2.662,
-     "shotsOnTarget": 0.95,
-     "totalGoals": 0.412,
-     "goalAssists": 0.153
-    },
     {
      "jugador": "Gorka Carrera",
      "pos": "CF-L",
@@ -930,7 +866,7 @@
      "foulsSuffered": 1.573,
      "yellowCards": 0.291,
      "totalShots": 2.2,
-     "shotsOnTarget": 0.958,
+     "shotsOnTarget": 0.959,
      "totalGoals": 0.38,
      "goalAssists": 0.065
     },
@@ -947,23 +883,23 @@
      "shotsOnTarget": 0.621,
      "totalGoals": 0.177,
      "goalAssists": 0.147
-    }
-   ],
-   "provocan_faltas": [
+    },
     {
-     "jugador": "Javier Soroeta",
+     "jugador": "Gorka Gorosabel",
      "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 461,
-     "foulsCommitted": 2.704,
-     "foulsSuffered": 2.009,
-     "yellowCards": 0.373,
-     "totalShots": 2.662,
-     "shotsOnTarget": 0.95,
-     "totalGoals": 0.412,
-     "goalAssists": 0.153
-    },
+     "minutos_ponderados": 1948,
+     "foulsCommitted": 2.787,
+     "foulsSuffered": 1.003,
+     "yellowCards": 0.328,
+     "totalShots": 1.848,
+     "shotsOnTarget": 0.646,
+     "totalGoals": 0.192,
+     "goalAssists": 0.163
+    }
+   ],
+   "provocan_faltas": [
     {
      "jugador": "Alex Marchal",
      "pos": "LM",
@@ -977,6 +913,20 @@
      "shotsOnTarget": 0.475,
      "totalGoals": 0.061,
      "goalAssists": 0.101
+    },
+    {
+     "jugador": "Gorka Carrera",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2683,
+     "foulsCommitted": 1.869,
+     "foulsSuffered": 1.573,
+     "yellowCards": 0.291,
+     "totalShots": 2.2,
+     "shotsOnTarget": 0.959,
+     "totalGoals": 0.38,
+     "goalAssists": 0.065
     }
    ],
    "candidatos_tarjeta": [
@@ -990,7 +940,7 @@
      "foulsSuffered": 0.778,
      "yellowCards": 0.383,
      "totalShots": 0.727,
-     "shotsOnTarget": 0.24,
+     "shotsOnTarget": 0.241,
      "totalGoals": 0.02,
      "goalAssists": 0.075
     },
@@ -1009,41 +959,41 @@
      "goalAssists": 0.086
     },
     {
-     "jugador": "Javier Soroeta",
-     "pos": "CF-R",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 461,
-     "foulsCommitted": 2.704,
-     "foulsSuffered": 2.009,
-     "yellowCards": 0.373,
-     "totalShots": 2.662,
-     "shotsOnTarget": 0.95,
-     "totalGoals": 0.412,
-     "goalAssists": 0.153
+     "jugador": "Jon Balda",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2726,
+     "foulsCommitted": 1.443,
+     "foulsSuffered": 1.209,
+     "yellowCards": 0.364,
+     "totalShots": 1.307,
+     "shotsOnTarget": 0.374,
+     "totalGoals": 0.064,
+     "goalAssists": 0.069
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.4 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 24% · ≥21: 14%",
-  "- tiros_visitante: media 12.7 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 24% · ≥18: 13%",
-  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 46% · ≥7: 31% · ≥8: 19%",
-  "- tiros_puerta_visitante: media 4.3 · ≥2: 93% · ≥3: 80% · ≥4: 62% · ≥5: 42% · ≥6: 26% · ≥7: 14%",
-  "- corners_local: media 5.5 · ≥3: 89% · ≥4: 77% · ≥5: 62% · ≥6: 46% · ≥7: 32% · ≥8: 20%",
-  "- corners_visitante: media 5.0 · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25% · ≥8: 15%",
-  "- corners_total: media 10.5 · ≥8: 79% · ≥9: 70% · ≥10: 58% · ≥11: 47% · ≥12: 36% · ≥13: 27%",
-  "- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
+  "- goles_local: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 1.0 · ≥1: 65% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 14.5 · ≥10: 87% · ≥12: 74% · ≥14: 56% · ≥16: 38% · ≥18: 24% · ≥20: 13%",
+  "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 76% · ≥12: 57% · ≥14: 38% · ≥16: 23% · ≥18: 12%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 91% · ≥4: 79% · ≥5: 63% · ≥6: 46% · ≥7: 30% · ≥8: 18%",
+  "- tiros_puerta_visitante: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 44% · ≥6: 27% · ≥7: 15%",
+  "- corners_local: media 5.2 · ≥3: 87% · ≥4: 74% · ≥5: 58% · ≥6: 42% · ≥7: 28% · ≥8: 17%",
+  "- corners_visitante: media 4.9 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 53% · ≥6: 37% · ≥7: 24%",
+  "- corners_total: media 10.1 · ≥8: 76% · ≥9: 66% · ≥10: 54% · ≥11: 43% · ≥12: 32% · ≥13: 23%",
+  "- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
   "- tarjetas_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%",
-  "- tarjetas_total: media 5.7 · ≥3: 93% · ≥4: 82% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
-  "- faltas_total: media 28.8 · ≥24: 84% · ≥26: 73% · ≥28: 59% · ≥30: 44% · ≥32: 30% · ≥34: 19%",
-  "- posesion_local: media 53.2 · ≥43: 92% · ≥48: 77% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%",
+  "- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
+  "- faltas_total: media 28.5 · ≥24: 82% · ≥26: 71% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
+  "- posesion_local: media 53.9 · ≥43: 93% · ≥48: 80% · ≥53: 57% · ≥58: 32% · ≥63: 13% · ≥68: 4%",
   "- ambos_marcan: 56%",
-  "- resultado: 1 55% · X 23% · 2 22%"
+  "- resultado: 1 52% · X 24% · 2 24%"
  ],
  "sanciones": {
   "Real Oviedo": {
@@ -1100,45 +1050,45 @@
  "noticias": {
   "Real Oviedo": [
    {
+    "fecha": "2026-12-12",
+    "titular": "Mikel Goti busca echar un cable al Oviedo y a Raúl ante su equipo",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "Posible once del Real Oviedo ante la Real Sociedad B en la Liga Hypermotion",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-11",
+    "titular": "Pablo Sáenz, novedad en la lista del Real Oviedo",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-11",
+    "titular": "Raúl pide al Oviedo que se suelte: “Tenemos armas suficientes como para poder hacer daño”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-11",
+    "titular": "Raúl González: “El fútbol hay que vivirlo cada día, pero yo he firmado para estar año y medio en el Oviedo”",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-10",
     "titular": "Peláez cierra filas con el míster Raúl antes de recibir a la Real Sociedad B",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "Peláez, presidente del Oviedo: “¿Raúl? Hay confianza y exigencia plena”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Carlos Fernández se ofrece para resolver problemas a Raúl",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Raúl agita el centro del campo del Oviedo en busca de su primera victoria",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-08",
-    "titular": "La pelea del 9: el Oviedo busca su delantero de garantías",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "El oviedismo se harta y encara al equipo tras el tropiezo en Andorra",
     "señales": []
    }
   ],
   "Real Sociedad B": [
    {
-    "fecha": "2026-12-05",
-    "titular": "El Sanse vuelve a sonreír en Zubieta y mete en apuros al Leganés",
+    "fecha": "2026-12-12",
+    "titular": "El Sanse, a pescar en el río revuelto carbayón",
     "señales": []
    },
    {
-    "fecha": "2026-12-05",
-    "titular": "El Sanse busca la reacción ante un Leganés ‘tocado’",
+    "fecha": "2026-12-12",
+    "titular": "Posible once del Real Oviedo ante la Real Sociedad B en la Liga Hypermotion",
     "señales": []
    }
   ]
@@ -1146,9 +1096,67 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 82 % (medio); tiros por partido 13,5 (alto)\n- **Defensa organizada**: tiros que concede 14,7 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,5 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~55 %; tiros esperados Real Oviedo 15,4 · Real Sociedad B 13,0.\n- Marca primero el Oviedo (63 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero el Sanse empata o remonta en el 25 % de los casos. El Sanse aprieta cuando pierde: un 27 % más de peligro.\n- Marca primero el Sanse (31 %): Ni con el gol a favor sería favorito: el Oviedo empata o remonta en el 58 % de los casos. El Oviedo aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 5,5 · ≥3: 86 % · ≥5: 59 % · ≥7: 33 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 38 %\n- Real Sociedad B: corners_visitante: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_visitante: media 13,0 · ≥10: 75 % · ≥12: 58 % · ≥14: 42 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Oviedo\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 82 % (medio); tiros por partido 13,5 (alto)\n- **Defensa organizada**: tiros que concede 14,7 (alto)\n- **Balón parado**: córners a favor 5,4 (alto)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,8 (alto)\n- **Defensa organizada**: tiros que concede 13,5 (medio)\n- **Balón parado**: córners a favor 5,0 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Real Oviedo ni de Real Sociedad B (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Oviedo ~55 %; tiros esperados Real Oviedo 15,4 · Real Sociedad B 12,5.\n- Marca primero el Oviedo (61 %): Tendría mucho ganado (el Oviedo gana 7 de cada 10 veces), pero el Sanse empata o remonta en el 27 % de los casos. El Sanse aprieta cuando pierde: un 27 % más de peligro.\n- Marca primero el Sanse (33 %): Ni así está hecho: el Oviedo empata o remonta casi la mitad de las veces (55 %). El Oviedo aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Oviedo: corners_local: media 5,3 · ≥3: 84 % · ≥5: 57 % · ≥7: 30 % | tiros_local: media 15,4 · ≥13: 68 % · ≥15: 53 % · ≥17: 39 %\n- Real Sociedad B: corners_visitante: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_visitante: media 12,5 · ≥10: 72 % · ≥12: 55 % · ≥14: 38 %",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Real Oviedo": {
+    "once": [
+     "Aarón Escandell",
+     "Samu Rodríguez",
+     "David Jiménez",
+     "David Costas",
+     "Juan Cruz",
+     "Diego Menéndez",
+     "Aritz Aldasoro",
+     "Ilyas Chaira",
+     "Daniel Villahermosa",
+     "Mikel Goti",
+     "Carlos Fernández"
+    ],
+    "banquillo": [
+     "José Luis Morales",
+     "Marco Esteban",
+     "Alexandru Mihai Isfan",
+     "Víctor García Mingo",
+     "Carlos Domínguez",
+     "Enzo Pérez Miranda",
+     "Pablo Sáenz",
+     "Youness Lachhab",
+     "Miguel Narváez",
+     "Jacobo González",
+     "Nacho Vidal",
+     "Alberto Reina"
+    ]
+   },
+   "Real Sociedad B": {
+    "once": [
+     "Aitor Fraga",
+     "Jon Balda",
+     "Iker Calderon",
+     "Kazunari Kita",
+     "Iñaki Rupérez",
+     "Ibai Aguirre",
+     "Tomás Carbonell",
+     "Gorka Gorosabel",
+     "Lander Astiazarán",
+     "Gorka Carrera",
+     "Alex Marchal"
+    ],
+    "banquillo": [
+     "Javier Soroeta",
+     "Joan Oleaga",
+     "Lander Olasagasti",
+     "Andrews Adjabeng",
+     "Unax Agote",
+     "Jon Garro",
+     "Iker Ropero",
+     "Arkaitz Mariezkurrena",
+     "Unax Larrañaga",
+     "Sydney Osazuwa",
+     "Jon Eceizabarrena"
+    ]
+   }
+  },
   "registradas": {
    "Real Oviedo": [
     {
@@ -1174,6 +1182,18 @@
   },
   "prensa": {
    "Real Oviedo": [
+    {
+     "fecha": "2026-12-11T15:54",
+     "medio": "AS",
+     "titular": "Pablo Sáenz, novedad en la lista del Real Oviedo",
+     "enlace": "https://as.com/futbol/segunda/pablo-saenz-novedad-en-la-lista-del-real-oviedo-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-11T09:50",
+     "medio": "Mundo Deportivo",
+     "titular": "Raúl, preocupado: \"Lo que entrenamos no lo hacemos en los partidos\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/oviedo/20261211/1004261735/raul-preocupado-entrenamos-no-partidos.html"
+    },
     {
      "fecha": "2026-12-10T18:28",
      "medio": "AS",

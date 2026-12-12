@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.1594998533585325,
-   0.18189514897488027,
-   0.6586049976665871
+   0.07614113977839418,
+   0.11790101329342535,
+   0.8059578469281805
   ],
-  "mas_2_5": 0.6871637184352077,
-  "ambos_marcan": 0.640945780713156,
+  "mas_2_5": 0.7392245679563506,
+  "ambos_marcan": 0.5512952246061826,
   "corners_esperados": [
-   4.238175486737901,
-   6.087905279110384
+   4.128961104399833,
+   6.318184508103027
   ],
   "tarjetas_esperadas": [
-   2.494596281681961,
-   1.9005173319194182
+   2.543632580697374,
+   1.886467368491203
   ],
-  "faltas_esperadas_total": 23.954549034228155,
+  "faltas_esperadas_total": 24.27279271841709,
   "tiros_esperados": [
-   10.162575849109928,
-   20.38625827614489
+   10.189770348487217,
+   20.879401389564546
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.1212172138816553,
-   0.14786802076067893,
-   0.7309147653576659
+   0.12981042072264526,
+   0.15673015703314308,
+   0.7134594222442117
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   16.94,
+   10.13,
+   1.11
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.2,
+  "linea_handicap_asiatico": 2.5,
+  "movimiento": {
+   "desde": "2026-12-11T16:42",
+   "hasta": "2026-12-12T16:41",
+   "cuota_local": [
+    16.94,
+    16.94
+   ],
+   "cuota_empate": [
+    10.13,
+    10.13
+   ],
+   "cuota_visitante": [
+    1.11,
+    1.11
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Málaga": [
@@ -208,22 +224,22 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.024,
-  "totalPasses": 435.928,
+  "possessionPct": 49.052,
+  "totalPasses": 435.833,
   "pass_acc": 0.816,
-  "totalCrosses": 18.318,
+  "totalCrosses": 18.275,
   "long_share": 0.133,
-  "totalTackles": 16.543,
-  "totalClearance": 22.734,
-  "interceptions": 8.766,
-  "foulsCommitted": 12.421,
-  "wonCorners": 4.956,
-  "totalShots": 13.115,
-  "offsides": 1.926
+  "totalTackles": 16.479,
+  "totalClearance": 22.629,
+  "interceptions": 8.871,
+  "foulsCommitted": 12.463,
+  "wonCorners": 4.895,
+  "totalShots": 13.026,
+  "offsides": 1.972
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Málaga": [
    {
     "jugador": "Alfonso Herrero",
@@ -240,18 +256,32 @@
     "goalAssists": 0.001
    },
    {
-    "jugador": "David Larrubia",
-    "pos": "RM",
+    "jugador": "Carlos Puga",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 731,
+    "foulsCommitted": 1.355,
+    "foulsSuffered": 0.993,
+    "yellowCards": 0.366,
+    "totalShots": 0.33,
+    "shotsOnTarget": 0.05,
+    "totalGoals": 0.014,
+    "goalAssists": 0.019
+   },
+   {
+    "jugador": "Óscar González",
+    "pos": null,
     "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1093,
-    "foulsCommitted": 1.357,
-    "foulsSuffered": 1.111,
-    "yellowCards": 0.28,
-    "totalShots": 1.21,
-    "shotsOnTarget": 0.309,
-    "totalGoals": 0.031,
-    "goalAssists": 0.089
+    "banda": "C",
+    "minutos_ponderados": 0,
+    "foulsCommitted": 1.496,
+    "foulsSuffered": 1.474,
+    "yellowCards": 0.254,
+    "totalShots": 1.19,
+    "shotsOnTarget": 0.372,
+    "totalGoals": 0.106,
+    "goalAssists": 0.107
    },
    {
     "jugador": "Ángel Recio",
@@ -268,46 +298,32 @@
     "goalAssists": 0.015
    },
    {
-    "jugador": "Adrián Niño",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 699,
-    "foulsCommitted": 1.038,
-    "foulsSuffered": 1.007,
-    "yellowCards": 0.148,
-    "totalShots": 3.095,
-    "shotsOnTarget": 1.455,
-    "totalGoals": 0.634,
-    "goalAssists": 0.129
-   },
-   {
-    "jugador": "Carlos Puga",
-    "pos": "CD-R",
+    "jugador": "Juan Berrocal",
+    "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 731,
-    "foulsCommitted": 1.355,
-    "foulsSuffered": 0.993,
-    "yellowCards": 0.366,
-    "totalShots": 0.33,
-    "shotsOnTarget": 0.05,
-    "totalGoals": 0.014,
-    "goalAssists": 0.019
+    "minutos_ponderados": 972,
+    "foulsCommitted": 1.22,
+    "foulsSuffered": 0.301,
+    "yellowCards": 0.447,
+    "totalShots": 0.428,
+    "shotsOnTarget": 0.042,
+    "totalGoals": 0.011,
+    "goalAssists": 0.015
    },
    {
-    "jugador": "Joaquín Muñoz",
-    "pos": "LM",
+    "jugador": "Juan Cruz",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 646,
-    "foulsCommitted": 1.265,
-    "foulsSuffered": 2.148,
-    "yellowCards": 0.104,
-    "totalShots": 1.474,
-    "shotsOnTarget": 0.296,
-    "totalGoals": 0.043,
-    "goalAssists": 0.044
+    "banda": "R",
+    "minutos_ponderados": 1906,
+    "foulsCommitted": 0.828,
+    "foulsSuffered": 1.09,
+    "yellowCards": 0.149,
+    "totalShots": 1.309,
+    "shotsOnTarget": 0.476,
+    "totalGoals": 0.137,
+    "goalAssists": 0.171
    },
    {
     "jugador": "Daniel Lorenzo",
@@ -324,46 +340,18 @@
     "goalAssists": 0.039
    },
    {
-    "jugador": "Rafa Garrido",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 868,
-    "foulsCommitted": 0.806,
-    "foulsSuffered": 1.458,
-    "yellowCards": 0.209,
-    "totalShots": 0.362,
-    "shotsOnTarget": 0.045,
-    "totalGoals": 0.012,
-    "goalAssists": 0.081
-   },
-   {
-    "jugador": "Chupete",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 912,
-    "foulsCommitted": 1.328,
-    "foulsSuffered": 1.046,
-    "yellowCards": 0.239,
-    "totalShots": 2.608,
-    "shotsOnTarget": 0.837,
-    "totalGoals": 0.159,
-    "goalAssists": 0.045
-   },
-   {
-    "jugador": "Izan Merino",
-    "pos": "AM",
+    "jugador": "Rafa Rodríguez",
+    "pos": "CM-R",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 574,
-    "foulsCommitted": 1.221,
-    "foulsSuffered": 0.729,
-    "yellowCards": 0.112,
-    "totalShots": 0.775,
-    "shotsOnTarget": 0.164,
-    "totalGoals": 0.047,
-    "goalAssists": 0.047
+    "minutos_ponderados": 329,
+    "foulsCommitted": 2.067,
+    "foulsSuffered": 1.596,
+    "yellowCards": 0.147,
+    "totalShots": 1.961,
+    "shotsOnTarget": 0.428,
+    "totalGoals": 0.061,
+    "goalAssists": 0.062
    },
    {
     "jugador": "Pablo Martínez",
@@ -378,6 +366,34 @@
     "shotsOnTarget": 0.286,
     "totalGoals": 0.071,
     "goalAssists": 0.217
+   },
+   {
+    "jugador": "Adrián Niño",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 699,
+    "foulsCommitted": 1.038,
+    "foulsSuffered": 1.007,
+    "yellowCards": 0.148,
+    "totalShots": 3.094,
+    "shotsOnTarget": 1.455,
+    "totalGoals": 0.634,
+    "goalAssists": 0.129
+   },
+   {
+    "jugador": "Chupete",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 912,
+    "foulsCommitted": 1.328,
+    "foulsSuffered": 1.046,
+    "yellowCards": 0.239,
+    "totalShots": 2.608,
+    "shotsOnTarget": 0.837,
+    "totalGoals": 0.159,
+    "goalAssists": 0.045
    }
   ],
   "Barcelona": [
@@ -394,6 +410,20 @@
     "shotsOnTarget": 0.006,
     "totalGoals": 0.0,
     "goalAssists": 0.0
+   },
+   {
+    "jugador": "Eric García",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 4414,
+    "foulsCommitted": 1.003,
+    "foulsSuffered": 0.636,
+    "yellowCards": 0.177,
+    "totalShots": 0.749,
+    "shotsOnTarget": 0.254,
+    "totalGoals": 0.075,
+    "goalAssists": 0.053
    },
    {
     "jugador": "Pau Cubarsí",
@@ -424,18 +454,60 @@
     "goalAssists": 0.042
    },
    {
-    "jugador": "Eric García",
-    "pos": "CD-L",
+    "jugador": "Jules Koundé",
+    "pos": "RB",
     "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4976,
+    "foulsCommitted": 0.814,
+    "foulsSuffered": 0.738,
+    "yellowCards": 0.158,
+    "totalShots": 0.564,
+    "shotsOnTarget": 0.174,
+    "totalGoals": 0.055,
+    "goalAssists": 0.097
+   },
+   {
+    "jugador": "Rodri",
+    "pos": "CM",
+    "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 4414,
-    "foulsCommitted": 1.003,
-    "foulsSuffered": 0.636,
-    "yellowCards": 0.177,
-    "totalShots": 0.749,
+    "minutos_ponderados": 4031,
+    "foulsCommitted": 1.781,
+    "foulsSuffered": 1.186,
+    "yellowCards": 0.175,
+    "totalShots": 0.925,
     "shotsOnTarget": 0.254,
-    "totalGoals": 0.075,
-    "goalAssists": 0.053
+    "totalGoals": 0.077,
+    "goalAssists": 0.081
+   },
+   {
+    "jugador": "Dani Olmo",
+    "pos": "AM",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2341,
+    "foulsCommitted": 1.188,
+    "foulsSuffered": 1.829,
+    "yellowCards": 0.112,
+    "totalShots": 2.79,
+    "shotsOnTarget": 0.916,
+    "totalGoals": 0.349,
+    "goalAssists": 0.345
+   },
+   {
+    "jugador": "Fermín López",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 3028,
+    "foulsCommitted": 1.955,
+    "foulsSuffered": 1.232,
+    "yellowCards": 0.236,
+    "totalShots": 2.893,
+    "shotsOnTarget": 1.198,
+    "totalGoals": 0.434,
+    "goalAssists": 0.373
    },
    {
     "jugador": "Raphinha",
@@ -446,7 +518,7 @@
     "foulsCommitted": 0.716,
     "foulsSuffered": 1.079,
     "yellowCards": 0.2,
-    "totalShots": 3.686,
+    "totalShots": 3.685,
     "shotsOnTarget": 1.421,
     "totalGoals": 0.822,
     "goalAssists": 0.256
@@ -464,62 +536,6 @@
     "shotsOnTarget": 1.442,
     "totalGoals": 0.303,
     "goalAssists": 0.342
-   },
-   {
-    "jugador": "João Cancelo",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3772,
-    "foulsCommitted": 1.41,
-    "foulsSuffered": 1.165,
-    "yellowCards": 0.233,
-    "totalShots": 1.009,
-    "shotsOnTarget": 0.324,
-    "totalGoals": 0.085,
-    "goalAssists": 0.167
-   },
-   {
-    "jugador": "Fermín López",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 3028,
-    "foulsCommitted": 1.955,
-    "foulsSuffered": 1.232,
-    "yellowCards": 0.236,
-    "totalShots": 2.893,
-    "shotsOnTarget": 1.198,
-    "totalGoals": 0.434,
-    "goalAssists": 0.373
-   },
-   {
-    "jugador": "Rodri",
-    "pos": "CM",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4031,
-    "foulsCommitted": 1.781,
-    "foulsSuffered": 1.186,
-    "yellowCards": 0.175,
-    "totalShots": 0.925,
-    "shotsOnTarget": 0.254,
-    "totalGoals": 0.077,
-    "goalAssists": 0.081
-   },
-   {
-    "jugador": "Jules Koundé",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 4976,
-    "foulsCommitted": 0.814,
-    "foulsSuffered": 0.738,
-    "yellowCards": 0.158,
-    "totalShots": 0.564,
-    "shotsOnTarget": 0.174,
-    "totalGoals": 0.055,
-    "goalAssists": 0.097
    },
    {
     "jugador": "Karim Adeyemi",
@@ -547,20 +563,6 @@
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Joaquín Muñoz",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 646,
-     "foulsCommitted": 1.265,
-     "foulsSuffered": 2.148,
-     "yellowCards": 0.104,
-     "totalShots": 1.474,
-     "shotsOnTarget": 0.296,
-     "totalGoals": 0.043,
-     "goalAssists": 0.044
-    },
-    {
      "jugador": "Daniel Lorenzo",
      "pos": "LM",
      "grupo": "MED",
@@ -577,20 +579,6 @@
    ],
    "defensores": [
     {
-     "jugador": "Fermín López",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 3028,
-     "foulsCommitted": 1.955,
-     "foulsSuffered": 1.232,
-     "yellowCards": 0.236,
-     "totalShots": 2.893,
-     "shotsOnTarget": 1.198,
-     "totalGoals": 0.434,
-     "goalAssists": 0.373
-    },
-    {
      "jugador": "Jules Koundé",
      "pos": "RB",
      "grupo": "DEF",
@@ -603,10 +591,24 @@
      "shotsOnTarget": 0.174,
      "totalGoals": 0.055,
      "goalAssists": 0.097
+    },
+    {
+     "jugador": "Fermín López",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 3028,
+     "foulsCommitted": 1.955,
+     "foulsSuffered": 1.232,
+     "yellowCards": 0.236,
+     "totalShots": 2.893,
+     "shotsOnTarget": 1.198,
+     "totalGoals": 0.434,
+     "goalAssists": 0.373
     }
    ],
-   "intensidad_faltas": 10.332,
-   "riesgo_tarjeta": 1.47
+   "intensidad_faltas": 4.383,
+   "riesgo_tarjeta": 0.624
   },
   {
    "atacan": "away",
@@ -643,20 +645,6 @@
    ],
    "defensores": [
     {
-     "jugador": "Joaquín Muñoz",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 646,
-     "foulsCommitted": 1.265,
-     "foulsSuffered": 2.148,
-     "yellowCards": 0.104,
-     "totalShots": 1.474,
-     "shotsOnTarget": 0.296,
-     "totalGoals": 0.043,
-     "goalAssists": 0.044
-    },
-    {
      "jugador": "Daniel Lorenzo",
      "pos": "LM",
      "grupo": "MED",
@@ -671,13 +659,27 @@
      "goalAssists": 0.039
     }
    ],
-   "intensidad_faltas": 9.313,
-   "riesgo_tarjeta": 0.924
+   "intensidad_faltas": 4.779,
+   "riesgo_tarjeta": 0.549
   },
   {
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
+    {
+     "jugador": "Dani Olmo",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2341,
+     "foulsCommitted": 1.188,
+     "foulsSuffered": 1.829,
+     "yellowCards": 0.112,
+     "totalShots": 2.79,
+     "shotsOnTarget": 0.916,
+     "totalGoals": 0.349,
+     "goalAssists": 0.345
+    },
     {
      "jugador": "Anthony Gordon",
      "pos": "LF",
@@ -695,54 +697,40 @@
    ],
    "defensores": [
     {
-     "jugador": "David Larrubia",
+     "jugador": "Juan Cruz",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 1093,
-     "foulsCommitted": 1.357,
-     "foulsSuffered": 1.111,
-     "yellowCards": 0.28,
-     "totalShots": 1.21,
-     "shotsOnTarget": 0.309,
-     "totalGoals": 0.031,
-     "goalAssists": 0.089
-    },
-    {
-     "jugador": "Rafa Garrido",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 868,
-     "foulsCommitted": 0.806,
-     "foulsSuffered": 1.458,
-     "yellowCards": 0.209,
-     "totalShots": 0.362,
-     "shotsOnTarget": 0.045,
-     "totalGoals": 0.012,
-     "goalAssists": 0.081
+     "minutos_ponderados": 1906,
+     "foulsCommitted": 0.828,
+     "foulsSuffered": 1.09,
+     "yellowCards": 0.149,
+     "totalShots": 1.309,
+     "shotsOnTarget": 0.476,
+     "totalGoals": 0.137,
+     "goalAssists": 0.171
     }
    ],
-   "intensidad_faltas": 2.581,
-   "riesgo_tarjeta": 0.583
+   "intensidad_faltas": 2.502,
+   "riesgo_tarjeta": 0.452
   },
   {
    "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
     {
-     "jugador": "David Larrubia",
+     "jugador": "Juan Cruz",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 1093,
-     "foulsCommitted": 1.357,
-     "foulsSuffered": 1.111,
-     "yellowCards": 0.28,
-     "totalShots": 1.21,
-     "shotsOnTarget": 0.309,
-     "totalGoals": 0.031,
-     "goalAssists": 0.089
+     "minutos_ponderados": 1906,
+     "foulsCommitted": 0.828,
+     "foulsSuffered": 1.09,
+     "yellowCards": 0.149,
+     "totalShots": 1.309,
+     "shotsOnTarget": 0.476,
+     "totalGoals": 0.137,
+     "goalAssists": 0.171
     }
    ],
    "defensores": [
@@ -761,22 +749,22 @@
      "goalAssists": 0.042
     },
     {
-     "jugador": "João Cancelo",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 3772,
-     "foulsCommitted": 1.41,
-     "foulsSuffered": 1.165,
-     "yellowCards": 0.233,
-     "totalShots": 1.009,
-     "shotsOnTarget": 0.324,
-     "totalGoals": 0.085,
-     "goalAssists": 0.167
+     "jugador": "Dani Olmo",
+     "pos": "AM",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2341,
+     "foulsCommitted": 1.188,
+     "foulsSuffered": 1.829,
+     "yellowCards": 0.112,
+     "totalShots": 2.79,
+     "shotsOnTarget": 0.916,
+     "totalGoals": 0.349,
+     "goalAssists": 0.345
     }
    ],
-   "intensidad_faltas": 2.588,
-   "riesgo_tarjeta": 0.494
+   "intensidad_faltas": 2.297,
+   "riesgo_tarjeta": 0.353
   }
  ],
  "jugadores_clave": {
@@ -791,7 +779,7 @@
      "foulsCommitted": 1.038,
      "foulsSuffered": 1.007,
      "yellowCards": 0.148,
-     "totalShots": 3.095,
+     "totalShots": 3.094,
      "shotsOnTarget": 1.455,
      "totalGoals": 0.634,
      "goalAssists": 0.129
@@ -811,34 +799,34 @@
      "goalAssists": 0.045
     },
     {
-     "jugador": "Pablo Martínez",
-     "pos": "CM-L",
+     "jugador": "Rafa Rodríguez",
+     "pos": "CM-R",
      "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 2312,
-     "foulsCommitted": 1.42,
-     "foulsSuffered": 0.779,
-     "yellowCards": 0.168,
-     "totalShots": 1.436,
-     "shotsOnTarget": 0.286,
-     "totalGoals": 0.071,
-     "goalAssists": 0.217
+     "minutos_ponderados": 329,
+     "foulsCommitted": 2.067,
+     "foulsSuffered": 1.596,
+     "yellowCards": 0.147,
+     "totalShots": 1.961,
+     "shotsOnTarget": 0.428,
+     "totalGoals": 0.061,
+     "goalAssists": 0.062
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Joaquín Muñoz",
-     "pos": "LM",
+     "jugador": "Rafa Rodríguez",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 646,
-     "foulsCommitted": 1.265,
-     "foulsSuffered": 2.148,
-     "yellowCards": 0.104,
-     "totalShots": 1.474,
-     "shotsOnTarget": 0.296,
-     "totalGoals": 0.043,
-     "goalAssists": 0.044
+     "banda": "C",
+     "minutos_ponderados": 329,
+     "foulsCommitted": 2.067,
+     "foulsSuffered": 1.596,
+     "yellowCards": 0.147,
+     "totalShots": 1.961,
+     "shotsOnTarget": 0.428,
+     "totalGoals": 0.061,
+     "goalAssists": 0.062
     },
     {
      "jugador": "Daniel Lorenzo",
@@ -857,6 +845,20 @@
    ],
    "candidatos_tarjeta": [
     {
+     "jugador": "Juan Berrocal",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 972,
+     "foulsCommitted": 1.22,
+     "foulsSuffered": 0.301,
+     "yellowCards": 0.447,
+     "totalShots": 0.428,
+     "shotsOnTarget": 0.042,
+     "totalGoals": 0.011,
+     "goalAssists": 0.015
+    },
+    {
      "jugador": "Carlos Puga",
      "pos": "CD-R",
      "grupo": "DEF",
@@ -871,32 +873,18 @@
      "goalAssists": 0.019
     },
     {
-     "jugador": "David Larrubia",
-     "pos": "RM",
+     "jugador": "Óscar González",
+     "pos": null,
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1093,
-     "foulsCommitted": 1.357,
-     "foulsSuffered": 1.111,
-     "yellowCards": 0.28,
-     "totalShots": 1.21,
-     "shotsOnTarget": 0.309,
-     "totalGoals": 0.031,
-     "goalAssists": 0.089
-    },
-    {
-     "jugador": "Chupete",
-     "pos": "CF-R",
-     "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 912,
-     "foulsCommitted": 1.328,
-     "foulsSuffered": 1.046,
-     "yellowCards": 0.239,
-     "totalShots": 2.608,
-     "shotsOnTarget": 0.837,
-     "totalGoals": 0.159,
-     "goalAssists": 0.045
+     "minutos_ponderados": 0,
+     "foulsCommitted": 1.496,
+     "foulsSuffered": 1.474,
+     "yellowCards": 0.254,
+     "totalShots": 1.19,
+     "shotsOnTarget": 0.372,
+     "totalGoals": 0.106,
+     "goalAssists": 0.107
     }
    ]
   },
@@ -911,7 +899,7 @@
      "foulsCommitted": 0.716,
      "foulsSuffered": 1.079,
      "yellowCards": 0.2,
-     "totalShots": 3.686,
+     "totalShots": 3.685,
      "shotsOnTarget": 1.421,
      "totalGoals": 0.822,
      "goalAssists": 0.256
@@ -961,18 +949,18 @@
      "goalAssists": 0.302
     },
     {
-     "jugador": "Fermín López",
-     "pos": "RM",
+     "jugador": "Dani Olmo",
+     "pos": "AM",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 3028,
-     "foulsCommitted": 1.955,
-     "foulsSuffered": 1.232,
-     "yellowCards": 0.236,
-     "totalShots": 2.893,
-     "shotsOnTarget": 1.198,
-     "totalGoals": 0.434,
-     "goalAssists": 0.373
+     "banda": "C",
+     "minutos_ponderados": 2341,
+     "foulsCommitted": 1.188,
+     "foulsSuffered": 1.829,
+     "yellowCards": 0.112,
+     "totalShots": 2.79,
+     "shotsOnTarget": 0.916,
+     "totalGoals": 0.349,
+     "goalAssists": 0.345
     }
    ],
    "candidatos_tarjeta": [
@@ -1005,41 +993,41 @@
      "goalAssists": 0.373
     },
     {
-     "jugador": "João Cancelo",
+     "jugador": "Gerard Martín",
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 3772,
-     "foulsCommitted": 1.41,
-     "foulsSuffered": 1.165,
-     "yellowCards": 0.233,
-     "totalShots": 1.009,
-     "shotsOnTarget": 0.324,
-     "totalGoals": 0.085,
-     "goalAssists": 0.167
+     "minutos_ponderados": 2755,
+     "foulsCommitted": 0.919,
+     "foulsSuffered": 0.509,
+     "yellowCards": 0.212,
+     "totalShots": 0.394,
+     "shotsOnTarget": 0.178,
+     "totalGoals": 0.043,
+     "goalAssists": 0.042
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 9% · ≥6: 3%",
-  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
-  "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 45% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 10.2 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 25%",
-  "- tiros_visitante: media 20.4 · ≥16: 78% · ≥18: 66% · ≥20: 53% · ≥22: 40% · ≥24: 29% · ≥26: 20%",
-  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
-  "- tiros_puerta_visitante: media 7.2 · ≥5: 83% · ≥6: 71% · ≥7: 57% · ≥8: 43% · ≥9: 30% · ≥10: 20%",
-  "- corners_local: media 4.2 · ≥2: 90% · ≥3: 76% · ≥4: 59% · ≥5: 41% · ≥6: 27% · ≥7: 16%",
-  "- corners_visitante: media 6.1 · ≥4: 81% · ≥5: 68% · ≥6: 54% · ≥7: 40% · ≥8: 29% · ≥9: 19%",
-  "- corners_total: media 10.3 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 35% · ≥13: 26%",
-  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 4% · ≥6: 1%",
-  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
-  "- faltas_total: media 24.0 · ≥19: 85% · ≥21: 73% · ≥23: 59% · ≥25: 44% · ≥27: 30% · ≥29: 19%",
-  "- posesion_local: media 29.8 · ≥19: 91% · ≥24: 78% · ≥29: 56% · ≥34: 33% · ≥39: 15% · ≥44: 5%",
-  "- ambos_marcan: 64%",
-  "- resultado: 1 16% · X 18% · 2 66%"
+  "- goles_local: media 0.8 · ≥1: 56% · ≥2: 20% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 3.0 · ≥1: 95% · ≥2: 79% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
+  "- goles_total: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 52% · ≥5: 33% · ≥6: 18%",
+  "- goles_1a_parte: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 3% · ≥6: 1%",
+  "- tiros_local: media 10.2 · ≥8: 76% · ≥9: 66% · ≥10: 55% · ≥11: 44% · ≥12: 34% · ≥13: 25%",
+  "- tiros_visitante: media 20.9 · ≥16: 80% · ≥18: 69% · ≥20: 56% · ≥22: 43% · ≥24: 32% · ≥26: 22%",
+  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 52% · ≥5: 33% · ≥6: 19%",
+  "- tiros_puerta_visitante: media 7.3 · ≥5: 84% · ≥6: 72% · ≥7: 58% · ≥8: 44% · ≥9: 32% · ≥10: 21%",
+  "- corners_local: media 4.1 · ≥2: 89% · ≥3: 75% · ≥4: 57% · ≥5: 39% · ≥6: 25% · ≥7: 15%",
+  "- corners_visitante: media 6.3 · ≥4: 82% · ≥5: 70% · ≥6: 57% · ≥7: 43% · ≥8: 32% · ≥9: 22%",
+  "- corners_total: media 10.4 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 27%",
+  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 56% · ≥3: 29% · ≥4: 12% · ≥5: 4% · ≥6: 1%",
+  "- tarjetas_total: media 4.4 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 45% · ≥6: 29% · ≥7: 16%",
+  "- faltas_total: media 24.3 · ≥20: 81% · ≥22: 69% · ≥24: 54% · ≥26: 39% · ≥28: 26% · ≥30: 16%",
+  "- posesion_local: media 29.6 · ≥19: 91% · ≥24: 77% · ≥29: 55% · ≥34: 32% · ≥39: 14% · ≥44: 5%",
+  "- ambos_marcan: 55%",
+  "- resultado: 1 8% · X 12% · 2 81%"
  ],
  "sanciones": {
   "Málaga": {
@@ -1089,6 +1077,27 @@
  "noticias": {
   "Málaga": [
    {
+    "fecha": "2026-12-11",
+    "titular": "Posible alineación del Barça ante el Málaga: rotaciones a la vista",
+    "señales": [
+     "rotaciones"
+    ]
+   },
+   {
+    "fecha": "2026-12-11",
+    "titular": "Francis Bravo, nuevo técnico del Málaga: \"En condiciones normales, es el debut soñado\"",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
+    "fecha": "2026-12-10",
+    "titular": "El Málaga destituye a Juanfran Funes, el técnico del ascenso, tras 15 jornadas sin ganar",
+    "señales": [
+     "entrenador"
+    ]
+   },
+   {
     "fecha": "2026-12-08",
     "titular": "El Málaga baraja la destitución de Funes antes de la visita del Barça",
     "señales": [
@@ -1103,27 +1112,19 @@
     ]
    },
    {
-    "fecha": "2026-12-10",
-    "titular": "Málaga es mucho más que una trampa",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Málaga quiere a Javi Gracia y sondea ofrecimientos",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Málaga ya trabaja con un técnico interino que se sentará ante el Barça",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Bravo, entrenador interino del Málaga ante el Barça",
+    "fecha": "2026-12-12",
+    "titular": "El once del Barça ante el Málaga: Flick mantiene el equipo que ganó al City",
     "señales": []
    }
   ],
   "Barcelona": [
+   {
+    "fecha": "2026-12-11",
+    "titular": "Posible alineación del Barça ante el Málaga: rotaciones a la vista",
+    "señales": [
+     "rotaciones"
+    ]
+   },
    {
     "fecha": "2026-12-10",
     "titular": "El Barça mira el calendario y la enfermería: los 5 lesionados",
@@ -1158,13 +1159,6 @@
     "señales": [
      "rotaciones"
     ]
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "4-1: El Barça de las rotaciones no da opción al Celta",
-    "señales": [
-     "rotaciones"
-    ]
    }
   ]
  },
@@ -1178,9 +1172,67 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Málaga\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 12 % (medio); centros por partido 15,8 (medio); tiros por partido 11,1 (bajo); xG por partido 1,12 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 64 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 16,1 (muy alto); xG que concede 1,82 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,9 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 2,0 (alto); córners a favor 4,8 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/23,4, empatando 8,0/14,8, perdiendo 12,8/13,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −7,9, encajados +9,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,3 (muy bajo); tiros por partido 19,7 (muy alto); xG por partido 2,56 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 68 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (alto); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,1 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 82 % (muy alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,0 (muy bajo); córners a favor 6,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,5, empatando 18,1/9,1, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +15,9, encajados +6,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,8, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,63)\n- [Defensa organizada] El Barça presiona arriba: el 82 % de sus faltas las hace en campo rival. El Málaga acierta el 83 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 10,0 · Barcelona 19,6.\n- Marca primero el Málaga (28 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 70 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Barça (69 %): Lo normal es que lo cierre: el Barça gana 8 de cada 10 veces que se adelanta. El Málaga aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (3 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 62 % de las simulaciones.\n- Qué vigilar: Córners del Barça: 2 o más al descanso; Faltas del Barça en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_local: media 10,0 · ≥8: 71 % · ≥10: 51 % · ≥12: 33 % | xg_local: 1,02\n- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,8 · ≥3: 87 % · ≥5: 63 % · ≥7: 36 % | tiros_visitante: media 19,6 · ≥17: 65 % · ≥19: 53 % · ≥21: 41 % | xg_visitante: 2,26\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Málaga\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); juego directo (balón largo) 12 % (medio); centros por partido 15,8 (medio); tiros por partido 11,1 (bajo); xG por partido 1,12 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 64 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (medio); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 16,1 (muy alto); xG que concede 1,82 (muy alto); calidad de lo que concede 0,12 (medio); remates de cabeza que concede 2,3 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,9 (muy alto)\n- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 2,0 (alto); córners a favor 4,8 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/23,4, empatando 8,0/14,8, perdiendo 12,8/13,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −7,9, encajados +9,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Barcelona\n- **Ataque organizado**: posesión 69 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 5 % (muy bajo); centros por partido 12,3 (muy bajo); tiros por partido 19,7 (muy alto); xG por partido 2,56 (muy alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 68 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (alto); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 7,7 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,1 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,6 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 82 % (alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,0 (muy bajo); córners a favor 6,1 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,5, empatando 18,1/9,1, perdiendo 20,5/4,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +15,8, encajados +6,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal: unos 5,9, cuando lo habitual para el visitante es 4,3. Saca 6,1 por partido y el Málaga concede 5,4. (fuerza 0,64)\n- [Defensa organizada] El Barça presiona arriba: el 82 % de sus faltas las hace en campo rival. El Málaga acierta el 83 % de sus pases. (fuerza 0,61)\n### Guion\n- Arranque: posesión esperada de Málaga ~32 %; tiros esperados Málaga 9,2 · Barcelona 21,7.\n- Marca primero el Málaga (19 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 84 % de los casos. El Barça aprieta cuando pierde: un 19 % más de peligro.\n- Marca primero el Barça (80 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta. El Málaga aprieta cuando pierde: un 25 % más de peligro.\n- Sin goles (2 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 67 % de las simulaciones.\n- Qué vigilar: Córners del Barça: 3 o más al descanso; Faltas del Barça en campo rival.\n- Once de Barcelona: sin Lamine Yamal (19 % del xG), Pedri (2 % del xG); xG esperado de 2,26 a 2,12.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Málaga: tiros_cabeza_local: media 1,9 · ≥1: 80 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_local: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 4,3 · ≥2: 89 % · ≥4: 58 % · ≥6: 28 % | tiros_local: media 9,2 · ≥7: 75 % · ≥9: 54 % · ≥11: 34 % | xg_local: 1,02\n- Barcelona: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 14 % · ≥3: 3 % | corners_visitante: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_visitante: media 21,7 · ≥19: 64 % · ≥21: 53 % · ≥23: 42 % | xg_visitante: 2,12\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Málaga": {
+    "once": [
+     "Alfonso Herrero",
+     "Carlos Puga",
+     "Óscar González",
+     "Ángel Recio",
+     "Juan Berrocal",
+     "Juan Cruz",
+     "Daniel Lorenzo",
+     "Rafa Rodríguez",
+     "Pablo Martínez",
+     "Adrián Niño",
+     "Chupete"
+    ],
+    "banquillo": [
+     "Juani",
+     "Eneko Jauregui",
+     "Fernando Calero",
+     "Ramón Enríquez",
+     "Joaquín Muñoz",
+     "Einar Galilea",
+     "Adam Aznou",
+     "Álex Pastor",
+     "David Larrubia",
+     "Carlos López",
+     "Izan Merino",
+     "Jens Cajuste"
+    ]
+   },
+   "Barcelona": {
+    "once": [
+     "Joan García",
+     "Eric García",
+     "Pau Cubarsí",
+     "Gerard Martín",
+     "Jules Koundé",
+     "Rodri",
+     "Dani Olmo",
+     "Fermín López",
+     "Raphinha",
+     "Anthony Gordon",
+     "Karim Adeyemi"
+    ],
+    "banquillo": [
+     "Wojciech Szczesny",
+     "Marc Bernal",
+     "Dominik Livakovic",
+     "Brian Fariñas",
+     "Gavi",
+     "Gabriel Jesus",
+     "João Cancelo",
+     "Orian Goren",
+     "Jesse Bisiwu",
+     "Álex Campos",
+     "Alejandro Balde"
+    ]
+   }
+  },
   "registradas": {
    "Málaga": [
     {
@@ -1208,7 +1260,8 @@
      "importancia": "titular",
      "desde": "2026-12-10",
      "fuente": "https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html",
-     "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027"
+     "motivo": "Lesión en el bíceps femoral de la pierna derecha; vuelve en 2027",
+     "hasta": "2026-12-31"
     }
    ],
    "Barcelona": [
@@ -1219,7 +1272,8 @@
      "importancia": "clave",
      "desde": "2026-12-07",
      "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html",
-     "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027"
+     "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027",
+     "hasta": "2026-12-31"
     },
     {
      "equipo": "Barcelona",
@@ -1228,7 +1282,8 @@
      "importancia": "clave",
      "desde": "2026-12-07",
      "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html",
-     "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días"
+     "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días",
+     "hasta": "2026-12-15"
     },
     {
      "equipo": "Barcelona",
@@ -1246,7 +1301,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-07",
      "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
-     "motivo": "Lesión muscular; no se le espera hasta 2027"
+     "motivo": "Lesión muscular; no se le espera hasta 2027",
+     "hasta": "2026-12-31"
     },
     {
      "equipo": "Barcelona",
@@ -1271,72 +1327,102 @@
   "prensa": {
    "Málaga": [
     {
-     "fecha": "2026-12-09T14:36",
+     "fecha": "2026-12-12T16:20",
      "medio": "Mundo Deportivo",
-     "titular": "El Málaga ya trabaja con un técnico interino que se sentará ante el Barça",
-     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261209/1004261009/malaga-trabaja-tecnico-interino-sentara-camp-nou.html"
+     "titular": "El once del Barça ante el Málaga: Flick mantiene el equipo que ganó al City",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004262241/once-barca-malaga-flick-mantiene-equipo-gano-city.html"
     },
     {
-     "fecha": "2026-12-08T17:35",
+     "fecha": "2026-12-12T06:00",
+     "medio": "Mundo Deportivo",
+     "titular": "El líder Barça quiere más: prohibido relajarse ante el colista Málaga",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004261881/lider-barca-quiere-prohibido-relajarse-colista-malaga.html"
+    },
+    {
+     "fecha": "2026-12-11T23:31",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-11T18:29",
      "medio": "Marca",
-     "titular": "Reunión en Martiricos para el futuro de Funes",
-     "enlace": "https://www.marca.com/futbol/malaga/2026/12/08/reunion-martiricos-futuro-funes.html"
+     "titular": "Alineaciones probables del Málaga-Barcelona de la Jornada 16 de LaLiga EA Sports",
+     "enlace": "https://www.marca.com/futbol/barcelona/2026/12/11/alineaciones-probables-malaga-barcelona-jornada-16-laliga-ea-sports.html"
     },
     {
-     "fecha": "2026-12-08T13:36",
+     "fecha": "2026-12-11T17:22",
+     "medio": "Marca",
+     "titular": "Bravo, 26 años después",
+     "enlace": "https://www.marca.com/futbol/malaga/2026/12/11/bravo-26-anos-despues.html"
+    },
+    {
+     "fecha": "2026-12-11T16:38",
+     "medio": "Marca",
+     "titular": "Flick repite convocatoria con la excepción de Guillem Víctor",
+     "enlace": "https://www.marca.com/futbol/barcelona/2026/12/11/flick-repite-convocatoria-excepcion-guillem-victor.html"
+    },
+    {
+     "fecha": "2026-12-11T10:41",
      "medio": "Mundo Deportivo",
-     "titular": "A punto de caer un entrenador de Primera: reunión de urgencia",
-     "enlace": "https://www.mundodeportivo.com/futbol/malaga/20261208/1004260567/punto-caer-entrenador-primera.html"
+     "titular": "Flick, con un nuevo refuerzo antes de la visita contra el colista Málaga",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261733/refuerzos-visita-colista-malaga.html"
+    },
+    {
+     "fecha": "2026-12-10T11:13",
+     "medio": "Relevo",
+     "titular": "El Málaga destituye a Juanfran Funes, el técnico del ascenso, tras 15 jornadas sin ganar",
+     "enlace": "https://www.relevo.com/futbol/el-malaga-destituye-a-juanfran-funes-el-tecnico-del-ascenso-tras-15-jornadas-sin-ganar.html"
     }
    ],
    "Barcelona": [
     {
-     "fecha": "2026-12-10T08:19",
+     "fecha": "2026-12-12T16:20",
      "medio": "Mundo Deportivo",
-     "titular": "El Barça mira el calendario y la enfermería: los 5 lesionados",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261295/barca-mira-calendario-enfermeria-5-lesionados.html"
+     "titular": "El once del Barça ante el Málaga: Flick mantiene el equipo que ganó al City",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004262241/once-barca-malaga-flick-mantiene-equipo-gano-city.html"
     },
     {
-     "fecha": "2026-12-09T23:30",
-     "medio": "Mundo Deportivo",
-     "titular": "Dani Olmo-Rodri-Fermín: otro tridente para Flick",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261210/1004261097/dani-olmo-rodri-fermin-tridente-flick.html"
+     "fecha": "2026-12-12T15:03",
+     "medio": "AS",
+     "titular": "Las polémicas de la jornada 16 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-16-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
     },
     {
-     "fecha": "2026-12-09T22:33",
+     "fecha": "2026-12-12T06:00",
      "medio": "Mundo Deportivo",
-     "titular": "Al Barça le basta un punto para ir a 1/8: el calendario de las dos últimas jornadas",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261226/barca-le-basta-punto-1-8-calendario-dos-ultimas-jornadas.html"
+     "titular": "El secreto del nuevo estilismo de Lamine Yamal: la hermana de Rosalía",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004262003/secreto-nuevo-estilismo-lamine-yamal-hermana-rosalia.html"
     },
     {
-     "fecha": "2026-12-09T21:39",
+     "fecha": "2026-12-12T06:00",
      "medio": "Mundo Deportivo",
-     "titular": "De Jong, con gafas de sol de noche: tiene explicación",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261193/jong-gafas-sol-noche-explicacion.html"
+     "titular": "El líder Barça quiere más: prohibido relajarse ante el colista Málaga",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004261881/lider-barca-quiere-prohibido-relajarse-colista-malaga.html"
     },
     {
-     "fecha": "2026-12-09T20:40",
+     "fecha": "2026-12-12T02:00",
      "medio": "Mundo Deportivo",
-     "titular": "'Bolt' Adeyemi se gana 'rápido' al culé",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261156/bolt-adeyemi-gana-rapido-cule.html"
+     "titular": "Mentalidad",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004261842/mentalidad.html"
     },
     {
-     "fecha": "2026-12-09T19:55",
-     "medio": "Mundo Deportivo",
-     "titular": "Promesa de Raphinha y Pedri con los niños hospitalizados",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261153/promesa-raphinha-pedri-ninos-hospitalizados.html"
+     "fecha": "2026-12-11T23:31",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/"
     },
     {
-     "fecha": "2026-12-09T19:17",
+     "fecha": "2026-12-11T20:48",
      "medio": "Mundo Deportivo",
-     "titular": "Txiki: \"Disfruté del Barça-City como espectador, aunque fue un poco raro\"",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261141/txiki-disfrute-barca-city-espectador-poco-raro.html"
+     "titular": "Italia no convence a Balde: tiene otras prioridades",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261995/italia-no-convence-balde-prioridades.html"
     },
     {
-     "fecha": "2026-12-09T16:38",
+     "fecha": "2026-12-11T18:09",
      "medio": "Mundo Deportivo",
-     "titular": "Insisten: la Juve piensa en Balde",
-     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261209/1004261062/insisten-juve-piensa-balde.html"
+     "titular": "Nomoko tendrá el alta en días y se intensifica su renovación",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261936/nomoko-tendra-alta-dias-intensifica-renovacion.html"
     }
    ]
   }
