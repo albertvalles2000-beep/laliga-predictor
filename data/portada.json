@@ -111,8 +111,43 @@
    "mid": "2026-27_Villarreal_RayoVallecano",
    "sid": "p-2026-27-villarreal-rayovallecano-final",
    "ko": "2026-12-12 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    0
+   ],
+   "p": [
+    0.5790819435833077,
+    0.22452791503635167,
+    0.19639014138034047
+   ],
+   "st": {
+    "tiros": [
+     23,
+     13
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 66
+   },
+   "gol": [
+    [
+     [
+      "Nicolas Pépé",
+      1
+     ],
+     [
+      "Pape Gueye",
+      1
+     ]
+    ],
+    []
+   ]
   },
   {
    "home": "Levante",
@@ -881,8 +916,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 30,
-   "w": 16
+   "n": 32,
+   "w": 17
   },
   "prueba": {
    "partido2": {
@@ -896,9 +931,9 @@
   },
   "jornada": {
    "md": 16,
-   "n": 4,
-   "w": 3,
-   "pend": 8
+   "n": 6,
+   "w": 4,
+   "pend": 7
   }
  },
  "jstats": {
@@ -1008,9 +1043,9 @@
    3
   ],
   "16": [
-   2,
-   6,
-   0,
+   3,
+   8,
+   1,
    2,
    0
   ],
@@ -1023,27 +1058,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Espanyol_Getafe": {
-   "st": {
-    "tiros": [
-     12,
-     11
-    ],
-    "puerta": [
-     3,
-     3
-    ],
-    "corners": [
-     4,
-     3
-    ],
-    "pos": 70
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_RealSociedad_RealMadrid": {
    "st": {
     "tiros": [
@@ -1151,45 +1165,6 @@
      ],
      [
       "Roberto Fernández",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Barcelona_CeltadeVigo": {
-   "st": {
-    "tiros": [
-     21,
-     8
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     2,
-     3
-    ],
-    "pos": 64
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      2
-     ],
-     [
-      "Gavi",
-      1
-     ],
-     [
-      "Anthony Gordon",
-      1
-     ]
-    ],
-    [
-     [
-      "Williot Swedberg",
       1
      ]
     ]
@@ -1304,31 +1279,40 @@
     ]
    ]
   },
-  "2026-27_Getafe_Valencia": {
+  "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
-     19,
-     5
+     21,
+     8
     ],
     "puerta": [
-     4,
-     3
+     6,
+     5
     ],
     "corners": [
-     6,
-     1
+     2,
+     3
     ],
-    "pos": 60
+    "pos": 64
    },
    "gol": [
-    [],
     [
      [
-      "Arnaut Danjuma",
+      "Raphinha",
       2
      ],
      [
-      "Pepelu",
+      "Gavi",
+      1
+     ],
+     [
+      "Anthony Gordon",
+      1
+     ]
+    ],
+    [
+     [
+      "Williot Swedberg",
       1
      ]
     ]
@@ -1363,6 +1347,66 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Getafe_Valencia": {
+   "st": {
+    "tiros": [
+     19,
+     5
+    ],
+    "puerta": [
+     4,
+     3
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Arnaut Danjuma",
+      2
+     ],
+     [
+      "Pepelu",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Osasuna_Elche": {
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     1,
+     11
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_AtléticodeMadrid_RealBetis": {
@@ -1426,36 +1470,6 @@
       1
      ]
     ]
-   ]
-  },
-  "2026-27_Osasuna_Elche": {
-   "st": {
-    "tiros": [
-     11,
-     15
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     1,
-     11
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Aimar Oroz",
-      1
-     ],
-     [
-      "Ante Budimir",
-      1
-     ]
-    ],
-    []
    ]
   },
   "2026-27_Sevilla_Málaga": {
@@ -1598,6 +1612,36 @@
      ]
     ]
    ]
+  },
+  "2026-27_Villarreal_RayoVallecano": {
+   "st": {
+    "tiros": [
+     23,
+     13
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     9,
+     5
+    ],
+    "pos": 66
+   },
+   "gol": [
+    [
+     [
+      "Nicolas Pépé",
+      1
+     ],
+     [
+      "Pape Gueye",
+      1
+     ]
+    ],
+    []
+   ]
   }
  },
  "table": [
@@ -1647,13 +1691,22 @@
    "mv": 0
   },
   {
+   "team": "Villarreal",
+   "pj": 16,
+   "pts": 24,
+   "dg": 6,
+   "gf": 26,
+   "form": "GPGGG",
+   "mv": 2
+  },
+  {
    "team": "Athletic Club",
    "pj": 15,
    "pts": 23,
    "dg": 9,
    "gf": 25,
    "form": "GEPGE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Real Sociedad",
@@ -1662,16 +1715,7 @@
    "dg": -8,
    "gf": 26,
    "form": "GPPPP",
-   "mv": 0
-  },
-  {
-   "team": "Villarreal",
-   "pj": 15,
-   "pts": 21,
-   "dg": 4,
-   "gf": 24,
-   "form": "PGPGG",
-   "mv": 2
+   "mv": -1
   },
   {
    "team": "Alavés",
@@ -1680,7 +1724,7 @@
    "dg": 1,
    "gf": 25,
    "form": "EGGEE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Racing",
@@ -1689,7 +1733,7 @@
    "dg": -11,
    "gf": 24,
    "form": "PGGGP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Osasuna",
@@ -1711,11 +1755,11 @@
   },
   {
    "team": "Rayo Vallecano",
-   "pj": 15,
+   "pj": 16,
    "pts": 18,
-   "dg": -10,
+   "dg": -12,
    "gf": 18,
-   "form": "GPPGG",
+   "form": "PPGGP",
    "mv": 1
   },
   {
@@ -1842,19 +1886,19 @@
    "pid": "362150"
   },
   {
+   "player": "Alberto Moleiro",
+   "team": "Villarreal",
+   "assists": 7,
+   "pid": "307390"
+  },
+  {
    "player": "Javi Hernández",
    "team": "Espanyol",
    "assists": 7,
    "pid": "367946"
-  },
-  {
-   "player": "Fermín López",
-   "team": "Barcelona",
-   "assists": 6,
-   "pid": "354334"
   }
  ],
- "updated": "2026-12-12T17:59:49.064053+01:00",
+ "updated": "2026-12-12T18:46:46.763471+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1880,15 +1924,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 154,
-  "goles": 470,
-  "local": 63,
+  "partidos": 155,
+  "goles": 472,
+  "local": 64,
   "empates": 39,
   "fuera": 52,
-  "cero": 78,
+  "cero": 79,
   "goleadas": 33,
   "remontadas": 20,
-  "descuento": 29,
-  "con_minuto": 139
+  "descuento": 31,
+  "con_minuto": 141
  }
 }
