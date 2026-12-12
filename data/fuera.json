@@ -2165,6 +2165,64 @@
    "previsible": "no",
    "fuentes": [],
    "registrado": "2026-12-11T22:25:53+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Elche_Sevilla",
+   "partido": "Elche - Sevilla",
+   "fecha": "2026-12-11",
+   "marcador": "0-0",
+   "clave": "lectura|Sevilla tira tanto o más que Elche",
+   "categoria": "contexto",
+   "causa": "En el debut de Pepe Contreras, el Elche tuvo el 61 % del balón y tiró 14 veces por 9 del Sevilla, que se quedó en 3 a puerta; 0-0 todo el partido",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://as.com/futbol/primera/elche-sevilla-hoy-en-directo-ultima-hora-de-laliga-ea-sports-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-12T17:20:06+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Almería_Albacete",
+   "partido": "Almería - Albacete",
+   "fecha": "2026-12-11",
+   "marcador": "3-3",
+   "clave": "lectura|Almería tira tanto o más que Albacete",
+   "categoria": "marcador",
+   "causa": "El Almería pasó más de media hora por delante (del 45+3' al 62' y del 64' al 83') y tiró 10 veces por 11 del Albacete, que se volcó para empatar",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-12T17:20:08+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Levante_Alavés",
+   "partido": "Levante - Alavés",
+   "fecha": "2026-12-12",
+   "marcador": "3-3",
+   "clave": "tesis|1",
+   "categoria": "marcador",
+   "causa": "El Levante marcó en el 5', el 18' y el 51' y llegó al 3-0 con menos de una hora jugada: con ventaja cedió el balón (43 %) y el Alavés se volcó hasta el 3-3 del 102'",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/laliga/20261212/1004262220/levante-alaves-empatan-intercambio-hat-tricks-gol-minuto-102.html"
+   ],
+   "registrado": "2026-12-12T17:20:09+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Leganés_Ceuta",
+   "partido": "Leganés - Ceuta",
+   "fecha": "2026-12-12",
+   "marcador": "3-3",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "Partido abierto entre dos de las defensas más goleadas: el Leganés remontó el 0-1 y ganaba 3-2 desde el 68', pero un mal control de Atienza en la frontal dejó el 3-3 de Camacho en el 90'; Morata se lesionó en la primera parte",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/butarque-resucita-al-ceuta-f202612-n/"
+   ],
+   "registrado": "2026-12-12T17:20:11+00:00"
   }
  ]
 }
