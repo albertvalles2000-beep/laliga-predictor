@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 48% / 26% / 26% · solo modelo (sin cuotas): 49% / 26% / 26%
-- +2,5: 47% · ambos marcan: 53%
-- Córners esperados [4.961026829396057, 5.322682623372228] · tarjetas [3.031246129200095, 3.0434159553612328] · faltas totales 29.357698350027952 · tiros [13.053157504674433, 12.681251522236916]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 51% / 24% / 25% · solo modelo (sin cuotas): 49% / 25% / 25%
+- +2,5: 55% · ambos marcan: 58%
+- Córners esperados [4.908552849252361, 5.355724358129888] · tarjetas [3.1305257065417114, 3.1406815235936034] · faltas totales 28.89825657763727 · tiros [13.192127236685767, 12.952964989437787]
+- Cuotas 1X2 [1.81, 3.53, 3.94] · +2,5 1.75 · movimiento: {'desde': '2026-12-11T16:43', 'hasta': '2026-12-12T12:14', 'cuota_local': [np.float64(1.81), np.float64(1.81)], 'cuota_empate': [np.float64(3.53), np.float64(3.53)], 'cuota_visitante': [np.float64(3.94), np.float64(3.94)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Leganés: 07/11 vs Albacete 1-3 P | 13/11 vs Burgos 3-1 G | 20/11 en Andorra 3-1 G | 27/11 vs Sabadell 0-0 E | 05/12 en Real Sociedad B 0-2 P
@@ -14,11 +14,11 @@
 - Goles a favor/contra (10): [1.1, 0.7] / [2.0, 2.1] · tiros a puerta [3.7, 4.2] · xG 5 [1.458, 1.294] / contra [1.134, 1.9600000000000002] · eficacia [0.2972972972972973, 0.16666666666666666]
 
 ## Qué se juegan
-- {"Leganés": {"puntos_sobre_ascenso_directo": -19.0, "puntos_sobre_playoff": -10.0, "puntos_sobre_descenso": 3.0, "jornadas_restantes": 25.0}, "Ceuta": {"puntos_sobre_ascenso_directo": -32.0, "puntos_sobre_playoff": -23.0, "puntos_sobre_descenso": -10.0, "jornadas_restantes": 25.0}}
+- {"Leganés": {"puntos_sobre_ascenso_directo": -20.0, "puntos_sobre_playoff": -10.0, "puntos_sobre_descenso": 3.0, "jornadas_restantes": 25.0}, "Ceuta": {"puntos_sobre_ascenso_directo": -33.0, "puntos_sobre_playoff": -23.0, "puntos_sobre_descenso": -10.0, "jornadas_restantes": 25.0}}
 ## Calendario y viaje
 - {"Leganés": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 634.5536948606066}, "Ceuta": {"dias_descanso": 5.8125, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 210.47868983981866}} · viaje visitante 511.9116665415119 km
 ## Clima
-- {'temperatura': 11.9, 'lluvia_mm': 0.0, 'viento_kmh': 2.6}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Leganés: posesión 55 % (49 %) · pases 442 · precisión 83 % · centros sin dato · juego directo sin dato · entradas 14,4 · despejes 25,9 · faltas 14,8 · concede: tiros 16,6, córners 6,4, centros sin dato
@@ -38,20 +38,24 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,1 · Ceuta 13,9.
-- Marca primero el Leganés (58 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 29 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Ceuta (35 %): Ni así está hecho: el Leganés empata o remonta casi la mitad de las veces (51 %). Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.
-- Sin goles (7 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Leganés ~52 %; tiros esperados Leganés 13,6 · Ceuta 13,6.
+- Marca primero el Leganés (61 %): Tendría mucho ganado (el Leganés gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 28 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 29 % menos de peligro. El Ceuta aprieta cuando pierde: un 18 % más de peligro.
+- Marca primero el Ceuta (34 %): Ni con el gol a favor sería favorito: el Leganés empata o remonta en el 55 % de los casos. Por delante, el Ceuta suele echarse atrás y genera un 29 % menos de peligro.
+- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 56 % de las simulaciones.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 13,1 · ≥11: 67 % · ≥13: 51 % · ≥15: 35 %
-- Ceuta: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_visitante: media 13,9 · ≥11: 73 % · ≥13: 57 % · ≥15: 42 %
+- Leganés: corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 33 % | tiros_local: media 13,6 · ≥11: 71 % · ≥13: 55 % · ≥15: 39 %
+- Ceuta: corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_visitante: media 13,6 · ≥11: 71 % · ≥13: 55 % · ≥15: 39 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Leganés': '4-4-2', 'Ceuta': '4-3-3'}
 - Leganés: Luca Zidane (G), Álex Sancris (LM), Álex Millán (CF-R), Miguel Atienza (CM-R), Álvaro Morata (CF-L), Dani Rodríguez (CM-L), Ignasi Miquel (CD-L), Unax Del Cura (RM), Gonzalo Aguilar (CD-R), Álvaro Tejero (RB), Ismaël Gharbi (LM)
 - Ceuta: Pedro López (G), Kuki Zalazar (CM), Carlos Hernández (CD-R), Marino Illescas (LM), Alejandro Meléndez (RM), Edgar Sevikyan (RF), Matos (LB), Cedric Teguia (LF), Yann Bodiger (CD-L), Omar Sadik (F), José Antonio Abad (RB)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Leganés · once: Luca Zidane, Ignasi Miquel, Ruben Pulido Peñas, Enric Franquesa, Álvaro Tejero, Andrés Campos, Miguel Atienza, Álex Sancris, Ismaël Gharbi, Álvaro Morata, Álex Millán
+  banquillo: Francisco Montero, Dani Rodríguez, Gonzalo Aguilar, Yassine Kechta, Raúl Fernández, Zico Buurmeester, Suleiman El Haddadi Mohamed, Naim García, Serge Patrick Njoh, Amadou Diawara, Jorge Martínez Jiménez, Unax Del Cura
+- Ceuta · once: Pedro López, Adrián Lapeña Ruíz, Carlos Hernández, Matos, José Antonio Abad, Kuki Zalazar, Marino Illescas, Alejandro Meléndez, Omar Sadik, Anuar, Edgar Sevikyan
+  banquillo: Redru, Umaru, Capa, Yann Bodiger, Alex Petxarromán, Alejandro Camacho, Cedric Teguia, Joaquín Felipe González Rodríguez, Guillermo, Gabriel Okoro, Kenneth Mamah, Kialy Kone
 - Bajas registradas de Leganés: ninguna
   · prensa 2026-12-10T19:28 AS: Aprender a jugar sin Morata — https://as.com/futbol/aprender-a-jugar-sin-morata-f202612-n/
 - Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/)
@@ -74,24 +78,24 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 34% · ≥17: 20% · ≥19: 10%
-- tiros_visitante: media 12.7 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 40% · ≥16: 24% · ≥18: 13%
-- tiros_puerta_local: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 47% · ≥6: 30% · ≥7: 17%
-- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 74% · ≥4: 54% · ≥5: 35% · ≥6: 20%
-- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 24%
-- corners_visitante: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 30% · ≥8: 19%
-- corners_total: media 10.3 · ≥8: 78% · ≥9: 68% · ≥10: 56% · ≥11: 45% · ≥12: 34% · ≥13: 25%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 36% · ≥5: 19% · ≥6: 9%
-- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 72% · ≥6: 57% · ≥7: 41% · ≥8: 27% · ≥9: 16%
-- faltas_total: media 29.4 · ≥25: 81% · ≥27: 69% · ≥29: 55% · ≥31: 41% · ≥33: 27% · ≥35: 17%
+- goles_local: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.2 · ≥9: 87% · ≥11: 73% · ≥13: 54% · ≥15: 35% · ≥17: 21% · ≥19: 11%
+- tiros_visitante: media 13.0 · ≥8: 91% · ≥10: 78% · ≥12: 61% · ≥14: 42% · ≥16: 26% · ≥18: 15%
+- tiros_puerta_local: media 4.3 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 43% · ≥6: 27% · ≥7: 15%
+- tiros_puerta_visitante: media 4.0 · ≥2: 91% · ≥3: 77% · ≥4: 57% · ≥5: 38% · ≥6: 22% · ≥7: 12%
+- corners_local: media 4.9 · ≥2: 94% · ≥3: 85% · ≥4: 70% · ≥5: 53% · ≥6: 37% · ≥7: 24%
+- corners_visitante: media 5.4 · ≥3: 88% · ≥4: 75% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- corners_total: media 10.3 · ≥8: 78% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 34% · ≥13: 25%
+- tarjetas_local: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- tarjetas_visitante: media 3.1 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 38% · ≥5: 21% · ≥6: 10%
+- tarjetas_total: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 29% · ≥9: 18%
+- faltas_total: media 28.9 · ≥24: 84% · ≥26: 73% · ≥28: 59% · ≥30: 44% · ≥32: 31% · ≥34: 19%
 - posesion_local: media 53.2 · ≥43: 92% · ≥48: 77% · ≥53: 54% · ≥58: 29% · ≥63: 11% · ≥68: 3%
-- ambos_marcan: 53%
-- resultado: 1 48% · X 26% · 2 26%
+- ambos_marcan: 58%
+- resultado: 1 51% · X 24% · 2 25%
 
 ## Cara a cara
 - 2025-11-16 Ceuta 1-2 Leganés | 2026-03-21 Leganés 5-2 Ceuta | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
