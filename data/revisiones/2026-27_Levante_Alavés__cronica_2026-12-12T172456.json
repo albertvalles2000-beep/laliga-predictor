@@ -1,0 +1,201 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Con el once confirmado dábamos un 33 % al Levante, un 28 % al empate y un 39 % al Alavés",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Levante 33 % · empate 28 % · Alavés 39 % (última predicción en vivo, 12/12 12:28 UTC, turno del prepartido; el dossier usa «once confirmado (ESPN)»)"
+    },
+    {
+      "texto": "La previa esperaba un Levante con más balón del habitual, en torno al 54 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Levante tendrá más balón del que acostumbra, en torno al 54 %»"
+    },
+    {
+      "texto": "que rematara más a base de centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Rematará más, unas 16 veces por 13, pero a base de centros y tiros lejanos»"
+    },
+    {
+      "texto": "un Alavés que cediera la pelota y tuviera ocasiones de más calidad",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Alavés lo cede y juega directo» y «las ocasiones del Alavés valen más»"
+    },
+    {
+      "texto": "marcaban los dos en el 58 % de los casos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, Cómo puede ir: «Marcan los dos en el 58 % de los casos»"
+    },
+    {
+      "texto": "El Levante y el Alavés empataron 3-3 en el Ciutat de València",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Levante 3 - 3 Alavés; Marca: se juega en el Ciutat de Valencia"
+    },
+    {
+      "texto": "con tres goles de Ratkov y tres de Toni Martínez",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: goles de Ratkov 5', 18', 51' y de Toni Martínez 56', 64' (p), 90+12 (p)"
+    },
+    {
+      "texto": "Ratkov marcó en el 5', el 18' y el 51', este de cabeza",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 5' Goal, 18' Goal, 51' Goal - Header (Ratkov)"
+    },
+    {
+      "texto": "el Alavés respondió con un gol de Toni Martínez en el 56'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 56' Goal, Toni Martínez, asistencia de Ángel Pérez"
+    },
+    {
+      "texto": "y dos penaltis suyos: el del 64', por una mano de Marc Santos",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 64' Penalty - Scored, Toni Martínez; Mundo Deportivo: «desde el punto de penalti tras una mano de Marc Santos»; Marca: centro de Ángel Pérez que golpeó en el brazo de Marc Santos"
+    },
+    {
+      "texto": "y el del 90+12, señalado tras revisión del VAR por un golpe de Ryan al despejar de puños",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 90+6 penalti cometido por Ryan, 90+12 Penalty - Scored; Marca: Ryan despejó de puños impactando en la cabeza de Toni Martínez y, tras más de tres minutos de revisión, se señaló penalti; Mundo Deportivo: «a instancias del VAR»"
+    },
+    {
+      "texto": "Antes, en el 90+3, el Alavés se había quedado con diez por la roja a Sivera",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 90+3 Red Card, Antonio Sivera (Alavés)"
+    },
+    {
+      "texto": "y Tenaglia acabó en la portería",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: «Tenaglia terminó de portero tras la expulsión de un muy desafortunado Sivera»; narración ESPN 90+5: parada de Nahuel Tenaglia"
+    },
+    {
+      "texto": "El Levante remató 15 veces, 5 a puerta, por 9 del Alavés, 4 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 9, a puerta 5 / 4"
+    },
+    {
+      "texto": "pero tuvo solo el 43 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 43 %"
+    },
+    {
+      "texto": "Lo que no se cumplió fue la posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] (real 43,1); lectura punto por punto: ✗ Posesión de Levante"
+    },
+    {
+      "texto": "el Levante se adelantó en el minuto 5, llegó al 3-0 antes de la hora",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 1-0 en el 5', 3-0 en el 51'"
+    },
+    {
+      "texto": "y a partir de ahí cedió el balón",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación del 43 % final; no hay posesión por tramos en el paquete"
+    },
+    {
+      "texto": "la excepción que la propia previa contemplaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 1: «El Levante tendrá al menos el 49 % del balón, salvo que se adelante pronto y lo ceda»"
+    },
+    {
+      "texto": "El resto del dibujo sí se dio",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 a 7 [acierto]; lectura punto por punto: tiros de los dos y «Levante tira tanto o más» ✓"
+    },
+    {
+      "texto": "el Levante remató 15 veces, dos de cabeza y una a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 15 tiros; tesis 2 (cabeza, real 2) y 3 (balón parado, real 1); narración: cabezazos de Ratkov 51' y Etta Eyong 76', remate tras córner de Iván Romero 43'"
+    },
+    {
+      "texto": "el Alavés generó ocasiones por valor de 2,4 goles esperados con solo 9 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 4: xg_visitante real 2,416; estadística oficial: 9 tiros del Alavés"
+    },
+    {
+      "texto": "la mayor parte en sus dos penaltis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "El xG propio da 0,76 por penalti (futbol/lectura.py, PEN_XG): 1,52 de 2,42"
+    },
+    {
+      "texto": "La previa avisaba de que el Alavés aprieta cuando va por detrás",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «un rival que aprieta un 26 % más cuando pierde»"
+    },
+    {
+      "texto": "la remontada de un 3-0 llegó por ahí, con un gol en el 56' y dos penaltis, el último en el 90+12",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 56' Goal (Toni Martínez, en juego), 64' Penalty - Scored y 90+12 Penalty - Scored; Marca: «la remontada de los vitorianos al 3-0»"
+    },
+    {
+      "texto": "no por un juego distinto del previsto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración de quien escribe"
+    },
+    {
+      "texto": "Acertamos: El Levante remató más que el Alavés (15 por 9)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Estadística oficial 15 / 9; tesis 5 [acierto]; lectura: ✓ Levante tira tanto o más que Alavés"
+    },
+    {
+      "texto": "Acertamos: El Levante remató dos veces de cabeza y una a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 2.0; tesis 3 [acierto] real 1.0"
+    },
+    {
+      "texto": "Acertamos: Las ocasiones del Alavés valieron más de un gol esperado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 2,42"
+    },
+    {
+      "texto": "Acertamos: Marcaron los dos equipos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]; marcador 3-3"
+    },
+    {
+      "texto": "Fallamos: El Levante no tuvo el balón (43 %)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [fallo] real 43,1"
+    },
+    {
+      "texto": "Fallamos: con el 3-0 lo cedió",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Explicación del fallo; coincide con la causa apuntada"
+    }
+  ],
+  "resumen": "32 afirmaciones revisadas (segunda vuelta, huella 40c2a3e4e29b): 29 bien y 3 opiniones; la frase corregida («con un gol en el 56' y dos penaltis, el último en el 90+12») cuadra con la cronología y no hay nada que corregir.",
+  "match_id": "2026-27_Levante_Alavés",
+  "clase": "cronica",
+  "huella": "40c2a3e4e29be1fb2d9bbb4dcce37acaa8f1a3d31ed3dc04a33606209240f663",
+  "hecha": "2026-12-12T17:24:56.101983+00:00"
+}

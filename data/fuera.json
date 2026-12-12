@@ -2223,6 +2223,36 @@
     "https://as.com/futbol/butarque-resucita-al-ceuta-f202612-n/"
    ],
    "registrado": "2026-12-12T17:20:11+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Cádiz_Sabadell",
+   "partido": "Cádiz - Sabadell",
+   "fecha": "2026-12-12",
+   "marcador": "2-2",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "El Sabadell perdía 2-0 desde el 38' y marcó dos goles en tres minutos (54' y 57') con sus dos únicos tiros a puerta de 15",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/cadiz-sabadell-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
+   ],
+   "registrado": "2026-12-12T17:34:39+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Cádiz_Sabadell",
+   "partido": "Cádiz - Sabadell",
+   "fecha": "2026-12-12",
+   "marcador": "2-2",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "El cuarto gol llegó en el 57' con el segundo y último tiro a puerta del Sabadell, que remató 15 veces; después no hubo más goles",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/cadiz-sabadell-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
+   ],
+   "registrado": "2026-12-12T17:34:41+00:00"
   }
  ]
 }

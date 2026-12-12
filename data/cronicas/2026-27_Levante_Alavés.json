@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Con el once confirmado dábamos un 33 % al Levante, un 28 % al empate y un 39 % al Alavés. La previa esperaba un Levante con más balón del habitual, en torno al 54 %, que rematara más a base de centros, y un Alavés que cediera la pelota y tuviera ocasiones de más calidad; marcaban los dos en el 58 % de los casos.\n\n**Resultado:** El Levante y el Alavés empataron 3-3 en el Ciutat de València, con tres goles de Ratkov y tres de Toni Martínez. Ratkov marcó en el 5', el 18' y el 51', este de cabeza, y el Alavés respondió con un gol de Toni Martínez en el 56' y dos penaltis suyos: el del 64', por una mano de Marc Santos, y el del 90+12, señalado tras revisión del VAR por un golpe de Ryan al despejar de puños. Antes, en el 90+3, el Alavés se había quedado con diez por la roja a Sivera, y Tenaglia acabó en la portería. El Levante remató 15 veces, 5 a puerta, por 9 del Alavés, 4 a puerta, pero tuvo solo el 43 % del balón.\n\n**Comparación:** Lo que no se cumplió fue la posesión: el Levante se adelantó en el minuto 5, llegó al 3-0 antes de la hora y a partir de ahí cedió el balón, la excepción que la propia previa contemplaba. El resto del dibujo sí se dio: el Levante remató 15 veces, dos de cabeza y una a balón parado, y el Alavés generó ocasiones por valor de 2,4 goles esperados con solo 9 tiros, la mayor parte en sus dos penaltis. La previa avisaba de que el Alavés aprieta cuando va por detrás; la remontada de un 3-0 llegó por ahí, con un gol en el 56' y dos penaltis, el último en el 90+12, no por un juego distinto del previsto.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Levante remató más que el Alavés (15 por 9)",
+    "El Levante remató dos veces de cabeza y una a balón parado",
+    "Las ocasiones del Alavés valieron más de un gol esperado",
+    "Marcaron los dos equipos"
+  ],
+  "fallamos": [
+    "El Levante no tuvo el balón (43 %): con el 3-0 lo cedió"
+  ],
+  "revision": "40c2a3e4e29be1fb2d9bbb4dcce37acaa8f1a3d31ed3dc04a33606209240f663",
+  "match_id": "2026-27_Levante_Alavés",
+  "created_at": "2026-12-12T17:24:57.979661+00:00",
+  "sha256": "b10384cb03779ac7dc808a0c985f33f30874eb5b7f3db4556a0a71a4f9148d58"
+}
