@@ -113,6 +113,24 @@ Pensar con nuestros datos y, además, entender qué está pasando alrededor del 
 - Sin primera persona. «El modelo» como mucho una vez, con su número.
 - Sin muletillas: «no es X, es Y», «clave» repetido, «en definitiva», «cabe destacar», «sin duda», tríos de
   adjetivos, dos puntos encadenados, guiones largos, frases que repiten lo anterior.
+- **Que no suene a máquina** (pedido el 12/12/2026: «menos IA en las frases»; la lista sale de una revisión de un
+  editor independiente). `textos.py` de la skill revision-panel señala casi todo:
+  - Nada de simulaciones ni del modelo como sujeto: «El modelo da un 49 % al Sevilla», «en el 28 % de las
+    simulaciones» → «El Sevilla tiene un 49 % de opciones», «en un 28 % de los casos».
+  - La jerga de la casa no actúa sola: «el guion», «la lectura», «el escenario», «el dibujo», «el reparto». Mal: «El gol
+    del 3' metió el partido en el guion previsto». Bien: «Osasuna marcó en el 3' y se echó atrás, como se esperaba».
+  - Un «:» por frase como mucho, y nunca para «revelar» el final. Nada de «Lo que falló fue…»: «El Sevilla se quedó en
+    9 remates y sin marcar».
+  - Sin moraleja al cierre del párrafo («Por eso no llegaron los tres goles», «el marcador no lo explica») ni aforismos
+    simétricos («El reparto fue el previsto y el resultado, el contrario»).
+  - Fórmulas con cupo de una por texto: «de lo más alto/bajo de la liga», «lo normal es que», «empata o remonta»,
+    «aprieta cuando pierde», «ni con el gol a favor», «por 90 minutos» (mejor «cada 90 minutos» y una vez).
+  - Como mucho tres cifras por frase (un marcador cuenta como una): «El Betis tuvo el balón (60 %) y remató 23 veces por
+    8 del Racing. A puerta, 6 a 4.»
+  - Del uno al nueve en letra dentro del texto, salvo marcadores, minutos y porcentajes; los minutos, «90+9'».
+  - Nada de «unos 8,0»: con «unos» van enteros; nada de «,0».
+  - El espejo «Si marca primero X…; si se adelanta Y…» solo una vez por previa, y si los dos casos dicen lo mismo, se
+    dice una vez: «Quien marque primero gana seis de cada diez veces».
 
 Mal: «Lección del cuaderno: con favorito claro, no inflar las tarjetas. No fuerzo la tesis de ambos marcan.»
 Bien: «Con el Barça tan superior, el Celta pasará mucho rato sin balón: le costará hacer faltas en campo rival.»

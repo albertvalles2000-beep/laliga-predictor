@@ -528,5 +528,25 @@
   "away": "Real Sociedad B",
   "hg": 2,
   "ag": 1
+ },
+ {
+  "id": "SoC323BTYkA",
+  "liga": 1,
+  "title": "REAL BETIS 1 - 1 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T22:07:31+00:00",
+  "home": "Real Betis",
+  "away": "Racing",
+  "hg": 1,
+  "ag": 1
+ },
+ {
+  "id": "rMTyvhc0P_s",
+  "liga": 2,
+  "title": "UD LAS PALMAS 1 - 1 CELTA FORTUNA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-12T22:20:53+00:00",
+  "home": "Las Palmas",
+  "away": "Celta B",
+  "hg": 1,
+  "ag": 1
  }
 ]

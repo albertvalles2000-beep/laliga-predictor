@@ -71,6 +71,13 @@ Las mismas reglas que la previa (skill **previa-partido**, sección 3): se cuent
 cortos con artículo; una cifra por idea; sin autoelogios ni muletillas. Un partido aislado no demuestra nada.
 Sin inventar datos: si falta algo, no se rellena.
 
+Además (12/12/2026, «menos IA»; reglas de la previa, sección 3, «Que no suene a máquina»):
+- **Resultado** empieza por lo que pasó, no por el porcentaje: «Empate a uno en La Cartuja. Zabiri adelantó al Racing en
+  el 30', tras un error de Marc Roca, e Isco igualó en el 66'». Nada de «…: 1-1 en La Cartuja» al final.
+- **Comparación** sin frase de entrada del tipo «El partido se jugó como esperaba la lectura:»; se va al hecho: «El
+  Betis tuvo el balón y remató casi el triple que el Racing». Y sin cierre del tipo «Por eso…».
+- Una misma cifra se escribe igual en toda la crónica (no «7 córners» arriba y «siete córners» abajo).
+
 ## 4. Guardar y aprender
 
 - **Antes de guardar, revisión independiente** (skill **revisor-cronica**): `revisar-cronica` prepara el paquete, un
@@ -96,7 +103,9 @@ está cerrada y sin resumen (todos sus partidos jugados y con crónica, salvo lo
    sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por arriba
    y por abajo. Solo hechos del paquete. **No se habla de nosotros** (pedido el 6/12/2026): ni lecturas, ni
    previsiones, ni aciertos o fallos, ni porcentajes, ni apuestas, combinadas o cuotas; el programa rechaza las
-   líneas que lo hagan. Frases de periódico sobrio, sin adjetivos de relleno ni frases hechas.
+   líneas que lo hagan. Frases de periódico sobrio, sin adjetivos de relleno ni frases hechas. Cada línea, 30 palabras
+   como mucho, y no más de dos que empiecen igual («El X ganó…»): «Doblete de Vargas en el 6-1 del Sevilla al Málaga».
+   Los clubes, como se dicen («el Barça», no «el Barcelona»).
 2. Un agente NUEVO, que no lo ha escrito, comprueba cada afirmación y cada cifra contra el paquete y deja el
    veredicto con el formato de siempre (`{"afirmaciones": [{texto, tipo, estado, fuente, correccion}]}`, con
    `estado` igual a `ok`, `falso`, `sin_fuente` u `opinion`).

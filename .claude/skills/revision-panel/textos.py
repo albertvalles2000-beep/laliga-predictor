@@ -10,10 +10,16 @@ MULETILLAS = [
     r"\bno es (?:solo |simplemente )?[^.,;]{2,40}, (?:sino|es)\b", r"\ben definitiva\b", r"\bcabe destacar\b", r"\bsin duda\b",
     r"\bclave\b.*\bclave\b", r"\bno solo\b[^.]{0,60}\bsino\b", r"\ba la larga\b.*\ba la larga\b", r"—",
     r"\bcomo IA\b", r"\bes importante (?:señalar|destacar)\b", r"\bvale la pena\b",
+    # 12/12/2026 («menos IA»): reglas de un editor independiente, comprobadas sobre el panel de Primera
+    r"\bLo que (?:no )?(?:\w+ ){1,3}(?:fue|era)\b", r"\bde lo (?:más (?:alto|bajo)|mejor|peor) de (?:la liga|Primera|Segunda|la categoría)\b",
+    r"(?<![\d,])\d+,0(?!\d)", r"\b(?:unos|unas|cerca de|en torno a|alrededor de)\s+\d+,\d", r"\b0 (?:de titular|victorias|empates|derrotas)\b",
+    r"\d[ªº](?=\s)", r"(\d+,\d+): (?:Más|Menos) de \1\b", r"\blo (?:habitual|normal) para (?:el|un|la) (?!local\b|visitante\b)[A-ZÁÉÍÓÚ]\w+",
 ]
 PROCESO = [
     r"el modelo no ve", r"no fuerzo", r"no hago tesis", r"no lo registro", r"no lo descuento", r"lecci[oó]n del cuaderno",
     r"sin sanciones calculadas", r"según el dossier", r"\bte propongo\b", r"apartarse del modelo", r"\bmi lectura\b",
+    r"\bsimulaci[oó]n(?:es)?\b", r"\bel modelo (?:da|dice|ve|espera|calcula)\b", r"\bcon datos anteriores al partido\b",
+    r"\bjugada a jugada\b", r"\bse recalcula\b", r"\bdel analista\b", r"\bla lectura previa\b",
 ]
 # nombres oficiales que en la prensa llevan nombre corto y artículo
 OFICIALES = ["Athletic Club", "Atlético de Madrid", "Celta de Vigo", "Rayo Vallecano", "Real Betis", "Real Sociedad",

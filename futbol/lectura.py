@@ -247,7 +247,7 @@ METRICAS = [
     ("xg_tiro_c", "calidad de lo que concede", "defensa", "concede mejores ocasiones"),
     ("cabeza_c", "remates de cabeza que concede", "defensa", "sufre más por alto"),
     ("ppda", "pases que deja dar al rival por acción defensiva (PPDA)", "defensa", "presiona menos"),
-    ("pct_faltas_alto", "faltas en campo rival (presión alta, % de las ubicadas)", "defensa", "presiona más arriba"),
+    ("pct_faltas_alto", "faltas en campo rival (presión alta)", "defensa", "presiona más arriba"),
     ("fueras_juego_provocados", "fueras de juego que provoca (línea alta)", "defensa", "línea más alta"),
     ("tiros_contra", "tiros al contraataque", "transicion_of", "más contra"),
     ("tiros_contra_c", "tiros que concede al contraataque", "transicion_def", "sufre más a la contra"),
@@ -257,8 +257,8 @@ METRICAS = [
     ("corners", "córners a favor", "abp", "más córners"),
 ]
 EXTRA = ["pct_izq", "pct_der", "pct_izq_c", "pct_der_c", "tiros_cabeza", "corners_c", "faltas_alto_c", "faltas_alto"]
-MOMENTOS = {"ataque": "Ataque organizado", "defensa": "Defensa organizada", "transicion_def": "Transición ataque→defensa",
-            "transicion_of": "Transición defensa→ataque", "abp": "Balón parado"}
+MOMENTOS = {"ataque": "Ataque organizado", "defensa": "Defensa organizada", "transicion_def": "Tras perder el balón",
+            "transicion_of": "Tras recuperarlo", "abp": "Balón parado"}
 
 
 def _weights(n: int) -> np.ndarray:
@@ -426,6 +426,11 @@ def _f(v, d=1):
     return f"{v:.{d}f}".replace(".", ",") if v == v else "–"
 
 
+def _unos(v) -> str:
+    """«unos 8», no «unos 8,0»: con «unos» no van decimales; por debajo de 4 la cifra exacta (2,4) dice más."""
+    return f"unos {round(v)}" if v == v and v >= 4 else _f(v)
+
+
 # Un cruce («X debería … más de lo normal») solo si es más probable que sí que que no, con margen: P(lo real supera lo
 # habitual de la liga en ese campo) ≥ 0,60. Esa probabilidad está bien calibrada (Primera 2022-26: prevista y real
 # coinciden por tramos en córners, cabeza, balón parado y contragolpe). Con la regla anterior (lo esperado ≥ 1,3 veces lo
@@ -488,9 +493,11 @@ def cruces(A: dict, B: dict, ref: pd.DataFrame, na: str, nb: str, lm: dict | Non
                     vb, nom, via, suele = VERBO[f]
                     out.append({"fuerza": round(min(0.99, p_sup), 2), "momento": {"tiros_cabeza": "ataque", "tiros_contra": "transicion_of",
                                 "tiros_abp": "abp", "corners": "abp"}[f],
-                                "texto": f"{N.el(nx, True)} debería {vb}: unos {_f(v)}, cuando lo habitual para el "
-                                         f"{'local' if ld == 'home' else 'visitante'} es {_f(mu)}. {suele.format(x=_f(X.get(f)))} y "
-                                         f"{N.el(ny)} concede {_f(Y.get(c))}.",
+                                # sin «local»/«visitante»: el panel los cambia por el nombre del club y salía
+                                # «lo habitual para el Real Betis es 5,5» cuando el Betis saca 5,3 (12/12/2026)
+                                "texto": f"{N.el(nx, True)} debería {vb}. Se le esperan {_unos(v)} {nom}, y la media de los equipos "
+                                         f"{'de casa' if ld == 'home' else 'que juegan fuera'} es {_f(mu)}. "
+                                         f"{suele.format(x=_f(X.get(f)))} y {N.el(ny)} concede {_f(Y.get(c))}.",
                                 "resumen": f"{via} {N.del_(nx)}", "res_n": via, "res_t": nx,
                                 "vigilar": f"{nom.capitalize()} {N.del_(nx)}", "check": (nx, f, "poisson", v)})
 
@@ -577,9 +584,10 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
                     txt += f" {N.el(ny, True)} aprieta cuando pierde: un {pct_(fy['per'] - 1)} más de peligro."
                 esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k})
             a30, s2 = S["primer_gol_antes_30"], S["primer_gol_2a_parte"]
-            txt0 = (f"Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el {pct_(a30)} de las simulaciones."
+            # «primer gol suele llegar pronto» y «primer gol puede tardar» los lee hechos._guion: no se cambian
+            txt0 = (f"Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el {pct_(a30)} de los casos."
                     if a30 >= 0.55 else
-                    f"El primer gol puede tardar: en el {pct_(s2)} de las simulaciones no llega hasta la segunda parte.")
+                    f"El primer gol puede tardar. En un {pct_(s2)} de los casos no llega hasta la segunda parte.")
             esc.append({"k": "Sin goles", "p": S["sin_goles"], "texto": txt0, "lado": ""})
     return {"posesion_a": pos_a, "tiros_a": tir_a, "tiros_b": tir_b, "escenarios": esc, "flujo": flujo_info}
 
@@ -603,7 +611,7 @@ def resumen(L: dict) -> list[str]:
         elif pd_ >= 53:
             out.append(f"{N.el(dueno, True)} llevará algo más la iniciativa ({pd_:.0f} % de posesión esperada).")
         else:
-            out.append("El balón estará repartido: ninguno de los dos debería dominarlo.")
+            out.append("Balón repartido, sin un dueño claro.")
     eh, ea = E.get(h) or {}, E.get(a) or {}
     xh, xa, th, ta = eh.get("xg"), ea.get("xg"), eh.get("tiros"), ea.get("tiros")
     if all(v == v and v is not None for v in (th, ta)):

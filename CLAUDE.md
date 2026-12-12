@@ -151,6 +151,13 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Cabecera «Estadio» por dentro (10/12/2026): debajo del marcador van los goleadores con su minuto (de la narración; si no
   cuadra con el marcador, de las cifras de cada jugador), la cuenta atrás en ámbar bajo la hora, la tira del contexto
   (descanso, viaje, árbitro) dentro de la cabecera y el botón «Ver la previa en historias» sobre el borde ámbar.
+- Apuestas (12/12/2026, por la noche): con el **vocabulario de las casas** («Ambos marcan: Sí», «Empate apuesta no
+  válida: Betis», «Hándicap asiático: Racing +1,5», «Más de 2,5 goles»), nunca «marcan los dos» (`_casa_parts` en
+  `futbol/report.py`). El **porqué** de cada apuesta va plegado en «Más info» dentro de la ficha del partido y del billete
+  de Apuestas (`_porque_rec`), nunca en la página principal; sin hablar de simulaciones.
+- Textos (12/12/2026, «menos IA en las frases», en todo): reglas en la skill previa-partido, sección 3, «Que no suene a
+  máquina», y en `textos.py` de revision-panel; nada de «simulaciones», «la lectura previa», «guion» ni avisos técnicos
+  en lo público.
 - Resumen en vídeo (10/12/2026, por la noche): formato **«Pantalla» (A)**, elegido entre Pantalla, Franja azul y En la
   cabecera: una tarjeta 16:9 con la foto del estadio, el marcador con los escudos, el botón de reproducir ámbar y
   «Vídeo oficial» o «Búsqueda en el canal oficial» con el canal; en «Cómo fue», junto al texto en ordenador. Las fichas

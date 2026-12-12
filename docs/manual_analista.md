@@ -95,6 +95,9 @@ Se escribe como un periodista que conoce el partido, no como un informe ni como 
 - Sin muletillas: «no es X, es Y», «clave» repetido, «en definitiva», «cabe destacar», «sin duda», tríos de
   adjetivos, dos puntos encadenados, guiones largos o frases que repiten lo ya dicho.
 - Nada de certezas; se separa lo que es lectura de lo que es azar; un partido no demuestra nada.
+- Que no suene a máquina (12/12/2026): sin «simulaciones» ni «el modelo» como sujeto, sin jerga de la casa («el guion»,
+  «la lectura», «el escenario») actuando sola, un «:» por frase, sin «Lo que X fue Y», sin moraleja al cierre y como mucho
+  tres cifras por frase. Detalle en la skill previa-partido, sección 3.
 
 ## 5. Evaluar la lectura (y aprender)
 

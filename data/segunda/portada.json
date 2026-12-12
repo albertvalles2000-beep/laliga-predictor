@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Las Palmas",
-   "away": "Celta B",
-   "mid": "2026-27_LasPalmas_CeltaB",
-   "sid": "p-2026-27-laspalmas-celtab",
-   "ko": "2026-12-12 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5626101875914292,
-    0.22232731042228857,
-    0.21506250198628227
-   ]
-  },
-  {
    "home": "Eibar",
    "away": "Sporting Gijón",
    "mid": "2026-27_Eibar_SportingGijón",
@@ -103,6 +90,51 @@
     0.40518112113002036,
     0.2616016425918516,
     0.333217236278128
+   ]
+  },
+  {
+   "home": "Las Palmas",
+   "away": "Celta B",
+   "mid": "2026-27_LasPalmas_CeltaB",
+   "sid": "p-2026-27-laspalmas-celtab-final",
+   "ko": "2026-12-12 21:00:00+01:00",
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.5626101875914292,
+    0.22232731042228857,
+    0.21506250198628227
+   ],
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     6,
+     6
+    ],
+    "pos": 50
+   },
+   "gol": [
+    [
+     [
+      "Jefté",
+      1
+     ]
+    ],
+    [
+     [
+      "Ángel Arcos",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -971,8 +1003,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 35,
-   "w": 21
+   "n": 37,
+   "w": 23
   },
   "prueba": {
    "partido2": {
@@ -986,9 +1018,9 @@
   },
   "jornada": {
    "md": 18,
-   "n": 8,
-   "w": 7,
-   "pend": 7
+   "n": 10,
+   "w": 9,
+   "pend": 6
   }
  },
  "jstats": {
@@ -1112,59 +1144,85 @@
    1
   ],
   "18": [
-   4,
-   19,
+   5,
+   21,
    1,
-   3,
+   4,
    0
   ]
  },
  "jugados": {
-  "2026-27_RealSociedadB_Leganés": {
+  "2026-27_Andorra_RealOviedo": {
    "st": {
     "tiros": [
-     15,
-     6
+     18,
+     9
     ],
     "puerta": [
-     4,
-     0
+     8,
+     2
     ],
     "corners": [
-     5,
-     4
+     7,
+     8
     ],
-    "pos": 35
+    "pos": 38
    },
    "gol": [
     [
      [
-      "Gorka Carrera",
-      1
-     ],
-     [
-      "Javier Soroeta",
+      "Hugo López",
       1
      ]
     ],
     []
    ]
   },
-  "2026-27_Sabadell_Eibar": {
+  "2026-27_Girona_Valladolid": {
    "st": {
     "tiros": [
-     14,
-     7
+     12,
+     9
     ],
     "puerta": [
      2,
      2
     ],
     "corners": [
-     10,
-     3
+     8,
+     10
     ],
-    "pos": 63
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Donny van de Beek",
+      1
+     ],
+     [
+      "Portu",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_SportingGijón_Granada": {
+   "st": {
+    "tiros": [
+     19,
+     4
+    ],
+    "puerta": [
+     6,
+     0
+    ],
+    "corners": [
+     9,
+     2
+    ],
+    "pos": 53
    },
    "gol": [
     [],
@@ -1248,96 +1306,6 @@
     []
    ]
   },
-  "2026-27_SportingGijón_Granada": {
-   "st": {
-    "tiros": [
-     19,
-     4
-    ],
-    "puerta": [
-     6,
-     0
-    ],
-    "corners": [
-     9,
-     2
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
-  "2026-27_Girona_Valladolid": {
-   "st": {
-    "tiros": [
-     12,
-     9
-    ],
-    "puerta": [
-     2,
-     2
-    ],
-    "corners": [
-     8,
-     10
-    ],
-    "pos": 54
-   },
-   "gol": [
-    [
-     [
-      "Donny van de Beek",
-      1
-     ],
-     [
-      "Portu",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Córdoba_LasPalmas": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     3,
-     3
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
-      1
-     ],
-     [
-      "Kevin Villodres",
-      1
-     ]
-    ],
-    [
-     [
-      "Ale García",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Burgos_Cádiz": {
    "st": {
     "tiros": [
@@ -1389,6 +1357,45 @@
     ]
    ]
   },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Castellón_Eibar": {
    "st": {
     "tiros": [
@@ -1413,6 +1420,32 @@
      ],
      [
       "Israel Suero",
+      1
+     ]
+    ],
+    []
+   ]
+  },
+  "2026-27_Andorra_Mallorca": {
+   "st": {
+    "tiros": [
+     20,
+     5
+    ],
+    "puerta": [
+     7,
+     0
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 63
+   },
+   "gol": [
+    [
+     [
+      "Hugo López",
       1
      ]
     ],
@@ -1447,32 +1480,6 @@
       1
      ]
     ]
-   ]
-  },
-  "2026-27_Andorra_Mallorca": {
-   "st": {
-    "tiros": [
-     20,
-     5
-    ],
-    "puerta": [
-     7,
-     0
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Hugo López",
-      1
-     ]
-    ],
-    []
    ]
   },
   "2026-27_Almería_Albacete": {
@@ -1561,6 +1568,41 @@
     ]
    ]
   },
+  "2026-27_RealOviedo_RealSociedadB": {
+   "st": {
+    "tiros": [
+     18,
+     11
+    ],
+    "puerta": [
+     9,
+     5
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 53
+   },
+   "gol": [
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Leganés_Ceuta": {
    "st": {
     "tiros": [
@@ -1604,36 +1646,32 @@
     ]
    ]
   },
-  "2026-27_RealOviedo_RealSociedadB": {
+  "2026-27_LasPalmas_CeltaB": {
    "st": {
     "tiros": [
-     18,
-     11
+     17,
+     17
     ],
     "puerta": [
-     9,
-     5
+     4,
+     4
     ],
     "corners": [
      6,
-     5
+     6
     ],
-    "pos": 53
+    "pos": 50
    },
    "gol": [
     [
      [
-      "Ilyas Chaira",
-      1
-     ],
-     [
-      "Carlos Fernández",
+      "Jefté",
       1
      ]
     ],
     [
      [
-      "Arkaitz Mariezkurrena",
+      "Ángel Arcos",
       1
      ]
     ]
@@ -1684,7 +1722,7 @@
    "dg": 2,
    "gf": 25,
    "form": "GPGPG",
-   "mv": 1
+   "mv": 2
   },
   {
    "team": "Córdoba",
@@ -1693,7 +1731,7 @@
    "dg": 8,
    "gf": 35,
    "form": "GEGGG",
-   "mv": 1
+   "mv": 2
   },
   {
    "team": "Mallorca",
@@ -1715,12 +1753,12 @@
   },
   {
    "team": "Las Palmas",
-   "pj": 17,
-   "pts": 26,
+   "pj": 18,
+   "pts": 27,
    "dg": -1,
-   "gf": 26,
-   "form": "GPGGP",
-   "mv": -1
+   "gf": 27,
+   "form": "PGGPE",
+   "mv": -3
   },
   {
    "team": "Real Oviedo",
@@ -1804,13 +1842,22 @@
    "mv": 2
   },
   {
+   "team": "Celta B",
+   "pj": 18,
+   "pts": 16,
+   "dg": -8,
+   "gf": 23,
+   "form": "PEEPE",
+   "mv": -1
+  },
+  {
    "team": "Real Sociedad B",
    "pj": 18,
    "pts": 16,
    "dg": -11,
    "gf": 21,
    "form": "EPPGP",
-   "mv": 2
+   "mv": 1
   },
   {
    "team": "Cádiz",
@@ -1819,15 +1866,6 @@
    "dg": -2,
    "gf": 26,
    "form": "EGPPE",
-   "mv": -2
-  },
-  {
-   "team": "Celta B",
-   "pj": 17,
-   "pts": 15,
-   "dg": -8,
-   "gf": 22,
-   "form": "PPEEP",
    "mv": -2
   },
   {
@@ -1856,9 +1894,9 @@
    "team": "Celta B",
    "goals": 9,
    "assists": 1,
-   "pj": 17,
-   "shots": 38,
-   "mpg": 145,
+   "pj": 18,
+   "shots": 40,
+   "mpg": 154,
    "pid": "367442"
   },
   {
@@ -1912,7 +1950,7 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-12T21:53:11.794183+01:00",
+ "updated": "2026-12-13T00:30:03.736518+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1933,15 +1971,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 191,
-  "goles": 517,
+  "partidos": 192,
+  "goles": 519,
   "local": 89,
-  "empates": 47,
+  "empates": 48,
   "fuera": 55,
   "cero": 109,
   "goleadas": 23,
   "remontadas": 26,
   "descuento": 31,
-  "con_minuto": 175
+  "con_minuto": 176
  }
 }

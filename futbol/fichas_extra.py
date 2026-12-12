@@ -133,7 +133,7 @@ def cuando_marca_html(team: str, season: str) -> str:
         f"<div class='cw'><div class='c' style='height:{100 * c[k] / mx:.1f}%'><b>{c[k]}</b></div></div></div>"
         f"<small>{TRAMOS[k]}</small></div>" for k in range(6))
     falta = (gf - sum(f)) + (gc - sum(c))
-    nota = "Goles de liga de esta temporada, por tramos de 15 minutos. El añadido de cada parte cuenta en su último tramo."
+    nota = "Goles de Liga por tramos de 15 minutos; el añadido va en el último de cada parte."
     if falta > 0:
         nota += f" Faltan los minutos de {falta} {'gol' if falta == 1 else 'goles'}: la narración de ese partido no los trae."
     return (f"<div class='fe-cm fe-v' role='img' aria-label='Goles a favor y en contra por tramo: "
@@ -242,8 +242,8 @@ def vestuario_html(team: str, ps: pd.DataFrame) -> str:
     es = float(con[con.pais == "España"].m.sum())
     sub = (f"Los españoles juegan el {pc(es)} de los minutos" if es else "Ningún español ha jugado aún esta temporada")
     sin = j[j.pais == ""]
-    nota = ("Selección deportiva de cada jugador. La cifra de cada país es su parte de los minutos de liga del equipo esta "
-            "temporada, y la barra de cada jugador, lo que ha jugado frente al que más.")
+    nota = ("Por selección. Cada país lleva su porcentaje de minutos en Liga; la barra compara a cada jugador con el que "
+            "más ha jugado.")
     if len(sin):
         _ns = [lk(r) for r in sin.itertuples()]
         nota += f" No consta la de {_ns[0] if len(_ns) == 1 else ', '.join(_ns[:-1]) + ' ni ' + _ns[-1]}."
@@ -347,7 +347,7 @@ def ritmo_html(r) -> str:
             f"<div class='fe-k fe-rt-k'><span><i style='background:var(--ch, var(--home, #2563b8))'></i>{e(r.home)}</span>"
             f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
             f"<button type='button' class='fe-btn fe-rt-p'>▶ Reproducir</button></div>"
-            "<p class='note'>Tiros de cada equipo según la narración, sumados minuto a minuto. El añadido de cada parte cuenta en el 45 y en el 90.</p></div>")
+            "<p class='note'>Tiros acumulados de cada equipo. El añadido cuenta en el 45 y en el 90.</p></div>")
 
 
 # ---------------------------------------------------------------------------- 25 · el contexto en iconos (tira azul)
@@ -936,7 +936,7 @@ JS = r"""<script>
     return `<details class="axc fe-cmj"><summary class="axc-h"><h3>Cómo marca</h3><small>${G.length === 1 ? 'su gol' : 'sus ' + G.length + ' goles'}</small><span class="fe-tg">Ver</span></summary>
       <div class="fe-gb">${grupo(2, 'Con qué')}${grupo(3, 'De qué jugada')}${grupo(4, 'Desde dónde')}
       ${top.length ? `<div><h4>Quién le da los pases de gol</h4><div class="fe-pas">${top.map(([n, [k, id]]) => `<span>${nm(n, id)}<b>${k}</b></span>`).join('')}</div></div>` : ''}</div>
-      <p class="note">Goles de liga de esta temporada, según la narración jugada a jugada.</p></details>`;
+      <p class="note">Goles de Liga de esta temporada.</p></details>`;
   }
   const EST = {g: 2.1, p: 1.4, f: 1.2, b: 1.1};
   function mapaTiros(T) {
@@ -951,7 +951,7 @@ JS = r"""<script>
       <div class="fe-mt-s"><span><b>${mil(tot)}</b>${tot === 1 ? 'tiro' : 'tiros'}</span><span><b>${gol}</b>${gol === 1 ? 'gol' : 'goles'}</span><span><b>${pal}</b>entre los palos</span><span><b>${Math.round(100 * gol / tot)} %</b>${tot === 1 ? 'acaba' : 'acaban'} en gol</span></div>
       <svg class="fe-v" viewBox="0 0 100 60" role="img" aria-label="Mapa de sus ${tot} ${tot === 1 ? 'tiro' : 'tiros'}: ${gol} ${gol === 1 ? 'gol' : 'goles'}">${campo}${dots}</svg>
       <div class="fe-mt-k"><span><i style="background:#f0b23e"></i>Gol</span><span><i style="background:#fff;box-shadow:0 0 0 1px #9aa"></i>A puerta</span><span><i style="background:#7fa08a"></i>Fuera o al palo</span><span><i style="background:#3d5a48"></i>Bloqueado</span></div>
-      <p class="note">Cada punto es uno de sus tiros de liga de esta temporada, según la narración jugada a jugada.${gol ? ' Pasa el ratón por un gol, o tócalo, y sale cómo fue.' : ''}${lejos ? (lejos === 1 ? ' El tiro desde su propio campo no se dibuja.' : ` Los ${lejos} tiros desde su propio campo no se dibujan.`) : ''}</p></div></section>`;
+      <p class="note">Cada punto, uno de sus tiros de Liga de esta temporada.${gol ? ' Pasa el ratón o toca un gol para ver cómo fue.' : ''}${lejos ? (lejos === 1 ? ' El tiro desde su propio campo no se dibuja.' : ` Los ${lejos} tiros desde su propio campo no se dibujan.`) : ''}</p></div></section>`;
   }
   // 13 · la tarjeta de cada gol: sale al pasar el ratón cerca de un punto ámbar o al tocarlo (pedida el 10/12/2026)
   const CU = {derecha: 'con la derecha', izquierda: 'con la izquierda', cabeza: 'de cabeza'};

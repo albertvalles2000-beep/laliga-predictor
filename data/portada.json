@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Real Betis",
-   "away": "Racing",
-   "mid": "2026-27_RealBetis_Racing",
-   "sid": "p-2026-27-realbetis-racing",
-   "ko": "2026-12-12 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.6416352166115656,
-    0.18717231661782446,
-    0.17119246677060965
-   ]
-  },
-  {
    "home": "Atlético de Madrid",
    "away": "Valencia",
    "mid": "2026-27_AtléticodeMadrid_Valencia",
@@ -90,6 +77,51 @@
     0.3535848163094945,
     0.29709731884455914,
     0.3493178648459465
+   ]
+  },
+  {
+   "home": "Real Betis",
+   "away": "Racing",
+   "mid": "2026-27_RealBetis_Racing",
+   "sid": "p-2026-27-realbetis-racing-final",
+   "ko": "2026-12-12 21:00:00+01:00",
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.6416352166115656,
+    0.18717231661782446,
+    0.17119246677060965
+   ],
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -943,20 +975,20 @@
   "mid": "2026-27_RealMadrid_Osasuna",
   "home": "Real Madrid",
   "away": "Osasuna",
-  "label": "Hándicap Real Madrid -1,5",
+  "label": "Hándicap asiático: Real Madrid -1,5",
   "prob": 0.6209367785932746,
   "fair": 1.6104699133227203,
   "odds": 1.55759676044314,
   "real": false,
   "value": false,
   "sid": "p-2026-27-realmadrid-osasuna",
-  "porque": "El Madrid gana en el 82 % de nuestras simulaciones.",
+  "porque": "El Madrid parte con un 82 % de opciones.",
   "nivel": ""
  },
  "apuestas": {
   "vivo": {
-   "n": 32,
-   "w": 17
+   "n": 36,
+   "w": 20
   },
   "prueba": {
    "partido2": {
@@ -970,9 +1002,9 @@
   },
   "jornada": {
    "md": 16,
-   "n": 6,
-   "w": 4,
-   "pend": 6
+   "n": 10,
+   "w": 7,
+   "pend": 5
   }
  },
  "jstats": {
@@ -1082,10 +1114,10 @@
    3
   ],
   "16": [
-   4,
-   14,
+   5,
+   16,
    1,
-   2,
+   3,
    1
   ],
   "23": [
@@ -1097,41 +1129,6 @@
   ]
  },
  "jugados": {
-  "2026-27_Barcelona_AtléticodeMadrid": {
-   "st": {
-    "tiros": [
-     13,
-     10
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     5,
-     7
-    ],
-    "pos": 57
-   },
-   "gol": [
-    [
-     [
-      "Raphinha",
-      1
-     ],
-     [
-      "Lamine Yamal",
-      1
-     ]
-    ],
-    [
-     [
-      "Jonathan David",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Alavés_Espanyol": {
    "st": {
     "tiros": [
@@ -1166,6 +1163,45 @@
      ],
      [
       "Roberto Fernández",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Villarreal_RealSociedad": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     2
+    ],
+    "corners": [
+     8,
+     6
+    ],
+    "pos": 51
+   },
+   "gol": [
+    [
+     [
+      "Carlos Romero",
+      1
+     ],
+     [
+      "Georges Mikautadze",
+      1
+     ],
+     [
+      "Ayoze Pérez",
+      1
+     ]
+    ],
+    [
+     [
+      "Luka Sučić",
       1
      ]
     ]
@@ -1241,45 +1277,6 @@
     ]
    ]
   },
-  "2026-27_Villarreal_RealSociedad": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     8,
-     6
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Carlos Romero",
-      1
-     ],
-     [
-      "Georges Mikautadze",
-      1
-     ],
-     [
-      "Ayoze Pérez",
-      1
-     ]
-    ],
-    [
-     [
-      "Luka Sučić",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1317,6 +1314,36 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Osasuna_Elche": {
+   "st": {
+    "tiros": [
+     11,
+     15
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     1,
+     11
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Aimar Oroz",
+      1
+     ],
+     [
+      "Ante Budimir",
+      1
+     ]
+    ],
+    []
    ]
   },
   "2026-27_AthleticClub_RealMadrid": {
@@ -1378,36 +1405,6 @@
       1
      ]
     ]
-   ]
-  },
-  "2026-27_Osasuna_Elche": {
-   "st": {
-    "tiros": [
-     11,
-     15
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     1,
-     11
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Aimar Oroz",
-      1
-     ],
-     [
-      "Ante Budimir",
-      1
-     ]
-    ],
-    []
    ]
   },
   "2026-27_AtléticodeMadrid_RealBetis": {
@@ -1583,37 +1580,6 @@
     []
    ]
   },
-  "2026-27_Levante_Alavés": {
-   "st": {
-    "tiros": [
-     15,
-     9
-    ],
-    "puerta": [
-     5,
-     4
-    ],
-    "corners": [
-     2,
-     2
-    ],
-    "pos": 43
-   },
-   "gol": [
-    [
-     [
-      "Petar Ratkov",
-      3
-     ]
-    ],
-    [
-     [
-      "Toni Martínez",
-      3
-     ]
-    ]
-   ]
-  },
   "2026-27_Málaga_Barcelona": {
    "st": {
     "tiros": [
@@ -1648,6 +1614,68 @@
      [
       "Karim Adeyemi",
       1
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealBetis_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Levante_Alavés": {
+   "st": {
+    "tiros": [
+     15,
+     9
+    ],
+    "puerta": [
+     5,
+     4
+    ],
+    "corners": [
+     2,
+     2
+    ],
+    "pos": 43
+   },
+   "gol": [
+    [
+     [
+      "Petar Ratkov",
+      3
+     ]
+    ],
+    [
+     [
+      "Toni Martínez",
+      3
      ]
     ]
    ]
@@ -1713,11 +1741,11 @@
   },
   {
    "team": "Real Betis",
-   "pj": 15,
-   "pts": 30,
+   "pj": 16,
+   "pts": 31,
    "dg": 5,
-   "gf": 27,
-   "form": "GGEPG",
+   "gf": 28,
+   "form": "GEPGE",
    "mv": 0
   },
   {
@@ -1767,11 +1795,11 @@
   },
   {
    "team": "Racing",
-   "pj": 15,
-   "pts": 20,
+   "pj": 16,
+   "pts": 21,
    "dg": -11,
-   "gf": 24,
-   "form": "PGGGP",
+   "gf": 25,
+   "form": "GGGPE",
    "mv": 0
   },
   {
@@ -1781,7 +1809,7 @@
    "dg": -8,
    "gf": 16,
    "form": "PEGEG",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Deportivo",
@@ -1790,7 +1818,7 @@
    "dg": -4,
    "gf": 19,
    "form": "GEPPG",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Rayo Vallecano",
@@ -1799,7 +1827,7 @@
    "dg": -12,
    "gf": 18,
    "form": "PPGGP",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Espanyol",
@@ -1808,7 +1836,7 @@
    "dg": 0,
    "gf": 16,
    "form": "GEGEE",
-   "mv": -3
+   "mv": 0
   },
   {
    "team": "Valencia",
@@ -1817,7 +1845,7 @@
    "dg": -8,
    "gf": 13,
    "form": "GPGEG",
-   "mv": 2
+   "mv": 0
   },
   {
    "team": "Celta de Vigo",
@@ -1826,7 +1854,7 @@
    "dg": -5,
    "gf": 13,
    "form": "PEPPP",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Levante",
@@ -1835,7 +1863,7 @@
    "dg": -8,
    "gf": 22,
    "form": "EEPPE",
-   "mv": -1
+   "mv": 1
   },
   {
    "team": "Getafe",
@@ -1844,7 +1872,7 @@
    "dg": -16,
    "gf": 8,
    "form": "GPPEP",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Elche",
@@ -1887,6 +1915,16 @@
    "pid": "231388"
   },
   {
+   "player": "Yassir Zabiri",
+   "team": "Racing",
+   "goals": 13,
+   "assists": 0,
+   "pj": 16,
+   "shots": 49,
+   "mpg": 90,
+   "pid": "390389"
+  },
+  {
    "player": "Lamine Yamal",
    "team": "Barcelona",
    "goals": 12,
@@ -1895,16 +1933,6 @@
    "shots": 81,
    "mpg": 103,
    "pid": "362150"
-  },
-  {
-   "player": "Yassir Zabiri",
-   "team": "Racing",
-   "goals": 12,
-   "assists": 0,
-   "pj": 15,
-   "shots": 44,
-   "mpg": 89,
-   "pid": "390389"
   },
   {
    "player": "Fermín López",
@@ -1937,7 +1965,7 @@
    "pid": "367946"
   }
  ],
- "updated": "2026-12-12T21:49:48.673581+01:00",
+ "updated": "2026-12-13T00:26:44.876746+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1963,15 +1991,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 156,
-  "goles": 478,
+  "partidos": 157,
+  "goles": 480,
   "local": 64,
-  "empates": 39,
+  "empates": 40,
   "fuera": 53,
   "cero": 80,
   "goleadas": 34,
   "remontadas": 20,
   "descuento": 31,
-  "con_minuto": 142
+  "con_minuto": 143
  }
 }

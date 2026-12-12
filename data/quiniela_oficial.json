@@ -3602,10 +3602,10 @@
     "local": "Real Betis",
     "visitante": "Racing",
     "goles": [
-     0,
+     1,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 5,
@@ -3665,9 +3665,9 @@
     "visitante": "Real Madrid CF Femenino",
     "goles": [
      2,
-     1
+     3
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 13,
