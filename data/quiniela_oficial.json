@@ -3593,15 +3593,18 @@
     "visitante": "Barcelona",
     "goles": [
      0,
-     1
+     6
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 4,
     "local": "Real Betis",
     "visitante": "Racing",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
@@ -3660,7 +3663,10 @@
     "n": 12,
     "local": "Alavés Femenino",
     "visitante": "Real Madrid CF Femenino",
-    "goles": null,
+    "goles": [
+     2,
+     1
+    ],
     "final": false
    },
    {

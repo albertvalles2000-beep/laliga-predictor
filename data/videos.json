@@ -508,5 +508,25 @@
   "away": "Ceuta",
   "hg": 3,
   "ag": 3
+ },
+ {
+  "id": "6kxiTQhYCzk",
+  "liga": 1,
+  "title": "MÁLAGA CF 0 - 6 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T19:39:45+00:00",
+  "home": "Málaga",
+  "away": "Barcelona",
+  "hg": 0,
+  "ag": 6
+ },
+ {
+  "id": "uIsBqLKXDLI",
+  "liga": 2,
+  "title": "REAL OVIEDO 2 - 1 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-12T19:51:22+00:00",
+  "home": "Real Oviedo",
+  "away": "Real Sociedad B",
+  "hg": 2,
+  "ag": 1
  }
 ]

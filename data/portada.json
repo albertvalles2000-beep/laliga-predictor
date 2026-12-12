@@ -98,8 +98,51 @@
    "mid": "2026-27_Málaga_Barcelona",
    "sid": "p-2026-27-malaga-barcelona-final",
    "ko": "2026-12-12 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    6
+   ],
+   "p": [
+    0.07614113977839418,
+    0.11790101329342535,
+    0.8059578469281805
+   ],
+   "st": {
+    "tiros": [
+     7,
+     21
+    ],
+    "puerta": [
+     2,
+     12
+    ],
+    "corners": [
+     2,
+     5
+    ],
+    "pos": 20
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Fermín López",
+      2
+     ],
+     [
+      "Gabriel Jesus",
+      2
+     ],
+     [
+      "Raphinha",
+      1
+     ],
+     [
+      "Karim Adeyemi",
+      1
+     ]
+    ]
+   ]
   },
   {
    "home": "Villarreal",
@@ -929,7 +972,7 @@
    "md": 16,
    "n": 6,
    "w": 4,
-   "pend": 7
+   "pend": 6
   }
  },
  "jstats": {
@@ -1039,11 +1082,11 @@
    3
   ],
   "16": [
-   3,
-   8,
+   4,
+   14,
    1,
    2,
-   0
+   1
   ],
   "23": [
    2,
@@ -1054,44 +1097,6 @@
   ]
  },
  "jugados": {
-  "2026-27_RealSociedad_RealMadrid": {
-   "st": {
-    "tiros": [
-     8,
-     16
-    ],
-    "puerta": [
-     3,
-     9
-    ],
-    "corners": [
-     4,
-     12
-    ],
-    "pos": 44
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Antonio Rüdiger",
-      1
-     ],
-     [
-      "Arda Güler",
-      1
-     ],
-     [
-      "Eduardo Camavinga",
-      1
-     ],
-     [
-      "Vinícius Júnior",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Barcelona_AtléticodeMadrid": {
    "st": {
     "tiros": [
@@ -1609,6 +1614,44 @@
     ]
    ]
   },
+  "2026-27_Málaga_Barcelona": {
+   "st": {
+    "tiros": [
+     7,
+     21
+    ],
+    "puerta": [
+     2,
+     12
+    ],
+    "corners": [
+     2,
+     5
+    ],
+    "pos": 20
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Fermín López",
+      2
+     ],
+     [
+      "Gabriel Jesus",
+      2
+     ],
+     [
+      "Raphinha",
+      1
+     ],
+     [
+      "Karim Adeyemi",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Villarreal_RayoVallecano": {
    "st": {
     "tiros": [
@@ -1643,10 +1686,10 @@
  "table": [
   {
    "team": "Barcelona",
-   "pj": 16,
-   "pts": 45,
-   "dg": 44,
-   "gf": 62,
+   "pj": 17,
+   "pts": 48,
+   "dg": 50,
+   "gf": 68,
    "form": "GGGGG",
    "mv": 0
   },
@@ -1814,9 +1857,9 @@
   },
   {
    "team": "Málaga",
-   "pj": 15,
+   "pj": 16,
    "pts": 5,
-   "dg": -21,
+   "dg": -27,
    "gf": 13,
    "form": "PPPPP",
    "mv": 0
@@ -1826,11 +1869,11 @@
   {
    "player": "Raphinha",
    "team": "Barcelona",
-   "goals": 21,
-   "assists": 3,
-   "pj": 15,
-   "shots": 51,
-   "mpg": 53,
+   "goals": 22,
+   "assists": 4,
+   "pj": 16,
+   "shots": 53,
+   "mpg": 54,
    "pid": "231050"
   },
   {
@@ -1864,14 +1907,14 @@
    "pid": "390389"
   },
   {
-   "player": "Ante Budimir",
-   "team": "Osasuna",
+   "player": "Fermín López",
+   "team": "Barcelona",
    "goals": 10,
-   "assists": 0,
-   "pj": 15,
-   "shots": 40,
-   "mpg": 118,
-   "pid": "207288"
+   "assists": 6,
+   "pj": 14,
+   "shots": 35,
+   "mpg": 99,
+   "pid": "354334"
   }
  ],
  "assisters": [
@@ -1894,12 +1937,12 @@
    "pid": "367946"
   }
  ],
- "updated": "2026-12-12T20:31:29.511167+01:00",
+ "updated": "2026-12-12T21:49:48.673581+01:00",
  "datos": [
   {
    "t": "Barcelona",
-   "k": "45 puntos",
-   "txt": "en 16 partidos: el segundo mejor arranque de Primera desde 2005-06, a uno del Barça de 2012-13."
+   "k": "48 puntos",
+   "txt": "en 17 partidos: el segundo mejor arranque de Primera desde 2005-06, a uno del Barça de 2012-13."
   },
   {
    "t": "Deportivo",
@@ -1920,15 +1963,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 155,
-  "goles": 472,
+  "partidos": 156,
+  "goles": 478,
   "local": 64,
   "empates": 39,
-  "fuera": 52,
-  "cero": 79,
-  "goleadas": 33,
+  "fuera": 53,
+  "cero": 80,
+  "goleadas": 34,
   "remontadas": 20,
   "descuento": 31,
-  "con_minuto": 141
+  "con_minuto": 142
  }
 }

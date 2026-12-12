@@ -132,11 +132,26 @@
     "corners": [
      6,
      5
-    ]
+    ],
+    "pos": 53
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -1602,11 +1617,26 @@
     "corners": [
      6,
      5
-    ]
+    ],
+    "pos": 53
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
    ]
   }
  },
@@ -1882,7 +1912,7 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-12T20:42:52.186075+01:00",
+ "updated": "2026-12-12T21:53:11.794183+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1912,6 +1942,6 @@
   "goleadas": 23,
   "remontadas": 26,
   "descuento": 31,
-  "con_minuto": 174
+  "con_minuto": 175
  }
 }
