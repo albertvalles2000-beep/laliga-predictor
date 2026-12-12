@@ -368,6 +368,24 @@
    ],
    "registrado": "2026-12-11T19:18:47+00:00",
    "antes_del_inicio": true
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Villarreal_RayoVallecano",
+   "partido": "Villarreal - Rayo Vallecano",
+   "fecha": "2026-12-12",
+   "fuente": "Marca",
+   "url": "https://www.marca.com/futbol/primera-division/2026/12/12/villarreal-rayo-vallecano-tarde-nostalgica-inigo-perez-previa-analisis-pronostico-prediccion.html",
+   "tipo": "contexto",
+   "signo": null,
+   "marcador": null,
+   "probs": null,
+   "argumentos": [
+    "Espera un partido abierto, con argumentos ofensivos en los dos equipos",
+    "El Villarreal llega con cinco victorias seguidas y el Rayo, tras encajar un 0-5 ante el Athletic y sin Unai López, sancionado"
+   ],
+   "registrado": "2026-12-12T14:27:47+00:00",
+   "antes_del_inicio": true
   }
  ],
  "causas": [

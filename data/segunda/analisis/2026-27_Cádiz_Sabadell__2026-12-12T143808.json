@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl balón estará repartido, con el Cádiz algo por encima en su campo, cerca del 52 %. El Sabadell llegará algo más, con unos 13 remates, pero no acierta, mientras el Cádiz tira menos y aprovecha mejor lo que tiene. El que marque primero tendrá mucho ganado: ganaría seis de cada diez veces.\n\n## La actualidad\nEl Cádiz vuelve tocado de Burgos, donde se adelantó dos veces y perdió 4-3 con un cabezazo de Karrikaburu en el descuento. Suma dos derrotas seguidas en Liga, con siete goles en contra, y está en puestos de descenso con 14 puntos. En su estadio ha ganado dos de sus nueve partidos de Liga. Arriba juegan Izeta y García Pascual, con Borja Vázquez en el once.\n\nEl Sabadell lleva ocho jornadas sin ganar y tres empates seguidos en Liga, los dos últimos 0-0 ante el Leganés y el Eibar. Tiene 21 puntos, siete más que el Cádiz, y con 13 goles en 17 jornadas es de los que menos marcan de la categoría. Fuera de casa ha ganado uno de sus nueve partidos de Liga. No tiene a Urri, sancionado por la roja que vio ante el Eibar, ni a Gioacchini, con una lesión grave de rodilla. Quadri es titular.\n\n## Dónde se decide\n- **El volumen del Sabadell contra un Cádiz que concede mucho.** El Sabadell remata 14 veces por partido en sus últimos encuentros y saca más de seis córners. Al Cádiz le rematan más de 15 veces por partido. Se esperan unos 13 remates visitantes.\n- **La puntería.** El Sabadell ha marcado cinco goles con 31 tiros a puerta en sus diez últimos partidos de Liga. El Cádiz, en el mismo tramo, hizo 17 con 40 tiros a puerta.\n- **La banda derecha del Cádiz.** Borja Vázquez recibe 2,4 faltas y marca 0,32 goles por 90 minutos. Arriba, Izeta firma 0,44 goles por 90 minutos.\n\n## Cómo puede ir\n- **Si marca primero el Cádiz**, gana seis de cada diez veces, aunque con ventaja suele echarse atrás y el Sabadell empata o remonta en el 37 % de los casos.\n- **Si marca primero el Sabadell**, también gana seis de cada diez, y el Cádiz empata o remonta en el 39 % de los casos.\n- El modelo da un 36 % al Cádiz, un 28 % al empate y un 35 % al Sabadell. En el 28 % de las simulaciones el primer gol no llega hasta la segunda parte.\n\n## Dónde puede fallar\n- **El cansancio del Cádiz.** Jugó el lunes en Burgos un partido de siete goles y llega con cinco días de descanso, por siete del Sabadell.\n- **Que el Sabadell recupere la puntería.** Remata mucho más de lo que marca; con dos goles de los que suele fallar, el reparto se inclina hacia él.\n- **El centro del campo visitante.** Sin Urri, el Sabadell tiene menos recambios en la medular.",
+  "tesis": [
+    {
+      "texto": "El Cádiz tendrá al menos el 45 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.78,
+      "p_modelo": 0.876
+    },
+    {
+      "texto": "El Sabadell sacará al menos 3 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.83,
+      "p_modelo": 0.855
+    },
+    {
+      "texto": "El Cádiz rematará al menos 9 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.75,
+      "p_modelo": 0.8374
+    },
+    {
+      "texto": "El Sabadell rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.75,
+      "p_modelo": 0.7076
+    },
+    {
+      "texto": "Habrá como mucho tres goles",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.7967
+    },
+    {
+      "texto": "El Sabadell marcará como mucho un gol",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.74,
+      "p_modelo": 0.6825
+    }
+  ],
+  "revision": "26a942dc0eb221b081be60c83415232975afa0fab8f6b501ec4f9c0c5f299211",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "created_at": "2026-12-12T14:38:08.359878+00:00",
+  "sha256": "9641554fc52d29c45001a22c3306ed6a1bf50daeb63e8c194f6e5ba7de2365d4"
+}

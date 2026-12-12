@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Villarreal tendrá algo más el balón, en torno al 55 %, y jugará en campo del Rayo con muchos córners y tiros de mucho valor. El Rayo, con menos de tres días de descanso y el 0-5 del miércoles todavía encima, buscará el tiro lejano, la carrera al contraataque y el balón parado. Si marca primero el Villarreal, lo normal es que lo cierre; si se adelanta el Rayo, el Villarreal empata o remonta en el 61 % de los casos.\n\n## La actualidad\nEl Villarreal llega con cinco victorias seguidas entre todas las competiciones. En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad, y suma 21 puntos. Es su quinto partido en catorce días y Iñigo Pérez rota: Ayoze, Gerard Moreno y Pape Gueye empiezan en el banquillo, y Buchanan y Renato Veiga no están en la lista. Arriba juegan Mikautadze y Moleiro, con Pépé en el once.\n\nEl Rayo jugó el miércoles, a puerta cerrada en Vallecas, los minutos que faltaban del partido aplazado ante el Athletic, y perdió 0-5: encajó dos goles antes del descanso y dos más de córner en la segunda parte. Antes había ganado sus dos partidos de Liga, 0-1 en el campo del Betis y 2-1 al Levante. Tiene 18 puntos y llega a La Cerámica con menos de tres días para recuperarse. Unai López no está en la lista y Bouaré empieza en el banquillo; Óscar Valentín y Pedro Díaz son titulares. Jorge de Frutos, uno de sus goleadores, es suplente y Camello juega arriba.\n\n## Dónde se decide\n- **Los córners del Villarreal.** Saca 6,3 por partido y el Rayo concede 6,3: se le esperan cerca de siete, cuando lo normal para un local son 5,5. El Rayo concede además 2,4 remates de cabeza por partido.\n- **El valor de las ocasiones.** Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga. Se le esperan unos 17 tiros y cerca de 1,8 goles esperados.\n- **El Rayo, de lejos y a la carrera.** El 46 % de sus tiros salen de fuera del área y remata 1,1 veces por partido al contraataque, de lo más alto de Primera. El Villarreal solo concede 0,3 tiros así.\n\n## Cómo puede ir\n- **Si marca primero el Villarreal**, que pasa en el 66 % de los casos, gana ocho de cada diez veces. El Rayo aprieta cuando pierde y tendrá más tiros en el tramo final.\n- **Si marca primero el Rayo**, ni así sería favorito: el Villarreal empata o remonta en el 61 % de los casos.\n- El modelo da un 58 % al Villarreal, un 22 % al empate y un 20 % al Rayo. El 0-0 es raro y el primer gol suele llegar antes del minuto 30.\n\n## Dónde puede fallar\n- **Las rotaciones del Villarreal.** Sin Ayoze, Gerard Moreno ni Pape Gueye de inicio, el once pierde gol desde el banquillo hasta que entren.\n- **Las desconexiones del Villarreal.** Esta temporada se ha dejado igualar partidos que tenía encarrilados.\n- **La pegada del Rayo a la contra.** Si encuentra la carrera de Álvaro García o Isi, puede castigar a un Villarreal volcado.",
+  "tesis": [
+    {
+      "texto": "El Villarreal tendrá al menos el 49 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.78,
+      "p_modelo": 0.8379
+    },
+    {
+      "texto": "El Villarreal rematará de cabeza al menos una vez",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.84,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal tendrá al menos un tiro a balón parado",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo tendrá al menos un tiro a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal sacará al menos 4 córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8676
+    },
+    {
+      "texto": "El Villarreal marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": 0.8713
+    }
+  ],
+  "revision": "497fdf46c845ba9040d8e02c74b792fc50076cd4326ae14a373b44d0d6577af7",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "created_at": "2026-12-12T14:42:03.191588+00:00",
+  "sha256": "f38f69ece899e400fb4b621df00a48d4d5a96f8dbaedb356d9013e27aa7509d1"
+}
