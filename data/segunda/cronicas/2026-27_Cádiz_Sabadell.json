@@ -1,0 +1,16 @@
+{
+  "cronica": "**Previsión:** Dábamos un 36 % al Cádiz, un 28 % al empate y un 35 % al Sabadell. La previa esperaba el balón repartido, con el Cádiz cerca del 52 %, un Sabadell que rematara algo más, unas 13 veces, pero con poca puntería, y un partido en el que el primero en marcar tendría mucho ganado.\n\n**Resultado:** El Cádiz y el Sabadell empataron 2-2 en Cádiz, después de que el local se fuera al descanso con 2-0. Ibon Sánchez marcó en el 11' y Antoñito Cordero, de penalti por una mano de Codina, en el 38'; en la segunda parte el Sabadell empató en tres minutos, con un gol de Alain Ribeiro, que había entrado en el descanso, en el 54' y otro de Codina en el 57'. El Sabadell tuvo el 52 % del balón y remató 15 veces, solo 2 a puerta, por 13 del Cádiz, 5 a puerta; los córners acabaron 5-6.\n\n**Comparación:** La lectura del juego se cumplió: el balón estuvo repartido, el Sabadell remató más que el Cádiz y sacó seis córners, y el Cádiz marcó dos goles en la primera parte. Lo que falló fue la puntería del Sabadell, el riesgo que la previa apuntaba: con sus dos únicos tiros a puerta marcó dos goles en tres minutos, y por eso el partido tuvo cuatro goles y el Sabadell más de uno, por encima de lo que esperábamos. El Cádiz, que se adelantó, no lo cerró, algo que la previa veía en el 37 % de los casos. En la quiniela salió la X, el signo al que el modelo daba menos probabilidad, un 28 %.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El balón estuvo repartido (48 % del Cádiz)",
+    "El Sabadell remató más que el Cádiz (15 por 13) y sacó seis córners",
+    "El Cádiz remató al menos nueve veces (13)"
+  ],
+  "fallamos": [
+    "Hubo cuatro goles y el Sabadell marcó dos con solo dos tiros a puerta"
+  ],
+  "revision": "b6b7738913fd37e68bfc4a058fa20c05d87c370d4a3823aabb1bf1952f7c3063",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "created_at": "2026-12-12T17:37:07.633446+00:00",
+  "sha256": "d2e1b95b841a34939d147ae0c909592b632439aa65421fe3808293134f2732dc"
+}

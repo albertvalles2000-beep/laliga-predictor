@@ -1,0 +1,177 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 36 % al Cádiz, un 28 % al empate y un 35 % al Sabadell",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Cádiz 36 % · empate 28 % · Sabadell 35 %"
+    },
+    {
+      "texto": "La previa esperaba el balón repartido, con el Cádiz cerca del 52 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «El balón estará repartido… cerca del 52 %»; lectura: Posesión de Cádiz ~52 %"
+    },
+    {
+      "texto": "Un Sabadell que rematara algo más, unas 13 veces, pero con poca puntería",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Sabadell llegará algo más, con unos 13 remates, pero no acierta»; lectura: Tiros de Sabadell ~13,0"
+    },
+    {
+      "texto": "Un partido en el que el primero en marcar tendría mucho ganado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El que marque primero tendrá mucho ganado: ganaría seis de cada diez veces»"
+    },
+    {
+      "texto": "El Cádiz y el Sabadell empataron 2-2 en Cádiz",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Cádiz 2 - 2 Sabadell; Marca: se juega en el Nuevo Mirandilla (Cádiz es el local)"
+    },
+    {
+      "texto": "El local se fue al descanso con 2-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador al descanso 2-0; AS: «vencían 2-0 al descanso»"
+    },
+    {
+      "texto": "Ibon Sánchez marcó en el 11'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 11' Goal, Ibon Sánchez (Cádiz)"
+    },
+    {
+      "texto": "Antoñito Cordero marcó de penalti en el 38'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 38' Penalty - Scored, Antonio Cordero (Cádiz); AS: «Antoñito puso el 2-0, desde los once metros»"
+    },
+    {
+      "texto": "El penalti fue por una mano de Codina",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Crónica de AS: Borja Vázquez se marchaba de Miki Codina con un control orientado «en el que metió la mano. Penalti»"
+    },
+    {
+      "texto": "En la segunda parte el Sabadell empató en tres minutos (54' y 57')",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles del Sabadell en el 54' y el 57'; AS: «en cuestión de tres minutos igualó el encuentro con dos goles»"
+    },
+    {
+      "texto": "Alain Ribeiro, que había entrado en el descanso, marcó en el 54'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Narración: sustitución al inicio de la 2.ª parte (per 2, 45'), Alain Ribeiro por Gerard Fornés; Cronología: 54' Goal, Alain Ribeiro"
+    },
+    {
+      "texto": "Codina marcó en el 57'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 57' Goal, Miquel Codina (CD Sabadell)"
+    },
+    {
+      "texto": "El Sabadell tuvo el 52 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: posesión del local 48 % (48,3) → Sabadell ~52 %"
+    },
+    {
+      "texto": "El Sabadell remató 15 veces, solo 2 a puerta, por 13 del Cádiz, 5 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: tiros 13 / 15, a puerta 5 / 2"
+    },
+    {
+      "texto": "Los córners acabaron 5-6",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: córners 5 / 6"
+    },
+    {
+      "texto": "La lectura del juego se cumplió",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: se cumplieron 4 de 4"
+    },
+    {
+      "texto": "El balón estuvo repartido",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] posesión local ≥ 45 · real 48,3; lectura ✓ posesión ~52 % (±11) · real 48 %"
+    },
+    {
+      "texto": "El Sabadell remató más que el Cádiz y sacó seis córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✓ Sabadell tira tanto o más que Cádiz · real 15-13; tesis 2 [acierto] córners visitante real 6; estadística córners 5 / 6"
+    },
+    {
+      "texto": "El Cádiz marcó dos goles en la primera parte",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: goles del Cádiz en el 11' y 38'; descanso 2-0"
+    },
+    {
+      "texto": "Lo que falló fue la puntería del Sabadell, el riesgo que la previa apuntaba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Que el Sabadell recupere la puntería»; tesis 5 y 6 [fallo]"
+    },
+    {
+      "texto": "Con sus dos únicos tiros a puerta marcó dos goles en tres minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística: Sabadell 2 tiros a puerta; Cronología: goles en el 54' y 57'"
+    },
+    {
+      "texto": "El partido tuvo cuatro goles y el Sabadell más de uno, por encima de lo que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [fallo] goles_total ≤ 3 · real 4; tesis 6 [fallo] goles_visitante ≤ 1 · real 2"
+    },
+    {
+      "texto": "El Cádiz, que se adelantó, no lo cerró, algo que la previa veía en el 37 % de los casos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Cómo puede ir»: si marca primero el Cádiz, «el Sabadell empata o remonta en el 37 % de los casos»; Cronología: Cádiz marcó primero (11')"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo al que el modelo daba menos probabilidad, un 28 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Resultado 2-2 (X); probabilidades publicadas 36 / 28 / 35: el 28 % del empate es la más baja"
+    },
+    {
+      "texto": "Acertamos: el balón estuvo repartido (48 % del Cádiz)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] · real 48,3; lectura ✓ posesión"
+    },
+    {
+      "texto": "Acertamos: el Sabadell remató más que el Cádiz (15 por 13) y sacó seis córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] real 6; tesis 4 [acierto] real 15; lectura ✓ Sabadell tira tanto o más · real 15-13"
+    },
+    {
+      "texto": "Acertamos: el Cádiz remató al menos nueve veces (13)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto] tiros_local ≥ 9 · real 13"
+    },
+    {
+      "texto": "Fallamos: hubo cuatro goles y el Sabadell marcó dos con solo dos tiros a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [fallo] · real 4 goles y 2 del Sabadell; estadística: Sabadell 2 tiros a puerta"
+    }
+  ],
+  "resumen": "28 afirmaciones comprobadas, todas correctas (incluida la mano de Codina en el penalti, confirmada por la crónica de AS); no hay nada que corregir.",
+  "match_id": "2026-27_Cádiz_Sabadell",
+  "clase": "cronica",
+  "huella": "b6b7738913fd37e68bfc4a058fa20c05d87c370d4a3823aabb1bf1952f7c3063",
+  "hecha": "2026-12-12T17:37:06.022266+00:00"
+}

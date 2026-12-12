@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dábamos un 58 % al Villarreal, un 22 % al empate y un 20 % al Rayo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Villarreal 58 % · empate 22 % · Rayo Vallecano 20 %"
+    },
+    {
+      "texto": "La previa esperaba un Villarreal con algo más de balón, en torno al 55 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: «tendrá algo más el balón, en torno al 55 %»"
+    },
+    {
+      "texto": "La previa esperaba muchos córners y tiros de mucho valor del Villarreal",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «con muchos córners y tiros de mucho valor»"
+    },
+    {
+      "texto": "La previa esperaba un Rayo con menos de tres días de descanso tras el 0-5 del miércoles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «con menos de tres días de descanso y el 0-5 del miércoles todavía encima»; Mundo Deportivo «Prueba de madurez» (goleada del Athletic el miércoles en Vallecas)"
+    },
+    {
+      "texto": "La previa esperaba que el Rayo buscara el tiro lejano, la contra y el balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «buscará el tiro lejano, la carrera al contraataque y el balón parado»"
+    },
+    {
+      "texto": "El Villarreal ganó 2-0 al Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final: Villarreal 2 - 0 Rayo Vallecano"
+    },
+    {
+      "texto": "Se jugó en La Cerámica",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Villarreal local; previa: «llega a La Cerámica»"
+    },
+    {
+      "texto": "Pépé marcó en el 18'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 18' Goal, Nicolas Pepe, asistencia de Moleiro"
+    },
+    {
+      "texto": "Pape Gueye, suplente de inicio, marcó en el 90+1",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Onces: Pape Gueye en el banquillo; cronología: 75' entra por Comesaña; 90'+1' Goal, Pape Gueye"
+    },
+    {
+      "texto": "El gol de Pape Gueye fue un disparo desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 90'+1': «left footed shot from outside the box to the bottom left corner»"
+    },
+    {
+      "texto": "El Rayo se quedó con diez en el 81' por la segunda amarilla a Pedro Díaz",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 45' amarilla a Pedro Díaz; 81' Red Card, «Second yellow card to Pedro Díaz»"
+    },
+    {
+      "texto": "El Villarreal tuvo el 66 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 66 % (tesis: 65.9)"
+    },
+    {
+      "texto": "El Villarreal remató 23 veces, 7 a puerta, por 13 del Rayo, 2 a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 23 / 13 · a puerta 7 / 2"
+    },
+    {
+      "texto": "El Villarreal sacó 9 córners por 5 del Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 9 / 5"
+    },
+    {
+      "texto": "Se cumplió lo esencial de la lectura",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; tesis 6 de 6 y lectura punto por punto 5 de 5"
+    },
+    {
+      "texto": "El Villarreal tuvo el balón, incluso más de lo esperado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Real 66 % frente a ~55 % previsto (lectura punto por punto)"
+    },
+    {
+      "texto": "El Villarreal jugó en campo del Rayo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en 66 % de posesión y 653 pases por 328"
+    },
+    {
+      "texto": "El Villarreal hizo 23 remates, tres de ellos de cabeza y cuatro a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis: tiros_cabeza_local real 3.0, tiros_balon_parado_local real 4.0; narración: cabezazos en 41', 54' y 61'; remates tras córner en 8', 12', 41' y 54'"
+    },
+    {
+      "texto": "El Villarreal marcó primero, en el 18'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: primer gol 18' Pépé; descanso 1-0"
+    },
+    {
+      "texto": "El partido fue el que la previa describía para ese caso: el Villarreal lo controló",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Previa: «Si marca primero el Villarreal, lo normal es que lo cierre»; valoración"
+    },
+    {
+      "texto": "El Rayo solo tiró dos veces a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta Rayo 2"
+    },
+    {
+      "texto": "Se le preveían unos 17 remates al Villarreal y hizo 23",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Se le esperan unos 17 tiros»; lectura: ~17,5, real 23"
+    },
+    {
+      "texto": "El Villarreal no cerró el partido hasta el añadido",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 2-0 en el 90'+1'"
+    },
+    {
+      "texto": "La previa señalaba las rotaciones como riesgo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «Las rotaciones del Villarreal. Sin Ayoze, Gerard Moreno ni Pape Gueye de inicio…»"
+    },
+    {
+      "texto": "Las rotaciones no pesaron",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Pape Gueye entró desde el banquillo y marcó el segundo",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 75' Pape Gueye por Santi Comesaña; 90'+1' gol del 2-0"
+    },
+    {
+      "texto": "Acertamos: el Villarreal tuvo el balón (66 %) y remató mucho más que el Rayo (23 por 13)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] posesión 65.9; lectura: «Villarreal tira tanto o más» ✓ 23-13"
+    },
+    {
+      "texto": "Acertamos: el Villarreal sacó 9 córners y remató de cabeza y a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2, 3 y 5 [acierto]: cabeza 3, balón parado 4, córners 9"
+    },
+    {
+      "texto": "Acertamos: el Rayo tuvo al menos un tiro a balón parado",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto]: real 3.0"
+    },
+    {
+      "texto": "Acertamos: el Villarreal marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]: real 2.0"
+    },
+    {
+      "texto": "Fallamos: sin fallos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Las 6 tesis en acierto y la lectura punto por punto 5 de 5"
+    }
+  ],
+  "resumen": "31 afirmaciones revisadas (27 ok, 4 opinión): ninguna falsa ni sin fuente; no hay nada que corregir.",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "clase": "cronica",
+  "huella": "878f79117b688cd69dc070451beddbfe52973930e46ac8bc027c65298b8cc3ac",
+  "hecha": "2026-12-12T17:36:59.368605+00:00"
+}
