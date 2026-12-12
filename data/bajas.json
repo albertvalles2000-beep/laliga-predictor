@@ -30,15 +30,6 @@
     "hasta": "2027-05-23"
   },
   {
-    "equipo": "Levante",
-    "jugador": "Oriol Rey",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular",
-    "motivo": "Lesión muscular en el muslo izquierdo; tres semanas como mínimo"
-  },
-  {
     "equipo": "Barcelona",
     "jugador": "Lamine Yamal",
     "pos": "DEL",
@@ -351,5 +342,15 @@
     "fuente": "https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa",
     "motivo": "Sancionado tres partidos por una roja en la Copa",
     "hasta": "2027-01-09"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Oriol Rey",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-12",
+    "fuente": "https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular",
+    "motivo": "Lesión muscular en el muslo izquierdo; tres semanas como mínimo",
+    "hasta": "2026-12-28"
   }
 ]
