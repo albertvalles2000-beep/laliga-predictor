@@ -1,0 +1,280 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal tendrá algo más el balón, en torno al 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada del Villarreal ~55 %"
+    },
+    {
+      "texto": "jugará en campo del Rayo con muchos córners y tiros de mucho valor",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Rayo, con menos de tres días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, Calendario: dias_descanso 2,84 (Rayo-Athletic el 09/12 a las 20:00; Villarreal-Rayo el 12/12 a las 16:15)"
+    },
+    {
+      "texto": "el 0-5 del miércoles todavía encima",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 (miércoles) en casa ante Athletic Club 0-5 P"
+    },
+    {
+      "texto": "Si marca primero el Villarreal, lo normal es que lo cierre; si se adelanta el Rayo, el Villarreal empata o remonta en el 61 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 8 de cada 10 veces que se adelanta; empata o remonta en el 61 %"
+    },
+    {
+      "texto": "El Villarreal llega con cinco victorias seguidas entre todas las competiciones",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Slavia 1-0, Celta 2-1, Sestao 2-1, Real Sociedad 3-1, Sabah 4-2 (antes, 2-3 en Barcelona); AS 12/12 «cinco victorias consecutivas en las tres competiciones»"
+    },
+    {
+      "texto": "En Liga ganó sus dos últimos partidos, 1-2 en Balaídos y 3-1 a la Real Sociedad",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 fuera ante Celta 2-1 G; 05/12 en casa ante Real Sociedad 3-1 G"
+    },
+    {
+      "texto": "y suma 21 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º, 21 pts en 15"
+    },
+    {
+      "texto": "Es su quinto partido en catorce días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11, 02/12, 05/12, 08/12 y 12/12; dossier partidos_14_dias 4 antes de este"
+    },
+    {
+      "texto": "Iñigo Pérez rota",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: Iñigo Pérez; la lista oficial deja en el banquillo a Ayoze y Gerard Moreno (titulares y goleadores ante el Sabah) y a Pape Gueye (titular en las tres últimas de Liga)"
+    },
+    {
+      "texto": "Ayoze, Gerard Moreno y Pape Gueye empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN): los tres en el banquillo del Villarreal"
+    },
+    {
+      "texto": "Buchanan y Renato Veiga no están en la lista",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN): ninguno de los dos en once ni banquillo; Buchanan lesionado según el parte del club (AS/MD 10/12)"
+    },
+    {
+      "texto": "Arriba juegan Mikautadze y Moleiro, con Pépé en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN): Mikautadze (CF-R), Moleiro (CF-L) y Pépé titulares"
+    },
+    {
+      "texto": "El Rayo jugó el miércoles, a puerta cerrada en Vallecas, los minutos que faltaban del partido aplazado ante el Athletic, y perdió 0-5",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 en casa ante Athletic 0-5; Relevo 09/12: partido suspendido el 10/10 que se retoma con 0-0 y sin público; Marca 09/12: a puerta cerrada"
+    },
+    {
+      "texto": "encajó dos goles antes del descanso y dos más de córner en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 37' y 45'+2' (primera parte), 64' Galarreta y 73' Laporte de cabeza; MD 10/12: «dos veces de córner en nueve minutos»"
+    },
+    {
+      "texto": "Antes había ganado sus dos partidos de Liga, 0-1 en el campo del Betis y 2-1 al Levante",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Real Betis 1-0 G; 05/12 en casa ante Levante 2-1 G"
+    },
+    {
+      "texto": "Tiene 18 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 13.º, 18 pts en 15"
+    },
+    {
+      "texto": "llega a La Cerámica con menos de tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 2,84"
+    },
+    {
+      "texto": "Unai López no está en la lista",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN): no está en once ni banquillo del Rayo"
+    },
+    {
+      "texto": "Bouaré empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN): Gnangoro Bouare Samake en el banquillo"
+    },
+    {
+      "texto": "Óscar Valentín y Pedro Díaz entran en el once",
+      "tipo": "once",
+      "estado": "falso",
+      "fuente": "Lista oficial: los dos son titulares, pero Pedro Díaz no entra: ya fue titular ante el Levante (05/12) y ante el Athletic (09/12) (player_stats de la base, ESPN). El que entra es Óscar Valentín (no fue titular en ninguno de los cuatro últimos de Liga)",
+      "correccion": "«Óscar Valentín entra en el once y Pedro Díaz repite» o, simplemente, «Óscar Valentín y Pedro Díaz son titulares»"
+    },
+    {
+      "texto": "Jorge de Frutos, uno de sus goleadores, es suplente",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: en el banquillo; MD 10/12: Camello, De Frutos y Álvaro García firman 15 de los 18 goles (4 de De Frutos según la base)"
+    },
+    {
+      "texto": "Camello juega arriba",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Sergio Camello titular (F)"
+    },
+    {
+      "texto": "Saca 6,3 córners por partido y el Rayo concede 6,3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor Villarreal 6,3; Rayo concede córners 6,3"
+    },
+    {
+      "texto": "se le esperan cerca de siete, cuando lo normal para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: unos 6,9 frente a 5,5 habitual del local"
+    },
+    {
+      "texto": "El Rayo concede además 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Media de la temporada 2026-27 en la base (lectura_tm): 2,4; el perfil del dossier (últimos 19, ponderado) da 2,3. Redondeo aceptable; el dossier lo califica de nivel medio"
+    },
+    {
+      "texto": "Cada tiro del Villarreal vale 0,13 goles esperados, de lo más alto de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,13 (muy alto)"
+    },
+    {
+      "texto": "Se le esperan unos 17 tiros y cerca de 1,8 goles esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros 17,2-17,5; xg_local 1,80"
+    },
+    {
+      "texto": "El 46 % de sus tiros salen de fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 47 %; valor exacto del perfil 46,5 % (base). Redondeo aceptable"
+    },
+    {
+      "texto": "remata 1,1 veces por partido al contraataque, de lo más alto de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 1,1 (muy alto)"
+    },
+    {
+      "texto": "El Villarreal solo concede 0,3 tiros así",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 0,3 (bajo)"
+    },
+    {
+      "texto": "Si marca primero el Villarreal, que pasa en el 66 % de los casos, gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 66 %; gana 8 de cada 10"
+    },
+    {
+      "texto": "El Rayo aprieta cuando pierde y tendrá más tiros en el tramo final",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: «El Rayo aprieta cuando pierde: un 30 % más de peligro»; tiros por 90 perdiendo 16,3 frente a 13,7 empatando (lo del tramo final es lectura)"
+    },
+    {
+      "texto": "Si marca primero el Rayo, ni así sería favorito: el Villarreal empata o remonta en el 61 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "El modelo da un 58 % al Villarreal, un 22 % al empate y un 20 % al Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Probabilidades del modelo: 1 58 %, X 22 %, 2 20 % (es el 1X2 final; el modelo sin cuotas da 56/23/21)"
+    },
+    {
+      "texto": "El 0-0 es raro y el primer gol suele llegar antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: sin goles 4 %; primer gol antes del 30' en el 57 % de las simulaciones"
+    },
+    {
+      "texto": "Sin Ayoze, Gerard Moreno ni Pape Gueye de inicio, el once pierde gol desde el banquillo hasta que entren",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: los tres en el banquillo; dossier: xG esperado de 1,85 a 1,80 sin Pape Gueye (lo de perder gol es lectura)"
+    },
+    {
+      "texto": "Esta temporada se ha dejado igualar partidos que tenía encarrilados",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Narración ESPN (base, pbp_goals): ganaba 0-2 en Barcelona y perdió 3-2; 2-1 a 2-2 en el Metropolitano; 2-1 a 2-3 ante el Deportivo; paquete: 2-0 a 2-2 ante el Sabah (08/12)"
+    },
+    {
+      "texto": "Si encuentra la carrera de Álvaro García o Isi, puede castigar a un Villarreal volcado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los dos son titulares según la lista oficial"
+    },
+    {
+      "texto": "Tesis 1: el Villarreal tendrá al menos el 49 % de la posesión",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; modelo posesión ≥46: 91 %, ≥51: 77 %"
+    },
+    {
+      "texto": "Tesis 2: el Villarreal rematará de cabeza al menos una vez",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; canal ≥1: 84 %"
+    },
+    {
+      "texto": "Tesis 3: el Villarreal tendrá al menos un tiro a balón parado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; canal ≥1: 82 %"
+    },
+    {
+      "texto": "Tesis 4: el Rayo tendrá al menos un tiro a balón parado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; canal ≥1: 80 %"
+    },
+    {
+      "texto": "Tesis 5: el Villarreal sacará al menos 4 córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; canal ≥4: 85 % (modelo 87 %)"
+    },
+    {
+      "texto": "Tesis 6: el Villarreal marcará",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; modelo goles_local ≥1: 87 %"
+    }
+  ],
+  "resumen": "45 afirmaciones (37 de hecho comprobadas): todas confirmadas salvo una de once: Pedro Díaz no «entra» en el once, ya fue titular ante el Levante y el Athletic; solo entra Óscar Valentín.",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "clase": "previa",
+  "huella": "d2b86b85fd93e23b199624cca2280507322fcd76b8ffbd6bf619ebfb247b68a9",
+  "hecha": "2026-12-12T14:39:51.553124+00:00"
+}
