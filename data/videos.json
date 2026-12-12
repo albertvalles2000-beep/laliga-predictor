@@ -468,5 +468,45 @@
   "away": "Albacete",
   "hg": 3,
   "ag": 3
+ },
+ {
+  "id": "2uSy7GLnBSg",
+  "liga": 1,
+  "title": "VILLARREAL CF 2 - 0 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T17:22:04+00:00",
+  "home": "Villarreal",
+  "away": "Rayo Vallecano",
+  "hg": 2,
+  "ag": 0
+ },
+ {
+  "id": "9KgD1qUmIrs",
+  "liga": 1,
+  "title": "LEVANTE UD 3 - 3 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T15:25:04+00:00",
+  "home": "Levante",
+  "away": "Alavés",
+  "hg": 3,
+  "ag": 3
+ },
+ {
+  "id": "eYexzhFxKkA",
+  "liga": 2,
+  "title": "CÁDIZ CF 2 - 2 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-12T17:32:27+00:00",
+  "home": "Cádiz",
+  "away": "Sabadell",
+  "hg": 2,
+  "ag": 2
+ },
+ {
+  "id": "MkyDDTwnmN4",
+  "liga": 2,
+  "title": "CD LEGANÉS 3 - 3 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-12T15:28:33+00:00",
+  "home": "Leganés",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 3
  }
 ]

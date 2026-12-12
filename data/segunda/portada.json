@@ -124,8 +124,52 @@
    "mid": "2026-27_Cádiz_Sabadell",
    "sid": "p-2026-27-cadiz-sabadell-final",
    "ko": "2026-12-12 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    2,
+    2
+   ],
+   "p": [
+    0.3642376822028745,
+    0.2827231962121231,
+    0.35303912158500217
+   ],
+   "st": {
+    "tiros": [
+     13,
+     15
+    ],
+    "puerta": [
+     5,
+     2
+    ],
+    "corners": [
+     5,
+     6
+    ],
+    "pos": 48
+   },
+   "gol": [
+    [
+     [
+      "Antonio Cordero",
+      1
+     ],
+     [
+      "Ibon Sánchez",
+      1
+     ]
+    ],
+    [
+     [
+      "Miquel Codina",
+      1
+     ],
+     [
+      "Alain Ribeiro",
+      1
+     ]
+    ]
+   ]
   },
   {
    "home": "Leganés",
@@ -891,8 +935,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 31,
-   "w": 18
+   "n": 33,
+   "w": 19
   },
   "prueba": {
    "partido2": {
@@ -906,9 +950,9 @@
   },
   "jornada": {
    "md": 18,
-   "n": 4,
-   "w": 4,
-   "pend": 9
+   "n": 6,
+   "w": 5,
+   "pend": 8
   }
  },
  "jstats": {
@@ -1032,75 +1076,14 @@
    1
   ],
   "18": [
-   2,
-   12,
+   3,
+   16,
    0,
-   2,
+   3,
    0
   ]
  },
  "jugados": {
-  "2026-27_Tenerife_Eldense": {
-   "st": {
-    "tiros": [
-     13,
-     12
-    ],
-    "puerta": [
-     4,
-     2
-    ],
-    "corners": [
-     5,
-     5
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Enric Gallego",
-      1
-     ]
-    ],
-    [
-     [
-      "Roberto López",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_RealSociedadB_Leganés": {
-   "st": {
-    "tiros": [
-     15,
-     6
-    ],
-    "puerta": [
-     4,
-     0
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 35
-   },
-   "gol": [
-    [
-     [
-      "Gorka Carrera",
-      1
-     ],
-     [
-      "Javier Soroeta",
-      1
-     ]
-    ],
-    []
-   ]
-  },
   "2026-27_Sabadell_Eibar": {
    "st": {
     "tiros": [
@@ -1146,6 +1129,37 @@
      ]
     ],
     []
+   ]
+  },
+  "2026-27_Tenerife_Eldense": {
+   "st": {
+    "tiros": [
+     13,
+     12
+    ],
+    "puerta": [
+     4,
+     2
+    ],
+    "corners": [
+     5,
+     5
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Enric Gallego",
+      1
+     ]
+    ],
+    [
+     [
+      "Roberto López",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Girona_Valladolid": {
@@ -1366,6 +1380,32 @@
     ]
    ]
   },
+  "2026-27_Andorra_Mallorca": {
+   "st": {
+    "tiros": [
+     20,
+     5
+    ],
+    "puerta": [
+     7,
+     0
+    ],
+    "corners": [
+     5,
+     4
+    ],
+    "pos": 63
+   },
+   "gol": [
+    [
+     [
+      "Hugo López",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_Castellón_Eibar": {
    "st": {
     "tiros": [
@@ -1390,32 +1430,6 @@
      ],
      [
       "Israel Suero",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Andorra_Mallorca": {
-   "st": {
-    "tiros": [
-     20,
-     5
-    ],
-    "puerta": [
-     7,
-     0
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 63
-   },
-   "gol": [
-    [
-     [
-      "Hugo López",
       1
      ]
     ],
@@ -1541,6 +1555,45 @@
      ]
     ]
    ]
+  },
+  "2026-27_Cádiz_Sabadell": {
+   "st": {
+    "tiros": [
+     13,
+     15
+    ],
+    "puerta": [
+     5,
+     2
+    ],
+    "corners": [
+     5,
+     6
+    ],
+    "pos": 48
+   },
+   "gol": [
+    [
+     [
+      "Antonio Cordero",
+      1
+     ],
+     [
+      "Ibon Sánchez",
+      1
+     ]
+    ],
+    [
+     [
+      "Miquel Codina",
+      1
+     ],
+     [
+      "Alain Ribeiro",
+      1
+     ]
+    ]
+   ]
   }
  },
  "table": [
@@ -1653,22 +1706,22 @@
    "mv": -1
   },
   {
+   "team": "Sabadell",
+   "pj": 18,
+   "pts": 22,
+   "dg": -1,
+   "gf": 15,
+   "form": "PEEEE",
+   "mv": 1
+  },
+  {
    "team": "Real Oviedo",
    "pj": 17,
    "pts": 22,
    "dg": -2,
    "gf": 22,
    "form": "GPPEP",
-   "mv": -1
-  },
-  {
-   "team": "Sabadell",
-   "pj": 17,
-   "pts": 21,
-   "dg": -1,
-   "gf": 13,
-   "form": "EPEEE",
-   "mv": 0
+   "mv": -2
   },
   {
    "team": "Eldense",
@@ -1716,21 +1769,21 @@
    "mv": 2
   },
   {
+   "team": "Cádiz",
+   "pj": 18,
+   "pts": 15,
+   "dg": -2,
+   "gf": 26,
+   "form": "EGPPE",
+   "mv": -2
+  },
+  {
    "team": "Celta B",
    "pj": 17,
    "pts": 15,
    "dg": -8,
    "gf": 22,
    "form": "PPEEP",
-   "mv": -2
-  },
-  {
-   "team": "Cádiz",
-   "pj": 17,
-   "pts": 14,
-   "dg": -2,
-   "gf": 24,
-   "form": "PEGPP",
    "mv": -2
   },
   {
@@ -1785,14 +1838,14 @@
    "pid": "331812"
   },
   {
-   "player": "Israel Suero",
-   "team": "Castellón",
+   "player": "Antonio Cordero",
+   "team": "Cádiz",
    "goals": 7,
-   "assists": 2,
-   "pj": 13,
-   "shots": 23,
-   "mpg": 122,
-   "pid": "278015"
+   "assists": 5,
+   "pj": 18,
+   "shots": 42,
+   "mpg": 197,
+   "pid": "375875"
   }
  ],
  "assisters": [
@@ -1815,7 +1868,7 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-12T17:56:37.786223+01:00",
+ "updated": "2026-12-12T18:50:05.871721+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1836,15 +1889,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 189,
-  "goles": 510,
+  "partidos": 190,
+  "goles": 514,
   "local": 88,
-  "empates": 46,
+  "empates": 47,
   "fuera": 55,
   "cero": 109,
   "goleadas": 23,
   "remontadas": 26,
   "descuento": 31,
-  "con_minuto": 172
+  "con_minuto": 174
  }
 }

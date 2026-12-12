@@ -3571,21 +3571,30 @@
     "n": 1,
     "local": "Levante",
     "visitante": "Alavés",
-    "goles": null,
-    "final": false
+    "goles": [
+     3,
+     3
+    ],
+    "final": true
    },
    {
     "n": 2,
     "local": "Villarreal",
     "visitante": "Rayo Vallecano",
-    "goles": null,
-    "final": false
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
    },
    {
     "n": 3,
     "local": "Málaga",
     "visitante": "Barcelona",
-    "goles": null,
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
@@ -3641,8 +3650,11 @@
     "n": 11,
     "local": "Valencia Femenino",
     "visitante": "Barcelona Femenino",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     2
+    ],
+    "final": true
    },
    {
     "n": 12,
