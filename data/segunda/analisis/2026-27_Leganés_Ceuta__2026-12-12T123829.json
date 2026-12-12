@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\nEl Leganés tendrá algo más de balón, cerca del 52 %, en un partido abierto por lo mucho que conceden los dos. Al Leganés le rematan casi 17 veces por partido y el Ceuta llegará y sacará córners, aunque es colista y ha ganado un solo partido. Si marca primero el Leganés, tendrá mucho ganado; si se adelanta el Ceuta, el Leganés empata o remonta más de la mitad de las veces.\n\n## La actualidad\nEl Leganés llega 16.º, con 19 puntos y tres por encima del descenso. Viene de perder 2-0 en el campo de la Real Sociedad B y lleva dos jornadas sin marcar. Morata, que se retiró en Zubieta con molestias, es titular junto a Álex Millán. Marvel, expulsado en aquel partido, no está en la convocatoria y Franquesa entra en el once. Dani Rodríguez y Unax del Cura empiezan en el banquillo.\n\nEl Ceuta es colista con 6 puntos y lleva diez jornadas sin ganar, aunque el 0-0 ante el Albacete fue su primer partido de Liga sin encajar. Fuera de casa ha sumado un empate y siete derrotas. Sigue sin Jordi Escobar, operado de la rodilla, y Kialy Koné empieza en el banquillo. Arriba juegan Sevikyan, Anuar y Omar Sadik.\n\n## Dónde se decide\n- **Lo que concede el Leganés.** Le rematan casi 17 veces por partido, muy por encima de lo habitual en la categoría. El Ceuta ronda los 14 tiros, aunque sin Escobar se quedó en ocho en Granada y en siete ante el Albacete.\n- **La defensa del Ceuta lejos de su campo.** Ha encajado dos goles o más en siete de sus ocho salidas de Liga. El Leganés tiene a Morata y a Millán arriba para aprovecharlo.\n- **Los córners del Ceuta.** Saca más de seis por partido y concede poco más de tres. Es uno de los pocos apartados en los que parte por delante.\n\n## Cómo puede ir\n- **Si marca primero el Leganés**, que es lo más probable, gana siete de cada diez veces, aunque con ventaja suele echarse atrás.\n- **Si marca primero el Ceuta**, el Leganés empata o remonta más de la mitad de las veces.\n- El modelo da un 51 % al Leganés, un 24 % al empate y un 25 % al Ceuta. Más de la mitad de las veces el primer gol llega antes del minuto 30.\n\n## Dónde puede fallar\n- **Morata.** Vuelve tras retirarse con molestias en el isquiotibial. Si no aguanta, el Leganés pierde a su delantero de referencia.\n- **El Ceuta de la última jornada.** Dejó su puerta a cero ante el Albacete. Si resiste otra vez, el Leganés, con dos jornadas sin gol, puede atascarse.\n- **El balón parado.** Los córners son la mejor vía del Ceuta para encontrar un gol.",
+  "tesis": [
+    {
+      "texto": "El Leganés tendrá al menos el 47 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 47,
+      "confianza": 0.79,
+      "p_modelo": 0.812
+    },
+    {
+      "texto": "El Ceuta sacará al menos 3 córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8766
+    },
+    {
+      "texto": "El Leganés rematará al menos 10 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.77,
+      "p_modelo": 0.8081
+    },
+    {
+      "texto": "El Ceuta rematará al menos 10 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.77,
+      "p_modelo": 0.7828
+    },
+    {
+      "texto": "El Leganés marcará",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": 0.8172
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.77,
+      "p_modelo": 0.7708
+    }
+  ],
+  "revision": "1611544fdf2e81b5963408da1ae104891cb4a4534fd6980fdfc24ca43491928e",
+  "match_id": "2026-27_Leganés_Ceuta",
+  "created_at": "2026-12-12T12:38:29.491016+00:00",
+  "sha256": "5915f1aef4d05880f1ca73aa394a051ee8d0a7218c326dcd98ea7bf80a9dc98b"
+}

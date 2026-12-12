@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Leganés tendrá algo más de balón, cerca del 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: posesión esperada de Leganés ~52 %"
+    },
+    {
+      "texto": "en un partido abierto por lo mucho que conceden los dos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Al Leganés le rematan casi 17 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede tiros 16,6 (Estilo) y 16,8 (Defensa organizada)"
+    },
+    {
+      "texto": "El Ceuta es colista y ha ganado un solo partido",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 22.º; calculada 1G 3E 13P en Liga (la única victoria, 3-1 a la Real Sociedad B en la J7). Nota: en Copa ganó además 2-1 al Poblense; en contexto de Liga es correcto, «un solo partido de Liga» sería más preciso"
+    },
+    {
+      "texto": "Si marca primero el Leganés, tendrá mucho ganado; si se adelanta el Ceuta, el Leganés empata o remonta más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 7 de cada 10 si marca primero; empata o remonta en el 55 % si marca primero el Ceuta"
+    },
+    {
+      "texto": "El Leganés llega 16.º, con 19 puntos y tres por encima del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 16.º, 19 pts; 19.º Real Sociedad B 16 pts (diferencia 3); dossier puntos_sobre_descenso 3"
+    },
+    {
+      "texto": "Viene de perder 2-0 en el campo de la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 fuera ante Real Sociedad B 0-2 P"
+    },
+    {
+      "texto": "lleva dos jornadas sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Liga 27/11 0-0 Sabadell y 05/12 0-2 Real Sociedad B; el 20/11 marcó 3 en Andorra (el 4-5 de Copa no es jornada de Liga)"
+    },
+    {
+      "texto": "Morata, que se retiró en Zubieta con molestias, es titular junto a Álex Millán",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: Morata y Álex Millán en el once; Mundo Deportivo 06/12 «Morata, pendiente de su isquio tras retirarse en Zubieta»; ESPN: Morata titular con 20 minutos el 05/12"
+    },
+    {
+      "texto": "Marvel, expulsado en aquel partido, no está en la convocatoria",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Estadística ESPN del Real Sociedad B-Leganés 05/12: Marvel, 1 roja (89 min); lista oficial: no está en once ni banquillo"
+    },
+    {
+      "texto": "Franquesa entra en el once",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: Enric Franquesa titular (LB)"
+    },
+    {
+      "texto": "Dani Rodríguez y Unax del Cura empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: ambos en el banquillo"
+    },
+    {
+      "texto": "El Ceuta es colista con 6 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 22.º, 6 pts en 17"
+    },
+    {
+      "texto": "lleva diez jornadas sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Resultados de Liga (base de datos ESPN del proyecto): última victoria J7, 26/09, 3-1 a la Real Sociedad B; J8-J17 sin ganar (2E 8P) = 10 jornadas"
+    },
+    {
+      "texto": "el 0-0 ante el Albacete fue su primer partido de Liga sin encajar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Resultados de Liga: encajó en las 16 jornadas anteriores; AS 06/12: «valora la primera portería a cero de la temporada»"
+    },
+    {
+      "texto": "Fuera de casa ha sumado un empate y siete derrotas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "8 salidas de Liga: Andorra 5-1, Mallorca 3-0, Burgos 3-1, Castellón 1-1, Cádiz 3-1, Córdoba 3-0, Tenerife 2-0, Granada 3-1; calculada: 1 punto fuera"
+    },
+    {
+      "texto": "Sigue sin Jordi Escobar, operado de la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (Infobae 28/11: operado con éxito de la rotura de ligamento de la rodilla); no está en la lista oficial"
+    },
+    {
+      "texto": "Kialy Koné empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial ESPN: Kialy Kone en el banquillo"
+    },
+    {
+      "texto": "Arriba juegan Sevikyan, Anuar y Omar Sadik",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN (summary 401883089, 4-2-3-1): Sadik F, Anuar AM-L, Sevikyan AM-R"
+    },
+    {
+      "texto": "Le rematan casi 17 veces por partido, muy por encima de lo habitual en la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 16,6-16,8 tiros concedidos, percentil «muy alto»"
+    },
+    {
+      "texto": "El Ceuta ronda los 14 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,2 tiros por partido en los últimos partidos (14,8 en la temporada)"
+    },
+    {
+      "texto": "sin Escobar se quedó en ocho en Granada y en siete ante el Albacete",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN: Granada-Ceuta 29/11, 8 tiros del Ceuta; Ceuta-Albacete 06/12, 7 tiros; Escobar jugó su último partido el 23/11 (42 min ante el Almería) y se operó el 28/11"
+    },
+    {
+      "texto": "Ha encajado dos goles o más en siete de sus ocho salidas de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Salidas: 5, 3, 3, 1 (Castellón), 3, 3, 2, 3 goles encajados: 7 de 8"
+    },
+    {
+      "texto": "El Leganés tiene a Morata y a Millán arriba",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Alineación ESPN: Morata CF-L y Álex Millán CF-R"
+    },
+    {
+      "texto": "Saca más de seis córners por partido y concede poco más de tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 6,3, concede 3,2 (temporada: 6,29 y 3,18)"
+    },
+    {
+      "texto": "Es uno de los pocos apartados en los que parte por delante",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si marca primero el Leganés, que es lo más probable, gana siete de cada diez veces, aunque con ventaja suele echarse atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: marca primero el Leganés 61 % (Ceuta 34 %); gana 7 de cada 10; por delante genera un 29 % menos de peligro"
+    },
+    {
+      "texto": "El modelo da un 51 % al Leganés, un 24 % al empate y un 25 % al Ceuta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 final 51/24/25 (Probabilidades del modelo: resultado 1 51 %, X 24 %, 2 25 %)"
+    },
+    {
+      "texto": "Más de la mitad de las veces el primer gol llega antes del minuto 30",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: antes del minuto 30 en el 56 % de las simulaciones"
+    },
+    {
+      "texto": "Morata vuelve tras retirarse con molestias en el isquiotibial",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 «pendiente de su isquio tras retirarse en Zubieta»; lista oficial: titular"
+    },
+    {
+      "texto": "Si no aguanta, el Leganés pierde a su delantero de referencia",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Dejó su puerta a cero ante el Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 en casa ante Albacete 0-0"
+    },
+    {
+      "texto": "el Leganés, con dos jornadas sin gol",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 27/11 0-0 y 05/12 0-2 en Liga"
+    },
+    {
+      "texto": "Los córners son la mejor vía del Ceuta para encontrar un gol",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (no hay narración para medir goles a balón parado)"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión, córners, tiros, goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; los datos en que se apoyan (posesión ~52 %, córners 5,4, tiros 13,2/13,0, goles) salen del dossier"
+    }
+  ],
+  "resumen": "35 afirmaciones revisadas (30 de hecho, todas ok; 5 opiniones o tesis): no hay nada falso ni sin fuente; solo como precisión opcional, «ha ganado un solo partido» es de Liga (en Copa ganó al Poblense).",
+  "match_id": "2026-27_Leganés_Ceuta",
+  "clase": "previa",
+  "huella": "1611544fdf2e81b5963408da1ae104891cb4a4534fd6980fdfc24ca43491928e",
+  "hecha": "2026-12-12T12:38:10.294512+00:00"
+}
