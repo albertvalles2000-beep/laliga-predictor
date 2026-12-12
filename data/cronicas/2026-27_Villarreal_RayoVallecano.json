@@ -1,0 +1,15 @@
+{
+  "cronica": "**Previsión:** Dábamos un 58 % al Villarreal, un 22 % al empate y un 20 % al Rayo. La previa esperaba un Villarreal con algo más de balón, en torno al 55 %, muchos córners y tiros de mucho valor, y un Rayo con menos de tres días de descanso tras el 0-5 del miércoles que buscara el tiro lejano, la contra y el balón parado.\n\n**Resultado:** El Villarreal ganó 2-0 al Rayo en La Cerámica con goles de Pépé en el 18' y de Pape Gueye, suplente de inicio, en el 90+1 con un disparo desde fuera del área. El Rayo se quedó con diez en el 81' por la segunda amarilla a Pedro Díaz. El Villarreal tuvo el 66 % del balón y remató 23 veces, 7 a puerta, por 13 del Rayo, 2 a puerta; sacó 9 córners por 5 del Rayo.\n\n**Comparación:** Se cumplió lo esencial de la lectura: el Villarreal tuvo el balón, incluso más de lo esperado, y jugó en campo del Rayo, con 23 remates, tres de ellos de cabeza y cuatro a balón parado, y 9 córners. Marcó primero, en el 18', y el partido fue el que la previa describía para ese caso: el Villarreal lo controló y el Rayo solo tiró dos veces a puerta. La diferencia estuvo en la cifra: con 23 remates por unos 17 previstos, el Villarreal no cerró el partido hasta el añadido. Las rotaciones que la previa señalaba como riesgo no pesaron: Pape Gueye entró desde el banquillo y marcó el segundo.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Villarreal tuvo el balón (66 %) y remató mucho más que el Rayo (23 por 13)",
+    "El Villarreal sacó 9 córners y remató de cabeza y a balón parado",
+    "El Rayo tuvo al menos un tiro a balón parado",
+    "El Villarreal marcó"
+  ],
+  "fallamos": [],
+  "revision": "878f79117b688cd69dc070451beddbfe52973930e46ac8bc027c65298b8cc3ac",
+  "match_id": "2026-27_Villarreal_RayoVallecano",
+  "created_at": "2026-12-12T17:37:01.348693+00:00",
+  "sha256": "bd863b2d78e2fa9e769a305424229c07da28ca6ea0935c4725c85d83d1869cbc"
+}
