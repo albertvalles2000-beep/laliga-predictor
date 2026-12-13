@@ -38,7 +38,10 @@ previsión de un partido que ya ha empezado.
    de ESPN con sus bajas, predicción, mercados, combinadas, dossier y panel de esa liga).
    - Si el once oficial aún no está, espera 5 minutos y repite, como mucho hasta 25 minutos antes del inicio. Si a
      esa hora sigue sin salir, deja el partido como estaba y dilo en la respuesta.
-   - **API-Football** (aprobado el 13/12/2026; `futbol/apifootball.py`): el prepartido la llama solo antes de predecir.
+   - **API-Football** (aprobado el 13/12/2026; `futbol/apifootball.py`). **Ahora apagada** (`ACTIVA = False`): su plan
+     gratis suspende las cuentas que llaman desde un proxy compartido como el de este entorno; se enciende cuando la web
+     tenga servidor con IP dedicada. Hasta entonces, árbitro y bajas a mano como siempre. Encendida, el prepartido la
+     llama solo antes de predecir.
      Apunta el **árbitro** designado si no hay uno puesto, baja las **cuotas reales** del partido
      (`cuotas_api.json` de la liga; Bet365 o la mediana de las casas; en la web no se nombra casa) y, en Primera,
      saca un **aviso de bajas** que da la API y no están en `bajas.json`. Esas bajas **no se apuntan solas**: se

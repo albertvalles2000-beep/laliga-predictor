@@ -164,3 +164,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   cortas ya no repiten la lista de goleadores debajo: van en la cabecera con su minuto.
 - Barra de resultados de la Portada (13/12/2026, aprobado): cada resultado lleva una etiqueta pequeña con su liga (Primera,
   Segunda, Liga F) para no mezclar los partidos de Liga F con los de los chicos.
+- Fuentes de datos (13/12/2026): API-Football está conectada pero **apagada** hasta tener la web en un servidor con IP
+  dedicada (su plan gratis suspende las cuentas que llaman desde un proxy compartido como el de este entorno; el usuario
+  prefirió esperar a pagar el Pro). PitchAPI no mejora las predicciones (E7, sección 6 del manual) pero sirve como fuente
+  legal y barata para la web. Opta y Sportradar, solo cuando la web facture. BSD, de momento no. Informes en `docs/fuentes/`.

@@ -27,6 +27,10 @@ import requests
 
 from . import config
 
+# Apagada el 13/12/2026: API-Football suspende las cuentas gratis que llaman desde un proxy de salida compartido (como
+# este entorno en la nube). Se enciende cuando la web tenga servidor propio con IP dedicada (entonces se levanta sola la
+# suspensión, según su soporte). Decisión del usuario: esperar a la web en vez de pagar ahora.
+ACTIVA = False
 BASE = "https://v3.football.api-sports.io"
 DIR = config.ROOT / "data" / "apifootball"          # contador y caché, comunes a las dos ligas
 USO = DIR / "uso.json"
@@ -337,6 +341,8 @@ def avisar_bajas(casados: dict, partidos: pd.DataFrame) -> list[str]:
 def actualizar(partido: str | None = None, horas: float = 3.0, cuotas: bool = True) -> None:
     """Árbitro, cuotas y aviso de bajas de los partidos que empiezan en las próximas `horas` (o del pedido).
     Nunca rompe el prepartido: cualquier fallo se cuenta y se sigue sin la API."""
+    if not ACTIVA:
+        return
     try:
         from . import db, recap
         m = db.load_matches()
