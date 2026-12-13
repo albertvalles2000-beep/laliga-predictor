@@ -103,7 +103,7 @@ def _fondo_oscuro(c: str, alt: str) -> str:
 
 def build() -> str:
     from .report import CSS, _day_label, league_switch, stadium_svg, slug, RELDATE_JS, appbar_html, site_footer, es_decimals
-    from .report_quiniela import _q_jornadas
+    from .report_quiniela import _q_jornadas, jornada_actual
     now = pd.Timestamp.now(tz=TZ)
     P1 = _load(config.ROOT / "data" / "portada.json") or {}
     P2 = _load(config.ROOT / "data" / "segunda" / "portada.json") or {}
@@ -169,7 +169,9 @@ def build() -> str:
 
     def card_up(x):
         k = x["ko"]
-        when = (f"<span class='dl'>{e(_day_label(k).split(' de ')[0])}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
+        _lejos = (pd.Timestamp(k).tz_localize(None).normalize() - pd.Timestamp.today().normalize()).days > 6 if k is not None else False
+        _dia = _day_label(k) if _lejos else _day_label(k).split(' de ')[0]      # «Domingo 10» a un mes vista confunde
+        when = (f"<span class='dl'>{e(_dia)}</span>" + (f" · {k:%H:%M}" if k.hour or k.minute else ""))
         p = x.get("p")
         fav = int(np.argmax(p)) if p else -1
         q3 = _pct3(p) if p else None      # los tres suman 100
@@ -232,7 +234,7 @@ def build() -> str:
     try:
         JQ = _q_jornadas()
         if JQ:
-            j = JQ[-1]
+            j = jornada_actual(JQ)
             cells, jug = "", 0
             for r in j["filas"]:
                 if r["n"] == 15:

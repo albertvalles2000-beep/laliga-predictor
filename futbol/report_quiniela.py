@@ -163,7 +163,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
                      "link": f"{url}#{slug(r['match_id'])}" if url and r.get("match_id") else None})
     data = _json.dumps({"fecha": fecha, "rows": rows, "pleno_real": A.get("pleno_real")}, ensure_ascii=False).replace("<", "\\u003c")
     return f"""<div class="panel" id="q-form">
-<p class="note">Toca 1, X o 2 en cada partido (dos o tres signos = doble o triple). Bajo cada botón, la probabilidad del análisis. El análisis se actualiza al momento; «Guardar» la deja registrada para revisarla tras la jornada.</p>
+<p class="note">Toca 1, X o 2 en cada partido; con dos o tres signos marcas un doble o un triple. Bajo cada botón va su probabilidad. Las cuentas cambian al momento y «Guardar» deja tu quiniela registrada para repasarla tras la jornada.</p>
 <div class="tbl-wrap"><table class="qform"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th>Real</th></tr></thead><tbody></tbody></table></div>
 <p class="q-pleno an-p"></p>
 <div class="gen-ctl"><button type="button" class="q-save">Guardar mi quiniela</button><span class="q-msg cb-msg" aria-live="polite"></span></div>
@@ -345,6 +345,16 @@ def _q_jornadas() -> list[dict]:
     def live(home, away, d):
         g = RR[(RR.home == home) & (RR.away == away) & ((RR.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=4))]
         return [int(g.iloc[0].fthg), int(g.iloc[0].ftag)] if len(g) else None
+
+    def aplazado(home, away, d):
+        """Partido de liga aplazado que se jugó más tarde (el mismo cruce solo se da una vez por temporada)."""
+        g = RR[(RR.home == home) & (RR.away == away) & (RR.date > pd.Timestamp(d)) & (RR.date <= pd.Timestamp(d) + pd.Timedelta(days=150))]
+        return [int(g.iloc[0].fthg), int(g.iloc[0].ftag)] if len(g) else None
+
+    def pendiente(home, away, d):
+        g = ALL[(ALL.home == home) & (ALL.away == away) & ALL.fthg.isna() & (ALL.date > pd.Timestamp(d) + pd.Timedelta(days=1))
+                & (ALL.date <= pd.Timestamp(d) + pd.Timedelta(days=150))]
+        return len(g) > 0
     near = lambda d, pool: next((k for k in sorted(pool) if 0 <= (pd.Timestamp(d) - pd.Timestamp(k)).days <= 4), None)
     out = []
     dates = sorted(set(off) | set(k for k in boards if not near(k, off) and not any(0 <= (pd.Timestamp(o) - pd.Timestamp(k)).days <= 4 for o in off)))
@@ -367,9 +377,12 @@ def _q_jornadas() -> list[dict]:
         src = j["partidos"] if j else [{"n": r["n"], "local": r["local"], "visitante": r["visitante"], "goles": None, "final": False} for r in B["partidos"]]
         for x in src:
             br = next((r for r in (B or {}).get("partidos", []) if r["local"] == x["local"] and r["visitante"] == x["visitante"]), None)
-            pr = (br or {}).get("p")
-            if not pr and not sin_previa:
-                pr = find(x["local"], x["visitante"], d)
+            if br is None and B and bk == d:     # la lista oficial a veces cambia la forma de un nombre: mismo número, mismo partido
+                br = next((r for r in B.get("partidos", []) if r.get("n") == x.get("n")), None)
+            # el signo es el del tablero (lo que propusimos); la probabilidad, la última de antes del inicio, la misma que la ficha
+            pr = find(x["local"], x["visitante"], d) if not sin_previa else None
+            if not pr:
+                pr = (br or {}).get("p")
             if not pr and not sin_previa and x["n"] <= 15:   # Copa u otro partido fuera de la Liga
                 try:
                     pr = quiniela.copa_prob(x["local"], x["visitante"], d, quiniela.noche_europea(src))["p"]
@@ -383,8 +396,12 @@ def _q_jornadas() -> list[dict]:
             de_bd = False
             if not x.get("final"):
                 gb = live(x["local"], x["visitante"], d)   # resultado final ya cargado en nuestra base (LaLiga)
+                if not gb:
+                    gb = aplazado(x["local"], x["visitante"], d)
                 if gb:
                     x, g, de_bd = {**x, "goles": gb}, gb, True
+                elif pendiente(x["local"], x["visitante"], d):
+                    x, g = {**x, "goles": None}, None   # aplazado y aún sin jugar: no hay resultado
             real = None if not g or g[0] is None else ("1" if g[0] > g[1] else ("X" if g[0] == g[1] else "2"))
             # la fuente oficial a veces deja «final» sin marcar: con marcador y la jornada de hace 3 días o más, está terminado
             # (o, si sabemos la hora, pasadas tres horas del inicio; sin hora, Copa o Europa, a los dos días)
@@ -552,6 +569,17 @@ _Q_ICON = ('<svg class="qs-i" viewBox="0 0 22 26" aria-hidden="true"><g fill="no
 Q_SEAL = f"<span class='qseal'>{_Q_ICON}<span><b>Quiniela</b><small>del Laboratorio</small></span></span>"
 
 
+def jornada_actual(JJ: list[dict]) -> dict:
+    """La jornada que se está jugando: la primera reciente con algún partido sin terminar (la de hoy antes que la
+    del miércoles siguiente). Si todas están terminadas, la última."""
+    hoy = pd.Timestamp.today().normalize()
+    for j in JJ:
+        if pd.Timestamp(j["fecha"]) >= hoy - pd.Timedelta(days=4) and any(
+                not r.get("final") for r in j["filas"] if r["n"] <= 15):
+            return j
+    return JJ[-1]
+
+
 def jornadas_q_html() -> str:
     """Cada jornada como el boleto oficial: 15 partidos, el resultado y el signo marcado en rojo según se
     juegan; si subiste tu quiniela, tu columna al lado."""
@@ -560,7 +588,7 @@ def jornadas_q_html() -> str:
     JJ = _q_jornadas()
     if not JJ:
         return "<p class='note'>Aún no hay jornadas de quiniela cargadas.</p>"
-    default = JJ[-1]["fecha"]
+    default = jornada_actual(JJ)["fecha"]
     opts = "".join(f"<option value='{j['fecha']}'{' selected' if j['fecha'] == default else ''}>{e(_day_label(pd.Timestamp(j['fecha'])))}</option>" for j in reversed(JJ))
     pl_sign = lambda v: "M" if v >= 3 else str(v)
     blocks = []
@@ -626,7 +654,7 @@ def jornadas_q_html() -> str:
                       + "".join(f"<div><b data-u='{u}'>–</b><span>{l}</span></div>" for u, l in (("d", "días"), ("h", "horas"), ("m", "min"), ("s", "seg")))
                       + "</div></div>")
         R_ = j.get("resumen")
-        con_pron = any(r.get("signo") and r.get("p") for r in j["filas"] if r["n"] <= 14)
+        con_pron = sum(1 for r in j["filas"] if r["n"] <= 14 and r.get("signo") and r.get("p")) >= 14   # con 2 de 14 no hay resumen
         if R_ and R_.get("esperados") is not None and con_pron:   # sin signos (jornada de partidos europeos) no hay resumen
             doce = (R_.get("al_menos") or {}).get(12) or (R_.get("al_menos") or {}).get("12")
             resumen_html = (f"<div class='tk-pr' data-pr='1'><b>Nuestro pronóstico</b> · {R_['dobles']} dobles ({R_['apuestas']} apuestas) · "
@@ -686,8 +714,13 @@ def build() -> str:
     mine = ""
     if cur and pd.Timestamp(cur["fecha"]) >= pd.Timestamp.today().normalize() - pd.Timedelta(days=1):
         B, A, T = cur["tablero"], cur["analisis"], cur["ticket"]
+        # sin probabilidad de los 14 partidos (jornada con ligas que no seguimos) no hay probabilidad de acertar los 14
+        n_p = sum(1 for r in B.get("partidos", []) if r.get("n", 99) <= 14 and r.get("p"))
+        reparto = (plan_html(B) if n_p >= 14 else
+                   f"<p class='note'>Solo tenemos probabilidades de {n_p} de los 14 partidos: los demás son de ligas que no "
+                   f"seguimos. Sin ellas no se puede calcular dónde rinden más los dobles; marca tus signos abajo.</p>")
         mine = (f"<section id='reparto' class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
-                f"mira en qué partidos ponerlos.</p></div>{plan_html(B)}</section>"
+                f"mira en qué partidos ponerlos.</p></div>{reparto}</section>"
                 f"<section class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
             f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")

@@ -312,9 +312,24 @@ def build() -> str:
         ks = [1 + int((((season.home == tm) | (season.away == tm)) & (season.date < x.date)).sum())
               for x in g.itertuples() for tm in (x.home, x.away)]
         return Counter(ks).most_common(1)[0][0] if ks else None
+    nxt0, lst0 = nxt, lst      # las fichas se hacen de todos (la Portada enlaza a ellas)
+    def jm(x):
+        return max(1 + int((((season.home == tm) | (season.away == tm)) & (season.date < x.date)).sum()) for tm in (x.home, x.away))
+    # un equipo juega una vez por jornada: el segundo partido de un equipo en la lista es un aplazado y no va en esta jornada
+    if len(nxt):
+        vistos, keep = set(), []
+        for x in nxt.sort_values("date").itertuples():
+            keep.append(not ({x.home, x.away} & vistos))
+            vistos |= {x.home, x.away}
+        nxt = nxt.sort_values("date")[keep]
+    # «Última»: solo la jornada más reciente (los partidos del sábado de la jornada 14 no van bajo «jornada 13»)
+    if len(lst):
+        _j = [jm(x) for x in lst.itertuples()]
+        lst = lst[[k == max(_j) for k in _j]]
     jn_nxt, jn_lst = num_jornada(nxt), num_jornada(lst)
+    misma = bool(jn_nxt and jn_nxt == jn_lst)
 
-    fichas = "".join(ficha(x, False) for x in nxt.itertuples()) + "".join(ficha(x, True) for x in lst.itertuples())
+    fichas = "".join(ficha(x, False) for x in nxt0.itertuples()) + "".join(ficha(x, True) for x in lst0.itertuples())
     cif = []
     if st:
         top_ = min(st, key=lambda x: int(next((q["displayValue"] for q in x["stats"] if q["name"] == "rank"), 99)))
@@ -356,8 +371,8 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 <div class="wrap"><div id="inicio"><div class="view">
 {st_html}
 <div class="jgrid"><div class="jmain">
-  {(f'<div class="sub-h"><h2>{f"Próxima: jornada {jn_nxt}" if jn_nxt else "Próxima jornada"}</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
-  {(f'<div class="sub-h"><h2>{f"Última: jornada {jn_lst}" if jn_lst else "Última jornada"}</h2></div>' + rows(lst, True)) if len(lst) else ''}
+  {(f'<div class="sub-h"><h2>{(f"Jornada {jn_nxt}: por jugar" if misma else f"Próxima: jornada {jn_nxt}") if jn_nxt else "Próxima jornada"}</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
+  {(f'<div class="sub-h"><h2>{(f"Jornada {jn_lst}: ya jugados" if misma else f"Última: jornada {jn_lst}") if jn_lst else "Última jornada"}</h2></div>' + rows(lst, True)) if len(lst) else ''}
   <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa. Datos: ESPN.</p>
 </div>
 <aside class="jside"><div class="box stand" id="clasificacion"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>

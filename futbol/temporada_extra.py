@@ -512,7 +512,7 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
     resto = "".join(f"<div><span class='n'>{i}</span>{_cr(x.team, 22, True)}<span class='nm'>{_jug(pid, x.player)}</span><em>{_coma(x.pct)} %</em></div>"
                     for i, (pid, x) in enumerate(list(A.iloc[1:5].iterrows()), 2))
     return (f"<div class='tx-muro'>{top}<div class='tx-muro-list'>{resto}</div>"
-            f"<p class='tx-nota'>Porteros con 450 minutos o más, ordenados por el porcentaje de paradas: paradas entre paradas más goles encajados. "
+            f"<p class='tx-nota'>Porteros con 450 minutos o más, ordenados por el porcentaje de tiros a puerta que paran. "
             f"Porterías a cero, en partidos que jugó enteros.</p></div>")
 
 
@@ -543,7 +543,7 @@ def rematadores_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> s
            f"<div><h4>Muchos tiros, poco premio</h4><div class='tx-two-list'>{''.join(fila(i, x) for i, x in seco.iterrows())}</div></div>")
     return f"""<section class="panel st-sec" id="est-rematadores"><h2>Los rematadores</h2>
 <details class="tx-fold"><summary><span class="tx-ver">Ver los rematadores</span><span class="tx-ocu">Ocultar los rematadores</span></summary>
-<div class="tx-fold-b"><p class="note">Quién convierte más de lo que tira y quién tira mucho sin premio, entre los {len(A)} jugadores con 15 tiros o más.</p>
+<div class="tx-fold-b"><p class="note">Quién aprovecha mejor sus tiros y quién tira mucho sin premio, entre los {len(A)} jugadores con 15 tiros o más.</p>
 <div class="tx-two">{dos}</div></div></details></section>"""
 
 

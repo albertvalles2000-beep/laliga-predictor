@@ -438,7 +438,7 @@ def _unos(v) -> str:
 P_CRUCE = 0.60
 
 # canal: (qué debería hacer, nombre, por dónde hace daño, cómo lo suele hacer)
-VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cabeza", "el juego aéreo", "Remata {x} veces por partido"),
+VERBO = {"tiros_cabeza": ("rematar de cabeza más de lo normal", "remates de cabeza", "el juego aéreo", "Remata de cabeza {x} veces por partido"),
          "tiros_contra": ("encontrar más contragolpes de lo normal", "tiros al contragolpe", "la contra", "Tira {x} veces por partido a la contra"),
          "tiros_abp": ("tirar más a balón parado de lo normal", "tiros a balón parado", "el balón parado", "Tira {x} veces por partido a balón parado"),
          "corners": ("forzar más córners de lo normal", "córners", "el balón parado", "Saca {x} por partido")}
@@ -581,7 +581,7 @@ def guion(A: dict, B: dict, na: str, nb: str, lam: tuple | None, lm: dict | None
                 if fx["gan"] < 0.8:
                     txt += f" Por delante, {N.el(nx)} suele echarse atrás y genera un {pct_(1 - fx['gan'])} menos de peligro."
                 if fy["per"] > 1.12:
-                    txt += f" {N.el(ny, True)} aprieta cuando pierde: un {pct_(fy['per'] - 1)} más de peligro."
+                    txt += f" {N.el(ny, True)} aprieta cuando pierde y genera un {pct_(fy['per'] - 1)} más de peligro."
                 esc.append({"k": f"Marca primero {N.el(nx)}", "p": S[f"primero_{k}"], "texto": txt, "cond": c, "lado": k})
             a30, s2 = S["primer_gol_antes_30"], S["primer_gol_2a_parte"]
             # «primer gol suele llegar pronto» y «primer gol puede tardar» los lee hechos._guion: no se cambian
@@ -611,7 +611,7 @@ def resumen(L: dict) -> list[str]:
         elif pd_ >= 53:
             out.append(f"{N.el(dueno, True)} llevará algo más la iniciativa ({pd_:.0f} % de posesión esperada).")
         else:
-            out.append("Balón repartido, sin un dueño claro.")
+            out.append("El balón estará repartido, sin un dueño claro.")
     eh, ea = E.get(h) or {}, E.get(a) or {}
     xh, xa, th, ta = eh.get("xg"), ea.get("xg"), eh.get("tiros"), ea.get("tiros")
     if all(v == v and v is not None for v in (th, ta)):
