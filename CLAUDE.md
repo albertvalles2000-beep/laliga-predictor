@@ -162,3 +162,5 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   cabecera: una tarjeta 16:9 con la foto del estadio, el marcador con los escudos, el botón de reproducir ámbar y
   «Vídeo oficial» o «Búsqueda en el canal oficial» con el canal; en «Cómo fue», junto al texto en ordenador. Las fichas
   cortas ya no repiten la lista de goleadores debajo: van en la cabecera con su minuto.
+- Barra de resultados de la Portada (13/12/2026, aprobado): cada resultado lleva una etiqueta pequeña con su liga (Primera,
+  Segunda, Liga F) para no mezclar los partidos de Liga F con los de los chicos.
