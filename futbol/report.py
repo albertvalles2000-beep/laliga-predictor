@@ -1231,6 +1231,7 @@ ul.news.cond { columns: 2 320px; column-gap: 28px; } ul.news.cond li { break-ins
 .np-cb { height: 5px; background: #edf1f5; } .np-cb i { display: block; height: 100%; background: var(--navy); }
 .np-c.lv-lo .np-cb i { background: var(--bad); } .np-c.lv-md .np-cb i { background: var(--warn); } .np-c.lv-hi .np-cb i { background: var(--good); }
 .np-c small { font-size: 12px; color: var(--muted); }
+.np-tag { justify-self: start; font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--ambar, #f0b23e); color: var(--navy, #12263a); padding: 1px 6px; }
 /* Dinamismo: respuesta al toque, tarjetas que se elevan, transición al cambiar de vista */
 button, .pp-btn, .go-tab, .qb, .bx, .appbar a, .fnav button, .jnav button, .seg-tabs button, .legal summary, .vcard, .q-file {
   transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .18s ease; }
@@ -1514,6 +1515,8 @@ body { overflow-x: clip; }
 .vst-n div:first-child { border-left: 0; padding-left: 0; } .vst-n div:last-child { padding-right: 0; }
 .vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 3px; letter-spacing: .02em; }
 .vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 17ch; }
+.vst-n a.vst-a { color: #fff; font-weight: 700; border-radius: 3px; text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.vst-n a.vst-a:hover { background: rgba(255,255,255,.12); }
 .vst-w .vst-in { grid-template-areas: "k x" "t t" "n n"; } .vst-w .vst-n { justify-self: start; justify-content: flex-start; margin-top: 12px; row-gap: 10px; }
 .vst .jnav button, .vst .jnav select { height: 30px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); color: #fff; }
 .vst .jnav button:hover:not(:disabled) { background: rgba(255,255,255,.16); } .vst .jnav select option { color: #14202b; background: #fff; }
@@ -5583,36 +5586,77 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
         head = "Alguna sorpresa"
     else:
         head = "Jornada sin sobresaltos"
-    # sin recuentos nuestros en las páginas públicas (6/12/2026): ni «n de m» de aciertos ni cómo salieron las apuestas;
-    # el balance completo de cada jornada se sigue en Interno
-    lead = []
-    _el = nombres.el
-    _fav = lambda n: "favorita" if n.lower().startswith(("la ", "las ")) else "favorito"   # «la Real era favorita»
-    if held:
-        h2 = [_el(x) for x in held[:2]]
-        lead.append(f"{' y '.join(h2)} gan{'aron' if len(h2) > 1 else 'ó'} como {'favoritos' if len(h2) > 1 else _fav(h2[0])}")
-    if fell:
-        f2 = [_el(x) for x in fell]
-        lead.append(f"{', '.join(f2[:-1]) + ' y ' + f2[-1] if len(f2) > 1 else f2[0]} "
-                    f"{'eran favoritos y no ganaron' if len(f2) > 1 else f'era {_fav(f2[0])} y no ganó'}")
-    lead = "; ".join(lead)
-    lead = (lead[:1].upper() + lead[1:] + ". ") if lead else ""
+    # sin recuentos nuestros en las páginas públicas (6/12/2026); y la jornada se cuenta como el fútbol, sin compararla con
+    # lo que pensábamos: nada de «le dábamos un 12 %» ni «era favorito y no ganó» (13/12/2026, «parece que fallemos»)
     from . import crests
-    chips = []
+    _el, _ca = nombres.el, nombres.con_art
+    may = lambda s_: s_[:1].upper() + s_[1:]
+    tabla = _tabla_antes(md)
+    pos = lambda tm: tabla.get(tm)
+    num = lambda tm: f", {pos(tm)}.º," if pos(tm) else ""
+    historias = []      # (peso, frase, etiqueta, nivel, chip)
     for x in J.get("done", []):
         i = x.get("info") or {}
         p, sc = i.get("p"), i.get("score")
-        if not p or sc is None or not all(v == v for v in p):
+        if sc is None:
             continue
-        real = 0 if sc[0] > sc[1] else (1 if sc[0] == sc[1] else 2)
-        pr = float(p[real])
-        lvl = "hi" if pr >= .5 else ("md" if pr >= .3 else "lo")
-        chips.append((pr, f"<a class='np-c lv-{lvl}' href='#{i['sid']}'><span class='np-t'>{crests.img(i['home'], 20)}<b>{sc[0]}-{sc[1]}</b>{crests.img(i['away'], 20)}</span>"
-                          f"<span class='np-cb'><i style='width:{100 * pr:.0f}%'></i></span><small>le dábamos un {pct3(p)[real]}%</small></a>"))   # 13/12/2026: como la ficha (80 %, no 81 %)
-    chips_html = "".join(c for _, c in sorted(chips, key=lambda t: t[0]))
+        h, a_ = i["home"], i["away"]
+        g1, g2 = int(sc[0]), int(sc[1])
+        ok_p = bool(p) and all(v == v for v in p)
+        real = 0 if g1 > g2 else (1 if g1 == g2 else 2)
+        pr = float(p[real]) if ok_p else .5
+        k = int(np.argmax(p)) if ok_p else -1
+        fav = [h, None, a_][k] if k in (0, 2) else None
+        gan = h if g1 > g2 else (a_ if g2 > g1 else None)
+        per = (a_ if gan == h else h) if gan else None
+        marc = f"{g1}-{g2}"
+        if gan and fav and gan != fav and pr < .3 and not (pos(gan) and pos(per) and pos(gan) < pos(per)):   # el de abajo gana al de arriba
+            donde = f"gana en el campo {_ca(per, 'de')}" if gan == a_ else f"gana {_ca(per, 'a')}"
+            fr = f"{may(_el(gan))}{num(gan)} {donde}{num(per).rstrip(',')}"
+            historias.append((3 + (1 - pr), fr, "Sorpresa", "lo", f"{nombres.corto(gan)} da la campanada"))
+        elif gan is None and fav and float(p[k]) >= .5 and g1 + g2 < 5:   # solo un favorito claro «tropieza»; 3-3 es partidazo
+            fr = (f"{may(_el(fav))} se deja dos puntos en casa ante {_el(a_)}" if fav == h
+                  else f"{may(_el(fav))} no pasa del empate en el campo {_ca(h, 'de')}")
+            historias.append((2 + (1 - pr), fr, "Tropiezo", "md", f"{nombres.corto(fav)} se deja puntos"))
+        elif gan and abs(g1 - g2) >= 3:
+            fr = (f"{may(_el(gan))} golea {marc} en el campo {_ca(per, 'de')}" if gan == a_
+                  else f"{may(_el(gan))} golea {marc} {_ca(per, 'a')}")
+            historias.append((2.5, fr, "Goleada", "hi", f"{nombres.corto(gan)} golea"))
+        elif g1 + g2 >= 5:
+            fr = (f"{nombres.corto(h)} y {nombres.corto(a_)} empatan a {('dos', 'tres', 'cuatro', 'cinco')[min(g1, 5) - 2] if g1 >= 2 else g1}"
+                  if gan is None else f"{g1 + g2} goles entre {nombres.corto(h)} y {nombres.corto(a_)}")
+            historias.append((2.2, fr, "Partidazo", "md", f"{g1 + g2} goles"))
+        elif gan:
+            historias.append((1, "", "Gana " + nombres.corto(gan), "hi",
+                              "En casa" if gan == h else "A domicilio"))
+        else:
+            historias.append((0.8, "", "Empate", "md", "Reparto de puntos"))
+        historias[-1] = historias[-1] + ((f"<a class='np-c lv-{historias[-1][3]}' href='#{i['sid']}'><i class='np-tag'>{e(historias[-1][2])}</i>"
+                                          f"<span class='np-t'>{crests.img(h, 20)}<b>{marc}</b>{crests.img(a_, 20)}</span>"
+                                          f"<small>{e(historias[-1][4])}</small></a>"),)
+    frases = [x[1] for x in sorted(historias, key=lambda t_: -t_[0]) if x[1]][:3]
+    lead = ". ".join(frases) + ("." if frases else "")
+    chips_html = "".join(x[5] for x in sorted(historias, key=lambda t_: -t_[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
-            + (f"<h4 class='an-h'>Cuánto esperábamos cada resultado <span class='nd'>· de la sorpresa a lo previsto</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
+            + (f"<h4 class='an-h'>Los partidos <span class='nd'>· de lo más llamativo a lo más tranquilo</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
             + "</article>")
+
+
+def _tabla_antes(md) -> dict:
+    """Puesto de cada equipo en la clasificación antes de esa jornada (puntos, diferencia de goles y goles a favor)."""
+    try:
+        m = MATCHES_REF.get("m")
+        cur = m[m.played].season.max()
+        pl = m[m.played & (m.season == cur) & (pd.to_numeric(m.matchday, errors="coerce") < float(md))]
+        st = {}
+        for r in pl.itertuples():
+            for tm, gf, gc in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+                s_ = st.setdefault(tm, [0, 0, 0])
+                s_[0] += 3 if gf > gc else (1 if gf == gc else 0); s_[1] += int(gf) - int(gc); s_[2] += int(gf)
+        orden = sorted(st, key=lambda tm: (-st[tm][0], -st[tm][1], -st[tm][2], tm))
+        return {tm: n + 1 for n, tm in enumerate(orden)} if len(pl) else {}
+    except Exception:
+        return {}
 
 
 _PIDS: dict = {}
@@ -5659,7 +5703,17 @@ def _enlaza_nombres(t: str, equipos) -> str:
     full = {}
     for (tm, n), pid in _PIDS.items():
         if tm in eqs and n and pid:
-            full.setdefault(base(n), pid)
+            full.setdefault(base(n), f"#j/{pid}")
+    try:        # los entrenadores también se pulsan y abren su ficha (13/12/2026)
+        from .equipos import tslug as _ts
+        from . import entrenadores as _entr
+        _E = _entr.cargar()
+        for tm in eqs:
+            en_ = (_E.get(tm) or {}).get("entrenador")
+            if en_:
+                full.setdefault(base(_nombre_ent(en_)), f"#ent-{_ts(tm)}")
+    except Exception:
+        pass
     clubes = {base(x) for t_ in eqs for x in (t_, nombres.corto(t_), nombres.oficial(t_))}
     aps: dict = {}
     for n, pid in full.items():
@@ -5684,7 +5738,8 @@ def _enlaza_nombres(t: str, equipos) -> str:
             usados.add(pid); tramos.append((a, b, pid))
     out, i = "", 0
     for a, b, pid in tramos:
-        out += e(t[i:a]) + f"<a class='pl' href='#j/{pid}'>{e(t[a:b])}</a>"
+        out += e(t[i:a]) + (f"<a class='en-a' href='{pid}'>{e(t[a:b])}</a>" if pid.startswith("#ent-")
+                            else f"<a class='pl' href='{pid}'>{e(t[a:b])}</a>")
         i = b
     return out + e(t[i:])
 
@@ -7815,11 +7870,13 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     temp_n = f"{liga_n} · {matches[matches.played].season.max()}"
     c_j = []
     if LC.get("lider"):
-        c_j.append((f"{LC['lider'][1]}<small>pts</small>", f"{LC['lider'][0]}, líder"))
+        from .crests import tslug as _ts   # el líder se pulsa y abre su ficha, como el goleador (13/12/2026)
+        c_j.append((f"{LC['lider'][1]}<small>pts</small>", f"{LC['lider'][0]}, líder",
+                    f"<a class='vst-a' href='#{_ts(LC['lider'][0])}'>{e(nombres.corto(LC['lider'][0]))}</a>, líder"))
     if LC.get("pichichi"):
         _pi = LC["pichichi"]
         c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, máximo goleador",
-                    f"<a class='pl' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, máximo goleador" if len(_pi) > 2 else e(f"{_pi[0]}, máximo goleador")))
+                    f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, máximo goleador" if len(_pi) > 2 else e(f"{_pi[0]}, máximo goleador")))
     if LC.get("total"):
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
