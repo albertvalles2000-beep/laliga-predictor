@@ -195,6 +195,8 @@ CSS_PILDORA = """
   .pil a svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pil a.on { color: var(--navy, #12263a); background: var(--ambar, #f0b23e); }
   .pil-sp { display: block; height: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  /* el botón «volver arriba» va encima de la píldora, no debajo (13/12/2026) */
+  .lab-top { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .pil, .pil a { transition: none; } }
 """
