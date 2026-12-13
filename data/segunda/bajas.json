@@ -59,15 +59,6 @@
     "hasta": "2026-12-31"
   },
   {
-    "equipo": "Sporting Gijón",
-    "jugador": "Hugo Guillamón",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
-    "motivo": "Sancionado por la expulsión ante el Granada"
-  },
-  {
     "equipo": "Las Palmas",
     "jugador": "Jeremía Recoba",
     "pos": "DEL",
@@ -143,23 +134,5 @@
     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
     "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre",
     "hasta": "2026-12-28"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Sergio Álvarez",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-13",
-    "fuente": "https://as.com/futbol/sergio-alvarez-no-hara-de-anfitrion-ante-el-sporting-f202612-n/",
-    "motivo": "Molestia muscular en el tríceps sural de la pierna izquierda"
-  },
-  {
-    "equipo": "Eibar",
-    "jugador": "Peru Nolaskoain",
-    "pos": "DEF",
-    "importancia": "rotacion",
-    "desde": "2026-12-13",
-    "fuente": "https://as.com/futbol/sergio-alvarez-no-hara-de-anfitrion-ante-el-sporting-f202612-n/",
-    "motivo": "Sobrecarga"
   }
 ]
