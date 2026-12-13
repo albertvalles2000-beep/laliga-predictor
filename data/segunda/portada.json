@@ -1722,7 +1722,7 @@
    "dg": 2,
    "gf": 25,
    "form": "GPGPG",
-   "mv": 2
+   "mv": 0
   },
   {
    "team": "Córdoba",
@@ -1731,7 +1731,7 @@
    "dg": 8,
    "gf": 35,
    "form": "GEGGG",
-   "mv": 2
+   "mv": 0
   },
   {
    "team": "Mallorca",
@@ -1740,7 +1740,7 @@
    "dg": 8,
    "gf": 19,
    "form": "EEEGP",
-   "mv": 2
+   "mv": 1
   },
   {
    "team": "Eibar",
@@ -1749,7 +1749,7 @@
    "dg": 7,
    "gf": 26,
    "form": "EPGEP",
-   "mv": -3
+   "mv": -1
   },
   {
    "team": "Las Palmas",
@@ -1758,7 +1758,7 @@
    "dg": -1,
    "gf": 27,
    "form": "PGGPE",
-   "mv": -3
+   "mv": 0
   },
   {
    "team": "Real Oviedo",
@@ -1767,7 +1767,7 @@
    "dg": -1,
    "gf": 24,
    "form": "PPEPG",
-   "mv": 0
+   "mv": 2
   },
   {
    "team": "Sporting Gijón",
@@ -1776,7 +1776,7 @@
    "dg": -4,
    "gf": 16,
    "form": "PEPPE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Tenerife",
@@ -1785,7 +1785,7 @@
    "dg": -2,
    "gf": 20,
    "form": "GEPEG",
-   "mv": 1
+   "mv": 3
   },
   {
    "team": "Valladolid",
@@ -1794,7 +1794,7 @@
    "dg": 1,
    "gf": 26,
    "form": "GPEGP",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Sabadell",
@@ -1803,7 +1803,7 @@
    "dg": -1,
    "gf": 15,
    "form": "PEEEE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Eldense",
@@ -1812,7 +1812,7 @@
    "dg": -5,
    "gf": 19,
    "form": "PGPGE",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Leganés",
@@ -1839,7 +1839,7 @@
    "dg": -9,
    "gf": 22,
    "form": "PPPGG",
-   "mv": 2
+   "mv": 3
   },
   {
    "team": "Celta B",
@@ -1848,7 +1848,7 @@
    "dg": -8,
    "gf": 23,
    "form": "PEEPE",
-   "mv": -1
+   "mv": 0
   },
   {
    "team": "Real Sociedad B",
@@ -1857,7 +1857,7 @@
    "dg": -11,
    "gf": 21,
    "form": "EPPGP",
-   "mv": 1
+   "mv": -2
   },
   {
    "team": "Cádiz",
@@ -1866,7 +1866,7 @@
    "dg": -2,
    "gf": 26,
    "form": "EGPPE",
-   "mv": -2
+   "mv": -1
   },
   {
    "team": "Ceuta",
@@ -1950,7 +1950,7 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-13T11:31:02.213591+01:00",
+ "updated": "2026-12-13T11:52:45.864084+01:00",
  "datos": [
   {
    "t": "Castellón",

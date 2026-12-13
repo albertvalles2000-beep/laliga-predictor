@@ -1764,7 +1764,7 @@
    "dg": 6,
    "gf": 26,
    "form": "GPGGG",
-   "mv": 2
+   "mv": 1
   },
   {
    "team": "Athletic Club",
@@ -1773,7 +1773,7 @@
    "dg": 9,
    "gf": 25,
    "form": "GEPGE",
-   "mv": -1
+   "mv": 1
   },
   {
    "team": "Real Sociedad",
@@ -1782,7 +1782,7 @@
    "dg": -8,
    "gf": 26,
    "form": "GPPPP",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Alavés",
@@ -1965,7 +1965,7 @@
    "pid": "367946"
   }
  ],
- "updated": "2026-12-13T11:27:30.978414+01:00",
+ "updated": "2026-12-13T11:49:06.639340+01:00",
  "datos": [
   {
    "t": "Barcelona",
