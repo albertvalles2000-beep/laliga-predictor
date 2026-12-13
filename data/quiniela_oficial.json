@@ -3632,10 +3632,10 @@
     "local": "Real Sociedad",
     "visitante": "Getafe",
     "goles": [
-     0,
+     2,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 8,
@@ -3652,20 +3652,20 @@
     "local": "Córdoba",
     "visitante": "Castellón",
     "goles": [
-     0,
-     0
+     1,
+     4
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 10,
     "local": "Mallorca",
     "visitante": "Burgos",
     "goles": [
-     0,
+     1,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 11,
@@ -3711,7 +3711,10 @@
     "n": 15,
     "local": "Real Madrid",
     "visitante": "Osasuna",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    }
   ]

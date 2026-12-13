@@ -166,6 +166,27 @@ CSS = """
 :root { --body: "Libre Franklin", Roboto, Arial, sans-serif; --lectura: "Source Serif 4", Georgia, "Times New Roman", serif; }
 body { font-family: var(--body); }
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) { font-family: var(--lectura) !important; font-size: 1.08em; line-height: 1.6; }
+/* repaso de la letra (13/12/2026): todo lo que se lee de corrido, en Source Serif y a buen tamaño */
+html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .dd-t p) { font-family: var(--lectura) !important; font-size: 16.5px !important; line-height: 1.62 !important; }
+html body :is(.j5k p, .kr-t, .es-c p) { font-family: var(--lectura) !important; font-size: 15px !important; line-height: 1.55 !important; color: var(--fg); hyphens: auto; }
+html body .cronica :is(li.v0, li.v2), html body .cronica :is(li.v0, li.v2) p { font-size: 15.5px !important; line-height: 1.55 !important; }
+html body .an-h { font-size: 12.5px !important; }
+html body .cronica p.an-p + p.an-p { margin-top: .7em; }
+@media (max-width: 760px) { html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .dd-t p) { font-size: 16px !important; } }
+/* historias: el texto, en la letra normal y no en la estrecha */
+html body .fe-st-s p:not(.fe-st-n), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
+html body .fe-st-n { font-size: 14px !important; }
+/* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
+html body ul.news { gap: 8px; } html body ul.news li { font-size: 14px !important; line-height: 1.5 !important; }
+html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; }
+html body :is(p.note, p.tx-nota) { font-size: 13.5px !important; line-height: 1.5 !important; }
+html body .rc-r > b { font-family: var(--body) !important; font-weight: 600 !important; font-size: 15px !important; }
+html body .mk-row span { font-size: 13.5px !important; }
+html body li.just > span, html body .stat span.l, html body .lx-n { font-size: 13px !important; line-height: 1.4 !important; }
+html body :is(footer.sitef p, .lg-anx p) { font-size: 13px !important; line-height: 1.55 !important; }
+/* titulares de noticias: son títulos, en la letra normal y alineados a la izquierda */
+html body :is(.nw-b b, .nwm-b b) { font-family: var(--body) !important; font-weight: 700 !important; font-size: 16px !important; line-height: 1.3 !important; text-align: left !important; }
+html body .nwm-b b { font-size: 15px !important; font-weight: 600 !important; }
 /* los nombres que se citan en un texto se pulsan: en negrita, con subrayado ámbar, y se sombrean al pasar (13/12/2026) */
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
   text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;

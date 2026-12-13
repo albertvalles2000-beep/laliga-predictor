@@ -1158,7 +1158,7 @@ a.en-a { color: inherit; text-decoration: none; }
    Títulos y cifras: Roboto Condensed (--display). Todo el texto corrido: Roboto (--body). Sin serifas ni monoespaciadas. */
 body, button, input, select, textarea { font-family: var(--body); }
 .lead2, .np-lead, .surp li, .plan p, .an-p, .cronica p, .an-ul li, .pl-k li, .panel p:not(.note):not(.lu-cap):not(.b3-n):not(.pl-b):not(.fm-last):not(.verdict) {
-  font-family: var(--body) !important; font-size: 14.5px !important; line-height: 1.55 !important; color: var(--fg) !important; }
+  font-size: 14.5px; line-height: 1.55; color: var(--fg) !important; }   /* letra y tamaño de lo que se lee: tema.py («Prensa», 13/12/2026) */
 .lead2, .np-lead { max-width: 75ch; }
 .note, .lu-cap, .b3-n, .pl-b, .nd { font-family: var(--body); }
 .note { font-size: 12.5px; color: var(--muted); }
