@@ -1514,7 +1514,7 @@ body { overflow-x: clip; }
 .vst-n div { display: flex; align-items: center; gap: 9px; padding: 2px 18px; border-left: 1px solid rgba(140,196,245,.25); }
 .vst-n div:first-child { border-left: 0; padding-left: 0; } .vst-n div:last-child { padding-right: 0; }
 .vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 3px; letter-spacing: .02em; }
-.vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 17ch; }
+.vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 24ch; }
 .vst-n a.vst-a { color: #fff; font-weight: 700; border-radius: 3px; text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .vst-n a.vst-a:hover { background: rgba(255,255,255,.12); }
 .vst-w .vst-in { grid-template-areas: "k x" "t t" "n n"; } .vst-w .vst-n { justify-self: start; justify-content: flex-start; margin-top: 12px; row-gap: 10px; }
@@ -5591,7 +5591,9 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
     from . import crests
     _el, _ca = nombres.el, nombres.con_art
     may = lambda s_: s_[:1].upper() + s_[1:]
-    tabla = _tabla_antes(md)
+    _sids = [str((x.get("info") or {}).get("sid", "")) for x in J.get("done", [])]
+    _tm = next((re.match(r"p-(\d{4}-\d{2})", s_) for s_ in _sids if re.match(r"p-(\d{4}-\d{2})", s_)), None)
+    tabla = _tabla_antes(md, _tm.group(1) if _tm else None)   # la tabla de la temporada de esa jornada
     pos = lambda tm: tabla.get(tm)
     num = lambda tm: f", {pos(tm)}.º," if pos(tm) else ""
     historias = []      # (peso, frase, etiqueta, nivel, chip)
@@ -5627,14 +5629,17 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
                   if gan is None else f"{g1 + g2} goles entre {nombres.corto(h)} y {nombres.corto(a_)}")
             historias.append((2.2, fr, "Partidazo", "md", f"{g1 + g2} goles"))
         elif gan:
-            historias.append((1, "", "Gana " + nombres.corto(gan), "hi",
-                              "En casa" if gan == h else "A domicilio"))
+            historias.append((1, "", "Victoria", "hi", f"{nombres.corto(gan)}, {'en casa' if gan == h else 'fuera'}"))
         else:
             historias.append((0.8, "", "Empate", "md", "Reparto de puntos"))
         historias[-1] = historias[-1] + ((f"<a class='np-c lv-{historias[-1][3]}' href='#{i['sid']}'><i class='np-tag'>{e(historias[-1][2])}</i>"
                                           f"<span class='np-t'>{crests.img(h, 20)}<b>{marc}</b>{crests.img(a_, 20)}</span>"
                                           f"<small>{e(historias[-1][4])}</small></a>"),)
     frases = [x[1] for x in sorted(historias, key=lambda t_: -t_[0]) if x[1]][:3]
+    _n = lambda tag: sum(1 for x in historias if x[2] == tag)   # el titular sale de lo que pasó, no de lo que esperábamos
+    head = ("Jornada de sorpresas" if _n("Sorpresa") >= 2 else "Salta la sorpresa" if _n("Sorpresa") else
+            "Los de arriba se dejan puntos" if _n("Tropiezo") >= 2 else "Jornada de goles" if _n("Goleada") + _n("Partidazo") >= 2 else
+            "Un tropiezo que cuenta" if _n("Tropiezo") else "Jornada sin sobresaltos")
     lead = ". ".join(frases) + ("." if frases else "")
     chips_html = "".join(x[5] for x in sorted(historias, key=lambda t_: -t_[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
@@ -5642,11 +5647,11 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
             + "</article>")
 
 
-def _tabla_antes(md) -> dict:
+def _tabla_antes(md, season: str | None = None) -> dict:
     """Puesto de cada equipo en la clasificación antes de esa jornada (puntos, diferencia de goles y goles a favor)."""
     try:
         m = MATCHES_REF.get("m")
-        cur = m[m.played].season.max()
+        cur = season if season in set(m.season) else m[m.played].season.max()
         pl = m[m.played & (m.season == cur) & (pd.to_numeric(m.matchday, errors="coerce") < float(md))]
         st = {}
         for r in pl.itertuples():

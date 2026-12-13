@@ -138,7 +138,7 @@ def fill_results(df: pd.DataFrame, season: str, today: pd.Timestamp | None = Non
     n = 0
     days = sorted(set(pend.date.dt.normalize()) | {today - pd.Timedelta(days=k) for k in range(0, 3)})
     for day in days:
-        for ev in events_on(day, max_age_s=None if day < today - pd.Timedelta(days=2) else 1800):
+        for ev in events_on(day, max_age_s=None if day < today - pd.Timedelta(days=2) else 300):   # 5 min: el resultado no espera media hora a que caduque la copia (13/12/2026)
             if not ev["completed"]:
                 continue
             idx = df.index[(df.season == season) & (df.home == ev["home"]) & (df.away == ev["away"]) & ~df.played]

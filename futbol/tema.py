@@ -17,7 +17,10 @@ import colorsys
 import os
 import re
 
-FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&display=swap'>")
+# letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
+# largo y Source Serif 4 para leer (previas, crónicas, «Cómo fue»); los titulares siguen en Anton
+FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400"
+           "&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap'>")
 
 CSS_PIZARRA = """
 :root {
@@ -159,6 +162,20 @@ a.potd .pgo i.fl, .apm-go i.fl { color: inherit; }
 """
 
 CSS = """
+/* letra «Prensa» (13/12/2026) */
+:root { --body: "Libre Franklin", Roboto, Arial, sans-serif; --lectura: "Source Serif 4", Georgia, "Times New Roman", serif; }
+body { font-family: var(--body); }
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) { font-family: var(--lectura) !important; font-size: 1.08em; line-height: 1.6; }
+/* los nombres que se citan en un texto se pulsan: en negrita, con subrayado ámbar, y se sombrean al pasar (13/12/2026) */
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) :is(a.pl, a.en-a), .vst-n a.vst-a { font-family: var(--body); font-size: .92em; font-weight: 700; color: var(--navy, #12263a);
+  text-decoration: underline; text-decoration-color: var(--ambar, #f0b23e); text-decoration-thickness: 2px; text-underline-offset: 3px;
+  border-radius: 3px; transition: background .15s; }
+:is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) :is(a.pl, a.en-a):hover { background: #fdf0d3; text-decoration-color: var(--ambar, #f0b23e); }
+.dd-t p :is(a.pl, a.en-a) { color: #fff; }
+/* cifras de las cabeceras: número y texto en la misma letra y en la misma línea */
+.vst-n b { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: -.02em !important; }
+.vst-n span { font-family: var(--body); font-size: 13px; line-height: 1.3; }
+.vst-n a.vst-a { color: #fff; font-size: 1em; }
 /* nombres de los clubes (10/12/2026): el que usa LaLiga («FC Barcelona») en el ordenador y el corto («Barça») en el móvil */
 .nm-ct { display: none; }
 @media (max-width: 640px) { .nm-of { display: none; } .nm-ct { display: inline; } }

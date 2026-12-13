@@ -81,7 +81,8 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Navegación y enlaces (10/12/2026): «Volver» lleva siempre al sitio desde el que se entró (partido → equipo →
   entrenador → equipo → partido), en todo el panel. Todo botón o enlace que abre una ficha (partido, equipo, jugador,
   entrenador) la abre arriba del todo, también desde otra página como la Portada (9/12/2026). Nada se subraya ni se pone azul al pasar el ratón: lo pulsable se
-  sombrea (nombres de jugador, entrenador, equipos).
+  sombrea (nombres de jugador, entrenador, equipos). Excepción (13/12/2026): los nombres que se citan dentro de un texto (previas, crónicas, «Cómo fue», cabeceras) van
+  en negrita con subrayado ámbar fijo, y se sombrean al pasar.
 - Estadísticas con la «tabla de pizarra» (cabecera azul marino, podio en ámbar, columnas de más solo al ordenar por
   ellas, miles con punto: 1.117). Apuestas: se elige el partido en la rejilla de siempre y se abre su «billete» (equipos
   en azul marino, la recomendada en grande con la cuota en etiqueta ámbar, lo más seguro en etiquetas), entrando
@@ -168,3 +169,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   dedicada (su plan gratis suspende las cuentas que llaman desde un proxy compartido como el de este entorno; el usuario
   prefirió esperar a pagar el Pro). PitchAPI no mejora las predicciones (E7, sección 6 del manual) pero sirve como fuente
   legal y barata para la web. Opta y Sportradar, solo cuando la web facture. BSD, de momento no. Informes en `docs/fuentes/`.
+- Letra (13/12/2026): formato **«Prensa»** (elegido entre Deportiva, Prensa y Contundente): Libre Franklin para todo
+  y Source Serif 4 para el texto largo (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
+  Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol
+  (sorpresas por la tabla, goleadas, tropiezos) sin compararlo con lo que pensábamos («le dábamos un 12 %» no).
