@@ -432,27 +432,44 @@ def build() -> str:
         f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
         for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
 
-    # ---------- la jornada en historias (aprobada el 11/12/2026, boceto 3): las líneas del resumen, una pantalla cada una ----------
+    # ---------- la jornada en historias (aprobada el 11/12/2026; con gráficos, boceto B del 13/12/2026): resumen con el
+    # reparto de resultados, una pantalla por línea del resumen (marcador, minuto de cada gol, goleadores y cifras), la tabla
+    # que se mueve y las rachas ----------
     def historias(lg, P, J, equipos):
         import sqlite3
+        from . import fichas_extra as FX
         from . import jornada_resumen as JR
         from . import nombres as N
         md = int(J["jornada"])
+        tem = str(J.get("temporada") or "")
         dbp = config.ROOT / "data" / ("segunda/futbol.db" if lg == "2" else "futbol.db")
         with sqlite3.connect(dbp) as con:
-            m = pd.read_sql("SELECT match_id, season, matchday, date, home, away, fthg, ftag, played FROM matches", con)
+            m = pd.read_sql("SELECT match_id, season, matchday, date, home, away, fthg, ftag, played, hs, as_, hst, ast, hposs FROM matches", con)
+            try:
+                sh = pd.read_sql("SELECT match_id, jugador, minuto, parte, side, situacion FROM pbp_shots WHERE resultado = 'gol' AND match_id LIKE ?", con,
+                                 params=(f"{tem}%",))
+                og = pd.read_sql("SELECT match_id, minuto, side FROM pbp_goals WHERE propia = 1 AND match_id LIKE ?", con, params=(f"{tem}%",))
+            except Exception:
+                sh = og = None
+            try:
+                ps = pd.read_sql("SELECT match_id, team, player, player_id, totalGoals FROM player_stats WHERE match_id LIKE ?", con, params=(f"{tem}%",))
+                ps["totalGoals"] = pd.to_numeric(ps.totalGoals, errors="coerce").fillna(0)
+            except Exception:
+                ps = None
         m["date"], m["played"] = pd.to_datetime(m.date), m.played.fillna(0).astype(bool)
         antes, despues = JR.tabla_jornada(m, md)
         lider = next((t for t, v in despues.items() if v[0] == 1), "")
+        jug = m[(m.season == (tem or m.season.max())) & (m.matchday == md) & m.played]
+        pid_de = lambda mid, t, n: next((str(int(float(x))) for x in ps[(ps.match_id == mid) & (ps.team == t) & (ps.player == n)].player_id if x == x), "") if ps is not None else ""
+        jl_ = lambda n, pid: (f"<a class='fe-st-a' href='{e(_url(lg, 'j/' + pid))}' target='_top'>{e(n)}</a>" if pid else e(n))
         S = []
         js = (P.get("jstats") or {}).get(str(md))
         if js and js[0]:
             n_, g_, L_, E_, V_ = js
+            pp = f"{g_ / n_:.1f}".replace(".", ",") if n_ else "0"
             S.append((f"{LG[lg][0]} · Jornada {md}", "Así fue la jornada",
-                      f"<div class='hj-n'><span><b>{g_}</b>goles</span><span><b>{n_}</b>partidos</span></div>"
-                      f"<div class='fe-st-row'><span>Gana el local</span><b>{L_}</b></div><div class='fe-st-row'><span>Empate</span><b>{E_}</b></div>"
-                      f"<div class='fe-st-row'><span>Gana el visitante</span><b>{V_}</b></div>"
-                      f"<p class='fe-st-n'>Toca a la derecha para seguir y a la izquierda para volver.</p>"))
+                      f"<div class='hs-sm'><span><b>{g_}</b>goles</span><span><b>{n_}</b>partidos</span><span><b>{pp}</b>por partido</span></div>"
+                      f"{FX.hs_donut(L_, E_, V_)}<p class='fe-st-n'>Toca a la derecha para seguir y a la izquierda para volver.</p>"))
         lk = lambda tm, s: f"<a class='fe-st-a' href='{e(_url(lg, crests.tslug(tm)))}' target='_top' aria-label='{e(tm)}'>{crests.img(tm, s)}</a>"
         for i, l in enumerate(J["lineas"], 1):
             pt = JR.partido_de(l, equipos, md)
@@ -461,23 +478,61 @@ def build() -> str:
                 h, a_, gh, ga = pt[:4]
                 tit = (f"{N.el(h, True)} gana {N.al(a_)}" if gh > ga else f"{N.el(a_, True)} gana {N.al(h)}" if ga > gh
                        else f"{N.el(h, True)} y {N.el(a_)} empatan")
-                cuerpo = (f"<div class='hj-res'><div>{lk(h, 84)}<b>{e(N.corto(h))}</b></div><em>{gh}<i>-</i>{ga}</em>"
-                          f"<div>{lk(a_, 84)}<b>{e(N.corto(a_))}</b></div></div>")
+                ch, ca = FX.colores_noche(h, a_)
+                cuerpo = (f"<div class='hj-res'><div>{lk(h, 64)}<b>{e(N.corto(h))}</b></div><em>{gh}<i>-</i>{ga}</em>"
+                          f"<div>{lk(a_, 64)}<b>{e(N.corto(a_))}</b></div></div>")
+                row = jug[(jug.home == h) & (jug.away == a_)]
+                if len(row):
+                    x = row.iloc[0]
+                    mid = x.match_id
+                    chips = ""
+                    if sh is not None and og is not None:
+                        s_, o_ = sh[sh.match_id == mid], og[og.match_id == mid]
+                        cuenta = (int((s_.side == "home").sum() + (o_.side == "home").sum()), int((s_.side == "away").sum() + (o_.side == "away").sum()))
+                        if cuenta == (gh, ga) and gh + ga:
+                            mins = lambda v, pa: min(int(float(v)) + 1, 45) if pa == 1 else int(float(v)) + 1
+                            goles = [(mins(z.minuto, z.parte), z.side) for z in s_.itertuples()] + [(int(float(z.minuto)) + 1, z.side) for z in o_.itertuples()]
+                            cuerpo += FX.hs_timeline(goles, ch, ca)
+                            por = {}
+                            for z in s_.sort_values("minuto").itertuples():
+                                k_ = (z.side, z.jugador)
+                                por[k_] = por.get(k_, 0) + 1
+                            chips = "".join(f"<span>{jl_(n, pid_de(mid, h if sd == 'home' else a_, n))}{f'<b>{k}</b>' if k > 1 else ''}</span>"
+                                            for (sd, n), k in por.items())
+                            chips += "".join("<span>En propia puerta</span>" for _ in o_.itertuples())
+                    if not chips and ps is not None:
+                        g2 = ps[(ps.match_id == mid) & (ps.totalGoals > 0)].sort_values("totalGoals", ascending=False)
+                        chips = "".join(f"<span>{jl_(z.player, str(int(float(z.player_id))) if z.player_id == z.player_id else '')}"
+                                        f"{f'<b>{int(z.totalGoals)}</b>' if z.totalGoals > 1 else ''}</span>" for z in g2.itertuples())
+                    if chips:
+                        cuerpo += f"<div class='hs-chips'>{chips}</div>"
+                    filas = []
+                    if x.hposs == x.hposs and x.hposs:
+                        filas.append(("Posesión %", round(float(x.hposs)), 100 - round(float(x.hposs))))
+                    for lab_, c1, c2 in (("Tiros", "hs", "as_"), ("A puerta", "hst", "ast")):
+                        if x[c1] == x[c1] and x[c2] == x[c2] and (x[c1] or x[c2]):
+                            filas.append((lab_, int(x[c1]), int(x[c2])))
+                    cuerpo += FX.hs_stats(filas, ch, ca)
             else:
                 nom = JR.equipos_en(l, equipos)[:3]
                 tit = tag if tag != "La jornada" else f"Historia {i}"
                 cuerpo = f"<div class='hj-cr'>{''.join(lk(x, 48) for x in nom)}</div>{JR.dato_html(l, marcador=False)}"
-            S.append((tag, tit, cuerpo + f"<p>{e(l)}</p>"))
+            S.append((tag, tit, cuerpo + f"<p class='hs-tx'>{e(l)}</p>"))
         mov = sorted(((antes[x][0] - v[0], x, v) for x, v in despues.items() if x in antes and antes[x][0] != v[0]),
-                     key=lambda z: (-abs(z[0]), z[2][0]))[:6]
+                     key=lambda z: (-abs(z[0]), z[2][0]))[:8]
         if mov:
-            filas = "".join(f"<li>{crests.img(x, 30)}<b>{e(N.corto(x))}</b><span class='{'up' if d > 0 else 'dn'}'>{'▲' if d > 0 else '▼'} {abs(d)}</span>"
-                            f"<em>{v[0]}.º</em></li>" for d, x, v in sorted(mov, key=lambda z: z[2][0]))
-            S.append(("La tabla se mueve", "Quién sube y quién baja", f"<ul class='hj-mov'>{filas}</ul>"
-                      f"<p class='fe-st-n'>Puestos que gana o pierde cada uno con la jornada.</p>"))
+            S.append(("La tabla se mueve", "Quién sube y quién baja",
+                      FX.hs_slope([(x, antes[x][0], v[0]) for _, x, v in sorted(mov, key=lambda z: z[2][0])], crests.img, N.corto)
+                      + "<p class='fe-st-n'>Puesto de cada equipo antes y después de la jornada.</p>"))
+        if len(jug):
+            rs = FX.hs_rachas(m, equipos, jug.date.max())[:4]
+            if rs:
+                S.append(("Las rachas", "Quién está lanzado" if rs[0][1].endswith("victorias seguidas") else "Quién viene en racha",
+                          FX.hs_racha_html(rs, crests.img, N.corto, lambda t: lk(t, 34))
+                          + "<p class='fe-st-n'>Los cuadros, del partido más reciente (junto al escudo) al más antiguo.</p>"))
         if len(S) < 3:
             return ""
-        S[-1] = (S[-1][0], S[-1][1], S[-1][2] + f"<a class='fe-st-a hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>")
+        S[-1] = (S[-1][0], S[-1][1], S[-1][2] + f"<a class='hs-go hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>")
         uid = f"hj-{lg}"
         cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{c}</div>" for a, b, c in S)
         return (f"<button type='button' class='fe-st-btn hj-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
@@ -873,15 +928,14 @@ PIZARRA = ("<svg class='pf-pz' viewBox='0 0 1050 680' preserveAspectRatio='xMidY
 # «La jornada en historias» (aprobada el 11/12/2026): el botón en «Así fue la jornada» y lo de dentro de cada pantalla
 HJ_CSS = """
 .j5 > .hj-btn { margin: 14px 18px 4px; }
-.fe-st-ov[id^="hj-"] .fe-st-s { justify-content: center; }
-.fe-st-ov[id^="hj-"] .hj-res { margin: 18px 0 26px; }
+.fe-st-ov[id^="hj-"] .hj-res { margin: 4px 0 8px; }
 .hj-n { display: flex; gap: 30px; margin: 4px 0 18px; }
 .hj-n span { display: grid; gap: 4px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; }
 .hj-n b { font: 400 64px/1 var(--titular, var(--display)); color: #fff; letter-spacing: 0; }
 .hj-res { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; text-align: center; margin: 6px 0 18px; }
 .hj-res > div { display: grid; justify-items: center; gap: 8px; min-width: 0; }
 .hj-res b { font: 600 14px var(--display); color: #fff; overflow-wrap: anywhere; }
-.hj-res em { font: 400 76px/1 var(--titular, var(--display)); font-style: normal; color: #fff; white-space: nowrap; }
+.hj-res em { font: 400 62px/1 var(--titular, var(--display)); font-style: normal; color: #fff; white-space: nowrap; }
 .hj-res em i { color: #f0b23e; font-style: normal; margin: 0 6px; }
 .hj-cr { display: flex; gap: 10px; margin: 6px 0 12px; }
 .fe-st-s .j5k-d { display: block; font: 400 56px/1 var(--titular, var(--display)); color: #fff; margin: 0 0 10px; }

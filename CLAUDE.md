@@ -169,6 +169,12 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   dedicada (su plan gratis suspende las cuentas que llaman desde un proxy compartido como el de este entorno; el usuario
   prefirió esperar a pagar el Pro). PitchAPI no mejora las predicciones (E7, sección 6 del manual) pero sirve como fuente
   legal y barata para la web. Opta y Sportradar, solo cuando la web facture. BSD, de momento no. Informes en `docs/fuentes/`.
+- Historias con gráficos (13/12/2026, aprobadas las dos de los bocetos): la **previa en historias** de cada partido son
+  ocho pantallas (portada con la foto del estadio y el 1 X 2, cómo llegan con la línea de puntos, quién marca en barras,
+  cara a cara, lo que esperamos en barras enfrentadas con el reloj de «más de 2,5», bajas, contexto y la apuesta en
+  billete con «Ver las apuestas»); **la jornada en historias** de la Portada lleva el reparto de resultados en anillo, el
+  minuto de cada gol, los goleadores y las cifras de cada partido, la tabla que se mueve y las rachas
+  (`futbol/fichas_extra.py`, sección 47, y `portada.py`). Colores de cada club que se vean sobre el azul.
 - Letra (13/12/2026): formato **«Prensa»** (elegido entre Deportiva, Prensa y Contundente): Libre Franklin para todo
   y Source Serif 4 para el texto largo (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
   Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol

@@ -174,8 +174,9 @@ html body .an-h { font-size: 12.5px !important; }
 html body .cronica p.an-p + p.an-p { margin-top: .7em; }
 @media (max-width: 760px) { html body :is(.cf-t, .np-lead, .cronica p:not(.verdict):not(.note), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .plan p:not(.note), ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .dd-t p) { font-size: 16px !important; } }
 /* historias: el texto, en la letra normal y no en la estrecha */
-html body .fe-st-s p:not(.fe-st-n), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
+html body .fe-st-s p:not(.fe-st-n):not(.hs-tx), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
 html body .fe-st-n { font-size: 14px !important; }
+html body .fe-st-s p.hs-tx { font-family: var(--lectura) !important; font-size: 16px !important; line-height: 1.52 !important; }   /* el texto de cada historia de la jornada, en la letra de leer (13/12/2026) */
 /* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
 html body ul.news { gap: 8px; } html body ul.news li { font-size: 14px !important; line-height: 1.5 !important; }
 html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; }

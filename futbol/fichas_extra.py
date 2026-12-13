@@ -23,6 +23,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import re
 import sqlite3
 
 import pandas as pd
@@ -418,7 +419,7 @@ def _racha(team: str, before, m: pd.DataFrame) -> list[tuple[str, str]]:
     return out
 
 
-def _goleadores(team: str, season: str) -> list[tuple[str, str, int]]:
+def _goleadores(team: str, season: str, n: int = 2) -> list[tuple[str, str, int]]:
     def f():
         ps = _q("SELECT p.team, p.player, p.player_id, p.totalGoals, p.minutes FROM player_stats p JOIN matches m ON m.match_id = p.match_id "
                 "WHERE m.season = ? AND m.played = 1", (season,))
@@ -427,57 +428,376 @@ def _goleadores(team: str, season: str) -> list[tuple[str, str, int]]:
         ps["pid"] = ps.player_id.map(_pid)
         return ps.groupby(["team", "pid"]).agg(n=("player", "first"), g=("totalGoals", "sum"), m=("minutes", "sum")).reset_index()
     a = _cache(("gol", season), f)
-    x = a[(a.team == team) & (a.g > 0)].sort_values(["g", "m"], ascending=[False, True]).head(2)
+    x = a[(a.team == team) & (a.g > 0)].sort_values(["g", "m"], ascending=[False, True]).head(n)
     return [(r.n, r.pid, int(r.g)) for r in x.itertuples()]
 
 
-def historias_html(r, hour: str = "") -> str:
-    """Botón «Ver la previa en historias» y las tarjetas (ocultas hasta que se pulsa el botón)."""
+# ---------------------------------------------------------------------------- 47 · historias con gráficos (13/12/2026)
+# El usuario aprobó los bocetos A (la previa en 8 pantallas) y B (la jornada de la Portada) el 13/12/2026: «las historias
+# tienen que ser mucho más atractivas visualmente». Cada pantalla lleva un dibujo que se entiende de un vistazo.
+_NAVY = "#12263a"
+_NUM = {2: "Dos", 3: "Tres", 4: "Cuatro", 5: "Cinco", 6: "Seis", 7: "Siete", 8: "Ocho", 9: "Nueve", 10: "Diez"}
+
+
+def _lum(hx: str) -> float:
+    try:
+        c = [int(hx.lstrip("#")[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    except (ValueError, AttributeError):
+        return 0.0
+    c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+    return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+
+
+def _contraste(a: str, b: str) -> float:
+    la, lb = _lum(a), _lum(b)
+    return (max(la, lb) + .05) / (min(la, lb) + .05)
+
+
+def _col_noche(t: str) -> str | None:
+    """Color del club que se ve sobre el azul marino de las historias (contraste 3 o más)."""
+    k = crests.kit(t) or ("", "", "")
+    for c in (crests.color(t), k[0], k[1]):
+        if isinstance(c, str) and c.startswith("#") and len(c) == 7 and _contraste(c, _NAVY) >= 3.0:
+            return c
+    return None
+
+
+def colores_noche(home: str, away: str) -> tuple[str, str]:
+    """Los colores de los dos equipos en las historias: el de cada club si se ve sobre el azul; si los dos se parecen,
+    el visitante en gris claro."""
+    ch, ca = _col_noche(home) or "#f0b23e", _col_noche(away) or "#8fc3ff"
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    near = lambda x, y: sum((p - q) ** 2 for p, q in zip(rgb(x), rgb(y))) ** .5 < 110
+    if near(ch, ca):
+        ca = "#c9d2db" if not near(ch, "#c9d2db") else "#f0b23e"
+    return ch, ca
+
+
+def _tinta(c: str) -> str:
+    """Texto que se lee sobre un fondo de color `c`."""
+    return _NAVY if _lum(c) > .3 else "#fff"
+
+
+def _cifra(v, d=0) -> str:
+    return (f"{float(v):.{d}f}").replace(".", ",")
+
+
+def hs_timeline(goles: list, ch: str, ca: str) -> str:
+    """La línea del tiempo de los goles: (minuto, 'home'|'away'), los del local arriba y los del visitante abajo. Dos goles
+    muy seguidos del mismo equipo no se pisan: el segundo sube (o baja) un escalón."""
+    pts, ult = [], {"home": [], "away": []}
+    for mn, sd in sorted(goles):
+        x = 12 + min(mn, 95) / 95 * 256
+        lv = 0
+        while any(abs(x - x0) < 21 and l0 == lv for x0, l0 in ult[sd]):
+            lv += 1
+        ult[sd].append((x, lv))
+        pts.append((x, lv, sd, mn if mn <= 90 else "90+"))
+    alto = {sd: max([lv for _, lv, s_, _ in pts if s_ == sd], default=0) for sd in ("home", "away")}
+    ax = 22 * (alto["home"] + 1) + 14
+    H = ax + 22 * (alto["away"] + 1) + 30
+    out = ""
+    for x, lv, sd, mn in pts:
+        y = ax - 22 * (lv + 1) if sd == "home" else ax + 22 * (lv + 1)
+        c = ch if sd == "home" else ca
+        out += (f"<g class='hs-gl'><line x1='{x:.0f}' y1='{ax}' x2='{x:.0f}' y2='{y}'/><circle cx='{x:.0f}' cy='{y}' r='9.5' style='fill:{c}'/>"
+                f"<text x='{x:.0f}' y='{y + 3.5}' style='fill:{_tinta(c)}'>{mn}</text></g>")
+    return (f"<svg viewBox='0 0 280 {H}' class='hs-tl' role='img' aria-label='Minuto de cada gol'><line x1='12' y1='{ax}' x2='268' y2='{ax}' class='ax'/>"
+            f"<line x1='134.7' y1='{ax - 6}' x2='134.7' y2='{ax + 6}' class='ht'/><text x='12' y='{H - 2}' class='lb'>0'</text>"
+            f"<text x='134.7' y='{H - 2}' class='lb' text-anchor='middle'>Descanso</text><text x='268' y='{H - 2}' class='lb' text-anchor='end'>90'</text>{out}</svg>")
+
+
+def hs_stats(filas: list, ch: str, ca: str) -> str:
+    """Barras partidas (local | visitante) con la cifra a cada lado: [(etiqueta, local, visitante)]."""
+    out = ""
+    for i, (lab, a, b) in enumerate(filas):
+        t = (a + b) or 1
+        out += (f"<div class='hs-st' style='--i:{i}'><em>{_cifra(a)}</em><span class='hs-st-b'><i style='width:{100 * a / t:.0f}%;background:{ch}'></i>"
+                f"<i style='width:{100 * b / t:.0f}%;background:{ca}'></i></span><em>{_cifra(b)}</em><small>{e(lab)}</small></div>")
+    return f"<div class='hs-sts'>{out}</div>" if out else ""
+
+
+def hs_donut(L: int, E: int, V: int) -> str:
+    t = (L + E + V) or 1
+    C = 2 * math.pi * 44
+    segs, off = "", 0.0
+    for k, v in (("c1", L), ("c2", E), ("c3", V)):
+        if v:
+            d = C * v / t
+            segs += (f"<circle cx='60' cy='60' r='44' class='hs-d {k}' stroke-dasharray='{max(d - 2, .1):.1f} {C:.1f}' "
+                     f"stroke-dashoffset='{-off:.1f}' transform='rotate(-90 60 60)'/>")
+            off += d
+    return (f"<div class='hs-dn'><svg viewBox='0 0 120 120' aria-hidden='true'><circle cx='60' cy='60' r='44' class='hs-d0'/>{segs}</svg>"
+            f"<ul><li><i class='c1'></i>Gana el local<b>{L}</b></li><li><i class='c2'></i>Empate<b>{E}</b></li>"
+            f"<li><i class='c3'></i>Gana el visitante<b>{V}</b></li></ul></div>")
+
+
+def hs_slope(mov: list, img, nombre) -> str:
+    """La tabla que se mueve: [(equipo, puesto antes, puesto después)], una raya por equipo de un lado a otro."""
+    rk = sorted({a for _, a, _ in mov} | {b for _, _, b in mov})
+    n = len(rk)
+    H = max(200, min(400, 28 * (n - 1) + 40))
+    y = lambda p: 20 + rk.index(p) * ((H - 40) / max(1, n - 1))
+    lines, lab = "", ""
+    for i, (t, a, b) in enumerate(mov):
+        c = "up" if b < a else "dn"
+        lines += f"<line class='{c}' style='--i:{i}' x1='18' y1='{y(a):.1f}' x2='62' y2='{y(b):.1f}' vector-effect='non-scaling-stroke'/>"
+        lab += f"<span class='l' style='top:{y(a):.0f}px'>{a}.º</span>"
+        lab += f"<span class='r {c}' style='top:{y(b):.0f}px'><em>{b}.º</em>{img(t, 20)}<b>{e(nombre(t))}</b></span>"
+    return (f"<div class='hs-sl' style='height:{H}px'><span class='hd' style='left:0'>Antes</span><span class='hd' style='left:52%'>Después</span>"
+            f"<svg viewBox='0 0 100 {H}' preserveAspectRatio='none' aria-hidden='true'>{lines}</svg>{lab}</div>")
+
+
+def hs_rachas(m: pd.DataFrame, equipos, hasta) -> list[tuple[str, str, list[str], float]]:
+    """Rachas que destacan después de una jornada: (equipo, frase, últimos seis resultados del más reciente al más
+    antiguo, peso). Solo la temporada en curso."""
+    cur = m[m.played.astype(bool) & (m.date <= pd.Timestamp(hasta))]
+    if cur.empty:
+        return []
+    cur = cur[cur.season == cur.season.max()].sort_values("date")
+    out = []
+    for t in equipos:
+        g = cur[(cur.home == t) | (cur.away == t)]
+        R = []
+        for x in g.itertuples():
+            gf, ga = (x.fthg, x.ftag) if x.home == t else (x.ftag, x.fthg)
+            R.append("G" if gf > ga else ("E" if gf == ga else "P"))
+        if len(R) < 3:
+            continue
+        R = R[::-1]
+        run = lambda ok: next((i for i, k in enumerate(R) if not ok(k)), len(R))
+        w, l, inv, sg = run(lambda k: k == "G"), run(lambda k: k == "P"), run(lambda k: k != "P"), run(lambda k: k != "G")
+        num = lambda k: _NUM.get(k, str(k))
+        fr = None
+        if w >= 3:
+            fr, p = f"{num(w)} victorias seguidas", w + .5
+        elif l >= 3:
+            fr, p = f"{num(l)} derrotas seguidas", l + .4
+        elif R[0] == "G" and len(R) > 1 and run_(R[1:], "G") >= 3:
+            k = run_(R[1:], "G")
+            fr, p = f"Gana tras {num(k).lower()} partidos sin ganar", k + .2
+        elif inv >= 5:
+            fr, p = f"{num(inv)} partidos sin perder", inv
+        elif sg >= 5:
+            fr, p = f"{num(sg)} partidos sin ganar", sg - .1
+        if fr:
+            out.append((t, fr, R[:6], p))
+    return sorted(out, key=lambda z: -z[3])
+
+
+def run_(R: list, evita: str) -> int:
+    return next((i for i, k in enumerate(R) if k == evita), len(R))
+
+
+def hs_racha_html(rs: list, img, nombre, lk=None) -> str:
+    rows = ""
+    for i, (t, fr, R, _) in enumerate(rs):
+        pal = {"G": "ganó", "E": "empató", "P": "perdió"}
+        sq = "".join(f"<i class='{k}{' ult' if j == 0 else ''}'></i>" for j, k in enumerate(R))
+        cr = lk(t) if lk else img(t, 34)
+        rows += (f"<div class='hs-rc' style='--i:{i}'>{cr}<div><b>{e(nombre(t))}</b><span>{e(fr)}</span>"
+                 f"<div class='hs-rc-s' role='img' aria-label='Del más reciente al más antiguo: {', '.join(pal[k] for k in R)}'>{sq}</div></div></div>")
+    return rows
+
+
+def _forma(team: str, before, m: pd.DataFrame, n: int = 5) -> list[dict]:
+    g = m[m.played.astype(bool) & ((m.home == team) | (m.away == team)) & (m.date < pd.Timestamp(before))].sort_values("date").tail(n)
+    out = []
+    for x in g.itertuples():
+        casa = x.home == team
+        gf, ga = (int(x.fthg), int(x.ftag)) if casa else (int(x.ftag), int(x.fthg))
+        out.append({"k": "G" if gf > ga else ("E" if gf == ga else "P"), "gf": gf, "ga": ga, "riv": x.away if casa else x.home, "casa": casa,
+                    "txt": f"{x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"})
+    return out
+
+
+def _forma_html(team: str, F: list[dict], st: dict, c: str) -> str:
+    pal = {"G": "Gana", "E": "Empata", "P": "Pierde"}
+    tiles = "".join(f"<span class='hs-ft {f['k']}{' ult' if i == len(F) - 1 else ''}' style='--i:{i}' title='{pal[f['k']]}: {e(f['txt'])}'>"
+                    f"<b>{f['gf']}-{f['ga']}</b>{crests.img(f['riv'], 18)}<small>{'Casa' if f['casa'] else 'Fuera'}</small></span>"
+                    for i, f in enumerate(F))
+    pts, acc = 0, []
+    for f in F:
+        pts += {"G": 3, "E": 1, "P": 0}[f["k"]]
+        acc.append(pts)
+    n = len(F)
+    xs = [20 + (240 * i / (n - 1) if n > 1 else 120) for i in range(n)]
+    yv = lambda v: 68 - v * 60 / (3 * n)
+    path = " ".join(f"{x:.0f},{yv(v):.1f}" for x, v in zip(xs, acc))
+    spark = (f"<svg viewBox='0 0 280 74' class='hs-sp' aria-hidden='true'><line x1='20' y1='8' x2='260' y2='8' class='mx'/>"
+             f"<polyline points='{path}' class='ln' pathLength='1' style='stroke:{c}'/>"
+             + "".join(f"<circle cx='{x:.0f}' cy='{yv(v):.1f}' r='4.5' style='stroke:{c};--i:{i}'/>" for i, (x, v) in enumerate(zip(xs, acc))) + "</svg>")
+    pos = f"<span class='hs-pos'>{st['pos']}.º</span>" if st else ""
+    return (f"<div class='hs-fm'><div class='hs-fm-h'>{crests.img(team, 26)}<b>{e(N.corto(team))}</b>{pos}<span class='hs-pts'>{pts} de {3 * n} pts</span></div>"
+            f"<div class='hs-fm-t' style='--n:{n}'>{tiles}</div>{spark}</div>")
+
+
+def _h2h(home: str, away: str, m: pd.DataFrame, exclude: str, n: int = 5) -> pd.DataFrame:
+    return m[m.played.astype(bool) & (m.match_id != exclude) & (((m.home == home) & (m.away == away)) | ((m.home == away) & (m.away == home)))
+             ].sort_values("date").tail(n)
+
+
+def _icono_baja(txt: str) -> tuple[str, str]:
+    low = txt.lower()
+    if "ancion" in low or "anción" in low or "roja" in low or "amarilla" in low:
+        return "red", "▮"
+    if "lesi" in low or "rotura" in low or "esguince" in low or "molestia" in low or "operad" in low or "rodilla" in low or "muscular" in low:
+        return "inj", "+"
+    return "out", "–"
+
+
+def historias_html(r, hour: str = "", x: dict | None = None) -> str:
+    """Botón «Ver la previa en historias» y las pantallas, ocultas hasta que se pulsa el botón. Formato A de los bocetos
+    del 13/12/2026: portada con la foto del estadio, cómo llegan, quién marca, cara a cara, lo que esperamos, bajas,
+    contexto y la apuesta. `x` trae lo que calcula report.py (probabilidades, cifras previstas, bajas y apuestas)."""
+    from . import fotos
     from . import report as R
+    x = x or {}
     m = R.MATCHES_REF.get("m")
     if m is None:
         return ""
     home, away = r.home, r.away
+    ch, ca = colores_noche(home, away)
     season = str(r.match_id).split("_", 1)[0]
     lk_t = lambda t, s: f"<a class='fe-st-a' href='#{crests.tslug(t)}' aria-label='{e(t)}'>{crests.img(t, s)}</a>"
-    S = []
+    plk = lambda html_: html_.replace("<a class='pl'", "<a class='fe-st-a pl'")
+    S = []   # (antetítulo, título, cuerpo, clase, estilo)
     sh, sa = R.season_stats(home, r.date) or {}, R.season_stats(away, r.date) or {}
+    cuando = R._day_label(pd.Timestamp(r.date)) + (f" · {hour}" if hour else "")
+    md = f"Jornada {int(r.matchday)} · " if r.matchday == r.matchday else ""
+    # 1 · portada: la foto del estadio del local, los escudos y el 1 X 2
+    p = x.get("p") or (float("nan"),) * 3
     tag = lambda st: f"<small>{st['pos']}.º · {st['pts']} pts</small>" if st else ""
-    cuando = R._day_label(pd.Timestamp(r.date)) + (f", a las {hour}" if hour else ", hora por confirmar")
-    md = f" Jornada {int(r.matchday)}." if r.matchday == r.matchday else ""
-    S.append(("El partido", f"{home} – {away}",
-              f"<div class='fe-st-duo'><div>{lk_t(home, 64)}{tag(sh)}</div><div class='fe-st-big'>VS</div><div>{lk_t(away, 64)}{tag(sa)}</div></div>"
-              f"<p>{e(cuando)}.{md}</p>"))
-    rh, ra = _racha(home, r.date, m), _racha(away, r.date, m)
-    if rh or ra:
-        fila = lambda L: "<div class='fe-st-rach'>" + "".join(
-            f"<i class='{k}{' ult' if i == len(L) - 1 else ''}' role='img' title='{_PAL[k]}: {e(t)}' aria-label='{_PAL[k]}: {e(t)}'></i>"
-            for i, (k, t) in enumerate(L)) + "</div>"
+    p3 = ""
+    if p[0] == p[0]:
+        v = R.pct3(p)
+        k = max(range(3), key=lambda i: v[i])
+        cols = (ch, "#8ea3b8", ca)
+        p3 = ("<div class='hs-p3'><div class='hs-p3-b'>" + "".join(f"<i style='width:{v[i]}%;background:{cols[i]};--i:{i}'></i>" for i in range(3))
+              + "</div><div class='hs-p3-l'>" + "".join(f"<span{' class=fav' if i == k else ''}><b>{v[i]}%</b>{e(lab)}</span>"
+                                                    for i, lab in enumerate((N.corto(home), "Empate", N.corto(away)))) + "</div></div>")
+    fn = fotos.variante(home, 1)[0] if fotos.load().get(home) else ""
+    est = f"--ft:url(fotos/{fn});{fotos.estilo(fn, 0.55, 0.55)}" if fn else ""
+    S.append((md + cuando, "", f"<div class='hs-cv'><div>{lk_t(home, 88)}<b>{e(N.corto(home))}</b>{tag(sh)}</div><em>vs</em>"
+                             f"<div>{lk_t(away, 88)}<b>{e(N.corto(away))}</b>{tag(sa)}</div></div>{p3}", "hs-cov" + (" ft" if fn else ""), est))
+    # 2 · cómo llegan: los cinco últimos con la línea de puntos
+    fh, fa = _forma(home, r.date, m), _forma(away, r.date, m)
+    if fh or fa:
         S.append(("Cómo llegan", "Los últimos cinco",
-                  f"<p>{e(home)}</p>{fila(rh)}<p>{e(away)}</p>{fila(ra)}<p class='fe-st-n fe-st-ley'>De más antiguo a más reciente: <i class='G'></i>gana <i class='E'></i>empata <i class='P'></i>pierde</p>"))
-    gol = [(t, _goleadores(t, season)) for t in (home, away)]
-    if any(L for _, L in gol):
-        rows = "".join(f"<div class='fe-st-row'><span><a class='fe-st-a' href='#j/{e(pid)}'>{e(n)}</a> <small>({e(N.corto(t))})</small></span><b>{g}</b></div>"
-                       for t, L in gol for n, pid, g in L)
-        S.append(("Sus goleadores", "Quién marca", rows + "<p class='fe-st-n'>Goles de liga esta temporada.</p>"))
-    u = R.last_meeting(home, away, exclude=r.match_id)
-    if u is not None:
-        d = pd.Timestamp(u.date)
-        S.append((f"La última vez en {config.LEAGUE_SHORT}", f"{u.home} {int(u.fthg)}-{int(u.ftag)} {u.away}", f"<p>El {d.day}/{d.month}/{d.year}.</p>"))
+                  (_forma_html(home, fh, sh, ch) if fh else "") + (_forma_html(away, fa, sa, ca) if fa else "")
+                  + "<p class='fe-st-n'>La línea suma los puntos partido a partido; la raya de arriba es el máximo.</p>", "", ""))
+    # 3 · quién marca
+    gol = sorted([(g_, n_, pid, t) for t in (home, away) for n_, pid, g_ in _goleadores(t, season, 3)], key=lambda z: -z[0])[:6]
+    if gol:
+        mx = max(z[0] for z in gol)
+        rows = "".join(f"<div class='hs-sc' style='--i:{i}'><span class='hs-sc-n'>{crests.img(t, 22)}<a class='fe-st-a' href='#j/{e(pid)}'>{e(n_)}</a></span>"
+                       f"<span class='hs-sc-b'><i style='width:{100 * g_ / mx:.0f}%;background:{ch if t == home else ca}'></i></span><em>{g_}</em></div>"
+                       for i, (g_, n_, pid, t) in enumerate(gol))
+        S.append(("Sus goleadores", "Quién marca", rows + "<p class='fe-st-n'>Goles de liga esta temporada.</p>", "", ""))
+    # 4 · cara a cara
+    hh = _h2h(home, away, m, r.match_id)
+    if len(hh):
+        wh = sum(1 for z in hh.itertuples() if (z.fthg > z.ftag and z.home == home) or (z.ftag > z.fthg and z.away == home))
+        wa = sum(1 for z in hh.itertuples() if (z.fthg > z.ftag and z.home == away) or (z.ftag > z.fthg and z.away == away))
+        dr = len(hh) - wh - wa
+        rows = ""
+        for i, z in enumerate(hh.itertuples()):
+            d = pd.Timestamp(z.date)
+            win = z.home if z.fthg > z.ftag else (z.away if z.ftag > z.fthg else "")
+            c = ch if win == home else (ca if win == away else "#6b7c8f")
+            rows += (f"<div class='hs-hh{' ult' if i == len(hh) - 1 else ''}' style='--i:{i};border-color:{c}'><small>{d.day}/{d.month}/{d.year % 100:02d}</small>"
+                     f"<span>{crests.img(z.home, 20)}<b>{int(z.fthg)}-{int(z.ftag)}</b>{crests.img(z.away, 20)}</span><em>{e(N.corto(z.home))} – {e(N.corto(z.away))}</em></div>")
+        n_ = len(hh)
+        S.append(("Cara a cara", "El último duelo" if n_ == 1 else f"Los últimos {_NUM.get(n_, str(n_)).lower()} duelos",
+                  f"<div class='hs-hs'><div><b>{wh}</b>{e(N.corto(home))}</div><div><b>{dr}</b>{'Empate' if dr == 1 else 'Empates'}</div>"
+                  f"<div><b>{wa}</b>{e(N.corto(away))}</div></div><div class='hs-hhs'>{rows}</div>"
+                  f"<p class='fe-st-n'>Partidos de liga entre los dos; el último, resaltado.</p>", "", ""))
+    # 5 · lo que esperamos: barras enfrentadas y el reloj de los goles
+    lh, la, E = x.get("lh"), x.get("la"), x.get("E") or {}
+    if lh is not None and lh == lh and la == la:
+        filas = [("Goles", lh, la, 1)]
+        for lab, a, b, d in (("Tiros", "hs", "as", 0), ("Córners", "hc", "ac", 0), ("Tarjetas", "hcards", "acards", 1)):
+            if a in E and b in E and E[a] == E[a] and E[b] == E[b]:
+                filas.append((lab, float(E[a]), float(E[b]), d))
+        mir = ""
+        for i, (lab, a, b, d) in enumerate(filas):
+            mx = max(a, b) or 1
+            mir += (f"<div class='hs-mr' style='--i:{i}'><em>{_cifra(a, d)}</em><span class='hs-mr-b l'><i style='width:{100 * a / mx:.0f}%;background:{ch}'></i></span>"
+                    f"<small>{lab}</small><span class='hs-mr-b r'><i style='width:{100 * b / mx:.0f}%;background:{ca}'></i></span><em>{_cifra(b, d)}</em></div>")
+        tot, hi, lo = lh + la, max(lh, la), max(min(lh, la), .05)
+        fav = home if lh >= la else away
+        tit = ("Un partido de un solo color" if hi / lo >= 2.5 else "Partido de goles" if tot >= 3.0 else "Un partido cerrado" if tot <= 2.2
+               else "Muy igualado" if hi / lo < 1.25 else f"Con ventaja {N.del_(fav)}")
+        o25 = x.get("o25")
+        gauge = ""
+        if o25 is not None and o25 == o25:
+            gauge = (f"<div class='hs-ga'><svg viewBox='0 0 200 110' aria-hidden='true'><path d='M20 100 A80 80 0 0 1 180 100' class='g0' pathLength='100'/>"
+                     f"<path d='M20 100 A80 80 0 0 1 180 100' class='g1' pathLength='100' style='--v:{100 * o25:.0f}'/></svg>"
+                     f"<div><b>{round(100 * o25)}%</b><small>de que haya más de 2,5 goles</small></div></div>")
+        S.append(("Lo que esperamos", tit, f"<div class='hs-mr-h'>{crests.img(home, 30)}<span></span>{crests.img(away, 30)}</div>{mir}{gauge}"
+                  "<p class='fe-st-n'>Lo previsto para cada equipo en este partido.</p>", "", ""))
+    # 6 · bajas
+    bj = x.get("bj") or []
+    if bj:
+        blq = ""
+        for t in (home, away):
+            L, vistos = [], set()
+            for b in bj:
+                if b.get("equipo") == t and b.get("jugador") not in vistos:
+                    vistos.add(b.get("jugador"))
+                    L.append(b)
+            rows = ""
+            for i, b in enumerate(L[:6]):
+                txt = R.baja_texto(b)
+                cl, ic = _icono_baja(txt)
+                rows += f"<div class='hs-bj-p' style='--i:{i}'><span class='hs-ic {cl}'>{ic}</span><div><b>{plk(R.jl(b['jugador'], t))}</b><small>{e(txt)}</small></div></div>"
+            if len(L) > 6:
+                rows += f"<p class='fe-st-n'>Y {len(L) - 6} más.</p>"
+            blq += (f"<div class='hs-bj'><div class='hs-bj-h'>{crests.img(t, 26)}<b>{e(N.corto(t))}</b><em>{len(L)}</em></div>"
+                    + (rows or "<div class='hs-bj-0'>Sin bajas confirmadas</div>") + "</div>")
+        S.append(("Las bajas", "Quién no está", blq, "", ""))
+    # 7 · el contexto
     c = _contexto(r)
-    rows = ""
-    if "clima" in c:
-        t, ll, w = c["clima"]
-        rows += f"<div class='fe-st-row'><span>Tiempo</span><b class='s'>{e(t)}, {e(ll)}" + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div>"
+    cx = ""
     if "descanso" in c:
-        rows += f"<div class='fe-st-row'><span>Descanso</span><b>{c['descanso'][0]} y {c['descanso'][1]} días</b></div>"
+        a_, b_ = c["descanso"]
+        mx = max(a_, b_, 7)
+        cx += (f"<div class='hs-cx'>{IC['cama']}<div class='hs-cx-d'><small>Días de descanso</small>"
+               f"<div class='hs-cx-b'>{crests.img(home, 20)}<span><i style='width:{100 * a_ / mx:.0f}%;background:{ch}'></i></span><b>{a_}</b></div>"
+               f"<div class='hs-cx-b'>{crests.img(away, 20)}<span><i style='width:{100 * b_ / mx:.0f}%;background:{ca}'></i></span><b>{b_}</b></div></div></div>")
     if "viaje" in c:
-        rows += f"<div class='fe-st-row'><span>Viaje {e(N.del_(away))}</span><b>{_mil(c['viaje'])} km</b></div>"
-    rows += (f"<div class='fe-st-row'><span>Árbitro</span><b class='s'>{e(c['arbitro'])}</b></div>" if c["arbitro"]
-             else "<div class='fe-st-row'><span>Árbitro: por designar</span></div>")
-    S.append(("El contexto", "Antes de empezar", rows))
+        cx += (f"<div class='hs-cx'>{IC['ruta']}<div class='hs-cx-d'><small>Viaje {e(N.del_(away))}</small>"
+               f"<div class='hs-rt'>{crests.img(away, 26)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'><path d='M4 32 Q 80 -6 156 32' pathLength='1'/></svg>"
+               f"{crests.img(home, 26)}</div><b class='big'>{_mil(c['viaje'])} km</b></div></div>")
+    if "clima" in c:
+        t_, ll, w = c["clima"]
+        cx += (f"<div class='hs-cx'>{IC['sol']}<div class='hs-cx-d'><small>El tiempo</small><b>{e(t_)}, {e(ll)}"
+               + (f", viento de {w:.0f} km/h" if w is not None else "") + "</b></div></div>")
+    cx += (f"<div class='hs-cx'>{IC['pito']}<div class='hs-cx-d'><small>Árbitro</small><b>{e(c['arbitro']) if c['arbitro'] else 'Por designar'}</b></div></div>")
+    S.append(("El contexto", "Antes de empezar", f"<div class='hs-cxs'>{cx}</div>", "", ""))
+    # 8 · la apuesta
+    recs, seg = x.get("recs") or [], x.get("seg") or []
+    sid = x.get("sid", "")
+    if recs or seg:
+        tk = f"<div class='hs-tk'><div class='hs-tk-h'>{crests.img(home, 30)}<b>{e(N.corto(home))} – {e(N.corto(away))}</b>{crests.img(away, 30)}</div>"
+        rec = next((z for z in recs if z["tipo"] == "La recomendada"), None)
+        mas = next((z for z in recs if z["tipo"] == "Con más cuota"), None)
+        sel = lambda z: [R._sel_text(l["market"], l["outcome"], home, away) for l in z["legs"]]
+        if rec:
+            L = sel(rec)
+            tk += (f"<div class='hs-tk-t'>La recomendada</div><div class='hs-tk-m'>{e(L[0])}</div>"
+                   + "".join(f"<div class='hs-tk-plus'>+ {e(s)}</div>" for s in L[1:])
+                   + f"<div class='hs-tk-q'><span>Cuota{'' if rec.get('real') else ' estimada'}</span><b>{R._c(rec['odds'])}</b></div>")
+        if mas:
+            tk += (f"<div class='hs-tk-a'><span>Con más cuota</span><b>{' + '.join(e(s) for s in sel(mas))}</b><i>{R._c(mas['odds'])}</i></div>")
+        if seg:
+            tk += "<div class='hs-tk-s'><span>Lo más seguro</span>" + "".join(f"<i>{e(s)}</i>" for s in seg[:2]) + "</div>"
+        tk += "</div>"
+        go = f"<button type='button' class='hs-go' data-sid='{e(sid)}' data-ft='apuestas'>Ver las apuestas →</button>" if sid else ""
+        S.append(("Nuestra apuesta", "La recomendada" if rec else "Lo más seguro", tk + go, "", ""))
     uid = f"fe-st{_uid()}"
-    cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{h}</div>" for a, b, h in S)
+    cards = "".join(f"<div class='fe-st-s {cl}' style=\"{st}\" aria-hidden='true'><h5>{e(a)}</h5>{f'<h3>{e(b)}</h3>' if b else ''}{h}</div>"
+                    for a, b, h, cl, st in S)
     return (f"<button type='button' class='fe-st-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
             "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
             f"Ver la previa en historias</button>"
@@ -492,11 +812,11 @@ def historias_html(r, hour: str = "") -> str:
             "<button type='button' class='fe-st-fl' data-d='1' aria-label='Historia siguiente'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button></div>")
 
 
-def historias_partes(r, hour: str = "") -> tuple[str, str]:
+def historias_partes(r, hour: str = "", x: dict | None = None) -> tuple[str, str]:
     """El botón de las historias y la capa que abre, por separado: el botón va sobre el borde de la cabecera y la capa,
     fuera de ella."""
     try:
-        h = historias_html(r, hour)
+        h = historias_html(r, hour, x)
     except Exception as ex:
         print(f"[aviso] historias ({r.home}-{r.away}): {ex}")
         return "", ""
@@ -757,6 +1077,156 @@ html.fe-st-on, html.fe-st-on body { overflow: hidden; }
 a.fe-st-a { position: relative; z-index: 4; color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s, transform .2s; }
 a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
 .fe-st-duo a.fe-st-a { display: block; } .fe-st-duo a.fe-st-a:hover { background: none; box-shadow: none; transform: scale(1.08); }
+/* 47 · historias con gráficos (bocetos A y B aprobados el 13/12/2026) */
+.fe-st-ph { background: radial-gradient(120% 60% at 100% 0%, #24476b 0%, transparent 60%), linear-gradient(180deg, #16314d, #0e1f31); }
+.fe-st-ph::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 32px 32px; }
+.fe-st-s h3 { text-transform: uppercase; letter-spacing: .01em; font-size: 31px; line-height: 1.02; }
+.fe-st-s p.fe-st-n { margin-top: auto; padding-top: 12px; font: 400 12.5px/1.45 var(--display); color: #a9bacb; text-align: left; }
+.fe-st-s .hs-tx { font: 400 16px/1.52 var(--lectura, "Source Serif 4", Georgia, serif); color: #eef3f8; text-align: justify; hyphens: auto; margin: auto 0 4px; padding-top: 12px; }
+/* entradas: lo de cada pantalla aparece al llegar a ella */
+.fe-st-s :is(.hs-ft, .hs-sc, .hs-hh, .hs-mr, .hs-bj-p, .hs-cx, .hs-st, .hs-rc, .hs-sl .r, .hs-sl .l) { opacity: 0; transform: translateY(8px); }
+.fe-st-s.on :is(.hs-ft, .hs-sc, .hs-hh, .hs-mr, .hs-bj-p, .hs-cx, .hs-st, .hs-rc, .hs-sl .r, .hs-sl .l) { opacity: 1; transform: none;
+  transition: opacity .4s ease calc(.15s + var(--i, 0) * 70ms), transform .4s ease calc(.15s + var(--i, 0) * 70ms); }
+.fe-st-s :is(.hs-sc-b, .hs-mr-b, .hs-cx-b span, .hs-p3-b, .hs-st-b) i { transform: scaleX(0); }
+.fe-st-s .hs-mr-b.l i { transform-origin: right; } .fe-st-s :is(.hs-sc-b, .hs-mr-b.r, .hs-cx-b span, .hs-p3-b, .hs-st-b) i { transform-origin: left; }
+.fe-st-s.on :is(.hs-sc-b, .hs-mr-b, .hs-cx-b span, .hs-p3-b, .hs-st-b) i { transform: none; transition: transform .7s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i, 0) * 80ms); }
+.fe-st-s .hs-sp .ln { stroke-dasharray: 1; stroke-dashoffset: 1; } .fe-st-s.on .hs-sp .ln { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s ease .45s; }
+.fe-st-s .hs-sp circle { opacity: 0; } .fe-st-s.on .hs-sp circle { opacity: 1; transition: opacity .3s ease calc(.5s + var(--i, 0) * 200ms); }
+.fe-st-s .hs-ga .g1 { stroke-dasharray: 0 100; } .fe-st-s.on .hs-ga .g1 { stroke-dasharray: var(--v) 100; transition: stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1) .4s; }
+.fe-st-s .hs-d { opacity: 0; } .fe-st-s.on .hs-d { opacity: 1; transition: opacity .5s ease .3s; }
+.fe-st-s .hs-rt path { stroke-dashoffset: 1; } .fe-st-s.on .hs-rt path { stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease .5s; }
+.fe-st-s .hs-gl { opacity: 0; } .fe-st-s.on .hs-gl { opacity: 1; transition: opacity .3s ease; }
+.fe-st-s.on .hs-gl:nth-child(n) { transition-delay: .4s; } .fe-st-s.on .hs-gl:nth-child(n+6) { transition-delay: .55s; } .fe-st-s.on .hs-gl:nth-child(n+8) { transition-delay: .7s; } .fe-st-s.on .hs-gl:nth-child(n+10) { transition-delay: .85s; }
+.fe-st-s .hs-sl line { opacity: 0; } .fe-st-s.on .hs-sl line { opacity: 1; transition: opacity .6s ease calc(.25s + var(--i, 0) * 90ms); }
+@media (prefers-reduced-motion: reduce) {
+  .fe-st-s *, .fe-st-s.on * { transition: none !important; }
+  .fe-st-s :is(.hs-ft, .hs-sc, .hs-hh, .hs-mr, .hs-bj-p, .hs-cx, .hs-st, .hs-rc, .hs-sl .r, .hs-sl .l, .hs-sp circle, .hs-d, .hs-gl) { opacity: 1; transform: none; }
+  .fe-st-s :is(.hs-sc-b, .hs-mr-b, .hs-cx-b span, .hs-p3-b, .hs-st-b) i { transform: none; }
+  .fe-st-s .hs-sp .ln, .fe-st-s .hs-rt path { stroke-dashoffset: 0; } .fe-st-s .hs-sl line { opacity: 1; } .fe-st-s .hs-ga .g1 { stroke-dasharray: var(--v) 100; }
+}
+/* 1 · portada con la foto del estadio */
+.fe-st-s.hs-cov { justify-content: flex-end; background: linear-gradient(180deg, rgba(14,31,49,.6), rgba(14,31,49,.15) 32%, rgba(14,31,49,.9) 66%, #0e1f31); }
+.fe-st-s.hs-cov.ft { background-image: linear-gradient(180deg, rgba(14,31,49,.6), rgba(14,31,49,.15) 32%, rgba(14,31,49,.9) 66%, #0e1f31), var(--ft);
+  background-size: auto, var(--bsm, cover); background-position: 0 0, var(--bpm, center); background-repeat: no-repeat; }
+.fe-st-s.hs-cov h5 { position: absolute; top: calc(58px + env(safe-area-inset-top, 0px)); left: 22px; right: 60px; font-size: 12px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.hs-cv { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; text-align: center; margin-bottom: 20px; }
+.hs-cv > div { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.hs-cv b { font: 400 24px/1 var(--titular, var(--display)); text-transform: uppercase; color: #fff; overflow-wrap: anywhere; }
+.hs-cv small { font: 600 12px var(--display); color: #cbd8e5; }
+.hs-cv em { font: 400 28px var(--titular, var(--display)); font-style: normal; color: #f0b23e; }
+.fe-st-s.on .hs-cv a.fe-st-a { animation: hs-entra .6s cubic-bezier(.2,.9,.3,1.2) both; }
+.fe-st-s.on .hs-cv > div:last-child a.fe-st-a { animation-name: hs-entra-d; }
+@keyframes hs-entra { from { opacity: 0; transform: translateX(-30px); } } @keyframes hs-entra-d { from { opacity: 0; transform: translateX(30px); } }
+@media (prefers-reduced-motion: reduce) { .fe-st-s.on .hs-cv a.fe-st-a { animation: none; } }
+.hs-p3-b { display: flex; gap: 3px; height: 12px; } .hs-p3-b i { display: block; height: 100%; }
+.hs-p3-l { display: flex; justify-content: space-between; margin-top: 7px; font: 500 12px var(--display); color: #cbd8e5; }
+.hs-p3-l span { display: grid; gap: 2px; } .hs-p3-l span:nth-child(2) { text-align: center; } .hs-p3-l span:last-child { text-align: right; }
+.hs-p3-l b { font: 400 30px/1 var(--titular, var(--display)); color: #fff; } .hs-p3-l .fav b { color: #f0b23e; }
+/* 2 · cómo llegan */
+.hs-fm { background: rgba(255,255,255,.06); padding: 10px 12px 2px; margin-bottom: 10px; }
+.hs-fm-h { display: flex; align-items: center; gap: 8px; } .hs-fm-h b { font: 700 14.5px var(--display); color: #fff; }
+.hs-pos { margin-left: auto; background: #f0b23e; color: #12263a; font: 700 11.5px/1 var(--display); padding: 4px 6px; } .hs-pts { font: 500 12px var(--display); color: #a9bacb; }
+.hs-fm-t { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; margin: 9px 0 0; }
+.hs-ft { display: grid; justify-items: center; gap: 3px; padding: 6px 0 5px; color: #fff; }
+.hs-ft b { font: 700 14px/1 var(--display); } .hs-ft small { font: 600 9.5px var(--display); letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+.hs-ft.G { background: #2e7d4f; } .hs-ft.E { background: #5d6975; } .hs-ft.P { background: #b3362b; } .hs-ft.ult { box-shadow: inset 0 0 0 2px #f0b23e; }
+.hs-sp { display: block; width: 100%; height: 54px; } .hs-sp .mx { stroke: rgba(255,255,255,.25); stroke-dasharray: 3 4; }
+.hs-sp .ln { fill: none; stroke-width: 2.5; stroke-linejoin: round; } .hs-sp circle { fill: #0e1f31; stroke-width: 2; }
+/* 3 · quién marca */
+.hs-sc { display: grid; grid-template-columns: minmax(0, 1fr) 40px; grid-template-areas: "n v" "b v"; column-gap: 10px; margin-bottom: 13px; }
+.hs-sc-n { grid-area: n; display: flex; align-items: center; gap: 8px; min-width: 0; } .hs-sc-n a { font: 700 14.5px var(--display); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-sc-b { grid-area: b; height: 10px; background: rgba(255,255,255,.08); margin-top: 6px; } .hs-sc-b i { display: block; height: 100%; }
+.hs-sc em { grid-area: v; font: 400 34px/1 var(--titular, var(--display)); font-style: normal; color: #fff; align-self: center; text-align: right; }
+/* 4 · cara a cara */
+.hs-hs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; margin-bottom: 14px; }
+.hs-hs div { background: rgba(255,255,255,.06); padding: 8px 4px; font: 500 12px var(--display); color: #cbd8e5; overflow-wrap: anywhere; }
+.hs-hs b { display: block; font: 400 34px/1 var(--titular, var(--display)); color: #fff; }
+.hs-hhs { display: grid; gap: 6px; }
+.hs-hh { display: grid; grid-template-columns: 58px auto minmax(0, 1fr); align-items: center; gap: 10px; padding: 7px 10px; background: rgba(255,255,255,.05); border-left: 4px solid #6b7c8f; }
+.hs-hh.ult { background: rgba(240,178,62,.16); } .hs-hh small { font: 500 12px var(--display); color: #a9bacb; }
+.hs-hh span { display: flex; align-items: center; gap: 6px; } .hs-hh span b { font: 700 16px var(--display); color: #fff; min-width: 30px; text-align: center; }
+.hs-hh em { font: 500 12px var(--display); font-style: normal; color: #cbd8e5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 5 · lo que esperamos */
+.hs-mr-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.hs-mr { display: grid; grid-template-columns: 36px minmax(0, 1fr) 70px minmax(0, 1fr) 36px; align-items: center; gap: 6px; margin-bottom: 13px; }
+.hs-mr em { font: 700 15px var(--display); font-style: normal; color: #fff; } .hs-mr em:last-child { text-align: right; }
+.hs-mr small { text-align: center; font: 600 11px var(--display); color: #cbd8e5; letter-spacing: .05em; text-transform: uppercase; }
+.hs-mr-b { height: 12px; background: rgba(255,255,255,.08); display: flex; } .hs-mr-b.l { justify-content: flex-end; } .hs-mr-b i { display: block; height: 100%; }
+.hs-ga { display: flex; align-items: center; gap: 14px; margin-top: 10px; } .hs-ga svg { width: 120px; flex: none; }
+.hs-ga path { fill: none; stroke-width: 16; } .hs-ga .g0 { stroke: rgba(255,255,255,.12); } .hs-ga .g1 { stroke: #f0b23e; }
+.hs-ga b { display: block; font: 400 42px/1 var(--titular, var(--display)); color: #fff; } .hs-ga small { font: 500 12.5px var(--display); color: #cbd8e5; }
+/* 6 · bajas */
+.hs-bj { background: rgba(255,255,255,.06); padding: 10px 12px; margin-bottom: 10px; }
+.hs-bj-h { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; } .hs-bj-h b { font: 700 14.5px var(--display); color: #fff; }
+.hs-bj-h em { margin-left: auto; font: 400 28px/1 var(--titular, var(--display)); font-style: normal; color: #f0b23e; }
+.hs-bj-p { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.hs-bj-p b { display: block; font: 600 14px var(--display); color: #fff; } .hs-bj-p small { display: block; font: 500 12.5px/1.35 var(--display); color: #b6c5d4; }
+.hs-bj-p b a.fe-st-a { color: #fff; }
+.hs-ic { width: 24px; height: 24px; flex: none; display: grid; place-items: center; font: 700 14px/1 var(--display); }
+.hs-ic.red { color: #ff6b63; background: rgba(224,65,60,.2); } .hs-ic.inj { color: #fff; background: #b3362b; } .hs-ic.out { color: #cbd8e5; background: rgba(255,255,255,.12); }
+.hs-bj-0 { margin: 4px 0 2px; font: 500 13px var(--display); color: #a9bacb; }
+/* 7 · el contexto */
+.hs-cxs { display: grid; gap: 14px; }
+.hs-cx { display: flex; gap: 12px; } .hs-cx > .fe-ic { width: 34px; height: 34px; flex: none; padding: 6px; background: #f0b23e; fill: none; stroke: #12263a; stroke-width: 2; }
+.hs-cx-d { flex: 1; min-width: 0; } .hs-cx-d small { display: block; font: 600 11px var(--display); color: #a9bacb; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+.hs-cx-d > b { font: 600 14.5px var(--display); color: #fff; } .hs-cx-d b.big { display: block; font: 400 28px/1 var(--titular, var(--display)); margin-top: 2px; }
+.hs-cx-b { display: grid; grid-template-columns: 22px minmax(0, 1fr) 22px; align-items: center; gap: 8px; margin: 5px 0; }
+.hs-cx-b span { height: 10px; background: rgba(255,255,255,.08); } .hs-cx-b span i { display: block; height: 100%; } .hs-cx-b b { font: 700 14px var(--display); color: #fff; }
+.hs-rt { display: flex; align-items: center; gap: 6px; } .hs-rt svg { flex: 1; min-width: 0; height: 36px; }
+.hs-rt path { fill: none; stroke: #f0b23e; stroke-width: 2.5; stroke-dasharray: .03 .025; vector-effect: non-scaling-stroke; }
+/* 8 · la apuesta, en billete */
+.hs-tk { background: #fff; color: #14202b; }
+.hs-tk-h { background: #1b3550; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.hs-tk-h b { font: 700 13.5px var(--display); text-align: center; }
+.hs-tk-t { padding: 14px 14px 0; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #5a6673; }
+.hs-tk-m { font: 400 30px/1.05 var(--titular, var(--display)); text-transform: uppercase; color: #12263a; padding: 4px 14px 6px; }
+.hs-tk-plus { padding: 0 14px 6px; font: 700 15px var(--display); color: #12263a; }
+.hs-tk-q { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 14px; font: 500 12.5px var(--display); color: #5a6673; }
+.hs-tk-q b { background: #f0b23e; color: #12263a; font: 700 22px/1 var(--display); padding: 6px 10px; }
+.hs-tk-a { border-top: 1px dashed #c7d0d9; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; }
+.hs-tk-a span { grid-column: 1 / -1; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #5a6673; }
+.hs-tk-a b { font: 700 14px/1.35 var(--display); color: #12263a; } .hs-tk-a i { font: 700 15px var(--display); font-style: normal; background: #fdf0d3; color: #12263a; padding: 4px 8px; }
+.hs-tk-s { border-top: 1px dashed #c7d0d9; padding: 10px 14px 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.hs-tk-s span { width: 100%; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .1em; color: #5a6673; }
+.hs-tk-s i { font: 600 12.5px var(--display); font-style: normal; background: #eef2f6; color: #14202b; padding: 4px 8px; }
+.fe-st-s.on .hs-tk { animation: hs-sube .6s cubic-bezier(.2,.8,.2,1) .15s both; } @keyframes hs-sube { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .fe-st-s.on .hs-tk { animation: none; } }
+button.hs-go, a.hs-go { position: relative; z-index: 4; align-self: flex-start; margin: 16px 0 0; border: 0; cursor: pointer; background: #f0b23e; color: #12263a;
+  font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 11px 15px; text-decoration: none; transition: background-color .15s, transform .15s; }
+button.hs-go:hover, a.hs-go:hover { background: #ffc85a; transform: translateY(-1px); } .hs-go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* jornada (Portada): resumen, partido, tabla y rachas */
+.hs-sm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hs-sm span { background: rgba(255,255,255,.06); padding: 10px 8px; font: 500 12px var(--display); color: #cbd8e5; } .hs-sm b { display: block; font: 400 38px/1 var(--titular, var(--display)); color: #fff; }
+.hs-dn { display: flex; align-items: center; gap: 16px; margin-top: 22px; } .hs-dn svg { width: 128px; flex: none; }
+.hs-dn circle { fill: none; stroke-width: 18; } .hs-d0 { stroke: rgba(255,255,255,.08); } .hs-d.c1 { stroke: #f0b23e; } .hs-d.c2 { stroke: #8ea3b8; } .hs-d.c3 { stroke: #e7745f; }
+.hs-dn ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; flex: 1; min-width: 0; font: 500 13.5px var(--display); color: #e3e9ef; }
+.hs-dn li { display: flex; align-items: center; gap: 8px; } .hs-dn li b { margin-left: auto; font: 400 22px/1 var(--titular, var(--display)); color: #fff; }
+.hs-dn li i { width: 12px; height: 12px; flex: none; } .hs-dn .c1 { background: #f0b23e; } .hs-dn .c2 { background: #8ea3b8; } .hs-dn .c3 { background: #e7745f; }
+.hs-tl { display: block; width: 100%; height: auto; margin: 2px 0 6px; } .hs-tl .ax { stroke: rgba(255,255,255,.35); stroke-width: 2; } .hs-tl .ht { stroke: rgba(255,255,255,.5); }
+.hs-tl .lb { fill: #a9bacb; font: 500 10px var(--display); } .hs-tl .hs-gl line { stroke: rgba(255,255,255,.4); } .hs-tl .hs-gl text { font: 700 9px var(--display); text-anchor: middle; }
+.hs-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.hs-chips > span { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.08); padding: 4px 8px; font: 600 12.5px var(--display); color: #fff; }
+.hs-chips > span b { color: #f0b23e; } .hs-chips a.fe-st-a { color: #fff; }
+.hs-sts { display: grid; gap: 9px; margin-top: 8px; }
+.hs-st { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; grid-template-areas: "a b c" "l l l"; align-items: center; gap: 3px 6px; }
+.hs-st em { font: 700 13.5px var(--display); font-style: normal; color: #fff; } .hs-st em:last-of-type { text-align: right; }
+.hs-st small { grid-area: l; text-align: center; font: 600 10.5px var(--display); color: #a9bacb; text-transform: uppercase; letter-spacing: .06em; }
+.hs-st-b { display: flex; gap: 2px; height: 9px; } .hs-st-b i { display: block; height: 100%; }
+.hs-sl { position: relative; margin: 6px 0 0; } .hs-sl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hs-sl line { stroke-width: 3; } .hs-sl line.up { stroke: #3fbf7f; } .hs-sl line.dn { stroke: #e0574f; }
+.hs-sl .hd { position: absolute; top: -4px; font: 700 10.5px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #a9bacb; }
+.hs-sl .l, .hs-sl .r { position: absolute; transform: translateY(-50%); font: 700 13px var(--display); color: #fff; }
+.fe-st-s.on .hs-sl :is(.l, .r) { transform: translateY(-50%); }
+.hs-sl .l { left: 0; width: 15%; text-align: right; }
+.hs-sl .r { left: 64%; right: 0; display: flex; align-items: center; gap: 6px; min-width: 0; } .hs-sl .r em { font-style: normal; width: 30px; }
+.hs-sl .r.up em { color: #8fe0b0; } .hs-sl .r.dn em { color: #ffb4a3; }
+.hs-sl .r b { font: 600 12.5px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hs-rc { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.06); padding: 10px 12px; margin-bottom: 8px; }
+.hs-rc > div { min-width: 0; } .hs-rc b { display: block; font: 700 14.5px var(--display); color: #fff; } .hs-rc span { display: block; font: 500 13px var(--display); color: #ffd28a; margin: 1px 0 6px; }
+.hs-rc-s { display: flex; gap: 4px; } .hs-rc-s i { width: 22px; height: 14px; } .hs-rc-s i.G { background: #2e7d4f; } .hs-rc-s i.E { background: #5d6975; } .hs-rc-s i.P { background: #b3362b; }
+.hs-rc-s i.ult { box-shadow: inset 0 0 0 2px #f0b23e; }
+@media (max-width: 560px) { .fe-st-s h3 { font-size: 28px; } .hs-cv b { font-size: 21px; } }
 /* 32 · cómo marca (plegado) */
 details.fe-cmj > summary { list-style: none; cursor: pointer; border-bottom: 0; padding-bottom: 0; }
 details.fe-cmj > summary::-webkit-details-marker { display: none; }
@@ -882,7 +1352,7 @@ JS = r"""<script>
   }
 
   // ---------- 46 · la previa en historias: solo se abre con el botón; se cierra con la ×, con Escape o tocando fuera
-  const DUR = 4500;
+  const DUR = 6500;   // 13/12/2026: las pantallas llevan gráficos; se les da algo más de tiempo
   let abierta = null;
   function historias(btn) {
     const ov = document.getElementById(btn.dataset.feSt); if (!ov) return;
@@ -914,6 +1384,9 @@ JS = r"""<script>
     ov.querySelector('.fe-st-x').onclick = cierra;
     ov.onclick = ev => { if (ev.target === ov) cierra(); };
     ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => cierra()));
+    ov.querySelectorAll('.hs-go[data-ft]').forEach(b => { b.onclick = () => {      // «Ver las apuestas»: cierra y abre esa pestaña
+      cierra(); const sec = document.getElementById(b.dataset.sid);
+      const t = sec && sec.querySelector('.fnav [data-ft="' + b.dataset.ft + '"]'); if (t) { t.click(); t.scrollIntoView({block: 'start'}); } }; });
     ov.hidden = false; document.documentElement.classList.add('fe-st-on');
     document.addEventListener('keydown', tecla, true);
     abierta = cierra;

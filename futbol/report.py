@@ -6145,7 +6145,14 @@ def match_views(res) -> tuple[str, str]:
         ph = players_html(res.get("players"), r.match_id, r.home, r.away)
         rws = res.get("rows")
         ps_ = pron_summary(cm, rws[rws.match_id == r.match_id] if rws is not None else None)
-        _hb, _hov = _fx.historias_partes(r, hour)   # el botón va sobre el borde de la cabecera; la capa, fuera
+        _E = {}
+        if rws is not None and not rws.empty:
+            _g = rws[(rws.match_id == r.match_id) & (rws.market == "EXP")]
+            for _mdl in ("ml", "blend"):      # el blend manda si lo hay
+                _E.update(dict(zip(_g[_g.model == _mdl].outcome, _g[_g.model == _mdl].value)))
+        _hx = {"p": (h, dr, a), "lh": lh, "la": la, "o25": g("TOT2.5", "más"), "E": _E, "bj": bj, "sid": sid,
+               "recs": recomendadas(r.match_id, res), "seg": [_sel_text(x.market, x.outcome, r.home, r.away) for x in sp.head(2).itertuples()]}
+        _hb, _hov = _fx.historias_partes(r, hour, _hx)   # el botón va sobre el borde de la cabecera; la capa, fuera
         _head = ficha_header(r, _day_label(pd.Timestamp(r.date)), hora=hour, ko=ko_es.get(r.match_id),
                              p=(h, dr, a) if h == h else None, hist=_hb) + _hov
         _lu = lineup_card(r.home, r.away, xi, (an.name if an is not None else {}), fm_xi, (src.split(" (")[0] if src else "Alineaciones"),
