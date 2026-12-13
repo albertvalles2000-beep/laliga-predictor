@@ -1,0 +1,47 @@
+descargado_utc,liga,match_id,inicio_utc,horas_antes,local,visitante,http,conf_l,tipo_l,n_l,conf_v,tipo_v,n_v
+2026-12-13T16:19:02+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,1.18,Real Sociedad,Getafe,200,False,predicted,11,False,predicted,11
+2026-12-13T16:19:06+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,3.68,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T16:19:10+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,27.68,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T16:19:11+00:00,1,m_2xcToL,2026-12-19T13:00:00Z,140.68,Sevilla,Racing Santander,200,False,,0,False,,0
+2026-12-13T16:19:14+00:00,1,m_1wATip,2026-12-19T15:15:00Z,142.93,Valencia,Espanyol,200,False,,0,False,,0
+2026-12-13T16:19:16+00:00,1,m_0go2rn,2026-12-19T17:30:00Z,145.18,Osasuna,Villarreal,200,False,,0,False,,0
+2026-12-13T16:19:20+00:00,1,m_1EKkEJ,2026-12-19T20:00:00Z,147.68,Barcelona,Real Sociedad,200,False,,0,False,,0
+2026-12-13T16:19:23+00:00,1,m_49tcuR,2026-12-20T13:00:00Z,164.68,Rayo Vallecano,Málaga,200,False,,0,False,,0
+2026-12-13T16:19:26+00:00,1,m_2loTaH,2026-12-20T15:15:00Z,166.93,Celta Vigo,Atlético Madrid,200,False,,0,False,,0
+2026-12-13T16:19:28+00:00,1,m_2431vy,2026-12-11T20:00:00Z,-44.32,Elche,Sevilla,200,True,standard,11,True,standard,11
+2026-12-13T16:19:30+00:00,1,m_4DCoM4,2026-12-12T13:00:00Z,-27.32,Levante,Deportivo Alavés,200,True,standard,11,True,standard,11
+2026-12-13T16:19:31+00:00,1,m_03ixj1,2026-12-12T15:15:00Z,-25.07,Villarreal,Rayo Vallecano,200,True,standard,11,True,standard,11
+2026-12-13T16:19:32+00:00,1,m_4JNDaw,2026-12-12T17:30:00Z,-22.82,Málaga,Barcelona,200,True,standard,11,True,standard,11
+2026-12-13T16:19:34+00:00,1,m_4NxA4l,2026-12-12T20:00:00Z,-20.32,Real Betis,Racing Santander,200,True,standard,11,True,standard,11
+2026-12-13T16:19:35+00:00,1,m_00Ws6m,2026-12-13T13:00:00Z,-3.32,Atlético Madrid,Valencia,200,True,standard,11,True,standard,11
+2026-12-13T16:19:36+00:00,1,m_3XVYnj,2026-12-13T15:15:00Z,-1.07,Deportivo A Coruña,Athletic Club,200,True,standard,11,True,standard,11
+2026-12-13T16:20:00+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,1.17,Real Sociedad,Getafe,200,False,predicted,11,False,predicted,11
+2026-12-13T16:20:04+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,3.67,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T16:20:08+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,27.67,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T16:35:13+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,0.91,Real Sociedad,Getafe,200,False,predicted,11,False,predicted,11
+2026-12-13T16:35:17+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,3.41,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T16:35:21+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,27.41,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T16:50:25+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,0.66,Real Sociedad,Getafe,200,False,predicted,11,False,predicted,11
+2026-12-13T16:50:29+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,3.16,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T16:50:33+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,27.16,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:05:38+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,0.41,Real Sociedad,Getafe,200,False,predicted,11,False,predicted,11
+2026-12-13T17:05:42+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,2.91,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T17:05:46+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,26.91,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:20:50+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,0.15,Real Sociedad,Getafe,200,True,standard,11,True,standard,11
+2026-12-13T17:20:54+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,2.65,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T17:20:58+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,26.65,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:36:02+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,2.4,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T17:36:06+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,26.4,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:36:08+00:00,1,m_0XSCpa,2026-12-13T17:30:00Z,-0.1,Real Sociedad,Getafe,200,True,standard,11,True,standard,11
+2026-12-13T17:51:15+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,2.15,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T17:51:18+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,26.15,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:54:23+00:00,1,m_0ZUVTx,2026-12-13T20:00:00Z,2.09,Real Madrid,Osasuna,200,False,predicted,11,False,predicted,11
+2026-12-13T17:54:24+00:00,1,m_0c0TBD,2026-12-14T20:00:00Z,26.09,Espanyol,Celta Vigo,200,False,predicted,11,False,predicted,11
+2026-12-13T17:54:26+00:00,1,m_2xcToL,2026-12-19T13:00:00Z,139.09,Sevilla,Racing Santander,200,False,,0,False,,0
+2026-12-13T17:54:27+00:00,1,m_1wATip,2026-12-19T15:15:00Z,141.34,Valencia,Espanyol,200,False,,0,False,,0
+2026-12-13T17:54:28+00:00,1,m_0go2rn,2026-12-19T17:30:00Z,143.59,Osasuna,Villarreal,200,False,,0,False,,0
+2026-12-13T17:54:30+00:00,1,m_1EKkEJ,2026-12-19T20:00:00Z,146.09,Barcelona,Real Sociedad,200,False,,0,False,,0
+2026-12-13T17:54:31+00:00,1,m_49tcuR,2026-12-20T13:00:00Z,163.09,Rayo Vallecano,Málaga,200,False,,0,False,,0
+2026-12-13T17:54:32+00:00,1,m_2loTaH,2026-12-20T15:15:00Z,165.34,Celta Vigo,Atlético Madrid,200,False,,0,False,,0
+2026-12-13T17:54:34+00:00,1,m_2hhg1S,2026-12-20T17:30:00Z,167.59,Getafe,Levante,200,False,,0,False,,0
+2026-12-13T17:54:35+00:00,1,m_0s01wq,2026-12-20T17:30:00Z,167.59,Deportivo Alavés,Elche,200,False,,0,False,,0

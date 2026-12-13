@@ -9,7 +9,9 @@ Cada pasada guarda, con la hora de descarga:
 Lo descargado es dato no fiable: ejecutar siempre con `python3 -I`. No usa ninguna clave (la pone el proxy).
 Va a ~1 petición por segundo (el plan gratis deja 60 por minuto y 15.000 al día; una pasada son ~25-40).
 
-Uso:  python3 -I recolector.py [--dias 7] [--salida <carpeta>]
+Uso:  python3 -I recolector.py [--dias 7] [--salida <carpeta>] [--ligas 1]
+Prueba hacia delante de Primera (E8, desde el 13/12/2026): una pasada al día con
+      python3 -I docs/experimentos/e8/recolector.py --ligas 1 --salida data/onces_pitchapi
 Salida (por defecto exp_once/datos/recolector/):
   AAAA-MM-DD/<match_id>_<HHMMSS>Z.json   {"descargado_utc", "liga", "partido", "horas_antes", "respuesta"}
   oficial/<match_id>.json                 lo mismo, con el once oficial
@@ -66,11 +68,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=float, default=7.0)
     ap.add_argument("--salida", default=SALIDA)
+    ap.add_argument("--ligas", default="1,2", help="ligas a recoger, p. ej. «1» para solo Primera")
     a = ap.parse_args()
+    ligas = {k: v for k, v in LIGAS.items() if k in a.ligas.split(",")}
     os.makedirs(os.path.join(a.salida, "oficial"), exist_ok=True)
     t0 = ahora()
     pend, jugados = [], []
-    for liga, lid in LIGAS.items():
+    for liga, lid in ligas.items():
         cod, js = pedir(f"/v1/leagues/{lid}/matches?status=all")
         if not js:
             print(f"liga {liga}: HTTP {cod}, sigo con la otra")
