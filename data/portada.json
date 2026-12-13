@@ -59,8 +59,33 @@
    "mid": "2026-27_Deportivo_AthleticClub",
    "sid": "p-2026-27-deportivo-athleticclub-final",
    "ko": "2026-12-13 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    1
+   ],
+   "p": [
+    0.30279118177178244,
+    0.28321260431467393,
+    0.4139962139135434
+   ],
+   "st": {
+    "tiros": [
+     4,
+     25
+    ],
+    "puerta": [
+     1,
+     4
+    ],
+    "corners": [
+     2,
+     8
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Atlético de Madrid",
@@ -96,6 +121,10 @@
     [
      [
       "Alejandro Grimaldo",
+      1
+     ],
+     [
+      "En propia",
       1
      ]
     ],
@@ -1019,8 +1048,8 @@
  },
  "apuestas": {
   "vivo": {
-   "n": 38,
-   "w": 21
+   "n": 40,
+   "w": 23
   },
   "prueba": {
    "partido2": {
@@ -1034,9 +1063,9 @@
   },
   "jornada": {
    "md": 16,
-   "n": 12,
-   "w": 8,
-   "pend": 4
+   "n": 14,
+   "w": 10,
+   "pend": 3
   }
  },
  "jstats": {
@@ -1146,10 +1175,10 @@
    3
   ],
   "16": [
-   6,
-   20,
+   7,
+   22,
    1,
-   4,
+   5,
    1
   ],
   "23": [
@@ -1161,6 +1190,41 @@
   ]
  },
  "jugados": {
+  "2026-27_RayoVallecano_Levante": {
+   "st": {
+    "tiros": [
+     24,
+     14
+    ],
+    "puerta": [
+     7,
+     4
+    ],
+    "corners": [
+     10,
+     6
+    ],
+    "pos": 45
+   },
+   "gol": [
+    [
+     [
+      "Álvaro García",
+      1
+     ],
+     [
+      "Jorge de Frutos",
+      1
+     ]
+    ],
+    [
+     [
+      "Etta Eyong",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Villarreal_RealSociedad": {
    "st": {
     "tiros": [
@@ -1200,76 +1264,6 @@
     ]
    ]
   },
-  "2026-27_Racing_Deportivo": {
-   "st": {
-    "tiros": [
-     21,
-     13
-    ],
-    "puerta": [
-     6,
-     5
-    ],
-    "corners": [
-     7,
-     11
-    ],
-    "pos": 56
-   },
-   "gol": [
-    [
-     [
-      "Sergio Canales",
-      1
-     ]
-    ],
-    [
-     [
-      "Giacomo Quagliata",
-      1
-     ],
-     [
-      "Pierre-Emerick Aubameyang",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_RayoVallecano_Levante": {
-   "st": {
-    "tiros": [
-     24,
-     14
-    ],
-    "puerta": [
-     7,
-     4
-    ],
-    "corners": [
-     10,
-     6
-    ],
-    "pos": 45
-   },
-   "gol": [
-    [
-     [
-      "Álvaro García",
-      1
-     ],
-     [
-      "Jorge de Frutos",
-      1
-     ]
-    ],
-    [
-     [
-      "Etta Eyong",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
@@ -1304,6 +1298,36 @@
     [
      [
       "Williot Swedberg",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Getafe_Valencia": {
+   "st": {
+    "tiros": [
+     19,
+     5
+    ],
+    "puerta": [
+     4,
+     3
+    ],
+    "corners": [
+     6,
+     1
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [],
+    [
+     [
+      "Arnaut Danjuma",
+      2
+     ],
+     [
+      "Pepelu",
       1
      ]
     ]
@@ -1365,36 +1389,6 @@
     [
      [
       "Dean Huijsen",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Getafe_Valencia": {
-   "st": {
-    "tiros": [
-     19,
-     5
-    ],
-    "puerta": [
-     4,
-     3
-    ],
-    "corners": [
-     6,
-     1
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Arnaut Danjuma",
-      2
-     ],
-     [
-      "Pepelu",
       1
      ]
     ]
@@ -1611,37 +1605,6 @@
     ]
    ]
   },
-  "2026-27_RealBetis_Racing": {
-   "st": {
-    "tiros": [
-     23,
-     8
-    ],
-    "puerta": [
-     6,
-     4
-    ],
-    "corners": [
-     7,
-     2
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [
-     [
-      "Isco",
-      1
-     ]
-    ],
-    [
-     [
-      "Yassir Zabiri",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Levante_Alavés": {
    "st": {
     "tiros": [
@@ -1669,6 +1632,37 @@
      [
       "Toni Martínez",
       3
+     ]
+    ]
+   ]
+  },
+  "2026-27_RealBetis_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
      ]
     ]
    ]
@@ -1724,6 +1718,10 @@
      [
       "Alejandro Grimaldo",
       1
+     ],
+     [
+      "En propia",
+      1
      ]
     ],
     [
@@ -1736,6 +1734,26 @@
       1
      ]
     ]
+   ]
+  },
+  "2026-27_Deportivo_AthleticClub": {
+   "st": {
+    "tiros": [
+     4,
+     25
+    ],
+    "puerta": [
+     1,
+     4
+    ],
+    "corners": [
+     2,
+     8
+    ]
+   },
+   "gol": [
+    [],
+    []
    ]
   }
  },
@@ -1786,22 +1804,22 @@
    "mv": 0
   },
   {
+   "team": "Athletic Club",
+   "pj": 16,
+   "pts": 24,
+   "dg": 9,
+   "gf": 26,
+   "form": "EPGEE",
+   "mv": 2
+  },
+  {
    "team": "Villarreal",
    "pj": 16,
    "pts": 24,
    "dg": 6,
    "gf": 26,
    "form": "GPGGG",
-   "mv": 1
-  },
-  {
-   "team": "Athletic Club",
-   "pj": 15,
-   "pts": 23,
-   "dg": 9,
-   "gf": 25,
-   "form": "GEPGE",
-   "mv": 1
+   "mv": 0
   },
   {
    "team": "Real Sociedad",
@@ -1831,22 +1849,22 @@
    "mv": 0
   },
   {
+   "team": "Deportivo",
+   "pj": 16,
+   "pts": 19,
+   "dg": -4,
+   "gf": 20,
+   "form": "EPPGE",
+   "mv": 1
+  },
+  {
    "team": "Osasuna",
    "pj": 15,
    "pts": 19,
    "dg": -8,
    "gf": 16,
    "form": "PEGEG",
-   "mv": 0
-  },
-  {
-   "team": "Deportivo",
-   "pj": 15,
-   "pts": 18,
-   "dg": -4,
-   "gf": 19,
-   "form": "GEPPG",
-   "mv": 0
+   "mv": -1
   },
   {
    "team": "Rayo Vallecano",
@@ -1993,7 +2011,7 @@
    "pid": "367946"
   }
  ],
- "updated": "2026-12-13T17:48:57.799335+01:00",
+ "updated": "2026-12-13T18:44:25.610695+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2019,15 +2037,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 158,
-  "goles": 484,
+  "partidos": 159,
+  "goles": 486,
   "local": 64,
-  "empates": 41,
+  "empates": 42,
   "fuera": 53,
   "cero": 80,
   "goleadas": 34,
   "remontadas": 20,
   "descuento": 31,
-  "con_minuto": 143
+  "con_minuto": 144
  }
 }

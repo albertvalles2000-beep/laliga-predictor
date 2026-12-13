@@ -548,5 +548,65 @@
   "away": "Celta B",
   "hg": 1,
   "ag": 1
+ },
+ {
+  "id": "K3Mgvzhjaqg",
+  "liga": 1,
+  "title": "RC DEPORTIVO 1 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T17:24:23+00:00",
+  "home": "Deportivo",
+  "away": "Athletic Club",
+  "hg": 1,
+  "ag": 1
+ },
+ {
+  "id": "_M0kCeGlO1w",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 2 - 2 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T15:08:28+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Valencia",
+  "hg": 2,
+  "ag": 2
+ },
+ {
+  "id": "PAf22VtHH9M",
+  "liga": 1,
+  "title": "MÁLAGA CF 0 - 6 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T23:00:29+00:00",
+  "home": "Málaga",
+  "away": "Barcelona",
+  "hg": 0,
+  "ag": 6
+ },
+ {
+  "id": "3sGftiFdnxk",
+  "liga": 1,
+  "title": "LEVANTE UD 3 - 3 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-12T23:00:20+00:00",
+  "home": "Levante",
+  "away": "Alavés",
+  "hg": 3,
+  "ag": 3
+ },
+ {
+  "id": "VH3s4Rbr1BY",
+  "liga": 2,
+  "title": "GRANADA CF 0 - 0 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-13T17:33:04+00:00",
+  "home": "Granada",
+  "away": "Girona",
+  "hg": 0,
+  "ag": 0
+ },
+ {
+  "id": "cm-bgzOBQ5w",
+  "liga": 2,
+  "title": "SD EIBAR 0 - 0 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-13T15:15:34+00:00",
+  "home": "Eibar",
+  "away": "Sporting Gijón",
+  "hg": 0,
+  "ag": 0
  }
 ]

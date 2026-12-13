@@ -1,0 +1,18 @@
+{
+  "cronica": "**Previsión:** El Atlético era favorito con un 67 %. Esperábamos que tuviera el balón por encima del 60 % y rematara unas 21 veces ante un Valencia encerrado, que se quedaría en unos 9 remates.\n\n**Resultado:** Empate a dos en el Metropolitano, con los cuatro goles en la primera parte. Copete marcó en propia puerta en el 18' y Umar Sadiq empató en el 29'; Grimaldo puso el 2-1 con una falta directa en el 34' y Danjuma igualó en el 44', tras una jugada a balón parado. El Atlético tuvo el 63 % del balón y remató 12 veces, con 2 tiros a puerta; el Valencia hizo 4 remates, 3 entre palos, y ninguno en la segunda parte. Hugo Duro vio la roja en el 87'.\n\n**Comparación:** El balón fue del Atlético y el Valencia apenas remató, sin ningún cabezazo. Lo que no salió fue el volumen del Atlético: 12 remates en vez de unos 21, solo 3 en la primera parte y 3 córners frente a los 7,5 previstos. En la segunda parte remató 9 veces y 7 se fueron fuera. Sí remató a balón parado (5 veces) y de cabeza (3). El empate llega por la eficacia del Valencia, que marcó 2 goles con 4 remates, y por un Atlético sin Julián Álvarez ni Baena que no supo fabricar ocasiones ante el bloque bajo; esto último sí lo vimos mal, porque esperábamos mucho más volumen.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Atlético tuvo el balón: 63 %",
+    "El Valencia apenas remató: 4 veces y ninguna de cabeza",
+    "El Atlético remató a balón parado (5) y de cabeza (3)"
+  ],
+  "fallamos": [
+    "El volumen del Atlético: 12 remates en vez de unos 21 y 3 córners",
+    "El Valencia marcó 2 goles con 4 remates",
+    "Solo 2 tiros a puerta del Atlético"
+  ],
+  "revision": "5ccf75640d3ba77ca4e5b6cb7241c347bcc86cf1995acd5be2a5143c2fee4bc4",
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "created_at": "2026-12-13T17:34:02.081561+00:00",
+  "sha256": "c89bcc02e58cf93a1e09d24d192569443831926f69b66c0311a597fb7cbfd476"
+}

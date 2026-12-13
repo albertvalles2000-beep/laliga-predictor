@@ -194,7 +194,8 @@ def estado_res(horas: float = HORIZONTE_H) -> dict:
     now = pd.Timestamp.now(tz="UTC")
     faltan = [k for k in t if k not in reg and lanzar_res(k) > now + pd.Timedelta(minutes=2)]
     largos = turnos(24 * 10)
-    sobran = [k for k in reg if k not in largos and lanzar_res(k) > now]
+    # un turno ya empezado no sale en turnos(): su tarea no sobra mientras no se haya lanzado
+    sobran = [k for k in reg if k not in largos and pd.Timestamp(k) > now]
     pasados = [k for k in reg if lanzar_res(k) <= now - pd.Timedelta(hours=1)]
     return {"turnos": t, "reg": reg, "faltan": faltan, "hechos": [k for k in t if k in reg], "sobran": sobran,
             "pasados": pasados}

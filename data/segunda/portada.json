@@ -72,8 +72,33 @@
    "mid": "2026-27_Granada_Girona",
    "sid": "p-2026-27-granada-girona-final",
    "ko": "2026-12-13 16:15:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    0,
+    0
+   ],
+   "p": [
+    0.35084691302101734,
+    0.2714222473636088,
+    0.3777308396153738
+   ],
+   "st": {
+    "tiros": [
+     15,
+     7
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     3
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Eibar",
@@ -1038,7 +1063,7 @@
    "md": 18,
    "n": 12,
    "w": 10,
-   "pend": 5
+   "pend": 4
   }
  },
  "jstats": {
@@ -1162,84 +1187,38 @@
    1
   ],
   "18": [
-   6,
+   7,
    21,
    1,
-   5,
+   6,
    0
   ]
  },
  "jugados": {
-  "2026-27_Girona_Valladolid": {
+  "2026-27_CeltaB_Mallorca": {
    "st": {
     "tiros": [
-     12,
-     9
+     5,
+     15
     ],
     "puerta": [
+     1,
+     2
+    ],
+    "corners": [
      2,
-     2
-    ],
-    "corners": [
-     8,
-     10
-    ],
-    "pos": 54
-   },
-   "gol": [
-    [
-     [
-      "Donny van de Beek",
-      1
-     ],
-     [
-      "Portu",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_SportingGijón_Granada": {
-   "st": {
-    "tiros": [
-     19,
-     4
-    ],
-    "puerta": [
-     6,
-     0
-    ],
-    "corners": [
-     9,
-     2
+     7
     ],
     "pos": 53
    },
    "gol": [
     [],
-    []
-   ]
-  },
-  "2026-27_Ceuta_Albacete": {
-   "st": {
-    "tiros": [
-     7,
-     13
-    ],
-    "puerta": [
-     1,
-     7
-    ],
-    "corners": [
-     5,
-     2
-    ],
-    "pos": 44
-   },
-   "gol": [
-    [],
-    []
+    [
+     [
+      "Martin Valjent",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Castellón_Almería": {
@@ -1272,27 +1251,82 @@
     []
    ]
   },
-  "2026-27_CeltaB_Mallorca": {
+  "2026-27_Ceuta_Albacete": {
    "st": {
     "tiros": [
-     5,
-     15
+     7,
+     13
     ],
     "puerta": [
      1,
-     2
+     7
     ],
     "corners": [
-     2,
-     7
+     5,
+     2
+    ],
+    "pos": 44
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_SportingGijón_Granada": {
+   "st": {
+    "tiros": [
+     19,
+     4
+    ],
+    "puerta": [
+     6,
+     0
+    ],
+    "corners": [
+     9,
+     2
     ],
     "pos": 53
    },
    "gol": [
     [],
+    []
+   ]
+  },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
     [
      [
-      "Martin Valjent",
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
       1
      ]
     ]
@@ -1344,45 +1378,6 @@
      ],
      [
       "Urko Izeta",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Córdoba_LasPalmas": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     3,
-     3
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
-      1
-     ],
-     [
-      "Kevin Villodres",
-      1
-     ]
-    ],
-    [
-     [
-      "Ale García",
       1
      ]
     ]
@@ -1521,72 +1516,6 @@
     ]
    ]
   },
-  "2026-27_RealOviedo_RealSociedadB": {
-   "st": {
-    "tiros": [
-     18,
-     11
-    ],
-    "puerta": [
-     9,
-     5
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [
-     [
-      "Ilyas Chaira",
-      1
-     ],
-     [
-      "Carlos Fernández",
-      1
-     ]
-    ],
-    [
-     [
-      "Arkaitz Mariezkurrena",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_LasPalmas_CeltaB": {
-   "st": {
-    "tiros": [
-     17,
-     17
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Leganés_Ceuta": {
    "st": {
     "tiros": [
@@ -1669,6 +1598,72 @@
     ]
    ]
   },
+  "2026-27_RealOviedo_RealSociedadB": {
+   "st": {
+    "tiros": [
+     18,
+     11
+    ],
+    "puerta": [
+     9,
+     5
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 53
+   },
+   "gol": [
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_LasPalmas_CeltaB": {
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     6,
+     6
+    ],
+    "pos": 50
+   },
+   "gol": [
+    [
+     [
+      "Jefté",
+      1
+     ]
+    ],
+    [
+     [
+      "Ángel Arcos",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Eibar_SportingGijón": {
    "st": {
     "tiros": [
@@ -1684,6 +1679,26 @@
      5
     ],
     "pos": 62
+   },
+   "gol": [
+    [],
+    []
+   ]
+  },
+  "2026-27_Granada_Girona": {
+   "st": {
+    "tiros": [
+     15,
+     7
+    ],
+    "puerta": [
+     2,
+     3
+    ],
+    "corners": [
+     6,
+     3
+    ]
    },
    "gol": [
     [],
@@ -1712,20 +1727,20 @@
   },
   {
    "team": "Granada",
-   "pj": 17,
-   "pts": 31,
+   "pj": 18,
+   "pts": 32,
    "dg": 7,
    "gf": 25,
-   "form": "GEGEP",
+   "form": "EGEPE",
    "mv": 0
   },
   {
    "team": "Girona",
-   "pj": 17,
-   "pts": 30,
+   "pj": 18,
+   "pts": 31,
    "dg": 13,
    "gf": 30,
-   "form": "PGGPG",
+   "form": "GGPGE",
    "mv": 0
   },
   {
@@ -1963,7 +1978,7 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-13T17:58:58.642090+01:00",
+ "updated": "2026-12-13T18:48:04.113307+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1984,12 +1999,12 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 193,
+  "partidos": 194,
   "goles": 519,
   "local": 89,
-  "empates": 49,
+  "empates": 50,
   "fuera": 55,
-  "cero": 111,
+  "cero": 113,
   "goleadas": 23,
   "remontadas": 26,
   "descuento": 31,

@@ -1,16 +1,6 @@
 {
- "hecho": "2026-12-13T15:37:38.011721+01:00",
+ "hecho": "2026-12-13T18:49:54.197437+01:00",
  "resultados": [
-  {
-   "nivel": "error",
-   "donde": "Primera",
-   "texto": "Sin resultado cargado: Atlético de Madrid-Valencia"
-  },
-  {
-   "nivel": "error",
-   "donde": "Segunda",
-   "texto": "Sin resultado cargado: Eibar-Sporting Gijón"
-  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -24,22 +14,22 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 14 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 13 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 33 bajas registradas tienen su fuente."
+   "texto": "Las 30 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 17 bajas registradas tienen su fuente."
+   "texto": "Las 13 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -62,19 +52,44 @@
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
   },
   {
+   "nivel": "aviso",
+   "donde": "Primera · Real Sociedad - Getafe",
+   "texto": "Yangel Herrera está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Primera · Real Sociedad - Getafe",
+   "texto": "Ramón Terrats está registrado como baja pero entra en la lista oficial: quítalo de `bajas` y vuelve a calcular."
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera · Real Sociedad - Getafe",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Yangel Herrera (Real Sociedad) está CONVOCADO (banquillo): es suplente, no baja: «Yangel Herrera sigue de baja por una lesión en el sóleo.»"
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera · Real Sociedad - Getafe",
+   "texto": "La previa publicada se equivoca con la lista oficial (re-séllala antes del inicio): Ramón Terrats (Getafe) es TITULAR en la lista oficial y la previa lo da por ausente: «No están Terrats, sancionado por la quinta amarilla, ni Boselli, sancionado tras su expulsión ante el Valencia.»"
+  },
+  {
    "nivel": "ok",
-   "donde": "Primera · Deportivo - Athletic Club",
+   "donde": "Segunda · Córdoba - Castellón",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Granada - Girona",
+   "donde": "Segunda · Mallorca - Burgos",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "5 turnos programados en las próximas 72 horas."
+   "texto": "3 turnos programados en las próximas 72 horas."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Resultados",
+   "texto": "Sobra la tarea de resultado del turno 2026-12-13T17:30:00Z (`python -m futbol prepartidos`)."
   }
  ]
 }

@@ -1,0 +1,201 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético era favorito con un 67 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Atlético 67 % · empate 20 % · Valencia 13 %"
+    },
+    {
+      "texto": "Esperábamos que tuviera el balón por encima del 60 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Atlético tendrá el balón, por encima del 60 %»; lectura: posesión ~63 %"
+    },
+    {
+      "texto": "Esperábamos que rematara unas 21 veces",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros del Atlético ~21,1 (la previa dice «unas veinte»)"
+    },
+    {
+      "texto": "Ante un Valencia encerrado, que se quedaría en unos 9 remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «un Valencia que se encerrará»; lectura: tiros del Valencia ~9,0"
+    },
+    {
+      "texto": "Empate a dos en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-2; prensa: Metropolitano"
+    },
+    {
+      "texto": "Los cuatro goles en la primera parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Descanso 2-2; goles en 18', 29', 34', 44'"
+    },
+    {
+      "texto": "Copete marcó en propia puerta en el 18'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 18' Own Goal by Copete, Valencia"
+    },
+    {
+      "texto": "Umar Sadiq empató en el 29'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 29' Goal, Umar Sadiq, 1-1"
+    },
+    {
+      "texto": "Grimaldo puso el 2-1 con una falta directa en el 34'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 34' Goal - Free-kick, Alejandro Grimaldo, 2-1"
+    },
+    {
+      "texto": "Danjuma igualó en el 44', tras una jugada a balón parado",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 44' Goal, Arnaut Danjuma, «following a set piece situation», 2-2"
+    },
+    {
+      "texto": "El Atlético tuvo el 63 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 63 %; tesis 1 real 63,3"
+    },
+    {
+      "texto": "El Atlético remató 12 veces, con 2 tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 12, a puerta 2"
+    },
+    {
+      "texto": "El Valencia hizo 4 remates, 3 entre palos, y ninguno en la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 4, a puerta 3; narración: los cuatro (29', 44' bloqueado, 44' parado, 44' gol) en la primera parte"
+    },
+    {
+      "texto": "Hugo Duro vio la roja en el 87'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 87' Red Card, Hugo Duro"
+    },
+    {
+      "texto": "El balón fue del Atlético",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión 63 %"
+    },
+    {
+      "texto": "El Valencia apenas remató, sin ningún cabezazo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "4 tiros; tesis 4: remates de cabeza del Valencia real 0"
+    },
+    {
+      "texto": "12 remates en vez de unos 21",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: ~21,1; real 12"
+    },
+    {
+      "texto": "Solo 3 remates del Atlético en la primera parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 10' poste, 18' Cardoso fuera, 34' gol de falta de Grimaldo"
+    },
+    {
+      "texto": "3 córners frente a los 7,5 previstos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 3; lectura: córners del Atlético ~7,5"
+    },
+    {
+      "texto": "En la segunda parte remató 9 veces y 7 se fueron fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 50', 50', 58', 64', 69', 74', 90+2 fuera; 83' parado; 85' bloqueado = 9, 7 fuera"
+    },
+    {
+      "texto": "Remató a balón parado 5 veces y de cabeza 3",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 2 real 5 y tesis 3 real 3; narración: córner 10', falta 34', córners 50' x2, balón parado 90+2; cabezazos 50', 50', 90+2"
+    },
+    {
+      "texto": "El Valencia marcó 2 goles con 4 remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Marcador y estadística oficial: 2 goles, 4 tiros"
+    },
+    {
+      "texto": "El Atlético jugó sin Julián Álvarez ni Baena",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Previa y AS (once confirmado): bajas de Baena, Julián, Sørloth y Lookman; no aparecen en once ni banquillo"
+    },
+    {
+      "texto": "El empate llega por la eficacia del Valencia y por un Atlético que no supo fabricar ocasiones ante el bloque bajo",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Esto último sí lo vimos mal, porque esperábamos mucho más volumen",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 (≥16 remates) y 8 (≥5 a puerta) fallo; lectura ~21 remates. Matiz: la previa sí avisaba de que sin Julián ni Baena le costaría convertir el dominio en ocasiones claras"
+    },
+    {
+      "texto": "Veredicto sobre la lectura: parcial",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "No se discute el veredicto"
+    },
+    {
+      "texto": "Acertamos: el Atlético tuvo el balón, 63 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (real 63,3)"
+    },
+    {
+      "texto": "Acertamos: el Valencia apenas remató, 4 veces y ninguna de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 acierto (real 0); lectura: tiros del Valencia ✓ (real 4)"
+    },
+    {
+      "texto": "Acertamos: el Atlético remató a balón parado (5) y de cabeza (3)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 y 3 acierto (real 5 y 3)"
+    },
+    {
+      "texto": "Fallamos: el volumen del Atlético, 12 remates en vez de unos 21 y 3 córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 (real 12) y 6 (real 3) fallo. Nota: la lectura punto por punto los marca ✓ por su margen, pero las tesis los dan como fallo"
+    },
+    {
+      "texto": "Fallamos: el Valencia marcó 2 goles con 4 remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 fallo (real 2)"
+    },
+    {
+      "texto": "Fallamos: solo 2 tiros a puerta del Atlético",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 fallo (real 2)"
+    }
+  ],
+  "resumen": "32 afirmaciones revisadas: 30 confirmadas y 2 de opinión; no hay nada falso ni sin fuente, así que no hay que corregir nada.",
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "clase": "cronica",
+  "huella": "5ccf75640d3ba77ca4e5b6cb7241c347bcc86cf1995acd5be2a5143c2fee4bc4",
+  "hecha": "2026-12-13T17:34:00.138232+00:00"
+}

@@ -3611,42 +3611,60 @@
     "n": 5,
     "local": "Atlético de Madrid",
     "visitante": "Valencia",
-    "goles": null,
-    "final": false
+    "goles": [
+     2,
+     2
+    ],
+    "final": true
    },
    {
     "n": 6,
     "local": "Deportivo",
     "visitante": "Athletic Club",
-    "goles": null,
-    "final": false
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
    },
    {
     "n": 7,
     "local": "Real Sociedad",
     "visitante": "Getafe",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 8,
     "local": "Granada",
     "visitante": "Girona",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
    },
    {
     "n": 9,
     "local": "Córdoba",
     "visitante": "Castellón",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 10,
     "local": "Mallorca",
     "visitante": "Burgos",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
@@ -3673,15 +3691,21 @@
     "n": 13,
     "local": "Real Sociedad Femenino",
     "visitante": "Atlético Madrid Femenino",
-    "goles": null,
-    "final": false
+    "goles": [
+     0,
+     0
+    ],
+    "final": true
    },
    {
     "n": 14,
     "local": "Espanyol Femenino",
     "visitante": "Sevilla Femenino",
-    "goles": null,
-    "final": false
+    "goles": [
+     2,
+     0
+    ],
+    "final": true
    },
    {
     "n": 15,
