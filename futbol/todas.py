@@ -7,7 +7,7 @@ import re
 
 import pandas as pd
 
-from . import config
+from . import config, nombres
 from .context import ESPN, _get
 from .teams import canonical
 
@@ -194,14 +194,14 @@ def competiciones(team: str) -> list[dict]:
             pen = f", {int(ult.pf)}-{int(ult.pa)} en los penaltis" if ult.pf == ult.pf and ult.pf is not None and ult.gf == ult.ga else ""
             marc = f"{ult.gf}-{ult.ga}{pen}"
             if "1st leg" in (ult.nota or "").lower():
-                estado, detalle = f"Ida de {r}", f"{marc} ante {ult.rival}"
+                estado, detalle = f"Ida de {r}", f"{marc} ante {nombres.el(ult.rival)}"
             elif g == "yo":
                 sig = SIGUIENTE.get(r, "")
                 estado = "Campeón" if r == "final" else (f"Pasa a {sig}" if sig else "Sigue vivo")
-                detalle, ok = f"Pasó la {r} ante {ult.rival} ({marc})" if r and not r.startswith("la ") else f"Ganó a {ult.rival} ({marc})", True
+                detalle, ok = f"Pasó la {r} ante {nombres.el(ult.rival)} ({marc})" if r and not r.startswith("la ") else f"Ganó {nombres.al(ult.rival)} ({marc})", True
             elif g == "rival":
                 estado = "Subcampeón" if r == "final" else "Eliminado"
-                detalle, ok = f"Cayó en {('la ' + r) if r in ('final', 'primera ronda', 'segunda ronda', 'tercera ronda', 'previa') else r} ante {ult.rival} ({marc})", False
+                detalle, ok = f"Cayó en {('la ' + r) if r in ('final', 'primera ronda', 'segunda ronda', 'tercera ronda', 'previa') else r} ante {nombres.el(ult.rival)} ({marc})", False
             else:
                 estado, detalle = r.capitalize(), f"{marc} ante {ult.rival}"
         out.append({"comp": comp, "estado": estado, "detalle": detalle, "ok": ok,

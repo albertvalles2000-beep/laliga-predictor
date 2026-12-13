@@ -666,7 +666,8 @@ def build(liga_actual: str, out_dir, fichas: set | None = None) -> int:
             gf, gc = (r.fthg, r.ftag) if casa else (r.ftag, r.fthg)
             slug = _slug(r.match_id)
             fi = (slug + "-final") if (slug + "-final") in fichas else ""
-            ult.append({"f": f"{r.date:%Y-%m-%d}", "r": riv, "c": _cid(riv), **({"s": sl(riv)} if sl(riv) else {}), "cs": int(casa),
+            from . import nombres as _nm   # 13/12/2026: el nombre corto en la tarjeta («Atlético», no «Atlético de M…» cortado en el móvil)
+            ult.append({"f": f"{r.date:%Y-%m-%d}", "r": _nm.corto(riv), "c": _cid(riv), **({"s": sl(riv)} if sl(riv) else {}), "cs": int(casa),
                         "res": (f"{int(gf)}-{int(gc)}" if gf == gf else ""), **({"fi": fi} if fi else {"m": r.match_id}),
                         "min": int(r.minutes), "tit": int(r.starter == 1), "gol": int(r.totalGoals), "asi": int(r.goalAssists),
                         "am": int(r.yellowCards), "ro": int(r.redCards),
@@ -883,7 +884,7 @@ VISOR_JS = r"""
     const maxMin = Math.max(1, ...J.tr.map(r => r.min));
     const temporadas = J.tr.map(r => `<li class="jp-s"><span class="jp-st">${esc(r.t)}</span>${tl(r.e, r.s, r.c, 20)}<span class="jp-lg">${esc(LIGA[r.l] || r.l)}</span>
       <span class="jp-bar" title="${mil(r.min)} minutos"><i style="width:${Math.max(2, 100 * r.min / maxMin).toFixed(0)}%"></i></span>
-      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `<span><b>${sv(r)}</b> ${r.sv === 1 && !r.nosv ? "parada" : "paradas"}</span><span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
+      <span class="jp-nums"><span><b>${r.pj}</b> PJ</span><span><b>${mil(r.min)}</b> min</span>${GK ? `${r.nosv ? "" : `<span><b>${sv(r)}</b> ${r.sv === 1 ? "parada" : "paradas"}</span>`}<span><b>${r.gc}</b> ${r.gc === 1 ? "encajado" : "encajados"}</span><span><b>${r.cs}</b> a cero</span>` : `<span><b>${r.gol}</b> ${r.gol === 1 ? "gol" : "goles"}</span><span><b>${r.asi}</b> asist.</span>`}<span><b>${r.am}</b> 🟨${r.ro ? ` <b>${r.ro}</b> 🟥` : ""}</span></span></li>`).join("");
     const partidos = J.ul.map(u => { const [gf, gc] = String(u.res).split("-").map(Number); const g = gf > gc ? "g" : gf < gc ? "p" : "e";
       return `<a class="jp-m jp-m-${g}" href="#${u.fi || "a/" + encodeURIComponent(u.m)}"><span class="jp-mf">${fd(u.f)} · ${u.cs ? "en casa" : "fuera"}</span>
       <span class="jp-mr">${cr(u.c, 30)}<b>${esc(u.r)}</b></span><span class="jp-ms">${esc(u.res)}</span>

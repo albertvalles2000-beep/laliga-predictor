@@ -270,9 +270,17 @@ def tag(title: str) -> list[str]:
     return list(_tag(limpia(title)))
 
 
+# 13/12/2026: la salud de un presidente o un directivo no es la baja de un jugador («Florentino Pérez, operado con éxito del
+# tendón de Aquiles» salía como «lesión» y encabezaba el partido de la jornada)
+_NO_JUGADOR = re.compile(r"(?i)\bpresident[ea]\b|\bFlorentino\b|\bLaporta\b|\bCerezo\b|\bdirector deportivo\b|\bconsejer[oa]\b|\bdirectiv[oa]\b")
+
+
 @lru_cache(maxsize=50_000)
 def _tag(t: str) -> tuple:
-    return tuple(k for k, rx in _SIG_RX.items() if rx.search(t))
+    out = tuple(k for k, rx in _SIG_RX.items() if rx.search(t))
+    if _NO_JUGADOR.search(t):
+        out = tuple(k for k in out if k not in ("lesión", "regreso"))
+    return out
 
 
 def refresh(teams: list[str]) -> pd.DataFrame:

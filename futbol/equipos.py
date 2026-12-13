@@ -285,7 +285,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         if v is None or v != v:
             continue
         rk = _rank(tab, col, team, mas)
-        p = LE.pct(ref, col, v) if col in ref.columns else np.nan
+        p = LE.pct(ref, col, v) if col in ref.columns and not (_XG_PARTIDO and col in ("xg", "xg_c")) else np.nan
         if p != p and col in tab.columns:   # sin historia en la liga (el xG de Segunda): contra los de esta temporada
             p = LE.pct(tab, col, v)
         kp += (f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{_fmt(col, v)}</b>{_bar1(col, p, mas)}"
@@ -441,14 +441,20 @@ def build(matches: pd.DataFrame, fichas: set, proximas: set | None = None) -> tu
     cols = [c for c, *_ in PERFIL if c in cur]
     tab = cur.groupby("team")[cols].mean()
     tab = tab[[c for c in tab.columns if (tab[c].fillna(0) != 0).sum() >= 5]]   # sin datos en la liga: fuera
-    if "xg" not in tab.columns and {"hxg", "axg"} <= set(matches.columns):
+    global _XG_PARTIDO
+    _XG_PARTIDO = False
+    if {"hxg", "axg"} <= set(matches.columns):
         # Segunda no tiene narración jugada a jugada desde 2024-25, pero los partidos de esta temporada traen los goles
-        # esperados de cada equipo (aprobado por el usuario el 11/12/2026: «Claves en números» con xG donde haya datos)
+        # esperados de cada equipo (aprobado por el usuario el 11/12/2026: «Claves en números» con xG donde haya datos).
+        # 13/12/2026: en Primera también, para que la ficha diga lo mismo que Estadísticas y que la ficha del partido
+        # (el Betis salía con 1,76 aquí y 1,51 en Estadísticas: la ficha usaba el xG de la narración)
         mm = matches[(matches.season == season) & matches.played & matches.hxg.notna() & matches.axg.notna()]
         if len(mm) >= 10:
             lado = pd.concat([pd.DataFrame({"team": mm.home, "xg": mm.hxg, "xg_c": mm.axg}),
                               pd.DataFrame({"team": mm.away, "xg": mm.axg, "xg_c": mm.hxg})])
+            tab = tab.drop(columns=[c for c in ("xg", "xg_c") if c in tab.columns])
             tab = tab.join(lado.groupby("team")[["xg", "xg_c"]].mean().astype(float), how="outer")
+            _XG_PARTIDO = True
     try:
         ids = set(matches[matches.season == season].match_id)
         ps = db.query("SELECT * FROM player_stats")
@@ -522,6 +528,9 @@ def nombre_entrenador(n: str | None) -> str:
 
 
 LLEGADA = config.ROOT / "data" / "entrenadores_llegada.json"
+
+
+_XG_PARTIDO = False   # el xG de la ficha sale de los partidos (el de Estadísticas), no de la narración
 
 
 def _llegada(team: str, nom: str, desde: str | None) -> tuple[pd.Timestamp | None, str | None]:
@@ -648,7 +657,10 @@ def coach_page(team: str, matches: pd.DataFrame, fichas: set) -> str:
     # la etapa de ahora, si Wikidata aún no la tiene y sabemos cuándo llegó (Ferran Costa en el Sabadell, Lobera en su vuelta al Ceuta)
     # y si Wikidata la tiene con otro año (Carles Manso: «2026 – hoy» cuando llegó en noviembre de 2025), manda la fecha con fuente
     if desde is not None:
-        cl = [{**c, "ini": str(desde.date())} if not c.get("fin") and J._mismo(c["club"], team) and (c.get("ini") or "")[:4] != str(desde.year)
+        # 13/12/2026: también si coincide el año pero tenemos el día o el mes con fuente (Mourinho: «desde el 11 de junio» en la
+        # cabecera y «Desde enero de 2026» en la trayectoria, porque Wikidata lo guarda como 1 de enero)
+        cl = [{**c, "ini": str(desde.date())} if not c.get("fin") and J._mismo(c["club"], team) and (
+                  (c.get("ini") or "")[:4] != str(desde.year) or (prec in ("dia", "mes") and (c.get("ini") or "")[:10] != str(desde.date())))
               else c for c in cl]
     if desde is not None and not any(not c.get("fin") and J._mismo(c["club"], team) for c in cl):
         cl.insert(0, {"club": team, "ini": str(desde.date()), "fin": None})   # la lista va de la etapa más reciente a la más antigua
@@ -769,7 +781,8 @@ a.tm-c { display: grid; position: relative; overflow: hidden; background: var(--
 .en-h .en-f { margin: 0; flex: none; display: grid; justify-items: center; gap: 3px; }
 .en-h .en-f img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--c), 0 0 0 5px rgba(255,255,255,.85); }
 .en-h .en-f figcaption { font-size: 10px; opacity: .6; max-width: 120px; text-align: center; line-height: 1.2; }
-.en-h .en-k { margin: 0; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+.en-h .en-k { margin: 0 0 4px; font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .08em; opacity: .7; }   /* 13/12/2026: la tilde de «JOSÉ» pisaba el rótulo en el móvil */
+.en-h h2 { line-height: 1.15; padding-top: .08em; }
 .en-k4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 .en-k4 div { display: grid; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--navy); }
 .en-k4 b { font: 700 26px/1.1 var(--display); color: var(--navy); } .en-k4 small { color: var(--muted); font-size: 12px; }

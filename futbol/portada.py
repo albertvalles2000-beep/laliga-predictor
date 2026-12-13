@@ -26,6 +26,7 @@ def _nc(t: str, lg: str) -> str:
 
 
 LG = {"1": ("Primera", "#12263a"), "2": ("Segunda", "#0d3a4a"), "f": ("Liga F", "#5b3a8c"), "q": ("Quiniela", "#d50f25")}
+TK_C = {"1": "#f0b23e", "2": "#3fc1c9", "f": "#c9b3f2"}   # etiqueta de liga sobre el marcador oscuro (contraste ≥ 4,5)
 
 
 def pct(v) -> str:
@@ -649,7 +650,8 @@ def build() -> str:
     # ---------- marcador: los últimos resultados pasan bajo la barra ----------
     def tk(x):
         g = x["score"]
-        return (f"<a class='tk-i' href='{e(x['href'])}' target='_top'><span class='tk-l' style='--c:{LG[x['lg']][1]}'></span>"
+        # 13/12/2026 (aprobado): cada resultado dice de qué liga es, para no mezclar Liga F con Primera y Segunda
+        return (f"<a class='tk-i' href='{e(x['href'])}' target='_top'><span class='tk-lg' style='--c:{TK_C.get(x['lg'], '#8cc4f5')}'>{LG[x['lg']][0]}</span>"
                 f"{img(x['home'], 20, x['lg'])}<span class='tk-n'>{e(_nc(x['home'], x['lg']))}</span>"
                 f"<b class='tk-s'>{g[0]}<i>-</i>{g[1]}</b><span class='tk-n'>{e(_nc(x['away'], x['lg']))}</span>{img(x['away'], 20, x['lg'])}</a>")
     tk_items = "".join(tk(x) for x in done[:18])
@@ -1013,7 +1015,7 @@ PCSS = """
 .tk-i { display: flex; align-items: center; gap: 7px; padding: 0 20px; height: 100%; white-space: nowrap; color: inherit; text-decoration: none;
   border-right: 1px solid rgba(255,255,255,.08); font: 500 13.5px var(--display); text-transform: uppercase; }
 .tk-i:hover { background: rgba(140,196,245,.10); }
-.tk-l { width: 4px; height: 16px; background: var(--c); }
+.tk-lg { font: 700 10px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); padding: 1px 5px; margin-right: 2px; }
 .tk-s { font: 700 15px var(--display); color: #fff; background: rgba(255,255,255,.10); padding: 1px 8px; } .tk-s i { font-style: normal; margin: 0 3px; color: var(--sky); }
 @media (prefers-reduced-motion: reduce) { .tk-r { animation: none; } .tk-v { overflow-x: auto; } .tk-dup { display: none; } .mast-dot { animation: none; } .stage .tile:hover { transform: none; } }
 .pt-h { margin: 0 0 14px; font: 700 30px/1 var(--display); color: var(--navy); text-transform: uppercase; letter-spacing: -.005em; display: flex; align-items: center; gap: 12px; }

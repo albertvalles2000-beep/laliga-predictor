@@ -1347,6 +1347,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 @media (max-width: 560px) { .apks { grid-template-columns: 1fr 1fr; } .apm-h { grid-template-columns: auto minmax(0, 1fr) auto; } .apm-go { grid-column: 1 / -1; }
   .apm-t b { font-size: 17px; } .apm .rc-r { padding: 12px 14px; } .apm .rc-r > b { font-size: 19px; } .apm-s { padding: 12px 14px; } }
 .ap-more { margin-top: 18px; } .ap-more > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); }
+.ap-more > section { margin-top: 16px; } .ap-more > section:last-child { margin-bottom: 8px; }   /* 13/12/2026: títulos pegados al desplegar */
 /* Pie común y aviso legal */
 .sitef { display: grid; gap: 6px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
 .sitef p { margin: 0; }
@@ -2389,7 +2390,9 @@ def busca_data_js(matches, page: str = "") -> str:
                 elegidos[r.fid] = r
     for r in sorted(elegidos.values(), key=lambda r: (bool(r.played), r.date if not r.played else -r.date.value)):
         det = f"Jugado · {int(r.fthg)}-{int(r.ftag)}" if r.played else f"Partido · {pd.Timestamp(r.date):%d/%m}"
-        idx.append([f"{nombres.corto(r.home)} – {nombres.corto(r.away)}", det, r.fid, jugadores._cid(r.home), f"{r.home} {r.away}"])
+        # 13/12/2026: también por el nombre corto y el de LaLiga («barça» no encontraba ningún partido del Barcelona)
+        idx.append([f"{nombres.corto(r.home)} – {nombres.corto(r.away)}", det, r.fid, jugadores._cid(r.home),
+                    f"{r.home} {r.away} {nombres.corto(r.home)} {nombres.corto(r.away)} {nombres.oficial(r.home)} {nombres.oficial(r.away)}"])
     try:      # entrenadores, a su ficha (9/12/2026)
         from . import entrenadores as _en
         from .equipos import ent_id, nombre_entrenador
@@ -2707,7 +2710,7 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
     if not (h == h):
         return ""
     k = int(np.argmax([h, dr, a]))
-    tiles = [("Goles esperados", f"{lh:.1f} – {la:.1f}".replace(".", ",")), ("Más de 2,5 goles", pct(g('TOT2.5', 'más'))),
+    tiles = [("Goles previstos", f"{lh:.1f} – {la:.1f}".replace(".", ",")), ("Más de 2,5 goles", pct(g('TOT2.5', 'más'))),
              ("Ambos marcan", pct(g('BTTS', 'sí'))), ("Más de 9,5 córners", pct(g('C_TOT9.5', 'más'))),
              ("Más de 4,5 tarjetas", pct(g('T_TOT4.5', 'más')))]
     t_html = "".join(f"<div><span>{lab}</span><b>{v}</b></div>" for lab, v in tiles)
@@ -2724,7 +2727,7 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
         mx = max(2.0, float(lh), float(la)) * 1.25
         xg = "".join(f"<div class='xg-r'>{crests.img(t, 24)}<b>{e(t)}</b><span class='xg-b'><i style='width:{100 * float(v) / mx:.0f}%;background:{_color_barra(t)}'></i></span>"
                      f"<em>{f'{float(v):.1f}'.replace('.', ',')}</em></div>" for t, v in ((home, lh), (away, la)))
-        t_html = f"<div class='rgs'>{rgs}</div><div class='xg'><span class='xg-k'>Goles esperados</span>{xg}</div>"
+        t_html = f"<div class='rgs'>{rgs}</div><div class='xg'><span class='xg-k'>Goles previstos</span>{xg}</div>"
     sc = " · ".join(f"<span class='nw'><b>{e(x)}</b>\u00a0{pct(v)}</span>" for x, v in scores)   # el % no se queda solo en el móvil
     pick = ""
     if top is not None and not config.SEGUNDA:
@@ -2753,7 +2756,7 @@ def compare_html(home: str, away: str, date, lh=None, la=None, bare: bool = Fals
             ("Goles a favor por partido", A["gfpg"], B["gfpg"], lambda v: f"{v:.1f}".replace(".", ","), False),
             ("Goles en contra por partido", A["gapg"], B["gapg"], lambda v: f"{v:.1f}".replace(".", ","), True)]
     if lh is not None and la is not None and lh == lh and la == la:
-        rows.append(("Goles esperados en este partido", lh, la, lambda v: f"{v:.1f}".replace(".", ","), False))
+        rows.append(("Goles previstos en este partido", lh, la, lambda v: f"{v:.1f}".replace(".", ","), False))
     out = []
     for lab, a, b, fmt, low in rows:
         if low:   # menos es mejor: la barra mide lo «bueno»
@@ -2925,10 +2928,11 @@ def fill_future_jornadas(matches: pd.DataFrame) -> int:
             k = pd.Timestamp(r.date).tz_localize("Europe/Madrid") if pd.Timestamp(r.date).tzinfo is None else pd.Timestamp(r.date)
         hora = f"{k:%H:%M}" if conf else "—"
         J = JD.setdefault(int(r.matchday), {"up": [], "done": [], "prev": []})
+        hora_fila = hora if conf else "Por confirmar"   # 13/12/2026: en la lista, no una raya suelta
         J.setdefault("fut", []).append({"ko": k, "mid": r.match_id,
                                        "info": {"home": r.home, "away": r.away, "p": None, "mid": r.match_id, "sid": sid,
                                                 "ko": k, "score": None},
-                                       "html": fx_row(sid, hora, r.home, r.away, None, r.date)})
+                                       "html": fx_row(sid, hora_fila, r.home, r.away, None, r.date)})
         head = ficha_header(r, _day_label(k) if conf else f"Jornada del {_day_label(k).split(' ', 1)[-1]}", hora=hora if conf else "", ko=k,
                             before=min(pd.Timestamp(r.date), pd.Timestamp.today().normalize()))
         FUT_FICHAS.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
@@ -3941,30 +3945,32 @@ def team_facts(team: str, before, venue: str = "") -> list[str]:
             n += 1
         return n
     facts = []
+    # 13/12/2026: si la racha viene de la temporada pasada, se dice (el Málaga «19 sin ganar» aquí y 16 en Rachas)
+    _pasada = lambda n: " contando la temporada pasada" if 0 < n <= len(seq) and seq[-n][3] != seq[-1][3] else ""
     c = run(lambda t: t[0] >= t[1])
     if c >= 3:
-        facts.append((c, f"Lleva {c} partidos sin perder"))
+        facts.append((c, f"Lleva {c} partidos sin perder{_pasada(c)}"))
     c = run(lambda t: t[0] > t[1])
     if c >= 3:
-        facts.append((c + 1, f"Encadena {c} victorias seguidas"))
+        facts.append((c + 1, f"Encadena {c} victorias seguidas{_pasada(c)}"))
     c = run(lambda t: t[0] <= t[1])
     if c >= 3:
-        facts.append((c, f"Lleva {c} partidos sin ganar"))
+        facts.append((c, f"Lleva {c} partidos sin ganar{_pasada(c)}"))
     c = run(lambda t: t[0] < t[1])
     if c >= 3:
-        facts.append((c + 1, f"Viene de {c} derrotas seguidas"))
+        facts.append((c + 1, f"Viene de {c} derrotas seguidas{_pasada(c)}"))
     c = run(lambda t: t[0] > 0)
     if c >= 4:
-        facts.append((c - 1, f"Ha marcado en sus últimos {c} partidos"))
+        facts.append((c - 1, f"Ha marcado en sus últimos {c} partidos{_pasada(c)}"))
     c = run(lambda t: t[0] == 0)
     if c >= 2:
-        facts.append((c + 1, f"No marca desde hace {c} partidos"))
+        facts.append((c + 1, f"No marca desde hace {c} partidos{_pasada(c)}"))
     c = run(lambda t: t[1] > 0)
     if c >= 5:
-        facts.append((c - 2, f"Ha encajado en los últimos {c} partidos"))
+        facts.append((c - 2, f"Ha encajado en los últimos {c} partidos{_pasada(c)}"))
     c = run(lambda t: t[1] == 0)
     if c >= 2:
-        facts.append((c + 1, f"Lleva {c} partidos seguidos sin encajar"))
+        facts.append((c + 1, f"Lleva {c} partidos seguidos sin encajar{_pasada(c)}"))
     cur = seq[-1][3]
     if venue in ("home", "away"):
         vs = [t for t in seq if t[3] == cur and t[2] == (venue == "home")]
@@ -4454,29 +4460,21 @@ def played_block(home: str, away: str, p, score) -> str:
 
 
 def movimiento_tabla(pl: pd.DataFrame) -> dict:
-    """Puestos que ha subido (+) o bajado (−) cada equipo con la última jornada jugada (opción B de los bocetos de
-    movimiento, aprobada el 10/12/2026). Los partidos aplazados que se juegan después cuentan en los dos lados. La
-    última jornada es la más alta con al menos la mitad de sus partidos jugados: los adelantados (dos de la 23 jugados
-    en diciembre, por la Supercopa) no cuentan como jornada."""
-    if pl.empty or "matchday" not in pl or pl.matchday.isna().all():
+    """Puestos que ha subido (+) o bajado (−) cada equipo con la última jornada (opción B de los bocetos de movimiento,
+    aprobada el 10/12/2026). 13/12/2026: se cuenta igual que «La tabla en el tiempo» de Temporada, por fechas (cada
+    partido entra el día que se jugó) y frente al cierre de la jornada anterior; con una jornada a medias, lo que va de
+    ella. Antes se quitaba la jornada entera y, con la 16 a medias, salían flechas distintas en Jornada y Temporada."""
+    if pl.empty:
         return {}
-    por = max(1, len(set(pl.home) | set(pl.away)) // 2)
-    n = pl.groupby("matchday").size()
-    llenas = [k for k, c in n.items() if c >= por / 2]
-    if not llenas:
+    from . import temporada_extra as _tx
+    p = pl.copy()
+    p["date"] = pd.to_datetime(p.date)
+    eqs = sorted(set(p.home) | set(p.away))
+    cortes = _tx._cortes(p, eqs)
+    if len(cortes) < 2:
         return {}
-    md = max(llenas)
-    def orden(p):
-        st = {}
-        for r in p.itertuples():
-            for t, gf, ga in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
-                d = st.setdefault(t, [0, 0, 0])
-                d[0] += 3 if gf > ga else (1 if gf == ga else 0); d[1] += int(gf - ga); d[2] += int(gf)
-        return {t: i for i, t in enumerate(sorted(st, key=lambda t: (-st[t][0], -st[t][1], -st[t][2], t)), 1)}
-    antes = orden(pl[pl.matchday != md])
-    if not antes:
-        return {}
-    ahora = orden(pl)
+    antes = {t: i for i, t in enumerate(_tx._tabla(p[p.date <= cortes[-2][1]], eqs)[0])}
+    ahora = {t: i for i, t in enumerate(_tx._tabla(p, eqs)[0])}
     return {t: antes[t] - ahora[t] for t in ahora if t in antes}
 
 
@@ -4511,7 +4509,7 @@ def standings_html(matches: pd.DataFrame) -> str:
     mv = movimiento_tabla(p)
     rows = "".join(f"<tr class='{zone(i)}'><td class='n'>{i}</td><td class='tn'><a href='#{tslug(t)}'>{crests.img(t, 16)}<span>{e(nombres.corto(t))}</span></a>{flecha_html(mv.get(t))}</td>"
                    f"<td>{st[t]['pj']}</td><td>{format(st[t]['dg'], '+d') if st[t]['dg'] else '0'}</td><td class='p'>{st[t]['pts']}</td></tr>" for i, t in enumerate(order, 1))
-    names = ("Ascenso directo", "Playoff", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")
+    names = ("Ascenso directo", "Promoción", "Descenso") if config.SEGUNDA else ("Champions", "Europa", "Descenso")   # como en Temporada
     leg = "".join(f"<span><i class='{c}'></i>{e(nm)}</span>" for c, nm in zip(("z1", "z2", "z3"), names))
     return (f"<div class='box stand' id='clasificacion'><h4>Clasificación</h4><table><thead><tr><th>#</th><th class='l'>Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>"
             f"<tbody>{rows}</tbody></table><div class='leg'>{leg}</div></div>")
@@ -4737,7 +4735,15 @@ def hero_html(x: dict | None, res: dict, label: str = "Partido de la jornada", l
         if score is None:
             try:
                 st = sanciones.status(m)
+                # 13/12/2026: la sanción se cumple en el próximo partido del equipo; en el de una jornada más adelante no
+                # cuenta (Oier Luengo salía como baja del Burgos–Girona de la 19 y la cumple hoy ante el Mallorca)
+                pend = m[~m.played.astype(bool)].sort_values("date")
+                def _es_proximo(t):
+                    q = pend[(pend.home == t) | (pend.away == t)]
+                    return q.empty or q.iloc[0].match_id == mid
                 for t in (home, away):
+                    if not _es_proximo(t):
+                        continue
                     for s_ in st.get(t, {}).get("sancionados", []):
                         if s_["titularidades"] >= 0.5:
                             bj.append({"equipo": t, "jugador": s_["jugador"], "fuente": f"sanción: {s_['motivo']}"})
@@ -4980,7 +4986,9 @@ def ficha_header(r, dia: str, *, hora: str = "", ko=None, score=None, estado: st
         except Exception:
             co = None
         coach = f"<small class='fh-co'>Entrenador: <a class='en-a' href='#ent-{tslug(t)}'><b>{e(co)}</b></a></small>" if co else ""
-        ps = f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} pts</small>" if S else ""
+        # 13/12/2026: en un partido ya jugado, el puesto y los puntos son los de antes del partido; se dice
+        ps = (f"<small class='fh-ps'><em>{S['pos']}.º</em> {S['pts']} pts{' antes del partido' if score is not None else ''}</small>"
+              if S else "")
         gls = "<ul class='fh-gl'>" + "".join(f"<li>{FH_BAL}<span>{x}</span></li>" for x in gl) + "</ul>" if gl else ""
         return (f"<div class='fh-t {side}'>{crests.img(t, 96)}<div class='fh-tx'><a class='fh-n' href='#{tslug(t)}'><b>{nombres.doble(t)}</b></a>"
                 f"{coach}{ps}<span class='fm' aria-label='Sus últimos cinco partidos'>{chips}</span>{gls}</div></div>")
@@ -5600,7 +5608,7 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
         pr = float(p[real])
         lvl = "hi" if pr >= .5 else ("md" if pr >= .3 else "lo")
         chips.append((pr, f"<a class='np-c lv-{lvl}' href='#{i['sid']}'><span class='np-t'>{crests.img(i['home'], 20)}<b>{sc[0]}-{sc[1]}</b>{crests.img(i['away'], 20)}</span>"
-                          f"<span class='np-cb'><i style='width:{100 * pr:.0f}%'></i></span><small>le dábamos un {pct(pr)}</small></a>"))
+                          f"<span class='np-cb'><i style='width:{100 * pr:.0f}%'></i></span><small>le dábamos un {pct3(p)[real]}%</small></a>"))   # 13/12/2026: como la ficha (80 %, no 81 %)
     chips_html = "".join(c for _, c in sorted(chips, key=lambda t: t[0]))
     return (f"<article class='np'><div class='np-kick'>Jornada {md} · El balance</div><h3>{e(head)}</h3><p class='np-lead'>{e(lead)}</p>"
             + (f"<h4 class='an-h'>Cuánto esperábamos cada resultado <span class='nd'>· de la sorpresa a lo previsto</span></h4><div class='np-cs'>{chips_html}</div>" if chips_html else "")
@@ -6102,7 +6110,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
   </div>
   <div class="ftab" data-ft="analisis" hidden>
-    {analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj)}
+    {analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bj, pg=(g('PG', '1'), g('PG', '2'), g('PG', '0')))}
   </div>
   {f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>En este partido ninguna apuesta llega al listón de la recomendada.</p>"}
@@ -6627,7 +6635,7 @@ def _kpi(lab: str, a, b, fmt, home: str, away: str, nota: str = "") -> str:
             f"<div class='kp-t'><span>{e(home)}</span><span>{e(away)}</span></div>{f'<small>{e(nota)}</small>' if nota else ''}</div>")
 
 
-def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = None) -> str:
+def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = None, pg=None) -> str:
     """Pestaña Análisis de un partido por jugar, contada de arriba abajo: el partido en 30 segundos → cómo juega cada
     uno → los onces → dónde se decide → cómo puede ir → lo que esperamos → el contexto."""
     LX = lectura_html(r.match_id, partes=True)
@@ -6646,7 +6654,11 @@ def analisis_html(r, doc, au, an, xi, src, fm_xi, lh, la, bajas: list | None = N
         kp += _kpi("Balón", pa, (100 - pa) if pa == pa else None, lambda v: f"{v:.0f} %", home, away)
         for col, lab, fm in (("tiros", "Tiros esperados", f1), ("xg", "Peligro esperado (xG)", f2), ("corners", "Córners esperados", f1)):
             kp += _kpi(lab, E.get(home, {}).get(col), E.get(away, {}).get(col), fm, home, away)
-        if F:
+        # 13/12/2026: las cifras del mercado «Primer gol» de Todos los mercados (antes salían las de la lectura y no
+        # cuadraban: 82 % aquí y 79 % allí); si no está el mercado, las de la lectura
+        if pg and all(v == v for v in pg):
+            kp += _kpi("Marca primero", pg[0], pg[1], lambda v: f"{100 * v:.0f} %", home, away, f"Sin goles: {100 * pg[2]:.0f} %")
+        elif F:
             kp += _kpi("Marca primero", F.get("primero_h"), F.get("primero_a"), lambda v: f"{100 * v:.0f} %", home, away,
                        f"Sin goles: {100 * F.get('sin_goles', 0):.0f} %")
     from . import lectura as _LE
@@ -7818,7 +7830,8 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         cur_md = md
     _md_hoy = target.match_id.map(dict(zip(matches.match_id, pd.to_numeric(matches.matchday, errors="coerce")))).fillna(
         pd.to_numeric(target.matchday, errors="coerce"))   # la jornada de hoy (en Segunda se reestima al ingerir)
-    c_a = [(str(int((_md_hoy == cur_md).sum())), "partidos por jugar en la jornada")]
+    c_a = [(str(int((_md_hoy == cur_md).sum())), f"partidos por jugar en la jornada {int(cur_md)}" if cur_md == cur_md and cur_md is not None
+            else "partidos por jugar en la jornada")]   # 13/12/2026: dice cuál, para que no choque al elegir otra en el selector
     if not config.SEGUNDA:      # en Segunda las fichas no llevan «Todos los mercados»: la cifra prometía algo que no se ve
         c_a.append((str(n_sel), "mercados calculados en cada partido"))
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a)
@@ -7934,6 +7947,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     from . import tema
     page = tema.aplicar(_cr.with_crests(es_texto(es_decimals(page))))   # barra y cabeceras de marca, lectura sobre claro
     page = con_acentos(page)                                               # «Álvaro Marín» en todas partes, no «Alvaro Marin»
+    page = page.replace("En cada partido, <b>La recomendada</b>", "En cada partido, <b>la recomendada</b>")   # 13/12/2026: en las fichas de Segunda salía con mayúscula
     if FICHAS_DIFERIDAS:
         page = diferir_fichas(page)
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
