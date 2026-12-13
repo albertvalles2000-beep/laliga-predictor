@@ -22,6 +22,11 @@ Se hace al final de cada publicación (refresco, post partido, actualización) y
 3. Por cada **SOBRA** (el partido cambió de hora o se aplazó): `delete_trigger` de esa tarea y
    `python -m futbol prepartidos --quitar <inicio>`. El turno nuevo saldrá como FALTA.
 4. `data/prepartidos.json` va en el commit de cierre.
+5. **Resultado automático** (aprobado el 13/12/2026): el mismo comando lista también, por turno, la tarea que carga el
+   resultado 115 minutos después del inicio. Se programa igual (`create_trigger` con lo que imprime, `initiation:
+   "human_schedule"`, sin cron) y se apunta con `python -m futbol prepartidos --apuntar-resultado <inicio> <trigger_id>`;
+   la que sobre, `delete_trigger` y `--quitar-resultado <inicio>`. Solo se crean y borran tareas «Resultado automático …».
+   `data/resultados_auto.json` va en el commit de cierre.
 
 No se programa nada a más de 72 horas (los horarios lejanos aún se mueven) ni partidos sin hora confirmada. Solo se
 crean y borran tareas «Prepartido automático …»; las demás tareas programadas no se tocan.
@@ -70,6 +75,20 @@ previsión de un partido que ya ha empezado.
    `persist('Prepartido automático')` (y con `LIGA=2` si hubo Segunda). Después, la sección 1.
 6. Respuesta: tres o cuatro líneas por partido (once y sistema, bajas reales y suplentes destacados, árbitro, la
    lectura en una frase y la recomendación), y qué se quedó sin hacer y por qué.
+
+## 2 bis. Resultado automático
+
+Para que el marcador no espere al refresco o al post partido. **No se escriben crónicas** (van en el post partido) y no
+se habla de apuestas.
+
+1. `python -m futbol prepartidos --resultado-turno <inicio>` da los partidos del turno.
+2. `python -m futbol refrescar` (resultados de las dos ligas, vídeos, narración, paneles, Portada y comprobaciones).
+   - Si dice «Refresco aplazado» (hay un prepartido al caer o en marcha), haz solo lo de las ligas del turno:
+     `python -m futbol [--liga 2] ingest-rapido`, `python -m futbol [--liga 2] report --rapido` y `python -m futbol portada`.
+   - Si algún partido del turno sigue sin resultado (prórroga de añadido, retraso), espera 10 minutos con un bucle en
+     segundo plano y repite, como mucho 40 minutos; después déjalo para el post partido y dilo.
+3. Publica solo los paneles que han cambiado (skill publicar-paneles) y `python -m futbol publicado`.
+4. Commit con lista explícita de ficheros y push. Respuesta: una línea por partido con el marcador y los goleadores.
 
 ## 3. Convivencia con las otras tareas
 

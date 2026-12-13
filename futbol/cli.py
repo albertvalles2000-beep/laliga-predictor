@@ -226,15 +226,22 @@ def cmd_prepartidos(args):
     """Prepartidos automáticos: qué turnos hay, cuáles faltan por programar y cuáles sobran."""
     from . import prepartidos
     if args.json:
-        print(json.dumps(prepartidos.propios(args.horas), ensure_ascii=False))
+        print(json.dumps(prepartidos.propios(args.horas, args.atras), ensure_ascii=False))
     elif args.apuntar:
         prepartidos.apuntar(*args.apuntar)
     elif args.quitar:
         prepartidos.quitar(args.quitar)
     elif args.turno:
         prepartidos.turno(args.turno)
+    elif args.resultado_turno:
+        prepartidos.turno_res(args.resultado_turno)
+    elif args.apuntar_resultado:
+        prepartidos.apuntar_res(*args.apuntar_resultado)
+    elif args.quitar_resultado:
+        prepartidos.quitar_res(args.quitar_resultado)
     else:
         prepartidos.imprimir(args.horas)
+        prepartidos.imprimir_res(args.horas)
 
 
 def cmd_mercados(args):
@@ -1145,6 +1152,9 @@ def main(argv=None):
     s = sub.add_parser("prepartidos", help="prepartidos automáticos: turnos por programar (50 minutos antes de cada inicio)")
     s.add_argument("--horas", type=float, default=72); s.add_argument("--json", action="store_true")
     s.add_argument("--apuntar", nargs=2, metavar=("INICIO", "TAREA")); s.add_argument("--quitar", metavar="INICIO")
+    s.add_argument("--apuntar-resultado", nargs=2, metavar=("INICIO", "TAREA"))
+    s.add_argument("--quitar-resultado", metavar="INICIO"); s.add_argument("--resultado-turno", metavar="INICIO")
+    s.add_argument("--atras", type=float, default=0)
     s.add_argument("--turno", metavar="INICIO"); s.set_defaults(f=cmd_prepartidos)
     s = sub.add_parser("mercados"); s.add_argument("equipo"); s.set_defaults(f=cmd_mercados)
     s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "clear"])

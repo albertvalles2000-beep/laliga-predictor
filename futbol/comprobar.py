@@ -270,6 +270,12 @@ def prepartidos_programados(out: list) -> None:
         out.append(("aviso", "Prepartidos", f"Sobra la tarea del turno {k}: ya no hay partido a esa hora (`python -m futbol prepartidos`)."))
     if not e["faltan"] and not e["sobran"]:
         out.append(("ok", "Prepartidos", f"{len(e['hechos'])} turnos programados en las próximas 72 horas."))
+    r = prepartidos.estado_res()
+    for k in r["faltan"]:
+        out.append(("aviso", "Resultados", f"Falta programar el resultado automático del turno de las {prepartidos.madrid(k)} "
+                    "(`python -m futbol prepartidos` dice cómo; skill prepartido-automatico)."))
+    for k in r["sobran"]:
+        out.append(("aviso", "Resultados", f"Sobra la tarea de resultado del turno {k} (`python -m futbol prepartidos`)."))
 
 
 def run(verbose: bool = True) -> list:
