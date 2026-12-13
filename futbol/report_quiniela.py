@@ -197,7 +197,7 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
 
 def upload_html() -> str:
     return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}">
-<p class="note">Sube una foto de tu quiniela o pega tus signos. Se lee sola en la siguiente revisión automática (cada 2 horas, de 10:00 a 24:00)
+<p class="note">Sube una foto de tu quiniela o pega tus signos. Se lee sola en la siguiente actualización de la página (tres al día de viernes a lunes y una por la noche el resto de la semana)
 y aparece en la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
 <div class="q-ups" aria-live="polite"></div>
 <div class="gen-ctl q-actions"><label class="q-file"><input type="file" accept="image/*" id="q-photo"> Subir foto</label>

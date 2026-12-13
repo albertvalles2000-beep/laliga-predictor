@@ -2082,6 +2082,23 @@ def _nm_mk(n: str) -> str:
     return n.replace("ª parte", ".ª parte").replace("..ª", ".ª")
 
 
+def _punto_vis(s: str, na: str, nb: str) -> str:
+    """Punto de la evaluación de la lectura dicho como se habla («El Atlético tira tanto o más que el Betis»). Solo cambia
+    lo que se enseña: el texto guardado sigue igual, porque con él se apuntan las causas de los fallos."""
+    for t, o in ((na, nb), (nb, na)):
+        s = s.replace(f"Posesión de {t} ~", f"Posesión {nombres.del_(t)}: en torno al ")
+        s = s.replace(f"Tiros de {t} ~", f"Tiros {nombres.del_(t)}: se esperaban ")
+        if s == f"{t} tira tanto o más que {o}":
+            s = f"{nombres.el(t, True)} tira tanto o más que {nombres.el(o)}"
+    return s
+
+
+def _sel_vis(s) -> str:
+    """Etiqueta guardada de una selección dicha como en el resto de la web: «Córners totales: Más de 7,5» (no «Córners
+    totales 7,5: Más de 7,5») y «1.ª parte». Solo cambia lo que se enseña."""
+    return re.sub(r" (\d+,5)( %)?: (Más|Menos) de \1(?![\d,])", r": \3 de \1\2", _nm_mk(s))
+
+
 def condensed_html(ps: list[dict]) -> str:
     """Un pronóstico por mercado, en tarjetas por grupo con su probabilidad en barra."""
     others = [x for x in ps if x["tipo"] != "rango"]
@@ -2090,7 +2107,7 @@ def condensed_html(ps: list[dict]) -> str:
         groups.setdefault(x["grupo"], []).append(x)
     cards = []
     for gname, xs in groups.items():
-        rows = "".join(f"<div class='pr-r'><span class='pr-n'>{e(_nm_mk(x['nombre']))}</span><b class='pr-s'>{e(x['texto'])}</b>"
+        rows = "".join(f"<div class='pr-r'><span class='pr-n'>{e(_nm_mk(x['nombre']))}</span><b class='pr-s'>{e(_nm_mk(x['texto']))}</b>"
                        f"<span class='pr-b'><i style='width:{100 * x['prob']:.0f}%'></i></span><em>{pct(x['prob'])}</em></div>" for x in xs)
         cards.append(f"<div class='pr-card'><h4 class='an-h'>{e(gname)}</h4>{rows}</div>")
     return f"<div class='pr-grid'>{''.join(cards)}</div>"
@@ -2108,7 +2125,7 @@ def all_markets_html(cm: pd.DataFrame) -> str:
             group = m.group
             parts.append(f"<div class='mk-group'><h4>{e(group)}</h4>")
         best = max(d[(m.key, c)] for c, _, _ in m.outcomes)
-        opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(lab)} <b>{pct(d[(m.key, c)])}</b></span>"
+        opts = " ".join(f"<span class='{'hi' if d[(m.key, c)] == best else ''}'>{e(_nm_mk(lab))} <b>{pct(d[(m.key, c)])}</b></span>"
                         for c, lab, _ in m.outcomes)
         tag = "" if mk.in_bet365(m.key) else " <span class='nd' title='Poco habitual en las casas'>*</span>"
         parts.append(f"<div class='mk-row'><span>{e(_nm_mk(m.name))}{tag}</span><span class='opts'>{opts}</span></div>")
@@ -2536,13 +2553,27 @@ def bar_html(h: float, dr: float, a: float, home: str = "", away: str = "", mini
     return f'{bar}<div class="legend">{leg}</div>'
 
 
-def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", home: str = "", away: str = "") -> str:
-    """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas."""
+def gen_html(data: list, gid: str, multi: bool = False, mid: str = "varios", home: str = "", away: str = "",
+             pares=None) -> str:
+    """Generador «a la carta»: más / menos riesgo o cuota objetivo, con combinadas ya calculadas.
+    Cada selección va como [clave, probabilidad, texto]: la clave es la etiqueta del mercado tal cual (la misma que
+    llevan los botones de quitar de las combinadas recomendadas) y el texto, lo que se enseña, con el vocabulario de
+    las casas y los nombres de los equipos. `pares`: (mercado, resultado) del catálogo del partido."""
     import json as _json
     if not data:
         return ""
-    if home and away:   # nombres de los equipos en vez de «local»/«visitante»
-        data = [{**t, "o": [{**o, "legs": [[fem(team_named(l[0], home, away))] + list(l[1:]) for l in o["legs"]]} for o in t["o"]]} for t in data]
+    if home and away:
+        de = {}
+        for m, o in (pares or []):
+            if m in mk.BY_KEY:
+                de.setdefault(mk.label(m, o), (m, o))
+        vis = {}
+        def _v(lab):
+            if lab not in vis:
+                vis[lab] = (_sel_text(*de[lab], home, away) if lab in de
+                            else fem(team_named(_sel_vis(lab), home, away)))
+            return vis[lab]
+        data = [{**t, "o": [{**o, "legs": [[l[0], l[1], _v(l[0])] for l in o["legs"]]} for o in t["o"]]} for t in data]
     js = _json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     what = "de varios partidos" if multi else "de este partido"
     return f"""<div class="gen" data-gen="{gid}" data-mid="{e(mid)}" data-fam="{'multi' if multi else 'crear_apuesta'}">
@@ -3816,9 +3847,8 @@ def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
                      f"<span class='cpb'><i class='a' style='width:{a_:.1f}%'></i><i class='f' style='left:{a_:.1f}%;width:{max(0.0, f_ - a_):.1f}%'></i>"
                      f"<em style='left:{f_:.1f}%'>{r.puntos_esperados:.0f}</em></span><span class='chs'>{chips(r)}</span></div>")
         out.append(f"""<section><div class="sub-h"><h2>Cómo puede acabar la liga</h2></div>
-<p class="lead2">Jugamos el resto del calendario 10.000 veces con las probabilidades de cada partido. Cada barra va de 0 a {tope} puntos: lo oscuro
-es lo que tiene cada equipo y lo rayado, lo que sumaría de media; la cifra son los puntos al final. Las etiquetas dicen en qué porcentaje de esas
-temporadas simuladas fue campeón, {"logró una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedó entre los cuatro primeros"} o descendió, y solo salen cuando hay algo en juego.</p>
+<p class="lead2">Cada barra va de 0 a {tope} puntos: lo oscuro es lo que tiene cada equipo y lo rayado, lo que sumaría de media en lo que
+queda; la cifra son los puntos al final. Las etiquetas dicen qué opciones tiene de ser campeón, de {"lograr una de las dos plazas de ascenso directo (los filiales no pueden subir, así que su plaza pasa al siguiente)" if config.SEGUNDA else "quedar entre los cuatro primeros"} o de descender, y solo salen cuando hay algo en juego.</p>
 <div class="box cpls"><div class="cpl-k"><span><i class="k1"></i>Puntos ahora</span><span><i class="k2"></i>Lo que sumaría</span></div>{rows}</div></section>""")
     # 2. evolución de puntos
     if not p.empty:
@@ -5363,7 +5393,7 @@ def _porque_leg(m: str, o: str, h: str, a: str, P: dict, R: dict, E: dict) -> st
         return f"Sale empate en {n(px)} de cada 100; {el(h)} gana {n(p1)} y {el(a)}, {n(p2)}." if o == "X" and px else res1x2(h if o == "1" else a)
     if m == "DOBLE":
         if o == "12":
-            return f"Solo hay empate en {n(px)} de cada 100 partidos simulados." if px else ""
+            return f"Solo acaba en empate {n(px)} de cada 100 veces." if px else ""
         return res1x2(h if o == "1X" else a)
     if m == "DNB":
         if None in (p1, p2):
@@ -5533,11 +5563,17 @@ def jornada_summary(md: int, J: dict, R: pd.DataFrame) -> str:
     # sin recuentos nuestros en las páginas públicas (6/12/2026): ni «n de m» de aciertos ni cómo salieron las apuestas;
     # el balance completo de cada jornada se sigue en Interno
     lead = []
+    _el = nombres.el
+    _fav = lambda n: "favorita" if n.lower().startswith(("la ", "las ")) else "favorito"   # «la Real era favorita»
     if held:
-        lead.append(f"{' y '.join(held[:2])} cumpli{'eron' if len(held[:2]) > 1 else 'ó'} como favorito")
+        h2 = [_el(x) for x in held[:2]]
+        lead.append(f"{' y '.join(h2)} gan{'aron' if len(h2) > 1 else 'ó'} como {'favoritos' if len(h2) > 1 else _fav(h2[0])}")
     if fell:
-        lead.append(f"{', '.join(fell[:-1]) + ' y ' + fell[-1] if len(fell) > 1 else fell[0]} se dej{'aron' if len(fell) > 1 else 'ó'} los puntos que le{'s' if len(fell) > 1 else ''} dábamos")
-    lead = ("; ".join(lead) + ". ") if lead else ""
+        f2 = [_el(x) for x in fell]
+        lead.append(f"{', '.join(f2[:-1]) + ' y ' + f2[-1] if len(f2) > 1 else f2[0]} "
+                    f"{'eran favoritos y no ganaron' if len(f2) > 1 else f'era {_fav(f2[0])} y no ganó'}")
+    lead = "; ".join(lead)
+    lead = (lead[:1].upper() + lead[1:] + ". ") if lead else ""
     from . import crests
     chips = []
     for x in J.get("done", []):
@@ -5964,7 +6000,7 @@ def match_views(res) -> tuple[str, str]:
         pp_state = "Con el once confirmado" if confirmed else "Con el once probable"
         # el aviso de que se recalcula solo deja de tener sentido cuando faltan menos de 50 minutos (lo quita el navegador)
         pp_auto = ("" if confirmed or not ko_iso else
-                   f'<span class="pp-auto" data-ko="{ko_iso}"> · con el once oficial, 50 minutos antes del partido</span>')
+                   f'<span class="pp-auto" data-ko="{ko_iso}">. El oficial entra 50 minutos antes del partido</span>')
         doc = res.get("analyst", {}).get(r.match_id)
         sp = safe[safe.match_id == r.match_id]
         fav = max((("1", h, r.home), ("X", dr, "Empate"), ("2", a, r.away)), key=lambda x: x[1] if x[1] == x[1] else -1)
@@ -6060,7 +6096,7 @@ def match_views(res) -> tuple[str, str]:
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>Ninguna selección llega al umbral para recomendarla.</p>"}
     </div>
     <div class="panel"><h3>Otras opciones probables</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguno supera el umbral de confianza.</p>"}</div></div>
-    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away)}</div>
+    <div class="panel"><h3>Combinadas del partido, de menos a más riesgo</h3>{sgp_html(res.get("sgp", {}).get(r.match_id, []), (sid + "-gen") if lad.get(r.match_id) else None, r.match_id, r.home, r.away)}{gen_html(lad.get(r.match_id), sid + "-gen", mid=r.match_id, home=r.home, away=r.away, pares=list(zip(cm.market, cm.outcome)))}</div>
     {f'<div class="panel"><h3>Jugadores</h3>{ph}</div>' if ph else ''}
   </div>
   <div class="ftab" data-ft="mercados" hidden>
@@ -6449,8 +6485,9 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
                                                   f"{f'{100 * v:.0f}%' if v >= .12 else ''}</i>" for t, v, k in segs) + "</span>")
     esc = "".join(f"<div class='lx-e'><span class='lx-ep'><i style='width:{100 * x['p']:.0f}%'></i></span><b>{e(x['k'])} · {100 * x['p']:.0f} %</b>"
                   f"<small>{e(x['texto'])}</small>{cond_bar(x)}</div>" for x in g["escenarios"])
-    arr = (f"<p class='lx-a'>Posesión esperada de {e(na)}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: {e(na)} <b>{g['tiros_a']:.1f}</b>, "
-           f"{e(nb)} <b>{g['tiros_b']:.1f}</b></p>") if g["posesion_a"] == g["posesion_a"] else ""
+    _t1 = lambda v: f"{v:.1f}".replace(".", ",")
+    arr = (f"<p class='lx-a'>Posesión esperada {e(nombres.del_(na))}: <b>{g['posesion_a']:.0f} %</b> · tiros esperados: "
+           f"<b>{_t1(g['tiros_a'])}</b> {e(nombres.del_(na))} y <b>{_t1(g['tiros_b'])}</b> {e(nombres.del_(nb))}</p>") if g["posesion_a"] == g["posesion_a"] else ""
     vig = "".join(f"<span class='lx-chip'>{e(v)}</span>" for v in L["vigilar"])
     ev_html = ""
     if played:
@@ -6459,14 +6496,14 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
         except Exception:
             ev = None
         if ev and ev["puntos"]:
-            li = "".join(f"<li class='{'ok' if p['ok'] else 'ko'}'><span>{'✓' if p['ok'] else '✗'}</span>{e(p['punto'])} <small>· real: {e(_re0(p['real']))}</small></li>"
+            li = "".join(f"<li class='{'ok' if p['ok'] else 'ko'}'><span>{'✓' if p['ok'] else '✗'}</span>{e(_punto_vis(p['punto'], na, nb))} <small>· real: {e(_re0(p['real']))}</small></li>"
                          for p in ev["puntos"])
             esp_ = sum(p.get("p", 0.6) for p in ev["puntos"])
             # la lista de puntos con ✓/✗ y su recuento, solo en la versión interna: la pública da el veredicto en palabras
             ev_html = (f"<!--INT--><div class='panel lx-ev'><h3>Lo que esperábamos y lo que pasó · {sum(p['ok'] for p in ev['puntos'])} de {len(ev['puntos'])}"
                        f" <span class='nd'>(esperábamos {f'{esp_:.1f}'.replace('.', ',')})</span></h3>"
-                       f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado. Lo esperado sale de nuestros propios márgenes: "
-                       f"un partido por debajo puede ser azar; muchos seguidos, no.</p></div><!--/INT-->")
+                       f"<ul>{li}</ul><p class='note'>Se puntúa cómo se jugó el partido, no el resultado. "
+                       f"Un partido por debajo de lo esperado puede ser azar; muchos seguidos, no.</p></div><!--/INT-->")
     P = {"ev": ev_html,
          "momentos": (f"<div class='panel lx'><h3>Los dos equipos, momento a momento</h3>"
                       f"<div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>{''.join(blocks)}"
@@ -6474,8 +6511,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
          "cruces": (f"<div class='panel'><h3>Dónde se decide</h3><ul class='lx-cx'>{cx}</ul></div>" if cx else
                     "<div class='panel'><h3>Dónde se decide</h3><p class='note'>Ninguno ataca justo por donde sufre el otro.</p></div>"),
          "guion": f"<div class='panel'><h3>Cómo puede ir el partido</h3>{arr}{esc}{f'<div class=lx-vg><b>Qué vigilar</b>{vig}</div>' if vig else ''}</div>",
-         "nota": ("<p class='note'>Lectura del motor con la narración jugada a jugada de los últimos partidos de cada equipo "
-                  "(más peso a los recientes). Método: momentos del juego, cruces de estilos y efectos del marcador.</p>")}
+         "nota": ("<p class='note'>Sale de los últimos partidos de cada equipo, con más peso para los recientes.</p>")}
     # piezas sueltas para la pestaña Análisis (recorrido de arriba abajo)
     P["L"] = L
     P["momentos_body"] = (f"<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
@@ -6789,7 +6825,7 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                         f"<!--INT--><p class='an-p'>De las <b>{d['seguros_total']}</b> opciones que veíamos probables (entre el 60 y el 95 %), se cumplieron "
                         f"<b>{d['seguros_cumplidos']}</b>; esperábamos unas {round(d['seguros_esperado'])}.</p><!--/INT-->")
             li_ = lambda l: (f"<li><span class='{ {'win': 'res-win', 'lose': 'res-lose'}.get(l['resultado'], 'nd') }'>"
-                             f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])} "
+                             f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(team_named(_sel_vis(l['seleccion']), r.home, r.away))} "
                              f"<span class='nd'>({e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower() if l.get('recomendada') else _tipo(l['tipo']))})</span></li>")
             # las combinadas que no eran la recomendación se siguen en Interno, no en la ficha
             otras = [l for l in d["recomendaciones"] if not l.get("recomendada")
@@ -6931,7 +6967,7 @@ def recap_html(det: list[dict]) -> str:
     for d in det:
         legs = "".join(
             f"<div class='leg'><span><span class='res-{l['resultado'] or 'void'}'>"
-            f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(l['seleccion'])}"
+            f"{ {'win': '✓', 'lose': '✗', 'void': '↺'}.get(l['resultado'], '·') }</span> {e(team_named(_sel_vis(l['seleccion']), d['local'], d['visitante']))}"
             f"<small>{e(recap.REC_NOMBRE.get(l['tipo'], _tipo(l['tipo'])).lower())}</small></span><span class='num'>{nivel_p(l['prob'])}</span></div>"
             for l in d["recomendaciones"] if l.get("recomendada"))
         n_o = sum(1 for l in d["recomendaciones"] if not l.get("recomendada"))
@@ -6940,7 +6976,7 @@ def recap_html(det: list[dict]) -> str:
 <span class="sub">a ese resultado le dábamos un {pct(d['prob_resultado'])}</span></div>
 <div class="combo-head"><span class="rc-t">{e(d['local'])} <b>{e(d['marcador'])}</b> {e(d['visitante'])}</span></div>
 <p class="note">Opciones probables cumplidas: {d['seguros_cumplidos']} de {d['seguros_total']} (esperábamos unas {round(d['seguros_esperado'])}).
-{('Sorpresas: ' + e('; '.join(d['sorpresas']))) if d['sorpresas'] else ''}</p>{legs}</div>""")
+{('Sorpresas: ' + e('; '.join(_sel_vis(x) for x in d['sorpresas']))) if d['sorpresas'] else ''}</p>{legs}</div>""")
     return "<div class='two'>" + "".join(out) + "</div>"
 
 
@@ -7434,15 +7470,20 @@ JS = r"""
   const pct = p => "";   // sin palabras de probabilidad: todo lo que se recomienda ya es probable
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const keyset = o => o.legs.map(l => l[0]).sort().join("|");
-  const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[0])}</span><span class="num">${pct(l[1])}` +
-    `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[0])}">✕</button></span></div>`).join("");
+  // cada selección: [clave, probabilidad, texto que se enseña]
+  const legsHtml = legs => legs.map(l => `<div class="leg"><span>${esc(l[2] || l[0])}</span><span class="num">${pct(l[1])}` +
+    `<button type="button" class="leg-x" data-key="${esc(l[0])}" title="Quitar esta selección" aria-label="Quitar ${esc(l[2] || l[0])}">✕</button></span></div>`).join("");
+  const visDe = (data, root) => { const v = {};
+    data.forEach(st => st.o.forEach(o => o.legs.forEach(l => { v[l[0]] = l[2] || l[0]; })));
+    if (root) root.querySelectorAll(".leg").forEach(d => { const x = d.querySelector(".leg-x"), t = d.querySelector("span"); if (x && t) v[x.dataset.key] = t.textContent; });
+    return v; };
   const comboHtml = (o, eyebrow, ctx = {}) => `<div class="combo-head"><span class="eyebrow">${eyebrow}</span></div>
     <div class="combo-head"><span class="big">${pct(o.prob)}</span></div>
     ${legsHtml(o.legs)}
     `;
   const clean = (o, ex) => !o.legs.some(l => ex.has(l[0]));
-  const exHtml = (box, ex, redraw) => {
-    box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  const exHtml = (box, ex, redraw, vis = {}) => {
+    box.innerHTML = [...ex].map(k => `<button type="button" title="Volver a permitir" data-k="${esc(k)}">${esc(vis[k] || k)}</button>`).join("");
     box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { ex.delete(b.dataset.k); redraw(); }));
   };
 
@@ -7452,7 +7493,7 @@ JS = r"""
     hecho.add(card);
     const lo = parseFloat(card.dataset.lo), hi = parseFloat(card.dataset.hi);
     const body = card.querySelector(".cb-body"), orig = body.innerHTML, msg = card.querySelector(".cb-msg");
-    const origKeys = [...body.querySelectorAll(".leg-x")].map(b => b.dataset.key);
+    const origKeys = [...body.querySelectorAll(".leg-x")].map(b => b.dataset.key), vis = visDe(data, body);
     const origKey = origKeys.slice().sort().join("|");
     const seen = new Set([origKey]), pool = [];
     data.flatMap(st => st.o).filter(o => o.odds >= lo && o.odds < hi * 1.0001).sort((a, b) => b.prob - a.prob)
@@ -7465,11 +7506,11 @@ JS = r"""
       if (idx >= list.length) idx = okOrig ? -1 : 0;
       if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} alternativas en este tramo` : ""; }
       else if (!list.length) { body.innerHTML = orig; msg.textContent = "No hay otra combinada en este tramo sin esa selección."; }
-      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo}–${hi}`,
+      else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo.toFixed(2).replace(".", ",")}–${hi.toFixed(2).replace(".", ",")}`,
              ctxOf(card));
              msg.textContent = ""; }
       card.querySelector(".cb-reset").hidden = idx === -1 && !ex.size;
-      exHtml(card.querySelector(".cb-ex"), ex, draw);
+      exHtml(card.querySelector(".cb-ex"), ex, draw, vis);
     };
     card.querySelector(".cb-swap").addEventListener("click", () => { idx++; draw(); });
     card.querySelector(".cb-reset").addEventListener("click", () => { ex.clear(); idx = -1; draw(); });
@@ -7484,7 +7525,7 @@ JS = r"""
     const input = g.querySelector("input"), out = g.querySelector(".gen-out"), mark = g.querySelector(".gen-meter i");
     const btn = a => g.querySelector(`[data-act="${a}"]`);
     const near = t => data.reduce((b, x, i) => Math.abs(Math.log(x.t / t)) < Math.abs(Math.log(data[b].t / t)) ? i : b, 0);
-    const ex = new Set();
+    const ex = new Set(), vis = visDe(data);
     let i = near(2.5), j = 0;
     const show = () => {
       const st = data[i], opts = st.o.filter(o => clean(o, ex));
@@ -7493,7 +7534,7 @@ JS = r"""
       btn("down").disabled = i === 0; btn("up").disabled = i === data.length - 1;
       btn("alt").disabled = opts.length < 2;
       btn("alt").textContent = opts.length > 1 ? `Otra opción (${(j % opts.length) + 1}/${opts.length})` : "Otra opción";
-      exHtml(g.querySelector(".cb-ex"), ex, show);
+      exHtml(g.querySelector(".cb-ex"), ex, show, vis);
       if (!opts.length) { out.innerHTML = `<p class="note">No hay combinada a esta cuota sin las selecciones quitadas. Prueba otra cuota o vuelve a permitir alguna.</p>`; return; }
       const o = opts[j % opts.length];
       const risk = o.prob >= 0.55 ? "riesgo bajo" : o.prob >= 0.4 ? "riesgo medio-bajo" : o.prob >= 0.28 ? "riesgo medio" :

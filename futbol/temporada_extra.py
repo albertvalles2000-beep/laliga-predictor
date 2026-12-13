@@ -379,7 +379,7 @@ def remontadas_html(matches: pd.DataFrame) -> str:
                 f"<ul class='tx-rm-list'>{''.join(li(x, signo) for x in lista)}</ul></div>")
     duo = (bloque("g", "El que más remonta", g, _pl(R[g]["g"], "punto", "puntos"), R[g]["gp"], "+")
            + bloque("p", "Al que más se le escapa", q, _pl(R[q]["p"], "punto", "puntos"), R[q]["pp"], "−"))
-    nota = (f"Contamos {len(G)} de los {len(p)} partidos jugados, los que tienen el minuto de cada gol."
+    nota = (f"Salen de {len(G)} de los {len(p)} partidos jugados, los que tienen el minuto de cada gol."
             if len(G) < len(p) else "Cuentan todos los partidos jugados.")
     return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>
 <p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en
@@ -769,7 +769,7 @@ def cifras_html(c: dict, lg: str = "") -> str:
                f"<em style='flex:{c['fuera']}'>Gana el visitante</em></div></div>")
     nota = ""
     if "con_minuto" in c and c["con_minuto"] < n:
-        nota = (f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: contamos {c['con_minuto']} de los {n} partidos, "
+        nota = (f"<p class='tx-cf-n'>Las remontadas y los goles del 90 en adelante salen de {c['con_minuto']} de los {n} partidos jugados, "
                 f"los que tienen el minuto de cada gol.</p>")
     return (f"<style>{CSS_CIFRAS}</style><div class='tx-cf'{f' data-lg={chr(39)}{e(lg)}{chr(39)}' if lg else ''}><div class='tx-cf-grid'>{''.join(cel)}</div>{nota}</div>"
             f"{JS_CIFRAS}")
@@ -907,7 +907,7 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
                 g = E[k][2]
                 return (g.edad.fillna(40 if alto else 16) * g.m).sum() / g.m.sum()
             if cob >= .95 and tope(t, False) > max(tope(k, True) for k in E if k != t):
-                out.append({"t": t, "k": f"{_coma(E[t][0])} años", "txt": f"de edad media contando los minutos: la plantilla más veterana de {liga}."})
+                out.append({"t": t, "k": f"{_coma(E[t][0])} años", "txt": f"de media entre los que juegan: el equipo más veterano de {liga}."})
     except Exception as ex:
         print(f"[aviso] dato del día (edad): {ex}")
     # de reserva, si faltan datos para llegar a cuatro: la racha sin perder en curso y las porterías a cero (solo si nadie empata)

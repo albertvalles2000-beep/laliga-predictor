@@ -101,10 +101,10 @@ def partidos(team: str) -> pd.DataFrame:
 # Cómo va en cada competición (para la ficha del equipo y la del partido)
 RONDA = {"first round": "primera ronda", "second round": "segunda ronda", "third round": "tercera ronda",
          "round of 32": "dieciseisavos", "round of 16": "octavos", "quarterfinals": "cuartos", "semifinals": "semifinales",
-         "final": "final", "league phase": "fase liga", "knockout round playoffs": "play-off", "knockout phase playoffs": "play-off",
+         "final": "final", "league phase": "fase liga", "knockout round playoffs": "playoff", "knockout phase playoffs": "playoff",
          "playoff round": "previa", "qualifying": "previa"}
 SIGUIENTE = {"primera ronda": "segunda ronda", "segunda ronda": "dieciseisavos", "tercera ronda": "dieciseisavos",
-             "dieciseisavos": "octavos", "octavos": "cuartos", "cuartos": "semifinales", "semifinales": "la final", "play-off": "octavos"}
+             "dieciseisavos": "octavos", "octavos": "cuartos", "cuartos": "semifinales", "semifinales": "la final", "playoff": "octavos"}
 EURO = {"Champions": "uefa.champions", "Europa League": "uefa.europa", "Conference": "uefa.europa.conf"}
 EURO_PJ = {"Champions": 8, "Europa League": 8, "Conference": 6}
 
@@ -160,7 +160,7 @@ def _zona(z: str, cerrada: bool) -> str:
     if "round of 16" in z:
         return "Clasificado para octavos" if cerrada else "En puestos de octavos"
     if "playoff" in z:
-        return "Jugará el play-off" if cerrada else "En puestos de play-off"
+        return "Jugará el playoff" if cerrada else "En puestos de playoff"
     if "eliminat" in z:
         return "Eliminado" if cerrada else "Hoy, eliminado"
     return ""

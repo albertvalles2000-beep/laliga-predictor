@@ -290,7 +290,7 @@ def build() -> str:
             pb = P(lh, best[0]) * P(la, best[1])
             o25 = 1 - sum(P(lh, i) * P(la, j) for i in range(3) for j in range(3) if i + j <= 2)
             btts = (1 - P(lh, 0)) * (1 - P(la, 0))
-            lab = "Lo que daba el modelo con los datos previos al partido" if played else "Probabilidades"
+            lab = "Nuestro pronóstico antes del partido" if played else "Probabilidades"
             blk = (f"<div class='panel'><h3>{lab}</h3><div class='lf-bar'><span class='h' style='width:{100 * ph:.1f}%'>{t1}</span>"
                    f"<span class='d' style='width:{100 * pd_:.1f}%'>{tx}</span><span class='a' style='width:{100 * pa:.1f}%'>{t2}</span></div>"
                    f"<div class='lf-leg'><span>Gana {e(x.home)}</span><span>Empate</span><span>Gana {e(x.away)}</span></div>"
@@ -358,12 +358,12 @@ a.fx.lk {{ color: inherit; text-decoration: none; cursor: pointer; }} a.fx.lk:ho
 <div class="jgrid"><div class="jmain">
   {(f'<div class="sub-h"><h2>{f"Próxima: jornada {jn_nxt}" if jn_nxt else "Próxima jornada"}</h2></div>' + rows(nxt, False)) if len(nxt) else "<p class='note'>No hay partidos programados.</p>"}
   {(f'<div class="sub-h"><h2>{f"Última: jornada {jn_lst}" if jn_lst else "Última jornada"}</h2></div>' + rows(lst, True)) if len(lst) else ''}
-  <p class="note">Probabilidades con un modelo sencillo de goles (ataque y defensa recientes de cada equipo y ventaja de jugar en casa). Datos: ESPN.</p>
+  <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa. Datos: ESPN.</p>
 </div>
 <aside class="jside"><div class="box stand" id="clasificacion"><h4>Clasificación</h4><table><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>DG</th><th>Pts</th></tr></thead>
 <tbody>{trs}</tbody></table><div class="leg"><span><i class="z1"></i>Campeona</span><span><i class="z2"></i>Champions</span><span><i class="z3"></i>Descenso</span></div></div></aside></div>
 </div></div>{fichas}
-{site_footer("Fuentes: ESPN (calendario, resultados, clasificación y escudos). Probabilidades: modelo propio de goles.")}
+{site_footer("Fuentes: ESPN (calendario, resultados, clasificación y escudos). Probabilidades: cálculo propio.")}
 </div>
 {JORNADAS_JS}
 <script>window.LAB_URL = {json.dumps(config.PANEL_URLS.get("f", ""))};</script>

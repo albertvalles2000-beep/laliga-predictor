@@ -18,7 +18,7 @@ MULETILLAS = [
 PROCESO = [
     r"el modelo no ve", r"no fuerzo", r"no hago tesis", r"no lo registro", r"no lo descuento", r"lecci[oó]n del cuaderno",
     r"sin sanciones calculadas", r"según el dossier", r"\bte propongo\b", r"apartarse del modelo", r"\bmi lectura\b",
-    r"\bsimulaci[oó]n(?:es)?\b", r"\bel modelo (?:da|dice|ve|espera|calcula)\b", r"\bcon datos anteriores al partido\b",
+    r"\bsimulaci[oó]n(?:es)?\b", r"\bsimulad[oa]s?\b", r"\bmodelo (?:sencillo|propio|estadístico) de\b", r"\bel modelo (?:da|dice|ve|espera|calcula)\b", r"\bcon datos anteriores al partido\b",
     r"\bjugada a jugada\b", r"\bse recalcula\b", r"\bdel analista\b", r"\bla lectura previa\b",
 ]
 # nombres oficiales que en la prensa llevan nombre corto y artículo

@@ -261,7 +261,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     except Exception:
         coach = None
     estadio = R.stadium_name(team)
-    meta = " · ".join(x for x in [f"Entrenador: <a class='en-a' href='#{ent_id(team)}'><b>{e(coach)}</b></a>" if coach else "", f"Estadio: <b>{e(estadio)}</b>" if estadio else ""] if x)
+    meta = " · ".join(x for x in [f"Entrenador: <a class='en-a' href='#{ent_id(team)}'><b>{e(coach)}</b></a>" if coach else "", (f"<b>{e(estadio)}</b>" if estadio.lower().startswith("estadio") else f"Estadio: <b>{e(estadio)}</b>") if estadio else ""] if x)
     pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
     from . import fotos as _fotos
     fn = _fotos.variante(team, 3)[0]   # la ficha de equipo enseña la tercera foto del estadio (o la segunda, o la principal)

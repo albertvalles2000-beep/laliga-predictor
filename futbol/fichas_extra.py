@@ -183,7 +183,7 @@ def mapa_tiros_html(team: str, season: str) -> str:
         dots += f"<circle class='d-{k}' cx='{r.y:.1f}' cy='{(100 - r.x) * 1.2:.1f}' r='{rad}'{dg}/>"
     dots += "</g>" if tanda >= 0 else ""
     fuera_campo = int((t.x < 50).sum())
-    nota = "Cada punto es un tiro de la narración jugada a jugada de esta temporada. Pasa el ratón por un gol, o tócalo, y sale quién lo marcó y cómo."
+    nota = "Cada punto es un tiro de Liga de esta temporada. Pasa el ratón o toca un gol para ver cómo fue."
     if fuera_campo:
         nota += f" {'El tiro' if fuera_campo == 1 else f'Los {fuera_campo} tiros'} desde su propio campo no {'se dibuja' if fuera_campo == 1 else 'se dibujan'}."
     return (f"<div class='fe-mt'><div class='fe-mt-s'><span><b>{_mil(tot)}</b>{'tiro' if tot == 1 else 'tiros'}</span><span><b>{gol}</b>{'gol' if gol == 1 else 'goles'}</span>"
