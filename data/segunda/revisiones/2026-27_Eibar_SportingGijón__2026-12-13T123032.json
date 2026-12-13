@@ -1,0 +1,285 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Eibar llevará el peso en Ipurua",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dossier da posesión esperada del Eibar ~52-54 %"
+    },
+    {
+      "texto": "donde no pierde en Liga desde la primera jornada",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (matches 2026-27): única derrota en casa, 16/08 Eibar 1-3 Tenerife (J1); después 1-0 Valladolid, 3-0 Granada, 3-2 Las Palmas, 1-1 Mallorca, 1-1 Almería, 1-1 Cádiz, 3-0 Burgos"
+    },
+    {
+      "texto": "un Sporting que lleva tres partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 0-2 Las Palmas, 29/11 0-1 en Almería, 06/12 0-0 Granada"
+    },
+    {
+      "texto": "El local rematará más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier: tiros esperados 15,1 frente a 12,2"
+    },
+    {
+      "texto": "llega con tres días y medio de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, Calendario y viaje: 3,71 días (Castellón-Eibar el 09/12 a las 20:00; hoy a las 14:00)"
+    },
+    {
+      "texto": "sin Sergio Álvarez",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 «Sergio Álvarez no hará de anfitrión ante el Sporting» (se cae de la convocatoria); no está en el once ni en el banquillo de la lista oficial"
+    },
+    {
+      "texto": "el Sporting ha tenido la semana entera",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido 06/12 ante el Granada; dossier: 6,8 días de descanso"
+    },
+    {
+      "texto": "recupera para el banquillo a Casas, Gelabert y Ferrari",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: César Gelabert, Andrés Ferrari y Antonio Casas en el banquillo; AS 12/12 y Marca 11/12 confirman su vuelta a la convocatoria"
+    },
+    {
+      "texto": "Quien marque primero tendrá mucho ganado, sobre todo si es el Eibar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el guion del dossier (el Eibar gana 7 de cada 10 si marca primero)"
+    },
+    {
+      "texto": "El Eibar perdió 2-0 en Castellón el miércoles 9, en el partido aplazado de la jornada 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 fuera ante Castellón 0-2; Mundo Deportivo 09/12 («encuentro aplazado», jornada 13); el 9/12/2026 es miércoles"
+    },
+    {
+      "texto": "Venía de empatar 0-0 en Sabadell, así que suma dos partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Sabadell 0-0; 09/12 Castellón 2-0"
+    },
+    {
+      "texto": "Tiene 28 puntos y está en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Eibar 8.º con 28 puntos; 6.º Córdoba 29 (a un punto)"
+    },
+    {
+      "texto": "En casa suma siete partidos de Liga sin perder, con un 3-0 al Burgos en el más reciente",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda: siete partidos en casa sin perder desde la J2 (4 victorias y 3 empates); 28/11 Eibar 3-0 Burgos"
+    },
+    {
+      "texto": "Aranbarri recupera para el once a Martón",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Javier Martón en el once; AS 13/12 «recupera a Martón»; entrenador Aranbarri según Hechos de referencia"
+    },
+    {
+      "texto": "Martón, que no estuvo en Castellón",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial del Castellón-Eibar del 09/12 (paquete de la crónica y player_stats): Martón no estuvo ni en el once ni en el banquillo"
+    },
+    {
+      "texto": "y a Arbilla, que descansó ese día",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Anaitz Arbilla en el once hoy; en el Castellón-Eibar del 09/12 estuvo en el banquillo y no jugó (paquete de la crónica y player_stats)"
+    },
+    {
+      "texto": "No tiene a Sergio Álvarez, con una molestia muscular en la pierna izquierda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12: molestia muscular en el tríceps sural de la pierna izquierda, se cae de la convocatoria; no está en la lista oficial"
+    },
+    {
+      "texto": "ni a Nolaskoain, con una sobrecarga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12: «Tampoco estará Nolaskoain, con una sobrecarga»; no está en la lista oficial"
+    },
+    {
+      "texto": "Bautista empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Jon Bautista en el banquillo del Eibar"
+    },
+    {
+      "texto": "El Sporting tiene 24 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Sporting 11.º con 24 puntos en 17"
+    },
+    {
+      "texto": "lleva cinco jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última victoria 01/11 en Ceuta (0-2); después P, E, P, P, E"
+    },
+    {
+      "texto": "No marca en Liga desde el 14 de noviembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 Real Sociedad B 2-2; después 0-2, 0-1 y 0-0"
+    },
+    {
+      "texto": "El domingo 6 empató 0-0 con el Granada después de rematar 19 veces y sacar nueve córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda: 06/12 Sporting 0-0 Granada, 19 remates y 9 córners del Sporting"
+    },
+    {
+      "texto": "Lejos de El Molinón le va mejor, con 13 de sus 24 puntos sumados fuera",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: puntos en casa 11, fuera 13"
+    },
+    {
+      "texto": "No ha jugado entre semana",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido 06/12; la Copa en Cádiz es el 17/12"
+    },
+    {
+      "texto": "No tiene a Corredera, lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 («Álex Corredera, por lesión»), Marca 09/12 (baja para el desplazamiento); no está en la lista oficial"
+    },
+    {
+      "texto": "ni a Hugo Guillamón, sancionado por la expulsión ante el Granada",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 07/12: cumple sanción tras su expulsión en el descuento ante el Granada; AS 12/12 «el sancionado Hugo Guillamón»; roja el 06/12 en player_stats; no está en la lista oficial"
+    },
+    {
+      "texto": "Casas, Gelabert y Ferrari vuelven a la convocatoria y empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 12/12 «Gelabert, Duñabeitia, Ferrari y Casas se confirman en la convocatoria»; lista oficial: los tres en el banquillo"
+    },
+    {
+      "texto": "Arriba salen Otero y Sarco",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Alejo Sarco y Juan Otero en el once del Sporting"
+    },
+    {
+      "texto": "El Eibar rondará los 15 remates",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier: tiros_local media 15,1"
+    },
+    {
+      "texto": "El Sporting concede unos 11 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: concede 11,1 tiros (11,5 de media simple en los 17 partidos)"
+    },
+    {
+      "texto": "Lleva 16 goles en 17 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 16-20 en 17 partidos"
+    },
+    {
+      "texto": "Otero es el que más remata del equipo, 27 veces en Liga, y solo ha marcado un gol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (player_stats 2026-27): Juan Otero 27 remates y 1 gol en 13 partidos de Liga; el siguiente, 18 remates"
+    },
+    {
+      "texto": "al Eibar le rematan más de 13 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Estilo: el Eibar concede 13,6 tiros (15,8 de media simple en los 17 partidos; el sentido no cambia)"
+    },
+    {
+      "texto": "El Eibar juega su cuarto partido en doce días, con la Copa incluida",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Copa en Sant Andreu, 05/12 Sabadell, 09/12 Castellón y 13/12"
+    },
+    {
+      "texto": "El Sporting llega con una semana de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 Granada; dossier: 6,8 días"
+    },
+    {
+      "texto": "El Eibar tiene un 50 % de opciones de ganar; el empate y el Sporting, un 25 % cada uno. Que marquen los dos, un 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Modelo y mercado: 1X2 50 % / 25 % / 25 %; ambos marcan 54 %"
+    },
+    {
+      "texto": "Marca primero el Eibar (58 %). Gana siete de cada diez veces. El Sporting empata o remonta en el 27 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion"
+    },
+    {
+      "texto": "Marca primero el Sporting (35 %). Se echa atrás y genera menos. El Eibar iguala o le da la vuelta algo más de la mitad de las veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 35 %; el Sporting por delante genera un 23 % menos; el Eibar empata o remonta el 53 %"
+    },
+    {
+      "texto": "El primer gol puede tardar. En uno de cada cuatro casos no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: 26 %"
+    },
+    {
+      "texto": "Un Eibar con pocos remates al descanso sería señal de cansancio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Casas, con tres goles en cinco partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos de Segunda (player_stats 2026-27): Antonio Casas, 5 partidos de Liga y 3 goles (1 en Andorra, 2 al Celta B)"
+    },
+    {
+      "texto": "Casas y Gelabert pueden entrar en la segunda parte y darle el gol y el pase que le han faltado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los dos están en el banquillo de la lista oficial"
+    },
+    {
+      "texto": "Sergio Álvarez y Nolaskoain se quedan fuera y el equipo llega con dos partidos seguidos de Liga sin marcar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 y lista oficial (ninguno de los dos); 0-0 en Sabadell y 2-0 en Castellón"
+    },
+    {
+      "texto": "Un gol temprano del Sporting rompería su sequía y le dejaría el partido como le gusta fuera, replegado y con el rival obligado a atacar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; la sequía (tres partidos de Liga sin marcar) está confirmada"
+    },
+    {
+      "texto": "Tesis 1 a 8 (posesión ≥49 %, tiros Eibar ≥11, tiros Sporting ≥8, tiros a puerta Eibar ≥3, córners totales ≥8, gol del Eibar, tarjetas Sporting ≥2, córners Sporting ≥3)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con el dossier (77, 84, 88, 90, 76, 79, 85 y 86 %)"
+    }
+  ],
+  "resumen": "Segunda vuelta: 46 afirmaciones, 38 ok y 8 de opinión o predicción; ninguna falsa ni sin fuente. La frase cambiada («Martón, que no estuvo en Castellón») cuadra con la lista oficial de aquel partido; no hay nada que corregir.",
+  "match_id": "2026-27_Eibar_SportingGijón",
+  "clase": "previa",
+  "huella": "1793a14d9a22c1b3c85f11150bc41e073a7d00cc65b08fd33c717aa28dded6a2",
+  "hecha": "2026-12-13T12:30:32.997485+00:00"
+}

@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-13T11:33:49.702940+01:00",
+ "hecho": "2026-12-13T13:21:44.723771+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,7 +14,7 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
   },
   {
    "nivel": "ok",
@@ -23,13 +23,13 @@
   },
   {
    "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 12 h (límite 6 h)."
+   "donde": "Noticias de Segunda",
+   "texto": "Datos de hace 14 h (límite 12 h)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 31 bajas registradas tienen su fuente."
+   "texto": "Las 34 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -55,6 +55,16 @@
    "nivel": "ok",
    "donde": "Entrenadores",
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Atlético de Madrid - Valencia",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda · Eibar - Sporting Gijón",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",

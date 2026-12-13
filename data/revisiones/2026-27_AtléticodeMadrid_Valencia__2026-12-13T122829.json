@@ -1,0 +1,297 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Atlético tendrá el balón, por encima del 60 %, y jugará casi todo el partido en campo de un Valencia que se encerrará como hizo en Getafe",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; dossier: posesión esperada ~63 %. En Getafe el Valencia esperó atrás (crónica del 06/12: dejó el 60 % del balón al Getafe)"
+    },
+    {
+      "texto": "Rematará unas veinte veces por nueve o diez del Valencia",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 20,3 y 9,5"
+    },
+    {
+      "texto": "Sin Julián Álvarez ni Baena (lectura)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»: ninguno de los dos está en el once ni en el banquillo; AS 12/12 y MD 11/12"
+    },
+    {
+      "texto": "El Atlético lleva tres partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 1-2 P en Barcelona, 06/12 5-6 P con el Betis, 09/12 1-1 E en Eindhoven"
+    },
+    {
+      "texto": "En Liga perdió 2-1 en el Camp Nou y 5-6 con el Betis en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 Liga fuera ante Barcelona 1-2; 06/12 Liga en casa ante Real Betis 5-6"
+    },
+    {
+      "texto": "El miércoles empató 1-1 en Eindhoven, en la Champions",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 (miércoles) Champions fuera ante PSV 1-1"
+    },
+    {
+      "texto": "Llega con menos de cuatro días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 3,7 días de descanso, viene de Europa"
+    },
+    {
+      "texto": "Julián Álvarez es baja por un traumatismo en el pie",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas» (no está); AS 12/12 «Julián Alvarez, baja ante el Valencia»: traumatismo en el pie; Simeone lo confirmó en rueda de prensa"
+    },
+    {
+      "texto": "Baena, por una lesión muscular que lo deja fuera hasta 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas» (no está); MD 11/12 «Se confirma la lesión de Baena que no jugará hasta 2027»; AS 11/12 «Baena, adiós a 2026»"
+    },
+    {
+      "texto": "Tampoco están Sørloth ni Lookman",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas» (ninguno está); MD 12/12: la lista confirma las ausencias de Julián, Baena, Lookman y Sorloth"
+    },
+    {
+      "texto": "Simeone sale con Jonathan David y Lee Kang-In arriba, Giuliano en la derecha y Koke, Cardoso y Barrios por dentro",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»; dossier: David CF-R, Lee CF-L, Giuliano RM, Koke/Cardoso/Barrios CM"
+    },
+    {
+      "texto": "Atrás vuelve Romero, al lado de Hancko, con Llorente y Grimaldo en los laterales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»; dossier: Romero CD-R, Hancko CD-L, Llorente RB, Grimaldo LB"
+    },
+    {
+      "texto": "Romero no jugaba desde el 17 de octubre",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 11/12 «Cuti: a la tercera, la vencida»: lleva sin jugar desde el 17 de octubre; base de datos: último partido de Liga, 17/10 en el campo del Espanyol (67')"
+    },
+    {
+      "texto": "Le Normand y Hjulmand empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»: los dos en el banquillo"
+    },
+    {
+      "texto": "El Atlético suma 34 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 3.º, 34 pts en 16"
+    },
+    {
+      "texto": "Ha perdido sus dos últimos partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 08/11 1-2 con el Barcelona y 06/12 5-6 con el Betis (entre medias, tres salidas)"
+    },
+    {
+      "texto": "Ha encajado diez goles en sus tres últimos partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Elche 3-2 (2), Barcelona 1-2 (2), Betis 5-6 (6) = 10"
+    },
+    {
+      "texto": "El Valencia ganó 0-3 en Getafe el domingo pasado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 (domingo) Liga fuera ante Getafe 3-0"
+    },
+    {
+      "texto": "Aguantó la primera parte con un solo remate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Crónica del Getafe-Valencia (06/12): 12 remates del Getafe por uno del Valencia al descanso"
+    },
+    {
+      "texto": "Lo resolvió en la segunda con un penalti de Pepelu y dos goles de Danjuma, los dos con pase de Javi Guerra",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (narración ESPN): 65' Pepelu de penalti, 68' y 78' Danjuma, ambos con asistencia de Javi Guerra"
+    },
+    {
+      "texto": "Sus cuatro victorias en esta Liga han llegado fuera de casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 4G 4E 7P; 3 puntos en casa (tres empates) y 13 fuera (cuatro victorias y un empate)"
+    },
+    {
+      "texto": "Las tres últimas sin encajar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-0 en Elche (01/11), 1-0 en Vallecas (21/11), 3-0 en Getafe (06/12)"
+    },
+    {
+      "texto": "No ha jugado entre semana y suma 16 puntos",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: último partido el 06/12; 15.º con 16 pts en 15"
+    },
+    {
+      "texto": "Aguirre sale con Sadiq y Danjuma arriba",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»; dossier: Sadiq CF-R, Danjuma CF-L. Aguirre, entrenador confirmado (dio la rueda de prensa del 12/12 tras la gripe)"
+    },
+    {
+      "texto": "Recupera a Guido Rodríguez, que vuelve tras cumplir sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas» (titular); acta RFEF de la jornada 14: G. Rodríguez, un partido por acumulación; Marca 11/12: «listo para regresar tras sanción»"
+    },
+    {
+      "texto": "Pepelu y Hugo Duro empiezan en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»: los dos en el banquillo"
+    },
+    {
+      "texto": "Dieng sigue de baja por una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas» (no está); Marca 07/12: lesión muscular en los isquiotibiales, varias semanas; AS 07/12: mínimo hasta enero"
+    },
+    {
+      "texto": "El Atlético ganó los cinco últimos partidos de Liga entre los dos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 2-0, 3-0, 0-3, 2-1 y 0-2, todos para el Atlético"
+    },
+    {
+      "texto": "Arbitra Díaz de Mera",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "MD 12/12: Isidro Díaz de Mera Escuderos dirigirá el Atlético-Valencia (el dossier aún lo da como pendiente)"
+    },
+    {
+      "texto": "El Atlético hace en campo rival el 79 % de sus faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 79 % (alto)"
+    },
+    {
+      "texto": "El Valencia acierta el 79 % de sus pases, de lo más bajo de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 79 % (bajo), de los porcentajes más bajos de la liga"
+    },
+    {
+      "texto": "Solo el 58 % de los tiros del Atlético sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 58 % (bajo)"
+    },
+    {
+      "texto": "Jonathan David tira 2,8 veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 2,8 tiros/90"
+    },
+    {
+      "texto": "El Valencia concede casi 16 remates por partido, pero de poco valor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 15,8; calidad de lo que concede 0,10 (bajo)"
+    },
+    {
+      "texto": "El Atlético saca 5,8 córners por partido y el Valencia concede 5,7",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 5,8; cruce de balón parado: el Valencia concede 5,7"
+    },
+    {
+      "texto": "Se le esperan casi ocho córners, cuando lo habitual para un local son 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners esperados 7,9; media de los equipos de casa 5,5"
+    },
+    {
+      "texto": "El Atlético tiene un 67 % de opciones de ganar; el empate, un 20 %, y el Valencia, un 13 %. Más de 2,5 goles, un 51 %; que marquen los dos, un 47 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 67/20/13; +2,5 51 %; ambos marcan 47 %"
+    },
+    {
+      "texto": "Marca primero el Atlético (73 %). Gana nueve de cada diez veces que se adelanta y genera un 22 % menos de peligro con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Marca primero el Valencia (22 %). Su peligro cae un 31 %. El Atlético empata o remonta en el 67 % de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El 0-0 es raro (5 %). En un 24 % de los casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "Qué vigilar: tres córners o más del Atlético antes del descanso, faltas en campo del Valencia, tiros de fuera del área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, «Qué vigilar»"
+    },
+    {
+      "texto": "Sin Julián Álvarez, Baena, Sørloth ni Lookman, el Atlético pierde gol y último pase",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»: ninguno de los cuatro está; la valoración es opinión"
+    },
+    {
+      "texto": "Si Jonathan David no tiene el día, en el banquillo no hay un delantero de su nivel",
+      "tipo": "once",
+      "estado": "opinion",
+      "fuente": "Lista oficial (ESPN), sección «Convocatoria y bajas»: en el banquillo solo hay canteranos de ataque (Domenech, Castillo, Arnau Ortiz); la valoración es opinión"
+    },
+    {
+      "texto": "Romero vuelve tras casi dos meses sin jugar",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 11/12: sin jugar desde el 17 de octubre (57 días)"
+    },
+    {
+      "texto": "En Getafe al Valencia le bastaron dos pases de Javi Guerra para que Danjuma marcara dos veces",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (narración ESPN del 06/12)"
+    },
+    {
+      "texto": "Dimitrievski. El Valencia ha encajado 5,3 goles menos de los que valían las ocasiones que concedió",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, encajados −5,3; Dimitrievski es titular (lista oficial)"
+    },
+    {
+      "texto": "El Atlético jugó el miércoles en Eindhoven y el Valencia lleva una semana sin competir",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y dossier: Valencia 6,8 días de descanso"
+    },
+    {
+      "texto": "Tesis 1-8 (posesión, balón parado, cabeza, tiros, córners, goles del Valencia, tiros a puerta)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; sus umbrales y confianzas coinciden con las probabilidades del dossier"
+    }
+  ],
+  "resumen": "Segunda vuelta: 48 afirmaciones, 44 ok, 4 de opinión, 0 falsas y 0 sin fuente. La frase cambiada («Aguantó la primera parte con un solo remate y lo resolvió en la segunda…») cuadra con la crónica del 06/12 y la narración de ESPN; no hay nada que corregir.",
+  "match_id": "2026-27_AtléticodeMadrid_Valencia",
+  "clase": "previa",
+  "huella": "f441953fb012a631ca09357da7a60a43d0b257dced982f95c27b141937c95fec",
+  "hecha": "2026-12-13T12:28:29.948765+00:00"
+}

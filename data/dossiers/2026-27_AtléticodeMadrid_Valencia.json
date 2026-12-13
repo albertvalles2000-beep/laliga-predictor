@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.7296216475843459,
-   0.16986940618026133,
-   0.10050894623539267
+   0.6702474979722985,
+   0.20429804099610835,
+   0.12545446103159305
   ],
-  "mas_2_5": 0.5879340016610637,
-  "ambos_marcan": 0.4906664127184192,
+  "mas_2_5": 0.51347940722577,
+  "ambos_marcan": 0.46644584891038626,
   "corners_esperados": [
-   8.288443067618033,
-   3.3021036869426608
+   7.9111501219937335,
+   3.260953704526768
   ],
   "tarjetas_esperadas": [
-   1.688222604090639,
-   2.7724284426450794
+   1.6986695840458528,
+   2.6786851651870336
   ],
-  "faltas_esperadas_total": 24.16506161931808,
+  "faltas_esperadas_total": 24.434125741334014,
   "tiros_esperados": [
-   20.36830043709043,
-   9.455237526408736
+   20.315087650841296,
+   9.54641842976076
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.7581702586833727,
-   0.12495244989268395,
-   0.1168772914239434
+   0.7508964736702131,
+   0.12880164265594982,
+   0.12030188367383723
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   1.31,
+   5.23,
+   8.92
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.64,
+  "linea_handicap_asiatico": -1.5,
+  "movimiento": {
+   "desde": "2026-12-11T16:42",
+   "hasta": "2026-12-13T12:12",
+   "cuota_local": [
+    1.31,
+    1.31
+   ],
+   "cuota_empate": [
+    5.23,
+    5.23
+   ],
+   "cuota_visitante": [
+    8.92,
+    8.92
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Atlético de Madrid": [
@@ -111,15 +127,15 @@
  },
  "motivacion": {
   "Atlético de Madrid": {
-   "puntos_sobre_Champions": 4.0,
-   "puntos_sobre_Europa": 12.0,
-   "puntos_sobre_descenso": 22.0,
+   "puntos_sobre_Champions": 3.0,
+   "puntos_sobre_Europa": 11.0,
+   "puntos_sobre_descenso": 21.0,
    "jornadas_restantes": 22.0
   },
   "Valencia": {
-   "puntos_sobre_Champions": -14.0,
-   "puntos_sobre_Europa": -6.0,
-   "puntos_sobre_descenso": 4.0,
+   "puntos_sobre_Champions": -15.0,
+   "puntos_sobre_Europa": -7.0,
+   "puntos_sobre_descenso": 3.0,
    "jornadas_restantes": 23.0
   }
  },
@@ -208,22 +224,22 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.024,
-  "totalPasses": 435.928,
+  "possessionPct": 48.943,
+  "totalPasses": 436.972,
   "pass_acc": 0.816,
-  "totalCrosses": 18.318,
+  "totalCrosses": 18.238,
   "long_share": 0.133,
-  "totalTackles": 16.543,
-  "totalClearance": 22.734,
-  "interceptions": 8.766,
-  "foulsCommitted": 12.421,
-  "wonCorners": 4.956,
-  "totalShots": 13.115,
-  "offsides": 1.926
+  "totalTackles": 16.614,
+  "totalClearance": 22.413,
+  "interceptions": 8.831,
+  "foulsCommitted": 12.426,
+  "wonCorners": 4.881,
+  "totalShots": 13.042,
+  "offsides": 1.986
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Atlético de Madrid": [
    {
     "jugador": "Jan Oblak",
@@ -240,6 +256,20 @@
     "goalAssists": 0.0
    },
    {
+    "jugador": "Alejandro Grimaldo",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 1086,
+    "foulsCommitted": 0.956,
+    "foulsSuffered": 0.61,
+    "yellowCards": 0.126,
+    "totalShots": 1.242,
+    "shotsOnTarget": 0.668,
+    "totalGoals": 0.389,
+    "goalAssists": 0.117
+   },
+   {
     "jugador": "Dávid Hancko",
     "pos": "CD-L",
     "grupo": "DEF",
@@ -252,6 +282,20 @@
     "shotsOnTarget": 0.157,
     "totalGoals": 0.005,
     "goalAssists": 0.086
+   },
+   {
+    "jugador": "Cristian Romero",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 420,
+    "foulsCommitted": 1.075,
+    "foulsSuffered": 1.109,
+    "yellowCards": 0.326,
+    "totalShots": 0.855,
+    "shotsOnTarget": 0.369,
+    "totalGoals": 0.121,
+    "goalAssists": 0.025
    },
    {
     "jugador": "Marcos Llorente",
@@ -268,32 +312,32 @@
     "goalAssists": 0.124
    },
    {
-    "jugador": "Giuliano Simeone",
-    "pos": "RM",
+    "jugador": "Koke",
+    "pos": "CM-L",
     "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 3357,
-    "foulsCommitted": 1.136,
-    "foulsSuffered": 1.656,
-    "yellowCards": 0.143,
-    "totalShots": 1.407,
-    "shotsOnTarget": 0.483,
-    "totalGoals": 0.204,
-    "goalAssists": 0.23
+    "banda": "C",
+    "minutos_ponderados": 4431,
+    "foulsCommitted": 0.899,
+    "foulsSuffered": 1.012,
+    "yellowCards": 0.174,
+    "totalShots": 0.552,
+    "shotsOnTarget": 0.167,
+    "totalGoals": 0.047,
+    "goalAssists": 0.074
    },
    {
-    "jugador": "Álex Baena",
-    "pos": "LM",
+    "jugador": "Johnny Cardoso",
+    "pos": "CM-L",
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 4050,
-    "foulsCommitted": 1.653,
-    "foulsSuffered": 1.646,
-    "yellowCards": 0.325,
-    "totalShots": 2.239,
-    "shotsOnTarget": 0.713,
-    "totalGoals": 0.242,
-    "goalAssists": 0.282
+    "banda": "C",
+    "minutos_ponderados": 2863,
+    "foulsCommitted": 1.729,
+    "foulsSuffered": 1.242,
+    "yellowCards": 0.314,
+    "totalShots": 0.772,
+    "shotsOnTarget": 0.249,
+    "totalGoals": 0.1,
+    "goalAssists": 0.073
    },
    {
     "jugador": "Pablo Barrios",
@@ -310,6 +354,34 @@
     "goalAssists": 0.1
    },
    {
+    "jugador": "Giuliano Simeone",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 3357,
+    "foulsCommitted": 1.136,
+    "foulsSuffered": 1.656,
+    "yellowCards": 0.143,
+    "totalShots": 1.407,
+    "shotsOnTarget": 0.483,
+    "totalGoals": 0.204,
+    "goalAssists": 0.23
+   },
+   {
+    "jugador": "Jonathan David",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 459,
+    "foulsCommitted": 1.046,
+    "foulsSuffered": 1.645,
+    "yellowCards": 0.092,
+    "totalShots": 2.789,
+    "shotsOnTarget": 1.445,
+    "totalGoals": 0.616,
+    "goalAssists": 0.345
+   },
+   {
     "jugador": "Lee Kang-In",
     "pos": "CF-L",
     "grupo": "DEL",
@@ -322,190 +394,22 @@
     "shotsOnTarget": 0.615,
     "totalGoals": 0.199,
     "goalAssists": 0.177
-   },
-   {
-    "jugador": "Alejandro Grimaldo",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 1086,
-    "foulsCommitted": 0.956,
-    "foulsSuffered": 0.61,
-    "yellowCards": 0.126,
-    "totalShots": 1.242,
-    "shotsOnTarget": 0.668,
-    "totalGoals": 0.389,
-    "goalAssists": 0.117
-   },
-   {
-    "jugador": "Marc Pubill",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 3112,
-    "foulsCommitted": 1.063,
-    "foulsSuffered": 1.115,
-    "yellowCards": 0.221,
-    "totalShots": 0.773,
-    "shotsOnTarget": 0.222,
-    "totalGoals": 0.086,
-    "goalAssists": 0.077
-   },
-   {
-    "jugador": "Julián Álvarez",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 3001,
-    "foulsCommitted": 0.801,
-    "foulsSuffered": 0.76,
-    "yellowCards": 0.11,
-    "totalShots": 2.863,
-    "shotsOnTarget": 1.319,
-    "totalGoals": 0.415,
-    "goalAssists": 0.286
-   },
-   {
-    "jugador": "Koke",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4431,
-    "foulsCommitted": 0.899,
-    "foulsSuffered": 1.012,
-    "yellowCards": 0.174,
-    "totalShots": 0.552,
-    "shotsOnTarget": 0.167,
-    "totalGoals": 0.047,
-    "goalAssists": 0.074
    }
   ],
   "Valencia": [
    {
-    "jugador": "Stole Dimitrievski",
-    "pos": "G",
-    "grupo": "POR",
-    "banda": "C",
-    "minutos_ponderados": 5501,
-    "foulsCommitted": 0.003,
-    "foulsSuffered": 0.139,
-    "yellowCards": 0.081,
-    "totalShots": 0.0,
-    "shotsOnTarget": 0.0,
-    "totalGoals": 0.0,
-    "goalAssists": 0.0
-   },
-   {
-    "jugador": "Javier Guerra",
+    "jugador": "Luis Rioja",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 3994,
-    "foulsCommitted": 1.238,
-    "foulsSuffered": 1.061,
-    "yellowCards": 0.168,
-    "totalShots": 1.441,
-    "shotsOnTarget": 0.4,
-    "totalGoals": 0.114,
-    "goalAssists": 0.211
-   },
-   {
-    "jugador": "Pepelu",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4273,
-    "foulsCommitted": 1.292,
-    "foulsSuffered": 0.804,
-    "yellowCards": 0.234,
-    "totalShots": 0.841,
-    "shotsOnTarget": 0.2,
-    "totalGoals": 0.119,
-    "goalAssists": 0.027
-   },
-   {
-    "jugador": "César Tárrega",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 3841,
-    "foulsCommitted": 1.527,
-    "foulsSuffered": 0.524,
-    "yellowCards": 0.238,
-    "totalShots": 0.56,
-    "shotsOnTarget": 0.096,
-    "totalGoals": 0.019,
-    "goalAssists": 0.005
-   },
-   {
-    "jugador": "José Gayà",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 5273,
-    "foulsCommitted": 1.058,
-    "foulsSuffered": 0.844,
-    "yellowCards": 0.2,
-    "totalShots": 0.559,
-    "shotsOnTarget": 0.152,
-    "totalGoals": 0.027,
-    "goalAssists": 0.073
-   },
-   {
-    "jugador": "Guido Rodríguez",
-    "pos": "CM-R",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 4944,
-    "foulsCommitted": 1.478,
-    "foulsSuffered": 1.826,
-    "yellowCards": 0.302,
-    "totalShots": 0.809,
-    "shotsOnTarget": 0.261,
-    "totalGoals": 0.095,
-    "goalAssists": 0.015
-   },
-   {
-    "jugador": "Pablo Maffeo",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 5095,
-    "foulsCommitted": 1.134,
-    "foulsSuffered": 1.182,
-    "yellowCards": 0.302,
-    "totalShots": 0.472,
-    "shotsOnTarget": 0.117,
-    "totalGoals": 0.032,
-    "goalAssists": 0.081
-   },
-   {
-    "jugador": "Arnaut Danjuma",
-    "pos": "CF-L",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 3134,
-    "foulsCommitted": 0.919,
-    "foulsSuffered": 1.138,
-    "yellowCards": 0.065,
-    "totalShots": 2.198,
-    "shotsOnTarget": 0.923,
-    "totalGoals": 0.249,
-    "goalAssists": 0.092
-   },
-   {
-    "jugador": "Arnau Martínez",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 4287,
-    "foulsCommitted": 0.838,
-    "foulsSuffered": 1.173,
-    "yellowCards": 0.193,
-    "totalShots": 0.61,
-    "shotsOnTarget": 0.144,
-    "totalGoals": 0.053,
-    "goalAssists": 0.086
+    "minutos_ponderados": 4415,
+    "foulsCommitted": 0.571,
+    "foulsSuffered": 0.985,
+    "yellowCards": 0.14,
+    "totalShots": 1.23,
+    "shotsOnTarget": 0.306,
+    "totalGoals": 0.125,
+    "goalAssists": 0.127
    },
    {
     "jugador": "Umar Sadiq",
@@ -522,18 +426,130 @@
     "goalAssists": 0.083
    },
    {
-    "jugador": "Luis Rioja",
+    "jugador": "José Gayà",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 5273,
+    "foulsCommitted": 1.058,
+    "foulsSuffered": 0.844,
+    "yellowCards": 0.2,
+    "totalShots": 0.559,
+    "shotsOnTarget": 0.152,
+    "totalGoals": 0.027,
+    "goalAssists": 0.073
+   },
+   {
+    "jugador": "Copete",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3837,
+    "foulsCommitted": 1.456,
+    "foulsSuffered": 0.699,
+    "yellowCards": 0.289,
+    "totalShots": 0.498,
+    "shotsOnTarget": 0.062,
+    "totalGoals": 0.041,
+    "goalAssists": 0.015
+   },
+   {
+    "jugador": "Filip Ugrinic",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1664,
+    "foulsCommitted": 1.109,
+    "foulsSuffered": 1.205,
+    "yellowCards": 0.135,
+    "totalShots": 1.086,
+    "shotsOnTarget": 0.282,
+    "totalGoals": 0.023,
+    "goalAssists": 0.099
+   },
+   {
+    "jugador": "Guido Rodríguez",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 4944,
+    "foulsCommitted": 1.478,
+    "foulsSuffered": 1.826,
+    "yellowCards": 0.302,
+    "totalShots": 0.809,
+    "shotsOnTarget": 0.261,
+    "totalGoals": 0.095,
+    "goalAssists": 0.015
+   },
+   {
+    "jugador": "Stole Dimitrievski",
+    "pos": "G",
+    "grupo": "POR",
+    "banda": "C",
+    "minutos_ponderados": 5501,
+    "foulsCommitted": 0.003,
+    "foulsSuffered": 0.139,
+    "yellowCards": 0.081,
+    "totalShots": 0.0,
+    "shotsOnTarget": 0.0,
+    "totalGoals": 0.0,
+    "goalAssists": 0.0
+   },
+   {
+    "jugador": "César Tárrega",
+    "pos": "CD-R",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 3841,
+    "foulsCommitted": 1.527,
+    "foulsSuffered": 0.524,
+    "yellowCards": 0.238,
+    "totalShots": 0.56,
+    "shotsOnTarget": 0.096,
+    "totalGoals": 0.019,
+    "goalAssists": 0.005
+   },
+   {
+    "jugador": "Arnaut Danjuma",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 3134,
+    "foulsCommitted": 0.919,
+    "foulsSuffered": 1.138,
+    "yellowCards": 0.065,
+    "totalShots": 2.198,
+    "shotsOnTarget": 0.923,
+    "totalGoals": 0.249,
+    "goalAssists": 0.092
+   },
+   {
+    "jugador": "Javier Guerra",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 4415,
-    "foulsCommitted": 0.571,
-    "foulsSuffered": 0.985,
-    "yellowCards": 0.14,
-    "totalShots": 1.23,
-    "shotsOnTarget": 0.306,
-    "totalGoals": 0.125,
-    "goalAssists": 0.127
+    "minutos_ponderados": 3994,
+    "foulsCommitted": 1.238,
+    "foulsSuffered": 1.061,
+    "yellowCards": 0.168,
+    "totalShots": 1.441,
+    "shotsOnTarget": 0.4,
+    "totalGoals": 0.114,
+    "goalAssists": 0.211
+   },
+   {
+    "jugador": "Arnau Martínez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 4287,
+    "foulsCommitted": 0.838,
+    "foulsSuffered": 1.173,
+    "yellowCards": 0.193,
+    "totalShots": 0.61,
+    "shotsOnTarget": 0.144,
+    "totalGoals": 0.053,
+    "goalAssists": 0.086
    }
   ],
   "formacion_habitual": {
@@ -563,18 +579,18 @@
    ],
    "defensores": [
     {
-     "jugador": "Javier Guerra",
+     "jugador": "Luis Rioja",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 3994,
-     "foulsCommitted": 1.238,
-     "foulsSuffered": 1.061,
-     "yellowCards": 0.168,
-     "totalShots": 1.441,
-     "shotsOnTarget": 0.4,
-     "totalGoals": 0.114,
-     "goalAssists": 0.211
+     "minutos_ponderados": 4415,
+     "foulsCommitted": 0.571,
+     "foulsSuffered": 0.985,
+     "yellowCards": 0.14,
+     "totalShots": 1.23,
+     "shotsOnTarget": 0.306,
+     "totalGoals": 0.125,
+     "goalAssists": 0.127
     },
     {
      "jugador": "José Gayà",
@@ -591,6 +607,28 @@
      "goalAssists": 0.073
     },
     {
+     "jugador": "Javier Guerra",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3994,
+     "foulsCommitted": 1.238,
+     "foulsSuffered": 1.061,
+     "yellowCards": 0.168,
+     "totalShots": 1.441,
+     "shotsOnTarget": 0.4,
+     "totalGoals": 0.114,
+     "goalAssists": 0.211
+    }
+   ],
+   "intensidad_faltas": 4.749,
+   "riesgo_tarjeta": 0.842
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
      "jugador": "Luis Rioja",
      "pos": "LM",
      "grupo": "MED",
@@ -603,67 +641,7 @@
      "shotsOnTarget": 0.306,
      "totalGoals": 0.125,
      "goalAssists": 0.127
-    }
-   ],
-   "intensidad_faltas": 4.749,
-   "riesgo_tarjeta": 0.842
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Álex Baena",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4050,
-     "foulsCommitted": 1.653,
-     "foulsSuffered": 1.646,
-     "yellowCards": 0.325,
-     "totalShots": 2.239,
-     "shotsOnTarget": 0.713,
-     "totalGoals": 0.242,
-     "goalAssists": 0.282
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Pablo Maffeo",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 5095,
-     "foulsCommitted": 1.134,
-     "foulsSuffered": 1.182,
-     "yellowCards": 0.302,
-     "totalShots": 0.472,
-     "shotsOnTarget": 0.117,
-     "totalGoals": 0.032,
-     "goalAssists": 0.081
     },
-    {
-     "jugador": "Arnau Martínez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 4287,
-     "foulsCommitted": 0.838,
-     "foulsSuffered": 1.173,
-     "yellowCards": 0.193,
-     "totalShots": 0.61,
-     "shotsOnTarget": 0.144,
-     "totalGoals": 0.053,
-     "goalAssists": 0.086
-    }
-   ],
-   "intensidad_faltas": 3.246,
-   "riesgo_tarjeta": 0.814
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
     {
      "jugador": "Javier Guerra",
      "pos": "LM",
@@ -677,20 +655,6 @@
      "shotsOnTarget": 0.4,
      "totalGoals": 0.114,
      "goalAssists": 0.211
-    },
-    {
-     "jugador": "Luis Rioja",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4415,
-     "foulsCommitted": 0.571,
-     "foulsSuffered": 0.985,
-     "yellowCards": 0.14,
-     "totalShots": 1.23,
-     "shotsOnTarget": 0.306,
-     "totalGoals": 0.125,
-     "goalAssists": 0.127
     }
    ],
    "defensores": [
@@ -725,90 +689,24 @@
    ],
    "intensidad_faltas": 4.606,
    "riesgo_tarjeta": 0.639
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Pablo Maffeo",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 5095,
-     "foulsCommitted": 1.134,
-     "foulsSuffered": 1.182,
-     "yellowCards": 0.302,
-     "totalShots": 0.472,
-     "shotsOnTarget": 0.117,
-     "totalGoals": 0.032,
-     "goalAssists": 0.081
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Álex Baena",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4050,
-     "foulsCommitted": 1.653,
-     "foulsSuffered": 1.646,
-     "yellowCards": 0.325,
-     "totalShots": 2.239,
-     "shotsOnTarget": 0.713,
-     "totalGoals": 0.242,
-     "goalAssists": 0.282
-    },
-    {
-     "jugador": "Alejandro Grimaldo",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 1086,
-     "foulsCommitted": 0.956,
-     "foulsSuffered": 0.61,
-     "yellowCards": 0.126,
-     "totalShots": 1.242,
-     "shotsOnTarget": 0.668,
-     "totalGoals": 0.389,
-     "goalAssists": 0.117
-    }
-   ],
-   "intensidad_faltas": 3.083,
-   "riesgo_tarjeta": 0.533
   }
  ],
  "jugadores_clave": {
   "Atlético de Madrid": {
    "amenaza": [
     {
-     "jugador": "Julián Álvarez",
-     "pos": "CF-L",
+     "jugador": "Jonathan David",
+     "pos": "CF-R",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 3001,
-     "foulsCommitted": 0.801,
-     "foulsSuffered": 0.76,
-     "yellowCards": 0.11,
-     "totalShots": 2.863,
-     "shotsOnTarget": 1.319,
-     "totalGoals": 0.415,
-     "goalAssists": 0.286
-    },
-    {
-     "jugador": "Álex Baena",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4050,
-     "foulsCommitted": 1.653,
-     "foulsSuffered": 1.646,
-     "yellowCards": 0.325,
-     "totalShots": 2.239,
-     "shotsOnTarget": 0.713,
-     "totalGoals": 0.242,
-     "goalAssists": 0.282
+     "minutos_ponderados": 459,
+     "foulsCommitted": 1.046,
+     "foulsSuffered": 1.645,
+     "yellowCards": 0.092,
+     "totalShots": 2.789,
+     "shotsOnTarget": 1.445,
+     "totalGoals": 0.616,
+     "goalAssists": 0.345
     },
     {
      "jugador": "Lee Kang-In",
@@ -823,6 +721,20 @@
      "shotsOnTarget": 0.615,
      "totalGoals": 0.199,
      "goalAssists": 0.177
+    },
+    {
+     "jugador": "Alejandro Grimaldo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1086,
+     "foulsCommitted": 0.956,
+     "foulsSuffered": 0.61,
+     "yellowCards": 0.126,
+     "totalShots": 1.242,
+     "shotsOnTarget": 0.668,
+     "totalGoals": 0.389,
+     "goalAssists": 0.117
     }
    ],
    "provocan_faltas": [
@@ -857,32 +769,32 @@
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Álex Baena",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4050,
-     "foulsCommitted": 1.653,
-     "foulsSuffered": 1.646,
-     "yellowCards": 0.325,
-     "totalShots": 2.239,
-     "shotsOnTarget": 0.713,
-     "totalGoals": 0.242,
-     "goalAssists": 0.282
-    },
-    {
-     "jugador": "Marc Pubill",
+     "jugador": "Cristian Romero",
      "pos": "CD-R",
      "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 3112,
-     "foulsCommitted": 1.063,
-     "foulsSuffered": 1.115,
-     "yellowCards": 0.221,
-     "totalShots": 0.773,
-     "shotsOnTarget": 0.222,
-     "totalGoals": 0.086,
-     "goalAssists": 0.077
+     "minutos_ponderados": 420,
+     "foulsCommitted": 1.075,
+     "foulsSuffered": 1.109,
+     "yellowCards": 0.326,
+     "totalShots": 0.855,
+     "shotsOnTarget": 0.369,
+     "totalGoals": 0.121,
+     "goalAssists": 0.025
+    },
+    {
+     "jugador": "Johnny Cardoso",
+     "pos": "CM-L",
+     "grupo": "MED",
+     "banda": "C",
+     "minutos_ponderados": 2863,
+     "foulsCommitted": 1.729,
+     "foulsSuffered": 1.242,
+     "yellowCards": 0.314,
+     "totalShots": 0.772,
+     "shotsOnTarget": 0.249,
+     "totalGoals": 0.1,
+     "goalAssists": 0.073
     },
     {
      "jugador": "Lee Kang-In",
@@ -991,18 +903,18 @@
      "goalAssists": 0.015
     },
     {
-     "jugador": "Pablo Maffeo",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 5095,
-     "foulsCommitted": 1.134,
-     "foulsSuffered": 1.182,
-     "yellowCards": 0.302,
-     "totalShots": 0.472,
-     "shotsOnTarget": 0.117,
-     "totalGoals": 0.032,
-     "goalAssists": 0.081
+     "jugador": "Copete",
+     "pos": "CD-L",
+     "grupo": "DEF",
+     "banda": "C",
+     "minutos_ponderados": 3837,
+     "foulsCommitted": 1.456,
+     "foulsSuffered": 0.699,
+     "yellowCards": 0.289,
+     "totalShots": 0.498,
+     "shotsOnTarget": 0.062,
+     "totalGoals": 0.041,
+     "goalAssists": 0.015
     },
     {
      "jugador": "Umar Sadiq",
@@ -1022,24 +934,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 16% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 36% · ≥5: 19% · ≥6: 9%",
-  "- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 20.4 · ≥16: 80% · ≥18: 67% · ≥20: 54% · ≥22: 40% · ≥24: 28% · ≥26: 18%",
-  "- tiros_visitante: media 9.5 · ≥7: 79% · ≥8: 68% · ≥9: 57% · ≥10: 46% · ≥11: 36% · ≥12: 27%",
-  "- tiros_puerta_local: media 8.0 · ≥5: 89% · ≥6: 79% · ≥7: 67% · ≥8: 54% · ≥9: 40% · ≥10: 28%",
-  "- tiros_puerta_visitante: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 10%",
-  "- corners_local: media 8.3 · ≥6: 78% · ≥7: 67% · ≥8: 55% · ≥9: 44% · ≥10: 33% · ≥11: 25%",
-  "- corners_visitante: media 3.3 · ≥1: 95% · ≥2: 81% · ≥3: 61% · ≥4: 41% · ≥5: 25% · ≥6: 14%",
-  "- corners_total: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 38% · ≥14: 30%",
-  "- tarjetas_local: media 1.7 · ≥1: 82% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 16%",
-  "- faltas_total: media 24.2 · ≥20: 81% · ≥22: 68% · ≥24: 53% · ≥26: 39% · ≥28: 26% · ≥30: 16%",
-  "- posesion_local: media 62.8 · ≥52: 91% · ≥57: 78% · ≥62: 56% · ≥67: 33% · ≥72: 15% · ≥77: 5%",
-  "- ambos_marcan: 49%",
-  "- resultado: 1 73% · X 17% · 2 10%"
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 59% · ≥3: 32% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
+  "- goles_visitante: media 0.7 · ≥1: 52% · ≥2: 17% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 20.3 · ≥16: 80% · ≥18: 67% · ≥20: 53% · ≥22: 39% · ≥24: 27% · ≥26: 18%",
+  "- tiros_visitante: media 9.5 · ≥7: 79% · ≥8: 69% · ≥9: 58% · ≥10: 47% · ≥11: 37% · ≥12: 28%",
+  "- tiros_puerta_local: media 7.9 · ≥5: 89% · ≥6: 79% · ≥7: 67% · ≥8: 53% · ≥9: 40% · ≥10: 28%",
+  "- tiros_puerta_visitante: media 3.0 · ≥1: 94% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
+  "- corners_local: media 7.9 · ≥5: 85% · ≥6: 75% · ≥7: 63% · ≥8: 51% · ≥9: 40% · ≥10: 29%",
+  "- corners_visitante: media 3.3 · ≥1: 95% · ≥2: 81% · ≥3: 61% · ≥4: 40% · ≥5: 24% · ≥6: 13%",
+  "- corners_total: media 11.2 · ≥9: 74% · ≥10: 64% · ≥11: 54% · ≥12: 44% · ≥13: 34% · ≥14: 26%",
+  "- tarjetas_local: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 6%",
+  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%",
+  "- faltas_total: media 24.4 · ≥20: 82% · ≥22: 70% · ≥24: 55% · ≥26: 41% · ≥28: 27% · ≥30: 17%",
+  "- posesion_local: media 63.8 · ≥53: 91% · ≥58: 78% · ≥63: 56% · ≥68: 33% · ≥73: 15% · ≥78: 5%",
+  "- ambos_marcan: 47%",
+  "- resultado: 1 67% · X 20% · 2 13%"
  ],
  "sanciones": {
   "Atlético de Madrid": {
@@ -1079,37 +991,33 @@
  "noticias": {
   "Atlético de Madrid": [
    {
-    "fecha": "2026-12-06",
-    "titular": "1-2. Mijnans marca, se lesiona y el PSV gana en el 98' antes de recibir al Atlético",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Pellegrini recupera a tres efectivos para la visita al Atlético",
-    "señales": [
-     "regreso"
-    ]
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión",
+    "fecha": "2026-12-13",
+    "titular": "Once confirmado del Atlético ante el Valencia hoy en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Atlético perdona en Eindhoven y pierde dos puntos clave para aspirar al top 8",
+    "fecha": "2026-12-13",
+    "titular": "Fran González-Julio Díaz: Madrid y Atlético tendrán que esperar",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El 1x1 del Atlético ante el PSV",
+    "fecha": "2026-12-13",
+    "titular": "Los posibles onces de Atlético y Valencia",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "1-1: El Atlético suma un punto que sabe a poco y se despide del Top-8",
+    "fecha": "2026-12-12",
+    "titular": "El Atlético buscará el norte en su reencuentro con el Vasco",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "El Atlético confirma cuatro bajas sensibles para medirse al Valencia, y un regreso",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "29 goles perderá el Atlético frente al Valencia",
     "señales": []
    }
   ],
@@ -1129,23 +1037,23 @@
     ]
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Valencia activa el plan Aarón Mayol hasta 2031",
+    "fecha": "2026-12-13",
+    "titular": "Once confirmado del Atlético ante el Valencia hoy en LaLiga EA Sports",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Valencia sigue cuidando su cantera",
+    "fecha": "2026-12-13",
+    "titular": "Los posibles onces de Atlético y Valencia",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Catalá, sobre las obligaciones de Valencia para ser sede del Mundial: \"Vamos a analizar muy bien qué exige la FIFA\"",
+    "fecha": "2026-12-13",
+    "titular": "El Valencia visita su templo maldito",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Kiat Lim tranquiliza a la afición del Valencia: \"Yo no voy a elegir a los jugadores\"",
+    "fecha": "2026-12-12",
+    "titular": "Atlético - Valencia | La fiesta en paz",
     "señales": []
    }
   ]
@@ -1160,9 +1068,68 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Atlético de Madrid\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 13,6 (bajo); tiros por partido 15,3 (alto); xG por partido 1,87 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (muy alto); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 13 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 79 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,6 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,2 (bajo); córners a favor 5,8 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,4, empatando 15,6/10,5, perdiendo 11,5/9,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,3, encajados −1,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Valencia\n- **Ataque organizado**: posesión 42 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 14,3 (bajo); tiros por partido 10,0 (muy bajo); xG por partido 1,10 (bajo); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto); xG que concede 1,49 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta, % de las ubicadas) 69 % (muy bajo); fueras de juego que provoca (línea alta) 2,4 (alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,8 (alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,14 (bajo); tiros a balón parado que concede 2,1 (muy alto); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/18,1, empatando 9,3/13,0, perdiendo 13,2/15,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −5,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Atlético presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Valencia le cuesta sacar el balón jugado: acierta el 79 % de sus pases, de lo más bajo de la liga. (fuerza 0,82)\n- [Ataque organizado] El Atlético tendrá el balón (55 % de media), pero le cuesta pisar el área: solo el 58 % de sus tiros salen de dentro. Contra un rival que se repliega como el Valencia, le costará sacar ocasiones claras. (fuerza 0,79)\n- [Balón parado] El Atlético debería forzar más córners de lo normal: unos 7,7, cuando lo habitual para el local es 5,5. Saca 5,8 por partido y el Valencia concede 5,7. (fuerza 0,70)\n### Guion\n- Arranque: posesión esperada de Atlético de Madrid ~63 %; tiros esperados Atlético de Madrid 19,8 · Valencia 9,5.\n- Marca primero el Atlético (77 %): Lo normal es que lo cierre: el Atlético gana 9 de cada 10 veces que se adelanta. Por delante, el Atlético suele echarse atrás y genera un 22 % menos de peligro. El Valencia aprieta cuando pierde: un 17 % más de peligro.\n- Marca primero el Valencia (19 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 73 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 31 % menos de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.\n- Qué vigilar: Faltas del Atlético en campo rival; Tiros del Atlético desde fuera del área; Córners del Atlético: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 87 % · ≥2: 65 % · ≥3: 43 % | tiros_balon_parado_local: media 2,0 · ≥1: 84 % · ≥2: 58 % · ≥3: 33 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 7,7 · ≥5: 81 % · ≥7: 59 % · ≥9: 38 % | tiros_local: media 19,8 · ≥17: 66 % · ≥19: 54 % · ≥21: 43 % | xg_local: 1,99\n- Valencia: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 45 % · ≥3: 22 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,3 · ≥1: 94 % · ≥2: 80 % · ≥3: 61 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 57 % · ≥11: 37 % | xg_visitante: 1,08\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Atlético de Madrid\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 13,6 (bajo); tiros por partido 15,3 (alto); xG por partido 1,86 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (muy alto); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 13 % (bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 12,8 (medio); xG que concede 1,45 (medio); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,8 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,30 (alto); tiros a balón parado que concede 1,2 (bajo); córners a favor 5,8 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,4, empatando 15,6/10,5, perdiendo 11,5/9,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,3, encajados −1,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Valencia\n- **Ataque organizado**: posesión 42 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 14,3 (bajo); tiros por partido 10,0 (muy bajo); xG por partido 1,11 (bajo); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 62 % (medio); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 38 % (medio)\n- **Defensa organizada**: tiros que concede 15,8 (muy alto); xG que concede 1,49 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,5 (alto); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta) 69 % (muy bajo); fueras de juego que provoca (línea alta) 2,4 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,8 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,14 (bajo); tiros a balón parado que concede 2,1 (muy alto); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,2/18,1, empatando 9,3/13,0, perdiendo 13,2/15,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,2, encajados −5,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Atlético presiona arriba: el 79 % de sus faltas las hace en campo rival. Y al Valencia le cuesta sacar el balón jugado: acierta el 79 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,82)\n- [Ataque organizado] El Atlético tendrá el balón (55 % de media), pero le cuesta pisar el área: solo el 58 % de sus tiros salen de dentro. Contra un rival que se repliega como el Valencia, le costará sacar ocasiones claras. (fuerza 0,81)\n- [Balón parado] El Atlético debería forzar más córners de lo normal. Se le esperan unos 7 córners, y la media de los equipos de casa es 5,5. Saca 5,8 por partido y el Valencia concede 5,7. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Atlético de Madrid ~63 %; tiros esperados Atlético de Madrid 21,1 · Valencia 9,0.\n- Marca primero el Atlético (73 %): Lo normal es que lo cierre: el Atlético gana 9 de cada 10 veces que se adelanta. Por delante, el Atlético suele echarse atrás y genera un 22 % menos de peligro. El Valencia aprieta cuando pierde y genera un 17 % más de peligro.\n- Marca primero el Valencia (22 %): Ni con el gol a favor sería favorito: el Atlético empata o remonta en el 67 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 31 % menos de peligro.\n- Sin goles (5 %): El primer gol puede tardar. En un 24 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Atlético en campo rival; Tiros del Atlético desde fuera del área; Córners del Atlético: 3 o más al descanso.\n- Once de Atlético de Madrid: sin Álex Baena (6 % del xG), Marc Pubill (3 % del xG); xG esperado de 1,98 a 1,93.\n- Once de Valencia: sin Pepelu (10 % del xG); xG esperado de 1,09 a 1,05.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Atlético de Madrid: tiros_cabeza_local: media 2,5 · ≥1: 87 % · ≥2: 65 % · ≥3: 43 % | tiros_balon_parado_local: media 2,0 · ≥1: 84 % · ≥2: 58 % · ≥3: 33 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 7,5 · ≥5: 79 % · ≥7: 56 % · ≥9: 35 % | tiros_local: media 21,1 · ≥19: 61 % · ≥21: 50 % · ≥23: 39 % | xg_local: 1,93\n- Valencia: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 45 % · ≥3: 22 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 72 % · ≥2: 38 % · ≥3: 16 % | tiros_contraataque_visitante: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,3 · ≥1: 94 % · ≥2: 80 % · ≥3: 60 % | tiros_visitante: media 9,0 · ≥7: 73 % · ≥9: 52 % · ≥11: 32 % | xg_visitante: 1,05\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Atlético de Madrid": {
+    "once": [
+     "Jan Oblak",
+     "Alejandro Grimaldo",
+     "Dávid Hancko",
+     "Cristian Romero",
+     "Marcos Llorente",
+     "Koke",
+     "Johnny Cardoso",
+     "Pablo Barrios",
+     "Giuliano Simeone",
+     "Jonathan David",
+     "Lee Kang-In"
+    ],
+    "banquillo": [
+     "Juan Musso",
+     "Marc Domenech",
+     "Salvi Esquivel",
+     "Obed Vargas",
+     "Daniel Martinez",
+     "Rodrigo Mendoza",
+     "Jorge Castillo",
+     "Morten Hjulmand",
+     "Romeo Hueso Moya",
+     "Robin Le Normand",
+     "Marc Pubill",
+     "Arnau Ortiz"
+    ]
+   },
+   "Valencia": {
+    "once": [
+     "Luis Rioja",
+     "Umar Sadiq",
+     "José Gayà",
+     "Copete",
+     "Filip Ugrinic",
+     "Guido Rodríguez",
+     "Stole Dimitrievski",
+     "César Tárrega",
+     "Arnaut Danjuma",
+     "Javier Guerra",
+     "Arnau Martínez"
+    ],
+    "banquillo": [
+     "Harvey Elliott",
+     "Dani Raba",
+     "Mouctar Diakhaby",
+     "Dimitri Foulquier",
+     "Aimar Blázquez",
+     "David Otorbi",
+     "Hugo Duro",
+     "Pepelu",
+     "Aaron Mayol",
+     "Kayne Van Oevelen",
+     "Justin de Haas",
+     "Pablo Maffeo"
+    ]
+   }
+  },
   "registradas": {
    "Atlético de Madrid": [
     {
@@ -1172,7 +1139,8 @@
      "importancia": "titular",
      "desde": "2026-12-07",
      "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html",
-     "motivo": "Esguince de rodilla; vuelta prevista hacia el 10 de enero"
+     "motivo": "Esguince de rodilla; vuelta prevista hacia el 10 de enero",
+     "hasta": "2027-01-09"
     }
    ],
    "Valencia": [
@@ -1183,50 +1151,112 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.mundodeportivo.com/futbol/valencia/20261207/1004260369/valencia-confirma-lesion-dieng-contratiempo-mercado.html",
-     "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha; más de un mes fuera"
+     "motivo": "Lesión muscular en los isquiotibiales de la pierna derecha; más de un mes fuera",
+     "hasta": "2027-01-06"
     }
    ]
   },
   "prensa": {
    "Atlético de Madrid": [
     {
-     "fecha": "2026-12-09T21:42",
-     "medio": "Mundo Deportivo",
-     "titular": "Alemany rebaja la tensión: \"El estilo del Atlético sigue intacto\"",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261199/alemany-rebaja-tension-estilo-atletico-sigue-intacto.html"
+     "fecha": "2026-12-13T12:12",
+     "medio": "AS",
+     "titular": "Once confirmado del Atlético ante el Valencia hoy en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/posible-once-del-atletico-ante-el-valencia-f202612-n/"
     },
     {
-     "fecha": "2026-12-09T21:03",
+     "fecha": "2026-12-13T06:50",
      "medio": "Mundo Deportivo",
-     "titular": "Baena activa las alarmas tras pedir el cambio en Eindhoven",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261186/baena-activa-alarmas-pedir-cambio-eindhoven.html"
+     "titular": "Los posibles onces de Atlético y Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261213/1004262318/posibles-onces-atletico-valencia.html"
     },
     {
-     "fecha": "2026-12-09T20:37",
+     "fecha": "2026-12-12T19:17",
      "medio": "Mundo Deportivo",
-     "titular": "El Atlético se adelantó gracias a un penalti sobre Baena, revisado por el VAR",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261178/atletico-adelanto-gracias-penalti-sobre-baena-revisado-var.html"
+     "titular": "El Atlético confirma cuatro bajas sensibles para medirse al Valencia, y un regreso",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262312/atletico-confirma-cuatro-bajas-sensibles-medirse-valencia-regreso.html"
     },
     {
-     "fecha": "2026-12-09T18:52",
+     "fecha": "2026-12-12T18:38",
      "medio": "Mundo Deportivo",
-     "titular": "Simeone deja una sorpresa atrás y un experimento en su once ante el PSV",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004261107/rotaciones-once-simeone-visitar-psv.html"
+     "titular": "29 goles perderá el Atlético frente al Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262293/29-goles-perdera-atletico-frente-valencia.html"
     },
     {
-     "fecha": "2026-12-09T10:45",
-     "medio": "Mundo Deportivo",
-     "titular": "La paradoja de Julián: más asistencias y más disparos, menos goles",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004260920/paradoja-julian-asistencias-disparos-goles.html"
+     "fecha": "2026-12-12T15:03",
+     "medio": "AS",
+     "titular": "Las polémicas de la jornada 16 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-16-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
     },
     {
-     "fecha": "2026-12-09T09:54",
+     "fecha": "2026-12-12T14:29",
      "medio": "Mundo Deportivo",
-     "titular": "La deuda de Jonathan David en Champions con el Atlético",
-     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261209/1004260871/deuda-jonathan-david-champions.html"
+     "titular": "1-0. El Madrileño se vuelve de vacío del mejor local del campeonato",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262208/1-0-madrileno-vuelve-vacio-mejor-local-campeonato.html"
+    },
+    {
+     "fecha": "2026-12-12T12:01",
+     "medio": "AS",
+     "titular": "Simeone: “¿Por qué tendría que estar mal? Tengo salud, una familia que me acompaña...\"",
+     "enlace": "https://as.com/futbol/simeone-por-que-tendria-que-estar-mal-tengo-salud-una-familia-que-me-acompana-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-12T10:50",
+     "medio": "AS",
+     "titular": "Julián Alvarez, baja ante el Valencia",
+     "enlace": "https://as.com/futbol/julian-alvarez-duda-ante-el-valencia-f202612-n/"
     }
    ],
-   "Valencia": []
+   "Valencia": [
+    {
+     "fecha": "2026-12-13T12:12",
+     "medio": "AS",
+     "titular": "Once confirmado del Atlético ante el Valencia hoy en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/posible-once-del-atletico-ante-el-valencia-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-13T06:50",
+     "medio": "Mundo Deportivo",
+     "titular": "Los posibles onces de Atlético y Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261213/1004262318/posibles-onces-atletico-valencia.html"
+    },
+    {
+     "fecha": "2026-12-12T19:17",
+     "medio": "Mundo Deportivo",
+     "titular": "El Atlético confirma cuatro bajas sensibles para medirse al Valencia, y un regreso",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262312/atletico-confirma-cuatro-bajas-sensibles-medirse-valencia-regreso.html"
+    },
+    {
+     "fecha": "2026-12-12T18:38",
+     "medio": "Mundo Deportivo",
+     "titular": "29 goles perderá el Atlético frente al Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262293/29-goles-perdera-atletico-frente-valencia.html"
+    },
+    {
+     "fecha": "2026-12-12T18:06",
+     "medio": "Mundo Deportivo",
+     "titular": "1-2: El Barça gana con sufrimiento al colista Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261212/1004262283/1-2-barca-gana-sufrimiento-colista-valencia.html"
+    },
+    {
+     "fecha": "2026-12-12T12:01",
+     "medio": "AS",
+     "titular": "Simeone: “¿Por qué tendría que estar mal? Tengo salud, una familia que me acompaña...\"",
+     "enlace": "https://as.com/futbol/simeone-por-que-tendria-que-estar-mal-tengo-salud-una-familia-que-me-acompana-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-12T10:50",
+     "medio": "AS",
+     "titular": "Julián Alvarez, baja ante el Valencia",
+     "enlace": "https://as.com/futbol/julian-alvarez-duda-ante-el-valencia-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-12T10:37",
+     "medio": "Mundo Deportivo",
+     "titular": "Julián Alvarez sigue su trabajo en solitario y es seria duda ante el Valencia",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262130/julian-alvarez-sigue-trabajo-solitario-seria-duda-valencia.html"
+    }
+   ]
   }
  }
 }

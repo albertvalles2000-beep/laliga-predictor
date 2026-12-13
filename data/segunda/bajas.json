@@ -143,5 +143,23 @@
     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
     "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre",
     "hasta": "2026-12-28"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Sergio Álvarez",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-13",
+    "fuente": "https://as.com/futbol/sergio-alvarez-no-hara-de-anfitrion-ante-el-sporting-f202612-n/",
+    "motivo": "Molestia muscular en el tríceps sural de la pierna izquierda"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Peru Nolaskoain",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-13",
+    "fuente": "https://as.com/futbol/sergio-alvarez-no-hara-de-anfitrion-ante-el-sporting-f202612-n/",
+    "motivo": "Sobrecarga"
   }
 ]
