@@ -120,42 +120,6 @@
     "hasta": "2027-01-09"
   },
   {
-    "equipo": "Real Sociedad",
-    "jugador": "Igor Zubeldia",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/real-sociedad/20261206/1004259659/zubeldia-no-jugara-getafe.html",
-    "motivo": "Sancionado por acumulación de amarillas"
-  },
-  {
-    "equipo": "Real Sociedad",
-    "jugador": "Ander Barrenetxea",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/real-sociedad/20261207/1004259845/pleno-5-derrotas-coincide-lesiones-yangel-barrenetxea.html",
-    "motivo": "Lesión de larga duración; fuera varios meses"
-  },
-  {
-    "equipo": "Getafe",
-    "jugador": "Ramón Terrats",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156609-terrats-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad",
-    "motivo": "Sancionado por acumulación de amarillas"
-  },
-  {
-    "equipo": "Getafe",
-    "jugador": "Sebastián Boselli",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/jugadores/sebastian-boselli",
-    "motivo": "Sancionado por doble amarilla"
-  },
-  {
     "equipo": "Real Madrid",
     "jugador": "Aurélien Tchouaméni",
     "pos": "MED",
@@ -192,15 +156,6 @@
     "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
     "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada",
     "hasta": "2027-06-30"
-  },
-  {
-    "equipo": "Real Sociedad",
-    "jugador": "Yangel Herrera",
-    "pos": "MED",
-    "importancia": "rotacion",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156319-matarazzo-calcula-otras-dos-semanas-de-baja-para-yangel-herrera",
-    "motivo": "Lesión en el sóleo"
   },
   {
     "equipo": "Elche",

@@ -6,8 +6,33 @@
   "mid": "2026-27_Córdoba_Castellón",
   "sid": "p-2026-27-cordoba-castellon-final",
   "ko": "2026-12-13 18:30:00+01:00",
-  "score": null,
-  "p": null
+  "score": [
+   1,
+   4
+  ],
+  "p": [
+   0.35360941437367366,
+   0.22896318552353115,
+   0.41742740010279517
+  ],
+  "st": {
+   "tiros": [
+    16,
+    16
+   ],
+   "puerta": [
+    7,
+    5
+   ],
+   "corners": [
+    7,
+    2
+   ]
+  },
+  "gol": [
+   [],
+   []
+  ]
  },
  "rows": [
   {
@@ -42,8 +67,33 @@
    "mid": "2026-27_Córdoba_Castellón",
    "sid": "p-2026-27-cordoba-castellon-final",
    "ko": "2026-12-13 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    4
+   ],
+   "p": [
+    0.35360941437367366,
+    0.22896318552353115,
+    0.41742740010279517
+   ],
+   "st": {
+    "tiros": [
+     16,
+     16
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     7,
+     2
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Mallorca",
@@ -51,8 +101,33 @@
    "mid": "2026-27_Mallorca_Burgos",
    "sid": "p-2026-27-mallorca-burgos-final",
    "ko": "2026-12-13 18:30:00+01:00",
-   "score": null,
-   "p": null
+   "score": [
+    1,
+    0
+   ],
+   "p": [
+    0.5677121783388482,
+    0.2416458016441769,
+    0.19064202001697497
+   ],
+   "st": {
+    "tiros": [
+     14,
+     16
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     5
+    ]
+   },
+   "gol": [
+    [],
+    []
+   ]
   },
   {
    "home": "Granada",
@@ -1052,7 +1127,7 @@
    "md": 18,
    "n": 14,
    "w": 11,
-   "pend": 4
+   "pend": 2
   }
  },
  "jstats": {
@@ -1176,91 +1251,14 @@
    1
   ],
   "18": [
-   7,
-   21,
-   1,
+   9,
+   27,
+   2,
    6,
-   0
+   1
   ]
  },
  "jugados": {
-  "2026-27_CeltaB_Mallorca": {
-   "st": {
-    "tiros": [
-     5,
-     15
-    ],
-    "puerta": [
-     1,
-     2
-    ],
-    "corners": [
-     2,
-     7
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [],
-    [
-     [
-      "Martin Valjent",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Castellón_Almería": {
-   "st": {
-    "tiros": [
-     14,
-     3
-    ],
-    "puerta": [
-     6,
-     2
-    ],
-    "corners": [
-     5,
-     4
-    ],
-    "pos": 58
-   },
-   "gol": [
-    [
-     [
-      "Ousmane Camara",
-      1
-     ],
-     [
-      "Antonio Gala",
-      1
-     ]
-    ],
-    []
-   ]
-  },
-  "2026-27_Ceuta_Albacete": {
-   "st": {
-    "tiros": [
-     7,
-     13
-    ],
-    "puerta": [
-     1,
-     7
-    ],
-    "corners": [
-     5,
-     2
-    ],
-    "pos": 44
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_SportingGijón_Granada": {
    "st": {
     "tiros": [
@@ -1282,43 +1280,34 @@
     []
    ]
   },
-  "2026-27_Córdoba_LasPalmas": {
+  "2026-27_Girona_Valladolid": {
    "st": {
     "tiros": [
-     19,
-     12
+     12,
+     9
     ],
     "puerta": [
-     7,
-     5
+     2,
+     2
     ],
     "corners": [
-     3,
-     3
+     8,
+     10
     ],
-    "pos": 59
+    "pos": 54
    },
    "gol": [
     [
      [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
+      "Donny van de Beek",
       1
      ],
      [
-      "Kevin Villodres",
+      "Portu",
       1
      ]
     ],
-    [
-     [
-      "Ale García",
-      1
-     ]
-    ]
+    []
    ]
   },
   "2026-27_Burgos_Cádiz": {
@@ -1367,6 +1356,45 @@
      ],
      [
       "Urko Izeta",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
       1
      ]
     ]
@@ -1505,6 +1533,72 @@
     ]
    ]
   },
+  "2026-27_RealOviedo_RealSociedadB": {
+   "st": {
+    "tiros": [
+     18,
+     11
+    ],
+    "puerta": [
+     9,
+     5
+    ],
+    "corners": [
+     6,
+     5
+    ],
+    "pos": 53
+   },
+   "gol": [
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_LasPalmas_CeltaB": {
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     6,
+     6
+    ],
+    "pos": 50
+   },
+   "gol": [
+    [
+     [
+      "Jefté",
+      1
+     ]
+    ],
+    [
+     [
+      "Ángel Arcos",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Leganés_Ceuta": {
    "st": {
     "tiros": [
@@ -1587,70 +1681,45 @@
     ]
    ]
   },
-  "2026-27_RealOviedo_RealSociedadB": {
+  "2026-27_Granada_Girona": {
    "st": {
     "tiros": [
-     18,
-     11
+     15,
+     7
     ],
     "puerta": [
-     9,
-     5
+     2,
+     3
     ],
     "corners": [
      6,
-     5
+     3
     ],
-    "pos": 53
+    "pos": 45
    },
    "gol": [
-    [
-     [
-      "Ilyas Chaira",
-      1
-     ],
-     [
-      "Carlos Fernández",
-      1
-     ]
-    ],
-    [
-     [
-      "Arkaitz Mariezkurrena",
-      1
-     ]
-    ]
+    [],
+    []
    ]
   },
-  "2026-27_LasPalmas_CeltaB": {
+  "2026-27_Córdoba_Castellón": {
    "st": {
     "tiros": [
-     17,
-     17
+     16,
+     16
     ],
     "puerta": [
-     4,
-     4
+     7,
+     5
     ],
     "corners": [
-     6,
-     6
-    ],
-    "pos": 50
+     7,
+     2
+    ]
    },
    "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
+    [],
+    []
    ]
   },
   "2026-27_Eibar_SportingGijón": {
@@ -1674,21 +1743,20 @@
     []
    ]
   },
-  "2026-27_Granada_Girona": {
+  "2026-27_Mallorca_Burgos": {
    "st": {
     "tiros": [
-     15,
-     7
+     14,
+     16
     ],
     "puerta": [
-     2,
-     3
+     4,
+     4
     ],
     "corners": [
-     6,
-     3
-    ],
-    "pos": 45
+     5,
+     5
+    ]
    },
    "gol": [
     [],
@@ -1699,11 +1767,11 @@
  "table": [
   {
    "team": "Castellón",
-   "pj": 17,
-   "pts": 40,
-   "dg": 25,
-   "gf": 30,
-   "form": "GGEGG",
+   "pj": 18,
+   "pts": 43,
+   "dg": 28,
+   "gf": 34,
+   "form": "GEGGG",
    "mv": 1
   },
   {
@@ -1734,22 +1802,22 @@
    "mv": 0
   },
   {
-   "team": "Burgos",
-   "pj": 17,
-   "pts": 30,
-   "dg": 2,
-   "gf": 25,
-   "form": "GPGPG",
-   "mv": 0
+   "team": "Mallorca",
+   "pj": 18,
+   "pts": 31,
+   "dg": 9,
+   "gf": 20,
+   "form": "EEGPG",
+   "mv": 3
   },
   {
-   "team": "Córdoba",
-   "pj": 17,
-   "pts": 29,
-   "dg": 8,
-   "gf": 35,
-   "form": "GEGGG",
-   "mv": 0
+   "team": "Burgos",
+   "pj": 18,
+   "pts": 30,
+   "dg": 1,
+   "gf": 25,
+   "form": "PGPGP",
+   "mv": -1
   },
   {
    "team": "Eibar",
@@ -1761,13 +1829,13 @@
    "mv": 0
   },
   {
-   "team": "Mallorca",
-   "pj": 17,
-   "pts": 28,
-   "dg": 8,
-   "gf": 19,
-   "form": "EEEGP",
-   "mv": 0
+   "team": "Córdoba",
+   "pj": 18,
+   "pts": 29,
+   "dg": 5,
+   "gf": 36,
+   "form": "EGGGP",
+   "mv": -2
   },
   {
    "team": "Las Palmas",
@@ -1968,12 +2036,12 @@
    "pid": "354342"
   }
  ],
- "updated": "2026-12-13T20:23:13.813758+01:00",
+ "updated": "2026-12-13T20:58:29.122934+01:00",
  "datos": [
   {
    "t": "Castellón",
-   "k": "40 puntos",
-   "txt": "en 17 partidos: iguala el mejor arranque de Segunda de las últimas seis temporadas, el del Almería de 2021-22."
+   "k": "43 puntos",
+   "txt": "en 18 partidos: el mejor arranque de Segunda de las últimas seis temporadas; el anterior, el del Almería de 2021-22, sumó 41."
   },
   {
    "t": "Las Palmas",
@@ -1989,13 +2057,13 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 194,
-  "goles": 519,
-  "local": 89,
+  "partidos": 196,
+  "goles": 525,
+  "local": 90,
   "empates": 50,
-  "fuera": 55,
-  "cero": 113,
-  "goleadas": 23,
+  "fuera": 56,
+  "cero": 114,
+  "goleadas": 24,
   "remontadas": 26,
   "descuento": 31,
   "con_minuto": 176
