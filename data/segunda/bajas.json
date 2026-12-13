@@ -30,15 +30,6 @@
     "hasta": "2027-01-05"
   },
   {
-    "equipo": "Tenerife",
-    "jugador": "David Rodríguez Ramos",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-10",
-    "fuente": "https://as.com/futbol/segunda/victoria-en-granada-casi-63-anos-despues-f202612-n/",
-    "motivo": "Sancionado por acumulación de amarillas"
-  },
-  {
     "equipo": "Mallorca",
     "jugador": "Aboubaka Soumahoro",
     "pos": "DEF",
@@ -97,24 +88,6 @@
     "fuente": "https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/",
     "motivo": "Lesión grave de rodilla; fuera al menos hasta febrero",
     "hasta": "2027-01-31"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "Enric Gallego",
-    "pos": "DEL",
-    "importancia": "clave",
-    "desde": "2026-12-10",
-    "fuente": "https://radiomarcatenerife.com/2026/12/enric-gallego-ve-la-quinta-amarilla-le-expulsan-tras-ser-sustituido-y-se-perdera-al-menos-las-visitas-a-granada-y-valladolid/",
-    "motivo": "Sancionado por la quinta amarilla y una roja directa; se pierde como mínimo las visitas a Granada y Valladolid"
-  },
-  {
-    "equipo": "Tenerife",
-    "jugador": "José León",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-10",
-    "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
-    "motivo": "Lesionado, con plazo largo"
   },
   {
     "equipo": "Tenerife",

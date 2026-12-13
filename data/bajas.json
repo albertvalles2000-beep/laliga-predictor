@@ -120,15 +120,6 @@
     "hasta": "2027-01-09"
   },
   {
-    "equipo": "Real Madrid",
-    "jugador": "Aurélien Tchouaméni",
-    "pos": "MED",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html",
-    "motivo": "Sancionado por roja directa"
-  },
-  {
     "equipo": "Espanyol",
     "jugador": "Omar El Hilali",
     "pos": "DEF",
@@ -176,15 +167,6 @@
     "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
     "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre",
     "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Real Madrid",
-    "jugador": "Rodrygo",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-10",
-    "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html",
-    "motivo": "Lesión de larga duración; sigue en recuperación"
   },
   {
     "equipo": "Valencia",

@@ -27,27 +27,37 @@
    "corners": [
     7,
     2
-   ]
+   ],
+   "pos": 56
   },
   "gol": [
-   [],
-   []
+   [
+    [
+     "Percan",
+     1
+    ]
+   ],
+   [
+    [
+     "Juanjo",
+     1
+    ],
+    [
+     "Adam Jakobsen",
+     1
+    ],
+    [
+     "Ousmane Camara",
+     1
+    ],
+    [
+     "Israel Suero",
+     1
+    ]
+   ]
   ]
  },
  "rows": [
-  {
-   "home": "Valladolid",
-   "away": "Tenerife",
-   "mid": "2026-27_Valladolid_Tenerife",
-   "sid": "p-2026-27-valladolid-tenerife",
-   "ko": "2026-12-13 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.5570687713434612,
-    0.24561080287497977,
-    0.19732042578155917
-   ]
-  },
   {
    "home": "Eldense",
    "away": "Andorra",
@@ -59,6 +69,51 @@
     0.4051478336558872,
     0.26160566241368255,
     0.3332465039304302
+   ]
+  },
+  {
+   "home": "Valladolid",
+   "away": "Tenerife",
+   "mid": "2026-27_Valladolid_Tenerife",
+   "sid": "p-2026-27-valladolid-tenerife-final",
+   "ko": "2026-12-13 21:00:00+01:00",
+   "score": [
+    2,
+    1
+   ],
+   "p": [
+    0.5570687713434612,
+    0.24561080287497977,
+    0.19732042578155917
+   ],
+   "st": {
+    "tiros": [
+     12,
+     8
+    ],
+    "puerta": [
+     3,
+     1
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Adrián Arnun",
+      2
+     ]
+    ],
+    [
+     [
+      "Christian Gomis",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -88,11 +143,34 @@
     "corners": [
      7,
      2
-    ]
+    ],
+    "pos": 56
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Percan",
+      1
+     ]
+    ],
+    [
+     [
+      "Juanjo",
+      1
+     ],
+     [
+      "Adam Jakobsen",
+      1
+     ],
+     [
+      "Ousmane Camara",
+      1
+     ],
+     [
+      "Israel Suero",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -122,10 +200,16 @@
     "corners": [
      5,
      5
-    ]
+    ],
+    "pos": 57
    },
    "gol": [
-    [],
+    [
+     [
+      "John Donald",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -1103,9 +1187,9 @@
  ],
  "pick": {
   "label": "Fijo: 1",
-  "home": "Valladolid",
-  "away": "Tenerife",
-  "prob": 0.5570687713434612,
+  "home": "Eldense",
+  "away": "Andorra",
+  "prob": 0.4051478336558872,
   "value": null
  },
  "apuestas": {
@@ -1127,7 +1211,7 @@
    "md": 18,
    "n": 14,
    "w": 11,
-   "pend": 2
+   "pend": 1
   }
  },
  "jstats": {
@@ -1251,35 +1335,14 @@
    1
   ],
   "18": [
-   9,
-   27,
-   2,
+   10,
+   30,
+   3,
    6,
    1
   ]
  },
  "jugados": {
-  "2026-27_SportingGijón_Granada": {
-   "st": {
-    "tiros": [
-     19,
-     4
-    ],
-    "puerta": [
-     6,
-     0
-    ],
-    "corners": [
-     9,
-     2
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [],
-    []
-   ]
-  },
   "2026-27_Girona_Valladolid": {
    "st": {
     "tiros": [
@@ -1308,6 +1371,45 @@
      ]
     ],
     []
+   ]
+  },
+  "2026-27_Córdoba_LasPalmas": {
+   "st": {
+    "tiros": [
+     19,
+     12
+    ],
+    "puerta": [
+     7,
+     5
+    ],
+    "corners": [
+     3,
+     3
+    ],
+    "pos": 59
+   },
+   "gol": [
+    [
+     [
+      "Percan",
+      2
+     ],
+     [
+      "Cristian Carracedo",
+      1
+     ],
+     [
+      "Kevin Villodres",
+      1
+     ]
+    ],
+    [
+     [
+      "Ale García",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Burgos_Cádiz": {
@@ -1356,45 +1458,6 @@
      ],
      [
       "Urko Izeta",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Córdoba_LasPalmas": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     5
-    ],
-    "corners": [
-     3,
-     3
-    ],
-    "pos": 59
-   },
-   "gol": [
-    [
-     [
-      "Percan",
-      2
-     ],
-     [
-      "Cristian Carracedo",
-      1
-     ],
-     [
-      "Kevin Villodres",
-      1
-     ]
-    ],
-    [
-     [
-      "Ale García",
       1
      ]
     ]
@@ -1533,72 +1596,6 @@
     ]
    ]
   },
-  "2026-27_RealOviedo_RealSociedadB": {
-   "st": {
-    "tiros": [
-     18,
-     11
-    ],
-    "puerta": [
-     9,
-     5
-    ],
-    "corners": [
-     6,
-     5
-    ],
-    "pos": 53
-   },
-   "gol": [
-    [
-     [
-      "Ilyas Chaira",
-      1
-     ],
-     [
-      "Carlos Fernández",
-      1
-     ]
-    ],
-    [
-     [
-      "Arkaitz Mariezkurrena",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_LasPalmas_CeltaB": {
-   "st": {
-    "tiros": [
-     17,
-     17
-    ],
-    "puerta": [
-     4,
-     4
-    ],
-    "corners": [
-     6,
-     6
-    ],
-    "pos": 50
-   },
-   "gol": [
-    [
-     [
-      "Jefté",
-      1
-     ]
-    ],
-    [
-     [
-      "Ángel Arcos",
-      1
-     ]
-    ]
-   ]
-  },
   "2026-27_Leganés_Ceuta": {
    "st": {
     "tiros": [
@@ -1681,25 +1678,70 @@
     ]
    ]
   },
-  "2026-27_Granada_Girona": {
+  "2026-27_RealOviedo_RealSociedadB": {
    "st": {
     "tiros": [
-     15,
-     7
+     18,
+     11
     ],
     "puerta": [
-     2,
-     3
+     9,
+     5
     ],
     "corners": [
      6,
-     3
+     5
     ],
-    "pos": 45
+    "pos": 53
    },
    "gol": [
-    [],
-    []
+    [
+     [
+      "Ilyas Chaira",
+      1
+     ],
+     [
+      "Carlos Fernández",
+      1
+     ]
+    ],
+    [
+     [
+      "Arkaitz Mariezkurrena",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_LasPalmas_CeltaB": {
+   "st": {
+    "tiros": [
+     17,
+     17
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     6,
+     6
+    ],
+    "pos": 50
+   },
+   "gol": [
+    [
+     [
+      "Jefté",
+      1
+     ]
+    ],
+    [
+     [
+      "Ángel Arcos",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Córdoba_Castellón": {
@@ -1715,10 +1757,59 @@
     "corners": [
      7,
      2
-    ]
+    ],
+    "pos": 56
    },
    "gol": [
-    [],
+    [
+     [
+      "Percan",
+      1
+     ]
+    ],
+    [
+     [
+      "Juanjo",
+      1
+     ],
+     [
+      "Adam Jakobsen",
+      1
+     ],
+     [
+      "Ousmane Camara",
+      1
+     ],
+     [
+      "Israel Suero",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Mallorca_Burgos": {
+   "st": {
+    "tiros": [
+     14,
+     16
+    ],
+    "puerta": [
+     4,
+     4
+    ],
+    "corners": [
+     5,
+     5
+    ],
+    "pos": 57
+   },
+   "gol": [
+    [
+     [
+      "John Donald",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -1743,24 +1834,56 @@
     []
    ]
   },
-  "2026-27_Mallorca_Burgos": {
+  "2026-27_Granada_Girona": {
    "st": {
     "tiros": [
-     14,
-     16
+     15,
+     7
     ],
     "puerta": [
-     4,
-     4
+     2,
+     3
     ],
     "corners": [
-     5,
-     5
-    ]
+     6,
+     3
+    ],
+    "pos": 45
    },
    "gol": [
     [],
     []
+   ]
+  },
+  "2026-27_Valladolid_Tenerife": {
+   "st": {
+    "tiros": [
+     12,
+     8
+    ],
+    "puerta": [
+     3,
+     1
+    ],
+    "corners": [
+     3,
+     2
+    ],
+    "pos": 54
+   },
+   "gol": [
+    [
+     [
+      "Adrián Arnun",
+      2
+     ]
+    ],
+    [
+     [
+      "Christian Gomis",
+      1
+     ]
+    ]
    ]
   }
  },
@@ -1847,13 +1970,22 @@
    "mv": 0
   },
   {
+   "team": "Valladolid",
+   "pj": 18,
+   "pts": 25,
+   "dg": 2,
+   "gf": 28,
+   "form": "PEGPG",
+   "mv": 1
+  },
+  {
    "team": "Real Oviedo",
    "pj": 18,
    "pts": 25,
    "dg": -1,
    "gf": 24,
    "form": "PPEPG",
-   "mv": 2
+   "mv": 1
   },
   {
    "team": "Sporting Gijón",
@@ -1862,25 +1994,16 @@
    "dg": -4,
    "gf": 16,
    "form": "EPPEE",
-   "mv": -1
+   "mv": -2
   },
   {
    "team": "Tenerife",
-   "pj": 17,
+   "pj": 18,
    "pts": 23,
-   "dg": -2,
-   "gf": 20,
-   "form": "GEPEG",
-   "mv": 3
-  },
-  {
-   "team": "Valladolid",
-   "pj": 17,
-   "pts": 22,
-   "dg": 1,
-   "gf": 26,
-   "form": "GPEGP",
-   "mv": -2
+   "dg": -3,
+   "gf": 21,
+   "form": "EPEGP",
+   "mv": 2
   },
   {
    "team": "Sabadell",
@@ -1966,6 +2089,16 @@
  ],
  "scorers": [
   {
+   "player": "Percan",
+   "team": "Córdoba",
+   "goals": 9,
+   "assists": 4,
+   "pj": 18,
+   "shots": 51,
+   "mpg": 140,
+   "pid": "331812"
+  },
+  {
    "player": "Enric Gallego",
    "team": "Tenerife",
    "goals": 9,
@@ -1996,27 +2129,23 @@
    "pid": "277717"
   },
   {
-   "player": "Percan",
-   "team": "Córdoba",
+   "player": "Israel Suero",
+   "team": "Castellón",
    "goals": 8,
-   "assists": 4,
-   "pj": 17,
-   "shots": 45,
-   "mpg": 146,
-   "pid": "331812"
-  },
-  {
-   "player": "Antonio Cordero",
-   "team": "Cádiz",
-   "goals": 7,
-   "assists": 5,
-   "pj": 18,
-   "shots": 42,
-   "mpg": 197,
-   "pid": "375875"
+   "assists": 3,
+   "pj": 14,
+   "shots": 26,
+   "mpg": 115,
+   "pid": "278015"
   }
  ],
  "assisters": [
+  {
+   "player": "Cristian Carracedo",
+   "team": "Córdoba",
+   "assists": 7,
+   "pid": "300285"
+  },
   {
    "player": "Víctor Fernández",
    "team": "Valladolid",
@@ -2028,15 +2157,9 @@
    "team": "Valladolid",
    "assists": 6,
    "pid": "276450"
-  },
-  {
-   "player": "Álex Sancris",
-   "team": "Leganés",
-   "assists": 6,
-   "pid": "354342"
   }
  ],
- "updated": "2026-12-13T21:33:20.770074+01:00",
+ "updated": "2026-12-13T23:14:46.162912+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2044,8 +2167,8 @@
    "txt": "en 18 partidos: el mejor arranque de Segunda de las últimas seis temporadas; el anterior, el del Almería de 2021-22, sumó 41."
   },
   {
-   "t": "Las Palmas",
-   "k": "15.736 km",
+   "t": "Tenerife",
+   "k": "16.565 km",
    "txt": "recorridos en sus 9 partidos fuera: nadie ha viajado más esta temporada."
   },
   {
@@ -2057,15 +2180,15 @@
  "cifras": {
   "liga": "Segunda",
   "temporada": "2026-27",
-  "partidos": 196,
-  "goles": 525,
-  "local": 90,
+  "partidos": 197,
+  "goles": 528,
+  "local": 91,
   "empates": 50,
   "fuera": 56,
   "cero": 114,
   "goleadas": 24,
-  "remontadas": 26,
+  "remontadas": 27,
   "descuento": 31,
-  "con_minuto": 176
+  "con_minuto": 179
  }
 }

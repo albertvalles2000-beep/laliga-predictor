@@ -4,29 +4,59 @@
   "home": "Real Madrid",
   "away": "Osasuna",
   "mid": "2026-27_RealMadrid_Osasuna",
-  "sid": "p-2026-27-realmadrid-osasuna",
+  "sid": "p-2026-27-realmadrid-osasuna-final",
   "ko": "2026-12-13 21:00:00+01:00",
-  "score": null,
+  "score": [
+   5,
+   0
+  ],
   "p": [
    0.8662466496181906,
    0.08712128582594837,
    0.04663206455586095
+  ],
+  "st": {
+   "tiros": [
+    29,
+    7
+   ],
+   "puerta": [
+    10,
+    0
+   ],
+   "corners": [
+    10,
+    0
+   ],
+   "pos": 64
+  },
+  "gol": [
+   [
+    [
+     "Bernardo Silva",
+     1
+    ],
+    [
+     "Kylian Mbappé",
+     1
+    ],
+    [
+     "Vinícius Júnior",
+     1
+    ],
+    [
+     "Arda Güler",
+     1
+    ],
+    [
+     "Carlos Espí",
+     1
+    ]
+   ],
+   []
   ]
  },
  "rows": [
-  {
-   "home": "Real Madrid",
-   "away": "Osasuna",
-   "mid": "2026-27_RealMadrid_Osasuna",
-   "sid": "p-2026-27-realmadrid-osasuna",
-   "ko": "2026-12-13 21:00:00+01:00",
-   "score": null,
-   "p": [
-    0.8662466496181906,
-    0.08712128582594837,
-    0.04663206455586095
-   ]
-  },
   {
    "home": "Espanyol",
    "away": "Celta de Vigo",
@@ -38,6 +68,62 @@
     0.3535847063287446,
     0.2970974509905598,
     0.3493178426806956
+   ]
+  },
+  {
+   "home": "Real Madrid",
+   "away": "Osasuna",
+   "mid": "2026-27_RealMadrid_Osasuna",
+   "sid": "p-2026-27-realmadrid-osasuna-final",
+   "ko": "2026-12-13 21:00:00+01:00",
+   "score": [
+    5,
+    0
+   ],
+   "p": [
+    0.8662466496181906,
+    0.08712128582594837,
+    0.04663206455586095
+   ],
+   "st": {
+    "tiros": [
+     29,
+     7
+    ],
+    "puerta": [
+     10,
+     0
+    ],
+    "corners": [
+     10,
+     0
+    ],
+    "pos": 64
+   },
+   "gol": [
+    [
+     [
+      "Bernardo Silva",
+      1
+     ],
+     [
+      "Kylian Mbappé",
+      1
+     ],
+     [
+      "Vinícius Júnior",
+      1
+     ],
+     [
+      "Arda Güler",
+      1
+     ],
+     [
+      "Carlos Espí",
+      1
+     ]
+    ],
+    []
    ]
   },
   {
@@ -67,10 +153,20 @@
     "corners": [
      10,
      3
-    ]
+    ],
+    "pos": 72
    },
    "gol": [
-    [],
+    [
+     [
+      "Mikel Oyarzabal",
+      1
+     ],
+     [
+      "Carlos Soler",
+      1
+     ]
+    ],
     []
    ]
   },
@@ -111,7 +207,12 @@
       1
      ]
     ],
-    []
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   {
@@ -1060,16 +1161,16 @@
   }
  ],
  "pick": {
-  "mid": "2026-27_RealMadrid_Osasuna",
-  "home": "Real Madrid",
-  "away": "Osasuna",
-  "label": "Menos de 4,5 goles",
-  "prob": 0.6015304781832734,
-  "fair": 1.6624261550639525,
-  "odds": 1.5586671815630337,
-  "real": false,
+  "mid": "2026-27_Espanyol_CeltadeVigo",
+  "home": "Espanyol",
+  "away": "Celta de Vigo",
+  "label": "Menos de 2,5 goles",
+  "prob": 0.5522071555171538,
+  "fair": 1.8109145997274856,
+  "odds": 1.73,
+  "real": true,
   "value": false,
-  "sid": "p-2026-27-realmadrid-osasuna",
+  "sid": "p-2026-27-espanyol-celtadevigo",
   "porque": "",
   "nivel": ""
  },
@@ -1092,7 +1193,7 @@
    "md": 16,
    "n": 14,
    "w": 10,
-   "pend": 2
+   "pend": 1
   }
  },
  "jstats": {
@@ -1202,9 +1303,9 @@
    3
   ],
   "16": [
-   8,
-   24,
-   2,
+   9,
+   29,
+   3,
    5,
    1
   ],
@@ -1217,75 +1318,103 @@
   ]
  },
  "jugados": {
-  "2026-27_Villarreal_RealSociedad": {
-   "st": {
-    "tiros": [
-     19,
-     12
-    ],
-    "puerta": [
-     7,
-     2
-    ],
-    "corners": [
-     8,
-     6
-    ],
-    "pos": 51
-   },
-   "gol": [
-    [
-     [
-      "Carlos Romero",
-      1
-     ],
-     [
-      "Georges Mikautadze",
-      1
-     ],
-     [
-      "Ayoze Pérez",
-      1
-     ]
-    ],
-    [
-     [
-      "Luka Sučić",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_Racing_Deportivo": {
+  "2026-27_Barcelona_CeltadeVigo": {
    "st": {
     "tiros": [
      21,
-     13
+     8
     ],
     "puerta": [
      6,
      5
     ],
     "corners": [
-     7,
-     11
+     2,
+     3
     ],
-    "pos": 56
+    "pos": 64
    },
    "gol": [
     [
      [
-      "Sergio Canales",
+      "Raphinha",
+      2
+     ],
+     [
+      "Gavi",
+      1
+     ],
+     [
+      "Anthony Gordon",
       1
      ]
     ],
     [
      [
-      "Giacomo Quagliata",
+      "Williot Swedberg",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_AtléticodeMadrid_RealBetis": {
+   "st": {
+    "tiros": [
+     15,
+     13
+    ],
+    "puerta": [
+     7,
+     9
+    ],
+    "corners": [
+     8,
+     3
+    ],
+    "pos": 61
+   },
+   "gol": [
+    [
+     [
+      "Marc Pubill",
       1
      ],
      [
-      "Pierre-Emerick Aubameyang",
+      "Álex Baena",
+      1
+     ],
+     [
+      "Giuliano Simeone",
+      1
+     ],
+     [
+      "Alejandro Grimaldo",
+      1
+     ],
+     [
+      "Jonathan David",
+      1
+     ]
+    ],
+    [
+     [
+      "Abde Ezzalzouli",
+      2
+     ],
+     [
+      "Isco",
+      1
+     ],
+     [
+      "Nelson Deossa",
+      1
+     ],
+     [
+      "Cucho Hernández",
+      1
+     ],
+     [
+      "Troy Parrott",
       1
      ]
     ]
@@ -1377,69 +1506,6 @@
      ],
      [
       "Pepelu",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_AtléticodeMadrid_RealBetis": {
-   "st": {
-    "tiros": [
-     15,
-     13
-    ],
-    "puerta": [
-     7,
-     9
-    ],
-    "corners": [
-     8,
-     3
-    ],
-    "pos": 61
-   },
-   "gol": [
-    [
-     [
-      "Marc Pubill",
-      1
-     ],
-     [
-      "Álex Baena",
-      1
-     ],
-     [
-      "Giuliano Simeone",
-      1
-     ],
-     [
-      "Alejandro Grimaldo",
-      1
-     ],
-     [
-      "Jonathan David",
-      1
-     ]
-    ],
-    [
-     [
-      "Abde Ezzalzouli",
-      2
-     ],
-     [
-      "Isco",
-      1
-     ],
-     [
-      "Nelson Deossa",
-      1
-     ],
-     [
-      "Cucho Hernández",
-      1
-     ],
-     [
-      "Troy Parrott",
       1
      ]
     ]
@@ -1555,6 +1621,37 @@
     []
    ]
   },
+  "2026-27_RealBetis_Racing": {
+   "st": {
+    "tiros": [
+     23,
+     8
+    ],
+    "puerta": [
+     6,
+     4
+    ],
+    "corners": [
+     7,
+     2
+    ],
+    "pos": 60
+   },
+   "gol": [
+    [
+     [
+      "Isco",
+      1
+     ]
+    ],
+    [
+     [
+      "Yassir Zabiri",
+      1
+     ]
+    ]
+   ]
+  },
   "2026-27_Málaga_Barcelona": {
    "st": {
     "tiros": [
@@ -1588,37 +1685,6 @@
      ],
      [
       "Karim Adeyemi",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_RealBetis_Racing": {
-   "st": {
-    "tiros": [
-     23,
-     8
-    ],
-    "puerta": [
-     6,
-     4
-    ],
-    "corners": [
-     7,
-     2
-    ],
-    "pos": 60
-   },
-   "gol": [
-    [
-     [
-      "Isco",
-      1
-     ]
-    ],
-    [
-     [
-      "Yassir Zabiri",
       1
      ]
     ]
@@ -1708,7 +1774,12 @@
       1
      ]
     ],
-    []
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_AtléticodeMadrid_Valencia": {
@@ -1750,6 +1821,48 @@
     ]
    ]
   },
+  "2026-27_RealMadrid_Osasuna": {
+   "st": {
+    "tiros": [
+     29,
+     7
+    ],
+    "puerta": [
+     10,
+     0
+    ],
+    "corners": [
+     10,
+     0
+    ],
+    "pos": 64
+   },
+   "gol": [
+    [
+     [
+      "Bernardo Silva",
+      1
+     ],
+     [
+      "Kylian Mbappé",
+      1
+     ],
+     [
+      "Vinícius Júnior",
+      1
+     ],
+     [
+      "Arda Güler",
+      1
+     ],
+     [
+      "Carlos Espí",
+      1
+     ]
+    ],
+    []
+   ]
+  },
   "2026-27_RealSociedad_Getafe": {
    "st": {
     "tiros": [
@@ -1763,10 +1876,20 @@
     "corners": [
      10,
      3
-    ]
+    ],
+    "pos": 72
    },
    "gol": [
-    [],
+    [
+     [
+      "Mikel Oyarzabal",
+      1
+     ],
+     [
+      "Carlos Soler",
+      1
+     ]
+    ],
     []
    ]
   }
@@ -1783,11 +1906,11 @@
   },
   {
    "team": "Real Madrid",
-   "pj": 16,
-   "pts": 37,
-   "dg": 25,
-   "gf": 39,
-   "form": "GGPGE",
+   "pj": 17,
+   "pts": 40,
+   "dg": 30,
+   "gf": 44,
+   "form": "GPGEG",
    "mv": 0
   },
   {
@@ -1873,11 +1996,11 @@
   },
   {
    "team": "Osasuna",
-   "pj": 15,
+   "pj": 16,
    "pts": 19,
-   "dg": -8,
+   "dg": -13,
    "gf": 16,
-   "form": "PEGEG",
+   "form": "EGEGP",
    "mv": -1
   },
   {
@@ -1967,11 +2090,11 @@
   {
    "player": "Kylian Mbappé",
    "team": "Real Madrid",
-   "goals": 14,
+   "goals": 15,
    "assists": 3,
-   "pj": 16,
-   "shots": 80,
-   "mpg": 97,
+   "pj": 17,
+   "shots": 83,
+   "mpg": 96,
    "pid": "231388"
   },
   {
@@ -2013,19 +2136,19 @@
    "pid": "362150"
   },
   {
+   "player": "Arda Güler",
+   "team": "Real Madrid",
+   "assists": 7,
+   "pid": "310452"
+  },
+  {
    "player": "Alberto Moleiro",
    "team": "Villarreal",
    "assists": 7,
    "pid": "307390"
-  },
-  {
-   "player": "Javi Hernández",
-   "team": "Espanyol",
-   "assists": 7,
-   "pid": "367946"
   }
  ],
- "updated": "2026-12-13T21:29:43.351125+01:00",
+ "updated": "2026-12-13T23:10:33.931612+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2051,15 +2174,15 @@
  "cifras": {
   "liga": "Primera",
   "temporada": "2026-27",
-  "partidos": 160,
-  "goles": 488,
-  "local": 65,
+  "partidos": 161,
+  "goles": 493,
+  "local": 66,
   "empates": 42,
   "fuera": 53,
-  "cero": 81,
-  "goleadas": 34,
+  "cero": 82,
+  "goleadas": 35,
   "remontadas": 20,
   "descuento": 31,
-  "con_minuto": 144
+  "con_minuto": 147
  }
 }

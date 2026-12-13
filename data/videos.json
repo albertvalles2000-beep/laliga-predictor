@@ -608,5 +608,35 @@
   "away": "Sporting Gijón",
   "hg": 0,
   "ag": 0
+ },
+ {
+  "id": "2TgB0dOla1I",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 2 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T19:39:50+00:00",
+  "home": "Real Sociedad",
+  "away": "Getafe",
+  "hg": 2,
+  "ag": 0
+ },
+ {
+  "id": "KIrSA5NSLUc",
+  "liga": 2,
+  "title": "RCD MALLORCA 1 - 0 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-13T19:53:28+00:00",
+  "home": "Mallorca",
+  "away": "Burgos",
+  "hg": 1,
+  "ag": 0
+ },
+ {
+  "id": "30-jA1sKAAw",
+  "liga": 2,
+  "title": "CÓRDOBA CF 1 - 4 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-13T19:49:16+00:00",
+  "home": "Córdoba",
+  "away": "Castellón",
+  "hg": 1,
+  "ag": 4
  }
 ]
