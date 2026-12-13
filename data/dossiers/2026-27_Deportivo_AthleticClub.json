@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.3080861240338617,
-   0.2573996636704705,
-   0.43451421229566795
+   0.30279118177178244,
+   0.28321260431467393,
+   0.4139962139135434
   ],
-  "mas_2_5": 0.4967393403083316,
-  "ambos_marcan": 0.5688454462582662,
+  "mas_2_5": 0.47113093528343464,
+  "ambos_marcan": 0.5531878485607051,
   "corners_esperados": [
-   5.178371243732384,
-   5.808737564874048
+   5.230495700744708,
+   5.648007842083001
   ],
   "tarjetas_esperadas": [
-   2.413522844867913,
-   2.7260566543464213
+   2.3597191281863386,
+   2.627733691175978
   ],
-  "faltas_esperadas_total": 25.876654389466186,
+  "faltas_esperadas_total": 25.66533721612957,
   "tiros_esperados": [
-   13.78858475527283,
-   14.172468160256324
+   13.010321919853697,
+   13.87172051065277
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.29584418545993285,
-   0.24357164249524774,
-   0.4605841720448194
+   0.2959712291269694,
+   0.24789099055119673,
+   0.45613778032183394
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   3.26,
+   3.36,
+   2.15
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.91,
+  "linea_handicap_asiatico": 0.25,
+  "movimiento": {
+   "desde": "2026-12-11T16:42",
+   "hasta": "2026-12-13T14:26",
+   "cuota_local": [
+    3.26,
+    3.26
+   ],
+   "cuota_empate": [
+    3.36,
+    3.36
+   ],
+   "cuota_visitante": [
+    2.15,
+    2.15
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Deportivo": [
@@ -78,7 +94,7 @@
   ],
   "posicion": [
    12.0,
-   6.0
+   7.0
   ],
   "puntos_por_partido": [
    1.2,
@@ -111,15 +127,15 @@
  },
  "motivacion": {
   "Deportivo": {
-   "puntos_sobre_Champions": -12.0,
-   "puntos_sobre_Europa": -4.0,
-   "puntos_sobre_descenso": 6.0,
+   "puntos_sobre_Champions": -13.0,
+   "puntos_sobre_Europa": -5.0,
+   "puntos_sobre_descenso": 5.0,
    "jornadas_restantes": 23.0
   },
   "Athletic Club": {
-   "puntos_sobre_Champions": -7.0,
-   "puntos_sobre_Europa": 1.0,
-   "puntos_sobre_descenso": 11.0,
+   "puntos_sobre_Champions": -8.0,
+   "puntos_sobre_Europa": 0.0,
+   "puntos_sobre_descenso": 10.0,
    "jornadas_restantes": 23.0
   }
  },
@@ -178,52 +194,52 @@
   },
   "Athletic Club": {
    "propio": {
-    "possessionPct": 55.106,
-    "totalPasses": 487.641,
-    "pass_acc": 0.854,
-    "totalCrosses": 19.192,
-    "long_share": 0.105,
-    "totalTackles": 15.425,
-    "totalClearance": 21.881,
-    "foulsCommitted": 14.067,
-    "wonCorners": 6.175,
-    "totalShots": 15.684,
-    "offsides": 1.303,
-    "interceptions": 8.999
+    "possessionPct": 54.205,
+    "totalPasses": 474.565,
+    "pass_acc": 0.844,
+    "totalCrosses": 20.417,
+    "long_share": 0.109,
+    "totalTackles": 15.708,
+    "totalClearance": 20.103,
+    "foulsCommitted": 14.775,
+    "wonCorners": 6.323,
+    "totalShots": 14.481,
+    "offsides": 1.609,
+    "interceptions": 8.819
    },
    "concede": {
-    "possessionPct": 44.894,
-    "totalPasses": 399.635,
-    "pass_acc": 0.807,
-    "totalCrosses": 17.799,
-    "long_share": 0.147,
-    "totalTackles": 17.714,
-    "totalClearance": 26.025,
-    "foulsCommitted": 12.333,
-    "wonCorners": 4.859,
-    "totalShots": 11.384,
-    "offsides": 3.206,
-    "interceptions": 9.068
+    "possessionPct": 45.795,
+    "totalPasses": 403.481,
+    "pass_acc": 0.81,
+    "totalCrosses": 18.735,
+    "long_share": 0.141,
+    "totalTackles": 16.866,
+    "totalClearance": 26.201,
+    "foulsCommitted": 11.553,
+    "wonCorners": 4.524,
+    "totalShots": 12.035,
+    "offsides": 3.709,
+    "interceptions": 10.136
    }
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.024,
-  "totalPasses": 435.928,
+  "possessionPct": 48.943,
+  "totalPasses": 436.972,
   "pass_acc": 0.816,
-  "totalCrosses": 18.318,
+  "totalCrosses": 18.238,
   "long_share": 0.133,
-  "totalTackles": 16.543,
-  "totalClearance": 22.734,
-  "interceptions": 8.766,
-  "foulsCommitted": 12.421,
-  "wonCorners": 4.956,
-  "totalShots": 13.115,
-  "offsides": 1.926
+  "totalTackles": 16.614,
+  "totalClearance": 22.413,
+  "interceptions": 8.831,
+  "foulsCommitted": 12.426,
+  "wonCorners": 4.881,
+  "totalShots": 13.042,
+  "offsides": 1.986
  },
  "estilo_sin_dato": [],
  "once": {
-  "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
+  "fuente": "once confirmado (ESPN)",
   "Deportivo": [
    {
     "jugador": "Leo Román",
@@ -240,48 +256,6 @@
     "goalAssists": 0.0
    },
    {
-    "jugador": "Giacomo Quagliata",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 1079,
-    "foulsCommitted": 1.222,
-    "foulsSuffered": 1.226,
-    "yellowCards": 0.288,
-    "totalShots": 0.569,
-    "shotsOnTarget": 0.202,
-    "totalGoals": 0.069,
-    "goalAssists": 0.014
-   },
-   {
-    "jugador": "Bil Nsongo",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 937,
-    "foulsCommitted": 1.44,
-    "foulsSuffered": 1.56,
-    "yellowCards": 0.114,
-    "totalShots": 2.705,
-    "shotsOnTarget": 0.831,
-    "totalGoals": 0.223,
-    "goalAssists": 0.045
-   },
-   {
-    "jugador": "Mario Soriano Carreno",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 1011,
-    "foulsCommitted": 1.132,
-    "foulsSuffered": 1.278,
-    "yellowCards": 0.129,
-    "totalShots": 1.311,
-    "shotsOnTarget": 0.395,
-    "totalGoals": 0.146,
-    "goalAssists": 0.139
-   },
-   {
     "jugador": "José María Giménez",
     "pos": "CD-R",
     "grupo": "DEF",
@@ -294,6 +268,20 @@
     "shotsOnTarget": 0.15,
     "totalGoals": 0.016,
     "goalAssists": 0.035
+   },
+   {
+    "jugador": "Giacomo Quagliata",
+    "pos": "LB",
+    "grupo": "DEF",
+    "banda": "L",
+    "minutos_ponderados": 1079,
+    "foulsCommitted": 1.222,
+    "foulsSuffered": 1.226,
+    "yellowCards": 0.288,
+    "totalShots": 0.569,
+    "shotsOnTarget": 0.202,
+    "totalGoals": 0.069,
+    "goalAssists": 0.014
    },
    {
     "jugador": "Miguel Loureiro",
@@ -310,6 +298,20 @@
     "goalAssists": 0.019
    },
    {
+    "jugador": "Adrià Altimira",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 2326,
+    "foulsCommitted": 1.261,
+    "foulsSuffered": 1.316,
+    "yellowCards": 0.27,
+    "totalShots": 0.289,
+    "shotsOnTarget": 0.069,
+    "totalGoals": 0.006,
+    "goalAssists": 0.008
+   },
+   {
     "jugador": "Lorenzo Amatucci",
     "pos": "CM-R",
     "grupo": "MED",
@@ -324,18 +326,32 @@
     "goalAssists": 0.089
    },
    {
-    "jugador": "Yeremay Hernández",
+    "jugador": "Marc Casadó",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 1956,
+    "foulsCommitted": 1.777,
+    "foulsSuffered": 2.021,
+    "yellowCards": 0.138,
+    "totalShots": 0.772,
+    "shotsOnTarget": 0.093,
+    "totalGoals": 0.043,
+    "goalAssists": 0.137
+   },
+   {
+    "jugador": "Mario Soriano Carreno",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 631,
-    "foulsCommitted": 1.248,
-    "foulsSuffered": 1.836,
-    "yellowCards": 0.337,
-    "totalShots": 1.49,
-    "shotsOnTarget": 0.692,
-    "totalGoals": 0.119,
-    "goalAssists": 0.116
+    "minutos_ponderados": 1011,
+    "foulsCommitted": 1.132,
+    "foulsSuffered": 1.278,
+    "yellowCards": 0.129,
+    "totalShots": 1.311,
+    "shotsOnTarget": 0.395,
+    "totalGoals": 0.146,
+    "goalAssists": 0.139
    },
    {
     "jugador": "David Mella",
@@ -346,24 +362,24 @@
     "foulsCommitted": 1.043,
     "foulsSuffered": 0.941,
     "yellowCards": 0.205,
-    "totalShots": 1.452,
+    "totalShots": 1.453,
     "shotsOnTarget": 0.619,
     "totalGoals": 0.049,
     "goalAssists": 0.05
    },
    {
-    "jugador": "Adrià Altimira",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 2326,
-    "foulsCommitted": 1.261,
-    "foulsSuffered": 1.316,
-    "yellowCards": 0.27,
-    "totalShots": 0.289,
-    "shotsOnTarget": 0.069,
-    "totalGoals": 0.006,
-    "goalAssists": 0.008
+    "jugador": "Bil Nsongo",
+    "pos": "CF-R",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 937,
+    "foulsCommitted": 1.44,
+    "foulsSuffered": 1.56,
+    "yellowCards": 0.114,
+    "totalShots": 2.706,
+    "shotsOnTarget": 0.831,
+    "totalGoals": 0.223,
+    "goalAssists": 0.045
    },
    {
     "jugador": "Pierre-Emerick Aubameyang",
@@ -386,154 +402,154 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 5834,
+    "minutos_ponderados": 5836,
     "foulsCommitted": 0.003,
-    "foulsSuffered": 0.135,
-    "yellowCards": 0.032,
+    "foulsSuffered": 0.133,
+    "yellowCards": 0.031,
     "totalShots": 0.005,
     "shotsOnTarget": 0.005,
     "totalGoals": 0.0,
     "goalAssists": 0.0
    },
    {
-    "jugador": "Iñaki Williams",
-    "pos": "F",
-    "grupo": "DEL",
+    "jugador": "Aitor Paredes",
+    "pos": "CD-L",
+    "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4989,
-    "foulsCommitted": 1.038,
-    "foulsSuffered": 1.276,
-    "yellowCards": 0.107,
-    "totalShots": 2.496,
-    "shotsOnTarget": 0.968,
-    "totalGoals": 0.236,
-    "goalAssists": 0.206
+    "minutos_ponderados": 4124,
+    "foulsCommitted": 1.07,
+    "foulsSuffered": 0.388,
+    "yellowCards": 0.205,
+    "totalShots": 0.515,
+    "shotsOnTarget": 0.182,
+    "totalGoals": 0.107,
+    "goalAssists": 0.005
    },
    {
     "jugador": "Yuri Berchiche",
     "pos": "LB",
     "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 5220,
-    "foulsCommitted": 0.906,
-    "foulsSuffered": 1.038,
-    "yellowCards": 0.224,
-    "totalShots": 0.996,
-    "shotsOnTarget": 0.212,
+    "minutos_ponderados": 5167,
+    "foulsCommitted": 0.902,
+    "foulsSuffered": 1.033,
+    "yellowCards": 0.223,
+    "totalShots": 1.007,
+    "shotsOnTarget": 0.211,
     "totalGoals": 0.041,
-    "goalAssists": 0.109
+    "goalAssists": 0.108
+   },
+   {
+    "jugador": "Jesús Areso",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 3730,
+    "foulsCommitted": 1.007,
+    "foulsSuffered": 0.623,
+    "yellowCards": 0.234,
+    "totalShots": 0.281,
+    "shotsOnTarget": 0.046,
+    "totalGoals": 0.01,
+    "goalAssists": 0.09
    },
    {
     "jugador": "Aymeric Laporte",
     "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4700,
-    "foulsCommitted": 0.744,
-    "foulsSuffered": 0.79,
-    "yellowCards": 0.212,
-    "totalShots": 0.582,
-    "shotsOnTarget": 0.165,
-    "totalGoals": 0.043,
-    "goalAssists": 0.029
+    "minutos_ponderados": 4694,
+    "foulsCommitted": 0.753,
+    "foulsSuffered": 0.78,
+    "yellowCards": 0.21,
+    "totalShots": 0.592,
+    "shotsOnTarget": 0.18,
+    "totalGoals": 0.06,
+    "goalAssists": 0.028
    },
    {
-    "jugador": "Álex Berenguer",
-    "pos": "AM-R",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 4251,
-    "foulsCommitted": 1.36,
-    "foulsSuffered": 1.355,
-    "yellowCards": 0.16,
-    "totalShots": 2.021,
-    "shotsOnTarget": 0.741,
-    "totalGoals": 0.241,
-    "goalAssists": 0.22
+    "jugador": "Iñigo Ruiz de Galarreta",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 3829,
+    "foulsCommitted": 2.17,
+    "foulsSuffered": 1.555,
+    "yellowCards": 0.379,
+    "totalShots": 0.75,
+    "shotsOnTarget": 0.142,
+    "totalGoals": 0.052,
+    "goalAssists": 0.106
    },
    {
     "jugador": "Nico Williams",
     "pos": "AM-L",
     "grupo": "DEL",
     "banda": "L",
-    "minutos_ponderados": 4166,
-    "foulsCommitted": 1.066,
-    "foulsSuffered": 1.515,
-    "yellowCards": 0.139,
-    "totalShots": 2.484,
-    "shotsOnTarget": 0.798,
-    "totalGoals": 0.261,
-    "goalAssists": 0.215
+    "minutos_ponderados": 4133,
+    "foulsCommitted": 1.079,
+    "foulsSuffered": 1.505,
+    "yellowCards": 0.138,
+    "totalShots": 2.467,
+    "shotsOnTarget": 0.793,
+    "totalGoals": 0.26,
+    "goalAssists": 0.214
    },
    {
-    "jugador": "Hugo Rincón",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1897,
-    "foulsCommitted": 1.528,
-    "foulsSuffered": 2.302,
-    "yellowCards": 0.224,
-    "totalShots": 0.458,
-    "shotsOnTarget": 0.121,
-    "totalGoals": 0.074,
-    "goalAssists": 0.036
+    "jugador": "Álex Berenguer",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 4277,
+    "foulsCommitted": 1.372,
+    "foulsSuffered": 1.348,
+    "yellowCards": 0.157,
+    "totalShots": 2.022,
+    "shotsOnTarget": 0.746,
+    "totalGoals": 0.256,
+    "goalAssists": 0.235
    },
    {
     "jugador": "Oihan Sancet",
     "pos": "AM",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 3950,
-    "foulsCommitted": 1.184,
-    "foulsSuffered": 1.506,
-    "yellowCards": 0.199,
-    "totalShots": 2.237,
-    "shotsOnTarget": 0.784,
-    "totalGoals": 0.319,
-    "goalAssists": 0.07
+    "minutos_ponderados": 3956,
+    "foulsCommitted": 1.187,
+    "foulsSuffered": 1.504,
+    "yellowCards": 0.197,
+    "totalShots": 2.223,
+    "shotsOnTarget": 0.792,
+    "totalGoals": 0.335,
+    "goalAssists": 0.089
    },
    {
-    "jugador": "Peio Canales",
+    "jugador": "Beñat Prados",
     "pos": "RM",
     "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 943,
-    "foulsCommitted": 1.148,
-    "foulsSuffered": 1.165,
-    "yellowCards": 0.082,
-    "totalShots": 1.131,
-    "shotsOnTarget": 0.293,
-    "totalGoals": 0.034,
-    "goalAssists": 0.034
+    "minutos_ponderados": 2172,
+    "foulsCommitted": 2.029,
+    "foulsSuffered": 1.004,
+    "yellowCards": 0.283,
+    "totalShots": 0.753,
+    "shotsOnTarget": 0.196,
+    "totalGoals": 0.038,
+    "goalAssists": 0.018
    },
    {
-    "jugador": "Aitor Paredes",
-    "pos": "CD-R",
-    "grupo": "DEF",
+    "jugador": "Iñaki Williams",
+    "pos": "F",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 4095,
-    "foulsCommitted": 1.052,
-    "foulsSuffered": 0.395,
-    "yellowCards": 0.209,
-    "totalShots": 0.526,
-    "shotsOnTarget": 0.185,
-    "totalGoals": 0.109,
-    "goalAssists": 0.005
-   },
-   {
-    "jugador": "Iñigo Ruiz de Galarreta",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 3812,
-    "foulsCommitted": 2.167,
-    "foulsSuffered": 1.583,
-    "yellowCards": 0.386,
-    "totalShots": 0.741,
-    "shotsOnTarget": 0.123,
-    "totalGoals": 0.031,
-    "goalAssists": 0.108
+    "minutos_ponderados": 4995,
+    "foulsCommitted": 1.023,
+    "foulsSuffered": 1.29,
+    "yellowCards": 0.105,
+    "totalShots": 2.476,
+    "shotsOnTarget": 0.953,
+    "totalGoals": 0.233,
+    "goalAssists": 0.22
    }
   ],
   "formacion_habitual": {
@@ -544,49 +560,205 @@
  "duelos_banda": [
   {
    "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Iñigo Ruiz de Galarreta",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3829,
+     "foulsCommitted": 2.17,
+     "foulsSuffered": 1.555,
+     "yellowCards": 0.379,
+     "totalShots": 0.75,
+     "shotsOnTarget": 0.142,
+     "totalGoals": 0.052,
+     "goalAssists": 0.106
+    },
+    {
+     "jugador": "Nico Williams",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4133,
+     "foulsCommitted": 1.079,
+     "foulsSuffered": 1.505,
+     "yellowCards": 0.138,
+     "totalShots": 2.467,
+     "shotsOnTarget": 0.793,
+     "totalGoals": 0.26,
+     "goalAssists": 0.214
+    },
+    {
+     "jugador": "Álex Berenguer",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4277,
+     "foulsCommitted": 1.372,
+     "foulsSuffered": 1.348,
+     "yellowCards": 0.157,
+     "totalShots": 2.022,
+     "shotsOnTarget": 0.746,
+     "totalGoals": 0.256,
+     "goalAssists": 0.235
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Adrià Altimira",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2326,
+     "foulsCommitted": 1.261,
+     "foulsSuffered": 1.316,
+     "yellowCards": 0.27,
+     "totalShots": 0.289,
+     "shotsOnTarget": 0.069,
+     "totalGoals": 0.006,
+     "goalAssists": 0.008
+    },
+    {
+     "jugador": "David Mella",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 517,
+     "foulsCommitted": 1.043,
+     "foulsSuffered": 0.941,
+     "yellowCards": 0.205,
+     "totalShots": 1.453,
+     "shotsOnTarget": 0.619,
+     "totalGoals": 0.049,
+     "goalAssists": 0.05
+    }
+   ],
+   "intensidad_faltas": 10.156,
+   "riesgo_tarjeta": 2.09
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Mario Soriano Carreno",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1011,
+     "foulsCommitted": 1.132,
+     "foulsSuffered": 1.278,
+     "yellowCards": 0.129,
+     "totalShots": 1.311,
+     "shotsOnTarget": 0.395,
+     "totalGoals": 0.146,
+     "goalAssists": 0.139
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Jesús Areso",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 3730,
+     "foulsCommitted": 1.007,
+     "foulsSuffered": 0.623,
+     "yellowCards": 0.234,
+     "totalShots": 0.281,
+     "shotsOnTarget": 0.046,
+     "totalGoals": 0.01,
+     "goalAssists": 0.09
+    },
+    {
+     "jugador": "Beñat Prados",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2172,
+     "foulsCommitted": 2.029,
+     "foulsSuffered": 1.004,
+     "yellowCards": 0.283,
+     "totalShots": 0.753,
+     "shotsOnTarget": 0.196,
+     "totalGoals": 0.038,
+     "goalAssists": 0.018
+    }
+   ],
+   "intensidad_faltas": 3.879,
+   "riesgo_tarjeta": 0.66
+  },
+  {
+   "atacan": "home",
    "banda_ataque": "R",
    "atacantes": [
     {
-     "jugador": "Álex Berenguer",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 4251,
-     "foulsCommitted": 1.36,
-     "foulsSuffered": 1.355,
-     "yellowCards": 0.16,
-     "totalShots": 2.021,
-     "shotsOnTarget": 0.741,
-     "totalGoals": 0.241,
-     "goalAssists": 0.22
-    },
-    {
-     "jugador": "Peio Canales",
+     "jugador": "David Mella",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 943,
-     "foulsCommitted": 1.148,
-     "foulsSuffered": 1.165,
-     "yellowCards": 0.082,
-     "totalShots": 1.131,
-     "shotsOnTarget": 0.293,
-     "totalGoals": 0.034,
-     "goalAssists": 0.034
+     "minutos_ponderados": 517,
+     "foulsCommitted": 1.043,
+     "foulsSuffered": 0.941,
+     "yellowCards": 0.205,
+     "totalShots": 1.453,
+     "shotsOnTarget": 0.619,
+     "totalGoals": 0.049,
+     "goalAssists": 0.05
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Yuri Berchiche",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 5167,
+     "foulsCommitted": 0.902,
+     "foulsSuffered": 1.033,
+     "yellowCards": 0.223,
+     "totalShots": 1.007,
+     "shotsOnTarget": 0.211,
+     "totalGoals": 0.041,
+     "goalAssists": 0.108
     },
     {
      "jugador": "Iñigo Ruiz de Galarreta",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3829,
+     "foulsCommitted": 2.17,
+     "foulsSuffered": 1.555,
+     "yellowCards": 0.379,
+     "totalShots": 0.75,
+     "shotsOnTarget": 0.142,
+     "totalGoals": 0.052,
+     "goalAssists": 0.106
+    }
+   ],
+   "intensidad_faltas": 2.891,
+   "riesgo_tarjeta": 0.566
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Beñat Prados",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 3812,
-     "foulsCommitted": 2.167,
-     "foulsSuffered": 1.583,
-     "yellowCards": 0.386,
-     "totalShots": 0.741,
-     "shotsOnTarget": 0.123,
-     "totalGoals": 0.031,
-     "goalAssists": 0.108
+     "minutos_ponderados": 2172,
+     "foulsCommitted": 2.029,
+     "foulsSuffered": 1.004,
+     "yellowCards": 0.283,
+     "totalShots": 0.753,
+     "shotsOnTarget": 0.196,
+     "totalGoals": 0.038,
+     "goalAssists": 0.018
     }
    ],
    "defensores": [
@@ -617,194 +789,10 @@
      "shotsOnTarget": 0.395,
      "totalGoals": 0.146,
      "goalAssists": 0.139
-    },
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 631,
-     "foulsCommitted": 1.248,
-     "foulsSuffered": 1.836,
-     "yellowCards": 0.337,
-     "totalShots": 1.49,
-     "shotsOnTarget": 0.692,
-     "totalGoals": 0.119,
-     "goalAssists": 0.116
     }
    ],
-   "intensidad_faltas": 14.779,
-   "riesgo_tarjeta": 3.09
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Mario Soriano Carreno",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 1011,
-     "foulsCommitted": 1.132,
-     "foulsSuffered": 1.278,
-     "yellowCards": 0.129,
-     "totalShots": 1.311,
-     "shotsOnTarget": 0.395,
-     "totalGoals": 0.146,
-     "goalAssists": 0.139
-    },
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 631,
-     "foulsCommitted": 1.248,
-     "foulsSuffered": 1.836,
-     "yellowCards": 0.337,
-     "totalShots": 1.49,
-     "shotsOnTarget": 0.692,
-     "totalGoals": 0.119,
-     "goalAssists": 0.116
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Hugo Rincón",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1897,
-     "foulsCommitted": 1.528,
-     "foulsSuffered": 2.302,
-     "yellowCards": 0.224,
-     "totalShots": 0.458,
-     "shotsOnTarget": 0.121,
-     "totalGoals": 0.074,
-     "goalAssists": 0.036
-    },
-    {
-     "jugador": "Peio Canales",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 943,
-     "foulsCommitted": 1.148,
-     "foulsSuffered": 1.165,
-     "yellowCards": 0.082,
-     "totalShots": 1.131,
-     "shotsOnTarget": 0.293,
-     "totalGoals": 0.034,
-     "goalAssists": 0.034
-    },
-    {
-     "jugador": "Iñigo Ruiz de Galarreta",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 3812,
-     "foulsCommitted": 2.167,
-     "foulsSuffered": 1.583,
-     "yellowCards": 0.386,
-     "totalShots": 0.741,
-     "shotsOnTarget": 0.123,
-     "totalGoals": 0.031,
-     "goalAssists": 0.108
-    }
-   ],
-   "intensidad_faltas": 15.082,
-   "riesgo_tarjeta": 2.155
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Nico Williams",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 4166,
-     "foulsCommitted": 1.066,
-     "foulsSuffered": 1.515,
-     "yellowCards": 0.139,
-     "totalShots": 2.484,
-     "shotsOnTarget": 0.798,
-     "totalGoals": 0.261,
-     "goalAssists": 0.215
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "David Mella",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 517,
-     "foulsCommitted": 1.043,
-     "foulsSuffered": 0.941,
-     "yellowCards": 0.205,
-     "totalShots": 1.452,
-     "shotsOnTarget": 0.619,
-     "totalGoals": 0.049,
-     "goalAssists": 0.05
-    },
-    {
-     "jugador": "Adrià Altimira",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 2326,
-     "foulsCommitted": 1.261,
-     "foulsSuffered": 1.316,
-     "yellowCards": 0.27,
-     "totalShots": 0.289,
-     "shotsOnTarget": 0.069,
-     "totalGoals": 0.006,
-     "goalAssists": 0.008
-    }
-   ],
-   "intensidad_faltas": 3.49,
-   "riesgo_tarjeta": 0.718
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "David Mella",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 517,
-     "foulsCommitted": 1.043,
-     "foulsSuffered": 0.941,
-     "yellowCards": 0.205,
-     "totalShots": 1.452,
-     "shotsOnTarget": 0.619,
-     "totalGoals": 0.049,
-     "goalAssists": 0.05
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Yuri Berchiche",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5220,
-     "foulsCommitted": 0.906,
-     "foulsSuffered": 1.038,
-     "yellowCards": 0.224,
-     "totalShots": 0.996,
-     "shotsOnTarget": 0.212,
-     "totalGoals": 0.041,
-     "goalAssists": 0.109
-    }
-   ],
-   "intensidad_faltas": 0.852,
-   "riesgo_tarjeta": 0.211
+   "intensidad_faltas": 2.363,
+   "riesgo_tarjeta": 0.418
   }
  ],
  "jugadores_clave": {
@@ -833,40 +821,40 @@
      "foulsCommitted": 1.44,
      "foulsSuffered": 1.56,
      "yellowCards": 0.114,
-     "totalShots": 2.705,
+     "totalShots": 2.706,
      "shotsOnTarget": 0.831,
      "totalGoals": 0.223,
      "goalAssists": 0.045
     },
     {
-     "jugador": "Yeremay Hernández",
+     "jugador": "Mario Soriano Carreno",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 631,
-     "foulsCommitted": 1.248,
-     "foulsSuffered": 1.836,
-     "yellowCards": 0.337,
-     "totalShots": 1.49,
-     "shotsOnTarget": 0.692,
-     "totalGoals": 0.119,
-     "goalAssists": 0.116
+     "minutos_ponderados": 1011,
+     "foulsCommitted": 1.132,
+     "foulsSuffered": 1.278,
+     "yellowCards": 0.129,
+     "totalShots": 1.311,
+     "shotsOnTarget": 0.395,
+     "totalGoals": 0.146,
+     "goalAssists": 0.139
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
+     "jugador": "Marc Casadó",
+     "pos": "CM-L",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 631,
-     "foulsCommitted": 1.248,
-     "foulsSuffered": 1.836,
-     "yellowCards": 0.337,
-     "totalShots": 1.49,
-     "shotsOnTarget": 0.692,
-     "totalGoals": 0.119,
-     "goalAssists": 0.116
+     "banda": "C",
+     "minutos_ponderados": 1956,
+     "foulsCommitted": 1.777,
+     "foulsSuffered": 2.021,
+     "yellowCards": 0.138,
+     "totalShots": 0.772,
+     "shotsOnTarget": 0.093,
+     "totalGoals": 0.043,
+     "goalAssists": 0.137
     },
     {
      "jugador": "Bil Nsongo",
@@ -877,27 +865,13 @@
      "foulsCommitted": 1.44,
      "foulsSuffered": 1.56,
      "yellowCards": 0.114,
-     "totalShots": 2.705,
+     "totalShots": 2.706,
      "shotsOnTarget": 0.831,
      "totalGoals": 0.223,
      "goalAssists": 0.045
     }
    ],
    "candidatos_tarjeta": [
-    {
-     "jugador": "Yeremay Hernández",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 631,
-     "foulsCommitted": 1.248,
-     "foulsSuffered": 1.836,
-     "yellowCards": 0.337,
-     "totalShots": 1.49,
-     "shotsOnTarget": 0.692,
-     "totalGoals": 0.119,
-     "goalAssists": 0.116
-    },
     {
      "jugador": "Lorenzo Amatucci",
      "pos": "CM-R",
@@ -925,6 +899,20 @@
      "shotsOnTarget": 0.202,
      "totalGoals": 0.069,
      "goalAssists": 0.014
+    },
+    {
+     "jugador": "Adrià Altimira",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2326,
+     "foulsCommitted": 1.261,
+     "foulsSuffered": 1.316,
+     "yellowCards": 0.27,
+     "totalShots": 0.289,
+     "shotsOnTarget": 0.069,
+     "totalGoals": 0.006,
+     "goalAssists": 0.008
     }
    ]
   },
@@ -935,139 +923,139 @@
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 4166,
-     "foulsCommitted": 1.066,
-     "foulsSuffered": 1.515,
-     "yellowCards": 0.139,
-     "totalShots": 2.484,
-     "shotsOnTarget": 0.798,
-     "totalGoals": 0.261,
-     "goalAssists": 0.215
-    },
-    {
-     "jugador": "Iñaki Williams",
-     "pos": "F",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 4989,
-     "foulsCommitted": 1.038,
-     "foulsSuffered": 1.276,
-     "yellowCards": 0.107,
-     "totalShots": 2.496,
-     "shotsOnTarget": 0.968,
-     "totalGoals": 0.236,
-     "goalAssists": 0.206
+     "minutos_ponderados": 4133,
+     "foulsCommitted": 1.079,
+     "foulsSuffered": 1.505,
+     "yellowCards": 0.138,
+     "totalShots": 2.467,
+     "shotsOnTarget": 0.793,
+     "totalGoals": 0.26,
+     "goalAssists": 0.214
     },
     {
      "jugador": "Oihan Sancet",
      "pos": "AM",
      "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 3950,
-     "foulsCommitted": 1.184,
-     "foulsSuffered": 1.506,
-     "yellowCards": 0.199,
-     "totalShots": 2.237,
-     "shotsOnTarget": 0.784,
-     "totalGoals": 0.319,
-     "goalAssists": 0.07
+     "minutos_ponderados": 3956,
+     "foulsCommitted": 1.187,
+     "foulsSuffered": 1.504,
+     "yellowCards": 0.197,
+     "totalShots": 2.223,
+     "shotsOnTarget": 0.792,
+     "totalGoals": 0.335,
+     "goalAssists": 0.089
+    },
+    {
+     "jugador": "Iñaki Williams",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 4995,
+     "foulsCommitted": 1.023,
+     "foulsSuffered": 1.29,
+     "yellowCards": 0.105,
+     "totalShots": 2.476,
+     "shotsOnTarget": 0.953,
+     "totalGoals": 0.233,
+     "goalAssists": 0.22
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Hugo Rincón",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1897,
-     "foulsCommitted": 1.528,
-     "foulsSuffered": 2.302,
-     "yellowCards": 0.224,
-     "totalShots": 0.458,
-     "shotsOnTarget": 0.121,
-     "totalGoals": 0.074,
-     "goalAssists": 0.036
+     "jugador": "Iñigo Ruiz de Galarreta",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3829,
+     "foulsCommitted": 2.17,
+     "foulsSuffered": 1.555,
+     "yellowCards": 0.379,
+     "totalShots": 0.75,
+     "shotsOnTarget": 0.142,
+     "totalGoals": 0.052,
+     "goalAssists": 0.106
     },
     {
-     "jugador": "Iñigo Ruiz de Galarreta",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 3812,
-     "foulsCommitted": 2.167,
-     "foulsSuffered": 1.583,
-     "yellowCards": 0.386,
-     "totalShots": 0.741,
-     "shotsOnTarget": 0.123,
-     "totalGoals": 0.031,
-     "goalAssists": 0.108
+     "jugador": "Nico Williams",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4133,
+     "foulsCommitted": 1.079,
+     "foulsSuffered": 1.505,
+     "yellowCards": 0.138,
+     "totalShots": 2.467,
+     "shotsOnTarget": 0.793,
+     "totalGoals": 0.26,
+     "goalAssists": 0.214
     }
    ],
    "candidatos_tarjeta": [
     {
      "jugador": "Iñigo Ruiz de Galarreta",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3829,
+     "foulsCommitted": 2.17,
+     "foulsSuffered": 1.555,
+     "yellowCards": 0.379,
+     "totalShots": 0.75,
+     "shotsOnTarget": 0.142,
+     "totalGoals": 0.052,
+     "goalAssists": 0.106
+    },
+    {
+     "jugador": "Beñat Prados",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 3812,
-     "foulsCommitted": 2.167,
-     "foulsSuffered": 1.583,
-     "yellowCards": 0.386,
-     "totalShots": 0.741,
-     "shotsOnTarget": 0.123,
-     "totalGoals": 0.031,
-     "goalAssists": 0.108
+     "minutos_ponderados": 2172,
+     "foulsCommitted": 2.029,
+     "foulsSuffered": 1.004,
+     "yellowCards": 0.283,
+     "totalShots": 0.753,
+     "shotsOnTarget": 0.196,
+     "totalGoals": 0.038,
+     "goalAssists": 0.018
     },
     {
-     "jugador": "Yuri Berchiche",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5220,
-     "foulsCommitted": 0.906,
-     "foulsSuffered": 1.038,
-     "yellowCards": 0.224,
-     "totalShots": 0.996,
-     "shotsOnTarget": 0.212,
-     "totalGoals": 0.041,
-     "goalAssists": 0.109
-    },
-    {
-     "jugador": "Hugo Rincón",
+     "jugador": "Jesús Areso",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 1897,
-     "foulsCommitted": 1.528,
-     "foulsSuffered": 2.302,
-     "yellowCards": 0.224,
-     "totalShots": 0.458,
-     "shotsOnTarget": 0.121,
-     "totalGoals": 0.074,
-     "goalAssists": 0.036
+     "minutos_ponderados": 3730,
+     "foulsCommitted": 1.007,
+     "foulsSuffered": 0.623,
+     "yellowCards": 0.234,
+     "totalShots": 0.281,
+     "shotsOnTarget": 0.046,
+     "totalGoals": 0.01,
+     "goalAssists": 0.09
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 74% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 13.8 · ≥9: 89% · ≥11: 76% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%",
-  "- tiros_visitante: media 14.2 · ≥10: 84% · ≥12: 69% · ≥14: 53% · ≥16: 36% · ≥18: 23% · ≥20: 13%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 34% · ≥7: 21%",
-  "- tiros_puerta_visitante: media 5.0 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
-  "- corners_local: media 5.2 · ≥3: 85% · ≥4: 72% · ≥5: 56% · ≥6: 41% · ≥7: 28% · ≥8: 18%",
-  "- corners_visitante: media 5.8 · ≥3: 89% · ≥4: 78% · ≥5: 65% · ≥6: 50% · ≥7: 37% · ≥8: 25%",
-  "- corners_total: media 11.0 · ≥8: 81% · ≥9: 73% · ≥10: 63% · ≥11: 52% · ≥12: 42% · ≥13: 32%",
-  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_visitante: media 2.7 · ≥1: 93% · ≥2: 76% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
-  "- tarjetas_total: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%",
-  "- faltas_total: media 25.9 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 31% · ≥31: 20%",
-  "- posesion_local: media 44.0 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 29% · ≥54: 13% · ≥59: 4%",
-  "- ambos_marcan: 57%",
-  "- resultado: 1 31% · X 26% · 2 43%"
+  "- goles_local: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 41% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 13.0 · ≥9: 86% · ≥11: 71% · ≥13: 52% · ≥15: 34% · ≥17: 20% · ≥19: 10%",
+  "- tiros_visitante: media 13.9 · ≥9: 88% · ≥11: 75% · ≥13: 59% · ≥15: 42% · ≥17: 27% · ≥19: 16%",
+  "- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 63% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
+  "- tiros_puerta_visitante: media 5.1 · ≥3: 87% · ≥4: 74% · ≥5: 57% · ≥6: 40% · ≥7: 26% · ≥8: 15%",
+  "- corners_local: media 5.2 · ≥3: 86% · ≥4: 73% · ≥5: 57% · ≥6: 42% · ≥7: 29% · ≥8: 18%",
+  "- corners_visitante: media 5.6 · ≥3: 88% · ≥4: 77% · ≥5: 62% · ≥6: 48% · ≥7: 34% · ≥8: 23%",
+  "- corners_total: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 51% · ≥12: 41% · ≥13: 31%",
+  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- tarjetas_total: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%",
+  "- faltas_total: media 25.7 · ≥21: 82% · ≥23: 71% · ≥25: 57% · ≥27: 42% · ≥29: 29% · ≥31: 19%",
+  "- posesion_local: media 44.4 · ≥34: 91% · ≥39: 76% · ≥44: 54% · ≥49: 31% · ≥54: 14% · ≥59: 4%",
+  "- ambos_marcan: 55%",
+  "- resultado: 1 30% · X 28% · 2 41%"
  ],
  "sanciones": {
   "Deportivo": {
@@ -1086,14 +1074,15 @@
    ]
   },
   "Athletic Club": {
-   "sancionados": [],
-   "apercibidos": [
+   "sancionados": [
     {
      "jugador": "Beñat Gerenabarrena",
-     "amarillas": 4,
-     "titularidades": 0.8
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.8,
+     "pos": "LM"
     }
-   ]
+   ],
+   "apercibidos": []
   }
  },
  "cara_a_cara": [
@@ -1107,37 +1096,44 @@
  "noticias": {
   "Deportivo": [
    {
-    "fecha": "2026-12-09",
-    "titular": "Sin refuerzos desde la enfermería en el Depor",
+    "fecha": "2026-12-13",
+    "titular": "El recuerdo de Terzic con el Deportivo de cuando tenía 12 años",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Depor cambia de dueños el día de su 120 aniversario",
+    "fecha": "2026-12-13",
+    "titular": "Pepe Mel se comerá el turrón... en su casa",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "Scaloni: “El Depor es mágico, sería un sueño volver el día de mañana”",
+    "fecha": "2026-12-13",
+    "titular": "Andrew Hughes, el estratega que amenaza al Depor de los bajitos",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "La familia Escotet acuerda con Abanca la compra del Deportivo",
+    "fecha": "2026-12-12",
+    "titular": "Deportivo-Athletic | El saludo que quedaba pendiente: previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "La familia Escotet compra el Deportivo",
+    "fecha": "2026-12-12",
+    "titular": "El Deportivo afronta \"un partido vital\" contra el Athletic",
     "señales": []
    },
    {
-    "fecha": "2026-12-08",
-    "titular": "Escotet comprará las acciones de Abanca para ser dueño del Depor",
+    "fecha": "2026-12-12",
+    "titular": "La factura física aprieta a Yuri",
     "señales": []
    }
   ],
   "Athletic Club": [
+   {
+    "fecha": "2026-12-13",
+    "titular": "Yuri, Vivian y Maroan están de vuelta en el Athletic",
+    "señales": [
+     "regreso"
+    ]
+   },
    {
     "fecha": "2026-12-09",
     "titular": "Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic",
@@ -1153,25 +1149,18 @@
     ]
    },
    {
-    "fecha": "2026-12-06",
-    "titular": "Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un '9'",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión",
+    "fecha": "2026-12-13",
+    "titular": "Prueba de altura para el Athletic en Riazor",
     "señales": []
    },
    {
-    "fecha": "2026-12-10",
-    "titular": "Una fotografía para la historia del Athletic",
+    "fecha": "2026-12-12",
+    "titular": "Deportivo-Athletic | El saludo que quedaba pendiente: previa, análisis, pronóstico y predicción",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Terzic: \"La intensidad ha sido clave\"",
+    "fecha": "2026-12-12",
+    "titular": "El Athletic recupera efectivos para la visita a Riazor",
     "señales": []
    }
   ]
@@ -1186,9 +1175,68 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (bajo)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 72 % (bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/18,0, empatando 9,6/13,2, perdiendo 15,1/14,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Athletic Club\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 20,5 (muy alto); tiros por partido 15,3 (alto); xG por partido 1,71 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 69 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 10,9 (bajo); xG que concede 1,02 (muy bajo); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 79 % (alto); fueras de juego que provoca (línea alta) 3,2 (muy alto)\n- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)\n- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,39 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,6/13,1, empatando 15,5/9,3, perdiendo 14,5/8,8\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,5, encajados +6,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería forzar más córners de lo normal: unos 5,6, cuando lo habitual para el visitante es 4,3. Saca 6,2 por partido y el Dépor concede 5,8. (fuerza 0,61)\n- [Defensa organizada] El Athletic presiona arriba: el 79 % de sus faltas las hace en campo rival. El Dépor acierta el 83 % de sus pases. (fuerza 0,57)\n### Guion\n- Arranque: posesión esperada de Deportivo ~44 %; tiros esperados Deportivo 13,3 · Athletic Club 14,3.\n- Marca primero el Dépor (43 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (46 %). Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde: un 21 % más de peligro.\n- Marca primero el Athletic (51 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde: un 18 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar: en el 26 % de las simulaciones no llega hasta la segunda parte.\n- Qué vigilar: Córners del Athletic: 2 o más al descanso; Faltas del Athletic en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 43 % | tiros_balon_parado_local: media 1,8 · ≥1: 81 % · ≥2: 52 % · ≥3: 28 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 13,3 · ≥11: 69 % · ≥13: 53 % · ≥15: 37 % | xg_local: 1,20\n- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 37 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,6 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_visitante: media 14,3 · ≥12: 68 % · ≥14: 52 % · ≥16: 38 % | xg_visitante: 1,55\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (medio)\n- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 72 % (bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,1 (muy bajo)\n- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/18,0, empatando 9,6/13,2, perdiendo 15,1/14,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +3,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Athletic Club\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 12 % (medio); centros por partido 21,0 (muy alto); tiros por partido 14,8 (alto); xG por partido 1,69 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 69 % (muy alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 31 % (muy bajo)\n- **Defensa organizada**: tiros que concede 11,3 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,2 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 3,4 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,7 (muy alto); xG a balón parado 0,40 (muy alto); tiros a balón parado que concede 1,6 (medio); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/14,3, empatando 15,5/9,1, perdiendo 15,0/9,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −3,8, encajados +3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Athletic presiona arriba: el 78 % de sus faltas las hace en campo rival. El Dépor acierta el 83 % de sus pases. (fuerza 0,57)\n### Guion\n- Arranque: posesión esperada de Deportivo ~45 %; tiros esperados Deportivo 12,7 · Athletic Club 14,2.\n- Marca primero el Dépor (43 %): Tendría mucho ganado (el Dépor gana 6 de cada 10 veces), pero el Athletic empata o remonta en el 44 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Athletic aprieta cuando pierde y genera un 22 % más de peligro.\n- Marca primero el Athletic (50 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Dépor empata o remonta en el 34 % de los casos. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Athletic en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,5 · ≥1: 88 % · ≥2: 66 % · ≥3: 44 % | tiros_balon_parado_local: media 1,9 · ≥1: 82 % · ≥2: 54 % · ≥3: 29 % | tiros_contraataque_local: media 0,4 · ≥1: 33 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 12,7 · ≥10: 73 % · ≥12: 56 % · ≥14: 40 % | xg_local: 1,23\n- Athletic Club: tiros_cabeza_visitante: media 2,2 · ≥1: 84 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 82 % · ≥2: 54 % · ≥3: 29 % | tiros_contraataque_visitante: media 0,4 · ≥1: 34 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,5 · ≥3: 86 % · ≥5: 60 % · ≥7: 33 % | tiros_visitante: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 % | xg_visitante: 1,54\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
-  "oficial": {},
+  "oficial": {
+   "Deportivo": {
+    "once": [
+     "Leo Román",
+     "José María Giménez",
+     "Giacomo Quagliata",
+     "Miguel Loureiro",
+     "Adrià Altimira",
+     "Lorenzo Amatucci",
+     "Marc Casadó",
+     "Mario Soriano Carreno",
+     "David Mella",
+     "Bil Nsongo",
+     "Pierre-Emerick Aubameyang"
+    ],
+    "banquillo": [
+     "Angeliño",
+     "Lucas Noubi",
+     "Riki Rodríguez",
+     "Luismi Cruz",
+     "Jonathan Asp Jensen",
+     "Arnau Comas",
+     "Álvaro Fernández",
+     "Ximo Navarro",
+     "Adama Traoré",
+     "Diego Villares",
+     "Yeremay Hernández",
+     "Zakaria Eddahchouri"
+    ]
+   },
+   "Athletic Club": {
+    "once": [
+     "Unai Simón",
+     "Aitor Paredes",
+     "Yuri Berchiche",
+     "Jesús Areso",
+     "Aymeric Laporte",
+     "Iñigo Ruiz de Galarreta",
+     "Nico Williams",
+     "Álex Berenguer",
+     "Oihan Sancet",
+     "Beñat Prados",
+     "Iñaki Williams"
+    ],
+    "banquillo": [
+     "Peio Canales",
+     "Johaneko Louis Jean",
+     "Dani Vivian",
+     "Alejandro Rego",
+     "Hugo Rincón",
+     "Álex Padilla",
+     "Robert Navarro",
+     "Álvaro Djaló",
+     "Yeray",
+     "Maroan Sannadi",
+     "Mikel Jauregizar",
+     "Nico Serrano"
+    ]
+   }
+  },
   "registradas": {
    "Deportivo": [
     {
@@ -1198,7 +1246,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
-     "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre"
+     "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre",
+     "hasta": "2026-12-31"
     }
    ],
    "Athletic Club": [
@@ -1209,7 +1258,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-07",
      "fuente": "https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro",
-     "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada"
+     "motivo": "Rotura del ligamento cruzado anterior de la rodilla izquierda; fuera toda la temporada",
+     "hasta": "2027-06-30"
     },
     {
      "equipo": "Athletic Club",
@@ -1218,7 +1268,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-07",
      "fuente": "https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html",
-     "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas"
+     "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas",
+     "hasta": "2026-12-18"
     },
     {
      "equipo": "Athletic Club",
@@ -1243,60 +1294,102 @@
   "prensa": {
    "Deportivo": [
     {
-     "fecha": "2026-12-09T12:29",
+     "fecha": "2026-12-13T06:10",
+     "medio": "Marca",
+     "titular": "Pepe Mel se comerá el turrón... en su casa",
+     "enlace": "https://www.marca.com/futbol/2026/12/13/pepe-mel-comera-turron-casa.html"
+    },
+    {
+     "fecha": "2026-12-13T00:27",
      "medio": "AS",
-     "titular": "Sin refuerzos desde la enfermería en el Depor",
-     "enlace": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/"
+     "titular": "Andrew Hughes, el estratega que amenaza al Depor de los bajitos",
+     "enlace": "https://as.com/futbol/primera/andrew-hughes-el-estratega-que-amenaza-al-depor-de-los-bajitos-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-12T15:03",
+     "medio": "AS",
+     "titular": "Las polémicas de la jornada 16 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas",
+     "enlace": "https://as.com/futbol/primera/las-polemicas-de-la-jornada-16-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-12T13:29",
+     "medio": "AS",
+     "titular": "La segunda ola de Aubameyang",
+     "enlace": "https://as.com/futbol/primera/la-segunda-ola-de-aubameyang-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-11T23:31",
+     "medio": "AS",
+     "titular": "La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports",
+     "enlace": "https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-11T14:25",
+     "medio": "AS",
+     "titular": "Vivian y Sannadi están de vuelta",
+     "enlace": "https://as.com/futbol/vivian-y-sannadi-estan-de-vuelta-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-11T13:05",
+     "medio": "AS",
+     "titular": "Loureiro: “Por sensaciones y puntuación será un partido vital”",
+     "enlace": "https://as.com/futbol/primera/loureiro-por-sensaciones-y-puntuacion-sera-un-partido-vital-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-10T09:24",
+     "medio": "AS",
+     "titular": "El Castellón tantea a Urri, uno de los pilares del Sabadell",
+     "enlace": "https://as.com/futbol/segunda/el-castellon-tantea-a-urri-uno-de-los-pilares-del-sabadell-f202612-n/"
     }
    ],
    "Athletic Club": [
     {
-     "fecha": "2026-12-10T07:00",
+     "fecha": "2026-12-13T12:55",
      "medio": "Mundo Deportivo",
-     "titular": "Sancet saca su mejor repertorio",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261210/1004261069/sancet-saca-mejor-repertorio.html"
+     "titular": "2-0: El Bilbao Athletic suma y sigue con su cuarta victoria consecutiva",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262462/cronica.html"
     },
     {
-     "fecha": "2026-12-10T06:00",
+     "fecha": "2026-12-13T09:00",
      "medio": "Mundo Deportivo",
-     "titular": "Una fotografía para la historia del Athletic",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261210/1004261261/fotografia-historia-athletic.html"
+     "titular": "Canales ya sabe marcar en Riazor",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262295/canales-marcar-riazor.html"
     },
     {
-     "fecha": "2026-12-09T22:55",
+     "fecha": "2026-12-13T08:00",
      "medio": "Mundo Deportivo",
-     "titular": "Terzic tendrá una baja muy importante para visitar Riazor",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004261067/terzic-tendra-baja-importante-visitar-riazor.html"
+     "titular": "El Bilbao Athletic quiere más ante el colista",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262313/bilbao-athletic-quiere-colista.html"
     },
     {
-     "fecha": "2026-12-09T20:36",
+     "fecha": "2026-12-13T06:30",
+     "medio": "Mundo Deportivo",
+     "titular": "Yuri, Vivian y Maroan están de vuelta en el Athletic",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262404/yuri-vivian-maroan-vuelta-athletic.html"
+    },
+    {
+     "fecha": "2026-12-13T05:55",
+     "medio": "Mundo Deportivo",
+     "titular": "Con los pies en el suelo",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262405/pies-suelo.html"
+    },
+    {
+     "fecha": "2026-12-13T00:27",
      "medio": "AS",
-     "titular": "Aprobados y suspensos del Athletic: con Sancet siempre hay partido",
-     "enlace": "https://as.com/futbol/aprobados-y-suspensos-del-athletic-con-sancet-siempre-hay-partido-f202612-n/"
+     "titular": "Andrew Hughes, el estratega que amenaza al Depor de los bajitos",
+     "enlace": "https://as.com/futbol/primera/andrew-hughes-el-estratega-que-amenaza-al-depor-de-los-bajitos-f202612-n/"
     },
     {
-     "fecha": "2026-12-09T18:43",
+     "fecha": "2026-12-12T23:34",
      "medio": "Mundo Deportivo",
-     "titular": "Terzic explica la suplencia de Nico Williams",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004261063/terzic-explica-suplencia-nico-williams.html"
+     "titular": "Portada MD Bizkaia-Araba de hoy domingo",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262409/portada-md-bizkaia-araba-hoy-domingo.html"
     },
     {
-     "fecha": "2026-12-09T11:16",
-     "medio": "Relevo",
-     "titular": "Vallecas vacío y 66 minutos por jugar: el Rayo-Athletic vuelve dos meses después",
-     "enlace": "https://www.relevo.com/futbol/vallecas-vacio-y-66-minutos-por-jugar-el-rayo-athletic-vuelve-dos-meses-despues.html"
-    },
-    {
-     "fecha": "2026-12-09T09:18",
+     "fecha": "2026-12-12T17:38",
      "medio": "Mundo Deportivo",
-     "titular": "Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic",
-     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261209/1004260491/yuri-causa-baja-athletic-visitar-rayo-regresa-galarreta.html"
-    },
-    {
-     "fecha": "2026-12-09T09:16",
-     "medio": "AS",
-     "titular": "Sin Yuri Berchiche al vacío de Vallecas",
-     "enlace": "https://as.com/futbol/sin-yuri-berchiche-al-vacio-de-vallecas-f202612-n/"
+     "titular": "El Athletic recupera efectivos para la visita a Riazor",
+     "enlace": "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261212/1004262268/athletic-recupera-efectivos-visita-riazor.html"
     }
    ]
   }

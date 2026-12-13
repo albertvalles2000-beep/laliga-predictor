@@ -15,19 +15,6 @@
  },
  "rows": [
   {
-   "home": "Atlético de Madrid",
-   "away": "Valencia",
-   "mid": "2026-27_AtléticodeMadrid_Valencia",
-   "sid": "p-2026-27-atleticodemadrid-valencia",
-   "ko": "2026-12-13 14:00:00+01:00",
-   "score": null,
-   "p": [
-    0.6702474979722985,
-    0.20429804099610835,
-    0.12545446103159305
-   ]
-  },
-  {
    "home": "Deportivo",
    "away": "Athletic Club",
    "mid": "2026-27_Deportivo_AthleticClub",
@@ -78,6 +65,15 @@
     0.2970974509905598,
     0.3493178426806956
    ]
+  },
+  {
+   "home": "Atlético de Madrid",
+   "away": "Valencia",
+   "mid": "2026-27_AtléticodeMadrid_Valencia",
+   "sid": "p-2026-27-atleticodemadrid-valencia-final",
+   "ko": "2026-12-13 14:00:00+01:00",
+   "score": null,
+   "p": null
   },
   {
    "home": "Real Betis",
@@ -378,9 +374,9 @@
    "ko": "2026-12-20 16:15:00+01:00",
    "score": null,
    "p": [
-    0.21479719221265214,
-    0.2703156684860418,
-    0.5148871393013059
+    0.23765852057920525,
+    0.2841242931353095,
+    0.47821718628548515
    ],
    "otra": 17
   },
@@ -1965,7 +1961,7 @@
    "pid": "367946"
   }
  ],
- "updated": "2026-12-13T13:33:34.772317+01:00",
+ "updated": "2026-12-13T15:31:43.392567+01:00",
  "datos": [
   {
    "t": "Barcelona",

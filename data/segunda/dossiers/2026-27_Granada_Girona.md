@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 39% / 26% / 35% · solo modelo (sin cuotas): 37% / 27% / 35%
-- +2,5: 49% · ambos marcan: 56%
-- Córners esperados [5.070662840856514, 4.552841653314041] · tarjetas [2.989500665927789, 2.8078621050238994] · faltas totales 28.34891217583502 · tiros [14.638949256616952, 12.535305200951166]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 35% / 27% / 38% · solo modelo (sin cuotas): 37% / 28% / 35%
+- +2,5: 46% · ambos marcan: 54%
+- Córners esperados [5.050333419040784, 4.80845627405987] · tarjetas [2.9051194632124115, 2.791164124334686] · faltas totales 28.974295361297976 · tiros [13.948416056170942, 12.302797721642566]
+- Cuotas 1X2 [2.74, 3.16, 2.41] · +2,5 2.0 · movimiento: {'desde': '2026-12-11T16:43', 'hasta': '2026-12-13T14:32', 'cuota_local': [np.float64(2.74), np.float64(2.74)], 'cuota_empate': [np.float64(3.16), np.float64(3.16)], 'cuota_visitante': [np.float64(2.41), np.float64(2.41)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Granada: 15/11 vs Las Palmas 1-0 G | 21/11 en Sabadell 1-1 E | 29/11 vs Ceuta 3-1 G | 06/12 en Sporting Gijón 0-0 E | 09/12 vs Tenerife 0-2 P
@@ -14,11 +14,11 @@
 - Goles a favor/contra (10): [1.5, 1.6] / [0.7, 0.9] · tiros a puerta [3.6, 4.0] · xG 5 [1.3339999999999999, 1.29] / contra [1.046, 1.386] · eficacia [0.4166666666666667, 0.4]
 
 ## Qué se juegan
-- {"Granada": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 2.0, "puntos_sobre_descenso": 15.0, "jornadas_restantes": 25.0}, "Girona": {"puntos_sobre_ascenso_directo": -8.0, "puntos_sobre_playoff": 1.0, "puntos_sobre_descenso": 14.0, "jornadas_restantes": 25.0}}
+- {"Granada": {"puntos_sobre_ascenso_directo": -8.0, "puntos_sobre_playoff": 2.0, "puntos_sobre_descenso": 15.0, "jornadas_restantes": 25.0}, "Girona": {"puntos_sobre_ascenso_directo": -9.0, "puntos_sobre_playoff": 1.0, "puntos_sobre_descenso": 14.0, "jornadas_restantes": 25.0}}
 ## Calendario y viaje
 - {"Granada": {"dias_descanso": 3.8020833333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 835.9215573099066}, "Girona": {"dias_descanso": 6.802083333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 267.4827213965663}} · viaje visitante 766.4039650041685 km
 ## Clima
-- {'temperatura': 15.5, 'lluvia_mm': 0.0, 'viento_kmh': 4.8}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Granada: posesión 51 % (49 %) · pases 412 · precisión 82 % · centros sin dato · juego directo sin dato · entradas 16,8 · despejes 25,4 · faltas 14,8 · concede: tiros 13,4, córners 6,0, centros sin dato
@@ -38,23 +38,29 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,9 · Girona 12,5.
-- Marca primero el Granada (51 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 38 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde: un 20 % más de peligro.
-- Marca primero el Girona (43 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 41 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
-- Sin goles (6 %): El primer gol puede tardar: en el 25 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Granada ~52 %; tiros esperados Granada 14,5 · Girona 12,4.
+- Marca primero el Granada (48 %): Tendría mucho ganado (el Granada gana 6 de cada 10 veces), pero el Girona empata o remonta en el 40 % de los casos. Por delante, el Granada suele echarse atrás y genera un 33 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero el Girona (45 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Granada empata o remonta en el 36 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
+- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %
-- Girona: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,5 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %
+- Granada: corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 14,5 · ≥12: 69 % · ≥14: 54 % · ≥16: 39 %
+- Girona: corners_visitante: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Granada': '4-3-3', 'Girona': '4-4-2'}
-- Granada: Alberto Flores (G), Jorge Pascual Medina (CF-R), Rubén Alcaraz (CM-R), Gerard Gumbau (LM), Sergio López (RB), Sergio Rodelas (RF), Pedro Alemañ (RM), Dylan Rodríguez Vellisca (CM-L), José Arnaiz (LM), Mario Jiménez Gambin (RM), Benedikt Gimber (CD-R)
-- Girona: Paulo Gazzaniga (G), Fran Beltrán (RM), Mateu Morey (RB), David López (CD-R), Vladyslav Vanat (F), Álex Moreno (LB), Unai Hernandez (AM-L), Izan González (LM), Alejandro Francés (CD-L), Carles Pérez (RM), Yáser Asprilla (AM-R)
+## Once (once confirmado (ESPN)) · formación habitual {'Granada': '4-3-3', 'Girona': '4-4-2'}
+- Granada: Alberto Flores (G), Manu Lama (CD-L), Juanjo (CD-R), Sergio López (RB), Baila Diallo (LB), Rubén Alcaraz (CM-R), Pedro Alemañ (RM), Gerard Gumbau (LM), Sergio Rodelas (RF), Kader Bamba (LF), Jorge Pascual Medina (CF-R)
+- Girona: Paulo Gazzaniga (G), Mateu Morey (RB), Alejandro Francés (CD-L), Álex Moreno (LB), David López (CD-R), Yáser Asprilla (AM-R), Izan González (LM), Unai Hernandez (AM-L), Fran Beltrán (RM), Vladyslav Vanat (F), Carles Pérez (RM)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Granada · once: Alberto Flores, Manu Lama, Juanjo, Sergio López, Baila Diallo, Rubén Alcaraz, Pedro Alemañ, Gerard Gumbau, Sergio Rodelas, Kader Bamba, Jorge Pascual Medina
+  banquillo: José Arnaiz, Chinaza Marvellous Onouha Okonyia, Benedikt Gimber, Raúl Lizoain, Pablo Jimenez Valverde, Manuel Maza Barranco, Mario Jiménez Gambin, Diego Hormigo, Alejandro Marqués, Dylan Rodríguez Vellisca, Bourama Dembelé
+- Girona · once: Paulo Gazzaniga, Mateu Morey, Alejandro Francés, Álex Moreno, David López, Yáser Asprilla, Izan González, Unai Hernandez, Fran Beltrán, Vladyslav Vanat, Carles Pérez
+  banquillo: Abdul Mumin, Javier Boñar, Lancinet Kourouma, Portu, Vladyslav Krapyvtsov, Abel Ruiz, Javier Sarasa, Sergi Puig, Bryan Gil, Cristhian Stuani, Ivan Ruiz Morante, Guillem Badía Gutiérrez
 - Bajas registradas de Granada: ninguna
+  · prensa 2026-12-12T12:54 AS: Quique Álvarez: “Todo está muy caro; si los de arriba no bajan el ritmo será difícil alcanzarlos” — https://as.com/futbol/segunda/quique-alvarez-todo-esta-muy-caro-si-los-de-arriba-no-bajan-el-ritmo-sera-dificil-alcanzarlos-f202612-n/
   · prensa 2026-12-09T22:44 AS: Pacheta: “Estoy dolido, me duelen muchas cosas de las que se oyen” — https://as.com/futbol/segunda/pacheta-estoy-dolido-me-duelen-muchas-cosas-de-las-que-se-oyen-f202612-n/
 - Bajas registradas de Girona: Donny van de Beek (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Mauro Furtado (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html), Jastin García (https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html)
+  · prensa 2026-12-12T12:54 AS: Quique Álvarez: “Todo está muy caro; si los de arriba no bajan el ritmo será difícil alcanzarlos” — https://as.com/futbol/segunda/quique-alvarez-todo-esta-muy-caro-si-los-de-arriba-no-bajan-el-ritmo-sera-dificil-alcanzarlos-f202612-n/
   · prensa 2026-12-10T09:41 AS: La cruz de Van de Beek — https://as.com/futbol/segunda/la-cruz-de-van-de-beek-f202612-n/
   · prensa 2026-12-10T06:00 Mundo Deportivo: Van de Beek vuelve a lesionarse y frena en seco su protagonismo — https://www.mundodeportivo.com/futbol/girona-fc/20261210/1004260841/beek-busca-oportunidad-fija.html
   · prensa 2026-12-09T15:48 Marca: Van de Beek estará de baja entre cuatro y seis semanas — https://www.marca.com/futbol/girona/2026/12/09/beek-estara-baja-cuatro-seis-semanas.html
@@ -66,51 +72,51 @@
 - Girona · sancionados: ninguno · apercibidos: ninguno relevante
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Girona por banda L: Unai Hernandez 2.2 rec, Izan González 2.1 rec  VS  Sergio López 0.7 com / 0.21 am, Pedro Alemañ 1.1 com / 0.16 am, Mario Jiménez Gambin 1.9 com / 0.38 am (riesgo tarjeta 3.237)
-- Atacan Granada por banda R: Sergio Rodelas 1.3 rec, Pedro Alemañ 1.7 rec, Mario Jiménez Gambin 1.3 rec  VS  Álex Moreno 1.0 com / 0.29 am, Izan González 1.5 com / 0.36 am (riesgo tarjeta 2.763)
-- Atacan Granada por banda L: Gerard Gumbau 0.8 rec, José Arnaiz 1.8 rec  VS  Fran Beltrán 0.6 com / 0.22 am, Mateu Morey 1.4 com / 0.33 am, Carles Pérez 1.9 com / 0.20 am (riesgo tarjeta 1.9)
-- Atacan Girona por banda R: Fran Beltrán 1.2 rec, Carles Pérez 1.7 rec, Yáser Asprilla 1.6 rec  VS  Gerard Gumbau 1.8 com / 0.24 am, José Arnaiz 0.8 com / 0.14 am (riesgo tarjeta 1.719)
+- Atacan Granada por banda L: Gerard Gumbau 0.8 rec, Kader Bamba 2.2 rec  VS  Mateu Morey 1.4 com / 0.33 am, Fran Beltrán 0.6 com / 0.22 am, Carles Pérez 1.9 com / 0.20 am (riesgo tarjeta 2.226)
+- Atacan Girona por banda R: Yáser Asprilla 1.6 rec, Fran Beltrán 1.2 rec, Carles Pérez 1.7 rec  VS  Baila Diallo 1.0 com / 0.19 am, Gerard Gumbau 1.8 com / 0.24 am (riesgo tarjeta 1.954)
+- Atacan Granada por banda R: Pedro Alemañ 1.7 rec, Sergio Rodelas 1.3 rec  VS  Álex Moreno 1.0 com / 0.29 am, Izan González 1.5 com / 0.36 am (riesgo tarjeta 1.945)
+- Atacan Girona por banda L: Izan González 2.1 rec, Unai Hernandez 2.2 rec  VS  Sergio López 0.7 com / 0.21 am, Pedro Alemañ 1.1 com / 0.16 am (riesgo tarjeta 1.602)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Granada · amenaza: Jorge Pascual Medina (2.9 tiros/90, 0.34 goles/90), José Arnaiz (2.2 tiros/90, 0.27 goles/90), Sergio Rodelas (2.2 tiros/90, 0.12 goles/90) · provocan faltas: Jorge Pascual Medina (2.2 faltas recibidas/90), José Arnaiz (1.8 faltas recibidas/90) · tarjetas: Dylan Rodríguez Vellisca (0.45 amarillas/90), Rubén Alcaraz (0.38 amarillas/90), Mario Jiménez Gambin (0.38 amarillas/90)
+- Granada · amenaza: Jorge Pascual Medina (2.9 tiros/90, 0.34 goles/90), Sergio Rodelas (2.2 tiros/90, 0.12 goles/90), Kader Bamba (1.6 tiros/90, 0.16 goles/90) · provocan faltas: Kader Bamba (2.2 faltas recibidas/90), Jorge Pascual Medina (2.2 faltas recibidas/90) · tarjetas: Rubén Alcaraz (0.38 amarillas/90), Juanjo (0.28 amarillas/90), Sergio Rodelas (0.26 amarillas/90)
 - Girona · amenaza: Yáser Asprilla (2.8 tiros/90, 0.45 goles/90), Vladyslav Vanat (2.3 tiros/90, 0.57 goles/90), Unai Hernandez (2.6 tiros/90, 0.33 goles/90) · provocan faltas: Unai Hernandez (2.2 faltas recibidas/90), Izan González (2.1 faltas recibidas/90) · tarjetas: Izan González (0.36 amarillas/90), Mateu Morey (0.33 amarillas/90), Álex Moreno (0.29 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 14.6 · ≥10: 88% · ≥12: 75% · ≥14: 58% · ≥16: 40% · ≥18: 25% · ≥20: 14%
-- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 38% · ≥16: 23% · ≥18: 12%
-- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%
-- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%
-- corners_local: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 40% · ≥7: 26% · ≥8: 16%
-- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 81% · ≥4: 64% · ≥5: 47% · ≥6: 31% · ≥7: 19%
-- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 37% · ≥12: 27%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%
-- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%
-- faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%
-- posesion_local: media 51.4 · ≥41: 92% · ≥46: 78% · ≥51: 55% · ≥56: 30% · ≥61: 12% · ≥66: 3%
-- ambos_marcan: 56%
-- resultado: 1 39% · X 26% · 2 35%
+- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- tiros_local: media 13.9 · ≥9: 91% · ≥11: 78% · ≥13: 61% · ≥15: 42% · ≥17: 26% · ≥19: 15%
+- tiros_visitante: media 12.3 · ≥8: 88% · ≥10: 74% · ≥12: 55% · ≥14: 36% · ≥16: 21% · ≥18: 11%
+- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 21%
+- tiros_puerta_visitante: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 20%
+- corners_local: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 26% · ≥8: 15%
+- corners_visitante: media 4.8 · ≥2: 94% · ≥3: 83% · ≥4: 68% · ≥5: 51% · ≥6: 35% · ≥7: 23%
+- corners_total: media 9.9 · ≥7: 84% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 30%
+- tarjetas_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%
+- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 50% · ≥7: 35% · ≥8: 22%
+- faltas_total: media 29.0 · ≥24: 85% · ≥26: 73% · ≥28: 60% · ≥30: 45% · ≥32: 31% · ≥34: 20%
+- posesion_local: media 50.7 · ≥40: 93% · ≥45: 79% · ≥50: 56% · ≥55: 31% · ≥60: 12% · ≥65: 4%
+- ambos_marcan: 54%
+- resultado: 1 35% · X 27% · 2 38%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Granada 2026-12-13 [] Girona y Granada examinan sus aspiraciones en un duelo entre rivales directos
+- Granada 2026-12-13 [] Granada y Girona, dos mundos distintos
+- Granada 2026-12-11 [] El Granada se encasquilla en ataque
 - Granada 2026-12-09 [] 0-2: El Tenerife rompe la racha positiva del Granada
 - Granada 2026-12-09 [] El Tenerife rompe la racha positiva del Granada
-- Granada 2026-12-09 [] Aprobados y suspensos del Granada: el Tenerife neutraliza la Pachetamicina
-- Granada 2026-12-09 [] La Segunda se pone hoy al día con el liderato en juego y el recuerdo a Demi
-- Granada 2026-12-08 [] “Pacheta ha encajado en la filosofía del Granada”
+- Girona 2026-12-13 [] Girona y Granada examinan sus aspiraciones en un duelo entre rivales directos
+- Girona 2026-12-13 [] Granada y Girona, dos mundos distintos
+- Girona 2026-12-11 [] El Girona viraliza el gol
 - Girona 2026-12-09 [] Van de Beek estará de baja entre cuatro y seis semanas
 - Girona 2026-12-09 [] Un Girona de doble cara
-- Girona 2026-12-07 [] Holmes Jr. y Mayans: los dos niños del Reus que hoy son el cerrojo de España
-- Girona 2026-12-06 [] El Girona vence al Valladolid en un partido sólido
-- Girona 2026-12-06 [] 2-0: El Girona vence al Valladolid en un partido sólido
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

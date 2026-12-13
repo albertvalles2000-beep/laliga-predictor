@@ -1,6 +1,16 @@
 {
- "hecho": "2026-12-13T13:21:44.723771+01:00",
+ "hecho": "2026-12-13T15:37:38.011721+01:00",
  "resultados": [
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Sin resultado cargado: Atlético de Madrid-Valencia"
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Sin resultado cargado: Eibar-Sporting Gijón"
+  },
   {
    "nivel": "ok",
    "donde": "Primera",
@@ -14,27 +24,22 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 15 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 14 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 18 partidos (última predicción)."
-  },
-  {
-   "nivel": "aviso",
-   "donde": "Noticias de Segunda",
-   "texto": "Datos de hace 14 h (límite 12 h)."
+   "texto": "Probabilidades coherentes en 16 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 34 bajas registradas tienen su fuente."
+   "texto": "Las 33 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 15 bajas registradas tienen su fuente."
+   "texto": "Las 17 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -58,18 +63,18 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Atlético de Madrid - Valencia",
+   "donde": "Primera · Deportivo - Athletic Club",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
-   "donde": "Segunda · Eibar - Sporting Gijón",
+   "donde": "Segunda · Granada - Girona",
    "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "6 turnos programados en las próximas 72 horas."
+   "texto": "5 turnos programados en las próximas 72 horas."
   }
  ]
 }
