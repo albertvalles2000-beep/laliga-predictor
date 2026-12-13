@@ -197,6 +197,8 @@ CSS_PILDORA = """
   .pil-sp { display: block; height: calc(78px + env(safe-area-inset-bottom, 0px)); }
   /* el botón «volver arriba» va encima de la píldora, no debajo (13/12/2026) */
   .lab-top { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  /* las cinco pestañas ya van en la píldora: arriba no se repiten; Interno, que no está en ella, se queda (13/12/2026) */
+  .ab-sub .tabs a:not(.tab-int) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pil, .pil a { transition: none; } }
 """
