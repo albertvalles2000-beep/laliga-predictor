@@ -2425,6 +2425,124 @@
     "https://as.com/futbol/segunda/las-palmas-celta-fortuna-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-n/"
    ],
    "registrado": "2026-12-12T22:35:27+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "marcador": "2-2",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Valencia marcó dos goles con cuatro remates (29 y 44, este tras una jugada a balón parado) y el Atlético hizo los suyos en propia puerta de Copete (18) y de falta directa de Grimaldo (34). En la segunda parte el Atlético remató nueve veces y solo una fue entre palos; el Valencia no tiró. Roja a Hugo Duro en el 87.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882776"
+   ],
+   "registrado": "2026-12-13T17:30:25+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "marcador": "2-2",
+   "clave": "tesis|6",
+   "categoria": "lectura",
+   "causa": "Tres córners del Atlético frente a unos 7,5 esperados: con poco remate y casi nada desde la banda, apenas forzó saques de esquina.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882776"
+   ],
+   "registrado": "2026-12-13T17:30:28+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "marcador": "2-2",
+   "clave": "tesis|7",
+   "categoria": "azar",
+   "causa": "El Valencia marcó dos goles con solo cuatro remates en todo el partido, uno de ellos tras un balón parado en el 44.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882776"
+   ],
+   "registrado": "2026-12-13T17:30:30+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "marcador": "2-2",
+   "clave": "tesis|8",
+   "categoria": "azar",
+   "causa": "Dos tiros a puerta del Atlético: de sus nueve remates de la segunda parte, siete se fueron fuera y uno fue bloqueado; en la primera dio en la madera.",
+   "previsible": "en-parte",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882776"
+   ],
+   "registrado": "2026-12-13T17:30:31+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_AtléticodeMadrid_Valencia",
+   "partido": "Atlético de Madrid - Valencia",
+   "fecha": "2026-12-13",
+   "marcador": "2-2",
+   "clave": "tesis|5",
+   "categoria": "lectura",
+   "causa": "El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401882776"
+   ],
+   "registrado": "2026-12-13T17:30:39+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eibar_SportingGijón",
+   "partido": "Eibar - Sporting Gijón",
+   "fecha": "2026-12-13",
+   "marcador": "0-0",
+   "clave": "resultado",
+   "categoria": "azar",
+   "causa": "El Eibar remató 18 veces, ocho entre palos, y no marcó; el Sporting hizo 14 remates con dos a puerta. Partido cerrado a cero con dos expulsiones al final: Arbilla (Eibar) en el 75 y Ferrari (Sporting) en el 82.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401883091"
+   ],
+   "registrado": "2026-12-13T17:30:59+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eibar_SportingGijón",
+   "partido": "Eibar - Sporting Gijón",
+   "fecha": "2026-12-13",
+   "marcador": "0-0",
+   "clave": "tesis|6",
+   "categoria": "azar",
+   "causa": "El Eibar tuvo ocho tiros a puerta, más del doble de los tres que pedía la tesis, y ninguno acabó en gol.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.espn.com/soccer/match/_/gameId/401883091"
+   ],
+   "registrado": "2026-12-13T17:31:00+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_LasPalmas_CeltaB",
+   "partido": "Las Palmas - Celta B",
+   "fecha": "2026-12-12",
+   "marcador": "1-1",
+   "clave": "lectura|Tiros de Celta B ~10,7",
+   "categoria": "lectura",
+   "causa": "El Celta B remató 17 veces, frente a unas 11 esperadas: 13 con el 0-0, incluido el gol del 86, y cuatro más tras el empate del 90. Con el marcador igualado ya había superado lo previsto.",
+   "previsible": "si",
+   "fuentes": [],
+   "registrado": "2026-12-13T17:31:15+00:00"
   }
  ]
 }
