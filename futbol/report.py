@@ -7787,7 +7787,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
                 T_[col] = nuevo.where(nuevo.notna(), T_[col])
         res["target"] = T_
     from . import analyst
-    res["analyst"] = analyst.latest_pre_kickoff(matches)
+    res["analyst"] = {k: _doc_publico(v) for k, v in (analyst.latest_pre_kickoff(matches) or {}).items()}
     try:
         res["autopsy"] = analyst.autopsy(matches)
     except Exception:
@@ -8044,6 +8044,27 @@ POS_XY = {"G": (5, 50), "SW": (14, 50), "CD": (18, 50), "CD-L": (19, 64), "CD-R"
           "AM-R": (55, 22), "LF": (60, 74), "RF": (60, 26), "LW": (60, 84), "RW": (60, 16), "CF-L": (63, 60),
           "CF-R": (63, 40), "RCF": (63, 42), "LCF": (63, 58), "F": (66, 50), "ST": (66, 50)}
 
+
+
+def _texto_publico(t: str) -> str:
+    """Lo que se publica de una previa sellada no habla de simulaciones («menos IA en las frases», 12/12/2026): «en el
+    29 % de las simulaciones» se lee «en el 29 % de los casos». El texto sellado no se toca; solo cómo se enseña."""
+    import re as _re
+    if not isinstance(t, str) or "simulaci" not in t:
+        return t
+    t = _re.sub(r"\b([Dd]e cada \w+) simulaciones\b", r"\1 veces", t)
+    t = _re.sub(r"\b([Ll])as simulaciones\b", lambda m_: ("L" if m_.group(1) == "L" else "l") + "os casos", t)
+    return _re.sub(r"\bsimulaciones\b", "casos", t)
+
+
+def _doc_publico(d):
+    if not isinstance(d, dict):
+        return d
+    d = dict(d)
+    d["previa"] = _texto_publico(d.get("previa", ""))
+    if isinstance(d.get("tesis"), list):
+        d["tesis"] = [dict(x, texto=_texto_publico(x.get("texto", ""))) if isinstance(x, dict) else x for x in d["tesis"]]
+    return d
 
 def _re_bold(t: str) -> str:
     """**negrita** → <b> (sobre texto ya escapado); quita los asteriscos sueltos."""
