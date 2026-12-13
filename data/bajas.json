@@ -292,15 +292,6 @@
   },
   {
     "equipo": "Atlético de Madrid",
-    "jugador": "Julián Álvarez",
-    "pos": "DEL",
-    "importancia": "titular",
-    "desde": "2026-12-13",
-    "fuente": "https://as.com/futbol/julian-alvarez-duda-ante-el-valencia-f202612-n/",
-    "motivo": "Traumatismo en el pie"
-  },
-  {
-    "equipo": "Atlético de Madrid",
     "jugador": "Álex Baena",
     "pos": "MED",
     "importancia": "titular",
@@ -308,14 +299,5 @@
     "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261211/1004261897/confirma-lesion-baena-no-jugara-2027.html",
     "motivo": "Lesión muscular; no jugará hasta 2027",
     "hasta": "2026-12-31"
-  },
-  {
-    "equipo": "Atlético de Madrid",
-    "jugador": "Alexander Sørloth",
-    "pos": "DEL",
-    "importancia": "rotacion",
-    "desde": "2026-12-13",
-    "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261212/1004262312/atletico-confirma-cuatro-bajas-sensibles-medirse-valencia-regreso.html",
-    "motivo": "Fuera de la convocatoria"
   }
 ]
