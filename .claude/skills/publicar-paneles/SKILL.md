@@ -50,9 +50,8 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 **Un solo panel, con Interno dentro (decidido por el usuario el 7/12/2026).** Mientras no haya web, los paneles de
 Primera y Segunda llevan la pestaña Interno, «Partido completo» y los recuentos nuestros: `report` escribe un único
 `panel.html` por liga (`PANEL_UNICO = True` en `futbol/report.py`) y no hay versión interna aparte. El usuario sabe
-que lo ve quien tenga invitación a esos paneles. Los dos artifacts internos antiguos
-(https://claude.ai/artifact/Wf9QzbtJpaW9x8q9nif4Pw y https://claude.ai/artifact/2XknU2arkGBTh8iVDmFh5a) ya no se
-actualizan ni se publican; no se borran salvo que el usuario lo pida.
+que lo ve quien tenga invitación a esos paneles. Los dos artifacts internos antiguos (Interno Primera e
+Interno Segunda) se borraron el 13/12/2026 a petición del usuario; cuando se haga la web, lo interno irá en páginas nuevas.
 
 - Portada, Quiniela y Liga F siguen sin recuentos nuestros ni enlaces a Interno.
 - El día que se monte la web: `PANEL_UNICO = False`. Entonces lo que va entre `<!--INT-->` y `<!--/INT-->` sale del
