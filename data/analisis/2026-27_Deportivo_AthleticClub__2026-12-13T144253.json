@@ -1,0 +1,73 @@
+{
+  "previa": "## La lectura en tres frases\nEl Athletic tendrá algo más el balón, en torno al 55 %, y jugará en campo del Dépor con centros, córners y presión sobre su salida. El Dépor, con ocho días de descanso frente a los menos de cuatro del Athletic, esperará más atrás y buscará el área con centros y balón parado, con Aubameyang y Nsongo arriba. Quien marque primero tendrá mucho ganado, y el Athletic lo hará algo más a menudo.\n\n## La actualidad\nEl Dépor ganó 1-2 en Santander el sábado 5 y cortó tres jornadas de Liga sin ganar. Remontó el gol de Canales con un zurdazo lejano de Quagliata y un remate de Aubameyang, su séptimo gol en Liga. Tiene 18 puntos y llega con ocho días de descanso. Hidalgo sale con Leo Román; Altimira, Giménez, Loureiro y Quagliata atrás; Mella, Amatucci, Casadó y Soriano en el medio, y Nsongo junto a Aubameyang. Yeremay empieza en el banquillo. Bright Ede, que ha recaído de su lesión en el bíceps femoral, es baja.\n\nEl Athletic jugó el miércoles 9 en Vallecas los 66 minutos que faltaban del partido aplazado y ganó 0-5 al Rayo. Sancet marcó uno y dio otro, y dos de los goles llegaron a balón parado. Lleva tres partidos de Liga sin perder, con diez goles en ellos, y tiene 23 puntos, en la pelea por Europa. Riazor es su tercer partido en ocho días. Terzic sale con Unai Simón; Areso, Paredes, Laporte y Yuri atrás; Prados y Galarreta en el medio; Berenguer, Sancet y Nico Williams por detrás de Iñaki Williams. Gerenabarrena es baja por la quinta amarilla y Guruzeta, por el cruzado roto. Vivian y Maroan vuelven a la convocatoria y empiezan en el banquillo, igual que Canales.\n\n## Dónde se decide\n- **Los córners del Athletic.** Saca 6,2 por partido y el Dépor concede 6,4. Remata 2,7 veces por partido a balón parado.\n- **La salida del Dépor.** El Athletic hace en campo rival el 78 % de sus faltas. El Dépor apenas remata al contraataque y tendrá que salir jugando.\n- **El área del Dépor.** Concede 15,6 tiros y 2,4 remates de cabeza por partido.\n- **Los centros del Dépor.** El 30 % de sus ocasiones llegan tras un centro, y Aubameyang marca 0,68 goles cada 90 minutos.\n\n## Cómo puede ir\nEl Athletic tiene un 41 % de opciones de ganar; el Dépor, un 30 %, y el empate, un 28 %. Que marquen los dos, un 55 %.\n- **Marca primero el Athletic (50 %).** Gana siete de cada diez veces. El Dépor empata o remonta en el 34 % de los casos.\n- **Marca primero el Dépor (43 %).** Gana seis de cada diez veces, aunque se echa atrás y el Athletic empata o remonta en el 44 % de los casos.\n- **El primer gol puede tardar.** En un 27 % de los casos no llega hasta la segunda parte.\n- **Qué vigilar.** Las faltas del Athletic en campo del Dépor dicen si el partido se juega donde quiere Terzic.\n\n## Dónde puede fallar\n- **Las piernas del Athletic.** Llega con su tercer partido en ocho días y buena parte del once jugó ante el Madrid y ante el Rayo. El Dépor ha tenido ocho días.\n- **Yeremay desde el banquillo.** Si entra en la segunda parte con el Athletic cansado, el Dépor gana desborde por fuera.\n- **Leo Román.** Ya sostuvo al Dépor en Santander, y el Athletic puede dominar sin traducirlo en goles.\n",
+  "tesis": [
+    {
+      "texto": "El Dépor no pasará del 54 % de posesión",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 54,
+      "confianza": 0.86,
+      "p_modelo": 0.8892
+    },
+    {
+      "texto": "El Dépor rematará de cabeza al menos una vez",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará de cabeza al menos una vez",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.84,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos una vez a balón parado",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Athletic rematará al menos 11 veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.75,
+      "p_modelo": 0.7534
+    },
+    {
+      "texto": "El Athletic sacará al menos cuatro córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.77,
+      "p_modelo": 0.7662
+    },
+    {
+      "texto": "El Athletic marcará al menos un gol",
+      "stat": "goles_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.76,
+      "p_modelo": 0.7582
+    },
+    {
+      "texto": "Habrá al menos tres tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.87,
+      "p_modelo": 0.8743
+    }
+  ],
+  "revision": "93d3007f75ae0b884e82e935ac28a48f1ce6d4d3cb7d3b7a0f81c49f3c9a1b13",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "created_at": "2026-12-13T14:42:53.038675+00:00",
+  "sha256": "64e335a5d9fbe0add86b60d6e873bd185902e5d1b02c96f4fe1390b95f85427b"
+}

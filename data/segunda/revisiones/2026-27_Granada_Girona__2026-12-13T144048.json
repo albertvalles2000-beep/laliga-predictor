@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Dos aspirantes al ascenso separados por un punto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Granada 3.º 31 pts, Girona 4.º 30 pts"
+    },
+    {
+      "texto": "Partido de balón repartido; quien se adelante tendrá mucho ganado porque los dos se echan atrás con ventaja",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Dossier: posesión esperada ~51 %; escenarios de primer gol"
+    },
+    {
+      "texto": "El Granada llega sin marcar en sus dos últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-0 en Gijón, 09/12 0-2 ante Tenerife"
+    },
+    {
+      "texto": "El Girona tiene en Vanat y Asprilla el peligro más directo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Asprilla 2,8 tiros/90 y 0,45 goles/90; Vanat 0,57 goles/90"
+    },
+    {
+      "texto": "El Granada perdió el miércoles por primera vez desde septiembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: última derrota anterior 26/09 Granada 2-3 Andorra; 09/12 (miércoles) 0-2 ante Tenerife"
+    },
+    {
+      "texto": "Cayó 0-2 ante el Tenerife en el aplazado de la jornada 13, con ocho cambios en el once",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 09/12; Marca 09/12 (aplazados de la jornada 13); AS 09/12: «Pacheta introdujo ocho cambios en su once»"
+    },
+    {
+      "texto": "después de rematar 20 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db, Granada-Tenerife 09/12: 20 tiros del Granada"
+    },
+    {
+      "texto": "Esa derrota cortó una racha de once partidos oficiales sin perder",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo y AS 09/12; Marca 07/12 (Copa y Liga)"
+    },
+    {
+      "texto": "El domingo anterior había empatado 0-0 en Gijón",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Sporting 0-0"
+    },
+    {
+      "texto": "Tiene 31 puntos y en casa ha ganado cinco de sus ocho partidos de Liga",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial 31 pts; futbol.db: en casa 5G 1E 2P en 8 (16 pts)"
+    },
+    {
+      "texto": "Pacheta vuelve a su once: Alberto Flores; Sergio López, Juanjo, Lama y Diallo; Alcaraz, Gumbau y Alemañ; Rodelas, Bamba y Jorge Pascual",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), once del Granada; entrenador José Rojo «Pacheta»"
+    },
+    {
+      "texto": "Dylan Rodríguez empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: banquillo, Dylan Rodríguez Vellisca"
+    },
+    {
+      "texto": "El Girona, con 30 puntos, llega con la semana limpia tras ganar 2-0 al Valladolid el domingo 6",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 en casa ante Valladolid 2-0; sin partido después; 30 pts oficial"
+    },
+    {
+      "texto": "Van de Beek abrió el marcador aquel día",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 50' Van de Beek, 88' Portu"
+    },
+    {
+      "texto": "Van de Beek se lesionó en el isquiotibial derecho y estará fuera entre cuatro y seis semanas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12 (artículo leído): tendón isquiotibial de la pierna derecha, 4-6 semanas, se pierde el partido ante el Granada; no está en la lista oficial"
+    },
+    {
+      "texto": "Tampoco están Mauro Furtado ni Jastin García, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 09/12: «tendrá también lesionados a Jastin y Mauro Furtado»; ninguno en la lista oficial"
+    },
+    {
+      "texto": "Bryan Gil vuelve a la convocatoria y empieza en el banquillo, junto a Stuani",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial: Bryan Gil y Stuani en el banquillo; Marca 09/12: «podría recuperar a Bryan Gil»; no juega en Liga desde el 18/10 (futbol.db)"
+    },
+    {
+      "texto": "Quique Álvarez sale con Gazzaniga; Morey, David López, Francés y Álex Moreno; Vanat, con Asprilla, Carles Pérez, Beltrán, Izan y Unai Hernández",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Lista oficial (ESPN), once del Girona; entrenador Quique Álvarez"
+    },
+    {
+      "texto": "Lejos de Montilivi: tres victorias, un empate y tres derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: fuera Córdoba P, Sporting G, Cádiz G, Tenerife E, R. Sociedad B P, Oviedo G, Eldense P (10 pts, cuadra con la clasificación)"
+    },
+    {
+      "texto": "En casa el Granada promedia 15 tiros por partido y el Girona encaja 17 en cada salida",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: Granada en casa 121 tiros en 8 (15,1); Girona fuera concede 121 en 7 (17,3)"
+    },
+    {
+      "texto": "Jorge Pascual, con seis goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db player_stats: 6 goles en Liga; AS 11/12: siete en todas las competiciones"
+    },
+    {
+      "texto": "Vanat lleva siete goles en 12 partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db player_stats: 12 partidos, 7 goles"
+    },
+    {
+      "texto": "Fuera de casa el Girona saca menos de tres córners por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 20 córners en 7 salidas (2,9)"
+    },
+    {
+      "texto": "Girona 38 %, Granada 35 %, empate 27 %; que marquen los dos, 54 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado"
+    },
+    {
+      "texto": "Marca primero el Granada (48 %): gana seis de cada diez y el Girona empata o remonta en el 40 %; marca primero el Girona (45 %): gana seis de cada diez y el Granada empata o remonta en el 36 %; en uno de cada cuatro casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, escenarios (26 %)"
+    },
+    {
+      "texto": "El Granada llega con menos de cuatro días de reposo y el Girona, con casi una semana",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso 3,8 y 6,8"
+    },
+    {
+      "texto": "El Girona perdió 3-2 en Elda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 28/11 fuera ante Eldense 2-3 P"
+    },
+    {
+      "texto": "El Granada remató 24 veces entre Gijón y el Tenerife sin marcar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db: 4 tiros en Gijón + 20 ante el Tenerife, 0 goles"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión ≥45, tiros ≥11 y ≥8, a puerta ≥3, córners ≥7, tarjetas ≥4)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con las probabilidades del modelo en el dossier"
+    }
+  ],
+  "resumen": "29 afirmaciones comprobadas (27 hechos ok, 2 opinión/predicción): bajas, onces, resultados, rachas y cifras cuadran con la lista oficial, los hechos de referencia, la base de datos y Marca; no hay nada que corregir.",
+  "match_id": "2026-27_Granada_Girona",
+  "clase": "previa",
+  "huella": "b476aea49425d8e3e126af1e7ce5e58df2f6bce3a73a11b55724892c9a9268b2",
+  "hecha": "2026-12-13T14:40:48.845217+00:00"
+}

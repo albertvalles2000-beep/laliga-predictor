@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nPartido de balón repartido entre dos aspirantes al ascenso separados por un punto. El Granada rematará algo más en Los Cármenes, aunque llega sin marcar en sus dos últimos partidos de Liga, y el Girona tiene en Vanat y Asprilla el peligro más directo. Quien se adelante tendrá mucho ganado, porque los dos se echan atrás con ventaja.\n\n## La actualidad\nEl Granada perdió el miércoles por primera vez desde septiembre. Cayó 0-2 ante el Tenerife en el aplazado de la jornada 13, con ocho cambios en el once, después de rematar 20 veces. Esa derrota cortó una racha de once partidos oficiales sin perder. El domingo anterior había empatado 0-0 en Gijón. Tiene 31 puntos y en casa ha ganado cinco de sus ocho partidos de Liga. Pacheta vuelve a su once: Alberto Flores; Sergio López, Juanjo, Lama y Diallo atrás; Alcaraz, Gumbau y Alemañ en el medio, y Rodelas, Bamba y Jorge Pascual arriba. Dylan Rodríguez empieza en el banquillo.\n\nEl Girona, con 30 puntos, llega con la semana limpia tras ganar 2-0 al Valladolid el domingo 6. Van de Beek abrió el marcador aquel día, pero se lesionó en el isquiotibial derecho y estará fuera entre cuatro y seis semanas. Tampoco están Mauro Furtado ni Jastin García, lesionados. Bryan Gil vuelve a la convocatoria y empieza en el banquillo, junto a Stuani. Quique Álvarez sale con Gazzaniga; Morey, David López, Francés y Álex Moreno atrás, y Vanat como referencia, con Asprilla, Carles Pérez, Beltrán, Izan y Unai Hernández por detrás. Lejos de Montilivi rinde bastante menos: tres victorias, un empate y tres derrotas.\n\n## Dónde se decide\n- **El remate del Granada.** En casa promedia 15 tiros por partido y el Girona encaja 17 en cada salida. Jorge Pascual, con seis goles en Liga, es la referencia local.\n- **Vanat y Asprilla.** Vanat lleva siete goles en 12 partidos de Liga. Sin Van de Beek, el gol visitante depende todavía más de ellos.\n- **Poco balón parado visitante.** Fuera de casa el Girona saca menos de tres córners por partido.\n\n## Cómo puede ir\nEl Girona tiene un 38 % de opciones de ganar; el Granada, un 35 %, y el empate, un 27 %. Que marquen los dos, un 54 %.\n- **Marca primero el Granada (48 %).** Gana seis de cada diez veces y se repliega. El Girona empata o remonta en el 40 % de los casos.\n- **Marca primero el Girona (45 %).** También gana seis de cada diez veces. El Granada empata o remonta en el 36 % de los casos.\n- **El primer gol puede tardar.** En uno de cada cuatro casos no llega hasta la segunda parte.\n\n## Dónde puede fallar\n- **El descanso.** El Granada llega con menos de cuatro días de reposo y el Girona, con casi una semana.\n- **El Girona de las salidas.** Si aparece el que perdió 3-2 en Elda, el Granada puede resolver pronto. Si aparece el del domingo, el partido se cerrará.\n- **La puntería local.** El Granada remató 24 veces entre Gijón y el Tenerife sin marcar.\n",
+  "tesis": [
+    {
+      "texto": "El Granada tendrá al menos el 45 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.79,
+      "p_modelo": 0.7937
+    },
+    {
+      "texto": "El Granada rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.78,
+      "p_modelo": 0.7808
+    },
+    {
+      "texto": "El Granada tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8608
+    },
+    {
+      "texto": "El Girona rematará al menos ocho veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.88,
+      "p_modelo": 0.8843
+    },
+    {
+      "texto": "El Girona tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.75,
+      "p_modelo": 0.7497
+    },
+    {
+      "texto": "Habrá al menos siete córners entre los dos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.84,
+      "p_modelo": 0.8375
+    },
+    {
+      "texto": "Habrá al menos cuatro tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8196
+    }
+  ],
+  "revision": "b476aea49425d8e3e126af1e7ce5e58df2f6bce3a73a11b55724892c9a9268b2",
+  "match_id": "2026-27_Granada_Girona",
+  "created_at": "2026-12-13T14:40:56.618862+00:00",
+  "sha256": "9e1b482a08582345b4e1915666908ce074810b4cc84a6ff56a288527120ffd7c"
+}

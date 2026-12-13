@@ -1,0 +1,237 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic tendrá algo más el balón, en torno al 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 44,4 (Athletic ~55,6)"
+    },
+    {
+      "texto": "El Dépor, con ocho días de descanso frente a los menos de cuatro del Athletic",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: dias_descanso 8,09 / 3,84; Hechos: Dépor 05/12, Athletic 09/12"
+    },
+    {
+      "texto": "con Aubameyang y Nsongo arriba",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: once del Deportivo"
+    },
+    {
+      "texto": "Quien marque primero tendrá mucho ganado, y el Athletic lo hará algo más a menudo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: marca primero Athletic 50 % frente a Dépor 43 %"
+    },
+    {
+      "texto": "El Dépor ganó 1-2 en Santander el sábado 5",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 05/12 fuera ante Racing 2-1 G; narración ESPN 1-2"
+    },
+    {
+      "texto": "y cortó tres jornadas de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Espanyol 0-0, Alavés 1-3, Barcelona 1-5 antes del Racing"
+    },
+    {
+      "texto": "Remontó el gol de Canales con un zurdazo lejano de Quagliata y un remate de Aubameyang",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 26' Canales, 38' Quagliata zurda desde fuera del área, 47' Aubameyang a bocajarro"
+    },
+    {
+      "texto": "su séptimo gol en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: 7 goles de Aubameyang en Liga; AS 12/12: marcó en J1-J5, ante Barça y Racing"
+    },
+    {
+      "texto": "Tiene 18 puntos y llega con ocho días de descanso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos: 12.º, 18 pts; último partido 05/12"
+    },
+    {
+      "texto": "Hidalgo sale con Leo Román; Altimira, Giménez, Loureiro y Quagliata atrás; Mella, Amatucci, Casadó y Soriano en el medio, y Nsongo junto a Aubameyang",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas (lista oficial ESPN) y posiciones del dossier"
+    },
+    {
+      "texto": "Yeremay empieza en el banquillo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: Yeremay Hernández en el banquillo"
+    },
+    {
+      "texto": "Bright Ede, que ha recaído de su lesión en el bíceps femoral, es baja",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 09/12: lesión en el bíceps femoral, recaída, «queda descartado para medirse al Athletic»; no está en la convocatoria"
+    },
+    {
+      "texto": "El Athletic jugó el miércoles 9 en Vallecas los 66 minutos que faltaban del partido aplazado y ganó 0-5 al Rayo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: 09/12 fuera ante Rayo 5-0 G; Relevo 09/12: «66 minutos por jugar» (Marca habla de 77, pero el club/Relevo da 66)"
+    },
+    {
+      "texto": "Sancet marcó uno y dio otro",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: gol de Sancet 45+2'; AS 09/12: asistencia a Gerenabarrena"
+    },
+    {
+      "texto": "dos de los goles llegaron a balón parado",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "MD 13/12: en Vallecas marcaron de córner Laporte y Galarreta"
+    },
+    {
+      "texto": "Lleva tres partidos de Liga sin perder, con diez goles en ellos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Málaga 4-3, Real Madrid 1-1, Rayo 5-0 (10 goles); antes perdió con el Espanyol"
+    },
+    {
+      "texto": "tiene 23 puntos, en la pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos: 7.º, 23 pts; dossier: 0 puntos sobre Europa"
+    },
+    {
+      "texto": "Riazor es su tercer partido en ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos: 06/12, 09/12 y 13/12"
+    },
+    {
+      "texto": "Terzic sale con Unai Simón; Areso, Paredes, Laporte y Yuri atrás; Prados y Galarreta en el medio; Berenguer, Sancet y Nico Williams por detrás de Iñaki Williams",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas (lista oficial ESPN)"
+    },
+    {
+      "texto": "Gerenabarrena es baja por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas; MD 09/12 y 12/12"
+    },
+    {
+      "texto": "Guruzeta es baja por el cruzado roto",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (bilbaohiria): rotura del cruzado anterior; MD 09/12: grave lesión de rodilla; no está en la convocatoria"
+    },
+    {
+      "texto": "Vivian y Maroan vuelven a la convocatoria y empiezan en el banquillo, igual que Canales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Convocatoria y bajas: Vivian, Sannadi y Canales en el banquillo; MD 13/12"
+    },
+    {
+      "texto": "Los córners del Athletic: saca 6,2 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 6,2"
+    },
+    {
+      "texto": "y el Dépor concede 6,4",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Estilo): concede córners 6,4"
+    },
+    {
+      "texto": "Remata 2,7 veces por partido a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Balón parado, Athletic): tiros a balón parado 2,7"
+    },
+    {
+      "texto": "El Athletic hace en campo rival el 78 % de sus faltas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 78 %"
+    },
+    {
+      "texto": "El Dépor apenas remata al contraataque",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,1 (muy bajo)"
+    },
+    {
+      "texto": "El área del Dépor: concede 15,6 tiros y 2,4 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Defensa organizada): 15,6 tiros y 2,4 remates de cabeza"
+    },
+    {
+      "texto": "El 30 % de sus ocasiones llegan tras un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 30 %"
+    },
+    {
+      "texto": "Aubameyang marca 0,68 goles cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (Jugadores clave): 0,68 goles/90"
+    },
+    {
+      "texto": "El Athletic tiene un 41 % de opciones de ganar; el Dépor, un 30 %, y el empate, un 28 %. Que marquen los dos, un 55 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 30/28/41; ambos marcan 55 %"
+    },
+    {
+      "texto": "Marca primero el Athletic (50 %): gana siete de cada diez; el Dépor empata o remonta en el 34 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: guion"
+    },
+    {
+      "texto": "Marca primero el Dépor (43 %): gana seis de cada diez, se echa atrás y el Athletic empata o remonta en el 44 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: guion"
+    },
+    {
+      "texto": "En un 27 % de los casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: guion"
+    },
+    {
+      "texto": "Buena parte del once jugó ante el Madrid y ante el Rayo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "player_stats: Simón, Paredes, Laporte, Yuri, Areso, Prados, Sancet, Berenguer, Nico e Iñaki jugaron los dos partidos"
+    },
+    {
+      "texto": "Leo Román ya sostuvo al Dépor en Santander",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats: 5 paradas de Leo Román en el Racing-Dépor"
+    },
+    {
+      "texto": "Yeremay desde el banquillo / el Athletic puede dominar sin traducirlo en goles / el Dépor esperará más atrás",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-8 (posesión, cabezazos, balón parado, tiros, córners, gol del Athletic, tarjetas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas iguales a las probabilidades del dossier (88/84/82/75/77/76 %); posesión ≤54 con P(≥54)=14 %"
+    }
+  ],
+  "resumen": "Segunda vuelta: 38 afirmaciones comprobadas, todas ok u opinión; las tres cifras corregidas (6,4 córners concedidos, 2,7 remates a balón parado, 78 % de faltas en campo rival) cuadran con el dossier y el resto del texto no ha cambiado.",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "clase": "previa",
+  "huella": "93d3007f75ae0b884e82e935ac28a48f1ce6d4d3cb7d3b7a0f81c49f3c9a1b13",
+  "hecha": "2026-12-13T14:42:44.425895+00:00"
+}
