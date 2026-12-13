@@ -5165,7 +5165,7 @@ errores o retrasos; en caso de duda, vale lo que publique cada competición.</p>
 <div><h4>Juego responsable</h4><p>Apostar y jugar a la quiniela solo está permitido a mayores de 18 años. Juega solo lo que puedas permitirte
 perder. Si el juego deja de ser un entretenimiento, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>
 hay información y ayuda.</p></div>
-<div><h4>Fuentes, marcas e imágenes</h4><p>Datos: football-data.co.uk, openfootball, ESPN, Understat, BDFutbol, Open-Meteo y
+<div><h4>Fuentes, marcas e imágenes</h4><p>Datos: football-data.co.uk, openfootball, ESPN, BDFutbol, Open-Meteo y
 combinacionganadora.com (quiniela). Noticias: titular y enlace a cada medio; el contenido es suyo. Vídeos: enlaces a los canales oficiales
 de LaLiga en YouTube. {MARCAS} Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.</p></div>
 <div><h4>Privacidad</h4><p>Estas páginas no usan cookies propias, analítica ni publicidad, y no piden datos personales. Están alojadas en
@@ -7857,7 +7857,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 </div>
 {details_html}
 {"".join(old_match_html(x) for x in sorted(CRON_NEEDED))}
-{site_footer("Fuentes: football-data.co.uk (resultados, estadísticas y cuotas de referencia) y openfootball (calendario). xG: Understat. "
+{site_footer("Fuentes: football-data.co.uk (resultados, estadísticas y cuotas de referencia) y openfootball (calendario). Goles esperados: cálculo propio con la narración de ESPN. "
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
