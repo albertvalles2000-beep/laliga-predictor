@@ -37,8 +37,14 @@ def family(key: str) -> str:
 REAL_COLS = {("1X2", "1"): "h", ("1X2", "X"): "d", ("1X2", "2"): "a", ("TOT2.5", "más"): "o25", ("TOT2.5", "menos"): "u25"}
 
 
-def real_odds(market: str, outcome: str, m, with_book: bool = False):
-    """Cuota real: la de bet365 si la hay (casa del usuario); si no, la media del mercado."""
+def real_odds(market: str, outcome: str, m, with_book: bool = False, match_id: str | None = None):
+    """Cuota real: la de API-Football del día del partido si la hay (bet365, o la mediana de las casas);
+    si no, la de bet365 de football-data (casa del usuario) y, si tampoco, la media del mercado."""
+    if match_id:
+        from . import apifootball
+        api = apifootball.cuota(match_id, market, outcome)
+        if api:
+            return api if with_book else api[0]
     suf = REAL_COLS.get((market, outcome))
     if suf and m is not None:
         for pre, book in (("b365_", "bet365"), ("bet_", "media")):
@@ -61,7 +67,7 @@ def enrich(cat: pd.DataFrame, matches: pd.DataFrame, rel: pd.DataFrame | None) -
     rows = []
     for r in c.itertuples():
         m = info.loc[r.match_id] if r.match_id in info.index else None
-        ro, book = real_odds(r.market, r.outcome, m, with_book=True)
+        ro, book = real_odds(r.market, r.outcome, m, with_book=True, match_id=r.match_id)
         rows.append((ro if ro else est_odds(r.market, r.prob), "real" if ro else "estimada", book or "≈bet365"))
     c["odds"], c["odds_src"], c["odds_book"] = zip(*rows) if rows else ([], [], [])
     c["fair"] = 1 / c["prob"].clip(lower=1e-6)

@@ -7,3 +7,6 @@ data/segunda/raw/
 data/segunda/*.db
 data/revisiones/*paquete.md
 data/segunda/revisiones/*paquete.md
+data/apifootball/cache/
+data/apifootball/uso.json
+data/apifootball/bloqueo.json

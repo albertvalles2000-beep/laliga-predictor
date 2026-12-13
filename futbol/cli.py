@@ -183,6 +183,9 @@ def cmd_prepartido(args):
     df = ingest.ingest(refresh=True, quick=True)
     bajas.expire(df)
     print(f"Datos listos en {time.time() - t0:.0f}s")
+    from . import apifootball
+    if not getattr(args, "offline", False):
+        apifootball.actualizar(partido=args.partido, horas=args.horas)
     res = engine.predict_upcoming(days_ahead=10, lo=args.cuota_min, hi=args.cuota_max,
                                   lineup_hours=6.0 if args.partido else args.horas)
     if res is None:
@@ -1134,6 +1137,11 @@ def main(argv=None):
     s.add_argument("--partido", help="equipo o id del partido a recalcular (ignora --horas)")
     s.add_argument("--no-guardar", action="store_true")
     s.add_argument("--offline", action="store_true"); s.set_defaults(f=cmd_prepartido)
+    s = sub.add_parser("apifootball", help="árbitro, cuotas reales y aviso de bajas de API-Football (sin predecir)")
+    s.add_argument("--partido"); s.add_argument("--horas", type=float, default=3)
+    s.add_argument("--sin-cuotas", action="store_true")
+    s.set_defaults(f=lambda a: __import__("futbol.apifootball", fromlist=["x"]).actualizar(
+        partido=a.partido, horas=a.horas, cuotas=not a.sin_cuotas))
     s = sub.add_parser("prepartidos", help="prepartidos automáticos: turnos por programar (50 minutos antes de cada inicio)")
     s.add_argument("--horas", type=float, default=72); s.add_argument("--json", action="store_true")
     s.add_argument("--apuntar", nargs=2, metavar=("INICIO", "TAREA")); s.add_argument("--quitar", metavar="INICIO")
