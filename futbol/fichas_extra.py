@@ -1539,3 +1539,338 @@ JS = r"""<script>
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>"""
+
+
+# ---------------------------------------------------------------------------- 48 · la columna de la lectura (13/12/2026)
+# El usuario eligió el 13/12/2026 los textos largos a unas 80 letras por línea con una columna al lado (B) y, para la
+# columna, «la 3 me mola pero de la primera me molaría lo del estadio»: la cabecera del estadio de la opción 1 y debajo
+# lo que acompaña a la parte de la previa que se está leyendo (opción 3). Solo en ordenador; en el móvil no sale.
+COL_SECC = ("El partido en 30 segundos", "Cómo juega cada uno", "Los onces", "Dónde se decide", "Cómo puede ir",
+            "Lo que esperamos", "El contexto")
+_COL_CORTO = {"El partido en 30 segundos": "En 30 segundos", "Cómo juega cada uno": "Cómo juegan", "Los onces": "Los onces",
+              "Dónde se decide": "Dónde se decide", "Cómo puede ir": "Cómo puede ir", "Lo que esperamos": "Lo que esperamos",
+              "El contexto": "El contexto"}
+
+
+def _lc_ring(v: float, lab: str) -> str:
+    c = 2 * 3.14159 * 26
+    return (f"<div class='lc-rg'><svg viewBox='0 0 64 64' aria-hidden='true'><circle cx='32' cy='32' r='26' class='r0'/>"
+            f"<circle cx='32' cy='32' r='26' class='r1' style='--d:{v * c:.1f}' transform='rotate(-90 32 32)'/></svg>"
+            f"<b data-n='{round(100 * v)}'>{round(100 * v)}</b><small>{e(lab)}</small></div>")
+
+
+def _lc_n(v: float, d: int = 0) -> str:
+    return f"<b data-n='{v:.{d}f}'>{_cifra(v, d)}</b>"
+
+
+def columna_html(r, hour: str = "", x: dict | None = None) -> str:
+    """La columna fija de la pestaña Análisis: el estadio arriba y, debajo, lo que va con la parte que se lee."""
+    from . import fotos
+    from . import report as R
+    x = x or {}
+    m = R.MATCHES_REF.get("m")
+    if m is None:
+        return ""
+    home, away = r.home, r.away
+    season = str(r.match_id).split("_", 1)[0]
+    sh, sa = R.season_stats(home, r.date) or {}, R.season_stats(away, r.date) or {}
+    ok = lambda v: v is not None and v == v
+    lk_t = lambda t, s: f"<a class='lc-t' href='#{crests.tslug(t)}' aria-label='{e(t)}'>{crests.img(t, s)}</a>"
+    tag = lambda st: f"<small>{st['pos']}.º · {st['pts']} pts</small>" if st else ""
+    # cabecera: el estadio del local, los escudos y la cuenta atrás
+    fn = fotos.variante(home, 1)[0] if fotos.load().get(home) else ""
+    est = f" style=\"--ft:url(fotos/{fn});{fotos.estilo(fn, 0.25, 0.25)}\"" if fn else ""
+    md = f"Jornada {int(r.matchday)}" if r.matchday == r.matchday else ""
+    ko = x.get("ko")
+    cd = ""
+    if ko is not None and ko is not pd.NaT and hour:
+        cd = f"<span class='lc-cd' data-ko='{pd.Timestamp(ko).tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ')}'></span>"
+    cuando = R._day_label(pd.Timestamp(r.date)) + (f" · {hour}" if hour else "")
+    head = (f"<div class='lc-hd{' ft' if fn else ''}'{est}><div class='lc-k'><span>{e(md)}</span><span>{e(cuando)}</span></div>{cd}"
+            f"<div class='lc-m'><div>{lk_t(home, 52)}<b>{e(N.corto(home))}</b>{tag(sh)}</div><em>vs</em>"
+            f"<div>{lk_t(away, 52)}<b>{e(N.corto(away))}</b>{tag(sa)}</div></div></div>")
+    P = {}
+    # en 30 segundos: quién gana y los goles previstos
+    p = x.get("p") or (float("nan"),) * 3
+    lh, la = x.get("lh"), x.get("la")
+    h30 = ""
+    if ok(p[0]):
+        v = R.pct3(p)
+        k = max(range(3), key=lambda i: v[i])
+        h30 += ("<h5>Quién gana</h5><div class='lc-x3'>" + "".join(
+            f"<div class='{'fav' if i == k else ''}'><b data-n='{v[i]}'>{v[i]}</b><small>{e(lab)}</small><i class='c{i}'></i></div>"
+            for i, lab in enumerate((N.corto(home), "Empate", N.corto(away)))) + "</div>")
+    if ok(lh) and ok(la):
+        h30 += (f"<h5>Goles previstos</h5><div class='lc-gp'><div>{crests.img(home, 26)}{_lc_n(lh, 1)}</div><span>–</span>"
+                f"<div>{_lc_n(la, 1)}{crests.img(away, 26)}</div></div>")
+    if h30:
+        P["El partido en 30 segundos"] = h30
+    # cómo juegan: cómo llegan
+    fh, fa = _forma(home, r.date, m), _forma(away, r.date, m)
+    if fh or fa:
+        pal = {"G": "Gana", "E": "Empata", "P": "Pierde"}
+
+        def fila(t, F):
+            pts = sum({"G": 3, "E": 1, "P": 0}[f["k"]] for f in F)
+            sq = "".join(f"<i class='{f['k']}{' ult' if j == len(F) - 1 else ''}' style='--i:{j}' title='{pal[f['k']]}: {e(f['txt'])}'></i>"
+                         for j, f in enumerate(F))
+            return f"<div class='lc-fo'>{crests.img(t, 24)}<div class='lc-fo-s'>{sq}</div><b data-n='{pts}'>{pts}</b><small>de {3 * len(F)}</small></div>"
+        P["Cómo juega cada uno"] = ("<h5>Cómo llegan</h5>" + (fila(home, fh) if fh else "") + (fila(away, fa) if fa else "")
+                                    + "<p class='lc-nt'>Sus cinco últimos partidos; el último, junto al escudo.</p>")
+    # los onces: las bajas
+    bj = x.get("bj") or []
+    if bj is not None:
+        rows = ""
+        for t in (home, away):
+            L = list(dict.fromkeys(b.get("jugador") for b in bj if b.get("equipo") == t))
+            nombres = ", ".join(L[:3]) + (f" y {len(L) - 3} más" if len(L) > 3 else "")
+            rows += (f"<div>{crests.img(t, 24)}<b data-n='{len(L)}'>{len(L)}</b>"
+                     f"<small>{e(nombres) if L else 'Sin bajas confirmadas'}</small></div>")
+        P["Los onces"] = f"<h5>Bajas</h5><div class='lc-bj'>{rows}</div>"
+    # dónde se decide: el duelo en cifras y sus goleadores
+    E = x.get("E") or {}
+    if ok(lh) and ok(la):
+        filas = [("Goles", lh, la, 1)]
+        for lab, a, b, d in (("Tiros", "hs", "as", 0), ("Córners", "hc", "ac", 0), ("Tarjetas", "hcards", "acards", 1)):
+            if ok(E.get(a)) and ok(E.get(b)):
+                filas.append((lab, float(E[a]), float(E[b]), d))
+        mir = ""
+        for i, (lab, a, b, d) in enumerate(filas):
+            mx = max(a, b) or 1
+            mir += (f"<div class='lc-mr'><em>{_cifra(a, d)}</em><span class='l'><i style='width:{100 * a / mx:.0f}%'></i></span>"
+                    f"<small>{lab}</small><span class='r'><i style='width:{100 * b / mx:.0f}%'></i></span><em>{_cifra(b, d)}</em></div>")
+        gol = ""
+        for t in (home, away):
+            g_ = _goleadores(t, season, 1)
+            if g_:
+                n_, pid, ng = g_[0]
+                gol += (f"<div class='lc-gl'>{crests.img(t, 22)}<a class='pl' href='#j/{e(pid)}'>{e(n_)}</a>"
+                        f"<b data-n='{ng}'>{ng}</b><small>{'gol' if ng == 1 else 'goles'}</small></div>")
+        P["Dónde se decide"] = (f"<h5>Lo previsto para cada uno</h5><div class='lc-mr-h'>{crests.img(home, 22)}<span></span>{crests.img(away, 22)}</div>{mir}"
+                                + (f"<h5>Su goleador</h5>{gol}" if gol else ""))
+    # cómo puede ir: quién marca primero y los marcadores
+    pg, sc = x.get("pg"), x.get("scores") or []
+    hir = ""
+    if pg and all(ok(v) for v in pg) and sum(pg) > 0:
+        s_ = sum(pg)
+        q = [round(100 * v / s_) for v in pg]
+        hir += (f"<h5>Quién marca primero</h5><div class='lc-pg'><i class='c0' style='width:{q[0]}%'></i><i class='c1' style='width:{q[2]}%'></i>"
+                f"<i class='c2' style='width:{q[1]}%'></i></div><div class='lc-pg-l'><span><b data-n='{q[0]}'>{q[0]}</b> {e(N.corto(home))}</span>"
+                f"<span><b data-n='{q[2]}'>{q[2]}</b> Nadie</span><span><b data-n='{q[1]}'>{q[1]}</b> {e(N.corto(away))}</span></div>")
+    if sc:
+        hir += ("<h5>Marcadores más probables</h5><div class='lc-mc'>" + "".join(
+            f"<div><b>{e(str(o))}</b><small>{round(100 * v)} %</small></div>" for o, v in sc[:3]) + "</div>")
+    if hir:
+        P["Cómo puede ir"] = hir
+    # lo que esperamos: tres anillos
+    rg = [(x.get(k), lab) for k, lab in (("o25", "Más de 2,5 goles"), ("btts", "Ambos marcan"), ("t45", "Más de 4,5 tarjetas"))]
+    rg = [(v, lab) for v, lab in rg if ok(v)]
+    if rg:
+        P["Lo que esperamos"] = "<h5>De un vistazo</h5><div class='lc-rgs'>" + "".join(_lc_ring(v, lab) for v, lab in rg) + "</div>"
+    # el contexto: descanso, viaje y árbitro
+    c = _contexto(r)
+    cx = ""
+    if "descanso" in c:
+        a_, b_ = c["descanso"]
+        mx = max(a_, b_, 7)
+        cx += ("<h5>Días de descanso</h5><div class='lc-ds'>"
+               f"<div>{crests.img(home, 22)}<span><i class='c0' style='width:{100 * a_ / mx:.0f}%'></i></span><b>{a_}</b></div>"
+               f"<div>{crests.img(away, 22)}<span><i class='c2' style='width:{100 * b_ / mx:.0f}%'></i></span><b>{b_}</b></div></div>")
+    if "viaje" in c:
+        cx += (f"<h5>Viaje {e(N.del_(away))}</h5><div class='lc-vj'>{crests.img(away, 24)}<svg viewBox='0 0 160 40' preserveAspectRatio='none' aria-hidden='true'>"
+               f"<path d='M4 32 Q 80 -6 156 32'/></svg>{crests.img(home, 24)}</div><div class='lc-big'><b>{_mil(c['viaje'])}</b><span>km</span></div>")
+    cx += f"<h5>Árbitro</h5><p class='lc-arb'>{e(c['arbitro']) if c['arbitro'] else 'Por designar'}</p>"
+    P["El contexto"] = cx
+    # abajo, siempre: la recomendada (o lo más seguro)
+    recs, seg = x.get("recs") or [], x.get("seg") or []
+    rec = next((z for z in recs if z["tipo"] == "La recomendada"), None)
+    tk = ""
+    if rec:
+        L = [R._sel_text(l["market"], l["outcome"], home, away) for l in rec["legs"]]
+        tk = (f"<button type='button' class='lc-tk go-tab' data-go='apuestas'><span class='lc-tk-t'>La recomendada</span><span class='lc-tk-m'>{e(L[0])}</span>"
+              + "".join(f"<span class='lc-tk-p'>+ {e(s)}</span>" for s in L[1:])
+              + f"<span class='lc-tk-q'><span>Cuota{'' if rec.get('real') else ' estimada'}</span><b>{R._c(rec['odds'])}</b></span></button>")
+    elif seg:
+        tk = (f"<button type='button' class='lc-tk go-tab' data-go='apuestas'><span class='lc-tk-t'>Lo más seguro</span><span class='lc-tk-m'>{e(seg[0])}</span></button>")
+    if len(P) < 3:
+        return ""
+    keys = [k for k in COL_SECC if k in P]
+    chips = "".join(f"<button type='button' data-t='{e(k)}'{' class=on' if i == 0 else ''}>{e(_COL_CORTO[k])}</button>" for i, k in enumerate(keys))
+    pans = "".join(f"<div class='lc-p{' on' if i == 0 else ''}' data-t='{e(k)}'>{P[k]}</div>" for i, k in enumerate(keys))
+    return (f"<aside class='lc-col' aria-label='Lo esencial del partido'><div class='lc-box'>{head}"
+            f"<nav class='lc-ch' aria-label='Partes del análisis'>{chips}</nav><div class='lc-v'>{pans}</div>{tk}</div></aside>")
+
+
+COL_CSS = """
+/* 48 · la columna de la lectura (13/12/2026) */
+.lc-wrap { display: block; }
+.lc-col { display: none; }
+@media (min-width: 1100px) {
+  .lc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+  .lc-wrap > .ax { min-width: 0; }
+  .lc-col { display: block; position: sticky; top: 132px; min-width: 0; }
+}
+.lc-box { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(18,38,58,.14); overflow: hidden; color: #1b2733;
+  max-height: calc(100vh - 148px); overflow-y: auto; scrollbar-width: thin; }
+.lc-hd { position: relative; background: #12263a; color: #fff; padding: 12px 14px 14px; border-bottom: 3px solid #f0b23e; }
+.lc-hd.ft { background-image: linear-gradient(180deg, rgba(14,31,49,.30), rgba(14,31,49,.92)), var(--ft);
+  background-size: auto, var(--bs, cover); background-position: 0 0, var(--bp, center); background-repeat: no-repeat; }
+.lc-k { display: flex; justify-content: space-between; gap: 8px; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .1em; text-transform: uppercase; }
+.lc-cd { display: block; text-align: right; color: #f0b23e; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; min-height: 1em; }
+.lc-m { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 8px; text-align: center; }
+.lc-m > div { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.lc-m b { font: 400 21px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.lc-m small { font-size: 12px; opacity: .88; }
+.lc-m em { font: 400 15px Anton, sans-serif; color: #f0b23e; font-style: normal; }
+.lc-t { display: inline-block; transition: transform .25s; } .lc-t:hover { transform: scale(1.1); }
+.lc-ch { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; }
+.lc-ch button { font: 600 10.5px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .05em; text-transform: uppercase; border: 0; padding: 5px 9px;
+  border-radius: 20px; background: #eef2f6; color: #4a5866; cursor: pointer; transition: background .3s, color .3s; }
+.lc-ch button:hover { background: #dfe6ee; }
+.lc-ch button.on { background: #12263a; color: #fff; }
+.lc-v { padding: 12px 14px 14px; min-height: 250px; }
+.lc-p { display: none; } .lc-p.on { display: block; }
+.lc-p h5 { font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .13em; text-transform: uppercase; color: #12263a; margin: 14px 0 8px; }
+.lc-p h5:first-child { margin-top: 2px; }
+.lc-p b[data-n] { font-variant-numeric: tabular-nums; }
+.lc-x3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lc-x3 > div { position: relative; border-radius: 8px; padding: 7px 4px 9px; text-align: center; background: #f1f4f8; overflow: hidden; }
+.lc-x3 > div.fav { background: #fdf0d6; }
+.lc-x3 b { font: 400 27px/1.05 Anton, sans-serif; display: block; } .lc-x3 b::after { content: " %"; font-size: 14px; }
+.lc-x3 small { font-size: 12px; color: #4a5866; }
+.lc-x3 i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+.lc-col .c0 { background: var(--ch, #12263a); } .lc-col .c1 { background: #a3adb8; } .lc-col .c2 { background: var(--ca, #f0b23e); }
+.lc-gp { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.lc-gp > div { display: flex; align-items: center; gap: 9px; }
+.lc-gp b { font: 400 38px/1 Anton, sans-serif; } .lc-gp > span { font: 400 22px Anton, sans-serif; color: #f0b23e; }
+.lc-fo { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; margin: 8px 0; }
+.lc-fo-s { display: flex; gap: 4px; flex-direction: row-reverse; justify-content: flex-end; }
+.lc-fo-s i { width: 22px; height: 22px; border-radius: 4px; display: block; }
+.lc-fo-s i.G { background: #2e9d5b; } .lc-fo-s i.E { background: #b9c2cc; } .lc-fo-s i.P { background: #d2463c; }
+.lc-fo-s i.ult { outline: 2px solid #f0b23e; outline-offset: 2px; }
+.lc-fo > b { font: 400 23px Anton, sans-serif; } .lc-fo > small { font-size: 12px; color: #4a5866; }
+.lc-nt { font-size: 12.5px; color: #4a5866; margin: 6px 0 0; text-align: left !important; }
+.lc-bj { display: grid; gap: 8px; }
+.lc-bj > div { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 10px; background: #f4f6f9; border-radius: 8px; padding: 8px 10px; }
+.lc-bj b { font: 400 24px Anton, sans-serif; color: #12263a; } .lc-bj small { font-size: 13px; line-height: 1.3; }
+.lc-mr-h { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.lc-mr { display: grid; grid-template-columns: 30px 1fr 62px 1fr 30px; align-items: center; gap: 5px; margin: 7px 0; }
+.lc-mr em { font: 400 16px Anton, sans-serif; font-style: normal; text-align: center; }
+.lc-mr small { text-align: center; font-size: 12px; color: #4a5866; font-weight: 600; }
+.lc-mr span { height: 10px; background: #eef2f6; border-radius: 5px; overflow: hidden; display: flex; }
+.lc-mr span.l { justify-content: flex-end; }
+.lc-mr span i { display: block; height: 100%; border-radius: 5px; }
+.lc-mr span.l i { background: var(--ch, #12263a); transform-origin: right; } .lc-mr span.r i { background: var(--ca, #f0b23e); transform-origin: left; }
+.lc-gl { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 8px; margin: 6px 0; }
+.lc-gl .pl { font-weight: 600; color: #1b2733; text-decoration: none; border-radius: 4px; padding: 1px 3px; transition: background .2s; }
+.lc-gl .pl:hover { background: #eef2f6; }
+.lc-gl b { font: 400 22px Anton, sans-serif; color: #12263a; } .lc-gl small { font-size: 12px; color: #4a5866; }
+.lc-pg { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
+.lc-pg i { display: block; transform-origin: left; }
+.lc-pg-l { display: flex; justify-content: space-between; font-size: 12.5px; margin-top: 6px; }
+.lc-pg-l b { font: 400 18px Anton, sans-serif; margin-right: 2px; } .lc-pg-l b::after { content: "%"; font-size: 11px; }
+.lc-mc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lc-mc > div { border-radius: 8px; text-align: center; padding: 7px 4px; background: #f1f4f8; }
+.lc-mc > div:first-child { background: #fdf0d6; }
+.lc-mc b { font: 400 25px Anton, sans-serif; display: block; letter-spacing: .06em; } .lc-mc small { font-size: 12px; color: #4a5866; }
+.lc-rgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lc-rg { position: relative; text-align: center; }
+.lc-rg svg { width: 74px; height: 74px; display: block; margin: 0 auto; }
+.lc-rg .r0 { fill: none; stroke: #e3e8ee; stroke-width: 7; }
+.lc-rg .r1 { fill: none; stroke: #f0b23e; stroke-width: 7; stroke-linecap: round; stroke-dasharray: var(--d) 200; }
+.lc-rg > b { position: absolute; top: 37px; left: 0; right: 0; transform: translateY(-50%); font: 400 21px Anton, sans-serif; }
+.lc-rg > b::after { content: "%"; font-size: 12px; }
+.lc-rg small { display: block; font-size: 12px; line-height: 1.25; margin-top: 4px; color: #4a5866; }
+.lc-ds > div { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; margin: 6px 0; }
+.lc-ds span { height: 10px; background: #eef2f6; border-radius: 5px; overflow: hidden; }
+.lc-ds span i { display: block; height: 100%; border-radius: 5px; transform-origin: left; }
+.lc-ds b { font: 400 17px Anton, sans-serif; min-width: 22px; text-align: right; }
+.lc-vj { display: flex; align-items: center; gap: 8px; } .lc-vj svg { flex: 1; height: 38px; }
+.lc-vj path { fill: none; stroke: #f0b23e; stroke-width: 2.5; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+.lc-big { display: flex; align-items: baseline; gap: 8px; } .lc-big b { font: 400 40px/1 Anton, sans-serif; color: #12263a; }
+.lc-big span { font-size: 13px; color: #4a5866; }
+.lc-arb { margin: 0; font-weight: 600; text-align: left !important; }
+.lc-tk { display: block; width: 100%; text-align: left; border: 0; background: #f0b23e; color: #12263a; padding: 13px 15px 15px; cursor: pointer;
+  font: inherit; transition: filter .2s; }
+.lc-tk:hover { filter: brightness(1.04); text-decoration: none; }
+.lc-tk-t { display: block; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .13em; text-transform: uppercase; }
+.lc-tk-m { display: block; font: 400 24px/1.1 Anton, sans-serif; text-transform: uppercase; margin: 4px 0 4px; }
+.lc-tk-p { display: block; font-weight: 600; font-size: 13.5px; }
+.lc-tk-q { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-top: 8px; }
+.lc-tk-q b { font: 400 24px Anton, sans-serif; background: #12263a; color: #f0b23e; padding: 2px 11px; border-radius: 6px; transform: rotate(-3deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .lc-p.on { animation: lc-in .45s cubic-bezier(.2,.7,.2,1) backwards; }
+  .lc-p.on .lc-mr i, .lc-p.on .lc-pg i, .lc-p.on .lc-ds i { animation: lc-gr .9s .12s cubic-bezier(.2,.7,.2,1) backwards; }
+  .lc-p.on .lc-fo-s i { animation: lc-pop .35s backwards; animation-delay: calc(var(--i, 0) * 80ms + .1s); }
+  .lc-p.on .lc-rg .r1 { animation: lc-rg 1.1s .1s cubic-bezier(.2,.7,.2,1) backwards; }
+  .lc-p.on .lc-vj path { animation: lc-dash 1.2s linear backwards; }
+  .lc-col.vis .lc-m > div:first-child { animation: lc-l .6s .1s backwards; } .lc-col.vis .lc-m > div:last-child { animation: lc-r .6s .1s backwards; }
+}
+@keyframes lc-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes lc-gr { from { transform: scaleX(0); } }
+@keyframes lc-pop { from { opacity: 0; transform: scale(.4); } }
+@keyframes lc-rg { from { stroke-dasharray: 0 200; } }
+@keyframes lc-dash { from { stroke-dashoffset: 60; } }
+@keyframes lc-l { from { opacity: 0; transform: translateX(-26px); } }
+@keyframes lc-r { from { opacity: 0; transform: translateX(26px); } }
+"""
+
+COL_JS = r"""<script>
+(() => {
+  // 48 · la columna de la lectura: enseña lo que va con la parte del análisis que se está leyendo
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cuenta = p => {
+    if (RM) return;
+    p.querySelectorAll('b[data-n]').forEach(b => {
+      const s = b.dataset.n, n = parseFloat(s), d = s.includes('.') ? 1 : 0; let t0 = null;
+      const f = t => { t0 = t0 || t; const q = Math.min(1, (t - t0) / 800), v = n * (1 - Math.pow(1 - q, 3));
+        b.textContent = v.toFixed(d).replace('.', ','); if (q < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  };
+  const pon = (col, t) => {
+    const cur = col.querySelector('.lc-p.on');
+    if (cur && cur.dataset.t === t) return;
+    const p = [...col.querySelectorAll('.lc-p')].find(x => x.dataset.t === t);
+    if (!p) return;
+    col.querySelectorAll('.lc-p').forEach(x => x.classList.toggle('on', x === p));
+    col.querySelectorAll('.lc-ch button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
+    cuenta(p);
+  };
+  const activo = () => [...document.querySelectorAll('.lc-col')].find(c => c.offsetParent);
+  let pend = false;
+  const mira = () => {
+    pend = false;
+    const col = activo(); if (!col) return;
+    if (!col.classList.contains('vis')) { col.classList.add('vis'); cuenta(col.querySelector('.lc-p.on') || col); }
+    const secs = [...col.closest('.lc-wrap').querySelectorAll('.ax > .axc')];
+    const y = innerHeight * 0.42; let t = null;
+    for (const s of secs) { if (s.getBoundingClientRect().top < y) t = (s.querySelector('.axc-h h3') || {}).textContent; }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) t = (secs[secs.length - 1].querySelector('.axc-h h3') || {}).textContent;
+    const ps = [...col.querySelectorAll('.lc-p')].map(x => x.dataset.t);
+    if (t && !ps.includes(t)) { const i = secs.findIndex(s => (s.querySelector('.axc-h h3') || {}).textContent === t);
+      for (let j = i; j >= 0; j--) { const tt = (secs[j].querySelector('.axc-h h3') || {}).textContent; if (ps.includes(tt)) { t = tt; break; } } }
+    pon(col, ps.includes(t) ? t : ps[0]);
+  };
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mira); } }, {passive: true});
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('.lc-ch button'); if (b) {
+      const col = b.closest('.lc-col'), t = b.dataset.t;
+      const s = [...col.closest('.lc-wrap').querySelectorAll('.ax > .axc')].find(x => (x.querySelector('.axc-h h3') || {}).textContent === t);
+      pon(col, t);
+      if (s) { pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
+      return;
+    }
+    if (ev.target.closest('.fnav [data-ft="analisis"]')) setTimeout(mira, 80);
+  });
+  const reloj = () => document.querySelectorAll('.lc-cd[data-ko]').forEach(c => {
+    if (!c.offsetParent) return;
+    const s = (new Date(c.dataset.ko) - new Date()) / 1000;
+    if (s <= 0) { c.textContent = ''; return; }
+    const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+    c.textContent = 'Faltan ' + (d ? d + ' d ' : '') + h + ' h ' + m + ' min';
+  });
+  setInterval(reloj, 30000);
+  document.addEventListener('click', ev => { if (ev.target.closest('.fnav [data-ft="analisis"]')) setTimeout(reloj, 60); });
+})();
+</script>"""
