@@ -2543,6 +2543,214 @@
    "previsible": "si",
    "fuentes": [],
    "registrado": "2026-12-13T17:31:15+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Girona",
+   "partido": "Granada - Girona",
+   "fecha": "2026-12-13",
+   "marcador": "0-0",
+   "clave": "tesis|3",
+   "categoria": "azar",
+   "causa": "El Granada remató 15 veces y solo dos fueron a puerta: Alcaraz mandó fuera un penalti en el 43' y Bamba estrelló un disparo en el palo tras el descanso.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/sin-goles-no-hay-paraiso-f202612-n/"
+   ],
+   "registrado": "2026-12-13T22:41:03+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Granada_Girona",
+   "partido": "Granada - Girona",
+   "fecha": "2026-12-13",
+   "marcador": "0-0",
+   "clave": "tesis|4",
+   "categoria": "lectura",
+   "causa": "El Girona tuvo el 55 % del balón (420 pases por 341) y se quedó en siete remates, con 0-0 todo el partido; cuando el Granada creció, tuvo que protegerse más que construir. Se esperaban unos 12.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/girona-fc/20261213/1004262600/granada-girona-empatan-goles-partido-claras-ocasiones.html"
+   ],
+   "registrado": "2026-12-13T22:41:04+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Valladolid_Tenerife",
+   "partido": "Valladolid - Tenerife",
+   "fecha": "2026-12-13",
+   "marcador": "2-1",
+   "clave": "tesis|2",
+   "categoria": "hecho",
+   "causa": "El Valladolid llegó al descanso 2-0 tras dominar la primera parte y se quedó con diez desde el 58' por la roja directa a Clerc; con uno menos se replegó y el Tenerife tuvo el balón el resto del partido. Acabó con 12 remates, uno menos del umbral.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/valladolid-tenerife-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-13T22:41:27+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Valladolid_Tenerife",
+   "partido": "Valladolid - Tenerife",
+   "fecha": "2026-12-13",
+   "marcador": "2-1",
+   "clave": "tesis|4",
+   "categoria": "lectura",
+   "causa": "El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/20261213/1004262713/dos-golazos-arnu-dan-sufrido-triunfo-valladolid.html"
+   ],
+   "registrado": "2026-12-13T22:41:28+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Valladolid_Tenerife",
+   "partido": "Valladolid - Tenerife",
+   "fecha": "2026-12-13",
+   "marcador": "2-1",
+   "clave": "tesis|5",
+   "categoria": "azar",
+   "causa": "Cinco córners entre los dos (tres del Valladolid y dos del Tenerife), con unos nueve esperados. El Valladolid dominó una hora sin sacar apenas córners y el Tenerife, volcado con uno más desde el 58', solo sacó dos; sin más datos.",
+   "previsible": "no",
+   "fuentes": [],
+   "registrado": "2026-12-13T22:41:30+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_AthleticClub",
+   "partido": "Deportivo - Athletic Club",
+   "fecha": "2026-12-13",
+   "marcador": "1-1",
+   "clave": "lectura|Tiros de Deportivo ~12,7",
+   "categoria": "marcador",
+   "causa": "Nsongo marcó en el 19' y el Dépor, con cinco atrás, solo remató dos veces en los 66 minutos que fue por delante (hasta el 85'). Acabó con cuatro tiros, uno a puerta, el del gol.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262582/aaa.html"
+   ],
+   "registrado": "2026-12-13T22:42:04+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_AthleticClub",
+   "partido": "Deportivo - Athletic Club",
+   "fecha": "2026-12-13",
+   "marcador": "1-1",
+   "clave": "lectura|Posesión de Deportivo ~45 % (±11)",
+   "categoria": "planteamiento",
+   "causa": "Hidalgo repitió el once de Santander y defendió con cinco atrás desde el saque, cediendo la iniciativa al Athletic; el 1-0 del 19' lo acentuó. Posesión del 29 %, con 284 pases por 653 del Athletic.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262582/aaa.html"
+   ],
+   "registrado": "2026-12-13T22:42:06+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_AthleticClub",
+   "partido": "Deportivo - Athletic Club",
+   "fecha": "2026-12-13",
+   "marcador": "1-1",
+   "clave": "lectura|Tiros de Athletic Club ~14,2",
+   "categoria": "marcador",
+   "causa": "El Athletic fue perdiendo del 19' al 85' y en ese tramo remató 18 de sus 25 tiros, ante un Dépor encerrado: 45 centros, ocho córners y nueve tiros bloqueados.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/primera/deportivo-athletic-en-directo-laliga-ea-sports-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-13T22:42:08+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_Deportivo_AthleticClub",
+   "partido": "Deportivo - Athletic Club",
+   "fecha": "2026-12-13",
+   "marcador": "1-1",
+   "clave": "tesis|2",
+   "categoria": "planteamiento",
+   "causa": "El Dépor atacó a la contra por el suelo con Nsongo y Aubameyang: cuatro centros (19,8 de media) y dos córners en todo el partido, y sus cuatro remates fueron con el pie.",
+   "previsible": "si",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261213/1004262582/aaa.html"
+   ],
+   "registrado": "2026-12-13T22:42:09+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Mallorca_Burgos",
+   "partido": "Mallorca - Burgos",
+   "fecha": "2026-12-13",
+   "marcador": "1-0",
+   "clave": "lectura|Mallorca tira tanto o más que Burgos",
+   "categoria": "marcador",
+   "causa": "El Burgos remató una sola vez antes del 1-0 de John Donald en el 22'. Ya por detrás, tiró nueve veces por siete del Mallorca hasta la roja de Fuentes en el 70', y con el Mallorca en diez, seis por tres. Final, 14-16.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261213/1004260787/mallorca-burgos-directo-laliga-hypermotion-segunda-division.html"
+   ],
+   "registrado": "2026-12-13T22:42:11+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Mallorca_Burgos",
+   "partido": "Mallorca - Burgos",
+   "fecha": "2026-12-13",
+   "marcador": "1-0",
+   "clave": "tesis|2",
+   "categoria": "hecho",
+   "causa": "El Burgos, por detrás desde el 22', llevaba 10 remates cuando Fuentes vio la roja directa en el 70'. Contra diez sumó seis más y acabó con 16.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/liga-segunda-division/20261213/1004260787/mallorca-burgos-directo-laliga-hypermotion-segunda-division.html"
+   ],
+   "registrado": "2026-12-13T22:42:12+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Córdoba_Castellón",
+   "partido": "Córdoba - Castellón",
+   "fecha": "2026-12-13",
+   "marcador": "1-4",
+   "clave": "tesis|1",
+   "categoria": "planteamiento",
+   "causa": "El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.",
+   "previsible": "si",
+   "fuentes": [
+    "https://as.com/futbol/segunda/cordoba-castellon-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-13T22:42:28+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Córdoba_Castellón",
+   "partido": "Córdoba - Castellón",
+   "fecha": "2026-12-13",
+   "marcador": "1-4",
+   "clave": "tesis|3",
+   "categoria": "marcador",
+   "causa": "El Castellón ganó 1-2 desde el penalti del 52' y el Córdoba se volcó: Percan tuvo dos veces el empate (parada de Matthys y pierna de Sienra), Carracedo otra y Enol un mano a mano al final. Acabó con 16 remates, su media reciente (16,5); ya en la primera parte había rematado a menudo.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/el-cordoba-no-puede-parar-la-inercia-del-castellon-f202612-n/"
+   ],
+   "registrado": "2026-12-13T22:42:30+00:00"
+  },
+  {
+   "liga": "Primera",
+   "match_id": "2026-27_RealMadrid_Osasuna",
+   "partido": "Real Madrid - Osasuna",
+   "fecha": "2026-12-13",
+   "marcador": "5-0",
+   "clave": "lectura|Tiros a balón parado del Madrid ~2,2",
+   "categoria": "planteamiento",
+   "causa": "Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.",
+   "previsible": "si",
+   "fuentes": [
+    "https://as.com/futbol/primera/el-gol-de-la-reconciliacion-f202612-n/"
+   ],
+   "registrado": "2026-12-13T22:45:27+00:00"
   }
  ]
 }

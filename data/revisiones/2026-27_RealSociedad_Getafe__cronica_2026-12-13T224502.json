@@ -1,0 +1,171 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La Real era favorita, con un 62 % de opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Sociedad 62 %"
+    },
+    {
+      "texto": "Se esperaba que tuviera el balón ante un Getafe replegado, que juega en largo, apenas sale a la contra y vive de los centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «La Real tendrá el balón… Getafe que se lo cede y juega en largo… casi no contraataca, busca el centro»; «el Getafe la esperará replegado»"
+    },
+    {
+      "texto": "La duda era si su defensa, que concedía mucho, aguantaría",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «se decide en si la defensa de la Real, que encaja de todo, aguanta»; 1,82 xG concedidos"
+    },
+    {
+      "texto": "El Getafe no había marcado en ninguna de sus siete salidas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: «En sus siete salidas de Liga no ha marcado un solo gol»"
+    },
+    {
+      "texto": "La Real ganó 2-0 en Anoeta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-0; prensa: Anoeta"
+    },
+    {
+      "texto": "Cortó una racha de cuatro derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: «La Real encadena cuatro derrotas seguidas en Liga» (sin partido de Liga entre medias: 22 pts → 25); MD: «adiós a la racha de derrotas ligueras»"
+    },
+    {
+      "texto": "Soler marcó en el 36' con un disparo a la escuadra tras un taconazo de Óskarsson",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 36' Soler, top right corner, asistencia Óskarsson; AS y MD: Óskarsson la tocó de tacón (MD lo sitúa en el 37', diferencia de un minuto)"
+    },
+    {
+      "texto": "Oyarzabal sentenció de penalti en el 63', por una mano discutida de Zaid Romero",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 63' Penalty - Scored Oyarzabal; MD: «penalti por mano de Romero. Discutible, porque le dio en el muslo primero»; AS: penalti por mano de Romero"
+    },
+    {
+      "texto": "La Real tuvo el 72 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 72 %"
+    },
+    {
+      "texto": "Remató 13 veces por 12 del Getafe, que solo puso tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 13/12, a puerta 5/3"
+    },
+    {
+      "texto": "El mejor rato del Getafe llegó al volver del descanso, con siete remates entre el 47' y el 58'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: remates del Getafe en 47' Satriano, 53' Mario Martín, 54' Azón, 55' Andrés García, 58' Zaid Romero, 58' Ünal, 58' Davinchi = 7; AS: «en la segunda mitad salió mejor al partido»"
+    },
+    {
+      "texto": "El Getafe perdió a Terrats, lesionado, en el 21'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología 21': Davinchi replaces Ramón Terrats because of an injury"
+    },
+    {
+      "texto": "Acabó con diez por la roja a Davinchi, que había entrado por él, en el 88'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología 88' Red Card Davinchi; 21' Davinchi entra por Terrats"
+    },
+    {
+      "texto": "El Getafe, encerrado, no remató ni una vez a la contra",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto], real 0"
+    },
+    {
+      "texto": "El Getafe sacó cuatro remates de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 3 real 4.0; narración: Azón 15', 34', 54' y Zaid Romero 58'"
+    },
+    {
+      "texto": "Se quedó sin gol por octava salida seguida",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Previa: siete salidas sin marcar + esta; AS: «Los azulones siguen sin ver puerta a domicilio»"
+    },
+    {
+      "texto": "La defensa de la Real dejó la portería a cero",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 2-0; AS: portería a cero de Remiro"
+    },
+    {
+      "texto": "Nueve de sus 13 remates salieron de dentro del área, más que su media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 4 remates de fuera (12', 28', 45+5', 73') de 13; lectura punto por punto: real 69 (su media 58)"
+    },
+    {
+      "texto": "La Real no vivió de los tiros lejanos que se esperaban (fallamos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Tiros de la Real desde fuera del área"
+    },
+    {
+      "texto": "Con el 1-0 se echó atrás al volver del descanso, como se esperaba, y el Getafe se estiró hasta el penalti del 63'",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Con ventaja se echa atrás»; AS: tras el descanso «era ahora el conjunto guipuzcoano el que apenas salía de su área»; Marca (Matarazzo): superior salvo al inicio del segundo tiempo"
+    },
+    {
+      "texto": "La previa daba de baja a Terrats, por sanción, y a Yangel Herrera, por lesión",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Previa: Terrats sancionado por la quinta amarilla; Yangel Herrera de baja por lesión en el sóleo"
+    },
+    {
+      "texto": "Terrats fue titular y Yangel entró en el 64'",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces ESPN: Terrats en el once del Getafe; cronología 64' Yangel Herrera por Job Ochieng"
+    },
+    {
+      "texto": "La Real tuvo el balón, un 72 %, ante un Getafe replegado que jugó en largo (acertamos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 71.5; balones largos 39/63; MD: «Getafe replegado y cerrado»"
+    },
+    {
+      "texto": "La defensa de la Real aguantó: el Getafe se quedó en tres tiros a puerta y sin gol (acertamos)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 3; tesis 5 [acierto] real 0"
+    },
+    {
+      "texto": "La Real marcó primero y ganó",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Cronología: 1-0 Soler 36', 2-0 Oyarzabal 63'"
+    },
+    {
+      "texto": "El Getafe vio cuatro tarjetas, una de ellas roja",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 3, rojas 1 del Getafe; tesis 6 [acierto] real 4"
+    },
+    {
+      "texto": "Veredicto de la lectura: acertada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración (6 de 6 tesis acertadas; 5 de 6 en la lectura punto por punto)"
+    }
+  ],
+  "resumen": "26 afirmaciones de hecho comprobadas, todas confirmadas por la cronología, la estadística oficial, la previa, la narración o la prensa (AS, Mundo Deportivo); no hay nada que corregir.",
+  "match_id": "2026-27_RealSociedad_Getafe",
+  "clase": "cronica",
+  "huella": "ed3a833b09510dd7e776055c772f9fe3766dbd350fd7360663d17fdfaee17490",
+  "hecha": "2026-12-13T22:45:02.029855+00:00"
+}

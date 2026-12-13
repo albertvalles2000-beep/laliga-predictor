@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** El líder partía algo por delante en El Arcángel, con un 42 % de opciones de ganar por un 35 % del Córdoba y un 23 % del empate. Se esperaba un partido abierto, con el Castellón dueño del balón (el Córdoba, en torno al 45 %) y una de las defensas que menos remates conceden dejando al Córdoba en unos 13 tiros.\n\n**Resultado:** El Castellón remontó el gol de Percan y ganó 1-4 en El Arcángel con tres goles en la segunda parte. Suero adelantó al líder de penalti en el 52', tras una mano de Budesca que avisó el VAR, y Jakobsen (71') y Camara (86') cerraron la goleada. Percan había abierto el marcador en el 43' con un pase filtrado de Carracedo y, justo después, Matthys le quitó el 2-0 a Juan Gutiérrez. En el 45+2', Juanjo Nieto empató con un remate de primeras desde lejos que pilló adelantado a Iker Álvarez. Con el 1-2, Percan tuvo dos veces el empate, pero lo evitaron una parada de Matthys y una pierna de Sienra. El Córdoba tuvo el balón (56 %) y sacó siete córners por dos. Los remates acabaron 16 a 16, y el Castellón marcó cuatro goles con cinco tiros a puerta, por siete del Córdoba.\n\n**Comparación:** El Córdoba tuvo el 56 % del balón, y no el 45 % que se esperaba, porque presionó arriba desde el principio y obligó a Matthys a jugar en largo. El Castellón acertó solo un 73 % de sus pases, lejos de su 87 % de las últimas jornadas, perdió a Orozco por lesión en el 24' y, desde el penalti, jugó a esperar con el marcador a favor. El Córdoba remató 16 veces, su media reciente, cuando se esperaban unos 13: la defensa del Castellón no lo frenó como otras veces y varias de las ocasiones más claras llegaron con el 1-2. Sí salió un partido abierto, con cinco goles, y el Córdoba le marcó a una defensa que llevaba cinco jornadas sin encajar. Percan remató seis veces y el Córdoba ganó la partida de los córners, como se esperaba. El cansancio del Castellón, que jugaba su tercer partido en ocho días, no apareció, y dos de sus goles llegaron pasada la hora. En la quiniela salió el 2, el signo más probable aunque por poco, y lo decidieron la puntería del Castellón y el penalti del 52', que le puso por delante con el partido igualado. Ania lo vio demasiado abultado para lo que fue el partido.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Partido abierto y con goles",
+    "El Castellón, algo favorito, ganó",
+    "El Castellón marcó y remató mucho",
+    "El Córdoba ganó la partida de los córners",
+    "Percan, el que más amenazaba del Córdoba"
+  ],
+  "fallamos": [
+    "La posesión: el Córdoba tuvo el 56 % y presionó arriba",
+    "Los remates del Córdoba: la defensa del Castellón no lo frenó"
+  ],
+  "revision": "6b45f32ac240d83f2be1ce7ff6962962c71e697c7cdd168e8e1907e90be4b310",
+  "match_id": "2026-27_Córdoba_Castellón",
+  "created_at": "2026-12-13T22:45:14.356963+00:00",
+  "sha256": "28eff38c3861d438aca5687c2e4187649e76bc03592ff052bf31f0dae94b6844"
+}

@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Athletic llegaba algo favorito, con un 41 % por un 30 % del Dépor y un 28 % del empate",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Deportivo 30 % · empate 28 % · Athletic 41 %"
+    },
+    {
+      "texto": "Se esperaba un Athletic con algo más de balón, en torno al 55 %, cargando el área con centros y córners",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: en torno al 55 %, centros, córners"
+    },
+    {
+      "texto": "Un Dépor más descansado que esperaría atrás y buscaría a Aubameyang y Nsongo con centros y balón parado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: ocho días de descanso frente a menos de cuatro; esperará atrás, centros y balón parado con Aubameyang y Nsongo"
+    },
+    {
+      "texto": "Empate a uno en Riazor",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Deportivo 1 - 1 Athletic Club; prensa MD/AS: Riazor"
+    },
+    {
+      "texto": "Nsongo adelantó al Dépor en el 19'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 19' Goal, Bil Nsongo"
+    },
+    {
+      "texto": "El 1-0 llegó tras un mal entendimiento entre Paredes y Unai Simón fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (crónica): «error de entendimiento entre Paredes y Unai Simón»; MD: salida de Unai Simón fuera del área"
+    },
+    {
+      "texto": "Villares desvió a su portería en el 85' un cabezazo de Sancet a la salida de un córner de Berenguer",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 85' Own Goal Diego Villares; PBP 85' Sancet header assisted by Alex Berenguer following a corner; MD: «cabezazo de Sancet a saque de córner de Berenguer»"
+    },
+    {
+      "texto": "El Athletic tuvo el 71 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 29 %"
+    },
+    {
+      "texto": "El Athletic remató 25 veces por cuatro del Dépor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 4 / 25"
+    },
+    {
+      "texto": "Justo antes del 1-0 se le anuló a Iñaki Williams un gol por mano",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "MD: gol anulado a Iñaki Williams por enviar el balón a la red con un brazo, un minuto antes del 1-0; PBP 17' Handball Iñaki Williams"
+    },
+    {
+      "texto": "En la primera parte se anuló un gol de Aubameyang por un fuera de juego muy justo",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "MD: «anuló un segundo tanto a Aubameyang por milimétrico fuera de juego previo», en la primera parte; PBP 41' offside Aubameyang"
+    },
+    {
+      "texto": "Leo Román hizo cuatro paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 4 / 0"
+    },
+    {
+      "texto": "La defensa gallega bloqueó nueve tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros bloqueados del Athletic 9"
+    },
+    {
+      "texto": "Nsongo se retiró lesionado en el 73'",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 73' Yeremay replaces Bil Nsongo because of an injury"
+    },
+    {
+      "texto": "El Athletic hizo 11 faltas en campo del Dépor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: faltas del Athletic en campo rival, real 11"
+    },
+    {
+      "texto": "El Athletic puso 45 centros y sacó ocho córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 4 / 45; córners 2 / 8"
+    },
+    {
+      "texto": "Con mucha más ventaja de la prevista",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración; se apoya en 71 % real frente a ~55 % previsto"
+    },
+    {
+      "texto": "El Dépor defendió con cinco atrás desde el saque",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "MD: sin balón «cerraban su defensa con cinco jugadores», plan claro «desde prácticamente el saque de centro»"
+    },
+    {
+      "texto": "Dos remates del Dépor en los 66 minutos que fue por delante, por 18 del Athletic",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "PBP: del 19' al 85' (66 min), Dépor remata en 45+2' y 55'; Athletic 18 remates (25' a 85')"
+    },
+    {
+      "texto": "El Dépor se quedó en el 29 % de posesión y cuatro tiros, lejos de los 13 que se le suponían",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: tiros del Deportivo ~12,7, real 4; posesión real 29 %"
+    },
+    {
+      "texto": "El Dépor atacó a la contra y puso solo cuatro centros en todo el partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: centros 4; MD: buscó «la sorpresa al contraataque»; PBP 55' fast break"
+    },
+    {
+      "texto": "Tampoco llegó el cabezazo del Dépor",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo]: tiros de cabeza del local, real 0"
+    },
+    {
+      "texto": "Marcó primero el Dépor y el Athletic empató, algo que pasaba en un 44 % de los casos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Marca primero el Dépor… el Athletic empata o remonta en el 44 % de los casos»"
+    },
+    {
+      "texto": "Empató por donde se señalaba antes del partido, un córner con remate de cabeza",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Los córners del Athletic» en «Dónde se decide»; tesis 3 (cabeza del Athletic)"
+    },
+    {
+      "texto": "Leo Román, otro de los avisos, sostuvo al Dépor",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: Leo Román; AS: intervenciones de Leo Román; 4 paradas"
+    },
+    {
+      "texto": "El cansancio del Athletic no apareció: remató 13 veces antes del descanso y 12 después",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "PBP: 13 remates del Athletic en la primera parte y 12 en la segunda (total 25)"
+    },
+    {
+      "texto": "Veredicto parcial; Acertamos: más balón del Athletic y juego en campo del Dépor, 11 faltas allí y 45 centros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto; lectura ✓ faltas en campo rival 11; centros 45"
+    },
+    {
+      "texto": "Acertamos: el Dépor esperó atrás y el Athletic remató mucho más que él",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✓ Athletic tira tanto o más (25-4); tesis 5 acierto"
+    },
+    {
+      "texto": "Acertamos: el Athletic sacó ocho córners y el empate llegó de uno, con cabezazo de Sancet",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 acierto (real 8); PBP 85'"
+    },
+    {
+      "texto": "Acertamos: el Athletic remató cinco veces de cabeza y cinco a balón parado, y marcó",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3, 4 y 7 acierto: real 5, 5 y 1"
+    },
+    {
+      "texto": "Acertamos: Leo Román, señalado como riesgo, sostuvo al Dépor con cuatro paradas",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa «Dónde puede fallar»; paradas 4"
+    },
+    {
+      "texto": "Acertamos: hubo tres tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 acierto, real 3; amarillas 2 / 1"
+    },
+    {
+      "texto": "Fallamos: el Dépor tuvo el 29 % del balón, no en torno al 45 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura ✗ posesión del Deportivo ~45 %, real 29 %"
+    },
+    {
+      "texto": "Fallamos: cuatro remates del Dépor y 25 del Athletic, frente a unos 13 y unos 14 previstos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura ✗ tiros Deportivo ~12,7 y Athletic ~14,2"
+    },
+    {
+      "texto": "El Dépor marcó en el 19' y se encerró",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Hecho del 19' confirmado por la cronología; lo demás es lectura"
+    },
+    {
+      "texto": "Fallamos: el Dépor no remató de cabeza; atacó a la contra y puso solo cuatro centros",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 fallo (real 0); centros 4"
+    }
+  ],
+  "resumen": "36 afirmaciones revisadas (34 comprobadas como ok y 2 opiniones); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "clase": "cronica",
+  "huella": "40032fbe803136d9db46e2b72ae021937b3863433ee198579c598a2401c017f0",
+  "hecha": "2026-12-13T22:45:06.021274+00:00"
+}

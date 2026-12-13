@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Mallorca salía favorito, con un 57 % de opciones, y se esperaba un partido de pocos goles con el local llevando el balón y rematando más que un Burgos que sufre lejos de El Plantío. Si el Mallorca se adelantaba, lo más probable era que lo cerrara.\n\n**Resultado:** El Mallorca ganó 1-0 en Son Moix con un cabezazo de John Donald en el 22', en un córner que botó Pablo Torre. Fuentes vio la roja directa en el 70' por golpear a Del Cerro en la cara al buscar un remate, y el Mallorca aguantó con diez gracias a Arnau Tenas, que hizo cuatro paradas. El local tuvo el 57 % de la posesión, pero el Burgos remató más, 16 veces por 14. A puerta, cuatro cada uno. Lizancos tuvo las ocasiones más claras del Burgos, una solo ante Arnau Tenas en la segunda parte y otra en el descuento. Con la victoria, el Mallorca vuelve al playoff, quinto con 31 puntos, uno más que el Burgos.\n\n**Comparación:** El Mallorca tuvo el balón y llegó a los 14 remates que se le esperaban. El Burgos, al que se le daban entre 10 y 11, acabó con 16. Remató una sola vez antes del gol de John Donald y se fue arriba en cuanto se vio por detrás. Entre el gol y la roja de Fuentes tiró nueve veces por siete del Mallorca, y contra diez añadió seis remates más. Hubo un solo gol, el Mallorca marcó primero y defendió la ventaja hasta el final, y el Burgos no le discutió la posesión. En la quiniela salió el 1, con el favorito por delante desde el córner del 22' y sostenido después por Arnau Tenas ante un Burgos que tuvo ocasiones para empatar.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Mallorca tuvo más balón, con el 57 % de la posesión",
+    "El Mallorca pasó de los 12 remates: hizo 14",
+    "Partido de pocos goles, 1-0",
+    "El Mallorca marcó primero y cerró el partido",
+    "El Mallorca sacó cinco córners",
+    "El Burgos vio tres amarillas"
+  ],
+  "fallamos": [
+    "El Burgos remató 16 veces, muy por encima de lo esperado: se fue arriba desde el gol del 22' y sumó seis remates más tras la roja de Fuentes en el 70'",
+    "El Mallorca no remató más que el Burgos: 14 por 16"
+  ],
+  "revision": "bfca0a7f831850f0bb524a78fad4cf21d9ebab8988c2de1b8a05296cb0908d63",
+  "match_id": "2026-27_Mallorca_Burgos",
+  "created_at": "2026-12-13T22:45:17.513029+00:00",
+  "sha256": "26b8ba7af08b8a1184d3777a4838c756bb1ae1406a11a0ed5bf4de40648b1191"
+}

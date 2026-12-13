@@ -1,0 +1,21 @@
+{
+  "cronica": "**Previsión:** El Athletic llegaba algo favorito, con un 41 % de opciones por un 30 % del Dépor y un 28 % del empate. Se esperaba un Athletic con algo más de balón, en torno al 55 %, cargando el área con centros y córners, y un Dépor más descansado que esperaría atrás y buscaría a Aubameyang y Nsongo con centros y balón parado.\n\n**Resultado:** Empate a uno en Riazor. Nsongo adelantó al Dépor en el 19', tras un mal entendimiento entre Paredes y Unai Simón fuera del área, y Villares desvió a su portería en el 85' un cabezazo de Sancet a la salida de un córner de Berenguer. El Athletic tuvo el 71 % del balón y remató 25 veces por cuatro del Dépor. Justo antes del 1-0 se le anuló a Iñaki Williams un gol por mano, y en la primera parte el árbitro también anuló uno de Aubameyang por un fuera de juego muy justo. Leo Román hizo cuatro paradas, la defensa gallega bloqueó nueve tiros y Nsongo se retiró lesionado en el 73'.\n\n**Comparación:** El Athletic tuvo el balón y jugó en campo del Dépor, con 11 faltas allí, 45 centros y ocho córners, pero con mucha más ventaja de la prevista. El Dépor defendió con cinco atrás desde el saque y, en cuanto marcó, casi no volvió a pisar el área: dos remates en los 66 minutos que fue por delante, por 18 del Athletic. Con ese gol tan pronto y ese planteamiento, el Dépor se quedó en el 29 % de posesión y en cuatro tiros, muy lejos de los 13 que se le suponían, y el Athletic llegó a 25. Tampoco llegó el cabezazo del Dépor, que atacó a la contra por el suelo y puso solo cuatro centros en todo el partido. Marcó primero el Dépor y el Athletic empató, algo que pasaba en un 44 % de los casos, y lo hizo por donde se señalaba antes del partido, un córner con remate de cabeza. Leo Román, otro de los avisos, sostuvo al Dépor, y el cansancio del Athletic no apareció: remató 13 veces antes del descanso y 12 después.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Athletic tuvo más el balón y jugó en campo del Dépor, con 11 faltas allí y 45 centros.",
+    "El Dépor esperó atrás y el Athletic remató mucho más que él.",
+    "Los córners del Athletic pesaron: sacó ocho y el empate llegó de uno, con cabezazo de Sancet.",
+    "El Athletic remató cinco veces de cabeza y cinco a balón parado, y marcó.",
+    "Leo Román, señalado como riesgo para el Athletic, sostuvo al Dépor con cuatro paradas.",
+    "Hubo tres tarjetas."
+  ],
+  "fallamos": [
+    "La posesión: el Dépor tuvo el 29 % del balón, no en torno al 45 %.",
+    "Los remates: cuatro del Dépor y 25 del Athletic, frente a unos 13 y unos 14 previstos. El Dépor marcó en el 19' y se encerró.",
+    "El Dépor no remató de cabeza: atacó a la contra y puso solo cuatro centros."
+  ],
+  "revision": "40032fbe803136d9db46e2b72ae021937b3863433ee198579c598a2401c017f0",
+  "match_id": "2026-27_Deportivo_AthleticClub",
+  "created_at": "2026-12-13T22:45:08.108066+00:00",
+  "sha256": "d340daee67a2eb0b01dad3aa3762733b064414d1ef43e3323b14c5e34fb73c8a"
+}

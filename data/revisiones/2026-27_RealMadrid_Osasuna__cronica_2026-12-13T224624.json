@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Madrid partía con un 87 % de opciones y Osasuna, con un 5 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Real Madrid 87 %, Osasuna 5 %"
+    },
+    {
+      "texto": "Se esperaba un partido jugado en campo navarro, con el balón para el Madrid cerca de dos tercios del tiempo",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»: pelota cerca de dos tercios y en campo de Osasuna"
+    },
+    {
+      "texto": "Se esperaban muchos córners blancos y un Osasuna que buscaría a Budimir con centros",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: unos ocho córners del Madrid; Osasuna buscará a Budimir con centros"
+    },
+    {
+      "texto": "Goleada del Madrid, 5-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 5-0"
+    },
+    {
+      "texto": "Último partido del año en el Bernabéu",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo y Marca del 13/12: último partido del año en el Bernabéu"
+    },
+    {
+      "texto": "Mbappé abrió el marcador de penalti en el 23'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 23' Penalty - Scored, Mbappé"
+    },
+    {
+      "texto": "El penalti fue por un empujón de Herrando",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS, «El gol de la reconciliación»: penalti de Herrando a Mbappé, le puso las manos en la espalda"
+    },
+    {
+      "texto": "Osasuna protestó mucho el penalti",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «una decisión muy protestada por Osasuna»; quejas de Moncayola en el descanso"
+    },
+    {
+      "texto": "En la segunda parte marcaron Bernardo Silva, Güler, Vinícius y Espí",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 51' Bernardo Silva, 69' Güler, 77' Vinícius, 87' Espí; descanso 1-0"
+    },
+    {
+      "texto": "Lo de Vinícius fue un disparo a la escuadra desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 77': right footed shot from outside the box to the top right corner"
+    },
+    {
+      "texto": "El gol de Espí subió tras una revisión del VAR",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología 87': Goal awarded following VAR Review"
+    },
+    {
+      "texto": "El Madrid tuvo el 64 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 64 %"
+    },
+    {
+      "texto": "Remató 29 veces por siete de Osasuna, que no tiró ni una vez entre los tres palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 29/7, a puerta 10/0"
+    },
+    {
+      "texto": "El Madrid vivió en campo de Osasuna de principio a fin",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "29 remates, 10 córners y nueve faltas en campo rival, todo por encima de lo previsto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial (29 tiros, 10 córners); lectura: faltas en campo rival real 9; previsto ~22,9 tiros, ~7,9 córners, ~5,6 faltas en campo rival; narración: 9 faltas del Madrid en campo rival"
+    },
+    {
+      "texto": "Su balón parado dio más remates de los esperados, cinco por unos dos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: tiros a balón parado del Madrid ~2,2, real 5"
+    },
+    {
+      "texto": "Con Osasuna metido en su área con cinco defensas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Sistemas 4-2-3-1 / 5-3-2; Mundo Deportivo: «Osasuna, con cinco defensas»"
+    },
+    {
+      "texto": "Cuatro remates a balón parado llegaron tras córner y desde fuera del área (Valverde tres veces y Bellingham una), y solo el cabezazo de Rüdiger salió desde dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración, remates «following a corner»: 10' Bellingham (fuera), 29' Rüdiger cabeza (centro del área), 39', 43' y 55' Valverde (fuera); son los cinco"
+    },
+    {
+      "texto": "Casi todos esos cuatro con pase de Güler",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 10' Bellingham, 43' y 55' Valverde «Assisted by Arda Güler following a corner»; 39' Valverde sin pase: tres de cuatro"
+    },
+    {
+      "texto": "Ninguno de esos remates a balón parado fue a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: los cinco son «Attempt missed»"
+    },
+    {
+      "texto": "Las mejores llegadas navarras, de Torró, Catena y Oroz, vinieron ya con el marcador en contra y se fueron fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: 49' Torró, 57' Catena (cabeza), 61' Oroz, los tres fuera con 1-0 o 2-0; AS: «tres ocasiones magníficas» de Torró, Catena y Oroz"
+    },
+    {
+      "texto": "Acertamos: el Madrid tuvo el balón (64 %) y jugó en campo de Osasuna",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (63,7); lectura posesión ✓ 64 %"
+    },
+    {
+      "texto": "Acertamos: remató mucho más que Osasuna, 29 tiros por siete",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: «Real Madrid tira tanto o más» ✓ 29-7; tiros del Madrid ✓"
+    },
+    {
+      "texto": "Acertamos: Osasuna se quedó lejos de los 11 remates y sin tiros a puerta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 acierto (7 remates); estadística: 0 a puerta"
+    },
+    {
+      "texto": "Acertamos: presión alta del Madrid, nueve faltas en campo rival",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: faltas del Madrid en campo rival ✓, real 9"
+    },
+    {
+      "texto": "Acertamos: muchos córners del Madrid, 10 por ninguno de Osasuna",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 acierto; estadística: córners 10/0"
+    },
+    {
+      "texto": "Acertamos: el Madrid remató de cabeza tres veces y Osasuna una",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 (real 3) y 4 (real 1), aciertos"
+    },
+    {
+      "texto": "Acertamos: victoria del Madrid con más de dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 (al menos dos goles, real 5) y 8 (victoria), aciertos; la tesis pedía «al menos dos», el hecho (cinco) es correcto"
+    },
+    {
+      "texto": "Fallamos: los remates a balón parado del Madrid se esperaban unos dos y fueron cinco",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura: ✗ tiros a balón parado del Madrid ~2,2, real 5"
+    },
+    {
+      "texto": "Fallamos: casi todos tras córner y chutados desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración: los cinco remates a balón parado llevan «following a corner»; cuatro de ellos desde fuera del área (10', 39', 43', 55')"
+    },
+    {
+      "texto": "Veredicto: acertada",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "No se discute el veredicto"
+    }
+  ],
+  "resumen": "Segunda vuelta: 31 afirmaciones comprobadas, todas ok u opinión; las dos frases cambiadas (remates tras córner desde fuera, casi todos con pase de Güler) cuadran con la narración y el resto del texto sigue igual. No hay nada que corregir.",
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "clase": "cronica",
+  "huella": "d1113a9c2bcd1854899bf7cb2fc9319b1d6ce6dd6d4b86427a023588b5af7a32",
+  "hecha": "2026-12-13T22:46:24.326200+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "cronica": "**Previsión:** La Real era favorita, con un 62 % de opciones, y se esperaba que tuviera el balón ante un Getafe replegado, que juega en largo, apenas sale a la contra y vive de los centros. La duda era si su defensa, que concedía mucho, aguantaría a un rival que no había marcado en ninguna de sus siete salidas de Liga.\n\n**Resultado:** La Real ganó 2-0 en Anoeta y cortó una racha de cuatro derrotas seguidas en Liga. Soler marcó en el 36' con un disparo a la escuadra tras un taconazo de Óskarsson, y Oyarzabal sentenció de penalti en el 63', por una mano discutida de Zaid Romero. La Real tuvo el 72 % del balón y remató 13 veces por 12 del Getafe, que solo puso tres a puerta. Su mejor rato llegó al volver del descanso, con siete remates entre el 47' y el 58'. El Getafe perdió a Terrats, lesionado, en el 21' y acabó con diez por la roja a Davinchi, que había entrado por él, en el 88'.\n\n**Comparación:** La Real tuvo el balón y el Getafe, encerrado, no remató ni una vez a la contra. El Getafe buscó el área con centros y sacó cuatro remates de cabeza, pero se quedó sin gol por octava salida seguida y la defensa de la Real dejó la portería a cero. La Real no vivió de los tiros lejanos que se esperaban: nueve de sus 13 remates salieron de dentro del área. Con el 1-0 se echó atrás al volver del descanso, como se esperaba, y el Getafe se estiró hasta el penalti del 63'. La previa daba de baja a Terrats y a Yangel Herrera, y los dos jugaron.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "La Real tuvo el balón, un 72 %, ante un Getafe replegado que jugó en largo.",
+    "El Getafe no remató ni una vez al contraataque y buscó el área con centros, con cuatro remates de cabeza.",
+    "La defensa de la Real aguantó: el Getafe se quedó en tres tiros a puerta y sin gol.",
+    "La Real marcó primero y ganó, y con el 1-0 cedió terreno al empezar la segunda parte.",
+    "El Getafe vio cuatro tarjetas, una de ellas roja."
+  ],
+  "fallamos": [
+    "La Real no vivió de los tiros lejanos: nueve de sus 13 remates salieron de dentro del área, más que su media.",
+    "La previa daba de baja a Terrats, por sanción, y a Yangel Herrera, por lesión; Terrats fue titular y Yangel entró en el 64'."
+  ],
+  "revision": "ed3a833b09510dd7e776055c772f9fe3766dbd350fd7360663d17fdfaee17490",
+  "match_id": "2026-27_RealSociedad_Getafe",
+  "created_at": "2026-12-13T22:45:04.093948+00:00",
+  "sha256": "129c77807ea5daf0201fcf7fb7abe64068ce69ccb4bcdfb99dfeff6e164768c4"
+}

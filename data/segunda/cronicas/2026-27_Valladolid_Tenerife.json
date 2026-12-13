@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Valladolid era favorito, con un 56 % de opciones por un 20 % del Tenerife. Se esperaba un Valladolid con el balón y cerca de 15 remates ante un Tenerife sin Enric Gallego, encerrado atrás como en Granada.\n\n**Resultado:** Arnu marcó dos goles antes del descanso, en el 22' y el 42', y el Valladolid ganó 2-1 al Tenerife tras jugar más de media hora con diez. Clerc pisó a Dani Fernández dentro del área en el 58', el árbitro le enseñó la roja después de verlo en el monitor y Gomis marcó el penalti en el 59'. Antes, Latasa había fallado solo ante Dani Martín la ocasión del 3-0. El Valladolid tuvo el 54 % del balón y remató 12 veces por ocho del Tenerife. Salió el 1 en la quiniela porque el favorito resolvió en la primera parte y con uno menos no concedió ocasiones claras.\n\n**Comparación:** El Valladolid tuvo el balón y durante una hora el partido fue el que se esperaba, con el Tenerife metido atrás y casi sin llegar. Con el 2-0 y la expulsión de Clerc, el Valladolid se replegó y se quedó en 12 remates, uno menos de los 13 que se le pedían. La defensa local, que concedía más de 14 remates por partido, solo dejó ocho al Tenerife, y eso que este jugó más de media hora con uno más. Su único tiro entre palos fue el penalti. Hubo cinco córners entre los dos, pocos para lo que sacaba el Valladolid.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Valladolid tuvo el balón, con el 54 % de posesión",
+    "El Valladolid remató más que el Tenerife, 12 veces por ocho",
+    "El Tenerife se quedó en ocho remates, muy poco para un equipo que jugó más de media hora con uno más",
+    "El Valladolid marcó y ganó: salió el 1 en la quiniela",
+    "El Tenerife, sin Gallego, no pasó de un gol"
+  ],
+  "fallamos": [
+    "El Valladolid se quedó en 12 remates, a uno de los 13: con el 2-0 y la roja a Clerc en el 58' se echó atrás",
+    "El Tenerife solo tiró una vez entre palos, el penalti de Gomis; la defensa local aguantó con diez",
+    "Hubo cinco córners entre los dos, lejos de los ocho"
+  ],
+  "revision": "28be2d6eb4d5f653ce2511bc6de2f66e5b8dd8274460f9f867dc55ef55c47ba8",
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "created_at": "2026-12-13T22:45:11.192780+00:00",
+  "sha256": "7c684a261abd1d155548ecbde855c4bdc0e52d3137c59b22bbbf4f40e52307ab"
+}

@@ -1,0 +1,189 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Mallorca salía favorito, con un 57 % de opciones",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Mallorca 57 %"
+    },
+    {
+      "texto": "Se esperaba un partido de pocos goles con el local llevando el balón y rematando más que un Burgos que sufre lejos de El Plantío",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»"
+    },
+    {
+      "texto": "Si el Mallorca se adelantaba, lo más probable era que lo cerrara",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Si se adelanta el local, lo normal es que lo cierre»; marcando primero gana ocho de cada diez"
+    },
+    {
+      "texto": "El Mallorca ganó 1-0 en Son Moix",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-0; Marca: Estadi Mallorca Son Moix"
+    },
+    {
+      "texto": "Cabezazo de John Donald en el 22', en un córner que botó Pablo Torre",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN 22' Goal John Donald; AS (crónica): córner en el 22', pase de Pablo Torre y cabezazo de John; AS (notas): asistencia de Pablo Torre de córner"
+    },
+    {
+      "texto": "Fuentes vio la roja directa en el 70' por golpear a Del Cerro en la cara al buscar un remate",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología ESPN 70' Red Card Fuentes; AS: intentó un remate y golpeó la cara de Del Cerro, roja directa"
+    },
+    {
+      "texto": "El Mallorca aguantó con diez gracias a Arnau Tenas",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "AS: Arnau evitó el empate"
+    },
+    {
+      "texto": "Arnau Tenas hizo cuatro paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas 4 / 3; ESPN Arnau Tenas SV 4"
+    },
+    {
+      "texto": "El local tuvo el 57 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 57 %"
+    },
+    {
+      "texto": "El Burgos remató más, 16 veces por 14",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 14 / 16"
+    },
+    {
+      "texto": "A puerta, cuatro cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: a puerta 4 / 4"
+    },
+    {
+      "texto": "Lizancos tuvo las ocasiones más claras del Burgos, una solo ante Arnau Tenas en la segunda parte y otra en el descuento",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS: la ocasión más clara del Burgos, Lizancos solo ante Arnau tras el descanso, y otra ocasión clarísima desaprovechada al final; directo MD: 57' remate de Lizancos parado, 90+6' remate de Lizancos desde el centro del área que se pierde"
+    },
+    {
+      "texto": "El Mallorca vuelve al playoff, quinto con 31 puntos, uno más que el Burgos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación ESPN: Mallorca 5.º 31 pts, Burgos 6.º 30 pts; AS: vuelve a los puestos de playoff"
+    },
+    {
+      "texto": "El Mallorca tuvo el balón y llegó a los 14 remates que se le esperaban",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Al Mallorca se le esperan unos 14 remates»; real 14"
+    },
+    {
+      "texto": "Al Burgos se le daban entre 10 y 11 remates y acabó con 16",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «al Burgos, entre 10 y 11»; estadística 16"
+    },
+    {
+      "texto": "El Burgos remató una sola vez antes del gol de John Donald",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Directos AS/MD: 9 remates del Burgos entre el 22' y el 70' y 6 después; 16 - 15 = 1 (el tercer remate de Karrikaburu, que ESPN le da 3)"
+    },
+    {
+      "texto": "Se fue arriba en cuanto se vio por detrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en el reparto de remates, comprobado"
+    },
+    {
+      "texto": "Entre el gol y la roja de Fuentes el Burgos tiró nueve veces por siete del Mallorca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Directos AS/MD: Burgos Galdames, Curro x2, Vencedor (1.ª parte), Llabrés 48', Karrikaburu 56', Lizancos 57', Vencedor y Karrikaburu 58' = 9; Mallorca Torre 49', Darder 50', Moreno 53', John y Fuentes 60', Sala 68', Buksa 70' (antes de la roja) = 7"
+    },
+    {
+      "texto": "Contra diez el Burgos añadió seis remates más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Directo MD: Forés 77', Vilarrasa 81' y 90', Sergio González y Forés 90+1, Lizancos 90+6 = 6"
+    },
+    {
+      "texto": "Hubo un solo gol, el Mallorca marcó primero y defendió la ventaja hasta el final",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-0, gol en el 22'"
+    },
+    {
+      "texto": "El Burgos no le discutió la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Posesión local 57 %"
+    },
+    {
+      "texto": "En la quiniela salió el 1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Victoria local 1-0"
+    },
+    {
+      "texto": "Acertamos: el Mallorca tuvo más balón, con el 57 % de la posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [acierto], real 56,6"
+    },
+    {
+      "texto": "Acertamos: el Mallorca pasó de los 12 remates: hizo 14",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto], real 14"
+    },
+    {
+      "texto": "Acertamos: partido de pocos goles, 1-0",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto], real 1"
+    },
+    {
+      "texto": "Acertamos: el Mallorca marcó primero y cerró el partido",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto]; previa «si se adelanta el local, lo normal es que lo cierre»; gol en el 22' y 1-0 final"
+    },
+    {
+      "texto": "Acertamos: el Mallorca sacó cinco córners",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto], real 5"
+    },
+    {
+      "texto": "Acertamos: el Burgos vio tres amarillas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto], real 3; cronología: Brais Martínez 37', Alex Fores 81', Sergio González 90+7"
+    },
+    {
+      "texto": "Fallamos: el Burgos remató 16 veces, muy por encima de lo esperado; se fue arriba desde el gol del 22' y sumó seis remates más tras la roja de Fuentes en el 70'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [fallo], real 16; directos AS/MD para el reparto"
+    },
+    {
+      "texto": "Fallamos: el Mallorca no remató más que el Burgos, 14 por 16",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✗ Mallorca tira tanto o más que Burgos, real 14-16"
+    }
+  ],
+  "resumen": "30 afirmaciones comprobadas (28 de hecho y 2 opiniones): todas confirmadas por la estadística oficial, la cronología, la previa y las tesis, y los directos de AS y Mundo Deportivo para el reparto de remates; no hay nada que corregir.",
+  "match_id": "2026-27_Mallorca_Burgos",
+  "clase": "cronica",
+  "huella": "bfca0a7f831850f0bb524a78fad4cf21d9ebab8988c2de1b8a05296cb0908d63",
+  "hecha": "2026-12-13T22:45:15.931702+00:00"
+}

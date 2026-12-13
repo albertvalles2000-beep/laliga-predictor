@@ -1,0 +1,189 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Valladolid era favorito, con un 56 % de opciones por un 20 % del Tenerife",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Valladolid 56 %, Tenerife 20 %"
+    },
+    {
+      "texto": "Se esperaba un Valladolid con el balón y cerca de 15 remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «El Valladolid debería rondar los 15 remates»; lectura: posesión ~56 %, tiros ~15,3"
+    },
+    {
+      "texto": "Ante un Tenerife sin Enric Gallego, encerrado atrás como en Granada",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: Gallego sancionado; en Granada ganó encerrado con el 31 % de posesión"
+    },
+    {
+      "texto": "Arnu marcó dos goles antes del descanso, en el 22' y el 42'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: Goal Adrián Arnun 22' y 42'; descanso 2-0"
+    },
+    {
+      "texto": "El Valladolid ganó 2-1 al Tenerife",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 2-1"
+    },
+    {
+      "texto": "Jugó más de media hora con diez",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Roja a Clerc en el 58'; Mundo Deportivo: seis minutos de prolongación"
+    },
+    {
+      "texto": "Clerc pisó a Dani Fernández dentro del área en el 58'",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: roja Clerc 58'; Mundo Deportivo: «fuerte pisotón a Dani Fernández dentro del área»"
+    },
+    {
+      "texto": "El árbitro le enseñó la roja después de verlo en el monitor",
+      "tipo": "arbitro",
+      "estado": "ok",
+      "fuente": "Directo de AS: primero amarilla, «va el colegiado a la pantalla para ver si el pisotón de Clerc es roja»; acaba en roja"
+    },
+    {
+      "texto": "Gomis marcó el penalti en el 59'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: Penalty - Scored, Christian Gomis 59'"
+    },
+    {
+      "texto": "Antes, Latasa había fallado solo ante Dani Martín la ocasión del 3-0",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: tras el descanso Latasa falló solo y Dani Martín interceptó; «de ese posible 3-0 se pasó a un 2-1»; AS: mano a mano, «bien Dani Martín»"
+    },
+    {
+      "texto": "El Valladolid tuvo el 54 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 54 %"
+    },
+    {
+      "texto": "Remató 12 veces por ocho del Tenerife",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 12 / 8"
+    },
+    {
+      "texto": "Salió el 1 en la quiniela",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Victoria local 2-1"
+    },
+    {
+      "texto": "Porque el favorito resolvió en la primera parte y con uno menos no concedió ocasiones claras",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en 2-0 al descanso y un solo tiro a puerta visitante (el penalti)"
+    },
+    {
+      "texto": "Durante una hora el partido fue el que se esperaba, con el Tenerife metido atrás y casi sin llegar",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Mundo Deportivo: el rival «tan solo tuvo dos pequeños destellos en ataque»"
+    },
+    {
+      "texto": "Con el 2-0 y la expulsión de Clerc, el Valladolid se replegó",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Hecho base: roja en el 58' con 2-0"
+    },
+    {
+      "texto": "Se quedó en 12 remates, uno menos de los 13 que se le pedían",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2: tiros_local >= 13, real 12, fallo"
+    },
+    {
+      "texto": "La defensa local concedía más de 14 remates por partido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «concede más de 14 remates por partido»"
+    },
+    {
+      "texto": "Solo dejó ocho al Tenerife, que jugó más de media hora con uno más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros visitante 8; roja local 58'"
+    },
+    {
+      "texto": "Su único tiro entre palos fue el penalti",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros a puerta Tenerife 1; paradas Valladolid 0; gol de penalti de Gomis"
+    },
+    {
+      "texto": "Hubo cinco córners entre los dos, pocos para lo que sacaba el Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 3 / 2; dossier: Valladolid local media 5,3 córners (en casa esta temporada: 7, 2, 6, 13, 2, 3, 2, 7)"
+    },
+    {
+      "texto": "Acertamos: el Valladolid tuvo el balón, con el 54 % de posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto, real 54"
+    },
+    {
+      "texto": "Acertamos: el Valladolid remató más que el Tenerife, 12 veces por ocho",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ Valladolid tira tanto o más, 12-8"
+    },
+    {
+      "texto": "Acertamos: el Tenerife se quedó en ocho remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 acierto, real 8"
+    },
+    {
+      "texto": "Muy poco para un equipo que jugó más de media hora con uno más",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: el Valladolid marcó y ganó, salió el 1",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 acierto (goles_local 2); favorito publicado Valladolid 56 % y ganó"
+    },
+    {
+      "texto": "Acertamos: el Tenerife, sin Gallego, no pasó de un gol",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 acierto, real 1"
+    },
+    {
+      "texto": "Fallamos: el Valladolid se quedó en 12 remates, a uno de los 13; roja a Clerc en el 58'",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 fallo, real 12; cronología roja 58'"
+    },
+    {
+      "texto": "Fallamos: el Tenerife solo tiró una vez entre palos, el penalti de Gomis",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 fallo (>=3), real 1"
+    },
+    {
+      "texto": "Fallamos: hubo cinco córners entre los dos, lejos de los ocho",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 fallo (>=8), real 5"
+    }
+  ],
+  "resumen": "30 afirmaciones revisadas (25 de hecho, 5 opiniones): todas las de hecho se confirman con la estadística oficial, la cronología, las tesis o la prensa (Mundo Deportivo y el directo de AS); no hay nada que corregir.",
+  "match_id": "2026-27_Valladolid_Tenerife",
+  "clase": "cronica",
+  "huella": "28be2d6eb4d5f653ce2511bc6de2f66e5b8dd8274460f9f867dc55ef55c47ba8",
+  "hecha": "2026-12-13T22:45:09.612387+00:00"
+}

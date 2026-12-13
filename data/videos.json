@@ -638,5 +638,25 @@
   "away": "Castellón",
   "hg": 1,
   "ag": 4
+ },
+ {
+  "id": "TmGONcyqqrc",
+  "liga": 1,
+  "title": "REAL MADRID 5 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T22:12:02+00:00",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "hg": 5,
+  "ag": 0
+ },
+ {
+  "id": "EFT-1117maw",
+  "liga": 2,
+  "title": "REAL VALLADOLID 2 - 1 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-13T22:23:57+00:00",
+  "home": "Valladolid",
+  "away": "Tenerife",
+  "hg": 2,
+  "ag": 1
  }
 ]

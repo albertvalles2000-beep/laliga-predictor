@@ -1,0 +1,213 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Previsión: Girona 38 %, Granada 35 %, empate 27 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Granada 35 % · empate 27 % · Girona 38 %"
+    },
+    {
+      "texto": "Se esperaba un partido de balón repartido entre dos aspirantes al ascenso",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «La lectura en tres frases»"
+    },
+    {
+      "texto": "Se esperaba que el Granada rematara más en Los Cármenes",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa («El Granada rematará algo más») y lectura: Granada tira tanto o más que Girona (64 %)"
+    },
+    {
+      "texto": "El peligro visitante tenía nombre: Vanat y Asprilla",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Girona tiene en Vanat y Asprilla el peligro más directo»"
+    },
+    {
+      "texto": "Quien marcara primero tendría mucho ganado",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Quien se adelante tendrá mucho ganado»"
+    },
+    {
+      "texto": "Empate sin goles en Los Cármenes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Granada 0-0 Girona; AS y Mundo Deportivo (Nuevo Los Cármenes)"
+    },
+    {
+      "texto": "Alcaraz mandó fuera un penalti en el 43'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 43' Penalty - Missed, Rubén Alcaraz; AS: «lo mandó directamente fuera»"
+    },
+    {
+      "texto": "El penalti fue por una mano de Unai Hernández",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS («un centro de Gumbau se estrelló en la mano de Unai») y Mundo Deportivo («polémica mano de Unai Hernández»)"
+    },
+    {
+      "texto": "El Granada se quedó en dos tiros a puerta pese a rematar 15 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15, a puerta 2"
+    },
+    {
+      "texto": "Pacheta perdió a Rodelas, lesionado, en el 21' y metió a Arnáiz",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración: 21' cambio Arnaiz por Sergio Rodelas; AS: «tuvo que quitar a Rodelas por lesión para meter a Arnáiz»"
+    },
+    {
+      "texto": "Tras el descanso, Bamba estrelló un disparo en el palo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (tras la reanudación, Kader le pegó y el balón se estrelló en el palo) y Mundo Deportivo (disparo de Bamba contra la madera tras el descanso); Bamba sale en el 65'"
+    },
+    {
+      "texto": "Gazzaniga sacó con el pie un mano a mano a Marqués a unos veinte minutos del final",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: «A veinte minutos del final... estirar el pie en un mano a mano con Marqués»; Marqués entra en el 65'"
+    },
+    {
+      "texto": "El Girona tuvo más el balón (55 %)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 45 % (45,2)"
+    },
+    {
+      "texto": "El Girona remató siete veces, tres a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 7, a puerta 3"
+    },
+    {
+      "texto": "Vanat falló una muy clara tras un pase de Asprilla",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: Asprilla dejó a Vanat en posición privilegiada y el ucraniano desaprovechó una ocasión clarísima"
+    },
+    {
+      "texto": "El Granada cometió 24 faltas, por 12 del Girona, y vio cinco amarillas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: faltas 24/12, amarillas 5/1; cronología con cinco amarillas del Granada"
+    },
+    {
+      "texto": "El Granada remató más del doble que el Girona",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 15 a 7"
+    },
+    {
+      "texto": "Como se esperaba en su campo (que el Granada rematara más)",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: Granada tira tanto o más que Girona (64 %), cumplida"
+    },
+    {
+      "texto": "Con menos balón del previsto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: posesión de Granada ~52 %; real 45 %"
+    },
+    {
+      "texto": "La falta de puntería del Granada era uno de los riesgos señalados antes del partido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: «La puntería local»"
+    },
+    {
+      "texto": "Su falta de puntería volvió a pesar con el penalti fuera y el palo de Bamba",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en hechos ya comprobados (penalti fuera, palo)"
+    },
+    {
+      "texto": "Al Girona se le suponían 12 remates",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura: Tiros de Girona ~12,4"
+    },
+    {
+      "texto": "Cuando el Granada creció, el Girona tuvo que protegerse más que atacar",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo: el crecimiento del conjunto andaluz obligó a los de Quique Álvarez a protegerse más que a construir"
+    },
+    {
+      "texto": "El peligro del Girona llegó por Vanat y Asprilla",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS (ocasiones de Asprilla y Vanat) y Mundo Deportivo"
+    },
+    {
+      "texto": "En la quiniela salió la X, el signo menos probable con un 27 %",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 27 %, el menor de los tres"
+    },
+    {
+      "texto": "Partido tan igualado como se esperaba que sostuvo Gazzaniga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: partido de balón repartido, el Granada tuvo el 45 % de la posesión",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto]: posesión local >= 45, real 45,2"
+    },
+    {
+      "texto": "Acertamos: el Granada remató más que el Girona (15 a 7)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 2 [acierto] y lectura: Granada tira tanto o más, 15-7"
+    },
+    {
+      "texto": "Acertamos: el Girona llegó a tres tiros a puerta, con el peligro en Vanat y Asprilla",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 [acierto]: tiros a puerta visitante >= 3, real 3; prensa sobre Vanat y Asprilla"
+    },
+    {
+      "texto": "Acertamos: la falta de puntería del Granada, señalada como riesgo, volvió a pesar",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde puede fallar»: la puntería local; 2 tiros a puerta y penalti fallado"
+    },
+    {
+      "texto": "Acertamos: partido con córners (nueve) y tarjetas (seis)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [acierto] córners 9; tesis 7 [acierto] tarjetas 6"
+    },
+    {
+      "texto": "Fallamos: el Granada se quedó en dos tiros a puerta (penalti fuera de Alcaraz y palo de Bamba)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo]: tiros a puerta local >= 3, real 2"
+    },
+    {
+      "texto": "Fallamos: el Girona remató siete veces, menos de las ocho previstas, con más balón que el Granada",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [fallo]: tiros visitante >= 8, real 7; posesión Girona 55 % (dato correcto; la tesis de posesión, ≥45 % local, fue acierto)"
+    },
+    {
+      "texto": "Fallamos: salió la X, el signo que veíamos menos probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: empate 27 %, el menor; resultado 0-0"
+    }
+  ],
+  "resumen": "34 afirmaciones comprobadas: 32 confirmadas y 2 opiniones; no hay nada falso ni sin fuente, así que no hay que corregir nada.",
+  "match_id": "2026-27_Granada_Girona",
+  "clase": "cronica",
+  "huella": "6a908f475e25bc590fb9d5c5cc407aa742a91af522023410e38a5c6fa35df5db",
+  "hecha": "2026-12-13T22:42:19.985507+00:00"
+}

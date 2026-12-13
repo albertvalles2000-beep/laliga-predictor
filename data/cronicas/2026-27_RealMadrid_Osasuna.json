@@ -1,0 +1,20 @@
+{
+  "cronica": "**Previsión:** El Madrid partía con un 87 % de opciones y Osasuna, con un 5 %. Se esperaba un partido jugado en campo navarro, con el balón para el Madrid cerca de dos tercios del tiempo, muchos córners blancos y un Osasuna que buscaría a Budimir con centros.\n\n**Resultado:** Goleada del Madrid, 5-0, en el último partido del año en el Bernabéu. Mbappé abrió el marcador de penalti en el 23', tras un empujón de Herrando que Osasuna protestó mucho, y en la segunda parte marcaron Bernardo Silva, Güler, Vinícius y Espí. Lo de Vinícius fue un disparo a la escuadra desde fuera del área, y el gol de Espí subió tras una revisión del VAR. El Madrid tuvo el 64 % del balón y remató 29 veces por siete de Osasuna, que no tiró ni una vez entre los tres palos.\n\n**Comparación:** El Madrid vivió en campo de Osasuna de principio a fin, con 29 remates, 10 córners y nueve faltas en campo rival, todo por encima de lo previsto. Su balón parado dio más remates de los esperados, cinco por unos dos, con Osasuna metido en su área con cinco defensas. Cuatro llegaron tras córner y desde fuera del área, casi todos con pase de Güler (Valverde tres veces y Bellingham una), y solo el cabezazo de Rüdiger salió desde dentro del área; ninguno fue a puerta. Las mejores llegadas navarras, de Torró, Catena y Oroz, vinieron ya con el marcador en contra y se fueron fuera.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Madrid tuvo el balón (64 %) y jugó en campo de Osasuna",
+    "Remató mucho más que Osasuna: 29 tiros por siete",
+    "Osasuna se quedó lejos de los 11 remates y sin tiros a puerta",
+    "Presión alta del Madrid: nueve faltas en campo rival",
+    "Muchos córners del Madrid: 10, por ninguno de Osasuna",
+    "El Madrid remató de cabeza tres veces y Osasuna una",
+    "Victoria del Madrid con más de dos goles"
+  ],
+  "fallamos": [
+    "Los remates a balón parado del Madrid se quedaron cortos en la previsión: se esperaban unos dos y fueron cinco, casi todos tras córner y chutados desde fuera del área"
+  ],
+  "revision": "d1113a9c2bcd1854899bf7cb2fc9319b1d6ce6dd6d4b86427a023588b5af7a32",
+  "match_id": "2026-27_RealMadrid_Osasuna",
+  "created_at": "2026-12-13T22:46:26.349951+00:00",
+  "sha256": "920987cd180676d53f504560096b238b4da37c786aa73135747dba64bde10068"
+}
