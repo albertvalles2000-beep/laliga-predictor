@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Partido abierto, con el Eldense algo por delante en casa. Esperábamos el balón bastante repartido, un volumen de remates parecido en los dos equipos y goles en las dos porterías.\n\n**Resultado:** El Andorra remontó en el Nuevo Pepico Amat. Bustillo adelantó al Eldense en el 10' tras un córner, Hugo López empató en el 20' con un disparo a la escuadra y Moró Sidibé hizo el 1-2 en el 47' después de robar un balón. El Eldense tuvo el 67 % de la posesión y remató 24 veces, 7 a puerta, por 6 del Andorra, pero se encontró con Pau López. Pau Cabanes se retiró lesionado de la rodilla en la primera parte.\n\n**Comparación:** El partido no fue el reparto parejo que esperábamos: el Andorra, que suele tener más el balón que sus rivales, se quedó en un tercio y muy lejos de los diez remates que le dábamos. Desde el 1-2 jugó 45 minutos replegado ante un Eldense volcado, y ya en la primera parte había empatado en su primer tiro a puerta. Se cumplió lo de los goles, con tantos de los dos y más de uno en total, y el Andorra vio cuatro amarillas. En la quiniela salió el 2, que no era el signo más probable.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "El Eldense tuvo al menos el 45 % del balón y remató más de diez veces",
+    "El Eldense tiró a puerta al menos tres veces",
+    "Marcaron los dos y hubo al menos dos goles",
+    "El Andorra vio al menos dos tarjetas"
+  ],
+  "fallamos": [
+    "El Andorra no llegó a los diez remates: se puso por delante en el 47' y se replegó"
+  ],
+  "revision": "473cc5b134a029770d3993be375711e73051192d33357740e6bcc05815d450ee",
+  "match_id": "2026-27_Eldense_Andorra",
+  "created_at": "2026-12-14T22:24:14.380374+00:00",
+  "sha256": "cf860f58f226893eaa42375ce77ed1e572565d097547794216a600e3b8ec0a03"
+}

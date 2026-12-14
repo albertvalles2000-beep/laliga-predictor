@@ -1,0 +1,171 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Esperábamos un partido abierto, con el Eldense algo por delante en casa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Eldense 41 %, empate 26 %, Andorra 33 %"
+    },
+    {
+      "texto": "Esperábamos el balón bastante repartido",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión del Eldense ~49 %; previa: «se espera un reparto casi a medias»"
+    },
+    {
+      "texto": "Esperábamos un volumen de remates parecido en los dos equipos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros Eldense ~12,9, Andorra ~12,3"
+    },
+    {
+      "texto": "Esperábamos goles en las dos porterías",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: 61 % de que marquen los dos; tesis 5 (ambos marcan)"
+    },
+    {
+      "texto": "El Andorra remontó en el Nuevo Pepico Amat (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Eldense 1-2 Andorra, descanso 1-1; AS: «remontada… en el Nuevo Pepico Amat»"
+    },
+    {
+      "texto": "Bustillo adelantó al Eldense en el 10' tras un córner",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 10' Goal, Marcos Bustillo; directo de AS: «Saque de esquina del Eldense que no acierta a despejar el Andorra y le cae a Marcos Bustillo» (la crónica de AS dice «a los seis minutos», pero manda el minuto oficial)"
+    },
+    {
+      "texto": "Hugo López empató en el 20' con un disparo a la escuadra",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 20' Goal, Hugo López; directo de AS: «un disparo que se cuela por toda la escuadra»"
+    },
+    {
+      "texto": "Moró Sidibé hizo el 1-2 en el 47' después de robar un balón",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 47' Goal, Moró Sidibe; directo de AS: «Robo de balón de Moro Sidibé que acaba anotando con un disparo ajustado al palo»"
+    },
+    {
+      "texto": "El Eldense tuvo el 67 % de la posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 67 % (tesis: 67,1)"
+    },
+    {
+      "texto": "El Eldense remató 24 veces, 7 a puerta, por 6 del Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 24/6, a puerta 7/2"
+    },
+    {
+      "texto": "El Eldense se encontró con Pau López",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 6 paradas del Andorra; AS: «Pau López sostuvo al Andorra con tres paradas casi consecutivas»"
+    },
+    {
+      "texto": "Pau Cabanes se retiró lesionado de la rodilla en la primera parte",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 44' sustitución Olabarrieta por Pau Cabanes; AS: «El primer acto terminó con la lesión de rodilla de Pau Cabanes»"
+    },
+    {
+      "texto": "El partido no fue el reparto parejo que esperábamos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración apoyada en 67 % de posesión y tiros 24-6 frente a lo previsto"
+    },
+    {
+      "texto": "El Andorra suele tener más el balón que sus rivales",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Previa: el Andorra promedia un 55 % de posesión"
+    },
+    {
+      "texto": "El Andorra se quedó en un tercio del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión local 67 %, Andorra 33 %"
+    },
+    {
+      "texto": "El Andorra quedó muy lejos de los diez remates que le dábamos",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Tesis 3: Andorra ≥10 remates [fallo], real 6"
+    },
+    {
+      "texto": "Desde el 1-2 el Andorra jugó 45 minutos replegado ante un Eldense volcado",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "1-2 en el 47', final en el 90+3 (AS: «nos iremos hasta el 93»); directo de AS: «a partir de ahí, el partido fue un asedio del Eldense»"
+    },
+    {
+      "texto": "Ya en la primera parte el Andorra había empatado en su primer tiro a puerta",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Directo de AS: «Empata el Andorra en su primer disparo a puerta de todo el partido»"
+    },
+    {
+      "texto": "Se cumplió lo de los goles: marcaron los dos y hubo más de uno",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto]: ambos marcan, 3 goles"
+    },
+    {
+      "texto": "El Andorra vio cuatro amarillas",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Estadística oficial: amarillas 1/4; cronología: Domenech 1', Gael Alonso 29', Carrique 90+2, Akman 90+3"
+    },
+    {
+      "texto": "En la quiniela salió el 2, que no era el signo más probable",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Ganó el Andorra (2); probabilidades publicadas: el 1 era el más probable (41 % frente a 33 %)"
+    },
+    {
+      "texto": "Acertamos: el Eldense tuvo al menos el 45 % del balón y remató más de diez veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 [acierto] real 67,1; tesis 2 (≥11) [acierto] real 24"
+    },
+    {
+      "texto": "Acertamos: el Eldense tiró a puerta al menos tres veces",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 [acierto] real 7"
+    },
+    {
+      "texto": "Acertamos: marcaron los dos y hubo al menos dos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 y 6 [acierto]"
+    },
+    {
+      "texto": "Acertamos: el Andorra vio al menos dos tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 7 [acierto] real 4"
+    },
+    {
+      "texto": "Fallamos: el Andorra no llegó a los diez remates",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 [fallo] real 6"
+    },
+    {
+      "texto": "El Andorra se puso por delante en el 47' y se replegó",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología ESPN: 47' gol de Sidibe (1-2); directo de AS: asedio del Eldense desde entonces"
+    }
+  ],
+  "resumen": "27 afirmaciones comprobadas (26 ok y 1 opinión); ninguna falsa ni sin fuente, no hay nada que corregir.",
+  "match_id": "2026-27_Eldense_Andorra",
+  "clase": "cronica",
+  "huella": "473cc5b134a029770d3993be375711e73051192d33357740e6bcc05815d450ee",
+  "hecha": "2026-12-14T22:24:12.910642+00:00"
+}
