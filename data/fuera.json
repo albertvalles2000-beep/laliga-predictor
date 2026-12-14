@@ -2877,6 +2877,21 @@
     "https://as.com/futbol/primera/el-gol-de-la-reconciliacion-f202612-n/"
    ],
    "registrado": "2026-12-13T22:45:27+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eldense_Andorra",
+   "partido": "Eldense - Andorra",
+   "fecha": "2026-12-14",
+   "marcador": "1-2",
+   "clave": "tesis|3",
+   "categoria": "marcador",
+   "causa": "El Andorra se puso 1-2 en el 47' y jugó 45 minutos replegado ante un Eldense volcado (67 % de balón, 24 tiros a 6); en la primera parte el Eldense ya fue muy superior y el gol de Hugo López fue el primer tiro a puerta del Andorra.",
+   "previsible": "no",
+   "fuentes": [
+    "https://as.com/futbol/segunda/cd-eldense-fc-andorra-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
+   ],
+   "registrado": "2026-12-14T22:21:34+00:00"
   }
  ]
 }
