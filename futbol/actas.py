@@ -182,6 +182,10 @@ def _pref(a: str, b: str) -> int:
     return n
 
 
+def _sin_h(s: str) -> str:
+    return s.replace("h", "")          # «Christian» y «Cristian», «Jhon» y «Jon»
+
+
 def emparejar(ent: dict, plantilla: list[str]) -> str | None:
     """Jugador nuestro (nombre de ESPN) que es el del acta, solo si es el único que casa con claridad."""
     ap, _, nom = ent["nombre"].partition(",")
@@ -205,7 +209,9 @@ def emparejar(ent: dict, plantilla: list[str]) -> str | None:
                 elif _pref(t, x) >= 4:
                     ape = max(ape, 1.0)
         alias = 1.5 if P & AL or any(min(len(t), len(x)) >= 4 and (t in x or x in t) for t in P for x in AL) else 0.0
-        nombre = 1.0 if any(t == x or _pref(t, x) >= 4 for t in P for x in G) else 0.0
+        nombre = 1.0 if any(t == x or _pref(t, x) >= 4 or _sin_h(t) == _sin_h(x) for t in P for x in G | AL) else 0.0
+        if ape == 2.0 and not alias and not nombre and len(S) >= 2 and not (P & {primero}):
+            continue        # solo el segundo apellido: «CARRACEDO GARCIA, CHRISTIAN» no es «Eder García» (14/12/2026)
         if (ape >= 1 or alias) and ape + alias + nombre >= 2:
             notas.append((ape + alias + nombre, p))
     if not notas:

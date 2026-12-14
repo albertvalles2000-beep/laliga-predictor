@@ -1,16 +1,6 @@
 {
- "hecho": "2026-12-14T10:11+01:00",
+ "hecho": "2026-12-14T12:03+01:00",
  "ajustes": [
-  {
-   "equipo": "Córdoba",
-   "jugador": "Damián",
-   "fecha": "2026-08-21",
-   "ajuste": -1,
-   "auto": true,
-   "jornada": 2,
-   "motivo": "ESPN apunta una amarilla que el acta de la jornada 2 no recoge",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J_2_0.pdf"
-  },
   {
    "equipo": "Real Sociedad B",
    "jugador": "Lander Olasagasti",
@@ -179,13 +169,15 @@
   },
   {
    "equipo": "Córdoba",
-   "jugador": "Eder García",
+   "jugador": "Cristian Carracedo",
    "fecha": "2026-11-22",
    "ajuste": 1,
    "auto": true,
    "jornada": 15,
-   "motivo": "El acta de la jornada 15 recoge una amonestación que ESPN no apunta",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf"
+   "motivo": "El acta de la jornada 15 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Córdoba_RealOviedo"
   },
   {
    "equipo": "Eldense",
@@ -470,30 +462,6 @@
    "tipo": "el acta no trae a este equipo: no se toca"
   },
   {
-   "equipo": "Córdoba",
-   "jugador": "Enol Rodríguez",
-   "fecha": "2026-11-07",
-   "ajuste": 1,
-   "auto": true,
-   "jornada": 13,
-   "motivo": "El acta de la jornada 13 recoge una amonestación en el banquillo, que ESPN no apunta",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13.pdf",
-   "sin_fila": true,
-   "match_id": "2026-27_Córdoba_Ceuta",
-   "tipo": "amonestado en el acta sin haber jugado, y ESPN da una amarilla a otro: ¿es la misma?"
-  },
-  {
-   "equipo": "Córdoba",
-   "jugador": "Damián",
-   "fecha": "2026-11-07",
-   "ajuste": -1,
-   "auto": true,
-   "jornada": 13,
-   "motivo": "ESPN apunta una amarilla que el acta de la jornada 13 no recoge",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13.pdf",
-   "tipo": "amarilla de ESPN que no veo en el acta (hay nombres del acta sin casar)"
-  },
-  {
    "equipo": "Real Oviedo",
    "jugador": "Aarón Escandell",
    "fecha": "2026-11-07",
@@ -524,28 +492,6 @@
    "jornada": 13,
    "motivo": "ESPN apunta una amarilla que el acta de la jornada 13 no recoge",
    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13.pdf",
-   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
-  },
-  {
-   "equipo": "Córdoba",
-   "jugador": "Enol Rodríguez",
-   "fecha": "2026-11-14",
-   "ajuste": 1,
-   "auto": true,
-   "jornada": 14,
-   "motivo": "El acta de la jornada 14 recoge una amonestación que ESPN no apunta",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J14.pdf",
-   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
-  },
-  {
-   "equipo": "Córdoba",
-   "jugador": "Damián",
-   "fecha": "2026-11-14",
-   "ajuste": -1,
-   "auto": true,
-   "jornada": 14,
-   "motivo": "ESPN apunta una amarilla que el acta de la jornada 14 no recoge",
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J14.pdf",
    "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
   },
   {
