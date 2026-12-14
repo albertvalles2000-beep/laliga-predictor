@@ -1,0 +1,140 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça ganó 0-6 en La Rosaleda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Málaga 0-6 Barcelona (12/12); Cómo fue: «El Barça ganó 0-6 en La Rosaleda»",
+      "correccion": ""
+    },
+    {
+      "texto": "con dobletes de Fermín López y Gabriel Jesus",
+      "tipo": "goleadores",
+      "estado": "ok",
+      "fuente": "Goleadores: Fermín López (Barcelona, 2); Gabriel Jesus (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "encadena siete victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Barcelona, 7 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "saca ocho puntos al Madrid",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Barcelona 48, Real Madrid 40",
+      "correccion": ""
+    },
+    {
+      "texto": "Detrás, el Madrid ganó 5-0 a Osasuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Madrid 5-0 Osasuna (13/12); Real Madrid 2.º",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna no tiró entre palos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Osasuna 7 (0); «no tiró ni una vez entre los tres palos»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Atlético empató 2-2 con el Valencia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Atlético de Madrid 2-2 Valencia (13/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "con los cuatro goles antes del descanso",
+      "tipo": "desarrollo",
+      "estado": "ok",
+      "fuente": "Al descanso: 2-2; minutos 18', 29', 34', 44'",
+      "correccion": ""
+    },
+    {
+      "texto": "Petar Ratkov y Toni Martínez hicieron tres goles cada uno en el 3-3 del Levante con el Alavés",
+      "tipo": "goleadores",
+      "estado": "ok",
+      "fuente": "Levante 3-3 Alavés (12/12); Goleadores: Petar Ratkov (Levante, 3); Toni Martínez (Alavés, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "el Alavés remontó un 3-0",
+      "tipo": "desarrollo",
+      "estado": "ok",
+      "fuente": "Minutos: Levante 5', 18', 51'; Alavés 56', 65', 90' (iba 3-0 y acabó 3-3)",
+      "correccion": ""
+    },
+    {
+      "texto": "el Alavés empató de penalti en el añadido",
+      "tipo": "desarrollo",
+      "estado": "ok",
+      "fuente": "Cómo fue: penalti «del 90+12, señalado tras revisión del VAR»",
+      "correccion": ""
+    },
+    {
+      "texto": "Ese punto saca al Levante del descenso a costa del Getafe",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: Levante 17.º (18.º, sube 1), Getafe 18.º (17.º, baja 1); descenso: los tres últimos",
+      "correccion": ""
+    },
+    {
+      "texto": "el Getafe perdió 2-0 en Anoeta ante la Real",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-0 Getafe (13/12); Cómo fue: «La Real ganó 2-0 en Anoeta»",
+      "correccion": ""
+    },
+    {
+      "texto": "la Real cortó cuatro derrotas seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Cómo fue: «cortó una racha de cuatro derrotas seguidas en Liga»",
+      "correccion": ""
+    },
+    {
+      "texto": "la Real sube al sexto puesto",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación: 6.º (7.º, sube 1) · Real Sociedad",
+      "correccion": ""
+    },
+    {
+      "texto": "Seis de los diez partidos acabaron en empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "La jornada en números: Empates: 6; Partidos jugados: 10 de 10",
+      "correccion": ""
+    },
+    {
+      "texto": "el 1-1 entre Espanyol y Celta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Espanyol 1-1 Celta de Vigo (14/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Puado falló dos veces un penalti repetido en el añadido",
+      "tipo": "desarrollo",
+      "estado": "ok",
+      "fuente": "Cómo fue: «En el añadido … un penalti que Puado falló, se repitió y volvió a fallar»",
+      "correccion": ""
+    },
+    {
+      "texto": "Normas del paquete: cinco líneas, una frase cada una, de 142 a 156 caracteres; sin lecturas, previsiones, aciertos, porcentajes ni apuestas",
+      "tipo": "norma",
+      "estado": "ok",
+      "fuente": "Normas del paquete",
+      "correccion": ""
+    }
+  ],
+  "jornada": 16,
+  "huella": "e2e16158ee152532d759ad7c8e0d0b7f804a0688b92b94dfeb29dfb118bf3244",
+  "hecha": "2026-12-14T22:27:02.074084+00:00"
+}
