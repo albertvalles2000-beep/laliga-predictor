@@ -1792,7 +1792,7 @@ def columna_jugado_html(r, x: dict | None = None) -> str:
                 continue
             dif = (a_.get("pos") - b_["pos"]) if a_ else 0
             fl = f"<i class='up'>▲ {dif}</i>" if dif > 0 else (f"<i class='dn'>▼ {-dif}</i>" if dif < 0 else "<i class='eq'>=</i>")
-            filas_t += f"<div>{crests.img(t, 22)}<b>{b_['pos']}.º</b>{fl}<span>{b_['pts']} pts</span></div>"
+            filas_t += f"<div>{crests.img(t, 22)}<b>{b_['pos']}<small>.º</small></b>{fl}<span>{b_['pts']} pts</span></div>"
         if filas_t:
             tabla = f"<button type='button' class='lc-tb go-tab' data-go='clasif'><span class='lc-tk-t'>Cómo quedan</span>{filas_t}</button>"
     keys = list(P)
@@ -1918,7 +1918,7 @@ COL_CSS = """
 .lc-tb:hover { text-decoration: none; background: #1b3550; }
 .lc-tb .lc-tk-t { color: #f0b23e; margin-bottom: 6px; }
 .lc-tb > div { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; margin: 5px 0; }
-.lc-tb b { font: 400 22px Anton, sans-serif; color: #fff !important; } .lc-tb span:not(.lc-tk-t) { font-size: 13px; color: #c9d6e3; }
+.lc-tb b { font: 400 22px Anton, sans-serif; color: #fff !important; } .lc-tb b small { font: 600 12px var(--ui, 'Libre Franklin', sans-serif); margin-left: 1px; vertical-align: 6px; } .lc-tb span:not(.lc-tk-t) { font-size: 13px; color: #c9d6e3; }
 .lc-tb i { font-style: normal; font-size: 12px; font-weight: 600; } .lc-tb i.up { color: #6fd39a; } .lc-tb i.dn { color: #ff8a80; } .lc-tb i.eq { color: #9fb3c8; }
 @media (prefers-reduced-motion: no-preference) { .lc-p.on .lc-pv-r i { animation: lc-gr .9s .12s cubic-bezier(.2,.7,.2,1) backwards; } }
 @media (prefers-reduced-motion: no-preference) {
