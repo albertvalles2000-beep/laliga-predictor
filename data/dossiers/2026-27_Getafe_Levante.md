@@ -2,113 +2,114 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 45% / 29% / 27% · solo modelo (sin cuotas): 42% / 35% / 23%
-- +2,5: 36% · ambos marcan: 45%
-- Córners esperados [5.534796500251719, 4.617075999599806] · tarjetas [2.6074568069974524, 2.6246767587288367] · faltas totales 26.916409678173856 · tiros [15.046557751583835, 11.997087346206387]
+- 1X2 final: 40% / 36% / 24% · solo modelo (sin cuotas): 36% / 37% / 27%
+- +2,5: 38% · ambos marcan: 51%
+- Córners esperados [5.68254327738333, 4.425669805687045] · tarjetas [2.54089747786597, 2.5725018644825153] · faltas totales 27.538338359710416 · tiros [14.933065085070723, 12.902074320309692]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
-- Getafe: 01/11 vs Sevilla 3-1 G | 08/11 en Villarreal 0-2 P | 22/11 vs Atlético de Madrid 0-3 P | 30/11 en Espanyol 0-0 E | 06/12 vs Valencia 0-3 P
-- Levante: 31/10 vs Atlético de Madrid 0-2 P | 08/11 en Celta de Vigo 0-0 E | 23/11 vs Elche 1-1 E | 27/11 vs Racing 1-3 P | 05/12 en Rayo Vallecano 1-2 P
-- Elo [1399.370198027683, 1407.7378784497823] (tendencia [-31.19508815913514, -53.594850953537616]) · posición [17.0, 18.0] · ppg [0.8666666666666667, 0.8]
-- Goles a favor/contra (10): [0.5, 1.2] / [1.8, 1.8] · tiros a puerta [2.9, 3.5] · xG 5 [0.9259999999999999, 0.958] / contra [2.138, 1.768] · eficacia [0.1724137931034483, 0.34285714285714286]
+- Getafe: 08/11 en Villarreal 0-2 P | 22/11 vs Atlético de Madrid 0-3 P | 30/11 en Espanyol 0-0 E | 06/12 vs Valencia 0-3 P | 13/12 en Real Sociedad 0-2 P
+- Levante: 08/11 en Celta de Vigo 0-0 E | 23/11 vs Elche 1-1 E | 27/11 vs Racing 1-3 P | 05/12 en Rayo Vallecano 1-2 P | 12/12 vs Alavés 3-3 E
+- Elo [1384.7114382931022, 1408.0379421530681] (tendencia [-66.57636819870663, -38.84484943034863]) · posición [18.0, 17.0] · ppg [0.8125, 0.8125]
+- Goles a favor/contra (10): [0.5, 1.4] / [1.9, 1.8] · tiros a puerta [3.0, 3.9] · xG 5 [0.7625, 0.8474999999999999] / contra [2.4799999999999995, 2.035] · eficacia [0.16666666666666666, 0.358974358974359]
 
 ## Qué se juegan
-- {"Getafe": {"puntos_sobre_Champions": -17.0, "puntos_sobre_Europa": -9.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 23.0}, "Levante": {"puntos_sobre_Champions": -18.0, "puntos_sobre_Europa": -10.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 23.0}}
+- {"Getafe": {"puntos_sobre_Champions": -18.0, "puntos_sobre_Europa": -11.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 22.0}, "Levante": {"puntos_sobre_Champions": -18.0, "puntos_sobre_Europa": -11.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 22.0}}
 ## Calendario y viaje
 - {"Getafe": {"dias_descanso": 2.8958333333333335, "viene_de_europa": true, "juega_europa_despues": false, "partidos_14_dias": 4.0, "km_14_dias": 1858.5509644847816}, "Levante": {"dias_descanso": 8.1875, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 300.6505719732723 km
 ## Clima
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Getafe: posesión 39 % (49 %) · pases 303 · precisión 72 % · centros 17,8 · juego directo 21 % · entradas 13,7 · despejes 26,2 · faltas 14,9 · concede: tiros 13,8, córners 4,7, centros 16,7
-- Levante: posesión 48 % (49 %) · pases 418 · precisión 82 % · centros 23,1 · juego directo 14 % · entradas 17,9 · despejes 21,2 · faltas 12,0 · concede: tiros 16,2, córners 5,3, centros 16,0
+- Getafe: posesión 37 % (49 %) · pases 290 · precisión 71 % · centros 17,1 · juego directo 22 % · entradas 13,4 · despejes 26,9 · faltas 15,4 · concede: tiros 13,7, córners 5,7, centros 16,7
+- Levante: posesión 47 % (49 %) · pases 410 · precisión 82 % · centros 21,1 · juego directo 14 % · entradas 16,8 · despejes 22,6 · faltas 12,3 · concede: tiros 14,9, córners 4,7, centros 16,6
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Getafe
-- **Ataque organizado**: posesión 39 % (muy bajo); precisión de pase 72 % (muy bajo); juego directo (balón largo) 22 % (muy alto); centros por partido 17,7 (medio); tiros por partido 11,1 (bajo); xG por partido 0,86 (muy bajo); calidad de sus ocasiones (xG por tiro) 0,08 (muy bajo); tiros desde dentro del área 50 % (muy bajo); ocasiones tras centro 23 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 49 % (muy alto)
-- **Defensa organizada**: tiros que concede 14,0 (medio); xG que concede 1,61 (alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 14,0 (alto); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 2,0 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,8 (muy alto)
-- **Transición defensa→ataque**: tiros al contraataque 0,2 (bajo)
-- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,20 (bajo); tiros a balón parado que concede 1,7 (medio); córners a favor 3,8 (bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,4/11,7, empatando 12,3/12,0, perdiendo 7,9/14,8
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,6, encajados −1,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 37 % (muy bajo); precisión de pase 71 % (muy bajo); juego directo (balón largo) 22 % (muy alto); centros por partido 16,9 (medio); tiros por partido 10,9 (bajo); xG por partido 0,87 (muy bajo); calidad de sus ocasiones (xG por tiro) 0,08 (muy bajo); tiros desde dentro del área 52 % (muy bajo); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 47 % (muy alto)
+- **Defensa organizada**: tiros que concede 14,0 (medio); xG que concede 1,68 (alto); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 14,2 (muy alto); faltas en campo rival (presión alta) 71 % (bajo); fueras de juego que provoca (línea alta) 1,8 (medio)
+- **Tras perder el balón**: tiros que concede al contraataque 0,9 (muy alto)
+- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)
+- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 3,6 (bajo)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,4/11,7, empatando 11,2/12,6, perdiendo 8,5/14,5
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,0, encajados −1,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Levante
-- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 82 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 21,9 (muy alto); tiros por partido 14,2 (alto); xG por partido 1,39 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 0 % (muy bajo); tiros desde fuera 40 % (alto)
-- **Defensa organizada**: tiros que concede 15,4 (muy alto); xG que concede 1,78 (muy alto); calidad de lo que concede 0,12 (medio); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,9 (alto); faltas en campo rival (presión alta, % de las ubicadas) 74 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)
-- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)
-- **Balón parado**: tiros a balón parado 1,8 (medio); xG a balón parado 0,25 (medio); tiros a balón parado que concede 1,8 (medio); córners a favor 4,7 (medio)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 13,2/13,5, empatando 12,5/15,6, perdiendo 15,3/12,5
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 82 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 20,2 (alto); tiros por partido 13,8 (alto); xG por partido 1,32 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 60 % (bajo); ocasiones tras centro 26 % (alto); ocasiones tras pase filtrado 0 % (muy bajo); tiros desde fuera 40 % (alto)
+- **Defensa organizada**: tiros que concede 15,0 (alto); xG que concede 1,87 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 13,9 (alto); faltas en campo rival (presión alta) 73 % (bajo); fueras de juego que provoca (línea alta) 2,2 (alto)
+- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)
+- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)
+- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,7 (medio); córners a favor 4,2 (medio)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 13,2/12,7, empatando 10,6/16,2, perdiendo 14,9/12,8
+- **Goles frente a xG** en sus 19 partidos con narración: marcados +1,4, encajados 0,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Guion
-- Arranque: posesión esperada de Getafe ~46 %; tiros esperados Getafe 15,0 · Levante 12,3.
-- Marca primero el Getafe (55 %): Tendría mucho ganado (el Getafe gana 7 de cada 10 veces), pero el Levante empata o remonta en el 28 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde: un 25 % más de peligro.
-- Marca primero el Levante (34 %): Tendría mucho ganado (el Levante gana 6 de cada 10 veces), pero el Getafe empata o remonta en el 44 % de los casos. El Getafe aprieta cuando pierde: un 15 % más de peligro.
-- Sin goles (11 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Getafe ~44 %; tiros esperados Getafe 14,8 · Levante 12,8.
+- Marca primero el Getafe (53 %): Tendría mucho ganado (el Getafe gana 7 de cada 10 veces), pero el Levante empata o remonta en el 29 % de los casos. Por delante, el Getafe suele echarse atrás y genera un 23 % menos de peligro. El Levante aprieta cuando pierde y genera un 23 % más de peligro.
+- Marca primero el Levante (36 %): Tendría mucho ganado (el Levante gana 6 de cada 10 veces), pero el Getafe empata o remonta en el 42 % de los casos. El Getafe aprieta cuando pierde y genera un 15 % más de peligro.
+- Sin goles (11 %): El primer gol puede tardar. En un 29 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Getafe: tiros_cabeza_local: media 2,3 · ≥1: 86 % · ≥2: 63 % · ≥3: 40 % | tiros_balon_parado_local: media 1,9 · ≥1: 82 % · ≥2: 54 % · ≥3: 29 % | tiros_contraataque_local: media 0,4 · ≥1: 35 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 15,0 · ≥12: 72 % · ≥14: 57 % · ≥16: 42 % | xg_local: 1,38
-- Levante: tiros_cabeza_visitante: media 1,9 · ≥1: 81 % · ≥2: 54 % · ≥3: 31 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 45 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,5 · ≥1: 40 % · ≥2: 9 % · ≥3: 2 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 % | xg_visitante: 1,34
+- Getafe: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,9 · ≥1: 82 % · ≥2: 54 % · ≥3: 29 % | tiros_contraataque_local: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 14,8 · ≥12: 71 % · ≥14: 56 % · ≥16: 41 % | xg_local: 1,44
+- Levante: tiros_cabeza_visitante: media 1,9 · ≥1: 81 % · ≥2: 53 % · ≥3: 29 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 59 % · ≥6: 29 % | tiros_visitante: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 % | xg_visitante: 1,34
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Getafe': '4-4-2', 'Levante': '4-4-2'}
-- Getafe: David Soria (G), Martín Satriano (CF-L), Johan Mojica (LM), Nemanja Gudelj (CD), Enes Ünal (CF-R), Andrés García (RM), Mario Martín (CM-L), Zaid Romero (CD-L), Djené (CD-R), Orel Mangala (AM), Francho Serrano (CM-L)
-- Levante: Mathew Ryan (G), Jon Ander Olasagasti (CM-L), Iván Romero (CF-L), Thiago Fernández (LM), Aïssa Mandi (CD-R), Roger Brugué (CF-R), Dani Requena (CM-R), Adrián de la Fuente (CD-L), Nacho Pérez (RB), Jeremy Toljan (RB), Orio Rey (CM)
+- Getafe: David Soria (G), Johan Mojica (LB), Enes Ünal (F), Andrés García (RB), Ramón Terrats (CM-R), Martín Satriano (LM), Nemanja Gudelj (CD-R), Mario Martín (RCF), Zaid Romero (CD-L), Francho Serrano (CM-L), Ivan Azón (RM)
+- Levante: Mathew Ryan (G), Jon Ander Olasagasti (CM), Aïssa Mandi (CD-R), Iván Romero (LF), Adrián de la Fuente (CD-L), Nacho Pérez (RB), Roger Brugué (RF), Marc Santos Gavilán (LB), Thiago Fernández (LM), Petar Ratkov (F), Enzo Bardeli (LM)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Getafe: Ramón Terrats (https://www.futbolfantasy.com/laliga/noticias/156609-terrats-ve-la-quinta-amarilla-y-se-pierde-la-visita-a-la-real-sociedad), Sebastián Boselli (https://www.futbolfantasy.com/jugadores/sebastian-boselli)
+- Bajas registradas de Getafe: ninguna
 - Bajas registradas de Levante: Manu Sánchez (https://www.marca.com/futbol/levante/2026/11/24/manu-sanchez-sufre-rotura-ligamento-cruzado.html), Oriol Rey (https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
-- Getafe · sancionados: Sebastián Boselli (roja (al menos 1 partido), titular 50% de los últimos 10), Ramón Terrats (ciclo de amarillas (5.ª), titular 90% de los últimos 10) · apercibidos: Mario Martín (4 am.), Enes Ünal (4 am.)
-- Levante · sancionados: ninguno · apercibidos: Adrián de la Fuente (4 am.), Dani Requena (4 am.)
+- Getafe · sancionados: Davinchi (roja (al menos 1 partido), titular 20% de los últimos 10) · apercibidos: Mario Martín (4 am.), Ramón Terrats (4 am.), Enes Ünal (4 am.)
+- Levante · sancionados: Dani Requena (ciclo de amarillas (5.ª), titular 90% de los últimos 10) · apercibidos: Adrián de la Fuente (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Getafe por banda L: Johan Mojica 1.2 rec  VS  Nacho Pérez 0.9 com / 0.13 am, Jeremy Toljan 0.9 com / 0.24 am (riesgo tarjeta 0.426)
-- Atacan Getafe por banda R: Andrés García 0.8 rec  VS  Thiago Fernández 0.8 com / 0.24 am (riesgo tarjeta 0.184)
-- Atacan Levante por banda L: Thiago Fernández 1.1 rec  VS  Andrés García 1.1 com / 0.14 am (riesgo tarjeta 0.158)
+- Atacan Levante por banda L: Iván Romero 2.5 rec, Thiago Fernández 1.1 rec, Enzo Bardeli 0.9 rec  VS  Andrés García 1.1 com / 0.13 am, Ivan Azón 1.3 com / 0.19 am (riesgo tarjeta 1.468)
+- Atacan Getafe por banda R: Ivan Azón 1.8 rec  VS  Marc Santos Gavilán 1.0 com / 0.13 am, Thiago Fernández 0.7 com / 0.24 am, Enzo Bardeli 1.4 com / 0.12 am (riesgo tarjeta 0.869)
+- Atacan Levante por banda R: Roger Brugué 1.0 rec  VS  Johan Mojica 0.8 com / 0.21 am, Martín Satriano 1.4 com / 0.22 am (riesgo tarjeta 0.433)
+- Atacan Getafe por banda L: Martín Satriano 1.8 rec  VS  Nacho Pérez 0.9 com / 0.12 am (riesgo tarjeta 0.223)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Getafe · amenaza: Enes Ünal (2.3 tiros/90, 0.35 goles/90), Martín Satriano (2.2 tiros/90, 0.29 goles/90), Mario Martín (1.2 tiros/90, 0.04 goles/90) · provocan faltas: Enes Ünal (2.1 faltas recibidas/90), Martín Satriano (1.8 faltas recibidas/90) · tarjetas: Mario Martín (0.41 amarillas/90), Djené (0.34 amarillas/90), Nemanja Gudelj (0.33 amarillas/90)
-- Levante · amenaza: Roger Brugué (2.6 tiros/90, 0.28 goles/90), Iván Romero (2.3 tiros/90, 0.29 goles/90), Dani Requena (1.3 tiros/90, 0.18 goles/90) · provocan faltas: Iván Romero (2.5 faltas recibidas/90), Jon Ander Olasagasti (1.4 faltas recibidas/90) · tarjetas: Dani Requena (0.37 amarillas/90), Thiago Fernández (0.24 amarillas/90), Jeremy Toljan (0.24 amarillas/90)
+- Getafe · amenaza: Enes Ünal (2.3 tiros/90, 0.34 goles/90), Martín Satriano (2.0 tiros/90, 0.25 goles/90), Ivan Azón (2.0 tiros/90, 0.13 goles/90) · provocan faltas: Enes Ünal (2.1 faltas recibidas/90), Ramón Terrats (2.0 faltas recibidas/90) · tarjetas: Mario Martín (0.39 amarillas/90), Nemanja Gudelj (0.34 amarillas/90), Francho Serrano (0.24 amarillas/90)
+- Levante · amenaza: Petar Ratkov (2.1 tiros/90, 0.51 goles/90), Roger Brugué (2.5 tiros/90, 0.27 goles/90), Iván Romero (2.4 tiros/90, 0.29 goles/90) · provocan faltas: Iván Romero (2.5 faltas recibidas/90), Marc Santos Gavilán (1.7 faltas recibidas/90) · tarjetas: Thiago Fernández (0.24 amarillas/90), Adrián de la Fuente (0.22 amarillas/90), Aïssa Mandi (0.21 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%
-- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 15.0 · ≥11: 84% · ≥13: 69% · ≥15: 52% · ≥17: 35% · ≥19: 22% · ≥21: 12%
-- tiros_visitante: media 12.0 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 52% · ≥13: 42% · ≥14: 34%
-- tiros_puerta_local: media 4.5 · ≥2: 93% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 30% · ≥7: 17%
-- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 50% · ≥5: 31% · ≥6: 17%
-- corners_local: media 5.5 · ≥3: 88% · ≥4: 76% · ≥5: 61% · ≥6: 46% · ≥7: 33% · ≥8: 22%
-- corners_visitante: media 4.6 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 47% · ≥6: 32% · ≥7: 21%
-- corners_total: media 10.2 · ≥8: 75% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 25%
-- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%
-- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
-- tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 77% · ≥5: 60% · ≥6: 42% · ≥7: 27% · ≥8: 16%
-- faltas_total: media 26.9 · ≥22: 83% · ≥24: 72% · ≥26: 58% · ≥28: 44% · ≥30: 31% · ≥32: 21%
-- posesion_local: media 45.5 · ≥35: 91% · ≥40: 77% · ≥45: 55% · ≥50: 32% · ≥55: 14% · ≥60: 5%
-- ambos_marcan: 45%
-- resultado: 1 45% · X 29% · 2 27%
+- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- tiros_local: media 14.9 · ≥10: 89% · ≥12: 76% · ≥14: 60% · ≥16: 43% · ≥18: 27% · ≥20: 16%
+- tiros_visitante: media 12.9 · ≥8: 90% · ≥10: 77% · ≥12: 60% · ≥14: 42% · ≥16: 26% · ≥18: 15%
+- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 22%
+- tiros_puerta_visitante: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 29% · ≥7: 17%
+- corners_local: media 5.7 · ≥3: 89% · ≥4: 78% · ≥5: 63% · ≥6: 49% · ≥7: 35% · ≥8: 24%
+- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 44% · ≥6: 30% · ≥7: 18%
+- corners_total: media 10.1 · ≥8: 75% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 24%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- tarjetas_total: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 15%
+- faltas_total: media 27.5 · ≥23: 81% · ≥25: 69% · ≥27: 56% · ≥29: 42% · ≥31: 29% · ≥33: 19%
+- posesion_local: media 42.2 · ≥32: 90% · ≥37: 76% · ≥42: 53% · ≥47: 30% · ≥52: 13% · ≥57: 4%
+- ambos_marcan: 51%
+- resultado: 1 40% · X 36% · 2 24%
 
 ## Cara a cara
 - 2021-05-16 Getafe 2-1 Levante | 2021-10-16 Levante 0-0 Getafe | 2022-02-04 Getafe 3-0 Levante | 2025-09-27 Getafe 1-1 Levante | 2026-04-13 Levante 1-0 Getafe | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Getafe 2026-12-10 [] Maurizio Pochettino, el hijo del técnico argentino que amenaza al Getafe: "Estamos para soñar y pensar en grande"
-- Getafe 2026-12-10 [] El Getafe se la juega en el Coliseum
-- Getafe 2026-12-09 [] Getafe - Inter d'Escaldes | Última bala en el Coliseum
-- Getafe 2026-12-09 [] El Getafe llama a su gente para la última noche europea del año en el Coliseum
-- Getafe 2026-12-09 [] Marc Castells: "Todos sabemos como es el Getafe de Bordalás"
+- Getafe 2026-12-11 ['lesión'] Juanmi vuelve a pasar por quirófano
+- Getafe 2026-12-10 ['crisis'] Bordalás: "¿Pitos? Puedo entender el malestar, pero también hay que entender la situación"
+- Getafe 2026-12-14 [] Roberto Gómez manda un mensaje a Bordalás por la situación del Getafe: "Basta ya de tantas quejas"
+- Getafe 2026-12-14 [] Raúl Varela señala a Ángel Torres y Bordalás: "Son agua y aceite dentro de un mismo club"
+- Getafe 2026-12-13 [] La Ertzaintza interviene en una pelea entre miembros del Getafe
 - Levante 2026-12-09 ['crisis'] Luís Castro decidido a romper con su primera "crisis"
-- Levante 2026-12-03 ['regreso'] El Levante recupera a Iván Romero, Ratkov y Sotelo
-- Levante 2026-12-10 [] Etta Eyong, en 365 días: de un 'boom' a perder la mitad de su valor de mercado
-- Levante 2026-12-08 [] La falacia de la falta de gol del Levante
-- Levante 2026-12-05 [] Luis Castro: "Este resultado va a pesar, esperan 24 horas difíciles"
+- Levante 2026-12-12 [] La explicación de González Fuertes sobre el penalti que le costó dos puntos al Levante: "No tengo ninguna duda"
+- Levante 2026-12-12 [] Luís Castro: “ Será muy duro quedarnos en Primera, hay que trabajar el triple”
+- Levante 2026-12-12 [] Pablo Sánchez, presidente del Levante: "Qué manera tiene el VAR de complicarle la vida al pobre árbitro"
+- Levante 2026-12-12 [] El Alavés se hace grande
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

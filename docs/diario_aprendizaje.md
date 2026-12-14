@@ -5,53 +5,56 @@ las tesis de las previas, frente a lo que prometíamos. Lo leo antes de cada pre
 Cómo se aprende aquí: un partido suelto enseña poco; lo que se repite en muchos partidos se prueba con la skill
 experimento-motor y, si mejora fuera de muestra, entra en el motor (y en la sección 6 del manual).
 
-**Última revisión:** 2026-12-10 · 0 puntos de lectura y 200 tesis comprobadas.
-- Tesis de las previas: se cumplen un 73 % con una confianza media del 69 %.
+**Última revisión:** 2026-12-14 · 1524 puntos de lectura y 343 tesis comprobadas.
+- Lectura en Primera: se cumple un 79,9 % frente a un 80,8 % prometido (792 puntos).
+- Lectura en Segunda: se cumple un 77,9 % frente a un 79,4 % prometido (732 puntos).
+- Tesis de las previas: se cumplen un 75 % con una confianza media del 72 %.
 
 ## Por qué fallamos (causas apuntadas tras leer crónicas)
 
-113 fallos explicados (113 en las últimas cuatro semanas); 33 % se podían haber visto con lo que se sabía antes del partido.
+163 fallos explicados (163 en las últimas cuatro semanas); 33 % se podían haber visto con lo que se sabía antes del partido.
 
 | Causa | Total | Últimas 4 semanas | ¿Previsible? |
 |---|---|---|---|
-| El marcador cambió el guion | 39 | 39 | no |
-| Azar normal | 26 | 26 | no |
-| Nuestra lectura de los datos falló | 17 | 17 | sí |
-| Hecho que cambia el partido | 14 | 14 | no |
-| El entrenador cambió el plan | 12 | 12 | sí |
+| El marcador cambió el guion | 49 | 49 | no |
+| Azar normal | 48 | 48 | no |
+| Nuestra lectura de los datos falló | 24 | 24 | sí |
+| Hecho que cambia el partido | 17 | 17 | no |
+| El entrenador cambió el plan | 16 | 16 | sí |
+| Motivación y entorno | 6 | 6 | sí |
 | Once distinto del habitual | 3 | 3 | sí |
-| Motivación y entorno | 2 | 2 | sí |
 
 Fallos de **lectura** (lo nuestro; candidatos a probar con experimento-motor):
-- 2026-12-06 Girona - Valladolid: El Valladolid tiró 2 veces a puerta en 9 remates, con 0-0 hasta el 50 y 40 minutos por detrás: el marcador no lo explica. Llegaba con 6,7 tiros a puerta por partido en los diez últimos y la defensa del Girona, que concedía casi 14 remates, despejó 31 balones; el cabezazo de Latasa en el 77 iba a puerta y dio en su compañero Torres.
-- 2026-12-06 Ceuta - Albacete: Con 0-0 todo el partido, el Albacete mandó en la primera parte (cinco de las siete paradas de Pedro López llegaron antes del descanso) y el Ceuta no remató hasta cerca del 39; acabó 7-13 en tiros y 1-7 a puerta.
-- 2026-12-06 Castellón - Almería: El Almería solo remató tres veces, con el 0-0 hasta el 67'. La defensa del Castellón, que concede muy poco, pesó más que el ataque del Almería.
-- 2026-12-06 Celta B - Mallorca: El Celta B tuvo el 53 % del balón y solo remató cinco veces, una a puerta, ante un Mallorca que ganó con un gol de Valjent en el 65'.
+- 2026-12-13 Valladolid - Tenerife: El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.
+- 2026-12-13 Granada - Girona: El Girona tuvo el 55 % del balón (420 pases por 341) y se quedó en siete remates, con 0-0 todo el partido; cuando el Granada creció, tuvo que protegerse más que construir. Se esperaban unos 12.
+- 2026-12-13 Atlético de Madrid - Valencia: El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.
+- 2026-12-13 Atlético de Madrid - Valencia: Tres córners del Atlético frente a unos 7,5 esperados: con poco remate y casi nada desde la banda, apenas forzó saques de esquina.
+- 2026-12-12 Las Palmas - Celta B: El Celta B remató 17 veces, frente a unas 11 esperadas: 13 con el 0-0, incluido el gol del 86, y cuatro más tras el empate del 90. Con el marcador igualado ya había superado lo previsto.
+- 2026-12-12 Las Palmas - Celta B: El Celta B remató 17 veces (esperábamos unas 11): 13 con el 0-0, incluido el gol del 86', y 4 más ya con 1-1, tras el empate del 90'. Con el marcador igualado ya había superado lo previsto
+- 2026-12-12 Málaga - Barcelona: El Málaga tuvo el 20 % del balón, un punto por debajo de la horquilla (21-43 %). Perdía desde el 15' y fue 0-3 al descanso: ir por detrás suele dar más balón, así que el marcador no lo explica
 - 2026-12-06 Ceuta - Albacete: Siete remates con 0-0 todo el partido: el primero, un cabezazo de Lapeña cerca del 39, y solo uno a puerta, el de Anuar en el 67; Sadik, el nueve sin el lesionado Escobar, tiró dos veces y ninguna entre los tres palos.
-- 2026-12-06 Ceuta - Albacete: El Ceuta tuvo el 44,5 % sin que nadie fuera por delante: el Albacete no se replegó y dio 423 pases por 327 del Ceuta; la previa contaba el riesgo de menos balón solo como un repliegue local.
-- 2026-12-06 Ceuta - Albacete: El Albacete, con 3-4-2-1 y marcas casi al hombre según Lobera, tuvo el 55,5 % con 0-0 todo el partido; con ese dibujo ya había tenido el 51 % ante el Celta B y el 60 % en Burgos, aunque su media rondaba el 44 %.
-- 2026-12-06 Ceuta - Albacete: Siete remates y uno a puerta con 0-0 todo el partido, sin Escobar (lesionado, su delantero con más tiros por partido) y con un 73 % de acierto en el pase frente al 82 % habitual; en Granada, la jornada anterior y también sin él, ya se había quedado en 8.
 - 2026-12-06 Ceuta - Albacete: El Ceuta solo remató siete veces, una a puerta, y las mejores ocasiones fueron del Albacete (13 remates, siete a puerta).
-- 2026-12-06 Castellón - Almería: El Almería remató 3 veces con 9,2 esperados: un tiro lejano de Dzodic (19') y dos cabezazos de Bonini a balón parado (42' y 48'); ninguno después. El marcador no lo explica: 0-0 hasta el 67' y por detrás tampoco remató. La presión alta del Castellón lo dejó en el 41,6 % de posesión (promedia 54 %) y el 2-0 nació de un robo en su salida. La dirección era buena (pocos tiros visitantes); la magnitud, no.
+- 2026-12-06 Castellón - Almería: El Almería solo remató tres veces, con el 0-0 hasta el 67'. La defensa del Castellón, que concede muy poco, pesó más que el ataque del Almería.
 
 Últimas causas apuntadas:
-- 2026-12-09 Granada - Tenerife · planteamiento: Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.
-- 2026-12-09 Granada - Tenerife · planteamiento: Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.
-- 2026-12-09 Granada - Tenerife · rotaciones: Pacheta cambió a ocho titulares y el Tenerife, con tres centrales, marcó en el 10'. El Granada no convirtió ninguno de sus 20 remates.
-- 2026-12-09 Granada - Tenerife · rotaciones: Pacheta cambió a ocho titulares y Cervera puso tres centrales; Krdzalic marcó en el 10'. El Granada remató 20 veces con el 69 % del balón, cinco a puerta, y Dani Martín las paró todas.
-- 2026-12-09 Granada - Tenerife · azar: El Granada remató 20 veces, cinco a puerta (xG 1,09), y Dani Martín paró ante Rodelas, Gimber y Marqués.
-- 2026-12-09 Granada - Tenerife · marcador: El segundo gol, de cabeza de Fabricio, llegó en el 86' con el Granada volcado en busca del empate.
-- 2026-12-09 Castellón - Eibar · marcador: El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.
-- 2026-12-09 Castellón - Eibar · marcador: El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.
-- 2026-12-09 Castellón - Eibar · marcador: El Castellón ganaba 2-0 en el minuto 24 (Suero 6', Gala 24'); tras el descanso el Eibar adelantó la presión y le quitó el balón. Posesión final 52 %, 11 remates y 4 córners del Castellón.
-- 2026-12-09 Andorra - Mallorca · hecho: Soumahoro vio la roja directa en el primer cuarto de hora por un puñetazo a Bombardó; con diez, el Mallorca remató cinco veces y ninguna a puerta (larguero de Pablo Torre al final).
-- 2026-12-07 Córdoba - Las Palmas · azar: El Córdoba remató 19 veces y tuvo el 59 % del balón, pero solo sacó 3 córners; sin más datos que lo expliquen.
-- 2026-12-07 Burgos - Cádiz · azar: El Cádiz remató 13 veces por un tope de 12: un remate de diferencia en un partido de siete goles en el que el marcador cambió de manos varias veces (0-1 en el 5', 3-2 en el 61', 3-3 en el 78', 4-3 en el 90+5').
+- 2026-12-13 Real Madrid - Osasuna · planteamiento: Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.
+- 2026-12-13 Córdoba - Castellón · marcador: El Castellón ganó 1-2 desde el penalti del 52' y el Córdoba se volcó: Percan tuvo dos veces el empate (parada de Matthys y pierna de Sienra), Carracedo otra y Enol un mano a mano al final. Acabó con 16 remates, su media reciente (16,5); ya en la primera parte había rematado a menudo.
+- 2026-12-13 Córdoba - Castellón · planteamiento: El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.
+- 2026-12-13 Mallorca - Burgos · hecho: El Burgos, por detrás desde el 22', llevaba 10 remates cuando Fuentes vio la roja directa en el 70'. Contra diez sumó seis más y acabó con 16.
+- 2026-12-13 Mallorca - Burgos · marcador: El Burgos remató una sola vez antes del 1-0 de John Donald en el 22'. Ya por detrás, tiró nueve veces por siete del Mallorca hasta la roja de Fuentes en el 70', y con el Mallorca en diez, seis por tres. Final, 14-16.
+- 2026-12-13 Deportivo - Athletic Club · planteamiento: El Dépor atacó a la contra por el suelo con Nsongo y Aubameyang: cuatro centros (19,8 de media) y dos córners en todo el partido, y sus cuatro remates fueron con el pie.
+- 2026-12-13 Deportivo - Athletic Club · marcador: El Athletic fue perdiendo del 19' al 85' y en ese tramo remató 18 de sus 25 tiros, ante un Dépor encerrado: 45 centros, ocho córners y nueve tiros bloqueados.
+- 2026-12-13 Deportivo - Athletic Club · planteamiento: Hidalgo repitió el once de Santander y defendió con cinco atrás desde el saque, cediendo la iniciativa al Athletic; el 1-0 del 19' lo acentuó. Posesión del 29 %, con 284 pases por 653 del Athletic.
+- 2026-12-13 Deportivo - Athletic Club · marcador: Nsongo marcó en el 19' y el Dépor, con cinco atrás, solo remató dos veces en los 66 minutos que fue por delante (hasta el 85'). Acabó con cuatro tiros, uno a puerta, el del gol.
+- 2026-12-13 Valladolid - Tenerife · azar: Cinco córners entre los dos (tres del Valladolid y dos del Tenerife), con unos nueve esperados. El Valladolid dominó una hora sin sacar apenas córners y el Tenerife, volcado con uno más desde el 58', solo sacó dos; sin más datos.
+- 2026-12-13 Valladolid - Tenerife · lectura: El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.
+- 2026-12-13 Valladolid - Tenerife · hecho: El Valladolid llegó al descanso 2-0 tras dominar la primera parte y se quedó con diez desde el 58' por la roja directa a Clerc; con uno menos se replegó y el Tenerife tuvo el balón el resto del partido. Acabó con 12 remates, uno menos del umbral.
 
 ## Lo que dicen fuera (pronósticos apuntados antes del partido)
 
 | Fuente | Partidos | Aciertan el signo | Nosotros, mismos partidos | Desacuerdos: razón ellos / nosotros |
 |---|---|---|---|---|
+| Stats Insider | 4 | 50 % | 50 % | 0 / 0 de 0 |
 | Statz | 4 | 50 % | 75 % | 0 / 1 de 2 |
 | Forebet | 1 | 100 % | 100 % | 0 / 0 de 0 |
 | Foresportia | 1 | 100 % | 100 % | 0 / 0 de 0 |
@@ -68,26 +71,28 @@ sirve: lo que para antes de publicar y lo que llega a publicarse, frente a las p
 
 ### Primera
 
-Revisiones pasadas: 35 (partidos: 18). 1771 afirmaciones comprobadas (51 por revisión), 32 falsas y 5 sin fuente paradas antes de publicar.
-Crónicas: 13 revisiones, 619 afirmaciones comprobadas y 6 paradas antes de publicar.
+Revisiones pasadas: 42 (partidos: 18). 2074 afirmaciones comprobadas (49 por revisión), 34 falsas y 6 sin fuente paradas antes de publicar.
+Crónicas: 23 revisiones, 930 afirmaciones comprobadas y 7 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 1 errores publicados en 1 de 8 previas.
+- Con revisión: 3 errores publicados en 2 de 17 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 4 errores publicados en 2 de 9 previas.
-- Por jugar: 10 revisadas y 0 sin revisar.
+- Por jugar: 1 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-09 Rayo Vallecano - Athletic Club [revisada]: Gorka Guruzeta (Athletic Club) está CONVOCADO (banquillo): es suplente, no baja: «Guruzeta no está, con una rotura del ligamento cruzado.»
+- 2026-12-13 Real Sociedad - Getafe [revisada]: Yangel Herrera (Real Sociedad) está CONVOCADO (banquillo): es suplente, no baja: «Yangel Herrera sigue de baja por una lesión en el sóleo.»
+- 2026-12-13 Real Sociedad - Getafe [revisada]: Ramón Terrats (Getafe) es TITULAR en la lista oficial y la previa lo da por ausente: «No están Terrats, sancionado por la quinta amarilla, ni Boselli, sancionado tras su expulsión ante el Valencia.»
 - 2026-12-04 Alavés - Espanyol [anterior]: Ander Guevara (Alavés) está CONVOCADO (banquillo): es suplente, no baja: «Pierde a Guevara, que se opera de una fractura en la cara.»
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Sergi Cardona (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la d
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Alberto Moleiro (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la
 - 2026-11-29 Celta de Vigo - Villarreal [anterior]: Ayoze Pérez (Villarreal) está CONVOCADO (banquillo): es suplente, no baja: «El Villarreal, con muchas bajas (Moleiro, Ayoze, Pau Navarro, Sergi Cardona), forma en 4-4-2 con Buchanan y Macià por la der
 
 Lo último que paró el revisor:
-- 2026-27_Sevilla_Málaga · falso (calendario): Este jueves juega la Copa en La Palma
 - 2026-27_Sevilla_Málaga · falso (calendario): El jueves visita al Coria en la Copa con varios canteranos en el once
 - 2026-27_Sevilla_Málaga · sin_fuente (entrenador): Con el entrenador en el aire
+- 2026-27_Villarreal_RayoVallecano · falso (once): Óscar Valentín y Pedro Díaz entran en el once
 - 2026-27_Villarreal_RealSociedad · falso (baja): Rupérez y Folgado son duda
 - 2026-27_Villarreal_RealSociedad · falso (baja): Renato Veiga es duda tras una hiperextensión de rodilla sin lesión grave
 - 2026-27_Villarreal_RealSociedad · falso (estadistica): El Villarreal, con 0,13 por tiro, es de los que mejor aprovecha sus ocasiones
@@ -96,14 +101,14 @@ Lo último que paró el revisor:
 
 ### Segunda
 
-Revisiones pasadas: 42 (partidos: 23). 1676 afirmaciones comprobadas (40 por revisión), 47 falsas y 4 sin fuente paradas antes de publicar.
-Crónicas: 18 revisiones, 693 afirmaciones comprobadas y 3 paradas antes de publicar.
+Revisiones pasadas: 48 (partidos: 23). 1896 afirmaciones comprobadas (40 por revisión), 47 falsas y 5 sin fuente paradas antes de publicar.
+Crónicas: 30 revisiones, 1053 afirmaciones comprobadas y 6 paradas antes de publicar.
 
 Errores de hecho que llegaron a publicarse (bajas dadas a quien estaba en la lista oficial, más los apuntados a mano):
-- Con revisión: 3 errores publicados en 2 de 12 previas.
+- Con revisión: 3 errores publicados en 2 de 22 previas.
 - Selladas sin revisión por falta de tiempo: ninguna jugada todavía.
 - Antes del revisor (referencia): 2 errores publicados en 1 de 2 previas.
-- Por jugar: 11 revisadas y 0 sin revisar.
+- Por jugar: 1 revisadas y 0 sin revisar.
 
 Detalle:
 - 2026-12-05 Andorra - Real Oviedo [revisada]: Youness Lachhab (Real Oviedo) está CONVOCADO (banquillo): es suplente, no baja: «No tendrá a Lachhab, sancionado por la quinta amarilla, y Samu Rodríguez está apercibido.»
@@ -123,10 +128,16 @@ Lo último que paró el revisor:
 - 2026-27_Tenerife_Eldense · falso (racha): …después de cuatro partidos sin perder
 
 ## Para probar (se repite dos semanas o más)
-- Segunda · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Ceuta - Albacete, El Ceuta solo remató siete veces, una a puerta, y las mejores ocasiones fueron del Albacete (13 remates, siete a puerta). · desde 2026-12-07 (2 semanas) · `causa|Segunda|lectura`
-- Segunda · fallos por planteamiento (el entrenador cambió el plan): 8 en las últimas 4 semanas. Ejemplo: Granada - Tenerife, Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta. · desde 2026-12-07 (2 semanas) · `causa|Segunda|planteamiento`
-- Primera · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Rayo Vallecano - Levante, El Rayo tiró 24 veces con el 45 % del balón: 13 antes del 2-0 (57') y 11 después, seis de ellas a balón parado tras 10 córners. Iba por delante desde el 24', así que el marcador no explica el volumen. · desde 2026-12-07 (2 semanas) · `causa|Primera|lectura`
-- Primera · fallos por planteamiento (el entrenador cambió el plan): 4 en las últimas 4 semanas. Ejemplo: Getafe - Valencia, El Getafe tuvo el 59,5 % con el tope en el 50 %. El Valencia le cedió el balón desde el inicio y con 0-0: al descanso iba 12 remates a 1 y el partido siguió empatado hasta el 65'. Acabó con 287 pases por 405 del Getafe, un 69 % de acierto y 52 despejes. Con 0-1 el Getafe, obligado a atacar, tuvo aún más balón; no hay posesión por tramos para separarlo. · desde 2026-12-07 (2 semanas) · `causa|Primera|planteamiento`
+- Segunda · fallos por lectura (nuestra lectura de los datos falló): 14 en las últimas 4 semanas. Ejemplo: Valladolid - Tenerife, El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta. · desde 2026-12-07 (3 semanas) · `causa|Segunda|lectura`
+- Primera · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Atlético de Madrid - Valencia, El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate. · desde 2026-12-07 (3 semanas) · `causa|Primera|lectura`
+- Segunda · fallos por planteamiento (el entrenador cambió el plan): 9 en las últimas 4 semanas. Ejemplo: Córdoba - Castellón, El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %. · desde 2026-12-07 (3 semanas) · `causa|Segunda|planteamiento`
+- Primera · fallos por planteamiento (el entrenador cambió el plan): 7 en las últimas 4 semanas. Ejemplo: Real Madrid - Osasuna, Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto. · desde 2026-12-07 (3 semanas) · `causa|Primera|planteamiento`
+
+## Nuevos esta semana
+- Primera · fallos por contexto (motivación y entorno): 4 en las últimas 4 semanas. Ejemplo: Elche - Sevilla, En el debut de Pepe Contreras, el Elche tuvo el 61 % del balón y tiró 14 veces por 9 del Sevilla, que se quedó en 3 a puerta; 0-0 todo el partido · desde 2026-12-14 (1 semanas) · `causa|Primera|contexto`
+
+## Equipos que vigilar (suele ser ruido: no se corrige por equipo)
+- Segunda · partidos del Burgos: la lectura se cumple un 64 % (prometía 79 %, 72 puntos) · desde 2026-12-14 (1 semanas) · `equipo|Segunda|Burgos`
 
 ## Probados y adoptados
 - lectura|faltas-presion · desde 2026-12-08 (0 semanas) · Faltas bien leídas (una vez y con ubicación), K_PRESION 50 y presión acercada a la media (peso 0,3): error del % previsto −4,1 % en 2022-24 y 2024-26; lo cumplido a 1-2 puntos de lo previsto (antes 6-7 por debajo) · `lectura|faltas-presion`
@@ -155,6 +166,7 @@ Lo último que paró el revisor:
 - modelo|calibracion-reciente · desde 2026-12-11 (0 semanas) · Calibración con pesos λ^edad por temporada: Primera −0,019 % y −0,002 % de log-loss (λ 0,85 y 0,7), 2026-27 −0,03/−0,05 %; en Segunda la mejora de 2026-27 (−2,6 %) es de los fueras de juego. Umbral 0,1 % en las cuatro celdas · `modelo|calibracion-reciente`
 - modelo|calibrador-fj-segunda · desde 2026-12-11 (0 semanas) · Calibrador de fueras de juego de Segunda sin las filas predichas con los ceros de ESPN: 0,5800 de log-loss frente a 0,5752 el de hoy (aplastado, pendiente 0,3) y 0,5793 sin calibrar, en 2026-27 · `modelo|calibrador-fj-segunda`
 - modelo|dispersion-fuera-de-muestra · desde 2026-12-11 (0 semanas) · α de los recuentos fuera de muestra: en crudo mejora fueras de juego, paradas y córners del local (+0,3 a +1,2 % de log-verosimilitud), pero con el calibrador de cada mercado queda entre −0,15 y +0,08 %: la calibración ya lo recoge · `modelo|dispersion-fuera-de-muestra`
+- lectura|tiros-rival-tres-centrales · desde 2026-12-14 (0 semanas) · Tiros × f ante un rival que suele jugar con tres o cinco atrás: f 1,025-1,07 (se remata más, no menos); error cuadrático Primera +0,05/−0,32 %, Segunda −0,42/−0,14 % (prueba 2024-26 / 2022-24). Umbral −0,5 % en las cuatro celdas · `lectura|tiros-rival-tres-centrales`
 
 ## Ya no aparecen
 - Segunda · partidos del Córdoba: la lectura se cumple un 85 % (prometía 66 %, 60 puntos) · desde 2026-12-01 (2 semanas) · `equipo|Segunda|Córdoba`

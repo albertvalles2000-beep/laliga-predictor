@@ -2,10 +2,10 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 44% / 25% / 31% · solo modelo (sin cuotas): 42% / 29% / 29%
-- +2,5: 56% · ambos marcan: 61%
-- Córners esperados [4.658624138324664, 4.5273476813439375] · tarjetas [2.9617259409940573, 3.4753652868439655] · faltas totales 28.62252877140401 · tiros [13.328086568414884, 12.4757557036105]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 41% / 26% / 33% · solo modelo (sin cuotas): 42% / 29% / 29%
+- +2,5: 50% · ambos marcan: 56%
+- Córners esperados [4.6496955671820634, 4.425260798358708] · tarjetas [2.9710586609359515, 3.4403218196289207] · faltas totales 28.313275776949666 · tiros [13.136971050844544, 12.836981338833063]
+- Cuotas 1X2 [2.34, 3.19, 2.82] · +2,5 1.88 · movimiento: {'desde': '2026-12-11T16:43', 'hasta': '2026-12-14T09:11', 'cuota_local': [np.float64(2.34), np.float64(2.34)], 'cuota_empate': [np.float64(3.19), np.float64(3.19)], 'cuota_visitante': [np.float64(2.82), np.float64(2.82)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Eldense: 09/11 en Las Palmas 0-2 P | 15/11 vs Sabadell 2-0 G | 21/11 en Castellón 0-2 P | 28/11 vs Girona 3-2 G | 05/12 en Tenerife 1-1 E
@@ -14,11 +14,11 @@
 - Goles a favor/contra (10): [1.5, 1.0] / [1.5, 1.6] · tiros a puerta [4.8, 5.7] · xG 5 [1.028, 1.174] / contra [1.004, 1.024] · eficacia [0.3125, 0.17543859649122806]
 
 ## Qué se juegan
-- {"Eldense": {"puntos_sobre_ascenso_directo": -17.0, "puntos_sobre_playoff": -8.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 25.0}, "Andorra": {"puntos_sobre_ascenso_directo": -21.0, "puntos_sobre_playoff": -12.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 25.0}}
+- {"Eldense": {"puntos_sobre_ascenso_directo": -18.0, "puntos_sobre_playoff": -9.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 25.0}, "Andorra": {"puntos_sobre_ascenso_directo": -22.0, "puntos_sobre_playoff": -13.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 25.0}}
 ## Calendario y viaje
 - {"Eldense": {"dias_descanso": 8.979166666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1811.0521052672518}, "Andorra": {"dias_descanso": 4.979166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 664.936639490285}} · viaje visitante 488.87254619631176 km
 ## Clima
-- {'temperatura': 10.2, 'lluvia_mm': 0.0, 'viento_kmh': 2.4}
+- {'temperatura': 9.0, 'lluvia_mm': 0.0, 'viento_kmh': 5.5}
 
 ## Estilo (media liga entre paréntesis)
 - Eldense: posesión 56 % (49 %) · pases 475 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 14,1 · despejes 21,0 · faltas 13,6 · concede: tiros 11,5, córners 5,2, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,8 · Andorra 12,2.
-- Marca primero el Eldense (55 %): Tendría mucho ganado (el Eldense gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 34 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde: un 13 % más de peligro.
-- Marca primero el Andorra (40 %): Ni así está hecho: el Eldense empata o remonta casi la mitad de las veces (49 %). Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.
+- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,9 · Andorra 12,3.
+- Marca primero el Eldense (52 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Andorra empata o remonta en el 36 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde y genera un 13 % más de peligro.
+- Marca primero el Andorra (42 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Eldense empata o remonta en el 44 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.
+- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 %
-- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %
+- Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 %
+- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 30 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Eldense': '4-4-2', 'Andorra': '4-3-3'}
 - Eldense: Ramon Vila (G), Justin Smith (CM-L), Floris Smand (CD-R), Marcos Bustillo (CM-R), Iker Ortega (CD-L), David Ruiz Montero (LB), Jordi Martín (RM), Pau Cabanes (LM), Roberto López (CF-L), Álex Ibarrondo (RB), Manuel Nieto (CF-R)
@@ -53,7 +53,11 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Eldense: ninguna
+  · prensa 2026-12-14T00:08 AS: Messi contra Piqué en el Nuevo Pepico Amat — https://as.com/futbol/segunda/messi-contra-pique-en-el-nuevo-pepico-amat-f202612-n/
+  · prensa 2026-12-13T16:32 AS: Carles Manso: “Si el equipo baja un poco el nivel sufre mucho” — https://as.com/futbol/segunda/carles-manso-si-el-equipo-baja-un-poco-el-nivel-sufre-mucho-f202612-n/
 - Bajas registradas de Andorra: Jesús Owono (https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/), Théo Le Normand (https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/)
+  · prensa 2026-12-14T00:08 AS: Messi contra Piqué en el Nuevo Pepico Amat — https://as.com/futbol/segunda/messi-contra-pique-en-el-nuevo-pepico-amat-f202612-n/
+  · prensa 2026-12-13T16:32 AS: Carles Manso: “Si el equipo baja un poco el nivel sufre mucho” — https://as.com/futbol/segunda/carles-manso-si-el-equipo-baja-un-poco-el-nivel-sufre-mucho-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Eldense · sancionados: ninguno · apercibidos: ninguno relevante
@@ -72,38 +76,35 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.3 · ≥9: 88% · ≥11: 74% · ≥13: 55% · ≥15: 37% · ≥17: 22% · ≥19: 11%
-- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%
-- tiros_puerta_local: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%
-- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 37% · ≥6: 21%
-- corners_local: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%
-- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%
-- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 43% · ≥11: 32% · ≥12: 23%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%
-- tarjetas_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
-- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 32% · ≥9: 20%
-- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%
-- posesion_local: media 51.0 · ≥41: 92% · ≥46: 77% · ≥51: 53% · ≥56: 28% · ≥61: 11% · ≥66: 3%
-- ambos_marcan: 61%
-- resultado: 1 44% · X 25% · 2 31%
+- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%
+- tiros_visitante: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 14%
+- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%
+- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 23% · ≥7: 12%
+- corners_local: media 4.6 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%
+- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 29% · ≥7: 18%
+- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%
+- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%
+- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 31% · ≥9: 20%
+- faltas_total: media 28.3 · ≥24: 82% · ≥26: 69% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 16%
+- posesion_local: media 49.7 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%
+- ambos_marcan: 56%
+- resultado: 1 41% · X 26% · 2 33%
 
 ## Cara a cara
 - 2023-11-12 Andorra 1-3 Eldense | 2024-04-06 Eldense 0-2 Andorra | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Eldense 2026-12-06 [] El árbitro denuncia el lanzamiento de una botella en el Tenerife - Eldense
-- Eldense 2026-12-05 [] 1-1: Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos
-- Eldense 2026-12-05 [] Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos
-- Eldense 2026-12-04 [] Tenerife y Eldense, toma dos
+- Eldense 2026-12-14 [] El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi
+- Andorra 2026-12-14 [] El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi
+- Andorra 2026-12-13 [] La afición escogerá la tercera equipación del Andorra para la temporada que viene
+- Andorra 2026-12-12 [] Carrique, Andoni y Domènech, los Reyes Magos del Andorra
+- Andorra 2026-12-11 [] El Andorra cierra la puerta
 - Andorra 2026-12-09 [] Resumen y gol del Andorra vs Mallorca, jornada 13 de LaLiga Hypermotion
-- Andorra 2026-12-09 [] El Andorra sale del descenso al superar a un Mallorca con 10 desde el minuto 12
-- Andorra 2026-12-09 [] El Andorra sale del descenso gracias a Hugo López... y a Soumahoro
-- Andorra 2026-12-09 [] El Mallorca pone a prueba la reacción del Andorra
-- Andorra 2026-12-07 [] El Andorra regresará al Estadi Nacional para medirse al Tenerife en la Copa del Rey
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

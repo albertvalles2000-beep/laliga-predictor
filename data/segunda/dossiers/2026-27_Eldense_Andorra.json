@@ -16,40 +16,56 @@
  },
  "modelo": {
   "1X2": [
-   0.4440970522474373,
-   0.24556622744752696,
-   0.3103367203050357
+   0.405142750877643,
+   0.26160858124815173,
+   0.33324866787420526
   ],
-  "mas_2_5": 0.563951470096874,
-  "ambos_marcan": 0.6063100172524452,
+  "mas_2_5": 0.5014441503813628,
+  "ambos_marcan": 0.5635586030894417,
   "corners_esperados": [
-   4.658624138324664,
-   4.5273476813439375
+   4.6496955671820634,
+   4.425260798358708
   ],
   "tarjetas_esperadas": [
-   2.9617259409940573,
-   3.4753652868439655
+   2.9710586609359515,
+   3.4403218196289207
   ],
-  "faltas_esperadas_total": 28.62252877140401,
+  "faltas_esperadas_total": 28.313275776949666,
   "tiros_esperados": [
-   13.328086568414884,
-   12.4757557036105
+   13.136971050844544,
+   12.836981338833063
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4202053649230315,
-   0.2893456170746494,
-   0.2904490180023192
+   0.42118456008316635,
+   0.2869178994766444,
+   0.2918975404401893
   ]
  },
  "mercado": {
   "cuotas_1X2": [
-   null,
-   null,
-   null
+   2.34,
+   3.19,
+   2.82
   ],
-  "cuota_mas_2_5": null,
-  "linea_handicap_asiatico": null,
-  "movimiento": null
+  "cuota_mas_2_5": 1.88,
+  "linea_handicap_asiatico": -0.25,
+  "movimiento": {
+   "desde": "2026-12-11T16:43",
+   "hasta": "2026-12-14T09:11",
+   "cuota_local": [
+    2.34,
+    2.34
+   ],
+   "cuota_empate": [
+    3.19,
+    3.19
+   ],
+   "cuota_visitante": [
+    2.82,
+    2.82
+   ],
+   "cambio_prob_local_pp": 0.0
+  }
  },
  "forma": {
   "Eldense": [
@@ -111,14 +127,14 @@
  },
  "motivacion": {
   "Eldense": {
-   "puntos_sobre_ascenso_directo": -17.0,
-   "puntos_sobre_playoff": -8.0,
+   "puntos_sobre_ascenso_directo": -18.0,
+   "puntos_sobre_playoff": -9.0,
    "puntos_sobre_descenso": 5.0,
    "jornadas_restantes": 25.0
   },
   "Andorra": {
-   "puntos_sobre_ascenso_directo": -21.0,
-   "puntos_sobre_playoff": -12.0,
+   "puntos_sobre_ascenso_directo": -22.0,
+   "puntos_sobre_playoff": -13.0,
    "puntos_sobre_descenso": 1.0,
    "jornadas_restantes": 25.0
   }
@@ -141,9 +157,9 @@
  },
  "viaje_visitante_km": 488.87254619631176,
  "clima": {
-  "temperatura": 10.2,
+  "temperatura": 9.0,
   "lluvia_mm": 0.0,
-  "viento_kmh": 2.4
+  "viento_kmh": 5.5
  },
  "estilo": {
   "Eldense": {
@@ -208,18 +224,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 299.011,
-  "pass_acc": 0.802,
+  "possessionPct": 49.059,
+  "totalPasses": 300.409,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.636,
-  "totalClearance": 15.794,
+  "totalTackles": 11.53,
+  "totalClearance": 15.796,
   "interceptions": null,
-  "foulsCommitted": 13.567,
-  "wonCorners": 4.734,
-  "totalShots": 12.364,
-  "offsides": 1.445
+  "foulsCommitted": 13.516,
+  "wonCorners": 4.738,
+  "totalShots": 12.434,
+  "offsides": 1.403
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -250,7 +266,7 @@
     "banda": "C",
     "minutos_ponderados": 2305,
     "foulsCommitted": 1.881,
-    "foulsSuffered": 1.403,
+    "foulsSuffered": 1.402,
     "yellowCards": 0.439,
     "totalShots": 0.613,
     "shotsOnTarget": 0.229,
@@ -291,7 +307,7 @@
     "grupo": "DEF",
     "banda": "C",
     "minutos_ponderados": 2909,
-    "foulsCommitted": 1.201,
+    "foulsCommitted": 1.202,
     "foulsSuffered": 0.872,
     "yellowCards": 0.358,
     "totalShots": 0.363,
@@ -362,9 +378,9 @@
     "banda": "R",
     "minutos_ponderados": 501,
     "foulsCommitted": 0.866,
-    "foulsSuffered": 0.75,
+    "foulsSuffered": 0.751,
     "yellowCards": 0.29,
-    "totalShots": 0.71,
+    "totalShots": 0.711,
     "shotsOnTarget": 0.247,
     "totalGoals": 0.017,
     "goalAssists": 0.021
@@ -420,9 +436,9 @@
     "banda": "L",
     "minutos_ponderados": 1036,
     "foulsCommitted": 1.835,
-    "foulsSuffered": 0.818,
+    "foulsSuffered": 0.819,
     "yellowCards": 0.223,
-    "totalShots": 2.016,
+    "totalShots": 2.017,
     "shotsOnTarget": 0.731,
     "totalGoals": 0.193,
     "goalAssists": 0.194
@@ -518,7 +534,7 @@
     "banda": "R",
     "minutos_ponderados": 467,
     "foulsCommitted": 1.057,
-    "foulsSuffered": 0.903,
+    "foulsSuffered": 0.904,
     "yellowCards": 0.197,
     "totalShots": 2.423,
     "shotsOnTarget": 1.011,
@@ -557,7 +573,7 @@
      "banda": "R",
      "minutos_ponderados": 467,
      "foulsCommitted": 1.057,
-     "foulsSuffered": 0.903,
+     "foulsSuffered": 0.904,
      "yellowCards": 0.197,
      "totalShots": 2.423,
      "shotsOnTarget": 1.011,
@@ -609,7 +625,7 @@
      "goalAssists": 0.155
     }
    ],
-   "intensidad_faltas": 7.519,
+   "intensidad_faltas": 7.521,
    "riesgo_tarjeta": 1.303
   },
   {
@@ -623,9 +639,9 @@
      "banda": "L",
      "minutos_ponderados": 1036,
      "foulsCommitted": 1.835,
-     "foulsSuffered": 0.818,
+     "foulsSuffered": 0.819,
      "yellowCards": 0.223,
-     "totalShots": 2.016,
+     "totalShots": 2.017,
      "shotsOnTarget": 0.731,
      "totalGoals": 0.193,
      "goalAssists": 0.194
@@ -667,15 +683,15 @@
      "banda": "R",
      "minutos_ponderados": 501,
      "foulsCommitted": 0.866,
-     "foulsSuffered": 0.75,
+     "foulsSuffered": 0.751,
      "yellowCards": 0.29,
-     "totalShots": 0.71,
+     "totalShots": 0.711,
      "shotsOnTarget": 0.247,
      "totalGoals": 0.017,
      "goalAssists": 0.021
     }
    ],
-   "intensidad_faltas": 5.3,
+   "intensidad_faltas": 5.301,
    "riesgo_tarjeta": 1.292
   },
   {
@@ -727,7 +743,7 @@
      "goalAssists": 0.115
     }
    ],
-   "intensidad_faltas": 4.653,
+   "intensidad_faltas": 4.652,
    "riesgo_tarjeta": 0.824
   },
   {
@@ -867,7 +883,7 @@
      "banda": "C",
      "minutos_ponderados": 2305,
      "foulsCommitted": 1.881,
-     "foulsSuffered": 1.403,
+     "foulsSuffered": 1.402,
      "yellowCards": 0.439,
      "totalShots": 0.613,
      "shotsOnTarget": 0.229,
@@ -894,7 +910,7 @@
      "grupo": "DEF",
      "banda": "C",
      "minutos_ponderados": 2909,
-     "foulsCommitted": 1.201,
+     "foulsCommitted": 1.202,
      "foulsSuffered": 0.872,
      "yellowCards": 0.358,
      "totalShots": 0.363,
@@ -941,7 +957,7 @@
      "banda": "R",
      "minutos_ponderados": 467,
      "foulsCommitted": 1.057,
-     "foulsSuffered": 0.903,
+     "foulsSuffered": 0.904,
      "yellowCards": 0.197,
      "totalShots": 2.423,
      "shotsOnTarget": 1.011,
@@ -1026,24 +1042,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
-  "- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 13.3 · ≥9: 88% · ≥11: 74% · ≥13: 55% · ≥15: 37% · ≥17: 22% · ≥19: 11%",
-  "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 38% · ≥16: 22% · ≥18: 12%",
-  "- tiros_puerta_local: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 36% · ≥7: 22%",
-  "- tiros_puerta_visitante: media 4.0 · ≥1: 98% · ≥2: 91% · ≥3: 76% · ≥4: 56% · ≥5: 37% · ≥6: 21%",
-  "- corners_local: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%",
-  "- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
-  "- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 43% · ≥11: 32% · ≥12: 23%",
-  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
-  "- tarjetas_visitante: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
-  "- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 32% · ≥9: 20%",
-  "- faltas_total: media 28.6 · ≥24: 83% · ≥26: 71% · ≥28: 57% · ≥30: 42% · ≥32: 29% · ≥34: 18%",
-  "- posesion_local: media 51.0 · ≥41: 92% · ≥46: 77% · ≥51: 53% · ≥56: 28% · ≥61: 11% · ≥66: 3%",
-  "- ambos_marcan: 61%",
-  "- resultado: 1 44% · X 25% · 2 31%"
+  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 35% · ≥17: 20% · ≥19: 10%",
+  "- tiros_visitante: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 14%",
+  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
+  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 38% · ≥6: 23% · ≥7: 12%",
+  "- corners_local: media 4.6 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%",
+  "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 29% · ≥7: 18%",
+  "- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%",
+  "- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
+  "- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%",
+  "- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 31% · ≥9: 20%",
+  "- faltas_total: media 28.3 · ≥24: 82% · ≥26: 69% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 16%",
+  "- posesion_local: media 49.7 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 41% · X 26% · 2 33%"
  ],
  "sanciones": {
   "Eldense": {
@@ -1069,27 +1085,32 @@
  "noticias": {
   "Eldense": [
    {
-    "fecha": "2026-12-06",
-    "titular": "El árbitro denuncia el lanzamiento de una botella en el Tenerife - Eldense",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "1-1: Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "Tenerife y Eldense, incapaces de imponer sus estilos contrapuestos",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-04",
-    "titular": "Tenerife y Eldense, toma dos",
+    "fecha": "2026-12-14",
+    "titular": "El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi",
     "señales": []
    }
   ],
   "Andorra": [
+   {
+    "fecha": "2026-12-14",
+    "titular": "El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-13",
+    "titular": "La afición escogerá la tercera equipación del Andorra para la temporada que viene",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "Carrique, Andoni y Domènech, los Reyes Magos del Andorra",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-11",
+    "titular": "El Andorra cierra la puerta",
+    "señales": []
+   },
    {
     "fecha": "2026-12-09",
     "titular": "Resumen y gol del Andorra vs Mallorca, jornada 13 de LaLiga Hypermotion",
@@ -1099,33 +1120,13 @@
     "fecha": "2026-12-09",
     "titular": "El Andorra sale del descenso al superar a un Mallorca con 10 desde el minuto 12",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Andorra sale del descenso gracias a Hugo López... y a Soumahoro",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Mallorca pone a prueba la reacción del Andorra",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-07",
-    "titular": "El Andorra regresará al Estadi Nacional para medirse al Tenerife en la Copa del Rey",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-07",
-    "titular": "El Andorra-Tenerife ya tiene fecha: jueves día 17 a las 19:00",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Eldense\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 11,5 (bajo)\n- **Balón parado**: córners a favor 4,6 (medio)\n### Andorra\n- **Ataque organizado**: posesión 57 % (muy alto); precisión de pase 84 % (medio); tiros por partido 15,4 (muy alto)\n- **Defensa organizada**: tiros que concede 9,9 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Eldense ni de Andorra (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,8 · Andorra 12,2.\n- Marca primero el Eldense (55 %): Tendría mucho ganado (el Eldense gana 7 de cada 10 veces), pero el Andorra empata o remonta en el 34 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde: un 13 % más de peligro.\n- Marca primero el Andorra (40 %): Ni así está hecho: el Eldense empata o remonta casi la mitad de las veces (49 %). Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.\n- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 57 % de las simulaciones.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,8 · ≥10: 74 % · ≥12: 57 % · ≥14: 41 %\n- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 62 % · ≥6: 31 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Eldense\n- **Ataque organizado**: posesión 53 % (alto); precisión de pase 83 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 11,5 (bajo)\n- **Balón parado**: córners a favor 4,6 (medio)\n### Andorra\n- **Ataque organizado**: posesión 57 % (muy alto); precisión de pase 84 % (medio); tiros por partido 15,4 (muy alto)\n- **Defensa organizada**: tiros que concede 9,9 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Eldense ni de Andorra (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Eldense ~49 %; tiros esperados Eldense 12,9 · Andorra 12,3.\n- Marca primero el Eldense (52 %): Tendría mucho ganado (el Eldense gana 6 de cada 10 veces), pero el Andorra empata o remonta en el 36 % de los casos. Por delante, el Eldense suele echarse atrás y genera un 31 % menos de peligro. El Andorra aprieta cuando pierde y genera un 13 % más de peligro.\n- Marca primero el Andorra (42 %): Tendría mucho ganado (el Andorra gana 6 de cada 10 veces), pero el Eldense empata o remonta en el 44 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 27 % menos de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 %\n- Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 30 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1138,7 +1139,8 @@
      "importancia": "rotacion",
      "desde": "2026-12-10",
      "fuente": "https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/",
-     "motivo": "Sancionado doce partidos por una entrada a Jesús de Miguel"
+     "motivo": "Sancionado doce partidos por una entrada a Jesús de Miguel",
+     "hasta": "2027-01-31"
     },
     {
      "equipo": "Andorra",
@@ -1153,8 +1155,34 @@
    ]
   },
   "prensa": {
-   "Eldense": [],
-   "Andorra": []
+   "Eldense": [
+    {
+     "fecha": "2026-12-14T00:08",
+     "medio": "AS",
+     "titular": "Messi contra Piqué en el Nuevo Pepico Amat",
+     "enlace": "https://as.com/futbol/segunda/messi-contra-pique-en-el-nuevo-pepico-amat-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-13T16:32",
+     "medio": "AS",
+     "titular": "Carles Manso: “Si el equipo baja un poco el nivel sufre mucho”",
+     "enlace": "https://as.com/futbol/segunda/carles-manso-si-el-equipo-baja-un-poco-el-nivel-sufre-mucho-f202612-n/"
+    }
+   ],
+   "Andorra": [
+    {
+     "fecha": "2026-12-14T00:08",
+     "medio": "AS",
+     "titular": "Messi contra Piqué en el Nuevo Pepico Amat",
+     "enlace": "https://as.com/futbol/segunda/messi-contra-pique-en-el-nuevo-pepico-amat-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-13T16:32",
+     "medio": "AS",
+     "titular": "Carles Manso: “Si el equipo baja un poco el nivel sufre mucho”",
+     "enlace": "https://as.com/futbol/segunda/carles-manso-si-el-equipo-baja-un-poco-el-nivel-sufre-mucho-f202612-n/"
+    }
+   ]
   }
  }
 }

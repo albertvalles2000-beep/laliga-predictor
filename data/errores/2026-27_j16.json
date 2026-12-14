@@ -1,0 +1,264 @@
+{
+ "jornada": 16,
+ "temporada": "2026-27",
+ "partidos": 9,
+ "con_prediccion_real": 9,
+ "resultado": {
+  "favorito_gana": 4,
+  "esperado_fav": 5.392349008785654,
+  "sorpresas": [
+   {
+    "partido": "Atlético de Madrid - Valencia",
+    "marcador": "2-2",
+    "p": 0.12880164265594982
+   },
+   {
+    "partido": "Real Betis - Racing",
+    "marcador": "1-1",
+    "p": 0.1639352446700289
+   },
+   {
+    "partido": "Deportivo - Athletic Club",
+    "marcador": "1-1",
+    "p": 0.24789099055119673
+   }
+  ]
+ },
+ "fallos_grandes": [
+  {
+   "partido": "Real Betis - Racing",
+   "stat": "Faltas totales",
+   "esperado": 25.1,
+   "real": 11.0,
+   "z": -2.6
+  },
+  {
+   "partido": "Levante - Alavés",
+   "stat": "Tarjetas local",
+   "esperado": 2.3,
+   "real": 6.0,
+   "z": 2.5
+  },
+  {
+   "partido": "Deportivo - Athletic Club",
+   "stat": "Tiros visitante",
+   "esperado": 13.9,
+   "real": 25.0,
+   "z": 2.4
+  },
+  {
+   "partido": "Deportivo - Athletic Club",
+   "stat": "Tiros local",
+   "esperado": 13.0,
+   "real": 4.0,
+   "z": -2.1
+  },
+  {
+   "partido": "Atlético de Madrid - Valencia",
+   "stat": "Tiros a puerta local",
+   "esperado": 7.9,
+   "real": 2.0,
+   "z": -2.0
+  }
+ ],
+ "fallos_grandes_esperados": 4.5,
+ "fallos_grandes_n": 5,
+ "sesgos": [
+  {
+   "stat": "away_goals",
+   "nombre": "Goles visitante",
+   "jornada": 0.06665954545872237,
+   "temporada": 0.21457814480811785,
+   "n": 161,
+   "t": 2.3064461299373966,
+   "rel": 0.17585425324906484,
+   "patron": false,
+   "vigilar": true
+  },
+  {
+   "stat": "hs",
+   "nombre": "Tiros local",
+   "jornada": -0.824920672351741,
+   "temporada": 0.7441748245068045,
+   "n": 161,
+   "t": 1.970923446915537,
+   "rel": 0.05097981703023721,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "acards",
+   "nombre": "Tarjetas visitante",
+   "jornada": -0.6389378664473403,
+   "temporada": -0.17801397316924408,
+   "n": 161,
+   "t": -1.6257834866504948,
+   "rel": -0.07065087028576014,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "as",
+   "nombre": "Tiros visitante",
+   "jornada": -0.5916221101212132,
+   "temporada": 0.5915162010577633,
+   "n": 161,
+   "t": 1.4971228526219684,
+   "rel": 0.05182058759717641,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hcards",
+   "nombre": "Tarjetas local",
+   "jornada": 0.6885420298231096,
+   "temporada": 0.16155537881449014,
+   "n": 161,
+   "t": 1.38374331811907,
+   "rel": 0.07185404535936057,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ast",
+   "nombre": "Tiros a puerta visitante",
+   "jornada": -0.25204637782723094,
+   "temporada": 0.2339667605597408,
+   "n": 161,
+   "t": 1.2772115577137166,
+   "rel": 0.059196593658902,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "fouls",
+   "nombre": "Faltas totales",
+   "jornada": 0.07148345581416354,
+   "temporada": -0.4194200345638545,
+   "n": 161,
+   "t": -1.0038040178184404,
+   "rel": -0.016683429613105535,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "ac",
+   "nombre": "Córners visitante",
+   "jornada": -1.1176071997278034,
+   "temporada": 0.14084519175690316,
+   "n": 161,
+   "t": 0.6853241920251364,
+   "rel": 0.033088113627060003,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hc",
+   "nombre": "Córners local",
+   "jornada": -0.7677545432353227,
+   "temporada": -0.14678766721302647,
+   "n": 161,
+   "t": -0.6651848073631472,
+   "rel": -0.025866862538498556,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "hst",
+   "nombre": "Tiros a puerta local",
+   "jornada": -1.4376084965063685,
+   "temporada": 0.115132804926348,
+   "n": 161,
+   "t": 0.6422851163647022,
+   "rel": 0.02270325483615735,
+   "patron": false,
+   "vigilar": false
+  },
+  {
+   "stat": "home_goals",
+   "nombre": "Goles local",
+   "jornada": 0.040008603009088706,
+   "temporada": 0.026697362040246225,
+   "n": 161,
+   "t": 0.2558079050640138,
+   "rel": 0.0166792647324781,
+   "patron": false,
+   "vigilar": false
+  }
+ ],
+ "tesis": {
+  "n": 65,
+  "aciertos": 51,
+  "esperado": 50.029999999999994,
+  "falladas_confianza_alta": [
+   {
+    "partido": "Atlético de Madrid - Valencia",
+    "tesis": "El Atlético rematará al menos 16 veces",
+    "confianza": 0.8,
+    "real": 12.0
+   },
+   {
+    "partido": "Atlético de Madrid - Valencia",
+    "tesis": "El Atlético sacará al menos cinco córners",
+    "confianza": 0.85,
+    "real": 3.0
+   },
+   {
+    "partido": "Atlético de Madrid - Valencia",
+    "tesis": "El Valencia marcará como mucho un gol",
+    "confianza": 0.83,
+    "real": 2.0
+   },
+   {
+    "partido": "Atlético de Madrid - Valencia",
+    "tesis": "El Atlético tirará a puerta al menos cinco veces",
+    "confianza": 0.89,
+    "real": 2.0
+   },
+   {
+    "partido": "Deportivo - Athletic Club",
+    "tesis": "El Dépor rematará de cabeza al menos una vez",
+    "confianza": 0.88,
+    "real": 0.0
+   },
+   {
+    "partido": "Elche - Sevilla",
+    "tesis": "El Sevilla rematará al menos 10 veces",
+    "confianza": 0.8,
+    "real": 9.0
+   },
+   {
+    "partido": "Elche - Sevilla",
+    "tesis": "El Sevilla marcará",
+    "confianza": 0.8,
+    "real": 0.0
+   },
+   {
+    "partido": "Elche - Sevilla",
+    "tesis": "El Sevilla verá al menos dos amarillas",
+    "confianza": 0.78,
+    "real": 1.0
+   },
+   {
+    "partido": "Málaga - Barcelona",
+    "tesis": "El Barça rematará al menos una vez a balón parado",
+    "confianza": 0.78,
+    "real": 0.0
+   },
+   {
+    "partido": "Real Betis - Racing",
+    "tesis": "El Racing rematará de cabeza al menos una vez",
+    "confianza": 0.76,
+    "real": 0.0
+   }
+  ]
+ },
+ "conclusiones": [
+  "Favorito: ganó 4 de 9 (lo esperable era 5.4).",
+  "Fallos grandes en estadísticas (|z| ≥ 2): 5, frente a 4.5 esperables por azar.",
+  "A vigilar: goles visitante +0.21 por partido (+18%, t = 2.3, 161 partidos). Aún puede ser azar (son 11 estadísticas a la vez); no se corrige hasta que se confirme.",
+  "Ningún sesgo de temporada es significativo: los fallos de la jornada son compatibles con el azar. El más marcado, goles visitante (+0.21 por partido, t = 2.3, 161 partidos).",
+  "Tesis: 51 de 65 (esperado 50.0); 10 falladas con confianza ≥ 75 %."
+ ],
+ "creado": "2026-12-14T09:17:03.746238+00:00"
+}

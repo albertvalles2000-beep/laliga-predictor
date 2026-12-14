@@ -1,11 +1,11 @@
 # Espanyol - Celta de Vigo · 2026-12-14 · jornada 16
-Árbitro: pendiente
+Árbitro: Soto Grado (5.5 tarjetas y 23.6 faltas por partido, 35% victorias locales, 134 partidos)
 
 ## Modelo y mercado
-- 1X2 final: 40% / 29% / 31% · solo modelo (sin cuotas): 39% / 34% / 27%
-- +2,5: 37% · ambos marcan: 47%
-- Córners esperados [5.011386012761658, 4.217195771284832] · tarjetas [2.5673109098781595, 2.5664942857933433] · faltas totales 27.77834712805927 · tiros [12.81162634858969, 10.50845018652923]
-- Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
+- 1X2 final: 36% / 29% / 34% · solo modelo (sin cuotas): 36% / 35% / 28%
+- +2,5: 46% · ambos marcan: 55%
+- Córners esperados [4.920988984896979, 4.217791718148535] · tarjetas [2.7542214398833065, 2.5528023351574576] · faltas totales 25.861851552674384 · tiros [13.936516348043552, 10.44236836882699]
+- Cuotas 1X2 [2.55, 3.15, 2.8] · +2,5 2.07 · movimiento: {'desde': '2026-12-11T16:42', 'hasta': '2026-12-14T09:05', 'cuota_local': [np.float64(2.55), np.float64(2.55)], 'cuota_empate': [np.float64(3.15), np.float64(3.15)], 'cuota_visitante': [np.float64(2.8), np.float64(2.8)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Espanyol: 30/10 en Villarreal 1-0 G | 07/11 vs Deportivo 0-0 E | 20/11 en Athletic Club 1-0 G | 30/11 vs Getafe 0-0 E | 04/12 en Alavés 2-2 E
@@ -14,7 +14,7 @@
 - Goles a favor/contra (10): [0.8, 1.1] / [1.1, 1.3] · tiros a puerta [3.4, 4.1] · xG 5 [0.8559999999999999, 1.636] / contra [1.1199999999999999, 1.9760000000000002] · eficacia [0.23529411764705882, 0.2682926829268293]
 
 ## Qué se juegan
-- {"Espanyol": {"puntos_sobre_Champions": -13.0, "puntos_sobre_Europa": -5.0, "puntos_sobre_descenso": 5.0, "jornadas_restantes": 23.0}, "Celta de Vigo": {"puntos_sobre_Champions": -17.0, "puntos_sobre_Europa": -9.0, "puntos_sobre_descenso": 1.0, "jornadas_restantes": 23.0}}
+- {"Espanyol": {"puntos_sobre_Champions": -14.0, "puntos_sobre_Europa": -7.0, "puntos_sobre_descenso": 4.0, "jornadas_restantes": 23.0}, "Celta de Vigo": {"puntos_sobre_Champions": -18.0, "puntos_sobre_Europa": -11.0, "puntos_sobre_descenso": 0.0, "jornadas_restantes": 23.0}}
 ## Calendario y viaje
 - {"Espanyol": {"dias_descanso": 10.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 426.2845650468746}, "Celta de Vigo": {"dias_descanso": 4.09375, "viene_de_europa": true, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 2102.6666006032287}} · viaje visitante 900.606034406175 km
 ## Clima
@@ -26,91 +26,108 @@
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Espanyol
-- **Ataque organizado**: posesión 49 % (medio); precisión de pase 80 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 18,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,17 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 63 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 37 % (medio)
-- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,54 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta, % de las ubicadas) 75 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (bajo)
-- **Transición defensa→ataque**: tiros al contraataque 0,4 (medio)
-- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (medio); córners a favor 3,9 (bajo)
+- **Ataque organizado**: posesión 49 % (medio); precisión de pase 80 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 18,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,17 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 63 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 37 % (medio)
+- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,54 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)
+- **Tras perder el balón**: tiros que concede al contraataque 0,4 (bajo)
+- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)
+- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 3,9 (bajo)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,7/14,8, empatando 9,8/14,3, perdiendo 20,1/10,7
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −0,8, encajados −8,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Celta de Vigo
 - **Ataque organizado**: posesión 48 % (medio); precisión de pase 85 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,4 (bajo); xG por partido 1,09 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 41 % (alto)
-- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,53 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,2 (medio); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta, % de las ubicadas) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,5 (medio)
-- **Transición defensa→ataque**: tiros al contraataque 0,4 (bajo)
+- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,53 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,2 (medio); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)
+- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)
+- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)
 - **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,10 (muy bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 2,9 (muy bajo)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,9/19,6, empatando 10,0/12,1, perdiendo 10,8/11,3
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −1,2, encajados −6,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
 - [Defensa organizada] El Celta presiona arriba: el 80 % de sus faltas las hace en campo rival. Y el Espanyol acierta el 80 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)
 ### Guion
-- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 13,3 · Celta de Vigo 10,6.
-- Marca primero el Espanyol (50 %): Tendría mucho ganado (el Espanyol gana 7 de cada 10 veces), pero el Celta empata o remonta en el 32 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde: un 18 % más de peligro.
-- Marca primero el Celta (39 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 41 % de los casos. El Espanyol aprieta cuando pierde: un 20 % más de peligro.
-- Sin goles (11 %): El primer gol puede tardar: en el 29 % de las simulaciones no llega hasta la segunda parte.
+- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 14,1 · Celta de Vigo 10,5.
+- Marca primero el Espanyol (49 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Celta empata o remonta en el 37 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde y genera un 18 % más de peligro.
+- Marca primero el Celta (43 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 40 % de los casos. El Espanyol aprieta cuando pierde y genera un 20 % más de peligro.
+- Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Celta en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,9 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 13,3 · ≥11: 69 % · ≥13: 52 % · ≥15: 37 % | xg_local: 1,48
-- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 % | xg_visitante: 1,12
+- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 36 % | tiros_local: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 % | xg_local: 1,48
+- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 % | xg_visitante: 1,12
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Espanyol': '4-2-3-1', 'Celta de Vigo': '3-4-3'}
-- Espanyol: Roberto Fernández (CF-L), Leandro Cabrera (CD), Ángel Fortuño (G), Edu Expósito (CM-L), Javi Hernandez (CM-R), Alejandro Santiago (RM), Roger Hinojo (LB), Pol Lozano (CM), Clemens Riedel (CD-R), Quilindschy Hartman (CD-L), Tyrhys Dolan (LM)
-- Celta de Vigo: Andrei Radu (G), Ilaix Moriba (CM-L), Marcos Alonso (CD-L), Javi Rueda (CF-R), Javi Rodríguez (CD-R), Hugo Álvarez (CF-R), Yoel Lago (CD), Sebastián Cáceres (CD), Sergio Carreira (LM), Pablo Durán (F), Ferran Jutglà (F)
+- Espanyol: Ángel Fortuño (G), Roberto Fernández (CF-L), Alejandro Santiago (RM), Edu Expósito (CM-L), Pere Milla (CF-R), Clemens Riedel (CD-R), Javi Hernandez (CM-R), Pol Lozano (CM), Quilindschy Hartman (CD-L), Tyrhys Dolan (LM), Vanja Drkusic (CD)
+- Celta de Vigo: Andrei Radu (G), Ilaix Moriba (CM-L), Marcos Alonso (CD-L), Javi Rueda (CF-R), Javi Rodríguez (CD-R), Andrés Antañón (CM-R), Pablo Durán (F), Sergio Carreira (LM), Álvaro Núñez (RM), Hugo Álvarez (CF-R), Javi Galán (LM)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Espanyol: Omar El Hilali (https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta), Gabriel Moscardo (https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html), Cala (https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html)
-- Bajas registradas de Celta de Vigo: ninguna
+  · prensa 2026-12-14T00:36 Marca: Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas — https://www.marca.com/futbol/primera-division/2026/12/14/celta-vs-espanyol-giraldez-topa-coco-horas-bajas.html
+  · prensa 2026-12-13T18:02 AS: “Le tengo mucho cariño a Bryan Zaragoza” — https://as.com/futbol/primera/le-tengo-mucho-carino-a-bryan-zaragoza-f202612-n/
+  · prensa 2026-12-13T12:51 Mundo Deportivo: El Celta recupera a Miguel Román para el partido ante el Espanyol — https://www.mundodeportivo.com/futbol/celta-vigo/20261213/1004262500/celta-recupera-miguel-roman-partido-espanyol.html
+  · prensa 2026-12-13T12:07 Mundo Deportivo: Fallece Pablo Ornaque, exdirectivo del Espanyol y prestigioso coleccionista de fútbol — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261213/1004262487/fallece-pablo-ornaque-historico-directivo-espanyol-prestigioso-coleccionista-futbol.html
+  · prensa 2026-12-13T12:07 Mundo Deportivo: Fallece Pablo Ornaque, histórico directivo del Espanyol y prestigioso coleccionista de fútbol — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261213/1004262487/fallece-pablo-ornaque-historico-directivo-espanyol-prestigioso-coleccionista-futbol.html
+  · prensa 2026-12-11T23:31 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/
+  · prensa 2026-12-11T07:17 Mundo Deportivo: Monchi, sancionado con dos partidos — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261211/1004261690/monchi-sancionado-dos-partidos.html
+- Bajas registradas de Celta de Vigo: Sebastián Cáceres (https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html)
+  · prensa 2026-12-14T00:36 Marca: Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas — https://www.marca.com/futbol/primera-division/2026/12/14/celta-vs-espanyol-giraldez-topa-coco-horas-bajas.html
+  · prensa 2026-12-13T18:02 AS: “Le tengo mucho cariño a Bryan Zaragoza” — https://as.com/futbol/primera/le-tengo-mucho-carino-a-bryan-zaragoza-f202612-n/
+  · prensa 2026-12-13T13:27 Marca: Hugo González novedad en la convocatoria — https://www.marca.com/futbol/celta/2026/12/13/hugo-gonzalez-novedad-convocatoria.html
+  · prensa 2026-12-13T12:51 Mundo Deportivo: El Celta recupera a Miguel Román para el partido ante el Espanyol — https://www.mundodeportivo.com/futbol/celta-vigo/20261213/1004262500/celta-recupera-miguel-roman-partido-espanyol.html
+  · prensa 2026-12-12T16:31 AS: Cáceres, objetivo 2027 — https://as.com/futbol/primera/caceres-objetivo-2027-f202612-n/
+  · prensa 2026-12-12T15:03 AS: Las polémicas de la jornada 16 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas — https://as.com/futbol/primera/las-polemicas-de-la-jornada-16-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/
+  · prensa 2026-12-12T14:35 Marca: Sebastián Cáceres estará tres semanas de baja — https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html
+  · prensa 2026-12-12T13:17 Marca: Miguel Román recibe el alta médica — https://www.marca.com/futbol/celta/2026/12/12/miguel-roman-recibe-alta-medica.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Espanyol · sancionados: Omar El Hilali (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: Edu Expósito (4 am.)
 - Celta de Vigo · sancionados: ninguno · apercibidos: Marcos Alonso (4 am.), Javi Rueda (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Celta de Vigo por banda L: Sergio Carreira 1.1 rec  VS  Alejandro Santiago 1.5 com / 0.35 am (riesgo tarjeta 0.369)
-- Atacan Espanyol por banda R: Alejandro Santiago 1.5 rec  VS  Sergio Carreira 0.8 com / 0.11 am (riesgo tarjeta 0.173)
+- Atacan Celta de Vigo por banda L: Sergio Carreira 1.1 rec, Javi Galán 1.9 rec  VS  Alejandro Santiago 1.5 com / 0.35 am (riesgo tarjeta 1.018)
+- Atacan Espanyol por banda R: Alejandro Santiago 1.5 rec  VS  Sergio Carreira 0.8 com / 0.11 am, Javi Galán 1.6 com / 0.24 am (riesgo tarjeta 0.547)
+- Atacan Celta de Vigo por banda R: Álvaro Núñez 1.2 rec  VS  Tyrhys Dolan 1.5 com / 0.16 am (riesgo tarjeta 0.183)
+- Atacan Espanyol por banda L: Tyrhys Dolan 1.5 rec  VS  Álvaro Núñez 1.0 com / 0.11 am (riesgo tarjeta 0.16)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Espanyol · amenaza: Roberto Fernández (2.1 tiros/90, 0.37 goles/90), Edu Expósito (1.5 tiros/90, 0.06 goles/90), Javi Hernandez (1.5 tiros/90, 0.04 goles/90) · provocan faltas: Javi Hernandez (1.9 faltas recibidas/90), Alejandro Santiago (1.5 faltas recibidas/90) · tarjetas: Roger Hinojo (0.43 amarillas/90), Pol Lozano (0.42 amarillas/90), Clemens Riedel (0.40 amarillas/90)
-- Celta de Vigo · amenaza: Ferran Jutglà (2.3 tiros/90, 0.42 goles/90), Pablo Durán (2.3 tiros/90, 0.24 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90) · provocan faltas: Ilaix Moriba (2.0 faltas recibidas/90), Ferran Jutglà (1.7 faltas recibidas/90) · tarjetas: Yoel Lago (0.36 amarillas/90), Javi Rueda (0.35 amarillas/90), Ilaix Moriba (0.30 amarillas/90)
+- Espanyol · amenaza: Roberto Fernández (2.1 tiros/90, 0.37 goles/90), Pere Milla (2.1 tiros/90, 0.29 goles/90), Edu Expósito (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Pere Milla (1.9 faltas recibidas/90), Javi Hernandez (1.9 faltas recibidas/90) · tarjetas: Pol Lozano (0.42 amarillas/90), Clemens Riedel (0.40 amarillas/90), Alejandro Santiago (0.35 amarillas/90)
+- Celta de Vigo · amenaza: Pablo Durán (2.3 tiros/90, 0.24 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90), Andrés Antañón (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Ilaix Moriba (2.0 faltas recibidas/90), Javi Galán (1.9 faltas recibidas/90) · tarjetas: Javi Rueda (0.35 amarillas/90), Ilaix Moriba (0.30 amarillas/90), Marcos Alonso (0.26 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.2 · ≥1: 89% · ≥2: 65% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 2%
-- goles_1a_parte: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 12.8 · ≥8: 91% · ≥10: 78% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 13%
-- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
-- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
-- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 32% · ≥6: 18%
-- corners_local: media 5.0 · ≥3: 84% · ≥4: 70% · ≥5: 54% · ≥6: 38% · ≥7: 26% · ≥8: 16%
+- goles_local: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.9 · ≥9: 90% · ≥11: 77% · ≥13: 60% · ≥15: 42% · ≥17: 27% · ≥19: 15%
+- tiros_visitante: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 28%
+- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
+- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 15%
+- corners_local: media 4.9 · ≥2: 94% · ≥3: 83% · ≥4: 69% · ≥5: 52% · ≥6: 37% · ≥7: 24%
 - corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%
-- corners_total: media 9.2 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 44% · ≥11: 33% · ≥12: 24%
-- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 5.1 · ≥3: 89% · ≥4: 75% · ≥5: 58% · ≥6: 41% · ≥7: 26% · ≥8: 15%
-- faltas_total: media 27.8 · ≥23: 82% · ≥25: 71% · ≥27: 57% · ≥29: 43% · ≥31: 31% · ≥33: 20%
-- posesion_local: media 50.6 · ≥40: 91% · ≥45: 77% · ≥50: 55% · ≥55: 32% · ≥60: 14% · ≥65: 5%
-- ambos_marcan: 47%
-- resultado: 1 40% · X 29% · 2 31%
+- corners_total: media 9.1 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 32% · ≥12: 23%
+- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
+- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 61% · ≥6: 44% · ≥7: 28% · ≥8: 17%
+- faltas_total: media 25.9 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 31% · ≥31: 20%
+- posesion_local: media 51.8 · ≥41: 91% · ≥46: 78% · ≥51: 56% · ≥56: 33% · ≥61: 15% · ≥66: 5%
+- ambos_marcan: 55%
+- resultado: 1 36% · X 29% · 2 34%
 
 ## Cara a cara
 - 2023-03-18 Espanyol 1-3 Celta de Vigo | 2024-11-30 Espanyol 3-1 Celta de Vigo | 2025-04-12 Celta de Vigo 0-2 Espanyol | 2025-11-30 Celta de Vigo 0-1 Espanyol | 2026-02-14 Espanyol 2-2 Celta de Vigo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Espanyol 2026-12-05 ['lesión'] Confirmada la grave lesión de Gabi Moscardo
-- Espanyol 2026-12-09 [] Declarado de alto riesgo el derbi Espanyol-Barça
-- Espanyol 2026-12-09 [] Javi Hernández, el pase de oro del Espanyol
-- Espanyol 2026-12-09 [] "Trabajo mucho para estar en el Espanyol, es el club de mi vida"
-- Espanyol 2026-12-08 [] La ausencia de Omar El Hilali, un escenario casi desconocido para este Espanyol
+- Espanyol 2026-12-13 ['regreso'] El Celta recupera a Miguel Román para el partido ante el Espanyol
+- Espanyol 2026-12-11 ['sanción'] Dos partidos de sanción para Monchi
+- Espanyol 2026-12-14 [] Espanyol y Celta, entre la ambición y la necesidad
+- Espanyol 2026-12-14 [] Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas
+- Espanyol 2026-12-13 [] Pace se parapeta para empeñar una parte del Espanyol
+- Celta de Vigo 2026-12-13 ['regreso'] El Celta recupera a Miguel Román para el partido ante el Espanyol
+- Celta de Vigo 2026-12-12 ['lesión'] Sebastián Cáceres estará tres semanas de baja
+- Celta de Vigo 2026-12-12 ['regreso'] Miguel Román recibe el alta médica
+- Celta de Vigo 2026-12-10 ['lesión'] Sebastián Cáceres sufre una lesión en el bíceps femoral
 - Celta de Vigo 2026-12-07 ['lesión'] Iago Aspas, posible rotura fibrilar y Álvaro Núñez, operado de apendicitis
-- Celta de Vigo 2026-12-05 ['rotaciones'] 4-1: El Barça de las rotaciones no da opción al Celta
-- Celta de Vigo 2026-12-05 ['rotaciones'] El Barça de las rotaciones no da opción al Celta
-- Celta de Vigo 2026-12-04 ['lesión'] Hansi Flick: "Lamine es joven y aún no interpreta bien sus sensaciones con las lesiones"
-- Celta de Vigo 2026-12-10 [] Centenario de urgencias para el Celta
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

@@ -2,118 +2,118 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 14% / 19% / 67% · solo modelo (sin cuotas): 15% / 16% / 70%
-- +2,5: 60% · ambos marcan: 55%
-- Córners esperados [4.767971265691603, 6.748552190991081] · tarjetas [2.4956143969259617, 2.2933675425427147] · faltas totales 25.36695021548705 · tiros [12.332563570016307, 17.33874190204861]
+- 1X2 final: 13% / 14% / 73% · solo modelo (sin cuotas): 13% / 15% / 73%
+- +2,5: 63% · ambos marcan: 53%
+- Córners esperados [4.4319830554035216, 6.486334207023326] · tarjetas [2.6074736787485406, 1.914415296002901] · faltas totales 25.19959683003701 · tiros [10.767008416590622, 19.01080284860658]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
-- Deportivo: 02/11 vs Osasuna 2-1 G | 07/11 en Espanyol 0-0 E | 21/11 en Alavés 1-3 P | 29/11 vs Barcelona 1-5 P | 05/12 en Racing 2-1 G
-- Real Madrid: 07/11 en Valencia 3-0 G | 21/11 vs Celta de Vigo 2-1 G | 28/11 vs Alavés 1-2 P | 02/12 en Real Sociedad 4-0 G | 06/12 en Athletic Club 1-1 E
-- Elo [1413.4547481574646, 1712.7795963072715] (tendencia [15.095106929764597, -3.913086180946948]) · posición [12.0, 2.0] · ppg [1.2, 2.3125]
-- Goles a favor/contra (10): [1.0, 2.2] / [1.7, 0.8] · tiros a puerta [4.7, 6.4] · xG 5 [1.1039999999999999, 2.0799999999999996] / contra [1.932, 0.842] · eficacia [0.2127659574468085, 0.34375]
+- Deportivo: 07/11 en Espanyol 0-0 E | 21/11 en Alavés 1-3 P | 29/11 vs Barcelona 1-5 P | 05/12 en Racing 2-1 G | 13/12 vs Athletic Club 1-1 E
+- Real Madrid: 21/11 vs Celta de Vigo 2-1 G | 28/11 vs Alavés 1-2 P | 02/12 en Real Sociedad 4-0 G | 06/12 en Athletic Club 1-1 E | 13/12 vs Osasuna 5-0 G
+- Elo [1414.658787973297, 1719.3571767245628] (tendencia [1.8726024936593149, -8.864843425818208]) · posición [11.0, 2.0] · ppg [1.1875, 2.3529411764705883]
+- Goles a favor/contra (10): [1.1, 2.6] / [1.7, 0.6] · tiros a puerta [4.5, 7.1] · xG 5 [0.7925, 2.015] / contra [2.14, 1.0075] · eficacia [0.24444444444444444, 0.36619718309859156]
 
 ## Qué se juegan
-- {"Deportivo": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -4.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 23.0}, "Real Madrid": {"puntos_sobre_Champions": 7.0, "puntos_sobre_Europa": 15.0, "puntos_sobre_descenso": 25.0, "jornadas_restantes": 22.0}}
+- {"Deportivo": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -5.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 22.0}, "Real Madrid": {"puntos_sobre_Champions": 9.0, "puntos_sobre_Europa": 16.0, "puntos_sobre_descenso": 27.0, "jornadas_restantes": 21.0}}
 ## Calendario y viaje
 - {"Deportivo": {"dias_descanso": 4.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 449.3361444174759}, "Real Madrid": {"dias_descanso": 7.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1263.580384858784}} · viaje visitante 508.64713061214906 km
 ## Clima
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Deportivo: posesión 44 % (49 %) · pases 396 · precisión 81 % · centros 19,7 · juego directo 16 % · entradas 17,9 · despejes 26,5 · faltas 11,5 · concede: tiros 16,9, córners 6,4, centros 18,4
-- Real Madrid: posesión 56 % (49 %) · pases 523 · precisión 88 % · centros 19,2 · juego directo 11 % · entradas 16,5 · despejes 16,7 · faltas 8,1 · concede: tiros 11,4, córners 4,1, centros 12,2
+- Deportivo: posesión 42 % (49 %) · pases 376 · precisión 79 % · centros 16,9 · juego directo 17 % · entradas 18,6 · despejes 29,6 · faltas 10,5 · concede: tiros 18,4, córners 6,7, centros 23,2
+- Real Madrid: posesión 57 % (49 %) · pases 531 · precisión 89 % · centros 20,1 · juego directo 10 % · entradas 15,4 · despejes 15,8 · faltas 8,9 · concede: tiros 10,6, córners 3,3, centros 12,1
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Deportivo
-- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 83 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 19,8 (alto); tiros por partido 11,7 (medio); xG por partido 1,25 (medio); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 67 % (alto); ocasiones tras centro 30 % (muy alto); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 33 % (bajo)
-- **Defensa organizada**: tiros que concede 15,6 (muy alto); xG que concede 1,62 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta, % de las ubicadas) 72 % (bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)
-- **Transición defensa→ataque**: tiros al contraataque 0,1 (muy bajo)
-- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 5,9 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,9/18,0, empatando 9,6/13,2, perdiendo 15,1/14,6
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,8, encajados +3,4 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 81 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 18,1 (medio); tiros por partido 10,9 (bajo); xG por partido 1,15 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 35 % (medio)
+- **Defensa organizada**: tiros que concede 16,3 (muy alto); xG que concede 1,61 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,7 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 71 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)
+- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)
+- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)
+- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,2 (alto); córners a favor 5,5 (alto)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,2/19,4, empatando 9,2/13,4, perdiendo 15,0/14,1
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,4, encajados +0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Real Madrid
-- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 17,4 (medio); tiros por partido 17,1 (muy alto); xG por partido 1,97 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 69 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 31 % (bajo)
-- **Defensa organizada**: tiros que concede 11,5 (bajo); xG que concede 1,12 (bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 84 % (muy alto); fueras de juego que provoca (línea alta) 1,4 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)
-- **Transición defensa→ataque**: tiros al contraataque 0,7 (alto)
-- **Balón parado**: tiros a balón parado 2,3 (muy alto); xG a balón parado 0,25 (medio); tiros a balón parado que concede 1,1 (bajo); córners a favor 6,8 (muy alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 15,2/11,8, empatando 16,7/10,3, perdiendo 20,4/11,6
-- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,9, encajados −4,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 18,1 (medio); tiros por partido 18,1 (muy alto); xG por partido 2,11 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 32 % (bajo)
+- **Defensa organizada**: tiros que concede 11,2 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta) 86 % (muy alto); fueras de juego que provoca (línea alta) 1,5 (medio)
+- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)
+- **Tras recuperarlo**: tiros al contraataque 0,6 (alto)
+- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 7,2 (muy alto)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 16,3/11,6, empatando 16,8/10,2, perdiendo 20,4/11,6
+- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,3, encajados −4,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Balón parado] El Madrid debería forzar más córners de lo normal: unos 6,4, cuando lo habitual para el visitante es 4,3. Saca 6,8 por partido y el Dépor concede 5,8. (fuerza 0,69)
-- [Defensa organizada] El Madrid presiona arriba: el 84 % de sus faltas las hace en campo rival. El Dépor acierta el 83 % de sus pases. (fuerza 0,67)
+- [Defensa organizada] El Madrid presiona arriba: el 86 % de sus faltas las hace en campo rival. Y el Dépor acierta el 81 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)
+- [Balón parado] El Madrid debería forzar más córners de lo normal. Se le esperan unos 6 córners, y la media de los equipos que juegan fuera es 4,3. Saca 7,2 por partido y el Dépor concede 5,9. (fuerza 0,68)
 ### Guion
-- Arranque: posesión esperada de Deportivo ~42 %; tiros esperados Deportivo 12,4 · Real Madrid 16,9.
-- Marca primero el Dépor (26 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 69 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 29 % menos de peligro. El Madrid aprieta cuando pierde: un 13 % más de peligro.
-- Marca primero el Madrid (71 %): Lo normal es que lo cierre: el Madrid gana 8 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde: un 18 % más de peligro.
-- Sin goles (4 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 59 % de las simulaciones.
-- Qué vigilar: Córners del Madrid: 3 o más al descanso; Faltas del Madrid en campo rival.
+- Arranque: posesión esperada de Deportivo ~40 %; tiros esperados Deportivo 11,1 · Real Madrid 18,4.
+- Marca primero el Dépor (23 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 74 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 30 % menos de peligro. El Madrid aprieta cuando pierde y genera un 14 % más de peligro.
+- Marca primero el Madrid (74 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.
+- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.
+- Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Deportivo: tiros_cabeza_local: media 2,4 · ≥1: 87 % · ≥2: 64 % · ≥3: 41 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,3 · ≥1: 29 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 5,0 · ≥2: 92 % · ≥4: 67 % · ≥6: 38 % | tiros_local: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 38 % | xg_local: 1,26
-- Real Madrid: tiros_cabeza_visitante: media 2,0 · ≥1: 82 % · ≥2: 55 % · ≥3: 32 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_visitante: media 0,5 · ≥1: 39 % · ≥2: 9 % · ≥3: 1 % | corners_visitante: media 6,4 · ≥4: 81 % · ≥6: 57 % · ≥8: 33 % | tiros_visitante: media 16,9 · ≥14: 69 % · ≥16: 56 % · ≥18: 42 % | xg_visitante: 1,71
+- Deportivo: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 62 % · ≥3: 38 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 32 % | tiros_local: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 % | xg_local: 1,18
+- Real Madrid: tiros_cabeza_visitante: media 2,1 · ≥1: 84 % · ≥2: 58 % · ≥3: 35 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 83 % · ≥2: 55 % · ≥3: 30 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 32 % | tiros_visitante: media 18,4 · ≥16: 65 % · ≥18: 52 % · ≥20: 40 % | xg_visitante: 1,79
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Deportivo': '4-4-2', 'Real Madrid': '4-2-3-1'}
-- Deportivo: Leo Román (G), Giacomo Quagliata (LB), Bil Nsongo (CF-R), Mario Soriano Carreno (LM), José María Giménez (CD-R), Miguel Loureiro (CD-L), Lorenzo Amatucci (CM-R), Yeremay Hernández (LM), David Mella (RM), Adrià Altimira (RB), Pierre-Emerick Aubameyang (CF-L)
-- Real Madrid: Thibaut Courtois (G), Arda Güler (AM-R), Dean Huijsen (CD-L), Jude Bellingham (AM), Kylian Mbappé (F), Federico Valverde (RB), Marc Cucurella (LB), Yan Diomande (AM-L), Ibrahima Konaté (CD-R), Vinícius Júnior (F), Eduardo Camavinga (RM)
+- Deportivo: Leo Román (G), Giacomo Quagliata (LB), Miguel Loureiro (CD-L), Bil Nsongo (CF-L), José María Giménez (CD-R), Lorenzo Amatucci (SW), David Mella (LM), Mario Soriano Carreno (RM), Adrià Altimira (RB), Pierre-Emerick Aubameyang (CF-R), Marc Casadó (CM)
+- Real Madrid: Thibaut Courtois (G), Arda Güler (AM-R), Dean Huijsen (CD-L), Federico Valverde (RB), Jude Bellingham (AM), Vinícius Júnior (AM-L), Kylian Mbappé (F), Eduardo Camavinga (LM), Antonio Rüdiger (CD-R), Bernardo Silva (RM), Álvaro Carreras (LB)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Deportivo: Bright Ede (https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/)
-- Bajas registradas de Real Madrid: Aurélien Tchouaméni (https://www.mundodeportivo.com/futbol/real-madrid/20261206/1004259976/acta-garcia-verdura-explica-roja-tchouameni-amarilla-mourinho.html), Rodrygo (https://www.marca.com/futbol/real-madrid/2026/12/02/rodrygo-cambia-chip.html)
+- Bajas registradas de Real Madrid: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
-- Deportivo · sancionados: ninguno · apercibidos: Giacomo Quagliata (4 am.), Lorenzo Amatucci (4 am.)
-- Real Madrid · sancionados: Aurélien Tchouaméni (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: ninguno relevante
+- Deportivo · sancionados: ninguno · apercibidos: Giacomo Quagliata (4 am.), José María Giménez (4 am.), Lorenzo Amatucci (4 am.)
+- Real Madrid · sancionados: ninguno · apercibidos: ninguno relevante
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Real Madrid por banda R: Arda Güler 1.9 rec, Eduardo Camavinga 2.3 rec  VS  Giacomo Quagliata 1.2 com / 0.29 am, Mario Soriano Carreno 1.1 com / 0.13 am, Yeremay Hernández 1.2 com / 0.34 am (riesgo tarjeta 3.161)
-- Atacan Deportivo por banda L: Mario Soriano Carreno 1.3 rec, Yeremay Hernández 1.8 rec  VS  Federico Valverde 0.6 com / 0.09 am, Eduardo Camavinga 1.8 com / 0.29 am (riesgo tarjeta 1.181)
-- Atacan Real Madrid por banda L: Yan Diomande 2.0 rec  VS  David Mella 1.0 com / 0.20 am, Adrià Altimira 1.3 com / 0.27 am (riesgo tarjeta 0.963)
-- Atacan Deportivo por banda R: David Mella 0.9 rec  VS  Marc Cucurella 1.7 com / 0.20 am (riesgo tarjeta 0.192)
+- Atacan Real Madrid por banda L: Vinícius Júnior 2.8 rec, Eduardo Camavinga 2.4 rec  VS  Mario Soriano Carreno 1.1 com / 0.12 am, Adrià Altimira 1.2 com / 0.26 am (riesgo tarjeta 1.978)
+- Atacan Real Madrid por banda R: Arda Güler 1.9 rec, Bernardo Silva 1.2 rec  VS  Giacomo Quagliata 1.2 com / 0.27 am, David Mella 1.0 com / 0.19 am (riesgo tarjeta 1.44)
+- Atacan Deportivo por banda R: Mario Soriano Carreno 1.3 rec  VS  Eduardo Camavinga 1.8 com / 0.28 am, Álvaro Carreras 0.9 com / 0.23 am (riesgo tarjeta 0.693)
+- Atacan Deportivo por banda L: David Mella 0.9 rec  VS  Federico Valverde 0.6 com / 0.09 am, Bernardo Silva 1.4 com / 0.18 am (riesgo tarjeta 0.232)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Deportivo · amenaza: Pierre-Emerick Aubameyang (2.7 tiros/90, 0.68 goles/90), Bil Nsongo (2.7 tiros/90, 0.22 goles/90), Yeremay Hernández (1.5 tiros/90, 0.12 goles/90) · provocan faltas: Yeremay Hernández (1.8 faltas recibidas/90), Bil Nsongo (1.6 faltas recibidas/90) · tarjetas: Yeremay Hernández (0.34 amarillas/90), Lorenzo Amatucci (0.31 amarillas/90), Giacomo Quagliata (0.29 amarillas/90)
-- Real Madrid · amenaza: Kylian Mbappé (4.8 tiros/90, 0.84 goles/90), Vinícius Júnior (3.1 tiros/90, 0.43 goles/90), Jude Bellingham (2.3 tiros/90, 0.35 goles/90) · provocan faltas: Vinícius Júnior (2.8 faltas recibidas/90), Jude Bellingham (2.5 faltas recibidas/90) · tarjetas: Ibrahima Konaté (0.34 amarillas/90), Eduardo Camavinga (0.29 amarillas/90), Vinícius Júnior (0.26 amarillas/90)
+- Deportivo · amenaza: Pierre-Emerick Aubameyang (2.6 tiros/90, 0.65 goles/90), Bil Nsongo (2.6 tiros/90, 0.28 goles/90), Mario Soriano Carreno (1.3 tiros/90, 0.14 goles/90) · provocan faltas: Marc Casadó (2.1 faltas recibidas/90), Bil Nsongo (1.6 faltas recibidas/90) · tarjetas: Lorenzo Amatucci (0.29 amarillas/90), José María Giménez (0.28 amarillas/90), Giacomo Quagliata (0.27 amarillas/90)
+- Real Madrid · amenaza: Kylian Mbappé (4.8 tiros/90, 0.85 goles/90), Vinícius Júnior (3.0 tiros/90, 0.44 goles/90), Arda Güler (2.6 tiros/90, 0.31 goles/90) · provocan faltas: Vinícius Júnior (2.8 faltas recibidas/90), Jude Bellingham (2.6 faltas recibidas/90) · tarjetas: Eduardo Camavinga (0.28 amarillas/90), Vinícius Júnior (0.25 amarillas/90), Álvaro Carreras (0.23 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_visitante: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%
-- goles_total: media 3.1 · ≥1: 95% · ≥2: 81% · ≥3: 59% · ≥4: 37% · ≥5: 20% · ≥6: 9%
-- goles_1a_parte: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 12.3 · ≥8: 89% · ≥10: 74% · ≥12: 55% · ≥14: 36% · ≥16: 21% · ≥18: 11%
-- tiros_visitante: media 17.3 · ≥13: 81% · ≥15: 68% · ≥17: 53% · ≥19: 39% · ≥21: 26% · ≥23: 17%
-- tiros_puerta_local: media 4.3 · ≥2: 92% · ≥3: 79% · ≥4: 61% · ≥5: 43% · ≥6: 26% · ≥7: 15%
-- tiros_puerta_visitante: media 7.2 · ≥5: 82% · ≥6: 70% · ≥7: 56% · ≥8: 42% · ≥9: 30% · ≥10: 20%
-- corners_local: media 4.8 · ≥2: 93% · ≥3: 82% · ≥4: 67% · ≥5: 50% · ≥6: 35% · ≥7: 22%
-- corners_visitante: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 37% · ≥9: 26%
-- corners_total: media 11.5 · ≥9: 77% · ≥10: 67% · ≥11: 57% · ≥12: 47% · ≥13: 38% · ≥14: 29%
-- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
-- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 70% · ≥5: 52% · ≥6: 35% · ≥7: 21%
-- faltas_total: media 25.4 · ≥21: 81% · ≥23: 69% · ≥25: 55% · ≥27: 40% · ≥29: 27% · ≥31: 17%
-- posesion_local: media 40.9 · ≥30: 92% · ≥35: 78% · ≥40: 57% · ≥45: 33% · ≥50: 15% · ≥55: 5%
-- ambos_marcan: 55%
-- resultado: 1 14% · X 19% · 2 67%
+- goles_local: media 0.8 · ≥1: 57% · ≥2: 21% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 42% · ≥4: 22% · ≥5: 9% · ≥6: 3%
+- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%
+- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 30%
+- tiros_visitante: media 19.0 · ≥15: 77% · ≥17: 64% · ≥19: 51% · ≥21: 37% · ≥23: 26% · ≥25: 17%
+- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%
+- tiros_puerta_visitante: media 7.5 · ≥5: 86% · ≥6: 75% · ≥7: 62% · ≥8: 48% · ≥9: 35% · ≥10: 24%
+- corners_local: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 62% · ≥5: 44% · ≥6: 30% · ≥7: 18%
+- corners_visitante: media 6.5 · ≥4: 84% · ≥5: 72% · ≥6: 59% · ≥7: 46% · ≥8: 34% · ≥9: 24%
+- corners_total: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 51% · ≥12: 41% · ≥13: 32%
+- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%
+- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%
+- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 47% · ≥6: 30% · ≥7: 17%
+- faltas_total: media 25.2 · ≥21: 80% · ≥23: 68% · ≥25: 53% · ≥27: 39% · ≥29: 26% · ≥31: 16%
+- posesion_local: media 39.6 · ≥29: 91% · ≥34: 77% · ≥39: 55% · ≥44: 32% · ≥49: 14% · ≥54: 5%
+- ambos_marcan: 53%
+- resultado: 1 13% · X 14% · 2 73%
 
 ## Cara a cara
 - 2016-05-14 Deportivo 0-2 Real Madrid | 2016-12-10 Real Madrid 3-2 Deportivo | 2017-04-26 Deportivo 2-6 Real Madrid | 2017-08-20 Deportivo 0-3 Real Madrid | 2018-01-21 Real Madrid 7-1 Deportivo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Deportivo 2026-12-09 [] Sin refuerzos desde la enfermería en el Depor
-- Deportivo 2026-12-09 [] El Depor cambia de dueños el día de su 120 aniversario
-- Deportivo 2026-12-08 [] Scaloni: “El Depor es mágico, sería un sueño volver el día de mañana”
-- Deportivo 2026-12-08 [] La familia Escotet acuerda con Abanca la compra del Deportivo
-- Deportivo 2026-12-08 [] La familia Escotet compra el Deportivo
-- Real Madrid 2026-12-08 ['lesión'] Florentino Pérez, operado con éxito del tendón de Aquiles
-- Real Madrid 2026-12-06 ['lesión'] Salta la sorpresa con Mbappé: primera suplencia por molestias... y el Madrid busca un '9'
-- Real Madrid 2026-12-10 [] La respuesta del Atleti al vídeo del Athletic protestando por Real Madrid Televisión
-- Real Madrid 2026-12-10 [] Paco González: "Florentino Pérez ha dicho que si viene una oferta por Vinicius en enero le vende"
-- Real Madrid 2026-12-10 [] Marco Company, el motor de España bajo el 'efecto Güler': "Mi familia me dice que mantenga la mente fría"
+- Deportivo 2026-12-13 [] Terzic: "Imaginé a Guruzeta en el campo, le he echado de menos"
+- Deportivo 2026-12-13 [] El 1x1 del Athletic ante el Dépor
+- Deportivo 2026-12-13 [] Yuri: "Tengo la sensación de que el Athletic ha sido mejor equipo"
+- Deportivo 2026-12-13 [] Antonio Hidalgo: "Nos sabe mal el empate al final”
+- Deportivo 2026-12-13 [] Aprobados y suspensos del Depor-Athletic: Nsongo Bil lo es todo
+- Real Madrid 2026-12-14 ['sanción'] El lamento de Giménez: quinta amarilla y baja ante el Real Madrid
+- Real Madrid 2026-12-14 [] David Sánchez: "Penalti para el Real Madrid no es un meme"
+- Real Madrid 2026-12-13 [] Un partido redondo del Real Madrid
+- Real Madrid 2026-12-13 [] José Mourinho: "¿Ganar la Liga? El Barça es un gran equipo, y eso no tiene nada que ver con el resto"
+- Real Madrid 2026-12-13 [] Mourinho le cierra la puerta a Thiago Pitarch: "Si viene a hablar conmigo, le digo que no"
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

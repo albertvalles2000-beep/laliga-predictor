@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.2534955710624397,
-   0.2687187446588549,
-   0.4777856842787054
+   0.2380763332038212,
+   0.2556484627292601,
+   0.5062752040669187
   ],
-  "mas_2_5": 0.4369651595107212,
-  "ambos_marcan": 0.4982135323333707,
+  "mas_2_5": 0.47454516312829115,
+  "ambos_marcan": 0.5211855603541187,
   "corners_esperados": [
-   5.30397478327341,
-   4.067473631413396
+   5.0275728719030734,
+   4.3792326065763785
   ],
   "tarjetas_esperadas": [
-   2.751414469527755,
-   2.8702026093622752
+   3.2405598171744643,
+   2.8066619600529727
   ],
-  "faltas_esperadas_total": 27.485972730074756,
+  "faltas_esperadas_total": 29.87166303220256,
   "tiros_esperados": [
-   13.969235232853663,
-   11.631288906176913
+   13.548040729539634,
+   12.399605759253202
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.2622294201461587,
-   0.27176392902458796,
-   0.46600665082925347
+   0.2592428194768236,
+   0.28188299021234625,
+   0.4588741903108302
   ]
  },
  "mercado": {
@@ -53,74 +53,74 @@
  },
  "forma": {
   "Ceuta": [
-   "07/11 en Córdoba 0-3 P",
    "15/11 en Tenerife 0-2 P",
    "23/11 vs Almería 2-3 P",
    "29/11 en Granada 1-3 P",
-   "06/12 vs Albacete 0-0 E"
+   "06/12 vs Albacete 0-0 E",
+   "12/12 en Leganés 3-3 E"
   ],
   "Eibar": [
-   "15/11 vs Cádiz 1-1 E",
    "22/11 en Girona 1-2 P",
    "28/11 vs Burgos 3-0 G",
    "05/12 en Sabadell 0-0 E",
-   "09/12 en Castellón 0-2 P"
+   "09/12 en Castellón 0-2 P",
+   "13/12 vs Sporting Gijón 0-0 E"
   ]
  },
  "nivel": {
   "elo": [
-   1276.5830401084283,
-   1507.0841572803163
+   1280.2345399390845,
+   1502.96830924477
   ],
   "tendencia_elo_5": [
-   -36.5407123509674,
-   -12.898930616156349
+   -20.35303000983754,
+   -10.319401739746127
   ],
   "posicion": [
    22.0,
-   8.0
+   7.0
   ],
   "puntos_por_partido": [
-   0.35294117647058826,
-   1.6470588235294117
+   0.3888888888888889,
+   1.6111111111111112
   ],
   "goles_favor_10": [
-   0.7,
-   1.1
+   0.9,
+   0.8
   ],
   "goles_contra_10": [
-   2.1,
-   1.3
+   2.3,
+   1.2
   ],
   "tiros_puerta_10": [
-   4.2,
-   4.8
+   4.3,
+   5.0
   ],
   "xg_5": [
-   1.294,
-   1.546
+   1.175,
+   1.6525000000000003
   ],
   "xg_contra_5": [
-   1.9600000000000002,
-   1.014
+   2.1624999999999996,
+   1.135
   ],
   "eficacia_10": [
-   0.16666666666666666,
-   0.22916666666666666
+   0.20930232558139536,
+   0.16
   ]
  },
  "motivacion": {
   "Ceuta": {
    "puntos_sobre_ascenso_directo": -32.0,
    "puntos_sobre_playoff": -23.0,
-   "puntos_sobre_descenso": -10.0,
-   "jornadas_restantes": 25.0
+   "puntos_sobre_descenso": -9.0,
+   "jornadas_restantes": 24.0
   },
   "Eibar": {
    "puntos_sobre_ascenso_directo": -10.0,
    "puntos_sobre_playoff": -1.0,
-   "puntos_sobre_descenso": 12.0,
-   "jornadas_restantes": 25.0
+   "puntos_sobre_descenso": 13.0,
+   "jornadas_restantes": 24.0
   }
  },
  "calendario": {
@@ -141,85 +141,85 @@
  },
  "viaje_visitante_km": 847.0880961136023,
  "clima": {
-  "temperatura": 15.5,
-  "lluvia_mm": 0.30000000000000004,
-  "viento_kmh": 21.0
+  "temperatura": 18.1,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 29.2
  },
  "estilo": {
   "Ceuta": {
    "propio": {
-    "possessionPct": 50.829,
-    "totalPasses": 395.507,
+    "possessionPct": 49.276,
+    "totalPasses": 385.876,
     "totalCrosses": 0.0,
-    "totalTackles": 16.139,
-    "totalClearance": 18.04,
+    "totalTackles": 15.934,
+    "totalClearance": 18.392,
     "interceptions": 0.0,
-    "foulsCommitted": 15.267,
-    "wonCorners": 6.344,
-    "totalShots": 13.49,
-    "offsides": 1.943,
-    "pass_acc": 0.813,
+    "foulsCommitted": 15.039,
+    "wonCorners": 6.102,
+    "totalShots": 12.862,
+    "offsides": 1.773,
+    "pass_acc": 0.802,
     "long_share": 0.0
    },
    "concede": {
-    "possessionPct": 49.171,
-    "totalPasses": 393.162,
+    "possessionPct": 50.724,
+    "totalPasses": 406.453,
     "totalCrosses": 0.0,
-    "totalTackles": 19.326,
-    "totalClearance": 25.143,
+    "totalTackles": 17.287,
+    "totalClearance": 24.757,
     "interceptions": 0.0,
-    "foulsCommitted": 17.054,
-    "wonCorners": 3.188,
-    "totalShots": 13.426,
-    "offsides": 1.564,
-    "pass_acc": 0.808,
+    "foulsCommitted": 17.404,
+    "wonCorners": 3.694,
+    "totalShots": 13.349,
+    "offsides": 1.643,
+    "pass_acc": 0.817,
     "long_share": 0.0
    }
   },
   "Eibar": {
    "propio": {
-    "possessionPct": 49.096,
-    "totalPasses": 443.709,
-    "pass_acc": 0.809,
+    "possessionPct": 51.329,
+    "totalPasses": 472.381,
+    "pass_acc": 0.826,
     "totalCrosses": 0.0,
     "long_share": 0.022,
-    "totalTackles": 15.039,
-    "totalClearance": 31.163,
+    "totalTackles": 13.772,
+    "totalClearance": 27.893,
     "interceptions": 0.0,
-    "foulsCommitted": 11.46,
-    "wonCorners": 3.329,
-    "totalShots": 12.41,
-    "offsides": 2.256
+    "foulsCommitted": 10.837,
+    "wonCorners": 3.809,
+    "totalShots": 13.416,
+    "offsides": 2.03
    },
    "concede": {
-    "possessionPct": 50.904,
-    "totalPasses": 448.786,
-    "pass_acc": 0.806,
+    "possessionPct": 48.671,
+    "totalPasses": 435.864,
+    "pass_acc": 0.81,
     "totalCrosses": 0.0,
     "long_share": 0.025,
-    "totalTackles": 15.102,
-    "totalClearance": 21.909,
+    "totalTackles": 14.724,
+    "totalClearance": 23.545,
     "interceptions": 0.0,
-    "foulsCommitted": 12.744,
-    "wonCorners": 5.992,
-    "totalShots": 13.613,
-    "offsides": 1.062
+    "foulsCommitted": 12.97,
+    "wonCorners": 5.814,
+    "totalShots": 13.683,
+    "offsides": 1.051
    }
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.012,
-  "totalPasses": 299.011,
-  "pass_acc": 0.802,
+  "possessionPct": 49.059,
+  "totalPasses": 300.409,
+  "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.636,
-  "totalClearance": 15.794,
+  "totalTackles": 11.53,
+  "totalClearance": 15.796,
   "interceptions": null,
-  "foulsCommitted": 13.567,
-  "wonCorners": 4.734,
-  "totalShots": 12.364,
-  "offsides": 1.445
+  "foulsCommitted": 13.516,
+  "wonCorners": 4.738,
+  "totalShots": 12.434,
+  "offsides": 1.403
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -230,116 +230,144 @@
   "fuente": "once probable (titulares más habituales; aún no hay alineación oficial)",
   "Ceuta": [
    {
-    "jugador": "Kuki Zalazar",
-    "pos": "CM",
-    "grupo": "MED",
+    "jugador": "Pedro López",
+    "pos": "G",
+    "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 3044,
-    "foulsCommitted": 1.507,
-    "foulsSuffered": 2.967,
-    "yellowCards": 0.207,
-    "totalShots": 2.106,
-    "shotsOnTarget": 0.589,
-    "totalGoals": 0.109,
-    "goalAssists": 0.104
-   },
-   {
-    "jugador": "Carlos Hernández",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4372,
-    "foulsCommitted": 1.202,
-    "foulsSuffered": 0.668,
-    "yellowCards": 0.191,
-    "totalShots": 0.885,
-    "shotsOnTarget": 0.215,
-    "totalGoals": 0.083,
-    "goalAssists": 0.022
+    "minutos_ponderados": 1359,
+    "foulsCommitted": 0.048,
+    "foulsSuffered": 0.12,
+    "yellowCards": 0.099,
+    "totalShots": 0.001,
+    "shotsOnTarget": 0.001,
+    "totalGoals": 0.0,
+    "goalAssists": 0.001
    },
    {
     "jugador": "Marino Illescas",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 2216,
-    "foulsCommitted": 1.743,
-    "foulsSuffered": 1.886,
-    "yellowCards": 0.291,
-    "totalShots": 1.092,
-    "shotsOnTarget": 0.263,
+    "minutos_ponderados": 2253,
+    "foulsCommitted": 1.797,
+    "foulsSuffered": 1.836,
+    "yellowCards": 0.317,
+    "totalShots": 1.097,
+    "shotsOnTarget": 0.289,
     "totalGoals": 0.018,
-    "goalAssists": 0.081
+    "goalAssists": 0.079
    },
    {
     "jugador": "Alejandro Meléndez",
     "pos": "RM",
     "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 2709,
-    "foulsCommitted": 1.348,
-    "foulsSuffered": 1.779,
-    "yellowCards": 0.17,
-    "totalShots": 0.647,
-    "shotsOnTarget": 0.149,
+    "minutos_ponderados": 2739,
+    "foulsCommitted": 1.347,
+    "foulsSuffered": 1.739,
+    "yellowCards": 0.195,
+    "totalShots": 0.662,
+    "shotsOnTarget": 0.146,
     "totalGoals": 0.015,
-    "goalAssists": 0.028
+    "goalAssists": 0.027
+   },
+   {
+    "jugador": "Edgar Sevikyan",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 707,
+    "foulsCommitted": 1.05,
+    "foulsSuffered": 1.795,
+    "yellowCards": 0.155,
+    "totalShots": 2.055,
+    "shotsOnTarget": 0.595,
+    "totalGoals": 0.103,
+    "goalAssists": 0.046
    },
    {
     "jugador": "Matos",
     "pos": "LB",
     "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 4669,
-    "foulsCommitted": 1.176,
-    "foulsSuffered": 1.875,
-    "yellowCards": 0.242,
-    "totalShots": 0.682,
-    "shotsOnTarget": 0.221,
-    "totalGoals": 0.064,
-    "goalAssists": 0.074
+    "minutos_ponderados": 4668,
+    "foulsCommitted": 1.16,
+    "foulsSuffered": 1.848,
+    "yellowCards": 0.239,
+    "totalShots": 0.672,
+    "shotsOnTarget": 0.218,
+    "totalGoals": 0.063,
+    "goalAssists": 0.073
    },
    {
-    "jugador": "Edgar Sevikyan",
-    "pos": "RF",
+    "jugador": "Omar Sadik",
+    "pos": "F",
     "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 687,
+    "foulsCommitted": 1.876,
+    "foulsSuffered": 2.02,
+    "yellowCards": 0.144,
+    "totalShots": 2.603,
+    "shotsOnTarget": 0.667,
+    "totalGoals": 0.105,
+    "goalAssists": 0.126
+   },
+   {
+    "jugador": "José Antonio Abad",
+    "pos": "RB",
+    "grupo": "DEF",
     "banda": "R",
-    "minutos_ponderados": 655,
-    "foulsCommitted": 1.106,
-    "foulsSuffered": 1.814,
-    "yellowCards": 0.163,
-    "totalShots": 2.169,
-    "shotsOnTarget": 0.627,
-    "totalGoals": 0.108,
-    "goalAssists": 0.048
+    "minutos_ponderados": 3412,
+    "foulsCommitted": 1.314,
+    "foulsSuffered": 0.448,
+    "yellowCards": 0.187,
+    "totalShots": 0.329,
+    "shotsOnTarget": 0.038,
+    "totalGoals": 0.004,
+    "goalAssists": 0.055
+   },
+   {
+    "jugador": "Adrián Lapeña Ruíz",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 1749,
+    "foulsCommitted": 1.337,
+    "foulsSuffered": 1.36,
+    "yellowCards": 0.328,
+    "totalShots": 0.6,
+    "shotsOnTarget": 0.363,
+    "totalGoals": 0.039,
+    "goalAssists": 0.05
+   },
+   {
+    "jugador": "Anuar",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 2777,
+    "foulsCommitted": 1.779,
+    "foulsSuffered": 2.194,
+    "yellowCards": 0.385,
+    "totalShots": 0.794,
+    "shotsOnTarget": 0.426,
+    "totalGoals": 0.122,
+    "goalAssists": 0.091
    },
    {
     "jugador": "Yann Bodiger",
     "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 3682,
-    "foulsCommitted": 1.546,
-    "foulsSuffered": 1.088,
-    "yellowCards": 0.248,
-    "totalShots": 0.891,
-    "shotsOnTarget": 0.196,
+    "minutos_ponderados": 3647,
+    "foulsCommitted": 1.537,
+    "foulsSuffered": 1.082,
+    "yellowCards": 0.247,
+    "totalShots": 0.886,
+    "shotsOnTarget": 0.195,
     "totalGoals": 0.074,
     "goalAssists": 0.021
-   },
-   {
-    "jugador": "Guillermo",
-    "pos": "G",
-    "grupo": "POR",
-    "banda": "C",
-    "minutos_ponderados": 3347,
-    "foulsCommitted": 0.018,
-    "foulsSuffered": 0.209,
-    "yellowCards": 0.007,
-    "totalShots": 0.001,
-    "shotsOnTarget": 0.0,
-    "totalGoals": 0.0,
-    "goalAssists": 0.0
    },
    {
     "jugador": "Cedric Teguia",
@@ -354,34 +382,6 @@
     "shotsOnTarget": 0.669,
     "totalGoals": 0.16,
     "goalAssists": 0.06
-   },
-   {
-    "jugador": "Pedro López",
-    "pos": "G",
-    "grupo": "POR",
-    "banda": "C",
-    "minutos_ponderados": 1289,
-    "foulsCommitted": 0.05,
-    "foulsSuffered": 0.126,
-    "yellowCards": 0.105,
-    "totalShots": 0.001,
-    "shotsOnTarget": 0.001,
-    "totalGoals": 0.0,
-    "goalAssists": 0.001
-   },
-   {
-    "jugador": "Alex Petxarromán",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 2971,
-    "foulsCommitted": 1.462,
-    "foulsSuffered": 2.161,
-    "yellowCards": 0.322,
-    "totalShots": 0.544,
-    "shotsOnTarget": 0.112,
-    "totalGoals": 0.013,
-    "goalAssists": 0.099
    }
   ],
   "Eibar": [
@@ -390,9 +390,9 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 4809,
+    "minutos_ponderados": 4827,
     "foulsCommitted": 0.01,
-    "foulsSuffered": 0.152,
+    "foulsSuffered": 0.149,
     "yellowCards": 0.036,
     "totalShots": 0.017,
     "shotsOnTarget": 0.017,
@@ -401,113 +401,57 @@
    },
    {
     "jugador": "Ander Madariaga",
-    "pos": "LM",
+    "pos": "RM",
     "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 2934,
-    "foulsCommitted": 1.258,
-    "foulsSuffered": 1.255,
-    "yellowCards": 0.127,
-    "totalShots": 1.085,
-    "shotsOnTarget": 0.39,
-    "totalGoals": 0.17,
-    "goalAssists": 0.091
+    "banda": "R",
+    "minutos_ponderados": 2980,
+    "foulsCommitted": 1.226,
+    "foulsSuffered": 1.248,
+    "yellowCards": 0.124,
+    "totalShots": 1.057,
+    "shotsOnTarget": 0.379,
+    "totalGoals": 0.165,
+    "goalAssists": 0.088
    },
    {
     "jugador": "Malcom Adu Ares",
     "pos": "AM-R",
     "grupo": "DEL",
     "banda": "R",
-    "minutos_ponderados": 2646,
-    "foulsCommitted": 1.773,
-    "foulsSuffered": 2.117,
-    "yellowCards": 0.42,
-    "totalShots": 2.02,
-    "shotsOnTarget": 0.645,
-    "totalGoals": 0.149,
-    "goalAssists": 0.183
+    "minutos_ponderados": 2683,
+    "foulsCommitted": 1.758,
+    "foulsSuffered": 2.18,
+    "yellowCards": 0.438,
+    "totalShots": 2.029,
+    "shotsOnTarget": 0.659,
+    "totalGoals": 0.145,
+    "goalAssists": 0.178
    },
    {
     "jugador": "Aleix Garrido",
-    "pos": "RM",
+    "pos": "LM",
     "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 2394,
-    "foulsCommitted": 1.176,
-    "foulsSuffered": 0.791,
-    "yellowCards": 0.222,
-    "totalShots": 0.701,
-    "shotsOnTarget": 0.226,
-    "totalGoals": 0.042,
-    "goalAssists": 0.11
-   },
-   {
-    "jugador": "Anaitz Arbilla",
-    "pos": "LB",
-    "grupo": "DEF",
     "banda": "L",
-    "minutos_ponderados": 5341,
-    "foulsCommitted": 0.866,
-    "foulsSuffered": 0.384,
-    "yellowCards": 0.234,
-    "totalShots": 0.794,
-    "shotsOnTarget": 0.177,
-    "totalGoals": 0.042,
-    "goalAssists": 0.019
-   },
-   {
-    "jugador": "Jon Guruzeta",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 2807,
-    "foulsCommitted": 1.373,
-    "foulsSuffered": 1.473,
-    "yellowCards": 0.184,
-    "totalShots": 1.979,
-    "shotsOnTarget": 0.815,
-    "totalGoals": 0.193,
-    "goalAssists": 0.122
-   },
-   {
-    "jugador": "Peru Nolaskoain",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4318,
-    "foulsCommitted": 1.324,
-    "foulsSuffered": 1.063,
-    "yellowCards": 0.236,
-    "totalShots": 0.697,
-    "shotsOnTarget": 0.187,
-    "totalGoals": 0.066,
-    "goalAssists": 0.042
-   },
-   {
-    "jugador": "Álvaro Rodríguez Pérez",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 3438,
-    "foulsCommitted": 1.045,
-    "foulsSuffered": 0.648,
-    "yellowCards": 0.201,
-    "totalShots": 0.707,
-    "shotsOnTarget": 0.228,
-    "totalGoals": 0.126,
-    "goalAssists": 0.081
+    "minutos_ponderados": 2448,
+    "foulsCommitted": 1.14,
+    "foulsSuffered": 0.768,
+    "yellowCards": 0.215,
+    "totalShots": 0.711,
+    "shotsOnTarget": 0.25,
+    "totalGoals": 0.041,
+    "goalAssists": 0.106
    },
    {
     "jugador": "Unai Elgezabel",
-    "pos": "CD-L",
+    "pos": "CD-R",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 5191,
-    "foulsCommitted": 0.861,
-    "foulsSuffered": 0.587,
-    "yellowCards": 0.282,
-    "totalShots": 0.395,
-    "shotsOnTarget": 0.083,
+    "minutos_ponderados": 5203,
+    "foulsCommitted": 0.848,
+    "foulsSuffered": 0.594,
+    "yellowCards": 0.278,
+    "totalShots": 0.389,
+    "shotsOnTarget": 0.082,
     "totalGoals": 0.013,
     "goalAssists": 0.006
    },
@@ -516,32 +460,88 @@
     "pos": "AM",
     "grupo": "MED",
     "banda": "C",
-    "minutos_ponderados": 2083,
-    "foulsCommitted": 2.058,
-    "foulsSuffered": 1.688,
-    "yellowCards": 0.192,
-    "totalShots": 1.323,
-    "shotsOnTarget": 0.509,
-    "totalGoals": 0.189,
-    "goalAssists": 0.134
+    "minutos_ponderados": 2141,
+    "foulsCommitted": 2.089,
+    "foulsSuffered": 1.732,
+    "yellowCards": 0.185,
+    "totalShots": 1.346,
+    "shotsOnTarget": 0.526,
+    "totalGoals": 0.182,
+    "goalAssists": 0.129
+   },
+   {
+    "jugador": "Jon Guruzeta",
+    "pos": "AM-L",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 2821,
+    "foulsCommitted": 1.377,
+    "foulsSuffered": 1.448,
+    "yellowCards": 0.209,
+    "totalShots": 1.974,
+    "shotsOnTarget": 0.801,
+    "totalGoals": 0.19,
+    "goalAssists": 0.12
+   },
+   {
+    "jugador": "Álvaro Rodríguez Pérez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 3478,
+    "foulsCommitted": 1.043,
+    "foulsSuffered": 0.633,
+    "yellowCards": 0.197,
+    "totalShots": 0.69,
+    "shotsOnTarget": 0.223,
+    "totalGoals": 0.123,
+    "goalAssists": 0.079
+   },
+   {
+    "jugador": "Arana",
+    "pos": "CD-L",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 633,
+    "foulsCommitted": 0.608,
+    "foulsSuffered": 0.963,
+    "yellowCards": 0.097,
+    "totalShots": 0.62,
+    "shotsOnTarget": 0.21,
+    "totalGoals": 0.015,
+    "goalAssists": 0.019
+   },
+   {
+    "jugador": "Javier Martón",
+    "pos": "F",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 2584,
+    "foulsCommitted": 0.939,
+    "foulsSuffered": 2.255,
+    "yellowCards": 0.146,
+    "totalShots": 2.456,
+    "shotsOnTarget": 1.256,
+    "totalGoals": 0.415,
+    "goalAssists": 0.109
    },
    {
     "jugador": "Jon Bautista",
     "pos": "F",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 3711,
-    "foulsCommitted": 1.904,
-    "foulsSuffered": 1.001,
-    "yellowCards": 0.199,
-    "totalShots": 3.026,
-    "shotsOnTarget": 1.07,
-    "totalGoals": 0.315,
+    "minutos_ponderados": 3689,
+    "foulsCommitted": 1.888,
+    "foulsSuffered": 0.994,
+    "yellowCards": 0.198,
+    "totalShots": 3.044,
+    "shotsOnTarget": 1.06,
+    "totalGoals": 0.312,
     "goalAssists": 0.088
    }
   ],
   "formacion_habitual": {
-   "Ceuta": "4-3-3",
+   "Ceuta": "4-2-3-1",
    "Eibar": "4-2-3-1"
   }
  },
@@ -551,32 +551,32 @@
    "banda_ataque": "R",
    "atacantes": [
     {
+     "jugador": "Ander Madariaga",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 2980,
+     "foulsCommitted": 1.226,
+     "foulsSuffered": 1.248,
+     "yellowCards": 0.124,
+     "totalShots": 1.057,
+     "shotsOnTarget": 0.379,
+     "totalGoals": 0.165,
+     "goalAssists": 0.088
+    },
+    {
      "jugador": "Malcom Adu Ares",
      "pos": "AM-R",
      "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 2646,
-     "foulsCommitted": 1.773,
-     "foulsSuffered": 2.117,
-     "yellowCards": 0.42,
-     "totalShots": 2.02,
-     "shotsOnTarget": 0.645,
-     "totalGoals": 0.149,
-     "goalAssists": 0.183
-    },
-    {
-     "jugador": "Aleix Garrido",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 2394,
-     "foulsCommitted": 1.176,
-     "foulsSuffered": 0.791,
-     "yellowCards": 0.222,
-     "totalShots": 0.701,
-     "shotsOnTarget": 0.226,
-     "totalGoals": 0.042,
-     "goalAssists": 0.11
+     "minutos_ponderados": 2683,
+     "foulsCommitted": 1.758,
+     "foulsSuffered": 2.18,
+     "yellowCards": 0.438,
+     "totalShots": 2.029,
+     "shotsOnTarget": 0.659,
+     "totalGoals": 0.145,
+     "goalAssists": 0.178
     }
    ],
    "defensores": [
@@ -585,32 +585,32 @@
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2216,
-     "foulsCommitted": 1.743,
-     "foulsSuffered": 1.886,
-     "yellowCards": 0.291,
-     "totalShots": 1.092,
-     "shotsOnTarget": 0.263,
+     "minutos_ponderados": 2253,
+     "foulsCommitted": 1.797,
+     "foulsSuffered": 1.836,
+     "yellowCards": 0.317,
+     "totalShots": 1.097,
+     "shotsOnTarget": 0.289,
      "totalGoals": 0.018,
-     "goalAssists": 0.081
+     "goalAssists": 0.079
     },
     {
      "jugador": "Matos",
      "pos": "LB",
      "grupo": "DEF",
      "banda": "L",
-     "minutos_ponderados": 4669,
-     "foulsCommitted": 1.176,
-     "foulsSuffered": 1.875,
-     "yellowCards": 0.242,
-     "totalShots": 0.682,
-     "shotsOnTarget": 0.221,
-     "totalGoals": 0.064,
-     "goalAssists": 0.074
+     "minutos_ponderados": 4668,
+     "foulsCommitted": 1.16,
+     "foulsSuffered": 1.848,
+     "yellowCards": 0.239,
+     "totalShots": 0.672,
+     "shotsOnTarget": 0.218,
+     "totalGoals": 0.063,
+     "goalAssists": 0.073
     }
    ],
-   "intensidad_faltas": 8.493,
-   "riesgo_tarjeta": 1.552
+   "intensidad_faltas": 10.139,
+   "riesgo_tarjeta": 1.906
   },
   {
    "atacan": "home",
@@ -621,14 +621,28 @@
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2216,
-     "foulsCommitted": 1.743,
-     "foulsSuffered": 1.886,
-     "yellowCards": 0.291,
-     "totalShots": 1.092,
-     "shotsOnTarget": 0.263,
+     "minutos_ponderados": 2253,
+     "foulsCommitted": 1.797,
+     "foulsSuffered": 1.836,
+     "yellowCards": 0.317,
+     "totalShots": 1.097,
+     "shotsOnTarget": 0.289,
      "totalGoals": 0.018,
-     "goalAssists": 0.081
+     "goalAssists": 0.079
+    },
+    {
+     "jugador": "Anuar",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2777,
+     "foulsCommitted": 1.779,
+     "foulsSuffered": 2.194,
+     "yellowCards": 0.385,
+     "totalShots": 0.794,
+     "shotsOnTarget": 0.426,
+     "totalGoals": 0.122,
+     "goalAssists": 0.091
     },
     {
      "jugador": "Cedric Teguia",
@@ -647,68 +661,68 @@
    ],
    "defensores": [
     {
-     "jugador": "Aleix Garrido",
+     "jugador": "Ander Madariaga",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 2394,
-     "foulsCommitted": 1.176,
-     "foulsSuffered": 0.791,
-     "yellowCards": 0.222,
-     "totalShots": 0.701,
-     "shotsOnTarget": 0.226,
-     "totalGoals": 0.042,
-     "goalAssists": 0.11
+     "minutos_ponderados": 2980,
+     "foulsCommitted": 1.226,
+     "foulsSuffered": 1.248,
+     "yellowCards": 0.124,
+     "totalShots": 1.057,
+     "shotsOnTarget": 0.379,
+     "totalGoals": 0.165,
+     "goalAssists": 0.088
     },
     {
      "jugador": "Álvaro Rodríguez Pérez",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 3438,
-     "foulsCommitted": 1.045,
-     "foulsSuffered": 0.648,
-     "yellowCards": 0.201,
-     "totalShots": 0.707,
-     "shotsOnTarget": 0.228,
-     "totalGoals": 0.126,
-     "goalAssists": 0.081
+     "minutos_ponderados": 3478,
+     "foulsCommitted": 1.043,
+     "foulsSuffered": 0.633,
+     "yellowCards": 0.197,
+     "totalShots": 0.69,
+     "shotsOnTarget": 0.223,
+     "totalGoals": 0.123,
+     "goalAssists": 0.079
     }
    ],
-   "intensidad_faltas": 7.145,
-   "riesgo_tarjeta": 1.362
+   "intensidad_faltas": 12.165,
+   "riesgo_tarjeta": 1.718
   },
   {
    "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Ander Madariaga",
+     "jugador": "Aleix Garrido",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2934,
-     "foulsCommitted": 1.258,
-     "foulsSuffered": 1.255,
-     "yellowCards": 0.127,
-     "totalShots": 1.085,
-     "shotsOnTarget": 0.39,
-     "totalGoals": 0.17,
-     "goalAssists": 0.091
+     "minutos_ponderados": 2448,
+     "foulsCommitted": 1.14,
+     "foulsSuffered": 0.768,
+     "yellowCards": 0.215,
+     "totalShots": 0.711,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.041,
+     "goalAssists": 0.106
     },
     {
      "jugador": "Jon Guruzeta",
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 2807,
-     "foulsCommitted": 1.373,
-     "foulsSuffered": 1.473,
-     "yellowCards": 0.184,
-     "totalShots": 1.979,
-     "shotsOnTarget": 0.815,
-     "totalGoals": 0.193,
-     "goalAssists": 0.122
+     "minutos_ponderados": 2821,
+     "foulsCommitted": 1.377,
+     "foulsSuffered": 1.448,
+     "yellowCards": 0.209,
+     "totalShots": 1.974,
+     "shotsOnTarget": 0.801,
+     "totalGoals": 0.19,
+     "goalAssists": 0.12
     }
    ],
    "defensores": [
@@ -717,32 +731,32 @@
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 2709,
-     "foulsCommitted": 1.348,
-     "foulsSuffered": 1.779,
-     "yellowCards": 0.17,
-     "totalShots": 0.647,
-     "shotsOnTarget": 0.149,
+     "minutos_ponderados": 2739,
+     "foulsCommitted": 1.347,
+     "foulsSuffered": 1.739,
+     "yellowCards": 0.195,
+     "totalShots": 0.662,
+     "shotsOnTarget": 0.146,
      "totalGoals": 0.015,
-     "goalAssists": 0.028
+     "goalAssists": 0.027
     },
     {
-     "jugador": "Alex Petxarromán",
+     "jugador": "José Antonio Abad",
      "pos": "RB",
      "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 2971,
-     "foulsCommitted": 1.462,
-     "foulsSuffered": 2.161,
-     "yellowCards": 0.322,
-     "totalShots": 0.544,
-     "shotsOnTarget": 0.112,
-     "totalGoals": 0.013,
-     "goalAssists": 0.099
+     "minutos_ponderados": 3412,
+     "foulsCommitted": 1.314,
+     "foulsSuffered": 0.448,
+     "yellowCards": 0.187,
+     "totalShots": 0.329,
+     "shotsOnTarget": 0.038,
+     "totalGoals": 0.004,
+     "goalAssists": 0.055
     }
    ],
-   "intensidad_faltas": 7.664,
-   "riesgo_tarjeta": 1.341
+   "intensidad_faltas": 5.897,
+   "riesgo_tarjeta": 0.846
   },
   {
    "atacan": "home",
@@ -753,94 +767,80 @@
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 2709,
-     "foulsCommitted": 1.348,
-     "foulsSuffered": 1.779,
-     "yellowCards": 0.17,
-     "totalShots": 0.647,
-     "shotsOnTarget": 0.149,
+     "minutos_ponderados": 2739,
+     "foulsCommitted": 1.347,
+     "foulsSuffered": 1.739,
+     "yellowCards": 0.195,
+     "totalShots": 0.662,
+     "shotsOnTarget": 0.146,
      "totalGoals": 0.015,
-     "goalAssists": 0.028
+     "goalAssists": 0.027
     },
     {
      "jugador": "Edgar Sevikyan",
-     "pos": "RF",
+     "pos": "AM-R",
      "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 655,
-     "foulsCommitted": 1.106,
-     "foulsSuffered": 1.814,
-     "yellowCards": 0.163,
-     "totalShots": 2.169,
-     "shotsOnTarget": 0.627,
-     "totalGoals": 0.108,
-     "goalAssists": 0.048
+     "minutos_ponderados": 707,
+     "foulsCommitted": 1.05,
+     "foulsSuffered": 1.795,
+     "yellowCards": 0.155,
+     "totalShots": 2.055,
+     "shotsOnTarget": 0.595,
+     "totalGoals": 0.103,
+     "goalAssists": 0.046
     }
    ],
    "defensores": [
     {
-     "jugador": "Ander Madariaga",
+     "jugador": "Aleix Garrido",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2934,
-     "foulsCommitted": 1.258,
-     "foulsSuffered": 1.255,
-     "yellowCards": 0.127,
-     "totalShots": 1.085,
-     "shotsOnTarget": 0.39,
-     "totalGoals": 0.17,
-     "goalAssists": 0.091
-    },
-    {
-     "jugador": "Anaitz Arbilla",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 5341,
-     "foulsCommitted": 0.866,
-     "foulsSuffered": 0.384,
-     "yellowCards": 0.234,
-     "totalShots": 0.794,
-     "shotsOnTarget": 0.177,
-     "totalGoals": 0.042,
-     "goalAssists": 0.019
+     "minutos_ponderados": 2448,
+     "foulsCommitted": 1.14,
+     "foulsSuffered": 0.768,
+     "yellowCards": 0.215,
+     "totalShots": 0.711,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.041,
+     "goalAssists": 0.106
     }
    ],
-   "intensidad_faltas": 7.632,
-   "riesgo_tarjeta": 1.296
+   "intensidad_faltas": 4.03,
+   "riesgo_tarjeta": 0.761
   }
  ],
  "jugadores_clave": {
   "Ceuta": {
    "amenaza": [
     {
-     "jugador": "Edgar Sevikyan",
-     "pos": "RF",
+     "jugador": "Omar Sadik",
+     "pos": "F",
      "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 655,
-     "foulsCommitted": 1.106,
-     "foulsSuffered": 1.814,
-     "yellowCards": 0.163,
-     "totalShots": 2.169,
-     "shotsOnTarget": 0.627,
-     "totalGoals": 0.108,
-     "goalAssists": 0.048
+     "banda": "C",
+     "minutos_ponderados": 687,
+     "foulsCommitted": 1.876,
+     "foulsSuffered": 2.02,
+     "yellowCards": 0.144,
+     "totalShots": 2.603,
+     "shotsOnTarget": 0.667,
+     "totalGoals": 0.105,
+     "goalAssists": 0.126
     },
     {
-     "jugador": "Kuki Zalazar",
-     "pos": "CM",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 3044,
-     "foulsCommitted": 1.507,
-     "foulsSuffered": 2.967,
-     "yellowCards": 0.207,
-     "totalShots": 2.106,
-     "shotsOnTarget": 0.589,
-     "totalGoals": 0.109,
-     "goalAssists": 0.104
+     "jugador": "Edgar Sevikyan",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 707,
+     "foulsCommitted": 1.05,
+     "foulsSuffered": 1.795,
+     "yellowCards": 0.155,
+     "totalShots": 2.055,
+     "shotsOnTarget": 0.595,
+     "totalGoals": 0.103,
+     "goalAssists": 0.046
     },
     {
      "jugador": "Cedric Teguia",
@@ -859,76 +859,76 @@
    ],
    "provocan_faltas": [
     {
-     "jugador": "Kuki Zalazar",
-     "pos": "CM",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 3044,
-     "foulsCommitted": 1.507,
-     "foulsSuffered": 2.967,
-     "yellowCards": 0.207,
-     "totalShots": 2.106,
-     "shotsOnTarget": 0.589,
-     "totalGoals": 0.109,
-     "goalAssists": 0.104
+     "jugador": "Anuar",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2777,
+     "foulsCommitted": 1.779,
+     "foulsSuffered": 2.194,
+     "yellowCards": 0.385,
+     "totalShots": 0.794,
+     "shotsOnTarget": 0.426,
+     "totalGoals": 0.122,
+     "goalAssists": 0.091
     },
     {
-     "jugador": "Alex Petxarromán",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 2971,
-     "foulsCommitted": 1.462,
-     "foulsSuffered": 2.161,
-     "yellowCards": 0.322,
-     "totalShots": 0.544,
-     "shotsOnTarget": 0.112,
-     "totalGoals": 0.013,
-     "goalAssists": 0.099
+     "jugador": "Omar Sadik",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 687,
+     "foulsCommitted": 1.876,
+     "foulsSuffered": 2.02,
+     "yellowCards": 0.144,
+     "totalShots": 2.603,
+     "shotsOnTarget": 0.667,
+     "totalGoals": 0.105,
+     "goalAssists": 0.126
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Alex Petxarromán",
-     "pos": "RB",
+     "jugador": "Anuar",
+     "pos": "AM-L",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 2777,
+     "foulsCommitted": 1.779,
+     "foulsSuffered": 2.194,
+     "yellowCards": 0.385,
+     "totalShots": 0.794,
+     "shotsOnTarget": 0.426,
+     "totalGoals": 0.122,
+     "goalAssists": 0.091
+    },
+    {
+     "jugador": "Adrián Lapeña Ruíz",
+     "pos": "CD-L",
      "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 2971,
-     "foulsCommitted": 1.462,
-     "foulsSuffered": 2.161,
-     "yellowCards": 0.322,
-     "totalShots": 0.544,
-     "shotsOnTarget": 0.112,
-     "totalGoals": 0.013,
-     "goalAssists": 0.099
+     "banda": "C",
+     "minutos_ponderados": 1749,
+     "foulsCommitted": 1.337,
+     "foulsSuffered": 1.36,
+     "yellowCards": 0.328,
+     "totalShots": 0.6,
+     "shotsOnTarget": 0.363,
+     "totalGoals": 0.039,
+     "goalAssists": 0.05
     },
     {
      "jugador": "Marino Illescas",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2216,
-     "foulsCommitted": 1.743,
-     "foulsSuffered": 1.886,
-     "yellowCards": 0.291,
-     "totalShots": 1.092,
-     "shotsOnTarget": 0.263,
+     "minutos_ponderados": 2253,
+     "foulsCommitted": 1.797,
+     "foulsSuffered": 1.836,
+     "yellowCards": 0.317,
+     "totalShots": 1.097,
+     "shotsOnTarget": 0.289,
      "totalGoals": 0.018,
-     "goalAssists": 0.081
-    },
-    {
-     "jugador": "Yann Bodiger",
-     "pos": "CD-L",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 3682,
-     "foulsCommitted": 1.546,
-     "foulsSuffered": 1.088,
-     "yellowCards": 0.248,
-     "totalShots": 0.891,
-     "shotsOnTarget": 0.196,
-     "totalGoals": 0.074,
-     "goalAssists": 0.021
+     "goalAssists": 0.079
     }
    ]
   },
@@ -939,72 +939,72 @@
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 3711,
-     "foulsCommitted": 1.904,
-     "foulsSuffered": 1.001,
-     "yellowCards": 0.199,
-     "totalShots": 3.026,
-     "shotsOnTarget": 1.07,
-     "totalGoals": 0.315,
+     "minutos_ponderados": 3689,
+     "foulsCommitted": 1.888,
+     "foulsSuffered": 0.994,
+     "yellowCards": 0.198,
+     "totalShots": 3.044,
+     "shotsOnTarget": 1.06,
+     "totalGoals": 0.312,
      "goalAssists": 0.088
+    },
+    {
+     "jugador": "Javier Martón",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2584,
+     "foulsCommitted": 0.939,
+     "foulsSuffered": 2.255,
+     "yellowCards": 0.146,
+     "totalShots": 2.456,
+     "shotsOnTarget": 1.256,
+     "totalGoals": 0.415,
+     "goalAssists": 0.109
     },
     {
      "jugador": "Jon Guruzeta",
      "pos": "AM-L",
      "grupo": "DEL",
      "banda": "L",
-     "minutos_ponderados": 2807,
-     "foulsCommitted": 1.373,
-     "foulsSuffered": 1.473,
-     "yellowCards": 0.184,
-     "totalShots": 1.979,
-     "shotsOnTarget": 0.815,
-     "totalGoals": 0.193,
-     "goalAssists": 0.122
-    },
-    {
-     "jugador": "Malcom Adu Ares",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 2646,
-     "foulsCommitted": 1.773,
-     "foulsSuffered": 2.117,
-     "yellowCards": 0.42,
-     "totalShots": 2.02,
-     "shotsOnTarget": 0.645,
-     "totalGoals": 0.149,
-     "goalAssists": 0.183
+     "minutos_ponderados": 2821,
+     "foulsCommitted": 1.377,
+     "foulsSuffered": 1.448,
+     "yellowCards": 0.209,
+     "totalShots": 1.974,
+     "shotsOnTarget": 0.801,
+     "totalGoals": 0.19,
+     "goalAssists": 0.12
     }
    ],
    "provocan_faltas": [
     {
+     "jugador": "Javier Martón",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2584,
+     "foulsCommitted": 0.939,
+     "foulsSuffered": 2.255,
+     "yellowCards": 0.146,
+     "totalShots": 2.456,
+     "shotsOnTarget": 1.256,
+     "totalGoals": 0.415,
+     "goalAssists": 0.109
+    },
+    {
      "jugador": "Malcom Adu Ares",
      "pos": "AM-R",
      "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 2646,
-     "foulsCommitted": 1.773,
-     "foulsSuffered": 2.117,
-     "yellowCards": 0.42,
-     "totalShots": 2.02,
-     "shotsOnTarget": 0.645,
-     "totalGoals": 0.149,
-     "goalAssists": 0.183
-    },
-    {
-     "jugador": "Jon Magunacelaya",
-     "pos": "AM",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 2083,
-     "foulsCommitted": 2.058,
-     "foulsSuffered": 1.688,
-     "yellowCards": 0.192,
-     "totalShots": 1.323,
-     "shotsOnTarget": 0.509,
-     "totalGoals": 0.189,
-     "goalAssists": 0.134
+     "minutos_ponderados": 2683,
+     "foulsCommitted": 1.758,
+     "foulsSuffered": 2.18,
+     "yellowCards": 0.438,
+     "totalShots": 2.029,
+     "shotsOnTarget": 0.659,
+     "totalGoals": 0.145,
+     "goalAssists": 0.178
     }
    ],
    "candidatos_tarjeta": [
@@ -1013,94 +1013,109 @@
      "pos": "AM-R",
      "grupo": "DEL",
      "banda": "R",
-     "minutos_ponderados": 2646,
-     "foulsCommitted": 1.773,
-     "foulsSuffered": 2.117,
-     "yellowCards": 0.42,
-     "totalShots": 2.02,
-     "shotsOnTarget": 0.645,
-     "totalGoals": 0.149,
-     "goalAssists": 0.183
+     "minutos_ponderados": 2683,
+     "foulsCommitted": 1.758,
+     "foulsSuffered": 2.18,
+     "yellowCards": 0.438,
+     "totalShots": 2.029,
+     "shotsOnTarget": 0.659,
+     "totalGoals": 0.145,
+     "goalAssists": 0.178
     },
     {
      "jugador": "Unai Elgezabel",
-     "pos": "CD-L",
+     "pos": "CD-R",
      "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 5191,
-     "foulsCommitted": 0.861,
-     "foulsSuffered": 0.587,
-     "yellowCards": 0.282,
-     "totalShots": 0.395,
-     "shotsOnTarget": 0.083,
+     "minutos_ponderados": 5203,
+     "foulsCommitted": 0.848,
+     "foulsSuffered": 0.594,
+     "yellowCards": 0.278,
+     "totalShots": 0.389,
+     "shotsOnTarget": 0.082,
      "totalGoals": 0.013,
      "goalAssists": 0.006
     },
     {
-     "jugador": "Peru Nolaskoain",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4318,
-     "foulsCommitted": 1.324,
-     "foulsSuffered": 1.063,
-     "yellowCards": 0.236,
-     "totalShots": 0.697,
-     "shotsOnTarget": 0.187,
-     "totalGoals": 0.066,
-     "goalAssists": 0.042
+     "jugador": "Aleix Garrido",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2448,
+     "foulsCommitted": 1.14,
+     "foulsSuffered": 0.768,
+     "yellowCards": 0.215,
+     "totalShots": 0.711,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.041,
+     "goalAssists": 0.106
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_visitante: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_total: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 42% · ≥4: 22% · ≥5: 9% · ≥6: 3%",
-  "- goles_1a_parte: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 14.0 · ≥9: 91% · ≥11: 78% · ≥13: 61% · ≥15: 43% · ≥17: 27% · ≥19: 15%",
-  "- tiros_visitante: media 11.6 · ≥9: 77% · ≥10: 68% · ≥11: 58% · ≥12: 48% · ≥13: 39% · ≥14: 30%",
-  "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 40% · ≥6: 24% · ≥7: 13%",
-  "- tiros_puerta_visitante: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
-  "- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%",
-  "- corners_visitante: media 4.1 · ≥2: 89% · ≥3: 75% · ≥4: 56% · ≥5: 38% · ≥6: 24% · ≥7: 13%",
-  "- corners_total: media 9.4 · ≥7: 80% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 34% · ≥12: 25%",
-  "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 14% · ≥6: 6%",
-  "- tarjetas_visitante: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 33% · ≥8: 21%",
-  "- faltas_total: media 27.5 · ≥23: 83% · ≥25: 71% · ≥27: 56% · ≥29: 41% · ≥31: 28% · ≥33: 17%",
-  "- posesion_local: media 49.5 · ≥39: 93% · ≥44: 78% · ≥49: 55% · ≥54: 30% · ≥59: 12% · ≥64: 3%",
-  "- ambos_marcan: 50%",
-  "- resultado: 1 25% · X 27% · 2 48%"
+  "- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 13.5 · ≥9: 89% · ≥11: 75% · ≥13: 57% · ≥15: 39% · ≥17: 23% · ≥19: 12%",
+  "- tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
+  "- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
+  "- tiros_puerta_visitante: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
+  "- corners_local: media 5.0 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
+  "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 28% · ≥7: 17%",
+  "- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%",
+  "- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
+  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
+  "- tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
+  "- faltas_total: media 29.9 · ≥25: 84% · ≥27: 73% · ≥29: 59% · ≥31: 44% · ≥33: 31% · ≥35: 20%",
+  "- posesion_local: media 47.0 · ≥36: 93% · ≥41: 80% · ≥46: 58% · ≥51: 32% · ≥56: 13% · ≥61: 4%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 24% · X 26% · 2 51%"
  ],
  "sanciones": {
   "Ceuta": {
-   "sancionados": [],
-   "apercibidos": [
-    {
-     "jugador": "Kuki Zalazar",
-     "amarillas": 4,
-     "titularidades": 1.0
-    },
+   "sancionados": [
     {
      "jugador": "Carlos Hernández",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.9,
+     "pos": "CD-R"
+    },
+    {
+     "jugador": "Kuki Zalazar",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 1.0,
+     "pos": "AM"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Marino Illescas",
      "amarillas": 4,
      "titularidades": 0.9
     },
     {
      "jugador": "Alejandro Camacho",
      "amarillas": 4,
-     "titularidades": 0.3
+     "titularidades": 0.2
     }
    ]
   },
   "Eibar": {
-   "sancionados": [],
-   "apercibidos": [
+   "sancionados": [
     {
      "jugador": "Anaitz Arbilla",
+     "motivo": "roja (al menos 1 partido)",
+     "titularidades": 1.0,
+     "pos": "CD-L"
+    }
+   ],
+   "apercibidos": [
+    {
+     "jugador": "Jon Guruzeta",
      "amarillas": 4,
-     "titularidades": 1.0
+     "titularidades": 0.8
     }
    ]
   }
@@ -1113,39 +1128,57 @@
  "noticias": {
   "Ceuta": [
    {
-    "fecha": "2026-12-03",
-    "titular": "Durísima sanción al presidente del Ceuta",
-    "señales": [
-     "sanción"
-    ]
+    "fecha": "2026-12-13",
+    "titular": "El Ceuta, rebelde en el precipicio",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-13",
+    "titular": "La polémica marca el final del Leganés - Ceuta",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "Aprobados y suspensos del Ceuta: un punto para seguir creyendo en la utopía",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "El Ceuta pesca un punto postrero ante un frágil Leganés",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-12",
+    "titular": "Butarque resucita al Ceuta",
+    "señales": []
    },
    {
     "fecha": "2026-12-09",
     "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-08",
-    "titular": "El Ceuta busca otro Rodri Ríos",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-07",
-    "titular": "El Ceuta retrasa su milagro",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-07",
-    "titular": "Cuatro migrantes localizados en el autobús del Albacete durante el regreso desde Ceuta",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-06",
-    "titular": "Aprobados y suspensos del Ceuta: Marino Illescas, luz entre las sombras",
-    "señales": []
    }
   ],
   "Eibar": [
+   {
+    "fecha": "2026-12-13",
+    "titular": "Eibar y Sporting firman unas tablas con sabor a derrota",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-13",
+    "titular": "Aprobados y suspensos del Eibar: el empuje final no fue suficiente",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-13",
+    "titular": "Resumen del SD Eibar vs. Real Sporting, jornada 18 de LaLiga Hypermotion",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-13",
+    "titular": "Más expulsiones que ocasiones entre Eibar y Sporting",
+    "señales": []
+   },
    {
     "fecha": "2026-12-09",
     "titular": "2-0: El Castellón se impone con autoridad al Eibar y recupera el liderato",
@@ -1155,33 +1188,13 @@
     "fecha": "2026-12-09",
     "titular": "El Castellón se impone con autoridad al Eibar y recupera el liderato",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Aprobados y suspensos del Eibar: Eric Pérez pone luz a un nuevo apagón",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-08",
-    "titular": "La solidez defensiva tiene memoria en el Eibar",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-05",
-    "titular": "Respeto excesivo entre Sabadell y Eibar",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-03",
-    "titular": "El Eibar activa el modo liga tras el varapalo copero",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (alto); precisión de pase 81 % (medio); tiros por partido 14,2 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Eibar\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 81 % (medio); tiros por partido 12,7 (medio)\n- **Defensa organizada**: tiros que concede 15,4 (muy alto)\n- **Balón parado**: córners a favor 3,4 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~52 %; tiros esperados Ceuta 16,0 · Eibar 11,5.\n- Marca primero el Ceuta (36 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (49 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde: un 24 % más de peligro.\n- Marca primero el Eibar (56 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 28 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde: un 21 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar: en el 28 % de las simulaciones no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,8 · ≥3: 88 % · ≥5: 63 % · ≥7: 37 % | tiros_local: media 16,0 · ≥13: 71 % · ≥15: 57 % · ≥17: 43 %\n- Eibar: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 55 % · ≥13: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 81 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 15,1 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~50 %; tiros esperados Ceuta 15,6 · Eibar 12,1.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (53 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde y genera un 24 % más de peligro.\n- Marca primero el Eibar (58 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 27 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,6 · ≥13: 69 % · ≥15: 54 % · ≥17: 40 %\n- Eibar: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1193,7 +1206,8 @@
      "importancia": "titular",
      "desde": "2026-12-07",
      "fuente": "https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/",
-     "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada"
+     "motivo": "Rotura del ligamento cruzado de la rodilla; operado, fuera toda la temporada",
+     "hasta": "2027-06-30"
     }
    ],
    "Eibar": []

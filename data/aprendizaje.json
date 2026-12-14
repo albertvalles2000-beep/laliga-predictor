@@ -19,42 +19,42 @@
   },
   "causa|Primera|lectura": {
    "primera_vez": "2026-12-07",
-   "semanas": 2,
+   "semanas": 3,
    "estado": "para probar",
-   "ultima_vez": "2026-12-10",
-   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 7 en las últimas 4 semanas. Ejemplo: Rayo Vallecano - Levante, El Rayo tiró 24 veces con el 45 % del balón: 13 antes del 2-0 (57') y 11 después, seis de ellas a balón parado tras 10 córners. Iba por delante desde el 24', así que el marcador no explica el volumen.",
-   "z": 7.0,
-   "n": 7,
-   "tipo": "causa"
-  },
-  "causa|Primera|planteamiento": {
-   "primera_vez": "2026-12-07",
-   "semanas": 2,
-   "estado": "para probar",
-   "ultima_vez": "2026-12-10",
-   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 4 en las últimas 4 semanas. Ejemplo: Getafe - Valencia, El Getafe tuvo el 59,5 % con el tope en el 50 %. El Valencia le cedió el balón desde el inicio y con 0-0: al descanso iba 12 remates a 1 y el partido siguió empatado hasta el 65'. Acabó con 287 pases por 405 del Getafe, un 69 % de acierto y 52 despejes. Con 0-1 el Getafe, obligado a atacar, tuvo aún más balón; no hay posesión por tramos para separarlo.",
-   "z": 4.0,
-   "n": 4,
-   "tipo": "causa"
-  },
-  "causa|Segunda|lectura": {
-   "primera_vez": "2026-12-07",
-   "semanas": 2,
-   "estado": "para probar",
-   "ultima_vez": "2026-12-10",
-   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Ceuta - Albacete, El Ceuta solo remató siete veces, una a puerta, y las mejores ocasiones fueron del Albacete (13 remates, siete a puerta).",
+   "ultima_vez": "2026-12-14",
+   "texto": "Primera · fallos por lectura (nuestra lectura de los datos falló): 10 en las últimas 4 semanas. Ejemplo: Atlético de Madrid - Valencia, El Atlético remató 12 veces, lejos de las 21 esperadas: solo tres en una primera parte que acabó 2-2 y nueve en la segunda. El Valencia cerró el área y el Atlético no encontró volumen ni con el empate.",
    "z": 10.0,
    "n": 10,
    "tipo": "causa"
   },
+  "causa|Primera|planteamiento": {
+   "primera_vez": "2026-12-07",
+   "semanas": 3,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-14",
+   "texto": "Primera · fallos por planteamiento (el entrenador cambió el plan): 7 en las últimas 4 semanas. Ejemplo: Real Madrid - Osasuna, Osasuna salió con cinco defensas (Herrando de tercer central, 5-3-2) y se encerró en su área: 23 despejes. El Madrid sacó nueve córners antes del descanso (10 en total); de sus cinco remates a balón parado, cuatro fueron tras córner y desde fuera del área, tres con pase de Güler (Valverde en el 39', 43' y 55', Bellingham en el 10'), y solo el cabezazo de Rüdiger (29') salió desde dentro. Ninguno fue a puerta. La dirección (más de lo normal) era la esperada; el volumen se quedó corto.",
+   "z": 7.0,
+   "n": 7,
+   "tipo": "causa"
+  },
+  "causa|Segunda|lectura": {
+   "primera_vez": "2026-12-07",
+   "semanas": 3,
+   "estado": "para probar",
+   "ultima_vez": "2026-12-14",
+   "texto": "Segunda · fallos por lectura (nuestra lectura de los datos falló): 14 en las últimas 4 semanas. Ejemplo: Valladolid - Tenerife, El Tenerife remató ocho veces (tres bloqueadas) y su único tiro entre palos fue el penalti de Gomis en el 59'. En la primera parte apenas llegó dos veces y, con uno más desde el 58', no encontró huecos ante la defensa replegada del Valladolid, que concedía más de 14 remates por partido. Sin marcador ni expulsión que lo explique: con superioridad debía tirar más a puerta.",
+   "z": 14.0,
+   "n": 14,
+   "tipo": "causa"
+  },
   "causa|Segunda|planteamiento": {
    "primera_vez": "2026-12-07",
-   "semanas": 2,
+   "semanas": 3,
    "estado": "para probar",
-   "ultima_vez": "2026-12-10",
-   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 8 en las últimas 4 semanas. Ejemplo: Granada - Tenerife, Cervera cambió a tres centrales para defender fuera, como en sus dos últimos partidos de Copa, y el Tenerife empezó mejor: gol de Krdzalic en el 10', otro anulado en el 50' y 13 remates, seis a puerta.",
-   "z": 8.0,
-   "n": 8,
+   "ultima_vez": "2026-12-14",
+   "texto": "Segunda · fallos por planteamiento (el entrenador cambió el plan): 9 en las últimas 4 semanas. Ejemplo: Córdoba - Castellón, El Córdoba presionó arriba desde el inicio y obligó a Matthys a jugar en largo; el Castellón perdió a Orozco por lesión en el 24' (entró Suero, de menos toque según Ania) y acertó solo el 73 % de sus pases (216 de 297) frente a su 87 % reciente. Desde el 1-2 del 52' jugó con el marcador a favor. Posesión final del Córdoba: 56,4 %.",
+   "z": 9.0,
+   "n": 9,
    "tipo": "causa"
   },
   "lectura|estirar-tiros": {
@@ -217,6 +217,33 @@
    "estado": "descartado",
    "nota": "α de los recuentos fuera de muestra: en crudo mejora fueras de juego, paradas y córners del local (+0,3 a +1,2 % de log-verosimilitud), pero con el calibrador de cada mercado queda entre −0,15 y +0,08 %: la calibración ya lo recoge",
    "probado": "2026-12-11"
+  },
+  "equipo|Segunda|Burgos": {
+   "primera_vez": "2026-12-14",
+   "semanas": 1,
+   "estado": "vigilar",
+   "ultima_vez": "2026-12-14",
+   "texto": "Segunda · partidos del Burgos: la lectura se cumple un 64 % (prometía 79 %, 72 puntos)",
+   "z": -3.2,
+   "n": 72,
+   "tipo": "equipo"
+  },
+  "causa|Primera|contexto": {
+   "primera_vez": "2026-12-14",
+   "semanas": 1,
+   "estado": "nuevo",
+   "ultima_vez": "2026-12-14",
+   "texto": "Primera · fallos por contexto (motivación y entorno): 4 en las últimas 4 semanas. Ejemplo: Elche - Sevilla, En el debut de Pepe Contreras, el Elche tuvo el 61 % del balón y tiró 14 veces por 9 del Sevilla, que se quedó en 3 a puerta; 0-0 todo el partido",
+   "z": 4.0,
+   "n": 4,
+   "tipo": "causa"
+  },
+  "lectura|tiros-rival-tres-centrales": {
+   "primera_vez": "2026-12-14",
+   "semanas": 0,
+   "estado": "descartado",
+   "nota": "Tiros × f ante un rival que suele jugar con tres o cinco atrás: f 1,025-1,07 (se remata más, no menos); error cuadrático Primera +0,05/−0,32 %, Segunda −0,42/−0,14 % (prueba 2024-26 / 2022-24). Umbral −0,5 % en las cuatro celdas",
+   "probado": "2026-12-14"
   }
  },
  "semanas": [
@@ -273,6 +300,28 @@
     "confianza": 0.68965
    },
    "patrones": 4
+  },
+  {
+   "fecha": "2026-12-14",
+   "puntos": 1524,
+   "tesis": 343,
+   "lectura": {
+    "Primera": {
+     "n": 792,
+     "real": 0.7992424242424242,
+     "prev": 0.8080873901657544
+    },
+    "Segunda": {
+     "n": 732,
+     "real": 0.7786885245901639,
+     "prev": 0.7937505139733565
+    }
+   },
+   "tesis_resumen": {
+    "acierto": 0.7521865889212828,
+    "confianza": 0.7227988338192418
+   },
+   "patrones": 6
   }
  ]
 }

@@ -2,61 +2,61 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 26% / 24% / 50% · solo modelo (sin cuotas): 26% / 24% / 50%
-- +2,5: 55% · ambos marcan: 60%
-- Córners esperados [4.571173824819073, 5.405056203957342] · tarjetas [2.453326222566898, 2.575650888021851] · faltas totales 25.325797543809205 · tiros [12.697566177608923, 13.381531740389903]
+- 1X2 final: 24% / 26% / 50% · solo modelo (sin cuotas): 24% / 26% / 50%
+- +2,5: 53% · ambos marcan: 58%
+- Córners esperados [4.630566027209941, 5.538078941160139] · tarjetas [2.473815988503906, 2.343886710659582] · faltas totales 26.27192919643904 · tiros [11.759992861564701, 14.24191060023389]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
-- Osasuna: 02/11 en Deportivo 1-2 P | 07/11 vs Athletic Club 1-1 E | 22/11 vs Málaga 1-0 G | 29/11 en Valencia 1-1 E | 06/12 vs Elche 2-0 G
-- Villarreal: 30/10 vs Espanyol 0-1 P | 08/11 vs Getafe 2-0 G | 22/11 en Barcelona 2-3 P | 29/11 en Celta de Vigo 2-1 G | 05/12 vs Real Sociedad 3-1 G
-- Elo [1428.0167321885906, 1556.7820978123882] (tendencia [16.438491633455442, 11.487346341431703]) · posición [11.0, 8.0] · ppg [1.2666666666666666, 1.4]
-- Goles a favor/contra (10): [1.1, 1.7] / [1.6, 1.0] · tiros a puerta [3.6, 5.0] · xG 5 [1.1019999999999999, 1.3579999999999999] / contra [1.434, 1.178] · eficacia [0.3055555555555556, 0.34]
+- Osasuna: 07/11 vs Athletic Club 1-1 E | 22/11 vs Málaga 1-0 G | 29/11 en Valencia 1-1 E | 06/12 vs Elche 2-0 G | 13/12 en Real Madrid 0-5 P
+- Villarreal: 08/11 vs Getafe 2-0 G | 22/11 en Barcelona 2-3 P | 29/11 en Celta de Vigo 2-1 G | 05/12 vs Real Sociedad 3-1 G | 12/12 vs Rayo Vallecano 2-0 G
+- Elo [1421.4391517712993, 1568.7180461273736] (tendencia [24.287455468101825, 49.70714951690411]) · posición [12.0, 8.0] · ppg [1.1875, 1.5]
+- Goles a favor/contra (10): [1.1, 1.6] / [1.7, 0.9] · tiros a puerta [3.5, 5.0] · xG 5 [1.1025, 1.4775] / contra [1.205, 1.4175] · eficacia [0.3142857142857143, 0.32]
 
 ## Qué se juegan
-- {"Osasuna": {"puntos_sobre_Champions": -11.0, "puntos_sobre_Europa": -3.0, "puntos_sobre_descenso": 7.0, "jornadas_restantes": 23.0}, "Villarreal": {"puntos_sobre_Champions": -9.0, "puntos_sobre_Europa": -1.0, "puntos_sobre_descenso": 9.0, "jornadas_restantes": 23.0}}
+- {"Osasuna": {"puntos_sobre_Champions": -12.0, "puntos_sobre_Europa": -5.0, "puntos_sobre_descenso": 6.0, "jornadas_restantes": 22.0}, "Villarreal": {"puntos_sobre_Champions": -7.0, "puntos_sobre_Europa": 0.0, "puntos_sobre_descenso": 11.0, "jornadas_restantes": 22.0}}
 ## Calendario y viaje
 - {"Osasuna": {"dias_descanso": 2.8958333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 634.1331080054886}, "Villarreal": {"dias_descanso": 3.8958333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 4.0, "km_14_dias": 505.9052412595012}} · viaje visitante 344.99354790164597 km
 ## Clima
 - {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
-- Osasuna: posesión 42 % (49 %) · pases 362 · precisión 79 % · centros 20,3 · juego directo 16 % · entradas 15,2 · despejes 25,3 · faltas 15,0 · concede: tiros 13,6, córners 6,1, centros 22,9
-- Villarreal: posesión 53 % (49 %) · pases 503 · precisión 85 % · centros 12,5 · juego directo 10 % · entradas 17,3 · despejes 21,2 · faltas 11,3 · concede: tiros 12,6, córners 5,2, centros 15,8
+- Osasuna: posesión 41 % (49 %) · pases 355 · precisión 79 % · centros 18,8 · juego directo 15 % · entradas 14,3 · despejes 24,9 · faltas 15,4 · concede: tiros 16,4, córners 6,8, centros 23,1
+- Villarreal: posesión 55 % (49 %) · pases 530 · precisión 86 % · centros 12,6 · juego directo 9 % · entradas 16,3 · despejes 19,2 · faltas 11,6 · concede: tiros 12,7, córners 5,2, centros 16,0
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Osasuna
-- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 16 % (muy alto); centros por partido 20,9 (muy alto); tiros por partido 12,1 (medio); xG por partido 1,35 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 35 % (muy alto); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 33 % (bajo)
-- **Defensa organizada**: tiros que concede 13,6 (medio); xG que concede 1,41 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,8 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 12,7 (medio); faltas en campo rival (presión alta, % de las ubicadas) 75 % (medio); fueras de juego que provoca (línea alta) 1,4 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,4 (medio)
-- **Transición defensa→ataque**: tiros al contraataque 0,3 (bajo)
-- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,3 (muy alto); córners a favor 3,8 (bajo)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,8/12,2, empatando 10,3/15,2, perdiendo 13,8/10,7
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −6,5, encajados +4,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 79 % (bajo); juego directo (balón largo) 16 % (alto); centros por partido 20,3 (alto); tiros por partido 11,8 (medio); xG por partido 1,31 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 71 % (muy alto); ocasiones tras centro 38 % (muy alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 29 % (muy bajo)
+- **Defensa organizada**: tiros que concede 14,5 (alto); xG que concede 1,56 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 12,9 (medio); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 1,6 (medio)
+- **Tras perder el balón**: tiros que concede al contraataque 0,4 (bajo)
+- **Tras recuperarlo**: tiros al contraataque 0,3 (bajo)
+- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,5 (muy alto); córners a favor 3,6 (muy bajo)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,2/11,2, empatando 10,6/13,6, perdiendo 13,2/12,4
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −7,7, encajados +5,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Villarreal
-- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,2 (bajo); tiros por partido 14,4 (alto); xG por partido 1,80 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 11 % (muy bajo); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 41 % (alto)
-- **Defensa organizada**: tiros que concede 12,4 (medio); xG que concede 1,32 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,4 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,9 (medio); faltas en campo rival (presión alta, % de las ubicadas) 71 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)
-- **Transición ataque→defensa**: tiros que concede al contraataque 0,3 (bajo)
-- **Transición defensa→ataque**: tiros al contraataque 0,5 (medio)
-- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,5 (medio); córners a favor 6,3 (alto)
-- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 8,0/17,2, empatando 16,0/9,9, perdiendo 13,5/10,9
-- **Goles frente a xG** en sus 19 partidos con narración: marcados −3,5, encajados +1,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
+- **Ataque organizado**: posesión 57 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 14,3 (bajo); tiros por partido 15,4 (alto); xG por partido 1,84 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 61 % (bajo); ocasiones tras centro 10 % (muy bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 39 % (alto)
+- **Defensa organizada**: tiros que concede 12,3 (medio); xG que concede 1,29 (bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,8 (medio); faltas en campo rival (presión alta) 72 % (bajo); fueras de juego que provoca (línea alta) 1,5 (medio)
+- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)
+- **Tras recuperarlo**: tiros al contraataque 0,6 (medio)
+- **Balón parado**: tiros a balón parado 2,0 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 1,7 (medio); córners a favor 6,6 (muy alto)
+- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/15,8, empatando 16,8/9,9, perdiendo 13,5/10,9
+- **Goles frente a xG** en sus 19 partidos con narración: marcados −3,3, encajados +0,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Dónde se decide (cruces)
-- [Ataque organizado] El Villarreal tendrá el balón (55 % de media), pero le cuesta pisar el área: solo el 59 % de sus tiros salen de dentro. Contra un rival que se repliega como Osasuna, le costará sacar ocasiones claras. (fuerza 0,73)
+- [Ataque organizado] El Villarreal tendrá el balón (57 % de media), pero le cuesta pisar el área: solo el 61 % de sus tiros salen de dentro. Contra un rival que se repliega como Osasuna, le costará sacar ocasiones claras. (fuerza 0,71)
 ### Guion
-- Arranque: posesión esperada de Osasuna ~43 %; tiros esperados Osasuna 12,9 · Villarreal 13,2.
-- Marca primero Osasuna (38 %): Ni así está hecho: el Villarreal empata o remonta casi la mitad de las veces (51 %). Por delante, Osasuna suele echarse atrás y genera un 24 % menos de peligro. El Villarreal aprieta cuando pierde: un 14 % más de peligro.
-- Marca primero el Villarreal (57 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero Osasuna empata o remonta en el 29 % de los casos.
-- Sin goles (5 %): Un 0-0 es poco probable. El primer gol suele llegar pronto: antes del minuto 30 en el 55 % de las simulaciones.
+- Arranque: posesión esperada de Osasuna ~40 %; tiros esperados Osasuna 12,2 · Villarreal 14,1.
+- Marca primero Osasuna (37 %): Ni así está hecho: el Villarreal empata o remonta casi la mitad de las veces (52 %). Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Villarreal aprieta cuando pierde y genera un 17 % más de peligro.
+- Marca primero el Villarreal (57 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero Osasuna empata o remonta en el 28 % de los casos. Osasuna aprieta cuando pierde y genera un 13 % más de peligro.
+- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros del Villarreal desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Osasuna: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 61 % · ≥3: 38 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 34 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 42 % | xg_local: 1,47
-- Villarreal: tiros_cabeza_visitante: media 1,7 · ≥1: 77 % · ≥2: 48 % · ≥3: 25 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,4 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_visitante: media 13,2 · ≥11: 68 % · ≥13: 52 % · ≥15: 36 % | xg_visitante: 1,46
+- Osasuna: tiros_cabeza_local: media 2,3 · ≥1: 86 % · ≥2: 62 % · ≥3: 39 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_local: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_local: media 4,7 · ≥2: 91 % · ≥4: 64 % · ≥6: 33 % | tiros_local: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 % | xg_local: 1,42
+- Villarreal: tiros_cabeza_visitante: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 25 % | tiros_balon_parado_visitante: media 1,8 · ≥1: 82 % · ≥2: 53 % · ≥3: 28 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 5,5 · ≥3: 86 % · ≥5: 60 % · ≥7: 33 % | tiros_visitante: media 14,1 · ≥12: 67 % · ≥14: 51 % · ≥16: 37 % | xg_visitante: 1,59
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Osasuna': '4-3-3', 'Villarreal': '4-4-2'}
-- Osasuna: Jon Moncayola (RM), Ante Budimir (F), Alejandro Catena (CD-L), Enzo Boyomo (CD-R), Valentin Rosier (RB), Rubén García (AM-R), Moi Gómez (LM), Sergio Herrera (G), Raúl Moro (AM-L), Aimar Oroz (AM), Abel Bretones (LB)
-- Villarreal: Péter Gulácsi (G), Pape Gueye (CM-L), Tajon Buchanan (RM), Renato Veiga (CD-L), Alberto Moleiro (CF-L), Georges Mikautadze (CF-R), Alex Freeman (RB), Santi Comesaña (RM), Carlos Macià (CM-R), Tani Oluwaseyi (LM), Carlos Romero (LB)
+- Osasuna: Sergio Herrera (G), Jon Moncayola (CM-R), Ante Budimir (CF-R), Enzo Boyomo (CD-R), Valentin Rosier (RB), Alejandro Catena (CD), Raúl Moro (CF-L), Aimar Oroz (CM-L), Diego Rico (LB), Lucas Torró (CM), Jorge Herrando (CD-L)
+- Villarreal: Luiz Júnior (G), Georges Mikautadze (CF-L), Alex Freeman (RB), Carlos Romero (LM), Carlos Macià (CM-R), Alberto Moleiro (CF-R), Logan Costa (CD-L), Santiago Mouriño (CD-R), Santi Comesaña (CM-L), Pape Gueye (CM-L), Sergi Cardona (LB)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
@@ -64,55 +64,52 @@
 - Bajas registradas de Villarreal: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
-- Osasuna · sancionados: ninguno · apercibidos: Enrique Barja (4 am.)
+- Osasuna · sancionados: ninguno · apercibidos: Valentin Rosier (4 am.), Enrique Barja (4 am.)
 - Villarreal · sancionados: ninguno · apercibidos: Renato Veiga (4 am.), Santi Comesaña (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Osasuna por banda L: Moi Gómez 1.4 rec, Raúl Moro 0.7 rec  VS  Tajon Buchanan 1.2 com / 0.34 am, Alex Freeman 0.8 com / 0.18 am, Santi Comesaña 1.7 com / 0.28 am (riesgo tarjeta 1.695)
-- Atacan Villarreal por banda R: Tajon Buchanan 2.0 rec, Santi Comesaña 1.1 rec  VS  Moi Gómez 1.3 com / 0.18 am, Abel Bretones 1.2 com / 0.23 am (riesgo tarjeta 1.296)
-- Atacan Villarreal por banda L: Tani Oluwaseyi 1.0 rec  VS  Jon Moncayola 1.3 com / 0.27 am, Valentin Rosier 1.3 com / 0.23 am (riesgo tarjeta 0.496)
-- Atacan Osasuna por banda R: Jon Moncayola 0.5 rec, Rubén García 1.1 rec  VS  Tani Oluwaseyi 1.3 com / 0.12 am, Carlos Romero 1.1 com / 0.18 am (riesgo tarjeta 0.48)
+- Atacan Villarreal por banda L: Carlos Romero 0.8 rec  VS  Valentin Rosier 1.4 com / 0.24 am (riesgo tarjeta 0.202)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Osasuna · amenaza: Ante Budimir (3.0 tiros/90, 0.58 goles/90), Raúl Moro (1.7 tiros/90, 0.12 goles/90), Rubén García (1.4 tiros/90, 0.14 goles/90) · provocan faltas: Aimar Oroz (2.3 faltas recibidas/90), Moi Gómez (1.4 faltas recibidas/90) · tarjetas: Alejandro Catena (0.30 amarillas/90), Jon Moncayola (0.27 amarillas/90), Abel Bretones (0.23 amarillas/90)
-- Villarreal · amenaza: Georges Mikautadze (2.9 tiros/90, 0.54 goles/90), Alberto Moleiro (2.0 tiros/90, 0.25 goles/90), Pape Gueye (1.9 tiros/90, 0.19 goles/90) · provocan faltas: Pape Gueye (2.3 faltas recibidas/90), Tajon Buchanan (2.0 faltas recibidas/90) · tarjetas: Carlos Macià (0.35 amarillas/90), Tajon Buchanan (0.34 amarillas/90), Santi Comesaña (0.28 amarillas/90)
+- Osasuna · amenaza: Ante Budimir (3.0 tiros/90, 0.57 goles/90), Raúl Moro (1.7 tiros/90, 0.12 goles/90), Aimar Oroz (1.3 tiros/90, 0.09 goles/90) · provocan faltas: Aimar Oroz (2.3 faltas recibidas/90), Diego Rico (1.7 faltas recibidas/90) · tarjetas: Alejandro Catena (0.29 amarillas/90), Jon Moncayola (0.27 amarillas/90), Lucas Torró (0.26 amarillas/90)
+- Villarreal · amenaza: Georges Mikautadze (3.0 tiros/90, 0.52 goles/90), Alberto Moleiro (2.1 tiros/90, 0.25 goles/90), Pape Gueye (2.0 tiros/90, 0.21 goles/90) · provocan faltas: Pape Gueye (2.3 faltas recibidas/90), Georges Mikautadze (1.8 faltas recibidas/90) · tarjetas: Santiago Mouriño (0.33 amarillas/90), Carlos Macià (0.32 amarillas/90), Santi Comesaña (0.27 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 16% · ≥6: 7%
-- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 12.7 · ≥8: 90% · ≥10: 77% · ≥12: 59% · ≥14: 40% · ≥16: 24% · ≥18: 13%
-- tiros_visitante: media 13.4 · ≥9: 86% · ≥11: 72% · ≥13: 55% · ≥15: 38% · ≥17: 23% · ≥19: 13%
-- tiros_puerta_local: media 4.2 · ≥2: 91% · ≥3: 78% · ≥4: 59% · ≥5: 40% · ≥6: 24% · ≥7: 13%
-- tiros_puerta_visitante: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 48% · ≥6: 31% · ≥7: 19%
-- corners_local: media 4.6 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 47% · ≥6: 32% · ≥7: 20%
-- corners_visitante: media 5.4 · ≥3: 87% · ≥4: 74% · ≥5: 59% · ≥6: 44% · ≥7: 31% · ≥8: 21%
-- corners_total: media 10.0 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 52% · ≥11: 41% · ≥12: 32%
-- tarjetas_local: media 2.5 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%
-- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 5.0 · ≥3: 88% · ≥4: 74% · ≥5: 56% · ≥6: 39% · ≥7: 24% · ≥8: 14%
-- faltas_total: media 25.3 · ≥21: 81% · ≥23: 69% · ≥25: 54% · ≥27: 40% · ≥29: 27% · ≥31: 17%
-- posesion_local: media 43.7 · ≥33: 91% · ≥38: 77% · ≥43: 56% · ≥48: 32% · ≥53: 14% · ≥58: 5%
-- ambos_marcan: 60%
-- resultado: 1 26% · X 24% · 2 50%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 11.8 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 40% · ≥14: 31%
+- tiros_visitante: media 14.2 · ≥10: 84% · ≥12: 70% · ≥14: 53% · ≥16: 37% · ≥18: 23% · ≥20: 14%
+- tiros_puerta_local: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 31% · ≥6: 17%
+- tiros_puerta_visitante: media 4.7 · ≥2: 94% · ≥3: 84% · ≥4: 68% · ≥5: 50% · ≥6: 34% · ≥7: 20%
+- corners_local: media 4.6 · ≥2: 92% · ≥3: 81% · ≥4: 65% · ≥5: 48% · ≥6: 33% · ≥7: 21%
+- corners_visitante: media 5.5 · ≥3: 88% · ≥4: 76% · ≥5: 61% · ≥6: 46% · ≥7: 33% · ≥8: 22%
+- corners_total: media 10.2 · ≥8: 76% · ≥9: 65% · ≥10: 54% · ≥11: 43% · ≥12: 33% · ≥13: 25%
+- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 11% · ≥6: 4%
+- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%
+- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%
+- faltas_total: media 26.3 · ≥22: 80% · ≥24: 68% · ≥26: 54% · ≥28: 40% · ≥30: 27% · ≥32: 17%
+- posesion_local: media 38.6 · ≥28: 91% · ≥33: 77% · ≥38: 55% · ≥43: 32% · ≥48: 14% · ≥53: 5%
+- ambos_marcan: 58%
+- resultado: 1 24% · X 26% · 2 50%
 
 ## Cara a cara
 - 2024-05-25 Osasuna 1-1 Villarreal | 2024-11-24 Osasuna 2-2 Villarreal | 2025-05-03 Villarreal 4-2 Osasuna | 2025-09-20 Villarreal 2-1 Osasuna | 2026-01-31 Osasuna 2-2 Villarreal | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Osasuna 2026-12-09 [] Osasuna mira al Berrnabéu
-- Osasuna 2026-12-08 [] Osasuna hace campaña en Zagreb: "Croacia, gracias por habernos dado a Ante Budimir"
-- Osasuna 2026-12-06 [] Arrasate: "Tenemos que seguir progresando para llegar al sobresaliente"
-- Osasuna 2026-12-06 [] Aprobados y suspensos de Osasuna: valiosísima victoria
-- Osasuna 2026-12-06 [] Por cosas así LaLiga es increíble: Aimar Oroz hace para Osasuna el gol que sueña todo futbolista con marcar
-- Villarreal 2026-12-04 ['regreso'] Aramburu vuelve a una lista esta vez parece que sí con Óskarsson para visitar al Villarreal
-- Villarreal 2026-12-09 [] La calculadora de la Champions: se definen el top8 y los primeros cruces
-- Villarreal 2026-12-09 [] Gerard se queda con el traje de “diez”
-- Villarreal 2026-12-08 [] Iñigo Pérez: “Algo de vida he perdido seguro”, tras el sufrimiento del Villarreal ante el Sabah
-- Villarreal 2026-12-08 [] Ayoze se estrena a lo grande en Champions
+- Osasuna 2026-12-13 [] El mensaje de Vinicius tras su gol ante Osasuna
+- Osasuna 2026-12-13 [] Aprobados y suspensos de Osasuna: goleados en el Bernabéu
+- Osasuna 2026-12-13 [] Jagoba Arrasate: "Con un 5-0 no voy a hablar del árbitro, ha sido irrelevante"
+- Osasuna 2026-12-13 [] Vinícius y Mbappé se reencuentran y el Madrid arrasa a Osasuna
+- Osasuna 2026-12-13 [] El 1X1 del Real Madrid ante Osasuna
+- Villarreal 2026-12-13 [] El Villarreal se ve imparable: “No nos ponemos límites”
+- Villarreal 2026-12-13 [] Moleiro, el “facilitador” del Villarreal
+- Villarreal 2026-12-12 [] Beñat San José: "Hemos tenido tantas ocasiones como el Villarreal"
+- Villarreal 2026-12-12 [] Iñigo Pérez: "El resultado final es justo"
+- Villarreal 2026-12-12 [] El 'bombardero' Gueye iguala su mejor registro goleador
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).
