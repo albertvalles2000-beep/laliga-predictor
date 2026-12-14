@@ -105,14 +105,20 @@ def actualizar(pausa: float = 1.5, limite: int | None = None, presupuesto: float
             print("[caras] tiempo agotado o Commons limitando el ritmo; se sigue en el próximo refresco")
             break
         lote = items[i:i + 40]
-        try:
-            r = requests.get(API, params={"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
-                                          "iiurlwidth": 900, "titles": "|".join("File:" + f for _, f in lote)}, headers=UA, timeout=40)
-            r.raise_for_status()
-            pages = r.json().get("query", {}).get("pages", {})
-        except Exception as ex:
-            print(f"[caras] Commons no responde ({ex}); se sigue otro día")
+        r = None
+        while not agotado():     # 14/12/2026: desde la dirección compartida Commons deja pasar una consulta de cada
+            try:                 # pocas; se espera y se reintenta dentro del tiempo dado en vez de abandonar
+                r = requests.get(API, params={"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|extmetadata",
+                                              "iiurlwidth": 900, "titles": "|".join("File:" + f for _, f in lote)}, headers=UA, timeout=40)
+            except Exception:
+                r = None
+            if r is not None and r.status_code == 200:
+                break
+            time.sleep(45)
+        if r is None or r.status_code != 200:
+            print("[caras] Commons no responde; se sigue otro día")
             break
+        pages = r.json().get("query", {}).get("pages", {})
         info = {}
         norm = {n["from"]: n["to"] for n in r.json().get("query", {}).get("normalized", [])}
         for p in pages.values():
@@ -128,10 +134,15 @@ def actualizar(pausa: float = 1.5, limite: int | None = None, presupuesto: float
                 for pid in q2pid[q]:
                     cred[pid] = {"sin": 1}
                 continue
-            try:
-                rr = requests.get(d["thumb"], headers=UA, timeout=40)
-            except Exception:
-                rr = None
+            rr = None
+            for _ in range(6):
+                try:
+                    rr = requests.get(d["thumb"], headers=UA, timeout=40)
+                except Exception:
+                    rr = None
+                if rr is None or rr.status_code != 429 or agotado():
+                    break
+                time.sleep(30)
             if rr is None or rr.status_code != 200:     # 429 u otro fallo de red: no se marca, se reintenta otro día
                 parar = rr is not None and rr.status_code == 429
                 if parar:
