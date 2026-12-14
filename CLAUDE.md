@@ -46,7 +46,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   (`designaciones`, también dentro del prepartido).
 - Crónicas (14/12/2026): «El ritmo del partido» (la carrera de tiros) ocupaba mucho y no gustaba; en su lugar va **«La
   línea del partido»**, una tira fina de 0' a 90' con los goles (balón, minuto y nombre), las rojas y los cambios, el local
-  arriba y el visitante abajo (`fichas_extra.linea_html`). «El dato» de la Portada **cambia cada día**: cada liga deja
+  arriba y el visitante abajo (`fichas_extra.linea_html`). Desde el 14/12 (aprobado) lleva también el marcador tras cada gol y en el descanso, las amarillas y los momentos clave de la narración (palos, penaltis fallados o parados, paradas a bocajarro, goles anulados), con quién en una burbuja al tocar o pasar el ratón. «Quién apretaba» (una franja de dominio) lo dijo que no: no se vuelve a proponer. «El dato» de la Portada **cambia cada día**: cada liga deja
   hasta 20 datos y la página enseña los ocho del día según la fecha.
 - Fotos de estadios (8 y 9/12/2026): cada página enseña, si puede, una foto distinta del mismo estadio, pero manda que
   se vea bien: interiores con césped y grada, encuadradas en su punto de interés y con color vivo («enfoque comercial y
