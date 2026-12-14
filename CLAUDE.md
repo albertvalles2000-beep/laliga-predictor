@@ -44,6 +44,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   de **prensa** solo se da por buena si la dan **tres medios distintos**. Vale para bajas, sanciones y árbitro
   (`futbol/fuentes.py`; `bajas add` y `arbitro` lo comprueban). El árbitro sale solo de las designaciones del CTA
   (`designaciones`, también dentro del prepartido).
+- Crónicas (14/12/2026): «El ritmo del partido» (la carrera de tiros) ocupaba mucho y no gustaba; en su lugar va **«La
+  línea del partido»**, una tira fina de 0' a 90' con los goles (balón, minuto y nombre), las rojas y los cambios, el local
+  arriba y el visitante abajo (`fichas_extra.linea_html`). «El dato» de la Portada **cambia cada día**: cada liga deja
+  hasta 20 datos y la página enseña los ocho del día según la fecha.
 - Fotos de estadios (8 y 9/12/2026): cada página enseña, si puede, una foto distinta del mismo estadio, pero manda que
   se vea bien: interiores con césped y grada, encuadradas en su punto de interés y con color vivo («enfoque comercial y
   atractivo», pedido el 9/12 tras «no me molan las fotos… no pones bien los encuadres»). Qué foto va en cada sitio y
