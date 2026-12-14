@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nPartido de balón repartido en el Carlos Belmonte, entre un Albacete que toca poco y saca muchos córners y un Mallorca que defiende muy bien y marca poco. El Albacete rematará algo más, con Roberto González y Álex Rubio como amenazas, ante una defensa visitante llena de bajas. Se decide en esa zaga del Mallorca y en las piernas del Albacete, que juega la Copa el miércoles. El primer gol valdrá mucho, porque los dos se encierran bien cuando van por delante.\n\n## La actualidad\nEl Albacete sumó un punto en sus diez primeros partidos de Liga. Desde entonces lleva 17 en ocho jornadas, con cinco victorias, dos empates y una derrota. Ha ganado sus cuatro últimos partidos de Liga en casa y el viernes 11 empató 3-3 en el campo del Almería. Álex Rubio atribuye el cambio a la intensidad que les mete Etxeberria. Tiene 18 puntos y todavía mira de cerca al descenso. El miércoles 16 visita al Castellón en la Copa, y Etxeberria ya ha hablado de recuperar el desgaste de Almería, así que puede rotar.\n\nEl Mallorca suma 31 puntos y está en la pelea por el playoff. Ha encajado 11 goles en 18 jornadas, y solo el Castellón ha recibido menos, pero ha marcado 20. Fuera de casa ha empatado cinco de sus nueve partidos de Liga. El domingo ganó 1-0 al Burgos con diez desde el 70'. Llega con la defensa en cuadro. Soumahoro cumple cuatro partidos de sanción y Calatayud está sancionado por la quinta amarilla. Valjent, que acabó cojeando, es duda. Raíllo, Morlanes y Antoniu Roca no jugaron ante el Burgos. Fuentes, expulsado con roja directa, no estará en Albacete; el Comité dirá cuántos partidos le caen.\n\n## Dónde se decide\n- **El remate del Albacete.** El equipo tira 13 veces por partido. Enfrente tendrá una zaga del Mallorca con varios cambios obligados.\n- **Las faltas sobre Roberto González.** Es el que más faltas recibe de los dos equipos, casi cuatro por partido completo. Ante una defensa visitante con caras nuevas, puede ganar muchas en zonas de peligro.\n- **Los córners.** El Albacete saca casi seis por partido y el Mallorca, más de cinco. Los dos tienen ahí una vía para un partido que se presenta cerrado.\n\n## Cómo puede ir\nPartido abierto, con el Albacete como ligero favorito y el empate con mucho sitio. Se esperan pocos goles. Que haya más de 2,5 tiene un 42 % y que marquen los dos, un 50 %.\n- **Marca primero el Albacete.** Tendría mucho ganado. Por delante se echa atrás con fuerza, y al Mallorca, que marca poco, le costaría darle la vuelta.\n- **Marca primero el Mallorca.** También tendría mucho ganado. Con su defensa, una ventaja mínima suele bastarle, como ante el Burgos o el Celta B.\n- **Qué vigilar.** El primer gol puede tardar. Si al descanso sigue 0-0, el partido se parecerá a los cuatro 0-0 que ya lleva el Mallorca en Liga.\n\n## Dónde puede fallar\n- **La Copa del Albacete.** Si Etxeberria pone a los titulares en Castalia y llegan cansados, el Mallorca tendrá la segunda parte a su favor.\n- **La defensa del Mallorca.** Si Valjent llega y la zaga se recompone, el Mallorca vuelve a ser de los equipos que menos conceden y el Albacete rematará menos de lo previsto.\n- **El gol visitante.** Sin Fuentes, Buksa se queda sin pareja y el Mallorca puede pasar el partido sin apenas pisar el área.\n",
+  "tesis": [
+    {
+      "texto": "El Albacete tendrá al menos el 45 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 45,
+      "confianza": 0.78,
+      "p_modelo": 0.7812
+    },
+    {
+      "texto": "El Albacete rematará al menos nueve veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.88,
+      "p_modelo": 0.8771
+    },
+    {
+      "texto": "El Albacete tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8535
+    },
+    {
+      "texto": "El Albacete sacará al menos tres córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8554
+    },
+    {
+      "texto": "El Mallorca rematará al menos ocho veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.87,
+      "p_modelo": 0.873
+    },
+    {
+      "texto": "El Mallorca sacará al menos tres córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.8038
+    },
+    {
+      "texto": "No habrá más de tres goles en el partido",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.8,
+      "p_modelo": 0.7998
+    }
+  ],
+  "revision": "dfc288a7a23ae4f0e99a15c5607701c23ebc96871aec9d1e66c0e857d475c5b7",
+  "match_id": "2026-27_Albacete_Mallorca",
+  "created_at": "2026-12-14T10:10:12.802104+00:00",
+  "sha256": "a50ad8f5b38fd63a89398c4e26c2bb1f3d09153f154b9dc8ffdcd7a027d2bcdb"
+}

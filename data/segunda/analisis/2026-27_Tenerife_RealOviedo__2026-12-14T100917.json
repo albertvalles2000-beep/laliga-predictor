@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Oviedo tendrá más la pelota y el Tenerife esperará en su campo, como hace casi siempre. Los dos conceden bastantes remates, así que habrá llegadas en las dos áreas y un número de tiros parecido. Se decide en las piernas, porque el Tenerife juega la Copa el jueves en Andorra y el Oviedo tiene la semana entera para preparar el viaje. Partido abierto, con el Tenerife como ligero favorito por jugar en casa.\n\n## La actualidad\n\nEl Tenerife ha ganado uno de sus cinco últimos partidos de Liga, el 0-2 de Granada del día 9. Cuatro días después perdió 2-1 en Valladolid, donde apenas inquietó ni con un jugador más en la última media hora.\n\nEl jueves 17 visita al Andorra en la Copa, sobre césped artificial, y tendrá tres días para recuperarse. Nacho Gil ya admite el cansancio de un mes de viajes largos. No estarán Marc Mateu ni José León, lesionados. Enric Gallego y David Rodríguez ya cumplieron su sanción y vuelven a estar disponibles.\n\nEl Oviedo de Raúl estrenó su casillero el sábado 12 con un 2-1 a la Real Sociedad B. Raúl cambió cinco piezas y jugó con dos puntas, y ha dicho que la semana decidirá quién juega en Tenerife. Antes había perdido tres de sus cuatro partidos de Liga anteriores. Carlos Domínguez vio la roja directa en el 87' y está pendiente de lo que decida el Comité esta semana. Costas se retiró tocado, aunque Raúl no cree que sea grave. Chris Ramos sigue de baja por la rotura del cruzado, y Pedrola, Aisar y Dani Calvo no estuvieron ante la Real Sociedad B.\n\nLos dos llegan en mitad de la tabla, lejos de arriba y de abajo.\n\n## Dónde se decide\n\n**El balón.** El Tenerife se queda con un 42 % de posesión en sus últimos partidos, de los que menos la tienen en Segunda. El Oviedo ronda el 52 %. En el Heliodoro se espera un Tenerife cerca del 45 %, más cómodo sin ella que con ella.\n\n**Los remates.** El Tenerife tira poco, unas 10 veces por partido. Pero el Oviedo concede 15 y ahí está la puerta para Gomis, que marca 0,32 goles cada 90 minutos. Del otro lado, el Oviedo remata 14 veces por partido y se encuentra a un rival que concede unas 13. Se esperan 13 tiros del Tenerife y 12 del Oviedo.\n\n**Los córners.** El Oviedo saca más de cinco por partido y también los concede. El Tenerife apenas los regala. Se esperan unos 10 entre los dos.\n\n## Cómo puede ir\n\nLo más probable es que haya goles en las dos porterías, y el partido está a medias entre dos goles y tres. Quien se adelante tendrá mucho ganado, aunque el que vaya por detrás tendrá tiempo de reaccionar. Si marca el Tenerife, se meterá atrás y el Oviedo tendrá todavía más la pelota, con Isfan y Chaira, sus dos rematadores, buscando el empate. Si se adelanta el Oviedo, el Tenerife tendrá que salir de su campo, justo lo que peor hace.\n\nPara el directo, la primera media hora. Si el Tenerife aguanta sin perder la pelota en cada salida, el cansancio de la Copa pesará menos. Si el Oviedo mueve el balón con soltura y el Tenerife corre detrás, la segunda parte se le hará muy larga a los canarios.\n\n## Dónde puede fallar\n\nSi Cervera rota en Andorra y guarda a los titulares, el Tenerife llegará fresco y el argumento del cansancio se cae.\n\nEl dibujo con dos puntas solo lleva un partido. Con él, el Oviedo puede tener menos la pelota de lo que dicen sus números, que vienen casi todos de antes del cambio.\n\nLa sanción de Carlos Domínguez está en el aire. Sin él, el Oviedo pierde a un fijo de su once en las últimas semanas.",
+  "tesis": [
+    {
+      "texto": "El Tenerife no pasará del 55 % de posesión: cederá la pelota al Oviedo, como hace casi siempre.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 55,
+      "confianza": 0.87,
+      "p_modelo": 0.9069
+    },
+    {
+      "texto": "El Oviedo rematará al menos 9 veces ante un Tenerife que concede unos 13 tiros por partido.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.8,
+      "p_modelo": 0.797
+    },
+    {
+      "texto": "El Tenerife llegará a 9 remates, aunque tire poco, porque el Oviedo concede 15 por partido. Algo menos de confianza que la cifra del modelo por la Copa del jueves en Andorra.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.84,
+      "p_modelo": 0.874
+    },
+    {
+      "texto": "El Tenerife pondrá al menos 3 tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7882
+    },
+    {
+      "texto": "Habrá al menos 8 córners entre los dos, con un Oviedo que los saca y los concede.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.76,
+      "p_modelo": 0.7646
+    },
+    {
+      "texto": "El partido acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.83,
+      "p_modelo": 0.8258
+    }
+  ],
+  "revision": "2de22cba89efdd84e1b5883c8b05325410302866bcf36f1fb1c86df584f40f22",
+  "match_id": "2026-27_Tenerife_RealOviedo",
+  "created_at": "2026-12-14T10:09:17.052967+00:00",
+  "sha256": "f29c4ac97cc766e13444cba2ab8a60a491df5b52e23bf220b941e94789b1c537"
+}

@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Madrid tendrá el balón en Riazor y el Dépor esperará atrás, con un bloque bajo que despeja mucho y deja rematar. El peligro blanco llegará por volumen, con muchos tiros desde dentro del área y una lluvia de córners ante un rival que sufre por arriba. El Dépor vivirá de los centros y de la pelota parada, porque al contragolpe apenas genera. Un gol pronto del Madrid dejaría al Dépor con muy pocas salidas.\n\n## La actualidad\nEl Dépor empató 1-1 con el Athletic el domingo 13. Se adelantó pronto con un gol de Nsongo y aguantó con cinco defensas hasta el empate en el 85'. Antes había ganado en el campo del Racing. Suma 19 puntos y está en mitad de la tabla, con margen sobre el descenso. Hidalgo no tiene a José María Giménez, sancionado por la quinta amarilla, que había sido titular en los 13 partidos de Liga desde su llegada. Lucas Noubi es el candidato a acompañar a Loureiro en el centro de la defensa, con muy poco ritmo. Quagliata y Amatucci están a una amarilla de perderse el derbi de Balaídos.\n\nEl Madrid viene de golear 5-0 a Osasuna y ha ganado tres de sus cinco últimos partidos de Liga. El jueves 17 juega la Copa en Ávila, a las 21:00, y viajará a A Coruña con poco margen. Mourinho no tiene a Asencio ni a Rodrygo. Tchouaméni ya ha cumplido su sanción y Mendy volvió a jugar ante Osasuna tras más de siete meses fuera.\n\n## Dónde se decide\nEl primer cruce está en la presión. El Madrid hace el 86 % de sus faltas en campo rival, como pocos equipos. El Dépor sale con dificultad, con un 81 % de acierto en el pase, y abusa del balón largo. Cada pérdida en la salida será una ocasión blanca.\n\nEl segundo, los córners. El Madrid saca 7,2 por partido y el Dépor concede casi seis. Además, el Dépor permite 2,7 remates de cabeza por partido, una cifra muy alta, y el Madrid remata 2,6 veces a balón parado en cada partido. Rüdiger y Huijsen serán dos amenazas más en cada saque.\n\nEl tercero, el área local. El Madrid tira unas 18 veces por partido y el 68 % de sus remates sale de dentro del área. Mbappé dispara 4,8 veces cada 90 minutos y marca 0,85 goles. Enfrente, una defensa que concede más de 16 remates por partido y que pierde a su capitán.\n\n## Cómo puede ir\nEl Madrid es gran favorito y lo más probable es que marque primero. Por delante, lo normal es que lo cierre sin aflojar, y el Dépor tendría que abrirse con muy poco balón. Si se adelanta el Dépor, se meterá atrás como ante el Athletic y el partido se jugará en su área durante mucho rato. Por detrás, el equipo de Hidalgo remata bastante más que con empate y ahí tienen sitio Aubameyang y Nsongo. Un 0-0 es raro y hay un 65 % de opciones de que se marquen tres goles o más.\n\nEn directo, la pista está en los córners del Madrid. Con tres o más al descanso, el partido estará donde se espera, con el Dépor encerrado. También conviene contar las faltas blancas en campo rival, que dirán si la presión ahoga la salida local.\n\n## Dónde puede fallar\nLa Copa del jueves 17. Si Mourinho tira de titulares en Ávila, el Madrid puede llegar a Riazor con menos piernas para presionar.\n\nEl otro riesgo es el acierto. El Madrid ha marcado más de siete goles por encima de lo que dicen sus ocasiones y ha encajado casi cinco menos de lo esperable. Si se corrige ese viento a favor y el Dépor convierte uno de sus centros, el partido se le puede complicar al favorito.\n",
+  "tesis": [
+    {
+      "texto": "El Dépor tendrá como mucho el 48 % del balón.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 48,
+      "confianza": 0.85,
+      "p_modelo": 0.8611
+    },
+    {
+      "texto": "El Madrid sacará al menos cuatro córners ante un Dépor que concede muchos.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.84,
+      "p_modelo": 0.8381
+    },
+    {
+      "texto": "El Madrid rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.84,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.83,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Dépor rematará al menos una vez de cabeza, con centros y pelota parada.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Madrid tirará al menos 15 veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.78,
+      "p_modelo": 0.7761
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.84,
+      "p_modelo": 0.8404
+    }
+  ],
+  "revision": "f5f45634872364efe9dda98447851fb491ee8a0e9cbdf1358f3fd409770c98f1",
+  "match_id": "2026-27_Deportivo_RealMadrid",
+  "created_at": "2026-12-14T10:05:44.429967+00:00",
+  "sha256": "7c74796ac74d30b7f31189c68e4c0d5abc123ddbcf04980eb2604afca6686d43"
+}

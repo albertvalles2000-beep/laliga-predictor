@@ -188,5 +188,25 @@
     "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
     "motivo": "Rotura del ligamento cruzado de la rodilla derecha",
     "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Castellón",
+    "jugador": "Iñigo Córdoba",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.beloud.com/news/152252860",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "John Donald",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.majorcadailybulletin.com/sport/real-mallorca/2026/12/13/148273/mallorca-hold-for-hard-earned-victory.html",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
   }
 ]

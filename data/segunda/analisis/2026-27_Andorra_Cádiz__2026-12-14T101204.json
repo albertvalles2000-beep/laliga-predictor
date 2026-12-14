@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Andorra tendrá la pelota y el Cádiz se defenderá cerca de su área. Los de Manso rematarán mucho más, ante un rival que concede de los que más en Segunda. Se decide en la puntería del Andorra, que llega mucho y marca poco, y en lo que aguante la cabeza de un Cádiz que se rompe en cuanto encaja. El Andorra es favorito, y el empate tiene menos sitio que de costumbre.\n\n## La actualidad\n\nEl Andorra salió del descenso con dos 1-0 seguidos, al Oviedo y al Mallorca, después de tres derrotas de Liga. Manso admite que se han vuelto menos radicales con la pelota para defender mejor, sin renunciar a su idea. La semana es larga. El lunes 14 juega en Elda y el jueves 17 recibe al Tenerife en la Copa, así que repartirá minutos. Tiene casi toda la plantilla sana. No están Owono, sancionado con 12 partidos, ni Le Normand, lesionado de la rodilla.\n\nEl Cádiz llega en puestos de descenso, con su tercer entrenador del curso y un director deportivo nuevo. Ha ganado uno de sus cinco últimos partidos de Liga, el 0-3 en el campo de la Real Sociedad B, y encaja casi dos goles por partido en los diez últimos. Ante el Sabadell se le fue un 2-0 en tres minutos.\n\nNo estará García Pascual, sancionado por la quinta amarilla. Vuelve Damián Rodríguez, que ya cumplió su partido. Castro, Zárate y Borja Vázquez están a una amarilla de la suspensión. El jueves 17 también juega la Copa, ante el Sporting en casa.\n\nLa temporada pasada el Cádiz no le marcó al Andorra en Liga, con un 0-0 y un 0-1.\n\n## Dónde se decide\n\n**El balón.** El Andorra tiene un 57 % de posesión en sus últimos partidos, de las más altas de la categoría, y acierta el 84 % de sus pases. El Cádiz se queda en el 47 %. En casa se espera un Andorra cerca del 57 %.\n\n**El volumen.** El Andorra remata 15 veces por partido y el Cádiz concede unas 16. Se esperan unos 19 tiros de los locales y unos 10 del Cádiz, que apenas encuentra huecos ante una defensa que concede menos de 10 remates por partido.\n\n**La puntería.** Es la otra cara del Andorra. Pone casi seis tiros a puerta por partido y marca uno. Hugo López es su referencia arriba, con 26 tiros en Liga y 0,39 goles cada 90 minutos. En el Cádiz, Urko Izeta es el más peligroso, sin la compañía de García Pascual.\n\n**Los córners.** El Andorra saca más de cinco por partido. El Cádiz, menos de cuatro, de los que menos en Segunda.\n\n## Cómo puede ir\n\nSe esperan goles, más de dos en la mayoría de los casos. El Andorra suele marcar primero. Si lo hace, se echará algo atrás y el Cádiz tendrá que salir, con el riesgo de dejar espacios atrás. Si se adelanta el Cádiz, no tiene nada hecho. El Andorra empata o remonta más de la mitad de las veces que va por detrás, y apretará con más balón todavía.\n\nEn el directo, la primera media hora. Si el Andorra ya lleva cinco o seis remates y el Cádiz no ha salido de su campo, el gol tiene que llegar. Si el Andorra remata mucho y no marca, el Cádiz empezará a creer.\n\n## Dónde puede fallar\n\nLas rotaciones. Tres partidos en seis días obligan a Manso a cambiar piezas, y un Andorra con suplentes puede tener la pelota sin hacer daño.\n\nLa puntería del Andorra. Ha marcado un gol por partido en sus diez últimos con más remates que casi nadie. Si se repite, el Cádiz puede sacar algo con muy poco.\n\nEl frío. Se esperan dos grados en Andorra. Con un partido cortado y lleno de faltas, al Andorra le costará mover la pelota como quiere.",
+  "tesis": [
+    {
+      "texto": "El Andorra tendrá al menos el 51 % de la posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 51,
+      "confianza": 0.8,
+      "p_modelo": 0.7964
+    },
+    {
+      "texto": "El Andorra rematará al menos 15 veces ante un Cádiz que concede unas 16 por partido. Un punto menos que la cifra del modelo por las rotaciones de una semana con tres partidos.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.82,
+      "p_modelo": 0.8412
+    },
+    {
+      "texto": "El Andorra pondrá al menos 4 tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.86,
+      "p_modelo": 0.8725
+    },
+    {
+      "texto": "El Andorra sacará al menos 5 córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.75,
+      "p_modelo": 0.7508
+    },
+    {
+      "texto": "El Cádiz no pasará de 4 córners.",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7543
+    },
+    {
+      "texto": "El Andorra marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": 0.8602
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.82,
+      "p_modelo": 0.8243
+    }
+  ],
+  "revision": "92f9f2e21a375c2e0b0d286385b27809f75e7d9cb48a6f7f5840e319e51325aa",
+  "match_id": "2026-27_Andorra_Cádiz",
+  "created_at": "2026-12-14T10:12:04.616691+00:00",
+  "sha256": "f51599aa34c28f56c5e7df04d1c7046bf3e129f0ce76d52141f5bef59191316a"
+}

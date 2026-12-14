@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Andorra tendrá la pelota y el Cádiz se defenderá cerca de su área",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el dossier: posesión 57 % Andorra, 47 % Cádiz"
+    },
+    {
+      "texto": "Los de Manso rematarán mucho más, ante un rival que concede de los que más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 19,0-19,9 frente a 9,8-10,7; Cádiz concede 15,5 tiros (percentil muy alto)"
+    },
+    {
+      "texto": "El Andorra llega mucho y marca poco; un Cádiz que se rompe en cuanto encaja",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; apoyada en dossier (15,4 tiros, 1,0 goles en 10)"
+    },
+    {
+      "texto": "El Andorra es favorito, y el empate tiene menos sitio que de costumbre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 55 % / 22 % / 23 %"
+    },
+    {
+      "texto": "El Andorra salió del descenso con dos 1-0 seguidos, al Oviedo y al Mallorca, después de tres derrotas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 1-2 P, 20/11 1-3 P, 28/11 1-4 P (Liga), 05/12 1-0 Oviedo, 09/12 1-0 Mallorca; AS 13/12 y MD 09/12: «logró salir del descenso»; 18.º oficial"
+    },
+    {
+      "texto": "Manso admite que se han vuelto menos radicales con la pelota para defender mejor, sin renunciar a su idea",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 13/12 (rueda de prensa): «Sin renunciar a ser valientes ni a la propuesta ofensiva, es necesario matizar y afianzar la portería a cero»"
+    },
+    {
+      "texto": "El lunes 14 juega en Elda y el jueves 17 recibe al Tenerife en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): 14/12 Eldense-Andorra, 17/12 Andorra-Tenerife (Copa); AS 07/12"
+    },
+    {
+      "texto": "Tiene casi toda la plantilla sana. No están Owono, sancionado con 12 partidos, ni Le Normand, lesionado de la rodilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas (Libertad Digital 13/11: 12 partidos a Owono; Fondo Segunda: Le Normand, rotura del cruzado de la rodilla, hasta febrero); AS 14/12: todos disponibles salvo Owono y Le Normand"
+    },
+    {
+      "texto": "El Cádiz llega en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Cádiz 21.º, 15 pts"
+    },
+    {
+      "texto": "con su tercer entrenador del curso",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "El Gol Digital 19/10/2026: Idiakez salió antes del estreno, Celades destituido tras diez jornadas; Borja Jiménez anunciado el 22/10 como tercer técnico de la temporada"
+    },
+    {
+      "texto": "y un director deportivo nuevo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS y Marca 13/12: Oficial, Juanito nuevo director deportivo"
+    },
+    {
+      "texto": "Ha ganado uno de sus cinco últimos partidos de Liga, el 0-3 en el campo de la Real Sociedad B",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Eibar 1-1, en Real Sociedad B 3-0 G, Córdoba 1-3, Burgos 3-4, Sabadell 2-2"
+    },
+    {
+      "texto": "encaja casi dos goles por partido en los diez últimos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles en contra (10) 1,8"
+    },
+    {
+      "texto": "Ante el Sabadell se le fue un 2-0 en tres minutos",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos: goles del Sabadell 54' y 57'; AS 12/12: «el empate en tres minutos»"
+    },
+    {
+      "texto": "No estará García Pascual, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada (Diario de Cádiz); recuento: 5.ª amarilla (55' ante el Sabadell en ESPN)"
+    },
+    {
+      "texto": "Vuelve Damián Rodríguez, que ya cumplió su partido",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J17: RODRIGUEZ (Cádiz), 1 partido; amarilla en Burgos (J17) y no figura en la convocatoria ante el Sabadell (J18, ESPN)"
+    },
+    {
+      "texto": "Castro, Zárate y Borja Vázquez están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos Javier Castro (4), Dilan Zárate (4), Borja Vázquez (4); titular del Diario de Cádiz: «otros tres, a un paso»"
+    },
+    {
+      "texto": "El jueves 17 también juega la Copa, ante el Sporting en casa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): 17/12 Cádiz - Sporting Gijón (Copa)"
+    },
+    {
+      "texto": "La temporada pasada el Cádiz no le marcó al Andorra en Liga, con un 0-0 y un 0-1",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 02/11/2025 Andorra 0-0 Cádiz; 12/04/2026 Cádiz 0-1 Andorra"
+    },
+    {
+      "texto": "El Andorra tiene un 57 % de posesión en sus últimos partidos, de las más altas de la categoría, y acierta el 84 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 57 % (muy alto), precisión 84 %"
+    },
+    {
+      "texto": "El Cádiz se queda en el 47 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 47 % (últimos partidos)"
+    },
+    {
+      "texto": "En casa se espera un Andorra cerca del 57 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 56,8"
+    },
+    {
+      "texto": "El Andorra remata 15 veces por partido y el Cádiz concede unas 16",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 15,4 tiros; Cádiz concede 15,5-16,0"
+    },
+    {
+      "texto": "Se esperan unos 19 tiros de los locales y unos 10 del Cádiz",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 19,0-19,9 y 9,8-10,7"
+    },
+    {
+      "texto": "ante una defensa que concede menos de 10 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Andorra concede 9,9 (9,3 en estilo)"
+    },
+    {
+      "texto": "Pone casi seis tiros a puerta por partido y marca uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a puerta 5,7; goles a favor (10) 1,0"
+    },
+    {
+      "texto": "Hugo López es su referencia arriba, con 26 tiros en Liga y 0,39 goles cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Fichas de ESPN de esta Liga (data/segunda/raw/espn*/sum_*.json, 17 partidos del Andorra): Hugo López 26 tiros, el que más del equipo, con 5 goles en 14 partidos; dossier, jugadores clave: 0,39 goles/90"
+    },
+    {
+      "texto": "En el Cádiz, Urko Izeta es el más peligroso, sin la compañía de García Pascual",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Izeta 2,4 tiros/90 y 0,43 goles/90 (el mejor del Cádiz); García Pascual sancionado"
+    },
+    {
+      "texto": "El Andorra saca más de cinco córners por partido. El Cádiz, menos de cuatro, de los que menos en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 5,1 (alto) y 3,8 (muy bajo)"
+    },
+    {
+      "texto": "Se esperan goles, más de dos en la mayoría de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 63 %"
+    },
+    {
+      "texto": "El Andorra suele marcar primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Andorra 63 %"
+    },
+    {
+      "texto": "El Andorra empata o remonta más de la mitad de las veces que va por detrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 59 % si marca primero el Cádiz"
+    },
+    {
+      "texto": "Tres partidos en seis días obligan a Manso a cambiar piezas",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: 14, 17 y 20/12"
+    },
+    {
+      "texto": "Ha marcado un gol por partido en sus diez últimos con más remates que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles a favor (10) 1,0; tiros 15,4 (muy alto)"
+    },
+    {
+      "texto": "El frío. Se esperan dos grados en Andorra",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, clima: 2,1 °C (ya no menciona el césped artificial)"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión ≥51, tiros ≥15, a puerta ≥4, córners ≥5 / ≤4, gol local, ≥2 goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; los datos en que se apoyan («concede unas 16», rotaciones por tres partidos en la semana) están comprobados arriba"
+    }
+  ],
+  "resumen": "Tercera vuelta (huella 92f9f2e21a37): 36 afirmaciones comprobadas, ninguna falsa ni sin fuente; la previa está limpia.",
+  "match_id": "2026-27_Andorra_Cádiz",
+  "clase": "previa",
+  "huella": "92f9f2e21a375c2e0b0d286385b27809f75e7d9cb48a6f7f5840e319e51325aa",
+  "hecha": "2026-12-14T10:08:24.778592+00:00"
+}

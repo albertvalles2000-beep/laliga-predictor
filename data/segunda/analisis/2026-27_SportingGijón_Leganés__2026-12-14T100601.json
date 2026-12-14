@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nLa pelota estará repartida, pero las ocasiones serán del Sporting, que recibe a un Leganés que concede muchos remates. El Sporting llegará bastante más, y el partido depende de que por fin acierte, porque lleva cuatro partidos de Liga sin marcar. El Leganés tendrá que vivir de pocas llegadas y de aguantar ventajas, algo que esta temporada le cuesta. El Sporting es claro favorito en El Molinón.\n\n## La actualidad\n\nEl Sporting no ha ganado ninguno de sus cinco últimos partidos de Liga y su último gol en Liga fue el del 2-2 en el campo de la Real Sociedad B, el 14 de noviembre. Desde entonces, 0-2 ante Las Palmas, 0-1 en Almería y dos empates sin goles, ante el Granada y en Eibar. Larcamón lo tiene claro. Sin goles no se puntúa, y el empate de Eibar solo vale algo si se gana el domingo.\n\nVa justo de centrocampistas, porque no está Corredera. Arriba pierde a Andrés Ferrari, que vio la roja directa en Eibar y se perderá el partido; el Comité dirá cuántos. El jueves 17 juega la Copa en Cádiz, así que tendrá tres días para recuperarse.\n\nEl Leganés llega cerca del descenso y con la grada enfadada tras el 3-3 ante el Ceuta, en el que se le escaparon las ventajas. Antes había ganado al Burgos y en Andorra, empatado con el Sabadell y perdido en el campo de la Real Sociedad B. Carrión ve al equipo atenazado por la tabla y sin saber gestionar las ventajas. No tiene a Rubén Peña, con una lesión en el cuádriceps. Morata se retiró en el 36' ante el Ceuta con una lesión muscular y todavía no hay parte. A diferencia del Sporting, el Leganés no juega entre semana y llega con ocho días de descanso.\n\n## Dónde se decide\n\n**Los remates.** El Leganés concede 16 tiros por partido en sus últimos encuentros, de los que más en Segunda. El Sporting remata 13 y concede 12. Se esperan unos 16 tiros del Sporting y unos 11 del Leganés.\n\n**La puntería.** Ahí está el problema del Sporting. Juan Otero, con casi tres tiros cada 90 minutos, y Alejo Sarco son sus rematadores. En el Leganés, Álex Millán comparte con Morata la cabeza de sus goleadores, y si Morata no llega, se queda sin su otra referencia.\n\n**El balón.** El Leganés tiene algo más la pelota, un 52 % en sus últimos partidos, frente al 49 % del Sporting. En El Molinón se espera un reparto casi a medias.\n\n## Cómo puede ir\n\nLo más probable es que marque primero el Sporting. Si lo hace, tendrá mucho ganado ante un rival que llega poco. Si se adelanta el Leganés, se meterá atrás y el Sporting tendrá que insistir, con el riesgo de repetir otra tarde de muchos tiros y ningún gol. Que haya más de dos goles es tan probable como que no.\n\nEn el directo, hay que mirar los tiros a puerta del Sporting. Si llega a la media hora con remates pero sin obligar a Zidane, la ansiedad de cuatro partidos de Liga sin marcar puede pesar. Se espera lluvia y viento, que no ayudan a quien quiere tener la pelota.\n\n## Dónde puede fallar\n\nLa falta de gol del Sporting. Lleva cuatro partidos de Liga sin marcar y nada asegura que cambie de golpe, menos sin Corredera.\n\nLa Copa. El Sporting viaja a Cádiz el jueves. Si Larcamón repite titulares, el domingo puede llegar justo de piernas ante un rival que ha descansado ocho días.\n\nEl gol del Leganés. Ha marcado tres goles en tres de sus cinco últimos partidos de Liga. Si golpea antes, el Sporting se encontrará lo que peor lleva, un rival encerrado y la grada impaciente.",
+  "tesis": [
+    {
+      "texto": "El Sporting rematará al menos 11 veces ante un Leganés que concede 16 tiros por partido. Un punto menos que la cifra del modelo por la Copa del jueves en Cádiz.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.85,
+      "p_modelo": 0.8641
+    },
+    {
+      "texto": "El Sporting pondrá al menos 4 tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.8,
+      "p_modelo": 0.8006
+    },
+    {
+      "texto": "El Leganés rematará al menos 9 veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.79,
+      "p_modelo": 0.7906
+    },
+    {
+      "texto": "El Sporting tendrá al menos el 43 % de la posesión: la pelota estará repartida.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 43,
+      "confianza": 0.8,
+      "p_modelo": 0.7996
+    },
+    {
+      "texto": "El Sporting sacará al menos 4 córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.79,
+      "p_modelo": 0.7866
+    },
+    {
+      "texto": "Habrá al menos 7 córners entre los dos.",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.82,
+      "p_modelo": 0.8167
+    },
+    {
+      "texto": "El partido acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.83,
+      "p_modelo": 0.8316
+    }
+  ],
+  "revision": "fae9de54a368fb6b3a10f5cf9d402f74a18af42a70137706ab4186c7ecd6b6f8",
+  "match_id": "2026-27_SportingGijón_Leganés",
+  "created_at": "2026-12-14T10:06:01.511186+00:00",
+  "sha256": "0ae8b00cceb431c07845e68730b642ad9ca4a1d1cb7c0444f65b8626562e711a"
+}

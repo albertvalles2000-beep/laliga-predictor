@@ -1,0 +1,189 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Un Celta B que lleva nueve partidos de Liga sin ganar / no ha ganado ninguno de sus nueve últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: última victoria 10/10 (4-1 a la Real Sociedad B); después 5 empates y 4 derrotas en 9 partidos"
+    },
+    {
+      "texto": "El Celta B llega en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 19.º con 16 puntos (descenso del 19.º al 22.º)"
+    },
+    {
+      "texto": "En Las Palmas ganaba con el gol de Angelito en el 86' y encajó el empate en el 90'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN 12/12: 86' Ángel Arcos, 90' Jefté; Lapreferente da «Angelito» como apodo de Ángel Arcos Cadilla (en el mismo texto se le llama luego Ángel Arcos)"
+    },
+    {
+      "texto": "En los cinco últimos suma tres empates y dos derrotas por la mínima, ante el Albacete y el Mallorca",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 16/11 0-1 en Albacete, 22/11 1-1, 30/11 2-2, 06/12 0-1 con el Mallorca, 12/12 1-1"
+    },
+    {
+      "texto": "Recupera a Óscar Marcos, que ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J17: Marcos, 1 partido por acumulación; ESPN 12/12: Óscar Marcos no está ni en el once ni en el banquillo en Las Palmas; sanciones calculadas: ninguno sancionado"
+    },
+    {
+      "texto": "El Celta B llega con nueve días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 8,98 días (12/12 a 21/12)"
+    },
+    {
+      "texto": "Ángel Arcos alterna con el primer equipo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: convocado con el Celta ante Villarreal, Alavés y Marsella (10/12, Europa League) y titular en Copa ante el Arosa (02/12); Marca 25/11: novedad en la lista ante el Bournemouth"
+    },
+    {
+      "texto": "El Eldense recibe al Andorra el lunes 14",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos ESPN: lunes 14/12 20:30 Eldense - FC Andorra; Mundo Deportivo 14/12 «este lunes»"
+    },
+    {
+      "texto": "Antes había jugado el 5 de diciembre, con un empate en Tenerife",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 Liga, 1-1 en Tenerife"
+    },
+    {
+      "texto": "En sus cinco últimos de Liga alterna dos victorias en casa, ante el Sabadell y el Girona, con dos derrotas fuera, en Las Palmas y en Castellón",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/11 0-2 en Las Palmas, 15/11 2-0 al Sabadell, 21/11 0-2 en Castellón, 28/11 3-2 al Girona, 05/12 1-1 en Tenerife"
+    },
+    {
+      "texto": "Para el partido con el Andorra se quedaron fuera Guille Macho, Jesús Clemente y Mariano Carmona por problemas físicos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "VAVEL 14/12 (previa de EFE): «siguen fuera Guille Macho, Jesús Clemente y Mariano Carmona por problemas físicos». Ojo: Mundo Deportivo 14/12 cita a Clemente entre los exandorranos que «estarán» en las filas locales, sin hablar de la lista"
+    },
+    {
+      "texto": "…y su vuelta no tiene fecha (Guille Macho, Jesús Clemente y Mariano Carmona)",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "VAVEL/EFE 14/12: «siguen fuera… por problemas físicos», sin plazo de vuelta; Alicante Plaza (previa del Andorra): sigue sin contar con «el resto de futbolistas que integran actualmente la nómina de lesionados», sin fechas. Ninguna fuente da un plazo"
+    },
+    {
+      "texto": "Fidel Chaves vuelve a la lista tras su lesión",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "VAVEL/EFE 14/12: «vuelve a la convocatoria tras su lesión»; Alicante Plaza: Calleja podrá volver a contar con él; AS 14/12: «Calleja recupera a Fidel»"
+    },
+    {
+      "texto": "El partido abre una serie de seis seguidos ante rivales que pelean por la permanencia, y los tres primeros son en lunes por la noche",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Alicante Plaza (previa del Andorra): «abre una secuencia de seis duelos consecutivos… ante adversarios directos en la carrera por la permanencia»; ESPN: lunes 14/12 20:30 (Andorra), lunes 21/12 20:30 (Celta B), lunes 04/01 21:00 (Ceuta); El Record: «sus tres próximas contiendas en jornada de lunes»"
+    },
+    {
+      "texto": "Calleja es el entrenador del Eldense",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (apuntado con fuente, Alicante Plaza); Mundo Deportivo 14/12: «el Eldense de Javi Calleja»"
+    },
+    {
+      "texto": "El Eldense tiene un 53 % de posesión en sus últimos partidos, por encima de la media, y el Celta B ronda el 49 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: Eldense 53 % (alto), Celta B 49 %; media de la liga 49 %"
+    },
+    {
+      "texto": "En Vigo se espera un Celta B cerca del 47 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Celta B ~47 %"
+    },
+    {
+      "texto": "El Celta B concede casi 15 tiros por partido, de los que más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 14,7-14,8 tiros, percentil «muy alto»"
+    },
+    {
+      "texto": "El Eldense remata 13 y concede menos, unos 11",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,3 tiros por partido, concede 11,5"
+    },
+    {
+      "texto": "Se esperan unos 13 tiros del Celta B y 12 del Eldense",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 13,1 y 11,9 (guion 13,0 y 12,5)"
+    },
+    {
+      "texto": "Álvaro Marín es el más peligroso del filial, con casi medio gol cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 0,49 goles/90, el primero de la lista de amenaza"
+    },
+    {
+      "texto": "Manuel Nieto remata más de tres veces cada 90, y Roberto López, algo menos, marca un poco más que él",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Nieto 3,2 tiros/90 y 0,26 goles/90; Roberto López 2,7 tiros/90 y 0,30 goles/90"
+    },
+    {
+      "texto": "Lo más probable es que haya goles en las dos porterías, y el total está a medias entre dos goles y tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 56 %, goles totales media 2,6, +2,5 51 %"
+    },
+    {
+      "texto": "Si marca el Celta B, se meterá atrás; si se adelanta el Eldense, su rival se echa atrás con el marcador a favor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Celta B genera un 21 % menos de peligro y el Eldense un 35 % menos"
+    },
+    {
+      "texto": "El Eldense llega a Vigo después de recibir al Andorra",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos ESPN: 14/12 Eldense - Andorra, 21/12 Celta B - Eldense"
+    },
+    {
+      "texto": "Un filial joven en descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 19.º"
+    },
+    {
+      "texto": "Partido abierto, con el Celta B como ligero favorito por jugar en casa y el empate con mucho sitio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (modelo 42/26/32)"
+    },
+    {
+      "texto": "El Eldense querrá la pelota y el Celta B la dejará; partido de ida y vuelta; se decide a la espalda del Eldense y en la cabeza del Celta B",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si el primer equipo necesita jugadores del filial, el Celta B puede llegar con un once muy distinto",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato en que se apoya (Ángel Arcos convocado con el primer equipo) está confirmado"
+    },
+    {
+      "texto": "Tesis 2 y 3: el Eldense concede unas 11 por partido; el filial concede casi 15",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 11,5 y 14,7"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 35e01e7b8d89): 30 afirmaciones comprobadas, 27 ok y 3 de opinión; las dos frases corregidas (los tres del Eldense sin fecha de vuelta y la serie de seis con los tres primeros en lunes) tienen fuente y no queda nada falso ni sin fuente.",
+  "match_id": "2026-27_CeltaB_Eldense",
+  "clase": "previa",
+  "huella": "35e01e7b8d89999ad253a02781e2a086a46d01ff6e2ed7f539e9c357069245e7",
+  "hecha": "2026-12-14T10:07:11.917832+00:00"
+}

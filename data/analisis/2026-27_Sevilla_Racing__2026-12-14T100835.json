@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\n\nLa pelota estará repartida, pero el partido se jugará más cerca del área del Racing, que concede casi 19 remates por partido. El Sevilla, poco amigo de tocar, buscará el área con centros y balón parado ante una de las defensas que más cabezazos permiten. El Racing presiona arriba y sale rápido con Zabiri, su mejor argumento para dar la sorpresa.\n\n## La actualidad\n\nEl Sevilla suma cinco partidos de Liga sin perder, aunque tres fueron empates, el más reciente un 0-0 en Elche. García Plaza no rotó allí y el equipo jugó sin chispa. El martes 15 visita al Cartagena en la Copa, donde piensa dar minutos a varios canteranos.\n\nNo están Miguel Sierra, que no volverá hasta enero tras su lesión en el hombro, ni Carmona y Alfon, que se pierden la temporada. Marcão sigue sin estar disponible y el equipo llega cargado de minutos. Suazo, Juan Iglesias y Agoumé están a una amarilla de la suspensión.\n\nEl Racing ha ganado tres de sus cinco partidos de Liga más recientes y viene de empatar 1-1 en La Cartuja. Marcó Zabiri, que ya lleva 13 goles en Liga. No juega entre semana y tendrá casi siete días para preparar el viaje.\n\nSe ha quedado sin laterales derechos de oficio, porque Pablo Ramón y Mantilla están lesionados. Ramón está de baja hasta 2027. En La Cartuja jugó ahí Jorge Salinas, y José Alberto tiene otras opciones: Hugo Pérez, mover a un central o Sáez Maza. Tampoco están Pablo García, Andrés Martín ni Maguette Gueye. Iñigo Vicente y Zabiri están a una amarilla de la suspensión.\n\n## Dónde se decide\n\n**El área del Racing.** Concede 3,6 remates de cabeza por partido, una de las cifras más altas de Primera. Al Sevilla, que remata desde dentro del área dos de cada tres veces, se le esperan unos tres cabezazos.\n\n**El balón parado.** El Racing concede 2,8 remates a balón parado por partido. El Sevilla saca de ahí 0,28 goles esperados por partido, una cifra alta.\n\n**La presión contra la salida del Sevilla.** El Racing hace el 75 % de sus faltas en campo rival y el Sevilla acierta solo el 77 % de sus pases, uno de los porcentajes más bajos de la liga. Si el Racing roba arriba, sus contras castigan: 0,9 remates por partido, de los que más.\n\n## Cómo puede ir\n\nSe espera una posesión muy pareja y unos 19 remates del Sevilla por 11 del Racing. El Sevilla es claro favorito y lo más probable es que marque primero. Cuando se adelanta, gana ocho de cada diez veces.\n\nSi se adelanta el Racing, se echará atrás y el Sevilla apretará; aun así, dos de cada tres veces el Sevilla saca al menos el empate. El primer gol suele llegar pronto, en seis de cada diez casos antes del 30'. Entre los dos se esperan unos tres goles y medio.\n\nEn directo, conviene contar las faltas en campo rival. Si el Racing acumula muchas arriba en la primera parte, está ganando la batalla de la salida de balón.\n\n## Dónde puede fallar\n\nSi García Plaza necesita a sus titulares en Cartagena, llegarán cargados al sábado, y ya en Elche se les vio justos.\n\nEl Sevilla marca por encima de lo que generan sus remates: casi seis goles más de los esperados en sus 19 partidos con datos. Una tarde normal de puntería deja el partido más abierto.\n\nEl Racing ha marcado en sus cinco partidos de Liga más recientes y Zabiri remata más de tres veces cada 90 minutos. El Sevilla concede bastantes remates a la contra, así que una pérdida en mala zona puede costarle caro.\n",
+  "tesis": [
+    {
+      "texto": "El Sevilla rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.91,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Sevilla tendrá al menos el 44 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 44,
+      "confianza": 0.78,
+      "p_modelo": 0.7777
+    },
+    {
+      "texto": "El Sevilla rematará al menos 15 veces.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.79,
+      "p_modelo": 0.7935
+    },
+    {
+      "texto": "El Sevilla sacará al menos cinco córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.75,
+      "p_modelo": 0.7505
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.86,
+      "p_modelo": 0.8606
+    }
+  ],
+  "revision": "9ab47fcd3e7cb594e357be159f7ab55211f3e259a6a6b6e9476bceb75d4e55e0",
+  "match_id": "2026-27_Sevilla_Racing",
+  "created_at": "2026-12-14T10:08:35.736541+00:00",
+  "sha256": "f771c1991a3addd6884b3a3528093c9454448277e56c93a647b2fd9cecbc06d9"
+}

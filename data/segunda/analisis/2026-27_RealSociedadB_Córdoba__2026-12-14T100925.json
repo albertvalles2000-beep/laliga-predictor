@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Córdoba tendrá el balón y el Sanse esperará para salir rápido. El equipo de Ania, con 36 goles, es el que más marca de la categoría y de los que más rematan, pero también concede, y el filial tiene gol suficiente para castigarle. Se decide en la defensa del Sanse, que encaja mucho, y en si el Córdoba digiere el 1-4 del domingo. Se esperan goles en las dos áreas.\n\n## La actualidad\nEl Sanse está en puestos de descenso, con 16 puntos, y en casa solo ha ganado dos de sus nueve partidos de Liga. Fuera no gana desde septiembre. El sábado 5 ganó 2-0 al Leganés con un 4-4-2. Una semana después perdió 1-2 en Oviedo, con errores propios. Ha encajado 32 goles en 18 jornadas. Dani Díaz se ha quedado estas semanas con el primer equipo y puede volver a faltar.\n\nEl Córdoba suma 29 puntos. Antes de caer con el Castellón había sumado seis victorias y dos empates en ocho jornadas de Liga. El domingo perdió 1-4 en El Arcángel, un resultado que Iván Ania ve exagerado. Juega en un 4-3-3 con Ghailan como organizador, Isma Ruiz de sostén y Eder García llegando desde atrás. Juan Gutiérrez, central titular, es duda tras lesionarse en el isquio ante el Castellón. No estará Adilson Mendes, lesionado de larga duración.\n\n## Dónde se decide\n- **El volumen del Córdoba.** Remata más de 16 veces por partido y saca seis córners y medio, de los equipos que más en las dos cosas. El Sanse concede casi 14 tiros. Percan, el que más tira del Córdoba, pasa de tres remates cada 90 minutos.\n- **La salida del Sanse.** Con menos balón, el filial vive de correr. Gorka Carrera es su referencia, con tres goles esta temporada después de los 15 de la pasada. Ante un Córdoba volcado, tendrá espacios.\n- **La banda izquierda del Córdoba.** Bri, Isma Ruiz y El Jebari reciben muchas faltas por ese lado, y Rupérez, que los defiende, es de los que más tarjetas ve del Sanse.\n\n## Cómo puede ir\nPartido abierto, sin un favorito claro, y con goles. Que haya más de 2,5 tiene un 57 % y que marquen los dos, un 62 %.\n- **Marca primero el Córdoba.** Tendría ventaja, pero ni así estaría hecho. Por delante suele echarse atrás y el Sanse, apretado por la tabla, iría a por el empate con todo.\n- **Marca primero el Sanse.** El Córdoba se volcaría todavía más y el partido se jugaría en el área del filial.\n- **Qué vigilar.** Un 0-0 sería raro y el primer gol suele llegar pronto. Si al descanso ya hay dos goles, el partido se va hacia los números altos.\n\n## Dónde puede fallar\n- **La defensa del Córdoba.** Si Juan Gutiérrez no llega, la zaga pierde a un fijo, y el Sanse ya le ganó 0-2 en El Arcángel la temporada pasada.\n- **La resaca del 1-4.** Si el golpe ante el Castellón pesa, el Córdoba puede salir con menos confianza de la habitual.\n- **El Sanse que concede.** Si vuelve a regalar goles como en Oviedo, el partido se rompe pronto y el Córdoba puede golear.\n",
+  "tesis": [
+    {
+      "texto": "La posesión del Sanse no pasará del 53 %",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 53,
+      "confianza": 0.89,
+      "p_modelo": 0.9133
+    },
+    {
+      "texto": "El Córdoba rematará al menos nueve veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 9,
+      "confianza": 0.86,
+      "p_modelo": 0.8605
+    },
+    {
+      "texto": "El Córdoba tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8495
+    },
+    {
+      "texto": "El Córdoba sacará al menos cuatro córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7466
+    },
+    {
+      "texto": "El Sanse rematará al menos diez veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.86,
+      "p_modelo": 0.8571
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.79,
+      "p_modelo": 0.7895
+    },
+    {
+      "texto": "Habrá al menos cinco tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.81,
+      "p_modelo": 0.8084
+    }
+  ],
+  "revision": "03bc153d82a571c0168a47264ddf53bdf388d94ce2ebca59977d65d7628ba9aa",
+  "match_id": "2026-27_RealSociedadB_Córdoba",
+  "created_at": "2026-12-14T10:09:25.145679+00:00",
+  "sha256": "a72a0beca46759c6abf8f9832f41c2c2e7c00d76fd45dfbee7f51d0f098324aa"
+}

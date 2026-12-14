@@ -1,0 +1,219 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Albacete que toca poco y saca muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 46 % (bajo), precisión 76 % (muy bajo), córners a favor 5,8 (alto)"
+    },
+    {
+      "texto": "Un Mallorca que defiende muy bien y marca poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: goles 20-11 en 18 jornadas"
+    },
+    {
+      "texto": "El Albacete rematará algo más, con Roberto González y Álex Rubio como amenazas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (jugadores clave, amenaza) y base de datos de esta temporada: Roberto González 3,5 y Álex Rubio 2,7 remates cada 90; la previsión de que remate más es lectura"
+    },
+    {
+      "texto": "Una defensa visitante llena de bajas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas: Soumahoro y Calatayud; Majorca Daily Bulletin 13/12 da además a John Donald y Fuentes como sancionados para Albacete"
+    },
+    {
+      "texto": "El Albacete juega la Copa el miércoles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mié 16/12 Copa Castellón - Albacete"
+    },
+    {
+      "texto": "Los dos se encierran bien cuando van por delante",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Guion del dossier"
+    },
+    {
+      "texto": "El Albacete sumó un punto en sus diez primeros partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos de resultados: J1-J10 nueve derrotas y un empate (Granada 1-1)"
+    },
+    {
+      "texto": "Desde entonces lleva 17 en ocho jornadas, con cinco victorias, dos empates y una derrota",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Eldense G, Sabadell G, Leganés G, Celta B G, Burgos P, Tenerife G, Ceuta E, Almería E"
+    },
+    {
+      "texto": "Ha ganado sus cuatro últimos partidos de Liga en casa",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Eldense 2-0, Sabadell 2-1, Celta B 1-0, Tenerife 4-0"
+    },
+    {
+      "texto": "El viernes 11 empató 3-3 en el campo del Almería",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 11/12 en Almería 3-3 (viernes)"
+    },
+    {
+      "texto": "Álex Rubio atribuye el cambio a la intensidad que les mete Etxeberria",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "El Digital de Albacete 07/11 (https://www.eldigitaldealbacete.com/2026/11/07/alex-rubio-explica-que-ha-cambiado-en-el-albacete-con-etxeberria-nos-mete-bastante-cana/): «nos mete bastante caña», entrenan «a una intensidad como si fuera un partido»"
+    },
+    {
+      "texto": "Tiene 18 puntos y todavía mira de cerca al descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 17.º, 18 pts; dossier: 2 puntos sobre el descenso"
+    },
+    {
+      "texto": "El miércoles 16 visita al Castellón en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN)"
+    },
+    {
+      "texto": "Etxeberria ya ha hablado de recuperar el desgaste de Almería, así que puede rotar",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Queso Mecánico (rueda de prensa tras el 3-3): «Primero recuperar del desgaste de hoy», «ahora también viene la Copa»; lo de rotar es lectura"
+    },
+    {
+      "texto": "El Mallorca suma 31 puntos y está en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 5.º, 31 pts"
+    },
+    {
+      "texto": "Ha encajado 11 goles en 18 jornadas, y solo el Castellón ha recibido menos, pero ha marcado 20",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 20-11; Castellón 6 encajados, el siguiente Sabadell 16"
+    },
+    {
+      "texto": "Fuera de casa ha empatado cinco de sus nueve partidos de Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: empates en Eldense, Girona, Eibar, Leganés y Tenerife; 2 G y 2 P (11 pts fuera)"
+    },
+    {
+      "texto": "El domingo ganó 1-0 al Burgos con diez desde el 70'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 13/12 1-0; AS y FutbolBalear: roja a Fuentes en el 70'"
+    },
+    {
+      "texto": "Llega con la defensa en cuadro",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Soumahoro y Calatayud registrados; Última Hora (directo 13/12, 23') y Majorca Daily Bulletin 13/12 dicen además que John Donald, central titular, se pierde el partido de Albacete por acumulación de amarillas (la previa no lo cita)"
+    },
+    {
+      "texto": "Soumahoro cumple cuatro partidos de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Marca 11/12: cuatro partidos; no juega ante Burgos, Albacete, Sporting y Oviedo"
+    },
+    {
+      "texto": "Calatayud está sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Última Hora directo 13/12 (80'): «ya estaba apercibido por lo cual se perderá el próximo partido»; 5 amarillas en la base de datos"
+    },
+    {
+      "texto": "Valjent, que acabó cojeando, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Majorca Daily Bulletin 13/12: «hobbled off at the end and could be another absentee»"
+    },
+    {
+      "texto": "Raíllo, Morlanes y Antoniu Roca no jugaron ante el Burgos",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Última Hora directo 13/12: «siguen siendo baja Antoniu Roca, Manu Morlanes, Antonio Raíllo»; no aparecen en las cifras de jugadores del partido (ESPN)"
+    },
+    {
+      "texto": "Fuentes, expulsado con roja directa, no estará en Albacete; el Comité dirá cuántos partidos le caen",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia (sanciones): roja directa, al menos un partido; Majorca Daily Bulletin 13/12 lo da sancionado para Albacete"
+    },
+    {
+      "texto": "El Albacete tira 13 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,1 tiros por partido; temporada 12,9"
+    },
+    {
+      "texto": "Enfrente tendrá una zaga del Mallorca con varios cambios obligados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Soumahoro y Calatayud registrados; John Donald sancionado según Última Hora y Majorca Daily Bulletin"
+    },
+    {
+      "texto": "Roberto González es el que más faltas recibe de los dos equipos, casi cuatro por partido completo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,8 faltas recibidas/90; temporada 4,0/90, el primero de los dos equipos"
+    },
+    {
+      "texto": "El Albacete saca casi seis córners por partido y el Mallorca, más de cinco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 5,8 y 5,3; temporada 5,8 y 5,2"
+    },
+    {
+      "texto": "El Albacete como ligero favorito y el empate con mucho sitio; más de 2,5 un 42 % y ambos marcan un 50 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 38/28/33, +2,5 42 %, ambos marcan 50 %"
+    },
+    {
+      "texto": "Por delante el Albacete se echa atrás con fuerza",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Guion del dossier (37 % menos de peligro)"
+    },
+    {
+      "texto": "Con su defensa, una ventaja mínima suele bastarle al Mallorca, como ante el Burgos o el Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 1-0 al Celta B (06/12) y 1-0 al Burgos (13/12)"
+    },
+    {
+      "texto": "Los cuatro 0-0 que ya lleva el Mallorca en Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 0-0 en Eldense, Girona, Tenerife y ante el Castellón"
+    },
+    {
+      "texto": "Si Etxeberria pone a los titulares en Castalia",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Copa en el campo del Castellón (Castalia)"
+    },
+    {
+      "texto": "Si Valjent llega y la zaga se recompone",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; Valjent duda según Majorca Daily Bulletin"
+    },
+    {
+      "texto": "Sin Fuentes, Buksa se queda sin pareja",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 13/12: Buksa jugó en doble punta con Adrián Fuentes; Fuentes sancionado (roja directa)"
+    }
+  ],
+  "resumen": "35 afirmaciones comprobadas en la segunda vuelta: no queda nada falso ni sin fuente; las cinco correcciones están bien. Queda una omisión: la previa no dice que John Donald se pierde el partido por amarillas (Última Hora, directo 13/12, y Majorca Daily Bulletin 13/12).",
+  "match_id": "2026-27_Albacete_Mallorca",
+  "clase": "previa",
+  "huella": "dfc288a7a23ae4f0e99a15c5607701c23ebc96871aec9d1e66c0e857d475c5b7",
+  "hecha": "2026-12-14T10:07:43.937084+00:00"
+}

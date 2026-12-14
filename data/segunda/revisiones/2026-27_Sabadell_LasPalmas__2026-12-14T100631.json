@@ -1,0 +1,231 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Sabadell dejará la pelota a Las Palmas y buscará el área rápido, con muchos remates y muchos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 47 % (bajo), 14,1 tiros (alto), 6,1 córners (muy alto)"
+    },
+    {
+      "texto": "Las Palmas toca mejor, pero tira poco y concede bastante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 84 % frente a 73-76 %; tiros 11,3 (bajo); concede 13,9 (alto)"
+    },
+    {
+      "texto": "Todo pasa por la puntería del Sabadell, que remata mucho y marca poco",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Apoyado en 14,1 tiros y 15 goles en 18 (clasificación calculada)"
+    },
+    {
+      "texto": "Los dos se repliegan con el marcador a favor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante, los dos suelen echarse atrás (-21 % y -24 % de peligro)"
+    },
+    {
+      "texto": "El Sabadell lleva nueve partidos de Liga sin ganar, con seis empates, los cuatro últimos seguidos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos (matches): última victoria J9 en Ceuta 1-2; J10-J18: P E P E P E E E E"
+    },
+    {
+      "texto": "El sábado 12 igualó en Cádiz un 2-0 en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: goles de Ribeiro 54' y Codina 57' tras 2-0 del Cádiz"
+    },
+    {
+      "texto": "Llega con la moral de haber reaccionado",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Tiene 22 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 14.º, 22 pts en 18"
+    },
+    {
+      "texto": "En casa sigue invicto en Liga, con tres victorias y cinco empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: en casa G Almería, G Córdoba, G Oviedo y E Andorra, Tenerife, Real Sociedad B, Granada, Eibar; 14 puntos en casa"
+    },
+    {
+      "texto": "Con 15 tantos en 18 jornadas, es el equipo que menos marca de Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Sabadell 15; siguientes Ceuta y Sporting con 16"
+    },
+    {
+      "texto": "Seis de sus partidos han acabado 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 0-0 en J1 Sporting, J2 Castellón, J8 Andorra, J13 Real Sociedad B, J16 Leganés, J17 Eibar"
+    },
+    {
+      "texto": "Recupera a Urri, que ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Roja directa ante el Eibar (AS 06/12 «Puerta giratoria para Urri»); acta J17 RFEF: 1 partido; MD 12/12: baja en Cádiz; no jugó en Cádiz"
+    },
+    {
+      "texto": "Nuamah se perdió el partido de Cádiz por molestias en los isquiotibiales",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "MD 12/12 «Efecto bumerán con Patrick Nuamah»: acabó con molestias ante el Eibar y no viajó a Cádiz por problemas en los isquiotibiales"
+    },
+    {
+      "texto": "Las Palmas suma 27 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 9.º, 27 pts"
+    },
+    {
+      "texto": "No ha empatado fuera en toda la Liga, con cuatro victorias y cinco derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de datos: fuera G Ceuta, P Girona, G Cádiz, P Eibar, P Mallorca, G Oviedo, P Granada, G Sporting, P Córdoba"
+    },
+    {
+      "texto": "Perdió 1-4 en Córdoba y después rescató en el descuento un 1-1 en casa ante el Celta B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia; AS 12/12: «rescatar un punto en el descuento» (gol de Jefté)"
+    },
+    {
+      "texto": "Albert Sánchez salió enfadado consigo mismo y admitió que su equipo sufre cuando no tiene la pelota",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 12/12 «Estoy enfadado conmigo mismo»: «Sufrimos si no tenemos balón»"
+    },
+    {
+      "texto": "No estará Jesé, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada (Infobae 12/12) y sanción calculada (5.ª amarilla); AS: la amarilla le hace ser baja ante el Sabadell"
+    },
+    {
+      "texto": "Recoba sigue cumpliendo su sanción de seis partidos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada; MD 05/12: seis partidos, la cumple en Liga y no vuelve hasta el 24 de enero"
+    },
+    {
+      "texto": "Caro se retiró con un problema en el isquio ante el Celta B",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12, Albert Sánchez: «Caro ha notado un tirón en el isquio»; ESPN: 71 minutos"
+    },
+    {
+      "texto": "Albert Sánchez ve muy difícil que Caro llegue",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 12/12, Albert Sánchez: «Entiendo que será muy difícil que esté para la próxima semana»"
+    },
+    {
+      "texto": "Le tocaría a Adri Suárez, que lo sustituyó ante el Celta B y debutó así en Segunda",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN (base de datos): Adri Suárez entró por Caro y jugó 19 minutos el 12/12; AS (aprobados y suspensos): «La lesión de Caro le permitió debutar en Segunda… deberá aprovechar la oportunidad en Sabadell»"
+    },
+    {
+      "texto": "Vuelve Pezzolesi, que ya cumplió su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta J17 RFEF: Valentín (Las Palmas), 1 partido por acumulación; no jugó ante el Celta B (AS: «La baja de Pezzolesi le dio la titularidad» a Marvin)"
+    },
+    {
+      "texto": "El Sabadell remata unas 14 veces por partido y Las Palmas concede casi otras tantas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,1 tiros; Las Palmas concede 13,9 (14,5 en estilo)"
+    },
+    {
+      "texto": "En sus tres últimos partidos de Liga tiró 41 veces y solo siete fueron a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Leganés 12 (3), Eibar 14 (2), Cádiz 15 (2) = 41 (7)"
+    },
+    {
+      "texto": "El Sabadell saca seis córners por partido, de los que más en la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 6,1 córners (muy alto)"
+    },
+    {
+      "texto": "En sus cuatro últimos partidos de Liga sumó 35 córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos: Granada 10, Leganés 9, Eibar 10, Cádiz 6 = 35"
+    },
+    {
+      "texto": "Las Palmas se queda en cuatro córners y medio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 4,5"
+    },
+    {
+      "texto": "El Sabadell permite diez remates por partido, de los que menos en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 10,0 (muy bajo)"
+    },
+    {
+      "texto": "Las Palmas tira unas 11 veces y su mejor recurso es Manu Fuster, con dos remates cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 11,3 tiros; Manu Fuster 2,0 tiros/90, el que más de Las Palmas"
+    },
+    {
+      "texto": "Que haya más de 2,5 tiene un 35 % y que marquen los dos, un 44 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo: +2,5 35 %, ambos marcan 44 %"
+    },
+    {
+      "texto": "El Sabadell parte como ligero favorito y el empate tiene mucho sitio",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Modelo 41/30/29"
+    },
+    {
+      "texto": "En Cádiz ya remontó dos goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Levantó un 2-0 para empatar 2-2 (MD 12/12: «haber levantado el 2-0»); ojo, acabó en empate, no ganó"
+    },
+    {
+      "texto": "Con el Sabadell, los partidos cerrados son costumbre",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Apoyado en seis 0-0 y 15 goles a favor"
+    },
+    {
+      "texto": "Si Caro no llega, un portero con solo 19 minutos en Liga",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN (base de datos): Adri Suárez, 19 minutos en Liga (solo ante el Celta B, 12/12)"
+    },
+    {
+      "texto": "El Sabadell ya marcó tres goles en casa al Córdoba y al Oviedo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de datos: 3-2 al Córdoba (J4) y 3-1 al Oviedo (J6) en casa"
+    },
+    {
+      "texto": "Entrenadores: Albert Sánchez en Las Palmas",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y AS 12/12"
+    }
+  ],
+  "resumen": "Segunda pasada (huella c14afb33a7ee): 37 afirmaciones comprobadas, todas ok u opinión; las correcciones de Caro, Adri Suárez, el portero con 19 minutos y Nuamah cuadran con las fuentes, y Bonaldo ya no aparece. Nada que corregir.",
+  "match_id": "2026-27_Sabadell_LasPalmas",
+  "clase": "previa",
+  "huella": "c14afb33a7ee04ad1a836e1a1223f5aa1a5c2c50b1181b9b2f381b249963692f",
+  "hecha": "2026-12-14T10:06:31.324970+00:00"
+}

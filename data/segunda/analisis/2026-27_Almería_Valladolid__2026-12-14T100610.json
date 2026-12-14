@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Almería tendrá la pelota y el Valladolid la esperará para salir rápido. El equipo de García Pimienta remata poco, pero aprovecha muy bien sus llegadas, y a cambio concede bastantes tiros y córners. Se decide en la pegada del Almería y en si el Valladolid, que saca más córners, consigue llevar el partido al área local. Si el Almería se adelanta, lo normal es que lo cierre.\n\n## La actualidad\nEl Almería no ha perdido en casa en toda la Liga, con siete victorias y dos empates. Tiene 39 puntos, a cuatro del líder, el Castellón. Llega con dos partidos de Liga sin ganar. Perdió 0-2 en Castalia y el viernes 11 empató 3-3 con el Albacete, un partido en el que le anularon dos goles y que acabó con el club molesto con el arbitraje. Tendrá ocho días de descanso. Al Almería le cuesta mantener el nivel en las segundas partes, porque el banquillo aporta poco, y García Pimienta ya ha empezado a rotar en todas las líneas.\n\nEl Valladolid tiene 25 puntos y viene de ganar 2-1 al Tenerife con dos goles de Arnu, jugando con diez desde el 58'. Fuera de casa le cuesta mucho, con una sola victoria en nueve salidas de Liga, en Gijón. Su capitán, Iván Alejo, habla de un año de transición. Clerc, expulsado ante el Tenerife, está pendiente de lo que decida el Comité el miércoles.\n\n## Dónde se decide\n- **La pegada del Almería.** Remata unas 11 veces por partido, de los que menos, pero convierte casi la mitad de sus tiros a puerta. Sergio Arribas, su mejor llegador, marca casi un gol cada dos partidos.\n- **Los tiros del Valladolid.** El Almería concede 14 remates por partido. El Valladolid tira 13 y tiene en Tai Abed a su rematador, con casi tres tiros cada 90 minutos.\n- **Los córners.** El Almería concede más de seis por partido y apenas saca tres. El Valladolid saca más de cinco y medio. Es el terreno donde el visitante puede igualar el partido.\n\n## Cómo puede ir\nEl Almería es claro favorito. Se esperan goles. Que haya más de 2,5 tiene un 59 % y que marquen los dos, un 58 %.\n- **Marca primero el Almería.** Tendría el partido muy encarrilado, como suele pasar en su campo. El Valladolid apretaría, pero le cuesta generar lejos de Zorrilla.\n- **Marca primero el Valladolid.** Ni con el gol a favor sería favorito. El Almería tiene pegada para darle la vuelta y el Valladolid suele echarse atrás con ventaja.\n- **Qué vigilar.** El primer tiempo. Un 0-0 es raro aquí y el primer gol suele llegar pronto. Si el Almería no ha marcado al descanso, la segunda parte se le puede hacer larga.\n\n## Dónde puede fallar\n- **El Almería de las segundas partes.** Si el partido llega igualado al descanso y el banquillo vuelve a aportar poco, el Valladolid tiene argumentos para llevarse algo.\n- **Las rotaciones.** Si García Pimienta cambia mucho el once en el último partido del año, el equipo puede perder el ritmo que lo ha llevado arriba.\n- **Los córners visitantes.** Si el Valladolid saca muchos saques de esquina, como hizo en Montilivi con diez, el partido se le puede complicar al Almería.\n",
+  "tesis": [
+    {
+      "texto": "El Almería tendrá al menos el 49 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 49,
+      "confianza": 0.78,
+      "p_modelo": 0.7774
+    },
+    {
+      "texto": "El Almería rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.75,
+      "p_modelo": 0.752
+    },
+    {
+      "texto": "El Almería tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8502
+    },
+    {
+      "texto": "El Valladolid rematará al menos diez veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.75,
+      "p_modelo": 0.7502
+    },
+    {
+      "texto": "El Valladolid sacará al menos tres córners",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.81,
+      "p_modelo": 0.8102
+    },
+    {
+      "texto": "El Almería marcará al menos un gol",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": 0.8644
+    },
+    {
+      "texto": "El Valladolid verá al menos dos tarjetas",
+      "stat": "tarjetas_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.85,
+      "p_modelo": 0.8508
+    }
+  ],
+  "revision": "833ef87b3754379b734ced649ff72757e496d93398bf5e79dd7e38b660c9fecd",
+  "match_id": "2026-27_Almería_Valladolid",
+  "created_at": "2026-12-14T10:06:10.024947+00:00",
+  "sha256": "699f43b538c37eccc1e20ce046b2bcd13b9230a177a51039449bb2cb3bdc5c01"
+}

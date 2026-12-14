@@ -455,5 +455,14 @@
     "fuente": "https://www.elgoldigital.com/futbol/real-sociedad/barrenetxea-operacion-isquiotibiales-temporada-real-sociedad/",
     "motivo": "Lesión en los isquiotibiales con afectación del tendón; será operado",
     "hasta": "2027-05-31"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Djené",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.comuniate.com/noticias/39557/tres-bajas-en-el-getafe-para-recibir-al-valencia",
+    "motivo": "Lesión muscular en la pierna izquierda"
   }
 ]

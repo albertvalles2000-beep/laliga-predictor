@@ -1,0 +1,243 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Oviedo tendrá más la pelota y el Tenerife esperará en su campo, como hace casi siempre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión Tenerife 42-43 % (muy bajo), Oviedo 52-53 %"
+    },
+    {
+      "texto": "Los dos conceden bastantes remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Tenerife concede 12,7-13,3 tiros, Oviedo 14,6-15,0"
+    },
+    {
+      "texto": "El Tenerife juega la Copa el jueves en Andorra y el Oviedo tiene la semana entera",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): jue 17/12 Copa FC Andorra - Tenerife; el Oviedo no juega hasta el 20/12 (eliminado de Copa por el Numancia el 29/10)"
+    },
+    {
+      "texto": "Partido abierto, con el Tenerife como ligero favorito por jugar en casa",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 42/26/31"
+    },
+    {
+      "texto": "El Tenerife ha ganado uno de sus cinco últimos partidos de Liga, el 0-2 de Granada del día 9",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 21/11 0-0, 28/11 0-4, 05/12 1-1, 09/12 2-0 en Granada, 13/12 1-2"
+    },
+    {
+      "texto": "Cuatro días después perdió 2-1 en Valladolid",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 Valladolid 2-1 Tenerife"
+    },
+    {
+      "texto": "Apenas inquietó ni con un jugador más en la última media hora",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS 13/12 «Mucho Arnu para un Tenerife inofensivo» (más de media hora con uno más); MD directo: roja a Carlos Clerc en el 58'"
+    },
+    {
+      "texto": "El jueves 17 visita al Andorra en la Copa, sobre césped artificial",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "ESPN (data/segunda/raw/context/espn_fix_esp.copa_del_rey_245.json): 17/12 FC Andorra - Tenerife en el Estadi Nacional d'Andorra, de césped artificial (Wikipedia, Estadi Nacional)"
+    },
+    {
+      "texto": "Tendrá tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Copa jueves 17/12, Liga domingo 20/12"
+    },
+    {
+      "texto": "Nacho Gil ya admite el cansancio de un mes de viajes largos",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 14/12 «Nacho Gil: No es excusa, pero llevamos mucho tute» (casi 17.000 km en el último mes)"
+    },
+    {
+      "texto": "No estarán Marc Mateu ni José León, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas con fuente (RTVC 08/12: los dos lesionados; Mateu, de tres a cuatro semanas; León, más tiempo)"
+    },
+    {
+      "texto": "Enric Gallego ya cumplió su sanción y vuelve a estar disponible",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J17 (09/12): 1 partido por acumulación y 1 por conducta contraria (2 en total); no estuvo convocado en Granada (09/12) ni en Valladolid (13/12) según ESPN"
+    },
+    {
+      "texto": "David Rodríguez ya cumplió su sanción y vuelve a estar disponible",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 10/12: quinta amarilla en Granada; no estuvo convocado en Valladolid (13/12) según ESPN"
+    },
+    {
+      "texto": "El Oviedo de Raúl estrenó su casillero el sábado 12 con un 2-1 a la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 12/12 2-1; Marca 13/12: primera victoria de Raúl en su quinto partido; el 12/12/2026 fue sábado"
+    },
+    {
+      "texto": "Raúl cambió cinco piezas y jugó con dos puntas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 13/12: cinco cambios en el once; ESPN: 4-4-2 con Carlos Fernández y Goti en punta"
+    },
+    {
+      "texto": "Raúl ha dicho que la semana decidirá quién juega en Tenerife",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 12/12: premia lo que ve en el trabajo diario y todos pueden tener su oportunidad"
+    },
+    {
+      "texto": "Antes había perdido tres de sus cuatro partidos de Liga anteriores",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Girona 1-2, Córdoba 0-3, Celta B 2-2, Andorra 0-1"
+    },
+    {
+      "texto": "Carlos Domínguez vio la roja directa en el 87'",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "ESPN (sum_401882288): roja en el 87' sin amarilla previa; MD 12/12: agarró a Soroeta y fue expulsado"
+    },
+    {
+      "texto": "Carlos Domínguez está pendiente de lo que decida el Comité esta semana",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "ESPN: roja directa en el 87' del 12/12; el acta de la J18 aún no está publicada (el PDF de la RFEF da 404), así que la decisión está pendiente"
+    },
+    {
+      "texto": "Costas se retiró tocado, aunque Raúl no cree que sea grave",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 12/12: tuvo que retirarse y Raúl dijo que, a priori, no debería ser nada grave; ESPN: sustituido en el 71'"
+    },
+    {
+      "texto": "Pedrola, Aisar y Dani Calvo no estuvieron ante la Real Sociedad B",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "MD 11/12: bajas de Dani Calvo, Aisar y Pedrola ante la Real Sociedad B; ninguno en la convocatoria de ESPN del 12/12"
+    },
+    {
+      "texto": "Chris Ramos sigue de baja por la rotura del cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: El Gol Digital 28/09/2026, rotura del ligamento cruzado anterior de la rodilla derecha, baja como mínimo hasta final de año"
+    },
+    {
+      "texto": "Los dos llegan en mitad de la tabla, lejos de arriba y de abajo",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Tenerife 13.º (23), Oviedo 11.º (25); a 7 y 5 puntos del playoff, y 7 y 9 por encima del descenso"
+    },
+    {
+      "texto": "El Tenerife se queda con un 42 % de posesión, de los que menos la tienen en Segunda; el Oviedo ronda el 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: 42 % (muy bajo) y 52 % (alto)"
+    },
+    {
+      "texto": "En el Heliodoro se espera un Tenerife cerca del 45 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesion_local media 45,5; guion ~44 %"
+    },
+    {
+      "texto": "El Tenerife tira unas 10 veces por partido; el Oviedo concede 15",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 10,3 tiros; el Oviedo concede 14,6-15,0"
+    },
+    {
+      "texto": "Gomis marca 0,32 goles cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 0,32 goles/90"
+    },
+    {
+      "texto": "El Oviedo remata 14 veces por partido ante un rival que concede unas 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,1 tiros; el Tenerife concede 12,7-13,3"
+    },
+    {
+      "texto": "Se esperan 13 tiros del Tenerife y 12 del Oviedo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 13,2-13,4 y 12,0"
+    },
+    {
+      "texto": "El Oviedo saca más de cinco córners por partido y también los concede; el Tenerife apenas los regala",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Oviedo 5,5 a favor y concede 6,5; el Tenerife concede 4,1"
+    },
+    {
+      "texto": "Se esperan unos 10 córners entre los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: corners_total media 10,1"
+    },
+    {
+      "texto": "Lo más probable es que haya goles en las dos porterías, a medias entre dos goles y tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ambos marcan 56 %, +2,5 50 %"
+    },
+    {
+      "texto": "Isfan y Chaira, sus dos rematadores",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Isfan 2,4 tiros/90 y Chaira 2,3 (Goti también 2,3)"
+    },
+    {
+      "texto": "Si marca el Tenerife se meterá atrás; si se adelanta el Oviedo, el Tenerife tendrá que salir",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Guion del dossier"
+    },
+    {
+      "texto": "El dibujo con dos puntas solo lleva un partido",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN: con Raúl, 4-2-3-1 ante Girona, Córdoba y Celta B, 4-3-3 en Andorra y 4-4-2 ante la Real Sociedad B"
+    },
+    {
+      "texto": "Sin Carlos Domínguez, el Oviedo pierde a un fijo de su once en las últimas semanas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: titular en el 90 % de los últimos 10; ESPN: titular en todos hasta el 12/12, cuando entró desde el banquillo"
+    },
+    {
+      "texto": "Tesis 2: el Tenerife concede unos 13 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 12,7-13,3"
+    },
+    {
+      "texto": "Tesis 3: el Oviedo concede 15 tiros por partido; Copa del jueves en Andorra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 14,6-15,0; próximos partidos de ESPN"
+    },
+    {
+      "texto": "Tesis 5: el Oviedo saca córners y los concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 5,5 a favor, 6,5 en contra"
+    }
+  ],
+  "resumen": "39 afirmaciones comprobadas en la segunda vuelta: todas las de hecho cuadran; las cuatro correcciones (Chris Ramos de baja, Pedrola/Aisar/Dani Calvo ausentes ante la Real Sociedad B, Comité «esta semana», sin la cita de Cervera) están bien. Nada que corregir.",
+  "match_id": "2026-27_Tenerife_RealOviedo",
+  "clase": "previa",
+  "huella": "2de22cba89efdd84e1b5883c8b05325410302866bcf36f1fb1c86df584f40f22",
+  "hecha": "2026-12-14T10:06:25.492201+00:00"
+}

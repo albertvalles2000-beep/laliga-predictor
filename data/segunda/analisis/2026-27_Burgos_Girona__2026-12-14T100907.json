@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nDuelo directo por el playoff en El Plantío, con el balón repartido y un Burgos que rematará bastante más. El Girona toca mejor y tiene en Vanat el delantero más fino del partido, pero lejos de Montilivi rinde mucho menos. Se decide en el área del Girona, que concede muchos tiros, y en lo que le pese la Copa del miércoles. El primer gol pesará mucho, porque los dos se echan atrás con ventaja.\n\n## La actualidad\nEl Burgos es un equipo de casa. En El Plantío ha ganado siete de sus diez partidos de Liga y solo ha perdido uno, ante el Granada. Fuera es otro, con dos victorias en ocho salidas. El domingo perdió 0-1 en Son Moix, donde remató 16 veces y jugó contra diez desde el 70'. Tiene 30 puntos. Saúl del Cerro recibió una patada en la cara de Fuentes, que acabó expulsado.\n\nEl Girona suma 31 puntos y viene de empatar 0-0 en Granada, donde Rubén Alcaraz mandó fuera un penalti antes del descanso. En casa ha ganado seis de sus diez partidos de Liga. Fuera, tres de ocho, con dos empates y tres derrotas. Siguen fuera Van de Beek y Furtado, lesionados. Bryan Gil reapareció en Granada tras dos meses de baja. Antes de viajar a Burgos, el miércoles 16 recibe al Alavés en la Copa, y Quique Álvarez tendrá que repartir los minutos. El Burgos tendrá la semana entera para preparar el partido.\n\n## Dónde se decide\n- **El remate del Burgos.** Tira unas 14 veces por partido y el Girona concede otras tantas. Fores y Karrikaburu se acercan a los tres tiros cada 90 minutos y son los que más marcan del equipo.\n- **Vanat.** Es el que más marca de los dos equipos, con siete goles, uno cada 135 minutos. Con Asprilla y Unai Hernández por detrás, el Girona necesita poco para hacer daño.\n- **Los córners.** El Burgos saca cinco por partido y el Girona, poco más de cuatro. En casa ante el Sabadell y el Celta B llegó a diez.\n\n## Cómo puede ir\nEl Burgos parte como ligero favorito, con el partido abierto. Que haya más de 2,5 goles tiene un 46 % y que marquen los dos, un 53 %.\n- **Marca primero el Burgos.** Tendría mucho ganado. Se replegaría y el Girona, que aprieta cuando pierde, tendría el balón para buscar el empate.\n- **Marca primero el Girona.** El Burgos empata o remonta muchas veces en ese caso, y en casa apretaría con todo.\n- **Qué vigilar.** Las piernas del Girona en la segunda parte. Si repite titulares de la Copa, los minutos finales pueden ser del Burgos.\n\n## Dónde puede fallar\n- **El once del Girona.** Si guarda a sus titulares el miércoles y llega fresco, es mejor equipo que el Burgos y puede llevarse el partido.\n- **El Girona del balón.** Si tiene la pelota como ante el Valladolid, el Burgos rematará bastante menos de lo previsto.\n",
+  "tesis": [
+    {
+      "texto": "El Burgos tendrá al menos el 43 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 43,
+      "confianza": 0.78,
+      "p_modelo": 0.7814
+    },
+    {
+      "texto": "El Burgos rematará al menos 13 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 13,
+      "confianza": 0.76,
+      "p_modelo": 0.7572
+    },
+    {
+      "texto": "El Burgos tirará a puerta al menos cuatro veces",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.8,
+      "p_modelo": 0.7952
+    },
+    {
+      "texto": "El Burgos sacará al menos cuatro córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.75,
+      "p_modelo": 0.7489
+    },
+    {
+      "texto": "El Girona rematará al menos ocho veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.81,
+      "p_modelo": 0.811
+    },
+    {
+      "texto": "El Girona tirará a puerta al menos dos veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.87,
+      "p_modelo": 0.8712
+    },
+    {
+      "texto": "Habrá al menos cuatro tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.83,
+      "p_modelo": 0.8251
+    }
+  ],
+  "revision": "7731db69b3195ca685b9ddc7c37884afd76ab6c47a92ee76b8dd544a12856e81",
+  "match_id": "2026-27_Burgos_Girona",
+  "created_at": "2026-12-14T10:09:07.482478+00:00",
+  "sha256": "874572ed1a01a00ed971fe23bd12d3f5bae6a02113763759cd2f461ef729aa80"
+}

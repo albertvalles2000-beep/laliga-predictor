@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Villarreal tendrá el balón y Osasuna lo esperará replegado, con la idea de buscar a Budimir con centros. El peligro del Villarreal llegará sobre todo del balón parado y de los tiros desde fuera del área; el de Osasuna, casi siempre de un balón colgado. El primer gol pesará mucho, porque los dos tienden a echarse atrás y ceder la pelota cuando van por delante.\n\n## La actualidad\n\nOsasuna viene de caer 5-0 en el Bernabéu, su única derrota en sus cinco partidos de Liga más recientes. Allí Arrasate probó con tres centrales y el equipo se partió en la segunda parte. Él mismo pidió que la resaca dure poco y que el equipo mejore fuera de casa. El miércoles 16 juega la Copa en Majadahonda y tendrá menos de tres días para recuperarse. Moi Gómez, Bretones y Aitor Fernández se quedaron fuera de la lista del Bernabéu por lesión. Rosier está a una amarilla de la suspensión.\n\nEl Villarreal encadena tres victorias en Liga, la más reciente un 2-0 al Rayo. Íñigo Pérez pide a los suyos que no bajen la intensidad con el 0-0 ni cuando van por delante. El martes 15 visita al Antequera en la Copa, un día antes que Osasuna. No tendrá a Buchanan, con una lesión muscular en el bíceps femoral para unas cuatro semanas, así que Carlos Romero o Sergi Cardona pueden ocupar su banda. Comesaña está a una amarilla de la suspensión.\n\nEl Villarreal pelea por Europa. Osasuna, en mitad de la tabla, quiere alejarse del descenso antes de cerrar el año.\n\n## Dónde se decide\n\n**El balón parado del Villarreal.** Saca 6,6 córners por partido y remata dos veces a balón parado. Osasuna concede 2,5 remates así, uno de los peores registros de la liga, y también muchos cabezazos.\n\n**Los centros de Osasuna.** El 38 % de sus ocasiones nacen de un centro, uno de los porcentajes más altos de Primera. Budimir remata tres veces cada 90 minutos. Enfrente tendrá a una defensa que apenas concede cabezazos: 1,6 por partido.\n\n**La frontal del área.** El Villarreal tendrá la pelota, pero solo el 61 % de sus tiros salen de dentro del área. Contra un bloque bajo le tocará disparar de lejos, y ahí la puntería de Moleiro y Gueye vale mucho.\n\n## Cómo puede ir\n\nSe espera un Osasuna con cerca del 40 % del balón y unos 12 remates por 14 del Villarreal. Partido abierto, con el Villarreal como ligero favorito y mucho sitio para el empate.\n\nLo más probable es que marque primero el Villarreal, y cuando se adelanta gana siete de cada diez veces. Si marca antes Osasuna, se echará atrás y el Villarreal apretará; aun así, la mitad de las veces el Villarreal saca al menos un empate. El primer gol puede tardar: en uno de cada cuatro casos no llega hasta la segunda parte.\n\nEn directo, conviene mirar desde dónde remata el Villarreal. Muchos tiros desde fuera y pocos dentro del área son señal de que Osasuna está cerrando bien.\n\n## Dónde puede fallar\n\nLas tres últimas visitas del Villarreal a El Sadar en Liga acabaron en empate (1-1, 2-2 y 2-2).\n\nOsasuna marca muy por debajo de lo que genera: casi ocho goles menos de los que darían sus ocasiones en sus 19 partidos con datos. Si Budimir afina, el partido cambia.\n\nLos dos juegan la Copa entre semana y pueden rotar o llegar con molestias. Osasuna, con un día menos de descanso, es el que más lo puede notar. Si Arrasate repite los tres centrales, el Villarreal tendrá todavía más balón y menos espacio.\n",
+  "tesis": [
+    {
+      "texto": "Osasuna no pasará del 47 % de posesión. Confianza algo por debajo del modelo: si el Villarreal se adelanta pronto puede cederle el balón.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 47,
+      "confianza": 0.82,
+      "p_modelo": 0.8595
+    },
+    {
+      "texto": "Osasuna rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "Osasuna rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Villarreal rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.76,
+      "p_modelo": 0.7644
+    },
+    {
+      "texto": "Se verán al menos tres tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8591
+    }
+  ],
+  "revision": "9ed1797acb5cf422b774faaa605cc044ba8f175d242a213604cb3e216fc9cd75",
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "created_at": "2026-12-14T10:08:09.661484+00:00",
+  "sha256": "a0bbddf198a0c88707efea7cc7a5734d02b92ba74ef1fd579d68d23bc90508ad"
+}

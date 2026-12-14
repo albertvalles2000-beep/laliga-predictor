@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Rayo tendrá algo más de balón en Vallecas y lo usará para apretar arriba y robar cerca del área del Málaga. Su peligro llegará por volumen, con muchos remates de lejos, mucha pelota parada y contras rápidas ante una defensa que se descose. El Málaga, colista y en plena crisis, buscará sobrevivir atrás y salir con Adrián Niño. Un gol pronto del Rayo dejaría al Málaga ante una tarde muy larga.\n\n## La actualidad\nEl Rayo viene de una semana mala. Perdió 0-5 con el Athletic en casa y 2-0 en el campo del Villarreal, donde perdonó varias ocasiones claras. Ha perdido tres de sus cinco últimos partidos de Liga. Beñat San José no tiene a Pedro Díaz, sancionado por la roja de La Cerámica. Lejeune es duda por un problema muscular. Eliminado de la Copa, el Rayo tiene la semana libre para preparar el partido.\n\nEl Málaga es colista con cinco puntos y ha perdido sus cinco últimos partidos de Liga. En los dos últimos encajó 12 goles, un 6-1 en el campo del Sevilla y un 0-6 con el Barça en casa. El club destituyó a Funes y Francis Bravo dirigió como interino ante el Barça mientras busca entrenador. Juega la Copa entre semana ante el Europa. No tiene a Carlos Dotor, lesionado en el bíceps femoral hasta enero.\n\n## Dónde se decide\nEl primer cruce, la pelota parada del Rayo. Remata 2,7 veces a balón parado por partido, una cifra que pocos igualan, y de ahí saca mucho peligro. Ante el Málaga se le esperan unos siete córners, cuando el equipo de casa saca 5,5 de media.\n\nEl segundo, la presión y las contras. El Rayo hace el 84 % de sus faltas en campo rival y remata una vez por partido al contragolpe, una cifra muy alta. Y el Málaga concede también un remate por partido al contragolpe. Camello, con siete goles en Liga, es el que más marca por minuto en el Rayo.\n\nEl tercero, la frontal. El 46 % de los tiros del Rayo sale de fuera del área y le cuesta pisarla, así que la cantidad de remates no siempre se traduce en ocasiones claras. Ha marcado cinco goles menos de lo que dicen sus ocasiones. El Málaga, en cambio, ha encajado once más de lo esperable.\n\n## Cómo puede ir\nEl Rayo es claro favorito y lo más probable es que marque primero. Por delante, el Rayo baja algo el ritmo. El Málaga, por detrás, tendría que abrirse y ganaría algo de peligro, pero también dejaría espacio para las contras. Si se adelanta el Málaga, el Rayo aprieta todavía más, y el Málaga con ventaja suele encerrarse y conceder muchísimos remates. El primer gol puede tardar algo, pero un 0-0 sería raro. Hay un 57 % de opciones de que se marquen tres goles o más.\n\nEn directo, tres señales. Los córners del Rayo, con tres o más al descanso. Algún remate a balón parado antes del intermedio. Y las faltas del Rayo en campo rival, que dirán si la presión funciona.\n\n## Dónde puede fallar\nEl golpe de la semana. El Rayo puede llegar tocado tras el 0-5 y la derrota en Villarreal, y sin Pedro Díaz pierde control en el medio. Si además cae Lejeune, la defensa queda más expuesta.\n\nEl Málaga, por su parte, puede dar un estirón si estrena entrenador. Y la puntería del Rayo es un riesgo real, porque remata mucho pero define mal. Si Niño, el que más goles hace por minuto en el Málaga, acierta pronto, el partido se pone cuesta arriba para el favorito.\n",
+  "tesis": [
+    {
+      "texto": "El Rayo rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo tendrá al menos el 46 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 46,
+      "confianza": 0.78,
+      "p_modelo": 0.7824
+    },
+    {
+      "texto": "El Málaga rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Rayo sacará al menos cinco córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 5,
+      "confianza": 0.8,
+      "p_modelo": 0.7995
+    },
+    {
+      "texto": "El Rayo tirará al menos 15 veces.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 15,
+      "confianza": 0.8,
+      "p_modelo": 0.8001
+    },
+    {
+      "texto": "El Rayo marcará al menos un gol.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": 0.8802
+    }
+  ],
+  "revision": "b642c034bdea660e7917196320d2fda6007046647a4bc6589b30325669ca9552",
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "created_at": "2026-12-14T10:11:56.041150+00:00",
+  "sha256": "e27c6421590a1383774cc1ecf461f69b979dba896b1acd3b822095d0e8468e5b"
+}

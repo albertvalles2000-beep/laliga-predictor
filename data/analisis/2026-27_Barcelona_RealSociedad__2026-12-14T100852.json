@@ -1,0 +1,57 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Barça tendrá la pelota y jugará casi todo el partido en campo de la Real, que suele querer el balón pero aquí pasará largos ratos cerca de su área. El peligro saldrá del volumen azulgrana y del balón parado, justo donde la Real concede más remates. Si el Barça marca pronto, el partido se le pone muy de cara; la Real necesita aguantar el arranque y encontrar a Óskarsson a la espalda de una defensa muy adelantada.\n\n## La actualidad\n\nEl Barça llega lanzado. Ha ganado sus cinco partidos de Liga más recientes. El sábado goleó 0-6 en Málaga con los mismos titulares que habían ganado al City en la Champions. El martes 15 visita al Zaragoza en la Copa, el sitio natural para repartir minutos antes del último partido del año.\n\nSigue sin Lamine Yamal, con una lesión en el bíceps femoral, ni De Jong, con el gemelo tocado. Tampoco están Christensen ni Bardghji, que tiene roto el cruzado: Flick los descartó a todos para lo que queda de 2026. Pedri, con una lesión leve en el aductor, es duda: Flick quiere tenerlo para este partido, pero ya avisó de que no correrá riesgos. Xavi Espart, que se recupera del tobillo, es duda. Fermín está a una amarilla de la suspensión.\n\nLa Real ganó 2-0 al Getafe el domingo y cortó una racha de cuatro derrotas seguidas en Liga. Sigue metida en la pelea por Europa. El miércoles 16 juega la Copa en Reus y llegará al Camp Nou con un día menos de descanso que el Barça. Sigue sin Barrenetxea, que se perderá lo que queda de temporada. Sarr, Sucic y Yangel Herrera están a una amarilla de la suspensión. Matarazzo tiene además dos opciones nuevas en las bandas: Kubo, que se soltó jugando hacia dentro desde la izquierda, y el canterano Dani Díaz.\n\n## Dónde se decide\n\n**Los córners del Barça.** Saca seis por partido y la Real concede 5,5. Esta vez se le esperan unos ocho, cuando la media de los equipos de casa es 5,5.\n\n**El balón parado.** La Real concede 2,3 remates a balón parado por partido, una de las cifras más altas de la liga. El Barça saca de ahí 0,37 goles esperados por partido, más que casi nadie.\n\n**La línea alta del Barça.** Provoca 3,6 fueras de juego por partido y concede solo 7,6 tiros. La Real remata el 42 % de las veces desde fuera del área: si no gana la espalda con los desmarques de Óskarsson, le tocará probar de lejos.\n\n## Cómo puede ir\n\nSe espera un Barça con cerca del 63 % del balón y unos 22 remates por nueve de la Real. Es gran favorito y lo más probable es que se adelante él. Cuando marca primero, gana nueve de cada diez veces. El primer gol suele llegar pronto, en dos de cada tres casos antes del 30'.\n\nSi se adelanta la Real, se echará atrás y perderá peligro, mientras el Barça carga todavía más. Aun así, en ocho de cada diez de esos partidos el Barça acaba sacando algo. Entre los dos se esperan casi cuatro goles.\n\nEn directo, la señal son los córners: cuatro o más del Barça al descanso indican que la Real está metida atrás y que el partido va por donde se espera.\n\n## Dónde puede fallar\n\nLa Real ganó dos de los cinco duelos de Liga más recientes, los dos en Anoeta. El de enero acabó 2-1. En casa del Barça perdió los otros tres.\n\nEl Barça marca muy por encima de sus ocasiones: 19 goles más de los que darían sus remates en sus 19 últimos partidos con datos. Una tarde de poca puntería bajaría mucho la cuenta.\n\nSin Lamine ni De Jong, el Barça pierde regate por la derecha y pausa en el centro. En Málaga no se notó, pero contra una Real que presiona arriba la salida puede sufrir más. Si Flick tira de rotaciones tras la Copa, el volumen previsto bajaría.\n",
+  "tesis": [
+    {
+      "texto": "El Barça tendrá al menos el 57 % del balón.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 57,
+      "confianza": 0.77,
+      "p_modelo": 0.7684
+    },
+    {
+      "texto": "El Barça rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.85,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Barça sacará al menos seis córners.",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 6,
+      "confianza": 0.8,
+      "p_modelo": 0.8312
+    },
+    {
+      "texto": "El Barça rematará al menos 17 veces.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 17,
+      "confianza": 0.81,
+      "p_modelo": 0.8104
+    },
+    {
+      "texto": "El Barça marcará al menos dos goles.",
+      "stat": "goles_local",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.77,
+      "p_modelo": 0.7743
+    }
+  ],
+  "revision": "42b7999f8ee98cd3df9aaef5161c0f13db79f4b904f4ba18ea899d3df53cdd18",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "created_at": "2026-12-14T10:08:52.802630+00:00",
+  "sha256": "a4b2bcaf7b76487653319cbd33d8718c72068107502144d0ffbeb9af69dd2ae0"
+}

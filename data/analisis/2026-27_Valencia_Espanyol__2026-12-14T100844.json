@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Valencia, que suele vivir sin el balón, tendrá algo más de pelota de lo habitual ante un Espanyol que presiona arriba, y el partido se llenará de faltas e interrupciones. El Valencia remata poco pero con buenas ocasiones, a la contra y con pases al hueco; el Espanyol vive de los centros. Se esperan pocos goles, y el que marque primero se echará atrás a defender la ventaja.\n\n## La actualidad\n\nEl Valencia ha perdido uno de sus cinco partidos de Liga más recientes, el 0-3 contra el Madrid, y el domingo sacó un 2-2 en el Metropolitano. Aguirre habla de un equipo que va despacio, pero hacia arriba. El miércoles 16 juega la Copa en Barcelona, ante el Sant Andreu, así que llegará con poco descanso.\n\nNo estará Hugo Duro, sancionado por la roja directa del Metropolitano, ni Dieng, con una lesión muscular en el isquiotibial. Jesús Vázquez apunta a este partido para reaparecer. Maffeo y Pepelu están a una amarilla de la suspensión.\n\nEl Espanyol juega hoy, lunes 14, en casa contra el Celta. Llega a ese partido con cinco jornadas de Liga sin perder, con dos victorias y tres empates, y no tiene Copa entre semana. Cala y Moscardo se pierden la temporada por sendas roturas del cruzado, y Kike García sigue lesionado. Urko González arrastra molestias y está por ver si entra en la lista de esta noche ante el Celta. El Hilali cumple hoy su partido de sanción, y Edu Expósito llega a la cita con el Celta a una amarilla de la suspensión.\n\nLos dos tienen el descenso todavía cerca y les vendría bien cerrar el año con una victoria.\n\n## Dónde se decide\n\n**El juego aéreo.** Los dos conceden muchos remates de cabeza, 2,5 por partido el Valencia y 2,4 el Espanyol. El Espanyol saca el 24 % de sus ocasiones de un centro y se le esperan unos dos cabezazos.\n\n**La presión del Espanyol.** Hace el 75 % de sus faltas en campo rival y el Valencia acierta solo el 79 % de sus pases, uno de los porcentajes más bajos de la liga. Cada robo arriba vale mucho para un equipo que crea poco cuando ataca en estático.\n\n**La contra del Valencia.** Remata poco, 9,5 veces por partido, pero tiene una de las mejores medias de Primera en calidad de ocasión: 0,14 goles esperados por tiro. Sale muy rápido tras robar y busca el pase al hueco más que casi nadie.\n\n## Cómo puede ir\n\nSe espera un Valencia con cerca del 47 % del balón y unos 14 remates por 11 del Espanyol. Partido abierto, con el Valencia como ligero favorito y mucho sitio para el empate. Habrá pocos goles: entre los dos, algo más de dos de media.\n\nQuien marque primero tendrá mucho ganado. Si se adelanta el Valencia, gana siete de cada diez veces; si lo hace el Espanyol, seis de cada diez. Los dos tienden a encerrarse cuando van por delante. El primer gol puede tardar: en tres de cada diez casos no llega hasta la segunda parte.\n\nEn directo, la señal son las faltas del Espanyol en campo rival. Si se acumulan pronto, el Valencia no está pudiendo salir jugando.\n\n## Dónde puede fallar\n\nCuatro de los cinco duelos de Liga más recientes entre los dos acabaron en empate.\n\nEl Espanyol encaja bastantes menos goles de los que darían las ocasiones que concede: más de ocho de diferencia en sus 19 partidos con datos. Si esa racha se corta, el partido se abre.\n\nEl Valencia juega la Copa tres días antes y Aguirre tendrá que repartir esfuerzos. Sin Hugo Duro pierde además a su revulsivo habitual desde el banquillo. Lo que deje hoy el Espanyol-Celta, en sanciones o lesiones, puede cambiar también la lista visitante.\n",
+  "tesis": [
+    {
+      "texto": "El Valencia rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.86,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Espanyol rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Valencia rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Espanyol rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "No habrá más de tres goles en el partido.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.81,
+      "p_modelo": 0.8062
+    },
+    {
+      "texto": "Se pitarán al menos 23 faltas.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 23,
+      "confianza": 0.81,
+      "p_modelo": 0.8053
+    },
+    {
+      "texto": "Se verán al menos cuatro tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7604
+    }
+  ],
+  "revision": "7b7d07822d6743d07e0ce5ff45ec1ed345bcef3ced6ad2813a7faa213168df8f",
+  "match_id": "2026-27_Valencia_Espanyol",
+  "created_at": "2026-12-14T10:08:44.152937+00:00",
+  "sha256": "b4c22aa4ab5aba42d90f06b513631c8faf7c4fdbd6ce0073f364901d64a21b23"
+}

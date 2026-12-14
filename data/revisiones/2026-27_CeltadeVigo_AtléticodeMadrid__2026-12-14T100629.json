@@ -1,0 +1,279 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Celta visita al Espanyol el lunes 14",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, próximos partidos: Mon 14/12 21:00 Espanyol - Celta Vigo"
+    },
+    {
+      "texto": "sin ganar en Liga desde el 18 de octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db (matches): última victoria de Liga, 18/10 Celta 2-1 Alavés; después 0-0 Betis, 0-3 Rayo, 0-0 Levante, 1-2 Real Madrid, 1-2 Villarreal, 1-4 Barcelona"
+    },
+    {
+      "texto": "Había perdido cuatro de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 31/10 P, 08/11 E, 21/11 P, 29/11 P, 05/12 P"
+    },
+    {
+      "texto": "llegaba a Cornellà con 13 puntos, en plena pelea por no bajar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 16.º con 13 pts; 17.º Levante y 18.º Getafe con 13 (dossier: 0 puntos sobre el descenso)"
+    },
+    {
+      "texto": "Tendrá seis días hasta recibir al Atlético",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Lunes 14/12 21:00 a domingo 20/12 16:15; dossier: 5,8 días de descanso"
+    },
+    {
+      "texto": "Giráldez no cuenta con Iago Aspas, con una rotura fibrilar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; MD 09/12, comunicado del club: rotura fibrilar en el bíceps femoral derecho, un mes; se pierde Espanyol, Atlético y Deportivo"
+    },
+    {
+      "texto": "ni con Álvaro Núñez, operado de apendicitis",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca 09/12: intervenido de apendicitis, baja de un mes aproximadamente"
+    },
+    {
+      "texto": "Tampoco con Sebastián Cáceres, lesionado en el bíceps femoral",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca 12/12, parte del club: rotura fibrilar grado I en el bíceps femoral derecho, tres semanas, se pierde Espanyol y Atlético"
+    },
+    {
+      "texto": "Miguel Román y Hugo González vuelven a estar disponibles",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 13/12 «Hugo González novedad en la convocatoria — También viaja Miguel Román»; MD 13/12 «El Celta recupera a Miguel Román»"
+    },
+    {
+      "texto": "Giráldez entrena al Celta",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, entrenadores"
+    },
+    {
+      "texto": "Ha sumado un punto en sus tres últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 P, 06/12 P, 13/12 E"
+    },
+    {
+      "texto": "perdió en el campo del Barça, cayó 5-6 con el Betis en el Metropolitano y empató 2-2 con el Valencia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 02/12 fuera ante Barcelona 1-2 P; 06/12 en casa ante Betis 5-6 P; 13/12 en casa ante Valencia 2-2 E"
+    },
+    {
+      "texto": "En esos tres partidos encajó diez goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "2 + 6 + 2 = 10 (hechos de referencia)"
+    },
+    {
+      "texto": "El miércoles 16 juega la Copa en Arosa, el rival que eliminó al Celta",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Wed 16/12 Copa Arosa - Atlético; Celta 02/12 Copa fuera ante Arosa 0-1 P"
+    },
+    {
+      "texto": "puede rotar pensando en Balaídos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": ""
+    },
+    {
+      "texto": "Simeone no tiene a Baena",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; MD 11/12, parte del club: baja ante Valencia, Arosa y Celta"
+    },
+    {
+      "texto": "Simeone no tiene a Lookman",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; MD 05/12: esguince de rodilla de alto grado, Simeone espera recuperarlo hacia el 10 de enero"
+    },
+    {
+      "texto": "Julián Álvarez no jugó ante el Valencia por un golpe en el pie",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 «Julián Alvarez, baja ante el Valencia: traumatismo en el pie» (Simeone lo confirmó en rueda de prensa); AS 14/12 «no pudo jugar ante el Valencia por un traumatismo en un pie»"
+    },
+    {
+      "texto": "Sørloth sigue de baja por una lesión muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (elgoldigital 26/11: lesión muscular en la pierna derecha, sin fecha de vuelta, difícil antes de fin de 2026); MD 11/12 lo da como baja para Valencia, Arosa y Celta; AS 13/12 (once ante el Valencia) y AS 14/12 lo siguen contando entre las bajas"
+    },
+    {
+      "texto": "El Atlético remata unas 15 veces por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 15,3"
+    },
+    {
+      "texto": "el 45 % de sus tiros sale de fuera del área, un porcentaje muy alto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 45 % (muy alto)"
+    },
+    {
+      "texto": "un Celta replegado que concede unos 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 14,4; PPDA 16,0 (muy alto)"
+    },
+    {
+      "texto": "y deja disparar de lejos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (pbp_shots 2026-27): el 39 % de los tiros que concede el Celta son de fuera del área, 5.º más alto de la liga"
+    },
+    {
+      "texto": "El Atlético saca 5,6 córners por partido y remata 2,3 veces a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 5,6; tiros a balón parado 2,3"
+    },
+    {
+      "texto": "Grimaldo, que marcó de falta al Valencia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN 13/12: 34' Grimaldo de falta directa"
+    },
+    {
+      "texto": "Grimaldo suma 0,42 goles cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 0.42 goles/90"
+    },
+    {
+      "texto": "El Celta, con 2,9 córners y menos de un remate a balón parado por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 2,9; tiros a balón parado 0,9"
+    },
+    {
+      "texto": "La defensa rojiblanca concede menos de 12 tiros por partido, pero cada uno vale 0,13 goles esperados, un registro muy alto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 11,8; calidad de lo que concede 0,13 (muy alto)"
+    },
+    {
+      "texto": "En el Celta, los que más disparan son Pablo Durán y Driouech",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Pablo Durán 2,3 tiros/90, Driouech 2,0"
+    },
+    {
+      "texto": "El Celta genera apenas 1,09 goles esperados por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por partido 1,09"
+    },
+    {
+      "texto": "El Atlético parte como favorito y lo más probable es que marque primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 21/28/51; marca primero el Atlético 61 %"
+    },
+    {
+      "texto": "Si el Atlético marca, el Celta por detrás apenas remata más que con empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: Celta empatando 10,0 tiros/90, perdiendo 10,8"
+    },
+    {
+      "texto": "Si se adelanta el Celta, se encierra y concede bastantes más remates que con el marcador igualado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Celta concede 19,6 tiros/90 ganando frente a 12,1 empatando"
+    },
+    {
+      "texto": "el Atlético tendría tiempo para remontar",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Apoyo: guion, el Atlético empata o remonta el 54 % de las veces"
+    },
+    {
+      "texto": "Un 0-0 es raro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: sin goles 5 %"
+    },
+    {
+      "texto": "Hay un 55 % de opciones de tres goles o más y un 60 % de que marquen los dos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 55 %, ambos marcan 60 %"
+    },
+    {
+      "texto": "el balón parado rojiblanco, que sin Baena depende más de la zurda de Grimaldo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Baena es baja (registrada, MD 11/12) y era quien más remates daba desde córner (futbol.db, pbp_shots: 8); Grimaldo marcó de falta al Valencia y lleva seis goles de penalti (AS 14/12). La valoración «depende más» es lectura"
+    },
+    {
+      "texto": "El Atlético ha marcado casi cinco goles más de los que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados +4,7"
+    },
+    {
+      "texto": "el Celta ha encajado casi siete menos de lo esperable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: encajados −6,8 (negativo = recibe menos de lo esperado)"
+    },
+    {
+      "texto": "ante una defensa que hoy encaja con facilidad",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "10 goles encajados en los tres últimos de Liga; AS 14/12 «encaja goles con facilidad»"
+    },
+    {
+      "texto": "el Celta, que apenas presiona, le esperará en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: PPDA 16,0 (muy alto), posesión 47 %"
+    },
+    {
+      "texto": "Al equipo de Simeone le cuesta pisar el área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 55 % (muy bajo)"
+    },
+    {
+      "texto": "El Celta remata poco, pero el Atlético concede ocasiones muy limpias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Celta 10,4 tiros (bajo); Atlético concede 0,13 xG por tiro (muy alto)"
+    },
+    {
+      "texto": "el Celta con ventaja se mete atrás y lo pasa mal",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando 6,9 tiros a favor y 19,6 en contra por 90"
+    },
+    {
+      "texto": "El primer gol pesará mucho; el partido, desorden atrás del Atlético, menos chispa si no rota",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": ""
+    }
+  ],
+  "resumen": "Segunda vuelta (huella b7d8768ab946): 45 afirmaciones revisadas (42 ok, 3 opinión); las tres frases corregidas (Sørloth de baja, Julián sin jugar ante el Valencia por un golpe en el pie y el balón parado con Grimaldo sin Baena) tienen fuente y no queda nada falso ni sin fuente.",
+  "match_id": "2026-27_CeltadeVigo_AtléticodeMadrid",
+  "clase": "previa",
+  "huella": "b7d8768ab946a2dd78406c40788225c515fb2c579bb0cf833dfe9ac361f1da96",
+  "hecha": "2026-12-14T10:06:29.901354+00:00"
+}

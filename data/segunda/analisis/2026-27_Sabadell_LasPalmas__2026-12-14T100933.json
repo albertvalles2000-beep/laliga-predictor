@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Sabadell dejará la pelota a Las Palmas y buscará el área rápido, con muchos remates y muchos córners. Las Palmas toca mejor, pero tira poco y concede bastante, justo lo que le conviene al equipo de casa. Todo pasa por la puntería del Sabadell, que remata mucho y marca poco. Quien se adelante tendrá mucho ganado, porque los dos se repliegan con el marcador a favor.\n\n## La actualidad\nEl Sabadell lleva nueve partidos de Liga sin ganar, con seis empates, los cuatro últimos seguidos. El sábado 12 igualó en Cádiz un 2-0 en la segunda parte y llega con la moral de haber reaccionado. Tiene 22 puntos y en casa sigue invicto en Liga, con tres victorias y cinco empates. Su problema es el gol. Con 15 tantos en 18 jornadas, es el equipo que menos marca de Segunda, y seis de sus partidos han acabado 0-0. Recupera a Urri, que ya cumplió su partido de sanción. Nuamah se perdió el partido de Cádiz por molestias en los isquiotibiales.\n\nLas Palmas suma 27 puntos y no ha empatado fuera en toda la Liga, con cuatro victorias y cinco derrotas. Perdió 1-4 en Córdoba y después rescató en el descuento un 1-1 en casa ante el Celta B. Albert Sánchez salió enfadado consigo mismo y admitió que su equipo sufre cuando no tiene la pelota. No estará Jesé, sancionado por la quinta amarilla, y Recoba sigue cumpliendo su sanción de seis partidos. Caro se retiró con un problema en el isquio ante el Celta B y Albert Sánchez ve muy difícil que llegue. Le tocaría a Adri Suárez, que lo sustituyó ante el Celta B y debutó así en Segunda. Vuelve Pezzolesi, que ya cumplió su partido de sanción.\n\n## Dónde se decide\n- **El volumen del Sabadell.** Remata unas 14 veces por partido y Las Palmas concede casi otras tantas. Le falta acierto. En sus tres últimos partidos de Liga tiró 41 veces y solo siete fueron a puerta.\n- **Los córners.** El Sabadell saca seis por partido, de los que más en la categoría. En sus cuatro últimos partidos de Liga sumó 35. Las Palmas se queda en cuatro y medio.\n- **Una defensa que concede poco.** El Sabadell permite diez remates por partido, de los que menos en Segunda. Las Palmas tira unas 11 veces y su mejor recurso es Manu Fuster, con dos remates cada 90 minutos.\n\n## Cómo puede ir\nEl Sabadell parte como ligero favorito y el empate tiene mucho sitio. Se esperan pocos goles. Que haya más de 2,5 tiene un 35 % y que marquen los dos, un 44 %.\n- **Marca primero el Sabadell.** Tendría mucho ganado. Se echaría atrás y Las Palmas, con la pelota, tendría que encontrar huecos ante una defensa que concede muy poco.\n- **Marca primero Las Palmas.** El Sabadell tendría que asumir el peso del partido, algo que le cuesta, aunque en Cádiz ya remontó dos goles.\n- **El primer gol puede tardar.** Con el Sabadell, los partidos cerrados son costumbre. Si al descanso suma muchos remates y casi ninguno a puerta, se repite la historia de las últimas semanas.\n\n## Dónde puede fallar\n- **La portería de Las Palmas.** Si Caro no llega, un portero con solo 19 minutos en Liga puede cambiar la confianza de toda la defensa.\n- **Las Palmas del balón.** Si consigue tener la pelota y llevar el partido al campo del Sabadell, el volumen local bajará mucho.\n- **Un día de acierto.** El Sabadell ya marcó tres goles en casa al Córdoba y al Oviedo. Si Rahmani o Baena aciertan pronto, el partido se abre y llegan más goles de los previstos.\n",
+  "tesis": [
+    {
+      "texto": "El Sabadell tendrá al menos el 40 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 40,
+      "confianza": 0.8,
+      "p_modelo": 0.7951
+    },
+    {
+      "texto": "El Sabadell rematará al menos diez veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.87,
+      "p_modelo": 0.8694
+    },
+    {
+      "texto": "El Sabadell sacará al menos cuatro córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.76,
+      "p_modelo": 0.7636
+    },
+    {
+      "texto": "Las Palmas rematará al menos ocho veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.77,
+      "p_modelo": 0.7675
+    },
+    {
+      "texto": "Las Palmas tirará a puerta al menos dos veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.86,
+      "p_modelo": 0.8576
+    },
+    {
+      "texto": "No habrá más de tres goles en el partido",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.84,
+      "p_modelo": 0.8442
+    },
+    {
+      "texto": "Habrá al menos cuatro tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.81,
+      "p_modelo": 0.8135
+    }
+  ],
+  "revision": "c14afb33a7ee04ad1a836e1a1223f5aa1a5c2c50b1181b9b2f381b249963692f",
+  "match_id": "2026-27_Sabadell_LasPalmas",
+  "created_at": "2026-12-14T10:09:33.322964+00:00",
+  "sha256": "1b54cf37830f1998876826c08ab508e48f0011247468f9f7d967c4bc74382d82"
+}

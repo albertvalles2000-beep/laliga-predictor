@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nEl Atlético llevará la pelota en Balaídos y el Celta, que apenas presiona, le esperará en su campo. Al equipo de Simeone le cuesta pisar el área, así que buena parte de su peligro llegará de lejos y a balón parado. El Celta remata poco, pero el Atlético concede ocasiones muy limpias y anda muy abierto atrás. El primer gol pesará mucho, porque el Celta con ventaja se mete atrás y lo pasa mal.\n\n## La actualidad\nEl Celta visita al Espanyol el lunes 14 sin ganar en Liga desde el 18 de octubre. Había perdido cuatro de sus cinco últimos partidos de Liga y llegaba a Cornellà con 13 puntos, en plena pelea por no bajar. Tendrá seis días hasta recibir al Atlético. Giráldez no cuenta con Iago Aspas, con una rotura fibrilar, ni con Álvaro Núñez, operado de apendicitis. Tampoco con Sebastián Cáceres, lesionado en el bíceps femoral. Miguel Román y Hugo González vuelven a estar disponibles.\n\nEl Atlético va cuesta abajo. Ha sumado un punto en sus tres últimos partidos de Liga: perdió en el campo del Barça, cayó 5-6 con el Betis en el Metropolitano y empató 2-2 con el Valencia. En esos tres partidos encajó diez goles. El miércoles 16 juega la Copa en Arosa, el rival que eliminó al Celta, y puede rotar pensando en Balaídos. Simeone no tiene a Baena ni a Lookman. Sørloth sigue de baja por una lesión muscular, y Julián Álvarez no jugó ante el Valencia por un golpe en el pie.\n\n## Dónde se decide\nEl primer cruce está en la frontal. El Atlético remata unas 15 veces por partido, pero el 45 % de sus tiros sale de fuera del área, un porcentaje muy alto. Enfrente tendrá un Celta replegado que concede unos 14 remates por partido y deja disparar de lejos.\n\nEl segundo es la pelota parada. El Atlético saca 5,6 córners por partido y remata 2,3 veces a balón parado. Grimaldo, que marcó de falta al Valencia, suma 0,42 goles cada 90 minutos. El Celta casi no vive de eso, con 2,9 córners y menos de un remate a balón parado por partido.\n\nEl tercero, la defensa rojiblanca. Concede pocos tiros, menos de 12 por partido, pero cada uno vale 0,13 goles esperados, un registro muy alto. En el Celta, los que más disparan son Pablo Durán y Driouech. El equipo genera poco, apenas 1,09 goles esperados por partido.\n\n## Cómo puede ir\nEl Atlético parte como favorito y lo más probable es que marque primero. Si lo hace, el Celta tendrá que salir y por detrás apenas remata más que con empate. Si se adelanta el Celta, el equipo de Giráldez se encierra y concede bastantes más remates que con el marcador igualado, así que el Atlético tendría tiempo para remontar. Un 0-0 es raro. Hay un 55 % de opciones de que se marquen tres goles o más y un 60 % de que marquen los dos.\n\nEn directo conviene mirar dos cosas. Los tiros lejanos del Atlético, que dirán si encuentra el camino hacia el área. Y el balón parado rojiblanco, que sin Baena depende más de la zurda de Grimaldo.\n\n## Dónde puede fallar\nLa Copa del miércoles 16. Si Simeone no rota en Arosa, el Atlético llegará a Balaídos con menos chispa. Y si rota mucho, puede pesar el desorden que arrastra atrás.\n\nHay además dos rachas que pueden romperse. El Atlético ha marcado casi cinco goles más de los que dicen sus ocasiones y el Celta ha encajado casi siete menos de lo esperable. Si el Celta acierta en sus pocas llegadas, ante una defensa que hoy encaja con facilidad, el empate tiene sitio.\n",
+  "tesis": [
+    {
+      "texto": "El Celta tendrá como mucho el 50 % del balón; el Atlético llevará la iniciativa en Balaídos.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 50,
+      "confianza": 0.85,
+      "p_modelo": 0.8645
+    },
+    {
+      "texto": "El Atlético rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.78,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.79,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Celta rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.77,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Atlético sacará al menos tres córners.",
+      "stat": "corners_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.84,
+      "p_modelo": 0.837
+    },
+    {
+      "texto": "El Atlético tirará al menos tres veces entre los tres palos.",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8593
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.79,
+      "p_modelo": 0.7936
+    }
+  ],
+  "revision": "b7d8768ab946a2dd78406c40788225c515fb2c579bb0cf833dfe9ac361f1da96",
+  "match_id": "2026-27_CeltadeVigo_AtléticodeMadrid",
+  "created_at": "2026-12-14T10:08:27.976247+00:00",
+  "sha256": "741eb8124668d5ab8dd04a519be6d77f853a4a42a490f8d2d4c9405181b8b991"
+}

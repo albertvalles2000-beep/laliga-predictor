@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nDuelo directo por la permanencia en el Coliseum, con el Levante algo más dueño del balón y el Getafe fiel a su juego largo. El Getafe buscará el área por arriba, con centros y pelota parada, y el Levante llegará sobre todo desde las bandas. Los dos conceden ocasiones de calidad, pero rematan mal, así que se esperan pocos goles. Con tan poco gol, quien marque primero tendrá mucho ganado.\n\n## La actualidad\nEl Getafe lleva cinco partidos de Liga sin marcar y ha perdido cuatro de ellos. Su último gol en el campeonato fue el 1 de noviembre ante el Sevilla. Ha marcado ocho goles en 16 jornadas, todos en casa. En Anoeta, además, se quedó con diez por la roja a Davinchi, que no estará ante el Levante. El jueves 17 cierra la fase de la Conference en Ámsterdam ante el Ajax, con opciones de seguir en Europa. Tendrá muy poco tiempo para recuperarse antes del domingo. Djené arrastra una lesión muscular y se quedó fuera de las tres últimas convocatorias.\n\nEl Levante no gana en sus cinco últimos partidos de Liga. El sábado 12 empató 3-3 con el Alavés después de encajar un penalti en el descuento, y Luís Castro admitió que la permanencia será muy dura. Tendrá una semana entera para preparar el partido. No tiene a Manu Sánchez, operado de la rodilla y fuera toda la temporada. Los dos llegan con 13 puntos y en plena pelea por no bajar.\n\n## Dónde se decide\nEl primer cruce, el juego aéreo del Getafe. Es de los equipos que más en largo juegan, con un 22 % de balones largos, y una de cada cuatro de sus ocasiones nace de un centro. Remata 1,9 veces a balón parado por partido. Ante el Levante se le esperan más de dos remates de cabeza.\n\nEl segundo, las bandas del Levante. Centra unas 20 veces por partido y el 26 % de sus ocasiones llega tras centro. Iván Romero, que recibe 2,5 faltas cada 90 minutos, pondrá a prueba a Andrés García y Azón por ese costado. Ratkov, con 0,51 goles en el mismo tramo, es el que más marca por minuto.\n\nEl tercero, la puntería. El Getafe saca solo 0,08 goles esperados por tiro y el 47 % de sus remates sale de fuera del área. Ha marcado cuatro goles menos de lo que dicen sus ocasiones. El Levante, en cambio, concede 1,87 goles esperados por partido, una cifra muy alta, y ahí está la puerta del Getafe.\n\n## Cómo puede ir\nPartido muy abierto, con el Getafe como ligero favorito por jugar en casa y el empate con mucho sitio. El primer gol puede tardar y no sería raro que llegara ya en la segunda parte. Si marca el Getafe, se echará atrás y apenas rematará, como suele hacer con ventaja. Si se adelanta el Levante, el Getafe tendría que remontar con muy poco gol en las botas. Hay un 38 % de opciones de que se marquen tres goles o más.\n\nEn directo hay que mirar los remates de cabeza del Getafe y los centros del Levante. También las faltas, porque el Getafe comete más de 15 por partido y el partido puede quedarse a trozos.\n\n## Dónde puede fallar\nEl viaje a Ámsterdam. Si Bordalás pone a sus titulares ante el Ajax, el Getafe puede llegar sin piernas y el Levante, descansado, tendría más balón y más llegadas de las previstas.\n\nLa otra amenaza es la disciplina. El Getafe ya ha jugado muchos partidos con uno menos esta temporada, y una roja temprana tumbaría cualquier previsión. El Levante, que concede mucho, también puede regalarle un gol a un rival que apenas acierta.\n",
+  "tesis": [
+    {
+      "texto": "El Getafe tendrá como mucho el 51 % del balón. Algo por debajo del modelo porque, si el Levante se adelanta, el Getafe tendrá más pelota.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 51,
+      "confianza": 0.83,
+      "p_modelo": 0.8696
+    },
+    {
+      "texto": "El Getafe rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.87,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Getafe rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.82,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Levante rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": null
+    },
+    {
+      "texto": "Habrá como mucho tres goles en el partido.",
+      "stat": "goles_total",
+      "op": "<=",
+      "valor": 3,
+      "confianza": 0.79,
+      "p_modelo": 0.7918
+    },
+    {
+      "texto": "Se pitarán al menos 23 faltas entre los dos.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 23,
+      "confianza": 0.81,
+      "p_modelo": 0.8071
+    },
+    {
+      "texto": "El Levante tirará al menos diez veces.",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 10,
+      "confianza": 0.77,
+      "p_modelo": 0.7684
+    }
+  ],
+  "revision": "bf9ff5a36d6bb4b7f0f66386a8b8c2f9ba629f0c10b800ce84fc4a9887303f32",
+  "match_id": "2026-27_Getafe_Levante",
+  "created_at": "2026-12-14T10:11:46.932179+00:00",
+  "sha256": "fbd291e63ae411648a8f8641349218b3ef1a5cc83f44612c86209507450adc8e"
+}

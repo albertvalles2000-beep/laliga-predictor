@@ -259,6 +259,8 @@ def comprobar_previa(home: str, away: str, date: pd.Timestamp, texto: str) -> tu
                 if tokens[i:i + len(kt)] != kt:
                     continue
                 n = next(iter(nombres))
+                if len(kt) == 1 and kt[0] in pila and i > 0 and tokens[i - 1] == "san":
+                    continue      # «Beñat San José» (entrenador) no es «José Salinas»: falso positivo del 14/12/2026
                 if (len(kt) == 1 and i > 0 and tokens[i - 1] in pila
                         and tokens[i - 1] not in _plain(n).split()):
                     continue      # «Dani Martín» no es «Iván Martín»: otro jugador con el mismo apellido
