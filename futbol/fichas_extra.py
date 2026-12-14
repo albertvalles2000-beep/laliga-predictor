@@ -374,6 +374,12 @@ def _contexto(r) -> dict:
     if km is not None:
         out["viaje"] = km
     ref = getattr(r, "referee", None)
+    if not (isinstance(ref, str) and ref.strip()):   # el designado apuntado a mano (arbitro <equipo> <nombre>) aún sin ingesta
+        try:
+            from . import bajas as _bj
+            ref = _bj.referees_override().get(getattr(r, "match_id", ""), "")
+        except Exception:
+            ref = ""
     out["arbitro"] = ref if isinstance(ref, str) and ref.strip() else ""
     return out
 
@@ -1060,6 +1066,9 @@ html.fe-st-on, html.fe-st-on body { overflow: hidden; }
 .fe-st-row small { color: #ffd28a; } .fe-st-row b { font: 400 20px var(--titular, var(--display)); color: #fff; text-align: right; } .fe-st-row b.s { font-size: 16px; }
 .fe-st-tap { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 2fr; z-index: 2; }
 .fe-st-tap button { background: none; border: 0; cursor: pointer; }
+/* 14/12/2026: los botones y enlaces de una historia («Ver las apuestas») quedaban debajo de la zona de toque y no se podían pulsar.
+   La historia activa va encima y deja pasar el toque salvo en lo que se pulsa */
+.fe-st-ph > .fe-st-s.on { z-index: 3; pointer-events: none; } .fe-st-ph > .fe-st-s.on :is(a, button, [role=button], summary) { pointer-events: auto; }
 .fe-st-tap button:focus-visible { outline-offset: -6px; }
 /* flechas a la vista (10/12/2026), como las de «El dato»: a los lados de la tarjeta en el ordenador y abajo en el móvil */
 .fe-st-fl { position: absolute; z-index: 6; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; padding: 0;

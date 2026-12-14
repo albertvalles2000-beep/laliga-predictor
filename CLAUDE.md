@@ -201,3 +201,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   y Source Serif 4 para el texto largo (cambiada el 14/12 por IBM Plex Sans, ver arriba) (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
   Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol
   (sorpresas por la tabla, goleadas, tropiezos) sin compararlo con lo que pensábamos («le dábamos un 12 %» no).
+- Partidos jugados y jornadas por confirmar (14/12/2026, pedido suyo): el **once inicial** de un partido jugado lleva
+  dentro los cambios (círculo con flecha y minuto al que se retiró), las tarjetas (amarilla, roja o las dos) y los goles
+  (balón), y debajo «Los cambios» en dos columnas (sale de los `keyEvents` de ESPN, `incidencias()` en `report.py`). Las
+  jornadas **sin día ni hora** salen ordenadas con «Hora por confirmar» y «vs», y su ficha, aunque no tenga previa,
+  enseña lo que ya hay: «Cómo llegan» (puesto, puntos, goles, casa y fuera, máximo goleador), el cara a cara, la ida y
+  las bajas largas con fecha de vuelta (`fut_body`). Sin enlazar crónicas viejas desde ahí (engordaban la página).

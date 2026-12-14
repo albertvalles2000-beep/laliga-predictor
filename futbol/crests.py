@@ -192,8 +192,12 @@ _SIGLAS = {"ad", "cd", "ud", "sd", "ce", "cf", "fc", "cp", "sad"}
 _NO_ES = {"Vitoria", "CD Vitoria", "Club Deportivo Vitoria"}   # filial del Eibar, no el Vitória portugués
 # filiales con nombre propio -> primer equipo (se usa su escudo)
 _PADRE = {"Bilbao Athletic": "Athletic Club", "Basconia": "Athletic Club", "Barcelona Atlètic": "Barcelona", "Real Madrid Castilla": "Real Madrid",
-          "Valencia Mestalla": "Valencia", "Osasuna Promesas": "Osasuna", "Español B": "Espanyol", "Sevilla Atlético": "Sevilla"}
-FILIAL = re.compile(r'\s+(B|C|"C"|II)$|\s+(Promesas|Mestalla|Castilla|Atlètic|Juvenil|Vetusta|Fortuna)$|^(Bilbao Athletic|Basconia|Sevilla Atlético)$')
+          "Valencia Mestalla": "Valencia", "Osasuna Promesas": "Osasuna", "Español B": "Espanyol", "Sevilla Atlético": "Sevilla",
+          # 14/12/2026: filiales con nombre propio que salían con siglas en las trayectorias
+          "Atlético Malagueño": "Málaga", "Club Recreativo Granada": "Granada", "Recreativo Granada": "Granada",
+          "Club Atlético Osasuna Promesas": "Osasuna", "Real Betis Balompié B": "Real Betis", "Betis Deportivo": "Real Betis",
+          "Villarreal Club de Fútbol B": "Villarreal", "Atlético Madrileño": "Atlético de Madrid", "Real Valladolid Promesas": "Real Valladolid"}
+FILIAL = re.compile(r'\s+(B|C|"C"|II)$|\s+(Promesas|Mestalla|Castilla|Atlètic|Juvenil|Vetusta|Fortuna)$|^(Bilbao Athletic|Basconia|Sevilla Atlético|Betis Deportivo|Atlético Malagueño|Atlético Madrileño|(Club )?Recreativo Granada)$')
 
 
 def _pl(s: str) -> str:
@@ -255,6 +259,16 @@ def _busca(e: str):
     k2 = " ".join(w for w in k.split() if w not in _GEN_ES)   # «Sociedad Deportiva Huesca» -> «huesca»
     if k2 and k2 != k and k2 in idx:
         return idx[k2]
+    # nombre largo con la ciudad detrás (14/12/2026: Eder Sarabia salía sin el escudo del Espanyol): «Real Club Deportivo
+    # Espanyol de Barcelona» -> «espanyol», «Sport Lisboa e Benfica» -> «benfica». Solo con cuatro palabras o más, y vale la
+    # primera palabra con escudo propio de seis letras o más (así «Inter Miami» no sale con el del Inter)
+    ws_ = k.split()
+    if len(ws_) >= 4:
+        for w in ws_:
+            if w in _GEN_ES or w in ("de", "del", "e", "y", "el", "los", "las", "sport", "fc", "cf", "club"):
+                continue
+            if len(w) >= 6 and w in idx and w not in _COMUN:
+                return idx[w]
     # «Atalanta Bergamasca» -> «Atalanta»: el nombre empieza por la palabra del escudo y le sobra como mucho otra, y esa palabra
     # no la comparte ningún otro escudo (así el Inter no sale con el del Milan, ni el Círculo de Brujas con el del Brujas)
     ws, w0 = set(k.split()), (k.split() or [""])[0]
