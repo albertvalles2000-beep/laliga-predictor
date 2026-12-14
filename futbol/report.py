@@ -7625,7 +7625,7 @@ JS = r"""
       const okOrig = !origKeys.some(k => ex.has(k)), list = avail();
       if (idx === -1 && !okOrig) idx = 0;
       if (idx >= list.length) idx = okOrig ? -1 : 0;
-      if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} alternativas en este tramo` : ""; }
+      if (idx === -1) { body.innerHTML = orig; msg.textContent = list.length ? `${list.length} opciones más con esta cuota` : ""; }
       else if (!list.length) { body.innerHTML = orig; msg.textContent = "No hay otra combinada en este tramo sin esa selección."; }
       else { body.innerHTML = comboHtml(list[idx], `${esc(card.dataset.name)} · alternativa ${idx + 1}/${list.length} · cuota ${lo.toFixed(2).replace(".", ",")}–${hi.toFixed(2).replace(".", ",")}`,
              ctxOf(card));
@@ -7636,7 +7636,7 @@ JS = r"""
     card.querySelector(".cb-swap").addEventListener("click", () => { idx++; draw(); });
     card.querySelector(".cb-reset").addEventListener("click", () => { ex.clear(); idx = -1; draw(); });
     body.addEventListener("click", ev => { const b = ev.target.closest(".leg-x"); if (!b) return; ex.add(b.dataset.key); idx = 0; draw(); });
-    msg.textContent = pool.length ? `${pool.length} alternativas en este tramo` : "";
+    msg.textContent = pool.length ? `${pool.length} opciones más con esta cuota` : "";
   });
 
   // Generador a la carta
@@ -8288,7 +8288,7 @@ def duels_html(an, xi: dict, home: str, away: str) -> str:
   <em class="dl-r r-{lvl}">Riesgo de tarjeta {lvl}</em></div>
   <div class="dl-b"><div><small>Atacantes · faltas recibidas</small><ul>{atk}</ul></div>
   <div><small>Defensas {e(nombres.del_(def_team))} · faltas cometidas</small><ul>{dfn}</ul></div></div></div>""")
-    return "<div class='dl-grid'>" + "".join(items) + "</div><p class='note'>Faltas por partido antes de este.</p>"
+    return "<div class='dl-grid'>" + "".join(items) + "</div><p class='note'>Media de faltas por partido de cada jugador hasta este encuentro.</p>"
 
 
 def players_html(pt: pd.DataFrame, match_id: str, home: str, away: str) -> str:

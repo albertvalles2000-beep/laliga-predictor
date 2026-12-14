@@ -180,7 +180,9 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   (foto, escudos, puesto y cuenta atrás) y debajo lo que va con la parte que se está leyendo, que cambia al bajar (quién
   gana, cómo llegan, bajas, el duelo en cifras, quién marca primero, anillos, descanso y viaje), con etiquetas para saltar
   a cada parte y la recomendada abajo (`fichas_extra.columna_html`, sección 48). Va en la pestaña Análisis de Primera y
-  Segunda; en el móvil no sale.
+  Segunda; en el móvil no sale. Desde el 13/12 (aprobado) también va junto a la crónica de los partidos jugados
+  (`columna_jugado_html`): marcador y goleadores arriba, y «La crónica», «Previsto y real» y «La previa» abajo, con «Cómo
+  quedan» al pie. Sus clases van dentro de `.lc-col` (`.lc-box` y `.lc-m` ya existían en los gráficos de línea).
 - Letra (13/12/2026): formato **«Prensa»** (elegido entre Deportiva, Prensa y Contundente): Libre Franklin para todo
   y Source Serif 4 para el texto largo (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
   Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol

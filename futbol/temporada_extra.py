@@ -379,7 +379,7 @@ def remontadas_html(matches: pd.DataFrame) -> str:
                 f"<ul class='tx-rm-list'>{''.join(li(x, signo) for x in lista)}</ul></div>")
     duo = (bloque("g", "El que más remonta", g, _pl(R[g]["g"], "punto", "puntos"), R[g]["gp"], "+")
            + bloque("p", "Al que más se le escapa", q, _pl(R[q]["p"], "punto", "puntos"), R[q]["pp"], "−"))
-    nota = (f"Salen de {len(G)} de los {len(p)} partidos jugados, los que tienen el minuto de cada gol."
+    nota = (f"Cuentan {len(G)} de los {len(p)} partidos: del resto no tenemos el minuto de cada gol."
             if len(G) < len(p) else "Cuentan todos los partidos jugados.")
     return f"""<section id="t-remontadas"><div class="sub-h"><h2>Puntos remontados y puntos que se escapan</h2></div>
 <p class="lead2">Remontados: los que sumó un equipo en partidos en los que fue por detrás en el marcador. Escapados: los que perdió en

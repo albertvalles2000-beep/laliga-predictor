@@ -162,7 +162,7 @@ def _zona(z: str, cerrada: bool) -> str:
     if "playoff" in z:
         return "Jugará el playoff" if cerrada else "En puestos de playoff"
     if "eliminat" in z:
-        return "Eliminado" if cerrada else "Hoy, eliminado"
+        return "Eliminado" if cerrada else "Hoy estaría fuera"
     return ""
 
 
