@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-14T09:52:06.845918+01:00",
+ "hecho": "2026-12-14T11:23:33.532424+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,37 +14,32 @@
   {
    "nivel": "ok",
    "donde": "Primera",
+   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Segunda",
    "texto": "Probabilidades coherentes en 12 partidos (última predicción)."
   },
   {
    "nivel": "ok",
-   "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 13 partidos (última predicción)."
+   "donde": "Primera",
+   "texto": "Las 47 bajas registradas tienen su fuente."
   },
   {
-   "nivel": "aviso",
-   "donde": "Noticias de Primera",
-   "texto": "Datos de hace 10 h (límite 6 h)."
+   "nivel": "ok",
+   "donde": "Segunda",
+   "texto": "Las 21 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 24 bajas registradas tienen su fuente."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 15: 17 ajustes aplicados y 6 casos por mirar a mano."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Las 10 bajas registradas tienen su fuente."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Primera",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 14: 14 ajustes aplicados y 6 casos por mirar a mano."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 16: 21 ajustes aplicados y 29 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 17: 23 ajustes aplicados y 29 casos por mirar a mano."
   },
   {
    "nivel": "ok",
