@@ -121,15 +121,6 @@
   },
   {
     "equipo": "Espanyol",
-    "jugador": "Omar El Hilali",
-    "pos": "DEF",
-    "importancia": "titular",
-    "desde": "2026-12-07",
-    "fuente": "https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta",
-    "motivo": "Sancionado por roja directa"
-  },
-  {
-    "equipo": "Espanyol",
     "jugador": "Gabriel Moscardo",
     "pos": "MED",
     "importancia": "rotacion",
