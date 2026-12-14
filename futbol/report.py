@@ -7902,6 +7902,10 @@ JS = r"""
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   window.addEventListener("hashchange", show);
   show();
+  // 14/12/2026: desde la Portada, claude.ai abre el panel y le pone el ancla después (sin «hashchange»), así que se quedaba
+  // en la Jornada; durante los primeros segundos se mira si el ancla cambia y, si cambia, se abre lo que pide
+  { let h0 = location.hash; const t0 = Date.now();
+    const vigila = setInterval(() => { if (location.hash !== h0) { h0 = location.hash; show(); } if (Date.now() - t0 > 8000) clearInterval(vigila); }, 120); }
   // los escudos llevan a la ficha de su equipo (si está en este panel)
   // salvo dentro de una casilla de «Sus partidos» (a.tz): la casilla entera abre el partido
   const hayT = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);
