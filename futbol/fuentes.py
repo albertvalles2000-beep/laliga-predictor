@@ -46,10 +46,29 @@ def es_oficial(f: str) -> bool:
     return any(d == o or d.endswith("." + o) for o in OFICIALES)
 
 
+# Periódicos del mismo grupo cuentan como un medio: se pasan las noticias entre ellos y a menudo es el mismo texto.
+GRUPOS = {
+    "Vocento": {"elcorreo.com", "diariovasco.com", "elcomercio.es", "ideal.es", "diariosur.es", "canarias7.es",
+                "eldiariomontanes.es", "lasprovincias.es", "elnortedecastilla.es", "abc.es", "larioja.com", "hoy.es",
+                "laverdad.es", "leonoticias.com", "burgosconecta.es"},
+    "Joly": {"diariodesevilla.es", "diariodecadiz.es", "diariodealmeria.es", "granadahoy.com", "malagahoy.es",
+             "huelvainformacion.es", "europasur.es", "diariodejerez.es", "eldiadecordoba.es"},
+    "Prensa Ibérica": {"sport.es", "superdeporte.es", "farodevigo.es", "lne.es", "levante-emv.com", "diariodemallorca.es",
+                       "informacion.es", "elperiodicomediterraneo.com", "laprovincia.es", "eldia.es", "diaridegirona.cat",
+                       "diariocordoba.com", "laopiniondemalaga.es", "elperiodico.com", "laopinioncoruna.es",
+                       "laopiniondemurcia.es", "elperiodicodearagon.com", "laopiniondezamora.es"},
+    "Unidad Editorial": {"marca.com", "elmundo.es", "expansion.com"},
+    "Prisa": {"as.com", "elpais.com", "cadenaser.com"},
+    "Godó": {"mundodeportivo.com", "lavanguardia.com", "rac1.cat"},
+}
+_GRUPO = {d: g for g, ds in GRUPOS.items() for d in ds}
+
+
 def _medio(d: str) -> str:
-    """El medio de un dominio: «sevilla.abc.es» y «abc.es» son el mismo."""
+    """El medio de un dominio: «sevilla.abc.es» y «abc.es» son el mismo, y los del mismo grupo cuentan como uno."""
     partes = d.split(".")
-    return ".".join(partes[-3:]) if len(partes) >= 3 and partes[-2] in ("com", "co", "org") else ".".join(partes[-2:])
+    m = ".".join(partes[-3:]) if len(partes) >= 3 and partes[-2] in ("com", "co", "org") else ".".join(partes[-2:])
+    return _GRUPO.get(m, m)
 
 
 def validar(fuentes: list[str] | None) -> tuple[bool, str]:
@@ -63,9 +82,10 @@ def validar(fuentes: list[str] | None) -> tuple[bool, str]:
     if len(medios) >= MIN_PRENSA:
         return True, f"{len(medios)} medios distintos"
     sin_enlace = sum(1 for f in fs if dominio(f) is None)
-    return False, (f"solo {len(medios)} medio{'s' if len(medios) != 1 else ''} de prensa"
+    return False, (f"solo {len(medios)} medio{'s' if len(medios) != 1 else ''} de prensa distinto{'s' if len(medios) != 1 else ''}"
                    + (f" (y {sin_enlace} fuente{'s' if sin_enlace != 1 else ''} sin enlace)" if sin_enlace else "")
-                   + f": hacen falta {MIN_PRENSA} medios distintos o una fuente oficial (RFEF, LaLiga, el club)")
+                   + f": hacen falta {MIN_PRENSA} medios distintos (los del mismo grupo cuentan como uno) o una fuente "
+                   "oficial (RFEF, LaLiga, el club)")
 
 
 def principal(fuentes: list[str]) -> str:

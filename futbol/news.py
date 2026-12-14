@@ -193,6 +193,59 @@ NICK = {"Barcelona": ["Barcelona", "Barça", "Barca"], "Atlético de Madrid": ["
         "Racing": ["Racing"], "Sporting Gijón": ["Sporting"], "Real Oviedo": ["Oviedo"], "Las Palmas": ["Las Palmas"]}
 
 
+# Prensa local (14/12/2026: «hay mil periódicos deportivos en España»). Canales que responden a nuestro User-Agent;
+# los de Prensa Ibérica (Superdeporte, Faro de Vigo, LNE, Sport…) dan 406 y El Desmarque 403: no se leen.
+# Por equipo: todo lo del canal es del equipo (se guarda; en los paneles solo sale si el titular lo nombra).
+LOCAL = {
+    "Athletic Club": [("El Correo", "https://www.elcorreo.com/rss/2.0/?section=/athletic"),
+                      ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/athletic-bilbao")],
+    "Alavés": [("El Correo", "https://www.elcorreo.com/rss/2.0/?section=/alaves"),
+               ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/alaves")],
+    "Real Sociedad": [("Diario Vasco", "https://www.diariovasco.com/rss/2.0/?section=/real-sociedad"),
+                      ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/real-sociedad")],
+    "Sporting Gijón": [("El Comercio", "https://www.elcomercio.es/rss/2.0/?section=/sporting")],
+    "Real Oviedo": [("El Comercio", "https://www.elcomercio.es/rss/2.0/?section=/real-oviedo")],
+    "Granada": [("Ideal", "https://www.ideal.es/rss/2.0/?section=/granadacf"),
+                ("Granada Hoy", "https://www.granadahoy.com/rss/granadacf/")],
+    "Málaga": [("Diario Sur", "https://www.diariosur.es/rss/2.0/?section=/malagacf"),
+               ("Málaga Hoy", "https://www.malagahoy.es/rss/malaga_cf/")],
+    "Las Palmas": [("Canarias7", "https://www.canarias7.es/rss/2.0/?section=/deportes/ud-las-palmas")],
+    "Racing": [("El Diario Montañés", "https://www.eldiariomontanes.es/rss/2.0/?section=/deportes/racing")],
+    "Valencia": [("Las Provincias", "https://www.lasprovincias.es/rss/2.0/?section=/valenciacf"),
+                 ("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/valencia")],
+    "Sevilla": [("Diario de Sevilla", "https://www.diariodesevilla.es/rss/sevillafc/")],
+    "Real Betis": [("Diario de Sevilla", "https://www.diariodesevilla.es/rss/realbetis/")],
+    "Cádiz": [("Diario de Cádiz", "https://www.diariodecadiz.es/rss/cadizcf/")],
+    "Espanyol": [("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/rcd-espanyol")],
+    "Barcelona": [("Mundo Deportivo", "https://www.mundodeportivo.com/rss/futbol/fc-barcelona")],
+}
+# Generales de una ciudad o región: solo para sus equipos y solo lo que el titular nombra.
+LOCAL_GENERAL = [
+    ("Diario de Almería", "https://www.diariodealmeria.es/rss/deportes/", ["Almería"]),
+    ("Estadio Deportivo", "https://www.estadiodeportivo.com/sitemaps/rss.xml", ["Sevilla", "Real Betis"]),
+    ("Diario de Navarra", "https://www.diariodenavarra.es/rss/deportes.xml", ["Osasuna"]),
+    ("El Faro de Ceuta", "https://elfarodeceuta.es/feed/", ["Ceuta"]),
+    ("El Norte de Castilla", "https://www.elnortedecastilla.es/rss/2.0/?section=/deportes", ["Valladolid"]),
+]
+
+
+def _local(teams: list[str]) -> list[dict]:
+    out = []
+    for t in teams:
+        for source, url in LOCAL.get(t, []):
+            for x in _items(_get(url)):
+                x.pop("cats", None)
+                out.append({**x, "team": t, "source": source})
+    for source, url, suyos in LOCAL_GENERAL:
+        suyos = [t for t in suyos if t in teams]
+        if not suyos:
+            continue
+        for x in _items(_get(url)):
+            x.pop("cats", None)
+            out += [{**x, "team": t, "source": source} for t in suyos if nombra(t, x["title"])]
+    return out
+
+
 def _items(xml: str) -> list[dict]:
     out = []
     for it in re.findall(r"<item>(.*?)</item>", xml or "", re.S):
@@ -224,7 +277,11 @@ def _general(teams: list[str]) -> list[dict]:
     return out
 
 
-MEDIOS = ("marca.com", "as.com", "mundodeportivo.com", "relevo.com", "espn.com", "sport.es")
+MEDIOS = ("marca.com", "as.com", "mundodeportivo.com", "relevo.com", "espn.com", "sport.es",
+          # prensa local (14/12/2026)
+          "elcorreo.com", "diariovasco.com", "elcomercio.es", "ideal.es", "granadahoy.com", "diariosur.es", "malagahoy.es",
+          "canarias7.es", "eldiariomontanes.es", "lasprovincias.es", "diariodesevilla.es", "diariodecadiz.es",
+          "diariodealmeria.es", "estadiodeportivo.com", "diariodenavarra.es", "elfarodeceuta.es", "elnortedecastilla.es")
 
 
 def articulo(url: str, max_chars: int = 7000) -> dict:
@@ -303,12 +360,17 @@ def refresh(teams: list[str]) -> pd.DataFrame:
             items += _rss(t, MARCA_SLUG[t])
     items += [i for i in _espn() if i["team"] in teams]
     items += _general(teams)
+    items += _local(teams)
     old = load()
     df = pd.concat([old, pd.DataFrame(items)], ignore_index=True) if items else old
     if df.empty:
         return df
     df["title"] = df.title.fillna("").map(limpia)
     df = df.drop_duplicates(["team", "title"]).sort_values("date", ascending=False)
+    # la prensa local trae mucho (cientos de titulares por equipo): se guardan sus dos últimos meses
+    locales = {src for v in LOCAL.values() for src, _ in v} | {src for src, _, _ in LOCAL_GENERAL}
+    viejo = pd.to_datetime(df.date, errors="coerce") < pd.Timestamp.now() - pd.Timedelta(days=60)
+    df = df[~(df.source.isin(locales - {"Marca", "AS", "Mundo Deportivo", "Relevo"}) & viejo)]
     df["signals"] = [tag(a) for a in df.title]
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(df.to_json(orient="records", force_ascii=False, indent=0), encoding="utf-8")
