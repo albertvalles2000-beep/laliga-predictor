@@ -2148,7 +2148,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-14T11:35:07.243820+01:00",
+ "updated": "2026-12-14T12:43:11.351312+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -2169,6 +2169,56 @@
    "t": "Atlético de Madrid",
    "k": "7 porterías a cero",
    "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
+  },
+  {
+   "t": "Barcelona",
+   "k": "24 puntos",
+   "txt": "en casa: nadie ha sumado tantos en su estadio."
+  },
+  {
+   "t": "Barcelona",
+   "k": "24 puntos",
+   "txt": "lejos de casa: el mejor visitante de Primera."
+  },
+  {
+   "t": "Barcelona",
+   "k": "68 goles",
+   "txt": "marcados: el equipo más goleador de Primera."
+  },
+  {
+   "t": "Real Madrid",
+   "k": "14 goles encajados",
+   "txt": "en 17 partidos: la defensa menos goleada de Primera."
+  },
+  {
+   "t": "Málaga",
+   "k": "16 partidos",
+   "txt": "sin ganar: todavía no conoce la victoria esta temporada."
+  },
+  {
+   "t": "Real Madrid",
+   "k": "7,2 córneres",
+   "txt": "a favor por partido: nadie bota tantos."
+  },
+  {
+   "t": "Real Madrid",
+   "k": "0,96",
+   "txt": "goles esperados en contra por partido: nadie deja tan poco a sus rivales."
+  },
+  {
+   "t": "Getafe",
+   "k": "48 amarillas",
+   "txt": "en 16 partidos: el equipo más amonestado de Primera."
+  },
+  {
+   "t": "Alavés",
+   "k": "23 jugadores",
+   "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
+  },
+  {
+   "t": "Real Sociedad",
+   "k": "63 paradas",
+   "txt": "de sus porteros: nadie ha tenido que parar tanto."
   }
  ],
  "cifras": {

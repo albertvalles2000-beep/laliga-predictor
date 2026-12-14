@@ -1092,13 +1092,14 @@ CSS = """
 .lp-h .lp-e { bottom: calc(var(--sb) + var(--lh) * var(--k, 0)); } .lp-a .lp-e { top: calc(var(--sb) + var(--lh) * var(--k, 0)); }
 .lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
 .lp-e.iz { flex-direction: row-reverse; transform: translateX(calc(-100% + 9px)); }
+.lp-e { z-index: calc(10 - var(--k, 0)); }   /* las rayas largas (nombres más arriba) pasan por debajo de los nombres de abajo */
 .lp-h .lp-g::before, .lp-h .lp-r::before, .lp-a .lp-g::before, .lp-a .lp-r::before { content: ""; position: absolute; left: 8px; width: 2px;
   height: calc(var(--sb) + var(--lh) * var(--k, 0) - 2px); background: var(--c, #12263a); opacity: .55; }
 .lp-e.iz::before { left: auto; right: 8px; }
 .lp-h .lp-e::before { top: 100%; } .lp-a .lp-e::before { bottom: 100%; }
 .lp-h { --c: var(--ch, #2563b8); } .lp-a { --c: var(--ca, #7c3aed); }
 .lp-e > svg { width: 18px; height: 18px; flex: none; filter: drop-shadow(0 2px 3px rgba(18,38,58,.25)); }
-.lp-n { font: 500 13px/1.2 var(--body); color: var(--ink, #12263a); background: rgba(255,255,255,.9); padding: 1px 3px; border-radius: 3px; }
+.lp-n { position: relative; z-index: 2; font: 500 13px/1.2 var(--body); color: var(--ink, #12263a); background: rgba(255,255,255,.94); padding: 1px 3px; border-radius: 3px; }
 .lp-n b { font: 700 12px var(--display); color: #8a5a00; margin-right: 2px; }
 .lp-r i { display: block; width: 10px; height: 14px; border-radius: 2px; background: #d1293d; box-shadow: 0 2px 4px rgba(18,38,58,.3); margin: 0 4px; flex: none; }
 .lp-s { color: var(--c); transform: translateX(-8px); } .lp-s > svg { width: 16px; height: 16px; filter: none; }
@@ -1109,6 +1110,7 @@ CSS = """
   .lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
   .lp-h .lp-g::before, .lp-h .lp-r::before, .lp-a .lp-g::before, .lp-a .lp-r::before { height: calc(var(--sb) + var(--lh) * var(--q, 0) - 2px); }
   .lp-t:nth-of-type(2), .lp-t:nth-of-type(6) { display: none; }
+  .lp-e { z-index: calc(10 - var(--q, 0)); }
   .lp-e.izm { flex-direction: row-reverse; transform: translateX(calc(-100% + 9px)); } .lp-e.izm::before { left: auto; right: 8px; }
 }
 @media (prefers-reduced-motion: no-preference) {

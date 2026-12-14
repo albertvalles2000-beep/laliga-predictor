@@ -598,9 +598,9 @@
    "ko": "2026-12-19 18:30:00+01:00",
    "score": null,
    "p": [
-    0.4243564598473466,
-    0.24498650239120048,
-    0.33065703776145305
+    0.36931697200854374,
+    0.23622866057177064,
+    0.39445436741968565
    ],
    "otra": 19
   },
@@ -2159,7 +2159,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-14T11:22:10.945905+01:00",
+ "updated": "2026-12-14T12:46:35.076136+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -2175,6 +2175,71 @@
    "t": "Albacete",
    "k": "29,0 años",
    "txt": "de media entre los que juegan: el equipo más veterano de Segunda."
+  },
+  {
+   "t": "Castellón",
+   "k": "23 puntos",
+   "txt": "lejos de casa: el mejor visitante de Segunda."
+  },
+  {
+   "t": "Córdoba",
+   "k": "36 goles",
+   "txt": "marcados: el equipo más goleador de Segunda."
+  },
+  {
+   "t": "Castellón",
+   "k": "6 goles encajados",
+   "txt": "en 18 partidos: la defensa menos goleada de Segunda."
+  },
+  {
+   "t": "Castellón",
+   "k": "3 victorias",
+   "txt": "seguidas: la mejor racha que hay ahora en Segunda."
+  },
+  {
+   "t": "Ceuta",
+   "k": "11 partidos",
+   "txt": "seguidos sin ganar: la racha más larga que hay ahora en Segunda."
+  },
+  {
+   "t": "Sabadell",
+   "k": "10 empates",
+   "txt": "en lo que va de temporada: nadie ha empatado tantas veces."
+  },
+  {
+   "t": "Córdoba",
+   "k": "16,1 tiros",
+   "txt": "por partido: nadie remata tanto."
+  },
+  {
+   "t": "Córdoba",
+   "k": "1,79",
+   "txt": "goles esperados por partido: nadie genera tantas ocasiones."
+  },
+  {
+   "t": "Eibar",
+   "k": "34 amarillas",
+   "txt": "en 18 partidos: el equipo con menos tarjetas de Segunda."
+  },
+  {
+   "t": "Almería",
+   "k": "23 jugadores",
+   "txt": "ha usado en toda la temporada: nadie repite tanto el equipo."
+  },
+  {
+   "t": "Granada",
+   "k": "76 paradas",
+   "txt": "de sus porteros: nadie ha tenido que parar tanto."
+  },
+  {
+   "t": "Almería",
+   "k": "36 puntos",
+   "txt": "si los partidos acabaran en el descanso: sería el líder."
+  },
+  {
+   "t": "Córdoba",
+   "k": "13 partidos",
+   "txt": "seguidos marcando: la racha más larga que hay ahora en Segunda."
   }
  ],
  "cifras": {
