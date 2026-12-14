@@ -11,7 +11,8 @@ Ficha de jugador (se pinta en el navegador con jugadores/<temporada>.json; aquí
 - 44 · «Comparar con otro jugador», opción A: barras enfrentadas; el otro jugador se busca o se elige.
 
 Ficha del partido (report.py):
-- 17 · «El ritmo del partido», opción A: carrera de tiros; enseña el final y solo se reproduce al pulsar «Reproducir», una vez
+- 17 · «El ritmo del partido», opción A: carrera de tiros (desde el 14/12/2026 no sale: la sustituye la 49)
+- 49 · «La línea del partido» (14/12/2026): goles, rojas y cambios en su minuto, en una tira fina
   (las carreras nunca arrancan solas ni en bucle: lo pidió el usuario el 10/12/2026).
 - 25 · «El contexto en iconos», opción B: la tira azul debajo de la cabecera (partidos por jugar).
 - 46 · «La previa en historias», opción A: tarjetas que pasan solas, pero solo después de abrirlas con el botón.
@@ -349,6 +350,91 @@ def ritmo_html(r) -> str:
             f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(r.away)}</span><span><i class='b'></i>Gol</span>"
             f"<button type='button' class='fe-btn fe-rt-p'>▶ Reproducir</button></div>"
             "<p class='note'>Tiros acumulados de cada equipo. El añadido cuenta en el 45 y en el 90.</p></div>")
+
+
+# ---------------------------------------------------------------------------- 49 · la línea del partido
+def _pos_min(mn: str, cambio: bool = False) -> float | None:
+    """«45'+2'» → posición de 0 a 100 en la tira: la primera parte va de 0 a 50 (con hasta 5 de añadido) y la segunda de
+    50 a 100. Un cambio en el «45'» es del descanso (va en la raya del 50)."""
+    import re as _re
+    n = [int(x) for x in _re.findall(r"\d+", mn or "")]
+    if not n:
+        return None
+    m, add = n[0], (n[1] if len(n) > 1 else 0)
+    if m <= 45 and not (cambio and m == 45 and not add):
+        return min(m, 45) + min(add, 5) * .9
+    if m == 45:
+        return 50.0
+    return 50 + (min(m, 90) - 45) + min(add, 5) * .9
+
+
+def linea_html(r, inc: dict, jl=None) -> str:
+    """«La línea del partido» (14/12/2026, sustituye a la carrera de tiros, que «ocupa demasiado»): una tira de 0' a 90'
+    con los goles (balón y nombre), las rojas y los cambios en su minuto; el local arriba y el visitante abajo."""
+    ev = inc.get("ev") or []
+    goles = [x for x in ev if x["tipo"] in ("g", "pp")]
+    fh, fa = _v(r, "fthg"), _v(r, "ftag")
+    if fh is None or fa is None or len(goles) != int(fh) + int(fa):
+        return ""
+    if sum(1 for x in goles if x["para"] == "home") != int(fh):
+        return ""
+    jl = jl or (lambda n, t=None: e(n))
+    marcas = {"home": [], "away": []}
+    for x in ev:
+        cambio = x["tipo"] == "sub"
+        pos = _pos_min(x["min"], cambio)
+        lado = x["para"] if x["tipo"] in ("g", "pp") else x["lado"]
+        if pos is None or lado not in marcas:
+            continue
+        marcas[lado].append((pos, x))
+    if not any(marcas.values()):
+        return ""
+    BAL = ("<svg viewBox='0 0 20 20' aria-hidden='true'><circle cx='10' cy='10' r='8.6' fill='#fff' stroke='#12263a' stroke-width='1.6'/>"
+           "<path d='M10 6.2l3.3 2.4-1.3 3.9H8l-1.3-3.9z' fill='#12263a'/></svg>")
+    FLE = ("<svg viewBox='0 0 20 20' aria-hidden='true'><path d='M5 8h9l-3-3M15 12H6l3 3' fill='none' stroke='currentColor' "
+           "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
+
+    def piso(ocup: list, pos: float, letras: int, ancho: float, iz: bool) -> int:
+        """La primera altura en la que el nombre no pisa a otro. `ancho`: píxeles de la tira (unos 900 en ordenador y
+        350 en el móvil); el nombre ocupa sus letras más el balón y el minuto, hacia la derecha o, al final, a la izquierda."""
+        w = (letras * 7.4 + 52) / ancho * 100
+        a, b = (pos - w, pos + 2) if iz else (pos - 2, pos + w)
+        for i, tramos in enumerate(ocup):
+            if all(b + 1 < x or a - 1 > y for x, y in tramos):
+                tramos.append((a, b))
+                return i
+        ocup.append([(a, b)])
+        return len(ocup) - 1
+
+    def fila(lado):
+        team = r.home if lado == "home" else r.away
+        out, ud, um, nd, nm = [], [], [], 1, 1        # alturas de los nombres en ordenador y en el móvil
+        for pos, x in sorted(marcas[lado], key=lambda z: z[0]):
+            mm = e(x["min"].replace("'+", "+"))
+            iz = " iz" if pos > 70 else ""
+            if x["tipo"] in ("g", "pp", "R"):
+                n = len(x["quien"]) + len(x["min"]) + (6 if x["tipo"] == "pp" or x.get("pen") else 0)
+                a, b = piso(ud, pos, n, 900, bool(iz)), piso(um, pos, n, 340, pos > 55)
+                nd, nm = max(nd, a + 1), max(nm, b + 1)
+                cl, kv = iz + (" izm" if pos > 55 else ""), f";--k:{min(a, 5)};--q:{min(b, 7)}"
+            if x["tipo"] in ("g", "pp"):
+                quien = jl(x["quien"], (r.home if x["lado"] == "home" else r.away) if x["lado"] else None)
+                extra = " (p. p.)" if x["tipo"] == "pp" else " (pen.)" if x.get("pen") else ""
+                out.append(f"<span class='lp-e lp-g{cl}' style='--x:{pos:.1f}{kv}'>{BAL}<span class='lp-n'><b>{mm}</b> {quien}{e(extra)}</span></span>")
+            elif x["tipo"] == "R":
+                out.append(f"<span class='lp-e lp-r{cl}' style='--x:{pos:.1f}{kv}' title='{mm} · roja a {e(x['quien'])}"
+                           f"{' (segunda amarilla)' if x.get('doble') else ''}'><i></i><span class='lp-n'><b>{mm}</b> {jl(x['quien'], team)}</span></span>")
+            elif x["tipo"] == "sub":
+                out.append(f"<span class='lp-e lp-s' style='--x:{pos:.1f}' title='{mm} · entra {e(x['quien'])}, sale {e(x.get('otro') or '')}'>{FLE}</span>")
+        return f"<div class='lp-f lp-{lado[0]}' style='--nd:{min(nd, 6)};--nm:{min(nm, 8)}'>" + "".join(out) + "</div>"
+
+    eje = "".join(f"<span class='lp-t' style='--x:{x}'>{t}</span>"
+                  for x, t in ((0, "0'"), (15, "15'"), (30, "30'"), (50, "DESC."), (65, "60'"), (80, "75'"), (100, "90'")))
+    cab = (f"<div class='lp-k'><span><i style='background:var(--ch, var(--home, #2563b8))'></i>{e(N.corto(r.home))}</span>"
+           f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(N.corto(r.away))}</span>"
+           f"<span>{BAL}Gol</span><span><i class='rj'></i>Roja</span><span class='lp-ks'>{FLE}Cambio</span></div>")
+    return (f"<div class='lp fe-v' role='group' aria-label='La línea del partido: goles, rojas y cambios minuto a minuto'>{cab}"
+            f"{fila('home')}<div class='lp-ej'><span class='lp-1'></span><span class='lp-2'></span>{eje}</div>{fila('away')}</div>")
 
 
 # ---------------------------------------------------------------------------- 25 · el contexto en iconos (tira azul)
@@ -990,6 +1076,45 @@ CSS = """
   .fe-pa:not(.gr) .fe-pa-j { grid-template-columns: minmax(0, 1fr); }
 }
 .fe-fg + .note a.pl { color: inherit; text-decoration: none; }
+/* 49 · la línea del partido (14/12/2026) */
+.lp { --lh: 25px; --sb: 20px; padding: 2px 0 0; }
+.lp-k { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 600 12px var(--display); color: var(--muted); margin-bottom: 10px; }
+.lp-k span { display: inline-flex; align-items: center; gap: 6px; } .lp-k i { width: 14px; height: 4px; border-radius: 2px; }
+.lp-k i.rj { width: 8px; height: 11px; border-radius: 1.5px; background: #d1293d; } .lp-k svg { width: 14px; height: 14px; }
+.lp-ks svg { color: #5b6b7b; }
+.lp-f { position: relative; height: calc(var(--sb) + var(--lh) * var(--nd, 1)); margin: 0 14px; }
+.lp-ej { position: relative; height: 24px; margin: 0 14px; }
+.lp-1, .lp-2 { position: absolute; top: 4px; height: 6px; border-radius: 3px; background: #cfd8e1; }
+.lp-1 { left: 0; width: 48.6%; } .lp-2 { left: 51.4%; right: 0; }
+.lp-t { position: absolute; left: calc(var(--x) * 1%); top: 12px; transform: translateX(-50%); font: 700 10.5px var(--display); color: var(--muted); letter-spacing: .04em; }
+.lp-t:first-of-type { transform: none; } .lp-t:last-of-type { transform: translateX(-100%); }
+.lp-e { position: absolute; left: calc(var(--x) * 1%); display: flex; align-items: center; gap: 5px; transform: translateX(-9px); white-space: nowrap; }
+.lp-h .lp-e { bottom: calc(var(--sb) + var(--lh) * var(--k, 0)); } .lp-a .lp-e { top: calc(var(--sb) + var(--lh) * var(--k, 0)); }
+.lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
+.lp-e.iz { flex-direction: row-reverse; transform: translateX(calc(-100% + 9px)); }
+.lp-h .lp-g::before, .lp-h .lp-r::before, .lp-a .lp-g::before, .lp-a .lp-r::before { content: ""; position: absolute; left: 8px; width: 2px;
+  height: calc(var(--sb) + var(--lh) * var(--k, 0) - 2px); background: var(--c, #12263a); opacity: .55; }
+.lp-e.iz::before { left: auto; right: 8px; }
+.lp-h .lp-e::before { top: 100%; } .lp-a .lp-e::before { bottom: 100%; }
+.lp-h { --c: var(--ch, #2563b8); } .lp-a { --c: var(--ca, #7c3aed); }
+.lp-e > svg { width: 18px; height: 18px; flex: none; filter: drop-shadow(0 2px 3px rgba(18,38,58,.25)); }
+.lp-n { font: 500 13px/1.2 var(--body); color: var(--ink, #12263a); background: rgba(255,255,255,.9); padding: 1px 3px; border-radius: 3px; }
+.lp-n b { font: 700 12px var(--display); color: #8a5a00; margin-right: 2px; }
+.lp-r i { display: block; width: 10px; height: 14px; border-radius: 2px; background: #d1293d; box-shadow: 0 2px 4px rgba(18,38,58,.3); margin: 0 4px; flex: none; }
+.lp-s { color: var(--c); transform: translateX(-8px); } .lp-s > svg { width: 16px; height: 16px; filter: none; }
+@media (max-width: 560px) {
+  .lp { --lh: 23px; } .lp-f, .lp-ej { margin: 0 4px; } .lp-n { font-size: 12px; }
+  .lp-f { height: calc(var(--sb) + var(--lh) * var(--nm, 1)); }
+  .lp-h .lp-e { bottom: calc(var(--sb) + var(--lh) * var(--q, 0)); } .lp-a .lp-e { top: calc(var(--sb) + var(--lh) * var(--q, 0)); }
+  .lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
+  .lp-h .lp-g::before, .lp-h .lp-r::before, .lp-a .lp-g::before, .lp-a .lp-r::before { height: calc(var(--sb) + var(--lh) * var(--q, 0) - 2px); }
+  .lp-t:nth-of-type(2), .lp-t:nth-of-type(6) { display: none; }
+  .lp-e.izm { flex-direction: row-reverse; transform: translateX(calc(-100% + 9px)); } .lp-e.izm::before { left: auto; right: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lp-e { animation: lpIn .45s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--x) * 9ms); }
+  @keyframes lpIn { from { opacity: 0; translate: 0 6px; } }
+}
 /* 17 · el ritmo del partido */
 .fe-rt-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; background: #12263a; color: #fff; padding: 12px 14px; margin-bottom: 12px; }
 .fe-rt-sc a { display: flex; align-items: center; gap: 8px; min-width: 0; color: #fff; text-decoration: none; }

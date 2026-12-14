@@ -2893,9 +2893,9 @@ def ficha_archivo(r, ko, sid: str, ps: pd.DataFrame, acta: str) -> str:
     vid = video_html(r)   # los goleadores van en la cabecera, con su minuto (10/12/2026: no se repiten aquí)
     if vid:
         out.append(_cap("›", "Cómo fue", vid, "ax-hero"))
-    rt = _fx.ritmo_html(r)   # el ritmo del partido, antes de las cifras
+    rt = _fx.linea_html(r, incidencias(r.match_id), jl)   # la línea del partido (14/12/2026: en vez de la carrera de tiros)
     if rt:
-        out.append(_cap(1, "El ritmo del partido", rt))
+        out.append(_cap(1, "La línea del partido", rt))
     ms = match_stats_html(r, bare=True)
     if ms:
         out.append(_cap(1 + bool(rt), "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>"))
@@ -5397,7 +5397,7 @@ def incidencias(mid: str) -> dict:
     {"sub": [(minuto, lado, entra, sale)], "tj": {nombre: [("A"|"R", minuto)]}, "gol": {nombre: [(minuto, "g"|"pp")]},
      "sale": {nombre: minuto}}; vacío si no hay resumen."""
     import json as _json
-    out = {"sub": [], "tj": {}, "gol": {}, "sale": {}}
+    out = {"sub": [], "tj": {}, "gol": {}, "sale": {}, "ev": []}   # ev: todo en orden, con el lado (la línea del partido)
     try:
         ev = db.query("SELECT event_id FROM espn_events WHERE match_id=?", (mid,))
         if ev.empty:
@@ -5409,21 +5409,35 @@ def incidencias(mid: str) -> dict:
         lado = dict(db.query("SELECT player, side FROM player_stats WHERE match_id=?", (mid,)).itertuples(index=False))
     except Exception:
         return out
+    try:
+        eq = {c["team"]["displayName"]: c["homeAway"] for c in d["header"]["competitions"][0]["competitors"]}
+    except (KeyError, IndexError, TypeError):
+        eq = {}
+    otro = {"home": "away", "away": "home"}
     for k in d.get("keyEvents") or []:
         t = ((k.get("type") or {}).get("text") or "")
         mn = ((k.get("clock") or {}).get("displayValue") or "").strip()
         ps = [((x or {}).get("athlete") or {}).get("displayName") or "" for x in (k.get("participants") or [])]
         if not ps or not ps[0]:
             continue
+        de = lado.get(ps[0]) or eq.get(((k.get("team") or {}).get("displayName")) or "", "")
         if t == "Substitution" and len(ps) >= 2:
-            out["sub"].append((mn, lado.get(ps[0]) or lado.get(ps[1]) or "", ps[0], ps[1]))
+            de = lado.get(ps[0]) or lado.get(ps[1]) or de
+            out["sub"].append((mn, de, ps[0], ps[1]))
             out["sale"][ps[1]] = mn
+            out["ev"].append({"min": mn, "tipo": "sub", "lado": de, "para": de, "quien": ps[0], "otro": ps[1]})
         elif t in ("Yellow Card", "Red Card"):
+            doble = t == "Red Card" and any(c == "A" for c, _ in out["tj"].get(ps[0], []))
             out["tj"].setdefault(ps[0], []).append(("A" if t.startswith("Yellow") else "R", mn))
+            if t == "Red Card":
+                out["ev"].append({"min": mn, "tipo": "R", "lado": de, "para": de, "quien": ps[0], "doble": doble})
         elif t == "Own Goal":
             out["gol"].setdefault(ps[0], []).append((mn, "pp"))
+            out["ev"].append({"min": mn, "tipo": "pp", "lado": lado.get(ps[0], ""), "quien": ps[0],
+                              "para": otro.get(lado.get(ps[0], ""), "")})
         elif t.startswith("Goal") or t == "Penalty - Scored":
             out["gol"].setdefault(ps[0], []).append((mn, "g"))
+            out["ev"].append({"min": mn, "tipo": "g", "lado": de, "para": de, "quien": ps[0], "pen": t.startswith("Penalty")})
     return out
 
 
@@ -6981,9 +6995,9 @@ def resumen_jugado_html(r, d, sc_, lu: str, rec: str = "") -> str:
         out.append(_cap(n, "Lo que no esperábamos", sp, "ax-surp")); n += 1
     if rec:
         out.append(_cap(n, "Nuestra recomendación", rec, "ax-rec")); n += 1
-    rt = _fx.ritmo_html(r) if sc_ else ""   # el ritmo del partido, antes de las cifras
+    rt = _fx.linea_html(r, incidencias(r.match_id), jl) if sc_ else ""   # la línea del partido (14/12/2026)
     if rt:
-        out.append(_cap(n, "El ritmo del partido", rt)); n += 1
+        out.append(_cap(n, "La línea del partido", rt)); n += 1
     ms = match_stats_html(r, bare=True) if sc_ else ""
     if ms:
         out.append(_cap(n, "El partido en cifras", f"<div class='cmp-grid'>{cmp_head(r.home, r.away)}{ms}</div>")); n += 1
