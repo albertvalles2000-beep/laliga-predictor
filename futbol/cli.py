@@ -471,7 +471,8 @@ def cmd_refrescar(args):
              ("Narración jugada a jugada y motor de lectura (Primera)", py + ["jugadas", "--desde", "2026-27"]),
              ("Narración jugada a jugada y motor de lectura (Segunda)", py + ["--liga", "2", "jugadas", "--desde", "2026-27"]),
              ("Biografías de jugadores nuevos (ESPN)", py + ["biografias"]),
-             ("Caras de jugadores nuevos (Wikimedia Commons)", py + ["caras", "--segundos", "60"]),
+             # 14/12/2026: sin caras hasta tener la web en un servidor propio (Commons frena la dirección compartida y el
+             # usuario prefirió dejarlo); `python -m futbol caras` sigue funcionando a mano
              ("Panel de Primera", py + ["report", "--rapido"]),
              ("Panel de Segunda", py + ["--liga", "2", "report", "--rapido"]),
              ("Quiniela", py + ["quiniela-panel"]),
