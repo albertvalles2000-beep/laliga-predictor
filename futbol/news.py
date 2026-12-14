@@ -134,11 +134,23 @@ def _ellas(sm: str) -> bool:
     return bool(_ELLAS.search(sm)) and not re.search(r"\bprimer equipo\b", sm, re.I)
 
 
+_EN = {"the", "of", "and", "to", "in", "over", "with", "after", "his", "their", "is", "are", "win", "wins", "need", "needs", "for",
+       "from", "against", "stunner", "beat", "beats", "draw", "late", "goal", "how", "why", "what", "it", "be", "has", "have"}
+_ES = {"el", "la", "los", "las", "de", "del", "que", "y", "con", "por", "para", "un", "una", "se", "su", "al", "en", "es", "lo"}
+
+
+def es_ingles(t: str) -> bool:
+    """Titular en inglés (14/12/2026: la Portada enseñaba titulares de ESPN en inglés). La web va en español."""
+    w = re.findall(r"[a-záéíóúñü']+", (t or "").lower())
+    en = sum(1 for x in w if x in _EN or x.endswith("'s"))
+    return en >= 2 and en > sum(1 for x in w if x in _ES)
+
+
 def mostrable(x: dict) -> bool:
     """¿Se puede enseñar esta noticia como noticia de su equipo? Fuera las páginas de servicio, las otras secciones y
     filiales, y, en los canales generales, las que no nombran al equipo en el titular."""
     t, team = limpia(x.get("title") or ""), x.get("team") or ""
-    if not t or _NO_NOTICIA.search(t) or _OTRA.search(t) or _ellas(limpia(x.get("summary") or "")):
+    if not t or es_ingles(t) or _NO_NOTICIA.search(t) or _OTRA.search(t) or _ellas(limpia(x.get("summary") or "")):
         return False
     if x.get("source") in PROPIAS:      # del canal del equipo solo se quita lo que habla de su filial
         return not (team in _FILIAL and re.search(_FILIAL[team], t) and not nombra(team, t))

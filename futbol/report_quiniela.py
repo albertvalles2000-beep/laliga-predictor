@@ -165,7 +165,7 @@ def form_html(B: dict, A: dict, fecha: str) -> str:
     return f"""<div class="panel" id="q-form">
 <p class="note">Toca 1, X o 2 en cada partido; con dos o tres signos marcas un doble o un triple. Bajo cada botón va su probabilidad. Las cuentas cambian al momento y «Guardar» deja tu quiniela registrada para repasarla tras la jornada.</p>
 <div class="tbl-wrap"><table class="qform"><thead><tr><th>#</th><th class="l">Partido</th><th>1</th><th>X</th><th>2</th><th>Real</th></tr></thead><tbody></tbody></table></div>
-<p class="q-pleno an-p"></p>
+<p class="q-pleno"></p>
 <div class="gen-ctl"><button type="button" class="q-save">Guardar mi quiniela</button><span class="q-msg cb-msg" aria-live="polite"></span></div>
 <div class="q-out"></div></div>
 <script type="application/json" id="q-data">{data}</script>"""
@@ -197,8 +197,7 @@ compensa si hay partidos muy igualados. Si por el mismo dinero rinde más otro r
 
 def upload_html() -> str:
     return f"""<div class="panel" id="q-up" data-trigger="{config.QUINIELA_TRIGGER}">
-<p class="note">Sube una foto de tu quiniela o pega tus signos. Se lee sola en la siguiente actualización de la página (tres al día de viernes a lunes y una por la noche el resto de la semana)
-y aparece en la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
+<p class="note">Sube una foto de tu quiniela o pega tus signos. La leemos en unas horas y aparece en la jornada, en la columna «Tú». Aquí abajo ves lo que has subido y si ya está leído.</p>
 <div class="q-ups" aria-live="polite"></div>
 <div class="gen-ctl q-actions"><label class="q-file"><input type="file" accept="image/*" id="q-photo"> Subir foto</label>
 <button type="button" class="q-read pp-btn" hidden>Leer mi quiniela ahora</button></div>
@@ -717,8 +716,8 @@ def build() -> str:
         # sin probabilidad de los 14 partidos (jornada con ligas que no seguimos) no hay probabilidad de acertar los 14
         n_p = sum(1 for r in B.get("partidos", []) if r.get("n", 99) <= 14 and r.get("p"))
         reparto = (plan_html(B) if n_p >= 14 else
-                   f"<p class='note'>Solo tenemos probabilidades de {n_p} de los 14 partidos: los demás son de ligas que no "
-                   f"seguimos. Sin ellas no se puede calcular dónde rinden más los dobles; marca tus signos abajo.</p>")
+                   f"<p class='note'>Esta semana analizamos {n_p} de los 14 partidos; el resto son de competiciones que no seguimos, así que "
+                   f"no podemos decirte dónde rinden más los dobles. Marca tus signos abajo.</p>")
         mine = (f"<section id='reparto' class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
                 f"mira en qué partidos ponerlos.</p></div>{reparto}</section>"
                 f"<section class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
@@ -738,6 +737,19 @@ def build() -> str:
 .q-pleno select {{ font: 600 14px var(--mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }}
 #q-up textarea {{ width: 100%; font: 14px var(--body); padding: 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); box-sizing: border-box; }}
 .q-file {{ display: inline-flex; gap: 8px; align-items: center; font: 600 13px var(--body); }}
+/* 14/12/2026: botones y selectores con el estilo de la página, no los del navegador */
+#q-form .gen-ctl button, #q-plan .gen-ctl button, #q-up .gen-ctl button, .q-file {{ font: 700 13.5px var(--body) !important; letter-spacing: .02em; padding: 10px 18px !important;
+  min-height: 42px; border-radius: 999px !important; border: 0 !important; background: #d50f25 !important; color: #fff !important; cursor: pointer;
+  box-shadow: 0 3px 10px rgba(213,15,37,.22); transition: transform .15s, box-shadow .15s, background-color .15s; }}
+#q-form .gen-ctl button:hover, #q-plan .gen-ctl button:hover, #q-up .gen-ctl button:hover, .q-file:hover {{ background: #b00c1f !important; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(213,15,37,.28); }}
+.q-file input[type=file] {{ position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }}
+.q-file:focus-within {{ outline: 2px solid #12263a; outline-offset: 2px; }}
+.q-pleno {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 500 15px var(--body) !important; margin: 14px 0 10px; }}
+.q-pleno b, .q-pleno strong {{ font: 700 13px var(--body); text-transform: uppercase; letter-spacing: .06em; color: #d50f25; margin-right: 4px; }}
+.q-pleno select {{ appearance: none; -webkit-appearance: none; min-width: 52px; text-align: center; padding: 8px 26px 8px 12px !important; border-radius: 8px !important; border: 1.5px solid #d6dbe1 !important;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23d50f25'/%3E%3C/svg%3E") no-repeat right 10px center !important; cursor: pointer; }}
+.q-pleno select:focus {{ border-color: #d50f25 !important; outline: none; }}
+#q-up textarea:focus {{ border-color: #d50f25; outline: none; box-shadow: 0 0 0 3px rgba(213,15,37,.12); }}
 .q-ups {{ display: grid; gap: 8px; margin: 10px 0; }} .q-ups:empty {{ display: none; }}
 .q-up1 {{ display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); }}
 .q-up1 img, .q-up1 .q-ic {{ width: 52px; height: 52px; object-fit: cover; background: #f3f4f6; display: grid; place-items: center; font: 700 18px var(--display); color: var(--muted); }}
@@ -856,7 +868,7 @@ def build() -> str:
   .qform thead {{ display: none; }}
   .qform tr {{ display: grid; grid-template-columns: 26px 1fr 1fr 1fr 34px; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }}
   .qform td {{ border: 0; padding: 0; }}
-  .qform td:nth-child(2) {{ grid-column: 2 / -1; text-align: left; }}
+  .qform td:nth-child(2) {{ grid-column: 2 / -1; text-align: left; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere; line-height: 1.3; }}
   .qform td:nth-child(3) {{ grid-column: 2; }}
   .qb {{ width: 100%; }}
   .q-pleno select {{ min-height: 40px; font-size: 15px; padding: 6px 10px; }}

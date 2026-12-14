@@ -3703,6 +3703,7 @@ def liga_cifras(matches: pd.DataFrame) -> dict:
         g = g.sort_values(["v", "a_", "mn_", "player"], ascending=[False, False, True, True])
         if len(g) and g.v.iloc[0] > 0:
             out["pichichi"] = (_acentos(g.player.iloc[0], g.index[0]), int(g.v.iloc[0]), _pid(g.index[0]))
+            out["pichichi_emp"] = int((g.v == g.v.iloc[0]).sum()) - 1   # cuántos más tienen los mismos goles
     except Exception:
         pass
     return out
@@ -5236,7 +5237,10 @@ DYN_JS = r"""<script>
   top.type = "button"; top.className = "lab-top"; top.setAttribute("aria-label", "Volver arriba"); top.textContent = "↑";
   top.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
   document.body.appendChild(top);
-  addEventListener("scroll", () => top.classList.toggle("on", scrollY > 700), {passive: true});
+  // 14/12/2026: en el móvil tapaba cifras y textos: allí solo sale al subir (al bajar se esconde)
+  let lastY = scrollY; const movil = matchMedia("(max-width: 700px)");
+  addEventListener("scroll", () => { const y = scrollY;
+    top.classList.toggle("on", y > 700 && (!movil.matches || y < lastY - 2)); if (Math.abs(y - lastY) > 2) lastY = y; }, {passive: true});
   document.addEventListener("click", ev => {   // bajas plegadas debajo del Partido de la jornada (10/12/2026)
     const b = ev.target.closest(".st-pl-b"); if (!b) return;
     const d = document.getElementById(b.getAttribute("aria-controls")); if (!d) return;
@@ -7910,8 +7914,10 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
                     f"<a class='vst-a' href='#{_ts(LC['lider'][0])}'>{e(nombres.corto(LC['lider'][0]))}</a>, líder"))
     if LC.get("pichichi"):
         _pi = LC["pichichi"]
-        c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, máximo goleador",
-                    f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, máximo goleador" if len(_pi) > 2 else e(f"{_pi[0]}, máximo goleador")))
+        _em = LC.get("pichichi_emp", 0)   # 14/12/2026: con cuatro empatados a 9 no se puede decir «máximo goleador» de uno solo
+        _cola = "máximo goleador" if not _em else ("empatado arriba con otro" if _em == 1 else f"empatado arriba con {_em} más")
+        c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, {_cola}",
+                    f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, {_cola}" if len(_pi) > 2 else e(f"{_pi[0]}, {_cola}")))
     if LC.get("total"):
         c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
     jn = jnav_html.split("<!--JBLOCKS-->")[0] if "<!--JBLOCKS-->" in jnav_html else ""
@@ -7922,10 +7928,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         cur_md = md
     _md_hoy = target.match_id.map(dict(zip(matches.match_id, pd.to_numeric(matches.matchday, errors="coerce")))).fillna(
         pd.to_numeric(target.matchday, errors="coerce"))   # la jornada de hoy (en Segunda se reestima al ingerir)
-    c_a = [(str(int((_md_hoy == cur_md).sum())), f"partidos por jugar en la jornada {int(cur_md)}" if cur_md == cur_md and cur_md is not None
-            else "partidos por jugar en la jornada")]   # 13/12/2026: dice cuál, para que no choque al elegir otra en el selector
+    _npj = int((_md_hoy == cur_md).sum()); _pp = "partido por jugar" if _npj == 1 else "partidos por jugar"
+    c_a = [(str(_npj), f"{_pp} en la jornada {int(cur_md)}" if cur_md == cur_md and cur_md is not None
+            else f"{_pp} en la jornada")]   # 13/12/2026: dice cuál, para que no choque al elegir otra en el selector
     if not config.SEGUNDA:      # en Segunda las fichas no llevan «Todos los mercados»: la cifra prometía algo que no se ve
-        c_a.append((str(n_sel), "mercados calculados en cada partido"))
+        c_a.append((str(n_sel), "mercados en cada partido"))
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a)
     c_t = []
     _pv = lambda v: ("&gt;99" if v >= 0.995 else f"{100 * v:.0f}") + "<small>%</small>"   # nunca un 100 % que no es seguro

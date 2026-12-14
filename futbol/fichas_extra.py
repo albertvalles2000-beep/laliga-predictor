@@ -1812,18 +1812,18 @@ COL_CSS = """
   .lc-wrap > .ax, .lc-wrap > .lc-main { min-width: 0; }
   .lc-col { display: block; position: sticky; top: 132px; min-width: 0; }
 }
-.lc-box { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(18,38,58,.14); overflow: hidden; color: #1b2733;
+.lc-col .lc-box { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(18,38,58,.14); overflow: hidden; color: #1b2733;
   max-height: calc(100vh - 148px); overflow-y: auto; scrollbar-width: thin; }
 .lc-hd { position: relative; background: #12263a; color: #fff; padding: 12px 14px 14px; border-bottom: 3px solid #f0b23e; }
 .lc-hd.ft { background-image: linear-gradient(180deg, rgba(14,31,49,.30), rgba(14,31,49,.92)), var(--ft);
   background-size: auto, var(--bs, cover); background-position: 0 0, var(--bp, center); background-repeat: no-repeat; }
 .lc-k { display: flex; justify-content: space-between; gap: 8px; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .1em; text-transform: uppercase; }
 .lc-cd { display: block; text-align: right; color: #f0b23e; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .08em; text-transform: uppercase; margin-top: 2px; min-height: 1em; }
-.lc-m { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 8px; text-align: center; }
-.lc-m > div { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
-.lc-m b { font: 400 21px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
-.lc-m small { font-size: 12px; opacity: .88; }
-.lc-m em { font: 400 15px Anton, sans-serif; color: #f0b23e; font-style: normal; }
+.lc-col .lc-m { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 8px; text-align: center; }
+.lc-col .lc-m > div { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.lc-col .lc-m b { font: 400 21px/1.1 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.lc-col .lc-m small { font-size: 12px; opacity: .88; }
+.lc-col .lc-m em { font: 400 15px Anton, sans-serif; color: #f0b23e; font-style: normal; }
 .lc-t { display: inline-block; transition: transform .25s; } .lc-t:hover { transform: scale(1.1); }
 .lc-ch { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; }
 .lc-ch button { font: 600 10.5px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .05em; text-transform: uppercase; border: 0; padding: 5px 9px;

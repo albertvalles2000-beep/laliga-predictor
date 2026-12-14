@@ -97,6 +97,8 @@ a.potd .pgo { grid-column: 3; grid-row: 1 / span 2; color: #12263a !important; b
   color: var(--ambar); font: 700 12px var(--display) !important; letter-spacing: .14em !important; }
 .ph-lab::before { content: ""; flex: none; width: 8px; height: 16px; background: var(--ambar); transform: skewX(-16deg); }
 .ph-lab span { background: none !important; padding: 0 !important; }
+/* 14/12/2026: la etiqueta caía sobre el videomarcador de la foto y no se leía: va sobre una franja oscura */
+.ph-lab { background: rgba(10,22,34,.78); padding: 6px 12px 6px 10px !important; width: fit-content; max-width: 100%; box-sizing: border-box; }
 .ph-lab span + span { color: #fff; } .ph-lab span + span::before { content: "· "; color: var(--ambar); }
 .ph-t { display: flex !important; flex-direction: row !important; align-items: center; justify-items: start; gap: 14px !important; text-align: left !important; }
 .ph-t b { font: 400 clamp(30px, 4.2vw, 46px)/1 var(--titular) !important; letter-spacing: .02em; }
@@ -177,6 +179,9 @@ html body .cronica p.an-p + p.an-p { margin-top: .7em; }
 html body .fe-st-s p:not(.fe-st-n):not(.hs-tx), html body .fe-st-row { font-family: var(--body) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.5 !important; }
 html body .fe-st-n { font-size: 14px !important; }
 html body .fe-st-s p.hs-tx { font-family: var(--lectura) !important; font-size: 16px !important; line-height: 1.52 !important; }   /* el texto de cada historia de la jornada, en la letra de leer (13/12/2026) */
+html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .kr-t, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
+html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+html body :is(p, li, .just) :is(a.pl, a.en-a, a.tm, .nw, b, strong) { hyphens: manual; -webkit-hyphens: manual; }   /* nombres y cifras enteros */
 /* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
 html body ul.news { gap: 8px; } html body ul.news li { font-size: 14px !important; line-height: 1.5 !important; }
 html body .lx-e small { font-size: 14px !important; line-height: 1.5 !important; color: var(--fg) !important; }
@@ -700,7 +705,8 @@ def aplicar(html: str, oficial: bool = False) -> str:
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
-    extra = FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}</style>"
+    # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal

@@ -227,5 +227,15 @@
     "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261211/1004261897/confirma-lesion-baena-no-jugara-2027.html",
     "motivo": "Lesión muscular; no jugará hasta 2027",
     "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Sebastián Cáceres",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html",
+    "motivo": "Rotura fibrilar en el bíceps femoral derecho",
+    "hasta": "2026-12-31"
   }
 ]

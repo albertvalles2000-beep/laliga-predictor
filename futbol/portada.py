@@ -276,7 +276,7 @@ def build() -> str:
                  + (f"<span class='tl-l'>{img(ftop, 20, 'f')}Líder: <b>{e(ftop)}</b> · {fpts} pts</span>" if ftop else "")
                  + "<span class='tl-go' aria-hidden='true'>→</span></a>")
     tiles.append(f"<a class='tile' style='--c:{LG['q'][1]}' href='{e(_url('q'))}' target='_top'><span class='wm wq'>1X2</span><span class='tl-n'>Quiniela</span>"
-                 f"<span class='tl-b'>La jornada, en directo</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span>"
+                 f"<span class='tl-b'>Los 15 de la semana</span><span class='tl-s'>Sigue la jornada y marca tu quiniela</span>"
                  "<span class='tl-go' aria-hidden='true'>→</span></a>")
 
     # ---------- clasificaciones ----------
@@ -390,17 +390,20 @@ def build() -> str:
                f"<span class='gl-n'>{lid['goals']}<small>goles</small></span>"
                f"<span class='gl-p'><span class='gl-k'>Máximo goleador</span><b>{e(lid['player'])}</b>"
                f"<span class='gl-t'>{crests.img(lid['team'], 22)}{e(nombres.corto(lid['team']))}</span><small>{e(det)}</small></span></a>")
-        resto = "<div class='gr-h'><span>#</span><span>Jugador</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'><span class='gr-i'>{i}</span>{crests.img(s_['team'], 26)}"
+        # 14/12/2026: los empatados comparten puesto (salían 1, 2, 3 y 4 con los mismos goles) y el podio va por puesto
+        rk = lambda L, k, v: 1 + sum(1 for z in L if z[k] > v)
+        gi = lambda r_: f"<span class='gr-i{' pod' if r_ <= 3 else ''}'>{r_}</span>"
+        resto = "<div class='gr-h'><span>#</span><span>Jugador</span><span>Goles</span></div>" + "".join(f"<a class='gr' href='{href(s_)}' target='_top'>{gi(rk(S_, 'goals', s_['goals']))}{crests.img(s_['team'], 26)}"
                         f"<span class='gr-p'><b>{e(s_['player'])}</b><small>{e(nombres.corto(s_['team']))}</small></span>"
                         f"<span class='gr-b'><i style='width:{100 * s_['goals'] / mx:.0f}%'></i></span><em>{s_['goals']}</em></a>"
-                        for i, s_ in enumerate(S_[1:], 2))
+                        for s_ in S_[1:])
         asis = P.get("assisters") or []
         mxa = max([a["assists"] for a in asis] or [1]) or 1
         asis_html = ("<div class='ga'><div class='gr-h'><span>#</span><span>Más asistencias</span><span>Asist.</span></div>" + "".join(
-            f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'><span class='gr-i'>{i}</span>{crests.img(a['team'], 26)}"
+            f"<a class='gr' href='{e(_url(lg, 'j-' + a['pid']))}' target='_top'>{gi(rk(asis, 'assists', a['assists']))}{crests.img(a['team'], 26)}"
             f"<span class='gr-p'><b>{e(a['player'])}</b><small>{e(nombres.corto(a['team']))}</small></span>"
             f"<span class='gr-b a'><i style='width:{100 * a['assists'] / mxa:.0f}%'></i></span><em>{a['assists']}</em></a>"
-            for i, a in enumerate(asis, 1)) + "</div>") if asis else ""
+            for a in asis) + "</div>") if asis else ""
         sc += (f"<div class='gsb' data-lg='{lg}' style='--lc:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>{top}<div class='grl'>{resto}</div>{asis_html}"
                f"<a class='gs-more' href='{e(_url(lg, 'v-estadisticas'))}' target='_top'>Todas las estadísticas</a></div>")
 
@@ -529,7 +532,7 @@ def build() -> str:
             if rs:
                 S.append(("Las rachas", "Quién está lanzado" if rs[0][1].endswith("victorias seguidas") else "Quién viene en racha",
                           FX.hs_racha_html(rs, crests.img, N.corto, lambda t: lk(t, 34))
-                          + "<p class='fe-st-n'>Los cuadros, del partido más reciente (junto al escudo) al más antiguo.</p>"))
+                          + "<p class='fe-st-n'>El más reciente, junto al escudo.</p>"))
         if len(S) < 3:
             return ""
         S[-1] = (S[-1][0], S[-1][1], S[-1][2] + f"<a class='hs-go hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>")
@@ -663,7 +666,7 @@ def build() -> str:
     if jugadores:
         cifras.append((miles(len(jugadores)), "jugadores con ficha"))
     if n_pron:
-        cifras.append((str(n_pron), "pronósticos en cada partido"))
+        cifras.append((str(n_pron), "mercados calculados por partido"))
     cifras = cifras[:4]
     mast = (f"<section class='mast'><div class='mast-txt'><span class='mast-k'><i class='mast-dot'></i><span data-today>{e(today_lbl)}</span></span>"
             f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
@@ -1272,7 +1275,7 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .nwm summary { display: flex; justify-content: center; align-items: center; gap: 10px; cursor: pointer; list-style: none; padding: 11px 16px;
   border: 1.5px solid var(--navy); color: var(--navy); font: 700 13.5px var(--display); text-transform: uppercase; letter-spacing: .05em; transition: background .15s, color .15s; }
 .nwm summary::-webkit-details-marker { display: none; }
-.nwm summary:hover { background: var(--navy); color: #fff; }
+.nwm summary:hover { background: var(--navy); color: #fff; } .nwm summary:hover .nwm-a, .nwm summary:hover .nwm-z { color: #fff !important; }
 .nwm summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .nwm-c { font: 700 12px var(--display); padding: 2px 7px; background: var(--navy); color: #fff; } .nwm summary:hover .nwm-c { background: #fff; color: var(--navy); }
 .nwm-z, .nwm[open] .nwm-a, .nwm[open] .nwm-c { display: none; } .nwm[open] .nwm-z { display: inline; }
@@ -1380,7 +1383,7 @@ body .gr-h span:first-child { text-align: center; } body .gr-h span:last-child {
 body .gr { grid-template-columns: 34px 26px minmax(0, 1fr) minmax(60px, 30%) 40px; padding: 9px 0; transition: background .15s; }
 body .gr:hover { background: #f3f6f9; } body .gr:hover b { text-decoration: none; }
 body .gr-i { justify-self: center; font: 400 19px/1 var(--titular); color: #12263a; }
-body .grl .gr:nth-of-type(-n+2) .gr-i, body .ga .gr:nth-of-type(-n+3) .gr-i { background: #f0b23e; padding: 4px 8px; transform: skewX(-10deg); }
+body .gr .gr-i.pod { background: #f0b23e; padding: 4px 8px; transform: skewX(-10deg); }
 body .gr em { font: 400 26px/1 var(--titular); color: #12263a; }
 body .gr-b { height: 5px; background: #e6ebf0; } body .gr-b i { background: #1d5ea8; } body .gr-b.a i { background: #3f9fb5; }
 body .gs-more { display: flex; justify-content: space-between; align-items: center; border: 0; background: #12263a; color: #fff; padding: 11px 16px; letter-spacing: .08em; }

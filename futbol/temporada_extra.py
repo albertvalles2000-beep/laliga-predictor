@@ -769,8 +769,7 @@ def cifras_html(c: dict, lg: str = "") -> str:
                f"<em style='flex:{c['fuera']}'>Gana el visitante</em></div></div>")
     nota = ""
     if "con_minuto" in c and c["con_minuto"] < n:
-        nota = (f"<p class='tx-cf-n'>Las remontadas y los goles del 90 en adelante salen de {c['con_minuto']} de los {n} partidos jugados, "
-                f"los que tienen el minuto de cada gol.</p>")
+        nota = f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: sobre los {c['con_minuto']} partidos con el minuto de cada gol.</p>"
     return (f"<style>{CSS_CIFRAS}</style><div class='tx-cf'{f' data-lg={chr(39)}{e(lg)}{chr(39)}' if lg else ''}><div class='tx-cf-grid'>{''.join(cel)}</div>{nota}</div>"
             f"{JS_CIFRAS}")
 
@@ -844,7 +843,7 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
         if len(V) == len(eqs) and any(V.values()):
             t = max(V, key=lambda k: (sum(x[1] for x in V[k]), k))
             km = sum(x[1] for x in V[t])
-            out.append({"t": t, "k": f"{_mil(km)} km", "txt": f"recorridos en sus {len(V[t])} partidos fuera: nadie ha viajado más esta temporada."})
+            out.append({"t": t, "k": f"{_mil(km)} km", "txt": f"en {len(V[t])} salidas: nadie ha viajado tanto esta temporada."})
             usados.add(t)
     except Exception as ex:
         print(f"[aviso] dato del día (viajes): {ex}")
