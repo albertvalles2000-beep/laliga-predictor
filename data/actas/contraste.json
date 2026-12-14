@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-10T09:58+01:00",
+ "hecho": "2026-12-14T10:05+01:00",
  "ajustes": [
   {
    "equipo": "Sevilla",
@@ -152,6 +152,36 @@
    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J13.pdf",
    "sin_fila": true,
    "match_id": "2026-27_Sevilla_RealBetis"
+  },
+  {
+   "equipo": "Espanyol",
+   "jugador": "Javi Hernandez",
+   "fecha": "2026-12-04",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 15,
+   "motivo": "El acta de la jornada 15 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
+  },
+  {
+   "equipo": "Getafe",
+   "jugador": "Ramón Terrats",
+   "fecha": "2026-12-06",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 15,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 15 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
+  },
+  {
+   "equipo": "Racing",
+   "jugador": "Pablo Ramon",
+   "fecha": "2026-12-05",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 15,
+   "motivo": "El acta de la jornada 15 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
   }
  ],
  "dudas": [
@@ -232,81 +262,60 @@
   11,
   12,
   13,
-  14
+  14,
+  15
  ],
  "sin_acta": [
   1,
   6,
   8,
-  15,
+  16,
   23
  ],
  "suspensiones": [
   {
-   "nombre": "CAMELLO PEREZ, SERGIO",
-   "alias": "CAMELLO",
-   "club": "Rayo Vallecano de Madrid",
+   "nombre": "RAMON PARRA, PABLO",
+   "alias": "RAMON",
+   "club": "Real Racing Club de Santander",
    "partidos": 1,
    "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
    "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Rayo Vallecano",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+   "equipo": "Racing",
+   "jornada": 15,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
   },
   {
-   "nombre": "PUBILL PAGÈS, MARC",
-   "alias": "PUBILL",
-   "club": "Club Atlético de Madrid",
+   "nombre": "BOSELLI, JUAN SEBASTIAN",
+   "alias": "BOSELLI",
+   "club": "Getafe CF",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Atlético de Madrid",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+   "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120)",
+   "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
+   "equipo": "Getafe",
+   "jornada": 15,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
   },
   {
-   "nombre": "RUIZ DE GALARRETA ECHEVERRIA, IÑIGO",
-   "alias": "R. DE GALARRETA",
-   "club": "Athletic Club",
+   "nombre": "EL HILALI KHAYAT, OMAR",
+   "alias": "EL HILALI",
+   "club": "RCD Espanyol de Barcelona",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Athletic Club",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+   "motivo": "1 partido de suspensión por Expulsión directa durante el partido, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 121.1)",
+   "seccion": "SUSPENSIÓN",
+   "equipo": "Espanyol",
+   "jornada": 15,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
   },
   {
-   "nombre": "ARAMBURU MEJIAS, JON MIKEL",
-   "alias": "ARAMBURU",
-   "club": "Real Sociedad de Fútbol",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Real Sociedad",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
-  },
-  {
-   "nombre": "RODRIGUEZ, GUIDO",
-   "alias": "G. RODRIGUEZ",
-   "club": "Valencia CF",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Valencia",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
-  },
-  {
-   "nombre": "BELLINGHAM, JUDE VICTOR WILLIAM",
-   "alias": "BELLINGHAM",
+   "nombre": "TCHOUAMENI, AURELIEN DJANI",
+   "alias": "TCHOUAMENI",
    "club": "Real Madrid CF",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120 )",
-   "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
+   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
+   "seccion": "SUSPENSIÓN",
    "equipo": "Real Madrid",
-   "jornada": 14,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J14.pdf"
+   "jornada": 15,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J15.pdf"
   }
  ]
 }
