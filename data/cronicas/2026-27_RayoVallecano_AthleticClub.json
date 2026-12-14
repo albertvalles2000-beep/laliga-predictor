@@ -1,0 +1,17 @@
+{
+  "cronica": "**Previsión:** Era la reanudación del partido suspendido el 10 de octubre: desde el minuto 24, con 0-0 y a puerta cerrada. Lo veíamos abierto, con el balón repartido y los dos presionando arriba; el Rayo tiraría mucho desde lejos y el Athletic buscaría el área y el remate de cabeza. Con menos de 70 minutos por jugar esperábamos pocos goles.\n\n**Resultado:** El Athletic ganó 0-5 en un Vallecas vacío. Gerenabarrena marcó el primero en el 37', con pase de Sancet, y Sancet hizo el 0-2 en el añadido de la primera parte con un disparo desde fuera del área. En la segunda, Ruiz de Galarreta (64') y Laporte (73') remataron de cabeza dos córners, y Berenguer cerró la goleada en el 90+2'. El Rayo remató 15 veces por 9 del Athletic, con seis a puerta cada uno, y la posesión quedó al 50 %.\n\n**Comparación:** El reparto del balón y la diferencia de remates fueron los previstos: el Rayo tiró más, y el Athletic remató poco pero dentro del área y de cabeza. El juego aéreo del Athletic, que señalábamos como su arma, dejó el partido sentenciado con los dos goles tras córner. Lo que no se cumplió fue lo de los pocos goles: el Athletic marcó cinco de sus seis tiros a puerta, y Audero solo hizo una parada. Cuenta el acierto del Athletic, que hizo cinco goles con unos dos goles esperados, más que un partido distinto del previsto. Las cifras de remates y córners suman los 24 minutos de octubre, que se jugaron con público.",
+  "veredicto": "parcial",
+  "acertamos": [
+    "Posesión repartida, en torno al 50 %",
+    "El Rayo remató más que el Athletic (15 a 9)",
+    "El Athletic remató de cabeza y los dos goles de córner llegaron por arriba",
+    "El Rayo cayó en fuera de juego varias veces ante la línea del Athletic"
+  ],
+  "fallamos": [
+    "Esperábamos pocos goles y hubo cinco, dos antes del descanso: el Athletic convirtió cinco de sus seis tiros a puerta"
+  ],
+  "revision": "9db712ddb73169af7db0142d8445f3d3007f17012e980832cf78c0437a99b589",
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "created_at": "2026-12-14T10:30:01.385367+00:00",
+  "sha256": "9de8403c475b4dcc6241266542f4e62318cee09d8c946f1c64da6cf5f6635228"
+}

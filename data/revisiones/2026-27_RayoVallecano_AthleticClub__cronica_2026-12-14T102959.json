@@ -1,0 +1,183 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Era la reanudación del partido suspendido el 10 de octubre",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Previa publicada («se reanuda en Vallecas el partido que se suspendió el 10 de octubre»); prensa AS/Mundo Deportivo del 9/12"
+    },
+    {
+      "texto": "Se reanudó desde el minuto 24, con 0-0",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Previa publicada («Empieza en el minuto 24, con 0-0»); narración ESPN: último evento de octubre en el 24' y cambios de la reanudación en el 25'; Relevo: «66 minutos por jugar … con 0-0»"
+    },
+    {
+      "texto": "A puerta cerrada / en un Vallecas vacío",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Previa publicada; AS «El silencio invade Vallecas» y Mundo Deportivo «Rayo y Athletic se ven hoy las caras a puerta cerrada»"
+    },
+    {
+      "texto": "Lo veíamos abierto",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas 40 % / 27 % / 34 %, sin gran favorito"
+    },
+    {
+      "texto": "Esperábamos el balón repartido y a los dos presionando arriba",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Los dos aprietan arriba y se reparten el balón»; tesis 1 (posesión Rayo ≤ 55 %)"
+    },
+    {
+      "texto": "El Rayo tiraría mucho desde lejos y el Athletic buscaría el área y el remate de cabeza",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «el Rayo tirará mucho desde lejos y el Athletic buscará el área y el remate de cabeza»"
+    },
+    {
+      "texto": "Con menos de 70 minutos por jugar esperábamos pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «algo más de una hora de reglamento … caben menos goles»; tesis 6 (como mucho dos goles)"
+    },
+    {
+      "texto": "El Athletic ganó 0-5",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final Rayo Vallecano 0 - 5 Athletic Club"
+    },
+    {
+      "texto": "Gerenabarrena marcó el primero en el 37', con pase de Sancet",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 37' Goal, Beñat Gerenabarrena, «Assisted by Oihan Sancet»"
+    },
+    {
+      "texto": "Sancet hizo el 0-2 en el añadido de la primera parte con un disparo desde fuera del área",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 45'+2' Goal, Oihan Sancet, «right footed shot from outside the box»"
+    },
+    {
+      "texto": "En la segunda, Ruiz de Galarreta (64') y Laporte (73') remataron de cabeza dos córners",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 64' Goal - Header, Ruiz de Galarreta, «following a corner»; 73' Goal - Header, Laporte, «following a corner»"
+    },
+    {
+      "texto": "Berenguer cerró la goleada en el 90+2'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90'+2' Goal, Alex Berenguer (último gol, 0-5)"
+    },
+    {
+      "texto": "El Rayo remató 15 veces por 9 del Athletic, con seis a puerta cada uno",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 15 / 9, a puerta 6 / 6"
+    },
+    {
+      "texto": "La posesión quedó al 50 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 50 % (tesis 1: real 49,9)"
+    },
+    {
+      "texto": "El reparto del balón y la diferencia de remates fueron los previstos: el Rayo tiró más",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: ✓ posesión ~50 % (real 50 %); ✓ Rayo tira tanto o más que el Athletic (15-9); tesis 1 acierto"
+    },
+    {
+      "texto": "El Athletic remató poco pero dentro del área y de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "9 tiros (previsto ~12,6); tesis 3 acierto (77,8 % dentro del área); tesis 4 acierto (2 remates de cabeza)"
+    },
+    {
+      "texto": "El juego aéreo del Athletic, que señalábamos como su arma",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa, «Dónde se decide»: «El juego aéreo del Athletic»"
+    },
+    {
+      "texto": "El juego aéreo del Athletic dejó el partido sentenciado con los dos goles tras córner",
+      "tipo": "gol",
+      "estado": "opinion",
+      "fuente": "Hechos confirmados por la cronología: goles de cabeza tras córner en el 64' (0-3) y el 73' (0-4). Que eso dejara el partido «sentenciado» es una valoración"
+    },
+    {
+      "texto": "Lo que no se cumplió fue lo de los pocos goles",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 [fallo] (≤ 2 goles, real 5) y tesis 7 [fallo] (≤ 1 al descanso, real 2)"
+    },
+    {
+      "texto": "El Athletic marcó cinco de sus seis tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 6 a puerta del Athletic; 5 goles"
+    },
+    {
+      "texto": "Audero solo hizo una parada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: paradas Rayo 1; narración 45'+9' parada de Emil Audero; Audero jugó todo el partido (once, sin cambio)"
+    },
+    {
+      "texto": "El Athletic hizo cinco goles con unos dos goles esperados",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: xG Athletic 2.00"
+    },
+    {
+      "texto": "Las cifras de remates y córners suman los 24 minutos de octubre, que se jugaron con público",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración ESPN incluye los eventos de octubre (córners 5', 9', 13', 24'; remates 11' y 24') y la estadística oficial los cuenta; previa: tramo del 10 de octubre «se jugó con público»"
+    },
+    {
+      "texto": "Acertamos: posesión repartida, en torno al 50 %",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (49,9); lectura ✓ posesión ~50 %"
+    },
+    {
+      "texto": "Acertamos: el Rayo remató más que el Athletic (15 a 9)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Lectura ✓ Rayo tira tanto o más (15-9)"
+    },
+    {
+      "texto": "Acertamos: el Athletic remató de cabeza y los dos goles de córner llegaron por arriba",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 4 acierto (2 remates de cabeza); cronología 64' y 73' Goal - Header tras córner"
+    },
+    {
+      "texto": "Acertamos: el Rayo cayó en fuera de juego varias veces ante la línea del Athletic",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5 acierto (fueras de juego del Rayo: 6)"
+    },
+    {
+      "texto": "Fallamos: esperábamos pocos goles y hubo cinco, dos antes del descanso",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 6 y 7 [fallo]; descanso 0-2, final 0-5"
+    },
+    {
+      "texto": "Fallamos: el Athletic convirtió cinco de sus seis tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 6 a puerta del Athletic; 5 goles"
+    }
+  ],
+  "resumen": "Segunda vuelta (huella 9db712ddb731): 29 afirmaciones comprobadas, 28 ok y 1 opinión; las dos frases cambiadas son correctas («90+2'» coincide con la cronología, y los goles de cabeza tras córner que dejaron el 0-3 y el 0-4 están confirmados); no hay nada falso ni sin fuente.",
+  "match_id": "2026-27_RayoVallecano_AthleticClub",
+  "clase": "cronica",
+  "huella": "9db712ddb73169af7db0142d8445f3d3007f17012e980832cf78c0437a99b589",
+  "hecha": "2026-12-14T10:29:59.603537+00:00"
+}
