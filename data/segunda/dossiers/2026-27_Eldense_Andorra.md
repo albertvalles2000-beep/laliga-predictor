@@ -1,11 +1,11 @@
 # Eldense - Andorra · 2026-12-14 · jornada 18
-Árbitro: pendiente
+Árbitro: José Antonio Sánchez Villalobos (6.5 tarjetas y 27.0 faltas por partido, 38% victorias locales, 46 partidos)
 
 ## Modelo y mercado
 - 1X2 final: 41% / 26% / 33% · solo modelo (sin cuotas): 42% / 29% / 29%
 - +2,5: 50% · ambos marcan: 56%
-- Córners esperados [4.6496955671820634, 4.425260798358708] · tarjetas [2.9710586609359515, 3.4403218196289207] · faltas totales 28.313275776949666 · tiros [13.136971050844544, 12.836981338833063]
-- Cuotas 1X2 [2.34, 3.19, 2.82] · +2,5 1.88 · movimiento: {'desde': '2026-12-11T16:43', 'hasta': '2026-12-14T09:11', 'cuota_local': [np.float64(2.34), np.float64(2.34)], 'cuota_empate': [np.float64(3.19), np.float64(3.19)], 'cuota_visitante': [np.float64(2.82), np.float64(2.82)], 'cambio_prob_local_pp': np.float64(0.0)}
+- Córners esperados [4.6496955671820634, 4.425260798358708] · tarjetas [2.9533467564840845, 3.5927077724988754] · faltas totales 28.488790619955584 · tiros [13.1255718505182, 12.836981338833063]
+- Cuotas 1X2 [2.34, 3.19, 2.82] · +2,5 1.88 · movimiento: {'desde': '2026-12-11T16:43', 'hasta': '2026-12-14T18:44', 'cuota_local': [np.float64(2.34), np.float64(2.34)], 'cuota_empate': [np.float64(3.19), np.float64(3.19)], 'cuota_visitante': [np.float64(2.82), np.float64(2.82)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Eldense: 09/11 en Las Palmas 0-2 P | 15/11 vs Sabadell 2-0 G | 21/11 en Castellón 0-2 P | 28/11 vs Girona 3-2 G | 05/12 en Tenerife 1-1 E
@@ -18,7 +18,7 @@
 ## Calendario y viaje
 - {"Eldense": {"dias_descanso": 8.979166666666666, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 1811.0521052672518}, "Andorra": {"dias_descanso": 4.979166666666667, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 664.936639490285}} · viaje visitante 488.87254619631176 km
 ## Clima
-- {'temperatura': 9.0, 'lluvia_mm': 0.0, 'viento_kmh': 5.5}
+- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
 
 ## Estilo (media liga entre paréntesis)
 - Eldense: posesión 56 % (49 %) · pases 475 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 14,1 · despejes 21,0 · faltas 13,6 · concede: tiros 11,5, córners 5,2, centros sin dato
@@ -46,12 +46,16 @@
 - Eldense: corners_local: media 4,7 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 12,9 · ≥10: 74 % · ≥12: 58 % · ≥14: 41 %
 - Andorra: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 30 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 %
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Eldense': '4-4-2', 'Andorra': '4-3-3'}
-- Eldense: Ramon Vila (G), Justin Smith (CM-L), Floris Smand (CD-R), Marcos Bustillo (CM-R), Iker Ortega (CD-L), David Ruiz Montero (LB), Jordi Martín (RM), Pau Cabanes (LM), Roberto López (CF-L), Álex Ibarrondo (RB), Manuel Nieto (CF-R)
-- Andorra: Pau López (G), Thomas Carrique (LB), Moró Sidibe (AM-L), Marc Domenech (LM), Marc Bombardó (CD-L), Lautaro De León (F), Hugo López (AM), Juan Sebastian Serrano (RB), Gael Alonso (CD-R), Diego Diaz (AM-R), Hugo Solozabal (RM)
+## Once (once confirmado (ESPN)) · formación habitual {'Eldense': '4-4-2', 'Andorra': '4-3-3'}
+- Eldense: Ramon Vila (G), Álex Ibarrondo (RB), David Ruiz Montero (LB), Floris Smand (CD-R), Iker Ortega (CD-L), Marcos Bustillo (CM-R), Pau Cabanes (LM), Jordi Martín (RM), Justin Smith (CM-L), Manuel Nieto (CF-R), Roberto López (CF-L)
+- Andorra: Pau López (G), Thomas Carrique (LB), Juan Sebastian Serrano (RB), Moró Sidibe (AM-L), Marc Bombardó (CD-L), Gael Alonso (CD-R), Marc Domenech (LM), Diego Diaz (AM-R), Hugo Solozabal (RM), Hugo López (AM), Lautaro De León (F)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Eldense · once: Ramon Vila, Álex Ibarrondo, David Ruiz Montero, Floris Smand, Iker Ortega, Marcos Bustillo, Pau Cabanes, Jordi Martín, Justin Smith, Manuel Nieto, Roberto López
+  banquillo: Fidel, Carlos Guirao, Juan Palomares, Álex Serra, Jorge Rastrojo, Javier Olaizola, Aingeru Olabarrieta, Borja Calvo, Waldo Rubio, Javier Martínez, Julien Yanda, Juan Larios
+- Andorra · once: Pau López, Thomas Carrique, Juan Sebastian Serrano, Moró Sidibe, Marc Bombardó, Gael Alonso, Marc Domenech, Diego Diaz, Hugo Solozabal, Hugo López, Lautaro De León
+  banquillo: Nico Ratti, Stefan Golubović, Sergio Molina, Jordi Cano, Efe Akman, Nacho Quintana, Álex Calvo, Julian Rijkhoff, Andoni López, Lautaro Spatz, Randy Schneider, Diego Alende
 - Bajas registradas de Eldense: ninguna
   · prensa 2026-12-14T00:08 AS: Messi contra Piqué en el Nuevo Pepico Amat — https://as.com/futbol/segunda/messi-contra-pique-en-el-nuevo-pepico-amat-f202612-n/
   · prensa 2026-12-13T16:32 AS: Carles Manso: “Si el equipo baja un poco el nivel sufre mucho” — https://as.com/futbol/segunda/carles-manso-si-el-equipo-baja-un-poco-el-nivel-sufre-mucho-f202612-n/
@@ -65,7 +69,7 @@
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Andorra por banda R: Diego Diaz 0.9 rec, Hugo Solozabal 1.9 rec  VS  David Ruiz Montero 1.2 com / 0.23 am, Pau Cabanes 1.5 com / 0.24 am (riesgo tarjeta 1.303)
-- Atacan Andorra por banda L: Moró Sidibe 0.8 rec, Marc Domenech 1.2 rec  VS  Jordi Martín 1.8 com / 0.36 am, Álex Ibarrondo 0.9 com / 0.29 am (riesgo tarjeta 1.292)
+- Atacan Andorra por banda L: Moró Sidibe 0.8 rec, Marc Domenech 1.2 rec  VS  Álex Ibarrondo 0.9 com / 0.29 am, Jordi Martín 1.8 com / 0.36 am (riesgo tarjeta 1.292)
 - Atacan Eldense por banda L: Pau Cabanes 1.5 rec  VS  Juan Sebastian Serrano 1.5 com / 0.21 am, Hugo Solozabal 1.6 com / 0.34 am (riesgo tarjeta 0.824)
 - Atacan Eldense por banda R: Jordi Martín 1.2 rec  VS  Thomas Carrique 0.9 com / 0.13 am, Marc Domenech 1.9 com / 0.32 am (riesgo tarjeta 0.528)
 
@@ -87,10 +91,10 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - corners_local: media 4.6 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%
 - corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 29% · ≥7: 18%
 - corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 22%
-- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%
-- tarjetas_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%
-- tarjetas_total: media 6.4 · ≥4: 88% · ≥5: 77% · ≥6: 62% · ≥7: 46% · ≥8: 31% · ≥9: 20%
-- faltas_total: media 28.3 · ≥24: 82% · ≥26: 69% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 16%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 79% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%
+- tarjetas_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 48% · ≥5: 29% · ≥6: 15%
+- tarjetas_total: media 6.5 · ≥4: 89% · ≥5: 78% · ≥6: 64% · ≥7: 48% · ≥8: 33% · ≥9: 21%
+- faltas_total: media 28.5 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%
 - posesion_local: media 49.7 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 31% · ≥59: 12% · ≥64: 3%
 - ambos_marcan: 56%
 - resultado: 1 41% · X 26% · 2 33%
