@@ -175,6 +175,12 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   billete con «Ver las apuestas»); **la jornada en historias** de la Portada lleva el reparto de resultados en anillo, el
   minuto de cada gol, los goleadores y las cifras de cada partido, la tabla que se mueve y las rachas
   (`futbol/fichas_extra.py`, sección 47, y `portada.py`). Colores de cada club que se vean sobre el azul.
+- Textos largos y columna (13/12/2026, elegido entre A todo el ancho y B): en ordenador los textos largos van a unas 80
+  letras por línea con una **columna fija a la derecha**. La columna es la mezcla de dos bocetos: la cabecera del estadio
+  (foto, escudos, puesto y cuenta atrás) y debajo lo que va con la parte que se está leyendo, que cambia al bajar (quién
+  gana, cómo llegan, bajas, el duelo en cifras, quién marca primero, anillos, descanso y viaje), con etiquetas para saltar
+  a cada parte y la recomendada abajo (`fichas_extra.columna_html`, sección 48). Va en la pestaña Análisis de Primera y
+  Segunda; en el móvil no sale.
 - Letra (13/12/2026): formato **«Prensa»** (elegido entre Deportiva, Prensa y Contundente): Libre Franklin para todo
   y Source Serif 4 para el texto largo (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
   Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol

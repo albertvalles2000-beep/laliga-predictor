@@ -1585,7 +1585,7 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
     cd = ""
     if ko is not None and ko is not pd.NaT and hour:
         cd = f"<span class='lc-cd' data-ko='{pd.Timestamp(ko).tz_convert('UTC').strftime('%Y-%m-%dT%H:%M:%SZ')}'></span>"
-    cuando = R._day_label(pd.Timestamp(r.date)) + (f" · {hour}" if hour else "")
+    cuando = R._day_label(pd.Timestamp(r.date)).split(" de ")[0] + (f" · {hour}" if hour else "")
     head = (f"<div class='lc-hd{' ft' if fn else ''}'{est}><div class='lc-k'><span>{e(md)}</span><span>{e(cuando)}</span></div>{cd}"
             f"<div class='lc-m'><div>{lk_t(home, 52)}<b>{e(N.corto(home))}</b>{tag(sh)}</div><em>vs</em>"
             f"<div>{lk_t(away, 52)}<b>{e(N.corto(away))}</b>{tag(sa)}</div></div></div>")
@@ -1790,7 +1790,7 @@ COL_CSS = """
 .lc-big { display: flex; align-items: baseline; gap: 8px; } .lc-big b { font: 400 40px/1 Anton, sans-serif; color: #12263a; }
 .lc-big span { font-size: 13px; color: #4a5866; }
 .lc-arb { margin: 0; font-weight: 600; text-align: left !important; }
-.lc-tk { display: block; width: 100%; text-align: left; border: 0; background: #f0b23e; color: #12263a; padding: 13px 15px 15px; cursor: pointer;
+.lc-tk { display: block; width: 100%; text-align: left; text-transform: none; letter-spacing: 0; border: 0; background: #f0b23e; color: #12263a; padding: 13px 15px 15px; cursor: pointer;
   font: inherit; transition: filter .2s; }
 .lc-tk:hover { filter: brightness(1.04); text-decoration: none; }
 .lc-tk-t { display: block; font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .13em; text-transform: uppercase; }
