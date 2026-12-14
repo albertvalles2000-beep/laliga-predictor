@@ -368,6 +368,45 @@ def _pos_min(mn: str, cambio: bool = False) -> float | None:
     return 50 + (min(m, 90) - 45) + min(add, 5) * .9
 
 
+def momentos(r) -> list[dict]:
+    """Momentos clave de la narración jugada a jugada de ESPN (solo donde la hay, Primera): palos, penaltis fallados o
+    parados, paradas a remates desde el área pequeña y goles anulados por el VAR. {"min", "lado", "tipo", "txt"}."""
+    import re as _re
+    from . import db
+    from .teams import canonical
+    try:
+        ev = db.query("SELECT event_id FROM espn_events WHERE match_id=?", (r.match_id,))
+        f = config.RAW_DIR / "espn_pbp" / f"{ev.event_id.iloc[0]}.json"
+        plays = json.loads(f.read_text(encoding="utf-8")).get("plays") or []
+    except Exception:
+        return []
+    out = []
+    for p in plays:
+        t, txt = p.get("t") or "", p.get("txt") or ""
+        team = canonical(p.get("team") or "")
+        lado = "home" if team == r.home else "away" if team == r.away else ""
+        who = (p.get("who") or [""])[0]
+        if not lado or not who:
+            continue
+        cab = " de cabeza" if "header" in txt else ""
+        portero = (_re.search(r"saved .*? by ([^()]+?) \(", txt) or [None, ""])[1].strip()
+        if t == "Shot Hit Woodwork":
+            out.append({"tipo": "palo", "txt": f"{who} da en el palo" + cab})
+        elif t == "Penalty - Saved":
+            out.append({"tipo": "pen", "txt": f"{portero} le para un penalti a {who}" if portero else f"Penalti parado a {who}"})
+        elif t in ("Penalty - Hit Woodwork", "Penalty - Missed"):
+            out.append({"tipo": "pen", "txt": f"Penalti fallado por {who}" + (" (al palo)" if "Woodwork" in t else "")})
+        elif t.startswith("VAR") and "Not Awarded" in t:
+            out.append({"tipo": "var", "txt": f"Gol anulado a {who} tras revisarlo el VAR"})
+        elif t == "Shot On Target" and _re.search(r"very close range|six yard box", txt):
+            out.append({"tipo": "par", "txt": f"{portero} para a bocajarro un remate{cab} de {who}" if portero
+                        else f"Parada a bocajarro a un remate{cab} de {who}"})
+        else:
+            continue
+        out[-1].update({"min": p.get("min") or "", "lado": lado, "quien": who})
+    return out
+
+
 def linea_html(r, inc: dict, jl=None) -> str:
     """«La línea del partido» (14/12/2026, sustituye a la carrera de tiros, que «ocupa demasiado»): una tira de 0' a 90'
     con los goles (balón y nombre), las rojas y los cambios en su minuto; el local arriba y el visitante abajo."""
@@ -379,6 +418,14 @@ def linea_html(r, inc: dict, jl=None) -> str:
     if sum(1 for x in goles if x["para"] == "home") != int(fh):
         return ""
     jl = jl or (lambda n, t=None: e(n))
+    cuenta, marcador = [0, 0], {}
+    for x in sorted(goles, key=lambda z: _pos_min(z["min"]) or 0):     # el marcador después de cada gol
+        cuenta[0 if x["para"] == "home" else 1] += 1
+        marcador[id(x)] = f"{cuenta[0]}-{cuenta[1]}"
+    try:
+        mom = momentos(r)
+    except Exception:
+        mom = []
     marcas = {"home": [], "away": []}
     for x in ev:
         cambio = x["tipo"] == "sub"
@@ -387,10 +434,19 @@ def linea_html(r, inc: dict, jl=None) -> str:
         if pos is None or lado not in marcas:
             continue
         marcas[lado].append((pos, x))
+    for x in mom:
+        pos = _pos_min(x["min"])
+        if pos is not None and x["lado"] in marcas:
+            marcas[x["lado"]].append((pos, dict(x, tipo="m", clase=x["tipo"])))
     if not any(marcas.values()):
         return ""
     BAL = ("<svg viewBox='0 0 20 20' aria-hidden='true'><circle cx='10' cy='10' r='8.6' fill='#fff' stroke='#12263a' stroke-width='1.6'/>"
            "<path d='M10 6.2l3.3 2.4-1.3 3.9H8l-1.3-3.9z' fill='#12263a'/></svg>")
+    TAR = "<i class='lp-am'></i>"
+    PAL = ("<svg viewBox='0 0 20 20' aria-hidden='true'><path d='M3 17V4h14v13' fill='none' stroke='currentColor' stroke-width='2.4' "
+           "stroke-linejoin='round'/><path d='M3 17h14' stroke='currentColor' stroke-width='1' stroke-dasharray='1.5 1.5'/></svg>")
+    OCA = ("<svg viewBox='0 0 20 20' aria-hidden='true'><circle cx='10' cy='10' r='7.4' fill='#fff' stroke='currentColor' stroke-width='2'/>"
+           "<path d='M10 6.8l2.8 2-1.1 3.3H8.3L7.2 8.8z' fill='currentColor'/></svg>")
     FLE = ("<svg viewBox='0 0 20 20' aria-hidden='true'><path d='M5 8h9l-3-3M15 12H6l3 3' fill='none' stroke='currentColor' "
            "stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")
 
@@ -409,31 +465,66 @@ def linea_html(r, inc: dict, jl=None) -> str:
     def fila(lado):
         team = r.home if lado == "home" else r.away
         out, ud, um, nd, nm = [], [], [], 1, 1        # alturas de los nombres en ordenador y en el móvil
+        peq = []                                      # cambios, amarillas y ocasiones: iconos pequeños junto a la raya
         for pos, x in sorted(marcas[lado], key=lambda z: z[0]):
             mm = e(x["min"].replace("'+", "+"))
+            if x["tipo"] in ("sub", "A", "m"):
+                peq.append((pos, x, mm))
+                continue
             iz = " iz" if pos > 70 else ""
             if x["tipo"] in ("g", "pp", "R"):
-                n = len(x["quien"]) + len(x["min"]) + (6 if x["tipo"] == "pp" or x.get("pen") else 0)
+                n = len(x["quien"]) + len(x["min"]) + (6 if x["tipo"] == "pp" or x.get("pen") else 0) + (5 if x["tipo"] != "R" else 0)
                 a, b = piso(ud, pos, n, 900, bool(iz)), piso(um, pos, n, 340, pos > 55)
                 nd, nm = max(nd, a + 1), max(nm, b + 1)
                 cl, kv = iz + (" izm" if pos > 55 else ""), f";--k:{min(a, 5)};--q:{min(b, 7)}"
             if x["tipo"] in ("g", "pp"):
                 quien = jl(x["quien"], (r.home if x["lado"] == "home" else r.away) if x["lado"] else None)
                 extra = " (p. p.)" if x["tipo"] == "pp" else " (pen.)" if x.get("pen") else ""
-                out.append(f"<span class='lp-e lp-g{cl}' style='--x:{pos:.1f}{kv}'>{BAL}<span class='lp-n'><b>{mm}</b> {quien}{e(extra)}</span></span>")
+                out.append(f"<span class='lp-e lp-g{cl}' style='--x:{pos:.1f}{kv}'>{BAL}<span class='lp-n'><b>{mm}</b> {quien}{e(extra)}"
+                           f"<em class='lp-m'>{marcador.get(id(x), '')}</em></span></span>")
             elif x["tipo"] == "R":
                 out.append(f"<span class='lp-e lp-r{cl}' style='--x:{pos:.1f}{kv}' title='{mm} · roja a {e(x['quien'])}"
                            f"{' (segunda amarilla)' if x.get('doble') else ''}'><i></i><span class='lp-n'><b>{mm}</b> {jl(x['quien'], team)}</span></span>")
-            elif x["tipo"] == "sub":
-                out.append(f"<span class='lp-e lp-s' style='--x:{pos:.1f}' title='{mm} · entra {e(x['quien'])}, sale {e(x.get('otro') or '')}'>{FLE}</span>")
+        grupos = []                                   # los que caen casi en el mismo minuto van juntos en un icono
+        for pos, x, mm in peq:
+            mm = x["min"].replace("'+", "+")          # sin escapar: el texto entero se escapa una vez abajo
+            if grupos and pos - grupos[-1][0] < 2.6:
+                grupos[-1][1].append((x, mm))
+            else:
+                grupos.append([pos, [(x, mm)]])
+        orden = {"m": 0, "A": 1, "sub": 2}
+        for pos, xs in grupos:
+            lineas = []
+            for x, mm in xs:
+                if x["tipo"] == "sub":
+                    lineas.append(f"{mm} · Entra {x['quien']}" + (f" por {x['otro']}" if x.get("otro") else ""))
+                elif x["tipo"] == "A":
+                    lineas.append(f"{mm} · Amarilla a {x['quien']}")
+                else:
+                    lineas.append(f"{mm} · {x['txt']}")
+            top = min(xs, key=lambda z: orden[z[0]["tipo"]])[0]
+            ic = (TAR if top["tipo"] == "A" else FLE if top["tipo"] == "sub" else PAL if top.get("clase") == "palo" else OCA)
+            cls = {"A": "lp-ya", "sub": "lp-s"}.get(top["tipo"], "lp-o")
+            n = f"<sup>{len(xs)}</sup>" if len(xs) > 1 else ""
+            txt = "&#10;".join(e(t) for t in lineas)
+            out.append(f"<span class='lp-e lp-p {cls}' style='--x:{pos:.1f}' tabindex='0' role='button' data-t='{txt}' "
+                       f"aria-label='{txt}'>{ic}{n}</span>")
         return f"<div class='lp-f lp-{lado[0]}' style='--nd:{min(nd, 6)};--nm:{min(nm, 8)}'>" + "".join(out) + "</div>"
 
+    hh, ha = _v(r, "hthg"), _v(r, "htag")
+    desc = f"DESC. <b>{int(hh)}-{int(ha)}</b>" if hh is not None and ha is not None else "DESC."
     eje = "".join(f"<span class='lp-t' style='--x:{x}'>{t}</span>"
-                  for x, t in ((0, "0'"), (15, "15'"), (30, "30'"), (50, "DESC."), (65, "60'"), (80, "75'"), (100, "90'")))
+                  for x, t in ((0, "0'"), (15, "15'"), (30, "30'"), (50, desc), (65, "60'"), (80, "75'"), (100, "90'")))
+    hay = {x[1]["tipo"] for v in marcas.values() for x in v} | {x[1].get("clase") for v in marcas.values() for x in v}
     cab = (f"<div class='lp-k'><span><i style='background:var(--ch, var(--home, #2563b8))'></i>{e(N.corto(r.home))}</span>"
            f"<span><i style='background:var(--ca, var(--away, #7c3aed))'></i>{e(N.corto(r.away))}</span>"
-           f"<span>{BAL}Gol</span><span><i class='rj'></i>Roja</span><span class='lp-ks'>{FLE}Cambio</span></div>")
-    return (f"<div class='lp fe-v' role='group' aria-label='La línea del partido: goles, rojas y cambios minuto a minuto'>{cab}"
+           f"<span>{BAL}Gol</span>" + ("<span><i class='rj'></i>Roja</span>" if "R" in hay else "")
+           + ("<span><i class='am'></i>Amarilla</span>" if "A" in hay else "")
+           + (f"<span class='lp-ks'>{FLE}Cambio</span>" if "sub" in hay else "")
+           + (f"<span class='lp-ko'>{PAL}Palo</span>" if "palo" in hay else "")
+           + (f"<span class='lp-ko'>{OCA}Ocasión</span>" if hay & {"pen", "par", "var"} else "")
+           + "<span class='lp-kt'>Toca un icono para ver quién</span></div>")
+    return (f"<div class='lp fe-v' role='group' aria-label='La línea del partido: goles, tarjetas, cambios y ocasiones minuto a minuto'>{cab}"
             f"{fila('home')}<div class='lp-ej'><span class='lp-1'></span><span class='lp-2'></span>{eje}</div>{fila('away')}</div>")
 
 
@@ -1087,7 +1178,7 @@ CSS = """
 .lp-1, .lp-2 { position: absolute; top: 4px; height: 6px; border-radius: 3px; background: #cfd8e1; }
 .lp-1 { left: 0; width: 48.6%; } .lp-2 { left: 51.4%; right: 0; }
 .lp-t { position: absolute; left: calc(var(--x) * 1%); top: 12px; transform: translateX(-50%); font: 700 10.5px var(--display); color: var(--muted); letter-spacing: .04em; }
-.lp-t:first-of-type { transform: none; } .lp-t:last-of-type { transform: translateX(-100%); }
+.lp-t:nth-of-type(3) { transform: none; } .lp-t:last-of-type { transform: translateX(-100%); }   /* 1 y 2 son las dos rayas */
 .lp-e { position: absolute; left: calc(var(--x) * 1%); display: flex; align-items: center; gap: 5px; transform: translateX(-9px); white-space: nowrap; }
 .lp-h .lp-e { bottom: calc(var(--sb) + var(--lh) * var(--k, 0)); } .lp-a .lp-e { top: calc(var(--sb) + var(--lh) * var(--k, 0)); }
 .lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
@@ -1103,13 +1194,27 @@ CSS = """
 .lp-n b { font: 700 12px var(--display); color: #8a5a00; margin-right: 2px; }
 .lp-r i { display: block; width: 10px; height: 14px; border-radius: 2px; background: #d1293d; box-shadow: 0 2px 4px rgba(18,38,58,.3); margin: 0 4px; flex: none; }
 .lp-s { color: var(--c); transform: translateX(-8px); } .lp-s > svg { width: 16px; height: 16px; filter: none; }
+.lp-p { cursor: pointer; border-radius: 4px; padding: 1px; }
+.lp-h .lp-p { bottom: 1px; top: auto; } .lp-a .lp-p { top: 1px; bottom: auto; }
+.lp-p:hover, .lp-p:focus-visible { background: rgba(240,178,62,.25); outline: none; }
+.lp-p sup { font: 700 9px var(--display); color: var(--navy, #12263a); margin-left: -2px; align-self: flex-start; }
+.lp-ya { transform: translateX(-6px); } .lp-am, .lp-k i.am { display: block; width: 9px; height: 13px; border-radius: 2px; background: #f5c518; box-shadow: 0 1px 3px rgba(18,38,58,.3); margin: 0 3px; }
+.lp-k i.am { width: 8px; height: 11px; box-shadow: none; margin: 0; }
+.lp-o { color: #5b6b7b; transform: translateX(-8px); } .lp-o > svg, .lp-ko svg { width: 16px; height: 16px; filter: none; color: #5b6b7b; }
+.lp-kt { font-weight: 500; font-style: italic; }
+.lp-m { font: 700 11px var(--display); font-style: normal; background: var(--navy, #12263a); color: #fff; border-radius: 3px; padding: 1px 4px; margin-left: 5px; letter-spacing: .03em; }
+.lp-t b { font: 700 10.5px var(--display); background: var(--navy, #12263a); color: #fff; border-radius: 3px; padding: 0 4px; margin-left: 2px; }
+.lp { position: relative; }
+.lp-bb { position: absolute; z-index: 30; max-width: 260px; background: var(--navy, #12263a); color: #fff; font: 500 12.5px/1.35 var(--body); padding: 7px 10px; border-radius: 6px;
+  white-space: pre-line; box-shadow: 0 6px 18px rgba(18,38,58,.3); border-bottom: 2px solid #f0b23e; pointer-events: none; text-align: left; }
 @media (max-width: 560px) {
   .lp { --lh: 23px; } .lp-f, .lp-ej { margin: 0 4px; } .lp-n { font-size: 12px; }
   .lp-f { height: calc(var(--sb) + var(--lh) * var(--nm, 1)); }
   .lp-h .lp-e { bottom: calc(var(--sb) + var(--lh) * var(--q, 0)); } .lp-a .lp-e { top: calc(var(--sb) + var(--lh) * var(--q, 0)); }
   .lp-h .lp-s { bottom: 1px; } .lp-a .lp-s { top: 1px; }
   .lp-h .lp-g::before, .lp-h .lp-r::before, .lp-a .lp-g::before, .lp-a .lp-r::before { height: calc(var(--sb) + var(--lh) * var(--q, 0) - 2px); }
-  .lp-t:nth-of-type(2), .lp-t:nth-of-type(6) { display: none; }
+  .lp-t:nth-of-type(4), .lp-t:nth-of-type(8) { display: none; }   /* 15' y 75' (14/12: antes se escondía el descanso) */
+  .lp { --sb: 22px; } .lp-p > svg { width: 14px; height: 14px; } .lp-am { width: 8px; height: 11px; }
   .lp-e { z-index: calc(10 - var(--q, 0)); }
   .lp-e.izm { flex-direction: row-reverse; transform: translateX(calc(-100% + 9px)); } .lp-e.izm::before { left: auto; right: 8px; }
 }
@@ -1460,6 +1565,20 @@ details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
 
 
 JS = r"""<script>
+(function(){ /* 49 · la línea del partido: burbuja con quién al tocar o pasar por un icono (fichas montadas al abrirlas: escucha en el documento) */
+  function quita(){ var o=document.querySelector('.lp-bb'); if(o) o.remove(); }
+  function pon(t){ quita(); var lp=t.closest('.lp'); if(!lp) return; var b=document.createElement('div'); b.className='lp-bb';
+    b.textContent=t.getAttribute('data-t'); lp.appendChild(b); var r=lp.getBoundingClientRect(), q=t.getBoundingClientRect();
+    var x=q.left+q.width/2-r.left, w=b.offsetWidth; b.style.left=Math.max(0,Math.min(r.width-w,x-w/2))+'px';
+    var y=q.top-r.top-b.offsetHeight-8; if(y<0) y=q.bottom-r.top+8; b.style.top=y+'px'; }
+  document.addEventListener('click',function(ev){ var t=ev.target.closest && ev.target.closest('.lp [data-t]'); if(t) pon(t); else quita(); });
+  document.addEventListener('keydown',function(ev){ var t=ev.target.closest && ev.target.closest('.lp [data-t]'); if(t && (ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); pon(t); } else if(ev.key==='Escape') quita(); });
+  if(window.matchMedia && matchMedia('(hover: hover)').matches){
+    document.addEventListener('mouseover',function(ev){ var t=ev.target.closest && ev.target.closest('.lp [data-t]'); if(t) pon(t); });
+    document.addEventListener('mouseout',function(ev){ var t=ev.target.closest && ev.target.closest('.lp [data-t]'); if(t && !t.contains(ev.relatedTarget)) quita(); });
+  }
+})();
+
 (() => {
   // fichas_extra.py: animaciones al llegar a cada bloque, la carrera de tiros, las historias de la previa y los bloques
   // nuevos de la ficha de jugador (cómo marca, mapa de tiros y comparador)

@@ -5,3 +5,5 @@ scikit-learn>=1.4
 requests>=2.31
 lightgbm>=4.0
 pyarrow>=14
+opencv-contrib-python-headless>=5.1  # caras: el detector de caras (CascadeClassifier) ya no viene en el paquete básico
+Pillow>=10

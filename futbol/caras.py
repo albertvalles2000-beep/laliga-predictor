@@ -47,9 +47,11 @@ def _recorte(raw: bytes):
     im = Image.open(io.BytesIO(raw)).convert("RGB")
     W, H = im.size
     box = None
+    import cv2      # sin detector no se recorta ni se marca nada (14/12/2026: OpenCV 5 sacó CascadeClassifier del paquete
+    import numpy as np   # básico y todas las caras quedaron «sin foto»; hace falta opencv-contrib-python-headless)
+    if not hasattr(cv2, "CascadeClassifier"):
+        raise RuntimeError("OpenCV sin CascadeClassifier: instala opencv-contrib-python-headless")
     try:
-        import cv2
-        import numpy as np
         g = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2GRAY)
         det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
         caras = det.detectMultiScale(g, scaleFactor=1.08, minNeighbors=6, minSize=(28, 28))
@@ -137,6 +139,10 @@ def actualizar(pausa: float = 1.5, limite: int | None = None, presupuesto: float
                 continue
             try:
                 cara = _recorte(rr.content)
+            except RuntimeError as ex:      # falta el detector: se para sin marcar a nadie
+                print(f"[caras] {ex}")
+                parar = True
+                break
             except Exception:
                 cara = None
             for pid in q2pid[q]:
@@ -200,6 +206,9 @@ def entrenadores(pausa: float = 2.0) -> int:
             continue
         try:
             cara = _recorte(rr.content)
+        except RuntimeError as ex:      # falta el detector: se para sin marcar a nadie
+            print(f"[caras] {ex}")
+            break
         except Exception:
             cara = None
         if cara:

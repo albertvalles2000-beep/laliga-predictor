@@ -974,6 +974,7 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
 html body .fxs > .fx .tm.pc { font: 600 10.5px/1.15 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: center; }
 html body .fxs > .fx .tm.pc small { display: block; font: inherit; color: inherit; }
 .fxs > .fx .ox.vs { font: 400 15px var(--titular, var(--display)); color: #8a97a5; letter-spacing: .05em; text-transform: uppercase; }
+html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; align-items: center; }   /* 14/12/2026: el «vs» iba en la primera casilla de la rejilla del 1 X 2 */
 .fut-n { margin: 14px 2px; padding: 10px 14px; background: #fff; box-shadow: inset 3px 0 0 #f0b23e, 0 1px 3px rgba(18,38,58,.08); font: 500 14px var(--display); color: #12263a; }
 .fut-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 14px; }
 .fut-g > div { display: grid; gap: 16px; min-width: 0; } .fut-g .panel { margin: 0; }
@@ -5429,8 +5430,7 @@ def incidencias(mid: str) -> dict:
         elif t in ("Yellow Card", "Red Card"):
             doble = t == "Red Card" and any(c == "A" for c, _ in out["tj"].get(ps[0], []))
             out["tj"].setdefault(ps[0], []).append(("A" if t.startswith("Yellow") else "R", mn))
-            if t == "Red Card":
-                out["ev"].append({"min": mn, "tipo": "R", "lado": de, "para": de, "quien": ps[0], "doble": doble})
+            out["ev"].append({"min": mn, "tipo": "R" if t == "Red Card" else "A", "lado": de, "para": de, "quien": ps[0], "doble": doble})
         elif t == "Own Goal":
             out["gol"].setdefault(ps[0], []).append((mn, "pp"))
             out["ev"].append({"min": mn, "tipo": "pp", "lado": lado.get(ps[0], ""), "quien": ps[0],
@@ -6044,6 +6044,16 @@ def _enlaza_nombres(t: str, equipos) -> str:
     for ap, pids in aps.items():
         if len(pids) == 1 and ap not in cand and not any(ap in c for c in clubes):
             cand[ap] = next(iter(pids))
+    # 14/12/2026: a muchos se les nombra por el nombre de pila («Vinicius», de «Vinícius Júnior»; «Fermín»): cualquier
+    # palabra del nombre vale si solo la tiene uno de los jugadores y entrenadores de esos equipos
+    cuenta: dict = {}
+    for n, pid in full.items():
+        for w in set(n.split()):
+            cuenta.setdefault(w, set()).add(pid)
+    for w, pids in cuenta.items():
+        if (len(pids) == 1 and len(w) >= 5 and w[0].isupper() and w not in cand and w not in ("Junior", "Filho", "Neto")
+                and not any(w in c for c in clubes)):
+            cand[w] = next(iter(pids))
     plano = base(t)
     if len(plano) != len(t):
         return e(t)
