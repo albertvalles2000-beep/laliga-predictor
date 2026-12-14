@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-14T20:23:01.228142+01:00",
+ "hecho": "2026-12-14T21:55:38.689174+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -53,18 +53,8 @@
   },
   {
    "nivel": "ok",
-   "donde": "Primera · Espanyol - Celta de Vigo",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
-   "donde": "Segunda · Eldense - Andorra",
-   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
-  },
-  {
-   "nivel": "ok",
    "donde": "Prepartidos",
-   "texto": "2 turnos programados en las próximas 72 horas."
+   "texto": "0 turnos programados en las próximas 72 horas."
   }
  ]
 }
