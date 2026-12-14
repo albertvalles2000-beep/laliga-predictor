@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 50% / 27% / 23% · solo modelo (sin cuotas): 50% / 28% / 23%
-- +2,5: 52% · ambos marcan: 58%
+- +2,5: 51% · ambos marcan: 57%
 - Córners esperados [5.102809890385184, 4.410821600620304] · tarjetas [2.1925183236783967, 2.4980759113316533] · faltas totales 27.25257242117206 · tiros [15.066741967809499, 10.531638405940564]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -47,7 +47,7 @@
 ### Guion
 - Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,0 · Elche 10,6.
 - Marca primero el Alavés (60 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.
-- Marca primero el Elche (34 %): Ni con el gol a favor sería favorito: el Alavés empata o remonta en el 55 % de los casos. El Alavés aprieta cuando pierde y genera un 24 % más de peligro.
+- Marca primero el Elche (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (55 %). El Alavés aprieta cuando pierde y genera un 24 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros del Elche desde fuera del área; Faltas del Elche en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -62,7 +62,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Alavés: ninguna
-- Bajas registradas de Elche: Rubén Sánchez (https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html), Facundo Buonanotte (https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa)
+- Bajas registradas de Elche: Rubén Sánchez (https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html), Facundo Buonanotte (https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa), Federico Redondo (https://www.futbolfantasy.com/laliga/noticias/157178-fede-redondo-ve-la-quinta-amarilla-y-se-perdera-la-visita-al-alaves)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Alavés · sancionados: Antonio Sivera (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: Abde Rebbach (4 am.)
@@ -81,10 +81,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%
+- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 15.1 · ≥11: 84% · ≥13: 69% · ≥15: 52% · ≥17: 36% · ≥19: 22% · ≥21: 13%
 - tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 29%
 - tiros_puerta_local: media 5.0 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 14%
@@ -97,7 +97,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%
 - faltas_total: media 27.3 · ≥23: 79% · ≥25: 67% · ≥27: 54% · ≥29: 40% · ≥31: 28% · ≥33: 18%
 - posesion_local: media 44.1 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 30% · ≥54: 13% · ≥59: 4%
-- ambos_marcan: 58%
+- ambos_marcan: 57%
 - resultado: 1 50% · X 27% · 2 23%
 
 ## Cara a cara

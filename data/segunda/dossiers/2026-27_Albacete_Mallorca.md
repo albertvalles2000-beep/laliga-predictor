@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 38% / 28% / 33% · solo modelo (sin cuotas): 33% / 31% / 35%
-- +2,5: 41% · ambos marcan: 49%
+- +2,5: 42% · ambos marcan: 50%
 - Córners esperados [5.009254903706723, 4.525679307036209] · tarjetas [2.61902644277826, 2.8485252801964] · faltas totales 27.06322364045649 · tiros [13.232933518854152, 12.050596385844742]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Albacete: ninguna
-- Bajas registradas de Mallorca: Aboubaka Soumahoro (https://www.marca.com/futbol/mallorca/2026/12/11/cuatro-partidos-sancion-soumahoro-agresion-bomba-falta-respeto-companeros-escudo.html)
+- Bajas registradas de Mallorca: Aboubaka Soumahoro (https://www.marca.com/futbol/mallorca/2026/12/11/cuatro-partidos-sancion-soumahoro-agresion-bomba-falta-respeto-companeros-escudo.html), Miguel Calatayud (https://www.ultimahora.es/deportes/real-mallorca/2026/12/13/2768921/directo-real-mallorca-burgos-cf.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Albacete · sancionados: ninguno · apercibidos: Álex Rubio (4 am.)
@@ -70,7 +70,7 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
@@ -86,7 +86,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%
 - faltas_total: media 27.1 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%
 - posesion_local: media 50.4 · ≥40: 92% · ≥45: 78% · ≥50: 55% · ≥55: 29% · ≥60: 12% · ≥65: 3%
-- ambos_marcan: 49%
+- ambos_marcan: 50%
 - resultado: 1 38% · X 28% · 2 33%
 
 ## Cara a cara

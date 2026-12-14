@@ -1184,7 +1184,18 @@
      "hasta": "2027-01-31"
     }
    ],
-   "Cádiz": []
+   "Cádiz": [
+    {
+     "equipo": "Cádiz",
+     "jugador": "García Pascual",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.diariodecadiz.es/cadizcf/sancion-jugador-cadiz-cf-otros-tres-paso_0_2008727770.html",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
+    }
+   ]
   },
   "prensa": {
    "Andorra": [],

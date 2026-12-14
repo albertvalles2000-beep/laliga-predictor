@@ -52,7 +52,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/)
+- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/), Carlos Hernández (https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/)
 - Bajas registradas de Eibar: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)

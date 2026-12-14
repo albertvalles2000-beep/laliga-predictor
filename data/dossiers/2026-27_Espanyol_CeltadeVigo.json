@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.36367824344371424,
-   0.29446361309017655,
-   0.341858143466109
+   0.37280600898895033,
+   0.2933697190812363,
+   0.33382427192981345
   ],
-  "mas_2_5": 0.4582675493091205,
-  "ambos_marcan": 0.5508386526879622,
+  "mas_2_5": 0.4619682359616031,
+  "ambos_marcan": 0.5533543800321972,
   "corners_esperados": [
-   4.920988984896979,
+   4.9066287567224425,
    4.217791718148535
   ],
   "tarjetas_esperadas": [
-   2.7542214398833065,
+   2.7601230152689014,
    2.5528023351574576
   ],
-  "faltas_esperadas_total": 25.861851552674384,
+  "faltas_esperadas_total": 26.189251123427212,
   "tiros_esperados": [
    13.936516348043552,
-   10.44236836882699
+   10.685292702881622
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.36260630283844225,
@@ -510,20 +510,6 @@
     "goalAssists": 0.066
    },
    {
-    "jugador": "Álvaro Núñez",
-    "pos": "RM",
-    "grupo": "MED",
-    "banda": "R",
-    "minutos_ponderados": 1965,
-    "foulsCommitted": 0.971,
-    "foulsSuffered": 1.154,
-    "yellowCards": 0.106,
-    "totalShots": 0.575,
-    "shotsOnTarget": 0.172,
-    "totalGoals": 0.02,
-    "goalAssists": 0.075
-   },
-   {
     "jugador": "Hugo Álvarez",
     "pos": "CF-R",
     "grupo": "DEL",
@@ -550,6 +536,20 @@
     "shotsOnTarget": 0.086,
     "totalGoals": 0.011,
     "goalAssists": 0.075
+   },
+   {
+    "jugador": "Couhaib Driouech",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 296,
+    "foulsCommitted": 1.147,
+    "foulsSuffered": 1.215,
+    "yellowCards": 0.219,
+    "totalShots": 1.963,
+    "shotsOnTarget": 0.661,
+    "totalGoals": 0.191,
+    "goalAssists": 0.083
    }
   ],
   "formacion_habitual": {
@@ -661,82 +661,6 @@
    ],
    "intensidad_faltas": 3.653,
    "riesgo_tarjeta": 0.547
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Álvaro Núñez",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1965,
-     "foulsCommitted": 0.971,
-     "foulsSuffered": 1.154,
-     "yellowCards": 0.106,
-     "totalShots": 0.575,
-     "shotsOnTarget": 0.172,
-     "totalGoals": 0.02,
-     "goalAssists": 0.075
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Tyrhys Dolan",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2247,
-     "foulsCommitted": 1.5,
-     "foulsSuffered": 1.517,
-     "yellowCards": 0.158,
-     "totalShots": 1.197,
-     "shotsOnTarget": 0.356,
-     "totalGoals": 0.096,
-     "goalAssists": 0.159
-    }
-   ],
-   "intensidad_faltas": 1.73,
-   "riesgo_tarjeta": 0.183
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Tyrhys Dolan",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2247,
-     "foulsCommitted": 1.5,
-     "foulsSuffered": 1.517,
-     "yellowCards": 0.158,
-     "totalShots": 1.197,
-     "shotsOnTarget": 0.356,
-     "totalGoals": 0.096,
-     "goalAssists": 0.159
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Álvaro Núñez",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1965,
-     "foulsCommitted": 0.971,
-     "foulsSuffered": 1.154,
-     "yellowCards": 0.106,
-     "totalShots": 0.575,
-     "shotsOnTarget": 0.172,
-     "totalGoals": 0.02,
-     "goalAssists": 0.075
-    }
-   ],
-   "intensidad_faltas": 1.474,
-   "riesgo_tarjeta": 0.16
   }
  ],
  "jugadores_clave": {
@@ -877,6 +801,20 @@
      "goalAssists": 0.129
     },
     {
+     "jugador": "Couhaib Driouech",
+     "pos": "CF-L",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 296,
+     "foulsCommitted": 1.147,
+     "foulsSuffered": 1.215,
+     "yellowCards": 0.219,
+     "totalShots": 1.963,
+     "shotsOnTarget": 0.661,
+     "totalGoals": 0.191,
+     "goalAssists": 0.083
+    },
+    {
      "jugador": "Hugo Álvarez",
      "pos": "CF-R",
      "grupo": "DEL",
@@ -889,20 +827,6 @@
      "shotsOnTarget": 0.521,
      "totalGoals": 0.19,
      "goalAssists": 0.168
-    },
-    {
-     "jugador": "Andrés Antañón",
-     "pos": "CM-R",
-     "grupo": "MED",
-     "banda": "C",
-     "minutos_ponderados": 326,
-     "foulsCommitted": 1.539,
-     "foulsSuffered": 0.855,
-     "yellowCards": 0.147,
-     "totalShots": 1.469,
-     "shotsOnTarget": 0.544,
-     "totalGoals": 0.062,
-     "goalAssists": 0.062
     }
    ],
    "provocan_faltas": [
@@ -982,24 +906,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.3 · ≥1: 74% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 13.9 · ≥9: 90% · ≥11: 77% · ≥13: 60% · ≥15: 42% · ≥17: 27% · ≥19: 15%",
-  "- tiros_visitante: media 10.4 · ≥8: 77% · ≥9: 67% · ≥10: 57% · ≥11: 46% · ≥12: 36% · ≥13: 28%",
+  "- tiros_visitante: media 10.7 · ≥8: 78% · ≥9: 69% · ≥10: 59% · ≥11: 49% · ≥12: 39% · ≥13: 30%",
   "- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 15%",
+  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%",
   "- corners_local: media 4.9 · ≥2: 94% · ≥3: 83% · ≥4: 69% · ≥5: 52% · ≥6: 37% · ≥7: 24%",
   "- corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%",
   "- corners_total: media 9.1 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 32% · ≥12: 23%",
   "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
   "- tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%",
   "- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 61% · ≥6: 44% · ≥7: 28% · ≥8: 17%",
-  "- faltas_total: media 25.9 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 31% · ≥31: 20%",
-  "- posesion_local: media 51.8 · ≥41: 91% · ≥46: 78% · ≥51: 56% · ≥56: 33% · ≥61: 15% · ≥66: 5%",
+  "- faltas_total: media 26.2 · ≥22: 80% · ≥24: 67% · ≥26: 53% · ≥28: 39% · ≥30: 27% · ≥32: 17%",
+  "- posesion_local: media 51.6 · ≥41: 91% · ≥46: 77% · ≥51: 56% · ≥56: 32% · ≥61: 14% · ≥66: 5%",
   "- ambos_marcan: 55%",
-  "- resultado: 1 36% · X 29% · 2 34%"
+  "- resultado: 1 37% · X 29% · 2 33%"
  ],
  "sanciones": {
   "Espanyol": {
@@ -1133,7 +1057,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Espanyol\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 80 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 18,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,17 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 63 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 37 % (medio)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,54 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,7/14,8, empatando 9,8/14,3, perdiendo 20,1/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,8, encajados −8,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Celta de Vigo\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 85 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,4 (bajo); xG por partido 1,09 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,53 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,2 (medio); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,10 (muy bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 2,9 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,9/19,6, empatando 10,0/12,1, perdiendo 10,8/11,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,2, encajados −6,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Celta presiona arriba: el 80 % de sus faltas las hace en campo rival. Y el Espanyol acierta el 80 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n### Guion\n- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 14,1 · Celta de Vigo 10,5.\n- Marca primero el Espanyol (49 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Celta empata o remonta en el 37 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Celta (43 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 40 % de los casos. El Espanyol aprieta cuando pierde y genera un 20 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Celta en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 36 % | tiros_local: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 % | xg_local: 1,48\n- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 37 % | xg_visitante: 1,12\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Espanyol\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 80 % (medio); juego directo (balón largo) 14 % (medio); centros por partido 18,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,17 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 63 % (medio); ocasiones tras centro 24 % (alto); ocasiones tras pase filtrado 1 % (bajo); tiros desde fuera 37 % (medio)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,54 (medio); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,4 (alto); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,1 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,24 (medio); tiros a balón parado que concede 1,9 (alto); córners a favor 3,9 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,7/14,8, empatando 9,8/14,3, perdiendo 20,1/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,8, encajados −8,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Celta de Vigo\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 85 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,4 (bajo); xG por partido 1,09 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,53 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,2 (medio); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,10 (muy bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 2,9 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,9/19,6, empatando 10,0/12,1, perdiendo 10,8/11,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,2, encajados −6,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Celta presiona arriba: el 80 % de sus faltas las hace en campo rival. Y el Espanyol acierta el 80 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n### Guion\n- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 14,1 · Celta de Vigo 10,7.\n- Marca primero el Espanyol (49 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Celta empata o remonta en el 36 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Celta (43 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 41 % de los casos. El Espanyol aprieta cuando pierde y genera un 20 % más de peligro.\n- Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Faltas del Celta en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 35 % | tiros_local: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 % | xg_local: 1,48\n- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 57 % · ≥12: 39 % | xg_visitante: 1,12\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1166,6 +1090,16 @@
      "fuente": "https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html",
      "motivo": "Rotura del ligamento cruzado de la rodilla izquierda; fuera toda la temporada",
      "hasta": "2027-06-30"
+    },
+    {
+     "equipo": "Espanyol",
+     "jugador": "Kike García",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/laliga/20261214/1004262690/espanyol-celta-ambicion-necesidad.html",
+     "motivo": "Lesión de larga duración",
+     "hasta": "2026-12-19"
     }
    ],
    "Celta de Vigo": [
@@ -1177,6 +1111,26 @@
      "desde": "2026-12-14",
      "fuente": "https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html",
      "motivo": "Rotura fibrilar en el bíceps femoral derecho",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Celta de Vigo",
+     "jugador": "Iago Aspas",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html",
+     "motivo": "Rotura fibrilar en el bíceps femoral derecho; un mes de baja",
+     "hasta": "2027-01-03"
+    },
+    {
+     "equipo": "Celta de Vigo",
+     "jugador": "Álvaro Núñez",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.marca.com/futbol/celta/2026/12/09/iago-aspas-perdera-derbi-gallego-3-enero.html",
+     "motivo": "Operado de apendicitis; un mes de baja",
      "hasta": "2026-12-31"
     }
    ]

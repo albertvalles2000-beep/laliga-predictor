@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 43% / 26% / 31% · solo modelo (sin cuotas): 42% / 26% / 32%
-- +2,5: 49% · ambos marcan: 55%
+- 1X2 final: 42% / 26% / 31% · solo modelo (sin cuotas): 42% / 26% / 32%
+- +2,5: 50% · ambos marcan: 56%
 - Córners esperados [5.442315642978382, 4.656595983471682] · tarjetas [2.59759449630645, 3.160021223062351] · faltas totales 28.44867309448708 · tiros [13.165251028590518, 11.955982057585143]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -39,8 +39,8 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Tenerife ~44 %; tiros esperados Tenerife 13,4 · Real Oviedo 12,0.
-- Marca primero el Tenerife (53 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 33 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.
-- Marca primero el Oviedo (40 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (48 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.
+- Marca primero el Tenerife (52 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 34 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero el Oviedo (41 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (47 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.
 - Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Tenerife: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 13,4 · ≥11: 70 % · ≥13: 53 % · ≥15: 38 %
@@ -52,7 +52,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Tenerife: Marc Mateu (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/)
+- Bajas registradas de Tenerife: Marc Mateu (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/), José León (https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/)
 - Bajas registradas de Real Oviedo: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -73,9 +73,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%
-- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%
-- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 13.2 · ≥9: 87% · ≥11: 73% · ≥13: 54% · ≥15: 35% · ≥17: 20% · ≥19: 11%
 - tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 52% · ≥13: 42% · ≥14: 33%
 - tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 24% · ≥7: 13%
@@ -88,8 +88,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%
 - faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%
 - posesion_local: media 45.5 · ≥35: 93% · ≥40: 78% · ≥45: 55% · ≥50: 30% · ≥55: 12% · ≥60: 3%
-- ambos_marcan: 55%
-- resultado: 1 43% · X 26% · 2 31%
+- ambos_marcan: 56%
+- resultado: 1 42% · X 26% · 2 31%
 
 ## Cara a cara
 - 2023-03-10 Real Oviedo 0-0 Tenerife | 2023-08-14 Tenerife 1-0 Real Oviedo | 2024-04-28 Real Oviedo 0-1 Tenerife | 2024-11-17 Real Oviedo 3-1 Tenerife | 2025-05-25 Tenerife 0-1 Real Oviedo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

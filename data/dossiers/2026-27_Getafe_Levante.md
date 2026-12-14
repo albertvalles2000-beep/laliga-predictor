@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 40% / 36% / 24% · solo modelo (sin cuotas): 36% / 37% / 27%
-- +2,5: 38% · ambos marcan: 51%
+- 1X2 final: 39% / 37% / 24% · solo modelo (sin cuotas): 36% / 37% / 27%
+- +2,5: 38% · ambos marcan: 52%
 - Córners esperados [5.68254327738333, 4.425669805687045] · tarjetas [2.54089747786597, 2.5725018644825153] · faltas totales 27.538338359710416 · tiros [14.933065085070723, 12.902074320309692]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -57,7 +57,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Getafe: ninguna
+- Bajas registradas de Getafe: Davinchi (https://as.com/futbol/primera/el-getafe-se-condena-a-si-mismo-f202612-n/), Juanmi (https://www.marca.com/futbol/getafe/2026/12/11/juanmi-vuelve-pasar-quirofano.html)
 - Bajas registradas de Levante: Manu Sánchez (https://www.marca.com/futbol/levante/2026/11/24/manu-sanchez-sufre-rotura-ligamento-cruzado.html), Oriol Rey (https://www.comuniate.com/noticias/39415/oriol-rey-al-menos-tres-semanas-fuera-por-una-lesion-muscular)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -77,7 +77,7 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 15% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.3 · ≥1: 90% · ≥2: 68% · ≥3: 41% · ≥4: 21% · ≥5: 9% · ≥6: 3%
 - goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
@@ -93,8 +93,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 15%
 - faltas_total: media 27.5 · ≥23: 81% · ≥25: 69% · ≥27: 56% · ≥29: 42% · ≥31: 29% · ≥33: 19%
 - posesion_local: media 42.2 · ≥32: 90% · ≥37: 76% · ≥42: 53% · ≥47: 30% · ≥52: 13% · ≥57: 4%
-- ambos_marcan: 51%
-- resultado: 1 40% · X 36% · 2 24%
+- ambos_marcan: 52%
+- resultado: 1 39% · X 37% · 2 24%
 
 ## Cara a cara
 - 2021-05-16 Getafe 2-1 Levante | 2021-10-16 Levante 0-0 Getafe | 2022-02-04 Getafe 3-0 Levante | 2025-09-27 Getafe 1-1 Levante | 2026-04-13 Levante 1-0 Getafe | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

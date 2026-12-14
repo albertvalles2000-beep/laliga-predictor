@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 61% / 23% / 16% · solo modelo (sin cuotas): 59% / 24% / 17%
-- +2,5: 66% · ambos marcan: 64%
+- +2,5: 67% · ambos marcan: 65%
 - Córners esperados [6.708415518462939, 3.89907725099334] · tarjetas [1.9585663814915755, 2.41402118179938] · faltas totales 24.941136149274993 · tiros [19.06537950242852, 10.55278137527375]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -47,7 +47,7 @@
 ### Guion
 - Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 18,9 · Racing 10,8.
 - Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.
-- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 65 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.
+- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 66 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.
 - Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.
 - Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -61,8 +61,8 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Sevilla: Miguel Sierra (https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html)
-- Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/)
+- Bajas registradas de Sevilla: Miguel Sierra (https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html), José Ángel Carmona (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html), Alfonso González (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html)
+- Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Sevilla · sancionados: ninguno · apercibidos: Gabriel Suazo (4 am.), Juan Iglesias (4 am.), Lucien Agoumé (4 am.), Isaac Romero (4 am.)
@@ -81,10 +81,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 19% · ≥5: 8% · ≥6: 3%
-- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%
-- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
+- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
+- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%
 - tiros_local: media 19.1 · ≥15: 79% · ≥17: 66% · ≥19: 52% · ≥21: 37% · ≥23: 25% · ≥25: 16%
 - tiros_visitante: media 10.6 · ≥8: 77% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 29%
 - tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 61% · ≥7: 45% · ≥8: 31% · ≥9: 20%
@@ -97,7 +97,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%
 - faltas_total: media 24.9 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 44% · ≥28: 31% · ≥30: 20%
 - posesion_local: media 49.8 · ≥39: 91% · ≥44: 78% · ≥49: 56% · ≥54: 33% · ≥59: 15% · ≥64: 5%
-- ambos_marcan: 64%
+- ambos_marcan: 65%
 - resultado: 1 61% · X 23% · 2 16%
 
 ## Cara a cara

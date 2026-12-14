@@ -2,9 +2,9 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 22% / 29% / 49% · solo modelo (sin cuotas): 20% / 28% / 51%
-- +2,5: 55% · ambos marcan: 61%
-- Córners esperados [4.796492447618676, 5.023933232903966] · tarjetas [2.278270749124074, 2.2867706094361537] · faltas totales 25.064655696226527 · tiros [11.61714222307951, 13.397847186222934]
+- 1X2 final: 21% / 28% / 51% · solo modelo (sin cuotas): 20% / 28% / 51%
+- +2,5: 55% · ambos marcan: 60%
+- Córners esperados [4.858305184986777, 5.023933232903966] · tarjetas [2.2845663055114085, 2.2867706094361537] · faltas totales 25.114234076571762 · tiros [12.40283961001817, 13.397847186222934]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
@@ -44,23 +44,23 @@
 ### Dónde se decide (cruces)
 - [Ataque organizado] El Atlético tendrá el balón (56 % de media), pero le cuesta pisar el área: solo el 55 % de sus tiros salen de dentro. Contra un rival que se repliega como el Celta, le costará sacar ocasiones claras. (fuerza 0,71)
 ### Guion
-- Arranque: posesión esperada de Celta de Vigo ~43 %; tiros esperados Celta de Vigo 11,7 · Atlético de Madrid 13,5.
-- Marca primero el Celta (35 %): Ni así está hecho: el Atlético empata o remonta casi la mitad de las veces (52 %).
-- Marca primero el Atlético (60 %): Tendría mucho ganado (el Atlético gana 7 de cada 10 veces), pero el Celta empata o remonta en el 27 % de los casos. El Celta aprieta cuando pierde y genera un 17 % más de peligro.
+- Arranque: posesión esperada de Celta de Vigo ~43 %; tiros esperados Celta de Vigo 12,2 · Atlético de Madrid 13,5.
+- Marca primero el Celta (34 %): Ni así está hecho: el Atlético empata o remonta casi la mitad de las veces (54 %).
+- Marca primero el Atlético (61 %): Tendría mucho ganado (el Atlético gana 7 de cada 10 veces), pero el Celta empata o remonta en el 26 % de los casos. El Celta aprieta cuando pierde y genera un 17 % más de peligro.
 - Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 55 % de los casos.
 - Qué vigilar: Tiros del Atlético desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Celta de Vigo: tiros_cabeza_local: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_local: media 1,4 · ≥1: 73 % · ≥2: 40 % · ≥3: 18 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_local: media 11,7 · ≥9: 74 % · ≥11: 57 % · ≥13: 39 % | xg_local: 1,34
+- Celta de Vigo: tiros_cabeza_local: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_local: media 1,4 · ≥1: 73 % · ≥2: 40 % · ≥3: 18 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_local: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 % | xg_local: 1,34
 - Atlético de Madrid: tiros_cabeza_visitante: media 1,8 · ≥1: 79 % · ≥2: 50 % · ≥3: 27 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 35 % | tiros_visitante: media 13,5 · ≥11: 70 % · ≥13: 54 % · ≥15: 39 % | xg_visitante: 1,54
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Celta de Vigo': '3-4-3', 'Atlético de Madrid': '4-4-2'}
-- Celta de Vigo: Andrei Radu (G), Ilaix Moriba (CM-L), Marcos Alonso (CD-L), Javi Rueda (CF-R), Javi Rodríguez (CD-R), Andrés Antañón (CM-R), Pablo Durán (F), Sergio Carreira (LM), Álvaro Núñez (RM), Hugo Álvarez (CF-R), Javi Galán (LM)
+- Celta de Vigo: Andrei Radu (G), Ilaix Moriba (CM-L), Marcos Alonso (CD-L), Javi Rueda (CF-R), Javi Rodríguez (CD-R), Andrés Antañón (CM-R), Pablo Durán (F), Sergio Carreira (LM), Hugo Álvarez (CF-R), Javi Galán (LM), Couhaib Driouech (CF-L)
 - Atlético de Madrid: Jan Oblak (G), Dávid Hancko (CD-L), Marcos Llorente (RB), Giuliano Simeone (RM), Pablo Barrios (CM-R), Lee Kang-In (CF-R), Alejandro Grimaldo (LB), Johnny Cardoso (LM), Koke (CM-L), Jonathan David (CF-L), Marc Pubill (CD-R)
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Celta de Vigo: Sebastián Cáceres (https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html)
+- Bajas registradas de Celta de Vigo: Sebastián Cáceres (https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html), Iago Aspas (https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html), Álvaro Núñez (https://www.marca.com/futbol/celta/2026/12/09/iago-aspas-perdera-derbi-gallego-3-enero.html)
 - Bajas registradas de Atlético de Madrid: Ademola Lookman (https://www.mundodeportivo.com/futbol/atletico-madrid/20261205/1004259425/atletico-serio-dilema-ademola-lookman.html), Álex Baena (https://www.mundodeportivo.com/futbol/atletico-madrid/20261211/1004261897/confirma-lesion-baena-no-jugara-2027.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -70,34 +70,32 @@
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
 - Atacan Celta de Vigo por banda L: Sergio Carreira 1.1 rec, Javi Galán 1.9 rec  VS  Marcos Llorente 1.1 com / 0.17 am, Giuliano Simeone 1.2 com / 0.16 am (riesgo tarjeta 0.975)
 - Atacan Atlético de Madrid por banda R: Giuliano Simeone 1.6 rec  VS  Sergio Carreira 0.8 com / 0.11 am, Javi Galán 1.6 com / 0.24 am (riesgo tarjeta 0.584)
-- Atacan Celta de Vigo por banda R: Álvaro Núñez 1.2 rec  VS  Alejandro Grimaldo 0.9 com / 0.12 am, Johnny Cardoso 1.8 com / 0.31 am (riesgo tarjeta 0.491)
-- Atacan Atlético de Madrid por banda L: Johnny Cardoso 1.2 rec  VS  Álvaro Núñez 1.0 com / 0.11 am (riesgo tarjeta 0.13)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Celta de Vigo · amenaza: Pablo Durán (2.3 tiros/90, 0.24 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90), Andrés Antañón (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Ilaix Moriba (2.0 faltas recibidas/90), Javi Galán (1.9 faltas recibidas/90) · tarjetas: Javi Rueda (0.35 amarillas/90), Ilaix Moriba (0.30 amarillas/90), Marcos Alonso (0.26 amarillas/90)
+- Celta de Vigo · amenaza: Pablo Durán (2.3 tiros/90, 0.24 goles/90), Couhaib Driouech (2.0 tiros/90, 0.19 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90) · provocan faltas: Ilaix Moriba (2.0 faltas recibidas/90), Javi Galán (1.9 faltas recibidas/90) · tarjetas: Javi Rueda (0.35 amarillas/90), Ilaix Moriba (0.30 amarillas/90), Marcos Alonso (0.26 amarillas/90)
 - Atlético de Madrid · amenaza: Jonathan David (2.5 tiros/90, 0.56 goles/90), Lee Kang-In (2.0 tiros/90, 0.20 goles/90), Alejandro Grimaldo (1.3 tiros/90, 0.42 goles/90) · provocan faltas: Lee Kang-In (2.0 faltas recibidas/90), Giuliano Simeone (1.6 faltas recibidas/90) · tarjetas: Johnny Cardoso (0.31 amarillas/90), Marc Pubill (0.22 amarillas/90), Lee Kang-In (0.21 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.8 · ≥1: 83% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 28% · ≥4: 11% · ≥5: 4% · ≥6: 1%
 - goles_total: media 3.0 · ≥1: 95% · ≥2: 79% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%
-- goles_1a_parte: media 1.3 · ≥1: 71% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 11.6 · ≥9: 78% · ≥10: 69% · ≥11: 59% · ≥12: 48% · ≥13: 39% · ≥14: 30%
+- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 12.4 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 11%
 - tiros_visitante: media 13.4 · ≥9: 86% · ≥11: 72% · ≥13: 55% · ≥15: 38% · ≥17: 24% · ≥19: 13%
-- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%
+- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 38% · ≥6: 23% · ≥7: 12%
 - tiros_puerta_visitante: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 54% · ≥6: 37% · ≥7: 23%
-- corners_local: media 4.8 · ≥2: 93% · ≥3: 82% · ≥4: 67% · ≥5: 50% · ≥6: 35% · ≥7: 23%
+- corners_local: media 4.9 · ≥2: 93% · ≥3: 83% · ≥4: 68% · ≥5: 51% · ≥6: 36% · ≥7: 24%
 - corners_visitante: media 5.0 · ≥3: 84% · ≥4: 70% · ≥5: 54% · ≥6: 39% · ≥7: 26% · ≥8: 16%
-- corners_total: media 9.8 · ≥7: 82% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 30%
-- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
+- corners_total: media 9.9 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 31%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
 - tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
 - tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%
-- faltas_total: media 25.1 · ≥21: 80% · ≥23: 67% · ≥25: 52% · ≥27: 38% · ≥29: 26% · ≥31: 16%
-- posesion_local: media 41.5 · ≥31: 91% · ≥36: 77% · ≥41: 55% · ≥46: 31% · ≥51: 14% · ≥56: 5%
-- ambos_marcan: 61%
-- resultado: 1 22% · X 29% · 2 49%
+- faltas_total: media 25.1 · ≥21: 80% · ≥23: 67% · ≥25: 53% · ≥27: 38% · ≥29: 26% · ≥31: 16%
+- posesion_local: media 41.4 · ≥31: 91% · ≥36: 76% · ≥41: 54% · ≥46: 31% · ≥51: 14% · ≥56: 4%
+- ambos_marcan: 60%
+- resultado: 1 21% · X 28% · 2 51%
 
 ## Cara a cara
 - 2024-05-12 Atlético de Madrid 1-0 Celta de Vigo | 2024-09-26 Celta de Vigo 0-1 Atlético de Madrid | 2025-02-15 Atlético de Madrid 1-1 Celta de Vigo | 2025-10-05 Celta de Vigo 1-1 Atlético de Madrid | 2026-05-09 Atlético de Madrid 0-1 Celta de Vigo | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

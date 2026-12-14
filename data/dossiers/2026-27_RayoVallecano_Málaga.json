@@ -1194,7 +1194,18 @@
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Rayo Vallecano": [],
+   "Rayo Vallecano": [
+    {
+     "equipo": "Rayo Vallecano",
+     "jugador": "Pedro Díaz",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://as.com/futbol/primera/la-semana-horribilis-del-rayo-f202612-n/",
+     "motivo": "Sancionado por roja directa",
+     "hasta": "2026-12-20"
+    }
+   ],
    "Málaga": [
     {
      "equipo": "Málaga",

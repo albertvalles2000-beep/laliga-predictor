@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 59% / 23% / 18% · solo modelo (sin cuotas): 57% / 25% / 18%
-- +2,5: 51% · ambos marcan: 52%
+- +2,5: 52% · ambos marcan: 52%
 - Córners esperados [5.621968036469403, 3.936152628108359] · tarjetas [2.6285979160078803, 3.1869037299050587] · faltas totales 28.448891990182254 · tiros [15.489468284110332, 11.85820657395166]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -40,7 +40,7 @@
 ### Guion
 - Arranque: posesión esperada de Sporting Gijón ~49 %; tiros esperados Sporting Gijón 16,4 · Leganés 10,7.
 - Marca primero el Sporting (65 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.
-- Marca primero el Leganés (30 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 61 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.
+- Marca primero el Leganés (29 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 61 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Sporting Gijón: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 35 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Sporting Gijón: Àlex Corredera (https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html)
-- Bajas registradas de Leganés: ninguna
+- Bajas registradas de Leganés: Rubén Peña (https://www.cdleganes.com/rp-luis-carrion-previa-leganes-ceuta-j18)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Sporting Gijón · sancionados: Andrés Ferrari (roja (al menos 1 partido), titular 40% de los últimos 10) · apercibidos: Gaspar Campos (4 am.), Jorge (4 am.), Miguel Conde (4 am.)
@@ -72,10 +72,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
 - goles_visitante: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%
-- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%
 - tiros_visitante: media 11.9 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 32%
 - tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 47% · ≥7: 32% · ≥8: 19%

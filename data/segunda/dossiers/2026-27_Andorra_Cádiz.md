@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Andorra: Jesús Owono (https://www.libertaddigital.com/deportes/futbol/2026-11-13/el-comite-de-disciplina-castiga-a-owono-con-12-partidos-por-su-entrada-a-jesus-de-miguel-7491447/), Théo Le Normand (https://fondosegunda.com/el-andorra-y-manso-se-instalan-en-la-cuerda-floja/)
-- Bajas registradas de Cádiz: ninguna
+- Bajas registradas de Cádiz: García Pascual (https://www.diariodecadiz.es/cadizcf/sancion-jugador-cadiz-cf-otros-tres-paso_0_2008727770.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Andorra · sancionados: ninguno · apercibidos: Hugo Solozabal (4 am.)

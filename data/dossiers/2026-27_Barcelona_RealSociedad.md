@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 79% / 11% / 10% · solo modelo (sin cuotas): 82% / 10% / 8%
-- +2,5: 77% · ambos marcan: 61%
+- 1X2 final: 77% / 12% / 11% · solo modelo (sin cuotas): 82% / 10% / 8%
+- +2,5: 75% · ambos marcan: 61%
 - Córners esperados [9.067543493049513, 3.519401743098642] · tarjetas [1.5464142466111321, 2.3671641778472456] · faltas totales 23.124915692992644 · tiros [21.834502029359708, 8.900369811616388]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -45,9 +45,9 @@
 - [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)
 ### Guion
 - Arranque: posesión esperada de Barcelona ~63 %; tiros esperados Barcelona 21,6 · Real Sociedad 9,0.
-- Marca primero el Barça (76 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.
-- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 82 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.
-- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 69 % de los casos.
+- Marca primero el Barça (75 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.
+- Marca primero la Real Sociedad (24 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.
+- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 68 % de los casos.
 - Qué vigilar: Córners del Barça: 4 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,3 · ≥6: 75 % · ≥8: 54 % · ≥10: 34 % | tiros_local: media 21,6 · ≥19: 64 % · ≥21: 53 % · ≥23: 42 % | xg_local: 2,89
@@ -60,7 +60,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Barcelona: Lamine Yamal (https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html), Pedri (https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html), Andreas Christensen (https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html)
+- Bajas registradas de Barcelona: Lamine Yamal (https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html), Pedri (https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html), Andreas Christensen (https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html), Frenkie de Jong (https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html), Roony Bardghji (https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html)
 - Bajas registradas de Real Sociedad: ninguna
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
@@ -80,10 +80,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%
-- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 20%
-- goles_1a_parte: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
+- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
+- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%
+- goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%
 - tiros_local: media 21.8 · ≥17: 81% · ≥19: 70% · ≥21: 56% · ≥23: 43% · ≥25: 31% · ≥27: 21%
 - tiros_visitante: media 8.9 · ≥6: 84% · ≥7: 74% · ≥8: 63% · ≥9: 51% · ≥10: 40% · ≥11: 30%
 - tiros_puerta_local: media 8.2 · ≥6: 81% · ≥7: 70% · ≥8: 57% · ≥9: 44% · ≥10: 32% · ≥11: 22%
@@ -97,7 +97,7 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - faltas_total: media 23.1 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%
 - posesion_local: media 62.6 · ≥52: 91% · ≥57: 77% · ≥62: 55% · ≥67: 32% · ≥72: 14% · ≥77: 5%
 - ambos_marcan: 61%
-- resultado: 1 79% · X 11% · 2 10%
+- resultado: 1 77% · X 12% · 2 11%
 
 ## Cara a cara
 - 2024-05-13 Barcelona 2-0 Real Sociedad | 2024-11-10 Real Sociedad 1-0 Barcelona | 2025-03-02 Barcelona 4-0 Real Sociedad | 2025-09-28 Barcelona 2-1 Real Sociedad | 2026-01-18 Real Sociedad 2-1 Barcelona | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 40% / 28% / 31% · solo modelo (sin cuotas): 41% / 28% / 31%
-- +2,5: 55% · ambos marcan: 62%
+- 1X2 final: 42% / 28% / 29% · solo modelo (sin cuotas): 41% / 28% / 31%
+- +2,5: 54% · ambos marcan: 61%
 - Córners esperados [6.760891877435133, 4.071676047536574] · tarjetas [2.1774409428177792, 2.3002463773832966] · faltas totales 25.798672808943106 · tiros [17.55500008207118, 12.401729226132368]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -46,8 +46,8 @@
 - [Balón parado] El Athletic debería forzar más córners de lo normal. Se le esperan unos 7 córners, y la media de los equipos de casa es 5,5. Saca 6,2 por partido y el Betis concede 5,5. (fuerza 0,60)
 ### Guion
 - Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,6 · Real Betis 12,2.
-- Marca primero el Athletic (52 %): Tendría mucho ganado (el Athletic gana 6 de cada 10 veces), pero el Betis empata o remonta en el 36 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.
-- Marca primero el Betis (42 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (47 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.
+- Marca primero el Athletic (53 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 34 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.
+- Marca primero el Betis (40 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (48 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros a balón parado del Athletic: 1 o más al descanso; Córners del Athletic: 3 o más al descanso.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -62,7 +62,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Athletic Club: Gorka Guruzeta (https://bilbaohiria.com/deportes/lesiones-athletic-delanteros-guruzeta-maroan-lozano-hierro), Christian Imga (https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html)
-- Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html)
+- Bajas registradas de Real Betis: Giovani Lo Celso (https://www.marca.com/futbol/betis/2026/12/05/lista-pellegrini-visita-metropolitano-cuatro-ausencias.html), Antony (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Dani Ceballos (https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html), Valentín Gómez (https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Athletic Club · sancionados: ninguno · apercibidos: ninguno relevante
@@ -81,10 +81,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.4 · ≥1: 74% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
-- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%
+- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%
+- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 17.6 · ≥13: 84% · ≥15: 71% · ≥17: 56% · ≥19: 40% · ≥21: 27% · ≥23: 17%
 - tiros_visitante: media 12.4 · ≥8: 88% · ≥10: 73% · ≥12: 55% · ≥14: 37% · ≥16: 23% · ≥18: 12%
 - tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 20%
@@ -97,8 +97,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%
 - faltas_total: media 25.8 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 43% · ≥29: 30% · ≥31: 19%
 - posesion_local: media 56.3 · ≥46: 90% · ≥51: 76% · ≥56: 54% · ≥61: 31% · ≥66: 13% · ≥71: 4%
-- ambos_marcan: 62%
-- resultado: 1 40% · X 28% · 2 31%
+- ambos_marcan: 61%
+- resultado: 1 42% · X 28% · 2 29%
 
 ## Cara a cara
 - 2024-02-25 Real Betis 3-1 Athletic Club | 2024-11-03 Athletic Club 1-1 Real Betis | 2025-02-02 Real Betis 2-2 Athletic Club | 2025-08-31 Real Betis 1-2 Athletic Club | 2026-03-22 Athletic Club 2-1 Real Betis | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

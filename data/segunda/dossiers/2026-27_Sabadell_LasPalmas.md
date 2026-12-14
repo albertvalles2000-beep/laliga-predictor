@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 42% / 30% / 28% · solo modelo (sin cuotas): 39% / 31% / 30%
-- +2,5: 34% · ambos marcan: 43%
+- 1X2 final: 41% / 30% / 29% · solo modelo (sin cuotas): 39% / 31% / 30%
+- +2,5: 35% · ambos marcan: 44%
 - Córners esperados [5.410911265713774, 3.331859243736671] · tarjetas [2.9084040754298672, 2.729933712607689] · faltas totales 26.64838582707084 · tiros [14.343130579668166, 10.325559080112566]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -39,9 +39,9 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Sabadell ~48 %; tiros esperados Sabadell 15,4 · Las Palmas 9,5.
-- Marca primero el Sabadell (51 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 29 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.
-- Marca primero Las Palmas (37 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 42 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.
-- Sin goles (12 %): El primer gol puede tardar. En un 30 % de los casos no llega hasta la segunda parte.
+- Marca primero el Sabadell (50 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 31 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero Las Palmas (38 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 41 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.
+- Sin goles (12 %): El primer gol puede tardar. En un 29 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Sabadell: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 39 %
 - Las Palmas: corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 63 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 57 % · ≥11: 37 %
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Sabadell: Nicholas Gioacchini (https://www.infobae.com/espana/agencias/2026/12/04/el-sabadell-y-el-eibar-quieren-pasar-pagina-de-la-mala-imagen-copera/)
-- Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html)
+- Bajas registradas de Las Palmas: Jeremía Recoba (https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html), Jesé (https://www.infobae.com/espana/agencias/2026/12/12/jese-sera-baja-por-sancion-en-sabadell-pero-se-asegura-jugar-el-derbi-ante-el-tenerife/)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Sabadell · sancionados: ninguno · apercibidos: ninguno relevante
@@ -73,9 +73,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 5% · ≥6: 2%
-- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 16% · ≥5: 6% · ≥6: 2%
+- goles_1a_parte: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 14.3 · ≥10: 87% · ≥12: 73% · ≥14: 55% · ≥16: 37% · ≥18: 23% · ≥20: 12%
 - tiros_visitante: media 10.3 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 35% · ≥13: 26%
 - tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%
@@ -88,8 +88,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 34% · ≥8: 21%
 - faltas_total: media 26.6 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%
 - posesion_local: media 45.8 · ≥35: 93% · ≥40: 80% · ≥45: 57% · ≥50: 31% · ≥55: 13% · ≥60: 4%
-- ambos_marcan: 43%
-- resultado: 1 42% · X 30% · 2 28%
+- ambos_marcan: 44%
+- resultado: 1 41% · X 30% · 2 29%
 
 ## Cara a cara
 - (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.4319794451111209,
-   0.26280392609113146,
-   0.3052166287977476
+   0.42426914210271505,
+   0.2614699956209584,
+   0.31426086227632666
   ],
-  "mas_2_5": 0.4877868036420773,
-  "ambos_marcan": 0.5496792418050056,
+  "mas_2_5": 0.4966326582736483,
+  "ambos_marcan": 0.5577314374325294,
   "corners_esperados": [
    5.442315642978382,
    4.656595983471682
@@ -999,9 +999,9 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 13.2 · ≥9: 87% · ≥11: 73% · ≥13: 54% · ≥15: 35% · ≥17: 20% · ≥19: 11%",
   "- tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 52% · ≥13: 42% · ≥14: 33%",
   "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 24% · ≥7: 13%",
@@ -1014,8 +1014,8 @@
   "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
   "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
   "- posesion_local: media 45.5 · ≥35: 93% · ≥40: 78% · ≥45: 55% · ≥50: 30% · ≥55: 12% · ≥60: 3%",
-  "- ambos_marcan: 55%",
-  "- resultado: 1 43% · X 26% · 2 31%"
+  "- ambos_marcan: 56%",
+  "- resultado: 1 42% · X 26% · 2 31%"
  ],
  "sanciones": {
   "Tenerife": {
@@ -1143,7 +1143,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,3 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,7 (medio)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,5 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Real Oviedo (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Tenerife ~44 %; tiros esperados Tenerife 13,4 · Real Oviedo 12,0.\n- Marca primero el Tenerife (53 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 33 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Oviedo (40 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (48 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 13,4 · ≥11: 70 % · ≥13: 53 % · ≥15: 38 %\n- Real Oviedo: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,0 · ≥10: 68 % · ≥12: 51 % · ≥14: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,3 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,7 (medio)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,5 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Real Oviedo (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Tenerife ~44 %; tiros esperados Tenerife 13,4 · Real Oviedo 12,0.\n- Marca primero el Tenerife (52 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 34 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Oviedo (41 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (47 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 13,4 · ≥11: 70 % · ≥13: 53 % · ≥15: 38 %\n- Real Oviedo: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,0 · ≥10: 68 % · ≥12: 51 % · ≥14: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1157,6 +1157,16 @@
      "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
      "motivo": "Lesionado; entre tres y cuatro semanas de baja desde el 8 de diciembre",
      "hasta": "2026-12-28"
+    },
+    {
+     "equipo": "Tenerife",
+     "jugador": "José León",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://rtvc.es/alvaro-cervera-alerta-potencial-granada-asume-bajas-sensibles-cd-tenerife-8-diciembre-2026/",
+     "motivo": "Lesionado; baja más larga que la de Mateu",
+     "hasta": "2026-12-29"
     }
    ],
    "Real Oviedo": []

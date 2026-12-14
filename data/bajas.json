@@ -237,5 +237,204 @@
     "fuente": "https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html",
     "motivo": "Rotura fibrilar en el bíceps femoral derecho",
     "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Frenkie de Jong",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
+    "motivo": "Lesión en el gemelo",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Barcelona",
+    "jugador": "Roony Bardghji",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
+    "motivo": "Rotura del ligamento cruzado",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Villarreal",
+    "jugador": "Tajon Buchanan",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.comuniate.com/noticias/39681/inigo-perez-confirma-un-mes-de-baja-para-buchanan-recupera-a-foyth-y-akhomach-y-descarta-a-renato-veiga",
+    "motivo": "Lesión muscular en el bíceps femoral; unas cuatro semanas",
+    "hasta": "2027-01-04"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "José Ángel Carmona",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html",
+    "motivo": "Fractura de tibia; fuera el resto de la temporada",
+    "hasta": "2027-05-31"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Alfonso González",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html",
+    "motivo": "Rotura del cruzado; fuera el resto de la temporada",
+    "hasta": "2027-05-31"
+  },
+  {
+    "equipo": "Racing",
+    "jugador": "Alvaro Mantilla",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
+    "motivo": "Lesión de larga duración",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Valencia",
+    "jugador": "Hugo Duro",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/157326-hugo-duro-ve-la-roja-directa-y-se-perdera-el-partido-ante-el-espanyol",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Espanyol",
+    "jugador": "Kike García",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/laliga/20261214/1004262690/espanyol-celta-ambicion-necesidad.html",
+    "motivo": "Lesión de larga duración",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Elche",
+    "jugador": "Federico Redondo",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.futbolfantasy.com/laliga/noticias/157178-fede-redondo-ve-la-quinta-amarilla-y-se-perdera-la-visita-al-alaves",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Iago Aspas",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html",
+    "motivo": "Rotura fibrilar en el bíceps femoral derecho; un mes de baja",
+    "hasta": "2027-01-03"
+  },
+  {
+    "equipo": "Celta de Vigo",
+    "jugador": "Álvaro Núñez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.marca.com/futbol/celta/2026/12/09/iago-aspas-perdera-derbi-gallego-3-enero.html",
+    "motivo": "Operado de apendicitis; un mes de baja",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Deportivo",
+    "jugador": "José María Giménez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://as.com/futbol/primera/el-lamento-de-gimenez-quinta-amarilla-y-baja-ante-el-real-madrid-f202612-n/",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Raúl Asencio",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html",
+    "motivo": "Fractura de tibia; una periostitis retrasa su vuelta a enero",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Rodrygo",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261211/1004261801/rodrygo-cerca-volver.html",
+    "motivo": "Recuperación de la rotura del cruzado y el menisco; no tendrá minutos hasta enero",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Davinchi",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://as.com/futbol/primera/el-getafe-se-condena-a-si-mismo-f202612-n/",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Getafe",
+    "jugador": "Juanmi",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.marca.com/futbol/getafe/2026/12/11/juanmi-vuelve-pasar-quirofano.html",
+    "motivo": "Operado otra vez de la rodilla; sin fecha de vuelta"
+  },
+  {
+    "equipo": "Rayo Vallecano",
+    "jugador": "Pedro Díaz",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://as.com/futbol/primera/la-semana-horribilis-del-rayo-f202612-n/",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Real Betis",
+    "jugador": "Antony",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
+    "motivo": "Lesión muscular en el isquio derecho; no vuelve este año",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Real Betis",
+    "jugador": "Dani Ceballos",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/betis/20261211/1004261822/pruebas-confirman-lesiones-antony-ceballos.html",
+    "motivo": "Molestias musculares; no vuelve hasta 2027",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Real Betis",
+    "jugador": "Valentín Gómez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html",
+    "motivo": "Corte profundo en la espalda; dos semanas sin trabajo físico",
+    "hasta": "2026-12-27"
   }
 ]

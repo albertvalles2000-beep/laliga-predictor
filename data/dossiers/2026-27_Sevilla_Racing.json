@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.6052092169207607,
-   0.23351543742203346,
-   0.1612753456572057
+   0.6113627022679151,
+   0.22976291794524678,
+   0.15887437978683822
   ],
-  "mas_2_5": 0.6566313323405066,
-  "ambos_marcan": 0.643436672068967,
+  "mas_2_5": 0.6682741029202236,
+  "ambos_marcan": 0.6498433372504773,
   "corners_esperados": [
    6.708415518462939,
    3.89907725099334
@@ -1050,10 +1050,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 40% · ≥4: 19% · ≥5: 8% · ≥6: 3%",
-  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%",
-  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 44% · ≥3: 19% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%",
+  "- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
+  "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
   "- tiros_local: media 19.1 · ≥15: 79% · ≥17: 66% · ≥19: 52% · ≥21: 37% · ≥23: 25% · ≥25: 16%",
   "- tiros_visitante: media 10.6 · ≥8: 77% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 29%",
   "- tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 61% · ≥7: 45% · ≥8: 31% · ≥9: 20%",
@@ -1066,7 +1066,7 @@
   "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%",
   "- faltas_total: media 24.9 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 44% · ≥28: 31% · ≥30: 20%",
   "- posesion_local: media 49.8 · ≥39: 91% · ≥44: 78% · ≥49: 56% · ≥54: 33% · ≥59: 15% · ≥64: 5%",
-  "- ambos_marcan: 64%",
+  "- ambos_marcan: 65%",
   "- resultado: 1 61% · X 23% · 2 16%"
  ],
  "sanciones": {
@@ -1199,7 +1199,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 18,9 · Racing 10,8.\n- Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 65 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 82 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,9 · ≥16: 68 % · ≥18: 55 % · ≥20: 43 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,19\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 18,9 · Racing 10,8.\n- Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 66 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 82 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,9 · ≥16: 68 % · ≥18: 55 % · ≥20: 43 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,19\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1213,6 +1213,26 @@
      "fuente": "https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html",
      "motivo": "Vuelve de una lesión de dos meses; ya se entrena con el grupo, pero no se espera que juegue hasta enero",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Sevilla",
+     "jugador": "José Ángel Carmona",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html",
+     "motivo": "Fractura de tibia; fuera el resto de la temporada",
+     "hasta": "2027-05-31"
+    },
+    {
+     "equipo": "Sevilla",
+     "jugador": "Alfonso González",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html",
+     "motivo": "Rotura del cruzado; fuera el resto de la temporada",
+     "hasta": "2027-05-31"
     }
    ],
    "Racing": [
@@ -1254,6 +1274,16 @@
      "desde": "2026-12-07",
      "fuente": "https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/",
      "motivo": "Rotura de fibras en los isquiotibiales; fuera hasta 2027",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Racing",
+     "jugador": "Alvaro Mantilla",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html",
+     "motivo": "Lesión de larga duración",
      "hasta": "2026-12-31"
     }
    ]

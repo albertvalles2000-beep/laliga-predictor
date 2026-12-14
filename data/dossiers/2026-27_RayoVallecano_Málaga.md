@@ -63,7 +63,7 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Rayo Vallecano: ninguna
+- Bajas registradas de Rayo Vallecano: Pedro Díaz (https://as.com/futbol/primera/la-semana-horribilis-del-rayo-f202612-n/)
 - Bajas registradas de Málaga: Carlos Dotor (https://www.marca.com/futbol/malaga/2026/12/06/dotor-baja-despues-navidad.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)

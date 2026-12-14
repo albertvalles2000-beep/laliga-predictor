@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.41900760798461656,
-   0.30260658480230784,
-   0.2783858072130754
+   0.40738828004278443,
+   0.29957841886986364,
+   0.29303330108735215
   ],
-  "mas_2_5": 0.3392498026468943,
-  "ambos_marcan": 0.4288349282999849,
+  "mas_2_5": 0.35282385552114304,
+  "ambos_marcan": 0.44258519652193307,
   "corners_esperados": [
    5.410911265713774,
    3.331859243736671
@@ -999,9 +999,9 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 5% · ≥6: 2%",
-  "- goles_1a_parte: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 0.9 · ≥1: 60% · ≥2: 24% · ≥3: 7% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.1 · ≥1: 87% · ≥2: 61% · ≥3: 34% · ≥4: 16% · ≥5: 6% · ≥6: 2%",
+  "- goles_1a_parte: media 0.9 · ≥1: 59% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
   "- tiros_local: media 14.3 · ≥10: 87% · ≥12: 73% · ≥14: 55% · ≥16: 37% · ≥18: 23% · ≥20: 12%",
   "- tiros_visitante: media 10.3 · ≥8: 77% · ≥9: 67% · ≥10: 56% · ≥11: 45% · ≥12: 35% · ≥13: 26%",
   "- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%",
@@ -1014,8 +1014,8 @@
   "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 66% · ≥6: 49% · ≥7: 34% · ≥8: 21%",
   "- faltas_total: media 26.6 · ≥22: 84% · ≥24: 72% · ≥26: 58% · ≥28: 42% · ≥30: 28% · ≥32: 17%",
   "- posesion_local: media 45.8 · ≥35: 93% · ≥40: 80% · ≥45: 57% · ≥50: 31% · ≥55: 13% · ≥60: 4%",
-  "- ambos_marcan: 43%",
-  "- resultado: 1 42% · X 30% · 2 28%"
+  "- ambos_marcan: 44%",
+  "- resultado: 1 41% · X 30% · 2 29%"
  ],
  "sanciones": {
   "Sabadell": {
@@ -1112,7 +1112,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 10,0 (muy bajo)\n- **Balón parado**: córners a favor 6,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 84 % (medio); tiros por partido 11,3 (bajo)\n- **Defensa organizada**: tiros que concede 13,9 (alto)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sabadell ~48 %; tiros esperados Sabadell 15,4 · Las Palmas 9,5.\n- Marca primero el Sabadell (51 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 29 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero Las Palmas (37 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 42 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (12 %): El primer gol puede tardar. En un 30 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 39 %\n- Las Palmas: corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 63 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 57 % · ≥11: 37 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sabadell\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 73 % (muy bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 10,0 (muy bajo)\n- **Balón parado**: córners a favor 6,1 (muy alto)\n### Las Palmas\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 84 % (medio); tiros por partido 11,3 (bajo)\n- **Defensa organizada**: tiros que concede 13,9 (alto)\n- **Balón parado**: córners a favor 4,5 (medio)\n- _Sin narración jugada a jugada en los últimos partidos de Sabadell ni de Las Palmas (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sabadell ~48 %; tiros esperados Sabadell 15,4 · Las Palmas 9,5.\n- Marca primero el Sabadell (50 %): Tendría mucho ganado (el Sabadell gana 7 de cada 10 veces), pero Las Palmas empata o remonta en el 31 % de los casos. Por delante, el Sabadell suele echarse atrás y genera un 21 % menos de peligro. Las Palmas aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero Las Palmas (38 %): Tendría mucho ganado (Las Palmas gana 6 de cada 10 veces), pero el Sabadell empata o remonta en el 41 % de los casos. Por delante, Las Palmas suele echarse atrás y genera un 24 % menos de peligro. El Sabadell aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (12 %): El primer gol puede tardar. En un 29 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sabadell: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,4 · ≥13: 67 % · ≥15: 53 % · ≥17: 39 %\n- Las Palmas: corners_visitante: media 3,4 · ≥1: 95 % · ≥2: 81 % · ≥3: 63 % | tiros_visitante: media 9,5 · ≥7: 77 % · ≥9: 57 % · ≥11: 37 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1138,6 +1138,16 @@
      "fuente": "https://www.mundodeportivo.com/futbol/ud-las-palmas/20261205/1004259424/seis-partidos-sancion-jugador-palmas-recoba.html",
      "motivo": "Sancionado seis partidos por insultar al asistente en la Copa; vuelve el 24 de enero",
      "hasta": "2027-01-23"
+    },
+    {
+     "equipo": "Las Palmas",
+     "jugador": "Jesé",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.infobae.com/espana/agencias/2026/12/12/jese-sera-baja-por-sancion-en-sabadell-pero-se-asegura-jugar-el-derbi-ante-el-tenerife/",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-19"
     }
    ]
   },

@@ -16,24 +16,24 @@
  },
  "modelo": {
   "1X2": [
-   0.12689093006804286,
-   0.14417654291385212,
-   0.7289325270181048
+   0.1243063327610388,
+   0.1410576919236052,
+   0.7346359753153563
   ],
-  "mas_2_5": 0.6337834768742143,
-  "ambos_marcan": 0.529309392068253,
+  "mas_2_5": 0.6503407656070687,
+  "ambos_marcan": 0.5400958851753984,
   "corners_esperados": [
-   4.4319830554035216,
+   4.478190342599479,
    6.486334207023326
   ],
   "tarjetas_esperadas": [
-   2.6074736787485406,
+   2.601369125419309,
    1.914415296002901
   ],
-  "faltas_esperadas_total": 25.19959683003701,
+  "faltas_esperadas_total": 25.877246078478656,
   "tiros_esperados": [
-   10.767008416590622,
-   19.01080284860658
+   10.792861558211824,
+   19.097603475017138
   ],
   "solo_modelo_1X2_sin_cuotas": [
    0.12899703008030433,
@@ -282,20 +282,6 @@
     "goalAssists": 0.043
    },
    {
-    "jugador": "José María Giménez",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4942,
-    "foulsCommitted": 0.958,
-    "foulsSuffered": 0.54,
-    "yellowCards": 0.277,
-    "totalShots": 0.596,
-    "shotsOnTarget": 0.148,
-    "totalGoals": 0.016,
-    "goalAssists": 0.034
-   },
-   {
     "jugador": "Lorenzo Amatucci",
     "pos": "SW",
     "grupo": "DEF",
@@ -378,6 +364,20 @@
     "shotsOnTarget": 0.091,
     "totalGoals": 0.042,
     "goalAssists": 0.133
+   },
+   {
+    "jugador": "Yeremay Hernández",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 639,
+    "foulsCommitted": 1.23,
+    "foulsSuffered": 1.887,
+    "yellowCards": 0.331,
+    "totalShots": 1.465,
+    "shotsOnTarget": 0.679,
+    "totalGoals": 0.117,
+    "goalAssists": 0.114
    }
   ],
   "Real Madrid": [
@@ -544,6 +544,86 @@
  "duelos_banda": [
   {
    "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Arda Güler",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 2851,
+     "foulsCommitted": 0.904,
+     "foulsSuffered": 1.891,
+     "yellowCards": 0.078,
+     "totalShots": 2.566,
+     "shotsOnTarget": 1.007,
+     "totalGoals": 0.312,
+     "goalAssists": 0.381
+    },
+    {
+     "jugador": "Bernardo Silva",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 668,
+     "foulsCommitted": 1.391,
+     "foulsSuffered": 1.246,
+     "yellowCards": 0.18,
+     "totalShots": 0.938,
+     "shotsOnTarget": 0.307,
+     "totalGoals": 0.123,
+     "goalAssists": 0.114
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Giacomo Quagliata",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1153,
+     "foulsCommitted": 1.209,
+     "foulsSuffered": 1.155,
+     "yellowCards": 0.271,
+     "totalShots": 0.536,
+     "shotsOnTarget": 0.191,
+     "totalGoals": 0.065,
+     "goalAssists": 0.014
+    },
+    {
+     "jugador": "David Mella",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 597,
+     "foulsCommitted": 0.959,
+     "foulsSuffered": 0.866,
+     "yellowCards": 0.188,
+     "totalShots": 1.415,
+     "shotsOnTarget": 0.565,
+     "totalGoals": 0.046,
+     "goalAssists": 0.046
+    },
+    {
+     "jugador": "Yeremay Hernández",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 639,
+     "foulsCommitted": 1.23,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.331,
+     "totalShots": 1.465,
+     "shotsOnTarget": 0.679,
+     "totalGoals": 0.117,
+     "goalAssists": 0.114
+    }
+   ],
+   "intensidad_faltas": 10.658,
+   "riesgo_tarjeta": 2.478
+  },
+  {
+   "atacan": "away",
    "banda_ataque": "L",
    "atacantes": [
     {
@@ -609,22 +689,52 @@
    "riesgo_tarjeta": 1.978
   },
   {
-   "atacan": "away",
-   "banda_ataque": "R",
+   "atacan": "home",
+   "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Arda Güler",
-     "pos": "AM-R",
-     "grupo": "DEL",
+     "jugador": "David Mella",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 597,
+     "foulsCommitted": 0.959,
+     "foulsSuffered": 0.866,
+     "yellowCards": 0.188,
+     "totalShots": 1.415,
+     "shotsOnTarget": 0.565,
+     "totalGoals": 0.046,
+     "goalAssists": 0.046
+    },
+    {
+     "jugador": "Yeremay Hernández",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 639,
+     "foulsCommitted": 1.23,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.331,
+     "totalShots": 1.465,
+     "shotsOnTarget": 0.679,
+     "totalGoals": 0.117,
+     "goalAssists": 0.114
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Federico Valverde",
+     "pos": "RB",
+     "grupo": "DEF",
      "banda": "R",
-     "minutos_ponderados": 2851,
-     "foulsCommitted": 0.904,
-     "foulsSuffered": 1.891,
-     "yellowCards": 0.078,
-     "totalShots": 2.566,
-     "shotsOnTarget": 1.007,
-     "totalGoals": 0.312,
-     "goalAssists": 0.381
+     "minutos_ponderados": 5217,
+     "foulsCommitted": 0.602,
+     "foulsSuffered": 0.482,
+     "yellowCards": 0.087,
+     "totalShots": 1.516,
+     "shotsOnTarget": 0.535,
+     "totalGoals": 0.13,
+     "goalAssists": 0.169
     },
     {
      "jugador": "Bernardo Silva",
@@ -641,38 +751,8 @@
      "goalAssists": 0.114
     }
    ],
-   "defensores": [
-    {
-     "jugador": "Giacomo Quagliata",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 1153,
-     "foulsCommitted": 1.209,
-     "foulsSuffered": 1.155,
-     "yellowCards": 0.271,
-     "totalShots": 0.536,
-     "shotsOnTarget": 0.191,
-     "totalGoals": 0.065,
-     "goalAssists": 0.014
-    },
-    {
-     "jugador": "David Mella",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 597,
-     "foulsCommitted": 0.959,
-     "foulsSuffered": 0.866,
-     "yellowCards": 0.188,
-     "totalShots": 1.415,
-     "shotsOnTarget": 0.565,
-     "totalGoals": 0.046,
-     "goalAssists": 0.046
-    }
-   ],
-   "intensidad_faltas": 6.8,
-   "riesgo_tarjeta": 1.44
+   "intensidad_faltas": 5.489,
+   "riesgo_tarjeta": 0.736
   },
   {
    "atacan": "home",
@@ -725,58 +805,6 @@
    ],
    "intensidad_faltas": 3.58,
    "riesgo_tarjeta": 0.693
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "David Mella",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 597,
-     "foulsCommitted": 0.959,
-     "foulsSuffered": 0.866,
-     "yellowCards": 0.188,
-     "totalShots": 1.415,
-     "shotsOnTarget": 0.565,
-     "totalGoals": 0.046,
-     "goalAssists": 0.046
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Federico Valverde",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 5217,
-     "foulsCommitted": 0.602,
-     "foulsSuffered": 0.482,
-     "yellowCards": 0.087,
-     "totalShots": 1.516,
-     "shotsOnTarget": 0.535,
-     "totalGoals": 0.13,
-     "goalAssists": 0.169
-    },
-    {
-     "jugador": "Bernardo Silva",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 668,
-     "foulsCommitted": 1.391,
-     "foulsSuffered": 1.246,
-     "yellowCards": 0.18,
-     "totalShots": 0.938,
-     "shotsOnTarget": 0.307,
-     "totalGoals": 0.123,
-     "goalAssists": 0.114
-    }
-   ],
-   "intensidad_faltas": 1.726,
-   "riesgo_tarjeta": 0.232
   }
  ],
  "jugadores_clave": {
@@ -811,18 +839,18 @@
      "goalAssists": 0.043
     },
     {
-     "jugador": "Mario Soriano Carreno",
-     "pos": "RM",
+     "jugador": "Yeremay Hernández",
+     "pos": "LM",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1068,
-     "foulsCommitted": 1.14,
-     "foulsSuffered": 1.337,
-     "yellowCards": 0.123,
-     "totalShots": 1.308,
-     "shotsOnTarget": 0.377,
-     "totalGoals": 0.139,
-     "goalAssists": 0.132
+     "banda": "L",
+     "minutos_ponderados": 639,
+     "foulsCommitted": 1.23,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.331,
+     "totalShots": 1.465,
+     "shotsOnTarget": 0.679,
+     "totalGoals": 0.117,
+     "goalAssists": 0.114
     }
    ],
    "provocan_faltas": [
@@ -841,21 +869,35 @@
      "goalAssists": 0.133
     },
     {
-     "jugador": "Bil Nsongo",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 996,
-     "foulsCommitted": 1.367,
-     "foulsSuffered": 1.606,
-     "yellowCards": 0.108,
-     "totalShots": 2.629,
-     "shotsOnTarget": 0.851,
-     "totalGoals": 0.275,
-     "goalAssists": 0.043
+     "jugador": "Yeremay Hernández",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 639,
+     "foulsCommitted": 1.23,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.331,
+     "totalShots": 1.465,
+     "shotsOnTarget": 0.679,
+     "totalGoals": 0.117,
+     "goalAssists": 0.114
     }
    ],
    "candidatos_tarjeta": [
+    {
+     "jugador": "Yeremay Hernández",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 639,
+     "foulsCommitted": 1.23,
+     "foulsSuffered": 1.887,
+     "yellowCards": 0.331,
+     "totalShots": 1.465,
+     "shotsOnTarget": 0.679,
+     "totalGoals": 0.117,
+     "goalAssists": 0.114
+    },
     {
      "jugador": "Lorenzo Amatucci",
      "pos": "SW",
@@ -869,20 +911,6 @@
      "shotsOnTarget": 0.097,
      "totalGoals": 0.011,
      "goalAssists": 0.066
-    },
-    {
-     "jugador": "José María Giménez",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4942,
-     "foulsCommitted": 0.958,
-     "foulsSuffered": 0.54,
-     "yellowCards": 0.277,
-     "totalShots": 0.596,
-     "shotsOnTarget": 0.148,
-     "totalGoals": 0.016,
-     "goalAssists": 0.034
     },
     {
      "jugador": "Giacomo Quagliata",
@@ -1022,24 +1050,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 0.8 · ≥1: 57% · ≥2: 21% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 42% · ≥4: 22% · ≥5: 9% · ≥6: 3%",
-  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%",
-  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 30%",
-  "- tiros_visitante: media 19.0 · ≥15: 77% · ≥17: 64% · ≥19: 51% · ≥21: 37% · ≥23: 26% · ≥25: 17%",
-  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
-  "- tiros_puerta_visitante: media 7.5 · ≥5: 86% · ≥6: 75% · ≥7: 62% · ≥8: 48% · ≥9: 35% · ≥10: 24%",
-  "- corners_local: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 62% · ≥5: 44% · ≥6: 30% · ≥7: 18%",
+  "- goles_local: media 0.9 · ≥1: 58% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
+  "- goles_total: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
+  "- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 31%",
+  "- tiros_visitante: media 19.1 · ≥15: 78% · ≥17: 65% · ≥19: 51% · ≥21: 38% · ≥23: 26% · ≥25: 17%",
+  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 20%",
+  "- tiros_puerta_visitante: media 7.5 · ≥5: 86% · ≥6: 75% · ≥7: 61% · ≥8: 48% · ≥9: 35% · ≥10: 24%",
+  "- corners_local: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 30% · ≥7: 19%",
   "- corners_visitante: media 6.5 · ≥4: 84% · ≥5: 72% · ≥6: 59% · ≥7: 46% · ≥8: 34% · ≥9: 24%",
-  "- corners_total: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 51% · ≥12: 41% · ≥13: 32%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%",
+  "- corners_total: media 11.0 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 52% · ≥12: 42% · ≥13: 32%",
+  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
   "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%",
   "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 47% · ≥6: 30% · ≥7: 17%",
-  "- faltas_total: media 25.2 · ≥21: 80% · ≥23: 68% · ≥25: 53% · ≥27: 39% · ≥29: 26% · ≥31: 16%",
-  "- posesion_local: media 39.6 · ≥29: 91% · ≥34: 77% · ≥39: 55% · ≥44: 32% · ≥49: 14% · ≥54: 5%",
-  "- ambos_marcan: 53%",
-  "- resultado: 1 13% · X 14% · 2 73%"
+  "- faltas_total: media 25.9 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 31% · ≥31: 20%",
+  "- posesion_local: media 39.5 · ≥29: 91% · ≥34: 77% · ≥39: 55% · ≥44: 32% · ≥49: 14% · ≥54: 5%",
+  "- ambos_marcan: 54%",
+  "- resultado: 1 12% · X 14% · 2 73%"
  ],
  "sanciones": {
   "Deportivo": {
@@ -1153,7 +1181,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 81 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 18,1 (medio); tiros por partido 10,9 (bajo); xG por partido 1,15 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto); xG que concede 1,61 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,7 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 71 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,2 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,2/19,4, empatando 9,2/13,4, perdiendo 15,0/14,1\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,4, encajados +0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 18,1 (medio); tiros por partido 18,1 (muy alto); xG por partido 2,11 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 11,2 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta) 86 % (muy alto); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 7,2 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 16,3/11,6, empatando 16,8/10,2, perdiendo 20,4/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,3, encajados −4,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Madrid presiona arriba: el 86 % de sus faltas las hace en campo rival. Y el Dépor acierta el 81 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n- [Balón parado] El Madrid debería forzar más córners de lo normal. Se le esperan unos 6 córners, y la media de los equipos que juegan fuera es 4,3. Saca 7,2 por partido y el Dépor concede 5,9. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Deportivo ~40 %; tiros esperados Deportivo 11,1 · Real Madrid 18,4.\n- Marca primero el Dépor (23 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 74 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 30 % menos de peligro. El Madrid aprieta cuando pierde y genera un 14 % más de peligro.\n- Marca primero el Madrid (74 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.\n- Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 62 % · ≥3: 38 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 32 % | tiros_local: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 % | xg_local: 1,18\n- Real Madrid: tiros_cabeza_visitante: media 2,1 · ≥1: 84 % · ≥2: 58 % · ≥3: 35 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 83 % · ≥2: 55 % · ≥3: 30 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 32 % | tiros_visitante: media 18,4 · ≥16: 65 % · ≥18: 52 % · ≥20: 40 % | xg_visitante: 1,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 81 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 18,1 (medio); tiros por partido 10,9 (bajo); xG por partido 1,15 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto); xG que concede 1,61 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,7 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 71 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,2 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,2/19,4, empatando 9,2/13,4, perdiendo 15,0/14,1\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,4, encajados +0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 18,1 (medio); tiros por partido 18,1 (muy alto); xG por partido 2,11 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 11,2 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta) 86 % (muy alto); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 7,2 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 16,3/11,6, empatando 16,8/10,2, perdiendo 20,4/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,3, encajados −4,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Madrid presiona arriba: el 86 % de sus faltas las hace en campo rival. Y el Dépor acierta el 81 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n- [Balón parado] El Madrid debería forzar más córners de lo normal. Se le esperan unos 6 córners, y la media de los equipos que juegan fuera es 4,3. Saca 7,2 por partido y el Dépor concede 5,9. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Deportivo ~40 %; tiros esperados Deportivo 11,1 · Real Madrid 18,5.\n- Marca primero el Dépor (23 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 75 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 30 % menos de peligro. El Madrid aprieta cuando pierde y genera un 14 % más de peligro.\n- Marca primero el Madrid (74 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 62 % de los casos.\n- Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 62 % · ≥3: 38 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 % | xg_local: 1,18\n- Real Madrid: tiros_cabeza_visitante: media 2,1 · ≥1: 84 % · ≥2: 58 % · ≥3: 35 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 83 % · ≥2: 55 % · ≥3: 30 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 32 % | tiros_visitante: media 18,5 · ≥16: 65 % · ≥18: 52 % · ≥20: 40 % | xg_visitante: 1,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1167,9 +1195,40 @@
      "fuente": "https://as.com/futbol/primera/sin-refuerzos-desde-la-enfermeria-en-el-depor-f202612-n/",
      "motivo": "Recaída de su lesión en el bíceps femoral; descartado para lo que queda de diciembre",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Deportivo",
+     "jugador": "José María Giménez",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://as.com/futbol/primera/el-lamento-de-gimenez-quinta-amarilla-y-baja-ante-el-real-madrid-f202612-n/",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
     }
    ],
-   "Real Madrid": []
+   "Real Madrid": [
+    {
+     "equipo": "Real Madrid",
+     "jugador": "Raúl Asencio",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.marca.com/futbol/real-madrid/2026/12/11/periostitis-tibial-retrasa-cuentas-asencio-regreso.html",
+     "motivo": "Fractura de tibia; una periostitis retrasa su vuelta a enero",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Real Madrid",
+     "jugador": "Rodrygo",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261211/1004261801/rodrygo-cerca-volver.html",
+     "motivo": "Recuperación de la rotura del cruzado y el menisco; no tendrá minutos hasta enero",
+     "hasta": "2026-12-31"
+    }
+   ]
   },
   "prensa": {
    "Deportivo": [],

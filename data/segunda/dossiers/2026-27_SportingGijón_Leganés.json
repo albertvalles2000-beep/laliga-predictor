@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.5861470096505201,
-   0.2302962349445518,
-   0.183556755404928
+   0.5902196116930635,
+   0.2284191398704803,
+   0.18136124843645615
   ],
-  "mas_2_5": 0.5131990272824697,
-  "ambos_marcan": 0.5205348619844593,
+  "mas_2_5": 0.5176411384191548,
+  "ambos_marcan": 0.5222655669540432,
   "corners_esperados": [
    5.621968036469403,
    3.936152628108359
@@ -1040,10 +1040,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
+  "- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
   "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 13% · ≥6: 5%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%",
+  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%",
   "- tiros_visitante: media 11.9 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 32%",
   "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 47% · ≥7: 32% · ≥8: 19%",
@@ -1194,7 +1194,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 12,0 (bajo)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Leganés\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~49 %; tiros esperados Sporting Gijón 16,4 · Leganés 10,7.\n- Marca primero el Sporting (65 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Leganés (30 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 61 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 35 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %\n- Leganés: corners_visitante: media 4,0 · ≥1: 96 % · ≥2: 86 % · ≥3: 71 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 58 % · ≥12: 39 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 12,0 (bajo)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Leganés\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~49 %; tiros esperados Sporting Gijón 16,4 · Leganés 10,7.\n- Marca primero el Sporting (65 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Leganés (29 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 61 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 35 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %\n- Leganés: corners_visitante: media 4,0 · ≥1: 96 % · ≥2: 86 % · ≥3: 71 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 58 % · ≥12: 39 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1210,7 +1210,18 @@
      "hasta": "2026-12-31"
     }
    ],
-   "Leganés": []
+   "Leganés": [
+    {
+     "equipo": "Leganés",
+     "jugador": "Rubén Peña",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.cdleganes.com/rp-luis-carrion-previa-leganes-ceuta-j18",
+     "motivo": "Lesión en el cuádriceps",
+     "hasta": "2026-12-20"
+    }
+   ]
   },
   "prensa": {
    "Sporting Gijón": [],

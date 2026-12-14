@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.381463526750832,
-   0.28428492450113146,
-   0.3342515487480365
+   0.38474474297131567,
+   0.2833271479290037,
+   0.3319281090996805
   ],
-  "mas_2_5": 0.4124016852801811,
-  "ambos_marcan": 0.49493934344939333,
+  "mas_2_5": 0.41555097163929566,
+  "ambos_marcan": 0.4972732037350556,
   "corners_esperados": [
    5.009254903706723,
    4.525679307036209
@@ -908,7 +908,7 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
   "- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
@@ -924,7 +924,7 @@
   "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
   "- faltas_total: media 27.1 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%",
   "- posesion_local: media 50.4 · ≥40: 92% · ≥45: 78% · ≥50: 55% · ≥55: 29% · ≥60: 12% · ≥65: 3%",
-  "- ambos_marcan: 49%",
+  "- ambos_marcan: 50%",
   "- resultado: 1 38% · X 28% · 2 33%"
  ],
  "sanciones": {
@@ -1051,6 +1051,16 @@
      "fuente": "https://www.marca.com/futbol/mallorca/2026/12/11/cuatro-partidos-sancion-soumahoro-agresion-bomba-falta-respeto-companeros-escudo.html",
      "motivo": "Sancionado cuatro partidos por una roja directa",
      "hasta": "2027-01-16"
+    },
+    {
+     "equipo": "Mallorca",
+     "jugador": "Miguel Calatayud",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/12/13/2768921/directo-real-mallorca-burgos-cf.html",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
     }
    ]
   },

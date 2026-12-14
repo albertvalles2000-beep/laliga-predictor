@@ -3,7 +3,7 @@
 
 ## Modelo y mercado
 - 1X2 final: 42% / 24% / 33% · solo modelo (sin cuotas): 37% / 23% / 40%
-- +2,5: 58% · ambos marcan: 62%
+- +2,5: 57% · ambos marcan: 62%
 - Córners esperados [5.142646595911413, 5.312803773933645] · tarjetas [3.518863292144924, 3.28555887958376] · faltas totales 29.01585153713414 · tiros [14.0780074256156, 13.095591686828788]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -39,7 +39,7 @@
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
 - Arranque: posesión esperada de Real Sociedad B ~43 %; tiros esperados Real Sociedad B 14,6 · Córdoba 13,7.
-- Marca primero el Sanse (50 %): Tendría mucho ganado (el Sanse gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 38 % de los casos. El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.
+- Marca primero el Sanse (50 %): Tendría mucho ganado (el Sanse gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 37 % de los casos. El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.
 - Marca primero el Córdoba (45 %): Ni así está hecho: el Sanse empata o remonta casi la mitad de las veces (48 %). Por delante, el Córdoba suele echarse atrás y genera un 29 % menos de peligro. El Sanse aprieta cuando pierde y genera un 28 % más de peligro.
 - Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 55 % de los casos.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Real Sociedad B: ninguna
-- Bajas registradas de Córdoba: ninguna
+- Bajas registradas de Córdoba: Adilson Mendes (https://cordopolis.eldiario.es/deportes/ccf/cadiz-cf-cordoba-cf-posibles-alineaciones-altas-bajas_1_13702387.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Real Sociedad B · sancionados: ninguno · apercibidos: Daniel Díaz (4 am.), Tomás Carbonell (4 am.), Alex Lebarbier (4 am.), Ibai Aguirre (4 am.)
@@ -72,9 +72,9 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.6 · ≥1: 79% · ≥2: 46% · ≥3: 21% · ≥4: 7% · ≥5: 2% · ≥6: 1%
-- goles_visitante: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%
-- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%
+- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 14.1 · ≥10: 86% · ≥12: 71% · ≥14: 53% · ≥16: 35% · ≥18: 21% · ≥20: 11%
 - tiros_visitante: media 13.1 · ≥9: 86% · ≥11: 71% · ≥13: 53% · ≥15: 35% · ≥17: 21% · ≥19: 11%
 - tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%

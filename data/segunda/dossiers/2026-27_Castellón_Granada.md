@@ -53,7 +53,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Castellón: ninguna
-- Bajas registradas de Granada: ninguna
+- Bajas registradas de Granada: Gerard Gumbau (https://www.ideal.es/granadacf/gumbau-quinta-amarilla-faltara-castellon-20261213224511-nt.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Castellón · sancionados: Iñigo Córdoba (ciclo de amarillas (5.ª), titular 90% de los últimos 10) · apercibidos: Matías Orozco (4 am.)

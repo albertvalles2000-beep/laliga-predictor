@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 42% / 29% / 30% · solo modelo (sin cuotas): 41% / 29% / 31%
-- +2,5: 39% · ambos marcan: 48%
+- 1X2 final: 42% / 29% / 29% · solo modelo (sin cuotas): 41% / 29% / 31%
+- +2,5: 38% · ambos marcan: 47%
 - Córners esperados [5.343284966925123, 4.4797665115889735] · tarjetas [2.4745268822503124, 2.7135873878558474] · faltas totales 27.499134989530766 · tiros [14.070844888346015, 10.589341661643832]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -46,8 +46,8 @@
 ### Guion
 - Arranque: posesión esperada de Valencia ~47 %; tiros esperados Valencia 13,7 · Espanyol 11,0.
 - Marca primero el Valencia (52 %): Tendría mucho ganado (el Valencia gana 7 de cada 10 veces), pero el Espanyol empata o remonta en el 32 % de los casos. Por delante, el Valencia suele echarse atrás y genera un 30 % menos de peligro. El Espanyol aprieta cuando pierde y genera un 21 % más de peligro.
-- Marca primero el Espanyol (38 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Valencia empata o remonta en el 45 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 26 % menos de peligro. El Valencia aprieta cuando pierde y genera un 23 % más de peligro.
-- Sin goles (10 %): El primer gol puede tardar. En un 28 % de los casos no llega hasta la segunda parte.
+- Marca primero el Espanyol (38 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Valencia empata o remonta en el 44 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 26 % menos de peligro. El Valencia aprieta cuando pierde y genera un 23 % más de peligro.
+- Sin goles (10 %): El primer gol puede tardar. En un 29 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Espanyol en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
 - Valencia: tiros_cabeza_local: media 2,3 · ≥1: 86 % · ≥2: 63 % · ≥3: 40 % | tiros_balon_parado_local: media 1,8 · ≥1: 80 % · ≥2: 51 % · ≥3: 27 % | tiros_contraataque_local: media 0,6 · ≥1: 45 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 32 % | tiros_local: media 13,7 · ≥11: 72 % · ≥13: 56 % · ≥15: 40 % | xg_local: 1,43
@@ -60,8 +60,8 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Valencia: Aliou Dieng (https://www.mundodeportivo.com/futbol/valencia/20261207/1004260369/valencia-confirma-lesion-dieng-contratiempo-mercado.html)
-- Bajas registradas de Espanyol: Omar El Hilali (https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta), Gabriel Moscardo (https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html), Cala (https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html)
+- Bajas registradas de Valencia: Aliou Dieng (https://www.mundodeportivo.com/futbol/valencia/20261207/1004260369/valencia-confirma-lesion-dieng-contratiempo-mercado.html), Hugo Duro (https://www.futbolfantasy.com/laliga/noticias/157326-hugo-duro-ve-la-roja-directa-y-se-perdera-el-partido-ante-el-espanyol)
+- Bajas registradas de Espanyol: Omar El Hilali (https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta), Gabriel Moscardo (https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html), Cala (https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html), Kike García (https://www.mundodeportivo.com/futbol/laliga/20261214/1004262690/espanyol-celta-ambicion-necesidad.html)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Valencia · sancionados: Hugo Duro (roja (al menos 1 partido), titular 40% de los últimos 10) · apercibidos: Pablo Maffeo (4 am.), Pepelu (4 am.)
@@ -80,10 +80,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_visitante: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
-- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_total: media 2.3 · ≥1: 90% · ≥2: 66% · ≥3: 39% · ≥4: 19% · ≥5: 8% · ≥6: 3%
+- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
 - tiros_local: media 14.1 · ≥10: 85% · ≥12: 70% · ≥14: 52% · ≥16: 35% · ≥18: 21% · ≥20: 12%
 - tiros_visitante: media 10.6 · ≥8: 78% · ≥9: 68% · ≥10: 58% · ≥11: 48% · ≥12: 38% · ≥13: 29%
 - tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 80% · ≥4: 63% · ≥5: 44% · ≥6: 27% · ≥7: 16%
@@ -96,8 +96,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 5.2 · ≥3: 89% · ≥4: 76% · ≥5: 59% · ≥6: 42% · ≥7: 27% · ≥8: 15%
 - faltas_total: media 27.5 · ≥23: 81% · ≥25: 69% · ≥27: 55% · ≥29: 42% · ≥31: 29% · ≥33: 19%
 - posesion_local: media 49.0 · ≥39: 90% · ≥44: 75% · ≥49: 53% · ≥54: 29% · ≥59: 13% · ≥64: 4%
-- ambos_marcan: 48%
-- resultado: 1 42% · X 29% · 2 30%
+- ambos_marcan: 47%
+- resultado: 1 42% · X 29% · 2 29%
 
 ## Cara a cara
 - 2023-05-28 Valencia 2-2 Espanyol | 2024-12-18 Espanyol 1-1 Valencia | 2025-04-22 Valencia 1-1 Espanyol | 2025-09-23 Espanyol 2-2 Valencia | 2026-01-24 Valencia 3-2 Espanyol | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)

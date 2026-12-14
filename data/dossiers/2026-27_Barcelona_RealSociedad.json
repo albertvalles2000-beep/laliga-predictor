@@ -16,12 +16,12 @@
  },
  "modelo": {
   "1X2": [
-   0.7851537254588833,
-   0.11143990914701173,
-   0.10340636539410493
+   0.7672677656193879,
+   0.11880738903260221,
+   0.1139248453480096
   ],
-  "mas_2_5": 0.7676556499116945,
-  "ambos_marcan": 0.6120864033727224,
+  "mas_2_5": 0.7523025212986847,
+  "ambos_marcan": 0.612770509778934,
   "corners_esperados": [
    9.067543493049513,
    3.519401743098642
@@ -1036,10 +1036,10 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
-  "- goles_visitante: media 1.0 · ≥1: 62% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 20%",
-  "- goles_1a_parte: media 1.7 · ≥1: 83% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
+  "- goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
   "- tiros_local: media 21.8 · ≥17: 81% · ≥19: 70% · ≥21: 56% · ≥23: 43% · ≥25: 31% · ≥27: 21%",
   "- tiros_visitante: media 8.9 · ≥6: 84% · ≥7: 74% · ≥8: 63% · ≥9: 51% · ≥10: 40% · ≥11: 30%",
   "- tiros_puerta_local: media 8.2 · ≥6: 81% · ≥7: 70% · ≥8: 57% · ≥9: 44% · ≥10: 32% · ≥11: 22%",
@@ -1053,7 +1053,7 @@
   "- faltas_total: media 23.1 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%",
   "- posesion_local: media 62.6 · ≥52: 91% · ≥57: 77% · ≥62: 55% · ≥67: 32% · ≥72: 14% · ≥77: 5%",
   "- ambos_marcan: 61%",
-  "- resultado: 1 79% · X 11% · 2 10%"
+  "- resultado: 1 77% · X 12% · 2 11%"
  ],
  "sanciones": {
   "Barcelona": {
@@ -1180,7 +1180,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)\n### Guion\n- Arranque: posesión esperada de Barcelona ~63 %; tiros esperados Barcelona 21,6 · Real Sociedad 9,0.\n- Marca primero el Barça (76 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 82 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 69 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,3 · ≥6: 75 % · ≥8: 54 % · ≥10: 34 % | tiros_local: media 21,6 · ≥19: 64 % · ≥21: 53 % · ≥23: 42 % | xg_local: 2,89\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 9,0 · ≥7: 73 % · ≥9: 52 % · ≥11: 32 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)\n### Guion\n- Arranque: posesión esperada de Barcelona ~63 %; tiros esperados Barcelona 21,6 · Real Sociedad 9,0.\n- Marca primero el Barça (75 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (24 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 68 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,3 · ≥6: 75 % · ≥8: 54 % · ≥10: 34 % | tiros_local: media 21,6 · ≥19: 64 % · ≥21: 53 % · ≥23: 42 % | xg_local: 2,89\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 9,0 · ≥7: 73 % · ≥9: 52 % · ≥11: 32 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1213,6 +1213,26 @@
      "desde": "2026-12-07",
      "fuente": "https://www.marca.com/futbol/barcelona/2026/12/05/lista-barca-vs-celta-vuelven-fermin-bisiwu-lamine-christensen-bajas.html",
      "motivo": "Lesión muscular; no se le espera hasta 2027",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Frenkie de Jong",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
+     "motivo": "Lesión en el gemelo",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Barcelona",
+     "jugador": "Roony Bardghji",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261211/1004261847/flick-da-ultima-hora-sobre-lesionados-apunta-dos-regresos-cercanos.html",
+     "motivo": "Rotura del ligamento cruzado",
      "hasta": "2026-12-31"
     }
    ],

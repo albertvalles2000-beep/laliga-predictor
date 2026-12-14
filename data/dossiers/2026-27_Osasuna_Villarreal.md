@@ -2,8 +2,8 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 24% / 26% / 50% · solo modelo (sin cuotas): 24% / 26% / 50%
-- +2,5: 53% · ambos marcan: 58%
+- 1X2 final: 25% / 27% / 48% · solo modelo (sin cuotas): 24% / 26% / 50%
+- +2,5: 51% · ambos marcan: 57%
 - Córners esperados [4.630566027209941, 5.538078941160139] · tarjetas [2.473815988503906, 2.343886710659582] · faltas totales 26.27192919643904 · tiros [11.759992861564701, 14.24191060023389]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
@@ -45,8 +45,8 @@
 - [Ataque organizado] El Villarreal tendrá el balón (57 % de media), pero le cuesta pisar el área: solo el 61 % de sus tiros salen de dentro. Contra un rival que se repliega como Osasuna, le costará sacar ocasiones claras. (fuerza 0,71)
 ### Guion
 - Arranque: posesión esperada de Osasuna ~40 %; tiros esperados Osasuna 12,2 · Villarreal 14,1.
-- Marca primero Osasuna (37 %): Ni así está hecho: el Villarreal empata o remonta casi la mitad de las veces (52 %). Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Villarreal aprieta cuando pierde y genera un 17 % más de peligro.
-- Marca primero el Villarreal (57 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero Osasuna empata o remonta en el 28 % de los casos. Osasuna aprieta cuando pierde y genera un 13 % más de peligro.
+- Marca primero Osasuna (38 %): Ni así está hecho: el Villarreal empata o remonta casi la mitad de las veces (50 %). Por delante, Osasuna suele echarse atrás y genera un 23 % menos de peligro. El Villarreal aprieta cuando pierde y genera un 17 % más de peligro.
+- Marca primero el Villarreal (56 %): Tendría mucho ganado (el Villarreal gana 7 de cada 10 veces), pero Osasuna empata o remonta en el 28 % de los casos. Osasuna aprieta cuando pierde y genera un 13 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros del Villarreal desde fuera del área.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
@@ -61,7 +61,7 @@
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
 - Bajas registradas de Osasuna: ninguna
-- Bajas registradas de Villarreal: ninguna
+- Bajas registradas de Villarreal: Tajon Buchanan (https://www.comuniate.com/noticias/39681/inigo-perez-confirma-un-mes-de-baja-para-buchanan-recupera-a-foyth-y-akhomach-y-descarta-a-renato-veiga)
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Osasuna · sancionados: ninguno · apercibidos: Valentin Rosier (4 am.), Enrique Barja (4 am.)
@@ -77,10 +77,10 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%
-- goles_total: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
+- goles_local: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.7 · ≥1: 81% · ≥2: 49% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
 - tiros_local: media 11.8 · ≥9: 79% · ≥10: 70% · ≥11: 60% · ≥12: 50% · ≥13: 40% · ≥14: 31%
 - tiros_visitante: media 14.2 · ≥10: 84% · ≥12: 70% · ≥14: 53% · ≥16: 37% · ≥18: 23% · ≥20: 14%
 - tiros_puerta_local: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 31% · ≥6: 17%
@@ -93,8 +93,8 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%
 - faltas_total: media 26.3 · ≥22: 80% · ≥24: 68% · ≥26: 54% · ≥28: 40% · ≥30: 27% · ≥32: 17%
 - posesion_local: media 38.6 · ≥28: 91% · ≥33: 77% · ≥38: 55% · ≥43: 32% · ≥48: 14% · ≥53: 5%
-- ambos_marcan: 58%
-- resultado: 1 24% · X 26% · 2 50%
+- ambos_marcan: 57%
+- resultado: 1 25% · X 27% · 2 48%
 
 ## Cara a cara
 - 2024-05-25 Osasuna 1-1 Villarreal | 2024-11-24 Osasuna 2-2 Villarreal | 2025-05-03 Villarreal 4-2 Osasuna | 2025-09-20 Villarreal 2-1 Osasuna | 2026-01-31 Osasuna 2-2 Villarreal | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
