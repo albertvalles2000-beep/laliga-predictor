@@ -1080,7 +1080,248 @@ def datos_del_dia(matches: pd.DataFrame) -> list[dict]:
         t = max(cero, key=cero.get)
         if top[0] >= 3 and (len(top) < 2 or top[0] > top[1]) and t not in usados:
             out.append({"t": t, "k": _pl(int(top[0]), "portería a cero", "porterías a cero"), "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."})
-    return out[:6]
+    # 14/12/2026: «El dato» cambia cada día; la página elige los del día de una lista larga
+    try:
+        vistos = {(d["t"], d["k"]) for d in out}
+        por = {}
+        for d in out:
+            por[d["t"]] = por.get(d["t"], 0) + 1
+        for d in _datos_extra(p, eqs, liga, st):
+            if (d["t"], d["k"]) in vistos or d["txt"] in {x["txt"] for x in out} or por.get(d["t"], 0) >= 4:
+                continue
+            out.append(d)
+            por[d["t"]] = por.get(d["t"], 0) + 1
+    except Exception as ex:
+        print(f"[aviso] datos de más: {ex}")
+    return out[:20]
+
+
+def _unico(vals: dict, alto: bool = True):
+    """(equipo, valor) del primero si nadie le iguala; si no, None."""
+    if not vals:
+        return None
+    orden = sorted(vals.items(), key=lambda kv: (-kv[1] if alto else kv[1]))
+    if len(orden) > 1 and orden[1][1] == orden[0][1]:
+        return None
+    return orden[0]
+
+
+def _datos_extra(p: pd.DataFrame, eqs, liga: str, st: dict) -> list[dict]:
+    """Más datos de la temporada para que «El dato» cambie cada día. Cada uno sale solo si es seguro: el primero no
+    empata con nadie y la cifra está para todos los partidos."""
+    out = []
+
+    def mete(t, k, txt):
+        out.append({"t": t, "k": k, "txt": txt})
+
+    def prueba(f):
+        try:
+            f()
+        except Exception as ex:      # noqa: BLE001
+            print(f"[aviso] dato de más ({f.__name__}): {ex}")
+
+    filas = []
+    for r in p.itertuples():
+        filas.append((r.home, True, int(r.fthg), int(r.ftag), r))
+        filas.append((r.away, False, int(r.ftag), int(r.fthg), r))
+    pj = {t: st[t]["pj"] for t in st}
+    if min(pj.values() or [0]) < 5:
+        return out
+
+    def casa_fuera():
+        for es_casa, txt in ((True, "en casa: nadie ha sumado tantos en su estadio."),
+                             (False, f"lejos de casa: el mejor visitante de {liga}.")):
+            v = {}
+            for t, c, a, b, _ in filas:
+                if c == es_casa:
+                    v[t] = v.get(t, 0) + _pts(a, b)
+            u = _unico(v)
+            if u and u[1] >= 6:
+                mete(u[0], _pl(u[1], "punto", "puntos"), txt)
+
+    def goles():
+        u = _unico({t: st[t]["gf"] for t in st})
+        if u:
+            mete(u[0], _pl(u[1], "gol", "goles"), f"marcados: el equipo más goleador de {liga}.")
+        u = _unico({t: st[t]["gc"] for t in st}, alto=False)
+        if u:
+            mete(u[0], _pl(u[1], "gol encajado", "goles encajados"), f"en {st[u[0]]['pj']} partidos: la defensa menos goleada de {liga}.")
+
+    def rachas():
+        res = {}
+        for t, c, a, b, r in filas:
+            res.setdefault(t, []).append((r.date, a, b))
+        gan, sin = {}, {}
+        for t, L in res.items():
+            L = [x[1:] for x in sorted(L, key=lambda x: x[0])]
+            n = 0
+            for a, b in reversed(L):
+                if a <= b:
+                    break
+                n += 1
+            gan[t] = n
+            n = 0
+            for a, b in reversed(L):
+                if a > b:
+                    break
+                n += 1
+            sin[t] = n
+        u = _unico(gan)
+        if u and u[1] >= 3:
+            mete(u[0], _pl(u[1], "victoria", "victorias"), f"seguidas: la mejor racha que hay ahora en {liga}.")
+        u = _unico(sin)
+        if u and u[1] >= 5:
+            mete(u[0], _pl(u[1], "partido", "partidos"), "sin ganar: todavía no conoce la victoria esta temporada." if u[1] == pj[u[0]]
+                 else f"seguidos sin ganar: la racha más larga que hay ahora en {liga}.")
+        forma = {t: sum(_pts(a, b) for _, a, b in sorted(L, key=lambda x: x[0])[-5:]) for t, L in res.items()}
+        u = _unico(forma)
+        if u and u[1] >= 10:
+            mete(u[0], f"{u[1]} de 15", f"puntos en los últimos cinco partidos: nadie llega tan en forma.")
+
+    def empates():
+        v = {}
+        for t, c, a, b, _ in filas:
+            v[t] = v.get(t, 0) + (a == b)
+        u = _unico(v)
+        if u and u[1] >= 5:
+            mete(u[0], _pl(int(u[1]), "empate", "empates"), "en lo que va de temporada: nadie ha empatado tantas veces.")
+
+    def goleada():
+        mejor = sorted(((a - b, a, t, r) for t, c, a, b, r in filas if a > b), key=lambda x: (-x[0], -x[1]))
+        if len(mejor) >= 2 and (mejor[0][0], mejor[0][1]) != (mejor[1][0], mejor[1][1]) and mejor[0][0] >= 3:
+            d, a, t, r = mejor[0]
+            riv = r.away if t == r.home else r.home
+            j = pd.to_numeric(r.matchday, errors="coerce")
+            mete(t, f"{a}-{a - d}", f"ante {nombres.el(riv)}" + (f" en la jornada {int(j)}" if j == j else "")
+                 + ": la goleada más amplia de la temporada.")
+
+    def por_partido(col_f, col_c, nombre, txt_f, txt_c, dec=1, minimo=None):
+        """Media por partido con los partidos que tienen la cifra; solo si cada equipo la tiene en el 80 % de los suyos."""
+        f, c, n = {}, {}, {}
+        for t, es_casa, _, _, r in filas:
+            mi, su = (getattr(r, col_f), getattr(r, col_c)) if es_casa else (getattr(r, col_c), getattr(r, col_f))
+            if pd.isna(mi) or pd.isna(su):
+                continue
+            f[t] = f.get(t, 0) + float(mi); c[t] = c.get(t, 0) + float(su); n[t] = n.get(t, 0) + 1
+        if set(n) != set(pj) or any(n[t] < .8 * pj[t] for t in pj):
+            return
+        F = {t: round(f[t] / n[t], dec) for t in f}
+        C = {t: round(c[t] / n[t], dec) for t in c}
+        u = _unico(F)
+        if u and txt_f:
+            mete(u[0], f"{_coma(u[1], dec)}{nombre}", txt_f)
+        u = _unico(C, alto=False)
+        if u and txt_c:
+            mete(u[0], f"{_coma(u[1], dec)}{nombre}", txt_c)
+
+    def tiros():
+        por_partido("hs", "as_", " tiros", "por partido: nadie remata tanto.", "por partido le hacen sus rivales: nadie concede tan pocos.")
+
+    def corners():
+        por_partido("hc", "ac", " córneres", "a favor por partido: nadie bota tantos.", "")
+
+    def xg():
+        por_partido("hxg", "axg", "", "goles esperados por partido: nadie genera tantas ocasiones.",
+                    "goles esperados en contra por partido: nadie deja tan poco a sus rivales.", dec=2)
+
+    def posesion():
+        v, n = {}, {}
+        for t, es_casa, _, _, r in filas:
+            if pd.isna(r.hposs):
+                continue
+            v[t] = v.get(t, 0) + float(r.hposs if es_casa else 100 - r.hposs); n[t] = n.get(t, 0) + 1
+        if set(n) != set(pj) or any(n[t] < .8 * pj[t] for t in pj):
+            return
+        u = _unico({t: round(v[t] / n[t], 1) for t in v})
+        if u:
+            mete(u[0], f"{_coma(u[1])} %", "de posesión media: nadie tiene tanto el balón.")
+
+    def tarjetas():
+        if p.hy.isna().any() or p.ay.isna().any():
+            return
+        v = {}
+        for t, es_casa, _, _, r in filas:
+            v[t] = v.get(t, 0) + int(r.hy if es_casa else r.ay)
+        u = _unico(v)
+        if u:
+            mete(u[0], _pl(u[1], "amarilla", "amarillas"), f"en {pj[u[0]]} partidos: el equipo más amonestado de {liga}.")
+        u = _unico(v, alto=False)
+        if u:
+            mete(u[0], _pl(u[1], "amarilla", "amarillas"), f"en {pj[u[0]]} partidos: el equipo con menos tarjetas de {liga}.")
+
+    def plantilla():
+        ps = _ps(p)
+        if ps.empty or set(ps.team) != set(st):
+            return
+        jug = ps[ps.minutes.fillna(0) > 0]
+        marc = jug[jug.totalGoals.fillna(0) > 0].groupby("team").pid.nunique().to_dict()
+        u = _unico(marc)
+        if u and u[1] >= 8:
+            mete(u[0], _pl(int(u[1]), "goleador", "goleadores"), "distintos: nadie reparte tanto el gol.")
+        usados = jug.groupby("team").pid.nunique().to_dict()
+        u = _unico(usados, alto=False)
+        if u:
+            mete(u[0], _pl(int(u[1]), "jugador", "jugadores"), "ha usado en toda la temporada: nadie repite tanto el equipo.")
+        par = ps.groupby("team").saves.sum().to_dict()
+        if not ps.saves.isna().all():
+            u = _unico({t: int(v) for t, v in par.items()})
+            if u and u[1] >= 30:
+                mete(u[0], _pl(u[1], "parada", "paradas"), "de sus porteros: nadie ha tenido que parar tanto.")
+
+    def finales():
+        G = _goles(p)
+        if len(G) < len(p):
+            return
+        v = {t: 0 for t in st}
+        for r in p.itertuples():
+            g = G[r.match_id]
+            for lado, mi in zip(g["lados"], g["min"]):
+                if float(mi) >= 80:
+                    v[r.home if lado == "home" else r.away] += 1
+        u = _unico(v)
+        if u and u[1] >= 4:
+            mete(u[0], _pl(u[1], "gol", "goles"), "a partir del minuto 80: nadie marca tanto en el tramo final.")
+
+    def descanso():
+        if p.hthg.isna().any() or p.htag.isna().any():
+            return
+        v, seg = {}, {}
+        for t, es_casa, a, b, r in filas:
+            ha, hb = (int(r.hthg), int(r.htag)) if es_casa else (int(r.htag), int(r.hthg))
+            v[t] = v.get(t, 0) + _pts(ha, hb)
+            seg[t] = seg.get(t, 0) + (a - ha)
+        u = _unico(v)
+        if u:
+            mete(u[0], _pl(u[1], "punto", "puntos"), "si los partidos acabaran en el descanso: sería el líder.")
+        u = _unico(seg)
+        if u and u[1] >= 10:
+            mete(u[0], _pl(u[1], "gol", "goles"), "en las segundas partes: nadie marca tanto después del descanso.")
+
+    def rachas_gol():
+        res = {}
+        for t, c, a, b, r in filas:
+            res.setdefault(t, []).append((r.date, a, b))
+        marca, cero = {}, {}
+        for t, L in res.items():
+            L = [x[1:] for x in sorted(L, key=lambda x: x[0])]
+            marca[t] = next((i for i, (a, _) in enumerate(reversed(L)) if a == 0), len(L))
+            cero[t] = next((i for i, (_, b) in enumerate(reversed(L)) if b > 0), len(L))
+        u = _unico(marca)
+        if u and u[1] >= 6:
+            mete(u[0], _pl(u[1], "partido", "partidos"), f"seguidos marcando: la racha más larga que hay ahora en {liga}.")
+        u = _unico(cero)
+        if u and u[1] >= 3:
+            mete(u[0], _pl(u[1], "partido", "partidos"), "seguidos sin encajar: nadie lleva tanto con la portería a cero.")
+
+    def diferencia():
+        u = _unico({t: st[t]["gf"] - st[t]["gc"] for t in st})
+        if u and u[1] > 0:
+            mete(u[0], f"+{u[1]}", f"de diferencia de goles: la mejor de {liga}.")
+
+    for f in (casa_fuera, goles, rachas, empates, goleada, tiros, corners, xg, posesion, tarjetas, plantilla, finales,
+              descanso, rachas_gol, diferencia):
+        prueba(f)
+    return out
 
 
 # ----------------------------------------------------------------------------- estilos y scripts

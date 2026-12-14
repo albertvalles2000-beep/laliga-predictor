@@ -719,14 +719,15 @@ def build() -> str:
     # ---------- el dato del día (47A, 10/12/2026): una tarjeta que cambia sola, con su escudo; las rayas y las flechas dejan elegir ----------
     dd_l1, dd_l2 = [("1", d) for d in (P1.get("datos") or [])], [("2", d) for d in (P2.get("datos") or [])]
     dd_xs = [x for par in zip(dd_l1, dd_l2) for x in par] + dd_l1[len(dd_l2):] + dd_l2[len(dd_l1):]
-    dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:8]
+    # 14/12/2026: «El dato» cambia cada día. Van todos (hasta 20 por liga) y la página se queda con los ocho del día
+    dd_xs = [(lg, d) for lg, d in dd_xs if d.get("t") and d.get("k") and d.get("txt")][:40]
     dato = ""
     if dd_xs:
         sl_ = "".join(f"<div class='dd-s{' on' if i == 0 else ''}' aria-hidden='{'false' if i == 0 else 'true'}'>{img(d['t'], 64, lg)}<div class='dd-t'>"
                       f"<span class='dd-lg' style='--c:{'#f0b23e' if lg == '1' else '#3fc1c9'}'>{LG[lg][0]}</span><b>{e(d['k'])}</b>"
                       f"<p><strong>{e(_nc(d['t'], lg))}</strong> · {e(d['txt'])}</p></div></div>" for i, (lg, d) in enumerate(dd_xs))
         rayas = "".join(f"<button type='button' aria-label='Dato {i + 1}' aria-pressed='{'true' if i == 0 else 'false'}' data-i='{i}'></button>"
-                        for i in range(len(dd_xs)))
+                        for i in range(min(8, len(dd_xs))))
         flechas = ("<span class='dd-fl'><button type='button' class='dd-f' data-d='-1' aria-label='Dato anterior'>‹</button>"
                    "<button type='button' class='dd-f' data-d='1' aria-label='Dato siguiente'>›</button></span>")   # 10/12/2026: «una flechita para ir pasando»
         dato = (f"<section class='dd' aria-label='El dato' aria-live='polite'><h2 class='dd-h'>El dato</h2><div class='dd-v'>{sl_}</div>"
@@ -830,7 +831,14 @@ PT_JS = """
 // el dato del día: cambia cada seis segundos mientras se ve y nadie lo toca; las rayas eligen uno
 (() => {
   const box = document.querySelector(".dd"); if (!box) return;
-  const sl = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-ry button")];
+  // los ocho del día (14/12/2026): cada día toca el tramo siguiente de la lista, así que en unos días salen todos
+  const todos = [...box.querySelectorAll(".dd-s")], ry = [...box.querySelectorAll(".dd-ry button")];
+  const hoy = new Date(), dia = Math.floor(Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 864e5);
+  const N = Math.min(ry.length || 1, todos.length), ini = (dia * N) % todos.length;
+  const sl = Array.from({length: N}, (_, i) => todos[(ini + i) % todos.length]);
+  todos.forEach(x => { if (!sl.includes(x)) x.remove(); x.classList.remove("on"); x.setAttribute("aria-hidden", "true"); });
+  sl.forEach(x => x.parentNode.appendChild(x));
+  sl[0].classList.add("on"); sl[0].setAttribute("aria-hidden", "false");
   if (sl.length < 2) return;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let k = 0, tm = 0, visto = false, encima = false;
