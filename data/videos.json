@@ -658,5 +658,25 @@
   "away": "Tenerife",
   "hg": 2,
   "ag": 1
+ },
+ {
+  "id": "dDQkhQlK_Ug",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 2 - 2 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T23:00:38+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Valencia",
+  "hg": 2,
+  "ag": 2
+ },
+ {
+  "id": "3IX-3s6ZbK4",
+  "liga": 1,
+  "title": "REAL MADRID 5 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-13T23:00:04+00:00",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "hg": 5,
+  "ag": 0
  }
 ]
