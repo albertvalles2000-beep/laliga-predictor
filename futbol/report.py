@@ -1656,6 +1656,28 @@ CSS += """
 .bjt li b { font-weight: 600; } .bjt li b .pl { font: inherit; } .bjt li span { font-size: 12.5px; color: var(--muted); } .bjt-0 { margin: 0; font-size: 13px; color: var(--muted); }
 .bj-a { display: grid; gap: 12px; }
 .bj-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; }
+/* bajas en tarjetas (14/12/2026): icono de lo que tiene, motivo debajo y la vuelta prevista en etiqueta ámbar */
+.bjt h5 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--navy); font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .03em; color: var(--navy); }
+.bjt h5 .bjn { margin-left: auto; font: 400 24px/1 var(--titular, var(--display)); font-style: normal; color: #c98a12; }
+.bjt ul { gap: 8px; }
+.bjt li.bjc { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 9px 10px; background: #f4f6f9; border-radius: 6px; font-size: 14px;
+  animation: bjIn .4s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+.bjt li.bjc::before { content: none; }
+.bjt li.bjc .bjc-t { display: grid; gap: 2px; min-width: 0; }
+.bjt li.bjc b { font: 700 14.5px var(--display); color: var(--navy); }
+.bjt li.bjc .bjc-t > span { font-size: 12.5px; line-height: 1.35; color: #4f5b67; text-align: left; hyphens: none; }
+.bji { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e3e8ee; position: relative; }
+.bjc.ls .bji { background: #fde4e4; } .bjc.ls .bji::before, .bjc.ls .bji::after { content: ""; position: absolute; background: #d1293d; border-radius: 1px; }
+.bjc.ls .bji::before { width: 14px; height: 4px; } .bjc.ls .bji::after { width: 4px; height: 14px; }
+.bjc.rj .bji { background: #fde4e4; } .bjc.rj .bji::before { content: ""; width: 10px; height: 14px; border-radius: 2px; background: #d1293d; transform: rotate(8deg); box-shadow: 0 1px 2px rgba(18,38,58,.3); }
+.bjc.rj.am .bji::before { background: #f5c518; }
+.bjc.ot .bji::before { content: ""; width: 12px; height: 3px; border-radius: 2px; background: #5b6b7b; }
+.bjv { font-style: normal; text-align: center; background: #fdecc8; color: var(--navy); border-radius: 4px; padding: 3px 7px 4px; font: 700 12px/1.15 var(--display); box-shadow: inset 0 -2px 0 #e0a030; white-space: nowrap; }
+.bjv small { display: block; font: 600 9.5px var(--display); text-transform: uppercase; letter-spacing: .05em; color: #6b4a08; }
+.st-pl-d .bjt li.bjc { padding-left: 10px; } .st-pl-d .bjt li.bjc span { text-align: left; }
+@media (max-width: 760px) { .bjt li.bjc { grid-template-columns: 28px minmax(0, 1fr); } .bjt li.bjc .bjv { grid-column: 2; justify-self: start; } }
+@keyframes bjIn { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .bjt li.bjc { animation: none; } }
 .cl-tabs { display: inline-flex; border: 1px solid var(--navy); margin-bottom: 10px; max-width: 100%; }
 .cl-tabs button { border: 0; background: var(--surface); color: var(--navy); padding: 7px 12px; font: 700 12.5px var(--display); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
 .cl-tabs button + button { border-left: 1px solid var(--line); } .cl-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
@@ -4454,8 +4476,24 @@ def bajas_equipos(bj: list, equipos: list, vacio: bool = True) -> str:
                 L.append(b)
         if not L and not vacio:
             continue
-        body = "".join(f"<li><b>{jl(b['jugador'], t)}</b><span>{e(baja_texto(b))}</span></li>" for b in L)
-        out += f"<div class='bjt'><h5>{crests.img(t, 18)}{e(t)}</h5>{f'<ul>{body}</ul>' if body else '<p class=bjt-0>Sin bajas confirmadas</p>'}</div>"
+        body = ""
+        for i, b in enumerate(L):     # 14/12/2026 («lo de bajas es muy cutre»): una tarjeta por jugador con el icono de lo que
+            mo, vu = baja_motivo(b), baja_vuelta(b)   # tiene, el motivo debajo y la vuelta prevista en etiqueta ámbar
+            if vu:
+                mo = _re_plazo.sub("", mo).strip() or mo
+            low = mo.lower()
+            tipo = ("rj am" if "amarilla" in low else "rj" if re.search(r"sanci|roja", low) else
+                    "ls" if re.search(r"lesi|rotura|esguince|molesti|operad|rodilla|muscul|fractura|tobillo|isquio|gemelo|recaída|sobrecarga|pubalgia|ligamento|menisco|cruzado|fibrilar|golpe", low)
+                    else "ot")
+            vt = ""
+            if vu:
+                k, _, v = vu.partition(": ")
+                vt = f"<em class='bjv'><small>{e(k) if v else 'Vuelta'}</small>{e(v or vu)}</em>"
+            body += (f"<li class='bjc {tipo}' style='--i:{i}'><i class='bji' aria-hidden='true'></i>"
+                     f"<span class='bjc-t'><b>{jl(b['jugador'], t)}</b><span>{e(mo)}</span></span>{vt}</li>")
+        n = f"<em class='bjn'>{len(L)}</em>" if L else ""
+        out += (f"<div class='bjt'><h5>{crests.img(t, 22)}<span>{e(nombres.corto(t))}</span>{n}</h5>"
+                f"{f'<ul>{body}</ul>' if body else '<p class=bjt-0>Sin bajas confirmadas</p>'}</div>")
     return out
 
 
