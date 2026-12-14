@@ -24,7 +24,9 @@ nuevo que solo ve el paquete. Errores reales que esto tiene que cazar: Guevara d
    reglas se escribieron mirando esos mismos errores, así que la cifra real será menor. No sustituye al revisor.
    Una sanción calculada no es una fuente: el 5/12/2026 una previa revisada dio por sancionado a Lachhab (quinta
    amarilla según el recuento) y estuvo en el banquillo. Se confirma en la prensa o la lista y se registra con
-   `bajas add … --fuente`; sin fuente, no se escribe.
+   `bajas add … --fuente`; sin fuente, no se escribe. Una fuente oficial (RFEF, LaLiga, el club) vale sola; si solo es
+   prensa, tienen que ser tres medios distintos (regla del 14/12/2026). Una baja apuntada con un solo periódico y sin
+   oficial se marca «para comprobar».
 2. Lanza un agente nuevo (herramienta Agent, `subagent_type: general-purpose`) con este encargo, sin añadir tu
    opinión ni lo que crees que está bien o mal:
    > Eres el revisor de hechos del Laboratorio LaLiga. Lee /home/user/laliga-predictor/.claude/skills/revisor-previa/SKILL.md

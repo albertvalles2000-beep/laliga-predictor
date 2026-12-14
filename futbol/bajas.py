@@ -65,7 +65,7 @@ def sigue(b: dict, fecha) -> bool:
 
 
 def add(team: str, player: str, pos: str, importance: str, fuente: str | None = None, motivo: str | None = None,
-        hasta: str | None = None) -> dict:
+        hasta: str | None = None, fuentes: list[str] | None = None) -> dict:
     pos, importance = pos.upper(), importance.lower().replace("ó", "o")
     if (pos, importance) not in IMPACT:
         raise ValueError("posición: POR/DEF/MED/DEL; importancia: clave/titular/rotacion")
@@ -73,6 +73,8 @@ def add(team: str, player: str, pos: str, importance: str, fuente: str | None = 
             "desde": pd.Timestamp.today().strftime("%Y-%m-%d")}
     if fuente:
         item["fuente"] = fuente
+    if fuentes and len([f for f in fuentes if f]) > 1:     # las que la confirman (14/12/2026: tres medios si no hay oficial)
+        item["fuentes"] = [f for f in fuentes if f]
     if motivo:      # qué tiene, en pocas palabras («Lesión muscular en el muslo», «Fractura de tibia y peroné»): se enseña en el panel
         item["motivo"] = motivo.strip().rstrip(".")
     if hasta:       # fecha de vuelta que da la fuente: la baja no caduca antes

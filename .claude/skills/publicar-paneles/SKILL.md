@@ -27,7 +27,7 @@ description: Compilar, comprobar y publicar los paneles del Laboratorio (Primera
 | Probabilidades incoherentes | **No se publica** ese panel; se describe el caso en el resumen. |
 
 Aviso «Bajas sin fuente»: no impide publicar. Se busca la noticia que la confirma y se registra con su enlace
-(`bajas add … --fuente`), o se quita la baja; mientras siga abierto, va en «Lo que no he podido comprobar».
+(`bajas add … --fuente`; una oficial basta, de prensa hacen falta tres medios distintos), o se quita la baja; mientras siga abierto, va en «Lo que no he podido comprobar».
 
 Se repite `comprobar` hasta que no quede ningún error que dependa de nosotros.
 

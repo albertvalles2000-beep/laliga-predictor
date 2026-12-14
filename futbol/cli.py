@@ -185,6 +185,12 @@ def cmd_prepartido(args):
     print(f"Datos listos en {time.time() - t0:.0f}s")
     from . import apifootball
     if not getattr(args, "offline", False):
+        try:            # el árbitro de la designación oficial del CTA (RFEF), que vale sola (14/12/2026)
+            from . import designaciones
+            for x in designaciones.actualizar():
+                print(f"Árbitro oficial: {x['partido']} → {x['arbitro']}")
+        except Exception as e:  # noqa: BLE001  (si la RFEF no responde, el prepartido sigue igual)
+            print(f"Designaciones de la RFEF no disponibles ({e.__class__.__name__}); se sigue sin ellas.")
         apifootball.actualizar(partido=args.partido, horas=args.horas)
     res = engine.predict_upcoming(days_ahead=10, lo=args.cuota_min, hi=args.cuota_max,
                                   lineup_hours=6.0 if args.partido else args.horas)
@@ -275,7 +281,14 @@ def cmd_mercados(args):
 
 def cmd_bajas(args):
     if args.accion == "add":
-        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=args.fuente, motivo=args.motivo, hasta=args.hasta)
+        from . import fuentes as _fu
+        fs = args.fuente or []
+        ok, por = _fu.validar(fs)
+        if not ok:      # 14/12/2026: una oficial vale sola; de prensa, tres medios distintos (si no, es «duda» y no se apunta)
+            print(f"No se apunta la baja de {args.jugador}: {por}. Mientras tanto es duda.")
+            return
+        b = bajas.add(args.equipo, args.jugador, args.pos, args.importancia, fuente=_fu.principal(fs), motivo=args.motivo,
+                      hasta=args.hasta, fuentes=fs)
         if not b.get("motivo"):
             print("[aviso] Sin --motivo: en el panel saldrá «Baja confirmada». Apunta qué tiene («Lesión en la rodilla», «Sancionado»…).")
         print(f"Añadida: {b['jugador']} ({b['equipo']}, {b['pos']}, {b['importancia']}, {b.get('motivo') or 'sin motivo'}, fuente: {b.get('fuente') or 'ninguna'}"
@@ -299,6 +312,16 @@ def cmd_bajas(args):
         print("Bajas eliminadas.")
 
 
+def cmd_designaciones(args):
+    """Árbitros de los partidos pendientes, de las designaciones oficiales del CTA (RFEF): valen solos."""
+    from . import designaciones
+    h = designaciones.actualizar(verbose=True)
+    for x in h:
+        print(f"  {x['partido']}: {x['arbitro']} (RFEF: {x['rfef']}) · {x['fuente']}")
+    print(f"{len(h)} árbitro(s) apuntado(s) de la designación oficial." if h else
+          "Sin designaciones nuevas para partidos pendientes (el CTA las publica la víspera).")
+
+
 def cmd_arbitro(args):
     """Registra el árbitro designado de un partido pendiente (búsqueda por equipo)."""
     from .context import bdfutbol_season  # noqa: F401  (los nombres siguen el formato de BDFutbol)
@@ -309,6 +332,11 @@ def cmd_arbitro(args):
         print("No encuentro un partido pendiente de ese equipo.")
         return
     r = cand.iloc[0]
+    from . import fuentes as _fu
+    ok, por = _fu.validar(args.fuente or [])
+    if not ok:          # 14/12/2026: la designación oficial (RFEF) vale sola; de prensa, tres medios distintos
+        print(f"No se apunta el árbitro de {r.home} - {r.away}: {por}.")
+        return
     bajas.set_referee(r.match_id, args.arbitro)
     known = m[m.referee == args.arbitro]
     print(f"Árbitro de {r.home} - {r.away}: {args.arbitro} "
@@ -1160,11 +1188,16 @@ def main(argv=None):
     s = sub.add_parser("bajas"); s.add_argument("accion", choices=["add", "list", "hasta", "clear"])
     s.add_argument("equipo", nargs="?"); s.add_argument("jugador", nargs="?")
     s.add_argument("pos", nargs="?", default="DEL"); s.add_argument("importancia", nargs="?", default="titular")
-    s.add_argument("--fuente", help="enlace o fuente que confirma la baja (parte médico, lista del club, rueda de prensa)")
+    s.add_argument("--fuente", action="append", help="enlace que confirma la baja; se repite por cada fuente. Una oficial (RFEF, LaLiga, el "
+                   "club) basta; si es prensa, hacen falta tres medios distintos")
     s.add_argument("--motivo", help="qué tiene, en pocas palabras, tal como lo dice la fuente («Lesión muscular en el muslo»); se enseña en el panel")
     s.add_argument("--hasta", metavar="AAAA-MM-DD", help="fecha de vuelta que da la fuente: la baja sigue hasta ese día aunque el equipo juegue")
     s.set_defaults(f=cmd_bajas)
-    s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro"); s.set_defaults(f=cmd_arbitro)
+    s = sub.add_parser("designaciones", help="apunta los árbitros de las designaciones oficiales del CTA (RFEF)")
+    s.set_defaults(f=cmd_designaciones)
+    s = sub.add_parser("arbitro"); s.add_argument("equipo"); s.add_argument("arbitro")
+    s.add_argument("--fuente", action="append", help="designación oficial (rfef.es) o, si no la hay, tres medios distintos (se repite)")
+    s.set_defaults(f=cmd_arbitro)
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)

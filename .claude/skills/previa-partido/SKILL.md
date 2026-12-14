@@ -36,6 +36,9 @@ intervenido de una fractura facial» y salió en el 67'). Reglas:
    está claro, no se escribe.
 4. Cada baja que vaya en la previa se registra antes con su fuente, copiando el enlace tal cual de la noticia (nunca
    uno escrito de memoria): `python -m futbol [--liga 2] bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace> --motivo "<qué tiene>"`.
+   **Regla de fuentes** (14/12/2026, pedida por el usuario): una fuente **oficial** vale sola (acta o designación de la RFEF, LaLiga, la web o las redes oficiales del club, el parte médico); si solo hay **prensa**, hacen falta **tres medios distintos** que lo digan, cada uno con su `--fuente` (el mismo periódico dos veces cuenta una). `bajas add` y `arbitro` no apuntan nada que no la cumpla (`futbol/fuentes.py`); mientras tanto el jugador es «duda».
+   Dónde mirar, por este orden: las actas del Comité de Competición (`python -m futbol tarjetas`, salen los miércoles),
+   la web del club, la prensa local del equipo (`prensa`, que ya la lee) y la nacional.
    Si la fuente da fecha o plazo de vuelta («hasta 2027», «toda la temporada», «de cuatro a seis semanas» desde una fecha
    clara), se añade `--hasta AAAA-MM-DD` con el último día que seguro sigue fuera (el plazo corto, contado desde la fecha de
    la noticia); sin fecha de vuelta, la baja caduca cuando juega su equipo (10/12/2026).

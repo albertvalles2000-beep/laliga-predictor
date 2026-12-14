@@ -40,6 +40,10 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   goleadores y barras), no en listas de texto.
 - Las bajas se enseñan por equipo, con una viñeta por jugador y debajo lo que tiene («Lesión en la rodilla», «Sancionado
   por roja»). Al registrar una baja se apunta siempre el motivo (`bajas add … --fuente … --motivo …`) y, si la fuente da fecha o plazo de vuelta, la fecha (`--hasta AAAA-MM-DD`, o `bajas hasta <equipo> <jugador> <fecha>` para una ya apuntada): con ella la baja no caduca cuando juega el equipo y el panel enseña «Vuelta prevista» (10/12/2026).
+- Fuentes (14/12/2026): una fuente **oficial vale sola** (acta o designación de la RFEF, LaLiga, el club); una noticia
+  de **prensa** solo se da por buena si la dan **tres medios distintos**. Vale para bajas, sanciones y árbitro
+  (`futbol/fuentes.py`; `bajas add` y `arbitro` lo comprueban). El árbitro sale solo de las designaciones del CTA
+  (`designaciones`, también dentro del prepartido).
 - Fotos de estadios (8 y 9/12/2026): cada página enseña, si puede, una foto distinta del mismo estadio, pero manda que
   se vea bien: interiores con césped y grada, encuadradas en su punto de interés y con color vivo («enfoque comercial y
   atractivo», pedido el 9/12 tras «no me molan las fotos… no pones bien los encuadres»). Qué foto va en cada sitio y
