@@ -1,0 +1,258 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Valencia suele vivir sin el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 41-42 % (muy bajo; media liga 49 %)"
+    },
+    {
+      "texto": "Tendrá algo más de pelota de lo habitual (cerca del 47 % del balón)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Valencia ~47 % frente a su 41-42 % habitual"
+    },
+    {
+      "texto": "Un Espanyol que presiona arriba; el partido se llenará de faltas e interrupciones",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Se apoya en el dossier: 75 % de faltas en campo rival, faltas totales esperadas 27,5"
+    },
+    {
+      "texto": "El Valencia remata poco pero con buenas ocasiones, a la contra y con pases al hueco; el Espanyol vive de los centros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 9,5 tiros (muy bajo), 0,14 xG/tiro (muy alto), tiros al contraataque 0,9 (muy alto), ocasiones tras pase filtrado 7 % (muy alto); Espanyol, ocasiones tras centro 24 % (alto)"
+    },
+    {
+      "texto": "Se esperan pocos goles, y el que marque primero se echará atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles totales 2,3 de media; guion: los dos se echan atrás por delante (-30 % y -26 % de peligro)"
+    },
+    {
+      "texto": "El Valencia ha perdido uno de sus cinco partidos de Liga más recientes, el 0-3 contra el Madrid",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 0-3 Real Madrid P; 21/11 G, 29/11 E, 06/12 G, 13/12 E"
+    },
+    {
+      "texto": "El domingo sacó un 2-2 en el Metropolitano",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 (domingo) Atlético 2-2 Valencia"
+    },
+    {
+      "texto": "Aguirre habla de un equipo que va despacio, pero hacia arriba",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "FútbolFantasy 13/12 (rueda de prensa tras el Atlético): «el equipo va despacio, pero va en ascenso»; EFE/Infobae 13/12: «Vamos despacio, pero en ascenso»"
+    },
+    {
+      "texto": "El miércoles 16 juega la Copa en Barcelona, ante el Sant Andreu, así que llegará con poco descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): mié 16/12 21:00 Copa Sant Andreu - Valencia; dossier: 2,8 días de descanso"
+    },
+    {
+      "texto": "No estará Hugo Duro, sancionado por la roja directa del Metropolitano",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada (FútbolFantasy 13/12: «se perderá el partido ante el Espanyol»); Marca 13/12: expulsado con roja directa"
+    },
+    {
+      "texto": "Ni Dieng, con una lesión muscular en el isquiotibial",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca/AS/MD 07/12: parte del club, lesión muscular en los isquiotibiales, baja hasta enero"
+    },
+    {
+      "texto": "Foulquier es duda",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "FútbolFantasy 12/12: entra en la lista para el Metropolitano y estuvo convocado sin jugar el 13/12; su ficha de FútbolFantasy le da «Disponible para competir» (12/12 «Foulquier está ahora recuperado»); jugó 83' en Getafe el 06/12",
+      "correccion": "Quitar a Foulquier de las dudas"
+    },
+    {
+      "texto": "Van Oevelen es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "MD 10/12 y Marca 11/12: torsión en la rodilla y pendiente de pruebas; pero FútbolFantasy 12/12: viaja convocado al Metropolitano y fue suplente sin jugar el 13/12. No hay nada posterior del club ni de Aguirre que lo dé por duda para el sábado (FútbolFantasy lo marca incluso como baja para la jornada 17, sin noticia nueva)",
+      "correccion": "Quitarlo (es el tercer portero) o esperar a la lista del Valencia"
+    },
+    {
+      "texto": "Jesús Vázquez es duda y apunta a este partido para reaparecer",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 11/12: sigue recuperándose, completó parte del trabajo con el grupo y su objetivo es reaparecer ante el Espanyol en Mestalla; FútbolFantasy 12/12: no convocado para el Metropolitano por lesión (aductor). Ojo: la ficha de FútbolFantasy lo marca «baja confirmada para la jornada 17» sin noticia nueva; conviene mirar la lista"
+    },
+    {
+      "texto": "Maffeo y Pepelu están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibidos Pablo Maffeo (4) y Pepelu (4)"
+    },
+    {
+      "texto": "El Espanyol juega hoy, lunes 14, en casa contra el Celta",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): lun 14/12 21:00 Espanyol - Celta"
+    },
+    {
+      "texto": "Llega con cinco jornadas de Liga sin perder, con dos victorias y tres empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 30/10 G, 07/11 E, 20/11 G, 30/11 E, 04/12 E; MD 14/12: «cinco partidos sin perder»"
+    },
+    {
+      "texto": "No tiene Copa entre semana",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: eliminado por el Sestao (3-4) el 27/10; próximos partidos solo de Liga"
+    },
+    {
+      "texto": "Cala y Moscardo se pierden la temporada por sendas roturas del cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 05/12 (comunicado del club: Moscardo, cruzado anterior, se pierde lo que resta de temporada); MD 06/12 (Calatrava y Moscardo, rotura del cruzado, adiós a la temporada)"
+    },
+    {
+      "texto": "Kike García sigue lesionado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; MD 14/12: Sarabia no podrá contar con los lesionados de larga duración Kike García, Calatrava y Moscardo. FútbolFantasy 12/12: entrena con el grupo pero sin el alta médica (rotura del tendón proximal del bíceps femoral)"
+    },
+    {
+      "texto": "Urko González es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Fuentes divididas: MD 14/12 dice que está por ver si entra en la lista del Celta tras sus molestias; FútbolFantasy 12/12: «Urko pasa de duda a disponible», vuelve al grupo; El 1900 12/12: Sarabia, «para los dos últimos partidos le vamos a tener» y se le espera como novedad en la lista. Nada del club o del entrenador lo da por duda para el sábado",
+      "correccion": "Mirar la lista del Espanyol-Celta de esta noche: si está convocado, quitar la frase; si no, decir que no está claro que llegue tras sus molestias"
+    },
+    {
+      "texto": "El Hilali cumple hoy su partido de sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: acta RFEF jornada 15, El Hilali, 1 partido por expulsión directa; baja registrada (FútbolFantasy: se pierde el partido contra el Celta)"
+    },
+    {
+      "texto": "Edu Expósito llega a la cita con el Celta a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: apercibido Edu Expósito (4)"
+    },
+    {
+      "texto": "Los dos tienen el descenso todavía cerca",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Valencia 15.º y Espanyol 14.º con 17 pts; 18.º Getafe 13 (4 puntos)"
+    },
+    {
+      "texto": "Los dos conceden muchos remates de cabeza, 2,5 por partido el Valencia y 2,4 el Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,5 (alto) y 2,4 (alto)"
+    },
+    {
+      "texto": "El Espanyol saca el 24 % de sus ocasiones de un centro y se le esperan unos dos cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 24 %; tiros_cabeza_visitante media 2,0"
+    },
+    {
+      "texto": "El Espanyol hace el 75 % de sus faltas en campo rival y el Valencia acierta solo el 79 % de sus pases, uno de los porcentajes más bajos de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 75 %; precisión de pase del Valencia 79 % (bajo); cruce: «de los porcentajes más bajos de la liga»"
+    },
+    {
+      "texto": "Un equipo que crea poco cuando ataca en estático",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Valencia: xG 1,10 (bajo), tiros 9,5 (muy bajo)"
+    },
+    {
+      "texto": "Remata 9,5 veces por partido y tiene una de las mejores medias de Primera en calidad de ocasión: 0,14 goles esperados por tiro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 9,5 (muy bajo); xG por tiro 0,14 (muy alto)"
+    },
+    {
+      "texto": "Sale muy rápido tras robar y busca el pase al hueco más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,9 (muy alto); ocasiones tras pase filtrado 7 % (muy alto)"
+    },
+    {
+      "texto": "Unos 14 remates del Valencia por 11 del Espanyol",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 13,7 y 11,0 tiros esperados"
+    },
+    {
+      "texto": "Partido abierto, con el Valencia como ligero favorito y mucho sitio para el empate; entre los dos, algo más de dos goles de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 42/29/29; goles totales media 2,3"
+    },
+    {
+      "texto": "Si se adelanta el Valencia gana siete de cada diez veces; si lo hace el Espanyol, seis de cada diez; los dos tienden a encerrarse por delante",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 7 de cada 10 y 6 de cada 10; ambos se echan atrás por delante"
+    },
+    {
+      "texto": "En tres de cada diez casos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 29 %. (Nota: la tabla de probabilidades da un 37 % de primera parte sin goles; el texto sigue al guion)"
+    },
+    {
+      "texto": "En directo, la señal son las faltas del Espanyol en campo rival",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Guion del dossier: «Qué vigilar: faltas del Espanyol en campo rival»"
+    },
+    {
+      "texto": "Cuatro de los cinco duelos de Liga más recientes entre los dos acabaron en empate",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara (Liga): 2-2 (05/2023), 1-1 (12/2024), 1-1 (04/2025), 2-2 (09/2025), 3-2 (01/2026)"
+    },
+    {
+      "texto": "El Espanyol encaja más de ocho goles menos de los que darían sus ocasiones concedidas en sus 19 partidos con datos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG en sus 19 partidos con narración, encajados −8,3"
+    },
+    {
+      "texto": "El Valencia juega la Copa tres días antes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mié 16/12 21:00 y sáb 19/12 16:15 (2,8 días)"
+    },
+    {
+      "texto": "Sin Hugo Duro pierde a su revulsivo habitual desde el banquillo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: titular en el 40 % de los últimos 10; Marca 13/12: entró en el 65' y Aguirre habla de «su rol de suplente»"
+    },
+    {
+      "texto": "Lo que deje hoy el Espanyol-Celta puede cambiar la lista visitante",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-7 (cabezazos, balón parado, goles, faltas, tarjetas)",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas cuadran con el dossier (86, 82, 80, 78 %; ≤3 goles 81 %; ≥23 faltas 81 %; ≥4 tarjetas 76 %)"
+    }
+  ],
+  "resumen": "41 afirmaciones comprobadas: hay que corregir tres de bajas: Foulquier no es duda (fue convocado ante el Atlético y está disponible), y Van Oevelen y Urko González como dudas no tienen fuente que lo sostenga para el sábado (mirar las listas); el resto cuadra con los hechos, el dossier y la prensa.",
+  "match_id": "2026-27_Valencia_Espanyol",
+  "clase": "previa",
+  "huella": "7b7d07822d6743d07e0ce5ff45ec1ed345bcef3ced6ad2813a7faa213168df8f",
+  "hecha": "2026-12-14T10:03:52.443472+00:00"
+}

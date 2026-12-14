@@ -1,0 +1,235 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La pelota estará repartida (posesión muy pareja)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Sevilla ~49 %; posesion_local media 49,8"
+    },
+    {
+      "texto": "El Racing concede casi 19 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 18,6 (momentos) / 19,3 (estilo)"
+    },
+    {
+      "texto": "El Sevilla, poco amigo de tocar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión 44 % (bajo), precisión 77 % (muy bajo), juego directo 16 % (alto)"
+    },
+    {
+      "texto": "Una de las defensas que más cabezazos permiten; concede 3,6 remates de cabeza por partido, de las cifras más altas de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 3,6 (muy alto)"
+    },
+    {
+      "texto": "El Racing presiona arriba y sale rápido con Zabiri",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: 75 % de faltas en campo rival; tiros al contraataque 0,9 (muy alto)"
+    },
+    {
+      "texto": "El Sevilla suma cinco partidos de Liga sin perder, tres de ellos empates, el más reciente un 0-0 en Elche",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Alavés 0-0, Betis 1-1, R. Sociedad 4-2, Málaga 6-1, Elche 0-0; antes, derrota en Getafe"
+    },
+    {
+      "texto": "García Plaza no rotó en Elche",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 12/12 «El Sevilla baja dos marchas»: repitió el mismo once que goleó al Málaga; ESPN, mismos titulares"
+    },
+    {
+      "texto": "El equipo jugó sin chispa en Elche",
+      "tipo": "opinion",
+      "estado": "ok",
+      "fuente": "Marca 12/12: «acusó la falta de chispa»; García Plaza: «se ha notado falta de chispa»"
+    },
+    {
+      "texto": "El martes 15 visita al Cartagena en la Copa, donde piensa dar minutos a varios canteranos",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mar 15/12 FC Cartagena - Sevilla (Copa); Marca 13/12 «García Plaza recluta a la cantera»"
+    },
+    {
+      "texto": "No está Miguel Sierra, que no volverá hasta enero tras su lesión en el hombro",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (Marca 09/12: no se espera que juegue hasta enero); Marca 13/12: no disponible; luxación acromioclavicular del hombro derecho operada en octubre (elgoldigital, comuniate)"
+    },
+    {
+      "texto": "Carmona y Alfon se pierden la temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 11/12, lista ante el Elche: lesiones de larga duración, se pierden lo que resta de temporada"
+    },
+    {
+      "texto": "Agoumé y Fofana, con molestias desde Elche, son duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Ninguna fuente posterior al partido de Elche habla de molestias de Agoumé o Fofana ni los da como duda. Los dos jugaron los 90 minutos en Elche (ESPN; Marca 12/12 destaca a Agoumé con 6 entradas). Las molestias de Agoumé eran de antes (Marca 09/12: jugó con molestias ante el Málaga) y Fofana se entrenó en el gimnasio por gestión de cargas, no por molestias. Marca 13/12 solo dice que «algunos» juegan con molestias, sin nombres",
+      "correccion": "Quitar la frase, o limitarse a lo que hay: el equipo llega cargado de minutos; no darlos como duda sin parte, lista o palabras del entrenador"
+    },
+    {
+      "texto": "Marcão es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Marca 13/12: «Miguel Sierra y Marcao siguen sumando entrenamientos con el grupo, pero no están disponibles»; MD 11/12: fuera de la lista ante el Elche, sin ritmo físico. No hay fuente que lo dé como duda para el sábado ni está registrado como baja",
+      "correccion": "Registrar la baja con la fuente de Marca 13/12 y decir que sigue sin estar disponible, o quitar la mención"
+    },
+    {
+      "texto": "Suazo, Juan Iglesias y Agoumé están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos con 4 (también Isaac Romero); la cuarta de Suazo, en Elche, coincide con Marca 12/12"
+    },
+    {
+      "texto": "El Racing ha ganado tres de sus cinco partidos de Liga más recientes y viene de empatar 1-1 en La Cartuja",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga 2-1 G, R. Sociedad 3-2 G, Levante 3-1 G, Deportivo 1-2 P, Betis 1-1 E"
+    },
+    {
+      "texto": "Marcó Zabiri, que ya lleva 13 goles en Liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Narración ESPN 12/12 (gol de Zabiri al 30'); AS 12/12 «su diana número 13»; ESPN, 13 goles en 16 partidos de Liga"
+    },
+    {
+      "texto": "No juega entre semana y tendrá casi siete días para preparar el viaje",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos del Racing: nada antes del 19/12; dossier: 6,7 días de descanso"
+    },
+    {
+      "texto": "Se ha quedado sin laterales derechos de oficio, porque Pablo Ramón y Mantilla están lesionados; Ramón está de baja hasta 2027",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 09/12 «Pablo Ramón, otra baja en el Racing hasta 2027»: se suma a la lesión larga de Mantilla y se queda sin defensas por el perfil derecho"
+    },
+    {
+      "texto": "En La Cartuja jugó ahí (lateral derecho) Jorge Salinas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "ESPN, Betis-Racing 12/12: Jorge Salinas titular de lateral derecho (RB), 90 minutos"
+    },
+    {
+      "texto": "José Alberto decidirá cada semana según el rival",
+      "tipo": "declaracion",
+      "estado": "sin_fuente",
+      "fuente": "Ni Marca 13/12 ni MD 13/12 (declaraciones tras el Betis) ni Marca 09/12 recogen que lo vaya a decidir cada semana según el rival; Marca 09/12 solo dice que deberá buscar soluciones (Hugo Pérez, Manu Hernando o Pedro Felipe, Sáez Maza)",
+      "correccion": "Quitar la atribución o decir que no tiene lateral derecho de oficio y deberá buscar soluciones (Marca 09/12)"
+    },
+    {
+      "texto": "Tampoco están Pablo García, Andrés Martín ni Maguette Gueye",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 09/12: también son baja Mantilla, Maguette, Andrés Martín y Pablo García"
+    },
+    {
+      "texto": "Iñigo Vicente y Zabiri están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos con 4 (contrastado con actas RFEF hasta la jornada 15; sin amarillas en la 16)"
+    },
+    {
+      "texto": "Al Sevilla, que remata desde dentro del área dos de cada tres veces, se le esperan unos tres cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 67 %; tiros_cabeza_local media 2,9"
+    },
+    {
+      "texto": "El Racing concede 2,8 remates a balón parado por partido; el Sevilla saca de ahí 0,28 goles esperados por partido, una cifra alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado que concede 2,8 (muy alto); xG a balón parado 0,28 (alto)"
+    },
+    {
+      "texto": "El Racing hace el 75 % de sus faltas en campo rival y el Sevilla acierta solo el 77 % de sus pases, de los más bajos de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces"
+    },
+    {
+      "texto": "Las contras del Racing: 0,9 remates por partido, de los que más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,9 (muy alto)"
+    },
+    {
+      "texto": "Unos 19 remates del Sevilla por 11 del Racing",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros esperados 19,1 / 10,6"
+    },
+    {
+      "texto": "El Sevilla es claro favorito y lo más probable es que marque primero; cuando se adelanta, gana ocho de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 61 %; marca primero el Sevilla 67 %; gana 8 de cada 10 cuando se adelanta"
+    },
+    {
+      "texto": "Si se adelanta el Racing, se echará atrás y el Sevilla apretará; dos de cada tres veces el Sevilla saca al menos el empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 66 %; Racing genera un 21 % menos de peligro por delante, Sevilla un 16 % más perdiendo"
+    },
+    {
+      "texto": "El primer gol llega antes del 30' en seis de cada diez casos; se esperan unos tres goles y medio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 61 %; goles_total media 3,5"
+    },
+    {
+      "texto": "Si García Plaza necesita a sus titulares en Cartagena llegarán cargados; ya en Elche se les vio justos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Hipótesis; apoyo en Marca 12/12 y 13/12 (cansancio, falta de chispa)"
+    },
+    {
+      "texto": "Si Agoumé y Fofana no se recuperan, pierde a dos titulares del centro del campo",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Se apoya en la duda de Agoumé y Fofana, que no tiene fuente (ver arriba); son titulares habituales según el once probable",
+      "correccion": "Quitarla junto con la frase de la duda, salvo que una fuente confirme molestias"
+    },
+    {
+      "texto": "El Sevilla marca casi seis goles más de los esperados en sus 19 partidos con datos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: marcados +5,8 en 19 partidos con narración"
+    },
+    {
+      "texto": "El Racing ha marcado en sus cinco partidos de Liga más recientes",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 2, 3, 3, 1 y 1 goles"
+    },
+    {
+      "texto": "Zabiri remata más de tres veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,4 tiros/90"
+    },
+    {
+      "texto": "El Sevilla concede bastantes remates a la contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 0,6 (alto)"
+    },
+    {
+      "texto": "Tesis 1-6 (cabeza ≥1, balón parado ≥1, posesión ≥44 %, tiros ≥15, córners ≥5, goles ≥2)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas iguales a las del modelo (91, 85, 78, 79, 75, 86 %)"
+    }
+  ],
+  "resumen": "36 afirmaciones comprobadas: 4 sin fuente que hay que corregir (Agoumé y Fofana «con molestias desde Elche» y duda —jugaron los 90' en Elche y no hay parte posterior—, la frase que depende de ello, Marcão «duda» —Marca 13/12 lo da como no disponible— y «José Alberto decidirá cada semana según el rival», sin declaración que lo recoja); el resto, ok u opinión.",
+  "match_id": "2026-27_Sevilla_Racing",
+  "clase": "previa",
+  "huella": "9ab47fcd3e7cb594e357be159f7ab55211f3e259a6a6b6e9476bceb75d4e55e0",
+  "hecha": "2026-12-14T10:00:29.253436+00:00"
+}

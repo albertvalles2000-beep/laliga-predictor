@@ -178,5 +178,15 @@
     "fuente": "https://www.ideal.es/granadacf/gumbau-quinta-amarilla-faltara-castellon-20261213224511-nt.html",
     "motivo": "Sancionado por acumulación de amarillas",
     "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Chris Ramos",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
+    "motivo": "Rotura del ligamento cruzado de la rodilla derecha",
+    "hasta": "2026-12-31"
   }
 ]

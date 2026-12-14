@@ -1,0 +1,238 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Duelo directo por la permanencia en el Coliseum; los dos llegan con 13 puntos y en plena pelea por no bajar",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Levante 17.º y Getafe 18.º, 13 pts en 16; dossier 'Qué se juegan': 0 puntos sobre el descenso"
+    },
+    {
+      "texto": "El Levante algo más dueño del balón y el Getafe fiel a su juego largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión Levante 45-47 % frente a 37 % del Getafe; juego directo Getafe 22 % (muy alto)"
+    },
+    {
+      "texto": "El Getafe buscará el área por arriba, con centros y pelota parada, y el Levante llegará sobre todo desde las bandas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en el dossier (24 % y 26 % de ocasiones tras centro)"
+    },
+    {
+      "texto": "Los dos conceden ocasiones de calidad, pero rematan mal, así que se esperan pocos goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: calidad de lo que concede 0,13 en ambos (muy alto / alto); xG por tiro 0,08 y 0,10 (muy bajo); +2,5 al 38 %"
+    },
+    {
+      "texto": "Con tan poco gol, quien marque primero tendrá mucho ganado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, guion: 'Tendría mucho ganado' en ambos casos"
+    },
+    {
+      "texto": "El Getafe lleva cinco partidos de Liga sin marcar y ha perdido cuatro de ellos",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-2 Villarreal, 0-3 Atlético, 0-0 Espanyol, 0-3 Valencia, 0-2 Real Sociedad"
+    },
+    {
+      "texto": "Su último gol en el campeonato fue el 1 de noviembre ante el Sevilla",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/11 Liga Getafe 3-1 Sevilla"
+    },
+    {
+      "texto": "Ha marcado ocho goles en 16 jornadas, todos en casa",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 8-26; resultados de liga en la base: fuera 0 goles en 8 partidos; AS 13/12: 'siguen sin ver puerta a domicilio'"
+    },
+    {
+      "texto": "En Anoeta se quedó con diez por la roja a Davinchi, que no estará ante el Levante",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "ESPN (sum_401882768): roja a Davinchi en el 88'; sanciones calculadas: Davinchi sancionado; baja registrada con fuente AS"
+    },
+    {
+      "texto": "El jueves 17 cierra la fase de la Conference en Ámsterdam ante el Ajax",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (ESPN): jue 17/12 21:00 Ajax - Getafe; es la jornada 6, la última de la fase liga (UEFA / foresportia)"
+    },
+    {
+      "texto": "Con opciones de seguir en Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Resultados de la Conference: 4 puntos tras cinco jornadas (derrotas con Lugano, Brighton e Iberia, empate y victoria 4-1 al Inter d'Escaldes); El Gol Digital 06/11: con 4 puntos tendría que ganar al Ajax para llegar a 7, sigue vivo"
+    },
+    {
+      "texto": "Tendrá muy poco tiempo para recuperarse antes del domingo",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 2,9 días de descanso, viene de Europa"
+    },
+    {
+      "texto": "Djené, que se quedó fuera de la última lista europea",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 10/12: 'El Getafe, con 16 jugadores del primer equipo en la lista ante el Inter', entre las ausencias, Djené"
+    },
+    {
+      "texto": "Djené es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Comuniate 06/12: lesión muscular en la pierna izquierda, sin plazo de vuelta; tampoco estuvo convocado en Anoeta el 13/12 (ESPN). Ninguna fuente (club, Bordalás, lista) dice que sea duda para el Levante, y no es baja registrada",
+      "correccion": "Quitar la frase o decir solo que arrastra una lesión muscular y no ha estado en las tres últimas convocatorias, sin calificarlo de duda; si se quiere contar como baja, registrarla con fuente"
+    },
+    {
+      "texto": "El Levante no gana en sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-0 Celta, 1-1 Elche, 1-3 Racing, 2-1 en Vallecas, 3-3 Alavés"
+    },
+    {
+      "texto": "El sábado 12 empató 3-3 con el Alavés después de encajar un penalti en el descuento",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 3-3; narración ESPN: penalti de Toni Martínez en el 90'+12'"
+    },
+    {
+      "texto": "Luís Castro admitió que la permanencia será muy dura",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Noticias del dossier 12/12: Luís Castro: 'Será muy duro quedarnos en Primera, hay que trabajar el triple'"
+    },
+    {
+      "texto": "Tendrá una semana entera para preparar el partido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Último partido 12/12, el siguiente 20/12, sin partidos entre medias; dossier: 8,2 días de descanso"
+    },
+    {
+      "texto": "No tiene a Manu Sánchez, operado de la rodilla y fuera toda la temporada",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: 'Manu Sánchez, operado de rodilla, se perderá lo que queda de temporada'; baja registrada (Marca 24/11)"
+    },
+    {
+      "texto": "El Getafe es de los equipos que más en largo juegan, con un 22 % de balones largos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: juego directo 22 % (muy alto)"
+    },
+    {
+      "texto": "Una de cada cuatro de sus ocasiones nace de un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 24 %"
+    },
+    {
+      "texto": "Remata 1,9 veces a balón parado por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado 1,9"
+    },
+    {
+      "texto": "Ante el Levante se le esperan más de dos remates de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local media 2,4"
+    },
+    {
+      "texto": "El Levante centra unas 20 veces por partido y el 26 % de sus ocasiones llega tras centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: centros 20,2 / 21,1; ocasiones tras centro 26 %"
+    },
+    {
+      "texto": "Iván Romero, que recibe 2,5 faltas cada 90 minutos, pondrá a prueba a Andrés García y Azón por ese costado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, duelos por banda: Levante por banda L, Iván Romero 2.5 rec frente a Andrés García e Ivan Azón; ambos en el once probable"
+    },
+    {
+      "texto": "Ratkov, con 0,51 goles cada 90 minutos, es el que más marca por minuto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Petar Ratkov 0,51 goles/90, el más alto de los listados"
+    },
+    {
+      "texto": "El Getafe saca solo 0,08 goles esperados por tiro y el 47 % de sus remates sale de fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG por tiro 0,08; tiros desde fuera 47 %"
+    },
+    {
+      "texto": "Ha marcado cuatro goles menos de lo que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados −4,0"
+    },
+    {
+      "texto": "El Levante concede 1,87 goles esperados por partido, una cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG que concede 1,87 (muy alto)"
+    },
+    {
+      "texto": "Getafe como ligero favorito por jugar en casa y el empate con mucho sitio",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 39 % / 37 % / 24 %"
+    },
+    {
+      "texto": "El primer gol puede tardar y no sería raro que llegara ya en la segunda parte",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, guion: en un 29 % de los casos no llega hasta la segunda parte"
+    },
+    {
+      "texto": "Si marca el Getafe, se echará atrás y apenas rematará, como suele hacer con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ganando 7,4 tiros/90 frente a 11,2 empatando; guion: 'suele echarse atrás'"
+    },
+    {
+      "texto": "Hay un 38 % de opciones de que se marquen tres goles o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 al 38 %"
+    },
+    {
+      "texto": "El Getafe comete más de 15 faltas por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas 15,4"
+    },
+    {
+      "texto": "Si Bordalás pone a sus titulares ante el Ajax",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: José Bordalás, Getafe"
+    },
+    {
+      "texto": "El Getafe ya ha jugado muchos partidos con uno menos esta temporada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Resultados de liga en la base: roja al Getafe en 7 de 16 partidos (Alavés, Celta, Rayo, Athletic, Atlético, Valencia, Real Sociedad); AS 13/12: 13 decisiones entre penaltis en contra y expulsiones"
+    },
+    {
+      "texto": "El Levante, que concede mucho, también puede regalarle un gol a un rival que apenas acierta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión, cabeza, balón parado, goles, faltas, tiros)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; los datos de apoyo coinciden con el dossier (posesión esperada ~42-44 %, tiros_cabeza ≥1 87 % y 81 %, balón parado ≥1 82 %, faltas ≥23 81 %, tiros visitante ≥10 77 %)"
+    }
+  ],
+  "resumen": "38 afirmaciones comprobadas: todo cuadra salvo que Djené «es duda», que no tiene fuente (lesión muscular del 6/12 sin plazo y fuera de las tres últimas listas, pero nadie lo da como duda para el Levante).",
+  "match_id": "2026-27_Getafe_Levante",
+  "clase": "previa",
+  "huella": "bf9ff5a36d6bb4b7f0f66386a8b8c2f9ba629f0c10b800ce84fc4a9887303f32",
+  "hecha": "2026-12-14T09:57:58.381407+00:00"
+}

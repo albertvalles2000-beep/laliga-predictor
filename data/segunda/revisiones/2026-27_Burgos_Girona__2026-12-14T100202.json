@@ -1,0 +1,305 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Duelo directo por el playoff en El Plantío",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Girona 4.º (31), Burgos 6.º (30); playoff 3.º-6.º"
+    },
+    {
+      "texto": "Con el balón repartido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión Burgos 46 %, Girona 49 %; guion ~49 % para el Burgos"
+    },
+    {
+      "texto": "Un Burgos que rematará bastante más",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Previsión del modelo (15,9 frente a 10,9 tiros esperados)"
+    },
+    {
+      "texto": "El Girona toca mejor",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 84 % Girona frente a 78 % Burgos"
+    },
+    {
+      "texto": "Vanat el delantero más fino del partido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Lejos de Montilivi rinde mucho menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Girona 20 puntos en casa y 11 fuera; Quique Álvarez (MD 13/12): «nos cuesta mantener el control, especialmente fuera de casa»"
+    },
+    {
+      "texto": "El Girona concede muchos tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 14,4 tiros (13,6 en los últimos, percentil alto)"
+    },
+    {
+      "texto": "La Copa del miércoles",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 16/12 19:00 Copa Girona - Alavés"
+    },
+    {
+      "texto": "Los dos se echan atrás con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: por delante el Burgos genera un 29 % menos de peligro y el Girona un 23 % menos"
+    },
+    {
+      "texto": "En El Plantío ha ganado siete de sus diez partidos de Liga y solo ha perdido uno, ante el Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos de la base: en casa G Córdoba, E Real Sociedad B, G Ceuta, G Eldense, P Granada (0-1, 12/10), G Sabadell, E Castellón, G Celta B, G Albacete, G Cádiz; 23 puntos en casa"
+    },
+    {
+      "texto": "Fuera es otro, con dos victorias en ocho salidas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos de la base: fuera G Las Palmas, G Andorra, E Oviedo, P Sporting, Almería, Leganés, Eibar, Mallorca (7 puntos)"
+    },
+    {
+      "texto": "El domingo perdió 0-1 en Son Moix",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 Liga fuera ante Mallorca 0-1 P (domingo)"
+    },
+    {
+      "texto": "Remató 16 veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: Mallorca-Burgos, tiros visitante 16"
+    },
+    {
+      "texto": "Jugó contra diez desde el 70'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS 13/12: «terminó con 10 tras la expulsión de Fuentes en el 70»; MD: 20 minutos finales en inferioridad"
+    },
+    {
+      "texto": "Tiene 30 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Burgos 6.º, 30 pts"
+    },
+    {
+      "texto": "David González es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "No hay baja registrada ni parte, lista o rueda de prensa. No juega en Liga desde el 18/10 (34 min ante el Sabadell); una web de fantasy sin fecha lo da como lesionado (rotura en el bíceps femoral), no como duda",
+      "correccion": "Quitarlo o confirmarlo con el club o Sergio Francisco y registrarlo con fuente (puede ser baja, no duda)"
+    },
+    {
+      "texto": "Grego Sierra es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "No hay baja registrada ni parte del club ni declaración del entrenador. No jugó en Son Moix (25 min ante el Cádiz el 07/12); solo una web de fantasy sin fecha habla de «molestias musculares»",
+      "correccion": "Quitarlo hasta tener parte del club, rueda de prensa o lista"
+    },
+    {
+      "texto": "Saúl del Cerro, que se retiró conmocionado tras una patada en la cara, también es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "MD 13/12: la chilena de Fuentes le impactó en el rostro (roja al 70'); jugó 76 minutos. Nada dice que saliera conmocionado ni que sea duda",
+      "correccion": "Quitar «conmocionado» y la duda; como mucho, que recibió el golpe en la cara que costó la roja a Fuentes"
+    },
+    {
+      "texto": "Sergio Francisco llega con dudas",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Depende de las tres dudas anteriores, ninguna con fuente",
+      "correccion": "Quitarlo con ellas"
+    },
+    {
+      "texto": "El Girona suma 31 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Girona 4.º, 31 pts"
+    },
+    {
+      "texto": "Viene de empatar 0-0 en Granada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 fuera ante Granada 0-0"
+    },
+    {
+      "texto": "Gazzaniga paró un penalti",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "MD 13/12: Alcaraz «mandó el lanzamiento fuera» y Gazzaniga ganó la batalla «sin necesidad de tocar el balón»; AS: «Alcaraz falló un penalti»",
+      "correccion": "Rubén Alcaraz falló (envió fuera) un penalti antes del descanso; Gazzaniga no lo paró"
+    },
+    {
+      "texto": "En casa ha ganado seis de sus diez partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos de la base: G Las Palmas, Albacete, Andorra, Celta B, Eibar, Valladolid; E Leganés, Mallorca; P Castellón, Almería"
+    },
+    {
+      "texto": "Fuera, tres de ocho, con dos empates y tres derrotas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Partidos de la base: G Sporting, Cádiz, Oviedo; E Tenerife, Granada; P Córdoba, Real Sociedad B, Eldense"
+    },
+    {
+      "texto": "Siguen fuera Van de Beek y Furtado, lesionados",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Marca 09/12: Van de Beek, 4-6 semanas (se pierde Burgos), Furtado de baja para el resto del curso"
+    },
+    {
+      "texto": "Bryan Gil reapareció en Granada tras dos meses de baja",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "MD 13/12: «recuperó a Bryan Gil después de dos meses de ausencia por lesión»; base: 18 min en Granada, antes 18/10"
+    },
+    {
+      "texto": "El miércoles 16 recibe al Alavés en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Wed 16/12 19:00 Copa Girona - Alavés"
+    },
+    {
+      "texto": "Quique Álvarez tendrá que repartir los minutos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Burgos tendrá la semana entera para preparar el partido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos: Burgos jugó el 13/12 y no tiene partido hasta el 19/12 (6 días de descanso)"
+    },
+    {
+      "texto": "El Burgos tira unas 14 veces por partido y el Girona concede otras tantas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Burgos 13,7 tiros por partido; Girona concede 13,6-14,4"
+    },
+    {
+      "texto": "Fores y Karrikaburu se acercan a los tres tiros cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 2,9 y 2,8 tiros/90"
+    },
+    {
+      "texto": "Fores y Karrikaburu son los que más marcan del equipo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base: Fores 5 goles, Karrikaburu 4 (empatado con Curro, 4)"
+    },
+    {
+      "texto": "Vanat es el que más marca de los dos equipos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base: Vanat 7 goles; Asprilla y Fores 5"
+    },
+    {
+      "texto": "Vanat marca un gol cada 170 minutos",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Base de jugadores: 7 goles en 948 minutos de Liga = un gol cada ~135 minutos. El 0,53 goles/90 del dossier (≈170 min) no es la cifra de la temporada",
+      "correccion": "«con siete goles, uno cada 135 minutos» o quitar la cifra de minutos"
+    },
+    {
+      "texto": "Con Asprilla y Unai Hernández por detrás",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable: Asprilla (RM) y Unai Hernández (CF-L)"
+    },
+    {
+      "texto": "El Girona necesita poco para hacer daño",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: eficacia 0,42 frente a 0,25 del Burgos"
+    },
+    {
+      "texto": "El Burgos saca cinco córners por partido y el Girona, poco más de cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 5,0 y 4,2 (temporada 4,7 y 4,1)"
+    },
+    {
+      "texto": "En casa ante el Sabadell y el Celta B llegó a diez córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de partidos: Burgos-Sabadell 10 córners locales; Burgos-Celta B 10"
+    },
+    {
+      "texto": "El Burgos parte como ligero favorito, con el partido abierto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 42/27/31"
+    },
+    {
+      "texto": "Más de 2,5 goles tiene un 46 % y que marquen los dos, un 53 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 46 %, ambos marcan 53 %"
+    },
+    {
+      "texto": "Marca primero el Burgos: tendría mucho ganado; se replegaría y el Girona aprieta cuando pierde",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: gana 7 de cada 10; por delante genera un 29 % menos; el Girona genera un 20 % más cuando pierde"
+    },
+    {
+      "texto": "Marca primero el Girona: el Burgos empata o remonta muchas veces en ese caso",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Burgos empata o remonta en el 44 % de los casos"
+    },
+    {
+      "texto": "Si repite titulares de la Copa, los minutos finales pueden ser del Burgos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si llega fresco, es mejor equipo que el Burgos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (Elo 1505 frente a 1487)"
+    },
+    {
+      "texto": "Fuera hay quien lo ve incluso algo por delante",
+      "tipo": "otro",
+      "estado": "sin_fuente",
+      "fuente": "No hay cuotas (1X2 sin dato), ni opiniones de medios u otros modelos apuntadas, ni prensa que lo diga; el Elo propio no es una opinión de fuera",
+      "correccion": "Quitar la frase o citar quién lo ve así"
+    },
+    {
+      "texto": "Si no llegan David González, Grego Sierra ni Saúl del Cerro, el equipo de casa pierde fondo de armario",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Se apoya en las tres dudas sin fuente",
+      "correccion": "Quitarlo o reescribirlo cuando haya parte, rueda de prensa o lista"
+    },
+    {
+      "texto": "Si tiene la pelota como ante el Valladolid",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base: Girona-Valladolid, 53,8 % de posesión del Girona (su media, 49 %)"
+    },
+    {
+      "texto": "Tesis: posesión ≥43, tiros ≥13, a puerta ≥4, córners ≥4 del Burgos; tiros ≥8 y a puerta ≥2 del Girona; ≥4 tarjetas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas cuadran con las probabilidades del modelo del dossier (78, 76, 80, 75, 81, 87, 83 %)"
+    }
+  ],
+  "resumen": "48 afirmaciones comprobadas: 2 falsas (Gazzaniga no paró el penalti, Alcaraz lo mandó fuera; Vanat marca uno cada ~135 minutos, no cada 170) y 6 sin fuente (las dudas de David González, Grego Sierra y Saúl del Cerro, este con su «conmocionado», las dos frases que dependen de ellas y «fuera hay quien lo ve por delante»). Las dudas sin fuente bloquean.",
+  "match_id": "2026-27_Burgos_Girona",
+  "clase": "previa",
+  "huella": "7731db69b3195ca685b9ddc7c37884afd76ab6c47a92ee76b8dd544a12856e81",
+  "hecha": "2026-12-14T10:02:02.036450+00:00"
+}

@@ -1,0 +1,257 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "La Real suele querer el balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, estilo: posesión de la Real 57 % (55 % en ataque organizado) frente al 49 % de media"
+    },
+    {
+      "texto": "La Real pasará largos ratos cerca de su área; el partido se decide por el volumen y el balón parado",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Balón parado: justo donde la Real concede más remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: la Real concede 2,3 tiros a balón parado por partido (muy alto)"
+    },
+    {
+      "texto": "Óskarsson a la espalda de una defensa muy adelantada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: el Barça provoca 3,6 fueras de juego por partido (muy alto); Óskarsson es el delantero titular probable de la Real"
+    },
+    {
+      "texto": "Ha ganado sus cinco partidos de Liga más recientes",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Villarreal 3-2, Deportivo 5-1, Atlético 2-1, Celta 4-1, Málaga 6-0, todas victorias"
+    },
+    {
+      "texto": "El sábado goleó 0-6 en Málaga con los mismos titulares que habían ganado al City en la Champions",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 (sábado) en Málaga 6-0 G; 08/12 Manchester City 2-1 G. Mundo Deportivo 12/12: «Flick mantiene el equipo que ganó al City»"
+    },
+    {
+      "texto": "El martes 15 visita al Zaragoza en la Copa, antes del último partido del año",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: martes 15/12 21:00 Real Zaragoza - Barcelona; después de este partido el Barça no vuelve a jugar hasta el 02/01"
+    },
+    {
+      "texto": "Zaragoza, el sitio natural para repartir minutos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Sigue sin Lamine Yamal, con una lesión en el bíceps femoral",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Mundo Deportivo 03/12: lesión en el bíceps femoral del muslo derecho, fuera el resto de 2026, cita expresamente el Barça-Real Sociedad del 19/12"
+    },
+    {
+      "texto": "Ni De Jong, con el gemelo tocado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Mundo Deportivo 09/12: lesión en el gemelo interno de la pierna izquierda; Mundo Deportivo 11/12: Flick lo descarta para lo que queda de 2026"
+    },
+    {
+      "texto": "Tampoco están Christensen ni Bardghji, que tiene roto el cruzado",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Bajas registradas; Mundo Deportivo 11/12 (Flick: el resto de lesionados, descartados para los últimos partidos de 2026); Marca 30/09: Roony, rotura del cruzado anterior de la rodilla derecha, operado el 12/08"
+    },
+    {
+      "texto": "Flick los descartó a todos [Lamine, De Jong, Christensen, Bardghji] para lo que queda de 2026",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 11/12: «el técnico también confirmó que el resto de lesionados están descartados para los últimos partidos de 2026»"
+    },
+    {
+      "texto": "Pedri, lesión leve en el aductor; Flick ya avisó de que no correrá riesgos",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 06/12 (comunicado del club: lesión leve en el aductor derecho) y 11/12 (Flick: «no correremos ningún riesgo»)"
+    },
+    {
+      "texto": "Pedri sigue de baja [para este partido]",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Mundo Deportivo 11/12, Flick en rueda de prensa: «Después de Zaragoza, Pedri también podría volver. La idea es que estén disponibles para el último partido del año, pero no correremos ningún riesgo». Mundo Deportivo 06/12: el club quiere tenerlo para el Barça-Real Sociedad del 19/12. La baja registrada acaba el 15/12. Está en la misma situación que Espart, al que la previa da como duda",
+      "correccion": "Darlo como duda: el club y Flick quieren tenerlo para este partido, después de la Copa, pero sin correr riesgos"
+    },
+    {
+      "texto": "Xavi Espart, que se recupera del tobillo, es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 11/12: termina de recuperarse de la sindesmosis del tobillo derecho; Flick: el plan es que vuelva a entrenar el lunes 14 y que esté disponible para el último partido del año, sin correr riesgos. No ha salido ninguna lista"
+    },
+    {
+      "texto": "Fermín está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: Fermín López apercibido con 4 amarillas (J4, J8, J9 y J15 según los datos)"
+    },
+    {
+      "texto": "La Real ganó 2-0 al Getafe el domingo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 (domingo) en casa ante el Getafe 2-0 G"
+    },
+    {
+      "texto": "Cortó una racha de cuatro derrotas seguidas en Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: en Liga perdió con Racing, Sevilla, Real Madrid y Villarreal; antes había ganado al Rayo"
+    },
+    {
+      "texto": "Sigue metida en la pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 6.ª con 25 puntos; AS 13/12: «se reengancha a Europa»"
+    },
+    {
+      "texto": "El miércoles 16 juega la Copa en Reus",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: miércoles 16/12 19:00 Reus FC Reddis - Real Sociedad"
+    },
+    {
+      "texto": "Llegará al Camp Nou con un día menos de descanso que el Barça",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: el Barça juega el martes 15 a las 21:00 y la Real el miércoles 16 a las 19:00; los dos juegan el sábado 19 a las 21:00"
+    },
+    {
+      "texto": "[La Real] No tiene bajas confirmadas",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Mundo Deportivo 07/12: Ander Barrenetxea se lesionó ante el Rayo y «se perdería muchos meses»; Mundo Deportivo 12/12: «Barrene ni está ni va a estar». No está registrado en las bajas de la Real Sociedad",
+      "correccion": "Quitar la frase o decir que la Real sigue sin Barrenetxea, lesionado para varios meses, después de registrarlo con bajas add y su fuente"
+    },
+    {
+      "texto": "Sarr, Sucic y Yangel Herrera están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, sanciones calculadas: 4 amarillas cada uno. Las actas de la RFEF (J7, J9, J11 y J13) y los datos de ESPN del 13/12 (amarilla de Sucic, que también cuenta Mundo Deportivo, y de Sarr) cuadran con ese 4"
+    },
+    {
+      "texto": "Kubo, que se soltó jugando hacia dentro desde la izquierda, y el canterano Dani Díaz, dos opciones nuevas en las bandas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 12/12: «Take Kubo y sobre todo Dani Díaz agitan las jerarquías de Matarazzo en los extremos»; Kubo «jugó en la izquierda, hacia dentro» ante el Torreense; Dani Díaz viene del Sanse"
+    },
+    {
+      "texto": "Matarazzo entrena a la Real",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, entrenadores"
+    },
+    {
+      "texto": "Córners: el Barça saca seis por partido y la Real concede 5,5; esta vez se le esperan unos ocho, cuando la media de los equipos de casa es 5,5",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruce de balón parado: 6,0 a favor, la Real concede 5,5, unos 8 esperados y 5,5 de media de los locales"
+    },
+    {
+      "texto": "La Real concede 2,3 remates a balón parado por partido, una de las cifras más altas de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,3 (muy alto)"
+    },
+    {
+      "texto": "El Barça saca 0,37 goles esperados a balón parado por partido, más que casi nadie",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: xG a balón parado 0,37 (muy alto)"
+    },
+    {
+      "texto": "Provoca 3,6 fueras de juego por partido y concede solo 7,6 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Barça: 3,6 fueras de juego y 7,6 tiros concedidos"
+    },
+    {
+      "texto": "La Real remata el 42 % de las veces desde fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 42 %"
+    },
+    {
+      "texto": "Un Barça con cerca del 63 % del balón y unos 22 remates por nueve de la Real",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión de alrededor del 63 %, 21,6 tiros del Barça por 9,0 de la Real"
+    },
+    {
+      "texto": "Es gran favorito y lo más probable es que se adelante él",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 77 %; marca primero el Barça en el 75 % de los casos"
+    },
+    {
+      "texto": "Cuando marca primero, gana nueve de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion"
+    },
+    {
+      "texto": "El primer gol suele llegar pronto, en dos de cada tres casos antes del 30'",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: antes del 30' en el 68 % de los casos"
+    },
+    {
+      "texto": "Si se adelanta la Real, se echará atrás y perderá peligro, mientras el Barça carga todavía más; en ocho de cada diez de esos partidos el Barça acaba sacando algo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: con la Real por delante, un 27 % menos de peligro de la Real y un 18 % más del Barça; el Barça empata o remonta en el 80 % de los casos"
+    },
+    {
+      "texto": "Entre los dos se esperan casi cuatro goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles_total, media 3,8"
+    },
+    {
+      "texto": "Cuatro o más córners del Barça al descanso, la señal",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: qué vigilar"
+    },
+    {
+      "texto": "La Real ganó dos de los cinco duelos de Liga más recientes, los dos en Anoeta; el de enero acabó 2-1; en casa del Barça perdió los otros tres",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 13/05/24 Barça 2-0, 10/11/24 Real 1-0, 02/03/25 Barça 4-0, 28/09/25 Barça 2-1, 18/01/26 Real 2-1"
+    },
+    {
+      "texto": "El Barça marca 19 goles más de los que darían sus remates en sus 19 últimos partidos con datos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: marcados +19,2 sobre el xG en 19 partidos con narración"
+    },
+    {
+      "texto": "Sin Lamine ni De Jong, el Barça pierde regate por la derecha y pausa en el centro; en Málaga no se notó; contra una Real que presiona arriba la salida puede sufrir más; con rotaciones bajaría el volumen",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (dato de apoyo: el 79 % de las faltas de la Real son en campo rival, alto; PPDA 11,7, medio)"
+    },
+    {
+      "texto": "Tesis 1-6 (posesión ≥57 %, balón parado ≥1, cabeza ≥1, córners ≥6, tiros ≥17, goles ≥2)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con el dossier (77 %, 85 %, 85 %, alrededor del 75-80 %, 81 %, 77 %)"
+    }
+  ],
+  "resumen": "He comprobado 41 afirmaciones: 2 son falsas. Pedri no está «de baja» para este partido (Flick y el club quieren tenerlo después de la Copa; es duda, como Espart) y la Real sí tiene una baja confirmada, Barrenetxea, lesionado para varios meses, que además falta registrar.",
+  "match_id": "2026-27_Barcelona_RealSociedad",
+  "clase": "previa",
+  "huella": "42b7999f8ee98cd3df9aaef5161c0f13db79f4b904f4ba18ea899d3df53cdd18",
+  "hecha": "2026-12-14T10:01:59.663080+00:00"
+}

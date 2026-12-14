@@ -1,0 +1,217 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Villarreal tendrá el balón y Osasuna lo esperará replegado, con la idea de buscar a Budimir con centros",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; coherente con el dossier (posesión 57 % frente a 41-44 %, centros altos de Osasuna)"
+    },
+    {
+      "texto": "Osasuna viene de caer 5-0 en el Bernabéu, su única derrota en sus cinco partidos de Liga más recientes",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 1-1 Athletic, 22/11 1-0 Málaga, 29/11 1-1 Valencia, 06/12 2-0 Elche, 13/12 0-5 Real Madrid"
+    },
+    {
+      "texto": "Allí Arrasate probó con tres centrales y el equipo se partió en la segunda parte",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 13/12 (Arrasate: «Jugar con tres centrales lo hemos hecho más de una vez aquí… con el cansancio hemos perdido rigor defensivo… Nos hemos desordenado»); AS 11/12 anticipaba defensa de cinco con Catena, Boyomo y Herrando"
+    },
+    {
+      "texto": "Él mismo pidió que la goleada sirva para cambiar cosas",
+      "tipo": "declaracion",
+      "estado": "sin_fuente",
+      "fuente": "Marca 13/12 (declaraciones de Arrasate): dice que tienen que ser más competitivos, mejorar fuera de casa y que «la resaca de hoy nos tiene que durar poco»; no pide que la goleada sirva para cambiar cosas. El artículo de AS (403) no se pudo leer",
+      "correccion": "Quitarlo o ajustarlo a lo que dijo: que hay que ser más competitivos y mejorar fuera, y que la resaca debe durar poco"
+    },
+    {
+      "texto": "El miércoles 16 juega la Copa en Majadahonda y tendrá menos de tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mié 16/12 21:00 Rayo Majadahonda-Osasuna; sáb 19/12 18:30 Osasuna-Villarreal (2 días y 21 h; dossier 2,9 días)"
+    },
+    {
+      "texto": "Moi Gómez, Bretones y Aitor Fernández, fuera de la lista del Bernabéu",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 12/12, convocatoria de Osasuna: bajas por lesión de Abel Bretones, Aitor Fernández y Moi Gómez"
+    },
+    {
+      "texto": "Moi Gómez, Bretones y Aitor Fernández … son duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "No hay parte, lista ni rueda de prensa posterior al 13/12 sobre su estado para el sábado. Lo último: AS 11/12 «bajas seguras» de Aitor Fernández y Bretones y probable de Moi Gómez; MD 12/12 los tres lesionados. No están registrados como baja",
+      "correccion": "Quitar «son duda» o decir solo que fueron baja por lesión en el Bernabéu, sin dar su estado para el sábado hasta que lo confirme el club o el entrenador"
+    },
+    {
+      "texto": "Rosier está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Valentin Rosier apercibido con 4 (Betis J8, Racing J9, Sevilla J10, Real Madrid J16; esta última aún sin acta RFEF contrastada)"
+    },
+    {
+      "texto": "El Villarreal encadena tres victorias en Liga, la más reciente un 2-0 al Rayo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 2-1 Celta, 05/12 3-1 Real Sociedad, 12/12 2-0 Rayo; antes 22/11 2-3 en Barcelona"
+    },
+    {
+      "texto": "Íñigo Pérez pide a los suyos que no bajen la intensidad con el 0-0 ni cuando van por delante",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 12/12, «Iñigo Pérez: El resultado final es justo»: quiere «permanecer siempre en ese estado de intensidad que tienen cuando el partido va 0-0… y también cuando haces un gol»"
+    },
+    {
+      "texto": "El martes 15 visita al Antequera en la Copa, un día antes que Osasuna",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mar 15/12 21:00 Antequera CF-Villarreal; Osasuna, mié 16/12"
+    },
+    {
+      "texto": "No tendrá a Buchanan, con una lesión muscular en el bíceps femoral para unas cuatro semanas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (comuniate 11/12: Íñigo Pérez, «lesión muscular… en las cuatro semanas»); AS y Marca 10/12: el club confirma lesión en el bíceps femoral de la pierna derecha"
+    },
+    {
+      "texto": "Carlos Romero o Sergi Cardona pueden ocupar su banda",
+      "tipo": "once",
+      "estado": "opinion",
+      "fuente": "Suposición de alineación; los dos están en el once probable del dossier"
+    },
+    {
+      "texto": "Renato Veiga es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Lo último es comuniate 11/12 (Íñigo Pérez: «Renato en principio está fuera todavía… de momento no estará disponible», para el Rayo). No hay nada posterior que lo dé como duda para el sábado ni está registrado",
+      "correccion": "Quitarlo o decir que no jugó ante el Rayo por lesión y que no se sabe si llegará, solo con una fuente posterior; si se confirma que sigue fuera, registrarlo como baja con fuente"
+    },
+    {
+      "texto": "Oluwaseyi, que tiene molestias en el aductor",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "No aparece en ninguna noticia del paquete, de news.json ni en búsquedas públicas; comuniate 11/12 lo trata como disponible (Íñigo destaca su polivalencia)",
+      "correccion": "Quitarlo"
+    },
+    {
+      "texto": "Comesaña está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: Santi Comesaña apercibido con 4 (Deportivo, Espanyol, Getafe, Celta)"
+    },
+    {
+      "texto": "El Villarreal pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º con 24 pts; dossier: 0 puntos sobre la zona europea"
+    },
+    {
+      "texto": "Osasuna, en mitad de la tabla, quiere alejarse del descenso antes de cerrar el año",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 12.º con 19 pts; dossier: 6 puntos sobre el descenso"
+    },
+    {
+      "texto": "El Villarreal saca 6,6 córners por partido y remata dos veces a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, balón parado del Villarreal: córners a favor 6,6; tiros a balón parado 2,0"
+    },
+    {
+      "texto": "Osasuna concede 2,5 remates a balón parado, uno de los peores registros de la liga, y también muchos cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado que concede 2,5 (muy alto); remates de cabeza que concede 2,6 (muy alto)"
+    },
+    {
+      "texto": "El 38 % de las ocasiones de Osasuna nacen de un centro, uno de los porcentajes más altos de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 38 % (muy alto)"
+    },
+    {
+      "texto": "Budimir remata tres veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Ante Budimir 3.0 tiros/90"
+    },
+    {
+      "texto": "El Villarreal apenas concede cabezazos: 1,6 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 1,6 (bajo)"
+    },
+    {
+      "texto": "Solo el 61 % de los tiros del Villarreal salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 61 % (bajo)"
+    },
+    {
+      "texto": "Contra un bloque bajo le tocará disparar de lejos, y ahí la puntería de Moleiro y Gueye vale mucho",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; Moleiro y Gueye figuran entre los que más tiran (2,1 y 2,0 tiros/90) y Gueye marcó desde fuera ante Sabah y Rayo"
+    },
+    {
+      "texto": "Se espera un Osasuna con cerca del 40 % del balón y unos 12 remates por 14 del Villarreal",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión ~40 %; tiros 12,2 y 14,1"
+    },
+    {
+      "texto": "Partido abierto, con el Villarreal como ligero favorito y mucho sitio para el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Coherente con el modelo: 25 % / 27 % / 48 %"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Villarreal, y cuando se adelanta gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Villarreal 56 %; gana 7 de cada 10"
+    },
+    {
+      "texto": "Si marca antes Osasuna, se echará atrás y el Villarreal apretará; aun así, la mitad de las veces el Villarreal saca al menos un empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: Osasuna por delante genera un 23 % menos; el Villarreal empata o remonta el 50 %"
+    },
+    {
+      "texto": "El primer gol puede tardar: en uno de cada cuatro casos no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «En un 25 % de los casos no llega hasta la segunda parte» (las probabilidades de goles en la 1.ª parte dan un 30 %; redondeo razonable)"
+    },
+    {
+      "texto": "Las tres últimas visitas del Villarreal a El Sadar en Liga acabaron en empate (1-1, 2-2 y 2-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Base de partidos: 25/05/2024 1-1, 24/11/2024 2-2, 31/01/2026 2-2; la anterior, 19/03/2023 0-3"
+    },
+    {
+      "texto": "Osasuna marca casi ocho goles menos de los que darían sus ocasiones en sus 19 partidos con datos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG en 19 partidos, marcados −7,7"
+    },
+    {
+      "texto": "Los dos juegan la Copa entre semana; Osasuna, con un día menos de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos (15/12 y 16/12); dossier: días de descanso 2,9 frente a 3,9"
+    },
+    {
+      "texto": "Si Arrasate repite los tres centrales, el Villarreal tendrá todavía más balón y menos espacio",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; el dato de base (tres centrales en el Bernabéu) está confirmado por Marca 13/12"
+    }
+  ],
+  "resumen": "34 afirmaciones revisadas: 25 ok, 5 opiniones y 4 sin fuente que hay que quitar o corregir: el «pidió que la goleada sirva para cambiar cosas» de Arrasate, que Moi Gómez, Bretones y Aitor Fernández sean duda, que Renato Veiga sea duda y las molestias de Oluwaseyi en el aductor.",
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "clase": "previa",
+  "huella": "9ed1797acb5cf422b774faaa605cc044ba8f175d242a213604cb3e216fc9cd75",
+  "hecha": "2026-12-14T10:02:00.906881+00:00"
+}

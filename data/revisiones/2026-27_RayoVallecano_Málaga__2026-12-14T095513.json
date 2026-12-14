@@ -1,0 +1,238 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Rayo tendrá algo más de balón en Vallecas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: posesión esperada del Rayo ~53 %; posesion_local media 51,9"
+    },
+    {
+      "texto": "Su peligro llegará por volumen, con muchos remates de lejos, mucha pelota parada y contras rápidas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 46 % (muy alto), tiros a balón parado 2,7 (muy alto), tiros al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "El Málaga, colista y en plena crisis",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Málaga 20.º con 5 pts; destitución de Funes"
+    },
+    {
+      "texto": "buscará sobrevivir atrás y salir con Adrián Niño. Un gol pronto del Rayo dejaría al Málaga ante una tarde muy larga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Perdió 0-5 con el Athletic en casa y 2-0 en el campo del Villarreal",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 en casa ante Athletic 0-5 P; 12/12 fuera ante Villarreal 0-2 P"
+    },
+    {
+      "texto": "donde perdonó varias ocasiones claras",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marca 12/12 (Beñat San José): «el cuadro franjirrojo perdonó el gol en varias ocasiones»; el técnico habla de «dos ocasiones muy claras» en la primera parte"
+    },
+    {
+      "texto": "Ha perdido tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Valencia P, Betis G, Levante G, Athletic P, Villarreal P"
+    },
+    {
+      "texto": "Beñat San José no tiene a Pedro Díaz, sancionado por la roja de La Cerámica",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 13/12: expulsado en La Cerámica y baja por sanción; baja registrada; sanciones calculadas (roja). Fue por doble amarilla (crónica del Villarreal-Rayo, 81')"
+    },
+    {
+      "texto": "Lejeune es duda por un problema muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 12/12 y AS 13/12: se retiró lesionado en el 82' en Villarreal; San José: «Ha sido un problema muscular. No sabemos todavía el alcance». Sin lista oficial aún. Nota: la entradilla de AS dice que San José lo perderá, sin parte del club que lo confirme; si el club lo descarta antes del partido, pasa a baja"
+    },
+    {
+      "texto": "Eliminado de la Copa, el Rayo tiene la semana libre para preparar el partido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa 4-4 ante CE Europa, eliminado en penaltis; próximo partido 20/12"
+    },
+    {
+      "texto": "El Málaga es colista con cinco puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º · 5 pts en 16"
+    },
+    {
+      "texto": "ha perdido sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Racing 1-2, Osasuna 0-1, Athletic 3-4, Sevilla 1-6, Barcelona 0-6, todas derrotas"
+    },
+    {
+      "texto": "En los dos últimos encajó 12 goles, un 6-1 en el campo del Sevilla y un 0-6 con el Barça en casa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 en Sevilla 1-6; 12/12 en casa ante Barcelona 0-6"
+    },
+    {
+      "texto": "El club destituyó a Funes y Francis Bravo dirigió como interino ante el Barça mientras busca entrenador",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores: Francis Bravo interino desde 09/12 (Marca); noticia 10/12 «El Málaga destituye a Juanfran Funes»; AS 13/12: Corona trabaja en la elección del nuevo entrenador"
+    },
+    {
+      "texto": "Juega la Copa entre semana ante el Europa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mar 15/12 Copa CE Europa - Málaga"
+    },
+    {
+      "texto": "No tiene a Carlos Dotor, lesionado en el bíceps femoral hasta enero",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada; Marca 06/12: lesión en el bíceps femoral derecho, no estará ante el Rayo y se espera que vuelva ante el Elche (03/01)"
+    },
+    {
+      "texto": "Remata 2,7 veces a balón parado por partido, una cifra que pocos igualan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado 2,7 (muy alto)"
+    },
+    {
+      "texto": "Ante el Málaga se le esperan unos siete córners, cuando el equipo de casa saca 5,5 de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: «Se le esperan unos 7 córners, y la media de los equipos de casa es 5,5»"
+    },
+    {
+      "texto": "El Rayo hace el 84 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 84 % (muy alto)"
+    },
+    {
+      "texto": "remata una vez por partido al contragolpe, una cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "el Málaga concede también un remate por partido al contragolpe",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Málaga, tiros que concede al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "Camello, con 0,38 goles cada 90 minutos, es el que mejor finaliza esas llegadas",
+      "tipo": "estadistica",
+      "estado": "sin_fuente",
+      "fuente": "Dossier: Camello 0,38 goles/90, el máximo del Rayo por minuto entre sus jugadores clave; pero no hay ningún dato de remates ni goles al contragolpe por jugador que diga que es quien mejor finaliza las contras",
+      "correccion": "Dejar la cifra sin atarla a las contras: «Camello, con 0,38 goles cada 90 minutos, es el que más marca por minuto en el Rayo»"
+    },
+    {
+      "texto": "El 46 % de los tiros del Rayo sale de fuera del área y le cuesta pisarla",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 46 % (muy alto); dentro del área 54 % (muy bajo)"
+    },
+    {
+      "texto": "Ha marcado cinco goles menos de lo que dicen sus ocasiones",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG, marcados −5,0"
+    },
+    {
+      "texto": "El Málaga, en cambio, ha encajado once más de lo esperable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Málaga, encajados +11,3"
+    },
+    {
+      "texto": "El Rayo es claro favorito y lo más probable es que marque primero",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 68 % / 18 % / 15 %; marca primero el Rayo 71 %"
+    },
+    {
+      "texto": "Por delante, el Rayo baja algo el ritmo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: Rayo ganando 12,7 tiros/90 frente a 13,6 empatando"
+    },
+    {
+      "texto": "El Málaga, por detrás, tendría que abrirse y ganaría algo de peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Málaga perdiendo 12,2 tiros/90 frente a 8,1 empatando; guion: «genera un 25 % más de peligro»"
+    },
+    {
+      "texto": "pero también dejaría espacio para las contras",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (no hay dato de contras según el marcador)"
+    },
+    {
+      "texto": "Si se adelanta el Málaga, el Rayo aprieta todavía más, y el Málaga con ventaja suele encerrarse y conceder muchísimos remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Rayo perdiendo 15,7 tiros/90 (+28 % de peligro); Málaga ganando 7,5 tiros/20,7 concedidos por 90"
+    },
+    {
+      "texto": "El primer gol puede tardar algo, pero un 0-0 sería raro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 5 %; «el primer gol puede tardar», 24 % hasta la segunda parte"
+    },
+    {
+      "texto": "Hay un 57 % de opciones de que se marquen tres goles o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 57 %; goles_total ≥3: 57 %"
+    },
+    {
+      "texto": "En directo, tres señales: córners del Rayo (tres o más al descanso), remate a balón parado antes del intermedio, faltas del Rayo en campo rival",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion «Qué vigilar»"
+    },
+    {
+      "texto": "El Rayo puede llegar tocado tras el 0-5 y la derrota en Villarreal, y sin Pedro Díaz pierde control en el medio. Si además cae Lejeune, la defensa queda más expuesta",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; los hechos que cita están comprobados arriba"
+    },
+    {
+      "texto": "El Málaga puede dar un estirón si estrena entrenador",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; AS 13/12 confirma que el club busca nuevo entrenador"
+    },
+    {
+      "texto": "la puntería del Rayo es un riesgo real, porque remata mucho pero define mal",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 15,5 (alto); marcados −5,0 frente a xG; eficacia 0,17"
+    },
+    {
+      "texto": "Niño, el que más goles hace por minuto en el Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Adrián Niño 0,59 goles/90, el máximo del Málaga"
+    },
+    {
+      "texto": "Tesis 1-7 (cabeza, balón parado, posesión ≥46 %, cabeza del Málaga, ≥5 córners, ≥15 tiros, gol del Rayo)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas iguales a las del modelo en el dossier (88, 86, 78, 78, 80, 80, 88 %)"
+    }
+  ],
+  "resumen": "38 afirmaciones comprobadas: todos los hechos cuadran salvo una (sin fuente): que Camello sea «el que mejor finaliza» las contras; hay que dejar su 0,38 goles/90 sin atarlo a los contragolpes.",
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "clase": "previa",
+  "huella": "df229750c0d8b8bf72d471ef5b485d407d669464ffe6ac226092fd74a49da15a",
+  "hecha": "2026-12-14T09:55:13.942553+00:00"
+}

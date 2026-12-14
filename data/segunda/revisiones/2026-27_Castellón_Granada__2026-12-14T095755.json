@@ -1,0 +1,235 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Granada, sin Gumbau y con tres partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-0 en Gijón, 09/12 0-2 Tenerife, 13/12 0-0 Girona; Gumbau, baja registrada (Ideal 13/12)"
+    },
+    {
+      "texto": "Una de las defensas que menos conceden de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros concedidos 8,9 (muy bajo); MD 14/12: el menos goleado (6 goles)"
+    },
+    {
+      "texto": "El Castellón es claro favorito",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Modelo 61/23/16"
+    },
+    {
+      "texto": "El Castellón ha ganado cuatro de sus cinco últimos partidos de Liga y en ese tramo solo ha encajado un gol",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos: Eldense 2-0, Mallorca 0-0, Almería 2-0, Eibar 2-0, Córdoba 1-4"
+    },
+    {
+      "texto": "El 1-4 en Córdoba fue el primero allí en 50 años",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "cdcastellon.com «El CD Castellón gana en Córdoba medio siglo después y sigue líder (1-4)»: última victoria allí en 1975-76"
+    },
+    {
+      "texto": "El 1-4 en Córdoba lo dejó solo en cabeza",
+      "tipo": "clasificacion",
+      "estado": "falso",
+      "fuente": "Cordópolis 11/12: el Castellón llegaba «líder en solitario con 40 puntos»; AS 10/12 (tras el 2-0 al Eibar): «vuelve a ser líder en solitario»; web del club: «sigue líder». Almería tiene ahora 39, así que antes de la jornada no pasaba de 39",
+      "correccion": "Decir que reforzó el liderato: ahora saca 4 puntos al Almería y 11 al Granada"
+    },
+    {
+      "texto": "El miércoles 16 recibe al Albacete en la Copa, cuatro días antes",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: mié 16/12 Castellón - Albacete (Copa); dom 20/12 Castellón - Granada"
+    },
+    {
+      "texto": "Orozco se retiró lesionado en el 24' en Córdoba",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Castellón Plaza 13/12: «Orozco tuvo que ser sustituido por lesión a los 24 minutos»; ESPN: 24 minutos jugados"
+    },
+    {
+      "texto": "Orozco es duda",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Solo consta la retirada por lesión; no hay parte del club ni palabras del entrenador sobre su estado para el domingo",
+      "correccion": "Quedarse en que se retiró lesionado en el 24' en Córdoba (sin «es duda»), o citar un parte o la rueda de prensa que lo deje en duda"
+    },
+    {
+      "texto": "Rodrigo Rego es duda por sus problemas físicos",
+      "tipo": "baja",
+      "estado": "sin_fuente",
+      "fuente": "Cordópolis 11/12 lo daba como duda por problemas musculares, pero la previa del 13/12 (noticiasciudadanas) dice que «continúa lesionado» y no jugó en Córdoba; lesión de isquiotibiales desde noviembre (parte del club), sin fecha de vuelta ni noticia de que se haya recuperado",
+      "correccion": "Decir que sigue lesionado (no jugó en Córdoba) y registrarlo como baja con fuente, o quitarlo"
+    },
+    {
+      "texto": "El Comité dirá el miércoles 16 si Iñigo Córdoba tiene que cumplir ciclo",
+      "tipo": "sancion",
+      "estado": "sin_fuente",
+      "fuente": "No hay fuente de que su sanción esté pendiente de decisión. Castellón Plaza 13/12: vio amarilla en Córdoba (5.ª según el recuento); Beloud 14/12: el Castellón «no podrá contar con Iñigo Córdoba ante el Granada por sanción»",
+      "correccion": "Confirmar la sanción (prensa o acta de la RFEF), registrarla con bajas add --fuente y escribir que no estará por la quinta amarilla, o quitar la frase"
+    },
+    {
+      "texto": "El Granada está en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 3.º con 32"
+    },
+    {
+      "texto": "Empató 0-0 en Gijón, perdió 0-2 ante el Tenerife y volvió a empatar sin goles con el Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 06/12, 09/12, 13/12"
+    },
+    {
+      "texto": "Alcaraz falló un penalti ante el Girona",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS «Sin goles no hay paraíso» 13/12; MD 13/12"
+    },
+    {
+      "texto": "Ha ganado uno de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Dossier: E, G (Ceuta), E, P, E"
+    },
+    {
+      "texto": "No estará Gumbau, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente (Ideal 13/12); sanción calculada 5.ª amarilla"
+    },
+    {
+      "texto": "Gumbau manejaba el centro del campo junto a Alcaraz",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: Gumbau titular el 90 % de los últimos 10; titular con Alcaraz ante el Girona (ESPN)"
+    },
+    {
+      "texto": "Rodelas se retiró a los 20 minutos ante el Girona y es duda",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 13/12: «Pacheta tuvo que quitar a Rodelas por lesión»; ESPN: 21 minutos; Pacheta (grxactualidad 13/12): daño en el isquio, «no parece grave», espera que no sea rotura"
+    },
+    {
+      "texto": "Manu Lama y Sergio López están a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos, sanciones calculadas: apercibidos Manu Lama (4) y Sergio López (4)"
+    },
+    {
+      "texto": "Entre el partido del Tenerife y el del Girona Pacheta cambió siete titulares",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces de ESPN: solo repiten Alberto Flores, Pascual, Alcaraz y Sergio López; AS 13/12: «volvió al plan A con su once de gala»"
+    },
+    {
+      "texto": "El equipo mejoró con los habituales",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "AS y MD 13/12 hablan de buen partido sin gol"
+    },
+    {
+      "texto": "Entre semana el Granada recibe al Athletic en la Copa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: jue 17/12 Granada - Athletic (Copa)"
+    },
+    {
+      "texto": "El Castellón tiene un 58 % de posesión en sus últimos partidos, de las más altas de Segunda, y acierta el 85 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: posesión 58 % (muy alto), precisión 85 %"
+    },
+    {
+      "texto": "El Granada se queda en el 50 % de posesión",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 50 %"
+    },
+    {
+      "texto": "En Castalia se espera un Castellón cerca del 58 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada ~58 %, media 57,7"
+    },
+    {
+      "texto": "El Castellón concede menos de nueve remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 8,9 (últimos) y 8,7 (temporada)"
+    },
+    {
+      "texto": "El Granada suele rematar casi 14, ante este rival se esperan nueve y unos 16 del Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,6 tiros por partido; esperados 8,8-9,2 del Granada y 15,5-16,8 del Castellón"
+    },
+    {
+      "texto": "Ousmane Camara, con 0,41 goles cada 90 minutos, e Israel Suero, que marca todavía más, son los que más rematan en el Castellón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Camara 2,7 tiros y 0,41 goles/90; Suero 2,3 tiros y 0,52 goles/90 (empatado con Jakobsen en el dossier, por delante en los datos de la temporada)"
+    },
+    {
+      "texto": "En el Granada, Jorge Pascual es el que más tira, casi tres veces cada 90",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,9 tiros/90, el primero del Granada"
+    },
+    {
+      "texto": "El Granada saca menos de cuatro córners por partido, de los que menos en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,7 (muy bajo)"
+    },
+    {
+      "texto": "El Castellón concede muy pocos córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier 3,5; con los partidos de la temporada, 3,56 por partido, de los tres o cuatro que menos conceden (media de la liga 4,76)"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Castellón; si lo hace, se echará algo atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Castellón 66 %; por delante se echa atrás"
+    },
+    {
+      "texto": "Si se adelanta el Granada, el Castellón empata o remonta más de seis de cada diez veces y apretará",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 63 %; el Castellón genera un 21 % más de peligro cuando pierde"
+    },
+    {
+      "texto": "El partido está a medias entre dos goles y tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles totales, media 2,6; +2,5 49 %"
+    },
+    {
+      "texto": "El Granada le marcó al Castellón en tres de sus cuatro partidos de Liga de las dos últimas temporadas, y en esos tres hubo al menos tres goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 2-3, 2-1, 0-0, 3-2"
+    },
+    {
+      "texto": "Tesis 2: un punto menos que la cifra del modelo por la Copa del miércoles",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_local ≥12 86 %; confianza 0,85"
+    },
+    {
+      "texto": "Tesis 4: defensa que concede menos de nueve remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 8,9"
+    }
+  ],
+  "resumen": "37 afirmaciones comprobadas: hay que corregir 1 falsa (el 1-4 en Córdoba no lo dejó solo en cabeza: ya era líder en solitario con 40 puntos) y 3 sin fuente (Orozco «duda», Rodrigo Rego «duda», cuando lo último dice que sigue lesionado, y la decisión del Comité sobre Iñigo Córdoba, que la prensa ya da por sancionado).",
+  "match_id": "2026-27_Castellón_Granada",
+  "clase": "previa",
+  "huella": "b9b072d5c9faef3156805e82ec0e32988140ba80d62621c5d7f2780bdc505808",
+  "hecha": "2026-12-14T09:57:55.259820+00:00"
+}

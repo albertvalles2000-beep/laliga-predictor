@@ -436,5 +436,24 @@
     "fuente": "https://www.mundodeportivo.com/futbol/betis/20261213/1004262430/valentin-gomez-dos-semanas-baja-cortarse-espalda-vidrio.html",
     "motivo": "Corte profundo en la espalda; dos semanas sin trabajo físico",
     "hasta": "2026-12-27"
+  },
+  {
+    "equipo": "Atlético de Madrid",
+    "jugador": "Alexander Sørloth",
+    "pos": "DEL",
+    "importancia": "rotacion",
+    "desde": "2026-12-14",
+    "fuente": "https://www.elgoldigital.com/futbol/atletico-de-madrid/sorloth-lesion-muscular-atletico-cuando-vuelve/",
+    "motivo": "Lesión muscular en la pierna derecha"
+  },
+  {
+    "equipo": "Real Sociedad",
+    "jugador": "Ander Barrenetxea",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-14",
+    "fuente": "https://www.elgoldigital.com/futbol/real-sociedad/barrenetxea-operacion-isquiotibiales-temporada-real-sociedad/",
+    "motivo": "Lesión en los isquiotibiales con afectación del tendón; será operado",
+    "hasta": "2027-05-31"
   }
 ]
