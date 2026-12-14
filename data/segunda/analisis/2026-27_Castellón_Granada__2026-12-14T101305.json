@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Castellón tendrá la pelota y jugará en campo del Granada. Rematará bastante más que su rival, y el Granada tendrá muy poco ante una de las defensas que menos conceden de la categoría. Se decide en si el Granada, sin Gumbau y con tres partidos de Liga sin marcar, encuentra la forma de salir de su campo. El Castellón es claro favorito.\n\n## La actualidad\n\nEl Castellón ha ganado cuatro de sus cinco últimos partidos de Liga y en ese tramo solo ha encajado un gol. El último triunfo, el 1-4 en Córdoba, fue el primero allí en 50 años y reforzó su liderato. El miércoles 16 recibe al Albacete en la Copa, cuatro días antes.\n\nEl Granada está en la pelea por el playoff, pero llega sin gol. Empató 0-0 en Gijón, perdió 0-2 ante el Tenerife y volvió a empatar sin goles con el Girona, partido en el que Alcaraz falló un penalti. Ha ganado uno de sus cinco últimos partidos de Liga. No estará Gumbau, sancionado por la quinta amarilla, que manejaba el centro del campo junto a Alcaraz. Rodelas se retiró a los 20 minutos ante el Girona y es duda. Manu Lama y Sergio López están a una amarilla de la suspensión.\n\nPacheta rota mucho. Entre el partido del Tenerife y el del Girona cambió siete titulares, y el equipo mejoró con los habituales. Entre semana recibe al Athletic en la Copa, así que puede volver a repartir minutos.\n\n## Dónde se decide\n\n**El balón.** El Castellón tiene un 58 % de posesión en sus últimos partidos, de las más altas de Segunda, y acierta el 85 % de sus pases. El Granada se queda en el 50 %. En Castalia se espera un Castellón cerca del 58 %.\n\n**La defensa del líder.** El Castellón concede menos de nueve remates por partido. El Granada suele rematar casi 14, pero ante este rival se esperan solo nueve. Se esperan unos 16 del Castellón.\n\n**Los de arriba.** Ousmane Camara, con 0,41 goles cada 90 minutos, e Israel Suero, que marca todavía más, son los que más rematan en el Castellón. En el Granada, Jorge Pascual es el que más tira, casi tres veces cada 90.\n\n**Los córners.** El Granada saca menos de cuatro por partido, de los que menos en Segunda. El Castellón concede muy pocos.\n\n## Cómo puede ir\n\nLo más probable es que marque primero el Castellón. Si lo hace, se echará algo atrás y dejará que el Granada tenga la pelota, con poco riesgo. Si se adelanta el Granada, el Castellón empata o remonta más de seis de cada diez veces y apretará con más balón todavía. El partido está a medias entre dos goles y tres.\n\nEn el directo, los primeros 20 minutos. Si el Granada no pasa de su campo, el gol local llegará antes o después. Si aguanta sin encajar hasta el descanso y su delantero recibe de cara, el Castellón tendrá que arriesgar.\n\n## Dónde puede fallar\n\nLa Copa. El Castellón juega el miércoles. Si repite titulares ante el Albacete, el domingo puede notarlo en las piernas.\n\nLas rotaciones de Pacheta. Si rota ante el Athletic y guarda a los habituales para el domingo, el Granada tendrá a su mejor once descansado.\n\nLos precedentes. El Granada le marcó al Castellón en tres de sus cuatro partidos de Liga de las dos últimas temporadas, y en esos tres hubo al menos tres goles.",
+  "tesis": [
+    {
+      "texto": "El Castellón tendrá al menos el 52 % de la posesión.",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 52,
+      "confianza": 0.79,
+      "p_modelo": 0.7914
+    },
+    {
+      "texto": "El Castellón rematará al menos 12 veces. Un punto menos que la cifra del modelo por la Copa del miércoles ante el Albacete.",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 12,
+      "confianza": 0.85,
+      "p_modelo": 0.8648
+    },
+    {
+      "texto": "El Castellón pondrá al menos 4 tiros entre los palos.",
+      "stat": "tiros_puerta_local",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.82,
+      "p_modelo": 0.8332
+    },
+    {
+      "texto": "El Granada no pasará de 4 tiros a puerta ante una defensa que concede menos de nueve remates por partido.",
+      "stat": "tiros_puerta_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8476
+    },
+    {
+      "texto": "El Granada no pasará de 4 córners.",
+      "stat": "corners_visitante",
+      "op": "<=",
+      "valor": 4,
+      "confianza": 0.8,
+      "p_modelo": 0.7954
+    },
+    {
+      "texto": "El Granada no marcará más de un gol.",
+      "stat": "goles_visitante",
+      "op": "<=",
+      "valor": 1,
+      "confianza": 0.81,
+      "p_modelo": 0.8123
+    },
+    {
+      "texto": "El partido acabará con al menos 4 tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8534
+    }
+  ],
+  "revision": "d165770d42ab35c642afa4860d9c497aff3c57c8288df0601791e898d6e7f4a5",
+  "match_id": "2026-27_Castellón_Granada",
+  "created_at": "2026-12-14T10:13:05.128427+00:00",
+  "sha256": "dc6ec7aea0a2c03080491ad6bfb8831a49b7df2b7da858c9718b7b82ef43b191"
+}
