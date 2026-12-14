@@ -3329,5 +3329,27 @@
   "hg": 2,
   "ag": 1,
   "lista": true
+ },
+ {
+  "id": "juKx5iKW-Hg",
+  "liga": 1,
+  "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-12-14T22:17:05+00:00",
+  "home": "Espanyol",
+  "away": "Celta de Vigo",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "UPfaMcK1JWk",
+  "liga": 2,
+  "title": "CD ELDENSE 1 - 2 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-12-14T21:44:27+00:00",
+  "home": "Eldense",
+  "away": "Andorra",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
  }
 ]
