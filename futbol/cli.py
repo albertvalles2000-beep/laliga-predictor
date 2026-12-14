@@ -1131,6 +1131,29 @@ def cmd_tarjetas(args):
     print(actas.informe(actas.guardar()))
 
 
+def cmd_sanciones_acta(args):
+    """Sanciones de las actas del Comité de Competición que aún no se han cumplido → bajas (el acta es fuente oficial)."""
+    from . import actas
+    if not args.sin_red:
+        actas.actualizar(verbose=True)
+    p = actas.sanciones_pendientes()
+    if not p:
+        print("Ninguna sanción pendiente de apuntar.")
+    for x in p:
+        if not x.get("jugador"):
+            print(f"  ¿Quién es «{x['acta']}» ({x['equipo']})? No lo encuentro en la plantilla; míralo en {x['fuente']}")
+            continue
+        txt = f"{x['equipo']}: {x['jugador']} · {x['motivo']} · hasta el {x['hasta']} · {x['fuente']}"
+        if args.apuntar:
+            bajas.add(x["equipo"], x["jugador"], x["pos"], x["importancia"], fuente=x["fuente"], motivo=x["motivo"],
+                      hasta=x["hasta"])
+            print("  Apuntada: " + txt)
+        else:
+            print("  Por apuntar: " + txt)
+    if p and not args.apuntar:
+        print("Con --apuntar se registran como bajas.")
+
+
 def cmd_update(args):
     cmd_ingest(args)
     try:                                               # actas nuevas de la RFEF: una petición por jornada que falte
@@ -1301,6 +1324,9 @@ def main(argv=None):
     s = sub.add_parser("autopsia"); s.set_defaults(f=cmd_autopsia)
     s = sub.add_parser("leccion"); s.add_argument("texto"); s.add_argument("--partido"); s.set_defaults(f=cmd_leccion)
     s = sub.add_parser("simulate"); s.add_argument("--n", type=int, default=10000); s.set_defaults(f=cmd_simulate)
+    s = sub.add_parser("sanciones-acta", help="sanciones de las actas del Comité aún por cumplir → bajas (--apuntar)")
+    s.add_argument("--apuntar", action="store_true"); s.add_argument("--sin-red", action="store_true")
+    s.set_defaults(f=cmd_sanciones_acta)
     s = sub.add_parser("tarjetas", help="contrasta las tarjetas con las actas de la RFEF (ajustes y casos por mirar)")
     s.add_argument("--sin-red", action="store_true", help="no descarga actas nuevas"); s.set_defaults(f=cmd_tarjetas)
     s = sub.add_parser("update"); s.add_argument("--dias", type=int, default=10); odds_args(s)

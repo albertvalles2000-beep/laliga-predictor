@@ -414,3 +414,68 @@ def informe(c: dict | None = None) -> str:
         for s in c["suspensiones"]:
             L.append(f"  {s['equipo'] or s['club']} · {s['alias'] or s['nombre']}: {s['motivo'][:110]}")
     return "\n".join(L)
+
+
+# ----------------------------------------------------------------------------------------- sanciones del Comité como bajas
+def _motivo_baja(s: dict) -> str:
+    sec, d = s.get("seccion", "").upper(), s.get("motivo", "").lower()
+    if "ACUMULACI" in sec:
+        m = "Sancionado por acumulación de amarillas"
+    elif "DOBLE" in sec or "doble amonestaci" in d:
+        m = "Sancionado por doble amarilla"
+    elif "expulsión directa" in d or "expulsion directa" in d or "violenta" in d:
+        m = "Sancionado por roja directa"
+    else:
+        m = "Sancionado por el Comité de Competición"
+    return m + (f" ({s['partidos']} partidos)" if s.get("partidos", 0) > 1 else "")
+
+
+def sanciones_pendientes(jornadas: int = 2) -> list[dict]:
+    """Suspensiones de las últimas actas que aún no se han cumplido y no están en las bajas: equipo, jugador (nombre
+    nuestro), pos, importancia, motivo, hasta (día del último partido que se pierde) y fuente (el acta)."""
+    from . import bajas
+    from .analysis import group
+    from .convocatoria import mismo
+    matches, ps = db.load_matches(), db.load_table("player_stats")
+    season = matches[matches.played].season.max()
+    cur = matches[matches.season == season]
+    equipos = sorted(set(cur.home) | set(cur.away))
+    psn = ps[ps.match_id.isin(set(cur.match_id))]
+    hechas = [j for j in sorted({int(k) for k, v in _meta().items() if k.isdigit() and (v or {}).get("url")})][-jornadas:]
+    ya = bajas.load()
+    out = []
+    for j in hechas:
+        a = leer(j)
+        if not a or not a.get("url"):
+            continue
+        for s in a["suspensiones"]:
+            n = s.get("partidos") or 0
+            t = equipo(s["club"], equipos)
+            if n < 1 or not t:
+                continue
+            dia = pd.Timestamp(a.get("dia") or a.get("fecha"))
+            mt = cur[(cur.home == t) | (cur.away == t)].copy()
+            d = pd.to_datetime(mt.date)
+            mt["d"] = d.dt.tz_localize(None) if d.dt.tz is not None else d
+            jugados = mt[mt.played & (mt.d.dt.normalize() > dia.normalize())]
+            resto = n - len(jugados)
+            prox = mt[~mt.played].sort_values("d")
+            if resto < 1 or prox.empty:
+                continue                               # ya cumplida
+            ult = prox.iloc[min(resto, len(prox)) - 1].d
+            p = psn[psn.team == t]
+            jug = emparejar(s, sorted(set(p.player)))
+            if not jug:
+                out.append({"equipo": t, "jugador": None, "acta": s["nombre"], "fuente": a["url"]})
+                continue
+            if any(b["equipo"] == bajas.canonical(t) and mismo(b["jugador"], jug) for b in ya):
+                continue
+            pj = p[p.player == jug]
+            nt = max(1, len(set(p.match_id)))
+            tit = pj.starter.fillna(False).astype(bool).sum() / nt if len(pj) else 0
+            pos = pj.pos.dropna().mode()
+            g = group(pos.iloc[0]) if len(pos) else "MED"
+            out.append({"equipo": t, "jugador": jug, "acta": s["nombre"], "pos": g,
+                        "importancia": "clave" if tit >= 0.85 else "titular" if tit >= 0.5 else "rotacion",
+                        "motivo": _motivo_baja(s), "hasta": ult.strftime("%Y-%m-%d"), "fuente": a["url"], "jornada": j})
+    return out
