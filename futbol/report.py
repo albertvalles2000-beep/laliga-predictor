@@ -6978,6 +6978,17 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
                              note="Nuestro pronóstico")
         _X = played_xi(r.match_id) if sc_ else ({}, {}, {})
         _lu = lineup_card(r.home, r.away, _X[0], _X[1], _X[2], "Once inicial", slug(r.match_id)[2:] + "f")
+        _colj = ""
+        if sc_:      # la columna de la crónica (13/12/2026)
+            try:
+                _tbm = tb[tb.match_id == r.match_id].set_index("side") if tb is not None else None
+                _pos = ((float(_tbm.loc["home", "possessionPct"]), float(_tbm.loc["away", "possessionPct"]))
+                        if _tbm is not None and {"home", "away"} <= set(_tbm.index) else None)
+                _colj = _fx.columna_jugado_html(r, {"goles": _goles_cabecera(r.match_id, r.home, r.away, sc_), "E": E,
+                                                    "p": tuple(d["pred_1x2"]) if d else None, "poss": _pos,
+                                                    "mm": d.get("marcador_mas_probable") if d else None})
+            except Exception as ex:
+                print(f"[aviso] columna de la crónica ({r.home}-{r.away}): {ex}")
         details.append(named_html(f"""<section class="detail" id="{sid}" style="{cc_style(r.home, r.away)}" hidden>
   <a class="back" href="#inicio">← Todos los partidos</a>
   {_head}
@@ -6992,11 +7003,13 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {resumen_jugado_html(r, d, sc_, _lu, rec_card)}
   </div>
   <div class="ftab" data-ft="cronica" hidden>
+    {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel"><div class="lc-main">' if _colj else ''}
     {cronica_html(r)}
     {(lambda LX: LX["ev"] + (f"<details class='lx-prev'><summary>Ver la previa entera</summary>"
                              f"{LX['cruces']}{LX['guion']}{LX['momentos']}</details>" if LX["momentos"] else ""))(lectura_html(r.match_id, played=bool(r.played), partes=True))}
     {(lambda pv, ls: f'<div class="dgrid"><div class="dcol">{pv}</div><div class="dcol">{ls}</div></div>' if ls else pv)(
         f'<div class="panel"><h3>La previa</h3>{analyst_html(doc, aum)}</div>', lessons_html(r))}
+    {('</div>' + _colj + '</div>') if _colj else ''}
   </div>
   <div class="ftab" data-ft="datos" hidden>
     <div class="panel"><h3>Pronóstico y resultado</h3>{''.join(body) or "<p class='note'>Esperando el resultado.</p>"}</div>

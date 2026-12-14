@@ -1701,13 +1701,115 @@ def columna_html(r, hour: str = "", x: dict | None = None) -> str:
             f"<nav class='lc-ch' aria-label='Partes del análisis'>{chips}</nav><div class='lc-v'>{pans}</div>{tk}</div></aside>")
 
 
+def columna_jugado_html(r, x: dict | None = None) -> str:
+    """La columna fija de «Crónica y análisis» de un partido jugado (13/12/2026, aprobada con un «vale»): el estadio con
+    el marcador y los goleadores arriba, y debajo lo que va con cada bloque: las cifras reales, lo previsto frente a lo
+    real y el 1 X 2 que dábamos antes. Abajo, cómo quedan los dos en la tabla."""
+    from . import fotos
+    from . import report as R
+    x = x or {}
+    home, away = r.home, r.away
+    ok = lambda v: v is not None and v == v
+    gi = lambda c: int(getattr(r, c)) if ok(getattr(r, c, None)) else None
+    fh, fa = gi("fthg"), gi("ftag")
+    if fh is None or fa is None:
+        return ""
+    lk_t = lambda t, s: f"<a class='lc-t' href='#{crests.tslug(t)}' aria-label='{e(t)}'>{crests.img(t, s)}</a>"
+    fn = fotos.variante(home, 1)[0] if fotos.load().get(home) else ""
+    est = f" style=\"--ft:url(fotos/{fn});{fotos.estilo(fn, 0.25, 0.25)}\"" if fn else ""
+    md = f"Jornada {int(r.matchday)}" if r.matchday == r.matchday else ""
+    cuando = R._day_label(pd.Timestamp(r.date)).split(" de ")[0]
+    gl = x.get("goles") or ([], [])
+    gol = "".join(f"<div>{''.join(f'<span>{g}</span>' for g in L[:5])}</div>" for L in gl) if any(gl) else ""
+    head = (f"<div class='lc-hd{' ft' if fn else ''}'{est}><div class='lc-k'><span>{e(md)}</span><span>{e(cuando)} · Final</span></div>"
+            f"<div class='lc-m'><div>{lk_t(home, 52)}<b>{e(N.corto(home))}</b></div><strong class='lc-sc'>{fh}<i>–</i>{fa}</strong>"
+            f"<div>{lk_t(away, 52)}<b>{e(N.corto(away))}</b></div></div>"
+            + (f"<div class='lc-gls'>{gol}</div>" if gol else "") + "</div>")
+    P = {}
+    # la crónica: el partido en cifras (lo real)
+    poss = x.get("poss")
+    filas = []
+    if poss and all(ok(v) for v in poss):
+        filas.append(("Posesión", float(poss[0]), float(poss[1]), 0, "%"))
+    hy, ay = (gi("hy") or 0) + (gi("hr") or 0), (gi("ay") or 0) + (gi("ar") or 0)
+    for lab, a, b in (("Tiros", gi("hs"), gi("as_")), ("A puerta", gi("hst"), gi("ast")), ("Córners", gi("hc"), gi("ac")), ("Tarjetas", hy, ay)):
+        if a is not None and b is not None:
+            filas.append((lab, float(a), float(b), 0, ""))
+    if len(filas) >= 2:
+        mir = ""
+        for lab, a, b, d, u in filas:
+            mx = max(a, b) or 1
+            mir += (f"<div class='lc-mr'><em>{_cifra(a, d)}{u}</em><span class='l'><i style='width:{100 * a / mx:.0f}%'></i></span>"
+                    f"<small>{lab}</small><span class='r'><i style='width:{100 * b / mx:.0f}%'></i></span><em>{_cifra(b, d)}{u}</em></div>")
+        P["Lo previsto y lo que pasó"] = (f"<h5>El partido en cifras</h5><div class='lc-mr-h'>{crests.img(home, 22)}<span></span>{crests.img(away, 22)}</div>{mir}")
+    # lo que esperábamos: lo real en barra y lo previsto como marca ámbar
+    E = x.get("E") or {}
+    pr = []
+    for lab, real, ka, kb, d in (("Goles", (fh, fa), "home_goals", "away_goals", 1), ("Tiros", (gi("hs"), gi("as_")), "hs", "as", 1),
+                                 ("A puerta", (gi("hst"), gi("ast")), "hst", "ast", 1), ("Córners", (gi("hc"), gi("ac")), "hc", "ac", 1),
+                                 ("Tarjetas", (hy, ay), "hcards", "acards", 1)):
+        if real[0] is not None and real[1] is not None and ok(E.get(ka)) and ok(E.get(kb)):
+            pr.append((lab, real, (float(E[ka]), float(E[kb])), d))
+    if pr:
+        rows = ""
+        for lab, (ra, rb), (ea, eb), d in pr:
+            mx = max(ra, rb, ea, eb) or 1
+            rows += (f"<div class='lc-pv'><small>{lab}</small>"
+                     f"<div class='lc-pv-r'>{crests.img(home, 18)}<span><i class='c0' style='width:{100 * ra / mx:.0f}%'></i><u style='left:{100 * ea / mx:.0f}%'></u></span>"
+                     f"<b>{ra}</b><em>{_cifra(ea, d)}</em></div>"
+                     f"<div class='lc-pv-r'>{crests.img(away, 18)}<span><i class='c2' style='width:{100 * rb / mx:.0f}%'></i><u style='left:{100 * eb / mx:.0f}%'></u></span>"
+                     f"<b>{rb}</b><em>{_cifra(eb, d)}</em></div></div>")
+        P["Lo que esperábamos y lo que pasó"] = ("<h5>Lo previsto y lo real</h5>" + rows
+                                                + "<p class='lc-nt'>La barra es lo que pasó; la raya ámbar y la cifra pequeña, lo previsto.</p>")
+    # la previa: el 1 X 2 de antes, con lo que pasó marcado
+    p = x.get("p")
+    if p and all(ok(v) for v in p):
+        v = R.pct3(p)
+        real = 0 if fh > fa else (1 if fh == fa else 2)
+        hp = ("<h5>Lo que dábamos antes</h5><div class='lc-x3'>" + "".join(
+            f"<div class='{'real' if i == real else ''}'><b data-n='{v[i]}'>{v[i]}</b><small>{e(lab)}</small><i class='c{i}'></i>"
+            + ("<span class='lc-rl'>Pasó</span>" if i == real else "") + "</div>"
+            for i, lab in enumerate((N.corto(home), "Empate", N.corto(away)))) + "</div>")
+        if ok(E.get("home_goals")) and ok(E.get("away_goals")):
+            hp += (f"<h5>Goles previstos</h5><div class='lc-gp'><div>{crests.img(home, 26)}{_lc_n(float(E['home_goals']), 1)}</div><span>–</span>"
+                   f"<div>{_lc_n(float(E['away_goals']), 1)}{crests.img(away, 26)}</div></div>")
+        mm = x.get("mm")
+        if mm:
+            hp += (f"<h5>El marcador que más esperábamos</h5><div class='lc-mc'><div><b>{e(str(mm))}</b>"
+                   f"<small>{'Fue el final' if str(mm) == f'{fh}-{fa}' else 'Acabó ' + str(fh) + '-' + str(fa)}</small></div></div>")
+        P["La previa"] = hp
+    if not P:
+        return ""
+    # abajo: cómo quedan en la tabla
+    m = R.MATCHES_REF.get("m")
+    tabla = ""
+    if m is not None:
+        d0, d1 = pd.Timestamp(r.date), pd.Timestamp(r.date) + pd.Timedelta(days=1)
+        filas_t = ""
+        for t in (home, away):
+            a_, b_ = R.season_stats(t, d0) or {}, R.season_stats(t, d1) or {}
+            if not b_:
+                continue
+            dif = (a_.get("pos") - b_["pos"]) if a_ else 0
+            fl = f"<i class='up'>▲ {dif}</i>" if dif > 0 else (f"<i class='dn'>▼ {-dif}</i>" if dif < 0 else "<i class='eq'>=</i>")
+            filas_t += f"<div>{crests.img(t, 22)}<b>{b_['pos']}.º</b>{fl}<span>{b_['pts']} pts</span></div>"
+        if filas_t:
+            tabla = f"<button type='button' class='lc-tb go-tab' data-go='clasif'><span class='lc-tk-t'>Cómo quedan</span>{filas_t}</button>"
+    keys = list(P)
+    chips = "".join(f"<button type='button' data-t='{e(k)}'{' class=on' if i == 0 else ''}>{e({'Lo previsto y lo que pasó': 'La crónica', 'Lo que esperábamos y lo que pasó': 'Previsto y real', 'La previa': 'La previa'}[k])}</button>"
+                    for i, k in enumerate(keys))
+    pans = "".join(f"<div class='lc-p{' on' if i == 0 else ''}' data-t='{e(k)}'>{P[k]}</div>" for i, k in enumerate(keys))
+    return (f"<aside class='lc-col' aria-label='Lo esencial del partido'><div class='lc-box'>{head}"
+            f"<nav class='lc-ch' aria-label='Partes de la crónica'>{chips}</nav><div class='lc-v'>{pans}</div>{tabla}</div></aside>")
+
+
 COL_CSS = """
 /* 48 · la columna de la lectura (13/12/2026) */
 .lc-wrap { display: block; }
 .lc-col { display: none; }
 @media (min-width: 1100px) {
   .lc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
-  .lc-wrap > .ax { min-width: 0; }
+  .lc-wrap > .ax, .lc-wrap > .lc-main { min-width: 0; }
   .lc-col { display: block; position: sticky; top: 132px; min-width: 0; }
 }
 .lc-box { background: #fff; border-radius: 12px; box-shadow: 0 6px 22px rgba(18,38,58,.14); overflow: hidden; color: #1b2733;
@@ -1798,6 +1900,27 @@ COL_CSS = """
 .lc-tk-p { display: block; font-weight: 600; font-size: 13.5px; }
 .lc-tk-q { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-top: 8px; }
 .lc-tk-q b { font: 400 24px Anton, sans-serif; background: #12263a; color: #f0b23e; padding: 2px 11px; border-radius: 6px; transform: rotate(-3deg); }
+.lc-sc { font: 400 46px/1 Anton, sans-serif; color: #fff; letter-spacing: .02em; padding: 0 6px; }
+.lc-sc i { font-style: normal; color: #f0b23e; margin: 0 6px; }
+.lc-gls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; line-height: 1.35; }
+.lc-gls > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }
+.lc-gls a, .lc-gls .pl { color: #fff !important; text-decoration: none; font-weight: 600; }
+.lc-gls .nw { color: #f0b23e; }
+.lc-x3 > div.real { background: #12263a; color: #fff; } .lc-x3 > div.real small { color: #c9d6e3; }
+.lc-rl { position: absolute; top: 4px; right: 5px; font: 600 9px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .08em; text-transform: uppercase; color: #f0b23e; }
+.lc-pv { margin: 0 0 10px; } .lc-pv > small { display: block; font-size: 12px; font-weight: 600; color: #4a5866; margin-bottom: 3px; }
+.lc-pv-r { display: grid; grid-template-columns: auto 1fr 26px 30px; align-items: center; gap: 8px; margin: 3px 0; }
+.lc-pv-r span { position: relative; height: 10px; background: #eef2f6; border-radius: 5px; }
+.lc-pv-r span i { display: block; height: 100%; border-radius: 5px; transform-origin: left; }
+.lc-pv-r span u { position: absolute; top: -3px; width: 3px; height: 16px; margin-left: -1.5px; background: #f0b23e; border-radius: 2px; }
+.lc-pv-r b { font: 400 17px Anton, sans-serif; text-align: right; } .lc-pv-r em { font-style: normal; font-size: 12px; color: #4a5866; }
+.lc-tb { display: block; width: 100%; text-align: left; text-transform: none; letter-spacing: 0; border: 0; background: #12263a; color: #fff; padding: 12px 15px 14px; cursor: pointer; font: inherit; }
+.lc-tb:hover { text-decoration: none; background: #1b3550; }
+.lc-tb .lc-tk-t { color: #f0b23e; margin-bottom: 6px; }
+.lc-tb > div { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 10px; margin: 5px 0; }
+.lc-tb b { font: 400 22px Anton, sans-serif; color: #fff !important; } .lc-tb span:not(.lc-tk-t) { font-size: 13px; color: #c9d6e3; }
+.lc-tb i { font-style: normal; font-size: 12px; font-weight: 600; } .lc-tb i.up { color: #6fd39a; } .lc-tb i.dn { color: #ff8a80; } .lc-tb i.eq { color: #9fb3c8; }
+@media (prefers-reduced-motion: no-preference) { .lc-p.on .lc-pv-r i { animation: lc-gr .9s .12s cubic-bezier(.2,.7,.2,1) backwards; } }
 @media (prefers-reduced-motion: no-preference) {
   .lc-p.on { animation: lc-in .45s cubic-bezier(.2,.7,.2,1) backwards; }
   .lc-p.on .lc-mr i, .lc-p.on .lc-pg i, .lc-p.on .lc-ds i { animation: lc-gr .9s .12s cubic-bezier(.2,.7,.2,1) backwards; }
@@ -1837,31 +1960,38 @@ COL_JS = r"""<script>
     col.querySelectorAll('.lc-ch button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
     cuenta(p);
   };
+  // el título de cada bloque: «Lo que esperábamos y lo que pasó · …» cuenta como «Lo que esperábamos y lo que pasó»
+  const TIT = new WeakMap();
+  const tit = s => { if (TIT.has(s)) return TIT.get(s);
+    const h = s.querySelector(':scope > .axc-h h3, :scope > h3'); const c = s.closest('.lc-wrap').querySelector('.lc-col');
+    const t = h ? h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent.trim() : h.textContent.trim() : '';
+    const k = c ? [...c.querySelectorAll('.lc-p')].map(x => x.dataset.t).find(x => t.startsWith(x)) || t : t;
+    TIT.set(s, k); return k; };
   const activo = () => [...document.querySelectorAll('.lc-col')].find(c => c.offsetParent);
   let pend = false;
   const mira = () => {
     pend = false;
     const col = activo(); if (!col) return;
     if (!col.classList.contains('vis')) { col.classList.add('vis'); cuenta(col.querySelector('.lc-p.on') || col); }
-    const secs = [...col.closest('.lc-wrap').querySelectorAll('.ax > .axc')];
+    const W = col.closest('.lc-wrap'), secs = [...W.querySelectorAll(W.dataset.sec || '.ax > .axc')];
     const y = innerHeight * 0.42; let t = null;
-    for (const s of secs) { if (s.getBoundingClientRect().top < y) t = (s.querySelector('.axc-h h3') || {}).textContent; }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) t = (secs[secs.length - 1].querySelector('.axc-h h3') || {}).textContent;
+    for (const s of secs) { if (s.getBoundingClientRect().top < y) t = tit(s); }
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && secs.length) t = tit(secs[secs.length - 1]);
     const ps = [...col.querySelectorAll('.lc-p')].map(x => x.dataset.t);
-    if (t && !ps.includes(t)) { const i = secs.findIndex(s => (s.querySelector('.axc-h h3') || {}).textContent === t);
-      for (let j = i; j >= 0; j--) { const tt = (secs[j].querySelector('.axc-h h3') || {}).textContent; if (ps.includes(tt)) { t = tt; break; } } }
+    if (t && !ps.includes(t)) { const i = secs.findIndex(s => tit(s) === t);
+      for (let j = i; j >= 0; j--) { const tt = tit(secs[j]); if (ps.includes(tt)) { t = tt; break; } } }
     pon(col, ps.includes(t) ? t : ps[0]);
   };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(mira); } }, {passive: true});
   document.addEventListener('click', ev => {
     const b = ev.target.closest('.lc-ch button'); if (b) {
       const col = b.closest('.lc-col'), t = b.dataset.t;
-      const s = [...col.closest('.lc-wrap').querySelectorAll('.ax > .axc')].find(x => (x.querySelector('.axc-h h3') || {}).textContent === t);
+      const W = col.closest('.lc-wrap'), s = [...W.querySelectorAll(W.dataset.sec || '.ax > .axc')].find(x => tit(x) === t);
       pon(col, t);
       if (s) { pend = true; scrollTo({top: s.getBoundingClientRect().top + scrollY - 140, behavior: RM ? 'auto' : 'smooth'}); setTimeout(() => { pend = false; }, 900); }
       return;
     }
-    if (ev.target.closest('.fnav [data-ft="analisis"]')) setTimeout(mira, 80);
+    if (ev.target.closest('.fnav [data-ft="analisis"], .fnav [data-ft="cronica"]')) setTimeout(mira, 80);
   });
   const reloj = () => document.querySelectorAll('.lc-cd[data-ko]').forEach(c => {
     if (!c.offsetParent) return;
