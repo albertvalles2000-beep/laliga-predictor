@@ -604,7 +604,7 @@ def jornadas_q_html() -> str:
                 boxes = ("<span class='qbx pl'><i class='qlab'>Pleno</i>" + "".join(f"<span class='bx{' on' if k == hs else ''}'>{k}</span>" for k in "012M")
                          + "<i></i>" + "".join(f"<span class='bx{' on' if k == as_ else ''}'>{k}</span>" for k in "012M") + "</span>")
             else:
-                boxes = "<span class='qbx'><i class='qlab'>Signo</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'>{k}</span>" for k in "1X2") + "</span>"
+                boxes = "<span class='qbx'><i class='qlab'>Signo</i>" + "".join(f"<span class='bx{' on' if r['real'] == k else ''}'{f' title={chr(39)}Salió {k}{chr(39)}' if r['real'] == k else ''}>{k}</span>" for k in "1X2") + "</span>"
             score = (f"<span class='qsc{'' if r.get('final') else ' live'}'{'' if r.get('final') else ' title="En juego"'}>{g[0]}<i>-</i>{g[1]}</span>"
                      if done else "<span class='qsc pend'>–</span>")
             mine = ""
@@ -624,13 +624,13 @@ def jornadas_q_html() -> str:
             pron = "<span class='pr e'></span>"
             if not pl and r.get("signo") and r.get("p"):
                 pa = sum(r["p"]["1X2".index(k)] for k in r["signo"] if k in "1X2")
-                ok_ = (r["real"] in r["signo"]) if r["real"] and r.get("final") else None
-                pron = (f"<span class='pr{' y' if ok_ else (' n' if ok_ is False else '')}' data-n='{r['n']}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
+                # sin verde ni rojo según acierte o falle: sería un recuento nuestro a la vista (14/12/2026); el resultado ya
+                # sale marcado en las casillas del signo
+                pron = (f"<span class='pr' data-n='{r['n']}' title='Nuestro pronóstico: {pa * 100:.0f} % de acertarlo'>"
                         f"<i class='qlab'>Pronóstico</i><b>{e(r['signo'])}</b><small>{pa * 100:.0f} %</small></span>")
             elif pl and (j.get("resumen") or {}).get("pleno"):
                 cp, pp = j["resumen"]["pleno"]
-                pok_ = (str(cp) == f"{pl_sign(g[0])}-{pl_sign(g[1])}") if done and r.get("final") else None
-                pron = (f"<span class='pr{' y' if pok_ else (' n' if pok_ is False else '')}' title='El resultado más probable del Pleno'>"
+                pron = (f"<span class='pr' title='El resultado más probable del Pleno'>"
                         f"<i class='qlab'>Pronóstico</i><b>{e(cp)}</b><small>{pp * 100:.0f} %</small></span>")
             tag_ = "a" if r.get("href") else "div"
             hr_ = f" href='{e(r['href'])}' target='_top' title='Ver la ficha del partido'" if r.get("href") else ""
@@ -835,7 +835,7 @@ def build() -> str:
 .qrow {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px; }}
 .qrow.mine {{ grid-template-columns: 40px minmax(0, 1fr) 70px minmax(0, 1fr) 64px 176px 44px; }}
 .pr {{ display: grid; justify-items: center; line-height: 1.05; }} .pr b {{ font: 700 16px var(--display); color: var(--navy); }}
-.pr small {{ font-size: 11px; color: var(--muted); }} .pr.y b {{ color: var(--good); }} .pr.n b {{ color: var(--bad); text-decoration: line-through; }}
+.pr small {{ font-size: 11px; color: var(--muted); }}
 .pr-h {{ text-align: center; }} .qlab {{ display: none; }}
 .tk-pr {{ padding: 9px 18px; font-size: 14px; background: #fdf3f4; border-bottom: 1px solid var(--line); color: var(--fg); }} .tk-pr b {{ color: #a01818; }}
 .qrow.qcols {{ padding: 7px 18px; border-bottom: 2px solid var(--navy); font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }}

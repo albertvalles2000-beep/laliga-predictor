@@ -364,6 +364,7 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
     m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
     cas, pts_, jug_, nx_ = "", 0, 0, False
+    _pmd = pd.to_numeric(m_[~m_.played.astype(bool)].matchday, errors="coerce").min()   # primera jornada que le queda
     for r in m_.itertuples():
         home = r.home == team
         riv = r.away if home else r.home
@@ -377,13 +378,15 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
             pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
             cls, txt = f"tz r{k}", f"{int(gf_)}-{int(ga_)}"
             tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra ' + N.el(riv) if home else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})"
+            if _pmd == _pmd and r.matchday == r.matchday and r.matchday > _pmd:   # jugado antes de su turno (14/12/2026)
+                cls += " adl"; tit += " · partido adelantado"
         else:
             hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
             cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
             tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
             nx_ = True
         cas += (f"<a class='{cls}' href='{hr}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{crests.img(riv, 26)}"
-                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em></a>")
+                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em>{'<span class=tz-adl>Adelantado</span>' if ' adl' in cls else ''}</a>")
     if cas:
         quedan = len(m_) - jug_
         cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
@@ -993,6 +996,8 @@ a.tz.rG { background: #2e7d4f; } a.tz.rE { background: #5d6975; } a.tz.rP { back
 a.tz.rG, a.tz.rE, a.tz.rP { box-shadow: none; } a.tz.rG *, a.tz.rE *, a.tz.rP * { color: #fff; }
 a.tz.pend b { font: 700 12px/16px var(--display); color: var(--fg); }
 a.tz.nx { box-shadow: inset 0 0 0 3px #f0b23e; }
+a.tz { position: relative; } a.tz .tz-adl { position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%); font: 700 8.5px/1 var(--body); text-transform: uppercase; letter-spacing: .05em; color: #12263a !important; background: #f0b23e; padding: 2px 4px; white-space: nowrap; }
+a.tz.adl { margin-bottom: 6px; }
 a.tz:hover { transform: translateY(-3px); box-shadow: 0 8px 16px -10px rgba(18,38,58,.6); } a.tz.nx:hover { box-shadow: inset 0 0 0 3px #f0b23e, 0 8px 16px -10px rgba(18,38,58,.6); }
 @media (max-width: 960px) { .tz-row { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .tz-row { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tz-ley { margin-left: 0; } }

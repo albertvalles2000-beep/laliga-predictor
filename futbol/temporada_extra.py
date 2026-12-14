@@ -724,8 +724,19 @@ def cifras_temporada(matches: pd.DataFrame) -> dict:
     if p.empty:
         return {}
     G = _goles(p)
-    rem = 0
-    desc = 0
+    rem, desc = _rem_desc(p, G)
+    out = {"liga": "Segunda" if config.SEGUNDA else "Primera", "temporada": season, "partidos": len(p),
+           "goles": int((p.fthg + p.ftag).sum()), "local": int((p.fthg > p.ftag).sum()), "empates": int((p.fthg == p.ftag).sum()),
+           "fuera": int((p.fthg < p.ftag).sum()), "cero": int((p.fthg == 0).sum() + (p.ftag == 0).sum()),
+           "goleadas": int(((p.fthg - p.ftag).abs() >= 3).sum())}
+    if len(G) >= max(10, len(p) // 2):
+        out.update({"remontadas": int(rem), "descuento": int(desc), "con_minuto": len(G)})
+    return out
+
+
+def _rem_desc(p: pd.DataFrame, G: dict) -> tuple[int, int]:
+    """Partidos ganados tras ir perdiendo y goles del minuto 90 en adelante, sobre los partidos con el minuto de cada gol."""
+    rem = desc = 0
     for r in p.itertuples():
         if r.match_id not in G:
             continue
@@ -736,37 +747,170 @@ def cifras_temporada(matches: pd.DataFrame) -> dict:
             hl |= h < a; al |= a < h
         rem += (hl and r.fthg > r.ftag) or (al and r.ftag > r.fthg)
         desc += sum(1 for m in G[r.match_id]["min"] if m >= 90)
-    out = {"liga": "Segunda" if config.SEGUNDA else "Primera", "temporada": season, "partidos": len(p),
-           "goles": int((p.fthg + p.ftag).sum()), "local": int((p.fthg > p.ftag).sum()), "empates": int((p.fthg == p.ftag).sum()),
-           "fuera": int((p.fthg < p.ftag).sum()), "cero": int((p.fthg == 0).sum() + (p.ftag == 0).sum()),
-           "goleadas": int(((p.fthg - p.ftag).abs() >= 3).sum())}
-    if len(G) >= max(10, len(p) // 2):
-        out.update({"remontadas": int(rem), "descuento": int(desc), "con_minuto": len(G)})
+    return int(rem), int(desc)
+
+
+_NUM_P = {2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve", 10: "diez", 11: "once", 12: "doce",
+          13: "trece", 14: "catorce", 15: "quince"}
+
+
+def _n_pal(n: int, fem: bool = False) -> str:
+    return ("una" if fem else "uno") if n == 1 else _NUM_P.get(n, str(n))
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:] if s else s
+
+
+@_seguro(dict)
+def contexto_cifras(c: dict, lg: str = "1") -> dict:
+    """Una línea de contexto por cifra de la temporada en cifras (aprobado el 14/12/2026), comparada con las temporadas
+    anteriores completas de la base de esa liga. «A estas alturas» es con el mismo número de partidos jugados (los primeros
+    por fecha). Solo sale la frase que se puede afirmar con los datos: si no hay temporadas comparables, esa cifra va sin línea.
+    Remontadas y goles del 90 se comparan solo con temporadas con el minuto de los goles en una parte parecida de los partidos."""
+    import sqlite3
+    if not c or not c.get("partidos") or not c.get("temporada"):
+        return {}
+    dbp = config.ROOT / "data" / ("segunda/futbol.db" if lg == "2" else "futbol.db")
+    if not dbp.exists():
+        return {}
+    with sqlite3.connect(dbp) as con:
+        m = pd.read_sql("SELECT match_id, season, date, home, away, fthg, ftag, played FROM matches", con)
+        try:
+            gq = pd.read_sql("SELECT match_id, minuto, side FROM pbp_goals ORDER BY match_id, minuto", con)
+        except Exception:
+            gq = None
+    m["played"] = m.played.fillna(0).astype(bool) & m.fthg.notna() & m.ftag.notna()
+    m["date"] = pd.to_datetime(m.date, errors="coerce")
+    cur, N = str(c["temporada"]), int(c["partidos"])
+    previas = sorted((s for s in m.season.dropna().unique() if str(s) < cur), reverse=True)    # de la más reciente hacia atrás
+    G_all = {}
+    if gq is not None:
+        for mid, q in gq.groupby("match_id"):
+            G_all[mid] = q
+    temporadas = []      # (nombre, entera, a estas alturas)
+    for s in previas:
+        g = m[m.season == s]
+        ne = len(set(g.home) | set(g.away))
+        j = g[g.played].sort_values(["date", "match_id"])
+        if ne < 4 or len(j) < ne * (ne - 1) or len(j) < N:
+            break                      # temporada incompleta o con otro formato: aquí se acaba la comparación
+        def cuenta(p):
+            p = p.copy()
+            p["fthg"], p["ftag"] = p.fthg.astype(int), p.ftag.astype(int)
+            G = {}
+            fin = {r.match_id: (r.fthg, r.ftag) for r in p.itertuples()}
+            for mid in p.match_id:
+                q = G_all.get(mid)
+                if q is None:
+                    continue
+                lados = list(q.side)
+                if (lados.count("home"), lados.count("away")) == fin[mid]:
+                    G[mid] = {"lados": lados, "min": list(q.minuto)}
+            rem, desc = _rem_desc(p, G)
+            return {"n": len(p), "goles": int((p.fthg + p.ftag).sum()), "local": int((p.fthg > p.ftag).sum()),
+                    "empates": int((p.fthg == p.ftag).sum()), "fuera": int((p.fthg < p.ftag).sum()),
+                    "cero": int((p.fthg == 0).sum() + (p.ftag == 0).sum()), "goleadas": int(((p.fthg - p.ftag).abs() >= 3).sum()),
+                    "remontadas": rem, "descuento": desc, "cob": len(G) / max(1, len(p))}
+        temporadas.append((str(s), cuenta(j), cuenta(j.head(N))))
+    if not temporadas:
+        return {}
+    out = {}
+    pasado = temporadas[0]
+
+    def racha(vals, x):
+        """Cuántas temporadas seguidas, desde la última, quedan por debajo (o por encima) de x, y cuál corta la racha."""
+        for sgn in (1, -1):
+            k = 0
+            while k < len(vals) and (vals[k][1] is not None) and sgn * vals[k][1] < sgn * x:
+                k += 1
+            if k >= 3:
+                corta = vals[k][0] if k < len(vals) and vals[k][1] is not None else None
+                return sgn, k, corta, k == len(vals)
+        return 0, 0, None, False
+
+    # goles: los de a estas alturas del año pasado
+    d = c["goles"] - pasado[2]["goles"]
+    out["goles"] = (f"{_cap(_n_pal(abs(d)))} {'más' if d > 0 else 'menos'} que a estas alturas del año pasado" if d
+                    else "Los mismos que a estas alturas del año pasado")
+    # goles por partido: frente a la media de cada temporada entera
+    med = round(c["goles"] / N, 2)
+    vals = [(s, round(t["goles"] / t["n"], 2)) for s, t, _ in temporadas]
+    sgn, k, corta, todas = racha(vals, med)
+    if sgn:
+        adj = "alta" if sgn > 0 else "baja"
+        out["media"] = (f"La más {adj} de las {_n_pal(k + 1, True)} últimas temporadas" if todas
+                        else f"La más {adj} desde la temporada {corta}" if corta else "")
+    if not out.get("media"):
+        out["media"] = f"La temporada pasada acabó con {_coma(vals[0][1], 2)} por partido"
+    # cifras que se cuentan: frente a las mismas alturas de cada temporada; si ya iguala la temporada pasada entera, se dice
+    for key, fem, nombre in (("goleadas", True, "goleadas"), ("cero", True, "veces"), ("remontadas", False, "partidos"),
+                             ("descuento", False, "goles")):
+        if key not in c:
+            continue
+        x = int(c[key])
+        minuto = key in ("remontadas", "descuento")
+        cob = (c.get("con_minuto") or N) / N
+        ok = (lambda t: abs(t["cob"] - cob) <= .05) if minuto else (lambda t: True)
+        vals = [(s, a[key] if ok(a) else None) for s, _, a in temporadas]
+        tan = ("tantas" if fem else "tantos")
+        poco = ("tan pocas" if fem else "tan pocos")
+        sgn, k, corta, todas = racha(vals, x)
+        txt = ""
+        if sgn:
+            q = tan if sgn > 0 else poco
+            if todas:
+                txt = f"Ninguna de las {_n_pal(k, True)} temporadas anteriores llevaba {q} a estas alturas"
+            elif corta:
+                txt = f"{_cap(q)} a estas alturas no se veían desde la temporada {corta}"
+        if not txt and (not minuto or abs(pasado[1]["cob"] - cob) <= .05) and pasado[1][key] and x >= pasado[1][key]:
+            txt = (f"Ya {tan} como en toda la {pasado[0]}" if x == pasado[1][key] else f"Ya más que en toda la {pasado[0]}")
+        if not txt and vals[0][1] is not None:
+            d = x - vals[0][1]
+            txt = (f"{_cap(_n_pal(abs(d), fem))} {'más' if d > 0 else 'menos'} que a estas alturas del año pasado" if d
+                   else f"{'Las mismas' if fem else 'Los mismos'} que a estas alturas del año pasado")
+        if txt:
+            out[key] = txt
+    # cómo acaban: las victorias del local frente a cada temporada entera
+    loc = c["local"] / N
+    vals = [(s, t["local"] / t["n"]) for s, t, _ in temporadas]
+    sgn, k, corta, todas = racha(vals, loc)
+    if sgn and todas:
+        out["split"] = f"Al local le va {'mejor' if sgn > 0 else 'peor'} que en cualquiera de las {_n_pal(k, True)} temporadas anteriores"
+    elif sgn and corta:
+        out["split"] = f"Al local no le iba tan {'bien' if sgn > 0 else 'mal'} desde la temporada {corta}"
+    else:
+        t = pasado[1]
+        from .ligaf import pct3
+        a, b, z = pct3(t["local"] / t["n"], t["empates"] / t["n"], t["fuera"] / t["n"])
+        out["split"] = f"La temporada pasada: {a} % de victorias del local, {b} % de empates y {z} % del visitante"
     return out
 
 
 def cifras_html(c: dict, lg: str = "") -> str:
     """El muro de cifras listo para meter en la Portada (lleva su estilo y su script). `lg`: «1» o «2», para el selector
-    de liga de la Portada (data-lg)."""
+    de liga de la Portada (data-lg). Cada cifra lleva debajo su línea de contexto (contexto_cifras), si la hay."""
     if not c or not c.get("partidos"):
         return ""
     n = c["partidos"]
     pct = lambda x: round(100 * x / n)
     med = _coma(c["goles"] / n, 2)
-    cel = [f"<div><b data-n='{c['goles']}'>{_mil(c['goles'])}</b><span>goles en {n} partidos</span></div>",
-           f"<div><b>{med}</b><span>goles por partido</span></div>"]
+    X = contexto_cifras(c, lg or "1")
+    cx = lambda k: f"<small class='tx-cf-c'>{e(X[k])}</small>" if X.get(k) else ""
+    cel = [f"<div><b data-n='{c['goles']}'>{_mil(c['goles'])}</b><span>goles en {n} partidos</span>{cx('goles')}</div>",
+           f"<div><b>{med}</b><span>goles por partido</span>{cx('media')}</div>"]
     if "remontadas" in c:
-        cel.append(f"<div><b data-n='{c['remontadas']}'>{c['remontadas']}</b><span>partidos ganados tras ir perdiendo</span></div>")
-    cel.append(f"<div><b data-n='{c['goleadas']}'>{c['goleadas']}</b><span>goleadas (tres goles o más de diferencia)</span></div>")
-    cel.append(f"<div><b data-n='{c['cero']}'>{c['cero']}</b><span>veces que un equipo no marcó</span></div>")
+        cel.append(f"<div><b data-n='{c['remontadas']}'>{c['remontadas']}</b><span>partidos ganados tras ir perdiendo</span>{cx('remontadas')}</div>")
+    cel.append(f"<div><b data-n='{c['goleadas']}'>{c['goleadas']}</b><span>goleadas (tres goles o más de diferencia)</span>{cx('goleadas')}</div>")
+    cel.append(f"<div><b data-n='{c['cero']}'>{c['cero']}</b><span>veces que un equipo no marcó</span>{cx('cero')}</div>")
     if "descuento" in c:
-        cel.append(f"<div><b data-n='{c['descuento']}'>{c['descuento']}</b><span>goles del minuto 90 en adelante</span></div>")
+        cel.append(f"<div><b data-n='{c['descuento']}'>{c['descuento']}</b><span>goles del minuto 90 en adelante</span>{cx('descuento')}</div>")
     cel.append(f"<div class='wide'><span class='k'>Cómo acaban los partidos</span><div class='split'>"
                f"<i style='flex:{c['local']};background:#2e7d4f'>{pct(c['local'])} %</i>"
                f"<i style='flex:{c['empates']};background:#5d6975'>{pct(c['empates'])} %</i>"
                f"<i style='flex:{c['fuera']};background:#b3362b'>{pct(c['fuera'])} %</i></div>"
                f"<div class='split-k'><em style='flex:{c['local']}'>Gana el local</em><em style='flex:{c['empates']}'>Empate</em>"
-               f"<em style='flex:{c['fuera']}'>Gana el visitante</em></div></div>")
+               f"<em style='flex:{c['fuera']}'>Gana el visitante</em></div>{cx('split')}</div>")
     nota = ""
     if "con_minuto" in c and c["con_minuto"] < n:
         nota = f"<p class='tx-cf-n'>Remontadas y goles del 90 en adelante: sobre los {c['con_minuto']} partidos con el minuto de cada gol.</p>"
@@ -979,10 +1123,10 @@ CSS = """
 .tx-tt-r em { font: 400 16px/1 var(--titular); font-style: normal; color: #12263a; text-align: right; }
 .tx-tt-r small { font: 700 12px var(--display); text-align: right; }
 .tx-tt-r small.up { color: #23703f; } .tx-tt-r small.dn { color: #b3362b; } .tx-tt-r small.eq { color: var(--muted); }
-.tx-tt-r.z1 { box-shadow: inset 4px 0 0 #2a6fb0; } .tx-tt-r.z2 { box-shadow: inset 4px 0 0 #e07b2a; } .tx-tt-r.z3 { box-shadow: inset 4px 0 0 #b3362b; }
+.tx-tt-r.z1 { box-shadow: inset 4px 0 0 #1e7a3c; } .tx-tt-r.z2 { box-shadow: inset 4px 0 0 #1f5fae; } .tx-tt-r.z3 { box-shadow: inset 4px 0 0 #c62828; }
 .tx-ley { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font: 500 12.5px var(--display); color: var(--muted); }
 .tx-ley i { display: inline-block; width: 4px; height: 13px; margin-right: 6px; vertical-align: -2px; }
-.tx-ley i.z1 { background: #2a6fb0; } .tx-ley i.z2 { background: #e07b2a; } .tx-ley i.z3 { background: #b3362b; }
+.tx-ley i.z1 { background: #1e7a3c; } .tx-ley i.z2 { background: #1f5fae; } .tx-ley i.z3 { background: #c62828; }
 @media (prefers-reduced-motion: reduce) { .tx-tt-r, .tx-rr, .tx-rb { transition: none !important; } }
 
 /* 11 · récords */
@@ -1120,6 +1264,10 @@ CSS_CIFRAS = """
 .tx-cf .split-k { display: flex; gap: 2px; margin-top: 5px; }
 .tx-cf .split-k em { font: 500 12px var(--display, "Roboto Condensed", sans-serif); font-style: normal; color: #c7d2dc; text-align: center; min-width: 0; overflow-wrap: anywhere; margin: 0; }
 .tx-cf-n { color: var(--muted, #5a6673); font-size: 13px; margin: 10px 0 0; text-align: justify; }
+/* la línea de contexto de cada cifra (14/12/2026): frente a las temporadas anteriores */
+.tx-cf-grid .tx-cf-c { display: block; margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.16); font: 500 12.5px/1.4 var(--display, "Roboto Condensed", sans-serif);
+  color: #ffd28a; text-align: justify; text-align-last: left; hyphens: manual; }
+.tx-cf-grid .wide .tx-cf-c { margin-top: 10px; }
 @media (prefers-reduced-motion: no-preference) {
   .tx-cf .split i:first-child { animation: tx-cf-crece 1s cubic-bezier(.3,.8,.3,1) backwards .2s; transform-origin: left; } }
 @keyframes tx-cf-crece { from { transform: scaleX(0); } }

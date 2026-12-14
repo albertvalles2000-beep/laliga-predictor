@@ -178,6 +178,9 @@ _ICONOS = [
 def pildora_html() -> str:
     links = "".join(f"<a href='#v-{v}' data-pv='{v}'><svg viewBox='0 0 24 24' aria-hidden='true'>{ic}</svg><span>{n}</span></a>"
                     for v, n, ic in _ICONOS)
+    # Interno, al final y en gris (14/12/2026: arriba en el móvil se quedaba solo y ocupaba el sitio más visible)
+    links += ("<!--INT--><a href='#v-interno' data-pv='interno' class='pil-int'><svg viewBox='0 0 24 24' aria-hidden='true'>"
+              "<rect x='5' y='11' width='14' height='9' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/></svg><span>Interno</span></a><!--/INT-->")
     return f"<nav class='pil' aria-label='Secciones'>{links}</nav><div class='pil-sp' aria-hidden='true'></div>"
 
 
@@ -185,7 +188,7 @@ CSS_PILDORA = """
 .pil, .pil-sp { display: none; }
 @media (max-width: 760px) {
   .pil { position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 6px 4px;
     background: var(--navy, #12263a); border-radius: 22px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06) inset;
     transition: transform .35s cubic-bezier(.3,.8,.3,1); }
   .pil.hide { transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom, 0px))); }
@@ -197,8 +200,9 @@ CSS_PILDORA = """
   .pil-sp { display: block; height: calc(78px + env(safe-area-inset-bottom, 0px)); }
   /* el botón «volver arriba» va encima de la píldora, no debajo (13/12/2026) */
   .lab-top { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-  /* las cinco pestañas ya van en la píldora: arriba no se repiten; Interno, que no está en ella, se queda (13/12/2026) */
-  .ab-sub .tabs a:not(.tab-int) { display: none; }
+  /* las pestañas van en la píldora y arriba no se repiten; Interno también va en ella, al final y en gris (14/12/2026) */
+  .ab-sub .tabs a { display: none; }
+  .pil a.pil-int { color: #7d8b99; } .pil a.pil-int.on { color: var(--navy, #12263a); }
 }
 @media (prefers-reduced-motion: reduce) { .pil, .pil a { transition: none; } }
 """

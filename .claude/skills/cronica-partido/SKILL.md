@@ -30,7 +30,7 @@ La crónica tiene tres párrafos que empiezan exactamente así (el panel los sep
 **Comparación:** …
 ```
 
-- **Previsión**: lo que esperábamos, en una o dos frases (favorito con su porcentaje, tipo de partido).
+- **Previsión**: lo que esperábamos, en una o dos frases (quién era favorito y cuánto, **en palabras y sin porcentaje** desde el 14/12/2026: «gran favorito», «partido abierto»; tipo de partido). Las cifras ya van en la columna y en las cajas.
 - **Resultado**: el marcador y lo que pasó, con los hechos que cambian el partido (goles con minuto, expulsiones,
   penaltis) y la estadística principal. Las **dos primeras frases** salen en «Cómo fue» del panel: lo esencial va
   ahí.

@@ -627,10 +627,10 @@ footer { padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; 
 .mvp { flex: none; display: inline-block; margin-left: auto; padding: 2px 5px; border-radius: 3px; font: 700 11px/1.2 var(--display); font-style: normal; white-space: nowrap; }
 .mvp.up { color: #fff; background: #1b7a43; } .mvp.dn { color: #fff; background: #b8322a; } .mvp.eq { color: #6b7785; padding: 2px 7px; }
 .stand td.p { font-weight: 700; }
-.stand tr.z1 td.n { border-left-color: var(--accent); } .stand tr.z2 td.n { border-left-color: #5fb3c9; } .stand tr.z3 td.n { border-left-color: var(--bad); }
+.stand tr.z1 td.n { border-left-color: #1e7a3c; } .stand tr.z2 td.n { border-left-color: #1f5fae; } .stand tr.z3 td.n { border-left-color: #c62828; }   /* zonas clásicas en todo el panel (14/12/2026) */
 .stand .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; font-size: 11.5px; color: var(--muted); }
 .stand .leg i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
-.stand .leg i.z1 { background: var(--accent); } .stand .leg i.z2 { background: #5fb3c9; } .stand .leg i.z3 { background: var(--bad); }
+.stand .leg i.z1 { background: #1e7a3c; } .stand .leg i.z2 { background: #1f5fae; } .stand .leg i.z3 { background: #c62828; }
 @media (max-width: 960px) {
   .jgrid { grid-template-columns: 1fr; } .jside { position: static; }
   .fx { grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr); row-gap: 6px; }
@@ -1371,6 +1371,9 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-v small { display: block; font: 400 11px var(--body); color: var(--muted); }
 .lx-n { font-size: 12.5px; text-align: center; color: var(--fg); line-height: 1.25; }
 .lx-b { height: 8px; background: #edf1f5; display: flex; } .lx-b.h { justify-content: flex-end; }
+.lx-ley { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; margin: 6px 0 4px; font: 500 12px var(--body); color: var(--muted); text-align: center !important; }
+.lx-ley i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; margin-left: 10px; } .lx-ley i:first-child { margin-left: 0; }
+.lx-ley i.good { background: var(--good); } .lx-ley i.bad { background: var(--bad); } .lx-ley i.mid { background: var(--navy); opacity: .55; }
 .lx-b i { display: block; height: 100%; } .lx-b i.good { background: var(--good); } .lx-b i.bad { background: var(--bad); } .lx-b i.mid { background: var(--navy); opacity: .55; }
 .lx-st { display: grid; gap: 2px; padding: 6px 0; font-size: 13px; } .lx-st em { font-style: normal; font-weight: 700; }
 .lx-cx { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; } .lx-cx li { font-size: 14px; line-height: 1.5; padding: 10px 12px; background: var(--surface); border-left: 3px solid var(--accent); }
@@ -1447,7 +1450,11 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
   .ts-c { grid-template-columns: 46px 1fr; } .ts-b { display: none; } .ax-pitch { position: static; } .axc-h h3 { font-size: 16px; } }
 .ax-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 900px) { .ax-top { grid-template-columns: 1fr; } }
-.lx-prev { margin: 12px 0; } .lx-prev > summary { cursor: pointer; font: 700 13px var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--navy); margin-bottom: 10px; }
+.lx-prev { margin: 12px 0; } .lx-prev > summary { cursor: pointer; display: flex; align-items: center; gap: 12px; list-style: none; margin: 0; }
+.lx-prev > summary::-webkit-details-marker { display: none; } .lx-prev > summary h3 { margin: 0; flex: 1; }
+.lx-prev .lx-ver { font: 700 12px var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--navy); background: #fff4d9; box-shadow: inset 0 -2px 0 var(--ambar, #f0b23e); padding: 6px 12px; border-radius: 999px; transition: background .2s; }
+.lx-prev > summary:hover .lx-ver { background: #ffe9b0; } .lx-prev[open] .lx-ver { font-size: 0; } .lx-prev[open] .lx-ver::after { content: 'Plegar'; font-size: 12px; }
+.lx-prev[open] > summary { margin-bottom: 12px; }
 .lx-cb { grid-column: 2; display: flex; height: 18px; margin-top: 4px; font: 700 11px/18px var(--display); color: #fff; }
 .lx-cb i { display: block; text-align: center; overflow: hidden; } .lx-cb .w { background: var(--good); } .lx-cb .d { background: #8a96a3; } .lx-cb .l { background: var(--bad); }
 .lx-vg { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .lx-vg b { font: 700 12.5px var(--display); text-transform: uppercase; margin-right: 4px; }
@@ -1609,10 +1616,16 @@ CSS += """
 .cl-tabs button + button { border-left: 1px solid var(--line); } .cl-tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
 .cl-t td, .cl-t th { text-align: center; padding: 6px 8px; } .cl-t td.l, .cl-t th.l { text-align: left; }
 .cl-t tr.me td { background: #e6eef8; font-weight: 700; }
+.cl-t a.cl-tm { display: inline-flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; border-radius: 4px; transition: background .15s; }
+.cl-t a.cl-tm:hover { background: rgba(18,38,58,.06); } .cl-t td.l .mvp { margin-left: 6px; }
+.cl-fo { white-space: nowrap; } .cl-fo i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 1px; vertical-align: middle; background: #c3cad2; }
+.cl-fo i.w { background: #2e7d4f; } .cl-fo i.d { background: #a3adb8; } .cl-fo i.l { background: #c62828; }
+.cl-fo i:last-child { outline: 1.5px solid #f0b23e; outline-offset: 1px; }
 .cl-ley .lz { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; } .cl-ley .lz:first-child { margin-left: 0; }
-.cl-ley .z1 { background: var(--good); } .cl-ley .z2 { background: #3a7bd5; } .cl-ley .z3 { background: var(--bad); } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 var(--good); }
-.cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #3a7bd5; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+.cl-ley .z1 { background: #1e7a3c; } .cl-ley .z2 { background: #1f5fae; } .cl-ley .z3 { background: #c62828; } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 #1e7a3c; }
+.cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
 .ftab[data-ft="clasif"] > .panel, .ftab > .estado { min-width: 0; }
+@media (max-width: 600px) { .cl-t .cl-fo, .cl-t .cl-fo-h { display: none; } }
 @media (max-width: 600px) { .cl-t th:nth-child(7), .cl-t td:nth-child(7), .cl-t th:nth-child(8), .cl-t td:nth-child(8) { display: none; }
   .cl-t td, .cl-t th { padding: 6px 5px; } }
 @media (max-width: 760px) { .estado .es-g, .bj2-g { grid-template-columns: 1fr; } .es-l li { grid-template-columns: 22px 18px 62px minmax(0, 1fr) auto; } .ek-d { display: none; } }
@@ -1690,6 +1703,21 @@ CSS += """
   .fxs > .fx .tq.h { grid-area: h; } .fxs > .fx .tq.a { grid-area: a; } .fxs > .fx .tq { gap: 3px; }
   .fxs > .fx .mid { grid-area: m; justify-self: center; width: min(210px, 100%); }
   .fxs > .fx .nm b { font-size: 15px; } .fxs > .fx .tq > .cr { width: 24px; height: 24px; } }
+/* fila compacta en el móvil (aprobada el 14/12/2026): hora, local, marcador o favorito y visitante en una sola línea */
+@media (max-width: 600px) {
+  html body .fxs > .fx { grid-template-columns: 46px minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "tm h m a"; gap: 7px; padding: 0 8px 0 0; min-height: 50px; align-items: center; }
+  html body .fxs > .fx .tm { grid-area: tm; align-self: stretch; padding: 0; font-size: 13.5px; }
+  html body .fxs > .fx .tm .live { display: block; margin: 2px 0 0; }
+  html body .fxs > .fx .tq { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  html body .fxs > .fx .tq.h { grid-area: h; justify-content: flex-end; } html body .fxs > .fx .tq.a { grid-area: a; justify-content: flex-start; }
+  html body .fxs > .fx .nm { min-width: 0; display: block; } html body .fxs > .fx .fm { display: none; }
+  html body .fxs > .fx .nm b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .fxs > .fx .tq > .cr { width: 20px; height: 20px; flex: none; }
+  html body .fxs > .fx .mid { grid-area: m; width: auto; justify-self: center; }
+  html body .fxs > .fx .mid .sc { font-size: 16px; padding: 4px 8px 5px; }
+  html body .fxs > .fx .ox { display: flex; } html body .fxs > .fx .ox .o:not(.on) { display: none; }
+  html body .fxs > .fx .ox .o.on { min-width: 48px; padding: 3px 8px 4px; }
+}
 /* Bocetos del repaso (9/12/2026, todo en A) */
 /* Temporada · Cómo puede acabar la liga: barras de puntos */
 .box.cpls { padding: 12px 16px 8px; }
@@ -3070,6 +3098,11 @@ def apuestas_html(res: dict) -> str:
     if cur is not None:   # la jornada en curso primero; las anteriores (partidos aplazados) al final
         mds = [m for m in mds if m >= cur] + [m for m in mds if m < cur]
     blocks, opts = [], ""
+    # si a la jornada en curso le queda un partido, debajo va ya la siguiente (aprobado el 14/12/2026)
+    junta = len(mds) > 1 and cur is not None and mds[0] == cur and mds[1] > mds[0] and int((t.md == mds[0]).sum()) == 1
+    _vis = lambda i: "" if i == 0 or (junta and i == 1) else " hidden"
+    _tit = lambda i, m: (f"Queda de la jornada {m}" if junta and i == 0 else f"Jornada {m} · elige un partido" if junta and i == 1
+                         else "Elige un partido")
     for i, m in enumerate(mds):
         tm = t[t.md == m].copy()
         tm["k"] = tm.match_id.map(ko)
@@ -3117,16 +3150,16 @@ def apuestas_html(res: dict) -> str:
                          f"<td>{_c(r.odds)}</td></tr>" for r in v.sort_values("ev", ascending=False).itertuples()) if not v.empty else ""
         J = JD.get(m, {})
         if config.SEGUNDA:   # en Segunda solo las dos recomendaciones de cada partido (sin cuotas reales no hay «con valor»)
-            blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
-<section><div class="sub-h"><h2>Elige un partido</h2></div>
+            blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
+<section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
 <p class="note">{REC_NOTA}</p></section>
 </div>""")
             continue
-        blocks.append(f"""<div class="ad" data-ad="a{m}"{'' if i == 0 else ' hidden'}>
-{pick_of_day(J.get('prev', [])) if J.get('prev') else ''}
-<section><div class="sub-h"><h2>Elige un partido</h2></div>
+        blocks.append(f"""<div class="ad" data-ad="a{m}"{_vis(i)}>
+{pick_of_day(J.get('prev', [])) if J.get('prev') and not (junta and i == 0) else ''}
+<section><div class="sub-h"><h2>{_tit(i, m)}</h2></div>
 <div class="apks" role="group" aria-label="Partidos de la jornada">{chips}</div>
 {panels}
 <p class="note">{REC_NOTA}</p></section>
@@ -4311,10 +4344,27 @@ def clasif_data_js() -> str:
     z1, z2, z3 = config.ZONAS_TABLA   # las mismas zonas que la clasificación de Temporada
     data = _json.dumps({k: [[x["t"], x["pj"], x["g"], x["e"], x["p"], x["gf"], x["gc"], x["pts"]] for x in v] for k, v in T.items()},
                        ensure_ascii=False).replace("<", "\\u003c")
-    return f"""<script type="application/json" id="clasif-data">{data}</script>
+    # como la de Jornada (14/12/2026): escudo y enlace, flecha de la última jornada y forma en cuadritos
+    from .equipos import tslug as _tsl
+    from . import crests
+    X = {}
+    try:
+        m_ = MATCHES_REF.get("m")
+        p_ = m_[m_.played & (m_.season == m_[m_.played].season.max())].sort_values("date")
+        mv_ = movimiento_tabla(p_)
+        for t in {x["t"] for v in T.values() for x in v}:
+            q = p_[(p_.home == t) | (p_.away == t)].tail(5)
+            fo = "".join("<i class='" + ("w" if gf > ga else "d" if gf == ga else "l") + "'></i>"
+                         for gf, ga in ((r.fthg, r.ftag) if r.home == t else (r.ftag, r.fthg) for r in q.itertuples()))
+            X[t] = [crests.img(t, 18), _tsl(t), flecha_html(mv_.get(t)), fo]
+    except Exception as ex:
+        print("[aviso] clasificación de la ficha sin extras:", ex)
+    xdata = _json.dumps(X, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<script type="application/json" id="clasif-data">{data}</script><script type="application/json" id="clasif-x">{xdata}</script>
 <script>
 (function () {{
   const el = document.getElementById("clasif-data"); if (!el) return;
+  const XE = document.getElementById("clasif-x"), X = XE ? JSON.parse(XE.textContent) : {{}};
   const D = JSON.parse(el.textContent), Z = [{z1}, {z2}, {z3}], N = {json.dumps([x[:1].upper() + x[1:] for x in config.ZONE_NAMES], ensure_ascii=False)};
   const C = {json.dumps(nombres.CORTO, ensure_ascii=False)};   // en tablas, el nombre corto (Barça, Atlético)
   const esc = s => String(s).replace(/[&<>"]/g, c => ({{"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}}[c]));
@@ -4323,8 +4373,8 @@ def clasif_data_js() -> str:
     const zona = i => k !== "general" ? "" : i < Z[0] ? "z1" : i < Z[0] + Z[1] ? "z2" : i >= n - Z[2] ? "z3" : "";
     const ley = box.parentElement.querySelector(".cl-ley");
     if (ley) ley.innerHTML = k === "general" ? `<span class="lz z1"></span>${{N[0]}} <span class="lz z2"></span>${{N[1]}} <span class="lz z3"></span>${{N[2]}}` : "";
-    box.innerHTML = `<div class="tbl-wrap"><table class="cl-t"><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr></thead><tbody>` +
-      D[k].map((r, i) => `<tr class="${{zona(i)}}${{r[0] === h || r[0] === a ? " me" : ""}}"><td>${{i + 1}}</td><td class="l">${{esc(C[r[0]] || r[0])}}</td><td>${{r[1]}}</td><td>${{r[2]}}</td><td>${{r[3]}}</td><td>${{r[4]}}</td><td>${{r[5]}}</td><td>${{r[6]}}</td><td>${{r[5] - r[6] > 0 ? "+" : ""}}${{r[5] - r[6]}}</td><td><b>${{r[7]}}</b></td></tr>`).join("") +
+    box.innerHTML = `<div class="tbl-wrap"><table class="cl-t"><thead><tr><th>#</th><th class="l">Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th>${{k === "general" ? '<th class="cl-fo-h">Forma</th>' : ""}}</tr></thead><tbody>` +
+      D[k].map((r, i) => `<tr class="${{zona(i)}}${{r[0] === h || r[0] === a ? " me" : ""}}"><td>${{i + 1}}</td><td class="l">${{X[r[0]] ? `<a class="cl-tm" href="#${{X[r[0]][1]}}">${{X[r[0]][0]}}<span>${{esc(C[r[0]] || r[0])}}</span></a>${{k === "general" ? X[r[0]][2] : ""}}` : esc(C[r[0]] || r[0])}}</td><td>${{r[1]}}</td><td>${{r[2]}}</td><td>${{r[3]}}</td><td>${{r[4]}}</td><td>${{r[5]}}</td><td>${{r[6]}}</td><td>${{r[5] - r[6] > 0 ? "+" : ""}}${{r[5] - r[6]}}</td><td><b>${{r[7]}}</b></td>${{k === "general" ? `<td class="cl-fo">${{X[r[0]] ? X[r[0]][3] : ""}}</td>` : ""}}</tr>`).join("") +
       `</tbody></table></div>`;
   }}
   window.LabClasif = box => {{ box.dataset.done = "1"; draw(box, "general");
@@ -6175,9 +6225,8 @@ def match_views(res) -> tuple[str, str]:
   </nav>
   <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
   <div class="ftab" data-ft="resumen">
-    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}</div></div>
+    <div class="fr-grid"><div class="fr-l">{_lu}<div class="panel claves"><h3>Claves en números</h3>{prob_block(r.home, r.away, h, dr, a, lh, la, g, scores, odds, (sp.iloc[0] if len(sp) else None), bar=False)}{_quini}{bj_html}</div></div><div class="fr-r">{plan_html(doc, an, r.home, r.away)}{press_html(r.home, r.away, 3)}{form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}</div></div>
     {estado_html(r.home, r.away, r.date)}
-    {form_html(MATCHES_REF.get("m"), r, solo_h2h=True) if MATCHES_REF.get("m") is not None else ''}
     <div class="panel pp-panel"><div class="pp"><span class="pp-state{' ok' if confirmed else ''}"><span>{e(pp_state)}{pp_auto}</span></span></div></div>
   </div>
   <div class="ftab" data-ft="analisis" hidden>
@@ -6609,6 +6658,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
     # piezas sueltas para la pestaña Análisis (recorrido de arriba abajo)
     P["L"] = L
     P["momentos_body"] = (f"<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
+                          "<p class='lx-ley'><i class='good'></i>Mejor que la media de la liga<i class='mid'></i>En la media<i class='bad'></i>Peor</p>"   # leyenda (14/12/2026)
                           f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
     P["cruces_cards"] = "".join(
         f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span><p>{e(c['texto'])}</p>"
@@ -7007,12 +7057,12 @@ def played_views(matches: pd.DataFrame, res: dict, days: int = 120) -> tuple[str
     {resumen_jugado_html(r, d, sc_, _lu, rec_card)}
   </div>
   <div class="ftab" data-ft="cronica" hidden>
-    {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel"><div class="lc-main">' if _colj else ''}
+    {'<div class="lc-wrap" data-sec=".lc-main > .panel, .lc-main > .dgrid > .dcol > .panel, .lc-main > details.panel"><div class="lc-main">' if _colj else ''}
     {cronica_html(r)}
-    {(lambda LX: LX["ev"] + (f"<details class='lx-prev'><summary>Ver la previa entera</summary>"
-                             f"{LX['cruces']}{LX['guion']}{LX['momentos']}</details>" if LX["momentos"] else ""))(lectura_html(r.match_id, played=bool(r.played), partes=True))}
-    {(lambda pv, ls: f'<div class="dgrid"><div class="dcol">{pv}</div><div class="dcol">{ls}</div></div>' if ls else pv)(
-        f'<div class="panel"><h3>La previa</h3>{analyst_html(doc, aum)}</div>', lessons_html(r))}
+    {(lambda LX, pv, ls: LX["ev"] + (  # la previa, una sola vez y plegada (14/12/2026): el texto y, debajo, cómo veíamos cada momento
+        f"<details class='panel lx-prev'><summary><h3>La previa</h3><span class='lx-ver'>Ver entera</span></summary>{pv}"
+        f"{LX['cruces']}{LX['guion']}{LX['momentos']}</details>" if (pv.strip() or LX["momentos"]) else "") + ls)(
+        lectura_html(r.match_id, played=bool(r.played), partes=True), analyst_html(doc, aum), lessons_html(r))}
     {('</div>' + _colj + '</div>') if _colj else ''}
   </div>
   <div class="ftab" data-ft="datos" hidden>
@@ -7958,7 +8008,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_fx.CSS}{_fx.COL_CSS}
+<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -8030,7 +8080,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _fx.COL_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)

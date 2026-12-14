@@ -295,7 +295,7 @@ def ritmo_html(r) -> str:
     gl = gl[gl.match_id == r.match_id].sort_values("minuto")
     if (gl.side == "home").sum() != fh or (gl.side == "away").sum() != fa:
         return ""
-    W, H = 600, 230
+    W, H = 960, 250   # a todo el ancho (14/12/2026); antes 600 × 230 en 445 px
     nh, na = int((sh.side == "home").sum()), int((sh.side == "away").sum())
     top = max(nh, na) + 2
     X = lambda m: 34 + float(m) * (W - 50) / 96
@@ -996,8 +996,9 @@ CSS = """
 .fe-rt-sc .mk small { font: 700 12px var(--display); color: #f0b23e; letter-spacing: .08em; }
 @media (max-width: 480px) { .fe-rt-sc b { display: none; } .fe-rt-sc .mk strong { font-size: 34px; } }
 .fe-rt svg { width: 100%; height: auto; display: block; overflow: visible; }
-.fe-rt .ax { stroke: #c9d3dd; stroke-width: 1; } .fe-rt svg text { font: 700 9.5px var(--display); fill: var(--muted); }
-.fe-rt { max-width: 860px; margin-inline: auto; }
+.fe-rt .ax { stroke: #c9d3dd; stroke-width: 1; } .fe-rt svg text { font: 700 12px var(--display); fill: var(--muted); }
+.fe-rt { width: 100%; justify-self: stretch; }
+@media (max-width: 640px) { .fe-rt svg text { font-size: 24px; } }   /* el lienzo se encoge a un tercio en el móvil */
 @media (max-width: 560px) {   /* el dibujo se encoge: letra, líneas y goles algo más gruesos para que se lean */
   .fe-rt svg text { font-size: 20px; } .fe-rt g[clip-path] path { stroke-width: 4.5; }
   .fe-rt .fe-gl:not(.off) { transform: scale(1.45); }
@@ -1078,12 +1079,30 @@ a.fe-st-a { position: relative; z-index: 4; color: inherit; text-decoration: non
 a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
 .fe-st-duo a.fe-st-a { display: block; } .fe-st-duo a.fe-st-a:hover { background: none; box-shadow: none; transform: scale(1.08); }
 /* 47 · historias con gráficos (bocetos A y B aprobados el 13/12/2026) */
+/* en el ordenador, las vecinas a los lados (14/12/2026): la anterior y la siguiente, pequeñas y apagadas, se pulsan para pasar */
+.fe-st-nb { display: none; }
+@media (min-width: 900px) {
+  .fe-st-ov { overflow: hidden; }
+  .fe-st-nb { display: block; position: absolute; z-index: 1; top: 50%; left: 50%; width: 420px; height: min(100vh, 760px); height: min(100dvh, 760px);
+    margin: calc(min(100dvh, 760px) / -2) 0 0 -210px; cursor: pointer; transform: translateX(var(--nx)) scale(.85); filter: brightness(.6);
+    transition: filter .25s, transform .25s; }
+  .fe-st-nb[data-d="-1"] { --nx: -490px; } .fe-st-nb[data-d="1"] { --nx: 490px; }
+  .fe-st-nb[hidden] { display: none; }
+  .fe-st-nb:hover { filter: brightness(.8); transform: translateX(var(--nx)) scale(.87); }
+  /* apagada sin transparentar lo que hay detrás: el marco es opaco y lo de dentro va a .35 */
+  .fe-st-nbi > .fe-st-s { opacity: .35 !important; transform: none !important; } .fe-st-nb:hover .fe-st-nbi > .fe-st-s { opacity: .55 !important; }
+  .fe-st-nbi { position: absolute; inset: 0; overflow: hidden; pointer-events: none; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+    background: radial-gradient(120% 60% at 100% 0%, #24476b 0%, transparent 60%), linear-gradient(180deg, #16314d, #0e1f31); }
+  .fe-st-nbi .fe-st-s, .fe-st-nbi .fe-st-s *, .fe-st-nbi .fe-st-s *::before, .fe-st-nbi .fe-st-s *::after { transition: none !important; animation: none !important; }
+  .fe-st-ph { z-index: 2; } .fe-st-fl { z-index: 6; }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) { .fe-st-nb, .fe-st-nb:hover { transition: none; transform: translateX(var(--nx)) scale(.85); } }
 .fe-st-ph { background: radial-gradient(120% 60% at 100% 0%, #24476b 0%, transparent 60%), linear-gradient(180deg, #16314d, #0e1f31); }
 .fe-st-ph::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
   background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 32px 32px; }
 .fe-st-s h3 { text-transform: uppercase; letter-spacing: .01em; font-size: 31px; line-height: 1.02; }
 .fe-st-s p.fe-st-n { margin-top: auto; padding-top: 12px; font: 400 12.5px/1.45 var(--display); color: #a9bacb; text-align: left; }
-.fe-st-s .hs-tx { font: 400 16px/1.52 var(--lectura, "Source Serif 4", Georgia, serif); color: #eef3f8; text-align: justify; hyphens: auto; margin: auto 0 4px; padding-top: 12px; }
+.fe-st-s .hs-tx { font: 400 16px/1.52 var(--lectura, "IBM Plex Sans", sans-serif); color: #eef3f8; text-align: justify; hyphens: auto; margin: auto 0 4px; padding-top: 12px; }
 /* entradas: lo de cada pantalla aparece al llegar a ella */
 .fe-st-s :is(.hs-ft, .hs-sc, .hs-hh, .hs-mr, .hs-bj-p, .hs-cx, .hs-st, .hs-rc, .hs-sl .r, .hs-sl .l) { opacity: 0; transform: translateY(8px); }
 .fe-st-s.on :is(.hs-ft, .hs-sc, .hs-hh, .hs-mr, .hs-bj-p, .hs-cx, .hs-st, .hs-rc, .hs-sl .r, .hs-sl .l) { opacity: 1; transform: none;
@@ -1269,6 +1288,11 @@ details.fe-cmj > summary:hover .fe-tg { background: #1b3550; }
 .fe-vs-h { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
 .fe-vs-h > div { display: flex; align-items: center; gap: 8px; font: 600 14px var(--display); min-width: 0; } .fe-vs-h > div:last-child { justify-content: flex-end; text-align: right; }
 .fe-vs-h small { display: block; font: 600 11.5px var(--display); color: var(--muted); }
+.fe-vs-h small .cr { vertical-align: -3px; margin-right: 4px; }
+.fe-sil { position: relative; flex: none; width: 46px; height: 52px; display: grid; place-items: end center; background: var(--surface-2, #f1f4f8); border-radius: 4px; overflow: hidden; }
+.fe-sil svg { width: 38px; height: 44px; fill: var(--k); stroke: #12263a; stroke-width: 1.2; }
+.fe-sil > small { position: absolute; top: 3px; right: 3px; font: 700 9px/1 var(--display) !important; letter-spacing: .04em; color: #12263a !important; background: #f0b23e; padding: 2px 3px; border-radius: 2px; }
+.fe-vs-h > div:last-child .fe-sil > small { right: auto; left: 3px; }
 .fe-vs-h a { color: inherit; text-decoration: none; border-radius: 3px; transition: background-color .15s, box-shadow .15s; }
 .fe-vs-h a:hover { background: rgba(18,38,58,.09); box-shadow: 0 0 0 3px rgba(18,38,58,.09); }
 .fe-vs { display: grid; gap: 8px; }
@@ -1357,8 +1381,20 @@ JS = r"""<script>
   function historias(btn) {
     const ov = document.getElementById(btn.dataset.feSt); if (!ov) return;
     if (ov.parentNode !== document.body) document.body.appendChild(ov);
-    const S = [...ov.querySelectorAll('.fe-st-s')], bars = [...ov.querySelectorAll('.fe-st-bar i')];
+    const S = [...ov.querySelectorAll('.fe-st-ph > .fe-st-s')], bars = [...ov.querySelectorAll('.fe-st-bar i')];
     let k = 0, tm = 0;
+    // 47 · en el ordenador (900 px o más), la anterior y la siguiente a los lados, pequeñas y apagadas; se pulsan para pasar
+    // (14/12/2026). Son copias quietas de la pantalla, sin enlaces activos; en el móvil no salen (CSS).
+    let nb = [...ov.querySelectorAll(':scope > .fe-st-nb')];
+    if (!nb.length) nb = [-1, 1].map(d => {
+      const x = document.createElement('div'); x.className = 'fe-st-nb'; x.dataset.d = d; x.hidden = true;
+      x.setAttribute('role', 'button'); x.setAttribute('aria-label', d < 0 ? 'Historia anterior' : 'Historia siguiente');
+      x.innerHTML = "<div class='fe-st-nbi' inert aria-hidden='true'></div>"; ov.appendChild(x); return x; });
+    nb.forEach(x => { x.onclick = ev => { ev.stopPropagation(); ve(k + +x.dataset.d); }; });
+    function vecinas() {
+      nb.forEach(x => { const s = S[k + +x.dataset.d], i = x.firstElementChild; x.hidden = !s; i.textContent = '';
+        if (s) { const c = s.cloneNode(true); c.classList.add('on'); c.removeAttribute('aria-hidden'); i.appendChild(c); } });
+    }
     function ve(n) {
       k = Math.max(0, Math.min(S.length - 1, n)); clearTimeout(tm);
       S.forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', i === k ? 'false' : 'true'); });
@@ -1366,6 +1402,7 @@ JS = r"""<script>
                                if (i === k) b.className = RM ? 'done' : 'now'; });
       if (!RM && k < S.length - 1) tm = setTimeout(() => ve(k + 1), DUR);      // pasan solas, hasta la última (sin volver a empezar)
       fl.forEach(b => { b.disabled = +b.dataset.d < 0 ? k === 0 : k === S.length - 1; });
+      vecinas();
     }
     const fl = [...ov.querySelectorAll('.fe-st-fl')];
     fl.forEach(b => { b.onclick = () => ve(k + +b.dataset.d); });
@@ -1469,6 +1506,15 @@ JS = r"""<script>
   const FILAS_GK = [['Paradas', (c, k) => k[0], 0], ['Goles encajados', (c, k) => k[1], 0, '', true],
                     ['Encajados cada 90', (c, k) => c[1] >= 270 ? 90 * k[1] / c[1] : null, 2, '', true],
                     ['Tiros parados', (c, k) => (k[0] + k[1]) ? 100 * k[0] / (k[0] + k[1]) : null, 0, ' %'], ['Porterías a cero', (c, k) => k[2], 0], ['Minutos', c => c[1], 0]];
+  const LIN = {POR: 'Portero', DEF: 'Defensa', MED: 'Centrocampista', DEL: 'Delantero'};
+  function linea(p) {   // como jugadores.linea
+    const t = (p || '').toLowerCase();
+    if (t.includes('porter')) return 'POR';
+    if (['medio', 'mediapunta', 'centrocamp', 'interior', 'pivote'].some(k => t.includes(k))) return 'MED';
+    if (['central', 'lateral', 'carrilero', 'defensa', 'líbero'].some(k => t.includes(k))) return 'DEF';
+    if (['extremo', 'delanter', 'punta', 'ariete'].some(k => t.includes(k))) return 'DEL';
+    return '';
+  }
   function comparador(id, J, host, todos) {
     const box = host.querySelector('.fe-cp'); if (!box) return;
     const GK = !!J.fx.k;
@@ -1481,8 +1527,12 @@ JS = r"""<script>
       const O = todos[oid]; if (!O) return;
       inp.value = O.n; chips.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.id === oid));
       const lado = (x, sl, der) => { const t = `${x.e} · ${x.fx.c[0]} ${x.fx.c[0] === 1 ? 'partido' : 'partidos'}`;
-        const nom = der ? `<a href="#j/${esc(sl)}">${esc(x.n)}</a>` : esc(x.n), cre = x.s ? `<a href="#${esc(x.s)}" aria-label="${esc(x.e)}">${cr(x.c, 46)}</a>` : cr(x.c, 46);
-        return der ? `<div><span>${nom}<small>${esc(t)}</small></span>${cre}</div>` : `<div>${cre}<span>${nom}<small>${esc(t)}</small></span></div>`; };
+        // silueta con el color del club y la línea (idea 22 del 14/12/2026): el escudo, pequeño junto al equipo
+        const ln = linea(x.p), sil = `<svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="20" cy="11" r="8"/><path d="M4 46c0-12 6-20 16-20s16 8 16 20z"/></svg>${ln ? `<small>${ln}</small>` : ''}`;
+        const nom = der ? `<a href="#j/${esc(sl)}">${esc(x.n)}</a>` : esc(x.n);
+        const cre = x.s ? `<a class="fe-sil" style="--k:${esc(x.k || '#1b3550')}" href="#${esc(x.s)}" aria-label="${esc(x.e)}" title="${esc(LIN[ln] || x.e)}">${sil}</a>` : `<span class="fe-sil" style="--k:${esc(x.k || '#1b3550')}">${sil}</span>`;
+        const sm = `<small>${cr(x.c, 15)}${esc(t)}</small>`;
+        return der ? `<div><span>${nom}${sm}</span>${cre}</div>` : `<div>${cre}<span>${nom}${sm}</span></div>`; };
       box.querySelector('.fe-vs-h').innerHTML = lado(J, id, false) + lado(O, oid, true);
       const F = GK ? FILAS_GK : FILAS;
       box.querySelector('.fe-vs').innerHTML = F.map(([n, f, d, suf = '', menos]) => {
@@ -1963,7 +2013,7 @@ COL_JS = r"""<script>
   // el título de cada bloque: «Lo que esperábamos y lo que pasó · …» cuenta como «Lo que esperábamos y lo que pasó»
   const TIT = new WeakMap();
   const tit = s => { if (TIT.has(s)) return TIT.get(s);
-    const h = s.querySelector(':scope > .axc-h h3, :scope > h3'); const c = s.closest('.lc-wrap').querySelector('.lc-col');
+    const h = s.querySelector(':scope > .axc-h h3, :scope > h3, :scope > summary h3'); const c = s.closest('.lc-wrap').querySelector('.lc-col');
     const t = h ? h.firstChild && h.firstChild.nodeType === 3 ? h.firstChild.textContent.trim() : h.textContent.trim() : '';
     const k = c ? [...c.querySelectorAll('.lc-p')].map(x => x.dataset.t).find(x => t.startsWith(x)) || t : t;
     TIT.set(s, k); return k; };
@@ -2002,5 +2052,65 @@ COL_JS = r"""<script>
   });
   setInterval(reloj, 30000);
   document.addEventListener('click', ev => { if (ev.target.closest('.fnav [data-ft="analisis"]')) setTimeout(reloj, 60); });
+})();
+</script>"""
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 49 · la frase destacada (forma 4 del boceto del 14/12/2026): una frase del propio texto, en grande entre párrafos
+# Se elige en el navegador al montar la ficha: de la previa (pestaña Análisis) y de la crónica, una frase de 60 a 150
+# letras, sin porcentajes, mejor si lleva una cifra. No cambia el texto sellado: lo repite como cita, como en prensa.
+# ---------------------------------------------------------------------------------------------------------------------
+DEST_CSS = """
+blockquote.fr-dest { margin: 20px 0 22px; padding: 6px 0 6px 18px; border-left: 5px solid #f0b23e; color: #12263a; quotes: none;
+  font: 400 23px/1.22 Anton, Impact, sans-serif; text-transform: uppercase; letter-spacing: .01em; text-align: left !important; hyphens: manual; }
+blockquote.fr-dest::before { content: "«"; color: #f0b23e; margin-right: 2px; } blockquote.fr-dest::after { content: "»"; color: #f0b23e; margin-left: 2px; }
+@media (max-width: 700px) { blockquote.fr-dest { font-size: 19px; margin: 16px 0 18px; padding-left: 14px; } }
+@media (prefers-reduced-motion: no-preference) { blockquote.fr-dest.vis { animation: fr-in .7s ease-out backwards; } }
+@keyframes fr-in { from { opacity: 0; transform: translateX(-14px); } }
+/* pestañas de la ficha en el móvil: se apagan al borde cuando hay más a la derecha (14/12/2026) */
+@media (max-width: 760px) {
+  .fnav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
+  .fnav.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
+  .fnav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent); }
+}
+"""
+
+DEST_JS = r"""<script>
+(() => {
+  const NO = /^(Si|Pero|Y|Aunque|Eso|Esto|Ahí|Así|O)\b/;
+  // sin la etiqueta de delante («Resultado:») ni lo que va entre paréntesis («(27')»); con un % solo si no habla de quién gana
+  const frases = t => t.replace(/\s+/g, ' ').replace(/^\s*[A-Za-zÁÉÍÓÚáéíóúñ ]{3,20}:\s*/, '').replace(/\s*\([^)]*\)/g, '')
+    .split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x => x.trim())
+    .filter(x => x.length >= 60 && x.length <= 150 && !/«|»|:|;/.test(x) && !(/%/.test(x) && /ganar|gana |probab|opciones|favorit/.test(x)) && !NO.test(x));
+  const destaca = (cont, sel, min = 4) => {
+    if (!cont || cont.dataset.frd) return; cont.dataset.frd = '1';
+    const els = [...cont.querySelectorAll(sel)].filter(e => e.textContent.trim().length > 120);
+    if (els.length < min) return;
+    let best = null, bs = -1;
+    (min < 4 ? els : els.slice(1, -1)).forEach((el, i) =>   // la crónica es corta: cualquiera de sus párrafos
+      frases(el.textContent).forEach(f => {
+      const sc = (/\d/.test(f) ? 2 : 0) + (f.length >= 75 && f.length <= 125 ? 1 : 0) + (i < 5 ? .5 : 0);
+      if (sc > bs) { bs = sc; best = { el, f }; }
+    }));
+    if (!best) return;
+    const q = document.createElement('blockquote'); q.className = 'fr-dest';
+    q.textContent = best.f.replace(/[.]$/, '');
+    (best.el.tagName === 'LI' ? best.el.closest('ul, ol') : best.el).after(q);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { q.classList.add('vis'); io.disconnect(); } }));
+      io.observe(q);
+    }
+  };
+  const prepara = root => {
+    // en la previa plegada de un partido jugado no: la frase va en la crónica, que es lo que se lee
+    root.querySelectorAll('.ax').forEach(c => { if (!c.closest('details.lx-prev')) destaca(c, '.axc ul.an-ul > li, .axc p.an-p'); });
+    root.querySelectorAll('.cronica').forEach(c => destaca(c, ':scope > p:not(.verdict):not(.note)', 3));
+  };
+  prepara(document); (window.__secIni = window.__secIni || []).push(prepara);
+  const borde = n => { const r = n.scrollWidth - n.clientWidth; n.classList.toggle('mas', r > 4 && n.scrollLeft < r - 4); n.classList.toggle('mas-i', n.scrollLeft > 4); };
+  const navs = root => root.querySelectorAll('.fnav').forEach(n => { borde(n); if (!n.dataset.mb) { n.dataset.mb = '1'; n.addEventListener('scroll', () => borde(n), { passive: true }); } });
+  navs(document); window.__secIni.push(root => requestAnimationFrame(() => navs(root)));
+  addEventListener('resize', () => navs(document), { passive: true });
 })();
 </script>"""

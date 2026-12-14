@@ -280,28 +280,61 @@ def build() -> str:
                  "<span class='tl-go' aria-hidden='true'>→</span></a>")
 
     # ---------- clasificaciones ----------
-    def table_box(lg, rows, n=6):
+    # 14/12/2026 (aprobado): la tabla entera a lo ancho, en dos columnas en el ordenador, con PJ, diferencia de goles y una
+    # raya por zona. Los cortes son los de siempre: Primera y Segunda, los de hechos.ZONAS (los mismos que ZONAS_TABLA de
+    # la clasificación de cada panel); Liga F, los de su panel (ligaf.py: campeona y Champions hasta el 3.º, dos descensos).
+    from .hechos import ZONAS as _ZN
+    ZC = {"ch": ("#1e7a3c", "Champions"), "el": ("#1f5fae", "Europa League"), "co": ("#6b4fb3", "Conference"),
+          "as": ("#1e7a3c", "Ascenso directo"), "po": ("#1f5fae", "Promoción"), "de": ("#c62828", "Descenso")}
+
+    def zona(lg, i, n):
+        if lg == "f":
+            return "ch" if i <= 3 else ("de" if i >= n - 1 else "")
+        Z = _ZN[lg]
+        if i >= Z["desc"]:
+            return "de"
+        if lg == "2":
+            return "as" if i <= Z["directo"] else ("po" if i <= Z["playoff"] else "")
+        return "ch" if i <= Z["champions"] else ("el" if i <= Z["europa"] else "")
+
+    def table_box(lg, rows):
         if not rows:
             return ""
         from .report import flecha_html
-        mx = max(r["pts"] for r in rows) or 1
-        li = ""
-        for i, r in enumerate(rows[:n], 1):
+        n = len(rows)
+        mitad = (n + 1) // 2
+        hd = "<li class='tb-hd' aria-hidden='true'><span>#</span><span></span><span>Equipo</span><span></span><span>PJ</span><span>DG</span><span>Pts</span></li>"
+        cols, usadas = ["", ""], []
+        for i, r in enumerate(rows, 1):
             form = "".join(f"<i class='f{c}'></i>" for c in r.get("form", ""))
+            z = zona(lg, i, n)
+            if z and z not in usadas:
+                usadas.append(z)
+            dg = r.get("dg")
+            dg_t = "" if dg is None else (f"+{dg}" if dg > 0 else str(dg))
             # cada equipo lleva a su ficha (Primera y Segunda); en Liga F, al panel
             href = _url(lg, crests.tslug(r["team"])) if lg in ("1", "2") else _url(lg)
-            li += (f"<li><a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
-                   f"<span class='tn'><span>{e(_nc(r['team'], lg))}</span>{flecha_html(r.get('mv'))}</span>"
-                   f"<span class='fm'>{form}</span><span class='pb'><i style='width:{100 * r['pts'] / mx:.0f}%'></i></span><b>{r['pts']}</b></a></li>")
-        return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3><ol>{li}</ol>"
-                f"<a class='more' href='{e(_url(lg, 'clasificacion'))}' target='_top'>Clasificación completa <span aria-hidden='true'>→</span></a></div>")
+            cols[i > mitad] += (
+                f"<li{f' class={chr(39)}z-{z}{chr(39)} style={chr(39)}--zc:{ZC[z][0]}{chr(39)} title={chr(39)}{ZC[z][1]}{chr(39)}' if z else ''}>"
+                f"<a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
+                f"<span class='tn'><span>{e(_nc(r['team'], lg))}</span>{flecha_html(r.get('mv'))}</span>"
+                f"<span class='fm'>{form}</span><span class='pj'>{r.get('pj', '')}</span><span class='dg'>{dg_t}</span><b>{r['pts']}</b></a></li>")
+        ley = "".join(f"<span><i style='background:{ZC[z][0]}'></i>{e(ZC[z][1])}</span>" for z in usadas)
+        return (f"<div class='tb' data-lg='{lg}' style='--c:{LG[lg][1]}'><h3>{LG[lg][0]}</h3>"
+                f"<ol>{hd}{cols[0]}</ol><ol class='tb-2' start='{mitad + 1}'>{hd}{cols[1]}</ol>"
+                + (f"<div class='tb-ley'>{ley}</div>" if ley else "")
+                + f"<a class='more' href='{e(_url(lg, 'clasificacion'))}' target='_top'>Clasificación completa <span aria-hidden='true'>→</span></a></div>")
     frows = []
     for x in fl:
         S = {s["name"]: s.get("displayValue") for s in x["stats"]}
         t = x["team"]["displayName"]
         g = fdf[fdf.played & ((fdf.home == t) | (fdf.away == t))].tail(5)
         form = "".join(("G" if (r.hg if r.home == t else r.ag) > (r.ag if r.home == t else r.hg) else ("E" if r.hg == r.ag else "P")) for r in g.itertuples())
-        frows.append({"team": t, "pts": int(S.get("points") or 0), "form": form})
+        try:
+            dg_f = int(str(S.get("pointDifferential") or "0").replace("+", ""))
+        except ValueError:
+            dg_f = None
+        frows.append({"team": t, "pts": int(S.get("points") or 0), "form": form, "pj": S.get("gamesPlayed") or "", "dg": dg_f})
     tables = table_box("1", P1.get("table", [])) + table_box("2", P2.get("table", [])) + table_box("f", frows)
 
     # ---------- prensa (una lista por liga: sigue al selector de la Portada, 11/12/2026) ----------
@@ -1259,6 +1292,31 @@ body[data-lg] .pt .lgb > h3, body[data-lg] .pt .tb > h3, body[data-lg] .pt .gsb 
 .tb .pb { height: 6px; background: #edf0f3; } .tb .pb i { display: block; height: 100%; background: var(--c); }
 .tb .more { display: flex; justify-content: space-between; align-items: center; text-decoration: none; padding: 12px 14px; border-top: 1px solid var(--line); font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--c); transition: background-color .15s, color .15s; }
 .tb .more span { transition: transform .15s; } .tb .more:hover, .tb .more:focus-visible { background: var(--c); color: #fff; } .tb .more:hover span { transform: translateX(4px); }
+/* clasificación completa a lo ancho (14/12/2026): 1-10 a la izquierda y 11-20 a la derecha en el ordenador, una columna en
+   el móvil; PJ, diferencia de goles y puntos, y una raya de color por zona con su leyenda */
+.tb { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+.tb > h3, .tb > .tb-ley, .tb > .more { grid-column: 1 / -1; }
+.tb > ol { padding: 0 14px; }
+.tb li { font-size: 14px; }
+.tb li a, .tb li.tb-hd { grid-template-columns: 22px 24px minmax(0, 1fr) auto 28px 36px 30px; gap: 8px; padding: 6px 6px 6px 10px; margin: 0;
+  box-shadow: inset 4px 0 0 var(--zc, transparent); }
+.tb li a:hover { background: #eef2f6; } .tb li a:hover .tn { text-decoration: none; }
+.tb li.tb-hd { display: grid; align-items: end; padding-top: 4px; padding-bottom: 6px; border-bottom: 2px solid var(--navy); font: 700 10.5px var(--display);
+  text-transform: uppercase; letter-spacing: .06em; color: var(--muted); box-shadow: none; }
+.tb li.tb-hd span:nth-child(n+5) { text-align: center; } .tb li.tb-hd span:last-child { text-align: right; }
+.tb li .n { text-align: center; }
+.tb .pj, .tb .dg { font: 500 13.5px var(--display); text-align: center; color: var(--muted); }
+.tb .dg { color: var(--fg); }
+.tb li b { font-size: 17px; }
+.tb-ley { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px 12px; font: 500 12px var(--display); color: var(--muted); }
+.tb-ley i { display: inline-block; width: 4px; height: 13px; margin-right: 7px; vertical-align: -2px; }
+@media (min-width: 900px) {
+  .tb { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+  .tb > ol:first-of-type { padding-right: 18px; border-right: 1px solid var(--line); } .tb > ol.tb-2 { padding-left: 18px; }
+}
+@media (max-width: 899px) { .tb > ol.tb-2 .tb-hd { display: none; } }
+@media (max-width: 420px) { .tb li a, .tb li.tb-hd { grid-template-columns: 20px 22px minmax(0, 1fr) auto 24px 32px 26px; gap: 6px; padding-left: 8px; }
+  .tb > ol { padding: 0 10px; } .tb .fm i { width: 6px; height: 6px; } }
 .tb:hover { border-color: var(--c); }
 .nws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .nwc { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--fg); overflow: hidden; }

@@ -183,7 +183,21 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   Segunda; en el móvil no sale. Desde el 13/12 (aprobado) también va junto a la crónica de los partidos jugados
   (`columna_jugado_html`): marcador y goleadores arriba, y «La crónica», «Previsto y real» y «La previa» abajo, con «Cómo
   quedan» al pie. Sus clases van dentro de `.lc-col` (`.lc-box` y `.lc-m` ya existían en los gráficos de línea).
+- Respuestas al boceto de la revisión nocturna (14/12/2026): el **texto largo** pasa a **IBM Plex Sans** (E; fuera Source
+  Serif 4) y lleva una **frase destacada** entre párrafos (forma 4: en grande, azul marino con raya ámbar); las etiquetas
+  pequeñas **siguen en Roboto Condensed**. Las previas y crónicas **no dan porcentajes del 1 X 2 en el texto** («gran
+  favorito», «partido abierto»): las cifras van solo en las cajas, que se recalculan. Sí a: Resumen a dos columnas
+  equilibradas, «El ritmo del partido» a todo el ancho, la previa una sola vez en la ficha jugada, la clasificación de la
+  ficha como la de Jornada, **zonas de la tabla en colores clásicos en todo el panel** (Champions verde, Europa azul,
+  Conference morado, descenso rojo), leyenda en «Cómo juega cada uno», fila de partido compacta en el móvil, Interno al
+  final de la píldora del móvil, degradado en las pestañas de la ficha en el móvil, Apuestas con la jornada siguiente
+  cuando a la actual le queda un partido, clasificación de la Portada a lo ancho con zonas, historias con las vecinas a los
+  lados y flechas del teclado en ordenador, crónicas de la Portada a la misma altura, Quiniela pública sin verde ni rojo
+  en nuestros signos, etiqueta «Adelantado» en la tira, «La temporada en cifras» con contexto, comparador con silueta por
+  línea y cifras de ancho fijo en tablas. **No** (no se vuelven a proponer): mini boleto de la Quiniela en la Portada,
+  «Cómo funciona» solo la primera vez, columna «Tu quiniela», escudos en la Quiniela, lista de correcciones de nombres y
+  Liga F más completa.
 - Letra (13/12/2026): formato **«Prensa»** (elegido entre Deportiva, Prensa y Contundente): Libre Franklin para todo
-  y Source Serif 4 para el texto largo (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
+  y Source Serif 4 para el texto largo (cambiada el 14/12 por IBM Plex Sans, ver arriba) (previas, crónicas, «Cómo fue», el balance de la jornada); titulares en Anton.
   Todo bien alineado: en una misma línea, número y texto en la misma letra. El balance de la jornada cuenta el fútbol
   (sorpresas por la tabla, goleadas, tropiezos) sin compararlo con lo que pensábamos («le dábamos un 12 %» no).

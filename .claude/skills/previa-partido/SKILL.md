@@ -105,6 +105,11 @@ Pensar con nuestros datos y, además, entender qué está pasando alrededor del 
 - Nombres cortos y con artículo: «el Athletic», «la Real», «el Dépor», «Osasuna», «el Barça». Nunca «Athletic Club
   presiona…» a palo seco.
 - Una cifra por idea; nada de paréntesis encadenados ni listas de porcentajes.
+- **Sin los porcentajes del 1 X 2 en el texto** (decidido el 14/12/2026): ni «el Madrid tiene un 80 % de opciones» ni «el
+  empate, un 13 %». Se dice con palabras («gran favorito», «ligero favorito», «partido abierto», «el empate tiene
+  sitio»). Las cifras del 1 X 2 van solo en las cajas de la ficha, que se recalculan con el once y las bajas; si el texto
+  las repite, días después no cuadran con la cabecera y parece que nos contradecimos. Lo mismo para «quién marca
+  primero» y el marcador más probable: en palabras o con la cifra del dossier sin porcentaje («siete de cada diez» no).
 - Si se menciona una apuesta, sin su porcentaje de acierto (se dice con palabras: «muy probable»). Las probabilidades
   del partido sí se escriben.
 - **Prohibido hablar del proceso**: «el modelo no ve un motivo para apartarse», «no fuerzo la tesis», «no hago tesis

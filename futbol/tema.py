@@ -18,9 +18,9 @@ import os
 import re
 
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
-# largo y Source Serif 4 para leer (previas, crónicas, «Cómo fue»); los titulares siguen en Anton
+# largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400"
-           "&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap'>")
+           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap'>")
 
 CSS_PIZARRA = """
 :root {
@@ -165,7 +165,7 @@ a.potd .pgo i.fl, .apm-go i.fl { color: inherit; }
 
 CSS = """
 /* letra «Prensa» (13/12/2026) */
-:root { --body: "Libre Franklin", Roboto, Arial, sans-serif; --lectura: "Source Serif 4", Georgia, "Times New Roman", serif; }
+:root { --body: "Libre Franklin", Roboto, Arial, sans-serif; --lectura: "IBM Plex Sans", "Libre Franklin", Arial, sans-serif; }
 body { font-family: var(--body); }
 :is(.cf-t, .np-lead, .cronica > p:not(.verdict), .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p) { font-family: var(--lectura) !important; font-size: 1.08em; line-height: 1.6; }
 /* repaso de la letra (13/12/2026): todo lo que se lee de corrido, en Source Serif y a buen tamaño */
@@ -180,6 +180,8 @@ html body .fe-st-s p:not(.fe-st-n):not(.hs-tx), html body .fe-st-row { font-fami
 html body .fe-st-n { font-size: 14px !important; }
 html body .fe-st-s p.hs-tx { font-family: var(--lectura) !important; font-size: 16px !important; line-height: 1.52 !important; }   /* el texto de cada historia de la jornada, en la letra de leer (13/12/2026) */
 html body :is(.cf-t, .np-lead, .cronica p, .an-ul li, .an-p, .lead2, ul.reading p, .ax-bul li, .j5k p, .dd-t p, .plan p, ul.pl-k li, .cx-c p, .ts-c p, .rc-mi p, .tm-hi p.just, .kr-t, .es-c p, p.hs-tx) { font-variant-numeric: lining-nums; }   /* Source Serif pone por defecto cifras bajas: «2-1» parecía de otra letra */
+/* cifras de ancho fijo en tablas y marcadores (aprobado el 14/12/2026): las columnas quedan rectas */
+html body :is(table td, table th, .tb td, .np-t b, .sc, .lc-sc, .fx-sc, .pts, .num) { font-variant-numeric: tabular-nums; }
 html body :is(p, li, .just) { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 html body :is(p, li, .just) :is(a.pl, a.en-a, a.tm, .nw, b, strong) { hyphens: manual; -webkit-hyphens: manual; }   /* nombres y cifras enteros */
 /* listas de datos, escenarios, notas y textos pequeños: nada por debajo de 13 px */
