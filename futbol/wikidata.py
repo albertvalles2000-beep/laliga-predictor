@@ -19,7 +19,7 @@ from . import config
 SPARQL = "https://query.wikidata.org/sparql"
 BIO = config.ROOT / "data" / "jugadores_bio.json"
 S = requests.Session()
-S.headers["User-Agent"] = "LaboratorioLaLiga/1.0 (proyecto independiente de analisis de futbol; consultas por lotes)"
+S.headers["User-Agent"] = config.WIKIMEDIA_UA
 PAUSA = 4.0
 
 

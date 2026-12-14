@@ -86,3 +86,7 @@ PANEL_URL = PANEL_URLS.get(LIGA, "")
 # (ahora) o dos, el público y el interno (cuando haya web).
 TITULAR = os.environ.get("LAB_TITULAR", "")
 CONTACTO = os.environ.get("LAB_CONTACTO", "")
+
+# Wikimedia (Wikidata, Wikipedia y Commons) pide que cada programa se presente con un contacto; sin él frena las
+# consultas desde direcciones compartidas. El usuario dio este correo para eso el 14/12/2026; solo va en estas consultas.
+WIKIMEDIA_UA = "LaboratorioLaLiga/1.0 (proyecto independiente de analisis de futbol; avallesleon@outlook.es)"

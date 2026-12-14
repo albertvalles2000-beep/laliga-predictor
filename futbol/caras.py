@@ -19,7 +19,7 @@ from . import config
 DIR = config.ROOT / "data" / "caras"
 CRED = DIR / "creditos.json"
 API = "https://commons.wikimedia.org/w/api.php"
-UA = {"User-Agent": "LaboratorioLaLiga/1.0 (proyecto independiente de analisis de futbol; consultas por lotes)"}
+UA = {"User-Agent": config.WIKIMEDIA_UA}
 LADO = 72
 LIBRES = ("CC BY", "CC-BY", "CC0", "Public domain", "Dominio público", "PD", "GFDL", "FAL")
 
