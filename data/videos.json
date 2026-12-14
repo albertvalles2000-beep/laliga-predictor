@@ -27,7 +27,8 @@
   "home": "Real Sociedad",
   "away": "Sevilla",
   "hg": 2,
-  "ag": 4
+  "ag": 4,
+  "lista": true
  },
  {
   "id": "7x13l85GcIA",
@@ -37,7 +38,8 @@
   "home": "Almería",
   "away": "Sporting Gijón",
   "hg": 1,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "WAiqb71hhFQ",
@@ -47,7 +49,8 @@
   "home": "Cádiz",
   "away": "Córdoba",
   "hg": 1,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "69dxw99NeeM",
@@ -57,7 +60,8 @@
   "home": "Mallorca",
   "away": "Castellón",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "umP2NFf9eHg",
@@ -67,7 +71,8 @@
   "home": "Granada",
   "away": "Ceuta",
   "hg": 3,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "1hn3Z4-SFn4",
@@ -77,7 +82,8 @@
   "home": "Valladolid",
   "away": "Real Sociedad B",
   "hg": 3,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "r7LqscBwV0Y",
@@ -87,7 +93,8 @@
   "home": "Espanyol",
   "away": "Getafe",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "idQEv7JWdlI",
@@ -97,7 +104,8 @@
   "home": "Real Oviedo",
   "away": "Celta B",
   "hg": 2,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "11YDVphjAog",
@@ -107,7 +115,8 @@
   "home": "Real Sociedad",
   "away": "Real Madrid",
   "hg": 0,
-  "ag": 4
+  "ag": 4,
+  "lista": true
  },
  {
   "id": "y5XmrBuZZmA",
@@ -137,17 +146,8 @@
   "home": "Barcelona",
   "away": "Atlético de Madrid",
   "hg": 2,
-  "ag": 1
- },
- {
-  "id": "bxfKioYS_YY",
-  "liga": 1,
-  "title": "ATLÉTICO DE MADRID 5-1 REAL BETIS 2015/16 | Resumen ampliado",
-  "published": "2026-12-04T11:00:07+00:00",
-  "home": "Atlético de Madrid",
-  "away": "Real Betis",
-  "hg": 5,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "DDOks7bVRQ4",
@@ -157,7 +157,8 @@
   "home": "Alavés",
   "away": "Espanyol",
   "hg": 2,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "Mih4pstpJcw",
@@ -167,7 +168,8 @@
   "home": "Racing",
   "away": "Deportivo",
   "hg": 1,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "u7tniGJOJJo",
@@ -177,7 +179,8 @@
   "home": "Real Sociedad B",
   "away": "Leganés",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "WeOwVQOG8Os",
@@ -187,7 +190,8 @@
   "home": "Villarreal",
   "away": "Real Sociedad",
   "hg": 3,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "nVIz5gIplm0",
@@ -197,7 +201,8 @@
   "home": "Rayo Vallecano",
   "away": "Levante",
   "hg": 2,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "D2uIuqYvvTw",
@@ -207,7 +212,8 @@
   "home": "Andorra",
   "away": "Real Oviedo",
   "hg": 1,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "XJYQI5dqxx0",
@@ -217,7 +223,8 @@
   "home": "Sabadell",
   "away": "Eibar",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "efAzN43iVMs",
@@ -237,7 +244,8 @@
   "home": "Barcelona",
   "away": "Celta de Vigo",
   "hg": 4,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "0BJcTSGfrRQ",
@@ -247,7 +255,8 @@
   "home": "Tenerife",
   "away": "Eldense",
   "hg": 1,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "tcI4UI7dmR8",
@@ -257,7 +266,8 @@
   "home": "Osasuna",
   "away": "Elche",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "9N-Vqv5o62s",
@@ -267,7 +277,8 @@
   "home": "Celta B",
   "away": "Mallorca",
   "hg": 0,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "4g9wAIiR9yk",
@@ -277,7 +288,8 @@
   "home": "Athletic Club",
   "away": "Real Madrid",
   "hg": 1,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "noGhsuwKkWs",
@@ -287,7 +299,8 @@
   "home": "Castellón",
   "away": "Almería",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "z1Uoo9P8qxE",
@@ -297,7 +310,8 @@
   "home": "Atlético de Madrid",
   "away": "Real Betis",
   "hg": 5,
-  "ag": 6
+  "ag": 6,
+  "lista": true
  },
  {
   "id": "46oGugXahrY",
@@ -307,7 +321,8 @@
   "home": "Getafe",
   "away": "Valencia",
   "hg": 0,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "tnJ01VK8e84",
@@ -317,7 +332,8 @@
   "home": "Girona",
   "away": "Valladolid",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "hE39X74wZL8",
@@ -327,7 +343,8 @@
   "home": "Sporting Gijón",
   "away": "Granada",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "rBp--3vWd-0",
@@ -337,7 +354,8 @@
   "home": "Ceuta",
   "away": "Albacete",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "FJHX_iNX8JE",
@@ -367,7 +385,8 @@
   "home": "Córdoba",
   "away": "Las Palmas",
   "hg": 4,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "IDXTkaBkn1U",
@@ -377,7 +396,8 @@
   "home": "Burgos",
   "away": "Cádiz",
   "hg": 4,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "c4ziVOyzkeU",
@@ -387,7 +407,8 @@
   "home": "Sevilla",
   "away": "Málaga",
   "hg": 6,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "_vy_w-CNvvg",
@@ -417,7 +438,8 @@
   "home": "Andorra",
   "away": "Mallorca",
   "hg": 1,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "OZK1Veom8lc",
@@ -427,7 +449,8 @@
   "home": "Granada",
   "away": "Tenerife",
   "hg": 0,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "NHnwx-lB7ws",
@@ -437,17 +460,8 @@
   "home": "Castellón",
   "away": "Eibar",
   "hg": 2,
-  "ag": 0
- },
- {
-  "id": "hfIiaQWUwuU",
-  "liga": 1,
-  "title": "MÁLAGA CF 2-0 FC BARCELONA 2016/17 | Resumen ampliado",
-  "published": "2026-12-11T11:00:37+00:00",
-  "home": "Málaga",
-  "away": "Barcelona",
-  "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "YPHi_6Afj34",
@@ -457,7 +471,8 @@
   "home": "Elche",
   "away": "Sevilla",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "3a__vYNz4GQ",
@@ -467,7 +482,8 @@
   "home": "Almería",
   "away": "Albacete",
   "hg": 3,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "2uSy7GLnBSg",
@@ -477,7 +493,8 @@
   "home": "Villarreal",
   "away": "Rayo Vallecano",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "9KgD1qUmIrs",
@@ -487,7 +504,8 @@
   "home": "Levante",
   "away": "Alavés",
   "hg": 3,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "eYexzhFxKkA",
@@ -497,7 +515,8 @@
   "home": "Cádiz",
   "away": "Sabadell",
   "hg": 2,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "MkyDDTwnmN4",
@@ -507,7 +526,8 @@
   "home": "Leganés",
   "away": "Ceuta",
   "hg": 3,
-  "ag": 3
+  "ag": 3,
+  "lista": true
  },
  {
   "id": "6kxiTQhYCzk",
@@ -517,7 +537,8 @@
   "home": "Málaga",
   "away": "Barcelona",
   "hg": 0,
-  "ag": 6
+  "ag": 6,
+  "lista": true
  },
  {
   "id": "uIsBqLKXDLI",
@@ -527,7 +548,8 @@
   "home": "Real Oviedo",
   "away": "Real Sociedad B",
   "hg": 2,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "SoC323BTYkA",
@@ -537,7 +559,8 @@
   "home": "Real Betis",
   "away": "Racing",
   "hg": 1,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "rMTyvhc0P_s",
@@ -547,7 +570,8 @@
   "home": "Las Palmas",
   "away": "Celta B",
   "hg": 1,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "K3Mgvzhjaqg",
@@ -557,7 +581,8 @@
   "home": "Deportivo",
   "away": "Athletic Club",
   "hg": 1,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "_M0kCeGlO1w",
@@ -567,7 +592,8 @@
   "home": "Atlético de Madrid",
   "away": "Valencia",
   "hg": 2,
-  "ag": 2
+  "ag": 2,
+  "lista": true
  },
  {
   "id": "PAf22VtHH9M",
@@ -597,7 +623,8 @@
   "home": "Granada",
   "away": "Girona",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "cm-bgzOBQ5w",
@@ -607,7 +634,8 @@
   "home": "Eibar",
   "away": "Sporting Gijón",
   "hg": 0,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "2TgB0dOla1I",
@@ -617,7 +645,8 @@
   "home": "Real Sociedad",
   "away": "Getafe",
   "hg": 2,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "KIrSA5NSLUc",
@@ -627,7 +656,8 @@
   "home": "Mallorca",
   "away": "Burgos",
   "hg": 1,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "30-jA1sKAAw",
@@ -637,7 +667,8 @@
   "home": "Córdoba",
   "away": "Castellón",
   "hg": 1,
-  "ag": 4
+  "ag": 4,
+  "lista": true
  },
  {
   "id": "TmGONcyqqrc",
@@ -647,7 +678,8 @@
   "home": "Real Madrid",
   "away": "Osasuna",
   "hg": 5,
-  "ag": 0
+  "ag": 0,
+  "lista": true
  },
  {
   "id": "EFT-1117maw",
@@ -657,7 +689,8 @@
   "home": "Valladolid",
   "away": "Tenerife",
   "hg": 2,
-  "ag": 1
+  "ag": 1,
+  "lista": true
  },
  {
   "id": "dDQkhQlK_Ug",
@@ -678,5 +711,2623 @@
   "away": "Osasuna",
   "hg": 5,
   "ag": 0
+ },
+ {
+  "id": "QLSuj3IriN8",
+  "liga": 1,
+  "title": "REAL MADRID 1 - 2 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-28T22:07:26+00:00",
+  "home": "Real Madrid",
+  "away": "Alavés",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "vs2MdiqjJkM",
+  "liga": 1,
+  "title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T17:22:50+00:00",
+  "home": "Deportivo",
+  "away": "Barcelona",
+  "hg": 1,
+  "ag": 5,
+  "lista": true
+ },
+ {
+  "id": "1IktJVxcz6M",
+  "liga": 1,
+  "title": "ELCHE CF 2 - 3 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-28T19:41:46+00:00",
+  "home": "Elche",
+  "away": "Atlético de Madrid",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "bpCtUyLXPuc",
+  "liga": 1,
+  "title": "LEVANTE UD 1 - 3 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-27T22:06:42+00:00",
+  "home": "Levante",
+  "away": "Racing",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "6lDY1Jrldt8",
+  "liga": 1,
+  "title": "MÁLAGA CF 3 - 4 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-28T17:25:57+00:00",
+  "home": "Málaga",
+  "away": "Athletic Club",
+  "hg": 3,
+  "ag": 4,
+  "lista": true
+ },
+ {
+  "id": "4U1IOIvERUE",
+  "liga": 1,
+  "title": "REAL BETIS 0 - 1 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-28T15:12:34+00:00",
+  "home": "Real Betis",
+  "away": "Rayo Vallecano",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "-BgzTN6d42Q",
+  "liga": 1,
+  "title": "CELTA 1 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T19:37:26+00:00",
+  "home": "Celta de Vigo",
+  "away": "Villarreal",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "0cbK4WQ7XCE",
+  "liga": 1,
+  "title": "VALENCIA CF 1 - 1 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-29T15:07:20+00:00",
+  "home": "Valencia",
+  "away": "Osasuna",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "pmjOx-ItOz4",
+  "liga": 1,
+  "title": "REAL MADRID 2 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-21T22:13:25+00:00",
+  "home": "Real Madrid",
+  "away": "Celta de Vigo",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "Ngrd58fZSVA",
+  "liga": 1,
+  "title": "FC BARCELONA 3 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-22T15:13:10+00:00",
+  "home": "Barcelona",
+  "away": "Villarreal",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "DO8-Wy33ho0",
+  "liga": 1,
+  "title": "GETAFE CF 0 - 3 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-22T22:08:06+00:00",
+  "home": "Getafe",
+  "away": "Atlético de Madrid",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "YeOPNxoh0lQ",
+  "liga": 1,
+  "title": "R. RACING CLUB 3 - 2 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-22T17:23:41+00:00",
+  "home": "Racing",
+  "away": "Real Sociedad",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "dQkp9JOW2WU",
+  "liga": 1,
+  "title": "SEVILLA FC 1 - 1 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-21T19:44:12+00:00",
+  "home": "Sevilla",
+  "away": "Real Betis",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "4S2WJBRBMnM",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 0 - 1 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-20T22:06:14+00:00",
+  "home": "Athletic Club",
+  "away": "Espanyol",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "AFtt31mdI68",
+  "liga": 1,
+  "title": "RAYO VALLECANO 0 - 1 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-21T17:24:59+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Valencia",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "IYM7UXWv3tE",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 3 - 1 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-21T15:09:02+00:00",
+  "home": "Alavés",
+  "away": "Deportivo",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "YBi-3FM8-3U",
+  "liga": 1,
+  "title": "LEVANTE UD 1 - 1 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-23T22:06:49+00:00",
+  "home": "Levante",
+  "away": "Elche",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "15YyZiloozk",
+  "liga": 1,
+  "title": "CA OSASUNA 1 - 0 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-22T19:38:41+00:00",
+  "home": "Osasuna",
+  "away": "Málaga",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "wdtYGRqHv-M",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 1 - 2 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-08T22:07:57+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Barcelona",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "6UAAqizm2r8",
+  "liga": 1,
+  "title": "VALENCIA CF 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-07T22:08:36+00:00",
+  "home": "Valencia",
+  "away": "Real Madrid",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "kxih9DgMoWk",
+  "liga": 1,
+  "title": "MÁLAGA CF 1 - 2 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-07T15:13:30+00:00",
+  "home": "Málaga",
+  "away": "Racing",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "WaYSXFW8KOY",
+  "liga": 1,
+  "title": "ELCHE CF 0 - 2 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-08T15:07:02+00:00",
+  "home": "Elche",
+  "away": "Real Betis",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "EJheGdKnY8k",
+  "liga": 1,
+  "title": "CA OSASUNA 1 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-07T19:41:07+00:00",
+  "home": "Osasuna",
+  "away": "Athletic Club",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "L1uw_4y9A4w",
+  "liga": 1,
+  "title": "SEVILLA FC 0 - 0 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-06T22:10:47+00:00",
+  "home": "Sevilla",
+  "away": "Alavés",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "QHhZCQ_KBkI",
+  "liga": 1,
+  "title": "VILLARREAL CF 2 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-08T19:40:27+00:00",
+  "home": "Villarreal",
+  "away": "Getafe",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "g4pvFGxapFM",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 1 - 0 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-08T17:23:25+00:00",
+  "home": "Real Sociedad",
+  "away": "Rayo Vallecano",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "z37HZVNSYcU",
+  "liga": 1,
+  "title": "RCD ESPANYOL 0 - 0 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-07T17:22:55+00:00",
+  "home": "Espanyol",
+  "away": "Deportivo",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "uGNrR6OzKUo",
+  "liga": 1,
+  "title": "CELTA 0 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-08T19:45:13+00:00",
+  "home": "Celta de Vigo",
+  "away": "Levante",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "nYFcrFUwioo",
+  "liga": 1,
+  "title": "RC DEPORTIVO 2 - 1 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-02T22:08:16+00:00",
+  "home": "Deportivo",
+  "away": "Osasuna",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "vezTrOsT6JU",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 2 - 1 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-01T22:10:55+00:00",
+  "home": "Athletic Club",
+  "away": "Real Sociedad",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "C-TgaCuzua4",
+  "liga": 1,
+  "title": "ELCHE CF 0 - 1 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-01T19:37:32+00:00",
+  "home": "Elche",
+  "away": "Valencia",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "CtjIJ5mHKi0",
+  "liga": 1,
+  "title": "R. RACING CLUB 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-01T17:26:33+00:00",
+  "home": "Racing",
+  "away": "Real Madrid",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "AhV6zHPzIKA",
+  "liga": 1,
+  "title": "GETAFE CF 3 - 1 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-11-01T15:16:31+00:00",
+  "home": "Getafe",
+  "away": "Sevilla",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "H3KClYYb2AM",
+  "liga": 1,
+  "title": "FC BARCELONA 6 - 1 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-31T22:08:38+00:00",
+  "home": "Barcelona",
+  "away": "Alavés",
+  "hg": 6,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "tZJRWJMkoDQ",
+  "liga": 1,
+  "title": "REAL BETIS 2 - 1 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-31T19:46:03+00:00",
+  "home": "Real Betis",
+  "away": "Málaga",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "2-v5Pi2PLvY",
+  "liga": 1,
+  "title": "RAYO VALLECANO 3 - 0 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-31T17:32:25+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Celta de Vigo",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "c3Ct099QZ-8",
+  "liga": 1,
+  "title": "LEVANTE UD 0 - 2 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-31T15:06:47+00:00",
+  "home": "Levante",
+  "away": "Atlético de Madrid",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "21rmDFisqG8",
+  "liga": 1,
+  "title": "VILLARREAL CF 0 - 1 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-30T22:09:54+00:00",
+  "home": "Villarreal",
+  "away": "Espanyol",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "2__euNO_niw",
+  "liga": 1,
+  "title": "SEVILLA FC 2 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-26T22:08:56+00:00",
+  "home": "Sevilla",
+  "away": "Osasuna",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "VzRr1zWFl8U",
+  "liga": 1,
+  "title": "FC BARCELONA 1 - 2 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-25T22:13:32+00:00",
+  "home": "Barcelona",
+  "away": "Real Madrid",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "ylF7YZK3QKg",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 2 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-25T19:35:38+00:00",
+  "home": "Real Sociedad",
+  "away": "Levante",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "iGB0Z0O74wU",
+  "liga": 1,
+  "title": "CELTA 0 - 0 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-25T17:21:21+00:00",
+  "home": "Celta de Vigo",
+  "away": "Real Betis",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "Uhs63qmcB6g",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 4 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-25T15:06:55+00:00",
+  "home": "Athletic Club",
+  "away": "Getafe",
+  "hg": 4,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "hXNKrvJH2q8",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 1 - 0 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-24T21:07:01+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Deportivo",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "I85JRFbkEs4",
+  "liga": 1,
+  "title": "VALENCIA CF 1 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-24T18:49:00+00:00",
+  "home": "Valencia",
+  "away": "Villarreal",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "sC9KR3Flo1U",
+  "liga": 1,
+  "title": "R. RACING CLUB 2 - 1 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-24T16:26:23+00:00",
+  "home": "Racing",
+  "away": "Espanyol",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "d3jOAyc37Cw",
+  "liga": 1,
+  "title": "RAYO VALLECANO 0 - 3 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-24T14:14:20+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Elche",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "FI7o3VCACDk",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 1 - 1 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-23T21:08:27+00:00",
+  "home": "Alavés",
+  "away": "Málaga",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "pvYN0luukM4",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 2 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-20T16:30:50+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Real Madrid",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "ZJom79fRhv0",
+  "liga": 1,
+  "title": "SEVILLA FC 1 - 3 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-19T21:10:36+00:00",
+  "home": "Sevilla",
+  "away": "Barcelona",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "PX_Z58lDe84",
+  "liga": 1,
+  "title": "VALENCIA CF 2 - 3 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-20T21:09:11+00:00",
+  "home": "Valencia",
+  "away": "Real Sociedad",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "tSSb-9u17yU",
+  "liga": 1,
+  "title": "RCD ESPANYOL 1 - 3 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-18T21:14:37+00:00",
+  "home": "Espanyol",
+  "away": "Elche",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "eLQS27LNsBQ",
+  "liga": 1,
+  "title": "CELTA 5 - 0 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-19T18:44:19+00:00",
+  "home": "Celta de Vigo",
+  "away": "Racing",
+  "hg": 5,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "kOnxo2_JtCI",
+  "liga": 1,
+  "title": "RC DEPORTIVO 1 - 1 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-20T18:46:31+00:00",
+  "home": "Deportivo",
+  "away": "Real Betis",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "CzFRWJpylqo",
+  "liga": 1,
+  "title": "VILLARREAL CF 3 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-20T18:40:00+00:00",
+  "home": "Villarreal",
+  "away": "Levante",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "jUh982JYpsM",
+  "liga": 1,
+  "title": "CA OSASUNA 1 - 1 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-19T14:10:46+00:00",
+  "home": "Osasuna",
+  "away": "Rayo Vallecano",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "6xoVcoMdsT8",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 0 - 0 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-19T16:19:24+00:00",
+  "home": "Athletic Club",
+  "away": "Alavés",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "VLO0aPib4SU",
+  "liga": 1,
+  "title": "GETAFE CF 1 - 0 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-20T14:17:47+00:00",
+  "home": "Getafe",
+  "away": "Málaga",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "gpE_AVbAie4",
+  "liga": 1,
+  "title": "VILLARREAL CF 1 - 2 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-14T21:19:27+00:00",
+  "home": "Villarreal",
+  "away": "Real Betis",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "UWJ3Z7DuIoM",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 0 - 3 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-13T21:09:31+00:00",
+  "home": "Real Sociedad",
+  "away": "Atlético de Madrid",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "Y30eoNtNBQs",
+  "liga": 1,
+  "title": "GETAFE CF 1 - 1 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-13T18:44:36+00:00",
+  "home": "Getafe",
+  "away": "Deportivo",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "te6eWlim9yU",
+  "liga": 1,
+  "title": "LEVANTE UD 2 - 4 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-13T16:35:15+00:00",
+  "home": "Levante",
+  "away": "Barcelona",
+  "hg": 2,
+  "ag": 4,
+  "lista": true
+ },
+ {
+  "id": "VYkVgYTI2sI",
+  "liga": 1,
+  "title": "CELTA 1 - 1 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-13T14:12:02+00:00",
+  "home": "Celta de Vigo",
+  "away": "Málaga",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "f7Tv5u_pXD0",
+  "liga": 1,
+  "title": "REAL MADRID 4 - 1 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-12T21:11:36+00:00",
+  "home": "Real Madrid",
+  "away": "Rayo Vallecano",
+  "hg": 4,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "1LXx7lRWtxs",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 1 - 1 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-12T18:36:59+00:00",
+  "home": "Athletic Club",
+  "away": "Elche",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "REXiUn3wDrs",
+  "liga": 1,
+  "title": "CA OSASUNA 0 - 2 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-12T16:23:32+00:00",
+  "home": "Osasuna",
+  "away": "Espanyol",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "JMsl9Ar7WhA",
+  "liga": 1,
+  "title": "R. RACING CLUB 2 - 1 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-12T14:09:01+00:00",
+  "home": "Racing",
+  "away": "Alavés",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "G1DAYWMXstc",
+  "liga": 1,
+  "title": "SEVILLA FC 1 - 0 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-11T21:16:40+00:00",
+  "home": "Sevilla",
+  "away": "Valencia",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "CGwY-AJRZOc",
+  "liga": 1,
+  "title": "ELCHE CF 2 - 3 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-07T21:40:18+00:00",
+  "home": "Elche",
+  "away": "Real Sociedad",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "WThHBksMZZc",
+  "liga": 1,
+  "title": "GETAFE CF 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-07T19:14:42+00:00",
+  "home": "Getafe",
+  "away": "Celta de Vigo",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "56-xUqjHv-I",
+  "liga": 1,
+  "title": "RCD ESPANYOL 1 - 1 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-06T21:15:39+00:00",
+  "home": "Espanyol",
+  "away": "Sevilla",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "3_BY-7moTbE",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 5 - 2 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-06T18:44:16+00:00",
+  "home": "Alavés",
+  "away": "Osasuna",
+  "hg": 5,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "AQXFVXM5ZZA",
+  "liga": 1,
+  "title": "MÁLAGA CF 0 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-06T18:38:09+00:00",
+  "home": "Málaga",
+  "away": "Levante",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "-8uIcHiSr8Q",
+  "liga": 1,
+  "title": "VALENCIA CF 0 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-06T16:33:17+00:00",
+  "home": "Valencia",
+  "away": "Barcelona",
+  "hg": 0,
+  "ag": 5,
+  "lista": true
+ },
+ {
+  "id": "g-X47GOLG5U",
+  "liga": 1,
+  "title": "VILLARREAL CF 2 - 3 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-05T21:08:02+00:00",
+  "home": "Villarreal",
+  "away": "Deportivo",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "LRRW8iZ28ks",
+  "liga": 1,
+  "title": "RAYO VALLECANO 3 - 2 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-05T18:43:59+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Racing",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "zajs7NPb070",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 3 - 0 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-05T16:29:32+00:00",
+  "home": "Athletic Club",
+  "away": "Atlético de Madrid",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "rBSh5tzNeL8",
+  "liga": 1,
+  "title": "REAL BETIS 1 - 0 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-04T21:19:15+00:00",
+  "home": "Real Betis",
+  "away": "Real Madrid",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "bo9g36xT5UA",
+  "liga": 1,
+  "title": "FC BARCELONA 7 - 2 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-16T21:43:33+00:00",
+  "home": "Barcelona",
+  "away": "Racing",
+  "hg": 7,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "s7gWTLWzW_k",
+  "liga": 1,
+  "title": "ELCHE CF 2 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-15T21:40:20+00:00",
+  "home": "Elche",
+  "away": "Real Madrid",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "16bLCcN5j2k",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 4 - 0 CA OSASUNA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-16T19:12:26+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Osasuna",
+  "hg": 4,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "CsZpc8JbxOk",
+  "liga": 1,
+  "title": "REAL BETIS 1 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-17T19:14:26+00:00",
+  "home": "Real Betis",
+  "away": "Getafe",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "BJc1O4T2a0E",
+  "liga": 1,
+  "title": "MÁLAGA CF 1 - 3 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-17T21:38:15+00:00",
+  "home": "Málaga",
+  "away": "Villarreal",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "7YdRog5hqQU",
+  "liga": 1,
+  "title": "LEVANTE UD 3 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-10-21T20:16:09+00:00",
+  "home": "Levante",
+  "away": "Athletic Club",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "2CvGVvagr5E",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 0 - 1 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-15T20:12:08+00:00",
+  "home": "Alavés",
+  "away": "Valencia",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "k_7CA-nC1Rc",
+  "liga": 1,
+  "title": "RAYO VALLECANO 2 - 1 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-15T19:16:39+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Espanyol",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "4whJXH2u2A0",
+  "liga": 1,
+  "title": "RC DEPORTIVO 0 - 1 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-16T19:16:57+00:00",
+  "home": "Deportivo",
+  "away": "Sevilla",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "jmrGAcizaCk",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 0 - 0 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-09-03T21:11:22+00:00",
+  "home": "Real Sociedad",
+  "away": "Celta de Vigo",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "BJW5gAgk4bg",
+  "liga": 1,
+  "title": "FC BARCELONA 5 - 2 RAYO VALLECANO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-31T21:40:46+00:00",
+  "home": "Barcelona",
+  "away": "Rayo Vallecano",
+  "hg": 5,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "OoTZ2gWMUKc",
+  "liga": 1,
+  "title": "CA OSASUNA 1 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-31T19:46:51+00:00",
+  "home": "Osasuna",
+  "away": "Getafe",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "7itGZZ7PlWM",
+  "liga": 1,
+  "title": "CELTA 0 - 2 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-30T21:33:27+00:00",
+  "home": "Celta de Vigo",
+  "away": "Athletic Club",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "qsXYpowigQ8",
+  "liga": 1,
+  "title": "RC DEPORTIVO 3 - 1 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-30T19:38:52+00:00",
+  "home": "Deportivo",
+  "away": "Valencia",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "-XCnpJJNB3I",
+  "liga": 1,
+  "title": "REAL MADRID 4 - 0 MÁLAGA CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-30T17:15:12+00:00",
+  "home": "Real Madrid",
+  "away": "Málaga",
+  "hg": 4,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "tR5NFfMAGOI",
+  "liga": 1,
+  "title": "SEVILLA FC 1 - 3 ATLÉTICO DE MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-29T21:40:58+00:00",
+  "home": "Sevilla",
+  "away": "Atlético de Madrid",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "gd1nERw8xuU",
+  "liga": 1,
+  "title": "REAL SOCIEDAD 2 - 1 RCD ESPANYOL | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-29T19:12:39+00:00",
+  "home": "Real Sociedad",
+  "away": "Espanyol",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "wlZrMN00EEI",
+  "liga": 1,
+  "title": "LEVANTE UD 5 - 2 REAL BETIS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-29T17:18:34+00:00",
+  "home": "Levante",
+  "away": "Real Betis",
+  "hg": 5,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "MBvkv_Spac0",
+  "liga": 1,
+  "title": "DEPORTIVO ALAVÉS 1 - 0 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-28T21:32:39+00:00",
+  "home": "Alavés",
+  "away": "Villarreal",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "D1elEXXFTJs",
+  "liga": 1,
+  "title": "R. RACING CLUB 3 - 2 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-28T19:09:24+00:00",
+  "home": "Racing",
+  "away": "Elche",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "wWLKyVNDCjA",
+  "liga": 1,
+  "title": "MÁLAGA CF 1 - 1 RC DEPORTIVO | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-24T21:35:06+00:00",
+  "home": "Málaga",
+  "away": "Deportivo",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "5-BNOPHcCiQ",
+  "liga": 1,
+  "title": "CA OSASUNA 0 - 0 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-24T19:34:00+00:00",
+  "home": "Osasuna",
+  "away": "Levante",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "jV-hxmJQKfc",
+  "liga": 1,
+  "title": "ELCHE CF 0 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-23T21:35:49+00:00",
+  "home": "Elche",
+  "away": "Barcelona",
+  "hg": 0,
+  "ag": 5,
+  "lista": true
+ },
+ {
+  "id": "hkl8h8XWbws",
+  "liga": 1,
+  "title": "GETAFE CF 1 - 0 R. RACING CLUB | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-23T19:43:07+00:00",
+  "home": "Getafe",
+  "away": "Racing",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "eDzd_2_7vzI",
+  "liga": 1,
+  "title": "ATLÉTICO DE MADRID 2 - 2 VILLARREAL CF | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-23T17:15:30+00:00",
+  "home": "Atlético de Madrid",
+  "away": "Villarreal",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "TZuGrNFLyWE",
+  "liga": 1,
+  "title": "RCD ESPANYOL 1 - 2 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-22T21:35:55+00:00",
+  "home": "Espanyol",
+  "away": "Real Madrid",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "Ce3nq4_FpRk",
+  "liga": 1,
+  "title": "VALENCIA CF 0 - 0 CELTA | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-22T19:41:11+00:00",
+  "home": "Valencia",
+  "away": "Celta de Vigo",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "dm-iyg-cU0Y",
+  "liga": 1,
+  "title": "ATHLETIC CLUB 1 - 3 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-22T17:11:48+00:00",
+  "home": "Athletic Club",
+  "away": "Sevilla",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "p0ytvj2j94I",
+  "liga": 1,
+  "title": "REAL BETIS 1 - 0 REAL SOCIEDAD | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-21T21:08:12+00:00",
+  "home": "Real Betis",
+  "away": "Real Sociedad",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "U5f7ikFDgSQ",
+  "liga": 1,
+  "title": "RAYO VALLECANO 1 - 1 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+  "published": "2026-08-20T21:14:08+00:00",
+  "home": "Rayo Vallecano",
+  "away": "Alavés",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "z1h1T54_zGg",
+  "liga": 2,
+  "title": "SD EIBAR 3 - 0 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-28T19:45:48+00:00",
+  "home": "Eibar",
+  "away": "Burgos",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "Cn1Rkoi5fmg",
+  "liga": 2,
+  "title": "ALBACETE BP 4 - 0 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-28T17:36:10+00:00",
+  "home": "Albacete",
+  "away": "Tenerife",
+  "hg": 4,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "oWSwY8cwP_g",
+  "liga": 2,
+  "title": "CD ELDENSE 3 - 2 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-28T17:31:35+00:00",
+  "home": "Eldense",
+  "away": "Girona",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "Em1ji_B69lE",
+  "liga": 2,
+  "title": "UD LAS PALMAS 4 - 1 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-28T15:16:43+00:00",
+  "home": "Las Palmas",
+  "away": "Andorra",
+  "hg": 4,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "-GlqYGcGkJ8",
+  "liga": 2,
+  "title": "CD LEGANÉS 0 - 0 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-27T21:32:47+00:00",
+  "home": "Leganés",
+  "away": "Sabadell",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "9A8dqtaiweY",
+  "liga": 2,
+  "title": "AD CEUTA FC 2 - 3 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-23T21:47:26+00:00",
+  "home": "Ceuta",
+  "away": "Almería",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "uHn6FQ8EofA",
+  "liga": 2,
+  "title": "BURGOS CF 1 - 0 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-22T22:26:00+00:00",
+  "home": "Burgos",
+  "away": "Albacete",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "9b761dmnDOY",
+  "liga": 2,
+  "title": "CELTA FORTUNA 1 - 1 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-22T19:48:38+00:00",
+  "home": "Celta B",
+  "away": "Valladolid",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "Zem1oQ52Kk4",
+  "liga": 2,
+  "title": "REAL SPORTING 0 - 2 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-22T17:31:51+00:00",
+  "home": "Sporting Gijón",
+  "away": "Las Palmas",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "npPmu4J1RIM",
+  "liga": 2,
+  "title": "CÓRDOBA CF 3 - 0 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-22T15:22:31+00:00",
+  "home": "Córdoba",
+  "away": "Real Oviedo",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "he2c4XxsVB8",
+  "liga": 2,
+  "title": "CD TENERIFE 0 - 0 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-21T22:19:53+00:00",
+  "home": "Tenerife",
+  "away": "Mallorca",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "B9qEqEi9s80",
+  "liga": 2,
+  "title": "CD CASTELLÓN 2 - 0 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-21T19:39:43+00:00",
+  "home": "Castellón",
+  "away": "Eldense",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "BVlkNJv-dAA",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 0 - 3 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-21T17:34:10+00:00",
+  "home": "Real Sociedad B",
+  "away": "Cádiz",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "__gNZqSGfjE",
+  "liga": 2,
+  "title": "CE SABADELL 1 - 1 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-21T15:17:29+00:00",
+  "home": "Sabadell",
+  "away": "Granada",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "4x8ir1AkQaM",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 3 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-20T21:53:32+00:00",
+  "home": "Andorra",
+  "away": "Leganés",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "CAuWgtHSHYY",
+  "liga": 2,
+  "title": "ALBACETE BP 1 - 0 CELTA FORTUNA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-16T21:39:13+00:00",
+  "home": "Albacete",
+  "away": "Celta B",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "soeuk5K9ydo",
+  "liga": 2,
+  "title": "SD EIBAR 1 - 1 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-15T19:40:29+00:00",
+  "home": "Eibar",
+  "away": "Cádiz",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "xPEJDpoliIc",
+  "liga": 2,
+  "title": "CD ELDENSE 2 - 0 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-15T19:37:56+00:00",
+  "home": "Eldense",
+  "away": "Sabadell",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "UyqnNWoyfsM",
+  "liga": 2,
+  "title": "GRANADA CF 1 - 0 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-15T17:28:17+00:00",
+  "home": "Granada",
+  "away": "Las Palmas",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "rtifz0Qz9kY",
+  "liga": 2,
+  "title": "CD TENERIFE 2 - 0 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-15T15:15:11+00:00",
+  "home": "Tenerife",
+  "away": "Ceuta",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "Zq-9AMXGC3s",
+  "liga": 2,
+  "title": "REAL OVIEDO 1 - 2 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-14T22:07:43+00:00",
+  "home": "Real Oviedo",
+  "away": "Girona",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "WsZmfLeLoos",
+  "liga": 2,
+  "title": "RCD MALLORCA 3 - 3 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-14T19:45:05+00:00",
+  "home": "Mallorca",
+  "away": "Córdoba",
+  "hg": 3,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "oIrwcwuyENw",
+  "liga": 2,
+  "title": "UD ALMERÍA 2 - 1 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-14T19:37:01+00:00",
+  "home": "Almería",
+  "away": "Andorra",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "rqqD33QXi2E",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 2 - 2 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-14T17:27:55+00:00",
+  "home": "Real Sociedad B",
+  "away": "Sporting Gijón",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "WbWiE9Cx4_o",
+  "liga": 2,
+  "title": "REAL VALLADOLID 0 - 1 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-14T15:14:39+00:00",
+  "home": "Valladolid",
+  "away": "Castellón",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "OdNHZAKoP6g",
+  "liga": 2,
+  "title": "CD LEGANÉS 3 - 1 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-13T21:46:37+00:00",
+  "home": "Leganés",
+  "away": "Burgos",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "PKYKz46opeg",
+  "liga": 2,
+  "title": "CE SABADELL 0 - 0 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-09T21:51:36+00:00",
+  "home": "Sabadell",
+  "away": "Real Sociedad B",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "TIzcD4pzQRQ",
+  "liga": 2,
+  "title": "UD LAS PALMAS 2 - 0 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-09T21:46:22+00:00",
+  "home": "Las Palmas",
+  "away": "Eldense",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "A30ebZdROdc",
+  "liga": 2,
+  "title": "REAL SPORTING 1 - 2 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-08T19:58:10+00:00",
+  "home": "Sporting Gijón",
+  "away": "Valladolid",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "Jio6c8Pi3fg",
+  "liga": 2,
+  "title": "GIRONA FC 0 - 1 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-08T17:26:40+00:00",
+  "home": "Girona",
+  "away": "Almería",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "93-fv0ALOnQ",
+  "liga": 2,
+  "title": "CD LEGANÉS 1 - 3 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-07T20:35:11+00:00",
+  "home": "Leganés",
+  "away": "Albacete",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "0Mkzh1LJUmI",
+  "liga": 2,
+  "title": "CÓRDOBA CF 3 - 0 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-07T19:52:16+00:00",
+  "home": "Córdoba",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "bQkuKeXFrMQ",
+  "liga": 2,
+  "title": "CÁDIZ CF 1 - 2 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-07T17:32:51+00:00",
+  "home": "Cádiz",
+  "away": "Real Oviedo",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "NCcXNkvcHDk",
+  "liga": 2,
+  "title": "BURGOS CF 2 - 1 CELTA FORTUNA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-07T15:19:17+00:00",
+  "home": "Burgos",
+  "away": "Celta B",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "JnlRBL1xFyw",
+  "liga": 2,
+  "title": "RCD MALLORCA 2 - 1 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-02T22:18:43+00:00",
+  "home": "Mallorca",
+  "away": "Cádiz",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "5nj2gJvn5lU",
+  "liga": 2,
+  "title": "REAL VALLADOLID 4 - 3 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-02T19:37:57+00:00",
+  "home": "Valladolid",
+  "away": "Leganés",
+  "hg": 4,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "rq-H_gt7yFs",
+  "liga": 2,
+  "title": "REAL OVIEDO 2 - 3 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-02T17:33:25+00:00",
+  "home": "Real Oviedo",
+  "away": "Las Palmas",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "6twcvcOit1U",
+  "liga": 2,
+  "title": "BURGOS CF 1 - 1 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-01T19:47:28+00:00",
+  "home": "Burgos",
+  "away": "Castellón",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "GOzpLYPOvyQ",
+  "liga": 2,
+  "title": "AD CEUTA FC 0 - 2 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-01T17:32:56+00:00",
+  "home": "Ceuta",
+  "away": "Sporting Gijón",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "_UtDahK2TQc",
+  "liga": 2,
+  "title": "CD ELDENSE 0 - 2 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-11-01T15:19:38+00:00",
+  "home": "Eldense",
+  "away": "Granada",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "Qhf6FVs05tk",
+  "liga": 2,
+  "title": "ALBACETE BP 2 - 1 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-31T22:23:16+00:00",
+  "home": "Albacete",
+  "away": "Sabadell",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "verdF16-oa4",
+  "liga": 2,
+  "title": "CELTA FORTUNA 2 - 2 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-31T19:51:57+00:00",
+  "home": "Celta B",
+  "away": "Córdoba",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "nj2BYDCvtg4",
+  "liga": 2,
+  "title": "SD EIBAR 1 - 1 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-31T17:51:16+00:00",
+  "home": "Eibar",
+  "away": "Almería",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "ef-t4EsV2Xw",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 1 - 0 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-31T15:16:34+00:00",
+  "home": "Real Sociedad B",
+  "away": "Girona",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "HMAqOT2sicw",
+  "liga": 2,
+  "title": "FC ANDORRA 2 - 3 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-26T21:46:58+00:00",
+  "home": "Andorra",
+  "away": "Burgos",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "N33lF7pYgug",
+  "liga": 2,
+  "title": "CD CASTELLÓN 4 - 0 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-25T19:46:23+00:00",
+  "home": "Castellón",
+  "away": "Sporting Gijón",
+  "hg": 4,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "p7N531a4GIc",
+  "liga": 2,
+  "title": "CÁDIZ CF 3 - 1 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-25T17:31:20+00:00",
+  "home": "Cádiz",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "R0xrR4XqMNU",
+  "liga": 2,
+  "title": "ALBACETE BP 2 - 0 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-25T17:30:14+00:00",
+  "home": "Albacete",
+  "away": "Eldense",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "AXdSErAxTfw",
+  "liga": 2,
+  "title": "CE SABADELL 1 - 1 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-25T15:13:02+00:00",
+  "home": "Sabadell",
+  "away": "Tenerife",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "LzMVnWrxFf8",
+  "liga": 2,
+  "title": "UD ALMERÍA 2 - 2 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-24T21:16:56+00:00",
+  "home": "Almería",
+  "away": "Real Oviedo",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "zJ8hCsW2Q9A",
+  "liga": 2,
+  "title": "GIRONA FC 5 - 1 CELTA FORTUNA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-24T18:51:54+00:00",
+  "home": "Girona",
+  "away": "Celta B",
+  "hg": 5,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "7yWJKKcsyOE",
+  "liga": 2,
+  "title": "CD LEGANÉS 1 - 1 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-24T16:34:45+00:00",
+  "home": "Leganés",
+  "away": "Mallorca",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "9P32On-SzIA",
+  "liga": 2,
+  "title": "CÓRDOBA CF 2 - 0 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-24T14:32:32+00:00",
+  "home": "Córdoba",
+  "away": "Eibar",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "fo8zUu5x3Kg",
+  "liga": 2,
+  "title": "GRANADA CF 2 - 1 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-23T20:45:23+00:00",
+  "home": "Granada",
+  "away": "Valladolid",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "Jpbx-mFZnko",
+  "liga": 2,
+  "title": "CELTA FORTUNA 1 - 1 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-19T20:45:38+00:00",
+  "home": "Celta B",
+  "away": "Tenerife",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "4kOuoB1ZQp8",
+  "liga": 2,
+  "title": "BURGOS CF 1 - 0 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-18T21:24:32+00:00",
+  "home": "Burgos",
+  "away": "Sabadell",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "917pdZO4r2s",
+  "liga": 2,
+  "title": "REAL VALLADOLID 2 - 3 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-18T18:52:11+00:00",
+  "home": "Valladolid",
+  "away": "Eldense",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "MlDPznRdmYo",
+  "liga": 2,
+  "title": "GIRONA FC 2 - 0 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-18T18:48:59+00:00",
+  "home": "Girona",
+  "away": "Andorra",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "VbdWBVSJT9k",
+  "liga": 2,
+  "title": "GRANADA CF 2 - 0 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-18T16:32:33+00:00",
+  "home": "Granada",
+  "away": "Cádiz",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "aYEhqyb62e4",
+  "liga": 2,
+  "title": "AD CEUTA FC 1 - 2 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-18T14:20:40+00:00",
+  "home": "Ceuta",
+  "away": "Real Oviedo",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "zRqwezqxMlY",
+  "liga": 2,
+  "title": "UD LAS PALMAS 0 - 3 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-17T21:15:41+00:00",
+  "home": "Las Palmas",
+  "away": "Castellón",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "Q_bxXGmQDJw",
+  "liga": 2,
+  "title": "REAL SPORTING 2 - 1 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-17T18:53:48+00:00",
+  "home": "Sporting Gijón",
+  "away": "Albacete",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "pAitBYs4QeY",
+  "liga": 2,
+  "title": "SD EIBAR 1 - 1 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-17T16:38:48+00:00",
+  "home": "Eibar",
+  "away": "Mallorca",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "1zuH4dBqoKU",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 2 - 4 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-17T14:22:07+00:00",
+  "home": "Real Sociedad B",
+  "away": "Almería",
+  "hg": 2,
+  "ag": 4,
+  "lista": true
+ },
+ {
+  "id": "7naZ6iO0OdU",
+  "liga": 2,
+  "title": "CD LEGANÉS 0 - 1 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-16T20:45:05+00:00",
+  "home": "Leganés",
+  "away": "Córdoba",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "3G3NMlu7xi0",
+  "liga": 2,
+  "title": "CD TENERIFE 1 - 1 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-12T21:16:40+00:00",
+  "home": "Tenerife",
+  "away": "Girona",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "Wb00VGHWWbg",
+  "liga": 2,
+  "title": "REAL OVIEDO 3 - 1 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-12T18:41:17+00:00",
+  "home": "Real Oviedo",
+  "away": "Eibar",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "0G8NFU9B7Ok",
+  "liga": 2,
+  "title": "BURGOS CF 0 - 1 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-12T16:28:09+00:00",
+  "home": "Burgos",
+  "away": "Granada",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "xXxs7LnGb28",
+  "liga": 2,
+  "title": "REAL VALLADOLID 5 - 0 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-12T14:14:29+00:00",
+  "home": "Valladolid",
+  "away": "Albacete",
+  "hg": 5,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "fIkJAhurdUs",
+  "liga": 2,
+  "title": "CÁDIZ CF 0 - 1 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-11T21:17:13+00:00",
+  "home": "Cádiz",
+  "away": "Sporting Gijón",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "5x4UYwaKjhk",
+  "liga": 2,
+  "title": "RCD MALLORCA 3 - 1 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-11T18:53:16+00:00",
+  "home": "Mallorca",
+  "away": "Las Palmas",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "DaUqsDwyur8",
+  "liga": 2,
+  "title": "UD ALMERÍA 3 - 0 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-11T16:31:59+00:00",
+  "home": "Almería",
+  "away": "Leganés",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "YLWgtG9mNxE",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 0 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-11T14:15:06+00:00",
+  "home": "Andorra",
+  "away": "Castellón",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "At-hfNkxuNY",
+  "liga": 2,
+  "title": "CELTA FORTUNA 4 - 1 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-11T00:42:55+00:00",
+  "home": "Celta B",
+  "away": "Real Sociedad B",
+  "hg": 4,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "2dq5JQ-ucp8",
+  "liga": 2,
+  "title": "CD ELDENSE 2 - 1 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-10T18:54:08+00:00",
+  "home": "Eldense",
+  "away": "Córdoba",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "FdbdF_PtXTo",
+  "liga": 2,
+  "title": "AD CEUTA FC 1 - 2 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-10-10T16:36:59+00:00",
+  "home": "Ceuta",
+  "away": "Sabadell",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "P3PP7YLIUnU",
+  "liga": 2,
+  "title": "CD LEGANÉS 0 - 2 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-28T20:54:25+00:00",
+  "home": "Leganés",
+  "away": "Castellón",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "06ewSk1RKqY",
+  "liga": 2,
+  "title": "REAL OVIEDO 2 - 0 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-27T21:18:09+00:00",
+  "home": "Real Oviedo",
+  "away": "Sporting Gijón",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "mFGq6cD1l5g",
+  "liga": 2,
+  "title": "SD EIBAR 3 - 2 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-27T18:41:21+00:00",
+  "home": "Eibar",
+  "away": "Las Palmas",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "8UYLQxs55n8",
+  "liga": 2,
+  "title": "BURGOS CF 1 - 0 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-27T18:37:50+00:00",
+  "home": "Burgos",
+  "away": "Eldense",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "4VwGarxzzFw",
+  "liga": 2,
+  "title": "RCD MALLORCA 0 - 1 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-27T16:30:00+00:00",
+  "home": "Mallorca",
+  "away": "Almería",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "CVlrXw9rSWE",
+  "liga": 2,
+  "title": "REAL VALLADOLID 3 - 1 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-27T14:13:45+00:00",
+  "home": "Valladolid",
+  "away": "Córdoba",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "3-zkW-ldZKA",
+  "liga": 2,
+  "title": "CD TENERIFE 1 - 1 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-26T18:40:57+00:00",
+  "home": "Tenerife",
+  "away": "Cádiz",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "eifE9UuGKtM",
+  "liga": 2,
+  "title": "CELTA FORTUNA 1 - 1 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-26T18:37:53+00:00",
+  "home": "Celta B",
+  "away": "Sabadell",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "qc5MGRAUKOw",
+  "liga": 2,
+  "title": "GRANADA CF 2 - 3 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-26T16:32:17+00:00",
+  "home": "Granada",
+  "away": "Andorra",
+  "hg": 2,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "5xUKAxsPZNY",
+  "liga": 2,
+  "title": "AD CEUTA FC 3 - 1 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-26T14:17:48+00:00",
+  "home": "Ceuta",
+  "away": "Real Sociedad B",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "Qgr9ITF_qAI",
+  "liga": 2,
+  "title": "GIRONA FC 2 - 0 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-25T20:34:39+00:00",
+  "home": "Girona",
+  "away": "Albacete",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "MH7Q8r0xrOQ",
+  "liga": 2,
+  "title": "CD LEGANÉS 3 - 2 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-20T21:16:12+00:00",
+  "home": "Leganés",
+  "away": "Granada",
+  "hg": 3,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "Gp0NSKMNY6w",
+  "liga": 2,
+  "title": "UD LAS PALMAS 1 - 2 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-20T18:58:24+00:00",
+  "home": "Las Palmas",
+  "away": "Burgos",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "rdaAAbwqMpg",
+  "liga": 2,
+  "title": "UD ALMERÍA 2 - 0 CELTA FORTUNA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-20T18:55:00+00:00",
+  "home": "Almería",
+  "away": "Celta B",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "-syp1N6PmAw",
+  "liga": 2,
+  "title": "AD CEUTA FC 1 - 1 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-20T16:43:29+00:00",
+  "home": "Ceuta",
+  "away": "Valladolid",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "nGgLi1MQoJs",
+  "liga": 2,
+  "title": "CE SABADELL 3 - 1 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-20T14:20:41+00:00",
+  "home": "Sabadell",
+  "away": "Real Oviedo",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "z2Ru-sFfvLc",
+  "liga": 2,
+  "title": "CÁDIZ CF 1 - 2 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-19T21:14:18+00:00",
+  "home": "Cádiz",
+  "away": "Girona",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "v2Nrmmv3q8M",
+  "liga": 2,
+  "title": "CD ELDENSE 1 - 2 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-19T18:53:31+00:00",
+  "home": "Eldense",
+  "away": "Eibar",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "tU5adrce9EE",
+  "liga": 2,
+  "title": "CD CASTELLÓN 5 - 0 CD TENERIFE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-19T18:48:31+00:00",
+  "home": "Castellón",
+  "away": "Tenerife",
+  "hg": 5,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "RSYrfeg2Vfg",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 3 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-19T16:28:34+00:00",
+  "home": "Andorra",
+  "away": "Sporting Gijón",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "aWfxlj7CR0Y",
+  "liga": 2,
+  "title": "R. SOCIEDAD B 0 - 1 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-19T14:15:49+00:00",
+  "home": "Real Sociedad B",
+  "away": "Mallorca",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "ywOyR9ZtTIg",
+  "liga": 2,
+  "title": "ALBACETE BP 1 - 2 CÓRDOBA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-18T20:43:09+00:00",
+  "home": "Albacete",
+  "away": "Córdoba",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "i0L2uDcUaZE",
+  "liga": 2,
+  "title": "CELTA FORTUNA 0 - 4 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-14T20:39:12+00:00",
+  "home": "Celta B",
+  "away": "Eibar",
+  "hg": 0,
+  "ag": 4,
+  "lista": true
+ },
+ {
+  "id": "hyj8tuJUjTk",
+  "liga": 2,
+  "title": "CD TENERIFE 2 - 0 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-13T21:20:55+00:00",
+  "home": "Tenerife",
+  "away": "Leganés",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "gfYUjXs4DyU",
+  "liga": 2,
+  "title": "RCD MALLORCA 2 - 0 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-13T18:50:02+00:00",
+  "home": "Mallorca",
+  "away": "Sabadell",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "nyphEFbgURs",
+  "liga": 2,
+  "title": "REAL VALLADOLID 0 - 3 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-13T16:44:12+00:00",
+  "home": "Valladolid",
+  "away": "Real Oviedo",
+  "hg": 0,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "cz6Hk-8--Xc",
+  "liga": 2,
+  "title": "CÓRDOBA CF 0 - 2 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-12T21:16:42+00:00",
+  "home": "Córdoba",
+  "away": "Almería",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "UozTYFb1wi8",
+  "liga": 2,
+  "title": "GIRONA FC 1 - 2 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-12T18:55:17+00:00",
+  "home": "Girona",
+  "away": "Castellón",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "H9jfP6zYspU",
+  "liga": 2,
+  "title": "GRANADA CF 1 - 1 ALBACETE BP | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-12T18:52:57+00:00",
+  "home": "Granada",
+  "away": "Albacete",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "MdEn_vIew5o",
+  "liga": 2,
+  "title": "CÁDIZ CF 0 - 1 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-12T16:32:22+00:00",
+  "home": "Cádiz",
+  "away": "Las Palmas",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "u-kVeNpRxKE",
+  "liga": 2,
+  "title": "FC ANDORRA 1 - 3 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-12T14:15:25+00:00",
+  "home": "Andorra",
+  "away": "Real Sociedad B",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "n6xqr13j-AM",
+  "liga": 2,
+  "title": "BURGOS CF 3 - 1 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-09-11T20:32:19+00:00",
+  "home": "Burgos",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "KdCPtWBJfpI",
+  "liga": 2,
+  "title": "CELTA FORTUNA 1 - 2 CD CASTELLÓN | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-31T21:40:28+00:00",
+  "home": "Celta B",
+  "away": "Castellón",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "MCrctXKz9fc",
+  "liga": 2,
+  "title": "BURGOS CF 2 - 2 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-31T19:13:26+00:00",
+  "home": "Burgos",
+  "away": "Real Sociedad B",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "YhNUQ7VTzU4",
+  "liga": 2,
+  "title": "CÓRDOBA CF 1 - 3 GRANADA CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-30T21:44:22+00:00",
+  "home": "Córdoba",
+  "away": "Granada",
+  "hg": 1,
+  "ag": 3,
+  "lista": true
+ },
+ {
+  "id": "2VWyPTW9Pq0",
+  "liga": 2,
+  "title": "CÁDIZ CF 1 - 1 REAL VALLADOLID | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-30T19:21:15+00:00",
+  "home": "Cádiz",
+  "away": "Valladolid",
+  "hg": 1,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "JXF-et6xlss",
+  "liga": 2,
+  "title": "RCD MALLORCA 3 - 0 AD CEUTA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-30T19:17:21+00:00",
+  "home": "Mallorca",
+  "away": "Ceuta",
+  "hg": 3,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "Vrd8I2lKYq8",
+  "liga": 2,
+  "title": "FC ANDORRA 0 - 1 SD EIBAR | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-30T17:18:34+00:00",
+  "home": "Andorra",
+  "away": "Eibar",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "L4ycXI-GYFg",
+  "liga": 2,
+  "title": "GIRONA FC 5 - 2 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-29T21:38:33+00:00",
+  "home": "Girona",
+  "away": "Las Palmas",
+  "hg": 5,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "f8TrKgO_yJ0",
+  "liga": 2,
+  "title": "CD LEGANÉS 1 - 0 CD ELDENSE | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-29T19:20:33+00:00",
+  "home": "Leganés",
+  "away": "Eldense",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "fgOd8Hp2h_c",
+  "liga": 2,
+  "title": "ALBACETE BP 0 - 1 REAL OVIEDO | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-29T19:17:35+00:00",
+  "home": "Albacete",
+  "away": "Real Oviedo",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "y6daJijygBY",
+  "liga": 2,
+  "title": "CE SABADELL 1 - 0 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-29T17:22:24+00:00",
+  "home": "Sabadell",
+  "away": "Almería",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "uhqRbcShIBs",
+  "liga": 2,
+  "title": "CD TENERIFE 0 - 1 REAL SPORTING | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-28T21:05:32+00:00",
+  "home": "Tenerife",
+  "away": "Sporting Gijón",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "BlhDRfHGUdM",
+  "liga": 2,
+  "title": "GRANADA CF 2 - 0 RCD MALLORCA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-24T21:44:37+00:00",
+  "home": "Granada",
+  "away": "Mallorca",
+  "hg": 2,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "_lwnQP8eIP0",
+  "liga": 2,
+  "title": "CELTA FORTUNA 4 - 2 FC ANDORRA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-24T19:17:19+00:00",
+  "home": "Celta B",
+  "away": "Andorra",
+  "hg": 4,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "ouQ0HWJsj28",
+  "liga": 2,
+  "title": "CD TENERIFE 1 - 0 UD ALMERÍA | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-23T21:40:22+00:00",
+  "home": "Tenerife",
+  "away": "Almería",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "NiulANzgQIg",
+  "liga": 2,
+  "title": "CD CASTELLÓN 0 - 0 CE SABADELL | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-23T19:16:01+00:00",
+  "home": "Castellón",
+  "away": "Sabadell",
+  "hg": 0,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "P56yC9Kgjvs",
+  "liga": 2,
+  "title": "REAL SPORTING 1 - 0 BURGOS CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-23T19:05:28+00:00",
+  "home": "Sporting Gijón",
+  "away": "Burgos",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "WMCeFz28qYU",
+  "liga": 2,
+  "title": "SD EIBAR 1 - 0 REAL VALLADOLID CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-23T17:18:35+00:00",
+  "home": "Eibar",
+  "away": "Valladolid",
+  "hg": 1,
+  "ag": 0,
+  "lista": true
+ },
+ {
+  "id": "l92EpztkPCA",
+  "liga": 2,
+  "title": "CD ELDENSE 2 - 2 CÁDIZ CF | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-22T21:43:45+00:00",
+  "home": "Eldense",
+  "away": "Cádiz",
+  "hg": 2,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "u3HelbtFcd4",
+  "liga": 2,
+  "title": "ALBACETE BP 1 - 2 R. SOCIEDAD B | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-22T19:09:59+00:00",
+  "home": "Albacete",
+  "away": "Real Sociedad B",
+  "hg": 1,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "O89_rX73ZfY",
+  "liga": 2,
+  "title": "AD CEUTA FC 0 - 2 UD LAS PALMAS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-22T19:07:21+00:00",
+  "home": "Ceuta",
+  "away": "Las Palmas",
+  "hg": 0,
+  "ag": 2,
+  "lista": true
+ },
+ {
+  "id": "-01B_L_3ck4",
+  "liga": 2,
+  "title": "REAL OVIEDO 0 - 1 CD LEGANÉS | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-22T17:15:58+00:00",
+  "home": "Real Oviedo",
+  "away": "Leganés",
+  "hg": 0,
+  "ag": 1,
+  "lista": true
+ },
+ {
+  "id": "aeTk3rFATJ8",
+  "liga": 2,
+  "title": "CÓRDOBA CF 2 - 1 GIRONA FC | RESUMEN LALIGA HYPERMOTION",
+  "published": "2026-08-21T21:19:07+00:00",
+  "home": "Córdoba",
+  "away": "Girona",
+  "hg": 2,
+  "ag": 1,
+  "lista": true
  }
 ]
