@@ -1,0 +1,133 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Castellón remontó el gol de Percan y goleó 1-4 al Córdoba en El Arcángel",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Córdoba 1-4 Castellón: goleadores Percan (43') y Castellón 46', 52', 71', 86'; «remontó el gol de Percan y ganó 1-4 en El Arcángel»",
+      "correccion": ""
+    },
+    {
+      "texto": "el líder suma tres victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Castellón, 3 victorias seguidas; 1.º en la clasificación",
+      "correccion": ""
+    },
+    {
+      "texto": "saca cuatro puntos al Almería",
+      "tipo": "clasificación",
+      "estado": "ok",
+      "fuente": "Castellón 43, Almería 39 (2.º)",
+      "correccion": ""
+    },
+    {
+      "texto": "Seis empates",
+      "tipo": "cifra",
+      "estado": "ok",
+      "fuente": "La jornada en números: Empates: 6",
+      "correccion": ""
+    },
+    {
+      "texto": "el Almería no pasó del 3-3 con el Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Almería 3-3 Albacete (11/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Granada y Girona, tercero y cuarto, igualaron sin goles",
+      "tipo": "resultado/clasificación",
+      "estado": "ok",
+      "fuente": "Granada 0-0 Girona; Granada 3.º y Girona 4.º antes y después",
+      "correccion": ""
+    },
+    {
+      "texto": "con un penalti fallado por Alcaraz",
+      "tipo": "hecho",
+      "estado": "ok",
+      "fuente": "«Alcaraz mandó fuera un penalti en el 43'»",
+      "correccion": ""
+    },
+    {
+      "texto": "Con diez desde el 70', el Mallorca ganó 1-0 al Burgos con un cabezazo de John Donald",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mallorca 1-0 Burgos; «Fuentes vio la roja directa en el 70'»; «cabezazo de John Donald en el 22'»",
+      "correccion": ""
+    },
+    {
+      "texto": "y entra en el playoff, quinto",
+      "tipo": "clasificación",
+      "estado": "ok",
+      "fuente": "5.º (7.º, sube 2) Mallorca; playoff del 3.º al 6.º",
+      "correccion": ""
+    },
+    {
+      "texto": "el Córdoba cae al octavo",
+      "tipo": "clasificación",
+      "estado": "ok",
+      "fuente": "8.º (6.º, baja 2) Córdoba",
+      "correccion": ""
+    },
+    {
+      "texto": "En el Nuevo Pepico Amat",
+      "tipo": "lugar",
+      "estado": "ok",
+      "fuente": "«El Andorra remontó en el Nuevo Pepico Amat» (Eldense 1-2 Andorra)",
+      "correccion": ""
+    },
+    {
+      "texto": "el Andorra remontó al Eldense (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Eldense 1-2 Andorra; Eldense marcó en el 10', Andorra en el 20' y 47'",
+      "correccion": ""
+    },
+    {
+      "texto": "encadena tres victorias",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Andorra, 3 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "sube al 16.º, por delante del Leganés y del Albacete",
+      "tipo": "clasificación",
+      "estado": "ok",
+      "fuente": "16.º (18.º, sube 2) Andorra 20; 17.º Leganés 20; 18.º Albacete 18",
+      "correccion": ""
+    },
+    {
+      "texto": "Colista con 7 puntos, el Ceuta",
+      "tipo": "clasificación",
+      "estado": "ok",
+      "fuente": "22.º (22.º) Ceuta 7 (6)",
+      "correccion": ""
+    },
+    {
+      "texto": "empató 3-3 en Butarque con un gol en el 90'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Leganés 3-3 Ceuta; «en Butarque con un gol de Álex Camacho en el 90'»",
+      "correccion": ""
+    },
+    {
+      "texto": "y suma once partidos sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Ceuta, 11 partidos sin ganar",
+      "correccion": ""
+    },
+    {
+      "texto": "Normas: cinco líneas de una frase, todas de menos de 240 caracteres (147, 151, 141, 141, 106), sin hablar de lecturas, previsiones, aciertos, porcentajes ni apuestas",
+      "tipo": "norma",
+      "estado": "ok",
+      "fuente": "Normas del paquete",
+      "correccion": ""
+    }
+  ],
+  "jornada": 18,
+  "huella": "9291539a9fdccc1a9be53d5ed0ef55abb26605374f67bf3a7c256adac27ca8ca",
+  "hecha": "2026-12-14T22:27:35.983879+00:00"
+}
