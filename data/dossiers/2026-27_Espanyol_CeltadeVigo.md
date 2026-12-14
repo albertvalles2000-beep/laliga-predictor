@@ -4,8 +4,8 @@
 ## Modelo y mercado
 - 1X2 final: 37% / 29% / 33% · solo modelo (sin cuotas): 36% / 35% / 28%
 - +2,5: 46% · ambos marcan: 55%
-- Córners esperados [4.9066287567224425, 4.217791718148535] · tarjetas [2.7601230152689014, 2.5528023351574576] · faltas totales 26.189251123427212 · tiros [13.936516348043552, 10.685292702881622]
-- Cuotas 1X2 [2.55, 3.15, 2.8] · +2,5 2.07 · movimiento: {'desde': '2026-12-11T16:42', 'hasta': '2026-12-14T09:05', 'cuota_local': [np.float64(2.55), np.float64(2.55)], 'cuota_empate': [np.float64(3.15), np.float64(3.15)], 'cuota_visitante': [np.float64(2.8), np.float64(2.8)], 'cambio_prob_local_pp': np.float64(0.0)}
+- Córners esperados [4.956960024745861, 4.217791718148535] · tarjetas [2.805247622971605, 2.5528023351574576] · faltas totales 26.50144137355713 · tiros [14.651712226330705, 10.502406835584177]
+- Cuotas 1X2 [2.55, 3.15, 2.8] · +2,5 2.07 · movimiento: {'desde': '2026-12-11T16:42', 'hasta': '2026-12-14T19:14', 'cuota_local': [np.float64(2.55), np.float64(2.55)], 'cuota_empate': [np.float64(3.15), np.float64(3.15)], 'cuota_visitante': [np.float64(2.8), np.float64(2.8)], 'cambio_prob_local_pp': np.float64(0.0)}
 
 ## Cómo llegan
 - Espanyol: 30/10 en Villarreal 1-0 G | 07/11 vs Deportivo 0-0 E | 20/11 en Athletic Club 1-0 G | 30/11 vs Getafe 0-0 E | 04/12 en Alavés 2-2 E
@@ -44,52 +44,59 @@
 ### Dónde se decide (cruces)
 - [Defensa organizada] El Celta presiona arriba: el 80 % de sus faltas las hace en campo rival. Y el Espanyol acierta el 80 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)
 ### Guion
-- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 14,1 · Celta de Vigo 10,7.
+- Arranque: posesión esperada de Espanyol ~52 %; tiros esperados Espanyol 14,6 · Celta de Vigo 10,5.
 - Marca primero el Espanyol (49 %): Tendría mucho ganado (el Espanyol gana 6 de cada 10 veces), pero el Celta empata o remonta en el 36 % de los casos. Por delante, el Espanyol suele echarse atrás y genera un 27 % menos de peligro. El Celta aprieta cuando pierde y genera un 18 % más de peligro.
 - Marca primero el Celta (43 %): Tendría mucho ganado (el Celta gana 6 de cada 10 veces), pero el Espanyol empata o remonta en el 41 % de los casos. El Espanyol aprieta cuando pierde y genera un 20 % más de peligro.
 - Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Faltas del Celta en campo rival.
+- Once de Espanyol: sin Leandro Cabrera (9 % del xG), Tyrhys Dolan (4 % del xG), Omar El Hilali (0 % del xG); xG esperado de 1,48 a 1,42.
+- Once de Celta de Vigo: sin Ilaix Moriba (3 % del xG), Sergio Carreira (3 % del xG); xG esperado de 1,12 a 1,10.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 35 % | tiros_local: media 14,1 · ≥12: 66 % · ≥14: 51 % · ≥16: 36 % | xg_local: 1,48
-- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 57 % · ≥12: 39 % | xg_visitante: 1,12
+- Espanyol: tiros_cabeza_local: media 2,6 · ≥1: 89 % · ≥2: 68 % · ≥3: 46 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,8 · ≥2: 92 % · ≥4: 66 % · ≥6: 36 % | tiros_local: media 14,6 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 % | xg_local: 1,42
+- Celta de Vigo: tiros_cabeza_visitante: media 1,4 · ≥1: 73 % · ≥2: 41 % · ≥3: 19 % | tiros_balon_parado_visitante: media 1,4 · ≥1: 72 % · ≥2: 39 % · ≥3: 17 % | tiros_contraataque_visitante: media 0,4 · ≥1: 32 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 10,5 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 % | xg_visitante: 1,10
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
-## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Espanyol': '4-2-3-1', 'Celta de Vigo': '3-4-3'}
-- Espanyol: Ángel Fortuño (G), Roberto Fernández (CF-L), Alejandro Santiago (RM), Edu Expósito (CM-L), Pere Milla (CF-R), Clemens Riedel (CD-R), Javi Hernandez (CM-R), Pol Lozano (CM), Quilindschy Hartman (CD-L), Tyrhys Dolan (LM), Vanja Drkusic (CD)
-- Celta de Vigo: Andrei Radu (G), Ilaix Moriba (CM-L), Marcos Alonso (CD-L), Javi Rueda (CF-R), Javi Rodríguez (CD-R), Andrés Antañón (CM-R), Pablo Durán (F), Sergio Carreira (LM), Hugo Álvarez (CF-R), Javi Galán (LM), Couhaib Driouech (CF-L)
+## Once (once confirmado (ESPN)) · formación habitual {'Espanyol': '4-2-3-1', 'Celta de Vigo': '3-4-3'}
+- Espanyol: Ángel Fortuño (G), Quilindschy Hartman (CD-L), Vanja Drkusic (CD), Clemens Riedel (CD-R), Alejandro Santiago (RM), Javi Hernandez (CM-R), Roger Hinojo (LB), Edu Expósito (CM-L), Bryan Zaragoza (CM-L), Marcos Fernández (AM-R), Roberto Fernández (CF-L)
+- Celta de Vigo: Andrei Radu (G), Javi Rodríguez (CD-R), Marcos Alonso (CD-L), Yoel Lago (CD), Hugo Burcio (CM-R), Javi Rueda (CF-R), Aleix Febas (CM-L), Javi Galán (LM), Ferran Jutglà (F), Hugo Álvarez (CF-R), Pablo Durán (F)
 
 ## Convocatoria y bajas
-**ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
+Lista oficial del partido (ESPN): manda sobre cualquier noticia. Quien está en el banquillo es suplente, no baja.
+- Espanyol · once: Ángel Fortuño, Quilindschy Hartman, Vanja Drkusic, Clemens Riedel, Alejandro Santiago, Javi Hernandez, Roger Hinojo, Edu Expósito, Bryan Zaragoza, Marcos Fernández, Roberto Fernández
+  banquillo: Leandro Cabrera, Makar Kotovshchikov, Pere Milla, Urko Gonzalez, Jofre Carreras, Tyrhys Dolan, Unai Núñez, Javier Puado, Pol Lozano, Andoni Gorosabel, Rafael Bauza, Marko Dmitrovic
+- Celta de Vigo · once: Andrei Radu, Javi Rodríguez, Marcos Alonso, Yoel Lago, Hugo Burcio, Javi Rueda, Aleix Febas, Javi Galán, Ferran Jutglà, Hugo Álvarez, Pablo Durán
+  banquillo: Andrés Antañón, Miguel Román, Couhaib Driouech, Abdoulaye Faye, Jones El-Abdellaoui, Williot Swedberg, Ilaix Moriba, Hugo González, Sergio Carreira, Altay Bayindir, Carl Starfelt, Borja Iglesias
 - Bajas registradas de Espanyol: Omar El Hilali (https://www.futbolfantasy.com/laliga/noticias/156391-omar-el-hilali-es-expulsado-ante-el-alaves-y-se-pierde-el-partido-contra-el-celta), Gabriel Moscardo (https://www.marca.com/futbol/espanyol/2026/12/05/confirmada-grave-lesion-gabi-moscardo.html), Cala (https://www.mundodeportivo.com/futbol/rcd-espanyol/20261206/1004259981/monchi-obligado-mover-ficha.html), Kike García (https://www.mundodeportivo.com/futbol/laliga/20261214/1004262690/espanyol-celta-ambicion-necesidad.html)
+  · prensa 2026-12-14T17:20 Mundo Deportivo: Dos novedades en la convocatoria de Eder Sarabia para enfrentarse al Celta — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261214/1004263061/dos-novedades-convocatoria-eder-sarabia-enfrentarse-celta.html
+  · prensa 2026-12-14T10:24 AS: Robo con violencia en casa de Radu — https://as.com/futbol/primera/robo-con-violencia-en-casa-de-radu-f202612-n/
   · prensa 2026-12-14T00:36 Marca: Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas — https://www.marca.com/futbol/primera-division/2026/12/14/celta-vs-espanyol-giraldez-topa-coco-horas-bajas.html
   · prensa 2026-12-13T18:02 AS: “Le tengo mucho cariño a Bryan Zaragoza” — https://as.com/futbol/primera/le-tengo-mucho-carino-a-bryan-zaragoza-f202612-n/
   · prensa 2026-12-13T12:51 Mundo Deportivo: El Celta recupera a Miguel Román para el partido ante el Espanyol — https://www.mundodeportivo.com/futbol/celta-vigo/20261213/1004262500/celta-recupera-miguel-roman-partido-espanyol.html
   · prensa 2026-12-13T12:07 Mundo Deportivo: Fallece Pablo Ornaque, exdirectivo del Espanyol y prestigioso coleccionista de fútbol — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261213/1004262487/fallece-pablo-ornaque-historico-directivo-espanyol-prestigioso-coleccionista-futbol.html
   · prensa 2026-12-13T12:07 Mundo Deportivo: Fallece Pablo Ornaque, histórico directivo del Espanyol y prestigioso coleccionista de fútbol — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261213/1004262487/fallece-pablo-ornaque-historico-directivo-espanyol-prestigioso-coleccionista-futbol.html
   · prensa 2026-12-11T23:31 AS: La Superpica de Biwenger: elige el mejor jugador de cada partido de la jornada 16 en LaLiga EA Sports — https://as.com/futbol/primera/la-superpica-de-biwenger-elige-el-mejor-jugador-de-cada-partido-de-la-jornada-16-en-laliga-ea-sports-f202612-n/
-  · prensa 2026-12-11T07:17 Mundo Deportivo: Monchi, sancionado con dos partidos — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261211/1004261690/monchi-sancionado-dos-partidos.html
 - Bajas registradas de Celta de Vigo: Sebastián Cáceres (https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html), Iago Aspas (https://www.mundodeportivo.com/futbol/celta-vigo/20261209/1004261149/comunicado-celta-vigo-iago-aspas.html), Álvaro Núñez (https://www.marca.com/futbol/celta/2026/12/09/iago-aspas-perdera-derbi-gallego-3-enero.html)
+  · prensa 2026-12-14T17:20 Mundo Deportivo: Dos novedades en la convocatoria de Eder Sarabia para enfrentarse al Celta — https://www.mundodeportivo.com/futbol/rcd-espanyol/20261214/1004263061/dos-novedades-convocatoria-eder-sarabia-enfrentarse-celta.html
+  · prensa 2026-12-14T10:24 AS: Robo con violencia en casa de Radu — https://as.com/futbol/primera/robo-con-violencia-en-casa-de-radu-f202612-n/
   · prensa 2026-12-14T00:36 Marca: Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas — https://www.marca.com/futbol/primera-division/2026/12/14/celta-vs-espanyol-giraldez-topa-coco-horas-bajas.html
   · prensa 2026-12-13T18:02 AS: “Le tengo mucho cariño a Bryan Zaragoza” — https://as.com/futbol/primera/le-tengo-mucho-carino-a-bryan-zaragoza-f202612-n/
   · prensa 2026-12-13T13:27 Marca: Hugo González novedad en la convocatoria — https://www.marca.com/futbol/celta/2026/12/13/hugo-gonzalez-novedad-convocatoria.html
   · prensa 2026-12-13T12:51 Mundo Deportivo: El Celta recupera a Miguel Román para el partido ante el Espanyol — https://www.mundodeportivo.com/futbol/celta-vigo/20261213/1004262500/celta-recupera-miguel-roman-partido-espanyol.html
   · prensa 2026-12-12T16:31 AS: Cáceres, objetivo 2027 — https://as.com/futbol/primera/caceres-objetivo-2027-f202612-n/
   · prensa 2026-12-12T15:03 AS: Las polémicas de la jornada 16 de LaLiga EA Sports: penaltis, expulsiones y jugadas controvertidas — https://as.com/futbol/primera/las-polemicas-de-la-jornada-16-de-laliga-ea-sports-penaltis-expulsiones-y-jugadas-controvertidas-f202612-n/
-  · prensa 2026-12-12T14:35 Marca: Sebastián Cáceres estará tres semanas de baja — https://www.marca.com/futbol/celta/2026/12/12/sebastian-caceres-estara-tres-semanas-baja.html
-  · prensa 2026-12-12T13:17 Marca: Miguel Román recibe el alta médica — https://www.marca.com/futbol/celta/2026/12/12/miguel-roman-recibe-alta-medica.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Espanyol · sancionados: Omar El Hilali (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: Edu Expósito (4 am.)
 - Celta de Vigo · sancionados: ninguno · apercibidos: Marcos Alonso (4 am.), Javi Rueda (4 am.)
 
 ## Duelos por banda (faltas recibidas/cometidas y amarillas por 90')
-- Atacan Celta de Vigo por banda L: Sergio Carreira 1.1 rec, Javi Galán 1.9 rec  VS  Alejandro Santiago 1.5 com / 0.35 am (riesgo tarjeta 1.018)
-- Atacan Espanyol por banda R: Alejandro Santiago 1.5 rec  VS  Sergio Carreira 0.8 com / 0.11 am, Javi Galán 1.6 com / 0.24 am (riesgo tarjeta 0.547)
+- Atacan Espanyol por banda R: Alejandro Santiago 1.5 rec, Marcos Fernández 1.3 rec  VS  Javi Galán 1.6 com / 0.24 am (riesgo tarjeta 0.69)
+- Atacan Celta de Vigo por banda L: Javi Galán 1.9 rec  VS  Alejandro Santiago 1.5 com / 0.35 am (riesgo tarjeta 0.649)
 
 ## Jugadores clave
 *Todas las cifras son por 90 minutos jugados (no por partido): al escribirlas, «por 90 minutos».*
-- Espanyol · amenaza: Roberto Fernández (2.1 tiros/90, 0.37 goles/90), Pere Milla (2.1 tiros/90, 0.29 goles/90), Edu Expósito (1.5 tiros/90, 0.06 goles/90) · provocan faltas: Pere Milla (1.9 faltas recibidas/90), Javi Hernandez (1.9 faltas recibidas/90) · tarjetas: Pol Lozano (0.42 amarillas/90), Clemens Riedel (0.40 amarillas/90), Alejandro Santiago (0.35 amarillas/90)
-- Celta de Vigo · amenaza: Pablo Durán (2.3 tiros/90, 0.24 goles/90), Couhaib Driouech (2.0 tiros/90, 0.19 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90) · provocan faltas: Ilaix Moriba (2.0 faltas recibidas/90), Javi Galán (1.9 faltas recibidas/90) · tarjetas: Javi Rueda (0.35 amarillas/90), Ilaix Moriba (0.30 amarillas/90), Marcos Alonso (0.26 amarillas/90)
+- Espanyol · amenaza: Marcos Fernández (3.3 tiros/90, 0.32 goles/90), Roberto Fernández (2.1 tiros/90, 0.37 goles/90), Bryan Zaragoza (1.8 tiros/90, 0.13 goles/90) · provocan faltas: Javi Hernandez (1.9 faltas recibidas/90), Bryan Zaragoza (1.8 faltas recibidas/90) · tarjetas: Roger Hinojo (0.43 amarillas/90), Clemens Riedel (0.40 amarillas/90), Alejandro Santiago (0.35 amarillas/90)
+- Celta de Vigo · amenaza: Ferran Jutglà (2.3 tiros/90, 0.42 goles/90), Pablo Durán (2.3 tiros/90, 0.24 goles/90), Hugo Álvarez (1.3 tiros/90, 0.19 goles/90) · provocan faltas: Aleix Febas (2.9 faltas recibidas/90), Javi Galán (1.9 faltas recibidas/90) · tarjetas: Yoel Lago (0.36 amarillas/90), Javi Rueda (0.35 amarillas/90), Hugo Burcio (0.29 amarillas/90)
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
@@ -97,18 +104,18 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 - goles_visitante: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%
 - goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
 - goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.9 · ≥9: 90% · ≥11: 77% · ≥13: 60% · ≥15: 42% · ≥17: 27% · ≥19: 15%
-- tiros_visitante: media 10.7 · ≥8: 78% · ≥9: 69% · ≥10: 59% · ≥11: 49% · ≥12: 39% · ≥13: 30%
-- tiros_puerta_local: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 45% · ≥6: 28% · ≥7: 16%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%
-- corners_local: media 4.9 · ≥2: 94% · ≥3: 83% · ≥4: 69% · ≥5: 52% · ≥6: 37% · ≥7: 24%
+- tiros_local: media 14.7 · ≥10: 88% · ≥12: 74% · ≥14: 57% · ≥16: 40% · ≥18: 25% · ≥20: 15%
+- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 28%
+- tiros_puerta_local: media 4.7 · ≥2: 94% · ≥3: 84% · ≥4: 68% · ≥5: 50% · ≥6: 33% · ≥7: 20%
+- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 16%
+- corners_local: media 5.0 · ≥2: 94% · ≥3: 84% · ≥4: 69% · ≥5: 53% · ≥6: 38% · ≥7: 25%
 - corners_visitante: media 4.2 · ≥2: 89% · ≥3: 75% · ≥4: 58% · ≥5: 41% · ≥6: 26% · ≥7: 16%
-- corners_total: media 9.1 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 43% · ≥11: 32% · ≥12: 23%
-- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- corners_total: media 9.2 · ≥7: 77% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 33% · ≥12: 24%
+- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
 - tarjetas_visitante: media 2.6 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 12% · ≥6: 5%
-- tarjetas_total: media 5.3 · ≥3: 90% · ≥4: 78% · ≥5: 61% · ≥6: 44% · ≥7: 28% · ≥8: 17%
-- faltas_total: media 26.2 · ≥22: 80% · ≥24: 67% · ≥26: 53% · ≥28: 39% · ≥30: 27% · ≥32: 17%
-- posesion_local: media 51.6 · ≥41: 91% · ≥46: 77% · ≥51: 56% · ≥56: 32% · ≥61: 14% · ≥66: 5%
+- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%
+- faltas_total: media 26.5 · ≥22: 81% · ≥24: 69% · ≥26: 55% · ≥28: 41% · ≥30: 29% · ≥32: 18%
+- posesion_local: media 52.2 · ≥42: 90% · ≥47: 75% · ≥52: 53% · ≥57: 30% · ≥62: 13% · ≥67: 4%
 - ambos_marcan: 55%
 - resultado: 1 37% · X 29% · 2 33%
 
@@ -118,14 +125,14 @@ La confianza de cada tesis debe partir de estos números. Apártate solo con un 
 ## Noticias de la semana
 - Espanyol 2026-12-13 ['regreso'] El Celta recupera a Miguel Román para el partido ante el Espanyol
 - Espanyol 2026-12-11 ['sanción'] Dos partidos de sanción para Monchi
+- Espanyol 2026-12-14 [] El Espanyol aprueba una ampliación de capital de 10 millones de euros
+- Espanyol 2026-12-14 [] Pace saca genio: “El compromiso con el Espanyol es máximo”
 - Espanyol 2026-12-14 [] Espanyol y Celta, entre la ambición y la necesidad
-- Espanyol 2026-12-14 [] Celta vs Espanyol: Giráldez topa con su 'coco' en horas bajas
-- Espanyol 2026-12-13 [] Pace se parapeta para empeñar una parte del Espanyol
 - Celta de Vigo 2026-12-13 ['regreso'] El Celta recupera a Miguel Román para el partido ante el Espanyol
 - Celta de Vigo 2026-12-12 ['lesión'] Sebastián Cáceres estará tres semanas de baja
 - Celta de Vigo 2026-12-12 ['regreso'] Miguel Román recibe el alta médica
 - Celta de Vigo 2026-12-10 ['lesión'] Sebastián Cáceres sufre una lesión en el bíceps femoral
-- Celta de Vigo 2026-12-07 ['lesión'] Iago Aspas, posible rotura fibrilar y Álvaro Núñez, operado de apendicitis
+- Celta de Vigo 2026-12-14 [] Dos novedades en la convocatoria de Eder Sarabia para enfrentarse al Celta
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

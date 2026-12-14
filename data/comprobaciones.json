@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-14T19:49:39.394901+01:00",
+ "hecho": "2026-12-14T20:23:01.228142+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -50,6 +50,11 @@
    "nivel": "ok",
    "donde": "Entrenadores",
    "texto": "Sin confirmar por la prensa reciente (1): Celta B."
+  },
+  {
+   "nivel": "ok",
+   "donde": "Primera · Espanyol - Celta de Vigo",
+   "texto": "Lista oficial publicada: la previa y las bajas cuadran con ella."
   },
   {
    "nivel": "ok",
