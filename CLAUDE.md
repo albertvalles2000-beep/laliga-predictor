@@ -176,7 +176,7 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
 - Fuentes de datos (13/12/2026): API-Football está conectada pero **apagada** hasta tener la web en un servidor con IP
   dedicada (su plan gratis suspende las cuentas que llaman desde un proxy compartido como el de este entorno; el usuario
   prefirió esperar a pagar el Pro). PitchAPI no mejora las predicciones (E7, sección 6 del manual) pero sirve como fuente
-  legal y barata para la web. Opta y Sportradar, solo cuando la web facture. BSD, de momento no. Informes en `docs/fuentes/`.
+  legal y barata para la web. Opta y Sportradar, solo cuando la web facture. BSD, de momento no. Informes en `docs/fuentes/`. Caras de jugadores y temporadas de Wikipedia (14/12/2026): Wikimedia frena la dirección compartida de este entorno aunque las consultas lleven el contacto que dio el usuario (`config.WIKIMEDIA_UA`); las caras salen del refresco y se retoman con la web en un servidor propio. Las fotos oficiales de LaLiga o los clubes no se usan sin licencia.
 - Historias con gráficos (13/12/2026, aprobadas las dos de los bocetos): la **previa en historias** de cada partido son
   ocho pantallas (portada con la foto del estadio y el 1 X 2, cómo llegan con la línea de puntos, quién marca en barras,
   cara a cara, lo que esperamos en barras enfrentadas con el reloj de «más de 2,5», bajas, contexto y la apuesta en
