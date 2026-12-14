@@ -1,0 +1,159 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido abierto, con el Espanyol algo por delante en casa",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Probabilidades publicadas: Espanyol 37 %, empate 29 %, Celta 33 % (reparto equilibrado con el local algo por delante; «abierto» se refiere al 1 X 2, aunque la previa describía el juego como «partido cerrado»)"
+    },
+    {
+      "texto": "Esperábamos que el Espanyol tuviera algo más el balón",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: posesión del Espanyol ~52 %; previa: «el balón repartido y algo más del lado del Espanyol»"
+    },
+    {
+      "texto": "Esperábamos que el Espanyol rematara más que el Celta",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Lectura punto por punto: tiros Espanyol ~14,6 por ~10,5 del Celta; «Espanyol tira tanto o más que Celta» (75 %)"
+    },
+    {
+      "texto": "Esperábamos un partido de pocos goles",
+      "tipo": "prevision",
+      "estado": "ok",
+      "fuente": "Previa: «Partido cerrado y de pocos goles»; tesis 5: goles_total <= 2"
+    },
+    {
+      "texto": "Empate a uno en el RCDE Stadium",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador final 1-1; AS: RCDE Stadium"
+    },
+    {
+      "texto": "Javi Hernández adelantó al Espanyol en el 16'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 16' Goal, Javi Hernández"
+    },
+    {
+      "texto": "Fue el primer gol de Javi Hernández en Primera",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "AS (Puado, pesadilla antes de Navidad): «tras siete asistencias, al fin pudo anotar en Primera División»"
+    },
+    {
+      "texto": "Moriba igualó en el 84'",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 84' Goal, Ilaix Moriba"
+    },
+    {
+      "texto": "Moriba marcó cinco minutos después de salir al campo",
+      "tipo": "cambio",
+      "estado": "ok",
+      "fuente": "Cronología: 79' entra Ilaix Moriba por Marcos Alonso; AS: «cinco minutos después de su ingreso»"
+    },
+    {
+      "texto": "En el añadido Febas vio la segunda amarilla en un penalti",
+      "tipo": "tarjeta",
+      "estado": "ok",
+      "fuente": "Cronología: 90+1' penalti cometido por Aleix Febas sobre Roberto; 90+3' amarilla y 90+4' segunda amarilla y roja a Febas, todo antes del lanzamiento (90+7'). AS: amarilla por protestar mientras se revisaba en el VAR, que «al señalar la pena máxima se convirtió en la segunda y expulsión»"
+    },
+    {
+      "texto": "Puado falló el penalti, se repitió y volvió a fallar",
+      "tipo": "gol",
+      "estado": "ok",
+      "fuente": "Cronología: 90+7' Penalty missed, Puado; AS: Radu lo detuvo, el árbitro mandó repetirlo y Puado lo envió a las nubes"
+    },
+    {
+      "texto": "El Espanyol remató 21 veces por 13 del Celta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: tiros 21 / 13"
+    },
+    {
+      "texto": "El Espanyol sacó 11 córners por 7",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: córners 11 / 7"
+    },
+    {
+      "texto": "Radu sostuvo a los suyos con varias paradas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: 5 paradas del Celta; AS: «Sostuvo Radu al Celta», «Radu, el mejor del encuentro»"
+    },
+    {
+      "texto": "El Espanyol tuvo el 53 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística oficial: posesión del local 53 %"
+    },
+    {
+      "texto": "El Celta se quedó en un remate a balón parado y uno de cabeza",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 4: tiros_balon_parado_visitante real 1, tiros_cabeza_visitante real 1"
+    },
+    {
+      "texto": "El partido no pasó de dos goles",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Marcador 1-1; tesis 5 real 2"
+    },
+    {
+      "texto": "Hubo las tarjetas que esperábamos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8 (al menos cuatro tarjetas): acierto, real 4"
+    },
+    {
+      "texto": "Con 1-0 el Espanyol no se echó atrás y siguió llegando",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Narración: tras el 16' el Espanyol remata en 26', 29', 32', 44', 45' (larguero), 57', 59', 64', 69', 72', 73', 74', 76'; AS: «Se adueñó aún más del esférico el Espanyol en la reanudación»"
+    },
+    {
+      "texto": "Lo que le faltó para ganar fue acierto ante Radu y en el penalti, no juego",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "Acertamos: el Espanyol tuvo más el balón y remató más que el Celta",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 1 acierto (52,8 %), tesis 7 acierto (21 tiros); lectura: «Espanyol tira tanto o más» ✓ 21-13"
+    },
+    {
+      "texto": "Acertamos: el Celta casi no remató a balón parado ni de cabeza",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 3 y 4: acierto (1 y 1)"
+    },
+    {
+      "texto": "Acertamos: partido de dos goles o menos",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 5: acierto (2)"
+    },
+    {
+      "texto": "Acertamos: al menos cuatro tarjetas",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Tesis 8: acierto (4)"
+    },
+    {
+      "texto": "Fallamos: (vacío)",
+      "tipo": "tesis",
+      "estado": "ok",
+      "fuente": "Las 8 tesis figuran como acierto y la lectura punto por punto da 5 de 5"
+    }
+  ],
+  "resumen": "25 afirmaciones comprobadas (24 ok, 1 opinión), ninguna falsa ni sin fuente; la frase nueva sobre Febas y el penalti de Puado queda confirmada por la cronología y AS.",
+  "match_id": "2026-27_Espanyol_CeltadeVigo",
+  "clase": "cronica",
+  "huella": "80d65a8ada13d48d47c27ce51df85c85514862e8bd8a591e2d3d66b993e6258e",
+  "hecha": "2026-12-14T22:25:03.320852+00:00"
+}

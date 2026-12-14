@@ -1,0 +1,15 @@
+{
+  "cronica": "**Previsión:** Partido abierto, con el Espanyol algo por delante en casa. Esperábamos que tuviera algo más el balón y rematara más que el Celta, y un partido de pocos goles.\n\n**Resultado:** Empate a uno en el RCDE Stadium. Javi Hernández adelantó al Espanyol en el 16', su primer gol en Primera, y Moriba igualó en el 84', cinco minutos después de salir al campo. En el añadido Febas vio la segunda amarilla en un penalti que Puado falló, se repitió y volvió a fallar. El Espanyol remató 21 veces por 13 del Celta y sacó 11 córners por 7, pero Radu sostuvo a los suyos con varias paradas.\n\n**Comparación:** El Espanyol tuvo el 53 % del balón y remató más que el Celta, que se quedó en un remate a balón parado y uno de cabeza. El partido no pasó de dos goles y hubo las tarjetas que esperábamos. Con 1-0 el Espanyol no se echó atrás y siguió llegando; lo que le faltó para ganar fue acierto ante Radu y en el penalti, no juego.",
+  "veredicto": "acertada",
+  "acertamos": [
+    "El Espanyol tuvo más el balón y remató más que el Celta",
+    "El Celta casi no remató a balón parado ni de cabeza",
+    "Partido de dos goles o menos",
+    "Al menos cuatro tarjetas"
+  ],
+  "fallamos": [],
+  "revision": "80d65a8ada13d48d47c27ce51df85c85514862e8bd8a591e2d3d66b993e6258e",
+  "match_id": "2026-27_Espanyol_CeltadeVigo",
+  "created_at": "2026-12-14T22:25:05.069442+00:00",
+  "sha256": "295c17d941c85499fa99a9eccda48724247b2ca483adee61951a04bf581a686e"
+}
