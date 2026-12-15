@@ -3725,22 +3725,31 @@
    {
     "n": 1,
     "local": "Antequera",
-    "visitante": "Villarreal B",
-    "goles": null,
+    "visitante": "Villarreal",
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
     "n": 2,
     "local": "R. Zaragoza",
-    "visitante": "Barcelona B",
-    "goles": null,
+    "visitante": "Barcelona",
+    "goles": [
+     0,
+     3
+    ],
     "final": false
    },
    {
     "n": 3,
     "local": "Cartagena",
-    "visitante": "Sevilla Ath.",
-    "goles": null,
+    "visitante": "Sevilla",
+    "goles": [
+     0,
+     1
+    ],
     "final": false
    },
    {
@@ -3753,49 +3762,49 @@
    {
     "n": 5,
     "local": "Arosa SC",
-    "visitante": "Atlético Madrid Femenino",
+    "visitante": "Atlético de Madrid",
     "goles": null,
     "final": false
    },
    {
     "n": 6,
     "local": "Rayo Majadahonda",
-    "visitante": "Osasuna B",
+    "visitante": "Osasuna",
     "goles": null,
     "final": false
    },
    {
     "n": 7,
     "local": "Sant Andreu",
-    "visitante": "Valencia B",
+    "visitante": "Valencia",
     "goles": null,
     "final": false
    },
    {
     "n": 8,
     "local": "Mirandés",
-    "visitante": "Deportivo B",
+    "visitante": "Deportivo",
     "goles": null,
     "final": false
    },
    {
     "n": 9,
     "local": "Cádiz",
-    "visitante": "Sporting B",
+    "visitante": "Sporting Gijón",
     "goles": null,
     "final": false
    },
    {
     "n": 10,
-    "local": "Granada Femenino",
-    "visitante": "Athletic de Bilbao Femenino",
+    "local": "Granada",
+    "visitante": "Athletic Club",
     "goles": null,
     "final": false
    },
    {
     "n": 11,
     "local": "Real Ávila CF",
-    "visitante": "Real Madrid C",
+    "visitante": "Real Madrid",
     "goles": null,
     "final": false
    },
@@ -3823,7 +3832,7 @@
    {
     "n": 15,
     "local": "Ajax",
-    "visitante": "Getafe B",
+    "visitante": "Getafe",
     "goles": null,
     "final": false
    }

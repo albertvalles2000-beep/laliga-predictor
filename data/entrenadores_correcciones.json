@@ -20,15 +20,16 @@
     "visto": "2026-11-27"
   },
   "Málaga": {
-    "entrenador": "Francis Bravo",
-    "desde": "2026-12-09",
+    "entrenador": "Paco López",
+    "desde": "2026-12-16",
     "estado": "corregido",
-    "interino": true,
-    "antes": "Juanfran Funes",
-    "motivo": "La salida de Juanfran Funes está acordada aunque el club no la ha hecho oficial; Francis Bravo, entrenador del filial, dirige al equipo desde el 9/12/2026 y se sentará como interino ante el Barcelona. Wikidata daba a Josep Clotet, que no es el entrenador.",
-    "fuente": "https://www.marca.com/futbol/malaga/2026/12/09/bravo-entrenador-interino-malaga-barca.html",
-    "fuente2": "https://www.mundodeportivo.com/futbol/malaga/20261209/1004261009/malaga-trabaja-tecnico-interino-sentara-camp-nou.html",
-    "visto": "2026-12-10"
+    "interino": false,
+    "antes": "Francis Bravo",
+    "motivo": "El Málaga anuncia a Paco López como entrenador hasta 2028 tras la destitución de Juanfran Funes; dirige al equipo desde el 16/12/2026. Francis Bravo (filial) fue interino desde el 9/12. Lo dan Málaga Hoy, Mundo Deportivo, Diario Sur, Diario de Cádiz e Ideal.",
+    "fuente": "https://www.mundodeportivo.com/futbol/malaga/20261215/1004263409/paco-lopez-nuevo-entrenador-malaga-cf.html",
+    "fuente2": "https://www.malagahoy.es/malaga_cf/paco-lopez-nuevo-entrenador-malaga_0_2008741512.html",
+    "fuente3": "https://www.diariosur.es/malagacf/malaga-avanza-fichaje-paco-lopez-sustituto-funes-futbol-20261215151031-nt.html",
+    "visto": "2026-12-15"
   },
   "Real Sociedad B": {
     "entrenador": "Jon Ansotegi",
