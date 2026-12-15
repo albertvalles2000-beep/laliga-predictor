@@ -3142,9 +3142,9 @@ def recomendadas(mid: str, res: dict | None = None) -> list[dict]:
             x = s.iloc[0]
             out.append({"tipo": "La recomendada", "legs": [x.to_dict()], "prob": float(x.prob), "odds": float(x.odds),
                         "fair": float(x.fair), "real": x.odds_src == "real"})
-    sg = (res.get("sgp") or {}).get(mid) or []
-    if len(sg) > 1:
-        c = sg[1]
+    sg = [x for x in (res.get("sgp") or {}).get(mid) or [] if x.get("perfil", "Conservadora") == "Conservadora"]
+    if sg:
+        c = sg[0]
         out.append({"tipo": "Con más cuota", "legs": c["legs"], "prob": float(c["prob"]), "odds": float(c["odds"]),
                     "fair": float(c["fair"]), "real": False})
     return out

@@ -203,14 +203,15 @@ def make_picks(cat: pd.DataFrame, matches: pd.DataFrame, rel, lo=2.0, hi=4.0, mk
     safe = picks.safest(c)
     pool = picks.combo_pool(c)
     combo_list = picks.combos(pool, lo, hi)
+    rp = picks.rec_por_partido(picks.recomendada(c))   # las combinadas del partido no chocan con su recomendada
     if ladder:
-        both = {mid: picks.sgp_both(g, lo, hi) for mid, g in c.groupby("match_id")}
+        both = {mid: picks.sgp_both(g, lo, hi, rec=rp.get(mid)) for mid, g in c.groupby("match_id")}
         sgp = {mid: v[0] for mid, v in both.items()}
         names = matches.set_index("match_id")[["home", "away"]]
         pool_n = pool.join(names, on="match_id")
         lad = {"sgp": {mid: v[1] for mid, v in both.items()}, "multi": picks.combo_ladder(pool_n)}
     else:
-        sgp = {mid: picks.same_match_combos(g, lo, hi) for mid, g in c.groupby("match_id")}
+        sgp = {mid: picks.same_match_combos(g, lo, hi, rec=rp.get(mid)) for mid, g in c.groupby("match_id")}
         lad = None
     mkt_w = mkt_w or {"1X2": 0.0, "OU25": 0.0}
     vals = picks.value_bets(c, matches, lo, hi)

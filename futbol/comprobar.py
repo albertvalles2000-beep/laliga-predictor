@@ -278,9 +278,35 @@ def prepartidos_programados(out: list) -> None:
         out.append(("aviso", "Resultados", f"Sobra la tarea de resultado del turno {k} (`python -m futbol prepartidos`)."))
 
 
+def apuestas_coherentes(out: list) -> None:
+    """Las dos apuestas publicadas de cada partido por jugar no se contradicen (`picks.choque`): «la recomendada»
+    frente a «con más cuota» (15/12/2026, Espanyol-Celta)."""
+    from . import markets as mk, picks as pk
+    for lg, path in DBS.items():
+        con = sqlite3.connect(path)
+        try:
+            p = pd.read_sql("SELECT p.match_id, p.ptype, p.legs, p.created_at FROM picks p JOIN matches m USING(match_id) "
+                            "WHERE p.kind='live' AND p.ptype IN ('recomendada','partido2') AND NOT COALESCE(m.played, 0)", con)
+        finally:
+            con.close()
+        p = p.sort_values("created_at").groupby(["match_id", "ptype"]).tail(1)
+        mal = []
+        for mid, g in p.groupby("match_id"):
+            d = {r.ptype: json.loads(r.legs) for r in g.itertuples()}
+            if "recomendada" in d and "partido2" in d:
+                r = (d["recomendada"][0]["market"], d["recomendada"][0]["outcome"])
+                if any(pk.choque(r, (l["market"], l["outcome"])) for l in d["partido2"]):
+                    mal.append(f"{mid.split('_', 1)[-1].replace('_', '-')} ({mk.label(*r)})")
+        if mal:
+            out.append(("error", lg, "Apuestas que se contradicen (la recomendada y la de más cuota): " + "; ".join(mal)
+                        + ". Recalcula con `report` (sin --rapido)."))
+        elif len(p):
+            out.append(("ok", lg, f"Las apuestas de los {p.match_id.nunique()} partidos por jugar no se contradicen."))
+
+
 def run(verbose: bool = True) -> list:
     out: list = []
-    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados):
+    for f in (missing_results, standings, probabilities, vs_market, freshness, bajas_sin_fuente, tarjetas, entrenadores_lista, convocatorias, prepartidos_programados, apuestas_coherentes):
         try:
             f(out)
         except Exception as ex:

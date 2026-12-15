@@ -114,6 +114,9 @@ def profile_bands(lo: float, hi: float) -> list[tuple[str, float, float]]:
     return [("Muy conservadora", lo * 0.75, lo), ("Conservadora", lo, c1), ("Equilibrada", c1, c2), ("Ambiciosa", c2, hi)]
 
 
+PERFIL_N = {"Muy conservadora": 0, "Conservadora": 1, "Equilibrada": 2, "Ambiciosa": 3}
+
+
 # Criterio dentro de cada tramo de cuota: "prob" (máxima probabilidad). Validado 2015-26: los tres
 # escalones calibrados (46,4→46,9 %, 37,3→36,5 %, 29,7→30,1 %). "retorno" (prob x cuota) hacía que el
 # tramo alto persiguiera discrepancias con el mercado y prometía 28,7 % para acertar 25,8 %.
@@ -284,6 +287,8 @@ def to_rows(safe: pd.DataFrame, combo_list: list[dict], values: pd.DataFrame, sg
         rows.append((f"combinada{i + 1}", None, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
     for mid, lst in (sgp or {}).items():
         for i, cmb in enumerate(lst):
+            # por tramo, no por posición: si un tramo queda vacío, la «con más cuota» (partido2) sigue siendo la conservadora
+            i = PERFIL_N.get(cmb.get("perfil"), i)
             rows.append((f"partido{i + 1}", mid, json.dumps([leg(l) for l in cmb["legs"]]), cmb["odds"], cmb["prob"]))
     for r in rec.to_dict("records") if rec is not None and not rec.empty else []:
         rows.append(("recomendada", r["match_id"], json.dumps([leg(r)]), float(r["odds"]), float(r["prob"])))
@@ -302,7 +307,87 @@ SGP_GOALS_GROUPS = {"Resultado": "res", "Hándicap": "res", "Goles": "goles", "G
 SGP_OTHER_GROUPS = {"Córners": "cor", "Tarjetas": "tar", "Tiros": "tir", "Faltas": "fal"}
 
 
-def _sgp_found(cm: pd.DataFrame, max_legs: int = 4) -> list[tuple[float, list]]:
+# ---------------------------------------------------------------------------- coherencia entre apuestas
+# Las apuestas de un partido no pueden tirar en sentidos opuestos (15/12/2026, Espanyol-Celta: la recomendada era
+# «Doble oportunidad: Empate o visitante» y la combinada «con más cuota» llevaba «Doble oportunidad: Local o visitante»).
+# Dos selecciones chocan si:
+#   · las dos van del resultado (1X2, doble oportunidad, empate no válido, hándicap, margen, «X y más de…») y los
+#     resultados con los que gana cada una no están uno dentro del otro (X2 frente a 12, 1X o empate no válido local);
+#   · una va del ganador de una mitad y la otra descarta a ese equipo como ganador del partido;
+#   · las dos son del total de goles y no están una dentro de la otra (más de 2,5 frente a menos de 3,5);
+#   · ganar una hace bastante menos probable la otra (P(A | B) < 0,9 · P(A)), p. ej. ambos marcan frente a portería a cero.
+_GG = mk._ARR["goals"]
+_GD = (_GG["h"] - _GG["a"]).ravel()
+_GT = (_GG["h"] + _GG["a"]).ravel()
+_DIR_GRUPOS = {"Resultado", "Hándicap", "Crear apuesta"}
+_DIR_CLAVES = {"HT_FT", "GANA_AMBAS_L", "GANA_AMBAS_V"}
+_MITAD_DIR = {"HT_1X2", "H2_1X2"}
+LIFT_MIN = 0.90
+
+
+def _mask(market: str, outcome: str):
+    m = mk.BY_KEY.get(market)
+    return m.masks[outcome].ravel() if m is not None and m.grid == "goals" and outcome in m.masks else None
+
+
+def _proy(eje, market: str, outcome: str) -> frozenset:
+    M = _mask(market, outcome)
+    return frozenset() if M is None else frozenset(np.unique(eje[M]).tolist())
+
+
+def _descarta(market: str, outcome: str) -> set:
+    """Resultados del partido (1, X, 2) con los que la selección no puede ganar."""
+    D = _proy(_GD, market, outcome)
+    return {r for r, ok in (("1", lambda d: d > 0), ("X", lambda d: d == 0), ("2", lambda d: d < 0))
+            if not any(ok(d) for d in D)}
+
+
+def _es_dir(market: str) -> bool:
+    m = mk.BY_KEY.get(market)
+    return m is not None and m.grid == "goals" and (m.group in _DIR_GRUPOS or market in _DIR_CLAVES)
+
+
+def _anidados(a: frozenset, b: frozenset) -> bool:
+    return a <= b or b <= a
+
+
+def choque(a: tuple, b: tuple, P: np.ndarray | None = None) -> bool:
+    """¿Las selecciones a y b (mercado, resultado) tiran en sentidos opuestos? Ver arriba. `P`: rejilla de
+    marcadores del partido (aplanada), para la última regla."""
+    (ma, oa), (mb, ob) = a, b
+    if (ma, oa) == (mb, ob):
+        return False
+    if _es_dir(ma) and _es_dir(mb) and not _anidados(_proy(_GD, ma, oa), _proy(_GD, mb, ob)):
+        return True
+    for (m1, o1), (m2, o2) in (((ma, oa), (mb, ob)), ((mb, ob), (ma, oa))):
+        if m1 in _MITAD_DIR and o1 in ("1", "2") and _es_dir(m2) and o1 in _descarta(m2, o2):
+            return True
+    if ma.startswith("TOT") and mb.startswith("TOT") and not _anidados(_proy(_GT, ma, oa), _proy(_GT, mb, ob)):
+        return True
+    if P is not None:
+        A, B = _mask(ma, oa), _mask(mb, ob)
+        if A is not None and B is not None:
+            pa, pb, pab = float(P[A].sum()), float(P[B].sum()), float(P[A & B].sum())
+            if pa > 0 and pb > 0 and pab / pb < LIFT_MIN * pa:
+                return True
+    return False
+
+
+def coherente(legs: list, rec: tuple | None, P: np.ndarray | None = None) -> bool:
+    """La combinada no choca por dentro (selecciones del resultado entre sí) ni con la recomendada del partido."""
+    sel = [(l["market"], l["outcome"]) for l in legs]
+    if any(choque(x, y) for k, x in enumerate(sel) for y in sel[k + 1:]):
+        return False
+    return rec is None or not any(choque(rec, x, P) for x in sel)
+
+
+def rec_por_partido(rec: pd.DataFrame | None) -> dict:
+    if rec is None or rec.empty:
+        return {}
+    return {m: (a, b) for m, a, b in zip(rec.match_id, rec.market, rec.outcome)}
+
+
+def _sgp_found(cm: pd.DataFrame, max_legs: int = 4, recom: tuple | None = None) -> list[tuple[float, list]]:
     """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
     conservadora, equilibrada, ambiciosa), la más probable de cada tramo.
     Probabilidad conjunta EXACTA para las selecciones de goles/resultado/mitades (se calculan
@@ -349,7 +434,7 @@ def _sgp_found(cm: pd.DataFrame, max_legs: int = 4) -> list[tuple[float, list]]:
             po = float(np.prod([l["prob"] for l in legs if "_mask" not in l])) if any("_mask" not in l for l in legs) else 1.0
             joint = pg * po
             # sin patas redundantes: si una selección ya implica otra, la combinada no aporta nada
-            if joint < 0.97 * min(l["prob"] for l in legs) and joint > 0:
+            if joint < 0.97 * min(l["prob"] for l in legs) and joint > 0 and coherente(legs, recom, P):
                 found.append((joint, list(legs)))
         if len(legs) == max_legs or i == len(groups):
             return
@@ -419,10 +504,11 @@ def _sgp_odds(j: float) -> float:
 
 
 def same_match_combos(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, per_group: int = 2,
-                      max_legs: int = 4, found: list | None = None) -> list[dict]:
+                      max_legs: int = 4, found: list | None = None, rec: tuple | None = None) -> list[dict]:
     """Cuatro combinadas dentro de un mismo partido, una por tramo de cuota (muy conservadora,
-    conservadora, equilibrada, ambiciosa), la más probable de cada tramo (ver _sgp_found)."""
-    found = _sgp_found(cm, max_legs) if found is None else found
+    conservadora, equilibrada, ambiciosa), la más probable de cada tramo (ver _sgp_found). `rec`: la recomendada
+    del partido (mercado, resultado); ninguna combinada choca con ella."""
+    found = _sgp_found(cm, max_legs, recom=rec) if found is None else found
     od = [_builder_odds(j, legs) for j, legs in found]
     out = []
     for name, a, b in profile_bands(lo, hi):
@@ -482,8 +568,8 @@ def sgp_ladder(cm: pd.DataFrame, found: list | None = None, k: int = 6) -> list[
     return out
 
 
-def sgp_both(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0) -> tuple[list[dict], list[dict]]:
-    found = _sgp_found(cm)
+def sgp_both(cm: pd.DataFrame, lo: float = 2.0, hi: float = 4.0, rec: tuple | None = None) -> tuple[list[dict], list[dict]]:
+    found = _sgp_found(cm, recom=rec)
     return same_match_combos(cm, lo, hi, found=found), sgp_ladder(cm, found)
 
 
