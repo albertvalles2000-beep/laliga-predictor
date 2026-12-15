@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-15T01:34:38.642981+01:00",
+ "hecho": "2026-12-15T02:05:21.321836+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -14,12 +14,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 10 partidos (última predicción)."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Probabilidades coherentes en 12 partidos (última predicción)."
+   "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
   },
   {
    "nivel": "ok",
@@ -57,14 +57,14 @@
    "texto": "0 turnos programados en las próximas 72 horas."
   },
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Primera",
-   "texto": "Apuestas que se contradicen (la recomendada y la de más cuota): RayoVallecano-Málaga (Hándicap visitante +1,5: Sí); Sevilla-Racing (Hándicap visitante +1,5: Sí). Recalcula con `report` (sin --rapido)."
+   "texto": "Las apuestas de los 10 partidos por jugar no se contradicen."
   },
   {
-   "nivel": "error",
+   "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Apuestas que se contradicen (la recomendada y la de más cuota): Albacete-Mallorca (Doble oportunidad: Empate o visitante); Castellón-Granada (Resultado final: Gana local); Sabadell-LasPalmas (Total goles 1,5: Más de 1,5); SportingGijón-Leganés (Resultado final: Gana local); Tenerife-RealOviedo (Empate no válido: Local). Recalcula con `report` (sin --rapido)."
+   "texto": "Las apuestas de los 11 partidos por jugar no se contradicen."
   }
  ]
 }
