@@ -322,7 +322,8 @@ _GT = (_GG["h"] + _GG["a"]).ravel()
 _DIR_GRUPOS = {"Resultado", "Hándicap", "Crear apuesta"}
 _DIR_CLAVES = {"HT_FT", "GANA_AMBAS_L", "GANA_AMBAS_V"}
 _MITAD_DIR = {"HT_1X2", "H2_1X2"}
-LIFT_MIN = 0.90
+LIFT_MIN = 0.90   # backtest 2022-26 (manual, sección 6): acierto de «con más cuota» 47,2→43,7 / 48,8→48,3 % en Primera y
+                  # 44,5→43,1 / 44,9→44,6 % en Segunda; con 0,5 cambia menos pero acierta peor en tres de las cuatro celdas
 
 
 def _mask(market: str, outcome: str):
