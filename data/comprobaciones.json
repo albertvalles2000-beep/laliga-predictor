@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-14T23:43:16.680569+01:00",
+ "hecho": "2026-12-15T01:34:38.642981+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -55,6 +55,16 @@
    "nivel": "ok",
    "donde": "Prepartidos",
    "texto": "0 turnos programados en las próximas 72 horas."
+  },
+  {
+   "nivel": "error",
+   "donde": "Primera",
+   "texto": "Apuestas que se contradicen (la recomendada y la de más cuota): RayoVallecano-Málaga (Hándicap visitante +1,5: Sí); Sevilla-Racing (Hándicap visitante +1,5: Sí). Recalcula con `report` (sin --rapido)."
+  },
+  {
+   "nivel": "error",
+   "donde": "Segunda",
+   "texto": "Apuestas que se contradicen (la recomendada y la de más cuota): Albacete-Mallorca (Doble oportunidad: Empate o visitante); Castellón-Granada (Resultado final: Gana local); Sabadell-LasPalmas (Total goles 1,5: Más de 1,5); SportingGijón-Leganés (Resultado final: Gana local); Tenerife-RealOviedo (Empate no válido: Local). Recalcula con `report` (sin --rapido)."
   }
  ]
 }

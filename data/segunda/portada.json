@@ -367,7 +367,7 @@
    ],
    "st": {
     "tiros": [
-     15,
+     16,
      7
     ],
     "puerta": [
@@ -406,7 +406,7 @@
      14
     ],
     "puerta": [
-     8,
+     9,
      2
     ],
     "corners": [
@@ -1322,7 +1322,7 @@
      14
     ],
     "puerta": [
-     8,
+     9,
      2
     ],
     "corners": [
@@ -1339,7 +1339,7 @@
   "2026-27_Granada_Girona": {
    "st": {
     "tiros": [
-     15,
+     16,
      7
     ],
     "puerta": [
@@ -1665,7 +1665,7 @@
    "pid": "276450"
   }
  ],
- "updated": "2026-12-14T23:41:39.962926+01:00",
+ "updated": "2026-12-15T01:33:02.241282+01:00",
  "datos": [
   {
    "t": "Castellón",
@@ -1676,6 +1676,11 @@
    "t": "Tenerife",
    "k": "16.565 km",
    "txt": "en 9 salidas: nadie ha viajado tanto esta temporada."
+  },
+  {
+   "t": "Almería",
+   "k": "+8,5",
+   "txt": "goles por encima de lo que daban sus ocasiones: 33 marcados con 24,5 esperados."
   },
   {
    "t": "Albacete",
@@ -1719,7 +1724,7 @@
   },
   {
    "t": "Córdoba",
-   "k": "1,79",
+   "k": "1,81",
    "txt": "goles esperados por partido: nadie genera tantas ocasiones."
   },
   {

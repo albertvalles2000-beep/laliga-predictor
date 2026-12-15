@@ -1163,74 +1163,34 @@
     []
    ]
   },
-  "2026-27_Deportivo_AthleticClub": {
+  "2026-27_RealSociedad_Getafe": {
    "st": {
     "tiros": [
-     4,
-     25
+     13,
+     12
     ],
     "puerta": [
-     1,
-     4
-    ],
-    "corners": [
-     2,
-     8
-    ],
-    "pos": 29
-   },
-   "gol": [
-    [
-     [
-      "Bil Nsongo",
-      1
-     ]
-    ],
-    [
-     [
-      "En propia",
-      1
-     ]
-    ]
-   ]
-  },
-  "2026-27_AtléticodeMadrid_Valencia": {
-   "st": {
-    "tiros": [
-     12,
-     4
-    ],
-    "puerta": [
-     2,
+     5,
      3
     ],
     "corners": [
-     3,
-     2
+     10,
+     3
     ],
-    "pos": 63
+    "pos": 72
    },
    "gol": [
     [
      [
-      "Alejandro Grimaldo",
+      "Mikel Oyarzabal",
       1
      ],
      [
-      "En propia",
+      "Carlos Soler",
       1
      ]
     ],
-    [
-     [
-      "Umar Sadiq",
-      1
-     ],
-     [
-      "Arnaut Danjuma",
-      1
-     ]
-    ]
+    []
    ]
   },
   "2026-27_RealMadrid_Osasuna": {
@@ -1275,34 +1235,74 @@
     []
    ]
   },
-  "2026-27_RealSociedad_Getafe": {
+  "2026-27_AtléticodeMadrid_Valencia": {
    "st": {
     "tiros": [
-     13,
-     12
+     12,
+     4
     ],
     "puerta": [
-     5,
+     2,
      3
     ],
     "corners": [
-     10,
-     3
+     3,
+     2
     ],
-    "pos": 72
+    "pos": 63
    },
    "gol": [
     [
      [
-      "Mikel Oyarzabal",
+      "Alejandro Grimaldo",
       1
      ],
      [
-      "Carlos Soler",
+      "En propia",
       1
      ]
     ],
-    []
+    [
+     [
+      "Umar Sadiq",
+      1
+     ],
+     [
+      "Arnaut Danjuma",
+      1
+     ]
+    ]
+   ]
+  },
+  "2026-27_Deportivo_AthleticClub": {
+   "st": {
+    "tiros": [
+     4,
+     25
+    ],
+    "puerta": [
+     1,
+     4
+    ],
+    "corners": [
+     2,
+     8
+    ],
+    "pos": 29
+   },
+   "gol": [
+    [
+     [
+      "Bil Nsongo",
+      1
+     ]
+    ],
+    [
+     [
+      "En propia",
+      1
+     ]
+    ]
    ]
   },
   "2026-27_Espanyol_CeltadeVigo": {
@@ -1591,7 +1591,7 @@
    "pid": "307390"
   }
  ],
- "updated": "2026-12-14T23:37:39.916594+01:00",
+ "updated": "2026-12-15T01:29:18.052523+01:00",
  "datos": [
   {
    "t": "Barcelona",
@@ -1604,14 +1604,14 @@
    "txt": "en 8 salidas: nadie ha viajado tanto esta temporada."
   },
   {
+   "t": "Sevilla",
+   "k": "+8,6",
+   "txt": "goles por encima de lo que daban sus ocasiones: 28 marcados con 19,4 esperados."
+  },
+  {
    "t": "Rayo Vallecano",
    "k": "30,3 años",
    "txt": "de media entre los que juegan: el equipo más veterano de Primera."
-  },
-  {
-   "t": "Atlético de Madrid",
-   "k": "7 porterías a cero",
-   "txt": "en lo que va de temporada: nadie ha dejado su portería a cero tantas veces."
   },
   {
    "t": "Barcelona",
