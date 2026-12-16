@@ -132,10 +132,10 @@
   "club": "Unión Deportiva Las Palmas"
  },
  "Leganés": {
-  "entrenador": "Rubén Albés",
-  "desde": "2026-07-01",
-  "qid": "Q856119",
-  "club": "Club Deportivo Leganés"
+  "entrenador": "Carlos Martínez Fernández",
+  "desde": null,
+  "qid": "Q9196665",
+  "club": "CD Leganés B"
  },
  "Levante": {
   "entrenador": "Luís Castro",
@@ -184,6 +184,12 @@
   "desde": "2026-01-01",
   "qid": "Q8682",
   "club": "Real Madrid Club de Fútbol"
+ },
+ "Real Oviedo": {
+  "entrenador": "Raúl González Blanco",
+  "desde": "2026-11-09",
+  "qid": "Q271574",
+  "club": "Real Oviedo"
  },
  "Real Sociedad": {
   "entrenador": "Pellegrino Matarazzo",

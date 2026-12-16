@@ -3727,10 +3727,10 @@
     "local": "Antequera",
     "visitante": "Villarreal",
     "goles": [
-     0,
+     1,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 2,
@@ -3740,12 +3740,32 @@
      0,
      3
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 3,
     "local": "Cartagena",
     "visitante": "Sevilla",
+    "goles": [
+     1,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 4,
+    "local": "Castellón",
+    "visitante": "Albacete",
+    "goles": [
+     3,
+     1
+    ],
+    "final": true
+   },
+   {
+    "n": 5,
+    "local": "Arosa SC",
+    "visitante": "Atlético de Madrid",
     "goles": [
      0,
      1
@@ -3753,38 +3773,33 @@
     "final": false
    },
    {
-    "n": 4,
-    "local": "Castellón",
-    "visitante": "Albacete",
-    "goles": null,
-    "final": false
-   },
-   {
-    "n": 5,
-    "local": "Arosa SC",
-    "visitante": "Atlético de Madrid",
-    "goles": null,
-    "final": false
-   },
-   {
     "n": 6,
     "local": "Rayo Majadahonda",
     "visitante": "Osasuna",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 7,
     "local": "Sant Andreu",
     "visitante": "Valencia",
-    "goles": null,
+    "goles": [
+     1,
+     0
+    ],
     "final": false
    },
    {
     "n": 8,
     "local": "Mirandés",
     "visitante": "Deportivo",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {

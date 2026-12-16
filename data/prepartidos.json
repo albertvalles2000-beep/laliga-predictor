@@ -1,16 +1,35 @@
 {
- "2026-12-14T19:30:00Z": {
-  "tarea": "trig_01L3KEhK5wR4fQgEhwjkMY7B",
-  "lanza": "2026-12-14T18:40:00Z",
+ "2026-12-19T13:00:00Z": {
+  "tarea": "trig_01QPqA81PFH5aPTBATKzhFGG",
+  "lanza": "2026-12-19T12:10:00Z",
   "partidos": [
-   "2026-27_Eldense_Andorra"
+   "2026-27_Sevilla_Racing",
+   "2026-27_Sabadell_LasPalmas"
   ]
  },
- "2026-12-14T20:00:00Z": {
-  "tarea": "trig_01X5Mv2pAVnqDawiArmxBrVB",
-  "lanza": "2026-12-14T19:10:00Z",
+ "2026-12-19T15:15:00Z": {
+  "tarea": "trig_01S84yAdECAV11f4kGBxSVUa",
+  "lanza": "2026-12-19T14:25:00Z",
   "partidos": [
-   "2026-27_Espanyol_CeltadeVigo"
+   "2026-27_Valencia_Espanyol",
+   "2026-27_Ceuta_Eibar"
+  ]
+ },
+ "2026-12-19T17:30:00Z": {
+  "tarea": "trig_01KHZdTwFBVxLnFSc2JUGXox",
+  "lanza": "2026-12-19T16:40:00Z",
+  "partidos": [
+   "2026-27_Osasuna_Villarreal",
+   "2026-27_Burgos_Girona",
+   "2026-27_RealSociedadB_Córdoba"
+  ]
+ },
+ "2026-12-19T20:00:00Z": {
+  "tarea": "trig_01Bb8JcRaV8iA9Pe4GkRN9NY",
+  "lanza": "2026-12-19T19:10:00Z",
+  "partidos": [
+   "2026-27_Barcelona_RealSociedad",
+   "2026-27_Almería_Valladolid"
   ]
  }
 }

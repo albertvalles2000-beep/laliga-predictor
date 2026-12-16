@@ -208,5 +208,125 @@
     "fuente": "https://www.majorcadailybulletin.com/sport/real-mallorca/2026/12/13/148273/mallorca-hold-for-hard-earned-victory.html",
     "motivo": "Sancionado por acumulación de amarillas",
     "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Leganés",
+    "jugador": "Miguel Atienza",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Leganés",
+    "jugador": "Álvaro Morata",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Ceuta",
+    "jugador": "Kuki Zalazar",
+    "pos": "MED",
+    "importancia": "clave",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "David Jiménez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Juan Gutiérrez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Córdoba",
+    "jugador": "Álex Martín",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Valladolid",
+    "jugador": "Julien Ponceau",
+    "pos": "MED",
+    "importancia": "clave",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Real Oviedo",
+    "jugador": "Carlos Domínguez",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Eibar",
+    "jugador": "Anaitz Arbilla",
+    "pos": "DEF",
+    "importancia": "clave",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-19"
+  },
+  {
+    "equipo": "Sporting Gijón",
+    "jugador": "Andrés Ferrari",
+    "pos": "MED",
+    "importancia": "rotacion",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Mallorca",
+    "jugador": "Fuentes",
+    "pos": "DEL",
+    "importancia": "clave",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Valladolid",
+    "jugador": "Carlos Clerc",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-19"
   }
 ]

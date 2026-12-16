@@ -41,16 +41,6 @@
   },
   {
     "equipo": "Barcelona",
-    "jugador": "Pedri",
-    "pos": "MED",
-    "importancia": "clave",
-    "desde": "2026-12-07",
-    "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html",
-    "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días",
-    "hasta": "2026-12-15"
-  },
-  {
-    "equipo": "Barcelona",
     "jugador": "Andreas Christensen",
     "pos": "DEF",
     "importancia": "rotacion",
@@ -455,5 +445,35 @@
     "desde": "2026-12-14",
     "fuente": "https://www.comuniate.com/noticias/39557/tres-bajas-en-el-getafe-para-recibir-al-valencia",
     "motivo": "Lesión muscular en la pierna izquierda"
+  },
+  {
+    "equipo": "Levante",
+    "jugador": "Dani Requena",
+    "pos": "MED",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Málaga",
+    "jugador": "Carlos Puga",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
+    "motivo": "Sancionado por acumulación de amarillas",
+    "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Alavés",
+    "jugador": "Antonio Sivera",
+    "pos": "POR",
+    "importancia": "clave",
+    "desde": "2026-12-16",
+    "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
+    "motivo": "Sancionado por roja directa",
+    "hasta": "2026-12-20"
   }
 ]

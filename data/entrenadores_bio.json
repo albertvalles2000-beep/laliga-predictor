@@ -395,28 +395,6 @@
    }
   ]
  },
- "Leganés": {
-  "qid": "Q5042351",
-  "nombre": "Carlos Martínez Fernández",
-  "nac": "1980-11-13",
-  "lugar": "Llerena",
-  "paises": [
-   "España"
-  ],
-  "img": "Carlos Martínez 2021.jpg",
-  "clubes": [
-   {
-    "club": "Club Deportivo Leganés",
-    "ini": "2023-04-04",
-    "fin": "2023-06-30"
-   },
-   {
-    "club": "CD Leganés B",
-    "ini": null,
-    "fin": null
-   }
-  ]
- },
  "Levante": {
   "qid": "Q112860643",
   "nombre": "Luís Castro",
@@ -425,7 +403,7 @@
   "paises": [
    "Portugal"
   ],
-  "img": null,
+  "img": "Luís Castro 2022.png",
   "clubes": [
    {
     "club": "Levante Unión Deportiva",
@@ -463,23 +441,6 @@
     "club": "Real Club Deportivo Espanyol de Barcelona",
     "ini": "2023-04-03",
     "fin": "2023-11-05"
-   }
-  ]
- },
- "Málaga": {
-  "qid": "Q111423428",
-  "nombre": "Juan Francisco Funes Arjona",
-  "nac": "1983-06-25",
-  "lugar": "Loja",
-  "paises": [
-   "España"
-  ],
-  "img": null,
-  "clubes": [
-   {
-    "club": "Málaga Club de Fútbol",
-    "ini": "2025-11-01",
-    "fin": null
    }
   ]
  },
