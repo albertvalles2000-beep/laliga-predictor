@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\nPartido de balón repartido en el Alfonso Murube, con un Ceuta que remata mucho y saca muchos córners ante un Eibar que concede demasiados tiros. El Eibar tiene más calidad arriba, pero lleva semanas sin marcar y fuera de casa se ha atascado. Se decide en la puntería de los dos. Si el Eibar se adelanta lo normal es que lo gane, y el Ceuta necesita marcar primero y aguantar, algo que casi nunca ha conseguido.\n\n## La actualidad\nEl Ceuta es colista con 7 puntos y solo ha ganado un partido de Liga, ante el Sanse en septiembre. Viene de dos empates seguidos, lo mejor que ha hecho desde octubre. Al 0-0 con el Albacete le siguió un 3-3 en Leganés con gol en el minuto 90. El equipo de Lobera compite mejor y se agarra a cada punto. En casa, una victoria, dos empates y seis derrotas. No estarán Carlos Hernández, sancionado por la quinta amarilla, ni Kuki Zalazar, por acumulación de amarillas. Capa, que ya jugó con Lapeña en la Copa ante el Cádiz, apunta a ocupar su sitio.\n\nEl Eibar llegó a liderar la categoría y ganó siete de sus ocho primeros partidos de Liga. Desde entonces, una sola victoria en diez jornadas, con cinco empates y cuatro derrotas. Sus tres últimos partidos de Liga acabaron 0-0 en Sabadell, 0-2 en Castellón y 0-0 en casa con el Sporting.\n\nFuera de Ipurua es otro equipo. En sus cinco últimas salidas de Liga no ha ganado y solo ha marcado dos goles. Tiene 29 puntos y sigue en la pelea por el playoff. Arbilla, expulsado ante el Sporting, está sancionado por roja directa y no jugará. Aranbarri confía el gol a Bautista y Martón, su pareja de puntas.\n\n## Dónde se decide\n- **El volumen del Ceuta.** Remata 14 veces por partido y el Eibar concede 15, de los que más permiten en Segunda. El problema local es el acierto. Sadik, su nueve, es el que más tira y apenas marca.\n- **Los córners.** El Ceuta saca seis por partido y el Eibar, menos de cuatro. Si el partido se juega cerca del área visitante, el Ceuta tendrá su oportunidad en los saques de esquina.\n- **Los puntas del Eibar.** Bautista tira tres veces cada 90 minutos y Martón, dos y media. Ante una defensa sin Carlos Hernández, el Eibar tiene argumentos para cortar su mala racha.\n\n## Cómo puede ir\nEl Eibar es favorito, sin que el Ceuta quede descartado. Que haya más de 2,5 goles tiene un 47 % y que marquen los dos, un 52 %.\n- **Marca primero el Eibar.** Tendría mucho ganado. Se echaría atrás y el Ceuta tendría que ir a buscarlo con muchos remates, lo que mejor sabe hacer.\n- **Marca primero el Ceuta.** Ni así estaría hecho. El Eibar empata o remonta muchas veces en ese caso, y al Ceuta le cuesta aguantar las ventajas.\n- **Qué vigilar.** Los tiros a puerta del Eibar. Si al descanso ya ha probado a Pedro López varias veces, la sequía tiene pinta de acabarse.\n\n## Dónde puede fallar\n- **La sequía del Eibar.** Si sigue sin encontrar el gol, un empate como el de Sabadell es muy posible.\n- **El Ceuta de las dos últimas semanas.** En Leganés marcó tres goles con cinco tiros a puerta. Si vuelve a acertar pronto, el Eibar puede ponerse nervioso.\n- **La defensa del Eibar.** Sin Arbilla, Aranbarri tendrá que recomponer la zaga, y eso puede cambiar cómo sale el equipo.\n",
+  "tesis": [
+    {
+      "texto": "El Ceuta tendrá al menos el 41 % de la posesión",
+      "stat": "posesion_local",
+      "op": ">=",
+      "valor": 41,
+      "confianza": 0.8,
+      "p_modelo": 0.8168
+    },
+    {
+      "texto": "El Ceuta rematará al menos 11 veces",
+      "stat": "tiros_local",
+      "op": ">=",
+      "valor": 11,
+      "confianza": 0.75,
+      "p_modelo": 0.7696
+    },
+    {
+      "texto": "El Ceuta sacará al menos tres córners",
+      "stat": "corners_local",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.86,
+      "p_modelo": 0.8685
+    },
+    {
+      "texto": "El Eibar rematará al menos ocho veces",
+      "stat": "tiros_visitante",
+      "op": ">=",
+      "valor": 8,
+      "confianza": 0.89,
+      "p_modelo": 0.8915
+    },
+    {
+      "texto": "El Eibar tirará a puerta al menos tres veces",
+      "stat": "tiros_puerta_visitante",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.83,
+      "p_modelo": 0.7895
+    },
+    {
+      "texto": "Habrá al menos siete córners entre los dos",
+      "stat": "corners_total",
+      "op": ">=",
+      "valor": 7,
+      "confianza": 0.81,
+      "p_modelo": 0.8261
+    },
+    {
+      "texto": "Habrá al menos cuatro tarjetas en el partido",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 4,
+      "confianza": 0.85,
+      "p_modelo": 0.8528
+    }
+  ],
+  "revision": "857cf77c42eb810b292476bd8f76b1fe5b46bb05c00a150e6eb25824a7df12ee",
+  "match_id": "2026-27_Ceuta_Eibar",
+  "created_at": "2026-12-16T21:25:05.165733+00:00",
+  "sha256": "53c44dd494e11d1ff863aa214b93b0eb137f5892f175b8f9ce410bb177777a30"
+}

@@ -1,0 +1,225 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Córdoba tendrá el balón y el Sanse esperará para salir rápido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicción; se apoya en la posesión del dossier (Sanse 47 %, Córdoba 55 %; esperada del Sanse ~43 %)"
+    },
+    {
+      "texto": "El equipo de Ania, con 36 goles, es el que más marca de la categoría",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: Córdoba goles 36-31; con los resultados de la base el siguiente es el Castellón con 34"
+    },
+    {
+      "texto": "y de los que más rematan",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: tiros por partido 16,4 (muy alto)"
+    },
+    {
+      "texto": "pero también concede",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 31 goles en contra en 18"
+    },
+    {
+      "texto": "la defensa del Sanse, que encaja mucho",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: 32 en contra en 18 (de los que más de la liga)"
+    },
+    {
+      "texto": "el 1-4 del domingo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 (domingo) en casa ante Castellón 1-4 P"
+    },
+    {
+      "texto": "El Sanse está en puestos de descenso, con 16 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 20.º, 16 pts en 18 (descienden del 19.º al 22.º)"
+    },
+    {
+      "texto": "en casa solo ha ganado dos de sus nueve partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de partidos 2026-27: en casa Castellón P, Tenerife E, Mallorca P, Granada P, Almería P, Girona G, Sporting E, Cádiz P, Leganés G = 9 partidos, 2 victorias"
+    },
+    {
+      "texto": "Fuera no gana desde septiembre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Base de partidos: última victoria fuera 12/09 en Andorra 1-3; después Ceuta P, Celta B P, Las Palmas P, Sabadell E, Valladolid P, Oviedo P. MD 12/12: «llevan sin ganar fuera de casa desde que lo hicieran en Andorra»"
+    },
+    {
+      "texto": "El sábado 5 ganó 2-0 al Leganés con un 4-4-2",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 (sábado) en casa ante Leganés 2-0 G; team_box ESPN: formación 4-4-2"
+    },
+    {
+      "texto": "Una semana después perdió 1-2 en Oviedo, con errores propios",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 12/12 fuera ante Real Oviedo 1-2 P; MD 12/12: «un error incomprensible de Rupérez condenó a los potrillos» (2-0 de Chaira); AS 12/12: fallo de Calderón y «la imprecisión de la zaga visitante»"
+    },
+    {
+      "texto": "Ha encajado 32 goles en 18 jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Clasificación calculada: goles 21-32 en 18"
+    },
+    {
+      "texto": "Dani Díaz se ha quedado estas semanas con el primer equipo y puede volver a faltar",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 11/12 (resumen en la prensa del proyecto): Ansotegi «celebró el buen partido de Dani Díaz con el primer equipo»; ESPN: no juega con el Sanse desde el 28/11 (no aparece el 05/12 ni el 12/12). «Puede volver a faltar» va como posibilidad, no como baja"
+    },
+    {
+      "texto": "El Córdoba suma 29 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º, 29 pts en 18"
+    },
+    {
+      "texto": "Antes de caer con el Castellón había sumado seis victorias y dos empates en ocho jornadas de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Leganés G, Eibar G, Celta B E, Ceuta G, Mallorca E, Oviedo G, Cádiz G, Las Palmas G (16/10–07/12); AS 13/12: «ocho semanas sin conocer la derrota»"
+    },
+    {
+      "texto": "El domingo perdió 1-4 en El Arcángel, un resultado que Iván Ania ve exagerado",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 13/12 en casa 1-4; AS 13/12: Ania: «El resultado es demasiado contundente para lo que fue el partido»"
+    },
+    {
+      "texto": "Juega en un 4-3-3 con Ghailan como organizador, Isma Ruiz de sostén y Eder García llegando desde atrás",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier: formación habitual 4-3-3 (el 13/12 salió en 4-2-3-1); ESPN: Ghailan titular desde el 27/09 (AM/LM), Isma Ruiz titular en todos (CM), Eder García titular en todos (RM/LM). Eder no está sancionado: el acta RFEF J18 solo le pone amonestación, y los suspendidos del Córdoba son Juan y Álex. Los papeles son lectura"
+    },
+    {
+      "texto": "No estarán Juan Gutiérrez, central titular, ni Álex Martín, sancionados por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18 (Comité de Disciplina 16/12/2026): «GUTIÉRREZ MARTÍNEZ, JUAN» y «MARTIN VALERON, JOSE ALEJANDRO \"ALEX\"» (Córdoba CF), 1 partido por acumulación de amonestaciones; Juan Gutiérrez, titular como central derecho en todos los partidos desde el 16/10 (ESPN)"
+    },
+    {
+      "texto": "ni Adilson Mendes, lesionado de larga duración",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con Cordópolis («lesionados de larga duración… cuya vuelta se espera para principios de 2027»); el club confirmó en marzo de 2026 una rotura parcial del cruzado (Cordópolis y El Debate, marzo de 2026); ESPN: no ha jugado ni un minuto en 2026-27 (último partido 27/03/2026)"
+    },
+    {
+      "texto": "Remata más de 16 veces por partido y saca seis córners y medio, de los equipos que más en las dos cosas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 16,4 (muy alto); córners a favor 6,5 (muy alto)"
+    },
+    {
+      "texto": "El Sanse concede casi 14 tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede tiros 13,6 / 13,7 (alto)"
+    },
+    {
+      "texto": "Percan, el que más tira del Córdoba, pasa de tres remates cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Percan 3,2 tiros/90, primero de los de amenaza; ESPN 2026-27: 51 tiros, el que más del equipo"
+    },
+    {
+      "texto": "Con menos balón, el filial vive de correr",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; posesión 47 % frente a 55 % (dossier)"
+    },
+    {
+      "texto": "Gorka Carrera es su referencia, con tres goles esta temporada después de los 15 de la pasada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "ESPN (player_stats): 2026-27, 3 goles (31/08, 04/10, 05/12); 2025-26, 15 goles con el Sanse"
+    },
+    {
+      "texto": "Bri, Isma Ruiz y El Jebari reciben muchas faltas por ese lado, y Rupérez, que los defiende, es de los que más tarjetas ve del Sanse",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, duelos por banda: Bri 1,9, Isma Ruiz 1,6, El Jebari 2,4 faltas recibidas/90 frente a Rupérez; jugadores clave: Rupérez 0,35 amarillas/90, entre los tres primeros del Sanse"
+    },
+    {
+      "texto": "Que haya más de 2,5 tiene un 57 % y que marquen los dos, un 62 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, modelo y mercado: +2,5 57 %, ambos marcan 62 %"
+    },
+    {
+      "texto": "Partido abierto, sin un favorito claro, y con goles",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; 1X2 42/24/33 en el dossier"
+    },
+    {
+      "texto": "Por delante [el Córdoba] suele echarse atrás y el Sanse, apretado por la tabla, iría a por el empate con todo",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «Por delante, el Córdoba suele echarse atrás… El Sanse aprieta cuando pierde»"
+    },
+    {
+      "texto": "Marca primero el Sanse: el Córdoba se volcaría todavía más",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier, guion: «El Córdoba aprieta cuando pierde y genera un 18 % más de peligro»"
+    },
+    {
+      "texto": "Un 0-0 sería raro y el primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: sin goles 5 %; primer gol antes del 30' en el 55 %"
+    },
+    {
+      "texto": "Si al descanso ya hay dos goles, el partido se va hacia los números altos",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Sin Juan Gutiérrez, sancionado, la zaga pierde a un fijo",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18; ESPN: titular en todos los partidos desde el 16/10"
+    },
+    {
+      "texto": "el Sanse ya le ganó 0-2 en El Arcángel la temporada pasada",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 2026-03-15 Córdoba 0-2 Real Sociedad B (temporada 2025-26)"
+    },
+    {
+      "texto": "Si el golpe ante el Castellón pesa, el Córdoba puede salir con menos confianza",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si vuelve a regalar goles como en Oviedo, el partido se rompe pronto y el Córdoba puede golear",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Aviso del comprobador revisado: en Oviedo el 2-0 llegó de un despeje fallado de Rupérez (MD 12/12) y de la «imprecisión de la zaga» (AS 12/12); el 1-0 fue de córner. Fue un gol regalado, no varios, y llegó en el 81', pero la frase es una hipótesis y la comparación solo se apoya en que regaló un gol, cosa cierta"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión ≤53, tiros Córdoba ≥9, a puerta ≥3, córners ≥4, tiros Sanse ≥10, ≥2 goles, ≥5 tarjetas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas casan con el dossier (posesión <53: 89 %; tiros_visitante ≥9: 86 %; a puerta ≥3: 85 %; córners ≥4: 75 %; tiros_local ≥10: 86 %; goles ≥2: 79 %; tarjetas ≥5: 81 %)"
+    }
+  ],
+  "resumen": "36 afirmaciones revisadas (30 confirmadas y 6 de opinión o predicción): ninguna es falsa ni queda sin fuente. Las sanciones de Juan Gutiérrez y Álex Martín salen confirmadas en el acta de la RFEF de la jornada 18, Eder García no está sancionado y el aviso sobre Oviedo se sostiene (un gol regalado por Rupérez).",
+  "match_id": "2026-27_RealSociedadB_Córdoba",
+  "clase": "previa",
+  "huella": "90b499170d1e5d4fd1cd9e90995c76153840b96e595e1422a8714b6decbb556f",
+  "hecha": "2026-12-16T21:21:47.795087+00:00"
+}

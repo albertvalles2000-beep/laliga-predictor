@@ -1,0 +1,231 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Partido de balón repartido en el Alfonso Murube",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Guion del dossier: posesión esperada del Ceuta ~50 %"
+    },
+    {
+      "texto": "Un Ceuta que remata mucho y saca muchos córners ante un Eibar que concede demasiados tiros",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: Ceuta 14,1 tiros (alto) y 6,3 córners (muy alto); Eibar concede 15,1 tiros (muy alto)"
+    },
+    {
+      "texto": "El Eibar lleva semanas sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-3 Copa (02/12), 0-0, 0-2, 0-0; último gol 28/11 ante el Burgos. AS 14/12: cuatro partidos seguidos sin marcar"
+    },
+    {
+      "texto": "Fuera de casa se ha atascado",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Partidos (futbol.db): cinco últimas salidas de Liga sin ganar"
+    },
+    {
+      "texto": "Si el Eibar se adelanta lo normal es que lo gane",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Eibar → gana 7 de cada 10 veces"
+    },
+    {
+      "texto": "El Ceuta necesita marcar primero y aguantar, algo que casi nunca ha conseguido",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Una sola victoria en 18 jornadas; AS 12/12: se adelantó fuera en Burgos, Cádiz y Leganés y no ganó ninguno"
+    },
+    {
+      "texto": "El Ceuta es colista con 7 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 22.º, 7 pts en 18"
+    },
+    {
+      "texto": "Solo ha ganado un partido de Liga, ante el Sanse en septiembre",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "futbol.db: 1G 4E 13P; única victoria 26/09 Ceuta 3-1 Real Sociedad B (el Sanse)"
+    },
+    {
+      "texto": "Viene de dos empates seguidos, lo mejor que ha hecho desde octubre",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-0 Albacete, 12/12 3-3 Leganés; desde el 1-1 en Castellón (04/10) solo derrotas en Liga hasta estos dos empates"
+    },
+    {
+      "texto": "Al 0-0 con el Albacete le siguió un 3-3 en Leganés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-0, 12/12 3-3"
+    },
+    {
+      "texto": "El 3-3 en Leganés llegó con gol en el minuto 90",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN (keyEvents, sum_401883089): gol de Camacho a 89:58, «90'»; AS 12/12: «gol agónico de Camacho en el 90’»"
+    },
+    {
+      "texto": "El equipo de Lobera",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Entrenadores del paquete (AS); AS 15/12 «Sergio Lobera»"
+    },
+    {
+      "texto": "En casa, una victoria, dos empates y seis derrotas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "futbol.db: 9 partidos en casa, 1G 2E 6P (5 puntos, como la clasificación calculada)"
+    },
+    {
+      "texto": "No estará Carlos Hernández, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18 (acumulación de amonestaciones); AS 15/12: quinta amarilla en Butarque"
+    },
+    {
+      "texto": "No estará Kuki Zalazar, por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18; AS 15/12"
+    },
+    {
+      "texto": "Capa, que ya jugó con Lapeña en la Copa ante el Cádiz, apunta a ocupar su sitio",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 15/12: «Capa se perfila como su sustituto en el eje de la defensa junto a Adrián Lapeña, una pareja de centrales por la que ya apostó Lobera en la eliminatoria copera ante el Cádiz»"
+    },
+    {
+      "texto": "El Eibar llegó a liderar la categoría",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación calculada con futbol.db: líder tras el 27/09 y del 03/10 al 11/10 (21 puntos)"
+    },
+    {
+      "texto": "Ganó siete de sus ocho primeros partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "futbol.db: J1 1-3 Tenerife (P) y siete victorias de la J2 a la J8"
+    },
+    {
+      "texto": "Desde entonces, una sola victoria en diez jornadas, con cinco empates y cuatro derrotas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db, J9-J18: 1G (Burgos) 5E 4P; AS 16/12: una victoria en las diez últimas jornadas"
+    },
+    {
+      "texto": "Sus tres últimos partidos de Liga: 0-0 en Sabadell, 0-2 en Castellón y 0-0 en casa con el Sporting",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12, 09/12, 13/12"
+    },
+    {
+      "texto": "En sus cinco últimas salidas de Liga no ha ganado y solo ha marcado dos goles",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: Oviedo 3-1, Córdoba 2-0, Girona 2-1, Sabadell 0-0, Castellón 2-0 → 0 victorias, 2 goles"
+    },
+    {
+      "texto": "Tiene 29 puntos y sigue en la pelea por el playoff",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 7.º con 29; 6.º Burgos 30"
+    },
+    {
+      "texto": "Arbilla, expulsado ante el Sporting, está sancionado por roja directa y no jugará",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18 (1 partido, acción violenta); futbol.db: roja sin amarilla previa el 13/12"
+    },
+    {
+      "texto": "Aranbarri confía el gol a Bautista y Martón, su pareja de puntas",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS 13/12 «Encomendados al renacer de Bautista… recupera a Martón. Sus dos esperanzas»; once probable del dossier: los dos como delanteros"
+    },
+    {
+      "texto": "El Ceuta remata 14 veces por partido y el Eibar concede 15, de los que más permiten en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Ceuta 14,1 tiros; Eibar concede 15,1 (muy alto). Temporada: 14,6 y 15,7"
+    },
+    {
+      "texto": "Sadik, su nueve, es el que más tira y apenas marca",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Omar Sadik (F) 2,6 tiros/90, 0,10 goles/90, el primero del Ceuta"
+    },
+    {
+      "texto": "El Ceuta saca seis córners por partido y el Eibar, menos de cuatro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 6,3 (Ceuta) y 3,6 (Eibar)"
+    },
+    {
+      "texto": "Bautista tira tres veces cada 90 minutos y Martón, dos y media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 3,0 y 2,5 tiros/90"
+    },
+    {
+      "texto": "Ante una defensa sin Carlos Hernández",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18; futbol.db: central derecho (CD-R) titular habitual"
+    },
+    {
+      "texto": "El Eibar es favorito; más de 2,5 goles 47 % y ambos marcan 52 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 24/26/51; +2,5 47 %; ambos marcan 52 %"
+    },
+    {
+      "texto": "Marca primero el Eibar: tendría mucho ganado y se echaría atrás",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: gana 7 de cada 10; por delante genera un 21 % menos de peligro"
+    },
+    {
+      "texto": "Marca primero el Ceuta: el Eibar empata o remonta muchas veces y al Ceuta le cuesta aguantar las ventajas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 53 %; AS 12/12: adelantado en Burgos, Cádiz y Leganés sin ganar"
+    },
+    {
+      "texto": "Si al descanso ya ha probado a Pedro López varias veces",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Once probable del dossier: Pedro López (G) del Ceuta; AS 12/12 lo cita en la portería"
+    },
+    {
+      "texto": "Un empate como el de Sabadell",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 0-0 en Sabadell"
+    },
+    {
+      "texto": "En Leganés marcó tres goles con cinco tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db (Leganés-Ceuta): 3 goles, 5 tiros a puerta del Ceuta"
+    },
+    {
+      "texto": "Sin Arbilla, Aranbarri tendrá que recomponer la zaga",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18; futbol.db: Arbilla lateral izquierdo titular ante el Sporting; AS 15/12 «reubicación de Arbilla al lateral»"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión, tiros, córners, tiros a puerta, tarjetas)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas iguales a las del modelo del dossier (80, 75, 86, 89, 83, 81, 85 %)"
+    }
+  ],
+  "resumen": "37 afirmaciones revisadas: 35 correctas y 2 de opinión; la frase corregida (gol del 3-3 en Leganés en el minuto 90) ya es correcta y no queda nada por corregir.",
+  "match_id": "2026-27_Ceuta_Eibar",
+  "clase": "previa",
+  "huella": "857cf77c42eb810b292476bd8f76b1fe5b46bb05c00a150e6eb25824a7df12ee",
+  "hecha": "2026-12-16T21:24:57.567486+00:00"
+}

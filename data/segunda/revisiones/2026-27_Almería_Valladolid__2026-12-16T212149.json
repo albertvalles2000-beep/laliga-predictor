@@ -1,0 +1,256 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Almería tendrá la pelota y el Valladolid la esperará para salir rápido",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en posesión 53 % frente a 49 % (dossier, Estilo)"
+    },
+    {
+      "texto": "El equipo de García Pimienta (entrenador del Almería)",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia, Entrenadores: García Pimienta desde 2026-01-01"
+    },
+    {
+      "texto": "El Almería remata poco, pero aprovecha muy bien sus llegadas, y concede bastantes tiros y córners",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros 11,1 (bajo), eficacia 0,49, concede 13,9-14,1 tiros y 6,3 córners"
+    },
+    {
+      "texto": "El Valladolid saca más córners (que el Almería)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: córners a favor 5,6 frente a 3,2"
+    },
+    {
+      "texto": "Si el Almería se adelanta, lo normal es que lo cierre",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Guion: gana 8 de cada 10 veces que se adelanta"
+    },
+    {
+      "texto": "El Almería no ha perdido en casa en toda la Liga, con siete victorias y dos empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db 2026-27: en casa G Eldense, Cádiz, Celta B, Burgos, Leganés, Andorra, Sporting; E Oviedo, Albacete (23 pts en casa en la clasificación calculada)"
+    },
+    {
+      "texto": "Tiene 39 puntos, a cuatro del líder, el Castellón",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Almería 2.º 39, Castellón 1.º 43"
+    },
+    {
+      "texto": "Llega con dos partidos de Liga sin ganar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 0-2 en Castellón, 11/12 3-3 con el Albacete"
+    },
+    {
+      "texto": "Perdió 0-2 en Castalia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 06/12 fuera ante Castellón 0-2 P"
+    },
+    {
+      "texto": "El viernes 11 empató 3-3 con el Albacete",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 11/12 en casa ante Albacete 3-3 (el 11/12/2026 es viernes)"
+    },
+    {
+      "texto": "Un partido en el que le anularon dos goles",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS 12/12 «anuló dos goles al conjunto rojiblanco»; Mundo Deportivo 11/12 «le anuló dos goles»; Diario de Almería 12/12 (De la Fuente y Cipenga)"
+    },
+    {
+      "texto": "Acabó con el club molesto con el arbitraje",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 12/12: «El Almería, “molesto” con la actuación de Ais Reig»"
+    },
+    {
+      "texto": "Tendrá ocho días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso 8,02 (11/12 a 19/12)"
+    },
+    {
+      "texto": "Al Almería le cuesta mantener el nivel en las segundas partes, porque el banquillo aporta poco",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "AS 09/12 «Un Almería de dos caras acusa la falta de fondo de armario»: líder en primeras partes, 11.º tras el descanso; solo 4 goles desde el banquillo"
+    },
+    {
+      "texto": "García Pimienta ya ha empezado a rotar en todas las líneas",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Onces de ESPN (futbol.db): ante el Albacete entraron Chirino (lateral), Guilherme Borges (medio) y Morcillo (extremo) por Marcos Luna, Dzodic y Cipenga respecto a Castellón; y Copa ante el Granada «duelo de las rotaciones» (Marca 02/12)"
+    },
+    {
+      "texto": "El Valladolid tiene 25 puntos",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Valladolid 10.º, 25 pts"
+    },
+    {
+      "texto": "Viene de ganar 2-1 al Tenerife con dos goles de Arnu",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 2-1; goles de Adrián Arnun 22' y 42'"
+    },
+    {
+      "texto": "Jugando con diez desde el 58'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "ESPN (futbol.db): Clerc, roja, 58 minutos jugados; penalti transformado en el 59'; Mundo Deportivo 13/12 (penalti de Clerc y roja directa)"
+    },
+    {
+      "texto": "Fuera de casa le cuesta mucho, con una sola victoria en nueve salidas de Liga, en Gijón",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "futbol.db: fuera P Mallorca, Eibar, Granada, Girona; E Cádiz, Ceuta, Las Palmas, Celta B; G Sporting 1-2 (1G 4E 4P, 7 pts fuera)"
+    },
+    {
+      "texto": "Su capitán, Iván Alejo, habla de un año de transición",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 10/12: «El capitán del Real Valladolid, Iván Alejo… quizá, este sea un año de transición»"
+    },
+    {
+      "texto": "No estarán Clerc, sancionado por la roja directa ante el Tenerife",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 18: C. CLERC, 1 partido de suspensión; baja registrada con esa fuente"
+    },
+    {
+      "texto": "Ni Ponceau, por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 18: J. PONCEAU, 1 partido por acumulación de amonestaciones"
+    },
+    {
+      "texto": "Remata unas 11 veces por partido, de los que menos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 11,1 tiros (percentil bajo); temporada 205 en 18 = 11,4"
+    },
+    {
+      "texto": "Convierte casi la mitad de sus tiros a puerta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: eficacia 0,488 (2,0 goles / 4,1 tiros a puerta)"
+    },
+    {
+      "texto": "Sergio Arribas, su mejor llegador, marca casi un gol cada dos partidos",
+      "tipo": "estadistica",
+      "estado": "falso",
+      "fuente": "Dossier: 0,47 goles por 90 minutos, pero sale de todos sus partidos desde 2024-25 (38 goles en 98). Esta temporada (futbol.db): 5 goles en 15 partidos y 1.180 minutos (0,38 por 90), uno cada tres partidos; sí lleva 5 en los últimos 10",
+      "correccion": "Decir «lleva cinco goles, todos en sus últimos diez partidos» o «cinco goles esta temporada», no «casi uno cada dos partidos»"
+    },
+    {
+      "texto": "El Almería concede 14 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 13,9-14,1; temporada 255 en 18 = 14,2"
+    },
+    {
+      "texto": "El Valladolid tira 13",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier 13,1; temporada 237 en 18 = 13,2"
+    },
+    {
+      "texto": "Tai Abed, su rematador, con casi tres tiros cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,9 tiros/90, el más alto del Valladolid (esta temporada 23 tiros en 578 min, 3,6/90: no cambia el sentido)"
+    },
+    {
+      "texto": "El Almería concede más de seis córners por partido y apenas saca tres",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: concede 6,3, saca 3,2 (temporada 6,0 y 3,5)"
+    },
+    {
+      "texto": "El Valladolid saca más de cinco y medio",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 5,6 (temporada 5,3; no cambia el sentido)"
+    },
+    {
+      "texto": "El Almería es claro favorito",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 61 / 21 / 18"
+    },
+    {
+      "texto": "Más de 2,5 tiene un 59 % y que marquen los dos, un 58 %",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 59 %, ambos marcan 58 %"
+    },
+    {
+      "texto": "Tendría el partido muy encarrilado, como suele pasar en su campo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion (gana 8 de 10 al adelantarse); AS 09/12: se adelantó en 14 de 17 con 12 victorias; en casa invicto"
+    },
+    {
+      "texto": "El Valladolid apretaría, pero le cuesta generar lejos de Zorrilla",
+      "tipo": "estadistica",
+      "estado": "opinion",
+      "fuente": "Lectura; los datos la apoyan a medias: fuera 8 goles en 9 partidos (20 en casa), pero 12,7 tiros fuera frente a 13,6 en casa"
+    },
+    {
+      "texto": "Ni con el gol a favor sería favorito; el Almería tiene pegada para darle la vuelta y el Valladolid suele echarse atrás con ventaja",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion: el Almería empata o remonta en el 61 %; por delante el Valladolid genera un 26 % menos"
+    },
+    {
+      "texto": "Un 0-0 es raro aquí y el primer gol suele llegar pronto",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion: sin goles 4 %; primer gol antes del 30' en el 56 %"
+    },
+    {
+      "texto": "Si el Almería no ha marcado al descanso, la segunda parte se le puede hacer larga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Si el partido llega igualado al descanso y el banquillo vuelve a aportar poco…",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura apoyada en AS 09/12"
+    },
+    {
+      "texto": "El último partido del año (del Almería)",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: el siguiente es el 02/01 en Granada; AS 15/12 «última parada de 2026»"
+    },
+    {
+      "texto": "Como hizo en Montilivi con diez (córners del Valladolid)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "futbol.db 2026-27_Girona_Valladolid (06/12): córners visitante 10"
+    },
+    {
+      "texto": "Tesis 1-7 (posesión ≥49, tiros ≥11, a puerta ≥3, tiros visitante ≥10, córners visitante ≥3, gol local ≥1, tarjetas visitante ≥2)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; las confianzas coinciden con las del modelo en el dossier (0,78 / 0,75 / 0,85 / 0,75 / 0,81 / 0,86 / 0,85)"
+    }
+  ],
+  "resumen": "41 afirmaciones comprobadas: 35 ok, 5 opinión y 1 falsa: los goles de Sergio Arribas («casi uno cada dos partidos» sale de una cifra por 90' de varias temporadas; esta temporada lleva 5 en 15).",
+  "match_id": "2026-27_Almería_Valladolid",
+  "clase": "previa",
+  "huella": "86edc8748948281c4f2c1bea6d1ea5b11c2f0fba59483e6f6ccc8c45b6bb5518",
+  "hecha": "2026-12-16T21:21:49.184829+00:00"
+}

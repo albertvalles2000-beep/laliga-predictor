@@ -1,0 +1,231 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Leganés concede muchos remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: concede 16,3 tiros (muy alto)"
+    },
+    {
+      "texto": "El Sporting lleva cuatro partidos de Liga sin marcar",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 0-2 Las Palmas, 0-1 Almería, 0-0 Granada, 0-0 Eibar; El Comercio 14/12 «casi 400 minutos sin goles»"
+    },
+    {
+      "texto": "El Sporting es claro favorito en El Molinón",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (modelo 59 % / 23 % / 18 %)"
+    },
+    {
+      "texto": "El Sporting no ha ganado ninguno de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 E, 22/11 P, 29/11 P, 06/12 E, 13/12 E"
+    },
+    {
+      "texto": "Su último gol en Liga fue el del 2-2 en el campo de la Real Sociedad B, el 14 de noviembre",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 14/11 fuera ante Real Sociedad B 2-2; después, cuatro partidos sin gol"
+    },
+    {
+      "texto": "Desde entonces, 0-2 ante Las Palmas, 0-1 en Almería y dos empates sin goles, ante el Granada y en Eibar",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 22/11 0-2 Las Palmas (casa), 29/11 0-1 en Almería, 06/12 0-0 Granada (casa), 13/12 0-0 en Eibar"
+    },
+    {
+      "texto": "Larcamón: sin goles no se puntúa, y el empate de Eibar solo vale algo si se gana el domingo",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 13/12: «Si no hacemos goles, la posibilidad de puntuar es complicada»; considera imperioso ganar al Leganés para dar valor al empate en Eibar"
+    },
+    {
+      "texto": "Va justo de centrocampistas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "No está Corredera",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada (Marca 09/12: lo pierde y muy probablemente para lo que resta de año); AS 16/12: fuera de la lista de 22 que viajó a Cádiz para la Copa"
+    },
+    {
+      "texto": "Pierde a Andrés Ferrari, sancionado por la roja directa que vio en Eibar",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18: Ferrari, 1 partido; El Comercio 13/12 y Marca 13/12 sobre la expulsión en Eibar"
+    },
+    {
+      "texto": "El jueves 17 juega la Copa en Cádiz, así que tendrá tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: jue 17/12 19:00 Cádiz-Sporting; dom 20/12 18:30; dossier días de descanso 2,98"
+    },
+    {
+      "texto": "El Leganés llega cerca del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 17.º con 20 pts; dossier: 4 puntos sobre el descenso (19.º Celta B 16)"
+    },
+    {
+      "texto": "Con la grada enfadada tras el 3-3 ante el Ceuta",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "AS 12/12, Carrión tras el partido: «Si yo fuera aficionado, también estaría enfadado»"
+    },
+    {
+      "texto": "En el 3-3 ante el Ceuta se le escaparon las ventajas",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Goles: 0-1 (21'), 2-1 (48'), 2-2 (51'), 3-2 (67'), 3-3 (90'); AS 15/12"
+    },
+    {
+      "texto": "Antes había ganado al Burgos y en Andorra, empatado con el Sabadell y perdido en el campo de la Real Sociedad B",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/11 3-1 Burgos, 20/11 3-1 en Andorra, 27/11 0-0 Sabadell, 05/12 0-2 en Real Sociedad B"
+    },
+    {
+      "texto": "Carrión ve al equipo atenazado por la tabla y sin saber gestionar las ventajas",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "AS 12/12 (Carrión: «Tenemos que hablar poco y trabajar mucho»): frustrado con la incapacidad de gestionar las ventajas, lo achaca a la presión de verse abajo"
+    },
+    {
+      "texto": "No tiene a Atienza ni a Morata, sancionados por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18: Atienza y Morata, 1 partido por acumulación de amonestaciones; Marca 14/12 (Morata cumple la sanción en El Molinón; además, lesionado hasta 2027)"
+    },
+    {
+      "texto": "Rubén Peña se recupera de una lesión en el cuádriceps: el club espera tenerlo a finales de diciembre",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "cdleganes.com, previa J18 (fuente oficial): «Tiene una lesión en el cuádriceps y la idea es que pueda incorporarse a finales de diciembre»"
+    },
+    {
+      "texto": "El Leganés no juega entre semana y llega con ocho días de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Último 12/12, siguiente 20/12; dossier días de descanso 8,19; eliminado de la Copa el 02/12"
+    },
+    {
+      "texto": "El Leganés concede 16 tiros por partido en sus últimos encuentros, de los que más en Segunda",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede 16,3 (muy alto)"
+    },
+    {
+      "texto": "El Sporting remata 13 y concede 12",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros por partido 13,0; concede 12,0"
+    },
+    {
+      "texto": "Se esperan unos 16 tiros del Sporting y unos 11 del Leganés",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier guion: 16,4 y 10,7 (modelo 15,5 y 11,9)"
+    },
+    {
+      "texto": "Juan Otero, con casi tres tiros cada 90 minutos, y Alejo Sarco son sus rematadores",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Otero 2,8 tiros/90, Sarco 2,3 tiros/90. Ojo (no es error del texto): El Comercio 13/12 dice que Sarco acabó lesionado en Eibar y AS 16/12 que no viajó a Cádiz; el texto no dice que juegue"
+    },
+    {
+      "texto": "Álex Millán comparte con Morata la cabeza de sus goleadores",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Estadística de jugadores (ESPN, futbol.db): Millán 4 y Morata 4 goles, máximos del Leganés; Marca 24/11 «La doble M»"
+    },
+    {
+      "texto": "Sin Morata, sancionado, se queda sin su otra referencia",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J18"
+    },
+    {
+      "texto": "El Leganés tiene algo más la pelota, un 52 % en sus últimos partidos, frente al 49 % del Sporting",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, lectura por momentos: 52 % y 49 %"
+    },
+    {
+      "texto": "En El Molinón se espera un reparto casi a medias",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Sporting ~49 %"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Sporting",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier guion: 65 %"
+    },
+    {
+      "texto": "Que haya más de dos goles es tan probable como que no",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: +2,5 52 %; goles_total ≥3 50 %"
+    },
+    {
+      "texto": "Si llega a la media hora sin obligar a Zidane",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Dossier, once probable: Luca Zidane portero del Leganés"
+    },
+    {
+      "texto": "Se espera lluvia y viento",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier clima: 6,3 mm de lluvia, viento 30,5 km/h"
+    },
+    {
+      "texto": "El Sporting viaja a Cádiz el jueves",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Juega en Cádiz el jueves 17 (próximos partidos). Matiz: según AS 16/12 el equipo ya entrenó en Cádiz el miércoles; si se quiere exactitud, «juega en Cádiz el jueves»"
+    },
+    {
+      "texto": "Un rival que ha descansado ocho días",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: 8,19 días"
+    },
+    {
+      "texto": "El Leganés ha marcado tres goles en tres de sus cinco últimos partidos de Liga",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 3-1 Burgos, 3-1 Andorra, 3-3 Ceuta (y 0 ante Sabadell y Real Sociedad B)"
+    },
+    {
+      "texto": "Si Larcamón repite titulares, el domingo puede llegar justo de piernas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Hipótesis; El Comercio 16/12 dice que prepara un once con canteranos y menos habituales"
+    },
+    {
+      "texto": "Tesis 1: el Leganés concede 16 tiros por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 16,3"
+    },
+    {
+      "texto": "Entrenadores: Larcamón (Sporting) y Carrión (Leganés)",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y AS 13/12, 12/12"
+    }
+  ],
+  "resumen": "37 afirmaciones comprobadas (segunda vuelta): la frase corregida sobre Rubén Peña ya cuadra con el club (lesión en el cuádriceps, vuelta prevista a finales de diciembre) y no queda nada falso ni sin fuente.",
+  "match_id": "2026-27_SportingGijón_Leganés",
+  "clase": "previa",
+  "huella": "14be01d5e13434e6086309a0f867aa463e13f4a38e1039b51def6e2f55dfa1c4",
+  "hecha": "2026-12-16T21:24:48.759476+00:00"
+}

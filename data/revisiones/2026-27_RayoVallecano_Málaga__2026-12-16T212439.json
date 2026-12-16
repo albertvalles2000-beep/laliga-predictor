@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Rayo tendrá algo más de balón en Vallecas",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada 52-53 %; el partido es en Vallecas (Diario Sur 13/12 «cerrará el año 2026 en Vallecas»; Mundo Deportivo 14/12 «antes de recibir al Málaga el domingo»)"
+    },
+    {
+      "texto": "El Málaga, colista y en plena crisis",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Málaga 20.º con 5 pts"
+    },
+    {
+      "texto": "Perdió 0-5 con el Athletic en casa y 2-0 en el campo del Villarreal",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 09/12 en casa ante Athletic 0-5; 12/12 fuera ante Villarreal 0-2"
+    },
+    {
+      "texto": "en el campo del Villarreal, donde perdonó varias ocasiones claras",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "AS (directo 12/12): declaración de un jugador del Rayo «Yo he tenido dos claras» y «los dos equipos hemos tenido ocasiones y nosotros no las hemos metido»; narración de ESPN: cabezazo de Isi desde muy cerca fuera, Ratiu y Pedro Díaz desde el centro del área, parada a Lejeune. 13 tiros, 2 a puerta"
+    },
+    {
+      "texto": "Ha perdido tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Valencia P, Betis G, Levante G, Athletic P, Villarreal P"
+    },
+    {
+      "texto": "Beñat San José no tiene a Pedro Díaz, sancionado por la roja de La Cerámica",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 16: Pedro Díaz, 1 partido por doble amonestación y expulsión; partido en La Cerámica (AS 13/12)"
+    },
+    {
+      "texto": "Lejeune es duda por un problema muscular",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Beñat San José tras el partido (AS 13/12): «Ha sido un problema muscular. Todavía no sabemos el alcance»; Mundo Deportivo 14/12: pendiente de su evolución, el club no ha comunicado el alcance y la única baja segura es Pedro Díaz. Sin parte posterior; conviene mirarlo con la convocatoria (AS 13/12 en su entradilla ya lo da como perdido)"
+    },
+    {
+      "texto": "Eliminado de la Copa, el Rayo tiene la semana libre para preparar el partido",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 01/12 Copa 4-4 con el CE Europa, eliminado en los penaltis; ningún partido entre el 12/12 y el 20/12"
+    },
+    {
+      "texto": "El Málaga es colista con cinco puntos y ha perdido sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Clasificación oficial 20.º, 5 pts; Liga: Racing P, Osasuna P, Athletic P, Sevilla P, Barcelona P"
+    },
+    {
+      "texto": "En los dos últimos encajó 12 goles, un 6-1 en el campo del Sevilla y un 0-6 con el Barça en casa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/12 fuera ante Sevilla 1-6; 12/12 en casa ante Barcelona 0-6"
+    },
+    {
+      "texto": "El club destituyó a Funes, Francis Bravo dirigió como interino ante el Barça y el nuevo entrenador es Paco López",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Noticias 10/12 (destitución de Funes) y 11/12 (Bravo); Diario Sur 14/12 (Bravo interino); Entrenadores: Paco López desde 16/12 (Mundo Deportivo 15/12)"
+    },
+    {
+      "texto": "El martes 15 quedó eliminado de la Copa en el campo del Europa",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 15/12 Copa fuera ante CE Europa 0-1; el 15/12/2026 fue martes (el lunes 7 jugó en Sevilla; Mundo Deportivo 16/12: Paco López dirigió «este miércoles» su primer entrenamiento)"
+    },
+    {
+      "texto": "el Europa, de Primera RFEF (1-0)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Relevo 16/12: «Antequera y Europa, de Primera RFEF»; Hechos de referencia 15/12 0-1"
+    },
+    {
+      "texto": "No tiene a Carlos Dotor, lesionado en el bíceps femoral hasta enero",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 06/12: lesión en el bíceps femoral derecho, no estará ante el Rayo y la previsión es reaparecer ante el Elche, primer partido de 2027; baja registrada; ausente también en las listas ante Sevilla y Barça (Diario Sur 07/12 y 11/12)"
+    },
+    {
+      "texto": "ni a Carlos Puga, sancionado por acumulación de amarillas",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF jornada 16: Puga, 1 partido por acumulación de amonestaciones; Diario Sur 13/12 «en Vallecas sin el sancionado Puga»"
+    },
+    {
+      "texto": "Remata 2,7 veces a balón parado por partido, una cifra que pocos igualan, y de ahí saca mucho peligro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado 2,7 (muy alto); xG a balón parado 0,35 (muy alto)"
+    },
+    {
+      "texto": "Ante el Málaga se le esperan unos siete córners, cuando el equipo de casa saca 5,5 de media",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, cruces: «se le esperan unos 7 córners, y la media de los equipos de casa es 5,5»"
+    },
+    {
+      "texto": "El Rayo hace el 84 % de sus faltas en campo rival y remata una vez por partido al contragolpe, una cifra muy alta",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: faltas en campo rival 84 % (muy alto); tiros al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "El Málaga concede también un remate por partido al contragolpe",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros que concede al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "Camello, con siete goles en Liga, es el que más marca por minuto en el Rayo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats 2026-27: Camello 7 goles en 1.080 min (0,58/90), por delante de De Frutos (0,35) y Álvaro García (0,34)"
+    },
+    {
+      "texto": "El 46 % de los tiros del Rayo sale de fuera del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde fuera 46 % (muy alto)"
+    },
+    {
+      "texto": "Ha marcado cinco goles menos de lo que dicen sus ocasiones. El Málaga ha encajado once más de lo esperable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, goles frente a xG: Rayo marcados −5,0; Málaga encajados +11,3"
+    },
+    {
+      "texto": "El Rayo es claro favorito y lo más probable es que marque primero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 1X2 68 %; marca primero el Rayo 71 %"
+    },
+    {
+      "texto": "Por delante, el Rayo baja algo el ritmo; si se adelanta el Málaga, el Rayo aprieta más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, según el marcador: Rayo tira 12,7 ganando, 13,6 empatando, 15,7 perdiendo"
+    },
+    {
+      "texto": "El Málaga, por detrás, ganaría algo de peligro; con ventaja suele encerrarse y conceder muchísimos remates",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: Málaga tira 8,1 empatando y 12,2 perdiendo; ganando tira 7,5 y concede 20,7"
+    },
+    {
+      "texto": "Un 0-0 sería raro. Hay un 57 % de opciones de que se marquen tres goles o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: sin goles 5 %; +2,5 57 %"
+    },
+    {
+      "texto": "El Málaga puede dar un estirón si estrena entrenador",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Paco López se estrenó en los entrenamientos el 16/12 (Marca, Mundo Deportivo); sería su primer partido"
+    },
+    {
+      "texto": "Niño, el que más goles hace por minuto en el Málaga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "player_stats 2026-27: Adrián Niño 7 goles en 802 min (0,79/90), el siguiente Cajuste 0,46"
+    },
+    {
+      "texto": "Señales en directo: córners del Rayo (3 o más al descanso), remate a balón parado antes del intermedio, faltas en campo rival",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Dossier, «Qué vigilar»"
+    },
+    {
+      "texto": "El primer cruce/segundo/tercero; el Málaga buscará sobrevivir atrás y salir con Adrián Niño; un gol pronto dejaría al Málaga ante una tarde muy larga",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "Tesis 1-7 (cabezazos, balón parado, posesión ≥46 %, córners ≥5, tiros ≥15, gol del Rayo)",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local ≥1 88 %, balón parado ≥1 86 %, posesión ≥46 78 %, cabeza visitante ≥1 78 %, córners ≥5 80 %, tiros ≥15 80 %, goles_local ≥1 88 %: las confianzas coinciden con el modelo"
+    }
+  ],
+  "resumen": "Segunda vuelta: 31 afirmaciones comprobadas, ninguna falsa ni sin fuente; la eliminación copera ya va en su día (martes 15). Lejeune como duda se apoya en San José (AS 13/12) y Mundo Deportivo 14/12; conviene mirarlo con la convocatoria.",
+  "match_id": "2026-27_RayoVallecano_Málaga",
+  "clase": "previa",
+  "huella": "6114bc75971aeb2976e1c308471bb242e9bdd7c113ef2d7ba723c748f9778b20",
+  "hecha": "2026-12-16T21:24:39.605407+00:00"
+}
