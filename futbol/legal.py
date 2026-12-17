@@ -36,16 +36,16 @@ def html_legal(marcas: str, anexo: str = "") -> str:
     """Enlaces al pie, ventana legal con sus seis secciones y puerta de +18. `anexo`: fuentes y créditos de esta página."""
     tit, nif = getattr(config, "TITULAR", ""), getattr(config, "NIF", "")
     dom, mail, reg = getattr(config, "DOMICILIO", ""), getattr(config, "CONTACTO", ""), getattr(config, "REGISTRO", "")
-    quien = html.escape(tit) if tit else "El titular de El Laboratorio"
+    quien = html.escape(tit) if tit else "El titular de Al Segundo Palo"
     contacto = (f"<a href='mailto:{html.escape(mail)}'>{html.escape(mail)}</a>" if mail else "el correo de contacto indicado arriba")
     secs = [
         ("lgx-aviso", "Aviso legal", f"""
 <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico
-(LSSI-CE), estos son los datos del responsable de El Laboratorio:</p>
+(LSSI-CE), estos son los datos del responsable de Al Segundo Palo:</p>
 <dl class="lgx-dl"><dt>Titular</dt><dd>{_d(tit)}</dd><dt>NIF o CIF</dt><dd>{_d(nif)}</dd>
 <dt>Domicilio</dt><dd>{_d(dom)}</dd><dt>Correo de contacto</dt><dd>{_d(mail)}</dd>
 <dt>Datos registrales</dt><dd>{html.escape(reg) if reg else "Solo si el titular es una sociedad. " + PEND}</dd></dl>
-<p>El Laboratorio es un proyecto independiente de análisis estadístico de fútbol. No es una casa de apuestas, no acepta apuestas ni
+<p>Al Segundo Palo es un proyecto independiente de análisis estadístico de fútbol. No es una casa de apuestas, no acepta apuestas ni
 gestiona juego de ningún tipo. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ningún club ni ninguna casa de
 apuestas.</p>"""),
         ("lgx-uso", "Condiciones de uso", """
@@ -88,7 +88,7 @@ y noticias no se cargan aquí: se abren en la web de cada medio o en YouTube al 
 <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a> hay información y ayuda. Puedes prohibirte el acceso al
 juego en línea inscribiéndote en el Registro General de Interdicciones de Acceso al Juego (RGIAJ), en la web de la Dirección General de
 Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" rel="noopener">ordenacionjuego.es</a>).</p>
-<p>El Laboratorio no cobra de ninguna casa de apuestas ni enlaza a ninguna.</p>"""),
+<p>Al Segundo Palo no cobra de ninguna casa de apuestas ni enlaza a ninguna.</p>"""),
         ("lgx-cred", "Créditos", f"<p>{marcas}</p>{anexo}"),
     ]
     links = "".join(f"<button type='button' class='lgx-l' data-lgx='{i}'>{t}</button>" for i, t, _ in secs)
@@ -99,7 +99,7 @@ Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" 
 <div class="lgx-hd"><b id="lgx-h">Información legal</b><button type="button" class="lgx-x" aria-label="Cerrar">×</button></div>
 <div class="lgx-tabs">{tabs}</div><div class="lgx-sc">{body}<p class="lgx-rev">Última revisión: {REVISION}.</p></div></div></div>
 <div class="lgx-gate" id="lgx-gate" hidden role="dialog" aria-modal="true" aria-labelledby="lgx-gh"><div class="lgx-gbox">
-<span class="lgx-g18">+18</span><b id="lgx-gh">El Laboratorio</b>
+<span class="lgx-g18">+18</span><b id="lgx-gh">Al Segundo Palo</b>
 <p>Aquí se habla de apuestas deportivas y de la quiniela. Es solo para mayores de 18 años.</p>
 <div class="lgx-gb"><button type="button" class="lgx-ok">Tengo 18 años o más</button><button type="button" class="lgx-no">Soy menor</button></div>
 <p class="lgx-gm" hidden>Esta web no es para ti. Si el juego te preocupa a ti o a alguien cercano, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a> hay ayuda.</p>

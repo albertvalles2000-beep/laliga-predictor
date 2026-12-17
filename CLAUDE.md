@@ -34,7 +34,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   tarea de un solo uso por cada hora de inicio, que se programa al cerrar cada publicación (skill prepartido-automatico,
   `python -m futbol prepartidos`).
 - No hay «Once de la jornada»: lo quitó el 6/12/2026 porque no le gusta. No se vuelve a proponer.
-- Portada (6/12/2026, por la noche): el nombre «El Laboratorio» va en Chakra Petch (la eligió entre tres; también en la
+- Nombre (17/12/2026): la web se llama **«Al Segundo Palo»** (elegido entre muchas propuestas con dominio libre; ya tienen el
+  dominio). En todo lo público sustituye a «El Laboratorio»: va en Chakra Petch con «Palo» en ámbar y la jugada dibujada a
+  tiza delante (boceto C, «Dibujado a tiza», elegido entre «El centro al segundo palo» y «Escudo de club»), `tema.NOMBRE` y
+  `tema.marca_svg()`. Por dentro (código, skills, documentos) se sigue diciendo «el Laboratorio».
+- Portada (6/12/2026, por la noche): el nombre (entonces «El Laboratorio») va en Chakra Petch (la eligió entre tres; también en la
   barra de todas las páginas); no hay banda «Hoy» (repetía la barra de resultados y la cuenta atrás; no se vuelve a
   proponer); el resumen de la jornada y las crónicas van en tarjetas visuales (escudos, marcador o cifra en grande,
   goleadores y barras), no en listas de texto.

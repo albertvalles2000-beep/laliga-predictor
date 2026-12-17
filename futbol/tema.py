@@ -20,7 +20,29 @@ import re
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400"
-           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap'>")
+           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap'>")
+
+# el nombre (17/12/2026): «Al Segundo Palo», en la letra Chakra Petch y con la jugada dibujada a tiza (boceto C, elegido
+# entre «El centro al segundo palo», «Escudo de club» y «Dibujado a tiza»): la portería vista desde arriba, la flecha ámbar
+# que busca el palo de lejos, una X y un círculo. Sustituye a «El Laboratorio» en todo lo público.
+NOMBRE = "Al Segundo Palo"
+
+
+def marca_svg(cls: str = "brand-i", tiza: bool = False) -> str:
+    """El dibujo de la marca. `tiza`: trazo fino con el temblor de la tiza, para verlo en grande (la entrada de la Portada);
+    sin él, trazo grueso y limpio, para la barra y los iconos pequeños."""
+    g, fl, defs = (4.5, ' filter="url(#asp-tiza)"', '<defs><filter id="asp-tiza"><feTurbulence type="fractalNoise" baseFrequency=".9" '
+                   'numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter></defs>') if tiza else (8, "", "")
+    return (f'<svg class="{cls}" viewBox="0 0 130 100" aria-hidden="true">{defs}<g fill="none" stroke-linecap="round" stroke-linejoin="round"{fl}>'
+            f'<path d="M34 8H96V32H34Z" stroke="currentColor" stroke-width="{g}"/>'
+            + (f'<path d="M54 8V1M76 8V1" stroke="currentColor" stroke-width="{g}"/>' if tiza else "")
+            + f'<path d="M14 92C18 56 42 38 84 26" stroke="#f0b23e" stroke-width="{g + 1}"/>'
+            f'<path d="M72 16L88 26L76 38" stroke="#f0b23e" stroke-width="{g + 1}"/>'
+            f'<circle cx="62" cy="70" r="{8 if tiza else 9}" stroke="currentColor" stroke-width="{g - 1 if tiza else 7}"/>'
+            f'<path d="M98 52l14 14M112 52l-14 14" stroke="currentColor" stroke-width="{g - 1 if tiza else 7}"/>'
+            + ('<circle cx="94" cy="36" r="6" stroke="#f0b23e" stroke-width="3.5"/>' if tiza else "")
+            + '</g></svg>')
+
 
 CSS_PIZARRA = """
 :root {
@@ -236,9 +258,9 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
 }
 
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
-/* el nombre en la barra, con la letra y el ámbar de la portada */
-.brand { font: 400 21px/1 var(--titular) !important; letter-spacing: .03em !important; color: #f0b23e !important; }
-.brand span { color: #fff !important; margin-left: 6px; } .brand-i { color: #f0b23e !important; }
+/* el nombre en la barra (17/12/2026): «Al Segundo Palo» en Chakra Petch, «Palo» en ámbar y la jugada a tiza delante */
+.brand { font: 700 19px/1 "Chakra Petch", "Roboto Condensed", sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; color: #fff !important; }
+.brand span { color: #f0b23e !important; margin-left: 6px; } .brand-i { color: #e9eef3 !important; width: 30px !important; height: 23px !important; margin-right: 10px !important; }
 /* contraste: lo que el medidor encontró justo sobre claro (enlaces, etiquetas ámbar, cifras blancas sobre barras pálidas) */
 :root { --accent: #235a9f; }
 .chip.warn, .tag.sig, .dl-r.r-medio { color: #8a5a00 !important; } .dl-r.r-bajo { color: #1f6b40 !important; } .dl-r.r-alto { color: #a93226 !important; }
@@ -271,7 +293,7 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
 html.ab-min .appbar { transform: translateY(calc(-1 * var(--abt-h, 54px))); box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
 .ab-mini { display: none !important; align-items: center; flex: none; margin-right: 18px; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.14);
   text-decoration: none; }
-.brand.ab-mini { font-size: 16px !important; } .ab-mini .brand-i { width: 22px; height: 17px; margin-right: 8px; }
+.brand.ab-mini { font-size: 16px !important; } .ab-mini .brand-i { width: 24px !important; height: 18px !important; margin-right: 8px !important; }
 html.ab-min .ab-mini { display: flex !important; animation: ab-mini .25s ease; }
 @keyframes ab-mini { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .appbar .lg-switch a, .appbar .lg-switch span { position: relative; font: 700 12.5px var(--display) !important; letter-spacing: .14em !important; color: #b3c1d0 !important;

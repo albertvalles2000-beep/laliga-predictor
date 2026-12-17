@@ -1253,7 +1253,7 @@ def main(argv=None):
     s = sub.add_parser("recap"); s.add_argument("--dias", type=int, default=7); s.set_defaults(f=cmd_recap)
     s = sub.add_parser("verificar"); s.set_defaults(f=cmd_verificar)
     s = sub.add_parser("ligaf", help="panel sencillo de Liga F"); s.set_defaults(f=cmd_ligaf)
-    s = sub.add_parser("portada", help="portada común El Laboratorio"); s.set_defaults(f=cmd_portada)
+    s = sub.add_parser("portada", help="portada común (Al Segundo Palo)"); s.set_defaults(f=cmd_portada)
     s = sub.add_parser("jugadas", help="narración jugada a jugada y tablas del motor de lectura"); s.add_argument("--desde", default=None); s.set_defaults(f=cmd_jugadas)
     s = sub.add_parser("lectura", help="lectura de un partido por momentos del juego"); s.add_argument("partido"); s.set_defaults(f=cmd_lectura)
     s = sub.add_parser("lectura-backtest", help="calidad de la lectura en temporadas pasadas"); s.add_argument("temporadas"); s.set_defaults(f=cmd_lectura_backtest)

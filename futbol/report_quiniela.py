@@ -567,7 +567,7 @@ _Q_ICON = ('<svg class="qs-i" viewBox="0 0 22 26" aria-hidden="true"><g fill="no
            + "".join(f'<rect x="{3.5 + 5.5 * c}" y="{10 + 4 * r}" width="4" height="2.6" opacity="{1 if (r, c) in ((0, 0), (1, 1), (2, 0), (2, 2), (3, 2)) else .35}"/>'
                      for r in range(4) for c in range(3))
            + '<rect x="3.5" y="3" width="15" height="2"/></g></svg>')
-Q_SEAL = f"<span class='qseal'>{_Q_ICON}<span><b>Quiniela</b><small>del Laboratorio</small></span></span>"
+Q_SEAL = f"<span class='qseal'>{_Q_ICON}<span><b>Quiniela</b><small>Al Segundo Palo</small></span></span>"
 
 
 def jornada_actual(JJ: list[dict]) -> dict:
@@ -748,7 +748,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
                     + '<script type="application/json" id="q-data">' + form_html(B, A, cur['fecha']).split('<script type="application/json" id="q-data">', 1)[1])
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
             + ("" if publica else f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>"))
-    page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
+    page = f"""<meta charset="utf-8"><title>Quiniela · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
@@ -909,7 +909,7 @@ td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qform a:hover {{ background: rgba(
 <div class="wrap"><div id="inicio"><div class="view">
 {vstage("Quiniela · 14 partidos y el Pleno al 15", "La <b>quiniela</b>", cls="vst-q")}
 {body}
-{site_footer("Fuentes: combinacionganadora.com (partidos y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
+{site_footer("Fuentes: combinacionganadora.com (partidos y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de Al Segundo Palo. "
              "La quiniela es un juego de Loterías y Apuestas del Estado.")}
 </div></div></div>
 {JORNADAS_JS}{QJS if not interno else QJS.replace('startsWith("/_blob/")', 'startsWith("/api/quiniela/subidas/")')}"""
@@ -920,6 +920,6 @@ td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qform a:hover {{ background: rgba(
     page = tema.aplicar(crests.with_crests(es_decimals(page)), oficial=True)   # la Quiniela, con sus colores: rojo sobre blanco
     if interno:
         from . import web as _web
-        page = _web.con_shim(page.replace("<title>Laboratorio Quiniela</title>", "<title>Interno Quiniela</title>", 1), "q")
+        page = _web.con_shim(page.replace("<title>Quiniela · Al Segundo Palo</title>", "<title>Interno Quiniela</title>", 1), "q")
     out.write_text(page, encoding="utf-8")
     return str(out)

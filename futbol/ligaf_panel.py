@@ -1170,7 +1170,7 @@ def build() -> str:
         pildora = re.sub(r"<!--INT-->.*?<!--/INT-->", "", pildora, flags=re.S)
         foot = R.site_footer("Fuentes: ESPN (calendario, resultados, clasificación, escudos, goleadoras y cifras de cada partido). "
                              "Resúmenes en vídeo: canal oficial de Liga F en YouTube. Probabilidades: cálculo propio.")
-        page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
+        page = f"""<meta charset="utf-8"><title>Liga F · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">

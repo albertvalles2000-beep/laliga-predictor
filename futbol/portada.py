@@ -1,4 +1,4 @@
-"""Portada común «El Laboratorio»: lo más visual de cada sección en una sola página.
+"""Portada común «Al Segundo Palo» (hasta el 17/12/2026, «El Laboratorio»): lo más visual de cada sección en una sola página.
 
 Lee los resúmenes que deja cada panel al generarse (data/portada.json y data/segunda/portada.json), los datos de
 Liga F, la lista de la quiniela y las noticias ya recogidas. No descarga nada por su cuenta.
@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, nombres
+from . import tema as _tema
 
 OUT = config.ROOT / "reports" / "portada" / "panel.html"
 FOTOS_USADAS: set = set()   # fotos de estadio que usa la portada (se publican con ella)
@@ -1081,16 +1082,17 @@ def build() -> str:
         cifras.append((str(n_pron), "mercados calculados por partido"))
     cifras = cifras[:4]
     mast = (f"<section class='mast'><div class='mast-txt'><span class='mast-k'><i class='mast-dot'></i><span data-today>{e(today_lbl)}</span></span>"
-            f"<h1 class='mast-t'>El <b>Laboratorio</b></h1>"
+            f"<h1 class='mast-t'>Al Segundo <b>Palo</b></h1>"
             f"<p class='mast-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='mast-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></section>")
-    # cabecera a pantalla completa: lo primero que se ve es El Laboratorio, no un partido (9/12/2026)
+    # cabecera a pantalla completa: lo primero que se ve es la marca, no un partido (9/12/2026); desde el 17/12, «Al Segundo Palo»
+    # en Chakra Petch con la jugada dibujada a tiza (boceto C)
     ligas = "".join(f"<a class='pf-lg' href='{e(_url(k))}' target='_top'><i>{i:02d}</i><b>{e(n)}</b><span>{e(t)}</span></a>"
                     for i, (k, n, t) in enumerate((("1", "Primera", "LaLiga EA Sports"), ("2", "Segunda", "LaLiga Hypermotion"),
                                                    ("f", "Liga F", "Fútbol femenino"), ("q", "Quiniela", "Los quince de la semana")), 1) if _url(k))
     full = (f"<section class='pt-full'>{PIZARRA}<div class='pf-in'><div class='pf-top'>"
             f"<p class='pf-k'><span class='mast-dot'></span><span data-today>{e(today_lbl)}</span></p>"
-            f"<h1 class='pf-t'><span>El</span><b>Laboratorio</b></h1>"
+            f"<h1 class='pf-t' aria-label='Al Segundo Palo'>{_tema.marca_svg('pf-i', tiza=True)}<span>Al Segundo <b>Palo</b></span></h1>"
             f"<p class='pf-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='pf-bot'><nav class='pf-cta' aria-label='Ligas'>{ligas}</nav>"
             f"<div class='pf-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></div>"
@@ -1129,7 +1131,7 @@ def build() -> str:
     ticker = (f"<div class='tick' role='region' aria-label='Últimos resultados'><span class='tk-k'>Resultados</span>"
               f"<div class='tk-v'><div class='tk-r'>{tk_items}<span class='tk-dup' aria-hidden='true'>{tk_items}</span></div></div></div>") if tk_items else ""
     from . import fichas_extra as _fxh   # el visor de las historias (el mismo de la previa)
-    page = f"""<meta charset="utf-8"><title>El Laboratorio</title>
+    page = f"""<meta charset="utf-8"><title>Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
@@ -1410,8 +1412,10 @@ PCSS = """
   padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; align-content: space-between; gap: 28px; }
 .pf-top, .pf-bot { display: grid; gap: 16px; justify-items: start; } .pf-bot { justify-items: stretch; }
 .pf-k { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .16em; text-transform: uppercase; color: #e7ecf1; }
-.pf-t { margin: 0; display: grid; font: 400 clamp(56px, 12.5vw, 180px)/.86 "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase; letter-spacing: .005em; color: #fff; }
-.pf-t span { font-size: .42em; line-height: 1; color: #f0b23e; letter-spacing: .04em; } .pf-t b { font-weight: 400; }
+.pf-t { margin: 0; display: flex; align-items: center; gap: .28em; font: 700 clamp(44px, 8.4vw, 128px)/.98 "Chakra Petch", "Roboto Condensed", sans-serif !important;
+  text-transform: none !important; letter-spacing: -.005em !important; color: #fff; }
+.pf-t > span { min-width: 0; text-wrap: balance; } .pf-t b { font-weight: 700; color: #f0b23e; }
+.pf-i { width: 1.3em; height: auto; flex: none; color: #e9eef3; overflow: visible; }
 .pf-s { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: #e7ecf1; }
 .pf-cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid rgba(241,230,208,.3); }
 .pf-lg { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 16px 18px 16px 0; color: #fff; text-decoration: none;

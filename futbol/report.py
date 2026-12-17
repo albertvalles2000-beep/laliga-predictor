@@ -108,7 +108,7 @@ CSS = """
   --good: #2e7d4f; --bad: #c0392b; --warn: #b7791f; --pitch: #2f7a4b; --pitch-2: #358553; --pitch-line: rgba(255,255,255,.6);
   --r: 0px; --bar-ink: #ffffff;
   --display: "Roboto Condensed", "Arial Narrow", sans-serif;
-  --brand: "Chakra Petch", "Roboto Condensed", "Arial Narrow", sans-serif;   /* solo el nombre «El Laboratorio» (6/12/2026) */
+  --brand: "Chakra Petch", "Roboto Condensed", "Arial Narrow", sans-serif;   /* solo el nombre «Al Segundo Palo» (antes «El Laboratorio»; 17/12/2026) */
   --body: "Roboto", Arial, sans-serif;
   --mono: "Roboto Condensed", "Arial Narrow", sans-serif;
   color-scheme: light;
@@ -2585,12 +2585,11 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
     """Cabecera común: arriba las secciones del Laboratorio; debajo, si las hay, las pestañas de la sección
     y, si se pide, el buscador de equipos y jugadores (ver BUSCA_JS)."""
     home = config.PANEL_URLS.get("h", "")
-    icon = ('<svg class="brand-i" viewBox="0 0 26 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8">'
-            '<rect x="1" y="1" width="24" height="18"/><line x1="13" y1="1" x2="13" y2="19"/><circle cx="13" cy="10" r="3.6"/>'
-            '<rect x="1" y="6" width="3.6" height="8"/><rect x="21.4" y="6" width="3.6" height="8"/></g></svg>')
-    brand = (f'<a class="brand" href="{e(home)}" target="_top">{icon}El<span>Laboratorio</span></a>' if home and current != "h"
-             else f'<a class="brand brand-pt" href="#">{icon}El<span>Laboratorio</span></a>' if current == "h"   # en la Portada la barra sale al bajar (ver tema.JS_BARRA)
-             else f'<span class="brand">{icon}El<span>Laboratorio</span></span>')
+    from . import tema as _tema
+    icon = _tema.marca_svg()      # la jugada a tiza de «Al Segundo Palo» (17/12/2026)
+    brand = (f'<a class="brand" href="{e(home)}" target="_top">{icon}Al Segundo<span>Palo</span></a>' if home and current != "h"
+             else f'<a class="brand brand-pt" href="#">{icon}Al Segundo<span>Palo</span></a>' if current == "h"   # en la Portada la barra sale al bajar (ver tema.JS_BARRA)
+             else f'<span class="brand">{icon}Al Segundo<span>Palo</span></span>')
     lupa = ('<button type="button" class="sb-b" id="sb-b" aria-expanded="false" aria-controls="sb-p"><svg viewBox="0 0 20 20" aria-hidden="true">'
             '<circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12.8" y1="12.8" x2="18" y2="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
             '<span>Buscar</span></button>') if buscar else ""
@@ -2598,7 +2597,7 @@ def appbar_html(current: str, tabs: str = "", buscar: bool = False) -> str:
              'aria-label="Buscar equipo, jugador o entrenador" autocomplete="off"><ul id="sb-r"></ul></div></div>') if buscar else ""
     sub = f'<div class="ab-sub"><div class="ab-in"><nav class="tabs" aria-label="Apartados">{tabs}</nav>{lupa}</div></div>{panel}' if tabs else ""
     return (f'<header class="appbar"><div class="ab-top"><div class="ab-in">{brand}'
-            f'<nav class="lg-switch" aria-label="Secciones del Laboratorio">{league_switch(current)}</nav></div></div>{sub}</header>')
+            f'<nav class="lg-switch" aria-label="Secciones">{league_switch(current)}</nav></div></div>{sub}</header>')
 
 
 def quiniela_sign(h: float, dr: float, a: float) -> tuple[str, float]:
@@ -8313,7 +8312,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     st_equipos = vstage(temp_n, "Los <b>equipos</b>", c_e)
     from .banderas import font_link
     _flag_font = font_link()
-    page = f"""<meta charset="utf-8"><title>Laboratorio {'Segunda' if config.SEGUNDA else 'Primera'}</title>
+    page = f"""<meta charset="utf-8"><title>{'Segunda' if config.SEGUNDA else 'Primera'} · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
@@ -8424,7 +8423,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         interno = config.REPORTS_DIR / "interno"
         interno.mkdir(parents=True, exist_ok=True)
         liga_ = "Segunda" if config.SEGUNDA else "Primera"
-        completo = completo.replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1)
+        completo = completo.replace(f"<title>{liga_} · Al Segundo Palo</title>", f"<title>Interno {liga_}</title>", 1)
         if config.WEB:   # en la web, lo que se guardaba con claude.use va al almacén propio (futbol/web_api.py)
             completo = _web.con_shim(completo, config.LIGA)
         (interno / "panel.html").write_text(completo, encoding="utf-8")
