@@ -39,7 +39,7 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 | Panel | Fichero | Artifact | files |
 |---|---|---|---|
-| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json` |
+| Primera | `reports/panel.html` | https://claude.ai/artifact/6BRH3UBEVrzesHpeF8CBYd | `archivo/<temporada>.json` ← `reports/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/onces/<temporada>.json`, `tiros/<temporada>.json` ← `reports/tiros/<temporada>.json` (el mapa de tiros, 17/12/2026) |
 | Segunda | `reports/segunda/panel.html` | https://claude.ai/artifact/8impMVJBH8xbATmmEG8X2u | `archivo/<temporada>.json` ← `reports/segunda/archivo/<temporada>.json`, `archivo/indice.json` ← `reports/segunda/archivo/indice.json`, `jugadores/<temporada>.json` ← `reports/segunda/jugadores/<temporada>.json`, `onces/<temporada>.json` ← `reports/segunda/onces/<temporada>.json` |
 | Quiniela | `reports/quiniela/panel.html` | https://claude.ai/artifact/2n5rtnrdgKVNrygcYhJWQJ | — |
 | Liga F | `reports/ligaf/panel.html` | https://claude.ai/artifact/D2WLo9ErCsoj71wFR5vHpD | — |

@@ -2828,7 +2828,7 @@ def prob_block(home, away, h, dr, a, lh, la, g, scores, odds, top, bar: bool = T
         t_html = f"<div class='rgs'>{rgs}</div><div class='xg'><span class='xg-k'>Goles previstos</span>{xg}</div>"
     sc = " · ".join(f"<span class='nw'><b>{e(x)}</b>\u00a0{pct(v)}</span>" for x, v in scores)   # el % no se queda solo en el móvil
     pick = ""
-    if top is not None and not config.SEGUNDA:
+    if top is not None and not _sin_mercados():
         pick = (f"<div class='pb-pick'><span>Lo más seguro del partido</span><b>{e(_sel_text(top.market, top.outcome, home, away))}</b>"
                 f"<em>{nivel_p(top.prob)}</em></div>")
     return f"""<div class="pb">{bar1x2(home, away, (h, dr, a), fav=k) if bar else ''}
@@ -3129,6 +3129,16 @@ def fill_future_jornadas(matches: pd.DataFrame) -> int:
 # 1,50-1,80, y «con más cuota», la combinada conservadora del partido (2,00-2,50). Lo demás son estimaciones.
 
 
+# 17/12/2026 (aprobado: «sí a todo»): Segunda lleva también las apuestas por partido de Primera (lo más seguro, otras opciones,
+# combinadas del partido, jugadores y «Todos los mercados» con las estadísticas previstas de córners, tarjetas y tiros). Las de
+# varios partidos y las simples con valor siguen solo en Primera: en Segunda no hay cuotas reales.
+MERCADOS_SEGUNDA = True
+
+
+def _sin_mercados() -> bool:
+    return config.SEGUNDA and not MERCADOS_SEGUNDA
+
+
 def recomendadas(mid: str, res: dict | None = None) -> list[dict]:
     from . import picks as _pk
     res = res or RES_REF.get("res") or {}
@@ -3277,7 +3287,7 @@ def apuestas_html(res: dict) -> str:
                        f"<div class='apm-h'>{crests.img(r.home, 44)}<div class='apm-t'><b>{e(r.home)} – {e(r.away)}</b><small>{e(when)}</small></div>"
                        f"{crests.img(r.away, 44)}<a class='apm-go' href='#{sid_}'>Ver el partido →</a></div>"
                        + (recomendacion_html(r.match_id, r.home, r.away, "", res) or "<p class='note'>En este partido ninguna apuesta llega al listón de la recomendada.</p>")
-                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg and not config.SEGUNDA else "")
+                       + (f"<div class='apm-s'><h3>Lo más seguro de este partido</h3><ul>{seg}</ul></div>" if seg and not _sin_mercados() else "")
                        + "</div>")
         # combinadas cuyas selecciones son todas de esta jornada y están por jugar
         cbs = [cb for cb in res.get("combos", []) if cb["legs"] and all(l["match_id"] in ids and l["match_id"] in pend for l in cb["legs"])]
@@ -4025,7 +4035,16 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
 <div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
 <p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. Marcado en ámbar, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></section>"""
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
-    return _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
+    out_st = _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
+    try:   # el mapa de tiros C (17/12/2026), entre los jugadores y los porteros (solo Primera, que tiene dónde fue cada tiro)
+        from . import mapa_tiros as _mt
+        mt = _mt.estadisticas_html() if _mt.datos(str(matches[matches.played].season.max())) else ""
+        k0 = '<section class="panel st-sec" id="est-porteros">'
+        if mt and k0 in out_st:
+            out_st = out_st.replace(k0, mt + k0, 1).replace("<a href='#est-porteros'>Porteros</a>", "<a href='#est-mapa'>Tiros</a><a href='#est-porteros'>Porteros</a>", 1)
+    except Exception as ex:
+        print(f"[aviso] mapa de tiros en Estadísticas: {ex}")
+    return out_st
 
 
 def temporada_html(matches: pd.DataFrame, sim: pd.DataFrame) -> str:
@@ -6505,7 +6524,7 @@ def match_views(res) -> tuple[str, str]:
     <button type="button" data-ft="resumen" aria-selected="true">Resumen</button>
     <button type="button" data-ft="analisis" aria-selected="false">Análisis</button>
     <button type="button" data-ft="apuestas" aria-selected="false">Apuestas</button>
-    {'' if config.SEGUNDA else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
+    {'' if _sin_mercados() else '<button type="button" data-ft="mercados" aria-selected="false">Todos los mercados</button>'}
     <button type="button" data-ft="clasif" aria-selected="false">Clasificación</button>
   </nav>
   <div class="ftab" data-ft="clasif" hidden>{clasif_tab(r.home, r.away)}</div>
@@ -6520,7 +6539,7 @@ def match_views(res) -> tuple[str, str]:
   {f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>En este partido ninguna apuesta llega al listón de la recomendada.</p>"}
     <p class="note">{REC_NOTA}</p></div>
-  </div>""" if config.SEGUNDA else f"""<div class="ftab" data-ft="apuestas" hidden>
+  </div>""" if _sin_mercados() else f"""<div class="ftab" data-ft="apuestas" hidden>
     <div class="panel rc-panel"><h3>Nuestra recomendación</h3>{recomendacion_html(r.match_id, r.home, r.away) or "<p class=note>En este partido ninguna apuesta llega al listón de la recomendada.</p>"}
     </div>
     <div class="panel"><h3>Otras opciones probables</h3><div class="sc-grid">{picks_html or "<p class=note>Ninguna otra apuesta es lo bastante probable.</p>"}</div></div>
@@ -8242,6 +8261,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         print(f"[aviso] archivo no actualizado: {ex}")
     switch = league_switch(config.LIGA)
     from .equipos import CSS as _eq_css
+    from .mapa_tiros import CSS as _mt_css, JS as _mt_js   # el mapa de tiros C (17/12/2026)
     # cabeceras de las pestañas
     LC = liga_cifras(matches)
     liga_n = "Segunda División" if config.SEGUNDA else "Primera División"
@@ -8270,7 +8290,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     _npj = int((_md_hoy == cur_md).sum()); _pp = "partido por jugar" if _npj == 1 else "partidos por jugar"
     c_a = [(str(_npj), f"{_pp} en la jornada {int(cur_md)}" if cur_md == cur_md and cur_md is not None
             else f"{_pp} en la jornada")]   # 13/12/2026: dice cuál, para que no choque al elegir otra en el selector
-    if not config.SEGUNDA:      # en Segunda las fichas no llevan «Todos los mercados»: la cifra prometía algo que no se ve
+    if not _sin_mercados():      # sin «Todos los mercados» en las fichas, la cifra prometía algo que no se ve
         c_a.append((str(n_sel), "mercados en cada partido"))
     st_apuestas = vstage(temp_n, "Las <b>apuestas</b>", c_a)
     c_t = []
@@ -8297,7 +8317,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
 {_flag_font}
-<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
+<style>{CSS}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>
 {appbar_html("2" if config.SEGUNDA else "1", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-apuestas" data-view="apuestas">Apuestas</a>' + '<a href="#v-temporada" data-view="temporada">Temporada</a><a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>' + '<!--INT--><a href="#v-interno" data-view="interno" class="tab-int">Interno</a><!--/INT-->', buscar=True)}
@@ -8369,7 +8389,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
@@ -8379,6 +8399,11 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         (_od / f"{_ss}.json").write_text(con_acentos(json.dumps(ONCES_LAZY, ensure_ascii=False, separators=(",", ":"))), encoding="utf-8")
     except Exception as ex:
         print(f"[aviso] onces de las fichas cortas: {ex}")
+    try:   # los tiros del mapa C, aparte (se descargan cuando el mapa entra en pantalla)
+        from . import mapa_tiros as _mt
+        _mt.escribir(str(matches[matches.played].season.max()))
+    except Exception as ex:
+        print(f"[aviso] tiros del mapa: {ex}")
     path = config.REPORTS_DIR / "panel.html"
     from . import crests as _cr
     page = page.replace("<!--LAB_BUSCA-->", busca_data_js(matches, page))   # al final: necesita saber qué fichas hay en la página
