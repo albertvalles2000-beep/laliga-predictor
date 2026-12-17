@@ -31,5 +31,31 @@
    "2026-27_Barcelona_RealSociedad",
    "2026-27_Almería_Valladolid"
   ]
+ },
+ "2026-12-20T13:00:00Z": {
+  "tarea": "trig_01UYkkxevATCb74iqztY8hUB",
+  "lanza": "2026-12-20T14:55:00Z",
+  "partidos": [
+   "2026-27_RayoVallecano_Málaga",
+   "2026-27_Albacete_Mallorca"
+  ]
+ },
+ "2026-12-20T15:15:00Z": {
+  "tarea": "trig_01U53qwThdc6FHJFVqsgqpzS",
+  "lanza": "2026-12-20T17:10:00Z",
+  "partidos": [
+   "2026-27_CeltadeVigo_AtléticodeMadrid",
+   "2026-27_Tenerife_RealOviedo"
+  ]
+ },
+ "2026-12-20T17:30:00Z": {
+  "tarea": "trig_01B1T1WKDxQfCgQ2d8B5B8KT",
+  "lanza": "2026-12-20T19:25:00Z",
+  "partidos": [
+   "2026-27_Alavés_Elche",
+   "2026-27_Getafe_Levante",
+   "2026-27_Andorra_Cádiz",
+   "2026-27_SportingGijón_Leganés"
+  ]
  }
 }

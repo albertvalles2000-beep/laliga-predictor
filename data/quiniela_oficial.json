@@ -3806,7 +3806,10 @@
     "n": 9,
     "local": "Cádiz",
     "visitante": "Sporting Gijón",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
