@@ -1,0 +1,21 @@
+# Configuración del servidor web (Caddy) para El Laboratorio (17/12/2026).
+# Copiar a /etc/caddy/Caddyfile cambiando DOMINIO por el dominio (sin https://) y HASH por lo que da
+# `caddy hash-password` (pide la contraseña de la parte interna dos veces). Después: systemctl reload caddy
+DOMINIO, www.DOMINIO {
+	encode gzip
+
+	# Parte interna (Interno, quinielas, cuotas) y su almacén: con usuario y contraseña
+	@privado path /interno /interno/* /api/*
+	basicauth @privado {
+		albert HASH
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8790
+	}
+
+	handle {
+		root * /var/www/laboratorio
+		file_server
+	}
+}

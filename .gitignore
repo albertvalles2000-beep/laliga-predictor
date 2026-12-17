@@ -10,3 +10,8 @@ data/segunda/revisiones/*paquete.md
 data/apifootball/cache/
 data/apifootball/uso.json
 data/apifootball/bloqueo.json
+
+# Servidor propio (17/12/2026): registros de las tareas, entorno de Python y lo que el usuario apunta en las páginas internas
+registro/
+.venv/
+data/web/

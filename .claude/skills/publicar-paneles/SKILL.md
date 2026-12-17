@@ -58,6 +58,22 @@ Interno Segunda) se borraron el 13/12/2026 a petición del usuario; cuando se ha
   panel público y el completo se escribe en `reports[/segunda]/interno/panel.html`, que no se comparte ni se enlaza.
 
 
+## 4. En el servidor (`LAB_WEB=1`)
+
+En el servidor propio (docs/servidor.md) no hay artifacts: la web es la carpeta `LAB_WEB_DIR` (`/var/www/laboratorio`)
+y Caddy la sirve. Se nota porque la variable `LAB_WEB` vale `1` (la ponen `scripts/servidor/tarea.sh` y `arrancar.sh`).
+
+1. Compilar y comprobar igual que en las secciones 1 y 2. En modo web Primera y Segunda salen sin Interno y la versión
+   completa va aparte, en `/interno/`, detrás de contraseña.
+2. Publicar es `python -m futbol publicar-web` (todas) o `python -m futbol publicar-web --paneles primera,portada`
+   (solo las que cambiaron). Copia cada página con sus ficheros y fotos y cambia la carpeta de golpe, así que nadie ve
+   una página a medias. No se usa la herramienta Artifact ni ArtifactData.
+3. Después, igual que aquí: `python -m futbol publicado` (y `LIGA=2` si se publicó Segunda), memoria con `persist(…)`,
+   commit con la lista explícita de ficheros y push. Con `LAB_PRUEBA=1` no hay commit ni push.
+4. Prepartidos y resultados: no se programan tareas. El reloj del servidor (`scripts/servidor/reloj.py`, cada 5 minutos)
+   los lanza solo; `python -m futbol prepartidos` puede decir FALTA y no pasa nada.
+5. Lo que el usuario apunta en las páginas internas (cuotas de bet365, quinielas, boletos) está en `data/web/`.
+
 ## 5. Lo que no se hace nunca
 
 - Publicar un panel con errores de `comprobar` que dependan de nosotros, o con probabilidades incoherentes.

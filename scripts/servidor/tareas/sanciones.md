@@ -1,0 +1,8 @@
+Tarea semanal: sanciones del Comité de Competición de la RFEF, que se publican los miércoles. Lee primero CLAUDE.md y las skills previa-partido, revisor-previa y publicar-paneles.
+1. Primera: `python -m futbol sanciones-acta` (baja las actas nuevas y lista las sanciones aún por cumplir). Si salen, `python -m futbol sanciones-acta --apuntar`. Lo mismo para Segunda con `python -m futbol --liga 2 sanciones-acta` y `--apuntar`. El acta de la RFEF es fuente oficial y vale sola. Si un nombre del acta no casa con la plantilla, búscalo en el acta y apúntalo a mano con `bajas add "<equipo>" "<jugador>" POS importancia --fuente <enlace del acta> --motivo "<Sancionado por …>" --hasta <día del último partido que se pierde>`. Nunca uses `bajas clear`. `bajas add` añade otra entrada: no lo repitas para un jugador ya apuntado.
+2. Si no había acta nueva (el Comité a veces publica el jueves), dilo y termina sin tocar nada más.
+3. Si una sanción nueva afecta a una previa ya sellada de la próxima jornada, rehazla con el flujo completo: comprobador `hechos`, revisor independiente (skill revisor-previa) y `analisis`. Nunca edites a mano una previa sellada.
+4. Árbitros: `python -m futbol designaciones` y `python -m futbol --liga 2 designaciones`.
+5. Si cambió algo, compila y publica con la skill publicar-paneles, sección «En el servidor». Después `python -m futbol publicado` (y `LIGA=2 python -m futbol publicado` si cambió Segunda).
+6. Commit con la lista explícita de ficheros (nunca `git add -A`, `.` ni `$(...)`) y push a main.
+7. Respuesta corta: qué sanciones se apuntaron (jugador, equipo, motivo, hasta cuándo, enlace del acta), qué previas se rehicieron y qué se publicó.

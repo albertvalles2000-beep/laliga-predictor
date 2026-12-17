@@ -11,6 +11,9 @@ lleva una tarea programada de un solo uso.
 
 ## 1. Programar los turnos
 
+**En el servidor propio (`LAB_WEB=1`) esta sección no se hace**: el reloj del servidor (`scripts/servidor/reloj.py`) lanza
+solo cada prepartido y cada resultado. Lo de abajo es para claude.ai.
+
 Se hace al final de cada publicación (refresco, post partido, actualización) y cuando las comprobaciones avisan de
 «Prepartidos».
 

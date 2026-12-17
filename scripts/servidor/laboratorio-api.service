@@ -1,0 +1,16 @@
+# Servicio que guarda lo que el usuario apunta en las páginas internas (cuotas, quinielas, boletos).
+# Se instala como root: cp scripts/servidor/laboratorio-api.service /etc/systemd/system/ && systemctl enable --now laboratorio-api
+[Unit]
+Description=El Laboratorio: almacén de las páginas internas
+After=network.target
+
+[Service]
+User=laboratorio
+WorkingDirectory=/home/laboratorio/laliga-predictor
+Environment=LAB_WEB=1
+ExecStart=/home/laboratorio/laliga-predictor/.venv/bin/python -m futbol web-api
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
