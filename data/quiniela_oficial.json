@@ -3807,8 +3807,8 @@
     "local": "Cádiz",
     "visitante": "Sporting Gijón",
     "goles": [
-     1,
-     1
+     2,
+     2
     ],
     "final": false
    },
@@ -3816,42 +3816,60 @@
     "n": 10,
     "local": "Granada",
     "visitante": "Athletic Club",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 11,
     "local": "Real Ávila CF",
     "visitante": "Real Madrid",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 12,
     "local": "Panathinaik",
     "visitante": "Brighton",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 13,
     "local": "Atalanta",
     "visitante": "Mjallby Aif",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 14,
     "local": "Gent",
     "visitante": "Brann",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    },
    {
     "n": 15,
     "local": "Ajax",
     "visitante": "Getafe",
-    "goles": null,
+    "goles": [
+     0,
+     0
+    ],
     "final": false
    }
   ]
