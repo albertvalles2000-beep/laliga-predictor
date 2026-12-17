@@ -1086,7 +1086,7 @@ def build() -> str:
             f"<p class='mast-s'>Cada partido de LaLiga, explicado antes de que empiece y contado cuando acaba.</p></div>"
             f"<div class='mast-n'>" + "".join(f"<div><b>{v}</b><span>{e(t)}</span></div>" for v, t in cifras) + "</div></section>")
     # cabecera a pantalla completa: lo primero que se ve es la marca, no un partido (9/12/2026); desde el 17/12, «Al Segundo Palo»
-    # en Chakra Petch con la jugada dibujada a tiza (boceto C)
+    # en Bebas Neue con la jugada dibujada a tiza (boceto C)
     ligas = "".join(f"<a class='pf-lg' href='{e(_url(k))}' target='_top'><i>{i:02d}</i><b>{e(n)}</b><span>{e(t)}</span></a>"
                     for i, (k, n, t) in enumerate((("1", "Primera", "LaLiga EA Sports"), ("2", "Segunda", "LaLiga Hypermotion"),
                                                    ("f", "Liga F", "Fútbol femenino"), ("q", "Quiniela", "Los quince de la semana")), 1) if _url(k))
@@ -1412,10 +1412,10 @@ PCSS = """
   padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; align-content: space-between; gap: 28px; }
 .pf-top, .pf-bot { display: grid; gap: 16px; justify-items: start; } .pf-bot { justify-items: stretch; }
 .pf-k { margin: 0; display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--display); letter-spacing: .16em; text-transform: uppercase; color: #e7ecf1; }
-.pf-t { margin: 0; display: flex; align-items: center; gap: .28em; font: 700 clamp(44px, 8.4vw, 128px)/.98 "Chakra Petch", "Roboto Condensed", sans-serif !important;
-  text-transform: none !important; letter-spacing: -.005em !important; color: #fff; }
-.pf-t > span { min-width: 0; text-wrap: balance; } .pf-t b { font-weight: 700; color: #f0b23e; }
-.pf-i { width: 1.3em; height: auto; flex: none; color: #e9eef3; overflow: visible; }
+.pf-t { margin: 0; display: flex; align-items: center; gap: .22em; font: 400 clamp(60px, 11.5vw, 176px)/.9 "Bebas Neue", "Anton", "Roboto Condensed", sans-serif !important;
+  text-transform: uppercase !important; letter-spacing: .01em !important; color: #fff; }
+.pf-t > span { min-width: 0; text-wrap: balance; } .pf-t b { font-weight: 400; color: #f0b23e; }
+.pf-i { width: 1.05em; height: auto; flex: none; color: #e9eef3; overflow: visible; }
 .pf-s { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.45; color: #e7ecf1; }
 .pf-cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid rgba(241,230,208,.3); }
 .pf-lg { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; padding: 16px 18px 16px 0; color: #fff; text-decoration: none;

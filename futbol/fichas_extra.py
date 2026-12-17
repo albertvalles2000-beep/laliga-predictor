@@ -1217,6 +1217,7 @@ def jugadores_extra(out: dict, db_path, season: str) -> None:
         if len(p):
             out[pid]["fx"]["t"] = [[round(float(r.x), 1), round(float(r.y), 1), cod.get(r.resultado, "f")]
                                    + ([_dato_gol(r)] if r.resultado == "gol" else []) for r in p.itertuples()]
+            out[pid]["fx"]["m"] = [t, n]   # equipo y nombre como en tiros/<temporada>.json: el mapa C con su comparador (17/12/2026)
         gl = g[g.resultado == "gol"].sort_values("minuto")
         if len(gl):
             out[pid]["fx"]["g"] = [[int(r.minuto) + 1 if r.minuto < 90 else 90, r.rival, r.cuerpo, r.situacion, r.zona,
@@ -2111,7 +2112,12 @@ JS = r"""<script>
     const fx = J && J.fx; if (!hero || !fx) return;
     let h = '';
     if (fx.g && fx.g.length) h += comoMarca(fx.g);
-    if (fx.t && fx.t.length >= 3) h += mapaTiros(fx.t);
+    if (fx.t && fx.t.length >= 3) {
+      h += mapaTiros(fx.t);
+      // 17/12/2026: en la ficha de jugador también se compara con otro jugador (el mapa C de Equipos); hasta que llegan los
+      // tiros de la liga se ve el mapa de siempre
+      if (fx.m && window.MtcMira) h = h.replace(/<div class="fe-mt">([\s\S]*)<\/div><\/section>$/, (_, d) => `<div class="mtc" data-t="${esc(fx.m[0])}" data-j="${esc(fx.m[1])}"><div class="fe-mt">${d}</div></div></section>`);
+    }
     if (fx.c && fx.c[1] > 0) h += `<section class="axc fe-cp"><header class="axc-h"><h3>Comparar con otro jugador</h3></header>
       <div class="fe-pk"><div class="fe-pk-a">${esc(J.n)}</div><span>VS</span><div class="fe-pk-b"><input type="search" placeholder="Busca un ${fx.k ? 'portero' : 'jugador'} de la liga" aria-label="Jugador con el que comparar" autocomplete="off"><div class="fe-sug" hidden></div></div></div>
       <div class="fe-chips"></div><div class="fe-vs-h"></div><div class="fe-vs"></div>
@@ -2119,6 +2125,7 @@ JS = r"""<script>
     if (!h) return;
     hero.insertAdjacentHTML('afterend', h);   // junto a «El jugador en 30 segundos», como en el boceto
     vigila(host);
+    if (window.MtcMira) window.MtcMira(host);
     if (fx.c) { try { comparador(id, J, host, (await cargar()).j); } catch (e) {} }
   }
   window.LabFx = {jugador, vigila};

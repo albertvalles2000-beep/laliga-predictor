@@ -1,4 +1,5 @@
-"""Mapa de tiros que se filtra y se compara (opción C de los bocetos, aprobada el 17/12/2026: «creo que la C»).
+"""Mapa de tiros que se filtra y se compara (opción C de los bocetos, aprobada el 17/12/2026: «creo que la C»). Va en
+Estadísticas, en la ficha de equipo y, desde el 17/12/2026 («en cada jugador también»), en la ficha de jugador.
 
 Dos modos en el mismo campo:
 - «Uno encima del otro»: dos jugadores (o dos equipos) a la vez, cada uno con su color, con sus cifras enfrentadas. Con
@@ -175,7 +176,8 @@ JS = r"""<script>
     const golesDe = t => { const c = {}; T.forEach(r => { if ((t < 0 || r[0] === t) && r[1] >= 0) { const k = r[0] + ':' + r[1]; c[k] = c[k] || [r[0], r[1], 0, 0]; c[k][2] += r[4] === 0; c[k][3]++; } });
       return Object.values(c).sort((a, b) => b[2] - a[2] || b[3] - a[3]); };
     let A, B;
-    if (yo >= 0) { A = {t: yo, j: -1}; B = {t: -2, j: -1}; }   // en la ficha: el equipo entero, sin comparar
+    const jj = caja.dataset.j ? J.indexOf(caja.dataset.j) : -1;   // el jugador de la ficha de jugador (17/12/2026)
+    if (yo >= 0) { A = {t: yo, j: jj}; B = {t: -2, j: -1}; }   // en la ficha: el equipo (o el jugador), sin comparar hasta que se elige otro
     else { const g = golesDe(-1), o = g.find(x => x[0] !== g[0][0]) || g[1]; A = {t: g[0][0], j: g[0][1]}; B = {t: o[0], j: o[1]}; }
     const S = {m: 'p', a: A, b: B, F: filtro()};
     const optsEq = (sel, sin) => (sin ? `<option value="-2"${sel === -2 ? ' selected' : ''}>Sin comparar</option>` : '') + EQ.map((t, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(t)}</option>`).join('');
@@ -285,6 +287,7 @@ JS = r"""<script>
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); arranca(x.target); } }), {rootMargin: '400px 0px'}) : null;
   const mira = r => r.querySelectorAll('.mtc').forEach(c => io ? io.observe(c) : arranca(c));
   mira(document);
+  window.MtcMira = mira;   // la ficha de jugador se monta al abrirla y llama aquí (17/12/2026)
   (window.__secIni = window.__secIni || []).push(sec => { if (sec) mira(sec); });   // fichas que se montan al abrirlas
 })();
 </script>"""

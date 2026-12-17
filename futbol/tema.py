@@ -20,10 +20,10 @@ import re
 # letra «Prensa» (13/12/2026, elegida entre Deportiva, Prensa y Contundente): Libre Franklin para todo lo que no es texto
 # largo y, para leer (previas, crónicas, «Cómo fue»), IBM Plex Sans desde el 14/12/2026 (antes Source Serif 4); titulares en Anton
 FUENTES = ("<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400"
-           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap'>")
+           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bebas+Neue&display=swap'>")
 
-# el nombre (17/12/2026): «Al Segundo Palo», en la letra Chakra Petch y con la jugada dibujada a tiza (boceto C, elegido
-# entre «El centro al segundo palo», «Escudo de club» y «Dibujado a tiza»): la portería vista desde arriba, la flecha ámbar
+# el nombre (17/12/2026): «Al Segundo Palo», en Bebas Neue (elegida entre doce letras; antes, Chakra Petch) y con la jugada
+# dibujada a tiza (boceto C, elegido entre «El centro al segundo palo», «Escudo de club» y «Dibujado a tiza»): la portería vista desde arriba, la flecha ámbar
 # que busca el palo de lejos, una X y un círculo. Sustituye a «El Laboratorio» en todo lo público.
 NOMBRE = "Al Segundo Palo"
 
@@ -258,8 +258,8 @@ a.pl:hover, a.pl:focus-visible, a.en-a:hover, a.en-a:focus-visible, .tm-meta a:h
 }
 
 :root { --titular: "Anton", "Roboto Condensed", "Arial Narrow", sans-serif; }
-/* el nombre en la barra (17/12/2026): «Al Segundo Palo» en Chakra Petch, «Palo» en ámbar y la jugada a tiza delante */
-.brand { font: 700 19px/1 "Chakra Petch", "Roboto Condensed", sans-serif !important; text-transform: none !important; letter-spacing: 0 !important; color: #fff !important; }
+/* el nombre en la barra (17/12/2026): «AL SEGUNDO PALO» en Bebas Neue, «Palo» en ámbar y la jugada a tiza delante */
+.brand { font: 400 25px/1 "Bebas Neue", "Anton", "Roboto Condensed", sans-serif !important; text-transform: uppercase !important; letter-spacing: .02em !important; color: #fff !important; }
 .brand span { color: #f0b23e !important; margin-left: 6px; } .brand-i { color: #e9eef3 !important; width: 30px !important; height: 23px !important; margin-right: 10px !important; }
 /* contraste: lo que el medidor encontró justo sobre claro (enlaces, etiquetas ámbar, cifras blancas sobre barras pálidas) */
 :root { --accent: #235a9f; }
@@ -293,7 +293,7 @@ a.tm-c:hover, a.ld:hover, a.ur:hover, .tb:hover { transform: translateY(-3px); b
 html.ab-min .appbar { transform: translateY(calc(-1 * var(--abt-h, 54px))); box-shadow: 0 10px 22px -16px rgba(8,18,30,.7); }
 .ab-mini { display: none !important; align-items: center; flex: none; margin-right: 18px; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.14);
   text-decoration: none; }
-.brand.ab-mini { font-size: 16px !important; } .ab-mini .brand-i { width: 24px !important; height: 18px !important; margin-right: 8px !important; }
+.brand.ab-mini { font-size: 21px !important; } .ab-mini .brand-i { width: 24px !important; height: 18px !important; margin-right: 8px !important; }
 html.ab-min .ab-mini { display: flex !important; animation: ab-mini .25s ease; }
 @keyframes ab-mini { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .appbar .lg-switch a, .appbar .lg-switch span { position: relative; font: 700 12.5px var(--display) !important; letter-spacing: .14em !important; color: #b3c1d0 !important;
