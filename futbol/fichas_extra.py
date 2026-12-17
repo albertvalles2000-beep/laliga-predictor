@@ -260,6 +260,9 @@ def equipo_tras_juego(team: str, season: str) -> list[tuple[str, str]]:
     for tit, fn in (("Cuándo marca y cuándo encaja", cuando_marca_html), ("Mapa de tiros", mapa_tiros_html)):
         try:
             h = fn(team, season)
+            if h and fn is mapa_tiros_html:   # 17/12/2026: el mapa C (filtros y comparar); hasta que llegan los tiros, el de siempre
+                from . import mapa_tiros as _mt
+                h = _mt.bloque_html(team, h)
         except Exception as ex:      # un bloque que falla no tumba la ficha
             print(f"[aviso] {tit} ({team}): {ex}")
             h = ""
@@ -781,6 +784,144 @@ def hs_racha_html(rs: list, img, nombre, lk=None) -> str:
         rows += (f"<div class='hs-rc' style='--i:{i}'>{cr}<div><b>{e(nombre(t))}</b><span>{e(fr)}</span>"
                  f"<div class='hs-rc-s' role='img' aria-label='Del más reciente al más antiguo: {', '.join(pal[k] for k in R)}'>{sq}</div></div></div>")
     return rows
+
+
+# La jornada en historias de la Portada, estilo B «Cartel con foto» (aprobado el 17/12/2026): la foto del estadio arriba con
+# la cifra o el marcador en grande y, debajo, en blanco, el gráfico y una frase. Sin la línea escalonada del marcador
+# («cutrísima»): la remontada va en una tira de 0' a 90' y la cadena de goles con el marcador tras cada uno.
+def colores_dia(home: str, away: str) -> tuple[str, str]:
+    """Los colores de los dos equipos sobre blanco: el de cada club si se ve (contraste 3 o más); si no, el azul del
+    local o el morado del visitante; si los dos se parecen, el visitante en gris."""
+    def todos(t):
+        k = crests.kit(t) or ("", "", "")
+        out = []
+        for c in (crests.color(t), k[0], k[1]):
+            if isinstance(c, str) and c.startswith("#") and len(c) == 7 and _contraste(c, "#ffffff") >= 3.0 and c.lower() not in out:
+                out.append(c.lower())
+        return out
+    rgb = lambda h: [int(h[i:i + 2], 16) for i in (1, 3, 5)]
+    near = lambda x, y: sum((p - q) ** 2 for p, q in zip(rgb(x), rgb(y))) ** .5 < 110
+    H, A = todos(home) or ["#2563b8"], todos(away) or ["#7c3aed"]
+    # si los dos primeros se parecen, se prueba otro color del visitante y luego otro del local; si no, el visitante en gris
+    for ch, ca in [(H[0], a) for a in A] + [(h, a) for h in H[1:] for a in A]:
+        if not near(ch, ca):
+            return ch, ca
+    return H[0], next((c for c in ("#6b7783", "#7c3aed", "#b7791f") if not near(H[0], c)), "#6b7783")
+
+
+def hjb_tira(goles: list, ch: str, ca: str, sep: float = 7) -> str:
+    """La tira de 0' a 90' con cada gol en su minuto: [{'x': minuto para colocarlo, 'lab': '15' o '90+1', 'side', 'tip'}].
+    Los del local arriba y los del visitante abajo; dos muy seguidos del mismo equipo no se pisan (el segundo sube)."""
+    ult, pts = {"home": [], "away": []}, []
+    for i, g in enumerate(goles):
+        x = 2 + min(max(g["x"], 0), 95) / 95 * 96
+        lv = 0
+        while any(abs(x - x0) < sep and l0 == lv for x0, l0 in ult[g["side"]]):
+            lv += 1
+        ult[g["side"]].append((x, lv))
+        pts.append((x, lv, g, i))
+    alto = {sd: 1 + max([lv for _, lv, g, _ in pts if g["side"] == sd], default=-1) for sd in ("home", "away")}
+    arriba = 24 * max(alto["home"], 1) + 4
+    H = arriba + 24 * max(alto["away"], 1) + 20
+    out = ""
+    for x, lv, g, i in pts:
+        c = ch if g["side"] == "home" else ca
+        top = arriba - 24 * (lv + 1) if g["side"] == "home" else arriba + 4 + 24 * lv
+        out += (f"<span class='hjb-tg' style='left:{x:.1f}%;top:{top}px;background:{c};color:{_tinta(c)};--i:{i}' title='{e(g.get('tip', ''))}'>"
+                f"{e(g['lab'])}</span>")
+    return (f"<div class='hjb-tl' style='height:{H}px' role='img' aria-label='Minuto de cada gol'>"
+            f"<i class='ax' style='top:{arriba}px'></i><i class='ht' style='top:{arriba - 6}px'></i>{out}"
+            f"<small style='left:0'>0'</small><small style='left:50%;transform:translateX(-50%)'>Descanso</small><small style='right:0'>90'</small></div>")
+
+
+def hjb_quien(goles: list, ch: str, ca: str, jl) -> str:
+    """Quién marcó, con sus minutos, en el color de su equipo: [{'side', 'j', 'pid', 'lab', 'pen', 'og'}]."""
+    por: dict = {}
+    for g in goles:
+        k = (g["side"], "En propia puerta" if g.get("og") else g["j"])
+        por.setdefault(k, {"pid": g.get("pid", ""), "m": []})["m"].append(f"{g['lab']}'" + (" (p.)" if g.get("pen") else ""))
+    return "<div class='hjb-who'>" + "".join(
+        f"<span style='--c:{ch if sd == 'home' else ca}'><b>{e(n) if n == 'En propia puerta' else jl(n, v['pid'])}</b> {' '.join(v['m'])}</span>"
+        for (sd, n), v in por.items()) + "</div>"
+
+
+def hjb_cadena(goles: list, ch: str, ca: str, jl, clave: tuple | None = None) -> str:
+    """La cadena de goles: una fila por gol, el goleador del local a la izquierda y el del visitante a la derecha, y en
+    medio el marcador tras ese gol en una etiqueta del color de quien marcó. `clave` (local, visitante) resalta el
+    marcador desde el que empezó la remontada."""
+    gh = ga = 0
+    out = ""
+    for i, g in enumerate(goles):
+        if g["side"] == "home":
+            gh += 1
+        else:
+            ga += 1
+        c = ch if g["side"] == "home" else ca
+        quien = ("En propia puerta" if g.get("og") else jl(g["j"], g.get("pid", ""))) + (" <small>(p.)</small>" if g.get("pen") else "")
+        celda = f"<span class='n'><em>{e(g['lab'])}'</em> {quien}</span>"
+        k = " k" if clave and (gh, ga) == tuple(clave) else ""
+        fin = " fin" if i == len(goles) - 1 else ""
+        out += (f"<div class='hjb-cd-r{k}{fin}' style='--i:{i}'>{celda if g['side'] == 'home' else '<span></span>'}"
+                f"<b style='background:{c};color:{_tinta(c)}'>{gh}-{ga}</b>{celda if g['side'] == 'away' else '<span></span>'}</div>")
+    return f"<div class='hjb-cd{' apr' if len(goles) > 7 else ''}'>{out}</div>"
+
+
+def hjb_barras(filas: list, ch: str, ca: str) -> str:
+    """Barras partidas (local | visitante) con la cifra a cada lado: [(etiqueta, local, visitante, decimales)]."""
+    out = ""
+    for i, (lab, a, b, d) in enumerate(filas):
+        t = (a + b) or 1
+        out += (f"<div class='hjb-hb' style='--i:{i}'><em>{_cifra(a, d)}</em><span class='b'><i style='width:{100 * a / t:.0f}%;background:{ch}'></i>"
+                f"<i style='width:{100 * b / t:.0f}%;background:{ca}'></i></span><em>{_cifra(b, d)}</em><small>{e(lab)}</small></div>")
+    return f"<div class='hjb-hbs'>{out}</div>" if out else ""
+
+
+def hjb_ventaja(vals: list, nombre: str) -> str:
+    """La ventaja del líder sobre el segundo al acabar cada jornada, en columnas: hacia arriba si iba por delante y hacia
+    abajo si iba por detrás; la última, la de ahora, en ámbar."""
+    n = len(vals)
+    if not n:
+        return ""
+    mx = max([abs(v) for v in vals] + [3])
+    neg = any(v < 0 for v in vals)
+    W, H = 280, 112
+    y0 = 18 + (H - 34) * (mx / (mx + (mx if neg else 0)) if neg else 1)
+    esc = (y0 - 18) / mx
+    bw = (W - 24) / n
+    out = ""
+    for i, v in enumerate(vals):
+        x = 12 + i * bw + bw * .14
+        h = max(abs(v) * esc, 1.5 if v == 0 else 0)
+        y = y0 - h if v >= 0 else y0
+        cls = "u" if i == n - 1 else ("p" if v > 0 else ("n" if v < 0 else "z"))
+        out += (f"<rect class='{cls}' x='{x:.1f}' y='{y:.1f}' width='{bw * .72:.1f}' height='{h:.1f}' style='--i:{i}'>"
+                f"<title>Jornada {i + 1}: {'+' if v > 0 else ''}{v}</title></rect>")
+    ult = vals[-1]
+    xl = 12 + (n - 1) * bw + bw * .5
+    yl = (y0 - abs(ult) * esc - 5) if ult >= 0 else (y0 + abs(ult) * esc + 14)
+    return (f"<svg class='hjb-vt' viewBox='0 0 {W} {H}' role='img' aria-label='Ventaja {e(nombre)} jornada a jornada'>"
+            f"<text x='12' y='10' class='t'>{e(nombre.upper())} POR DELANTE</text>"
+            f"<line x1='10' x2='{W - 10}' y1='{y0:.1f}' y2='{y0:.1f}' class='ax'/>{out}"
+            f"<text x='{xl:.1f}' y='{yl:.1f}' text-anchor='middle' class='v'>{'+' if ult > 0 else ''}{ult}</text>"
+            f"<text x='12' y='{H - 1}' class='t'>J1</text><text x='{W - 12}' y='{H - 1}' text-anchor='end' class='t'>J{n}</text></svg>")
+
+
+def hjb_slope(mov: list, img, nombre) -> str:
+    """Quién sube y quién baja: [(equipo, antes, después)]. A la izquierda los puestos de antes, a la derecha los de
+    después con el escudo, y una raya de cada equipo de un lado a otro (verde si sube, roja si baja)."""
+    ant = sorted(mov, key=lambda z: z[1])
+    des = sorted(mov, key=lambda z: z[2])
+    rh, top = 26, 22
+    H = top + rh * len(mov)
+    ya = {t: top + rh * i + rh / 2 for i, (t, _, _) in enumerate(ant)}
+    yd = {t: top + rh * i + rh / 2 for i, (t, _, _) in enumerate(des)}
+    lines = "".join(f"<line class='{'up' if b < a else 'dn'}' x1='0' x2='100' y1='{ya[t]:.0f}' y2='{yd[t]:.0f}' style='--i:{i}' vector-effect='non-scaling-stroke'/>"
+                    for i, (t, a, b) in enumerate(mov))
+    izq = "".join(f"<span class='l' style='top:{ya[t]:.0f}px'>{a}.º</span>" for t, a, _ in ant)
+    der = "".join(f"<span class='r' style='top:{yd[t]:.0f}px;--i:{i}'><em>{b}.º</em>{img(t, 18)}<b>{e(nombre(t))}</b>"
+                  f"<i class='{'up' if b < a else 'dn'}'>{'▲' if b < a else '▼'}{abs(a - b)}</i></span>" for i, (t, a, b) in enumerate(des))
+    return (f"<div class='hjb-sl' style='height:{H}px'><span class='hd' style='left:0'>Antes</span><span class='hd' style='left:40%'>Después</span>"
+            f"<svg viewBox='0 0 100 {H}' preserveAspectRatio='none' aria-hidden='true'>{lines}</svg>{izq}{der}</div>")
 
 
 def _forma(team: str, before, m: pd.DataFrame, n: int = 5) -> list[dict]:
@@ -1487,6 +1628,148 @@ button.hs-go:hover, a.hs-go:hover { background: #ffc85a; transform: translateY(-
 .hs-rc-s { display: flex; gap: 4px; } .hs-rc-s i { width: 22px; height: 14px; } .hs-rc-s i.G { background: #2e7d4f; } .hs-rc-s i.E { background: #5d6975; } .hs-rc-s i.P { background: #b3362b; }
 .hs-rc-s i.ult { box-shadow: inset 0 0 0 2px #f0b23e; }
 @media (max-width: 560px) { .fe-st-s h3 { font-size: 28px; } .hs-cv b { font-size: 21px; } }
+/* la jornada en historias, estilo B «Cartel con foto» (17/12/2026): foto arriba, gráfico y frase en blanco debajo */
+.fe-st-s.hjb { padding: 0; background: #fff; color: #14202b; }
+.fe-st-ph:has(> .hjb) > .fe-st-bar { z-index: 4; } .fe-st-ph:has(> .hjb) > .fe-st-bar i { background: rgba(255,255,255,.4); }
+.hjb-ph { position: relative; flex: none; height: 42%; min-height: 236px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden;
+  padding: calc(54px + env(safe-area-inset-top, 0px)) 20px 16px; color: #fff; background-color: #12263a; background-repeat: no-repeat;
+  background-size: var(--bs, cover); background-position: var(--bp, center); }
+.hjb-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,24,38,.62) 0%, rgba(11,24,38,.5) 34%, rgba(11,24,38,.95) 100%); }
+.hjb-ph > * { position: relative; z-index: 1; }
+.hjb-ph.hjb-np { background: radial-gradient(120% 140% at 90% 0, #1d4468, #12263a 60%, #0c1a29); } .hjb-ph.hjb-np::after { display: none; }
+.hjb-ph.hjb-cl { background: linear-gradient(150deg, var(--cc) 0%, #12263a 78%); } .hjb-ph.hjb-cl::after { background: linear-gradient(180deg, rgba(11,24,38,.25), rgba(11,24,38,.85)); }
+.hjb-ph .hjb-big { position: absolute; z-index: 0; right: 4px; top: 22px; font: 400 170px/1 var(--titular, var(--display)); color: rgba(240,178,62,.16); pointer-events: none; }
+.fe-st-s.hjb h5 { display: flex; align-items: center; gap: 7px; margin: 0; color: #f0b23e; font: 700 11px var(--display); letter-spacing: .16em; }
+.fe-st-s.hjb h5::before { content: ""; width: 6px; height: 12px; background: #f0b23e; transform: skewX(-16deg); }
+.fe-st-s.hjb h3 { margin: 4px 0 0; font-size: 30px; line-height: 1.02; color: #fff; overflow-wrap: anywhere; }
+.hjb-top { margin-top: 10px; }
+.hjb-bd { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 14px 18px 16px; border-top: 4px solid #f0b23e; overflow: hidden; }
+.fe-st-s.hjb p.hjb-cap { margin: 6px 0 0; padding: 2px 0 2px 10px; border-left: 4px solid #f0b23e; font: 600 14.5px/1.42 var(--lectura, "IBM Plex Sans", sans-serif);
+  color: #12263a; text-align: justify; hyphens: auto; }
+.hjb a.fe-st-a { color: inherit; } .hjb a.fe-st-a:hover { background: rgba(18,38,58,.08); box-shadow: 0 0 0 3px rgba(18,38,58,.08); }
+.hjb-cap a.fe-st-a { hyphens: manual; font-weight: 700; text-decoration: underline; text-decoration-color: #f0b23e; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hjb-ph a.fe-st-a:hover { background: rgba(255,255,255,.14); box-shadow: 0 0 0 3px rgba(255,255,255,.14); }
+.hjb-k { font: 700 10.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: #5a6673; }
+/* cifras grandes y marcador, sobre la foto */
+.hjb-b3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hjb-b3 span { display: grid; align-content: start; padding: 6px 8px; background: rgba(255,255,255,.13); font: 600 10px/1.2 var(--display); letter-spacing: .08em;
+  text-transform: uppercase; color: #dde6ee; overflow-wrap: anywhere; }
+.hjb-b3 b { font: 400 30px/1.05 var(--titular, var(--display)); color: #fff; letter-spacing: 0; }
+.hjb-sc { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; text-align: center; }
+.hjb-sc > div { display: grid; justify-items: center; gap: 4px; min-width: 0; }
+.hjb-sc > div > b { font: 600 12.5px var(--display); text-transform: uppercase; letter-spacing: .04em; color: #fff; overflow-wrap: anywhere; }
+.hjb-sc em { font: 400 54px/1 var(--titular, var(--display)); font-style: normal; color: #fff; white-space: nowrap; }
+.hjb-sc em i { color: #f0b23e; font-style: normal; margin: 0 4px; }
+.hjb-nx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; background: rgba(18,38,58,.82);
+  border-bottom: 3px solid #f0b23e; color: #fff; text-decoration: none; }
+.hjb-nx b { display: block; font: 400 18px/1.05 var(--titular, var(--display)); text-transform: uppercase; } .hjb-nx small { display: block; margin-top: 3px; font: 500 12px/1.3 var(--display); color: #d3dde7; }
+a.hjb-nx { position: relative; z-index: 4; transition: background-color .15s; } a.hjb-nx:hover { background: rgba(27,53,80,.95); }
+/* los diez marcadores */
+.hjb-ten { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.hjb-ten > div { display: grid; grid-template-columns: 22px minmax(0, 1fr) 22px; align-items: center; gap: 4px; padding: 4px 6px; background: #f1f4f8;
+  border-left: 4px solid #6b7783; font: 400 19px/1.1 var(--titular, var(--display)); text-align: center; color: #12263a; }
+.hjb-ten > div.L { border-left-color: #2563b8; } .hjb-ten > div.V { border-left-color: #7c3aed; }
+.hjb-lg { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 11px var(--display); letter-spacing: .03em; color: #4d5864; }
+.hjb-lg i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+/* la tira de los goles, quién marcó y la cadena del marcador */
+.hjb-tl { position: relative; margin: 0 4px; }
+.hjb-tl .ax { position: absolute; left: 0; right: 0; height: 2px; background: #9aa9b8; }
+.hjb-tl .ht { position: absolute; left: 50%; width: 2px; height: 14px; background: #9aa9b8; }
+.hjb-tg { position: absolute; transform: translateX(-50%); min-width: 22px; height: 20px; padding: 0 4px; display: grid; place-items: center;
+  font: 700 10px/1 var(--display); box-shadow: 0 0 0 2px #fff; }
+.hjb-tl small { position: absolute; bottom: 0; font: 600 10px var(--display); color: #5a6673; }
+.hjb-who { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 400 14px/1.25 var(--titular, var(--display)); color: #12263a; }
+.hjb-who span { white-space: nowrap; } .hjb-who b { font: 700 12.5px var(--display); color: var(--c); }
+.hjb-cd { display: grid; gap: 4px; }
+.hjb-cd-r { display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); align-items: center; gap: 8px; font: 600 12.5px/1.2 var(--display); color: #14202b; }
+.hjb-cd-r > b { display: grid; place-items: center; height: 24px; font: 400 16px/1 var(--titular, var(--display)); }
+.hjb-cd-r.k > b, .hjb-cd-r.fin > b { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #f0b23e; }
+.hjb-cd-r .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hjb-cd-r > span:first-child { text-align: right; }
+.hjb-cd-r em { font: 400 14px var(--titular, var(--display)); font-style: normal; color: #5a6673; }
+.hjb-cd-r small { font: 600 10.5px var(--display); color: #5a6673; }
+.hjb-cd.apr { gap: 2px; } .hjb-cd.apr .hjb-cd-r > b { height: 20px; font-size: 14px; }
+/* barras partidas */
+.hjb-hbs { display: grid; gap: 7px; }
+.hjb-hb { display: grid; grid-template-columns: 38px minmax(0, 1fr) 38px; grid-template-areas: "a b c" "l l l"; align-items: center; gap: 1px 6px; }
+.hjb-hb em { font: 400 16px var(--titular, var(--display)); font-style: normal; color: #12263a; } .hjb-hb em:last-of-type { text-align: right; }
+.hjb-hb .b { display: flex; gap: 2px; height: 9px; background: #e3e8ee; } .hjb-hb .b i { display: block; height: 100%; }
+.hjb-hb small { grid-area: l; text-align: center; font: 700 9.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #5a6673; }
+/* la tabla de abajo */
+.hjb-mt { display: grid; gap: 3px; }
+.hjb-mt .r { display: grid; grid-template-columns: 24px 20px minmax(0, 1fr) 30px 26px; gap: 6px; align-items: center; padding: 4px 8px; background: #f1f4f8;
+  font: 600 13px var(--display); color: #14202b; }
+.hjb-mt .r .p { font: 400 15px var(--titular, var(--display)); color: #5a6673; } .hjb-mt .r em { font: 400 16px var(--titular, var(--display)); font-style: normal; text-align: right; }
+.hjb-mt .r.on { background: #fdf0d3; } .hjb-mt .r.dz { box-shadow: inset 3px 0 0 #c0392b; }
+.hjb-mt .r > span:last-child { text-align: right; }
+.hjb-mt .cut { height: 0; border-top: 2px dashed #c0392b; margin: 3px 0; position: relative; }
+.hjb-mt .cut span { position: absolute; right: 0; top: -9px; background: #c0392b; color: #fff; font: 700 9px var(--display); letter-spacing: .1em; padding: 1px 6px; text-transform: uppercase; }
+.hjb .up { color: #2e7d4f; font: 700 11px var(--display); } .hjb .dn { color: #c0392b; font: 700 11px var(--display); } .hjb .eq { color: #5a6673; font: 700 11px var(--display); }
+/* arriba: los dos resultados, la ventaja jornada a jornada y las rachas */
+.hjb-rs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hjb-rs > div { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 4px; background: #f1f4f8; font: 400 18px var(--titular, var(--display)); color: #12263a; }
+.hjb-vt { display: block; width: 100%; height: auto; overflow: visible; }
+.hjb-vt .ax { stroke: #9aa9b8; stroke-width: .8; } .hjb-vt .t { font: 600 8.5px var(--display); fill: #5a6673; letter-spacing: .04em; }
+.hjb-vt .v { font: 400 15px var(--titular, var(--display)); fill: #12263a; }
+.hjb-vt rect.p { fill: #12263a; } .hjb-vt rect.n { fill: #9aa6b2; } .hjb-vt rect.z { fill: #c7d0d9; } .hjb-vt rect.u { fill: #f0b23e; stroke: #12263a; stroke-width: 1; }
+.hjb-fm { display: grid; gap: 5px; }
+.hjb-fm > div { display: flex; align-items: center; gap: 8px; font: 600 12.5px var(--display); color: #14202b; } .hjb-fm > div > span { flex: 1; min-width: 0; }
+.hjb-q { display: inline-flex; gap: 3px; } .hjb-q i { width: 11px; height: 11px; display: block; }
+.hjb-q i.G { background: #2e7d4f; } .hjb-q i.E { background: #9aa6b2; } .hjb-q i.P { background: #c0392b; } .hjb-q i.ult { outline: 2px solid #12263a; outline-offset: 1px; }
+/* goles por cuarto de hora */
+.hjb-hist { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; align-items: end; height: 150px; }
+.hjb-hist > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; height: 100%; min-width: 0; }
+.hjb-hist i { width: 100%; background: #12263a; display: block; transform-origin: bottom; } .hjb-hist .mx i { background: #f0b23e; box-shadow: inset 0 0 0 1px #12263a; }
+.hjb-hist b { font: 400 17px var(--titular, var(--display)); color: #12263a; } .hjb-hist small { font: 600 9.5px var(--display); color: #5a6673; white-space: nowrap; }
+.hjb-late { display: grid; gap: 4px; }
+.hjb-late > div { display: flex; gap: 8px; align-items: center; font: 600 12.5px var(--display); color: #14202b; }
+.hjb-late > div > em { width: 44px; font: 400 15px var(--titular, var(--display)); font-style: normal; color: #12263a; }
+/* goleadores */
+.hjb-pk { display: grid; gap: 7px; }
+.hjb-pk .r { display: grid; grid-template-columns: 20px minmax(0, 1fr) 30px; gap: 8px; align-items: center; font: 600 12.5px var(--display); color: #14202b; }
+.hjb-pk .n { display: grid; gap: 3px; min-width: 0; } .hjb-pk .n > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hjb-pk .n > span small { margin-left: 4px; color: #2e7d4f; font: 700 10.5px var(--display); }
+.hjb-pk .n > i { height: 8px; background: #12263a; display: block; position: relative; transform-origin: left; }
+.hjb-pk .n > i u { position: absolute; right: 0; top: 0; bottom: 0; background: #f0b23e; }
+.hjb-pk em { font: 400 21px var(--titular, var(--display)); font-style: normal; text-align: right; color: #12263a; }
+/* quién sube y quién baja */
+.hjb-sl { position: relative; }
+.hjb-sl svg { position: absolute; top: 0; left: 12%; width: 25%; height: 100%; overflow: visible; }
+.hjb-sl line { stroke-width: 2.2; } .hjb-sl line.up { stroke: #2e7d4f; } .hjb-sl line.dn { stroke: #c0392b; }
+.hjb-sl .hd { position: absolute; top: 0; font: 700 9.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: #5a6673; }
+.hjb-sl .l, .hjb-sl .r { position: absolute; transform: translateY(-50%); font: 600 12.5px var(--display); color: #14202b; }
+.hjb-sl .l { left: 0; width: 10%; text-align: right; color: #5a6673; }
+.hjb-sl .r { left: 40%; right: 0; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.hjb-sl .r em { width: 28px; font-style: normal; color: #5a6673; } .hjb-sl .r b { font: 600 12.5px var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.hjb-sl .r i { font-style: normal; flex: none; } .hjb-sl .r i.up { color: #2e7d4f; } .hjb-sl .r i.dn { color: #c0392b; }
+/* rachas */
+.hjb-rr { display: grid; gap: 6px; }
+.hjb-rr .r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px; background: #f1f4f8; }
+.hjb-rr .r b { display: block; font: 700 13.5px var(--display); color: #14202b; } .hjb-rr .r small { display: block; margin: 1px 0 4px; font: 600 11.5px var(--display); color: #4d5864; }
+.hjb-rr .r em { font: 400 26px/1 var(--titular, var(--display)); font-style: normal; color: #12263a; }
+.fe-st-s.hjb a.hs-go { margin-top: 2px; }
+@media (max-width: 560px) { .hjb-ph { background-size: var(--bsm, cover); background-position: var(--bpm, center); }
+  .hjb-bd { padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)); } .fe-st-s.hjb h3 { font-size: 27px; } .hjb-sc em { font-size: 48px; } }
+@media (max-height: 700px) { .hjb-ph { min-height: 210px; } .fe-st-s.hjb h3 { font-size: 25px; } }
+/* movimiento: entra al abrir la pantalla (con transiciones, sin fijar estados que pisen el ratón) */
+.fe-st-s.hjb :is(.hjb-ten > div, .hjb-cd-r, .hjb-mt .r, .hjb-rr .r, .hjb-late > div, .hjb-sl .r, .hjb-pk .r, .hjb-hb, .hjb-who span, .hjb-rs > div) { opacity: 0; transform: translateY(6px); }
+.fe-st-s.hjb .hjb-tg { opacity: 0; transform: translateX(-50%) scale(.5); }
+.fe-st-s.hjb.on :is(.hjb-ten > div, .hjb-cd-r, .hjb-mt .r, .hjb-rr .r, .hjb-late > div, .hjb-sl .r, .hjb-pk .r, .hjb-hb, .hjb-who span, .hjb-rs > div) { opacity: 1; transform: none;
+  transition: opacity .4s ease calc(.2s + var(--i, 0) * 70ms), transform .45s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i, 0) * 70ms); }
+.fe-st-s.hjb.on .hjb-cd .hjb-cd-r { transition-delay: calc(.35s + var(--i, 0) * 260ms); }
+.fe-st-s.hjb.on .hjb-tg { opacity: 1; transform: translateX(-50%); transition: opacity .3s ease calc(.3s + var(--i, 0) * 120ms), transform .4s cubic-bezier(.2,.8,.2,1.4) calc(.3s + var(--i, 0) * 120ms); }
+.fe-st-s.hjb .hjb-hist i { transform: scaleY(0); } .fe-st-s.hjb.on .hjb-hist i { transform: none; transition: transform .7s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i, 0) * 80ms); }
+.fe-st-s.hjb :is(.hjb-pk .n > i, .hjb-hb .b i) { transform: scaleX(0); transform-origin: left; } .fe-st-s.hjb .hjb-hb .b i + i { transform-origin: right; }
+.fe-st-s.hjb.on :is(.hjb-pk .n > i, .hjb-hb .b i) { transform: none; transition: transform .7s cubic-bezier(.2,.8,.2,1) calc(.3s + var(--i, 0) * 80ms); }
+.fe-st-s.hjb .hjb-vt rect { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; } .fe-st-s.hjb .hjb-vt rect.n { transform-origin: top; }
+.fe-st-s.hjb.on .hjb-vt rect { transform: none; transition: transform .5s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i, 0) * 45ms); }
+.fe-st-s.hjb .hjb-sl line { opacity: 0; } .fe-st-s.hjb.on .hjb-sl line { opacity: 1; transition: opacity .6s ease calc(.25s + var(--i, 0) * 90ms); }
+.fe-st-s.hjb .hjb-big { opacity: 0; transform: translateX(30px); } .fe-st-s.hjb.on .hjb-big { opacity: 1; transform: none; transition: opacity .8s ease .1s, transform .9s cubic-bezier(.2,.8,.2,1) .1s; }
+@media (prefers-reduced-motion: reduce) {
+  .fe-st-s.hjb :is(.hjb-ten > div, .hjb-cd-r, .hjb-mt .r, .hjb-rr .r, .hjb-late > div, .hjb-sl .r, .hjb-pk .r, .hjb-hb, .hjb-who span, .hjb-rs > div, .hjb-big, .hjb-sl line) { opacity: 1; transform: none; }
+  .fe-st-s.hjb .hjb-tg { opacity: 1; transform: translateX(-50%); }
+  .fe-st-s.hjb :is(.hjb-hist i, .hjb-pk .n > i, .hjb-hb .b i, .hjb-vt rect) { transform: none; }
+}
 /* 32 · cómo marca (plegado) */
 details.fe-cmj > summary { list-style: none; cursor: pointer; border-bottom: 0; padding-bottom: 0; }
 details.fe-cmj > summary::-webkit-details-marker { display: none; }

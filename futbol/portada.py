@@ -312,8 +312,8 @@ def build() -> str:
                 usadas.append(z)
             dg = r.get("dg")
             dg_t = "" if dg is None else (f"+{dg}" if dg > 0 else str(dg))
-            # cada equipo lleva a su ficha (Primera y Segunda); en Liga F, al panel
-            href = _url(lg, crests.tslug(r["team"])) if lg in ("1", "2") else _url(lg)
+            # cada equipo lleva a su ficha (Liga F también la tiene desde el 17/12/2026)
+            href = _url(lg, crests.tslug(r["team"])) if lg in ("1", "2", "f") else _url(lg)
             cols[i > mitad] += (
                 f"<li{f' class={chr(39)}z-{z}{chr(39)} style={chr(39)}--zc:{ZC[z][0]}{chr(39)} title={chr(39)}{ZC[z][1]}{chr(39)}' if z else ''}>"
                 f"<a href='{e(href)}' target='_top'><span class='n'>{i}</span>{crests.img(r['team'], 24) if lg != 'f' else img(r['team'], 24, lg)}"
@@ -468,19 +468,22 @@ def build() -> str:
         f"<div class='cdw' data-lg='{lg}' style='--c:{LG[lg][1]}'>{''.join(cd_item(x) for x in xs)}</div>"
         for lg in ("1", "2", "f") for xs in [[x for x in (up_lg.get(lg) or []) if x["ko"].hour or x["ko"].minute]] if xs)
 
-    # ---------- la jornada en historias (aprobada el 11/12/2026; con gráficos, boceto B del 13/12/2026): resumen con el
-    # reparto de resultados, una pantalla por línea del resumen (marcador, minuto de cada gol, goleadores y cifras), la tabla
-    # que se mueve y las rachas ----------
+    # ---------- la jornada en historias (aprobada el 11/12/2026; estilo B «Cartel con foto», aprobado el 17/12/2026): la foto
+    # del estadio arriba con la cifra o el marcador en grande y, debajo, en blanco, el gráfico y una frase; las pantallas sin
+    # partido, en azul marino. Resumen con los marcadores, la goleada, la remontada (tira de 0' a 90' y cadena de goles con el
+    # marcador tras cada uno: nada de líneas escalonadas, «cutrísimas»), abajo, arriba, los goles por cuarto de hora, los
+    # goleadores, la tabla que se mueve y las rachas con el partido que viene. Lo que no pasó en la jornada no sale.
     def historias(lg, P, J, equipos):
         import sqlite3
+        from collections import Counter
         from . import fichas_extra as FX
         from . import jornada_resumen as JR
         from . import nombres as N
         md = int(J["jornada"])
-        tem = str(J.get("temporada") or "")
         dbp = config.ROOT / "data" / ("segunda/futbol.db" if lg == "2" else "futbol.db")
         with sqlite3.connect(dbp) as con:
-            m = pd.read_sql("SELECT match_id, season, matchday, date, home, away, fthg, ftag, played, hs, as_, hst, ast, hposs FROM matches", con)
+            m = pd.read_sql("SELECT match_id, season, matchday, date, home, away, fthg, ftag, played, hs, as_, hst, ast, hxg, axg FROM matches", con)
+            tem = str(J.get("temporada") or m[m.played == 1].season.max())
             try:
                 sh = pd.read_sql("SELECT match_id, jugador, minuto, parte, side, situacion FROM pbp_shots WHERE resultado = 'gol' AND match_id LIKE ?", con,
                                  params=(f"{tem}%",))
@@ -494,83 +497,459 @@ def build() -> str:
                 ps = None
         m["date"], m["played"] = pd.to_datetime(m.date), m.played.fillna(0).astype(bool)
         antes, despues = JR.tabla_jornada(m, md)
-        lider = next((t for t, v in despues.items() if v[0] == 1), "")
-        jug = m[(m.season == (tem or m.season.max())) & (m.matchday == md) & m.played]
-        pid_de = lambda mid, t, n: next((str(int(float(x))) for x in ps[(ps.match_id == mid) & (ps.team == t) & (ps.player == n)].player_id if x == x), "") if ps is not None else ""
-        jl_ = lambda n, pid: (f"<a class='fe-st-a' href='{e(_url(lg, 'j/' + pid))}' target='_top'>{e(n)}</a>" if pid else e(n))
+        cur = m[(m.season == tem) & m.played]
+        jug = cur[cur.matchday == md].sort_values("date")
+        if jug.empty or not despues:
+            return ""
+        fin = jug.date.max()
+        hasta = cur[(cur.date <= fin) | cur.match_id.isin(jug.match_id)]
+        por_pos = {v[0]: t for t, v in despues.items()}
+        lider, lider0 = por_pos.get(1, ""), next((t for t, v in antes.items() if v[0] == 1), "")
+
+        NUMS = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce", "trece", "catorce", "quince"]
+        num = lambda n: NUMS[n] if 0 <= n < len(NUMS) else str(n)
+        Num = lambda n: num(n)[:1].upper() + num(n)[1:]
+        ORD = ["", "primera", "segunda", "tercera", "cuarta", "quinta", "sexta", "séptima", "octava", "novena", "décima"]
+        pts_ = lambda n: "un punto" if n == 1 else f"{num(n)} puntos"
+        lista = lambda xs: xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
+        cap1 = lambda s: s[:1].upper() + s[1:]
+        El = lambda t: e(N.el(t, True))
+        el = lambda t: e(N.el(t))
+        corto = lambda t: e(N.corto(t))
+
+        def pid_de(mid, t, n):
+            if ps is None:
+                return ""
+            return next((str(int(float(x))) for x in ps[(ps.match_id == mid) & (ps.team == t) & (ps.player == n)].player_id if x == x), "")
+        from .report import _acentos
+        jl = lambda n, pid: (f"<a class='fe-st-a' href='{e(_url(lg, 'j/' + pid))}' target='_top'>{e(_acentos(n, pid))}</a>" if pid else e(n))
+        lk = lambda tm, s: f"<a class='fe-st-a' href='{e(_url(lg, crests.tslug(tm)))}' target='_top' aria-label='{e(N.corto(tm))}'>{crests.img(tm, s)}</a>"
+
+        def partido(t):
+            r = jug[(jug.home == t) | (jug.away == t)]
+            return r.iloc[0] if len(r) else None
+
+        def res(t):
+            """«ganó 2-0 a la Real Sociedad», «perdió 2-0 ante el Getafe», «empató 1-1 con el Celta»."""
+            x = partido(t)
+            if x is None:
+                return "no jugó"
+            casa = x.home == t
+            gf, ga = (int(x.fthg), int(x.ftag)) if casa else (int(x.ftag), int(x.fthg))
+            riv = x.away if casa else x.home
+            if gf > ga:
+                return f"{'goleó' if gf - ga >= 3 else 'ganó'} {gf}-{ga} {e(N.al(riv))}"
+            if gf < ga:
+                return f"perdió {ga}-{gf} ante {el(riv)}"
+            return f"empató {gf}-{ga} con {el(riv)}"
+
+        def victorias_seguidas(t):
+            g = hasta[(hasta.home == t) | (hasta.away == t)].sort_values("date", ascending=False)
+            n = 0
+            for x in g.itertuples():
+                gf, ga = (x.fthg, x.ftag) if x.home == t else (x.ftag, x.fthg)
+                if gf <= ga:
+                    break
+                n += 1
+            return n
+
+        def goles(x):
+            """Los goles del partido en orden, con minuto, equipo y quién; None si la narración no cuadra con el marcador."""
+            if sh is None or og is None:
+                return None
+            G = []
+            for z in sh[sh.match_id == x.match_id].itertuples():
+                v = float(z.minuto)
+                pa = int(z.parte) if z.parte == z.parte and z.parte else (1 if v < 45 else 2)
+                mi = int(v) + 1
+                lab = (str(mi) if mi <= 45 else f"45+{mi - 45}") if pa == 1 else (str(mi) if mi <= 90 else f"90+{mi - 90}")
+                t = x.home if z.side == "home" else x.away
+                G.append({"k": (pa, v), "x": min(mi, 45) if pa == 1 else mi, "lab": lab, "side": z.side, "j": z.jugador,
+                          "pid": pid_de(x.match_id, t, z.jugador), "pen": z.situacion == "penalti", "og": False})
+            for z in og[og.match_id == x.match_id].itertuples():
+                v = float(z.minuto)
+                mi = int(v) + 1
+                G.append({"k": (1 if v < 45 else 2, v), "x": mi, "lab": str(mi) if mi <= 90 else f"90+{mi - 90}", "side": z.side,
+                          "j": "En propia puerta", "pid": "", "pen": False, "og": True})
+            if (sum(g["side"] == "home" for g in G), sum(g["side"] == "away" for g in G)) != (int(x.fthg), int(x.ftag)):
+                return None
+            G.sort(key=lambda g: g["k"])
+            for g in G:
+                g["tip"] = f"{g['lab']}' · {g['j']}" + (" (penalti)" if g["pen"] else "")
+            return G
+
+        def marcador(x):
+            return (f"<div class='hjb-sc'><div>{lk(x.home, 50)}<b>{corto(x.home)}</b></div><em>{int(x.fthg)}<i>-</i>{int(x.ftag)}</em>"
+                    f"<div>{lk(x.away, 50)}<b>{corto(x.away)}</b></div></div>")
+
+        def b3(*cs):
+            return "<div class='hjb-b3'>" + "".join(f"<span><b>{a}</b>{b}</span>" for a, b in cs) + "</div>"
+
+        def cifras(x, ch, ca):
+            filas = []
+            for lab_, c1, c2, d in (("Tiros", "hs", "as_", 0), ("A puerta", "hst", "ast", 0), ("Goles esperados", "hxg", "axg", 2)):
+                if x[c1] == x[c1] and x[c2] == x[c2] and (x[c1] or x[c2]):
+                    filas.append((lab_, float(x[c1]) if d else int(x[c1]), float(x[c2]) if d else int(x[c2]), d))
+            return FX.hjb_barras(filas, ch, ca)
+
+        def estadio(t):
+            n = re.sub(r"^(Estadio( Municipal)?( de)?|Campos de Sport de|Instalaciones de) ", "", _fotos.name(t) or "")
+            return n if 0 < len(n) <= 18 else ""
+
+        vistas = set()
+
+        def ph(ts):
+            """(clase, estilo) de la cabecera: la foto del estadio del primero de `ts` que no haya salido ya en otra pantalla (si
+            todos han salido, el primero); si el club no tiene foto, su color; sin equipo, azul."""
+            ts = [t for t in ([ts] if isinstance(ts, str) else (ts or [])) if t]
+            if not ts:
+                return "hjb-np", ""
+            t = next((t for t in ts if t not in vistas), ts[0])
+            vistas.add(t)
+            fn = _fotos.variante(t, 2)[0] if hay_foto(t) else ""
+            if fn:
+                FOTOS_USADAS.add(fn)
+                return "", f"background-image:url('fotos/{fn}');{_fotos.estilo(fn, 1.3, 1.1)}"
+            k = crests.kit(t) or ("", "")
+            c = next((c for c in (crests.color(t), k[0], k[1]) if isinstance(c, str) and c.startswith("#") and len(c) == 7 and FX._lum(c) < .18), "#1b3550")
+            return "hjb-cl", f"--cc:{c}"
+
         S = []
-        js = (P.get("jstats") or {}).get(str(md))
-        if js and js[0]:
-            n_, g_, L_, E_, V_ = js
-            pp = f"{g_ / n_:.1f}".replace(".", ",") if n_ else "0"
-            S.append((f"{LG[lg][0]} · Jornada {md}", "Así fue la jornada",
-                      f"<div class='hs-sm'><span><b>{g_}</b>goles</span><span><b>{n_}</b>partidos</span><span><b>{pp}</b>por partido</span></div>"
-                      f"{FX.hs_donut(L_, E_, V_)}<p class='fe-st-n'>Toca a la derecha para seguir y a la izquierda para volver.</p>"))
-        lk = lambda tm, s: f"<a class='fe-st-a' href='{e(_url(lg, crests.tslug(tm)))}' target='_top' aria-label='{e(tm)}'>{crests.img(tm, s)}</a>"
-        for i, l in enumerate(J["lineas"], 1):
-            pt = JR.partido_de(l, equipos, md)
-            tag = JR.historia_tag(l, pt, lider)
-            if pt:
-                h, a_, gh, ga = pt[:4]
-                tit = (f"{N.el(h, True)} gana {N.al(a_)}" if gh > ga else f"{N.el(a_, True)} gana {N.al(h)}" if ga > gh
-                       else f"{N.el(h, True)} y {N.el(a_)} empatan")
-                ch, ca = FX.colores_noche(h, a_)
-                cuerpo = (f"<div class='hj-res'><div>{lk(h, 64)}<b>{e(N.corto(h))}</b></div><em>{gh}<i>-</i>{ga}</em>"
-                          f"<div>{lk(a_, 64)}<b>{e(N.corto(a_))}</b></div></div>")
-                row = jug[(jug.home == h) & (jug.away == a_)]
-                if len(row):
-                    x = row.iloc[0]
-                    mid = x.match_id
-                    chips = ""
-                    if sh is not None and og is not None:
-                        s_, o_ = sh[sh.match_id == mid], og[og.match_id == mid]
-                        cuenta = (int((s_.side == "home").sum() + (o_.side == "home").sum()), int((s_.side == "away").sum() + (o_.side == "away").sum()))
-                        if cuenta == (gh, ga) and gh + ga:
-                            mins = lambda v, pa: min(int(float(v)) + 1, 45) if pa == 1 else int(float(v)) + 1
-                            goles = [(mins(z.minuto, z.parte), z.side) for z in s_.itertuples()] + [(int(float(z.minuto)) + 1, z.side) for z in o_.itertuples()]
-                            cuerpo += FX.hs_timeline(goles, ch, ca)
-                            por = {}
-                            for z in s_.sort_values("minuto").itertuples():
-                                k_ = (z.side, z.jugador)
-                                por[k_] = por.get(k_, 0) + 1
-                            chips = "".join(f"<span>{jl_(n, pid_de(mid, h if sd == 'home' else a_, n))}{f'<b>{k}</b>' if k > 1 else ''}</span>"
-                                            for (sd, n), k in por.items())
-                            chips += "".join("<span>En propia puerta</span>" for _ in o_.itertuples())
-                    if not chips and ps is not None:
-                        g2 = ps[(ps.match_id == mid) & (ps.totalGoals > 0)].sort_values("totalGoals", ascending=False)
-                        chips = "".join(f"<span>{jl_(z.player, str(int(float(z.player_id))) if z.player_id == z.player_id else '')}"
-                                        f"{f'<b>{int(z.totalGoals)}</b>' if z.totalGoals > 1 else ''}</span>" for z in g2.itertuples())
-                    if chips:
-                        cuerpo += f"<div class='hs-chips'>{chips}</div>"
-                    filas = []
-                    if x.hposs == x.hposs and x.hposs:
-                        filas.append(("Posesión %", round(float(x.hposs)), 100 - round(float(x.hposs))))
-                    for lab_, c1, c2 in (("Tiros", "hs", "as_"), ("A puerta", "hst", "ast")):
-                        if x[c1] == x[c1] and x[c2] == x[c2] and (x[c1] or x[c2]):
-                            filas.append((lab_, int(x[c1]), int(x[c2])))
-                    cuerpo += FX.hs_stats(filas, ch, ca)
+        # 1 · la jornada: los marcadores y cómo se repartieron
+        n = len(jug)
+        G = int((jug.fthg + jug.ftag).sum())
+        L, E, V = int((jug.fthg > jug.ftag).sum()), int((jug.fthg == jug.ftag).sum()), int((jug.fthg < jug.ftag).sum())
+        A = (f"{Num(E)} empates" if E >= max(4, round(n * .4)) else f"{Num(V)} victorias a domicilio" if V > L and V >= 4
+             else f"{G} goles" if G / n >= 3.2 else "")
+        B, xl = "", partido(lider)
+        if lider0 and lider != lider0:
+            B = f"{N.el(lider)}, nuevo líder"
+        elif xl is not None:
+            gf, ga = (xl.fthg, xl.ftag) if xl.home == lider else (xl.ftag, xl.fthg)
+            if gf > ga and victorias_seguidas(lider) >= 3:
+                B = (f"{N.corto(lider)}, que no frena" if lider in N.SIN_ARTICULO
+                     else f"{'una' if lider in N.FEMENINO else 'un'} {N.corto(lider)} que no frena")
+            elif gf > ga:
+                B = f"{N.el(lider)} sigue líder"
+            elif gf == ga:
+                B = f"{N.el(lider)} no pasa del empate"
             else:
-                nom = JR.equipos_en(l, equipos)[:3]
-                tit = tag if tag != "La jornada" else f"Historia {i}"
-                cuerpo = f"<div class='hj-cr'>{''.join(lk(x, 48) for x in nom)}</div>{JR.dato_html(l, marcador=False)}"
-            S.append((tag, tit, cuerpo + f"<p class='hs-tx'>{e(l)}</p>"))
-        mov = sorted(((antes[x][0] - v[0], x, v) for x, v in despues.items() if x in antes and antes[x][0] != v[0]),
-                     key=lambda z: (-abs(z[0]), z[2][0]))[:8]
-        if mov:
-            S.append(("La tabla se mueve", "Quién sube y quién baja",
-                      FX.hs_slope([(x, antes[x][0], v[0]) for _, x, v in sorted(mov, key=lambda z: z[2][0])], crests.img, N.corto)
-                      + "<p class='fe-st-n'>Puesto de cada equipo antes y después de la jornada.</p>"))
-        if len(jug):
-            rs = FX.hs_rachas(m, equipos, jug.date.max())[:4]
-            if rs:
-                S.append(("Las rachas", "Quién está lanzado" if rs[0][1].endswith("victorias seguidas") else "Quién viene en racha",
-                          FX.hs_racha_html(rs, crests.img, N.corto, lambda t: lk(t, 34))
-                          + "<p class='fe-st-n'>El más reciente, junto al escudo.</p>"))
+                B = f"{N.el(lider)} pierde, pero sigue líder"
+        tit = f"{A} y {B}" if A and B else (cap1(B) if B else (A or f"{G} goles en {num(n)} partidos"))
+        diez = "".join(f"<div class='{'L' if x.fthg > x.ftag else 'V' if x.ftag > x.fthg else 'E'}' title='{corto(x.home)} {int(x.fthg)}-{int(x.ftag)} {corto(x.away)}'>"
+                       f"{crests.img(x.home, 20)}<span>{int(x.fthg)}-{int(x.ftag)}</span>{crests.img(x.away, 20)}</div>"
+                       for x in jug.assign(_g=jug.fthg + jug.ftag).sort_values(["_g", "date"], ascending=[False, True]).itertuples())
+        fuera = jug[jug.ftag > jug.fthg]
+        c2 = ("Nadie ganó a domicilio." if not len(fuera) else
+              f"Solo ganó uno a domicilio: {el(fuera.iloc[0].away)}{', y por goleada' if fuera.iloc[0].ftag - fuera.iloc[0].fthg >= 3 else ''}." if len(fuera) == 1 else
+              f"Ganaron más los de fuera, {num(V)}, que los de casa, {num(L) if L else 'ninguno'}." if V > L else f"Los de casa ganaron {num(L)} y los de fuera, {num(V)}.")
+        S.append({"h5": f"{LG[lg][0]} · Jornada {md}", "h3": tit, "big": str(md),
+                  "top": b3((G, "goles"), (f"{G / n:.1f}".replace(".", ","), "por partido"), (E, "empates")),
+                  "body": (f"<div class='hjb-ten'>{diez}</div><div class='hjb-lg'><span><i style='background:#2563b8'></i>Gana el local · {L}</span>"
+                           f"<span><i style='background:#6b7783'></i>Empate · {E}</span><span><i style='background:#7c3aed'></i>Gana el visitante · {V}</span></div>"),
+                  "cap": f"{Num(n)} partidos y {'ningún empate' if not E else 'un reparto de puntos' if E == 1 else f'{num(E)} repartos de puntos'}. {c2}"})
+
+        # 2 · la goleada
+        dif = (jug.fthg - jug.ftag).abs()
+        gol_mid = ""
+        if dif.max() >= 3:
+            x = jug.assign(_d=dif, _g=jug.fthg + jug.ftag).sort_values(["_d", "_g"], ascending=False).iloc[0]
+            gol_mid = x.match_id
+            h, a, gh, ga = x.home, x.away, int(x.fthg), int(x.ftag)
+            w, l = (h, a) if gh > ga else (a, h)
+            ch, ca = FX.colores_dia(h, a)
+            G_ = goles(x)
+            est = estadio(h)
+            tit = f"{Num(max(gh, ga))} en {est}" if ga > gh and est else f"{N.el(w, True)} golea {N.al(l)}"
+            cuerpo = (FX.hjb_tira(G_, ch, ca) + FX.hjb_quien(G_, ch, ca, jl)) if G_ else ""
+            cap = ""
+            if G_:
+                cnt = Counter((g["j"], g["pid"]) for g in G_ if not g["og"])
+                multi = [(j, p, k) for (j, p), k in cnt.items() if k >= 2]
+                if multi and all(k == 2 for *_, k in multi):
+                    cap = (f"{jl(*multi[0][:2])} hizo doblete." if len(multi) == 1
+                           else f"{lista([jl(j, p) for j, p, _ in multi])} marcaron dos cada uno.")
+                elif multi:
+                    cap = " ".join(f"{jl(j, p)} {'hizo un triplete' if k == 3 else f'marcó {num(k)}' if k > 3 else 'hizo doblete'}." for j, p, k in multi)
+                else:
+                    wsd = "home" if w == h else "away"
+                    gw_ = list(dict.fromkeys((g["j"], g["pid"]) for g in G_ if g["side"] == wsd and not g["og"]))
+                    if 1 < len(gw_) <= 4:
+                        cap = f"Marcaron {lista([jl(j, p) for j, p in gw_])}."
+            rw = victorias_seguidas(w)
+            if rw >= 3:
+                cap += f" Es la {ORD[rw] if rw < len(ORD) else f'{rw}.ª'} victoria seguida {e(N.del_(w))}."
+            elif w in despues and w in antes and despues[w][0] < antes[w][0]:
+                cap += f" {El(w)} sube al {despues[w][0]}.º."
+            S.append({"h5": "La goleada", "h3": tit, "t": h, "top": marcador(x), "body": cuerpo + cifras(x, ch, ca), "cap": cap.strip()})
+
+        # 3 · la remontada: quien llegó a ir perdiendo de dos y empató, o perdiendo y ganó
+        cands = []
+        for x in jug.itertuples():
+            if x.fthg + x.ftag < 3:
+                continue
+            G_ = goles(x)
+            if not G_:
+                continue
+            gh = ga = 0
+            peor = {"home": (0, None), "away": (0, None)}
+            for g in G_:
+                gh, ga = gh + (g["side"] == "home"), ga + (g["side"] == "away")
+                for sd, d in (("home", ga - gh), ("away", gh - ga)):
+                    if d > peor[sd][0]:
+                        peor[sd] = (d, (gh, ga, g))
+            for sd in ("home", "away"):
+                d, en = peor[sd]
+                fr = (gh > ga) - (gh < ga) if sd == "home" else (ga > gh) - (ga < gh)
+                if (fr == 1 and d >= 1) or (fr == 0 and d >= 2):
+                    cands.append(((x.match_id != gol_mid, d, fr), x, sd, en, G_))
+        if cands:
+            _, x, sd, (a0, b0, g0), G_ = max(cands, key=lambda z: z[0])
+            c = x.home if sd == "home" else x.away
+            gh, ga = int(x.fthg), int(x.ftag)
+            gano = (gh > ga) if sd == "home" else (ga > gh)
+            ch, ca = FX.colores_dia(x.home, x.away)
+            tira = FX.hjb_tira([{**g, "lab": f"{sum(z['side'] == 'home' for z in G_[:i + 1])}-{sum(z['side'] == 'away' for z in G_[:i + 1])}"}
+                                for i, g in enumerate(G_)], ch, ca, sep=9)
+            cap = f"{El(c)} perdía {a0}-{b0} en el {g0['lab']}' y {'acabó ganando' if gano else 'lo empató'} {gh}-{ga}."
+            cnt = Counter((g["side"], g["j"], g["pid"]) for g in G_ if not g["og"])
+            tri = {s_: [(j, p, k) for (s2, j, p), k in cnt.items() if s2 == s_ and k >= 3] for s_ in ("home", "away")}
+            if tri["home"] and tri["away"]:
+                cap += f" {jl(*tri['home'][0][:2])} hizo un triplete y {jl(*tri['away'][0][:2])} le respondió con otro."
+            elif tri["home"] or tri["away"]:
+                j, p, k = (tri["home"] or tri["away"])[0]
+                cap += f" {jl(j, p)} {'hizo un triplete' if k == 3 else f'marcó {num(k)}'}."
+            # el gol que lo decidió: el último del empate o el que puso por delante para siempre al que remontó
+            dec, h_, a_ = None, 0, 0
+            for g in G_:
+                h_, a_ = h_ + (g["side"] == "home"), a_ + (g["side"] == "away")
+                ventaja = (h_ - a_) if sd == "home" else (a_ - h_)
+                if g["side"] == sd and (ventaja == 1 if gano else ventaja == 0):
+                    dec = g
+            if dec and (gano or dec is G_[-1]):
+                cuando = (" en el añadido" + (" de la primera parte" if dec["lab"].startswith("45") else "")) if "+" in dec["lab"] else f" en el {dec['lab']}'"
+                que = "El gol de la victoria" if gano else "El empate"
+                ya = any(dec["j"] == j for z in tri.values() for j, _, _ in z)
+                cap += (f" {que} llegó en propia puerta{cuando}." if dec["og"]
+                        else f" {'El de la victoria' if gano else 'El último'} llegó{' de penalti' if dec['pen'] else ''}{cuando}." if ya
+                        else f" {que} lo marcó {jl(dec['j'], dec['pid'])}{' de penalti' if dec['pen'] else ''}{cuando}.")
+            S.append({"h5": "La remontada", "h3": f"Del {a0}-{b0} al {gh}-{ga}", "t": x.home, "top": marcador(x),
+                      "body": tira + FX.hjb_cadena(G_, ch, ca, jl, (a0, b0)), "cap": cap})
+
+        # 4 · abajo: la zona de descenso, con la raya
+        abajo_ya: set = set()   # los que ya salen aquí no se repiten en «La tabla se mueve» si hay otros
+        nT = len(despues)
+        nd = 3 if lg == "1" else 4
+        fd = nT - nd + 1
+        if nT >= 12 and antes:
+            entra = [t for t, v in despues.items() if v[0] >= fd and t in antes and antes[t][0] < fd]
+            sale = [t for t, v in despues.items() if v[0] < fd and t in antes and antes[t][0] >= fd]
+            salvo, dz, col = por_pos.get(fd - 1), por_pos.get(fd), por_pos.get(nT)
+            if salvo and dz and col:
+                mg = despues[salvo][1] - despues[dz][1]
+                if len(entra) == 1 and len(sale) == 1:
+                    s_, en_ = sale[0], entra[0]
+                    tit = f"{N.el(s_, True)} sale, {N.el(en_)} entra"
+                    p1, p2 = despues[s_][1], despues[en_][1]
+                    top = b3((f"{despues[s_][0]}.º", corto(s_)), (f"{despues[en_][0]}.º", corto(en_)),
+                             (p1, "puntos los dos") if p1 == p2 else (abs(p1 - p2), "puntos entre los dos"))
+                    cap = f"{El(s_)} {res(s_)} y sale del descenso; {el(en_)} {res(en_)} y cae al {despues[en_][0]}.º."
+                    foco = en_
+                else:
+                    tit = (f"{Num(len(entra))} cambios en el descenso" if entra else
+                           f"La salvación, a {pts_(mg)}" if mg else "Empatados en la raya del descenso")
+                    top = b3((despues[salvo][1], corto(salvo)), (despues[dz][1], corto(dz)), (mg, "puntos de margen"))
+                    if entra:
+                        cap = f"Entran {lista([el(t) for t in entra])}; salen {lista([el(t) for t in sale])}."
+                    else:
+                        cap = f"{El(col)} {res(col)} y sigue último, con {pts_(despues[col][1])}."
+                        if dz != col and mg > 0:
+                            cap += f" {El(dz)} {res(dz)} y se queda a {num(mg)} de la salvación."
+                    foco = entra[0] if entra else dz
+                filas = ""
+                for p in range(max(1, fd - 3), nT + 1):
+                    t = por_pos.get(p)
+                    if not t:
+                        continue
+                    d = (antes[t][0] - p) if t in antes else 0
+                    fl = f"<span class='up'>▲</span>" if d > 0 else f"<span class='dn'>▼</span>" if d < 0 else "<span class='eq'>=</span>"
+                    filas += (f"<div class='r{' on' if d else ''}{' dz' if p >= fd else ''}' style='--i:{p - fd + 4}'><span class='p'>{p}</span>{crests.img(t, 18)}"
+                              f"<span>{corto(t)}</span><em>{despues[t][1]}</em>{fl}</div>")
+                    if p == fd - 1:
+                        filas += "<div class='cut'><span>Descenso</span></div>"
+                xf = partido(foco)
+                abajo_ya = set(entra) | set(sale)
+                S.append({"h5": "Abajo", "h3": tit, "t": ([xf.home] if xf is not None else []) + [foco], "top": top,
+                          "body": f"<div class='hjb-mt'>{filas}</div>", "cap": cap})
+
+        # 5 · arriba: lo que saca el líder al segundo, jornada a jornada
+        l2 = por_pos.get(2)
+        if lider and l2:
+            d = despues[lider][1] - despues[l2][1]
+            d0 = (antes[lider][1] - antes[l2][1]) if lider in antes and l2 in antes else d
+            nuevo = bool(lider0) and lider != lider0
+            tit = (f"{N.el(lider, True)}, nuevo líder" if nuevo else f"{N.el(lider, True)} y {N.el(l2)}, empatados arriba" if d == 0
+                   else f"{N.el(lider, True)}, {pts_(d)} por delante")
+            vals = []
+            for j in range(1, md + 1):
+                fj = cur[cur.matchday == j].date.max()
+                sub = cur[(cur.matchday <= j) | (cur.date <= fj)] if fj == fj else cur[cur.matchday <= j]
+                tb = JR._tabla(sub)
+                vals.append((tb.get(lider, (0, 0))[1] - tb.get(l2, (0, 0))[1]) if tb else 0)
+            rs_, vistos_ = "", set()
+            for i, t in enumerate((lider, l2)):
+                x = partido(t)
+                if x is not None and x.match_id not in vistos_:
+                    vistos_.add(x.match_id)
+                    rs_ += f"<div style='--i:{i}'>{crests.img(x.home, 20)}<span>{int(x.fthg)}-{int(x.ftag)}</span>{crests.img(x.away, 20)}</div>"
+
+            def forma(t, k=8):
+                g = hasta[(hasta.home == t) | (hasta.away == t)].sort_values("date").tail(k)
+                R = ["G" if gf > ga else "E" if gf == ga else "P" for gf, ga in
+                     (((x.fthg, x.ftag) if x.home == t else (x.ftag, x.fthg)) for x in g.itertuples())]
+                return "<span class='hjb-q' role='img' aria-label='Últimos resultados'>" + "".join(
+                    f"<i class='{r}{' ult' if i == len(R) - 1 else ''}'></i>" for i, r in enumerate(R)) + "</span>"
+            fm = "".join(f"<div>{lk(t, 18)}<span>{corto(t)}</span>{forma(t)}</div>" for t in (lider, l2))
+            entre = partido(lider) is not None and partido(l2) is not None and partido(lider).match_id == partido(l2).match_id
+            cap = f"{El(lider)} {res(lider)} en el duelo de los dos primeros." if entre else f"{El(lider)} {res(lider)} y {el(l2)} {res(l2)}."
+            cap += (" Le adelanta en la tabla." if nuevo else f" La ventaja sube a {pts_(d)}." if d > d0
+                    else f" La ventaja baja a {pts_(d)}." if d < d0 else f" La ventaja sigue en {pts_(d)}.")
+            xf = partido(lider)
+            x2 = partido(l2)
+            S.append({"h5": "Arriba", "h3": tit, "t": [z.home for z in (xf, x2) if z is not None] + [lider],
+                      "top": b3((despues[lider][1], corto(lider)), (despues[l2][1], corto(l2)), (f"+{d}" if d > 0 else d, "de ventaja")),
+                      "body": (f"<div class='hjb-rs'>{rs_}</div>" if rs_ else "") + FX.hjb_ventaja(vals, N.corto(lider)) + f"<div class='hjb-fm'>{fm}</div>",
+                      "cap": cap})
+
+        # 6 · los goles, por cuarto de hora (solo si la narración tiene todos los de la jornada)
+        todos, completo = [], True
+        for x in jug.itertuples():
+            G_ = goles(x)
+            if G_ is None:
+                completo = completo and not (x.fthg + x.ftag)
+                continue
+            todos += [(g, x) for g in G_]
+        if completo and len(todos) >= 6:
+            h = [0] * 6
+            for g, _ in todos:
+                h[min(5, max(0, -(-g["x"] // 15) - 1))] += 1
+            mx = max(h)
+            TR = ["0-15'", "16-30'", "31-45'", "46-60'", "61-75'", "76'-final"]
+            FR = ["el primer cuarto de hora", "del 16' al 30'", "del 31' al descanso", "del 46' al 60'", "del 61' al 75'", "del 76' al final"]
+            hist = "".join(f"<div class='{'mx' if v == mx else ''}'><b>{v}</b><i style='height:{round(104 * v / mx)}px;--i:{i}'></i><small>{TR[i]}</small></div>"
+                           for i, v in enumerate(h))
+            tarde = sorted([z for z in todos if z[0]["k"][0] == 2 and z[0]["x"] >= 85], key=lambda z: z[0]["k"], reverse=True)
+            ult = (tarde or sorted(todos, key=lambda z: z[0]["k"], reverse=True))[:3]
+            late = "".join(f"<div style='--i:{i + 6}'><em>{e(g['lab'])}'</em>{crests.img(x.home if g['side'] == 'home' else x.away, 16)}"
+                           f"<span>{e(g['j']) if g['og'] else jl(g['j'], g['pid'])}</span></div>" for i, (g, x) in enumerate(ult))
+            idx = [i for i, v in enumerate(h) if v == mx]
+            cap = (f"El rato con más goles fue {FR[idx[0]]}, con {num(mx)}." if len(idx) == 1
+                   else f"Los ratos con más goles fueron {lista([FR[i] for i in idx])}, con {num(mx)} cada uno.")
+            if tarde:
+                cap += f" {'Un gol llegó' if len(tarde) == 1 else f'{Num(len(tarde))} goles llegaron'} a partir del 85'."
+            S.append({"h5": "Los goles", "h3": f"{len(todos)} goles, minuto a minuto",
+                      "top": b3((sum(h[:3]), "1.ª parte"), (sum(h[3:]), "2.ª parte"), (h[5], "del 76' al final")),
+                      "body": (f"<div class='hjb-hist'>{hist}</div><div class='hjb-late'><span class='hjb-k'>Los últimos en llegar</span>{late}</div>"),
+                      "cap": cap})
+
+        # 7 · goleadores: los cinco primeros, con lo que marcaron en esta jornada
+        if ps is not None and len(ps):
+            q = ps[ps.match_id.isin(hasta.match_id) & ps.player_id.notna()].merge(hasta[["match_id", "date"]], on="match_id").sort_values("date")
+            q = q.assign(pid=q.player_id.map(lambda v: str(int(float(v)))))
+            ag = q.groupby("pid").agg(n=("player", "last"), t=("team", "last"), g=("totalGoals", "sum"))
+            gj = q[q.match_id.isin(jug.match_id)].groupby("pid").totalGoals.sum()
+            ag = ag.assign(gj=[int(gj.get(p_, 0)) for p_ in ag.index], n=[_acentos(n_, p_) for n_, p_ in zip(ag.n, ag.index)])
+            top5 = ag[ag.g > 0].reset_index().sort_values(["g", "gj", "n"], ascending=[False, False, True]).head(5)
+            if len(top5) >= 3:
+                r1, r2 = top5.iloc[0], top5.iloc[1]
+                g1, g2 = int(r1.g), int(r2.g)
+                k1 = int(gj.get(r1.pid, 0))
+                kt = int((top5.g == g1).sum())
+                tit = (f"{Num(kt)} empatados a {g1}" if kt >= 3 else f"{r1.n} y {r2.n}, empatados a {g1}" if kt == 2
+                       else f"{r1.n} llega a {g1}" if k1 else f"{r1.n} sigue con {g1}")
+                corto_j = lambda s: s if len(s) <= 12 else s.split()[-1]
+                pk = ""
+                barra_j = lambda k, g: f"<u style='width:{100 * k / g:.0f}%'></u>" if k else ""
+                for i, r in enumerate(top5.itertuples()):
+                    k = int(gj.get(r.pid, 0))
+                    pk += (f"<div class='r' style='--i:{i}'>{lk(r.t, 18)}<div class='n'><span>{jl(r.n, r.pid)}{f'<small>+{k} esta jornada</small>' if k else ''}</span>"
+                           f"<i style='width:{100 * r.g / g1:.0f}%;--i:{i}'>{barra_j(k, r.g)}</i></div><em>{int(r.g)}</em></div>")
+                dob = [(r.n, r.pid, int(gj.get(r.pid, 0))) for r in top5.itertuples() if gj.get(r.pid, 0) >= 2]
+                uno = [(r.n, r.pid) for r in top5.itertuples() if gj.get(r.pid, 0) == 1]
+                cap = " ".join(f"{jl(n_, p_)} {'hizo doblete' if k == 2 else 'hizo un triplete' if k == 3 else f'marcó {num(k)}'}." for n_, p_, k in dob)
+                if uno:
+                    cap += f" {lista([jl(*z) for z in uno])} {'también ' if dob else ''}{'marcó' if len(uno) == 1 else 'marcaron'}."
+                if not dob and not uno:
+                    cap = "Ninguno de los cinco primeros marcó en esta jornada."
+                S.append({"h5": "Goleadores", "h3": tit, "t": None if kt >= 3 else list(top5.t),
+                          "top": (b3((g1, "goles"), (kt, "empatados arriba"), (int((top5.gj > 0).sum()), "marcaron en la jornada")) if kt >= 3
+                                  else b3((g1, e(corto_j(r1.n))), (g2, e(corto_j(r2.n))), (g1 - g2, "de diferencia"))),
+                          "body": (f"<div class='hjb-pk'>{pk}</div><div class='hjb-lg'><span><i style='background:#12263a'></i>Antes</span>"
+                                   f"<span><i style='background:#f0b23e'></i>En esta jornada</span></div>"),
+                          "cap": cap.strip()})
+
+        # 8 · la tabla se mueve
+        mov_t = [(t, antes[t][0], v[0]) for t, v in despues.items() if t in antes and antes[t][0] != v[0]]
+        if len(mov_t) >= 2:
+            mov = sorted(mov_t, key=lambda z: (-abs(z[1] - z[2]), z[2]))[:8]
+            up_ = min((z for z in mov_t if z[2] < z[1]), key=lambda z: (z[0] in abajo_ya, z[2] - z[1], z[2]), default=None)
+            dn_ = min((z for z in mov_t if z[2] > z[1]), key=lambda z: (z[0] in abajo_ya, z[1] - z[2], z[2]), default=None)
+            cs = [(len(mov_t), "cambian de puesto")]
+            cs += [(f"{z[2]}.º", corto(z[0])) for z in (up_, dn_) if z]
+            cap = ""
+            if up_:
+                cap = f"{El(up_[0])} {res(up_[0])} y sube al {up_[2]}.º"
+            if dn_:
+                cap += (f"; {el(dn_[0])}" if cap else El(dn_[0])) + f" {res(dn_[0])} y baja al {dn_[2]}.º"
+            S.append({"h5": "La tabla se mueve", "h3": "Quién sube y quién baja", "top": b3(*cs[:3]),
+                      "body": FX.hjb_slope(mov, crests.img, N.corto), "cap": cap + "."})
+
+        # 9 · las rachas y el partido que viene
+        rs = FX.hs_rachas(m, equipos, fin)[:3]
+        W2N = {v.lower(): k for k, v in FX._NUM.items()}
+        cuenta = lambda fr: next((int(w) if w.isdigit() else W2N[w] for w in fr.lower().split() if w.isdigit() or w in W2N), "")
+        cuadros = lambda R: "".join(f"<i class='{k}{' ult' if j == 0 else ''}'></i>" for j, k in enumerate(R))
+        rr = "".join(f"<div class='r' style='--i:{i}'>{lk(t, 26)}<div><b>{corto(t)}</b><small>{e(fr)}</small>"
+                     f"<span class='hjb-q' role='img' aria-label='Del más reciente al más antiguo'>{cuadros(R)}</span></div>"
+                     f"<em>{cuenta(fr)}</em></div>" for i, (t, fr, R, _) in enumerate(rs))
+        prox, tipo = None, ""
+        fin_tz = fin.tz_localize(TZ) if fin.tzinfo is None else fin
+        for r in P.get("rows", []):
+            if r.get("score") or r["home"] not in despues or r["away"] not in despues or _ts(r["ko"]) <= fin_tz:
+                continue
+            ph_, pa_ = despues[r["home"]], despues[r["away"]]
+            arr = ph_[0] <= (4 if lg == "1" else 6) and pa_[0] <= (4 if lg == "1" else 6)
+            aba = ph_[0] >= fd - 2 and pa_[0] >= fd - 2
+            k = (0 if (arr or aba) else 1, abs(ph_[1] - pa_[1]), abs(ph_[0] - pa_[0]))
+            if prox is None or k < prox[0]:
+                prox, tipo = (k, r), ("abajo" if aba else "arriba" if arr else "")
+        top = ""
+        if prox:
+            r = prox[1]
+            ko = _ts(r["ko"])
+            ph_, pa_ = despues[r["home"]], despues[r["away"]]
+            cuando = _day_label(ko).split(" de ")[0] + (f" · {ko:%H:%M}" if ko.hour or ko.minute else " · Hora por confirmar")
+            det = f"los dos con {ph_[1]} puntos" if ph_[1] == pa_[1] else f"{ph_[0]}.º contra {pa_[0]}.º"
+            top = (f"<a class='hjb-nx' href='{e(_url(lg, r['sid']))}' target='_top'>{crests.img(r['home'], 32)}<div><b>{corto(r['home'])} – {corto(r['away'])}</b>"
+                   f"<small>{e(cuando)} · {det}</small></div>{crests.img(r['away'], 32)}</a>")
+        if rs or prox:
+            duelo = {"abajo": "un duelo directo", "arriba": "un duelo por arriba"}.get(tipo, "el partido que viene")
+            S.append({"h5": "Lo que viene", "h3": (f"Rachas y {duelo}" if rs and prox else "Las rachas" if rs else cap1(duelo)),
+                      "t": prox[1]["home"] if prox else None, "top": top,
+                      "body": f"<div class='hjb-rr'>{rr}</div>" if rr else "", "cap": ""})
         if len(S) < 3:
             return ""
-        S[-1] = (S[-1][0], S[-1][1], S[-1][2] + f"<a class='hs-go hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>")
+        S[-1]["body"] += f"<a class='hs-go hj-go' href='{e(_url(lg, 'v-jornada'))}' target='_top'>Ver la jornada →</a>"
+
+        def pantalla(s):
+            cls, st = ph(s.get("t"))
+            big = f"<b class='hjb-big' aria-hidden='true'>{e(s['big'])}</b>" if s.get("big") and cls == "hjb-np" else ""
+            top = f"<div class='hjb-top'>{s['top']}</div>" if s.get("top") else ""
+            cap = f"<p class='hjb-cap'>{s['cap']}</p>" if s.get("cap") else ""
+            return (f"<div class='fe-st-s hjb' aria-hidden='true'><div class='hjb-ph {cls}' style=\"{st}\">{big}<h5>{e(s['h5'])}</h5><h3>{e(s['h3'])}</h3>{top}</div>"
+                    f"<div class='hjb-bd'>{s['body']}{cap}</div></div>")
         uid = f"hj-{lg}"
-        cards = "".join(f"<div class='fe-st-s' aria-hidden='true'><h5>{e(a)}</h5><h3>{e(b)}</h3>{c}</div>" for a, b, c in S)
+        cards = "".join(pantalla(s) for s in S)
         return (f"<button type='button' class='fe-st-btn hj-btn' data-fe-st='{uid}' aria-haspopup='dialog'>"
                 "<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='5' y='2.5' width='14' height='19' rx='2.5'/><path d='M10 9.2v5.6l4.6-2.8z'/></svg>"
                 "La jornada en historias</button>"
@@ -972,24 +1351,7 @@ PIZARRA = ("<svg class='pf-pz' viewBox='0 0 1050 680' preserveAspectRatio='xMidY
 # «La jornada en historias» (aprobada el 11/12/2026): el botón en «Así fue la jornada» y lo de dentro de cada pantalla
 HJ_CSS = """
 .j5 > .hj-btn { margin: 14px 18px 4px; }
-.fe-st-ov[id^="hj-"] .hj-res { margin: 4px 0 8px; }
-.hj-n { display: flex; gap: 30px; margin: 4px 0 18px; }
-.hj-n span { display: grid; gap: 4px; font: 700 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; }
-.hj-n b { font: 400 64px/1 var(--titular, var(--display)); color: #fff; letter-spacing: 0; }
-.hj-res { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; text-align: center; margin: 6px 0 18px; }
-.hj-res > div { display: grid; justify-items: center; gap: 8px; min-width: 0; }
-.hj-res b { font: 600 14px var(--display); color: #fff; overflow-wrap: anywhere; }
-.hj-res em { font: 400 62px/1 var(--titular, var(--display)); font-style: normal; color: #fff; white-space: nowrap; }
-.hj-res em i { color: #f0b23e; font-style: normal; margin: 0 6px; }
-.hj-cr { display: flex; gap: 10px; margin: 6px 0 12px; }
-.fe-st-s .j5k-d { display: block; font: 400 56px/1 var(--titular, var(--display)); color: #fff; margin: 0 0 10px; }
-.fe-st-s .j5k-d small { font: 700 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; margin-left: 8px; }
 .fe-st-s p { text-align: justify; }
-.hj-mov { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.hj-mov li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 46px; gap: 10px; align-items: center; background: rgba(255,255,255,.07); padding: 8px 10px; }
-.hj-mov b { font: 600 14.5px var(--display); color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hj-mov em { font: 400 20px var(--titular, var(--display)); font-style: normal; color: #fff; text-align: right; }
-.hj-mov .up { color: #8fe0b0; font: 700 13px var(--display); } .hj-mov .dn { color: #ffb4a3; font: 700 13px var(--display); }
 a.fe-st-a.hj-go { align-self: flex-start; margin-top: 18px; background: #f0b23e; color: #12263a; font: 700 13px var(--display); letter-spacing: .08em;
   text-transform: uppercase; padding: 10px 14px; border-radius: 0; }
 a.fe-st-a.hj-go:hover { background: #ffc85a; box-shadow: none; }
