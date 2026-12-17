@@ -3808,7 +3808,7 @@
     "visitante": "Sporting Gijón",
     "goles": [
      2,
-     2
+     4
     ],
     "final": false
    },
@@ -3818,7 +3818,7 @@
     "visitante": "Athletic Club",
     "goles": [
      0,
-     0
+     1
     ],
     "final": false
    },
@@ -3828,7 +3828,7 @@
     "visitante": "Real Madrid",
     "goles": [
      0,
-     0
+     1
     ],
     "final": false
    },
@@ -3847,7 +3847,7 @@
     "local": "Atalanta",
     "visitante": "Mjallby Aif",
     "goles": [
-     0,
+     1,
      0
     ],
     "final": false
@@ -3857,7 +3857,7 @@
     "local": "Gent",
     "visitante": "Brann",
     "goles": [
-     0,
+     1,
      0
     ],
     "final": false
