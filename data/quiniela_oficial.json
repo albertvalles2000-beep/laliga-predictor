@@ -3768,19 +3768,19 @@
     "visitante": "Atlético de Madrid",
     "goles": [
      0,
-     1
+     5
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 6,
     "local": "Rayo Majadahonda",
     "visitante": "Osasuna",
     "goles": [
-     0,
-     0
+     2,
+     1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 7,
@@ -3788,19 +3788,19 @@
     "visitante": "Valencia",
     "goles": [
      1,
-     0
+     2
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 8,
     "local": "Mirandés",
     "visitante": "Deportivo",
     "goles": [
-     0,
-     0
+     1,
+     2
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 9,
@@ -3848,6 +3848,116 @@
     "n": 15,
     "local": "Ajax",
     "visitante": "Getafe",
+    "goles": null,
+    "final": false
+   }
+  ]
+ },
+ "2026-12-20": {
+  "fecha": "2026-12-20",
+  "partidos": [
+   {
+    "n": 1,
+    "local": "Sevilla",
+    "visitante": "Racing",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 2,
+    "local": "Valencia",
+    "visitante": "Espanyol",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 3,
+    "local": "Osasuna",
+    "visitante": "Villarreal",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 4,
+    "local": "Barcelona",
+    "visitante": "Real Sociedad",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 5,
+    "local": "Rayo Vallecano",
+    "visitante": "Málaga",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 6,
+    "local": "Celta de Vigo",
+    "visitante": "Atlético de Madrid",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 7,
+    "local": "Alavés",
+    "visitante": "Elche",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 8,
+    "local": "Deportivo",
+    "visitante": "Real Madrid",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 9,
+    "local": "Burgos",
+    "visitante": "Girona",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 10,
+    "local": "Castellón",
+    "visitante": "Granada",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 11,
+    "local": "Ceuta",
+    "visitante": "Eibar",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 12,
+    "local": "Sabadell",
+    "visitante": "Las Palmas",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 13,
+    "local": "Sporting Gijón",
+    "visitante": "Leganés",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 14,
+    "local": "Tenerife",
+    "visitante": "Real Oviedo",
+    "goles": null,
+    "final": false
+   },
+   {
+    "n": 15,
+    "local": "Athletic Club",
+    "visitante": "Real Betis",
     "goles": null,
     "final": false
    }
