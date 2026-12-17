@@ -18,6 +18,12 @@ import re
 from . import config
 
 REVISION = "17/12/2026"
+DONDE = '''<p><b>Dónde.</b> Las páginas están alojadas en claude.ai (Anthropic), que trata los datos técnicos de acceso según su propia política de
+privacidad.</p>'''
+# Modo web (LAB_WEB=1): servidor propio. El registro de accesos del servidor guarda la IP y la página pedida.
+DONDE_WEB = '''<p><b>Dónde.</b> Las páginas están alojadas en un servidor privado contratado por el titular. Como
+cualquier web, el servidor anota durante un tiempo limitado los datos técnicos de cada visita (dirección IP, fecha y página pedida) solo
+para que funcione y para su seguridad.</p>'''
 PUERTA_18 = False   # 17/12/2026: el usuario pidió quitar la puerta de +18 de momento
 PEND = "<em class='lgx-p'>Pendiente de completar</em>"
 
@@ -64,8 +70,7 @@ guardan datos si tú los aportas: en la Quiniela, los signos que marcas y la fot
 datos personales.</p>
 <p><b>Para qué y con qué base.</b> Lo que subes se usa solo para leer y marcar tu quiniela, con tu consentimiento al subirlo (letra a del apartado 1 del artículo 6
 del Reglamento General de Protección de Datos). No se usa para nada más, no se vende ni se cede, salvo obligación legal.</p>
-<p><b>Dónde.</b> Las páginas están alojadas en claude.ai (Anthropic), que trata los datos técnicos de acceso según su propia política de
-privacidad.</p>
+{DONDE_WEB if config.WEB else DONDE}
 <p><b>Cuánto tiempo.</b> Lo que subes se guarda hasta que pidas borrarlo o, como mucho, hasta el final de la temporada.</p>
 <p><b>Tus derechos.</b> Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a {contacto}. Si
 crees que no se han respetado, puedes reclamar ante la Agencia Española de Protección de Datos

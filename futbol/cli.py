@@ -1075,6 +1075,34 @@ def cmd_leccion(args):
     print("Lección añadida al cuaderno.")
 
 
+def cmd_web_api(args):
+    """Almacén de la web propia (modo web): sustituye a claude.use en las páginas internas (futbol/web_api.py)."""
+    from . import web_api
+    web_api.servir(args.puerto, args.host)
+
+
+def cmd_publicar_web(args):
+    """Copia lo compilado con LAB_WEB=1 a la carpeta de la web (LAB_WEB_DIR, por defecto /var/www/laboratorio)."""
+    from . import web
+    paneles = [p.strip() for p in (args.paneles or "").split(",") if p.strip()] or None
+    web.publicar(paneles, args.destino)
+
+
+def cmd_web_doc(args):
+    """Lee o cambia un documento del almacén de la web (lo que antes era ArtifactData): marcar un boleto como leído, etc."""
+    from . import web_api
+    if args.datos:
+        d = json.loads(args.datos)
+        if not isinstance(d, dict):
+            raise SystemExit("Los datos tienen que ser un objeto JSON.")
+        doc = web_api.guarda(args.espacio, args.coleccion, args.id, d, mezclar=not args.sustituir)
+    else:
+        doc = web_api.lee(args.espacio, args.coleccion, args.id)
+        if doc is None:
+            raise SystemExit("No existe ese documento.")
+    print(json.dumps(doc, ensure_ascii=False, indent=1))
+
+
 def cmd_cuotas_b365(args):
     """Importa las cuotas de bet365 apuntadas en el panel (lista de ArtifactData, colección «cuotas»)
     y re-ajusta la curva de margen de bet365."""
@@ -1297,6 +1325,16 @@ def main(argv=None):
     s = sub.add_parser("quiniela-panel", help="regenera la pestaña Quiniela"); s.set_defaults(f=cmd_quiniela_panel)
     s = sub.add_parser("archivo", help="regenera el archivo de partidos jugados del panel")
     s.add_argument("temporadas", nargs="*"); s.set_defaults(f=cmd_archivo)
+    s = sub.add_parser("web-api", help="almacén de la web propia en 127.0.0.1:LAB_API_PORT (8790), bajo /api/")
+    s.add_argument("--puerto", type=int); s.add_argument("--host", default="127.0.0.1"); s.set_defaults(f=cmd_web_api)
+    s = sub.add_parser("publicar-web", help="copia lo compilado con LAB_WEB=1 a LAB_WEB_DIR (por defecto /var/www/laboratorio)")
+    s.add_argument("--paneles", help="primera,segunda,ligaf,quiniela,portada (sin nada, todas)")
+    s.add_argument("--destino", help="carpeta de la web (por defecto LAB_WEB_DIR)"); s.set_defaults(f=cmd_publicar_web)
+    s = sub.add_parser("web-doc", help="lee o cambia un documento del almacén de la web (p. ej. marcar un boleto leído)")
+    s.add_argument("espacio", choices=["primera", "segunda", "quiniela"]); s.add_argument("coleccion"); s.add_argument("id")
+    s.add_argument("datos", nargs="?", help='campos en JSON, p. ej. \'{"estado": "leida", "resumen": "..."}\'')
+    s.add_argument("--sustituir", action="store_true", help="sustituye el documento entero en vez de mezclar campos")
+    s.set_defaults(f=cmd_web_doc)
     s = sub.add_parser("cuotas-b365", help="importa las cuotas de bet365 apuntadas en el panel y re-ajusta")
     s.add_argument("archivo", nargs="?"); s.set_defaults(f=cmd_cuotas_b365)
     s = sub.add_parser("dossier"); s.add_argument("partido", help='equipo, id o "todos"')

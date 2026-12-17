@@ -233,6 +233,8 @@ def _q_jornadas() -> list[dict]:
         except Exception:
             pass
     mias = {f.stem: _json.loads(f.read_text(encoding="utf-8")) for f in quiniela.MIAS.glob("*.json")} if quiniela.MIAS.exists() else {}
+    if _PUBLICA:   # modo web: los boletos del usuario son privados y solo salen en /interno/quiniela/
+        mias = {}
     import sqlite3
     from . import crests
     known = set(crests.load())
@@ -703,11 +705,30 @@ def _tablero_automatico() -> None:
             quiniela.save(spec, 4)
 
 
+# Modo web (LAB_WEB=1, ver futbol/web.py): la pública va sin los boletos del usuario («Tú», su análisis y sus aciertos), sin
+# «Marca tu quiniela» y sin «Sube tu quiniela»; la completa, con el almacén propio, va a reports/quiniela/interno/.
+_PUBLICA = False
+OUT_INTERNO = OUT.parent / "interno" / "panel.html"
+
+
 def build() -> str:
     from . import quiniela_src
-    from .report import JORNADAS_JS
     quiniela_src.fetch(verbose=False)
     _tablero_automatico()
+    if not config.WEB:
+        return _pagina(OUT)
+    global _PUBLICA
+    try:
+        _PUBLICA = True
+        _pagina(OUT, publica=True)
+    finally:
+        _PUBLICA = False
+    _pagina(OUT_INTERNO, interno=True)
+    return str(OUT)
+
+
+def _pagina(out, publica: bool = False, interno: bool = False) -> str:
+    from .report import JORNADAS_JS
     W = quiniela.weeks()
     cur = W[0] if W else None
     mine = ""
@@ -721,8 +742,12 @@ def build() -> str:
         mine = (f"<section id='reparto' class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Reparte dobles y triples</h2><p>Elige cuántos dobles y triples quieres jugar y "
                 f"mira en qué partidos ponerlos.</p></div>{reparto}</section>"
                 f"<section class='q-own' data-jd='{e(cur['fecha'])}'><div class='sec-head'><h2>Marca tu quiniela</h2></div>{form_html(B, A, cur['fecha'])}</section>")
+        if publica:   # solo el repartidor (sin el botón que pasa el reparto al formulario) y los datos que usa
+            mine = (mine.split("<section class='q-own'", 1)[0].replace(
+                    '<div class="gen-ctl"><button type="button" class="q-use">Pasar este reparto a «Marca tu quiniela»</button></div>\n', "").replace(" Marca tus signos abajo.", "")
+                    + '<script type="application/json" id="q-data">' + form_html(B, A, cur['fecha']).split('<script type="application/json" id="q-data">', 1)[1])
     body = (f"<section id='jornadas'>{jornadas_q_html()}</section>{mine}"
-            f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>")
+            + ("" if publica else f"<section><div class='sec-head'><h2>Sube tu quiniela</h2></div>{upload_html()}</section>"))
     page = f"""<meta charset="utf-8"><title>Laboratorio Quiniela</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -887,10 +912,14 @@ td.l a:hover, .qtab a:hover, .qtab2 a:hover, .qform a:hover {{ background: rgba(
 {site_footer("Fuentes: combinacionganadora.com (partidos y resultados oficiales de la quiniela) y los análisis de Primera y Segunda de este laboratorio. "
              "La quiniela es un juego de Loterías y Apuestas del Estado.")}
 </div></div></div>
-{JORNADAS_JS}{QJS}"""
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+{JORNADAS_JS}{QJS if not interno else QJS.replace('startsWith("/_blob/")', 'startsWith("/api/quiniela/subidas/")')}"""
+    out.parent.mkdir(parents=True, exist_ok=True)
     from . import tema
     from . import fotos
     page = fotos.solo_usadas(page)   # sin fotos de estadios en la Quiniela: sin sus créditos
-    OUT.write_text(tema.aplicar(crests.with_crests(es_decimals(page)), oficial=True), encoding="utf-8")   # la Quiniela, con sus colores: rojo sobre blanco
-    return str(OUT)
+    page = tema.aplicar(crests.with_crests(es_decimals(page)), oficial=True)   # la Quiniela, con sus colores: rojo sobre blanco
+    if interno:
+        from . import web as _web
+        page = _web.con_shim(page.replace("<title>Laboratorio Quiniela</title>", "<title>Interno Quiniela</title>", 1), "q")
+    out.write_text(page, encoding="utf-8")
+    return str(out)

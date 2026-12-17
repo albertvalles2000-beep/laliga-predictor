@@ -17,6 +17,7 @@ Aprobado por el usuario el 13/12/2026 («sí» a conectarla empezando por árbit
 from __future__ import annotations
 
 import json
+import os
 import re
 import statistics
 import time
@@ -25,12 +26,14 @@ import unicodedata
 import pandas as pd
 import requests
 
-from . import config
+from . import claves, config
 
 # Apagada el 13/12/2026: API-Football suspende las cuentas gratis que llaman desde un proxy de salida compartido (como
 # este entorno en la nube). Se enciende cuando la web tenga servidor propio con IP dedicada (entonces se levanta sola la
 # suspensión, según su soporte). Decisión del usuario: esperar a la web en vez de pagar ahora.
-ACTIVA = False
+# Con la web en el servidor propio se enciende con LAB_APIFOOTBALL=1 (sin la variable sigue apagada); la clave va en
+# APIFOOTBALL_KEY (cabecera x-apisports-key, futbol/claves.py) porque allí no hay proxy que la ponga.
+ACTIVA = os.environ.get("LAB_APIFOOTBALL", "").strip() == "1"
 BASE = "https://v3.football.api-sports.io"
 DIR = config.ROOT / "data" / "apifootball"          # contador y caché, comunes a las dos ligas
 USO = DIR / "uso.json"
@@ -48,6 +51,7 @@ BET365 = 8
 
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "laliga-predictor/0.1"
+SESSION.headers.update(claves.cabecera("v3.football.api-sports.io"))   # sin la variable, la pone el proxy
 _last = [0.0]
 
 

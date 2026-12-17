@@ -17,7 +17,7 @@ import urllib.parse
 import pandas as pd
 import requests
 
-from . import config
+from . import claves, config
 from .teams import canonical
 
 PATH = config.ROOT / "data" / "videos.json"
@@ -92,14 +92,14 @@ def _subidas(cid: str, hasta: str, verbose: bool = False) -> list[dict]:
 
     17/12/2026: los feeds RSS solo traen los ~15 últimos vídeos y las listas por jornada no tienen todos los partidos.
     La clave la añade el proxy del entorno (secreto de red de www.googleapis.com, cabecera X-Goog-Api-Key): aquí no se
-    lee ni se guarda. Cada página (50 vídeos) gasta 1 unidad de las 10.000 diarias. Sin clave, la API responde 403 y se
+    lee ni se guarda. En el servidor propio, sin proxy, va en la variable YOUTUBE_API_KEY (futbol/claves.py). Cada página (50 vídeos) gasta 1 unidad de las 10.000 diarias. Sin clave, la API responde 403 y se
     sigue solo con los feeds."""
     out, tok = [], None
     for _ in range(80):                        # tope: 4.000 vídeos
         prm = {"part": "snippet", "playlistId": "UU" + cid[2:], "maxResults": 50}
         if tok:
             prm["pageToken"] = tok
-        r = requests.get(API, params=prm, headers=UA, timeout=20)
+        r = requests.get(API, params=prm, headers={**UA, **claves.cabecera("www.googleapis.com")}, timeout=20)
         if r.status_code in (400, 401, 403):
             if verbose:
                 print(f"  API de YouTube no disponible ({r.status_code}): sigo con los feeds")

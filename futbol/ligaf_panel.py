@@ -33,6 +33,7 @@ import pandas as pd
 
 from . import config, crests, db, nombres
 from . import ligaf as LF
+from . import web as _web   # modo web (LAB_WEB=1): dirección de «Compartir»
 
 e = html.escape
 TZ = "Europe/Madrid"
@@ -1206,7 +1207,7 @@ def build() -> str:
 <section class="detail" id="jugador-ver" hidden></section>
 {foot}
 </div>
-{busca}{R.JORNADAS_JS}<script>window.LAB_URL = {json.dumps(config.PANEL_URLS.get("f", ""))};</script>
+{busca}{R.JORNADAS_JS}<script>window.LAB_URL = {_web.lab_url_js("f")};</script>
 {JUG_JS}{js_nav}{busca_js}{TX.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
         page = R.es_texto(R.es_decimals(page), flechas=False)
         page = crests.with_crests(page)

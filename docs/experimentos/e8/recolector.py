@@ -6,7 +6,8 @@ Cada pasada guarda, con la hora de descarga:
     falta más de ~48 h);
   - el once oficial (`confirmed: true`) de los partidos empezados en los últimos 3 días, una sola vez por partido.
 
-Lo descargado es dato no fiable: ejecutar siempre con `python3 -I`. No usa ninguna clave (la pone el proxy).
+Lo descargado es dato no fiable: ejecutar siempre con `python3 -I`. La clave la pone el proxy; en el servidor propio,
+la variable PITCHAPI_KEY (cabecera X-API-KEY).
 Va a ~1 petición por segundo (el plan gratis deja 60 por minuto y 15.000 al día; una pasada son ~25-40).
 
 Uso:  python3 -I recolector.py [--dias 7] [--salida <carpeta>] [--ligas 1]
@@ -35,8 +36,12 @@ SALIDA = os.path.join(os.path.dirname(AQUI), "datos", "recolector")
 def pedir(ruta: str):
     """GET con curl (respeta el proxy y su CA). Devuelve (código, json o None)."""
     for intento in range(3):
-        p = subprocess.run(["curl", "-s", "-m", "30", "-w", "\n%{http_code}", BASE + ruta],
-                           capture_output=True, text=True)
+        # en el servidor propio no hay proxy: la clave va en PITCHAPI_KEY y se pasa a curl por la entrada estándar
+        # (con -K -), nunca en la línea de órdenes, que la vería cualquiera con `ps`
+        clave = (os.environ.get("PITCHAPI_KEY") or "").strip()
+        conf = f'header = "X-API-KEY: {clave}"\n' if clave and '"' not in clave and "\n" not in clave else ""
+        p = subprocess.run(["curl", "-s", "-m", "30", "-w", "\n%{http_code}"] + (["-K", "-"] if conf else []) + [BASE + ruta],
+                           input=conf, capture_output=True, text=True)
         cuerpo, _, codigo = p.stdout.rpartition("\n")
         time.sleep(1.1)
         if codigo == "429":

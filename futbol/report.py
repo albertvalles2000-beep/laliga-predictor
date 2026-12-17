@@ -12,6 +12,7 @@ from . import b365, config, db, engine, evaluate, jugadores, nombres, recap
 from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos aprobados el 10/12/2026)
 from . import markets as mk
 from . import temporada_extra as _tx
+from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MONTHS = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -8389,7 +8390,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {json.dumps(config.PANEL_URLS.get(config.LIGA, ""))};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)
@@ -8414,7 +8415,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     if FICHAS_DIFERIDAS:
         page = diferir_fichas(page)
     completo = page.replace("<!--INT-->", "").replace("<!--/INT-->", "")
-    if PANEL_UNICO:
+    if PANEL_UNICO and not config.WEB:   # modo web (LAB_WEB=1): siempre la pública y la interna por separado
         path.write_text(completo, encoding="utf-8")
     else:
         # Dos salidas del mismo panel: la pública, sin la pestaña Interno ni recuentos nuestros (lo que va entre las
@@ -8423,7 +8424,10 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         interno = config.REPORTS_DIR / "interno"
         interno.mkdir(parents=True, exist_ok=True)
         liga_ = "Segunda" if config.SEGUNDA else "Primera"
-        (interno / "panel.html").write_text(completo.replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1), encoding="utf-8")
+        completo = completo.replace(f"<title>Laboratorio {liga_}</title>", f"<title>Interno {liga_}</title>", 1)
+        if config.WEB:   # en la web, lo que se guardaba con claude.use va al almacén propio (futbol/web_api.py)
+            completo = _web.con_shim(completo, config.LIGA)
+        (interno / "panel.html").write_text(completo, encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)
     return str(path)
