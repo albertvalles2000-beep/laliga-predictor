@@ -60,7 +60,9 @@ LIGAS_FUERA = ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1",
                # 11/12/2026 (el usuario: «¿no se pueden buscar los escudos?»): más ligas de ESPN para las trayectorias
                "eng.2", "ita.2", "ger.2", "fra.2", "ned.2", "bel.1", "tur.1", "sco.1", "aut.1", "gre.1", "den.1", "sui.1",
                "nor.1", "rou.1", "isr.1", "arg.1", "bra.1", "uru.1", "chi.1", "col.1", "mex.1", "usa.1", "ksa.1", "aus.1",
-               "swe.1", "rus.1", "jpn.1")
+               "swe.1", "rus.1", "jpn.1",
+               # 17/12/2026 (el usuario: «siguen faltando muchos escudos»): la Copa trae clubes de Primera y Segunda RFEF
+               "esp.copa_del_rey")
 _F: dict | None = None
 
 
@@ -103,7 +105,8 @@ def refresh_fuera(verbose: bool = True) -> int:
 # de ESPN (su API «core» sí da los equipos de cada temporada; la de siempre solo da los de ahora)
 PASADAS = {**{lg: range(2003, 2026) for lg in ("esp.1", "esp.2")},
            **{lg: range(2010, 2026) for lg in ("eng.1", "ita.1", "ger.1", "fra.1", "por.1", "ned.1", "bel.1")},
-           **{lg: range(2012, 2026) for lg in ("eng.2", "ita.2", "ger.2", "fra.2")}}
+           **{lg: range(2012, 2026) for lg in ("eng.2", "ita.2", "ger.2", "fra.2")},
+           "esp.copa_del_rey": range(2010, 2026)}
 
 
 def refresh_pasadas(verbose: bool = True) -> int:
