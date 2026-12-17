@@ -8,14 +8,17 @@ RGPD y LOPDGDD, Ley del Juego) con modelos habituales: los tiene que revisar un 
 Al pie de cada página van los enlaces; cada uno abre la ventana legal en su sección. La primera visita enseña la
 puerta de +18 («Tengo 18 años o más»), que se recuerda en el navegador; si el navegador no deja guardarlo, sale en
 cada visita. En las capturas automáticas (navigator.webdriver) no sale.
+La puerta está apagada desde el 17/12/2026 («quita lo de 18 años de momento»): PUERTA_18 = True la vuelve a poner.
 """
 from __future__ import annotations
 
 import html
+import re
 
 from . import config
 
 REVISION = "17/12/2026"
+PUERTA_18 = False   # 17/12/2026: el usuario pidió quitar la puerta de +18 de momento
 PEND = "<em class='lgx-p'>Pendiente de completar</em>"
 
 
@@ -86,7 +89,7 @@ Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" 
     links = "".join(f"<button type='button' class='lgx-l' data-lgx='{i}'>{t}</button>" for i, t, _ in secs)
     tabs = "".join(f"<button type='button' class='lgx-t' data-lgx='{i}'>{t}</button>" for i, t, _ in secs)
     body = "".join(f"<section id='{i}' class='lgx-s'><h3>{t}</h3>{c}</section>" for i, t, c in secs)
-    return f"""<nav class="lgx-foot" aria-label="Información legal"><span class="lgx-18" aria-label="Solo mayores de 18 años">+18</span>{links}</nav>
+    out = f"""<nav class="lgx-foot" aria-label="Información legal"><span class="lgx-18" aria-label="Solo mayores de 18 años">+18</span>{links}</nav>
 <div class="lgx-ov" id="lgx" hidden role="dialog" aria-modal="true" aria-labelledby="lgx-h"><div class="lgx-box">
 <div class="lgx-hd"><b id="lgx-h">Información legal</b><button type="button" class="lgx-x" aria-label="Cerrar">×</button></div>
 <div class="lgx-tabs">{tabs}</div><div class="lgx-sc">{body}<p class="lgx-rev">Última revisión: {REVISION}.</p></div></div></div>
@@ -97,6 +100,10 @@ Ordenación del Juego (<a href="https://www.ordenacionjuego.es" target="_blank" 
 <p class="lgx-gm" hidden>Esta web no es para ti. Si el juego te preocupa a ti o a alguien cercano, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a> hay ayuda.</p>
 <small>Al entrar aceptas las <button type="button" class="lgx-gl" data-lgx="lgx-uso">condiciones de uso</button>. No usamos cookies.</small></div></div>
 {CSS}{JS}"""
+    if not PUERTA_18:   # sin puerta: fuera su bloque y la frase de las cookies que la nombra
+        out = re.sub(r'<div class="lgx-gate".*?</small></div></div>\n', "", out, count=1, flags=re.S)
+        out = out.replace(", que ya confirmaste tener 18 años y alguna", " y alguna")
+    return out
 
 
 CSS = """<style>
@@ -152,9 +159,9 @@ body.lgx-lock { overflow: hidden; }
 
 JS = r"""<script>
 (() => {   // ventana legal y puerta de +18 (17/12/2026)
-  const ov = document.getElementById("lgx"), gate = document.getElementById("lgx-gate");
+  const ov = document.getElementById("lgx"), gate = document.getElementById("lgx-gate");   // gate: null si la puerta está apagada
   if (!ov || ov.dataset.ok) return; ov.dataset.ok = "1";
-  const lock = () => document.body.classList.toggle("lgx-lock", !ov.hidden || !gate.hidden);
+  const lock = () => document.body.classList.toggle("lgx-lock", !ov.hidden || (gate && !gate.hidden));
   const marca = id => ov.querySelectorAll(".lgx-t").forEach(t => t.classList.toggle("on", t.dataset.lgx === id));
   let antes = null;
   const abre = id => { antes = document.activeElement; ov.hidden = false; lock(); const s = document.getElementById(id);
@@ -169,9 +176,11 @@ JS = r"""<script>
   sc.addEventListener("scroll", () => { let cur = null; const top = sc.getBoundingClientRect().top + 40;
     sc.querySelectorAll(".lgx-s").forEach(s => { if (s.getBoundingClientRect().top <= top) cur = s.id; }); if (cur) marca(cur); }, {passive: true});
   // puerta de +18: se recuerda en el navegador; sin almacenamiento, sale en cada visita; en las capturas automáticas, no
+  if (gate) {
   let visto = false; try { visto = localStorage.getItem("lab18") === "1"; } catch (e) {}
   if (!visto && !navigator.webdriver) { gate.hidden = false; lock(); setTimeout(() => gate.querySelector(".lgx-ok").focus(), 50); }
   gate.querySelector(".lgx-ok").addEventListener("click", () => { try { localStorage.setItem("lab18", "1"); } catch (e) {} gate.hidden = true; lock(); });
   gate.querySelector(".lgx-no").addEventListener("click", () => { gate.querySelector(".lgx-gb").hidden = true; gate.querySelector(".lgx-gm").hidden = false; });
+  }
 })();
 </script>"""
