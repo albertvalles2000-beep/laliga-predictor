@@ -4,6 +4,9 @@ Hace lo que en claude.ai hacían las tareas de un solo uso «Prepartido automát
 50 minutos antes de cada turno (partidos de Primera y Segunda que empiezan a la misma hora) lanza el prepartido, y 115
 minutos después del inicio, el resultado. Cada turno se lanza una sola vez: lo apunta en registro/reloj.json.
 Los turnos salen de futbol/prepartidos.py, el mismo código que usan las tareas de claude.ai.
+
+También mira data/web/quiniela/peticiones/: cuando el usuario pulsa «Leer mi quiniela ahora» en la Quiniela interna, la
+página deja ahí una petición; el reloj lanza la tarea «boletos» y aparta la petición a registro/peticiones/.
 """
 from __future__ import annotations
 
@@ -56,6 +59,15 @@ def main() -> None:
                 continue
             reg[clave] = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
             lanzar(tipo, inicio)
+    # «Leer mi quiniela ahora»: una tarea por tanda de peticiones
+    pet = D / "data" / "web" / "quiniela" / "peticiones"
+    pend = sorted(pet.glob("*.json")) if pet.is_dir() else []
+    if pend:
+        hechas = D / "registro" / "peticiones"
+        hechas.mkdir(parents=True, exist_ok=True)
+        for f in pend:
+            f.replace(hechas / f.name)
+        lanzar("boletos", "")
     # se olvida lo de hace más de 10 días
     limite = ahora - pd.Timedelta(days=10)
     reg = {k: v for k, v in reg.items() if pd.Timestamp(k.split(" ", 1)[1]) > limite}
