@@ -110,6 +110,7 @@ CSS = """<style>
 .lgx-ov, .lgx-gate { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
   background: rgba(10,22,36,.62); }
 .lgx-ov[hidden], .lgx-gate[hidden] { display: none !important; }
+.lgx-ov { z-index: 9100; }   /* la ventana legal se abre también desde la puerta de +18: va por encima de ella */
 .lgx-box { width: min(860px, 100%); max-height: min(88vh, 900px); display: grid; grid-template-rows: auto auto minmax(0, 1fr); background: #fff; color: #14202b;
   box-shadow: 0 30px 70px -20px rgba(0,0,0,.5); border-bottom: 4px solid #f0b23e; }
 .lgx-hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--navy, #14304a); color: #fff; }
