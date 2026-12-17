@@ -1563,7 +1563,7 @@ body { overflow-x: clip; }
 .vst-t { grid-area: t; margin: 0; font: 700 clamp(30px, 4vw, 42px)/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .vst-t b { color: transparent; background: linear-gradient(90deg, #8cc4f5, #d6ecff 60%, #8cc4f5); -webkit-background-clip: text; background-clip: text; }
 .vst-n { grid-area: n; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; }
-.vst-n div { display: flex; align-items: center; gap: 9px; padding: 2px 18px; border-left: 1px solid rgba(140,196,245,.25); }
+.vst-n div { display: flex; align-items: baseline; gap: 9px; padding: 2px 18px; border-left: 1px solid rgba(140,196,245,.25); }
 .vst-n div:first-child { border-left: 0; padding-left: 0; } .vst-n div:last-child { padding-right: 0; }
 .vst-n b { font: 700 26px/1 var(--display); letter-spacing: -.01em; white-space: nowrap; } .vst-n b small { font-size: .55em; color: var(--sky); margin-left: 3px; letter-spacing: .02em; }
 .vst-n span { font-size: 12px; line-height: 1.25; color: #b9c9d8; max-width: 24ch; }
