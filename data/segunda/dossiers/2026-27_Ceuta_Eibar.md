@@ -2,23 +2,23 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 24% / 26% / 51% · solo modelo (sin cuotas): 26% / 28% / 46%
-- +2,5: 47% · ambos marcan: 52%
-- Córners esperados [5.0275728719030734, 4.3792326065763785] · tarjetas [3.2405598171744643, 2.8066619600529727] · faltas totales 29.87166303220256 · tiros [13.548040729539634, 12.399605759253202]
+- 1X2 final: 24% / 25% / 51% · solo modelo (sin cuotas): 26% / 28% / 46%
+- +2,5: 50% · ambos marcan: 54%
+- Córners esperados [5.172976921857822, 4.514980555720381] · tarjetas [3.233297064592798, 2.81171205283053] · faltas totales 30.733418600408047 · tiros [13.776236097237629, 12.477949391655107]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Ceuta: 15/11 en Tenerife 0-2 P | 23/11 vs Almería 2-3 P | 29/11 en Granada 1-3 P | 06/12 vs Albacete 0-0 E | 12/12 en Leganés 3-3 E
 - Eibar: 22/11 en Girona 1-2 P | 28/11 vs Burgos 3-0 G | 05/12 en Sabadell 0-0 E | 09/12 en Castellón 0-2 P | 13/12 vs Sporting Gijón 0-0 E
 - Elo [1280.2345399390845, 1502.96830924477] (tendencia [-20.35303000983754, -10.319401739746127]) · posición [22.0, 7.0] · ppg [0.3888888888888889, 1.6111111111111112]
-- Goles a favor/contra (10): [0.9, 0.8] / [2.3, 1.2] · tiros a puerta [4.3, 5.0] · xG 5 [1.175, 1.6525000000000003] / contra [2.1624999999999996, 1.135] · eficacia [0.20930232558139536, 0.16]
+- Goles a favor/contra (10): [0.9, 0.8] / [2.3, 1.2] · tiros a puerta [4.3, 5.1] · xG 5 [1.124, 1.6160000000000003] / contra [1.9979999999999998, 1.076] · eficacia [0.20930232558139536, 0.1568627450980392]
 
 ## Qué se juegan
 - {"Ceuta": {"puntos_sobre_ascenso_directo": -32.0, "puntos_sobre_playoff": -23.0, "puntos_sobre_descenso": -9.0, "jornadas_restantes": 24.0}, "Eibar": {"puntos_sobre_ascenso_directo": -10.0, "puntos_sobre_playoff": -1.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 24.0}}
 ## Calendario y viaje
 - {"Ceuta": {"dias_descanso": 7.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 511.9116665415119}, "Eibar": {"dias_descanso": 6.09375, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 826.9994625841168}} · viaje visitante 847.0880961136023 km
 ## Clima
-- {'temperatura': 18.1, 'lluvia_mm': 0.0, 'viento_kmh': 29.2}
+- {'temperatura': 16.9, 'lluvia_mm': 0.2, 'viento_kmh': 29.3}
 
 ## Estilo (media liga entre paréntesis)
 - Ceuta: posesión 49 % (49 %) · pases 386 · precisión 80 % · centros sin dato · juego directo sin dato · entradas 15,9 · despejes 18,4 · faltas 15,0 · concede: tiros 13,3, córners 3,7, centros sin dato
@@ -38,13 +38,13 @@
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Ceuta ~50 %; tiros esperados Ceuta 15,6 · Eibar 12,1.
-- Marca primero el Ceuta (35 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (53 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde y genera un 24 % más de peligro.
-- Marca primero el Eibar (58 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 27 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde y genera un 21 % más de peligro.
-- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.
+- Arranque: posesión esperada de Ceuta ~50 %; tiros esperados Ceuta 15,7 · Eibar 12,1.
+- Marca primero el Ceuta (35 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (54 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde y genera un 24 % más de peligro.
+- Marca primero el Eibar (59 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 27 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde y genera un 21 % más de peligro.
+- Sin goles (6 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Ceuta: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,6 · ≥13: 69 % · ≥15: 54 % · ≥17: 40 %
-- Eibar: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %
+- Ceuta: corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %
+- Eibar: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Ceuta': '4-2-3-1', 'Eibar': '4-2-3-1'}
 - Ceuta: Pedro López (G), Marino Illescas (LM), Alejandro Meléndez (RM), Edgar Sevikyan (AM-R), Matos (LB), Omar Sadik (F), José Antonio Abad (RB), Adrián Lapeña Ruíz (CD-L), Anuar (AM-L), Yann Bodiger (CD-L), Cedric Teguia (LF)
@@ -52,8 +52,10 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/), Carlos Hernández (https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/)
-- Bajas registradas de Eibar: ninguna
+- Bajas registradas de Ceuta: Jordi Escobar (https://www.infobae.com/espana/agencias/2026/11/28/el-delantero-jordi-escobar-operado-con-exito-de-la-rotura-ligamento-de-la-rodilla/), Carlos Hernández (https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/), Kuki Zalazar (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-15T11:22 AS: Kuki y Carlos se despiden del 2026 — https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/
+- Bajas registradas de Eibar: Anaitz Arbilla (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf)
+  · prensa 2026-12-15T11:22 AS: Kuki y Carlos se despiden del 2026 — https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Ceuta · sancionados: Carlos Hernández (ciclo de amarillas (5.ª), titular 90% de los últimos 10), Kuki Zalazar (ciclo de amarillas (5.ª), titular 100% de los últimos 10) · apercibidos: Marino Illescas (4 am.)
@@ -72,39 +74,39 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- goles_visitante: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%
-- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 13.5 · ≥9: 89% · ≥11: 75% · ≥13: 57% · ≥15: 39% · ≥17: 23% · ≥19: 12%
-- tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%
+- goles_local: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%
+- goles_visitante: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%
+- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%
+- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 13.8 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%
+- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 38% · ≥16: 22% · ≥18: 12%
 - tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%
-- tiros_puerta_visitante: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%
-- corners_local: media 5.0 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%
-- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 28% · ≥7: 17%
-- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%
-- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
+- tiros_puerta_visitante: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 13%
+- corners_local: media 5.2 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%
+- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%
+- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 28%
+- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 40% · ≥5: 23% · ≥6: 11%
 - tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
 - tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
-- faltas_total: media 29.9 · ≥25: 84% · ≥27: 73% · ≥29: 59% · ≥31: 44% · ≥33: 31% · ≥35: 20%
-- posesion_local: media 47.0 · ≥36: 93% · ≥41: 80% · ≥46: 58% · ≥51: 32% · ≥56: 13% · ≥61: 4%
-- ambos_marcan: 52%
-- resultado: 1 24% · X 26% · 2 51%
+- faltas_total: media 30.7 · ≥26: 83% · ≥28: 71% · ≥30: 58% · ≥32: 43% · ≥34: 30% · ≥36: 19%
+- posesion_local: media 47.4 · ≥37: 92% · ≥42: 78% · ≥47: 55% · ≥52: 29% · ≥57: 12% · ≥62: 3%
+- ambos_marcan: 54%
+- resultado: 1 24% · X 25% · 2 51%
 
 ## Cara a cara
 - 2025-10-03 Ceuta 1-0 Eibar | 2026-04-05 Eibar 3-0 Ceuta | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Ceuta 2026-12-13 [] El Ceuta, rebelde en el precipicio
-- Ceuta 2026-12-13 [] La polémica marca el final del Leganés - Ceuta
-- Ceuta 2026-12-12 [] Aprobados y suspensos del Ceuta: un punto para seguir creyendo en la utopía
-- Ceuta 2026-12-12 [] El Ceuta pesca un punto postrero ante un frágil Leganés
-- Ceuta 2026-12-12 [] Butarque resucita al Ceuta
+- Ceuta 2026-12-17 [] Firmado el Acuerdo de Gestión de 2027 para la sanidad de Ceuta
+- Ceuta 2026-12-17 [] La Guardia Civil admite a la jueza Tardón que la llegada de inmigrantes a Ceuta se había disparado ya cinco días antes de la invasión
+- Ceuta 2026-12-16 [] La paradoja económica de Ceuta: ¿Puede su economía sostener a toda su población?
+- Ceuta 2026-12-16 [] Inauguración de la exposición Mediterráneos en el Museo de Ceuta
+- Ceuta 2026-12-16 [] Exigencias para cruzar la frontera entre Ceuta y Marruecos: de los 1.000 euros al seguro médico
+- Eibar 2026-12-16 [] El Eibar renueva a Aranbarri en su peor momento
+- Eibar 2026-12-16 [] Gorostiza y Mendilibar, el liderazgo que ató el Eibar a la élite
 - Eibar 2026-12-13 [] Eibar y Sporting firman unas tablas con sabor a derrota
 - Eibar 2026-12-13 [] Aprobados y suspensos del Eibar: el empuje final no fue suficiente
 - Eibar 2026-12-13 [] Resumen del SD Eibar vs. Real Sporting, jornada 18 de LaLiga Hypermotion
-- Eibar 2026-12-13 [] Más expulsiones que ocasiones entre Eibar y Sporting
-- Eibar 2026-12-09 [] 2-0: El Castellón se impone con autoridad al Eibar y recupera el liderato
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

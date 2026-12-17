@@ -2,23 +2,23 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 61% / 23% / 16% · solo modelo (sin cuotas): 59% / 24% / 17%
-- +2,5: 67% · ambos marcan: 65%
-- Córners esperados [6.708415518462939, 3.89907725099334] · tarjetas [1.9585663814915755, 2.41402118179938] · faltas totales 24.941136149274993 · tiros [19.06537950242852, 10.55278137527375]
+- 1X2 final: 57% / 26% / 18% · solo modelo (sin cuotas): 56% / 26% / 18%
+- +2,5: 65% · ambos marcan: 66%
+- Córners esperados [6.751394564807658, 3.805981912987971] · tarjetas [1.9625590861225402, 2.5079420454752275] · faltas totales 24.97548167229764 · tiros [18.70415041260152, 10.761693130636882]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Sevilla: 06/11 vs Alavés 0-0 E | 21/11 vs Real Betis 1-1 E | 29/11 en Real Sociedad 4-2 G | 07/12 vs Málaga 6-1 G | 11/12 en Elche 0-0 E
 - Racing: 07/11 en Málaga 2-1 G | 22/11 vs Real Sociedad 3-2 G | 27/11 en Levante 3-1 G | 05/12 vs Deportivo 1-2 P | 12/12 en Real Betis 1-1 E
 - Elo [1503.8792790541547, 1400.6129494232373] (tendencia [33.40081308767617, 52.80987293968019]) · posición [5.0, 10.0] · ppg [1.625, 1.3125]
-- Goles a favor/contra (10): [1.9, 1.4] / [1.7, 2.0] · tiros a puerta [5.2, 6.0] · xG 5 [1.885, 2.1825] / contra [0.7125, 2.1] · eficacia [0.36538461538461536, 0.23333333333333334]
+- Goles a favor/contra (10): [1.9, 1.4] / [1.7, 2.0] · tiros a puerta [5.2, 6.0] · xG 5 [1.61, 2.05] / contra [0.758, 2.268] · eficacia [0.36538461538461536, 0.23333333333333334]
 
 ## Qué se juegan
 - {"Sevilla": {"puntos_sobre_Champions": -5.0, "puntos_sobre_Europa": 2.0, "puntos_sobre_descenso": 13.0, "jornadas_restantes": 22.0}, "Racing": {"puntos_sobre_Champions": -10.0, "puntos_sobre_Europa": -3.0, "puntos_sobre_descenso": 8.0, "jornadas_restantes": 22.0}}
 ## Calendario y viaje
 - {"Sevilla": {"dias_descanso": 3.7083333333333335, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 914.0081604305326}, "Racing": {"dias_descanso": 6.708333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 700.7912185112685}} · viaje visitante 700.7912185112685 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 18.8, 'lluvia_mm': 0.4999999999999991, 'viento_kmh': 20.1}
 
 ## Estilo (media liga entre paréntesis)
 - Sevilla: posesión 44 % (49 %) · pases 362 · precisión 77 % · centros 14,6 · juego directo 16 % · entradas 20,5 · despejes 22,2 · faltas 15,3 · concede: tiros 12,2, córners 3,6, centros 16,6
@@ -30,11 +30,11 @@
 - **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)
 - **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)
 - **Tras recuperarlo**: tiros al contraataque 0,4 (medio)
-- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (bajo)
+- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (muy bajo)
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7
 - **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Racing
-- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)
+- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (muy bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)
 - **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)
 - **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)
 - **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)
@@ -45,14 +45,14 @@
 - [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)
 - [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)
 ### Guion
-- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 18,9 · Racing 10,8.
-- Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.
-- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 66 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.
-- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.
+- Arranque: posesión esperada de Sevilla ~48 %; tiros esperados Sevilla 18,7 · Racing 10,9.
+- Marca primero el Sevilla (64 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.
+- Marca primero el Racing (32 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 62 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.
+- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.
 - Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 82 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,9 · ≥16: 68 % · ≥18: 55 % · ≥20: 43 % | xg_local: 2,21
-- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,19
+- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 83 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,7 · ≥16: 66 % · ≥18: 54 % · ≥20: 41 % | xg_local: 2,21
+- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,9 · ≥8: 78 % · ≥10: 60 % · ≥12: 41 % | xg_visitante: 1,18
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Sevilla': '4-2-3-1', 'Racing': '4-2-3-1'}
@@ -61,8 +61,17 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Sevilla: Miguel Sierra (https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html), José Ángel Carmona (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html), Alfonso González (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html)
+- Bajas registradas de Sevilla: Miguel Sierra (https://www.marca.com/futbol/sevilla/2026/12/09/sevilla-prepara-visita-elche-agoume-fofana-guridi.html), José Ángel Carmona (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html), Alfonso González (https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html), Peque (https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html)
+  · prensa 2026-12-17T08:12 Estadio Deportivo: Salida abrupta del ex del Sevilla Ganso, ídolo del Fluminense y con un futuro incierto — https://www.estadiodeportivo.com/futbol/futbol-internacional/salida-abrupta-ex-sevilla-ganso-idolo-del-fluminense-futuro-incierto-20261217-552517.html
+  · prensa 2026-12-17T04:45 Diario de Sevilla: Diego Caneda, descubridor del héroe en la Copa del Rey: “Fran siempre ha destacado muchísimo” — https://www.diariodesevilla.es/sevillafc/diego-caneda-descubridor-heroe-copa_0_2008757103.html
+  · prensa 2026-12-16T19:43 Diario de Sevilla: Casi la mitad de la primera vuelta del Sevilla FC, entre semana — https://www.diariodesevilla.es/sevillafc/mitad-primera-vuelta-sevilla-fc_0_2008757010.html
+  · prensa 2026-12-16T14:57 Estadio Deportivo: El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado — https://www.estadiodeportivo.com/futbol/sevilla-fc/el-sevilla-confirma-los-peores-augurios-con-la-grave-lesion-de-peque-parte-medico-y-tiempo-de-baja-estimado-20261216-552497.html
+  · prensa 2026-12-16T14:14 Diario de Sevilla: El Sevilla FC confirma lo peor: Peque Fernández sufre una rotura de ligamento cruzado anterior — https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html
+  · prensa 2026-12-16T14:09 Marca: El Sevilla confirma los peores presagios con Peque — https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-confirma-peores-presagios-peque.html
+  · prensa 2026-12-16T11:18 AS: Peque se rompe el cruzado — https://as.com/futbol/primera/peque-otro-martir-para-el-sevilla-f202612-n/
+  · prensa 2026-12-16T08:58 Marca: El Sevilla, pendiente de Peque... y del mercado — https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-pendiente-peque-mercado.html
 - Bajas registradas de Racing: Pablo Ramon (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html), Pablo García (https://www.marca.com/futbol/racing-santander/2026/12/03/pablo-garcia-volvera-jugar-2027.html), Andrés Martín (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Maguette Gueye (https://as.com/futbol/pablo-ramon-se-quito-un-problema-de-encima-tras-su-lesion-f202612-n/), Alvaro Mantilla (https://www.marca.com/futbol/racing-santander/2026/12/09/pablo-ramon-baja-racing-hastra-2027.html)
+  · prensa 2026-12-15T15:19 AS: Los isquios también atacan a Junior Bita el día que los Pablos vuelven a correr — https://as.com/futbol/los-isquios-tambien-atacan-a-junior-bita-el-dia-que-los-pablos-vuelven-a-correr-f202612-n/
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Sevilla · sancionados: ninguno · apercibidos: Gabriel Suazo (4 am.), Juan Iglesias (4 am.), Lucien Agoumé (4 am.), Isaac Romero (4 am.)
@@ -81,39 +90,39 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%
-- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%
-- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%
-- tiros_local: media 19.1 · ≥15: 79% · ≥17: 66% · ≥19: 52% · ≥21: 37% · ≥23: 25% · ≥25: 16%
-- tiros_visitante: media 10.6 · ≥8: 77% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 29%
-- tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 61% · ≥7: 45% · ≥8: 31% · ≥9: 20%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%
-- corners_local: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 36% · ≥9: 26%
-- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 53% · ≥5: 35% · ≥6: 22%
-- corners_total: media 10.6 · ≥8: 79% · ≥9: 69% · ≥10: 59% · ≥11: 48% · ≥12: 38% · ≥13: 29%
+- goles_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%
+- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%
+- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%
+- tiros_local: media 18.7 · ≥14: 83% · ≥16: 71% · ≥18: 56% · ≥20: 42% · ≥22: 29% · ≥24: 18%
+- tiros_visitante: media 10.8 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 40% · ≥13: 31%
+- tiros_puerta_local: media 6.5 · ≥4: 88% · ≥5: 76% · ≥6: 62% · ≥7: 47% · ≥8: 33% · ≥9: 21%
+- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 31% · ≥6: 17%
+- corners_local: media 6.8 · ≥4: 86% · ≥5: 75% · ≥6: 63% · ≥7: 49% · ≥8: 37% · ≥9: 26%
+- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 70% · ≥4: 51% · ≥5: 34% · ≥6: 20%
+- corners_total: media 10.6 · ≥8: 78% · ≥9: 69% · ≥10: 58% · ≥11: 48% · ≥12: 37% · ≥13: 28%
 - tarjetas_local: media 2.0 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%
-- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%
-- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%
-- faltas_total: media 24.9 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 44% · ≥28: 31% · ≥30: 20%
-- posesion_local: media 49.8 · ≥39: 91% · ≥44: 78% · ≥49: 56% · ≥54: 33% · ≥59: 15% · ≥64: 5%
-- ambos_marcan: 65%
-- resultado: 1 61% · X 23% · 2 16%
+- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%
+- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%
+- faltas_total: media 25.0 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 45% · ≥28: 31% · ≥30: 20%
+- posesion_local: media 48.2 · ≥38: 90% · ≥43: 75% · ≥48: 53% · ≥53: 30% · ≥58: 13% · ≥63: 4%
+- ambos_marcan: 66%
+- resultado: 1 57% · X 26% · 2 18%
 
 ## Cara a cara
 - 2010-05-05 Racing 1-5 Sevilla | 2010-09-23 Sevilla 1-1 Racing | 2011-02-12 Racing 3-2 Sevilla | 2011-10-25 Sevilla 2-2 Racing | 2012-03-22 Racing 0-3 Sevilla | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Sevilla 2026-12-10 ['regreso'] Guridi vuelve con el grupo y apura sus opciones para viajar a Elche
-- Sevilla 2026-12-07 ['lesión'] Luis García Plaza descarta a Guridi por molestias
-- Sevilla 2026-12-13 [] Sevilla: en Cartagena, cantera
-- Sevilla 2026-12-13 [] García Plaza recluta a la cantera para el partido de Copa ante el Cartagena
-- Sevilla 2026-12-12 [] El Sevilla evita otro caso Castrín
-- Racing 2026-12-12 [] José Alberto destaca que hicieron "una gran primera parte", aunque luego "tocó defender"
-- Racing 2026-12-12 [] Canales, emocionado en su regreso a 'casa': "Ha sido de los partidos más difíciles de mi carrera"
-- Racing 2026-12-12 [] Iñigo Vicente: "El equipo ha dado la cara contra un rival de Champions"
-- Racing 2026-12-12 [] Aprobados y suspensos del Racing contra el Betis: La Cartuja es especial para Agirrezabala
-- Racing 2026-12-12 [] 1-1: El Betis paga su falta de puntería ante un buen Racing
+- Sevilla 2026-12-16 ['lesión'] El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado
+- Sevilla 2026-12-16 ['lesión'] El Sevilla FC confirma lo peor: Peque Fernández sufre una rotura de ligamento cruzado anterior
+- Sevilla 2026-12-16 ['lesión'] Luis García Plaza, sobre la lesión de Peque: "Creemos que puede ser algo serio"
+- Sevilla 2026-12-15 ['lesión'] Otro contratiempo en el Sevilla: "Peque es la mala noticia, parece una lesión grave"
+- Sevilla 2026-12-13 ['lesión'] Marcao cumple un año entero sin jugar con el Sevilla y suma 100 partidos oficiales de baja por lesión
+- Racing 2026-12-17 [] La portería a cero se le resiste al Racing
+- Racing 2026-12-16 [] «Estar tan arriba te da ese puntito de confianza», dice Iker Luque sobre la buena marcha del Racing
+- Racing 2026-12-16 [] El Atlético-Racing, el sábado 9 de enero, a las 14.00 horas
+- Racing 2026-12-16 [] El Racing abre la cesión de abono para el partido ante el Athletic
+- Racing 2026-12-15 [] El Racing ingresó más de siete millones de euros netos por derechos televisivos la temporada pasada
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

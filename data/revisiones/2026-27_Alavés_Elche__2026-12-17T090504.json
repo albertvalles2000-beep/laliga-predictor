@@ -1,0 +1,277 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Elche tendrá la pelota y el Alavés le esperará atrás para salir en largo y a la contra",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión Alavés 41-42 % (muy bajo), juego directo 18 % (muy alto), tiros al contraataque 1,0 (muy alto); Elche 54-56 %"
+    },
+    {
+      "texto": "El Alavés rematará más y mejor, sobre todo con centros para Toni Martínez y Mariano",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; se apoya en tiros esperados 15,5 frente a 10,3, xG por tiro 0,13 frente a 0,11 y ocasiones tras centro 26 % (dossier); Toni Martínez y Mariano son los dos puntas del once probable"
+    },
+    {
+      "texto": "Al Elche le cuesta pisar el área y suele acabar tirando desde fuera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros desde dentro del área 59 % (bajo), desde fuera 41 % (alto)"
+    },
+    {
+      "texto": "Quien se adelante tenderá a echarse atrás",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Guion del dossier: por delante, el Alavés genera un 23 % menos de peligro"
+    },
+    {
+      "texto": "El Alavés suma cinco partidos de Liga sin perder, con dos victorias y tres empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Sevilla 0-0, Deportivo 3-1, Real Madrid 2-1, Espanyol 2-2, Levante 3-3"
+    },
+    {
+      "texto": "El sábado remontó un 3-0 en Levante para empatar 3-3",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 12/12 (sábado) Levante 3-3; narración ESPN 3-0 en el 51'; El Correo 13/12"
+    },
+    {
+      "texto": "Con tres goles de Toni Martínez",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 56', 64' y 90'+12' de Toni Martínez"
+    },
+    {
+      "texto": "Toni Martínez lleva cinco goles en las tres últimas jornadas",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "El Correo 14/12 «Toni Martínez toma el mando goleador»: cinco goles en tres jornadas (Real Madrid, Espanyol, Levante)"
+    },
+    {
+      "texto": "El miércoles 16 ganó 0-3 en Girona en la Copa",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia 16/12 Copa, fuera ante Girona 3-0 G; narración ESPN Girona 0-3"
+    },
+    {
+      "texto": "Llega con algo menos de descanso que su rival",
+      "tipo": "calendario",
+      "estado": "falso",
+      "fuente": "Dossier, calendario: Alavés 4,0 días de descanso, Elche 8,9 días",
+      "correccion": "No es «algo menos»: tiene menos de la mitad (unos cuatro días frente a casi nueve). Decir «bastante menos descanso» o dar los días"
+    },
+    {
+      "texto": "Allí se retiró Hugo Novoa con un problema en la rodilla izquierda y está pendiente de pruebas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "El Correo 16/12 22:02: lesión en la rodilla izquierda, se fue en muletas, a la espera de pruebas; Marca 16/12 «Novoa enciende las luces de alarma». No se le da por baja, solo pendiente de pruebas"
+    },
+    {
+      "texto": "No estará Sivera, sancionado por la roja directa que vio en el descuento en Levante",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J16: SIVERA, 1 partido por expulsión directa; El Correo 13/12: roja directa en el 92'"
+    },
+    {
+      "texto": "Adrián Rodríguez es el candidato para la portería",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Marca 15/12 «Adrián salta de pantalla»: Adrián Rodríguez se estrenará en Liga el domingo ante el Elche; El Correo 15/12 lo da como protagonista ante el Elche"
+    },
+    {
+      "texto": "Abde está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Abde Rebbach apercibido con 4 amarillas (recuento contrastado con las actas de la RFEF hasta la J16)"
+    },
+    {
+      "texto": "El Elche no gana en sus cinco partidos de Liga más recientes, con tres derrotas y dos empates",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Betis 0-2 P, Levante 1-1 E, Atlético 2-3 P, Osasuna 0-2 P, Sevilla 0-0 E"
+    },
+    {
+      "texto": "Está en puestos de descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: Elche 19.º con 12 puntos"
+    },
+    {
+      "texto": "Destituyó a Anselmi y con Pepe Contreras como interino empató 0-0 con el Sevilla en su estreno",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "AS «Así es Pepe Contreras…»: interino tras la destitución de Anselmi, debut previsto el viernes ante el Sevilla; hechos de referencia 11/12 Sevilla 0-0"
+    },
+    {
+      "texto": "No juega la Copa y tendrá más de una semana para preparar el viaje",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: eliminado en Copa 01/12 ante el Cartagena (3-4); dossier: 8,9 días de descanso"
+    },
+    {
+      "texto": "Llega muy justo en el centro del campo",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Valoración"
+    },
+    {
+      "texto": "No está Redondo, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J16: REDONDO, 1 partido por acumulación de amonestaciones; Mundo Deportivo 16/12"
+    },
+    {
+      "texto": "Ni Buonanotte, que cumple el tercero de sus tres partidos de castigo por la roja en Copa",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 16/12: cumplirá su último partido de los tres de suspensión tras ser expulsado en la Copa; FutbolFantasy (bajas registradas)"
+    },
+    {
+      "texto": "Tampoco Rubén Sánchez, con una lesión muscular",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Mundo Deportivo 16/12 «Rubén Sánchez ya entrena con el Elche…»: tras un mes de baja por lesión muscular entrenó con plena normalidad y su vuelta a la convocatoria para Mendizorroza puede ser una de las novedades. La fuente de la baja registrada (MD 09/12) trata del proceso gripal de Dituro",
+      "correccion": "Quitarlo de las bajas; como mucho, decir que vuelve a entrenar tras su lesión muscular y puede regresar a la lista"
+    },
+    {
+      "texto": "Lemar es duda por un problema en el isquiotibial",
+      "tipo": "baja",
+      "estado": "falso",
+      "fuente": "Mundo Deportivo 14/12: lesión de grado 1 en el bíceps femoral confirmada por el club, duda para el Alavés; pero Mundo Deportivo 16/12: no entrenó y «no regresará al equipo hasta el próximo año»",
+      "correccion": "No es duda según la noticia más reciente. Quitar «duda»; para darlo como baja hace falta parte o lista del club o tres medios distintos (de momento solo Mundo Deportivo 16/12) y registrarlo con `bajas add`; si no, no escribirlo"
+    },
+    {
+      "texto": "Bigas, Villar y Sangaré acabaron tocados ante el Sevilla",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 16/12: Villar y Bigas acabaron con sobrecargas musculares (se esperaba que volvieran al grupo el jueves); Sangaré fue relevado por fatiga muscular pero ya entrena con normalidad. Ojo: ninguno es duda según esa noticia"
+    },
+    {
+      "texto": "El Elche tendrá cerca del 56 % del balón",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada del Alavés 42,9 % (Elche ~57 %); media del Elche 56 %"
+    },
+    {
+      "texto": "Solo el 59 % de sus tiros salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, ataque organizado del Elche: 59 % (bajo)"
+    },
+    {
+      "texto": "Su peligro llegará sobre todo de lejos",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; 41 % de tiros desde fuera (dossier)"
+    },
+    {
+      "texto": "El Elche hace el 76 % de sus faltas en campo rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, defensa organizada del Elche: 76 %"
+    },
+    {
+      "texto": "El Alavés acierta solo el 77 % de sus pases",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión de pase 77 % (muy bajo)"
+    },
+    {
+      "texto": "El Alavés juega en largo, con un 18 % de balones largos, de los que más en Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: juego directo 18 % (muy alto) en los últimos partidos; 17 % de temporada"
+    },
+    {
+      "texto": "Saca el 26 % de sus ocasiones de un centro",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: ocasiones tras centro 26 % (alto)"
+    },
+    {
+      "texto": "Se le esperan unos tres cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros_cabeza_local media 2,6"
+    },
+    {
+      "texto": "Remata una vez por partido al contragolpe, una de las cifras más altas de la liga",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 1,0 (muy alto)"
+    },
+    {
+      "texto": "Una defensa del Elche que juega muy adelantada",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: fueras de juego que provoca 3,5 (muy alto)"
+    },
+    {
+      "texto": "Se espera un Alavés con cerca del 44 % del balón y unos 15 remates por 11 del Elche",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión local media 42,9 %; tiros 15,5 y 10,3 (redondeos justos pero aceptables: «cerca del 43 %» y «unos 10» serían más exactos)"
+    },
+    {
+      "texto": "El Alavés es favorito, sin serlo de forma aplastante, y el empate tiene sitio",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Modelo 49 % / 29 % / 22 %"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Alavés, y cuando se adelanta gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion: marca primero el Alavés 59 % frente a 34 %; gana 7 de cada 10"
+    },
+    {
+      "texto": "Si se adelanta el Elche, el Alavés aprieta más y saca al menos el empate en algo más de la mitad de los casos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion: empata o remonta el 55 %; genera un 24 % más de peligro"
+    },
+    {
+      "texto": "En uno de cada cuatro partidos el primer gol no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Guion: «en un 25 % de los casos no llega hasta la segunda parte»"
+    },
+    {
+      "texto": "Ante el Sevilla tuvo el 61 % del balón y remató 14 veces por nueve del rival",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Base de datos (ESPN, team_box) Elche-Sevilla 11/12: posesión 61,1 %, tiros 14 y 9"
+    },
+    {
+      "texto": "El Alavés llega con la Copa de Girona en las piernas, y un portero nuevo bajo palos",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Copa 16/12 en Girona; Sivera sancionado, Adrián a la portería (Marca 15/12)"
+    },
+    {
+      "texto": "Diez goles entre sus dos encuentros más recientes",
+      "tipo": "resultado",
+      "estado": "falso",
+      "fuente": "Hechos de referencia: 12/12 Levante 3-3 (6 goles) y 16/12 Girona 0-3 (3 goles) = 9",
+      "correccion": "Nueve goles entre sus dos últimos partidos (o «diez entre sus dos últimos de Liga»: Espanyol 2-2 y Levante 3-3)"
+    },
+    {
+      "texto": "Si Lemar y los tocados se recuperan, el Elche tendría más fútbol en el centro",
+      "tipo": "opinion",
+      "estado": "opinion",
+      "fuente": "Lectura; ojo con Lemar, que según MD 16/12 no vuelve hasta el año próximo"
+    },
+    {
+      "texto": "Tesis 1-7 (remates de cabeza y a balón parado, posesión, faltas, tarjetas, goles)",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Predicciones; confianzas en línea con el modelo (0,88, 0,80, 0,87 = 1-0,13 aprox., 0,75, faltas ≥23 81 %, tarjetas ≥3 87 %, goles ≥2 77 %)"
+    }
+  ],
+  "resumen": "44 afirmaciones repasadas: hay que corregir cuatro: Rubén Sánchez no es baja (ya entrena con normalidad), Lemar no es «duda» (MD 16/12 dice que no vuelve hasta el año próximo; o se confirma como baja con fuente válida o se quita), son nueve y no diez goles en los dos últimos partidos del Alavés, y la diferencia de descanso no es «algo menos» (4 días frente a casi 9).",
+  "match_id": "2026-27_Alavés_Elche",
+  "clase": "previa",
+  "huella": "f81b445d9fb633f51f0b883472ab23f990076a3be9df06c67ff6f38b8d52f28c",
+  "hecha": "2026-12-17T09:05:04.293557+00:00"
+}

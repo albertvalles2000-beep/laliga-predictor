@@ -3,22 +3,22 @@
 
 ## Modelo y mercado
 - 1X2 final: 42% / 27% / 31% · solo modelo (sin cuotas): 41% / 28% / 31%
-- +2,5: 46% · ambos marcan: 53%
-- Córners esperados [5.285036617031718, 3.74500108638661] · tarjetas [2.8442712906746044, 2.905757862459635] · faltas totales 28.396830240146976 · tiros [15.914250734614821, 10.934784010142433]
+- +2,5: 48% · ambos marcan: 54%
+- Córners esperados [5.374191254408293, 3.771453204668296] · tarjetas [2.9963035843085217, 2.963033569010191] · faltas totales 28.24508236623535 · tiros [15.406152667914137, 10.926843515023817]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Burgos: 13/11 en Leganés 1-3 P | 22/11 vs Albacete 1-0 G | 28/11 en Eibar 0-3 P | 07/12 vs Cádiz 4-3 G | 13/12 en Mallorca 0-1 P
 - Girona: 14/11 en Real Oviedo 2-1 G | 22/11 vs Eibar 2-1 G | 28/11 en Eldense 2-3 P | 06/12 vs Valladolid 2-0 G | 13/12 en Granada 0-0 E
 - Elo [1487.5351738372378, 1505.3135940965042] (tendencia [-49.60886987855861, 27.889956736768454]) · posición [6.0, 4.0] · ppg [1.6666666666666667, 1.7222222222222223]
-- Goles a favor/contra (10): [1.3, 1.6] / [1.5, 0.9] · tiros a puerta [5.1, 3.8] · xG 5 [1.3425, 1.3675] / contra [1.725, 1.5075] · eficacia [0.2549019607843137, 0.42105263157894735]
+- Goles a favor/contra (10): [1.3, 1.6] / [1.5, 0.9] · tiros a puerta [5.1, 3.8] · xG 5 [1.342, 1.332] / contra [1.556, 1.704] · eficacia [0.2549019607843137, 0.42105263157894735]
 
 ## Qué se juegan
 - {"Burgos": {"puntos_sobre_ascenso_directo": -9.0, "puntos_sobre_playoff": 0.0, "puntos_sobre_descenso": 14.0, "jornadas_restantes": 24.0}, "Girona": {"puntos_sobre_ascenso_directo": -8.0, "puntos_sobre_playoff": 1.0, "puntos_sobre_descenso": 15.0, "jornadas_restantes": 24.0}}
 ## Calendario y viaje
 - {"Burgos": {"dias_descanso": 6.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 615.8112555174405}, "Girona": {"dias_descanso": 2.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 766.4039650041685}} · viaje visitante 539.2933920402269 km
 ## Clima
-- {'temperatura': 7.9, 'lluvia_mm': 0.8, 'viento_kmh': 33.3}
+- {'temperatura': 5.0, 'lluvia_mm': 0.0, 'viento_kmh': 32.4}
 
 ## Estilo (media liga entre paréntesis)
 - Burgos: posesión 46 % (49 %) · pases 376 · precisión 78 % · centros sin dato · juego directo sin dato · entradas 19,1 · despejes 21,1 · faltas 14,9 · concede: tiros 13,4, córners 4,5, centros sin dato
@@ -27,24 +27,24 @@
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Burgos
-- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 13,7 (alto)
+- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 78 % (bajo); tiros por partido 13,7 (medio)
 - **Defensa organizada**: tiros que concede 13,4 (medio)
 - **Balón parado**: córners a favor 5,0 (medio)
 ### Girona
 - **Ataque organizado**: posesión 49 % (medio); precisión de pase 84 % (medio); tiros por partido 13,1 (medio)
-- **Defensa organizada**: tiros que concede 13,6 (alto)
+- **Defensa organizada**: tiros que concede 13,7 (alto)
 - **Balón parado**: córners a favor 4,2 (bajo)
 - _Sin narración jugada a jugada en los últimos partidos de Burgos ni de Girona (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,7 · Girona 11,6.
-- Marca primero el Burgos (54 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Girona empata o remonta en el 33 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.
-- Marca primero el Girona (39 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 44 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
+- Arranque: posesión esperada de Burgos ~49 %; tiros esperados Burgos 15,5 · Girona 11,5.
+- Marca primero el Burgos (54 %): Tendría mucho ganado (el Burgos gana 7 de cada 10 veces), pero el Girona empata o remonta en el 34 % de los casos. Por delante, el Burgos suele echarse atrás y genera un 29 % menos de peligro. El Girona aprieta cuando pierde y genera un 20 % más de peligro.
+- Marca primero el Girona (40 %): Tendría mucho ganado (el Girona gana 6 de cada 10 veces), pero el Burgos empata o remonta en el 45 % de los casos. Por delante, el Girona suele echarse atrás y genera un 23 % menos de peligro.
 - Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Burgos: corners_local: media 5,3 · ≥3: 85 % · ≥5: 57 % · ≥7: 31 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %
-- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 38 %
+- Burgos: corners_local: media 5,4 · ≥3: 85 % · ≥5: 58 % · ≥7: 31 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 54 % · ≥17: 40 %
+- Girona: corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Burgos': '4-4-2', 'Girona': '4-4-2'}
 - Burgos: Ander Cantero (G), Curro (CF-L), Unai Vencedor (CM-R), Álex Lizancos (RB), Javi Llabrés (LM), Alberto Dadie (RM), Pablo Galdames (CM-L), Sergio González (CD-R), Brais Martínez (LB), Alex Fores (CF-L), Jon Karrikaburu (CF-R)
@@ -72,38 +72,39 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.3 · ≥1: 74% · ≥2: 39% · ≥3: 15% · ≥4: 5% · ≥5: 1% · ≥6: 0%
-- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.5 · ≥1: 91% · ≥2: 70% · ≥3: 45% · ≥4: 23% · ≥5: 10% · ≥6: 4%
-- goles_1a_parte: media 1.1 · ≥1: 65% · ≥2: 29% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%
-- tiros_local: media 15.9 · ≥11: 88% · ≥13: 76% · ≥15: 60% · ≥17: 43% · ≥19: 28% · ≥21: 16%
-- tiros_visitante: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 52% · ≥12: 41% · ≥13: 32%
+- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%
+- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%
+- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- tiros_local: media 15.4 · ≥11: 86% · ≥13: 72% · ≥15: 55% · ≥17: 38% · ≥19: 24% · ≥21: 14%
+- tiros_visitante: media 10.9 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 51% · ≥12: 41% · ≥13: 32%
 - tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%
-- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 87% · ≥3: 69% · ≥4: 48% · ≥5: 29% · ≥6: 15%
-- corners_local: media 5.3 · ≥3: 88% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 18%
-- corners_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 50% · ≥5: 32% · ≥6: 19%
-- corners_total: media 9.0 · ≥7: 77% · ≥8: 66% · ≥9: 54% · ≥10: 42% · ≥11: 31% · ≥12: 21%
-- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%
-- tarjetas_visitante: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 33% · ≥5: 17% · ≥6: 7%
-- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%
-- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 41% · ≥32: 27% · ≥34: 17%
-- posesion_local: media 48.4 · ≥38: 92% · ≥43: 78% · ≥48: 55% · ≥53: 30% · ≥58: 12% · ≥63: 3%
-- ambos_marcan: 53%
+- tiros_puerta_visitante: media 3.4 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 45% · ≥5: 26% · ≥6: 13%
+- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 60% · ≥6: 44% · ≥7: 30% · ≥8: 19%
+- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 51% · ≥5: 33% · ≥6: 19%
+- corners_total: media 9.1 · ≥7: 78% · ≥8: 67% · ≥9: 55% · ≥10: 43% · ≥11: 32% · ≥12: 23%
+- tarjetas_local: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 58% · ≥4: 35% · ≥5: 18% · ≥6: 8%
+- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%
+- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%
+- faltas_total: media 28.2 · ≥24: 81% · ≥26: 69% · ≥28: 54% · ≥30: 40% · ≥32: 26% · ≥34: 16%
+- posesion_local: media 48.5 · ≥38: 93% · ≥43: 78% · ≥48: 55% · ≥53: 30% · ≥58: 12% · ≥63: 3%
+- ambos_marcan: 54%
 - resultado: 1 42% · X 27% · 2 31%
 
 ## Cara a cara
 - 2021-12-17 Girona 3-1 Burgos | 2022-05-29 Burgos 0-0 Girona | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
+- Burgos 2026-12-15 [] Las dos caras del Burgos que le impiden mantener equilibrio
+- Burgos 2026-12-14 [] Aprobados y suspensos: El Burgos sigue perdido fuera de El Plantío
+- Burgos 2026-12-14 [] Aprobados y suspensos: el Burgos sigue perdido fuera de El Plantío
 - Burgos 2026-12-13 [] El Mallorca sufre, pero gana con uno menos al Burgos
 - Burgos 2026-12-13 [] El RCD Mallorca le pone cabeza y se lleva el partido frente al Burgos
-- Burgos 2026-12-11 [] El Burgos, récord de ingresos la pasada temporada, pero pierde cerca de un millón
-- Burgos 2026-12-07 [] 4-3: El Burgos firma una remontada de locura ante el Cádiz
+- Girona 2026-12-16 [] Quique Álvarez: "Hemos hecho un partido muy malo"
+- Girona 2026-12-16 [] Ander Cantero: “Afrontamos con sensaciones positivas el partido ante el Girona”
+- Girona 2026-12-16 [] 0-3: El Girona se despide de la Copa frente al Alavés
+- Girona 2026-12-14 [] Aitor Araque, un goleador que llama a la puerta del Girona
 - Girona 2026-12-14 [] El Girona se ahoga en su Liga
-- Girona 2026-12-13 [] RAC1 denuncia una agresión a un periodista en el Granada-Girona al grito de "Puigdemont a prisión"
-- Girona 2026-12-13 [] Junior vuelve a Girona como subcampeón tras perder la final del Mundial U17
-- Girona 2026-12-13 [] Resumen del Granada vs. Girona, jornada 18 de LaLiga Hypermotion
-- Girona 2026-12-13 [] Quique Álvarez: "No descartaría al Girona para nada"
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

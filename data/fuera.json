@@ -2892,6 +2892,53 @@
     "https://as.com/futbol/segunda/cd-eldense-fc-andorra-en-directo-laliga-hypermotion-hoy-en-vivo-f202612-d/"
    ],
    "registrado": "2026-12-14T22:21:34+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eldense_Andorra",
+   "partido": "Eldense - Andorra",
+   "fecha": "2026-12-14",
+   "marcador": "1-2",
+   "clave": "lectura|Tiros de Andorra ~12,3",
+   "categoria": "marcador",
+   "causa": "El Andorra remontó con dos goles de jugada individual y, por delante, se encerró ante el asedio del Eldense: tiró poco y le bastó.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/eldense/20261214/1004263171/andorra-remonta-sobrevive-asedio-eldense.html",
+    "https://as.com/futbol/segunda/los-lopez-del-andorra-encuentran-petroleo-en-elda-f202612-n/"
+   ],
+   "registrado": "2026-12-17T08:55:11+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eldense_Andorra",
+   "partido": "Eldense - Andorra",
+   "fecha": "2026-12-14",
+   "marcador": "1-2",
+   "clave": "lectura|Tiros de Eldense ~12,9",
+   "categoria": "marcador",
+   "causa": "El Eldense se adelantó, se vio por detrás tras la remontada y volcó el partido sobre el área del Andorra, donde su portero paró mucho: 26 tiros persiguiendo el empate.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/eldense/20261214/1004263171/andorra-remonta-sobrevive-asedio-eldense.html",
+    "https://as.com/futbol/segunda/los-lopez-del-andorra-encuentran-petroleo-en-elda-f202612-n/"
+   ],
+   "registrado": "2026-12-17T08:55:12+00:00"
+  },
+  {
+   "liga": "Segunda",
+   "match_id": "2026-27_Eldense_Andorra",
+   "partido": "Eldense - Andorra",
+   "fecha": "2026-12-14",
+   "marcador": "1-2",
+   "clave": "lectura|Posesión de Eldense ~49 % (±11)",
+   "categoria": "marcador",
+   "causa": "Con el Andorra por delante y replegado, el Eldense se quedó con el balón (67 %) en el asedio final.",
+   "previsible": "no",
+   "fuentes": [
+    "https://www.mundodeportivo.com/futbol/eldense/20261214/1004263171/andorra-remonta-sobrevive-asedio-eldense.html"
+   ],
+   "registrado": "2026-12-17T08:55:13+00:00"
   }
  ]
 }

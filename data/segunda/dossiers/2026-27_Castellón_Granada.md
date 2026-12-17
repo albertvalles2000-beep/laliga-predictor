@@ -2,23 +2,23 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 61% / 23% / 16% · solo modelo (sin cuotas): 61% / 23% / 16%
-- +2,5: 49% · ambos marcan: 49%
-- Córners esperados [6.12815645348626, 3.0620438819799447] · tarjetas [2.8145054216256913, 3.2378063142011078] · faltas totales 28.42187700131585 · tiros [16.765895081254385, 8.839486021373503]
+- 1X2 final: 62% / 22% / 15% · solo modelo (sin cuotas): 62% / 23% / 16%
+- +2,5: 49% · ambos marcan: 48%
+- Córners esperados [6.42533426312007, 3.0219679851992938] · tarjetas [2.8095527909370124, 3.322571434254622] · faltas totales 28.384492069747974 · tiros [16.871175671239925, 8.62091466477209]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Castellón: 21/11 vs Eldense 2-0 G | 29/11 en Mallorca 0-0 E | 06/12 vs Almería 2-0 G | 09/12 vs Eibar 2-0 G | 13/12 en Córdoba 4-1 G
 - Granada: 21/11 en Sabadell 1-1 E | 29/11 vs Ceuta 3-1 G | 06/12 en Sporting Gijón 0-0 E | 09/12 vs Tenerife 0-2 P | 13/12 vs Girona 0-0 E
 - Elo [1660.9928096586636, 1461.2885995808647] (tendencia [50.68803162536574, -24.26121626102008]) · posición [1.0, 3.0] · ppg [2.388888888888889, 1.7777777777777777]
-- Goles a favor/contra (10): [1.9, 1.2] / [0.3, 0.5] · tiros a puerta [4.2, 3.3] · xG 5 [1.2774999999999999, 1.3475] / contra [0.37, 1.115] · eficacia [0.4523809523809524, 0.36363636363636365]
+- Goles a favor/contra (10): [1.9, 1.2] / [0.3, 0.5] · tiros a puerta [4.2, 3.3] · xG 5 [1.496, 1.576] / contra [0.754, 1.1300000000000001] · eficacia [0.4523809523809524, 0.36363636363636365]
 
 ## Qué se juegan
 - {"Castellón": {"puntos_sobre_ascenso_directo": 4.0, "puntos_sobre_playoff": 13.0, "puntos_sobre_descenso": 27.0, "jornadas_restantes": 24.0}, "Granada": {"puntos_sobre_ascenso_directo": -7.0, "puntos_sobre_playoff": 2.0, "puntos_sobre_descenso": 16.0, "jornadas_restantes": 24.0}}
 ## Calendario y viaje
 - {"Castellón": {"dias_descanso": 4.083333333333333, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 470.12986696721345}, "Granada": {"dias_descanso": 3.0, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 3.0, "km_14_dias": 0.0}} · viaje visitante 438.51484957986213 km
 ## Clima
-- {'temperatura': 11.4, 'lluvia_mm': 0.0, 'viento_kmh': 6.4}
+- {'temperatura': 10.2, 'lluvia_mm': 0.0, 'viento_kmh': 3.9}
 
 ## Estilo (media liga entre paréntesis)
 - Castellón: posesión 56 % (49 %) · pases 496 · precisión 84 % · centros sin dato · juego directo sin dato · entradas 18,1 · despejes 15,8 · faltas 13,5 · concede: tiros 8,7, córners 3,5, centros sin dato
@@ -27,24 +27,24 @@
 
 ## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)
 ### Castellón
-- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,7 (alto)
+- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,7 (medio)
 - **Defensa organizada**: tiros que concede 8,9 (muy bajo)
 - **Balón parado**: córners a favor 4,7 (medio)
 ### Granada
-- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,6 (alto)
+- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,7 (medio)
 - **Defensa organizada**: tiros que concede 12,6 (medio)
 - **Balón parado**: córners a favor 3,7 (muy bajo)
 - _Sin narración jugada a jugada en los últimos partidos de Castellón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._
 ### Dónde se decide (cruces)
 - Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.
 ### Guion
-- Arranque: posesión esperada de Castellón ~58 %; tiros esperados Castellón 15,5 · Granada 9,2.
-- Marca primero el Castellón (66 %): Lo normal es que lo cierre: el Castellón gana 8 de cada 10 veces que se adelanta. Por delante, el Castellón suele echarse atrás y genera un 21 % menos de peligro.
-- Marca primero el Granada (28 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 63 % de los casos. Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Castellón aprieta cuando pierde y genera un 21 % más de peligro.
+- Arranque: posesión esperada de Castellón ~59 %; tiros esperados Castellón 15,6 · Granada 9,2.
+- Marca primero el Castellón (67 %): Lo normal es que lo cierre: el Castellón gana 8 de cada 10 veces que se adelanta. Por delante, el Castellón suele echarse atrás y genera un 21 % menos de peligro.
+- Marca primero el Granada (27 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 64 % de los casos. Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Castellón aprieta cuando pierde y genera un 21 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Castellón: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 54 % · ≥17: 40 %
-- Granada: corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 78 % · ≥3: 57 % | tiros_visitante: media 9,2 · ≥7: 75 % · ≥9: 54 % · ≥11: 34 %
+- Castellón: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 15,6 · ≥13: 69 % · ≥15: 54 % · ≥17: 40 %
+- Granada: corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 78 % · ≥3: 57 % | tiros_visitante: media 9,2 · ≥7: 74 % · ≥9: 53 % · ≥11: 33 %
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Castellón': '3-4-2-1', 'Granada': '4-3-3'}
 - Castellón: Romain Matthys (G), Agustín Sienra (LB), Jeremy Mellot (CD-R), Matías Orozco (RM), Ousmane Camara (CF-R), Diego Hernández Barriuso (CM-L), Álvaro Martín (CM-R), Adam Jakobsen (CF-L), Alberto (CD-L), Juanjo (RB), Israel Suero (CF-R)
@@ -52,8 +52,9 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Castellón: ninguna
+- Bajas registradas de Castellón: Iñigo Córdoba (https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13_-_Aplazados_2.pdf)
 - Bajas registradas de Granada: Gerard Gumbau (https://www.ideal.es/granadacf/gumbau-quinta-amarilla-faltara-castellon-20261213224511-nt.html)
+  · prensa 2026-12-16T11:31 Ideal: El Granada CF suma a Casadesús al grupo antes de la Copa ante el Athletic — https://www.ideal.es/granadacf/granada-suma-casadesus-grupo-copa-ante-athletic-20261216123130-nt.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Castellón · sancionados: Iñigo Córdoba (ciclo de amarillas (5.ª), titular 90% de los últimos 10) · apercibidos: Matías Orozco (4 am.)
@@ -71,39 +72,39 @@
 
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
-- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
-- goles_visitante: media 0.8 · ≥1: 55% · ≥2: 19% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%
+- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%
+- goles_visitante: media 0.8 · ≥1: 54% · ≥2: 18% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%
 - goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%
 - goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 16.8 · ≥12: 86% · ≥14: 74% · ≥16: 58% · ≥18: 42% · ≥20: 27% · ≥22: 16%
-- tiros_visitante: media 8.8 · ≥6: 84% · ≥7: 74% · ≥8: 63% · ≥9: 51% · ≥10: 39% · ≥11: 29%
-- tiros_puerta_local: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 53% · ≥7: 37% · ≥8: 23%
-- tiros_puerta_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- corners_local: media 6.1 · ≥4: 83% · ≥5: 71% · ≥6: 56% · ≥7: 41% · ≥8: 28% · ≥9: 18%
-- corners_visitante: media 3.1 · ≥1: 94% · ≥2: 79% · ≥3: 58% · ≥4: 37% · ≥5: 20% · ≥6: 10%
-- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 44% · ≥11: 32% · ≥12: 23%
+- tiros_local: media 16.9 · ≥12: 87% · ≥14: 74% · ≥16: 59% · ≥18: 42% · ≥20: 28% · ≥22: 17%
+- tiros_visitante: media 8.6 · ≥6: 83% · ≥7: 72% · ≥8: 60% · ≥9: 48% · ≥10: 37% · ≥11: 27%
+- tiros_puerta_local: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%
+- tiros_puerta_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 31% · ≥5: 16% · ≥6: 7%
+- corners_local: media 6.4 · ≥4: 86% · ≥5: 74% · ≥6: 60% · ≥7: 45% · ≥8: 32% · ≥9: 22%
+- corners_visitante: media 3.0 · ≥1: 94% · ≥2: 79% · ≥3: 57% · ≥4: 36% · ≥5: 20% · ≥6: 10%
+- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 59% · ≥10: 47% · ≥11: 35% · ≥12: 26%
 - tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%
-- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%
-- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%
-- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 27% · ≥34: 17%
-- posesion_local: media 57.7 · ≥47: 93% · ≥52: 79% · ≥57: 56% · ≥62: 31% · ≥67: 12% · ≥72: 3%
-- ambos_marcan: 49%
-- resultado: 1 61% · X 23% · 2 16%
+- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 42% · ≥5: 24% · ≥6: 12%
+- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 41% · ≥8: 27% · ≥9: 17%
+- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 41% · ≥32: 27% · ≥34: 17%
+- posesion_local: media 58.8 · ≥48: 93% · ≥53: 80% · ≥58: 57% · ≥63: 32% · ≥68: 13% · ≥73: 4%
+- ambos_marcan: 48%
+- resultado: 1 62% · X 22% · 2 15%
 
 ## Cara a cara
 - 2024-10-22 Castellón 2-3 Granada | 2025-05-25 Granada 2-1 Castellón | 2026-01-11 Granada 0-0 Castellón | 2026-04-06 Castellón 3-2 Granada | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Castellón 2026-12-14 [] El Castellón sella un nuevo récord
-- Castellón 2026-12-13 [] Aprobados y suspensos del Córdoba ante el Castellón: La racha acaba, pero la esencia sigue
-- Castellón 2026-12-13 [] Aprobados y suspensos del Córdoba ante el Castellón: la racha acaba, pero la esencia sigue
-- Castellón 2026-12-13 [] 1-4: El Castellón golea al Córdoba y refuerza su liderato
-- Castellón 2026-12-13 [] El Córdoba no puede parar la inercia del Castellón
-- Granada 2026-12-14 [] Yuri Berchiche vuelve a Granada: “Nos vienen cosas bonitas y a la vez difíciles”
-- Granada 2026-12-13 [] RAC1 denuncia una agresión a un periodista en el Granada-Girona al grito de "Puigdemont a prisión"
-- Granada 2026-12-13 [] Resumen del Granada vs. Girona, jornada 18 de LaLiga Hypermotion
-- Granada 2026-12-13 [] Aprobados y suspensos del Granada: pena máxima para Rubén Alcaraz
-- Granada 2026-12-13 [] Granada y Girona empatan sin goles en un partido de claras ocasiones
+- Castellón 2026-12-16 [] El Castellón supera una temprana expulsión para alcanzar los octavos de final
+- Castellón 2026-12-15 [] Joseba Etxeberria: “No vamos a esperar al Castellón, vamos a ir a por el partido”
+- Castellón 2026-12-15 [] El Castellón que desafió a la historia
+- Castellón 2026-12-14 [] El Castellón firma el mejor arranque de la historia de Segunda
+- Castellón 2026-12-14 [] El líder Castellón también acaba con la maldición de Córdoba
+- Granada 2026-12-15 ['lesión'] Yeray se pierde el duelo copero ante el Granada por una lesión muscular
+- Granada 2026-12-15 ['lesión'] Gambín surge como opción en el Granada CF ante la lesión de Rodelas para la Copa
+- Granada 2026-12-17 [] Granada-Athletic | Todo un camino por hacer: previa y análisis
+- Granada 2026-12-17 [] El Granada CF busca revancha con Lizoain listo para volver a ser el héroe de la Copa
+- Granada 2026-12-17 [] El Athletic ensaya los penaltis antes de Granada
 
 ## Lecciones del cuaderno
 - 2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62.

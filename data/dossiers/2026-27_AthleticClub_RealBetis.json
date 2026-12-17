@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4222635808555412,
-   0.2834013521896385,
-   0.2943350669548202
+   0.416825848621097,
+   0.2876357750865946,
+   0.2955383762923083
   ],
-  "mas_2_5": 0.5371931951177704,
-  "ambos_marcan": 0.6113554221058066,
+  "mas_2_5": 0.5365952983575043,
+  "ambos_marcan": 0.6138266431891561,
   "corners_esperados": [
-   6.760891877435133,
-   4.071676047536574
+   6.4292584443759555,
+   4.103519946304667
   ],
   "tarjetas_esperadas": [
-   2.1774409428177792,
-   2.3002463773832966
+   2.1456977128599104,
+   2.4654539253811585
   ],
-  "faltas_esperadas_total": 25.798672808943106,
+  "faltas_esperadas_total": 25.843259285278783,
   "tiros_esperados": [
-   17.55500008207118,
-   12.401729226132368
+   17.09731015451401,
+   12.53717379680158
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4056850112836177,
-   0.28071776876213295,
-   0.3135972199542494
+   0.40318348843943047,
+   0.2853440258494604,
+   0.31147248571110925
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    5.6
   ],
   "xg_5": [
-   1.9675,
-   1.2375
+   1.8699999999999999,
+   1.578
   ],
   "xg_contra_5": [
-   1.005,
-   1.875
+   0.9279999999999999,
+   1.8039999999999998
   ],
   "eficacia_10": [
    0.41304347826086957,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 702.8826362053765,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 12.0,
+  "lluvia_mm": 4.4,
+  "viento_kmh": 26.7
  },
  "estilo": {
   "Athletic Club": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -528,7 +528,7 @@
     "banda": "R",
     "minutos_ponderados": 2272,
     "foulsCommitted": 0.924,
-    "foulsSuffered": 1.51,
+    "foulsSuffered": 1.511,
     "yellowCards": 0.097,
     "totalShots": 2.375,
     "shotsOnTarget": 0.814,
@@ -633,7 +633,7 @@
      "banda": "R",
      "minutos_ponderados": 2272,
      "foulsCommitted": 0.924,
-     "foulsSuffered": 1.51,
+     "foulsSuffered": 1.511,
      "yellowCards": 0.097,
      "totalShots": 2.375,
      "shotsOnTarget": 0.814,
@@ -1022,24 +1022,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 37% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_visitante: media 1.3 · ≥1: 73% · ≥2: 38% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
   "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 55% · ≥4: 33% · ≥5: 17% · ≥6: 7%",
   "- goles_1a_parte: media 1.2 · ≥1: 71% · ≥2: 35% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 17.6 · ≥13: 84% · ≥15: 71% · ≥17: 56% · ≥19: 40% · ≥21: 27% · ≥23: 17%",
-  "- tiros_visitante: media 12.4 · ≥8: 88% · ≥10: 73% · ≥12: 55% · ≥14: 37% · ≥16: 23% · ≥18: 12%",
-  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 32% · ≥8: 20%",
-  "- tiros_puerta_visitante: media 4.5 · ≥2: 93% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 30% · ≥7: 17%",
-  "- corners_local: media 6.8 · ≥4: 86% · ≥5: 76% · ≥6: 63% · ≥7: 49% · ≥8: 37% · ≥9: 26%",
-  "- corners_visitante: media 4.1 · ≥2: 88% · ≥3: 74% · ≥4: 56% · ≥5: 38% · ≥6: 24% · ≥7: 14%",
-  "- corners_total: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 31%",
-  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%",
-  "- faltas_total: media 25.8 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 43% · ≥29: 30% · ≥31: 19%",
-  "- posesion_local: media 56.3 · ≥46: 90% · ≥51: 76% · ≥56: 54% · ≥61: 31% · ≥66: 13% · ≥71: 4%",
+  "- tiros_local: media 17.1 · ≥13: 82% · ≥15: 68% · ≥17: 52% · ≥19: 37% · ≥21: 24% · ≥23: 14%",
+  "- tiros_visitante: media 12.5 · ≥8: 88% · ≥10: 74% · ≥12: 56% · ≥14: 38% · ≥16: 24% · ≥18: 13%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 63% · ≥6: 46% · ≥7: 31% · ≥8: 19%",
+  "- tiros_puerta_visitante: media 4.5 · ≥2: 93% · ≥3: 81% · ≥4: 65% · ≥5: 46% · ≥6: 30% · ≥7: 17%",
+  "- corners_local: media 6.4 · ≥4: 84% · ≥5: 72% · ≥6: 59% · ≥7: 45% · ≥8: 33% · ≥9: 23%",
+  "- corners_visitante: media 4.1 · ≥2: 89% · ≥3: 74% · ≥4: 56% · ≥5: 39% · ≥6: 25% · ≥7: 15%",
+  "- corners_total: media 10.5 · ≥8: 78% · ≥9: 69% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 28%",
+  "- tarjetas_local: media 2.1 · ≥1: 88% · ≥2: 63% · ≥3: 36% · ≥4: 17% · ≥5: 7% · ≥6: 2%",
+  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 45% · ≥4: 24% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 84% · ≥4: 68% · ≥5: 49% · ≥6: 32% · ≥7: 18%",
+  "- faltas_total: media 25.8 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 30% · ≥31: 20%",
+  "- posesion_local: media 55.2 · ≥45: 90% · ≥50: 76% · ≥55: 54% · ≥60: 30% · ≥65: 13% · ≥70: 4%",
   "- ambos_marcan: 61%",
-  "- resultado: 1 42% · X 28% · 2 29%"
+  "- resultado: 1 42% · X 29% · 2 30%"
  ],
  "sanciones": {
   "Athletic Club": {
@@ -1062,6 +1062,13 @@
  "noticias": {
   "Athletic Club": [
    {
+    "fecha": "2026-12-15",
+    "titular": "Antiviolencia propone una sanción de 5.000€ al Rayo por el lanzamiento de objetos ante el Athletic",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "Yuri, Vivian y Maroan están de vuelta en el Athletic",
     "señales": [
@@ -1069,36 +1076,50 @@
     ]
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Yuri no viaja a Madrid para visitar al Rayo y Galarreta regresa a la lista del Athletic",
+    "fecha": "2026-12-12",
+    "titular": "Vivián, Yuri y Maroan regresan a la lista del Athletic para medirse al Deportivo",
     "señales": [
      "regreso"
     ]
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "Terzic habla sobre los lesionados del Athletic",
+    "fecha": "2026-12-17",
+    "titular": "La divertida anécdota de los jugadores del Athletic en el banquillo de Riazor: «Yo ahí no me meto ni loco»",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "El Athletic ensaya los penaltis antes de Granada",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "El héroe del Athletic en la semifinal frente al Granada está listo para jugar",
+    "señales": []
+   }
+  ],
+  "Real Betis": [
+   {
+    "fecha": "2026-12-15",
+    "titular": "Durísima propuesta de sanción para el Betis",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "Una plaga de lesiones que obliga a reivindicaciones en el Betis",
     "señales": [
      "lesión"
     ]
    },
    {
     "fecha": "2026-12-14",
-    "titular": "El todoterreno del Athletic",
-    "señales": []
+    "titular": "Natan vuelve al grupo antes del cruce de Copa frente al Zamora",
+    "señales": [
+     "regreso"
+    ]
    },
-   {
-    "fecha": "2026-12-14",
-    "titular": "El Athletic apela a la lógica en Riazor",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Terzic: \"Imaginé a Guruzeta en el campo, le he echado de menos\"",
-    "señales": []
-   }
-  ],
-  "Real Betis": [
    {
     "fecha": "2026-12-14",
     "titular": "Lo Celso se despide de 2026 explicando el origen de su lesión",
@@ -1119,27 +1140,6 @@
     "señales": [
      "lesión"
     ]
-   },
-   {
-    "fecha": "2026-12-10",
-    "titular": "Las lesiones amenazan al Betis: Antony, Natan y Ceballos caen",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Saltan las alarmas en el Betis: Antony, lesionado y con cara de mucho dolor",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Antony, lesionado frente al Como",
-    "señales": [
-     "lesión"
-    ]
    }
   ]
  },
@@ -1153,7 +1153,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Athletic Club\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 22,8 (muy alto); tiros por partido 15,8 (alto); xG por partido 1,70 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 10,8 (bajo); xG que concede 1,00 (muy bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 2,9 (muy alto); xG a balón parado 0,44 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/14,3, empatando 16,1/9,3, perdiendo 16,0/8,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,1, encajados +4,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Betis\n- **Ataque organizado**: posesión 52 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 17,7 (medio); tiros por partido 15,9 (alto); xG por partido 1,73 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,59 (alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta) 73 % (bajo); fueras de juego que provoca (línea alta) 2,5 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (alto)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,1 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,0 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,1, empatando 15,4/13,1, perdiendo 15,3/13,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −2,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,3 tiros a balón parado, y la media de los equipos de casa es 1,8. Tira 2,9 veces por partido a balón parado y el Betis concede 2,0. (fuerza 0,64)\n- [Balón parado] El Athletic debería forzar más córners de lo normal. Se le esperan unos 7 córners, y la media de los equipos de casa es 5,5. Saca 6,2 por partido y el Betis concede 5,5. (fuerza 0,60)\n### Guion\n- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,6 · Real Betis 12,2.\n- Marca primero el Athletic (53 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 34 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.\n- Marca primero el Betis (40 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (48 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros a balón parado del Athletic: 1 o más al descanso; Córners del Athletic: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 87 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,7 · ≥4: 83 % · ≥6: 60 % · ≥8: 36 % | tiros_local: media 17,6 · ≥15: 67 % · ≥17: 54 % · ≥19: 41 % | xg_local: 1,94\n- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,2 · ≥10: 70 % · ≥12: 52 % · ≥14: 36 % | xg_visitante: 1,15\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Athletic Club\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 84 % (medio); juego directo (balón largo) 11 % (medio); centros por partido 22,8 (muy alto); tiros por partido 15,8 (alto); xG por partido 1,70 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 22 % (medio); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 10,8 (bajo); xG que concede 1,00 (muy bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 10,8 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 2,9 (muy alto); xG a balón parado 0,44 (muy alto); tiros a balón parado que concede 1,5 (bajo); córners a favor 6,2 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 10,5/14,3, empatando 16,1/9,3, perdiendo 16,0/8,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −4,1, encajados +4,3 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Betis\n- **Ataque organizado**: posesión 52 % (medio); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 17,7 (medio); tiros por partido 15,9 (alto); xG por partido 1,73 (alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 17 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,59 (alto); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,8 (medio); faltas en campo rival (presión alta) 73 % (medio); fueras de juego que provoca (línea alta) 2,5 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (alto)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 2,1 (alto); xG a balón parado 0,31 (alto); tiros a balón parado que concede 2,0 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 14,6/15,1, empatando 15,4/13,1, perdiendo 15,3/13,5\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,4, encajados −2,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Athletic debería tirar más a balón parado de lo normal. Se le esperan 2,3 tiros a balón parado, y la media de los equipos de casa es 1,8. Tira 2,9 veces por partido a balón parado y el Betis concede 2,0. (fuerza 0,64)\n### Guion\n- Arranque: posesión esperada de Athletic Club ~55 %; tiros esperados Athletic Club 17,3 · Real Betis 12,3.\n- Marca primero el Athletic (53 %): Tendría mucho ganado (el Athletic gana 7 de cada 10 veces), pero el Betis empata o remonta en el 35 % de los casos. El Betis aprieta cuando pierde y genera un 23 % más de peligro.\n- Marca primero el Betis (41 %): Ni así está hecho: el Athletic empata o remonta casi la mitad de las veces (48 %). El Athletic aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros a balón parado del Athletic: 1 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Athletic Club: tiros_cabeza_local: media 2,9 · ≥1: 90 % · ≥2: 72 % · ≥3: 51 % | tiros_balon_parado_local: media 2,3 · ≥1: 88 % · ≥2: 64 % · ≥3: 40 % | tiros_contraataque_local: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 6,5 · ≥4: 82 % · ≥6: 57 % · ≥8: 34 % | tiros_local: media 17,3 · ≥15: 65 % · ≥17: 52 % · ≥19: 39 % | xg_local: 1,94\n- Real Betis: tiros_cabeza_visitante: media 1,6 · ≥1: 76 % · ≥2: 46 % · ≥3: 23 % | tiros_balon_parado_visitante: media 1,6 · ≥1: 77 % · ≥2: 46 % · ≥3: 22 % | tiros_contraataque_visitante: media 0,6 · ≥1: 47 % · ≥2: 13 % · ≥3: 3 % | corners_visitante: media 4,2 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,3 · ≥10: 70 % · ≥12: 53 % · ≥14: 37 % | xg_visitante: 1,15\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1177,6 +1177,21 @@
      "fuente": "https://www.marca.com/futbol/seleccion/2026/11/21/imga-primera-baja-espana-mundial.html",
      "motivo": "Lesión en los isquiotibiales; cuatro o cinco semanas",
      "hasta": "2026-12-18"
+    },
+    {
+     "equipo": "Athletic Club",
+     "jugador": "Yeray Álvarez",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-17",
+     "fuente": "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
+     "fuentes": [
+      "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
+      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261215/1004263333/yeray-dice-adios-queda-2026.html",
+      "https://www.comuniate.com/noticias/39740/saltan-las-alarmas-en-el-athletic-yeray-alvarez-vuelve-a-caer-lesionado"
+     ],
+     "motivo": "Lesión en el sóleo de la pierna izquierda; fuera lo que queda de 2026",
+     "hasta": "2026-12-31"
     }
    ],
    "Real Betis": [
@@ -1223,7 +1238,14 @@
    ]
   },
   "prensa": {
-   "Athletic Club": [],
+   "Athletic Club": [
+    {
+     "fecha": "2026-12-17T07:16",
+     "medio": "El Correo",
+     "titular": "La divertida anécdota de los jugadores del Athletic en el banquillo de Riazor: «Yo ahí no me meto ni loco»",
+     "enlace": "https://www.elcorreo.com/athletic/divertida-anecdota-jugadores-athletic-banquillo-riazor-ahi-20261217080730-nt.html"
+    }
+   ],
    "Real Betis": []
   }
  }

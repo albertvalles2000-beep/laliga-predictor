@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.6113627022679151,
-   0.22976291794524678,
-   0.15887437978683822
+   0.5661603429507067,
+   0.2551250316925766,
+   0.17871462535671678
   ],
-  "mas_2_5": 0.6682741029202236,
-  "ambos_marcan": 0.6498433372504773,
+  "mas_2_5": 0.6483549510530742,
+  "ambos_marcan": 0.6595785580393552,
   "corners_esperados": [
-   6.708415518462939,
-   3.89907725099334
+   6.751394564807658,
+   3.805981912987971
   ],
   "tarjetas_esperadas": [
-   1.9585663814915755,
-   2.41402118179938
+   1.9625590861225402,
+   2.5079420454752275
   ],
-  "faltas_esperadas_total": 24.941136149274993,
+  "faltas_esperadas_total": 24.97548167229764,
   "tiros_esperados": [
-   19.06537950242852,
-   10.55278137527375
+   18.70415041260152,
+   10.761693130636882
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5889203642240909,
-   0.23906719149812597,
-   0.17201244427778317
+   0.5610438565914685,
+   0.25586674880681576,
+   0.18308939460171583
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    6.0
   ],
   "xg_5": [
-   1.885,
-   2.1825
+   1.61,
+   2.05
   ],
   "xg_contra_5": [
-   0.7125,
-   2.1
+   0.758,
+   2.268
   ],
   "eficacia_10": [
    0.36538461538461536,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 700.7912185112685,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 18.8,
+  "lluvia_mm": 0.4999999999999991,
+  "viento_kmh": 20.1
  },
  "estilo": {
   "Sevilla": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -332,7 +332,7 @@
     "foulsCommitted": 0.813,
     "foulsSuffered": 0.573,
     "yellowCards": 0.282,
-    "totalShots": 0.59,
+    "totalShots": 0.591,
     "shotsOnTarget": 0.172,
     "totalGoals": 0.035,
     "goalAssists": 0.009
@@ -401,7 +401,7 @@
     "grupo": "DEL",
     "banda": "L",
     "minutos_ponderados": 1230,
-    "foulsCommitted": 0.915,
+    "foulsCommitted": 0.914,
     "foulsSuffered": 1.86,
     "yellowCards": 0.241,
     "totalShots": 1.255,
@@ -552,7 +552,7 @@
      "grupo": "DEL",
      "banda": "L",
      "minutos_ponderados": 1230,
-     "foulsCommitted": 0.915,
+     "foulsCommitted": 0.914,
      "foulsSuffered": 1.86,
      "yellowCards": 0.241,
      "totalShots": 1.255,
@@ -671,7 +671,7 @@
      "goalAssists": 0.024
     }
    ],
-   "intensidad_faltas": 7.312,
+   "intensidad_faltas": 7.313,
    "riesgo_tarjeta": 1.246
   },
   {
@@ -921,7 +921,7 @@
      "foulsCommitted": 0.813,
      "foulsSuffered": 0.573,
      "yellowCards": 0.282,
-     "totalShots": 0.59,
+     "totalShots": 0.591,
      "shotsOnTarget": 0.172,
      "totalGoals": 0.035,
      "goalAssists": 0.009
@@ -980,7 +980,7 @@
      "grupo": "DEL",
      "banda": "L",
      "minutos_ponderados": 1230,
-     "foulsCommitted": 0.915,
+     "foulsCommitted": 0.914,
      "foulsSuffered": 1.86,
      "yellowCards": 0.241,
      "totalShots": 1.255,
@@ -1050,24 +1050,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 41% · ≥4: 20% · ≥5: 9% · ≥6: 3%",
-  "- goles_visitante: media 1.2 · ≥1: 68% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.5 · ≥1: 97% · ≥2: 86% · ≥3: 67% · ≥4: 46% · ≥5: 27% · ≥6: 14%",
-  "- goles_1a_parte: media 1.5 · ≥1: 78% · ≥2: 44% · ≥3: 19% · ≥4: 7% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 19.1 · ≥15: 79% · ≥17: 66% · ≥19: 52% · ≥21: 37% · ≥23: 25% · ≥25: 16%",
-  "- tiros_visitante: media 10.6 · ≥8: 77% · ≥9: 68% · ≥10: 58% · ≥11: 47% · ≥12: 37% · ≥13: 29%",
-  "- tiros_puerta_local: media 6.4 · ≥4: 87% · ≥5: 75% · ≥6: 61% · ≥7: 45% · ≥8: 31% · ≥9: 20%",
-  "- tiros_puerta_visitante: media 3.6 · ≥1: 97% · ≥2: 86% · ≥3: 68% · ≥4: 47% · ≥5: 29% · ≥6: 16%",
-  "- corners_local: media 6.7 · ≥4: 86% · ≥5: 75% · ≥6: 62% · ≥7: 49% · ≥8: 36% · ≥9: 26%",
-  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 53% · ≥5: 35% · ≥6: 22%",
-  "- corners_total: media 10.6 · ≥8: 79% · ≥9: 69% · ≥10: 59% · ≥11: 48% · ≥12: 38% · ≥13: 29%",
+  "- goles_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 37% · ≥4: 18% · ≥5: 7% · ≥6: 2%",
+  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.4 · ≥1: 97% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 13%",
+  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 18.7 · ≥14: 83% · ≥16: 71% · ≥18: 56% · ≥20: 42% · ≥22: 29% · ≥24: 18%",
+  "- tiros_visitante: media 10.8 · ≥8: 79% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 40% · ≥13: 31%",
+  "- tiros_puerta_local: media 6.5 · ≥4: 88% · ≥5: 76% · ≥6: 62% · ≥7: 47% · ≥8: 33% · ≥9: 21%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 87% · ≥3: 70% · ≥4: 49% · ≥5: 31% · ≥6: 17%",
+  "- corners_local: media 6.8 · ≥4: 86% · ≥5: 75% · ≥6: 63% · ≥7: 49% · ≥8: 37% · ≥9: 26%",
+  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 86% · ≥3: 70% · ≥4: 51% · ≥5: 34% · ≥6: 20%",
+  "- corners_total: media 10.6 · ≥8: 78% · ≥9: 69% · ≥10: 58% · ≥11: 48% · ≥12: 37% · ≥13: 28%",
   "- tarjetas_local: media 2.0 · ≥1: 86% · ≥2: 58% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
-  "- tarjetas_total: media 4.4 · ≥2: 93% · ≥3: 81% · ≥4: 64% · ≥5: 44% · ≥6: 28% · ≥7: 15%",
-  "- faltas_total: media 24.9 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 44% · ≥28: 31% · ≥30: 20%",
-  "- posesion_local: media 49.8 · ≥39: 91% · ≥44: 78% · ≥49: 56% · ≥54: 33% · ≥59: 15% · ≥64: 5%",
-  "- ambos_marcan: 65%",
-  "- resultado: 1 61% · X 23% · 2 16%"
+  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 82% · ≥4: 65% · ≥5: 46% · ≥6: 29% · ≥7: 17%",
+  "- faltas_total: media 25.0 · ≥20: 84% · ≥22: 73% · ≥24: 59% · ≥26: 45% · ≥28: 31% · ≥30: 20%",
+  "- posesion_local: media 48.2 · ≥38: 90% · ≥43: 75% · ≥48: 53% · ≥53: 30% · ≥58: 13% · ≥63: 4%",
+  "- ambos_marcan: 66%",
+  "- resultado: 1 57% · X 26% · 2 18%"
  ],
  "sanciones": {
   "Sevilla": {
@@ -1122,69 +1122,77 @@
  "noticias": {
   "Sevilla": [
    {
-    "fecha": "2026-12-10",
-    "titular": "Guridi vuelve con el grupo y apura sus opciones para viajar a Elche",
+    "fecha": "2026-12-16",
+    "titular": "El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado",
     "señales": [
-     "regreso"
+     "lesión"
     ]
    },
    {
-    "fecha": "2026-12-07",
-    "titular": "Luis García Plaza descarta a Guridi por molestias",
+    "fecha": "2026-12-16",
+    "titular": "El Sevilla FC confirma lo peor: Peque Fernández sufre una rotura de ligamento cruzado anterior",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Luis García Plaza, sobre la lesión de Peque: \"Creemos que puede ser algo serio\"",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "Otro contratiempo en el Sevilla: \"Peque es la mala noticia, parece una lesión grave\"",
     "señales": [
      "lesión"
     ]
    },
    {
     "fecha": "2026-12-13",
-    "titular": "Sevilla: en Cartagena, cantera",
-    "señales": []
+    "titular": "Marcao cumple un año entero sin jugar con el Sevilla y suma 100 partidos oficiales de baja por lesión",
+    "señales": [
+     "lesión"
+    ]
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "García Plaza recluta a la cantera para el partido de Copa ante el Cartagena",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "El Sevilla evita otro caso Castrín",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "El Sevilla baja dos marchas",
-    "señales": []
+    "fecha": "2026-12-10",
+    "titular": "Guridi vuelve con el grupo y apura sus opciones para viajar a Elche",
+    "señales": [
+     "regreso"
+    ]
    }
   ],
   "Racing": [
    {
-    "fecha": "2026-12-12",
-    "titular": "José Alberto destaca que hicieron \"una gran primera parte\", aunque luego \"tocó defender\"",
+    "fecha": "2026-12-17",
+    "titular": "La portería a cero se le resiste al Racing",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Canales, emocionado en su regreso a 'casa': \"Ha sido de los partidos más difíciles de mi carrera\"",
+    "fecha": "2026-12-16",
+    "titular": "«Estar tan arriba te da ese puntito de confianza», dice Iker Luque sobre la buena marcha del Racing",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Iñigo Vicente: \"El equipo ha dado la cara contra un rival de Champions\"",
+    "fecha": "2026-12-16",
+    "titular": "El Atlético-Racing, el sábado 9 de enero, a las 14.00 horas",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Aprobados y suspensos del Racing contra el Betis: La Cartuja es especial para Agirrezabala",
+    "fecha": "2026-12-16",
+    "titular": "El Racing abre la cesión de abono para el partido ante el Athletic",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "1-1: El Betis paga su falta de puntería ante un buen Racing",
+    "fecha": "2026-12-15",
+    "titular": "El Racing ingresó más de siete millones de euros netos por derechos televisivos la temporada pasada",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Canales: \"El Betis es el club que más quiero fuera del Racing\"",
+    "fecha": "2026-12-15",
+    "titular": "El Racing ingresó casi siete millones de euros por derechos televisivos la temporada pasada",
     "señales": []
    }
   ]
@@ -1199,7 +1207,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~49 %; tiros esperados Sevilla 18,9 · Racing 10,8.\n- Marca primero el Sevilla (67 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (30 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 66 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 61 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 82 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,9 · ≥16: 68 % · ≥18: 55 % · ≥20: 43 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 69 % | tiros_visitante: media 10,8 · ≥8: 77 % · ≥10: 58 % · ≥12: 40 % | xg_visitante: 1,19\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sevilla\n- **Ataque organizado**: posesión 44 % (bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 16 % (alto); centros por partido 15,2 (bajo); tiros por partido 13,2 (medio); xG por partido 1,43 (medio); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 67 % (alto); ocasiones tras centro 21 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 12,0 (bajo); xG que concede 1,19 (bajo); calidad de lo que concede 0,09 (muy bajo); remates de cabeza que concede 1,6 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,0 (bajo); faltas en campo rival (presión alta) 78 % (alto); fueras de juego que provoca (línea alta) 1,0 (muy bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 1,6 (medio); xG a balón parado 0,28 (alto); tiros a balón parado que concede 1,6 (medio); córners a favor 3,6 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,7/13,8, empatando 11,6/9,9, perdiendo 14,0/10,7\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +5,8, encajados +3,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Racing\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 82 % (medio); juego directo (balón largo) 9 % (bajo); centros por partido 12,6 (muy bajo); tiros por partido 13,7 (medio); xG por partido 1,56 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 64 % (medio); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 6 % (muy alto); tiros desde fuera 36 % (medio)\n- **Defensa organizada**: tiros que concede 18,6 (muy alto); xG que concede 2,31 (muy alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 3,6 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,1 (alto); faltas en campo rival (presión alta) 75 % (medio); fueras de juego que provoca (línea alta) 2,6 (alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,7 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,9 (muy alto)\n- **Balón parado**: tiros a balón parado 1,4 (bajo); xG a balón parado 0,21 (medio); tiros a balón parado que concede 2,8 (muy alto); córners a favor 4,9 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,6/23,3, empatando 13,9/14,6, perdiendo 11,9/15,5\n- **Goles frente a xG** en sus 16 partidos con narración: marcados +0,4, encajados −0,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Racing presiona arriba: el 75 % de sus faltas las hace en campo rival. Y al Sevilla le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n- [Defensa organizada] El Sevilla presiona arriba: el 78 % de sus faltas las hace en campo rival. El Racing acierta el 82 % de sus pases. (fuerza 0,62)\n### Guion\n- Arranque: posesión esperada de Sevilla ~48 %; tiros esperados Sevilla 18,7 · Racing 10,9.\n- Marca primero el Sevilla (64 %): Lo normal es que lo cierre: el Sevilla gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Racing (32 %): Ni con el gol a favor sería favorito: el Sevilla empata o remonta en el 62 % de los casos. Por delante, el Racing suele echarse atrás y genera un 21 % menos de peligro. El Sevilla aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n- Qué vigilar: Faltas del Racing en campo rival; Faltas del Sevilla en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sevilla: tiros_cabeza_local: media 2,9 · ≥1: 91 % · ≥2: 73 % · ≥3: 52 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 59 % · ≥3: 34 % | tiros_contraataque_local: media 0,6 · ≥1: 44 % · ≥2: 12 % · ≥3: 2 % | corners_local: media 6,6 · ≥4: 83 % · ≥6: 59 % · ≥8: 35 % | tiros_local: media 18,7 · ≥16: 66 % · ≥18: 54 % · ≥20: 41 % | xg_local: 2,21\n- Racing: tiros_cabeza_visitante: media 1,4 · ≥1: 72 % · ≥2: 40 % · ≥3: 18 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 74 % · ≥2: 42 % · ≥3: 19 % | tiros_contraataque_visitante: media 0,6 · ≥1: 46 % · ≥2: 12 % · ≥3: 2 % | corners_visitante: media 3,8 · ≥1: 96 % · ≥2: 85 % · ≥3: 68 % | tiros_visitante: media 10,9 · ≥8: 78 % · ≥10: 60 % · ≥12: 41 % | xg_visitante: 1,18\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1233,6 +1241,22 @@
      "fuente": "https://www.mundodeportivo.com/futbol/sevilla/20261211/1004261709/lista-convocados-sevilla-partido-elche.html",
      "motivo": "Rotura del cruzado; fuera el resto de la temporada",
      "hasta": "2027-05-31"
+    },
+    {
+     "equipo": "Sevilla",
+     "jugador": "Peque",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-17",
+     "fuente": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html",
+     "fuentes": [
+      "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html",
+      "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-confirma-peores-presagios-peque.html",
+      "https://as.com/futbol/primera/peque-otro-martir-para-el-sevilla-f202612-n/",
+      "https://www.estadiodeportivo.com/futbol/sevilla-fc/el-sevilla-confirma-los-peores-augurios-con-la-grave-lesion-de-peque-parte-medico-y-tiempo-de-baja-estimado-20261216-552497.html"
+     ],
+     "motivo": "Rotura del ligamento cruzado anterior; fuera el resto de la temporada",
+     "hasta": "2027-06-30"
     }
    ],
    "Racing": [
@@ -1289,8 +1313,64 @@
    ]
   },
   "prensa": {
-   "Sevilla": [],
-   "Racing": []
+   "Sevilla": [
+    {
+     "fecha": "2026-12-17T08:12",
+     "medio": "Estadio Deportivo",
+     "titular": "Salida abrupta del ex del Sevilla Ganso, ídolo del Fluminense y con un futuro incierto",
+     "enlace": "https://www.estadiodeportivo.com/futbol/futbol-internacional/salida-abrupta-ex-sevilla-ganso-idolo-del-fluminense-futuro-incierto-20261217-552517.html"
+    },
+    {
+     "fecha": "2026-12-17T04:45",
+     "medio": "Diario de Sevilla",
+     "titular": "Diego Caneda, descubridor del héroe en la Copa del Rey: “Fran siempre ha destacado muchísimo”",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/diego-caneda-descubridor-heroe-copa_0_2008757103.html"
+    },
+    {
+     "fecha": "2026-12-16T19:43",
+     "medio": "Diario de Sevilla",
+     "titular": "Casi la mitad de la primera vuelta del Sevilla FC, entre semana",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/mitad-primera-vuelta-sevilla-fc_0_2008757010.html"
+    },
+    {
+     "fecha": "2026-12-16T14:57",
+     "medio": "Estadio Deportivo",
+     "titular": "El Sevilla confirma los peores augurios con la grave lesión de Peque: parte médico y tiempo de baja estimado",
+     "enlace": "https://www.estadiodeportivo.com/futbol/sevilla-fc/el-sevilla-confirma-los-peores-augurios-con-la-grave-lesion-de-peque-parte-medico-y-tiempo-de-baja-estimado-20261216-552497.html"
+    },
+    {
+     "fecha": "2026-12-16T14:14",
+     "medio": "Diario de Sevilla",
+     "titular": "El Sevilla FC confirma lo peor: Peque Fernández sufre una rotura de ligamento cruzado anterior",
+     "enlace": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html"
+    },
+    {
+     "fecha": "2026-12-16T14:09",
+     "medio": "Marca",
+     "titular": "El Sevilla confirma los peores presagios con Peque",
+     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-confirma-peores-presagios-peque.html"
+    },
+    {
+     "fecha": "2026-12-16T11:18",
+     "medio": "AS",
+     "titular": "Peque se rompe el cruzado",
+     "enlace": "https://as.com/futbol/primera/peque-otro-martir-para-el-sevilla-f202612-n/"
+    },
+    {
+     "fecha": "2026-12-16T08:58",
+     "medio": "Marca",
+     "titular": "El Sevilla, pendiente de Peque... y del mercado",
+     "enlace": "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-pendiente-peque-mercado.html"
+    }
+   ],
+   "Racing": [
+    {
+     "fecha": "2026-12-15T15:19",
+     "medio": "AS",
+     "titular": "Los isquios también atacan a Junior Bita el día que los Pablos vuelven a correr",
+     "enlace": "https://as.com/futbol/los-isquios-tambien-atacan-a-junior-bita-el-dia-que-los-pablos-vuelven-a-correr-f202612-n/"
+    }
+   ]
   }
  }
 }

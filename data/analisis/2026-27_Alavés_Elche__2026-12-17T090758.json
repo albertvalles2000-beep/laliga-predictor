@@ -1,0 +1,65 @@
+{
+  "previa": "## La lectura en tres frases\n\nEl Elche tendrá la pelota y el Alavés le esperará atrás para salir en largo y a la contra. Con menos balón, el Alavés rematará más y mejor, sobre todo con centros para Toni Martínez y Mariano; al Elche le cuesta pisar el área y suele acabar tirando desde fuera. El partido se decide en las transiciones, y el primer gol pesará mucho porque quien se adelante tenderá a echarse atrás.\n\n## La actualidad\n\nEl Alavés suma cinco partidos de Liga sin perder, con dos victorias y tres empates. El sábado remontó un 3-0 en Levante para empatar 3-3, con tres goles de Toni Martínez, que lleva cinco en las tres últimas jornadas. El miércoles 16 ganó 0-3 en Girona en la Copa y llega con bastante menos descanso que su rival: unos cuatro días frente a casi nueve. Allí se retiró Hugo Novoa con un problema en la rodilla izquierda y está pendiente de pruebas.\n\nNo estará Sivera, sancionado por la roja directa que vio en el descuento en Levante. Adrián Rodríguez es el candidato para la portería. Abde está a una amarilla de la suspensión.\n\nEl Elche no gana en sus cinco partidos de Liga más recientes, con tres derrotas y dos empates, y está en puestos de descenso. Destituyó a Anselmi y con Pepe Contreras como interino empató 0-0 con el Sevilla en su estreno. No juega la Copa y tendrá más de una semana para preparar el viaje.\n\nLlega muy justo en el centro del campo. No están Redondo, sancionado por la quinta amarilla, ni Buonanotte, que cumple el tercero de sus tres partidos de castigo por la roja en Copa.\n\n## Dónde se decide\n\n**El área del Elche.** El Elche tendrá cerca del 56 % del balón, pero solo el 59 % de sus tiros salen de dentro del área. Contra un Alavés replegado le costará sacar ocasiones claras, y su peligro llegará sobre todo de lejos.\n\n**La presión sobre la salida del Alavés.** El Elche hace el 76 % de sus faltas en campo rival y el Alavés acierta solo el 77 % de sus pases. Por eso el Alavés juega en largo, con un 18 % de balones largos, de los que más en Primera.\n\n**Los centros y la contra del Alavés.** Saca el 26 % de sus ocasiones de un centro y se le esperan unos tres cabezazos. Además remata una vez por partido al contragolpe, una de las cifras más altas de la liga, contra una defensa del Elche que juega muy adelantada.\n\n## Cómo puede ir\n\nSe espera un Alavés con cerca del 44 % del balón y unos 15 remates por 11 del Elche. El Alavés es favorito, sin serlo de forma aplastante, y el empate tiene sitio.\n\nLo más probable es que marque primero el Alavés, y cuando se adelanta gana siete de cada diez veces. Si se adelanta el Elche, el Alavés aprieta más y saca al menos el empate en algo más de la mitad de los casos. El primer gol puede tardar: en uno de cada cuatro partidos no llega hasta la segunda parte.\n\nEn directo, conviene mirar desde dónde remata el Elche. Si acumula tiros desde fuera y pocos dentro del área, el partido va por donde quiere el Alavés.\n\n## Dónde puede fallar\n\nEl Elche mejoró con Contreras. Ante el Sevilla tuvo el 61 % del balón y remató 14 veces por nueve del rival. Un técnico nuevo, aunque sea interino, puede cambiar el plan.\n\nEl Alavés llega con la Copa de Girona en las piernas, y un portero nuevo bajo palos es otro factor. Sus partidos son además muy abiertos últimamente: diez goles entre sus dos partidos de Liga más recientes.\n\nSi Bigas, Villar y Sangaré, que acabaron tocados ante el Sevilla, llegan bien, el Elche tendría más fútbol en el centro y menos dependencia de los disparos lejanos.\n",
+  "tesis": [
+    {
+      "texto": "El Alavés rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.88,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés rematará al menos una vez a balón parado.",
+      "stat": "tiros_balon_parado_local",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.8,
+      "p_modelo": null
+    },
+    {
+      "texto": "El Alavés no pasará del 53 % de posesión.",
+      "stat": "posesion_local",
+      "op": "<=",
+      "valor": 53,
+      "confianza": 0.87,
+      "p_modelo": 0.8996
+    },
+    {
+      "texto": "El Elche rematará al menos una vez de cabeza.",
+      "stat": "tiros_cabeza_visitante",
+      "op": ">=",
+      "valor": 1,
+      "confianza": 0.75,
+      "p_modelo": null
+    },
+    {
+      "texto": "Se pitarán al menos 23 faltas.",
+      "stat": "faltas_total",
+      "op": ">=",
+      "valor": 23,
+      "confianza": 0.79,
+      "p_modelo": 0.8125
+    },
+    {
+      "texto": "Se verán al menos tres tarjetas.",
+      "stat": "tarjetas_total",
+      "op": ">=",
+      "valor": 3,
+      "confianza": 0.85,
+      "p_modelo": 0.8699
+    },
+    {
+      "texto": "Habrá al menos dos goles en el partido.",
+      "stat": "goles_total",
+      "op": ">=",
+      "valor": 2,
+      "confianza": 0.76,
+      "p_modelo": 0.7653
+    }
+  ],
+  "revision": "65a5418e11dac701722b15d9ed7ea107ed9b587c4967a7db534df8e084e3a574",
+  "match_id": "2026-27_Alavés_Elche",
+  "created_at": "2026-12-17T09:07:58.814533+00:00",
+  "sha256": "7af2a3a384fc7332d6635095b7a46ad9a7769c5d454066d12dbb2cbce2a703b3"
+}

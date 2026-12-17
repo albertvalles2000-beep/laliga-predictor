@@ -1,0 +1,195 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "Osasuna viene de caer 5-0 en el Bernabéu, su única derrota en sus cinco partidos de Liga más recientes",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 07/11 1-1, 22/11 1-0, 29/11 1-1, 06/12 2-0, 13/12 0-5 en el Bernabéu"
+    },
+    {
+      "texto": "Allí Arrasate probó con tres centrales",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Crónica del Laboratorio RM-Osasuna («Osasuna metido en su área con cinco defensas»); Africa Soccer (declaraciones de Arrasate tras el 5-0): eligió una defensa de tres centrales para frenar la amplitud del Madrid"
+    },
+    {
+      "texto": "el equipo se partió en la segunda parte",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 1-0 al descanso y cuatro goles en la segunda parte (51', 69', 77', 87'); Africa Soccer: Arrasate admitió que salir más ambiciosos tras el descanso dejó espacios"
+    },
+    {
+      "texto": "Él mismo pidió que la resaca dure poco y que el equipo mejore fuera de casa",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Africa Soccer, «Arrasate admits Real Madrid's superiority after Osasuna suffer 5-0 loss»: «Osasuna must improve their performances away from home» y avisó de que la goleada podía pesar si no pasaban página rápido. Única fuente encontrada (leída a través del buscador: la página no se deja abrir)"
+    },
+    {
+      "texto": "El miércoles 16 cayó eliminado de la Copa en Majadahonda (2-1), ante un equipo de Primera RFEF",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 16/12 Copa en Rayo Majadahonda 1-2 P; el 16/12/2026 es miércoles; Mundo Deportivo 16/12: Majadahonda, penúltimo del Grupo 2 de Primera Federación"
+    },
+    {
+      "texto": "tendrá menos de tres días para recuperarse",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier, calendario: días de descanso de Osasuna 2,9"
+    },
+    {
+      "texto": "Moi Gómez, Bretones y Aitor Fernández se quedaron fuera de la lista del Bernabéu por lesión",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 12/12, «La convocatoria de Osasuna para el Bernabéu»: bajas de los lesionados Abel Bretones, Aitor Fernández y Moi Gómez"
+    },
+    {
+      "texto": "Rosier está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido con 4 amarillas (recuento contrastado con actas RFEF); asesoriasfantasy, previa de la jornada 17 Osasuna-Villarreal, lo marca apercibido"
+    },
+    {
+      "texto": "El Villarreal encadena tres victorias en Liga, la más reciente un 2-0 al Rayo",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 29/11 2-1 en Vigo, 05/12 3-1 a la Real Sociedad, 12/12 2-0 al Rayo; antes, 22/11 derrota en Barcelona"
+    },
+    {
+      "texto": "El martes 15 quedó eliminado de la Copa en Antequera, en los penaltis tras un 1-1, un día antes que Osasuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 15/12 Copa en Antequera 1-1 (penaltis 2-4); el 15/12/2026 es martes"
+    },
+    {
+      "texto": "No tendrá a Buchanan, con una lesión muscular en el bíceps femoral para unas cuatro semanas",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Baja registrada con fuente: comuniate 11/12, Íñigo Pérez en rueda de prensa: «Tenemos la baja de Tajon confirmada… es una lesión muscular», unas cuatro semanas, vuelta en enero; comuniate 10/12: bíceps femoral de la pierna derecha (parte médico), lesionado ante el Sabah. El club no ha dado plazo oficial: las cuatro semanas son una estimación"
+    },
+    {
+      "texto": "Carlos Romero o Sergi Cardona pueden ocupar su banda",
+      "tipo": "once",
+      "estado": "opinion",
+      "fuente": "Posible once; en el once probable del dossier, Romero (LM) y Cardona (LB)"
+    },
+    {
+      "texto": "Comesaña está a una amarilla de la suspensión",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: apercibido con 4 amarillas; asesoriasfantasy, previa de la jornada 17, lo marca apercibido"
+    },
+    {
+      "texto": "El Villarreal pelea por Europa",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 8.º con 24 puntos; dossier: 0 puntos sobre la zona europea"
+    },
+    {
+      "texto": "Osasuna, en mitad de la tabla, quiere alejarse del descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 12.º con 19 puntos; dossier: 6 puntos sobre el descenso"
+    },
+    {
+      "texto": "Saca 6,6 córners por partido y remata dos veces a balón parado",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, balón parado del Villarreal: córners a favor 6,6; tiros a balón parado 2,0"
+    },
+    {
+      "texto": "Osasuna concede 2,5 remates así, uno de los peores registros de la liga, y también muchos cabezazos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Osasuna: tiros a balón parado que concede 2,5 (muy alto); remates de cabeza que concede 2,6 (muy alto)"
+    },
+    {
+      "texto": "El 38 % de sus ocasiones nacen de un centro, uno de los porcentajes más altos de Primera",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Osasuna: ocasiones tras centro 38 % (muy alto)"
+    },
+    {
+      "texto": "Budimir remata tres veces cada 90 minutos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: Budimir 3,0 tiros/90"
+    },
+    {
+      "texto": "una defensa que apenas concede cabezazos: 1,6 por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Villarreal: remates de cabeza que concede 1,6 (bajo)"
+    },
+    {
+      "texto": "solo el 61 % de sus tiros salen de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, Villarreal: tiros desde dentro del área 61 % (bajo)"
+    },
+    {
+      "texto": "la puntería de Moleiro y Gueye vale mucho",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración; en el dossier son dos de los tres jugadores del Villarreal con más tiros por 90"
+    },
+    {
+      "texto": "Se espera un Osasuna con cerca del 40 % del balón y unos 12 remates por 14 del Villarreal",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: posesión esperada de Osasuna 40,2 %; tiros 11,9 y 14,0"
+    },
+    {
+      "texto": "Partido abierto, con el Villarreal como ligero favorito y mucho sitio para el empate",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Valoración. Ojo: el modelo da 24/27/49, el Villarreal dobla en probabilidad a Osasuna y «ligero» se queda algo corto"
+    },
+    {
+      "texto": "Lo más probable es que marque primero el Villarreal, y cuando se adelanta gana siete de cada diez veces",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: marca primero el Villarreal 56 %, gana 7 de cada 10"
+    },
+    {
+      "texto": "Si marca antes Osasuna… la mitad de las veces el Villarreal saca al menos un empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: el Villarreal empata o remonta el 51 %"
+    },
+    {
+      "texto": "El primer gol puede tardar: en uno de cada cuatro casos no llega hasta la segunda parte",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, guion: 25 %"
+    },
+    {
+      "texto": "Las tres últimas visitas del Villarreal a El Sadar en Liga acabaron en empate (1-1, 2-2 y 2-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Dossier, cara a cara: 25/05/2024 1-1, 24/11/2024 2-2, 31/01/2026 2-2 en El Sadar"
+    },
+    {
+      "texto": "Osasuna marca casi ocho goles menos de los que darían sus ocasiones en sus 19 partidos con datos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: goles frente a xG de Osasuna en 19 partidos, marcados −7,7"
+    },
+    {
+      "texto": "Los dos vienen de caer en la Copa ante rivales de Primera RFEF",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia y prensa: Antequera y Rayo Majadahonda, de Primera Federación (Relevo 16/12, Mundo Deportivo 16/12)"
+    },
+    {
+      "texto": "Osasuna, con un día menos de descanso",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Dossier: días de descanso 2,9 frente a 3,9"
+    }
+  ],
+  "resumen": "Segunda vuelta: el único cambio es que se ha quitado la frase sin fuente de Íñigo Pérez; 31 afirmaciones revisadas (28 ok, 3 opinión), ninguna falsa ni sin fuente: no hay nada que corregir.",
+  "match_id": "2026-27_Osasuna_Villarreal",
+  "clase": "previa",
+  "huella": "1caf4c2cc505f409359e34a302ed62fb127b9af2c51dfe2f54eea44f7ae010b3",
+  "hecha": "2026-12-17T09:09:35.023591+00:00"
+}

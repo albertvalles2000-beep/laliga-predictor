@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.38474474297131567,
-   0.2833271479290037,
-   0.3319281090996805
+   0.3970410784472199,
+   0.27586370185433895,
+   0.3270952196984412
   ],
-  "mas_2_5": 0.41555097163929566,
-  "ambos_marcan": 0.4972732037350556,
+  "mas_2_5": 0.44276872373188597,
+  "ambos_marcan": 0.5182046809649987,
   "corners_esperados": [
-   5.009254903706723,
-   4.525679307036209
+   4.981228400230554,
+   4.634421552861162
   ],
   "tarjetas_esperadas": [
-   2.61902644277826,
-   2.8485252801964
+   2.7373890478062055,
+   2.9719309089383397
   ],
-  "faltas_esperadas_total": 27.06322364045649,
+  "faltas_esperadas_total": 27.338412632601223,
   "tiros_esperados": [
-   13.232933518854152,
-   12.050596385844742
+   13.066113944891462,
+   11.997105234939378
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.33136578797786836,
-   0.31415585938203905,
-   0.3544783526400927
+   0.3303045966507274,
+   0.31517675443682036,
+   0.3545186489124522
   ]
  },
  "mercado": {
@@ -77,7 +77,7 @@
    11.500824077759034
   ],
   "posicion": [
-   17.0,
+   18.0,
    5.0
   ],
   "puntos_por_partido": [
@@ -97,12 +97,12 @@
    3.5
   ],
   "xg_5": [
-   1.6025,
-   0.55
+   1.69,
+   0.616
   ],
   "xg_contra_5": [
-   0.9724999999999999,
-   0.99
+   1.092,
+   1.06
   ],
   "eficacia_10": [
    0.3902439024390244,
@@ -143,7 +143,7 @@
  "clima": {
   "temperatura": 10.7,
   "lluvia_mm": 0.0,
-  "viento_kmh": 40.3
+  "viento_kmh": 31.4
  },
  "estilo": {
   "Albacete": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -264,7 +264,7 @@
     "banda": "C",
     "minutos_ponderados": 4837,
     "foulsCommitted": 0.857,
-    "foulsSuffered": 0.398,
+    "foulsSuffered": 0.399,
     "yellowCards": 0.148,
     "totalShots": 0.427,
     "shotsOnTarget": 0.112,
@@ -363,9 +363,9 @@
     "minutos_ponderados": 1403,
     "foulsCommitted": 2.05,
     "foulsSuffered": 0.956,
-    "yellowCards": 0.287,
+    "yellowCards": 0.286,
     "totalShots": 3.123,
-    "shotsOnTarget": 1.07,
+    "shotsOnTarget": 1.071,
     "totalGoals": 0.331,
     "goalAssists": 0.029
    },
@@ -470,20 +470,6 @@
     "goalAssists": 0.088
    },
    {
-    "jugador": "John Donald",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 2222,
-    "foulsCommitted": 1.544,
-    "foulsSuffered": 0.739,
-    "yellowCards": 0.23,
-    "totalShots": 0.678,
-    "shotsOnTarget": 0.209,
-    "totalGoals": 0.118,
-    "goalAssists": 0.008
-   },
-   {
     "jugador": "Alberto Moreno",
     "pos": "LB",
     "grupo": "DEF",
@@ -535,9 +521,23 @@
     "foulsSuffered": 1.618,
     "yellowCards": 0.155,
     "totalShots": 1.823,
-    "shotsOnTarget": 0.607,
+    "shotsOnTarget": 0.608,
     "totalGoals": 0.182,
     "goalAssists": 0.193
+   },
+   {
+    "jugador": "Antonio Sánchez",
+    "pos": "RB",
+    "grupo": "DEF",
+    "banda": "R",
+    "minutos_ponderados": 526,
+    "foulsCommitted": 1.727,
+    "foulsSuffered": 1.17,
+    "yellowCards": 0.369,
+    "totalShots": 0.78,
+    "shotsOnTarget": 0.063,
+    "totalGoals": 0.016,
+    "goalAssists": 0.021
    }
   ],
   "formacion_habitual": {
@@ -662,7 +662,7 @@
     }
    ],
    "intensidad_faltas": 5.745,
-   "riesgo_tarjeta": 0.984
+   "riesgo_tarjeta": 0.985
   }
  ],
  "jugadores_clave": {
@@ -676,9 +676,9 @@
      "minutos_ponderados": 1403,
      "foulsCommitted": 2.05,
      "foulsSuffered": 0.956,
-     "yellowCards": 0.287,
+     "yellowCards": 0.286,
      "totalShots": 3.123,
-     "shotsOnTarget": 1.07,
+     "shotsOnTarget": 1.071,
      "totalGoals": 0.331,
      "goalAssists": 0.029
     },
@@ -764,9 +764,9 @@
      "minutos_ponderados": 1403,
      "foulsCommitted": 2.05,
      "foulsSuffered": 0.956,
-     "yellowCards": 0.287,
+     "yellowCards": 0.286,
      "totalShots": 3.123,
-     "shotsOnTarget": 1.07,
+     "shotsOnTarget": 1.071,
      "totalGoals": 0.331,
      "goalAssists": 0.029
     },
@@ -863,6 +863,20 @@
    ],
    "candidatos_tarjeta": [
     {
+     "jugador": "Antonio Sánchez",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 526,
+     "foulsCommitted": 1.727,
+     "foulsSuffered": 1.17,
+     "yellowCards": 0.369,
+     "totalShots": 0.78,
+     "shotsOnTarget": 0.063,
+     "totalGoals": 0.016,
+     "goalAssists": 0.021
+    },
+    {
      "jugador": "Adam Buksa",
      "pos": "CF-L",
      "grupo": "DEL",
@@ -889,43 +903,29 @@
      "shotsOnTarget": 0.843,
      "totalGoals": 0.141,
      "goalAssists": 0.174
-    },
-    {
-     "jugador": "Pablo Torre",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1050,
-     "foulsCommitted": 0.73,
-     "foulsSuffered": 1.879,
-     "yellowCards": 0.236,
-     "totalShots": 1.984,
-     "shotsOnTarget": 0.594,
-     "totalGoals": 0.185,
-     "goalAssists": 0.088
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- goles_1a_parte: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- tiros_local: media 13.2 · ≥9: 88% · ≥11: 73% · ≥13: 54% · ≥15: 36% · ≥17: 21% · ≥19: 11%",
-  "- tiros_visitante: media 12.1 · ≥8: 87% · ≥10: 72% · ≥12: 52% · ≥14: 34% · ≥16: 19% · ≥18: 10%",
-  "- tiros_puerta_local: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 20%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 52% · ≥5: 32% · ≥6: 18%",
-  "- corners_local: media 5.0 · ≥3: 86% · ≥4: 71% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
-  "- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
-  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 60% · ≥10: 48% · ≥11: 36% · ≥12: 26%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- tarjetas_total: media 5.5 · ≥3: 91% · ≥4: 79% · ≥5: 64% · ≥6: 47% · ≥7: 31% · ≥8: 19%",
-  "- faltas_total: media 27.1 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%",
-  "- posesion_local: media 50.4 · ≥40: 92% · ≥45: 78% · ≥50: 55% · ≥55: 29% · ≥60: 12% · ≥65: 3%",
-  "- ambos_marcan: 50%",
-  "- resultado: 1 38% · X 28% · 2 33%"
+  "- goles_local: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 14% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- goles_1a_parte: media 1.0 · ≥1: 64% · ≥2: 28% · ≥3: 9% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 34% · ≥17: 20% · ≥19: 10%",
+  "- tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 62% · ≥12: 52% · ≥13: 42% · ≥14: 33%",
+  "- tiros_puerta_local: media 5.0 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 38% · ≥7: 24%",
+  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 19%",
+  "- corners_local: media 5.0 · ≥2: 95% · ≥3: 85% · ≥4: 71% · ≥5: 54% · ≥6: 38% · ≥7: 25%",
+  "- corners_visitante: media 4.6 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 48% · ≥6: 33% · ≥7: 20%",
+  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 37% · ≥12: 27%",
+  "- tarjetas_local: media 2.7 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
+  "- tarjetas_total: media 5.7 · ≥3: 92% · ≥4: 82% · ≥5: 67% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
+  "- faltas_total: media 27.3 · ≥23: 82% · ≥25: 70% · ≥27: 55% · ≥29: 40% · ≥31: 27% · ≥33: 16%",
+  "- posesion_local: media 49.2 · ≥39: 92% · ≥44: 77% · ≥49: 54% · ≥54: 29% · ≥59: 11% · ≥64: 3%",
+  "- ambos_marcan: 52%",
+  "- resultado: 1 40% · X 28% · 2 33%"
  ],
  "sanciones": {
   "Albacete": {
@@ -1007,6 +1007,11 @@
     ]
    },
    {
+    "fecha": "2026-12-16",
+    "titular": "Sequía en Mallorca",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "El Mallorca sufre, pero gana con uno menos al Burgos",
     "señales": []
@@ -1025,18 +1030,13 @@
     "fecha": "2026-12-11",
     "titular": "Comunicado del Liverpool: Pedro Marques deja el club por el Mallorca",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "Pedro Marques, nuevo director deportivo del Mallorca",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Albacete\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 76 % (muy bajo); tiros por partido 13,1 (medio)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 5,8 (alto)\n### Mallorca\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 12,3 (medio)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 5,3 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Albacete ni de Mallorca (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Albacete ~49 %; tiros esperados Albacete 13,7 · Mallorca 11,6.\n- Marca primero el Albacete (51 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 36 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 37 % menos de peligro. El Mallorca aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Mallorca (41 %): Tendría mucho ganado (el Mallorca gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 39 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (8 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Albacete: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 28 % | tiros_local: media 13,7 · ≥11: 72 % · ≥13: 56 % · ≥15: 41 %\n- Mallorca: corners_visitante: media 4,6 · ≥2: 90 % · ≥4: 62 % · ≥6: 32 % | tiros_visitante: media 11,6 · ≥9: 74 % · ≥11: 56 % · ≥13: 38 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Albacete\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 76 % (muy bajo); tiros por partido 13,1 (medio)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 5,8 (alto)\n### Mallorca\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 12,3 (medio)\n- **Defensa organizada**: tiros que concede 12,3 (medio)\n- **Balón parado**: córners a favor 5,3 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Albacete ni de Mallorca (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Albacete ~48 %; tiros esperados Albacete 13,7 · Mallorca 11,5.\n- Marca primero el Albacete (52 %): Tendría mucho ganado (el Albacete gana 6 de cada 10 veces), pero el Mallorca empata o remonta en el 35 % de los casos. Por delante, el Albacete suele echarse atrás y genera un 37 % menos de peligro. El Mallorca aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Mallorca (41 %): Tendría mucho ganado (el Mallorca gana 6 de cada 10 veces), pero el Albacete empata o remonta en el 41 % de los casos. Por delante, el Mallorca suele echarse atrás y genera un 29 % menos de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Albacete: corners_local: media 5,2 · ≥3: 83 % · ≥5: 55 % · ≥7: 28 % | tiros_local: media 13,7 · ≥11: 71 % · ≥13: 56 % · ≥15: 40 %\n- Mallorca: corners_visitante: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_visitante: media 11,5 · ≥9: 73 % · ≥11: 56 % · ≥13: 38 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1060,6 +1060,26 @@
      "desde": "2026-12-14",
      "fuente": "https://www.ultimahora.es/deportes/real-mallorca/2026/12/13/2768921/directo-real-mallorca-burgos-cf.html",
      "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Mallorca",
+     "jugador": "John Donald",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.majorcadailybulletin.com/sport/real-mallorca/2026/12/13/148273/mallorca-hold-for-hard-earned-victory.html",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Mallorca",
+     "jugador": "Fuentes",
+     "pos": "DEL",
+     "importancia": "clave",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por roja directa",
      "hasta": "2026-12-20"
     }
    ]

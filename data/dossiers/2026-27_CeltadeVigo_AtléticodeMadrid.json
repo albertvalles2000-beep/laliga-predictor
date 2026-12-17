@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.20631907072971234,
-   0.28403764616711286,
-   0.5096432831031747
+   0.18943414182424637,
+   0.32089629479426174,
+   0.4896695633814918
   ],
-  "mas_2_5": 0.5493154796759868,
-  "ambos_marcan": 0.6037260725350003,
+  "mas_2_5": 0.5151328202066565,
+  "ambos_marcan": 0.5941357227751326,
   "corners_esperados": [
-   4.858305184986777,
-   5.023933232903966
+   4.7481640667118725,
+   5.220190168959013
   ],
   "tarjetas_esperadas": [
-   2.2845663055114085,
-   2.2867706094361537
+   2.40597585856926,
+   2.3672231858854946
   ],
-  "faltas_esperadas_total": 25.114234076571762,
+  "faltas_esperadas_total": 26.388379384130776,
   "tiros_esperados": [
-   12.40283961001817,
-   13.397847186222934
+   11.99507898606013,
+   14.291622124584398
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.20403431930636237,
-   0.28303061386114553,
-   0.5129350668324921
+   0.19371813699963975,
+   0.32114620545939443,
+   0.4851356575409659
   ]
  },
  "mercado": {
@@ -53,11 +53,11 @@
  },
  "forma": {
   "Celta de Vigo": [
-   "31/10 en Rayo Vallecano 0-3 P",
    "08/11 vs Levante 0-0 E",
    "21/11 en Real Madrid 1-2 P",
    "29/11 vs Villarreal 1-2 P",
-   "05/12 en Barcelona 1-4 P"
+   "05/12 en Barcelona 1-4 P",
+   "14/12 en Espanyol 1-1 E"
   ],
   "Atlético de Madrid": [
    "22/11 en Getafe 3-0 G",
@@ -69,11 +69,11 @@
  },
  "nivel": {
   "elo": [
-   1441.1468228880058,
+   1443.0387491908175,
    1626.2058710600666
   ],
   "tendencia_elo_5": [
-   -48.1646521833286,
+   -25.706699900759077,
    -12.1897414924249
   ],
   "posicion": [
@@ -81,7 +81,7 @@
    3.0
   ],
   "puntos_por_partido": [
-   0.8666666666666667,
+   0.875,
    2.0588235294117645
   ],
   "goles_favor_10": [
@@ -93,28 +93,28 @@
    1.5
   ],
   "tiros_puerta_10": [
-   4.1,
+   4.0,
    5.4
   ],
   "xg_5": [
-   1.636,
-   2.5949999999999998
+   1.614,
+   2.202
   ],
   "xg_contra_5": [
-   1.9760000000000002,
-   1.4275
+   2.278,
+   1.366
   ],
   "eficacia_10": [
-   0.2682926829268293,
+   0.275,
    0.3888888888888889
   ]
  },
  "motivacion": {
   "Celta de Vigo": {
-   "puntos_sobre_Champions": -18.0,
-   "puntos_sobre_Europa": -11.0,
-   "puntos_sobre_descenso": 0.0,
-   "jornadas_restantes": 23.0
+   "puntos_sobre_Champions": -17.0,
+   "puntos_sobre_Europa": -10.0,
+   "puntos_sobre_descenso": 1.0,
+   "jornadas_restantes": 22.0
   },
   "Atlético de Madrid": {
    "puntos_sobre_Champions": 4.0,
@@ -132,48 +132,48 @@
    "km_14_dias": 2062.1042001085743
   },
   "Atlético de Madrid": {
-   "dias_descanso": 7.09375,
+   "dias_descanso": 3.8020833333333335,
    "viene_de_europa": false,
    "juega_europa_despues": false,
-   "partidos_14_dias": 3.0,
-   "km_14_dias": 1414.121038980237
+   "partidos_14_dias": 4.0,
+   "km_14_dias": 1900.2148091478496
   }
  },
  "viaje_visitante_km": 465.2128925167946,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 12.9,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 19.5
  },
  "estilo": {
   "Celta de Vigo": {
    "propio": {
-    "possessionPct": 46.685,
-    "totalPasses": 478.155,
-    "pass_acc": 0.843,
-    "totalCrosses": 12.416,
-    "long_share": 0.1,
-    "totalTackles": 14.659,
-    "totalClearance": 18.932,
-    "foulsCommitted": 12.797,
-    "wonCorners": 3.105,
-    "totalShots": 10.865,
-    "offsides": 3.746,
-    "interceptions": 7.71
+    "possessionPct": 46.778,
+    "totalPasses": 466.247,
+    "pass_acc": 0.84,
+    "totalCrosses": 13.601,
+    "long_share": 0.106,
+    "totalTackles": 14.72,
+    "totalClearance": 18.944,
+    "foulsCommitted": 12.833,
+    "wonCorners": 3.806,
+    "totalShots": 11.249,
+    "offsides": 3.432,
+    "interceptions": 7.042
    },
    "concede": {
-    "possessionPct": 53.315,
-    "totalPasses": 546.663,
-    "pass_acc": 0.871,
-    "totalCrosses": 14.353,
-    "long_share": 0.095,
-    "totalTackles": 13.172,
-    "totalClearance": 19.359,
-    "foulsCommitted": 12.199,
-    "wonCorners": 3.721,
-    "totalShots": 14.482,
-    "offsides": 0.866,
-    "interceptions": 9.945
+    "possessionPct": 53.222,
+    "totalPasses": 531.784,
+    "pass_acc": 0.868,
+    "totalCrosses": 15.37,
+    "long_share": 0.1,
+    "totalTackles": 13.321,
+    "totalClearance": 21.454,
+    "foulsCommitted": 13.243,
+    "wonCorners": 5.031,
+    "totalShots": 15.655,
+    "offsides": 0.89,
+    "interceptions": 9.595
    }
   },
   "Atlético de Madrid": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -230,154 +230,154 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 3307,
+    "minutos_ponderados": 3347,
     "foulsCommitted": 0.002,
-    "foulsSuffered": 0.189,
-    "yellowCards": 0.063,
+    "foulsSuffered": 0.184,
+    "yellowCards": 0.062,
     "totalShots": 0.0,
     "shotsOnTarget": 0.0,
     "totalGoals": 0.0,
     "goalAssists": 0.0
    },
    {
-    "jugador": "Ilaix Moriba",
-    "pos": "CM-L",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 3938,
-    "foulsCommitted": 1.564,
-    "foulsSuffered": 1.957,
-    "yellowCards": 0.302,
-    "totalShots": 0.892,
-    "shotsOnTarget": 0.254,
-    "totalGoals": 0.071,
-    "goalAssists": 0.079
-   },
-   {
     "jugador": "Marcos Alonso",
     "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 4172,
-    "foulsCommitted": 0.974,
-    "foulsSuffered": 0.774,
-    "yellowCards": 0.257,
-    "totalShots": 0.784,
-    "shotsOnTarget": 0.168,
-    "totalGoals": 0.048,
+    "minutos_ponderados": 4188,
+    "foulsCommitted": 1.016,
+    "foulsSuffered": 0.761,
+    "yellowCards": 0.252,
+    "totalShots": 0.848,
+    "shotsOnTarget": 0.185,
+    "totalGoals": 0.047,
     "goalAssists": 0.005
    },
    {
     "jugador": "Javi Rueda",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 1751,
-    "foulsCommitted": 1.53,
-    "foulsSuffered": 1.345,
-    "yellowCards": 0.349,
-    "totalShots": 1.183,
-    "shotsOnTarget": 0.382,
-    "totalGoals": 0.114,
-    "goalAssists": 0.192
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1815,
+    "foulsCommitted": 1.5,
+    "foulsSuffered": 1.261,
+    "yellowCards": 0.348,
+    "totalShots": 0.912,
+    "shotsOnTarget": 0.262,
+    "totalGoals": 0.068,
+    "goalAssists": 0.178
    },
    {
     "jugador": "Javi Rodríguez",
     "pos": "CD-R",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 3475,
-    "foulsCommitted": 1.122,
-    "foulsSuffered": 0.969,
-    "yellowCards": 0.189,
-    "totalShots": 0.467,
-    "shotsOnTarget": 0.137,
-    "totalGoals": 0.055,
-    "goalAssists": 0.062
-   },
-   {
-    "jugador": "Andrés Antañón",
-    "pos": "CM-R",
-    "grupo": "MED",
-    "banda": "C",
-    "minutos_ponderados": 326,
-    "foulsCommitted": 1.539,
-    "foulsSuffered": 0.855,
-    "yellowCards": 0.147,
-    "totalShots": 1.469,
-    "shotsOnTarget": 0.544,
-    "totalGoals": 0.062,
-    "goalAssists": 0.062
+    "minutos_ponderados": 3485,
+    "foulsCommitted": 1.15,
+    "foulsSuffered": 0.977,
+    "yellowCards": 0.209,
+    "totalShots": 0.46,
+    "shotsOnTarget": 0.134,
+    "totalGoals": 0.054,
+    "goalAssists": 0.061
    },
    {
     "jugador": "Pablo Durán",
     "pos": "F",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2217,
-    "foulsCommitted": 1.352,
-    "foulsSuffered": 1.094,
-    "yellowCards": 0.099,
-    "totalShots": 2.294,
-    "shotsOnTarget": 1.078,
-    "totalGoals": 0.243,
-    "goalAssists": 0.129
-   },
-   {
-    "jugador": "Sergio Carreira",
-    "pos": "LM",
-    "grupo": "MED",
-    "banda": "L",
-    "minutos_ponderados": 3293,
-    "foulsCommitted": 0.816,
-    "foulsSuffered": 1.063,
-    "yellowCards": 0.113,
-    "totalShots": 0.666,
-    "shotsOnTarget": 0.217,
-    "totalGoals": 0.049,
-    "goalAssists": 0.066
+    "minutos_ponderados": 2273,
+    "foulsCommitted": 1.308,
+    "foulsSuffered": 1.06,
+    "yellowCards": 0.096,
+    "totalShots": 2.351,
+    "shotsOnTarget": 1.075,
+    "totalGoals": 0.235,
+    "goalAssists": 0.124
    },
    {
     "jugador": "Hugo Álvarez",
-    "pos": "CF-R",
+    "pos": "CF-L",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2581,
-    "foulsCommitted": 1.167,
-    "foulsSuffered": 1.186,
-    "yellowCards": 0.154,
-    "totalShots": 1.332,
-    "shotsOnTarget": 0.521,
-    "totalGoals": 0.19,
-    "goalAssists": 0.168
+    "minutos_ponderados": 2631,
+    "foulsCommitted": 1.162,
+    "foulsSuffered": 1.241,
+    "yellowCards": 0.15,
+    "totalShots": 1.325,
+    "shotsOnTarget": 0.507,
+    "totalGoals": 0.185,
+    "goalAssists": 0.163
    },
    {
     "jugador": "Javi Galán",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 4604,
-    "foulsCommitted": 1.577,
-    "foulsSuffered": 1.869,
-    "yellowCards": 0.244,
-    "totalShots": 0.427,
+    "minutos_ponderados": 4597,
+    "foulsCommitted": 1.557,
+    "foulsSuffered": 1.863,
+    "yellowCards": 0.241,
+    "totalShots": 0.423,
     "shotsOnTarget": 0.086,
     "totalGoals": 0.011,
-    "goalAssists": 0.075
+    "goalAssists": 0.074
    },
    {
-    "jugador": "Couhaib Driouech",
-    "pos": "CF-L",
+    "jugador": "Ilaix Moriba",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 3890,
+    "foulsCommitted": 1.601,
+    "foulsSuffered": 1.972,
+    "yellowCards": 0.302,
+    "totalShots": 0.911,
+    "shotsOnTarget": 0.274,
+    "totalGoals": 0.092,
+    "goalAssists": 0.079
+   },
+   {
+    "jugador": "Ferran Jutglà",
+    "pos": "CF-R",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 296,
-    "foulsCommitted": 1.147,
-    "foulsSuffered": 1.215,
-    "yellowCards": 0.219,
-    "totalShots": 1.963,
-    "shotsOnTarget": 0.661,
-    "totalGoals": 0.191,
-    "goalAssists": 0.083
+    "minutos_ponderados": 2013,
+    "foulsCommitted": 1.33,
+    "foulsSuffered": 1.888,
+    "yellowCards": 0.18,
+    "totalShots": 2.24,
+    "shotsOnTarget": 1.059,
+    "totalGoals": 0.403,
+    "goalAssists": 0.101
+   },
+   {
+    "jugador": "Yoel Lago",
+    "pos": "CD",
+    "grupo": "DEF",
+    "banda": "C",
+    "minutos_ponderados": 2179,
+    "foulsCommitted": 1.553,
+    "foulsSuffered": 1.227,
+    "yellowCards": 0.345,
+    "totalShots": 0.212,
+    "shotsOnTarget": 0.023,
+    "totalGoals": 0.006,
+    "goalAssists": 0.03
+   },
+   {
+    "jugador": "Hugo Burcio",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 336,
+    "foulsCommitted": 1.731,
+    "foulsSuffered": 1.481,
+    "yellowCards": 0.258,
+    "totalShots": 1.211,
+    "shotsOnTarget": 0.315,
+    "totalGoals": 0.061,
+    "goalAssists": 0.061
    }
   ],
   "Atlético de Madrid": [
@@ -547,32 +547,18 @@
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Sergio Carreira",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3293,
-     "foulsCommitted": 0.816,
-     "foulsSuffered": 1.063,
-     "yellowCards": 0.113,
-     "totalShots": 0.666,
-     "shotsOnTarget": 0.217,
-     "totalGoals": 0.049,
-     "goalAssists": 0.066
-    },
-    {
      "jugador": "Javi Galán",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4604,
-     "foulsCommitted": 1.577,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.244,
-     "totalShots": 0.427,
+     "minutos_ponderados": 4597,
+     "foulsCommitted": 1.557,
+     "foulsSuffered": 1.863,
+     "yellowCards": 0.241,
+     "totalShots": 0.423,
      "shotsOnTarget": 0.086,
      "totalGoals": 0.011,
-     "goalAssists": 0.075
+     "goalAssists": 0.074
     }
    ],
    "defensores": [
@@ -605,8 +591,98 @@
      "goalAssists": 0.226
     }
    ],
-   "intensidad_faltas": 6.663,
-   "riesgo_tarjeta": 0.975
+   "intensidad_faltas": 4.234,
+   "riesgo_tarjeta": 0.62
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1815,
+     "foulsCommitted": 1.5,
+     "foulsSuffered": 1.261,
+     "yellowCards": 0.348,
+     "totalShots": 0.912,
+     "shotsOnTarget": 0.262,
+     "totalGoals": 0.068,
+     "goalAssists": 0.178
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Alejandro Grimaldo",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1160,
+     "foulsCommitted": 0.903,
+     "foulsSuffered": 0.689,
+     "yellowCards": 0.12,
+     "totalShots": 1.281,
+     "shotsOnTarget": 0.685,
+     "totalGoals": 0.422,
+     "goalAssists": 0.111
+    },
+    {
+     "jugador": "Johnny Cardoso",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2910,
+     "foulsCommitted": 1.789,
+     "foulsSuffered": 1.236,
+     "yellowCards": 0.306,
+     "totalShots": 0.805,
+     "shotsOnTarget": 0.242,
+     "totalGoals": 0.098,
+     "goalAssists": 0.071
+    }
+   ],
+   "intensidad_faltas": 3.395,
+   "riesgo_tarjeta": 0.536
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Johnny Cardoso",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2910,
+     "foulsCommitted": 1.789,
+     "foulsSuffered": 1.236,
+     "yellowCards": 0.306,
+     "totalShots": 0.805,
+     "shotsOnTarget": 0.242,
+     "totalGoals": 0.098,
+     "goalAssists": 0.071
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Javi Rueda",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1815,
+     "foulsCommitted": 1.5,
+     "foulsSuffered": 1.261,
+     "yellowCards": 0.348,
+     "totalShots": 0.912,
+     "shotsOnTarget": 0.262,
+     "totalGoals": 0.068,
+     "goalAssists": 0.178
+    }
+   ],
+   "intensidad_faltas": 1.853,
+   "riesgo_tarjeta": 0.431
   },
   {
    "atacan": "away",
@@ -629,82 +705,68 @@
    ],
    "defensores": [
     {
-     "jugador": "Sergio Carreira",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3293,
-     "foulsCommitted": 0.816,
-     "foulsSuffered": 1.063,
-     "yellowCards": 0.113,
-     "totalShots": 0.666,
-     "shotsOnTarget": 0.217,
-     "totalGoals": 0.049,
-     "goalAssists": 0.066
-    },
-    {
      "jugador": "Javi Galán",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 4604,
-     "foulsCommitted": 1.577,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.244,
-     "totalShots": 0.427,
+     "minutos_ponderados": 4597,
+     "foulsCommitted": 1.557,
+     "foulsSuffered": 1.863,
+     "yellowCards": 0.241,
+     "totalShots": 0.423,
      "shotsOnTarget": 0.086,
      "totalGoals": 0.011,
-     "goalAssists": 0.075
+     "goalAssists": 0.074
     }
    ],
-   "intensidad_faltas": 3.904,
-   "riesgo_tarjeta": 0.584
+   "intensidad_faltas": 2.541,
+   "riesgo_tarjeta": 0.394
   }
  ],
  "jugadores_clave": {
   "Celta de Vigo": {
    "amenaza": [
     {
+     "jugador": "Ferran Jutglà",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2013,
+     "foulsCommitted": 1.33,
+     "foulsSuffered": 1.888,
+     "yellowCards": 0.18,
+     "totalShots": 2.24,
+     "shotsOnTarget": 1.059,
+     "totalGoals": 0.403,
+     "goalAssists": 0.101
+    },
+    {
      "jugador": "Pablo Durán",
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2217,
-     "foulsCommitted": 1.352,
-     "foulsSuffered": 1.094,
-     "yellowCards": 0.099,
-     "totalShots": 2.294,
-     "shotsOnTarget": 1.078,
-     "totalGoals": 0.243,
-     "goalAssists": 0.129
-    },
-    {
-     "jugador": "Couhaib Driouech",
-     "pos": "CF-L",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 296,
-     "foulsCommitted": 1.147,
-     "foulsSuffered": 1.215,
-     "yellowCards": 0.219,
-     "totalShots": 1.963,
-     "shotsOnTarget": 0.661,
-     "totalGoals": 0.191,
-     "goalAssists": 0.083
+     "minutos_ponderados": 2273,
+     "foulsCommitted": 1.308,
+     "foulsSuffered": 1.06,
+     "yellowCards": 0.096,
+     "totalShots": 2.351,
+     "shotsOnTarget": 1.075,
+     "totalGoals": 0.235,
+     "goalAssists": 0.124
     },
     {
      "jugador": "Hugo Álvarez",
-     "pos": "CF-R",
+     "pos": "CF-L",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2581,
-     "foulsCommitted": 1.167,
-     "foulsSuffered": 1.186,
-     "yellowCards": 0.154,
-     "totalShots": 1.332,
-     "shotsOnTarget": 0.521,
-     "totalGoals": 0.19,
-     "goalAssists": 0.168
+     "minutos_ponderados": 2631,
+     "foulsCommitted": 1.162,
+     "foulsSuffered": 1.241,
+     "yellowCards": 0.15,
+     "totalShots": 1.325,
+     "shotsOnTarget": 0.507,
+     "totalGoals": 0.185,
+     "goalAssists": 0.163
     }
    ],
    "provocan_faltas": [
@@ -713,72 +775,72 @@
      "pos": "CM-L",
      "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 3938,
-     "foulsCommitted": 1.564,
-     "foulsSuffered": 1.957,
+     "minutos_ponderados": 3890,
+     "foulsCommitted": 1.601,
+     "foulsSuffered": 1.972,
      "yellowCards": 0.302,
-     "totalShots": 0.892,
-     "shotsOnTarget": 0.254,
-     "totalGoals": 0.071,
+     "totalShots": 0.911,
+     "shotsOnTarget": 0.274,
+     "totalGoals": 0.092,
      "goalAssists": 0.079
     },
     {
-     "jugador": "Javi Galán",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 4604,
-     "foulsCommitted": 1.577,
-     "foulsSuffered": 1.869,
-     "yellowCards": 0.244,
-     "totalShots": 0.427,
-     "shotsOnTarget": 0.086,
-     "totalGoals": 0.011,
-     "goalAssists": 0.075
+     "jugador": "Ferran Jutglà",
+     "pos": "CF-R",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 2013,
+     "foulsCommitted": 1.33,
+     "foulsSuffered": 1.888,
+     "yellowCards": 0.18,
+     "totalShots": 2.24,
+     "shotsOnTarget": 1.059,
+     "totalGoals": 0.403,
+     "goalAssists": 0.101
     }
    ],
    "candidatos_tarjeta": [
     {
      "jugador": "Javi Rueda",
-     "pos": "CF-R",
-     "grupo": "DEL",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1815,
+     "foulsCommitted": 1.5,
+     "foulsSuffered": 1.261,
+     "yellowCards": 0.348,
+     "totalShots": 0.912,
+     "shotsOnTarget": 0.262,
+     "totalGoals": 0.068,
+     "goalAssists": 0.178
+    },
+    {
+     "jugador": "Yoel Lago",
+     "pos": "CD",
+     "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 1751,
-     "foulsCommitted": 1.53,
-     "foulsSuffered": 1.345,
-     "yellowCards": 0.349,
-     "totalShots": 1.183,
-     "shotsOnTarget": 0.382,
-     "totalGoals": 0.114,
-     "goalAssists": 0.192
+     "minutos_ponderados": 2179,
+     "foulsCommitted": 1.553,
+     "foulsSuffered": 1.227,
+     "yellowCards": 0.345,
+     "totalShots": 0.212,
+     "shotsOnTarget": 0.023,
+     "totalGoals": 0.006,
+     "goalAssists": 0.03
     },
     {
      "jugador": "Ilaix Moriba",
      "pos": "CM-L",
      "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 3938,
-     "foulsCommitted": 1.564,
-     "foulsSuffered": 1.957,
+     "minutos_ponderados": 3890,
+     "foulsCommitted": 1.601,
+     "foulsSuffered": 1.972,
      "yellowCards": 0.302,
-     "totalShots": 0.892,
-     "shotsOnTarget": 0.254,
-     "totalGoals": 0.071,
+     "totalShots": 0.911,
+     "shotsOnTarget": 0.274,
+     "totalGoals": 0.092,
      "goalAssists": 0.079
-    },
-    {
-     "jugador": "Marcos Alonso",
-     "pos": "CD-L",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4172,
-     "foulsCommitted": 0.974,
-     "foulsSuffered": 0.774,
-     "yellowCards": 0.257,
-     "totalShots": 0.784,
-     "shotsOnTarget": 0.168,
-     "totalGoals": 0.048,
-     "goalAssists": 0.005
     }
    ]
   },
@@ -904,28 +966,35 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_visitante: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 28% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
-  "- goles_total: media 3.0 · ≥1: 95% · ≥2: 79% · ≥3: 57% · ≥4: 34% · ≥5: 18% · ≥6: 8%",
-  "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 12.4 · ≥8: 89% · ≥10: 75% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 11%",
-  "- tiros_visitante: media 13.4 · ≥9: 86% · ≥11: 72% · ≥13: 55% · ≥15: 38% · ≥17: 24% · ≥19: 13%",
-  "- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 76% · ≥4: 57% · ≥5: 38% · ≥6: 23% · ≥7: 12%",
-  "- tiros_puerta_visitante: media 4.9 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 54% · ≥6: 37% · ≥7: 23%",
-  "- corners_local: media 4.9 · ≥2: 93% · ≥3: 83% · ≥4: 68% · ≥5: 51% · ≥6: 36% · ≥7: 24%",
-  "- corners_visitante: media 5.0 · ≥3: 84% · ≥4: 70% · ≥5: 54% · ≥6: 39% · ≥7: 26% · ≥8: 16%",
-  "- corners_total: media 9.9 · ≥7: 83% · ≥8: 73% · ≥9: 62% · ≥10: 51% · ≥11: 40% · ≥12: 31%",
-  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_visitante: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
-  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
-  "- faltas_total: media 25.1 · ≥21: 80% · ≥23: 67% · ≥25: 53% · ≥27: 38% · ≥29: 26% · ≥31: 16%",
-  "- posesion_local: media 41.4 · ≥31: 91% · ≥36: 76% · ≥41: 54% · ≥46: 31% · ≥51: 14% · ≥56: 4%",
-  "- ambos_marcan: 60%",
-  "- resultado: 1 21% · X 28% · 2 51%"
+  "- goles_local: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 26% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_total: media 2.9 · ≥1: 94% · ≥2: 78% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
+  "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 12.0 · ≥9: 80% · ≥10: 72% · ≥11: 62% · ≥12: 52% · ≥13: 42% · ≥14: 33%",
+  "- tiros_visitante: media 14.3 · ≥10: 84% · ≥12: 70% · ≥14: 54% · ≥16: 37% · ≥18: 24% · ≥20: 14%",
+  "- tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 21%",
+  "- tiros_puerta_visitante: media 5.2 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 42% · ≥7: 27% · ≥8: 16%",
+  "- corners_local: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 50% · ≥6: 34% · ≥7: 22%",
+  "- corners_visitante: media 5.2 · ≥3: 85% · ≥4: 72% · ≥5: 57% · ≥6: 42% · ≥7: 29% · ≥8: 19%",
+  "- corners_total: media 10.0 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 52% · ≥11: 41% · ≥12: 31%",
+  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
+  "- tarjetas_total: media 4.8 · ≥2: 95% · ≥3: 85% · ≥4: 70% · ≥5: 52% · ≥6: 34% · ≥7: 21%",
+  "- faltas_total: media 26.4 · ≥22: 81% · ≥24: 69% · ≥26: 55% · ≥28: 41% · ≥30: 28% · ≥32: 18%",
+  "- posesion_local: media 41.5 · ≥31: 91% · ≥36: 77% · ≥41: 55% · ≥46: 31% · ≥51: 14% · ≥56: 5%",
+  "- ambos_marcan: 59%",
+  "- resultado: 1 19% · X 32% · 2 49%"
  ],
  "sanciones": {
   "Celta de Vigo": {
-   "sancionados": [],
+   "sancionados": [
+    {
+     "jugador": "Aleix Febas",
+     "motivo": "roja (al menos 1 partido)",
+     "titularidades": 0.75,
+     "pos": "CM-L"
+    }
+   ],
    "apercibidos": [
     {
      "jugador": "Marcos Alonso",
@@ -961,6 +1030,20 @@
  "noticias": {
   "Celta de Vigo": [
    {
+    "fecha": "2026-12-15",
+    "titular": "La crisis del Celta se agudiza con los peores registros de la 'era Giráldez'",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "Borja Iglesias no jugó por sufrir molestias",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "El Celta recupera a Miguel Román para el partido ante el Espanyol",
     "señales": [
@@ -987,49 +1070,37 @@
     "señales": [
      "lesión"
     ]
-   },
-   {
-    "fecha": "2026-12-07",
-    "titular": "Iago Aspas, posible rotura fibrilar y Álvaro Núñez, operado de apendicitis",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "Espanyol y Celta, entre la ambición y la necesidad",
-    "señales": []
    }
   ],
   "Atlético de Madrid": [
    {
-    "fecha": "2026-12-14",
-    "titular": "Los males del Atlético",
+    "fecha": "2026-12-17",
+    "titular": "El rompecabezas del poder: Sevilla-Celta; Tebas; Atlético-Madrid y el fair play",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "El motivo detrás de la marcha de parte del fondo sur en el Atlético-Valencia",
+    "fecha": "2026-12-16",
+    "titular": "El Atlético ya conoce a sus posibles rivales en el sorteo de Copa",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Grimaldo marcó su primer gol de falta en el Atlético: los secretos detrás de su talento",
+    "fecha": "2026-12-16",
+    "titular": "Arosa - Atlético: el duelo copero, foto a foto",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "El 1x1 del Atlético de Madrid ante el Valencia",
+    "fecha": "2026-12-16",
+    "titular": "\"La pegada del Atlético marcó la diferencia\"",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "2-2: Un Atlético hasta el gorro dimite de LaLiga",
+    "fecha": "2026-12-16",
+    "titular": "El 1x1 del Atlético ante el Arosa",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Atlético de Madrid - Valencia CF: Así se vivió el partido, foto a foto",
+    "fecha": "2026-12-16",
+    "titular": "0-5: El 'Cuti' y un estratosférico Arnau Ortiz, invitan al Atlético a otra ronda de Copa",
     "señales": []
    }
   ]
@@ -1044,7 +1115,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Celta de Vigo\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 85 % (alto); juego directo (balón largo) 10 % (bajo); centros por partido 12,1 (muy bajo); tiros por partido 10,4 (bajo); xG por partido 1,09 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 14 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 14,4 (medio); xG que concede 1,53 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 2,2 (medio); pases que deja dar al rival por acción defensiva (PPDA) 16,0 (muy alto); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,10 (muy bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 2,9 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 6,9/19,6, empatando 10,0/12,1, perdiendo 10,8/11,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,2, encajados −6,8 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Atlético de Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 8 % (bajo); centros por partido 13,4 (bajo); tiros por partido 15,3 (alto); xG por partido 1,79 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 55 % (muy bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 45 % (muy alto)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,40 (medio); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,3 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,3 (muy alto); xG a balón parado 0,33 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 5,6 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 15,5/14,5, empatando 15,5/9,7, perdiendo 11,5/9,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +4,7, encajados +0,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Atlético tendrá el balón (56 % de media), pero le cuesta pisar el área: solo el 55 % de sus tiros salen de dentro. Contra un rival que se repliega como el Celta, le costará sacar ocasiones claras. (fuerza 0,71)\n### Guion\n- Arranque: posesión esperada de Celta de Vigo ~43 %; tiros esperados Celta de Vigo 12,2 · Atlético de Madrid 13,5.\n- Marca primero el Celta (34 %): Ni así está hecho: el Atlético empata o remonta casi la mitad de las veces (54 %).\n- Marca primero el Atlético (61 %): Tendría mucho ganado (el Atlético gana 7 de cada 10 veces), pero el Celta empata o remonta en el 26 % de los casos. El Celta aprieta cuando pierde y genera un 17 % más de peligro.\n- Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 55 % de los casos.\n- Qué vigilar: Tiros del Atlético desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Celta de Vigo: tiros_cabeza_local: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 24 % | tiros_balon_parado_local: media 1,4 · ≥1: 73 % · ≥2: 40 % · ≥3: 18 % | tiros_contraataque_local: media 0,5 · ≥1: 41 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_local: media 12,2 · ≥10: 70 % · ≥12: 53 % · ≥14: 36 % | xg_local: 1,34\n- Atlético de Madrid: tiros_cabeza_visitante: media 1,8 · ≥1: 79 % · ≥2: 50 % · ≥3: 27 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 78 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_visitante: media 0,4 · ≥1: 36 % · ≥2: 7 % · ≥3: 1 % | corners_visitante: media 4,8 · ≥2: 92 % · ≥4: 65 % · ≥6: 35 % | tiros_visitante: media 13,5 · ≥11: 70 % · ≥13: 54 % · ≥15: 39 % | xg_visitante: 1,54\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Celta de Vigo\n- **Ataque organizado**: posesión 48 % (medio); precisión de pase 85 % (medio); juego directo (balón largo) 10 % (bajo); centros por partido 12,7 (bajo); tiros por partido 10,9 (bajo); xG por partido 1,12 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,8 (alto); xG que concede 1,66 (alto); calidad de lo que concede 0,12 (medio); remates de cabeza que concede 2,1 (medio); pases que deja dar al rival por acción defensiva (PPDA) 15,8 (muy alto); faltas en campo rival (presión alta) 81 % (alto); fueras de juego que provoca (línea alta) 1,1 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,3 (bajo)\n- **Balón parado**: tiros a balón parado 0,9 (muy bajo); xG a balón parado 0,14 (muy bajo); tiros a balón parado que concede 1,7 (medio); córners a favor 3,4 (muy bajo)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 7,5/19,6, empatando 10,3/11,8, perdiendo 11,4/13,0\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −2,2, encajados −6,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Atlético de Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 87 % (alto); juego directo (balón largo) 8 % (bajo); centros por partido 13,4 (bajo); tiros por partido 15,3 (alto); xG por partido 1,79 (alto); calidad de sus ocasiones (xG por tiro) 0,12 (medio); tiros desde dentro del área 55 % (muy bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 45 % (muy alto)\n- **Defensa organizada**: tiros que concede 11,8 (bajo); xG que concede 1,40 (medio); calidad de lo que concede 0,13 (muy alto); remates de cabeza que concede 1,5 (bajo); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 1,3 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (alto)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (medio)\n- **Balón parado**: tiros a balón parado 2,3 (muy alto); xG a balón parado 0,33 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 5,6 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 15,5/14,5, empatando 15,5/9,7, perdiendo 11,5/9,2\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +4,7, encajados +0,2 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Atlético tendrá el balón (56 % de media), pero le cuesta pisar el área: solo el 55 % de sus tiros salen de dentro. Contra un rival que se repliega como el Celta, le costará sacar ocasiones claras. (fuerza 0,71)\n### Guion\n- Arranque: posesión esperada de Celta de Vigo ~43 %; tiros esperados Celta de Vigo 12,0 · Atlético de Madrid 14,2.\n- Marca primero el Celta (34 %): Ni así está hecho: el Atlético empata o remonta casi la mitad de las veces (52 %).\n- Marca primero el Atlético (60 %): Tendría mucho ganado (el Atlético gana 7 de cada 10 veces), pero el Celta empata o remonta en el 26 % de los casos. El Celta aprieta cuando pierde y genera un 16 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros del Atlético desde fuera del área.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Celta de Vigo: tiros_cabeza_local: media 1,7 · ≥1: 77 % · ≥2: 47 % · ≥3: 25 % | tiros_balon_parado_local: media 1,4 · ≥1: 74 % · ≥2: 41 % · ≥3: 18 % | tiros_contraataque_local: media 0,5 · ≥1: 40 % · ≥2: 10 % · ≥3: 2 % | corners_local: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_local: media 12,0 · ≥10: 68 % · ≥12: 51 % · ≥14: 35 % | xg_local: 1,36\n- Atlético de Madrid: tiros_cabeza_visitante: media 1,8 · ≥1: 79 % · ≥2: 49 % · ≥3: 26 % | tiros_balon_parado_visitante: media 1,7 · ≥1: 79 % · ≥2: 49 % · ≥3: 25 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 5,0 · ≥3: 82 % · ≥5: 52 % · ≥7: 26 % | tiros_visitante: media 14,2 · ≥12: 67 % · ≥14: 52 % · ≥16: 37 % | xg_visitante: 1,62\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1100,12 +1171,65 @@
      "fuente": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261211/1004261897/confirma-lesion-baena-no-jugara-2027.html",
      "motivo": "Lesión muscular; no jugará hasta 2027",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Atlético de Madrid",
+     "jugador": "Alexander Sørloth",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.elgoldigital.com/futbol/atletico-de-madrid/sorloth-lesion-muscular-atletico-cuando-vuelve/",
+     "motivo": "Lesión muscular en la pierna derecha"
     }
    ]
   },
   "prensa": {
-   "Celta de Vigo": [],
-   "Atlético de Madrid": []
+   "Celta de Vigo": [
+    {
+     "fecha": "2026-12-16T11:32",
+     "medio": "Marca",
+     "titular": "Recuperar la alegría",
+     "enlace": "https://www.marca.com/futbol/celta/2026/12/16/recuperar-alegria.html"
+    }
+   ],
+   "Atlético de Madrid": [
+    {
+     "fecha": "2026-12-16T23:20",
+     "medio": "Mundo Deportivo",
+     "titular": "Arnau: \"Me ha costado muchísimo llegar aquí y lo que quiero es dar el 100% todos los días\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261217/1004264054/arnau-me-costado-llegar-quiero-dar-100-todos-dias.html"
+    },
+    {
+     "fecha": "2026-12-16T21:51",
+     "medio": "Mundo Deportivo",
+     "titular": "Arnau entra en una lista de leyenda: Luis, Escudero, Pantic...",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261216/1004263993/arnau-encuentra-premio.html"
+    },
+    {
+     "fecha": "2026-12-16T21:16",
+     "medio": "Mundo Deportivo",
+     "titular": "Otra baja más: Hjulmand se rompe",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261216/1004263989/baja-hjulmand-rompe.html"
+    },
+    {
+     "fecha": "2026-12-16T12:08",
+     "medio": "Mundo Deportivo",
+     "titular": "El Atlético, sin VAR en Copa y con un árbitro de mal recuerdo",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261216/1004263798/atletico-var-copa-arbitro-mal-recuerdo.html"
+    },
+    {
+     "fecha": "2026-12-16T11:16",
+     "medio": "Mundo Deportivo",
+     "titular": "Devuelven a un delantero argentino que brilla en Brasil, a la órbita del Atlético",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261216/1004263767/devuelven-delantero-argentino-brilla-brasil-orbita-atletico.html"
+    },
+    {
+     "fecha": "2026-12-16T11:02",
+     "medio": "Mundo Deportivo",
+     "titular": "La Copa, el escaparate para la Academia del Atlético: los canteranos elegidos por el Cholo",
+     "enlace": "https://www.mundodeportivo.com/futbol/atletico-madrid/20261216/1004263753/copa-escaparate-academia-atletico-canteranos-elegidos-cholo.html"
+    }
+   ]
   }
  }
 }

@@ -1,0 +1,255 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Dépor esperará atrás, con un bloque bajo que despeja mucho y deja rematar",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: despejes 29,6; tiros que concede 16,3 (muy alto); posesión 42-45 %"
+    },
+    {
+      "texto": "Ante un rival que sufre por arriba",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: remates de cabeza que concede 2,7 (muy alto)"
+    },
+    {
+      "texto": "Al contragolpe apenas genera (el Dépor)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros al contraataque 0,2 (muy bajo)"
+    },
+    {
+      "texto": "El Madrid tendrá el balón en Riazor; un gol pronto del Madrid dejaría al Dépor con muy pocas salidas",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura"
+    },
+    {
+      "texto": "El Dépor empató 1-1 con el Athletic el domingo 13",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 Liga en casa ante Athletic Club 1-1 (13/12/2026 fue domingo)"
+    },
+    {
+      "texto": "Se adelantó pronto con un gol de Nsongo",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Narración ESPN: 19' Bil Nsongo"
+    },
+    {
+      "texto": "Aguantó con cinco defensas hasta el empate en el 85'",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 13/12 (crónica 1-1): sin balón cerraba la defensa con cinco jugadores; narración ESPN: 85' gol en propia de Villares"
+    },
+    {
+      "texto": "Antes había ganado en el campo del Racing",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 05/12 fuera ante Racing 2-1 G"
+    },
+    {
+      "texto": "Suma 19 puntos y está en mitad de la tabla, con margen sobre el descenso",
+      "tipo": "clasificacion",
+      "estado": "ok",
+      "fuente": "Clasificación oficial: 11.º, 19 pts; 18.º Getafe 13 (6 de margen)"
+    },
+    {
+      "texto": "Hidalgo no tiene a José María Giménez, sancionado por la quinta amarilla",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Acta RFEF J16: J. M. Giménez, 1 partido por acumulación de amonestaciones; AS 14/12"
+    },
+    {
+      "texto": "Giménez había jugado los 13 partidos de Liga desde su llegada, 12 de titular",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 14/12: 13 partidos consecutivos en Liga, doce como titular, desde su debut en la 4.ª jornada; player_stats de ESPN: 13 partidos, 12 de titular (suplente ante el Alavés)"
+    },
+    {
+      "texto": "Hidalgo es el entrenador del Dépor",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Antonio Hidalgo"
+    },
+    {
+      "texto": "Lucas Noubi es el candidato a acompañar a Loureiro en el centro de la defensa, con muy poco ritmo",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "AS 14/12: Noubi principal candidato, llega con muy poco ritmo competitivo, para acompañar a Miguel Loureiro"
+    },
+    {
+      "texto": "Quagliata y Amatucci están a una amarilla de perderse el derbi de Balaídos",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "Sanciones calculadas: apercibidos con 4; AS 14/12; próximo partido Celta - Deportivo 03/01"
+    },
+    {
+      "texto": "El miércoles 16 pasó a octavos de la Copa con un gol en el último minuto en Miranda (1-2)",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 16/12 Copa dieciseisavos en Mirandés 2-1 G; narración: Nsongo 90'+1'; Relevo 17/12: pasa a octavos"
+    },
+    {
+      "texto": "El Madrid viene de golear 5-0 a Osasuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: 13/12 Osasuna 5-0"
+    },
+    {
+      "texto": "Ha ganado tres de sus cinco últimos partidos de Liga",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Hechos de referencia: Celta G, Alavés P, Real Sociedad G, Athletic E, Osasuna G"
+    },
+    {
+      "texto": "El jueves 17 juega la Copa en Ávila, a las 21:00, y viajará a A Coruña con poco margen",
+      "tipo": "calendario",
+      "estado": "ok",
+      "fuente": "Próximos partidos: Thu 17/12 21:00 Real Ávila - Real Madrid; Liga el domingo 20"
+    },
+    {
+      "texto": "Mourinho no tiene a Huijsen, con un esguince en la rodilla derecha",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo, Marca y AS 16/12: esguince del ligamento lateral externo de la rodilla derecha; AS: no estará en A Coruña"
+    },
+    {
+      "texto": "Mourinho no tiene a Asencio",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "Marca 11/12 y 15/12 (entrena con el grupo pero no entra en la lista; debut en enero), AS 12/12 (reaparecer tras el parón navideño), Mundo Deportivo 12/12"
+    },
+    {
+      "texto": "Mourinho no tiene a Rodrygo",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 12/12 (no tendrá minutos hasta enero), Marca 11/12 y 15/12 (alta con el arranque de 2027), Mundo Deportivo 11/12"
+    },
+    {
+      "texto": "Mourinho entrena al Madrid",
+      "tipo": "entrenador",
+      "estado": "ok",
+      "fuente": "Hechos de referencia"
+    },
+    {
+      "texto": "Tchouaméni ya ha cumplido su sanción",
+      "tipo": "sancion",
+      "estado": "ok",
+      "fuente": "AS 13/12: baja de Tchouaméni, sancionado, ante Osasuna; sanciones calculadas: Madrid sin sancionados"
+    },
+    {
+      "texto": "Mendy volvió a jugar ante Osasuna tras más de siete meses fuera",
+      "tipo": "once",
+      "estado": "ok",
+      "fuente": "Mundo Deportivo 13/12: volvió tras siete meses y diez días"
+    },
+    {
+      "texto": "El Madrid hace el 86 % de sus faltas en campo rival, como pocos equipos",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 86 % (muy alto)"
+    },
+    {
+      "texto": "El Dépor sale con un 81 % de acierto en el pase y abusa del balón largo",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: precisión 81 %; juego directo 15 % (alto)"
+    },
+    {
+      "texto": "El Madrid saca 7,2 córners por partido y el Dépor concede casi seis",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier (cruce): saca 7,2; el Dépor concede 5,9"
+    },
+    {
+      "texto": "El Dépor permite 2,7 remates de cabeza por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 2,7 (muy alto)"
+    },
+    {
+      "texto": "El Madrid remata 2,6 veces a balón parado en cada partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: tiros a balón parado 2,6"
+    },
+    {
+      "texto": "Rüdiger será otra amenaza en cada saque",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (Rüdiger en el once probable, sin baja registrada)"
+    },
+    {
+      "texto": "El Madrid tira unas 18 veces por partido y el 68 % de sus remates sale de dentro del área",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 18,1 tiros; 68 % desde dentro"
+    },
+    {
+      "texto": "Mbappé dispara 4,8 veces cada 90 minutos y marca 0,85 goles",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier, jugadores clave: 4.8 tiros/90, 0.85 goles/90"
+    },
+    {
+      "texto": "Una defensa que concede más de 16 remates por partido",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 16,3"
+    },
+    {
+      "texto": "Y que pierde a su capitán",
+      "tipo": "baja",
+      "estado": "ok",
+      "fuente": "AS 14/12: Giménez llevaba el brazalete de capitán"
+    },
+    {
+      "texto": "El Madrid es gran favorito y lo más probable es que marque primero",
+      "tipo": "otro",
+      "estado": "ok",
+      "fuente": "Dossier: 72 % y marca primero el 73 %"
+    },
+    {
+      "texto": "Por detrás, el equipo de Hidalgo remata bastante más que con empate",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: perdiendo 15,0 tiros/90 frente a 9,2 empatando"
+    },
+    {
+      "texto": "Un 0-0 es raro y hay un 65 % de opciones de que se marquen tres goles o más",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: sin goles 3 %; goles_total ≥3: 65 %"
+    },
+    {
+      "texto": "Si se adelanta el Dépor, se meterá atrás; en directo, la pista está en los córners",
+      "tipo": "otro",
+      "estado": "opinion",
+      "fuente": "Lectura (guion del dossier)"
+    },
+    {
+      "texto": "Mourinho dejará al menos a seis titulares sin viajar a Ávila",
+      "tipo": "declaracion",
+      "estado": "ok",
+      "fuente": "Marca 16/12: Mbappé, Cucurella, Konaté, Bellingham, Valverde y Courtois no van a Ávila"
+    },
+    {
+      "texto": "El Madrid ha marcado más de siete goles por encima de lo que dicen sus ocasiones y ha encajado casi cinco menos de lo esperable",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: marcados +7,3, encajados −4,6"
+    },
+    {
+      "texto": "Tesis 3 y 5: el Madrid saca muchos córners y el Dépor concede muchos (apoyo de la tesis 2)",
+      "tipo": "estadistica",
+      "estado": "ok",
+      "fuente": "Dossier: 7,2 y 5,9"
+    }
+  ],
+  "resumen": "Segunda vuelta: 41 afirmaciones comprobadas, 38 ok y 3 opinión; la frase corregida sobre Giménez (13 partidos, 12 de titular) es correcta y no queda nada que corregir.",
+  "match_id": "2026-27_Deportivo_RealMadrid",
+  "clase": "previa",
+  "huella": "9179d66b1db025e2ddfd82135803d8e9c7d1124b022749fdeed8c1de3cdb7386",
+  "hecha": "2026-12-17T09:06:05.754339+00:00"
+}

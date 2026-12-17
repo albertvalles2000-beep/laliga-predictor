@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4243564598473466,
-   0.24498650239120048,
-   0.33065703776145305
+   0.3723251563668093,
+   0.23412389759904365,
+   0.39355094603414714
   ],
-  "mas_2_5": 0.5749614800673538,
-  "ambos_marcan": 0.6181242910192147,
+  "mas_2_5": 0.6360287072000905,
+  "ambos_marcan": 0.6660488250763309,
   "corners_esperados": [
-   5.142646595911413,
-   5.312803773933645
+   5.396932306357926,
+   5.098707181399848
   ],
   "tarjetas_esperadas": [
-   3.518863292144924,
-   3.28555887958376
+   3.3399057423055707,
+   3.3189333957033056
   ],
-  "faltas_esperadas_total": 29.01585153713414,
+  "faltas_esperadas_total": 28.958957416982905,
   "tiros_esperados": [
-   14.0780074256156,
-   13.095591686828788
+   14.763885785425183,
+   13.750834008543961
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.37018709556485946,
-   0.227578868866449,
-   0.4022340355686915
+   0.3600148197290338,
+   0.22553131131293258,
+   0.4144538689580336
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    6.7
   ],
   "xg_5": [
-   1.15,
-   2.095
+   1.148,
+   2.1340000000000003
   ],
   "xg_contra_5": [
-   1.5450000000000002,
-   1.22
+   1.7580000000000002,
+   1.45
   ],
   "eficacia_10": [
    0.2222222222222222,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 647.3348487425366,
  "clima": {
-  "temperatura": 12.7,
-  "lluvia_mm": 2.600000000000001,
-  "viento_kmh": 14.7
+  "temperatura": 12.4,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 22.3
  },
  "estilo": {
   "Real Sociedad B": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -291,7 +291,7 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 1414,
-    "foulsCommitted": 0.854,
+    "foulsCommitted": 0.855,
     "foulsSuffered": 1.611,
     "yellowCards": 0.142,
     "totalShots": 1.206,
@@ -365,7 +365,7 @@
     "foulsSuffered": 0.358,
     "yellowCards": 0.128,
     "totalShots": 0.279,
-    "shotsOnTarget": 0.042,
+    "shotsOnTarget": 0.041,
     "totalGoals": 0.011,
     "goalAssists": 0.014
    },
@@ -375,7 +375,7 @@
     "grupo": "DEL",
     "banda": "C",
     "minutos_ponderados": 1981,
-    "foulsCommitted": 2.747,
+    "foulsCommitted": 2.748,
     "foulsSuffered": 1.015,
     "yellowCards": 0.319,
     "totalShots": 1.838,
@@ -428,6 +428,20 @@
     "goalAssists": 0.249
    },
    {
+    "jugador": "Eder García",
+    "pos": "RM",
+    "grupo": "MED",
+    "banda": "R",
+    "minutos_ponderados": 1125,
+    "foulsCommitted": 1.338,
+    "foulsSuffered": 1.313,
+    "yellowCards": 0.274,
+    "totalShots": 1.663,
+    "shotsOnTarget": 0.619,
+    "totalGoals": 0.226,
+    "goalAssists": 0.18
+   },
+   {
     "jugador": "Daniel Budesca",
     "pos": "RB",
     "grupo": "DEF",
@@ -461,27 +475,13 @@
     "grupo": "MED",
     "banda": "L",
     "minutos_ponderados": 4444,
-    "foulsCommitted": 1.069,
+    "foulsCommitted": 1.07,
     "foulsSuffered": 1.589,
     "yellowCards": 0.202,
     "totalShots": 1.036,
     "shotsOnTarget": 0.324,
     "totalGoals": 0.079,
     "goalAssists": 0.055
-   },
-   {
-    "jugador": "Juan Gutiérrez",
-    "pos": "CD-R",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 4181,
-    "foulsCommitted": 1.375,
-    "foulsSuffered": 0.509,
-    "yellowCards": 0.326,
-    "totalShots": 0.484,
-    "shotsOnTarget": 0.112,
-    "totalGoals": 0.003,
-    "goalAssists": 0.049
    },
    {
     "jugador": "Rubén González",
@@ -496,6 +496,20 @@
     "shotsOnTarget": 0.194,
     "totalGoals": 0.104,
     "goalAssists": 0.013
+   },
+   {
+    "jugador": "Cristian Carracedo",
+    "pos": "AM-R",
+    "grupo": "DEL",
+    "banda": "R",
+    "minutos_ponderados": 4133,
+    "foulsCommitted": 1.364,
+    "foulsSuffered": 1.341,
+    "yellowCards": 0.314,
+    "totalShots": 1.485,
+    "shotsOnTarget": 0.629,
+    "totalGoals": 0.133,
+    "goalAssists": 0.374
    },
    {
     "jugador": "Carlos Albarrán",
@@ -524,20 +538,6 @@
     "shotsOnTarget": 0.288,
     "totalGoals": 0.034,
     "goalAssists": 0.156
-   },
-   {
-    "jugador": "Salim El Jebari",
-    "pos": "LF",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 1876,
-    "foulsCommitted": 1.118,
-    "foulsSuffered": 2.408,
-    "yellowCards": 0.205,
-    "totalShots": 1.482,
-    "shotsOnTarget": 0.563,
-    "totalGoals": 0.159,
-    "goalAssists": 0.169
    }
   ],
   "formacion_habitual": {
@@ -570,27 +570,13 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 4444,
-     "foulsCommitted": 1.069,
+     "foulsCommitted": 1.07,
      "foulsSuffered": 1.589,
      "yellowCards": 0.202,
      "totalShots": 1.036,
      "shotsOnTarget": 0.324,
      "totalGoals": 0.079,
      "goalAssists": 0.055
-    },
-    {
-     "jugador": "Salim El Jebari",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1876,
-     "foulsCommitted": 1.118,
-     "foulsSuffered": 2.408,
-     "yellowCards": 0.205,
-     "totalShots": 1.482,
-     "shotsOnTarget": 0.563,
-     "totalGoals": 0.159,
-     "goalAssists": 0.169
     }
    ],
    "defensores": [
@@ -623,8 +609,126 @@
      "goalAssists": 0.142
     }
    ],
-   "intensidad_faltas": 15.939,
-   "riesgo_tarjeta": 3.108
+   "intensidad_faltas": 9.417,
+   "riesgo_tarjeta": 1.836
+  },
+  {
+   "atacan": "away",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Eder García",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1125,
+     "foulsCommitted": 1.338,
+     "foulsSuffered": 1.313,
+     "yellowCards": 0.274,
+     "totalShots": 1.663,
+     "shotsOnTarget": 0.619,
+     "totalGoals": 0.226,
+     "goalAssists": 0.18
+    },
+    {
+     "jugador": "Cristian Carracedo",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4133,
+     "foulsCommitted": 1.364,
+     "foulsSuffered": 1.341,
+     "yellowCards": 0.314,
+     "totalShots": 1.485,
+     "shotsOnTarget": 0.629,
+     "totalGoals": 0.133,
+     "goalAssists": 0.374
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Jon Balda",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2775,
+     "foulsCommitted": 1.402,
+     "foulsSuffered": 1.174,
+     "yellowCards": 0.354,
+     "totalShots": 1.297,
+     "shotsOnTarget": 0.391,
+     "totalGoals": 0.062,
+     "goalAssists": 0.067
+    },
+    {
+     "jugador": "Alex Marchal",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1414,
+     "foulsCommitted": 0.855,
+     "foulsSuffered": 1.611,
+     "yellowCards": 0.142,
+     "totalShots": 1.206,
+     "shotsOnTarget": 0.502,
+     "totalGoals": 0.058,
+     "goalAssists": 0.096
+    }
+   ],
+   "intensidad_faltas": 5.987,
+   "riesgo_tarjeta": 1.316
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Alex Marchal",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 1414,
+     "foulsCommitted": 0.855,
+     "foulsSuffered": 1.611,
+     "yellowCards": 0.142,
+     "totalShots": 1.206,
+     "shotsOnTarget": 0.502,
+     "totalGoals": 0.058,
+     "goalAssists": 0.096
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Eder García",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1125,
+     "foulsCommitted": 1.338,
+     "foulsSuffered": 1.313,
+     "yellowCards": 0.274,
+     "totalShots": 1.663,
+     "shotsOnTarget": 0.619,
+     "totalGoals": 0.226,
+     "goalAssists": 0.18
+    },
+    {
+     "jugador": "Daniel Budesca",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 1155,
+     "foulsCommitted": 1.14,
+     "foulsSuffered": 0.379,
+     "yellowCards": 0.261,
+     "totalShots": 0.802,
+     "shotsOnTarget": 0.231,
+     "totalGoals": 0.064,
+     "goalAssists": 0.111
+    }
+   ],
+   "intensidad_faltas": 3.992,
+   "riesgo_tarjeta": 0.863
   },
   {
    "atacan": "home",
@@ -652,7 +756,7 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 4444,
-     "foulsCommitted": 1.069,
+     "foulsCommitted": 1.07,
      "foulsSuffered": 1.589,
      "yellowCards": 0.202,
      "totalShots": 1.036,
@@ -691,44 +795,6 @@
    ],
    "intensidad_faltas": 3.888,
    "riesgo_tarjeta": 0.739
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Alex Marchal",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 1414,
-     "foulsCommitted": 0.854,
-     "foulsSuffered": 1.611,
-     "yellowCards": 0.142,
-     "totalShots": 1.206,
-     "shotsOnTarget": 0.502,
-     "totalGoals": 0.058,
-     "goalAssists": 0.096
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Daniel Budesca",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1155,
-     "foulsCommitted": 1.14,
-     "foulsSuffered": 0.379,
-     "yellowCards": 0.261,
-     "totalShots": 0.802,
-     "shotsOnTarget": 0.231,
-     "totalGoals": 0.064,
-     "goalAssists": 0.111
-    }
-   ],
-   "intensidad_faltas": 1.837,
-   "riesgo_tarjeta": 0.421
   }
  ],
  "jugadores_clave": {
@@ -768,7 +834,7 @@
      "grupo": "DEL",
      "banda": "C",
      "minutos_ponderados": 1981,
-     "foulsCommitted": 2.747,
+     "foulsCommitted": 2.748,
      "foulsSuffered": 1.015,
      "yellowCards": 0.319,
      "totalShots": 1.838,
@@ -798,7 +864,7 @@
      "grupo": "MED",
      "banda": "L",
      "minutos_ponderados": 1414,
-     "foulsCommitted": 0.854,
+     "foulsCommitted": 0.855,
      "foulsSuffered": 1.611,
      "yellowCards": 0.142,
      "totalShots": 1.206,
@@ -899,20 +965,6 @@
    ],
    "provocan_faltas": [
     {
-     "jugador": "Salim El Jebari",
-     "pos": "LF",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1876,
-     "foulsCommitted": 1.118,
-     "foulsSuffered": 2.408,
-     "yellowCards": 0.205,
-     "totalShots": 1.482,
-     "shotsOnTarget": 0.563,
-     "totalGoals": 0.159,
-     "goalAssists": 0.169
-    },
-    {
      "jugador": "Diego Bri",
      "pos": "AM-L",
      "grupo": "DEL",
@@ -925,22 +977,36 @@
      "shotsOnTarget": 0.919,
      "totalGoals": 0.27,
      "goalAssists": 0.249
+    },
+    {
+     "jugador": "Isma Ruiz",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4444,
+     "foulsCommitted": 1.07,
+     "foulsSuffered": 1.589,
+     "yellowCards": 0.202,
+     "totalShots": 1.036,
+     "shotsOnTarget": 0.324,
+     "totalGoals": 0.079,
+     "goalAssists": 0.055
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Juan Gutiérrez",
-     "pos": "CD-R",
-     "grupo": "DEF",
-     "banda": "C",
-     "minutos_ponderados": 4181,
-     "foulsCommitted": 1.375,
-     "foulsSuffered": 0.509,
-     "yellowCards": 0.326,
-     "totalShots": 0.484,
-     "shotsOnTarget": 0.112,
-     "totalGoals": 0.003,
-     "goalAssists": 0.049
+     "jugador": "Cristian Carracedo",
+     "pos": "AM-R",
+     "grupo": "DEL",
+     "banda": "R",
+     "minutos_ponderados": 4133,
+     "foulsCommitted": 1.364,
+     "foulsSuffered": 1.341,
+     "yellowCards": 0.314,
+     "totalShots": 1.485,
+     "shotsOnTarget": 0.629,
+     "totalGoals": 0.133,
+     "goalAssists": 0.374
     },
     {
      "jugador": "Dani Tasende",
@@ -974,24 +1040,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 46% · ≥3: 21% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
-  "- goles_visitante: media 1.4 · ≥1: 74% · ≥2: 39% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.9 · ≥1: 95% · ≥2: 79% · ≥3: 56% · ≥4: 34% · ≥5: 17% · ≥6: 8%",
-  "- goles_1a_parte: media 1.3 · ≥1: 72% · ≥2: 36% · ≥3: 13% · ≥4: 4% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 14.1 · ≥10: 86% · ≥12: 71% · ≥14: 53% · ≥16: 35% · ≥18: 21% · ≥20: 11%",
-  "- tiros_visitante: media 13.1 · ≥9: 86% · ≥11: 71% · ≥13: 53% · ≥15: 35% · ≥17: 21% · ≥19: 11%",
-  "- tiros_puerta_local: media 5.1 · ≥3: 88% · ≥4: 75% · ≥5: 58% · ≥6: 40% · ≥7: 25% · ≥8: 14%",
-  "- tiros_puerta_visitante: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 51% · ≥6: 34% · ≥7: 20%",
-  "- corners_local: media 5.1 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 16%",
-  "- corners_visitante: media 5.3 · ≥3: 87% · ≥4: 75% · ≥5: 59% · ≥6: 43% · ≥7: 29% · ≥8: 19%",
-  "- corners_total: media 10.5 · ≥8: 79% · ≥9: 69% · ≥10: 58% · ≥11: 47% · ≥12: 36% · ≥13: 27%",
-  "- tarjetas_local: media 3.5 · ≥1: 97% · ≥2: 87% · ≥3: 68% · ≥4: 47% · ≥5: 28% · ≥6: 14%",
-  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 23% · ≥6: 12%",
-  "- tarjetas_total: media 6.8 · ≥4: 91% · ≥5: 81% · ≥6: 67% · ≥7: 52% · ≥8: 37% · ≥9: 25%",
-  "- faltas_total: media 29.0 · ≥25: 80% · ≥27: 67% · ≥29: 53% · ≥31: 38% · ≥33: 25% · ≥35: 15%",
-  "- posesion_local: media 43.2 · ≥33: 92% · ≥38: 77% · ≥43: 53% · ≥48: 28% · ≥53: 11% · ≥58: 3%",
-  "- ambos_marcan: 62%",
-  "- resultado: 1 42% · X 24% · 2 33%"
+  "- goles_local: media 1.6 · ≥1: 79% · ≥2: 47% · ≥3: 21% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_visitante: media 1.6 · ≥1: 80% · ≥2: 48% · ≥3: 22% · ≥4: 8% · ≥5: 3% · ≥6: 1%",
+  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%",
+  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 14.8 · ≥10: 89% · ≥12: 76% · ≥14: 59% · ≥16: 41% · ≥18: 26% · ≥20: 15%",
+  "- tiros_visitante: media 13.8 · ≥9: 89% · ≥11: 76% · ≥13: 58% · ≥15: 41% · ≥17: 25% · ≥19: 14%",
+  "- tiros_puerta_local: media 5.2 · ≥3: 89% · ≥4: 77% · ≥5: 60% · ≥6: 43% · ≥7: 27% · ≥8: 16%",
+  "- tiros_puerta_visitante: media 4.8 · ≥2: 95% · ≥3: 86% · ≥4: 71% · ≥5: 53% · ≥6: 35% · ≥7: 21%",
+  "- corners_local: media 5.4 · ≥3: 88% · ≥4: 76% · ≥5: 61% · ≥6: 45% · ≥7: 31% · ≥8: 19%",
+  "- corners_visitante: media 5.1 · ≥3: 86% · ≥4: 72% · ≥5: 56% · ≥6: 40% · ≥7: 26% · ≥8: 16%",
+  "- corners_total: media 10.5 · ≥8: 80% · ≥9: 70% · ≥10: 59% · ≥11: 47% · ≥12: 37% · ≥13: 27%",
+  "- tarjetas_local: media 3.3 · ≥1: 96% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 24% · ≥6: 12%",
+  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
+  "- tarjetas_total: media 6.7 · ≥4: 90% · ≥5: 79% · ≥6: 65% · ≥7: 50% · ≥8: 35% · ≥9: 23%",
+  "- faltas_total: media 29.0 · ≥24: 85% · ≥26: 73% · ≥28: 60% · ≥30: 45% · ≥32: 31% · ≥34: 20%",
+  "- posesion_local: media 43.0 · ≥32: 93% · ≥37: 80% · ≥42: 58% · ≥47: 32% · ≥52: 13% · ≥57: 4%",
+  "- ambos_marcan: 67%",
+  "- resultado: 1 37% · X 23% · 2 39%"
  ],
  "sanciones": {
   "Real Sociedad B": {
@@ -1022,16 +1088,16 @@
   "Córdoba": {
    "sancionados": [
     {
-     "jugador": "Eder García",
+     "jugador": "Juan Gutiérrez",
      "motivo": "ciclo de amarillas (5.ª)",
-     "titularidades": 1.0,
-     "pos": "RM"
+     "titularidades": 0.9,
+     "pos": "CD-R"
     },
     {
-     "jugador": "Cristian Carracedo",
+     "jugador": "Álex Martín",
      "motivo": "ciclo de amarillas (5.ª)",
-     "titularidades": 1.0,
-     "pos": "RF"
+     "titularidades": 0.8,
+     "pos": "CD-R"
     }
    ],
    "apercibidos": [
@@ -1046,17 +1112,12 @@
      "titularidades": 1.0
     },
     {
-     "jugador": "Juan Gutiérrez",
+     "jugador": "Eder García",
      "amarillas": 4,
-     "titularidades": 0.9
+     "titularidades": 1.0
     },
     {
      "jugador": "Rubén González",
-     "amarillas": 4,
-     "titularidades": 0.8
-    },
-    {
-     "jugador": "Álex Martín",
      "amarillas": 4,
      "titularidades": 0.8
     }
@@ -1088,6 +1149,11 @@
   ],
   "Córdoba": [
    {
+    "fecha": "2026-12-14",
+    "titular": "El líder Castellón también acaba con la maldición de Córdoba",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "Aprobados y suspensos del Córdoba ante el Castellón: La racha acaba, pero la esencia sigue",
     "señales": []
@@ -1111,18 +1177,13 @@
     "fecha": "2026-12-12",
     "titular": "Pablo Hernández quiere romper el maleficio ante el Córdoba",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "De apuesta a imprescindible: la irrupción de Ghailan en el Córdoba",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,6 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,4 (muy alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,5 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Córdoba (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~43 %; tiros esperados Real Sociedad B 14,6 · Córdoba 13,7.\n- Marca primero el Sanse (50 %): Tendría mucho ganado (el Sanse gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 37 % de los casos. El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Córdoba (45 %): Ni así está hecho: el Sanse empata o remonta casi la mitad de las veces (48 %). Por delante, el Córdoba suele echarse atrás y genera un 29 % menos de peligro. El Sanse aprieta cuando pierde y genera un 28 % más de peligro.\n- Sin goles (5 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 55 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_local: media 14,6 · ≥12: 70 % · ≥14: 55 % · ≥16: 40 %\n- Córdoba: corners_visitante: media 5,2 · ≥3: 84 % · ≥5: 55 % · ≥7: 29 % | tiros_visitante: media 13,7 · ≥11: 72 % · ≥13: 56 % · ≥15: 40 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Real Sociedad B\n- **Ataque organizado**: posesión 46 % (bajo); precisión de pase 79 % (bajo); tiros por partido 13,6 (medio)\n- **Defensa organizada**: tiros que concede 13,7 (alto)\n- **Balón parado**: córners a favor 5,0 (medio)\n### Córdoba\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 82 % (medio); tiros por partido 16,4 (muy alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,5 (muy alto)\n- _Sin narración jugada a jugada en los últimos partidos de Real Sociedad B ni de Córdoba (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Real Sociedad B ~43 %; tiros esperados Real Sociedad B 14,9 · Córdoba 14,0.\n- Marca primero el Sanse (45 %): Tendría mucho ganado (el Sanse gana 6 de cada 10 veces), pero el Córdoba empata o remonta en el 44 % de los casos. El Córdoba aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Córdoba (51 %): Tendría mucho ganado (el Córdoba gana 6 de cada 10 veces), pero el Sanse empata o remonta en el 43 % de los casos. Por delante, el Córdoba suele echarse atrás y genera un 29 % menos de peligro. El Sanse aprieta cuando pierde y genera un 28 % más de peligro.\n- Sin goles (4 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 59 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Real Sociedad B: corners_local: media 5,2 · ≥3: 84 % · ≥5: 55 % · ≥7: 29 % | tiros_local: media 14,9 · ≥12: 71 % · ≥14: 57 % · ≥16: 42 %\n- Córdoba: corners_visitante: media 5,1 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_visitante: media 14,0 · ≥11: 73 % · ≥13: 58 % · ≥15: 42 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1137,12 +1198,39 @@
      "fuente": "https://cordopolis.eldiario.es/deportes/ccf/cadiz-cf-cordoba-cf-posibles-alineaciones-altas-bajas_1_13702387.html",
      "motivo": "Lesión de larga duración; vuelta prevista a principios de 2027",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Córdoba",
+     "jugador": "Juan Gutiérrez",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-19"
+    },
+    {
+     "equipo": "Córdoba",
+     "jugador": "Álex Martín",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-19"
     }
    ]
   },
   "prensa": {
    "Real Sociedad B": [],
-   "Córdoba": []
+   "Córdoba": [
+    {
+     "fecha": "2026-12-15T18:03",
+     "medio": "AS",
+     "titular": "La recuperación del factor Arcángel en 2026",
+     "enlace": "https://as.com/futbol/segunda/la-recuperacion-del-factor-arcangel-en-2026-f202612-n/"
+    }
+   ]
   }
  }
 }

@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.6108447782382038,
-   0.22768025093184782,
-   0.16147497082994816
+   0.6217455985565705,
+   0.22439064600121228,
+   0.1538637554422172
   ],
-  "mas_2_5": 0.4896154073492516,
-  "ambos_marcan": 0.4864124782724699,
+  "mas_2_5": 0.4898874232060305,
+  "ambos_marcan": 0.4799305120647385,
   "corners_esperados": [
-   6.12815645348626,
-   3.0620438819799447
+   6.42533426312007,
+   3.0219679851992938
   ],
   "tarjetas_esperadas": [
-   2.8145054216256913,
-   3.2378063142011078
+   2.8095527909370124,
+   3.322571434254622
   ],
-  "faltas_esperadas_total": 28.42187700131585,
+  "faltas_esperadas_total": 28.384492069747974,
   "tiros_esperados": [
-   16.765895081254385,
-   8.839486021373503
+   16.871175671239925,
+   8.62091466477209
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.614748755830151,
-   0.22529637850466464,
-   0.15995486566518438
+   0.6150225382745365,
+   0.22552147967300248,
+   0.1594559820524611
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    3.3
   ],
   "xg_5": [
-   1.2774999999999999,
-   1.3475
+   1.496,
+   1.576
   ],
   "xg_contra_5": [
-   0.37,
-   1.115
+   0.754,
+   1.1300000000000001
   ],
   "eficacia_10": [
    0.4523809523809524,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 438.51484957986213,
  "clima": {
-  "temperatura": 11.4,
+  "temperatura": 10.2,
   "lluvia_mm": 0.0,
-  "viento_kmh": 6.4
+  "viento_kmh": 3.9
  },
  "estilo": {
   "Castellón": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -465,7 +465,7 @@
     "foulsSuffered": 1.299,
     "yellowCards": 0.258,
     "totalShots": 2.144,
-    "shotsOnTarget": 0.643,
+    "shotsOnTarget": 0.644,
     "totalGoals": 0.119,
     "goalAssists": 0.224
    },
@@ -489,7 +489,7 @@
     "grupo": "MED",
     "banda": "R",
     "minutos_ponderados": 2560,
-    "foulsCommitted": 1.173,
+    "foulsCommitted": 1.174,
     "foulsSuffered": 1.65,
     "yellowCards": 0.159,
     "totalShots": 1.221,
@@ -661,7 +661,7 @@
      "goalAssists": 0.079
     }
    ],
-   "intensidad_faltas": 2.877,
+   "intensidad_faltas": 2.878,
    "riesgo_tarjeta": 0.493
   },
   {
@@ -678,7 +678,7 @@
      "foulsSuffered": 1.299,
      "yellowCards": 0.258,
      "totalShots": 2.144,
-     "shotsOnTarget": 0.643,
+     "shotsOnTarget": 0.644,
      "totalGoals": 0.119,
      "goalAssists": 0.224
     },
@@ -688,7 +688,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 2560,
-     "foulsCommitted": 1.173,
+     "foulsCommitted": 1.174,
      "foulsSuffered": 1.65,
      "yellowCards": 0.159,
      "totalShots": 1.221,
@@ -878,7 +878,7 @@
      "foulsSuffered": 1.299,
      "yellowCards": 0.258,
      "totalShots": 2.144,
-     "shotsOnTarget": 0.643,
+     "shotsOnTarget": 0.644,
      "totalGoals": 0.119,
      "goalAssists": 0.224
     }
@@ -952,7 +952,7 @@
      "foulsSuffered": 1.299,
      "yellowCards": 0.258,
      "totalShots": 2.144,
-     "shotsOnTarget": 0.643,
+     "shotsOnTarget": 0.644,
      "totalGoals": 0.119,
      "goalAssists": 0.224
     }
@@ -960,24 +960,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.8 · ≥1: 83% · ≥2: 53% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
-  "- goles_visitante: media 0.8 · ≥1: 55% · ≥2: 19% · ≥3: 5% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
+  "- goles_visitante: media 0.8 · ≥1: 54% · ≥2: 18% · ≥3: 4% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
   "- goles_total: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
   "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 16.8 · ≥12: 86% · ≥14: 74% · ≥16: 58% · ≥18: 42% · ≥20: 27% · ≥22: 16%",
-  "- tiros_visitante: media 8.8 · ≥6: 84% · ≥7: 74% · ≥8: 63% · ≥9: 51% · ≥10: 39% · ≥11: 29%",
-  "- tiros_puerta_local: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 53% · ≥7: 37% · ≥8: 23%",
-  "- tiros_puerta_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
-  "- corners_local: media 6.1 · ≥4: 83% · ≥5: 71% · ≥6: 56% · ≥7: 41% · ≥8: 28% · ≥9: 18%",
-  "- corners_visitante: media 3.1 · ≥1: 94% · ≥2: 79% · ≥3: 58% · ≥4: 37% · ≥5: 20% · ≥6: 10%",
-  "- corners_total: media 9.2 · ≥7: 79% · ≥8: 68% · ≥9: 56% · ≥10: 44% · ≥11: 32% · ≥12: 23%",
+  "- tiros_local: media 16.9 · ≥12: 87% · ≥14: 74% · ≥16: 59% · ≥18: 42% · ≥20: 28% · ≥22: 17%",
+  "- tiros_visitante: media 8.6 · ≥6: 83% · ≥7: 72% · ≥8: 60% · ≥9: 48% · ≥10: 37% · ≥11: 27%",
+  "- tiros_puerta_local: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%",
+  "- tiros_puerta_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 31% · ≥5: 16% · ≥6: 7%",
+  "- corners_local: media 6.4 · ≥4: 86% · ≥5: 74% · ≥6: 60% · ≥7: 45% · ≥8: 32% · ≥9: 22%",
+  "- corners_visitante: media 3.0 · ≥1: 94% · ≥2: 79% · ≥3: 57% · ≥4: 36% · ≥5: 20% · ≥6: 10%",
+  "- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 59% · ≥10: 47% · ≥11: 35% · ≥12: 26%",
   "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
-  "- tarjetas_total: media 6.1 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
-  "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 27% · ≥34: 17%",
-  "- posesion_local: media 57.7 · ≥47: 93% · ≥52: 79% · ≥57: 56% · ≥62: 31% · ≥67: 12% · ≥72: 3%",
-  "- ambos_marcan: 49%",
-  "- resultado: 1 61% · X 23% · 2 16%"
+  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
+  "- tarjetas_total: media 6.1 · ≥4: 86% · ≥5: 73% · ≥6: 58% · ≥7: 41% · ≥8: 27% · ≥9: 17%",
+  "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 41% · ≥32: 27% · ≥34: 17%",
+  "- posesion_local: media 58.8 · ≥48: 93% · ≥53: 80% · ≥58: 57% · ≥63: 32% · ≥68: 13% · ≥73: 4%",
+  "- ambos_marcan: 48%",
+  "- resultado: 1 62% · X 22% · 2 15%"
  ],
  "sanciones": {
   "Castellón": {
@@ -1030,65 +1030,69 @@
  "noticias": {
   "Castellón": [
    {
+    "fecha": "2026-12-16",
+    "titular": "El Castellón supera una temprana expulsión para alcanzar los octavos de final",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "Joseba Etxeberria: “No vamos a esperar al Castellón, vamos a ir a por el partido”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "El Castellón que desafió a la historia",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "El Castellón firma el mejor arranque de la historia de Segunda",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "El líder Castellón también acaba con la maldición de Córdoba",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-14",
     "titular": "El Castellón sella un nuevo récord",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Aprobados y suspensos del Córdoba ante el Castellón: La racha acaba, pero la esencia sigue",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Aprobados y suspensos del Córdoba ante el Castellón: la racha acaba, pero la esencia sigue",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "1-4: El Castellón golea al Córdoba y refuerza su liderato",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "El Córdoba no puede parar la inercia del Castellón",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "El Castellón iguala el mejor arranque de la historia de Segunda y firma una defensa de récord",
     "señales": []
    }
   ],
   "Granada": [
    {
-    "fecha": "2026-12-14",
-    "titular": "Yuri Berchiche vuelve a Granada: “Nos vienen cosas bonitas y a la vez difíciles”",
+    "fecha": "2026-12-15",
+    "titular": "Yeray se pierde el duelo copero ante el Granada por una lesión muscular",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "Gambín surge como opción en el Granada CF ante la lesión de Rodelas para la Copa",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Granada-Athletic | Todo un camino por hacer: previa y análisis",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "RAC1 denuncia una agresión a un periodista en el Granada-Girona al grito de \"Puigdemont a prisión\"",
+    "fecha": "2026-12-17",
+    "titular": "El Granada CF busca revancha con Lizoain listo para volver a ser el héroe de la Copa",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Resumen del Granada vs. Girona, jornada 18 de LaLiga Hypermotion",
+    "fecha": "2026-12-17",
+    "titular": "El Athletic ensaya los penaltis antes de Granada",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Aprobados y suspensos del Granada: pena máxima para Rubén Alcaraz",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Granada y Girona empatan sin goles en un partido de claras ocasiones",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Girona y Granada examinan sus aspiraciones en un duelo entre rivales directos",
+    "fecha": "2026-12-17",
+    "titular": "Primer Granada - Athletic desde la tragedia: «Antonio murió feliz en Los Cármenes porque estaba donde quería»",
     "señales": []
    }
   ]
@@ -1096,11 +1100,22 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Castellón\n- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,7 (alto)\n- **Defensa organizada**: tiros que concede 8,9 (muy bajo)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,6 (alto)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Castellón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Castellón ~58 %; tiros esperados Castellón 15,5 · Granada 9,2.\n- Marca primero el Castellón (66 %): Lo normal es que lo cierre: el Castellón gana 8 de cada 10 veces que se adelanta. Por delante, el Castellón suele echarse atrás y genera un 21 % menos de peligro.\n- Marca primero el Granada (28 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 63 % de los casos. Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Castellón aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Castellón: corners_local: media 5,9 · ≥3: 88 % · ≥5: 64 % · ≥7: 38 % | tiros_local: media 15,5 · ≥13: 68 % · ≥15: 54 % · ≥17: 40 %\n- Granada: corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 78 % · ≥3: 57 % | tiros_visitante: media 9,2 · ≥7: 75 % · ≥9: 54 % · ≥11: 34 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Castellón\n- **Ataque organizado**: posesión 58 % (muy alto); precisión de pase 85 % (alto); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 8,9 (muy bajo)\n- **Balón parado**: córners a favor 4,7 (medio)\n### Granada\n- **Ataque organizado**: posesión 50 % (medio); precisión de pase 82 % (medio); tiros por partido 13,7 (medio)\n- **Defensa organizada**: tiros que concede 12,6 (medio)\n- **Balón parado**: córners a favor 3,7 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Castellón ni de Granada (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Castellón ~59 %; tiros esperados Castellón 15,6 · Granada 9,2.\n- Marca primero el Castellón (67 %): Lo normal es que lo cierre: el Castellón gana 8 de cada 10 veces que se adelanta. Por delante, el Castellón suele echarse atrás y genera un 21 % menos de peligro.\n- Marca primero el Granada (27 %): Ni con el gol a favor sería favorito: el Castellón empata o remonta en el 64 % de los casos. Por delante, el Granada suele echarse atrás y genera un 37 % menos de peligro. El Castellón aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Castellón: corners_local: media 6,1 · ≥4: 79 % · ≥6: 53 % · ≥8: 30 % | tiros_local: media 15,6 · ≥13: 69 % · ≥15: 54 % · ≥17: 40 %\n- Granada: corners_visitante: media 3,1 · ≥1: 93 % · ≥2: 78 % · ≥3: 57 % | tiros_visitante: media 9,2 · ≥7: 74 % · ≥9: 53 % · ≥11: 33 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Castellón": [],
+   "Castellón": [
+    {
+     "equipo": "Castellón",
+     "jugador": "Iñigo Córdoba",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J13_-_Aplazados_2.pdf",
+     "motivo": "Sancionado por la quinta amarilla",
+     "hasta": "2026-12-20"
+    }
+   ],
    "Granada": [
     {
      "equipo": "Granada",
@@ -1116,7 +1131,14 @@
   },
   "prensa": {
    "Castellón": [],
-   "Granada": []
+   "Granada": [
+    {
+     "fecha": "2026-12-16T11:31",
+     "medio": "Ideal",
+     "titular": "El Granada CF suma a Casadesús al grupo antes de la Copa ante el Athletic",
+     "enlace": "https://www.ideal.es/granadacf/granada-suma-casadesus-grupo-copa-ante-athletic-20261216123130-nt.html"
+    }
+   ]
   }
  }
 }

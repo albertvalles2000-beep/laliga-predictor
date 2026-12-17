@@ -2,23 +2,23 @@
 Árbitro: pendiente
 
 ## Modelo y mercado
-- 1X2 final: 50% / 27% / 23% · solo modelo (sin cuotas): 50% / 28% / 23%
-- +2,5: 51% · ambos marcan: 57%
-- Córners esperados [5.102809890385184, 4.410821600620304] · tarjetas [2.1925183236783967, 2.4980759113316533] · faltas totales 27.25257242117206 · tiros [15.066741967809499, 10.531638405940564]
+- 1X2 final: 49% / 29% / 22% · solo modelo (sin cuotas): 49% / 30% / 22%
+- +2,5: 51% · ambos marcan: 58%
+- Córners esperados [5.2130720123081264, 4.512796122049192] · tarjetas [2.2929843679941246, 2.6439791008134903] · faltas totales 27.658306302593807 · tiros [15.524418341628735, 10.25739604879019]
 - Cuotas 1X2 [None, None, None] · +2,5 None · movimiento: sin datos aún
 
 ## Cómo llegan
 - Alavés: 06/11 en Sevilla 0-0 E | 21/11 vs Deportivo 3-1 G | 28/11 en Real Madrid 2-1 G | 04/12 vs Espanyol 2-2 E | 12/12 en Levante 3-3 E
 - Elche: 08/11 vs Real Betis 0-2 P | 23/11 en Levante 1-1 E | 28/11 vs Atlético de Madrid 2-3 P | 06/12 en Osasuna 0-2 P | 11/12 vs Sevilla 0-0 E
 - Elo [1482.8662261950735, 1401.1577649707367] (tendencia [44.6189902015783, -38.979930669160694]) · posición [9.0, 19.0] · ppg [1.3125, 0.75]
-- Goles a favor/contra (10): [1.4, 0.9] / [1.8, 1.0] · tiros a puerta [4.0, 3.5] · xG 5 [1.935, 0.8275] / contra [1.3199999999999998, 1.625] · eficacia [0.35, 0.2571428571428571]
+- Goles a favor/contra (10): [1.4, 0.9] / [1.8, 1.0] · tiros a puerta [4.0, 3.5] · xG 5 [2.0460000000000003, 0.85] / contra [1.4599999999999997, 1.402] · eficacia [0.35, 0.2571428571428571]
 
 ## Qué se juegan
 - {"Alavés": {"puntos_sobre_Champions": -10.0, "puntos_sobre_Europa": -3.0, "puntos_sobre_descenso": 8.0, "jornadas_restantes": 22.0}, "Elche": {"puntos_sobre_Champions": -19.0, "puntos_sobre_Europa": -12.0, "puntos_sobre_descenso": -1.0, "jornadas_restantes": 22.0}}
 ## Calendario y viaje
 - {"Alavés": {"dias_descanso": 3.9791666666666665, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 2.0, "km_14_dias": 878.0801120013341}, "Elche": {"dias_descanso": 8.895833333333334, "viene_de_europa": false, "juega_europa_despues": false, "partidos_14_dias": 1.0, "km_14_dias": 0.0}} · viaje visitante 536.5992830672869 km
 ## Clima
-- {'temperatura': None, 'lluvia_mm': None, 'viento_kmh': None}
+- {'temperatura': 6.7, 'lluvia_mm': 0.9000000000000004, 'viento_kmh': 21.4}
 
 ## Estilo (media liga entre paréntesis)
 - Alavés: posesión 42 % (49 %) · pases 349 · precisión 77 % · centros 19,8 · juego directo 17 % · entradas 15,7 · despejes 26,1 · faltas 15,6 · concede: tiros 14,1, córners 5,2, centros 19,4
@@ -34,7 +34,7 @@
 - **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/11,8, empatando 11,8/12,5, perdiendo 14,3/10,9
 - **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −0,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)
 ### Elche
-- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)
+- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)
 - **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,63 (alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 76 % (medio); fueras de juego que provoca (línea alta) 3,5 (muy alto)
 - **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)
 - **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)
@@ -45,14 +45,14 @@
 - [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 59 % de sus tiros salen de dentro. Contra un rival que se repliega como el Alavés, le costará sacar ocasiones claras. (fuerza 0,77)
 - [Defensa organizada] El Elche presiona arriba: el 76 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)
 ### Guion
-- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,0 · Elche 10,6.
-- Marca primero el Alavés (60 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.
+- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,3 · Elche 10,4.
+- Marca primero el Alavés (59 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.
 - Marca primero el Elche (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (55 %). El Alavés aprieta cuando pierde y genera un 24 % más de peligro.
 - Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.
 - Qué vigilar: Tiros del Elche desde fuera del área; Faltas del Elche en campo rival.
 ### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)
-- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 15,0 · ≥13: 65 % · ≥15: 50 % · ≥17: 36 % | xg_local: 1,92
-- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 % | xg_visitante: 1,10
+- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_local: media 15,3 · ≥13: 67 % · ≥15: 52 % · ≥17: 38 % | xg_local: 1,92
+- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 36 % | xg_visitante: 1,10
 - Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.
 
 ## Once (once probable (titulares más habituales; aún no hay alineación oficial)) · formación habitual {'Alavés': '5-3-2', 'Elche': '4-3-3'}
@@ -61,8 +61,13 @@
 
 ## Convocatoria y bajas
 **ESPN aún no da el once ni el banquillo (salen ~1 h antes).** La lista de convocados del club suele publicarse la víspera y está en la prensa: si alguno de los titulares de abajo habla de «lista», «convocatoria» o «citados», léelo entero (`python -m futbol articulo <enlace>`) y manda sobre lo registrado. Solo cuentan como bajas las registradas con fuente (abajo). Una noticia de lesión u operación no es una baja hasta que el club o el entrenador lo confirmen o el jugador no entre en la lista; si no está claro, no lo escribas.
-- Bajas registradas de Alavés: ninguna
+- Bajas registradas de Alavés: Antonio Sivera (https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf)
+  · prensa 2026-12-16T22:02 El Correo: Hugo Novoa se lesiona en la rodilla izquierda: «Ha sentido un chasquido» — https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html
+  · prensa 2026-12-16T21:03 Marca: Novoa enciende las luces de alarma — https://www.marca.com/futbol/copa-rey/2026/12/16/novoa-enciende-luces-alarma.html
+  · prensa 2026-12-16T20:23 El Correo: Hugo Novoa se marcha llorando tras caer lesionado en la rodilla izquierda: «Ha sentido un chasquido» — https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html
+  · prensa 2026-12-16T16:59 El Correo: Boyé se cae de la convocatoria en la Copa — https://www.elcorreo.com/alaves/alaves-girona-boye-cae-convocatoria-copa-20261216121632-nt.html
 - Bajas registradas de Elche: Rubén Sánchez (https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html), Facundo Buonanotte (https://www.futbolfantasy.com/laliga/noticias/156303-buonanotte-sancionado-con-tres-partidos-de-liga-tras-su-expulsion-en-copa), Federico Redondo (https://www.futbolfantasy.com/laliga/noticias/157178-fede-redondo-ve-la-quinta-amarilla-y-se-perdera-la-visita-al-alaves)
+  · prensa 2026-12-16T11:27 Mundo Deportivo: Rubén Sánchez ya entrena con el Elche en una sesión sin Villar, Bigas y Lemar — https://www.mundodeportivo.com/futbol/elche-cf/20261216/1004263776/ruben-sanchez-entrena-elche-sesion-villar-bigas-lemar.html
 
 ## Sanciones y apercibidos (calculado con las tarjetas de liga)
 - Alavés · sancionados: Antonio Sivera (roja (al menos 1 partido), titular 100% de los últimos 10) · apercibidos: Abde Rebbach (4 am.)
@@ -82,38 +87,38 @@
 ## Probabilidades del modelo (punto de partida de las tesis)
 La confianza de cada tesis debe partir de estos números. Apártate solo con un motivo concreto que el modelo no vea (baja confirmada, once, contexto) y escríbelo en la tesis; si no, usa el número del modelo.
 - goles_local: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%
-- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%
-- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%
+- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%
+- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 30% · ≥5: 15% · ≥6: 6%
 - goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%
-- tiros_local: media 15.1 · ≥11: 84% · ≥13: 69% · ≥15: 52% · ≥17: 36% · ≥19: 22% · ≥21: 13%
-- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 29%
+- tiros_local: media 15.5 · ≥11: 86% · ≥13: 72% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 15%
+- tiros_visitante: media 10.3 · ≥8: 75% · ≥9: 65% · ≥10: 55% · ≥11: 44% · ≥12: 35% · ≥13: 26%
 - tiros_puerta_local: media 5.0 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 14%
-- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 14%
-- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 40% · ≥7: 27% · ≥8: 17%
-- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%
-- corners_total: media 9.5 · ≥7: 80% · ≥8: 70% · ≥9: 59% · ≥10: 47% · ≥11: 36% · ≥12: 27%
-- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 2%
-- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%
-- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%
-- faltas_total: media 27.3 · ≥23: 79% · ≥25: 67% · ≥27: 54% · ≥29: 40% · ≥31: 28% · ≥33: 18%
-- posesion_local: media 44.1 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 30% · ≥54: 13% · ≥59: 4%
-- ambos_marcan: 57%
-- resultado: 1 50% · X 27% · 2 23%
+- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 43% · ≥5: 25% · ≥6: 13%
+- corners_local: media 5.2 · ≥3: 86% · ≥4: 72% · ≥5: 57% · ≥6: 42% · ≥7: 28% · ≥8: 18%
+- corners_visitante: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 63% · ≥5: 46% · ≥6: 31% · ≥7: 19%
+- corners_total: media 9.7 · ≥7: 81% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 39% · ≥12: 29%
+- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%
+- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%
+- tarjetas_total: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%
+- faltas_total: media 27.7 · ≥23: 81% · ≥25: 70% · ≥27: 56% · ≥29: 43% · ≥31: 30% · ≥33: 20%
+- posesion_local: media 42.9 · ≥32: 92% · ≥37: 78% · ≥42: 57% · ≥47: 33% · ≥52: 15% · ≥57: 5%
+- ambos_marcan: 58%
+- resultado: 1 49% · X 29% · 2 22%
 
 ## Cara a cara
 - 2021-05-11 Elche 0-2 Alavés | 2021-10-26 Alavés 1-0 Elche | 2022-02-05 Elche 3-1 Alavés | 2025-10-05 Alavés 3-1 Elche | 2026-05-09 Elche 1-1 Alavés | (solo Liga regular, más la Copa y Europa de esta temporada: faltan los playoff de ascenso y las copas de otros años; no escribas «no se enfrentan desde…» ni «último precedente» sin comprobarlo)
 
 ## Noticias de la semana
-- Alavés 2026-12-13 [] Se viraliza la sinceridad de Denis Suárez en DAZN sobre el penalti que supuso el 3-3 del Alavés
-- Alavés 2026-12-13 [] Pepe Mel se comerá el turrón... en su casa
-- Alavés 2026-12-12 [] 2-3: El Real Madrid remonta al Alavés para cerrar el año liguero con triunfo
-- Alavés 2026-12-12 [] La explicación de González Fuertes sobre el penalti que le costó dos puntos al Levante: "No tengo ninguna duda"
-- Alavés 2026-12-12 [] Quique: "Lo que hemos hecho mal se queda para nosotros"
-- Elche 2026-12-08 ['entrenador'] Martín Anselmi deja un mensaje al Elche, del que acaba de ser destituido
-- Elche 2026-12-13 [] Lemar, el faro de cristal del Elche
-- Elche 2026-12-11 [] Pepe Contreras: “La actitud y la imagen ha sido muy buena”
-- Elche 2026-12-11 [] Un punto de partida para crecer
-- Elche 2026-12-11 [] Elche - Sevilla | Los de García Plaza examinan el 'efecto Contreras': previa, análisis, pronóstico y predicción
+- Alavés 2026-12-11 ['lesión'] La plantilla del Alavés arropa a Manu Sánchez, operado de la rodilla
+- Alavés 2026-12-16 [] Aleñá se reivindica con dos golazos: «Seguramente es mi mejor partido con el Alavés»
+- Alavés 2026-12-16 [] El Alavés disfruta camino a octavos
+- Alavés 2026-12-16 [] Novoa enciende las luces de alarma
+- Alavés 2026-12-16 [] La viñeta de Cerrajería sobre la victoria del Alavés en Copa
+- Elche 2026-12-16 [] Recogida navideña de alimentos el día del Elche
+- Elche 2026-12-16 [] Rubén Sánchez ya entrena con el Elche en una sesión sin Villar, Bigas y Lemar
+- Elche 2026-12-16 [] Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”
+- Elche 2026-12-15 [] El Elche ha caído en sus dos últimas visitas al estadio del Alavés
+- Elche 2026-12-14 [] Nuevo contratiempo para Lemar
 
 ## Lecciones del cuaderno
 - 2026-11-29 · Valencia - Osasuna: Tesis de posesión: no fijar el umbral a menos de 5 puntos de la posesión esperada; la posesión varía unos ±6 puntos entre partidos y un local suele superar su media en casa (Valencia 54,7 % con umbral 52 %).

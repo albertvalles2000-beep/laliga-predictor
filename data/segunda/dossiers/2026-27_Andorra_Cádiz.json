@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5526665960493488,
-   0.21805192375606172,
-   0.22928148019458955
+   0.572551113146617,
+   0.21202594136172054,
+   0.2154229454916625
   ],
-  "mas_2_5": 0.628059016256775,
-  "ambos_marcan": 0.6303704437121682,
+  "mas_2_5": 0.6396298390143298,
+  "ambos_marcan": 0.6324515270074677,
   "corners_esperados": [
-   6.5255971814500695,
-   3.30226157973396
+   6.355129404925749,
+   3.5945408252105593
   ],
   "tarjetas_esperadas": [
-   2.7795258556811704,
-   2.793929955013592
+   2.4088553504732677,
+   2.983083590297274
   ],
-  "faltas_esperadas_total": 26.854938666153533,
+  "faltas_esperadas_total": 27.03561220477157,
   "tiros_esperados": [
-   19.912684213439608,
-   10.745274622670884
+   19.709232861833378,
+   10.745876771409131
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5483163079046244,
-   0.21124064521103822,
-   0.24044304688433746
+   0.5685288446606286,
+   0.20517742304035808,
+   0.22629373229901334
   ]
  },
  "mercado": {
@@ -53,11 +53,11 @@
  },
  "forma": {
   "Andorra": [
-   "14/11 en Almería 1-2 P",
    "20/11 vs Leganés 1-3 P",
    "28/11 en Las Palmas 1-4 P",
    "05/12 vs Real Oviedo 1-0 G",
-   "09/12 vs Mallorca 1-0 G"
+   "09/12 vs Mallorca 1-0 G",
+   "14/12 en Eldense 2-1 G"
   ],
   "Cádiz": [
    "15/11 en Eibar 1-1 E",
@@ -69,52 +69,52 @@
  },
  "nivel": {
   "elo": [
-   1381.9604774300983,
+   1402.8518454064777,
    1317.6367231368279
   ],
   "tendencia_elo_5": [
-   -5.411938234178024,
+   21.812648185520175,
    14.04335335477981
   ],
   "posicion": [
-   18.0,
+   16.0,
    21.0
   ],
   "puntos_por_partido": [
-   1.0,
+   1.1111111111111112,
    0.8333333333333334
   ],
   "goles_favor_10": [
-   1.0,
+   1.2,
    1.5
   ],
   "goles_contra_10": [
-   1.6,
+   1.7,
    1.8
   ],
   "tiros_puerta_10": [
-   5.7,
+   5.9,
    3.6
   ],
   "xg_5": [
-   1.174,
-   1.0425
+   0.986,
+   1.23
   ],
   "xg_contra_5": [
-   1.024,
-   1.2974999999999999
+   1.194,
+   1.182
   ],
   "eficacia_10": [
-   0.17543859649122806,
+   0.2033898305084746,
    0.4166666666666667
   ]
  },
  "motivacion": {
   "Andorra": {
-   "puntos_sobre_ascenso_directo": -22.0,
-   "puntos_sobre_playoff": -13.0,
-   "puntos_sobre_descenso": 1.0,
-   "jornadas_restantes": 25.0
+   "puntos_sobre_ascenso_directo": -19.0,
+   "puntos_sobre_playoff": -10.0,
+   "puntos_sobre_descenso": 4.0,
+   "jornadas_restantes": 24.0
   },
   "Cádiz": {
    "puntos_sobre_ascenso_directo": -24.0,
@@ -141,39 +141,39 @@
  },
  "viaje_visitante_km": 943.2003322424363,
  "clima": {
-  "temperatura": 2.1,
-  "lluvia_mm": 0.30000000000000004,
-  "viento_kmh": 3.1
+  "temperatura": 3.7,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 3.3
  },
  "estilo": {
   "Andorra": {
    "propio": {
-    "possessionPct": 55.37,
-    "totalPasses": 440.437,
-    "pass_acc": 0.839,
+    "possessionPct": 51.326,
+    "totalPasses": 412.998,
+    "pass_acc": 0.831,
     "totalCrosses": 0.001,
     "long_share": 0.019,
-    "totalTackles": 14.414,
-    "totalClearance": 21.162,
+    "totalTackles": 13.259,
+    "totalClearance": 24.553,
     "interceptions": 0.0,
-    "foulsCommitted": 15.162,
-    "wonCorners": 5.428,
-    "totalShots": 15.983,
-    "offsides": 2.442
+    "foulsCommitted": 15.313,
+    "wonCorners": 4.811,
+    "totalShots": 14.186,
+    "offsides": 2.543
    },
    "concede": {
-    "possessionPct": 44.63,
-    "totalPasses": 358.635,
-    "pass_acc": 0.771,
+    "possessionPct": 48.674,
+    "totalPasses": 397.76,
+    "pass_acc": 0.789,
     "totalCrosses": 0.001,
     "long_share": 0.027,
-    "totalTackles": 14.57,
-    "totalClearance": 27.022,
+    "totalTackles": 14.827,
+    "totalClearance": 24.498,
     "interceptions": 0.0,
-    "foulsCommitted": 10.753,
-    "wonCorners": 3.869,
-    "totalShots": 9.328,
-    "offsides": 1.445
+    "foulsCommitted": 11.877,
+    "wonCorners": 5.693,
+    "totalShots": 11.969,
+    "offsides": 1.365
    }
   },
   "Cádiz": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -234,10 +234,10 @@
     "pos": "G",
     "grupo": "POR",
     "banda": "C",
-    "minutos_ponderados": 919,
-    "foulsCommitted": 0.066,
-    "foulsSuffered": 0.045,
-    "yellowCards": 0.144,
+    "minutos_ponderados": 995,
+    "foulsCommitted": 0.062,
+    "foulsSuffered": 0.042,
+    "yellowCards": 0.134,
     "totalShots": 0.002,
     "shotsOnTarget": 0.001,
     "totalGoals": 0.0,
@@ -245,57 +245,57 @@
    },
    {
     "jugador": "Thomas Carrique",
-    "pos": "LB",
-    "grupo": "DEF",
-    "banda": "L",
-    "minutos_ponderados": 3205,
-    "foulsCommitted": 0.937,
-    "foulsSuffered": 1.027,
-    "yellowCards": 0.134,
-    "totalShots": 0.804,
-    "shotsOnTarget": 0.324,
-    "totalGoals": 0.047,
-    "goalAssists": 0.103
-   },
-   {
-    "jugador": "Moró Sidibe",
-    "pos": "AM-L",
-    "grupo": "DEL",
-    "banda": "L",
-    "minutos_ponderados": 1036,
-    "foulsCommitted": 1.835,
-    "foulsSuffered": 0.819,
-    "yellowCards": 0.223,
-    "totalShots": 2.017,
-    "shotsOnTarget": 0.731,
-    "totalGoals": 0.193,
-    "goalAssists": 0.194
-   },
-   {
-    "jugador": "Marc Domenech",
     "pos": "LM",
     "grupo": "MED",
     "banda": "L",
-    "minutos_ponderados": 2565,
-    "foulsCommitted": 1.881,
-    "foulsSuffered": 1.158,
-    "yellowCards": 0.323,
-    "totalShots": 1.074,
-    "shotsOnTarget": 0.295,
-    "totalGoals": 0.091,
-    "goalAssists": 0.075
+    "minutos_ponderados": 3247,
+    "foulsCommitted": 1.003,
+    "foulsSuffered": 1.098,
+    "yellowCards": 0.158,
+    "totalShots": 0.873,
+    "shotsOnTarget": 0.345,
+    "totalGoals": 0.055,
+    "goalAssists": 0.106
+   },
+   {
+    "jugador": "Marc Domenech",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 2611,
+    "foulsCommitted": 1.887,
+    "foulsSuffered": 1.185,
+    "yellowCards": 0.343,
+    "totalShots": 1.103,
+    "shotsOnTarget": 0.287,
+    "totalGoals": 0.088,
+    "goalAssists": 0.073
+   },
+   {
+    "jugador": "Moró Sidibe",
+    "pos": "CF-L",
+    "grupo": "DEL",
+    "banda": "C",
+    "minutos_ponderados": 1110,
+    "foulsCommitted": 1.785,
+    "foulsSuffered": 0.775,
+    "yellowCards": 0.21,
+    "totalShots": 1.959,
+    "shotsOnTarget": 0.747,
+    "totalGoals": 0.24,
+    "goalAssists": 0.24
    },
    {
     "jugador": "Marc Bombardó",
     "pos": "CD-L",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 2033,
-    "foulsCommitted": 1.068,
-    "foulsSuffered": 0.537,
-    "yellowCards": 0.125,
-    "totalShots": 0.356,
-    "shotsOnTarget": 0.025,
+    "minutos_ponderados": 2093,
+    "foulsCommitted": 1.031,
+    "foulsSuffered": 0.59,
+    "yellowCards": 0.121,
+    "totalShots": 0.344,
+    "shotsOnTarget": 0.024,
     "totalGoals": 0.006,
     "goalAssists": 0.008
    },
@@ -304,84 +304,84 @@
     "pos": "F",
     "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 2480,
-    "foulsCommitted": 1.404,
-    "foulsSuffered": 2.175,
-    "yellowCards": 0.141,
-    "totalShots": 2.119,
-    "shotsOnTarget": 0.883,
-    "totalGoals": 0.3,
-    "goalAssists": 0.077
+    "minutos_ponderados": 2514,
+    "foulsCommitted": 1.461,
+    "foulsSuffered": 2.152,
+    "yellowCards": 0.138,
+    "totalShots": 2.129,
+    "shotsOnTarget": 0.861,
+    "totalGoals": 0.292,
+    "goalAssists": 0.076
    },
    {
     "jugador": "Hugo López",
-    "pos": "AM",
-    "grupo": "MED",
+    "pos": "CF-R",
+    "grupo": "DEL",
     "banda": "C",
-    "minutos_ponderados": 740,
-    "foulsCommitted": 1.485,
-    "foulsSuffered": 1.025,
-    "yellowCards": 0.097,
-    "totalShots": 2.256,
-    "shotsOnTarget": 0.896,
-    "totalGoals": 0.387,
-    "goalAssists": 0.035
+    "minutos_ponderados": 801,
+    "foulsCommitted": 1.47,
+    "foulsSuffered": 1.124,
+    "yellowCards": 0.072,
+    "totalShots": 2.526,
+    "shotsOnTarget": 1.064,
+    "totalGoals": 0.493,
+    "goalAssists": 0.115
    },
    {
     "jugador": "Juan Sebastian Serrano",
-    "pos": "RB",
+    "pos": "CD-R",
     "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 1403,
-    "foulsCommitted": 1.532,
-    "foulsSuffered": 0.805,
-    "yellowCards": 0.206,
-    "totalShots": 0.939,
-    "shotsOnTarget": 0.113,
+    "banda": "C",
+    "minutos_ponderados": 1427,
+    "foulsCommitted": 1.542,
+    "foulsSuffered": 0.834,
+    "yellowCards": 0.201,
+    "totalShots": 0.915,
+    "shotsOnTarget": 0.11,
     "totalGoals": 0.009,
     "goalAssists": 0.011
    },
    {
     "jugador": "Gael Alonso",
-    "pos": "CD-R",
+    "pos": "CD",
     "grupo": "DEF",
     "banda": "C",
-    "minutos_ponderados": 2605,
-    "foulsCommitted": 1.195,
-    "foulsSuffered": 1.109,
-    "yellowCards": 0.282,
-    "totalShots": 0.54,
-    "shotsOnTarget": 0.124,
-    "totalGoals": 0.039,
+    "minutos_ponderados": 2656,
+    "foulsCommitted": 1.189,
+    "foulsSuffered": 1.135,
+    "yellowCards": 0.302,
+    "totalShots": 0.524,
+    "shotsOnTarget": 0.121,
+    "totalGoals": 0.038,
     "goalAssists": 0.007
    },
    {
     "jugador": "Diego Diaz",
-    "pos": "AM-R",
-    "grupo": "DEL",
-    "banda": "R",
-    "minutos_ponderados": 467,
-    "foulsCommitted": 1.057,
-    "foulsSuffered": 0.904,
-    "yellowCards": 0.197,
-    "totalShots": 2.423,
-    "shotsOnTarget": 1.011,
-    "totalGoals": 0.13,
-    "goalAssists": 0.058
-   },
-   {
-    "jugador": "Hugo Solozabal",
     "pos": "RM",
     "grupo": "MED",
     "banda": "R",
-    "minutos_ponderados": 593,
-    "foulsCommitted": 1.551,
-    "foulsSuffered": 1.894,
-    "yellowCards": 0.34,
-    "totalShots": 1.901,
-    "shotsOnTarget": 0.558,
-    "totalGoals": 0.045,
-    "goalAssists": 0.115
+    "minutos_ponderados": 505,
+    "foulsCommitted": 1.011,
+    "foulsSuffered": 0.945,
+    "yellowCards": 0.213,
+    "totalShots": 1.871,
+    "shotsOnTarget": 0.765,
+    "totalGoals": 0.05,
+    "goalAssists": 0.043
+   },
+   {
+    "jugador": "Hugo Solozabal",
+    "pos": "CM-L",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 674,
+    "foulsCommitted": 1.586,
+    "foulsSuffered": 1.899,
+    "yellowCards": 0.312,
+    "totalShots": 1.745,
+    "shotsOnTarget": 0.512,
+    "totalGoals": 0.042,
+    "goalAssists": 0.106
    }
   ],
   "Cádiz": [
@@ -548,101 +548,21 @@
  "duelos_banda": [
   {
    "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Diego Diaz",
-     "pos": "AM-R",
-     "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 467,
-     "foulsCommitted": 1.057,
-     "foulsSuffered": 0.904,
-     "yellowCards": 0.197,
-     "totalShots": 2.423,
-     "shotsOnTarget": 1.011,
-     "totalGoals": 0.13,
-     "goalAssists": 0.058
-    },
-    {
-     "jugador": "Hugo Solozabal",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 593,
-     "foulsCommitted": 1.551,
-     "foulsSuffered": 1.894,
-     "yellowCards": 0.34,
-     "totalShots": 1.901,
-     "shotsOnTarget": 0.558,
-     "totalGoals": 0.045,
-     "goalAssists": 0.115
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Antonio Cordero",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2981,
-     "foulsCommitted": 1.012,
-     "foulsSuffered": 1.31,
-     "yellowCards": 0.119,
-     "totalShots": 2.373,
-     "shotsOnTarget": 0.841,
-     "totalGoals": 0.298,
-     "goalAssists": 0.194
-    },
-    {
-     "jugador": "Sergio Arribas",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 1894,
-     "foulsCommitted": 1.313,
-     "foulsSuffered": 0.467,
-     "yellowCards": 0.285,
-     "totalShots": 0.549,
-     "shotsOnTarget": 0.183,
-     "totalGoals": 0.036,
-     "goalAssists": 0.064
-    }
-   ],
-   "intensidad_faltas": 6.505,
-   "riesgo_tarjeta": 1.13
-  },
-  {
-   "atacan": "home",
    "banda_ataque": "L",
    "atacantes": [
     {
-     "jugador": "Moró Sidibe",
-     "pos": "AM-L",
-     "grupo": "DEL",
-     "banda": "L",
-     "minutos_ponderados": 1036,
-     "foulsCommitted": 1.835,
-     "foulsSuffered": 0.819,
-     "yellowCards": 0.223,
-     "totalShots": 2.017,
-     "shotsOnTarget": 0.731,
-     "totalGoals": 0.193,
-     "goalAssists": 0.194
-    },
-    {
-     "jugador": "Marc Domenech",
+     "jugador": "Thomas Carrique",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2565,
-     "foulsCommitted": 1.881,
-     "foulsSuffered": 1.158,
-     "yellowCards": 0.323,
-     "totalShots": 1.074,
-     "shotsOnTarget": 0.295,
-     "totalGoals": 0.091,
-     "goalAssists": 0.075
+     "minutos_ponderados": 3247,
+     "foulsCommitted": 1.003,
+     "foulsSuffered": 1.098,
+     "yellowCards": 0.158,
+     "totalShots": 0.873,
+     "shotsOnTarget": 0.345,
+     "totalGoals": 0.055,
+     "goalAssists": 0.106
     }
    ],
    "defensores": [
@@ -675,8 +595,60 @@
      "goalAssists": 0.142
     }
    ],
-   "intensidad_faltas": 6.893,
-   "riesgo_tarjeta": 0.88
+   "intensidad_faltas": 3.83,
+   "riesgo_tarjeta": 0.489
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Diego Diaz",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 505,
+     "foulsCommitted": 1.011,
+     "foulsSuffered": 0.945,
+     "yellowCards": 0.213,
+     "totalShots": 1.871,
+     "shotsOnTarget": 0.765,
+     "totalGoals": 0.05,
+     "goalAssists": 0.043
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Antonio Cordero",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 2981,
+     "foulsCommitted": 1.012,
+     "foulsSuffered": 1.31,
+     "yellowCards": 0.119,
+     "totalShots": 2.373,
+     "shotsOnTarget": 0.841,
+     "totalGoals": 0.298,
+     "goalAssists": 0.194
+    },
+    {
+     "jugador": "Sergio Arribas",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 1894,
+     "foulsCommitted": 1.313,
+     "foulsSuffered": 0.467,
+     "yellowCards": 0.285,
+     "totalShots": 0.549,
+     "shotsOnTarget": 0.183,
+     "totalGoals": 0.036,
+     "goalAssists": 0.064
+    }
+   ],
+   "intensidad_faltas": 2.198,
+   "riesgo_tarjeta": 0.382
   },
   {
    "atacan": "away",
@@ -699,36 +671,22 @@
    ],
    "defensores": [
     {
-     "jugador": "Juan Sebastian Serrano",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 1403,
-     "foulsCommitted": 1.532,
-     "foulsSuffered": 0.805,
-     "yellowCards": 0.206,
-     "totalShots": 0.939,
-     "shotsOnTarget": 0.113,
-     "totalGoals": 0.009,
-     "goalAssists": 0.011
-    },
-    {
-     "jugador": "Hugo Solozabal",
+     "jugador": "Diego Diaz",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
-     "minutos_ponderados": 593,
-     "foulsCommitted": 1.551,
-     "foulsSuffered": 1.894,
-     "yellowCards": 0.34,
-     "totalShots": 1.901,
-     "shotsOnTarget": 0.558,
-     "totalGoals": 0.045,
-     "goalAssists": 0.115
+     "minutos_ponderados": 505,
+     "foulsCommitted": 1.011,
+     "foulsSuffered": 0.945,
+     "yellowCards": 0.213,
+     "totalShots": 1.871,
+     "shotsOnTarget": 0.765,
+     "totalGoals": 0.05,
+     "goalAssists": 0.043
     }
    ],
-   "intensidad_faltas": 4.039,
-   "riesgo_tarjeta": 0.715
+   "intensidad_faltas": 1.324,
+   "riesgo_tarjeta": 0.279
   },
   {
    "atacan": "away",
@@ -752,35 +710,21 @@
    "defensores": [
     {
      "jugador": "Thomas Carrique",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 3205,
-     "foulsCommitted": 0.937,
-     "foulsSuffered": 1.027,
-     "yellowCards": 0.134,
-     "totalShots": 0.804,
-     "shotsOnTarget": 0.324,
-     "totalGoals": 0.047,
-     "goalAssists": 0.103
-    },
-    {
-     "jugador": "Marc Domenech",
      "pos": "LM",
      "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2565,
-     "foulsCommitted": 1.881,
-     "foulsSuffered": 1.158,
-     "yellowCards": 0.323,
-     "totalShots": 1.074,
-     "shotsOnTarget": 0.295,
-     "totalGoals": 0.091,
-     "goalAssists": 0.075
+     "minutos_ponderados": 3247,
+     "foulsCommitted": 1.003,
+     "foulsSuffered": 1.098,
+     "yellowCards": 0.158,
+     "totalShots": 0.873,
+     "shotsOnTarget": 0.345,
+     "totalGoals": 0.055,
+     "goalAssists": 0.106
     }
    ],
-   "intensidad_faltas": 2.234,
-   "riesgo_tarjeta": 0.362
+   "intensidad_faltas": 0.795,
+   "riesgo_tarjeta": 0.126
   }
  ],
  "jugadores_clave": {
@@ -788,45 +732,45 @@
    "amenaza": [
     {
      "jugador": "Hugo López",
-     "pos": "AM",
-     "grupo": "MED",
+     "pos": "CF-R",
+     "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 740,
-     "foulsCommitted": 1.485,
-     "foulsSuffered": 1.025,
-     "yellowCards": 0.097,
-     "totalShots": 2.256,
-     "shotsOnTarget": 0.896,
-     "totalGoals": 0.387,
-     "goalAssists": 0.035
+     "minutos_ponderados": 801,
+     "foulsCommitted": 1.47,
+     "foulsSuffered": 1.124,
+     "yellowCards": 0.072,
+     "totalShots": 2.526,
+     "shotsOnTarget": 1.064,
+     "totalGoals": 0.493,
+     "goalAssists": 0.115
     },
     {
      "jugador": "Lautaro De León",
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2480,
-     "foulsCommitted": 1.404,
-     "foulsSuffered": 2.175,
-     "yellowCards": 0.141,
-     "totalShots": 2.119,
-     "shotsOnTarget": 0.883,
-     "totalGoals": 0.3,
-     "goalAssists": 0.077
+     "minutos_ponderados": 2514,
+     "foulsCommitted": 1.461,
+     "foulsSuffered": 2.152,
+     "yellowCards": 0.138,
+     "totalShots": 2.129,
+     "shotsOnTarget": 0.861,
+     "totalGoals": 0.292,
+     "goalAssists": 0.076
     },
     {
-     "jugador": "Diego Diaz",
-     "pos": "AM-R",
+     "jugador": "Moró Sidibe",
+     "pos": "CF-L",
      "grupo": "DEL",
-     "banda": "R",
-     "minutos_ponderados": 467,
-     "foulsCommitted": 1.057,
-     "foulsSuffered": 0.904,
-     "yellowCards": 0.197,
-     "totalShots": 2.423,
-     "shotsOnTarget": 1.011,
-     "totalGoals": 0.13,
-     "goalAssists": 0.058
+     "banda": "C",
+     "minutos_ponderados": 1110,
+     "foulsCommitted": 1.785,
+     "foulsSuffered": 0.775,
+     "yellowCards": 0.21,
+     "totalShots": 1.959,
+     "shotsOnTarget": 0.747,
+     "totalGoals": 0.24,
+     "goalAssists": 0.24
     }
    ],
    "provocan_faltas": [
@@ -835,71 +779,71 @@
      "pos": "F",
      "grupo": "DEL",
      "banda": "C",
-     "minutos_ponderados": 2480,
-     "foulsCommitted": 1.404,
-     "foulsSuffered": 2.175,
-     "yellowCards": 0.141,
-     "totalShots": 2.119,
-     "shotsOnTarget": 0.883,
-     "totalGoals": 0.3,
-     "goalAssists": 0.077
+     "minutos_ponderados": 2514,
+     "foulsCommitted": 1.461,
+     "foulsSuffered": 2.152,
+     "yellowCards": 0.138,
+     "totalShots": 2.129,
+     "shotsOnTarget": 0.861,
+     "totalGoals": 0.292,
+     "goalAssists": 0.076
     },
     {
      "jugador": "Hugo Solozabal",
-     "pos": "RM",
+     "pos": "CM-L",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 593,
-     "foulsCommitted": 1.551,
-     "foulsSuffered": 1.894,
-     "yellowCards": 0.34,
-     "totalShots": 1.901,
-     "shotsOnTarget": 0.558,
-     "totalGoals": 0.045,
-     "goalAssists": 0.115
+     "banda": "C",
+     "minutos_ponderados": 674,
+     "foulsCommitted": 1.586,
+     "foulsSuffered": 1.899,
+     "yellowCards": 0.312,
+     "totalShots": 1.745,
+     "shotsOnTarget": 0.512,
+     "totalGoals": 0.042,
+     "goalAssists": 0.106
     }
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Hugo Solozabal",
-     "pos": "RM",
+     "jugador": "Marc Domenech",
+     "pos": "CM-R",
      "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 593,
-     "foulsCommitted": 1.551,
-     "foulsSuffered": 1.894,
-     "yellowCards": 0.34,
-     "totalShots": 1.901,
-     "shotsOnTarget": 0.558,
-     "totalGoals": 0.045,
-     "goalAssists": 0.115
+     "banda": "C",
+     "minutos_ponderados": 2611,
+     "foulsCommitted": 1.887,
+     "foulsSuffered": 1.185,
+     "yellowCards": 0.343,
+     "totalShots": 1.103,
+     "shotsOnTarget": 0.287,
+     "totalGoals": 0.088,
+     "goalAssists": 0.073
     },
     {
-     "jugador": "Marc Domenech",
-     "pos": "LM",
+     "jugador": "Hugo Solozabal",
+     "pos": "CM-L",
      "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 2565,
-     "foulsCommitted": 1.881,
-     "foulsSuffered": 1.158,
-     "yellowCards": 0.323,
-     "totalShots": 1.074,
-     "shotsOnTarget": 0.295,
-     "totalGoals": 0.091,
-     "goalAssists": 0.075
+     "banda": "C",
+     "minutos_ponderados": 674,
+     "foulsCommitted": 1.586,
+     "foulsSuffered": 1.899,
+     "yellowCards": 0.312,
+     "totalShots": 1.745,
+     "shotsOnTarget": 0.512,
+     "totalGoals": 0.042,
+     "goalAssists": 0.106
     },
     {
      "jugador": "Gael Alonso",
-     "pos": "CD-R",
+     "pos": "CD",
      "grupo": "DEF",
      "banda": "C",
-     "minutos_ponderados": 2605,
-     "foulsCommitted": 1.195,
-     "foulsSuffered": 1.109,
-     "yellowCards": 0.282,
-     "totalShots": 0.54,
-     "shotsOnTarget": 0.124,
-     "totalGoals": 0.039,
+     "minutos_ponderados": 2656,
+     "foulsCommitted": 1.189,
+     "foulsSuffered": 1.135,
+     "yellowCards": 0.302,
+     "totalShots": 0.524,
+     "shotsOnTarget": 0.121,
+     "totalGoals": 0.038,
      "goalAssists": 0.007
     }
    ]
@@ -1026,29 +970,34 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.0 · ≥1: 86% · ≥2: 59% · ≥3: 31% · ≥4: 14% · ≥5: 5% · ≥6: 2%",
-  "- goles_visitante: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%",
-  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 19.9 · ≥15: 84% · ≥17: 72% · ≥19: 58% · ≥21: 43% · ≥23: 30% · ≥25: 19%",
+  "- goles_local: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 6% · ≥6: 2%",
+  "- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 40% · ≥5: 22% · ≥6: 11%",
+  "- goles_1a_parte: media 1.4 · ≥1: 75% · ≥2: 41% · ≥3: 17% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 19.7 · ≥15: 83% · ≥17: 71% · ≥19: 57% · ≥21: 42% · ≥23: 29% · ≥25: 18%",
   "- tiros_visitante: media 10.7 · ≥8: 80% · ≥9: 71% · ≥10: 60% · ≥11: 50% · ≥12: 39% · ≥13: 30%",
-  "- tiros_puerta_local: media 6.3 · ≥4: 87% · ≥5: 75% · ≥6: 60% · ≥7: 44% · ≥8: 30% · ≥9: 18%",
-  "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%",
-  "- corners_local: media 6.5 · ≥4: 86% · ≥5: 75% · ≥6: 61% · ≥7: 47% · ≥8: 34% · ≥9: 23%",
-  "- corners_visitante: media 3.3 · ≥1: 95% · ≥2: 82% · ≥3: 62% · ≥4: 42% · ≥5: 25% · ≥6: 13%",
-  "- corners_total: media 9.8 · ≥7: 83% · ≥8: 74% · ≥9: 63% · ≥10: 51% · ≥11: 40% · ≥12: 29%",
-  "- tarjetas_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
-  "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 6%",
-  "- tarjetas_total: media 5.6 · ≥3: 92% · ≥4: 81% · ≥5: 65% · ≥6: 48% · ≥7: 33% · ≥8: 20%",
-  "- faltas_total: media 26.9 · ≥22: 85% · ≥24: 74% · ≥26: 59% · ≥28: 44% · ≥30: 30% · ≥32: 18%",
-  "- posesion_local: media 56.8 · ≥46: 93% · ≥51: 80% · ≥56: 57% · ≥61: 31% · ≥66: 13% · ≥71: 4%",
+  "- tiros_puerta_local: media 6.3 · ≥4: 88% · ≥5: 76% · ≥6: 60% · ≥7: 45% · ≥8: 30% · ≥9: 19%",
+  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 18%",
+  "- corners_local: media 6.4 · ≥4: 85% · ≥5: 73% · ≥6: 59% · ≥7: 44% · ≥8: 31% · ≥9: 21%",
+  "- corners_visitante: media 3.6 · ≥1: 96% · ≥2: 85% · ≥3: 68% · ≥4: 47% · ≥5: 30% · ≥6: 17%",
+  "- corners_total: media 9.9 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 53% · ≥11: 41% · ≥12: 31%",
+  "- tarjetas_local: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_visitante: media 3.0 · ≥1: 95% · ≥2: 80% · ≥3: 57% · ≥4: 35% · ≥5: 18% · ≥6: 8%",
+  "- tarjetas_total: media 5.4 · ≥3: 90% · ≥4: 79% · ≥5: 63% · ≥6: 45% · ≥7: 30% · ≥8: 18%",
+  "- faltas_total: media 27.0 · ≥23: 81% · ≥25: 68% · ≥27: 53% · ≥29: 38% · ≥31: 25% · ≥33: 15%",
+  "- posesion_local: media 58.0 · ≥47: 93% · ≥52: 80% · ≥57: 58% · ≥62: 32% · ≥67: 13% · ≥72: 4%",
   "- ambos_marcan: 63%",
-  "- resultado: 1 55% · X 22% · 2 23%"
+  "- resultado: 1 57% · X 21% · 2 22%"
  ],
  "sanciones": {
   "Andorra": {
    "sancionados": [],
    "apercibidos": [
+    {
+     "jugador": "Marc Domenech",
+     "amarillas": 9,
+     "titularidades": 1.0
+    },
     {
      "jugador": "Hugo Solozabal",
      "amarillas": 4,
@@ -1092,6 +1041,26 @@
  "noticias": {
   "Andorra": [
    {
+    "fecha": "2026-12-17",
+    "titular": "El Andorra quiere alargar su buena racha y colarse en octavos",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Andorra, el segundo destino más alejado",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "El Andorra remonta y sobrevive al asedio del Eldense",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "Los López del Andorra encuentran petróleo en Elda",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-14",
     "titular": "El Andorra de Piqué busca la cuarta seguida ante el Eldense de Messi",
     "señales": []
@@ -1100,57 +1069,41 @@
     "fecha": "2026-12-13",
     "titular": "La afición escogerá la tercera equipación del Andorra para la temporada que viene",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "Carrique, Andoni y Domènech, los Reyes Magos del Andorra",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "El Andorra cierra la puerta",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "Resumen y gol del Andorra vs Mallorca, jornada 13 de LaLiga Hypermotion",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Andorra sale del descenso al superar a un Mallorca con 10 desde el minuto 12",
-    "señales": []
    }
   ],
   "Cádiz": [
    {
     "fecha": "2026-12-13",
-    "titular": "Juanito regresa a casa para reconstruir al Cádiz",
-    "señales": []
+    "titular": "Crisis total en el Cádiz CF: el daño del club al equipo y a la afición",
+    "señales": [
+     "crisis"
+    ]
    },
    {
     "fecha": "2026-12-13",
-    "titular": "Oficial: Juanito, nuevo director deportivo del Cádiz",
+    "titular": "Sanción a un jugador del Cádiz CF y otros tres están a un paso",
+    "señales": [
+     "sanción"
+    ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Las posiciones del Cádiz CF con exceso de efectivos",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Aprobados y suspensos del Cádiz: sin palabras para otro bochorno",
+    "fecha": "2026-12-17",
+    "titular": "Copa del Rey: posible alineación del Cádiz CF en el partido contra el Sporting",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "2-2: El Sabadell reacciona y salva un empate ante el Cádiz",
+    "fecha": "2026-12-16",
+    "titular": "Ilusiones y reencuentros coperos en el Sporting",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Codina echa por tierra la ventaja del Cádiz y saca un valioso empate",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "El Cádiz elige a Juanito para su Dirección Deportiva",
+    "fecha": "2026-12-16",
+    "titular": "Copa del Rey: la historia juega a favor del Cádiz CF frente al Sporting",
     "señales": []
    }
   ]
@@ -1158,7 +1111,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Andorra\n- **Ataque organizado**: posesión 57 % (muy alto); precisión de pase 84 % (medio); tiros por partido 15,4 (muy alto)\n- **Defensa organizada**: tiros que concede 9,9 (muy bajo)\n- **Balón parado**: córners a favor 5,1 (alto)\n### Cádiz\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,8 (bajo)\n- **Defensa organizada**: tiros que concede 15,5 (muy alto)\n- **Balón parado**: córners a favor 3,8 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Andorra ni de Cádiz (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Andorra ~59 %; tiros esperados Andorra 19,0 · Cádiz 9,8.\n- Marca primero el Andorra (63 %): Tendría mucho ganado (el Andorra gana 7 de cada 10 veces), pero el Cádiz empata o remonta en el 26 % de los casos. Por delante, el Andorra suele echarse atrás y genera un 20 % menos de peligro. El Cádiz aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Cádiz (34 %): Ni con el gol a favor sería favorito: el Andorra empata o remonta en el 59 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 29 % menos de peligro. El Andorra aprieta cuando pierde y genera un 14 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 59 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Andorra: corners_local: media 6,4 · ≥4: 81 % · ≥6: 56 % · ≥8: 32 % | tiros_local: media 19,0 · ≥17: 62 % · ≥19: 49 % · ≥21: 38 %\n- Cádiz: corners_visitante: media 3,4 · ≥1: 94 % · ≥2: 81 % · ≥3: 61 % | tiros_visitante: media 9,8 · ≥7: 79 % · ≥9: 60 % · ≥11: 40 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Andorra\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 83 % (medio); tiros por partido 14,7 (alto)\n- **Defensa organizada**: tiros que concede 11,6 (bajo)\n- **Balón parado**: córners a favor 4,9 (medio)\n### Cádiz\n- **Ataque organizado**: posesión 47 % (bajo); precisión de pase 79 % (bajo); tiros por partido 11,8 (bajo)\n- **Defensa organizada**: tiros que concede 15,5 (muy alto)\n- **Balón parado**: córners a favor 3,8 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Andorra ni de Cádiz (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Andorra ~58 %; tiros esperados Andorra 18,6 · Cádiz 10,4.\n- Marca primero el Andorra (64 %): Lo normal es que lo cierre: el Andorra gana 8 de cada 10 veces que se adelanta. Por delante, el Andorra suele echarse atrás y genera un 20 % menos de peligro. El Cádiz aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Cádiz (33 %): Ni con el gol a favor sería favorito: el Andorra empata o remonta en el 62 % de los casos. Por delante, el Cádiz suele echarse atrás y genera un 29 % menos de peligro. El Andorra aprieta cuando pierde y genera un 14 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 60 % de los casos.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Andorra: corners_local: media 6,2 · ≥4: 80 % · ≥6: 54 % · ≥8: 31 % | tiros_local: media 18,6 · ≥16: 66 % · ≥18: 53 % · ≥20: 41 %\n- Cádiz: corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1199,7 +1152,14 @@
   },
   "prensa": {
    "Andorra": [],
-   "Cádiz": []
+   "Cádiz": [
+    {
+     "fecha": "2026-12-16T19:11",
+     "medio": "AS",
+     "titular": "Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero",
+     "enlace": "https://as.com/futbol/larcamon-dirigio-en-cadiz-el-ultimo-entrenamiento-previo-al-duelo-copero-f202612-n/"
+    }
+   ]
   }
  }
 }

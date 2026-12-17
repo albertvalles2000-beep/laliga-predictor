@@ -137,7 +137,7 @@
     "desde": "2026-12-10",
     "fuente": "https://www.mundodeportivo.com/futbol/elche-cf/20261209/1004260941/dituro-ausenta-proceso-gripal.html",
     "motivo": "Lesión muscular; unas dos semanas fuera",
-    "hasta": "2026-12-22"
+    "hasta": "2026-12-16"
   },
   {
     "equipo": "Deportivo",
@@ -475,5 +475,51 @@
     "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
     "motivo": "Sancionado por roja directa",
     "hasta": "2026-12-20"
+  },
+  {
+    "equipo": "Sevilla",
+    "jugador": "Peque",
+    "pos": "DEL",
+    "importancia": "titular",
+    "desde": "2026-12-17",
+    "fuente": "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html",
+    "fuentes": [
+      "https://www.diariodesevilla.es/sevillafc/sevilla-fc-confirma-peor-peque-fernandez-rotura-ligamento-cruzado-anterior_0_2008754843.html",
+      "https://www.marca.com/futbol/sevilla/2026/12/16/sevilla-confirma-peores-presagios-peque.html",
+      "https://as.com/futbol/primera/peque-otro-martir-para-el-sevilla-f202612-n/",
+      "https://www.estadiodeportivo.com/futbol/sevilla-fc/el-sevilla-confirma-los-peores-augurios-con-la-grave-lesion-de-peque-parte-medico-y-tiempo-de-baja-estimado-20261216-552497.html"
+    ],
+    "motivo": "Rotura del ligamento cruzado anterior; fuera el resto de la temporada",
+    "hasta": "2027-06-30"
+  },
+  {
+    "equipo": "Real Madrid",
+    "jugador": "Dean Huijsen",
+    "pos": "DEF",
+    "importancia": "titular",
+    "desde": "2026-12-17",
+    "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
+    "fuentes": [
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
+      "https://as.com/futbol/primera/huijsen-lesion-en-la-rodilla-f202612-n/",
+      "https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html"
+    ],
+    "motivo": "Esguince del ligamento lateral externo de la rodilla derecha; vuelta prevista en enero",
+    "hasta": "2026-12-31"
+  },
+  {
+    "equipo": "Athletic Club",
+    "jugador": "Yeray Álvarez",
+    "pos": "DEF",
+    "importancia": "rotacion",
+    "desde": "2026-12-17",
+    "fuente": "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
+    "fuentes": [
+      "https://www.elcorreo.com/athletic/yeray-dice-adios-2026-lesion-muscular-20261215122628-nt.html",
+      "https://www.mundodeportivo.com/futbol/athletic-bilbao/20261215/1004263333/yeray-dice-adios-queda-2026.html",
+      "https://www.comuniate.com/noticias/39740/saltan-las-alarmas-en-el-athletic-yeray-alvarez-vuelve-a-caer-lesionado"
+    ],
+    "motivo": "Lesión en el sóleo de la pierna izquierda; fuera lo que queda de 2026",
+    "hasta": "2026-12-31"
   }
 ]

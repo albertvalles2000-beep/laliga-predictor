@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.7672677656193879,
-   0.11880738903260221,
-   0.1139248453480096
+   0.7725222424668023,
+   0.11948805916159735,
+   0.10798969837160041
   ],
-  "mas_2_5": 0.7523025212986847,
-  "ambos_marcan": 0.612770509778934,
+  "mas_2_5": 0.7371391883502234,
+  "ambos_marcan": 0.5918538288777712,
   "corners_esperados": [
-   9.067543493049513,
-   3.519401743098642
+   9.30861519949847,
+   3.408691336936158
   ],
   "tarjetas_esperadas": [
-   1.5464142466111321,
-   2.3671641778472456
+   1.5373743666189563,
+   2.401652067100725
   ],
-  "faltas_esperadas_total": 23.124915692992644,
+  "faltas_esperadas_total": 23.16792455001722,
   "tiros_esperados": [
-   21.834502029359708,
-   8.900369811616388
+   21.728607162683208,
+   9.15416236635182
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.8212661173380409,
-   0.09515593232903725,
-   0.08357795033292195
+   0.818782915968032,
+   0.09740205375077661,
+   0.08381503028119146
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    5.0
   ],
   "xg_5": [
-   3.1025,
-   1.5
+   3.31,
+   1.6039999999999999
   ],
   "xg_contra_5": [
-   0.835,
-   2.065
+   0.89,
+   1.862
   ],
   "eficacia_10": [
    0.4567901234567901,
@@ -125,25 +125,25 @@
  },
  "calendario": {
   "Barcelona": {
-   "dias_descanso": 7.104166666666667,
+   "dias_descanso": 4.0,
+   "viene_de_europa": false,
+   "juega_europa_despues": false,
+   "partidos_14_dias": 4.0,
+   "km_14_dias": 1023.6437893319763
+  },
+  "Real Sociedad": {
+   "dias_descanso": 3.0833333333333335,
    "viene_de_europa": false,
    "juega_europa_despues": false,
    "partidos_14_dias": 3.0,
-   "km_14_dias": 769.1382134592574
-  },
-  "Real Sociedad": {
-   "dias_descanso": 6.104166666666667,
-   "viene_de_europa": false,
-   "juega_europa_despues": false,
-   "partidos_14_dias": 2.0,
-   "km_14_dias": 0.0
+   "km_14_dias": 349.076859571714
   }
  },
  "viaje_visitante_km": 401.39643263922295,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 13.6,
+  "lluvia_mm": 2.9000000000000004,
+  "viento_kmh": 4.2
  },
  "estilo": {
   "Barcelona": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -276,7 +276,7 @@
     "foulsCommitted": 1.191,
     "foulsSuffered": 1.211,
     "yellowCards": 0.122,
-    "totalShots": 2.933,
+    "totalShots": 2.934,
     "shotsOnTarget": 1.444,
     "totalGoals": 0.29,
     "goalAssists": 0.326
@@ -490,7 +490,7 @@
     "yellowCards": 0.194,
     "totalShots": 2.047,
     "shotsOnTarget": 0.682,
-    "totalGoals": 0.247,
+    "totalGoals": 0.248,
     "goalAssists": 0.048
    },
    {
@@ -555,7 +555,7 @@
      "foulsCommitted": 1.191,
      "foulsSuffered": 1.211,
      "yellowCards": 0.122,
-     "totalShots": 2.933,
+     "totalShots": 2.934,
      "shotsOnTarget": 1.444,
      "totalGoals": 0.29,
      "goalAssists": 0.326
@@ -671,7 +671,7 @@
      "goalAssists": 0.037
     }
    ],
-   "intensidad_faltas": 7.497,
+   "intensidad_faltas": 7.498,
    "riesgo_tarjeta": 1.307
   },
   {
@@ -1036,23 +1036,23 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 54% · ≥4: 32% · ≥5: 16% · ≥6: 7%",
-  "- goles_visitante: media 1.0 · ≥1: 63% · ≥2: 26% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 19%",
-  "- goles_1a_parte: media 1.7 · ≥1: 82% · ≥2: 51% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- tiros_local: media 21.8 · ≥17: 81% · ≥19: 70% · ≥21: 56% · ≥23: 43% · ≥25: 31% · ≥27: 21%",
-  "- tiros_visitante: media 8.9 · ≥6: 84% · ≥7: 74% · ≥8: 63% · ≥9: 51% · ≥10: 40% · ≥11: 30%",
-  "- tiros_puerta_local: media 8.2 · ≥6: 81% · ≥7: 70% · ≥8: 57% · ≥9: 44% · ≥10: 32% · ≥11: 22%",
-  "- tiros_puerta_visitante: media 3.3 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 24% · ≥6: 12%",
-  "- corners_local: media 9.1 · ≥7: 74% · ≥8: 63% · ≥9: 52% · ≥10: 42% · ≥11: 32% · ≥12: 24%",
-  "- corners_visitante: media 3.5 · ≥1: 96% · ≥2: 84% · ≥3: 65% · ≥4: 46% · ≥5: 29% · ≥6: 17%",
-  "- corners_total: media 12.6 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 39% · ≥16: 23% · ≥18: 13%",
-  "- tarjetas_local: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
-  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 68% · ≥3: 42% · ≥4: 21% · ≥5: 9% · ≥6: 3%",
-  "- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 35% · ≥6: 20%",
-  "- faltas_total: media 23.1 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%",
-  "- posesion_local: media 62.6 · ≥52: 91% · ≥57: 77% · ≥62: 55% · ≥67: 32% · ≥72: 14% · ≥77: 5%",
-  "- ambos_marcan: 61%",
+  "- goles_local: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
+  "- goles_visitante: media 0.9 · ≥1: 61% · ≥2: 24% · ≥3: 7% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%",
+  "- goles_1a_parte: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 23% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
+  "- tiros_local: media 21.7 · ≥17: 81% · ≥19: 69% · ≥21: 56% · ≥23: 42% · ≥25: 30% · ≥27: 21%",
+  "- tiros_visitante: media 9.2 · ≥7: 76% · ≥8: 65% · ≥9: 54% · ≥10: 43% · ≥11: 33% · ≥12: 24%",
+  "- tiros_puerta_local: media 8.5 · ≥6: 84% · ≥7: 73% · ≥8: 60% · ≥9: 47% · ≥10: 35% · ≥11: 24%",
+  "- tiros_puerta_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 41% · ≥5: 23% · ≥6: 12%",
+  "- corners_local: media 9.3 · ≥7: 76% · ≥8: 66% · ≥9: 55% · ≥10: 44% · ≥11: 35% · ≥12: 26%",
+  "- corners_visitante: media 3.4 · ≥1: 95% · ≥2: 82% · ≥3: 63% · ≥4: 43% · ≥5: 27% · ≥6: 15%",
+  "- corners_total: media 12.7 · ≥8: 90% · ≥10: 76% · ≥12: 58% · ≥14: 40% · ≥16: 25% · ≥18: 14%",
+  "- tarjetas_local: media 1.5 · ≥1: 79% · ≥2: 45% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
+  "- tarjetas_visitante: media 2.4 · ≥1: 91% · ≥2: 69% · ≥3: 43% · ≥4: 22% · ≥5: 10% · ≥6: 4%",
+  "- tarjetas_total: media 3.9 · ≥1: 98% · ≥2: 90% · ≥3: 75% · ≥4: 55% · ≥5: 36% · ≥6: 21%",
+  "- faltas_total: media 23.2 · ≥19: 81% · ≥21: 68% · ≥23: 53% · ≥25: 38% · ≥27: 25% · ≥29: 15%",
+  "- posesion_local: media 63.5 · ≥53: 91% · ≥58: 77% · ≥63: 55% · ≥68: 31% · ≥73: 14% · ≥78: 4%",
+  "- ambos_marcan: 59%",
   "- resultado: 1 77% · X 12% · 2 11%"
  ],
  "sanciones": {
@@ -1103,6 +1103,13 @@
  "noticias": {
   "Barcelona": [
    {
+    "fecha": "2026-12-16",
+    "titular": "El Barça confirma las lesiones de Dídac Plana y Joao Victor",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
     "fecha": "2026-12-11",
     "titular": "Posible alineación del Barça ante el Málaga: rotaciones a la vista",
     "señales": [
@@ -1110,62 +1117,59 @@
     ]
    },
    {
-    "fecha": "2026-12-10",
-    "titular": "El Barça mira el calendario y la enfermería: los 5 lesionados",
-    "señales": [
-     "lesión"
-    ]
-   },
-   {
-    "fecha": "2026-12-14",
-    "titular": "\"¿El Barcelona? Son un gran equipo, con un gran entrenador y jugadores\"",
+    "fecha": "2026-12-17",
+    "titular": "Euforia en Alemania tras la contundente victoria del Bayern al Barça",
     "señales": []
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "Colocan al Barça tras los pasos del crack de Senegal Sub-17",
+    "fecha": "2026-12-17",
+    "titular": "El Gabriel Jesus del Barça mejora al de City y Arsenal",
     "señales": []
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "El palmarés del Golden Boy, con dominio del Barça",
+    "fecha": "2026-12-17",
+    "titular": "El Barça de Flick, a una victoria del récord",
     "señales": []
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "Kays Ruiz: \"Descubrí las fiestas de Barcelona, que son muy peligrosas\"",
+    "fecha": "2026-12-16",
+    "titular": "El Barça, muy atento a Haaland",
     "señales": []
    }
   ],
   "Real Sociedad": [
    {
-    "fecha": "2026-12-13",
-    "titular": "Visita especial de Brais Méndez a sus excompañeros en el triunfo de la Real Sociedad",
+    "fecha": "2026-12-10",
+    "titular": "La curiosa jugada en el área del Torreense: de un posible penalti a favor de la Real Sociedad a una lesión que quedó en nada",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-10",
+    "titular": "El canterano de la Real Jorge Aguirre provoca una pitada en Anoeta con un golazo para el Torreense",
+    "señales": [
+     "crisis"
+    ]
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Flick y el reto personal ante la Real Sociedad",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "La Ertzaintza interviene en una pelea en los vestuarios en el Real Sociedad-Getafe",
+    "fecha": "2026-12-16",
+    "titular": "Un rival de menor categoría se emparejará con la Real para los octavos en el sorteo del viernes",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "La Real vuelve a sonreír para cerrar el año en Anoeta y deja tocado al Getafe",
+    "fecha": "2026-12-16",
+    "titular": "El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías?",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "El 1x1 de la Real Sociedad ante el Getafe",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "La Real resurge y gana con comodidad y sin encajar a un flojo Getafe",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Aprobados y suspensos de la Real Sociedad: Soler celebra 10 años con golazo y victoria",
+    "fecha": "2026-12-16",
+    "titular": "La Real no es diferente",
     "señales": []
    }
   ]
@@ -1180,7 +1184,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,75)\n### Guion\n- Arranque: posesión esperada de Barcelona ~63 %; tiros esperados Barcelona 21,6 · Real Sociedad 9,0.\n- Marca primero el Barça (75 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (24 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (1 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 68 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,3 · ≥6: 75 % · ≥8: 54 % · ≥10: 34 % | tiros_local: media 21,6 · ≥19: 64 % · ≥21: 53 % · ≥23: 42 % | xg_local: 2,89\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,7 · ≥1: 96 % · ≥2: 84 % · ≥3: 67 % | tiros_visitante: media 9,0 · ≥7: 73 % · ≥9: 52 % · ≥11: 32 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Barcelona\n- **Ataque organizado**: posesión 70 % (muy alto); precisión de pase 91 % (muy alto); juego directo (balón largo) 4 % (muy bajo); centros por partido 12,2 (muy bajo); tiros por partido 20,1 (muy alto); xG por partido 2,68 (muy alto); calidad de sus ocasiones (xG por tiro) 0,14 (muy alto); tiros desde dentro del área 69 % (alto); ocasiones tras centro 12 % (muy bajo); ocasiones tras pase filtrado 5 % (alto); tiros desde fuera 31 % (bajo)\n- **Defensa organizada**: tiros que concede 7,6 (muy bajo); xG que concede 0,87 (muy bajo); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,0 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 9,4 (bajo); faltas en campo rival (presión alta) 80 % (alto); fueras de juego que provoca (línea alta) 3,6 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,6 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,9 (alto); xG a balón parado 0,37 (muy alto); tiros a balón parado que concede 0,9 (muy bajo); córners a favor 6,0 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 17,9/7,3, empatando 19,1/8,7, perdiendo 25,9/5,3\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +19,2, encajados +5,0 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Sociedad\n- **Ataque organizado**: posesión 55 % (alto); precisión de pase 86 % (alto); juego directo (balón largo) 9 % (bajo); centros por partido 16,3 (medio); tiros por partido 15,1 (alto); xG por partido 1,54 (alto); calidad de sus ocasiones (xG por tiro) 0,10 (bajo); tiros desde dentro del área 58 % (bajo); ocasiones tras centro 15 % (bajo); ocasiones tras pase filtrado 4 % (medio); tiros desde fuera 42 % (alto)\n- **Defensa organizada**: tiros que concede 14,3 (medio); xG que concede 1,74 (muy alto); calidad de lo que concede 0,13 (alto); remates de cabeza que concede 1,9 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,7 (medio); faltas en campo rival (presión alta) 79 % (alto); fueras de juego que provoca (línea alta) 1,4 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,8 (muy alto)\n- **Tras recuperarlo**: tiros al contraataque 0,7 (alto)\n- **Balón parado**: tiros a balón parado 1,5 (bajo); xG a balón parado 0,15 (bajo); tiros a balón parado que concede 2,3 (muy alto); córners a favor 6,7 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 12,5/16,4, empatando 12,9/13,2, perdiendo 17,5/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +2,8, encajados +4,5 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Balón parado] El Barça debería forzar más córners de lo normal. Se le esperan unos 8 córners, y la media de los equipos de casa es 5,5. Saca 6,0 por partido y la Real Sociedad concede 5,5. (fuerza 0,76)\n### Guion\n- Arranque: posesión esperada de Barcelona ~64 %; tiros esperados Barcelona 21,5 · Real Sociedad 9,2.\n- Marca primero el Barça (76 %): Lo normal es que lo cierre: el Barça gana 9 de cada 10 veces que se adelanta.\n- Marca primero la Real Sociedad (22 %): Ni con el gol a favor sería favorito: el Barça empata o remonta en el 80 % de los casos. Por delante, la Real Sociedad suele echarse atrás y genera un 27 % menos de peligro. El Barça aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (2 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 67 % de los casos.\n- Qué vigilar: Córners del Barça: 4 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Barcelona: tiros_cabeza_local: media 2,2 · ≥1: 85 % · ≥2: 60 % · ≥3: 36 % | tiros_balon_parado_local: media 2,1 · ≥1: 85 % · ≥2: 58 % · ≥3: 34 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 16 % · ≥3: 3 % | corners_local: media 8,5 · ≥6: 76 % · ≥8: 55 % · ≥10: 36 % | tiros_local: media 21,5 · ≥19: 63 % · ≥21: 52 % · ≥23: 41 % | xg_local: 2,89\n- Real Sociedad: tiros_cabeza_visitante: media 1,2 · ≥1: 68 % · ≥2: 34 % · ≥3: 14 % | tiros_balon_parado_visitante: media 1,3 · ≥1: 70 % · ≥2: 36 % · ≥3: 15 % | tiros_contraataque_visitante: media 0,5 · ≥1: 42 % · ≥2: 10 % · ≥3: 2 % | corners_visitante: media 3,6 · ≥1: 96 % · ≥2: 84 % · ≥3: 66 % | tiros_visitante: media 9,2 · ≥7: 74 % · ≥9: 53 % · ≥11: 34 % | xg_visitante: 0,98\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1194,16 +1198,6 @@
      "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261203/1004258811/pierde-lamine-barca-lesion.html",
      "motivo": "Lesión en el bíceps femoral del muslo derecho; fuera hasta 2027",
      "hasta": "2026-12-31"
-    },
-    {
-     "equipo": "Barcelona",
-     "jugador": "Pedri",
-     "pos": "MED",
-     "importancia": "clave",
-     "desde": "2026-12-07",
-     "fuente": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261206/1004259851/pedri-diez-dias-baja-minimo-pierde-barca-city.html",
-     "motivo": "Lesión leve en el aductor derecho; entre 10 y 15 días",
-     "hasta": "2026-12-15"
     },
     {
      "equipo": "Barcelona",
@@ -1236,11 +1230,120 @@
      "hasta": "2026-12-31"
     }
    ],
-   "Real Sociedad": []
+   "Real Sociedad": [
+    {
+     "equipo": "Real Sociedad",
+     "jugador": "Ander Barrenetxea",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-14",
+     "fuente": "https://www.elgoldigital.com/futbol/real-sociedad/barrenetxea-operacion-isquiotibiales-temporada-real-sociedad/",
+     "motivo": "Lesión en los isquiotibiales con afectación del tendón; será operado",
+     "hasta": "2027-05-31"
+    }
+   ]
   },
   "prensa": {
-   "Barcelona": [],
-   "Real Sociedad": []
+   "Barcelona": [
+    {
+     "fecha": "2026-12-17T06:00",
+     "medio": "Mundo Deportivo",
+     "titular": "Adeyemi toma el testigo del lesionado Lamine",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261217/1004263911/adeyemi-toma-testigo-lesionado-lamine.html"
+    },
+    {
+     "fecha": "2026-12-16T23:22",
+     "medio": "Mundo Deportivo",
+     "titular": "Disputada la jornada 14 División de Honor: Espectaculares goleadas de Zaragoza y Barça",
+     "enlace": "https://www.mundodeportivo.com/futbol/futbol-catala/20261217/1004264058/disputada-jornada-14-division-honor-espectaculares-goleadas-zaragoza-barca.html"
+    },
+    {
+     "fecha": "2026-12-16T10:25",
+     "medio": "Mundo Deportivo",
+     "titular": "El Barça confirma las lesiones de Dídac Plana y Joao Victor",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263740/barca-confirma-lesiones-didac-plana-joao-victor.html"
+    },
+    {
+     "fecha": "2026-12-16T10:17",
+     "medio": "Mundo Deportivo",
+     "titular": "Orian Goren: \"Hansi Flick es como un padre\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263696/orian-goren-hansi-flick-padre.html"
+    },
+    {
+     "fecha": "2026-12-15T23:03",
+     "medio": "Mundo Deportivo",
+     "titular": "Noche plácida para Quintero González en Zaragoza",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261216/1004263588/noche-placida-quintero-gonzalez-zaragoza.html"
+    },
+    {
+     "fecha": "2026-12-15T22:58",
+     "medio": "Mundo Deportivo",
+     "titular": "Flick: \"Cancelo me ha dicho lo siento; tengo que ver la situación\"",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263602/flick-cancelo-me-dicho-siento-ver-situacion.html"
+    },
+    {
+     "fecha": "2026-12-15T22:33",
+     "medio": "Mundo Deportivo",
+     "titular": "Balde no descarta salir y Laporta quiere recuperarlo",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263589/balde-no-descarta-salir-laporta-quiere-recuperarlo.html"
+    },
+    {
+     "fecha": "2026-12-15T19:46",
+     "medio": "Mundo Deportivo",
+     "titular": "4-1: Victoria coral y solvente del Barça ante Jaén",
+     "enlace": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261215/1004263545/4-1-victoria-coral-solvente-barca-jaen.html"
+    }
+   ],
+   "Real Sociedad": [
+    {
+     "fecha": "2026-12-16T22:10",
+     "medio": "Diario Vasco",
+     "titular": "Como si jugara en una cancha de barrio",
+     "enlace": "https://www.diariovasco.com/real-sociedad/jugara-cancha-barrio-20261216230512-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T21:34",
+     "medio": "Diario Vasco",
+     "titular": "El 1x1 de los jugadores de la Real Sociedad ante el Reus. ¿Tú qué nota les pondrías?",
+     "enlace": "https://www.diariovasco.com/real-sociedad/1x1-jugadores-real-sociedad-ante-reus-nota-20261216223415-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T21:23",
+     "medio": "Mundo Deportivo",
+     "titular": "2-1: Derrota sobre la bocina de la Real en Inglaterra",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261216/1004263991/2-1-derrota-sobre-bocina-real-inglaterra.html"
+    },
+    {
+     "fecha": "2026-12-16T19:57",
+     "medio": "Diario Vasco",
+     "titular": "Aramburu devuelve los pitos en Reus con un golazo y se señala el escudo de la Real",
+     "enlace": "https://www.diariovasco.com/real-sociedad/aramburu-devuelve-pitos-reus-golazo-senala-escudo-20261216204708-nt.html"
+    },
+    {
+     "fecha": "2026-12-15T18:00",
+     "medio": "Mundo Deportivo",
+     "titular": "Presencia mayoritaria del 'C' en la lista de la Real para retomar la Premier League International Cup",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263377/presencia-mayoritaria-c-lista-real-retomar-premier-league-international-cup.html"
+    },
+    {
+     "fecha": "2026-12-15T13:00",
+     "medio": "Mundo Deportivo",
+     "titular": "Soler no viaja a Reus, regresa Lebarbier y se estrena un portero en una lista sin Carrera",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263382/soler-no-viaja-reus-regresa-lebarbier-estrena-portero-lista-carrera.html"
+    },
+    {
+     "fecha": "2026-12-15T12:01",
+     "medio": "Mundo Deportivo",
+     "titular": "La Real dijo adiós a los canteranos y técnicos que abandonaron Zubieta en un bonito y completo acto",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263338/real-dijo-adios-canteranos-tecnicos-abandonaron-zubieta-julio.html"
+    },
+    {
+     "fecha": "2026-12-15T11:06",
+     "medio": "Mundo Deportivo",
+     "titular": "Una Real muy distinta, y campeona, vuelve a Reus un año después para empezar a defender título",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-sociedad/20261215/1004263320/real-distinta-campeona-vuelve-reus-ano-empezar-defender-titulo.html"
+    }
+   ]
   }
  }
 }

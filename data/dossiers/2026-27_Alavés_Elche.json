@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.4967193539735386,
-   0.2727745105251044,
-   0.2305061355013569
+   0.4855209046879287,
+   0.291700800429942,
+   0.22277829488212936
   ],
-  "mas_2_5": 0.5086328006774493,
-  "ambos_marcan": 0.5669194708261474,
+  "mas_2_5": 0.5082768293393138,
+  "ambos_marcan": 0.5778554575874849,
   "corners_esperados": [
-   5.102809890385184,
-   4.410821600620304
+   5.2130720123081264,
+   4.512796122049192
   ],
   "tarjetas_esperadas": [
-   2.1925183236783967,
-   2.4980759113316533
+   2.2929843679941246,
+   2.6439791008134903
   ],
-  "faltas_esperadas_total": 27.25257242117206,
+  "faltas_esperadas_total": 27.658306302593807,
   "tiros_esperados": [
-   15.066741967809499,
-   10.531638405940564
+   15.524418341628735,
+   10.25739604879019
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4973530973740346,
-   0.2771123546846372,
-   0.22553454794132818
+   0.48592839652623515,
+   0.2961838867346052,
+   0.21788771673915971
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    3.5
   ],
   "xg_5": [
-   1.935,
-   0.8275
+   2.0460000000000003,
+   0.85
   ],
   "xg_contra_5": [
-   1.3199999999999998,
-   1.625
+   1.4599999999999997,
+   1.402
   ],
   "eficacia_10": [
    0.35,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 536.5992830672869,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 6.7,
+  "lluvia_mm": 0.9000000000000004,
+  "viento_kmh": 21.4
  },
  "estilo": {
   "Alavés": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -444,7 +444,7 @@
     "banda": "C",
     "minutos_ponderados": 1878,
     "foulsCommitted": 1.484,
-    "foulsSuffered": 1.669,
+    "foulsSuffered": 1.67,
     "yellowCards": 0.145,
     "totalShots": 2.142,
     "shotsOnTarget": 0.99,
@@ -490,7 +490,7 @@
     "yellowCards": 0.17,
     "totalShots": 1.033,
     "shotsOnTarget": 0.343,
-    "totalGoals": 0.135,
+    "totalGoals": 0.136,
     "goalAssists": 0.182
    },
    {
@@ -895,7 +895,7 @@
      "banda": "C",
      "minutos_ponderados": 1878,
      "foulsCommitted": 1.484,
-     "foulsSuffered": 1.669,
+     "foulsSuffered": 1.67,
      "yellowCards": 0.145,
      "totalShots": 2.142,
      "shotsOnTarget": 0.99,
@@ -927,7 +927,7 @@
      "yellowCards": 0.17,
      "totalShots": 1.033,
      "shotsOnTarget": 0.343,
-     "totalGoals": 0.135,
+     "totalGoals": 0.136,
      "goalAssists": 0.182
     }
    ],
@@ -1009,23 +1009,23 @@
  },
  "prob_modelo": [
   "- goles_local: media 1.7 · ≥1: 81% · ≥2: 50% · ≥3: 24% · ≥4: 9% · ≥5: 3% · ≥6: 1%",
-  "- goles_visitante: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 76% · ≥3: 52% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
+  "- goles_visitante: media 1.1 · ≥1: 67% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 30% · ≥5: 15% · ≥6: 6%",
   "- goles_1a_parte: media 1.2 · ≥1: 70% · ≥2: 34% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.1 · ≥11: 84% · ≥13: 69% · ≥15: 52% · ≥17: 36% · ≥19: 22% · ≥21: 13%",
-  "- tiros_visitante: media 10.5 · ≥8: 77% · ≥9: 68% · ≥10: 57% · ≥11: 47% · ≥12: 37% · ≥13: 29%",
+  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 72% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 15%",
+  "- tiros_visitante: media 10.3 · ≥8: 75% · ≥9: 65% · ≥10: 55% · ≥11: 44% · ≥12: 35% · ≥13: 26%",
   "- tiros_puerta_local: media 5.0 · ≥3: 87% · ≥4: 73% · ≥5: 56% · ≥6: 39% · ≥7: 25% · ≥8: 14%",
-  "- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 85% · ≥3: 66% · ≥4: 44% · ≥5: 26% · ≥6: 14%",
-  "- corners_local: media 5.1 · ≥3: 85% · ≥4: 71% · ≥5: 55% · ≥6: 40% · ≥7: 27% · ≥8: 17%",
-  "- corners_visitante: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 61% · ≥5: 44% · ≥6: 29% · ≥7: 18%",
-  "- corners_total: media 9.5 · ≥7: 80% · ≥8: 70% · ≥9: 59% · ≥10: 47% · ≥11: 36% · ≥12: 27%",
-  "- tarjetas_local: media 2.2 · ≥1: 89% · ≥2: 64% · ≥3: 38% · ≥4: 18% · ≥5: 7% · ≥6: 2%",
-  "- tarjetas_visitante: media 2.5 · ≥1: 92% · ≥2: 71% · ≥3: 46% · ≥4: 24% · ≥5: 11% · ≥6: 4%",
-  "- tarjetas_total: media 4.7 · ≥2: 95% · ≥3: 85% · ≥4: 69% · ≥5: 50% · ≥6: 33% · ≥7: 19%",
-  "- faltas_total: media 27.3 · ≥23: 79% · ≥25: 67% · ≥27: 54% · ≥29: 40% · ≥31: 28% · ≥33: 18%",
-  "- posesion_local: media 44.1 · ≥34: 90% · ≥39: 75% · ≥44: 53% · ≥49: 30% · ≥54: 13% · ≥59: 4%",
-  "- ambos_marcan: 57%",
-  "- resultado: 1 50% · X 27% · 2 23%"
+  "- tiros_puerta_visitante: media 3.4 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 43% · ≥5: 25% · ≥6: 13%",
+  "- corners_local: media 5.2 · ≥3: 86% · ≥4: 72% · ≥5: 57% · ≥6: 42% · ≥7: 28% · ≥8: 18%",
+  "- corners_visitante: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 63% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
+  "- corners_total: media 9.7 · ≥7: 81% · ≥8: 72% · ≥9: 61% · ≥10: 49% · ≥11: 39% · ≥12: 29%",
+  "- tarjetas_local: media 2.3 · ≥1: 90% · ≥2: 67% · ≥3: 40% · ≥4: 20% · ≥5: 8% · ≥6: 3%",
+  "- tarjetas_visitante: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- tarjetas_total: media 4.9 · ≥2: 96% · ≥3: 87% · ≥4: 73% · ≥5: 55% · ≥6: 37% · ≥7: 23%",
+  "- faltas_total: media 27.7 · ≥23: 81% · ≥25: 70% · ≥27: 56% · ≥29: 43% · ≥31: 30% · ≥33: 20%",
+  "- posesion_local: media 42.9 · ≥32: 92% · ≥37: 78% · ≥42: 57% · ≥47: 33% · ≥52: 15% · ≥57: 5%",
+  "- ambos_marcan: 58%",
+  "- resultado: 1 49% · X 29% · 2 22%"
  ],
  "sanciones": {
   "Alavés": {
@@ -1074,67 +1074,67 @@
  "noticias": {
   "Alavés": [
    {
-    "fecha": "2026-12-13",
-    "titular": "Se viraliza la sinceridad de Denis Suárez en DAZN sobre el penalti que supuso el 3-3 del Alavés",
+    "fecha": "2026-12-11",
+    "titular": "La plantilla del Alavés arropa a Manu Sánchez, operado de la rodilla",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Aleñá se reivindica con dos golazos: «Seguramente es mi mejor partido con el Alavés»",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Pepe Mel se comerá el turrón... en su casa",
+    "fecha": "2026-12-16",
+    "titular": "El Alavés disfruta camino a octavos",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "2-3: El Real Madrid remonta al Alavés para cerrar el año liguero con triunfo",
+    "fecha": "2026-12-16",
+    "titular": "Novoa enciende las luces de alarma",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "La explicación de González Fuertes sobre el penalti que le costó dos puntos al Levante: \"No tengo ninguna duda\"",
+    "fecha": "2026-12-16",
+    "titular": "La viñeta de Cerrajería sobre la victoria del Alavés en Copa",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Quique: \"Lo que hemos hecho mal se queda para nosotros\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-12",
-    "titular": "Toni Martínez prolonga su estado de gracia",
+    "fecha": "2026-12-16",
+    "titular": "El Alavés pasa a octavos de Copa con holgura",
     "señales": []
    }
   ],
   "Elche": [
    {
-    "fecha": "2026-12-08",
-    "titular": "Martín Anselmi deja un mensaje al Elche, del que acaba de ser destituido",
-    "señales": [
-     "entrenador"
-    ]
+    "fecha": "2026-12-16",
+    "titular": "Recogida navideña de alimentos el día del Elche",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Rubén Sánchez ya entrena con el Elche en una sesión sin Villar, Bigas y Lemar",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Marc Aguado y su renovación: “Soy muy feliz en el Elche, ya veremos qué pasa”",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "El Elche ha caído en sus dos últimas visitas al estadio del Alavés",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "Nuevo contratiempo para Lemar",
+    "señales": []
    },
    {
     "fecha": "2026-12-13",
     "titular": "Lemar, el faro de cristal del Elche",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "Pepe Contreras: “La actitud y la imagen ha sido muy buena”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "Un punto de partida para crecer",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "Elche - Sevilla | Los de García Plaza examinan el 'efecto Contreras': previa, análisis, pronóstico y predicción",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-11",
-    "titular": "La lista de convocados del Sevilla para el partido ante el Elche",
     "señales": []
    }
   ]
@@ -1149,11 +1149,22 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 41 % (muy bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,2 (alto); tiros por partido 12,7 (medio); xG por partido 1,64 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 65 % (medio); ocasiones tras centro 26 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 13,2 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta) 70 % (muy bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 4,4 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/11,8, empatando 11,8/12,5, perdiendo 14,3/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −0,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,63 (alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 76 % (medio); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 1,7 (medio); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 5,1 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 9,1/13,8, perdiendo 13,2/10,4\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,3, encajados −2,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 59 % de sus tiros salen de dentro. Contra un rival que se repliega como el Alavés, le costará sacar ocasiones claras. (fuerza 0,77)\n- [Defensa organizada] El Elche presiona arriba: el 76 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,0 · Elche 10,6.\n- Marca primero el Alavés (60 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Elche (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (55 %). El Alavés aprieta cuando pierde y genera un 24 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros del Elche desde fuera del área; Faltas del Elche en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 25 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 4,9 · ≥2: 92 % · ≥4: 67 % · ≥6: 37 % | tiros_local: media 15,0 · ≥13: 65 % · ≥15: 50 % · ≥17: 36 % | xg_local: 1,92\n- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,4 · ≥2: 89 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 10,6 · ≥8: 75 % · ≥10: 56 % · ≥12: 38 % | xg_visitante: 1,10\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Alavés\n- **Ataque organizado**: posesión 41 % (muy bajo); precisión de pase 77 % (muy bajo); juego directo (balón largo) 18 % (muy alto); centros por partido 19,2 (alto); tiros por partido 12,7 (medio); xG por partido 1,64 (alto); calidad de sus ocasiones (xG por tiro) 0,13 (muy alto); tiros desde dentro del área 65 % (medio); ocasiones tras centro 26 % (alto); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 13,2 (medio); xG que concede 1,42 (medio); calidad de lo que concede 0,11 (medio); remates de cabeza que concede 1,8 (medio); pases que deja dar al rival por acción defensiva (PPDA) 12,4 (medio); faltas en campo rival (presión alta) 70 % (muy bajo); fueras de juego que provoca (línea alta) 1,9 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 1,0 (muy alto)\n- **Balón parado**: tiros a balón parado 1,3 (bajo); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,5 (bajo); córners a favor 4,4 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 11,1/11,8, empatando 11,8/12,5, perdiendo 14,3/10,9\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −0,9, encajados −0,7 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Elche\n- **Ataque organizado**: posesión 54 % (alto); precisión de pase 85 % (alto); juego directo (balón largo) 12 % (medio); centros por partido 17,3 (medio); tiros por partido 11,4 (medio); xG por partido 1,16 (bajo); calidad de sus ocasiones (xG por tiro) 0,11 (bajo); tiros desde dentro del área 59 % (bajo); ocasiones tras centro 20 % (medio); ocasiones tras pase filtrado 2 % (bajo); tiros desde fuera 41 % (alto)\n- **Defensa organizada**: tiros que concede 13,7 (medio); xG que concede 1,63 (alto); calidad de lo que concede 0,12 (alto); remates de cabeza que concede 2,0 (medio); pases que deja dar al rival por acción defensiva (PPDA) 11,3 (medio); faltas en campo rival (presión alta) 76 % (medio); fueras de juego que provoca (línea alta) 3,5 (muy alto)\n- **Tras perder el balón**: tiros que concede al contraataque 0,5 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,4 (bajo)\n- **Balón parado**: tiros a balón parado 1,7 (medio); xG a balón parado 0,18 (bajo); tiros a balón parado que concede 1,8 (medio); córners a favor 5,1 (medio)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 9,0/15,8, empatando 9,1/13,8, perdiendo 13,2/10,4\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,3, encajados −2,9 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Ataque organizado] El Elche tendrá el balón (54 % de media), pero le cuesta pisar el área: solo el 59 % de sus tiros salen de dentro. Contra un rival que se repliega como el Alavés, le costará sacar ocasiones claras. (fuerza 0,77)\n- [Defensa organizada] El Elche presiona arriba: el 76 % de sus faltas las hace en campo rival. Y al Alavés le cuesta sacar el balón jugado: acierta el 77 % de sus pases, de los porcentajes más bajos de la liga. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Alavés ~42 %; tiros esperados Alavés 15,3 · Elche 10,4.\n- Marca primero el Alavés (59 %): Tendría mucho ganado (el Alavés gana 7 de cada 10 veces), pero el Elche empata o remonta en el 27 % de los casos. Por delante, el Alavés suele echarse atrás y genera un 23 % menos de peligro. El Elche aprieta cuando pierde y genera un 18 % más de peligro.\n- Marca primero el Elche (34 %): Ni así está hecho: el Alavés empata o remonta casi la mitad de las veces (55 %). El Alavés aprieta cuando pierde y genera un 24 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n- Qué vigilar: Tiros del Elche desde fuera del área; Faltas del Elche en campo rival.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Alavés: tiros_cabeza_local: media 2,6 · ≥1: 88 % · ≥2: 68 % · ≥3: 45 % | tiros_balon_parado_local: media 1,7 · ≥1: 80 % · ≥2: 50 % · ≥3: 26 % | tiros_contraataque_local: media 0,7 · ≥1: 50 % · ≥2: 15 % · ≥3: 3 % | corners_local: media 5,0 · ≥3: 82 % · ≥5: 53 % · ≥7: 27 % | tiros_local: media 15,3 · ≥13: 67 % · ≥15: 52 % · ≥17: 38 % | xg_local: 1,92\n- Elche: tiros_cabeza_visitante: media 1,5 · ≥1: 75 % · ≥2: 44 % · ≥3: 21 % | tiros_balon_parado_visitante: media 1,5 · ≥1: 75 % · ≥2: 43 % · ≥3: 20 % | tiros_contraataque_visitante: media 0,4 · ≥1: 31 % · ≥2: 6 % · ≥3: 1 % | corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 36 % | xg_visitante: 1,10\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
-   "Alavés": [],
+   "Alavés": [
+    {
+     "equipo": "Alavés",
+     "jugador": "Antonio Sivera",
+     "pos": "POR",
+     "importancia": "clave",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Primera_Division_J16.pdf",
+     "motivo": "Sancionado por roja directa",
+     "hasta": "2026-12-20"
+    }
+   ],
    "Elche": [
     {
      "equipo": "Elche",
@@ -1188,8 +1199,40 @@
    ]
   },
   "prensa": {
-   "Alavés": [],
-   "Elche": []
+   "Alavés": [
+    {
+     "fecha": "2026-12-16T22:02",
+     "medio": "El Correo",
+     "titular": "Hugo Novoa se lesiona en la rodilla izquierda: «Ha sentido un chasquido»",
+     "enlace": "https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T21:03",
+     "medio": "Marca",
+     "titular": "Novoa enciende las luces de alarma",
+     "enlace": "https://www.marca.com/futbol/copa-rey/2026/12/16/novoa-enciende-luces-alarma.html"
+    },
+    {
+     "fecha": "2026-12-16T20:23",
+     "medio": "El Correo",
+     "titular": "Hugo Novoa se marcha llorando tras caer lesionado en la rodilla izquierda: «Ha sentido un chasquido»",
+     "enlace": "https://www.elcorreo.com/alaves/hugo-novoa-marcha-llorando-tras-caer-lesionado-20261216194850-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T16:59",
+     "medio": "El Correo",
+     "titular": "Boyé se cae de la convocatoria en la Copa",
+     "enlace": "https://www.elcorreo.com/alaves/alaves-girona-boye-cae-convocatoria-copa-20261216121632-nt.html"
+    }
+   ],
+   "Elche": [
+    {
+     "fecha": "2026-12-16T11:27",
+     "medio": "Mundo Deportivo",
+     "titular": "Rubén Sánchez ya entrena con el Elche en una sesión sin Villar, Bigas y Lemar",
+     "enlace": "https://www.mundodeportivo.com/futbol/elche-cf/20261216/1004263776/ruben-sanchez-entrena-elche-sesion-villar-bigas-lemar.html"
+    }
+   ]
   }
  }
 }

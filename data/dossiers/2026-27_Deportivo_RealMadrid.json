@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.1243063327610388,
-   0.1410576919236052,
-   0.7346359753153563
+   0.1334579927662704,
+   0.14782186870558195,
+   0.7187201385281475
   ],
-  "mas_2_5": 0.6503407656070687,
-  "ambos_marcan": 0.5400958851753984,
+  "mas_2_5": 0.6599531626947446,
+  "ambos_marcan": 0.5627558065547164,
   "corners_esperados": [
-   4.478190342599479,
-   6.486334207023326
+   4.426572010553477,
+   6.671144391886294
   ],
   "tarjetas_esperadas": [
-   2.601369125419309,
-   1.914415296002901
+   2.54218208429107,
+   2.0181688496308983
   ],
-  "faltas_esperadas_total": 25.877246078478656,
+  "faltas_esperadas_total": 26.209458652358638,
   "tiros_esperados": [
-   10.792861558211824,
-   19.097603475017138
+   10.6780430886883,
+   19.234810448540973
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.12899703008030433,
-   0.14596044181574047,
-   0.7250425281039552
+   0.13338817742634548,
+   0.15156791729872182,
+   0.7150439052749328
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    7.1
   ],
   "xg_5": [
-   0.7925,
-   2.015
+   0.758,
+   2.3920000000000003
   ],
   "xg_contra_5": [
-   2.14,
-   1.0075
+   2.008,
+   0.992
   ],
   "eficacia_10": [
    0.24444444444444444,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 508.64713061214906,
  "clima": {
-  "temperatura": null,
-  "lluvia_mm": null,
-  "viento_kmh": null
+  "temperatura": 12.0,
+  "lluvia_mm": 0.0,
+  "viento_kmh": 14.5
  },
  "estilo": {
   "Deportivo": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.026,
-  "totalPasses": 437.533,
-  "pass_acc": 0.815,
-  "totalCrosses": 18.198,
+  "possessionPct": 49.036,
+  "totalPasses": 437.398,
+  "pass_acc": 0.816,
+  "totalCrosses": 18.235,
   "long_share": 0.133,
-  "totalTackles": 16.566,
-  "totalClearance": 22.265,
-  "interceptions": 8.945,
-  "foulsCommitted": 12.454,
-  "wonCorners": 4.853,
-  "totalShots": 13.04,
-  "offsides": 1.97
+  "totalTackles": 16.557,
+  "totalClearance": 22.282,
+  "interceptions": 8.919,
+  "foulsCommitted": 12.478,
+  "wonCorners": 4.912,
+  "totalShots": 13.107,
+  "offsides": 1.957
  },
  "estilo_sin_dato": [],
  "once": {
@@ -248,7 +248,7 @@
     "foulsCommitted": 1.209,
     "foulsSuffered": 1.155,
     "yellowCards": 0.271,
-    "totalShots": 0.536,
+    "totalShots": 0.537,
     "shotsOnTarget": 0.191,
     "totalGoals": 0.065,
     "goalAssists": 0.014
@@ -259,7 +259,7 @@
     "grupo": "DEF",
     "banda": "C",
     "minutos_ponderados": 776,
-    "foulsCommitted": 0.932,
+    "foulsCommitted": 0.933,
     "foulsSuffered": 0.838,
     "yellowCards": 0.157,
     "totalShots": 0.32,
@@ -316,7 +316,7 @@
     "banda": "R",
     "minutos_ponderados": 1068,
     "foulsCommitted": 1.14,
-    "foulsSuffered": 1.337,
+    "foulsSuffered": 1.336,
     "yellowCards": 0.123,
     "totalShots": 1.308,
     "shotsOnTarget": 0.377,
@@ -410,26 +410,12 @@
     "goalAssists": 0.381
    },
    {
-    "jugador": "Dean Huijsen",
-    "pos": "CD-L",
-    "grupo": "DEF",
-    "banda": "C",
-    "minutos_ponderados": 2500,
-    "foulsCommitted": 0.935,
-    "foulsSuffered": 0.795,
-    "yellowCards": 0.231,
-    "totalShots": 0.696,
-    "shotsOnTarget": 0.229,
-    "totalGoals": 0.076,
-    "goalAssists": 0.045
-   },
-   {
     "jugador": "Federico Valverde",
     "pos": "RB",
     "grupo": "DEF",
     "banda": "R",
     "minutos_ponderados": 5217,
-    "foulsCommitted": 0.602,
+    "foulsCommitted": 0.603,
     "foulsSuffered": 0.482,
     "yellowCards": 0.087,
     "totalShots": 1.516,
@@ -534,6 +520,20 @@
     "shotsOnTarget": 0.145,
     "totalGoals": 0.084,
     "goalAssists": 0.086
+   },
+   {
+    "jugador": "Aurélien Tchouaméni",
+    "pos": "LM",
+    "grupo": "MED",
+    "banda": "L",
+    "minutos_ponderados": 4466,
+    "foulsCommitted": 1.002,
+    "foulsSuffered": 0.969,
+    "yellowCards": 0.253,
+    "totalShots": 1.245,
+    "shotsOnTarget": 0.25,
+    "totalGoals": 0.038,
+    "goalAssists": 0.043
    }
   ],
   "formacion_habitual": {
@@ -585,7 +585,7 @@
      "foulsCommitted": 1.209,
      "foulsSuffered": 1.155,
      "yellowCards": 0.271,
-     "totalShots": 0.536,
+     "totalShots": 0.537,
      "shotsOnTarget": 0.191,
      "totalGoals": 0.065,
      "goalAssists": 0.014
@@ -619,7 +619,7 @@
      "goalAssists": 0.114
     }
    ],
-   "intensidad_faltas": 10.658,
+   "intensidad_faltas": 10.659,
    "riesgo_tarjeta": 2.478
   },
   {
@@ -653,6 +653,20 @@
      "shotsOnTarget": 0.21,
      "totalGoals": 0.07,
      "goalAssists": 0.081
+    },
+    {
+     "jugador": "Aurélien Tchouaméni",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4466,
+     "foulsCommitted": 1.002,
+     "foulsSuffered": 0.969,
+     "yellowCards": 0.253,
+     "totalShots": 1.245,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.038,
+     "goalAssists": 0.043
     }
    ],
    "defensores": [
@@ -663,7 +677,7 @@
      "banda": "R",
      "minutos_ponderados": 1068,
      "foulsCommitted": 1.14,
-     "foulsSuffered": 1.337,
+     "foulsSuffered": 1.336,
      "yellowCards": 0.123,
      "totalShots": 1.308,
      "shotsOnTarget": 0.377,
@@ -685,8 +699,74 @@
      "goalAssists": 0.008
     }
    ],
-   "intensidad_faltas": 12.149,
-   "riesgo_tarjeta": 1.978
+   "intensidad_faltas": 14.436,
+   "riesgo_tarjeta": 2.35
+  },
+  {
+   "atacan": "home",
+   "banda_ataque": "R",
+   "atacantes": [
+    {
+     "jugador": "Mario Soriano Carreno",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1068,
+     "foulsCommitted": 1.14,
+     "foulsSuffered": 1.336,
+     "yellowCards": 0.123,
+     "totalShots": 1.308,
+     "shotsOnTarget": 0.377,
+     "totalGoals": 0.139,
+     "goalAssists": 0.132
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "Eduardo Camavinga",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 3171,
+     "foulsCommitted": 1.796,
+     "foulsSuffered": 2.358,
+     "yellowCards": 0.284,
+     "totalShots": 0.774,
+     "shotsOnTarget": 0.21,
+     "totalGoals": 0.07,
+     "goalAssists": 0.081
+    },
+    {
+     "jugador": "Álvaro Carreras",
+     "pos": "LB",
+     "grupo": "DEF",
+     "banda": "L",
+     "minutos_ponderados": 2318,
+     "foulsCommitted": 0.883,
+     "foulsSuffered": 1.183,
+     "yellowCards": 0.235,
+     "totalShots": 0.47,
+     "shotsOnTarget": 0.145,
+     "totalGoals": 0.084,
+     "goalAssists": 0.086
+    },
+    {
+     "jugador": "Aurélien Tchouaméni",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 4466,
+     "foulsCommitted": 1.002,
+     "foulsSuffered": 0.969,
+     "yellowCards": 0.253,
+     "totalShots": 1.245,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.038,
+     "goalAssists": 0.043
+    }
+   ],
+   "intensidad_faltas": 4.92,
+   "riesgo_tarjeta": 1.032
   },
   {
    "atacan": "home",
@@ -728,7 +808,7 @@
      "grupo": "DEF",
      "banda": "R",
      "minutos_ponderados": 5217,
-     "foulsCommitted": 0.602,
+     "foulsCommitted": 0.603,
      "foulsSuffered": 0.482,
      "yellowCards": 0.087,
      "totalShots": 1.516,
@@ -753,58 +833,6 @@
    ],
    "intensidad_faltas": 5.489,
    "riesgo_tarjeta": 0.736
-  },
-  {
-   "atacan": "home",
-   "banda_ataque": "R",
-   "atacantes": [
-    {
-     "jugador": "Mario Soriano Carreno",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1068,
-     "foulsCommitted": 1.14,
-     "foulsSuffered": 1.337,
-     "yellowCards": 0.123,
-     "totalShots": 1.308,
-     "shotsOnTarget": 0.377,
-     "totalGoals": 0.139,
-     "goalAssists": 0.132
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "Eduardo Camavinga",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 3171,
-     "foulsCommitted": 1.796,
-     "foulsSuffered": 2.358,
-     "yellowCards": 0.284,
-     "totalShots": 0.774,
-     "shotsOnTarget": 0.21,
-     "totalGoals": 0.07,
-     "goalAssists": 0.081
-    },
-    {
-     "jugador": "Álvaro Carreras",
-     "pos": "LB",
-     "grupo": "DEF",
-     "banda": "L",
-     "minutos_ponderados": 2318,
-     "foulsCommitted": 0.883,
-     "foulsSuffered": 1.183,
-     "yellowCards": 0.235,
-     "totalShots": 0.47,
-     "shotsOnTarget": 0.145,
-     "totalGoals": 0.084,
-     "goalAssists": 0.086
-    }
-   ],
-   "intensidad_faltas": 3.58,
-   "riesgo_tarjeta": 0.693
   }
  ],
  "jugadores_clave": {
@@ -921,7 +949,7 @@
      "foulsCommitted": 1.209,
      "foulsSuffered": 1.155,
      "yellowCards": 0.271,
-     "totalShots": 0.536,
+     "totalShots": 0.537,
      "shotsOnTarget": 0.191,
      "totalGoals": 0.065,
      "goalAssists": 0.014
@@ -1033,41 +1061,41 @@
      "goalAssists": 0.222
     },
     {
-     "jugador": "Álvaro Carreras",
-     "pos": "LB",
-     "grupo": "DEF",
+     "jugador": "Aurélien Tchouaméni",
+     "pos": "LM",
+     "grupo": "MED",
      "banda": "L",
-     "minutos_ponderados": 2318,
-     "foulsCommitted": 0.883,
-     "foulsSuffered": 1.183,
-     "yellowCards": 0.235,
-     "totalShots": 0.47,
-     "shotsOnTarget": 0.145,
-     "totalGoals": 0.084,
-     "goalAssists": 0.086
+     "minutos_ponderados": 4466,
+     "foulsCommitted": 1.002,
+     "foulsSuffered": 0.969,
+     "yellowCards": 0.253,
+     "totalShots": 1.245,
+     "shotsOnTarget": 0.25,
+     "totalGoals": 0.038,
+     "goalAssists": 0.043
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 0.9 · ≥1: 58% · ≥2: 21% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_local: media 0.9 · ≥1: 60% · ≥2: 23% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
   "- goles_visitante: media 2.4 · ≥1: 91% · ≥2: 70% · ≥3: 44% · ≥4: 23% · ≥5: 10% · ≥6: 4%",
-  "- goles_total: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 64% · ≥4: 42% · ≥5: 24% · ≥6: 12%",
-  "- goles_1a_parte: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- tiros_local: media 10.8 · ≥8: 80% · ≥9: 71% · ≥10: 61% · ≥11: 50% · ≥12: 40% · ≥13: 31%",
-  "- tiros_visitante: media 19.1 · ≥15: 78% · ≥17: 65% · ≥19: 51% · ≥21: 38% · ≥23: 26% · ≥25: 17%",
-  "- tiros_puerta_local: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 34% · ≥6: 20%",
-  "- tiros_puerta_visitante: media 7.5 · ≥5: 86% · ≥6: 75% · ≥7: 61% · ≥8: 48% · ≥9: 35% · ≥10: 24%",
-  "- corners_local: media 4.5 · ≥2: 91% · ≥3: 79% · ≥4: 62% · ≥5: 45% · ≥6: 30% · ≥7: 19%",
-  "- corners_visitante: media 6.5 · ≥4: 84% · ≥5: 72% · ≥6: 59% · ≥7: 46% · ≥8: 34% · ≥9: 24%",
-  "- corners_total: media 11.0 · ≥8: 81% · ≥9: 72% · ≥10: 62% · ≥11: 52% · ≥12: 42% · ≥13: 32%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- tarjetas_visitante: media 1.9 · ≥1: 85% · ≥2: 57% · ≥3: 30% · ≥4: 13% · ≥5: 5% · ≥6: 1%",
-  "- tarjetas_total: media 4.5 · ≥2: 94% · ≥3: 83% · ≥4: 66% · ≥5: 47% · ≥6: 30% · ≥7: 17%",
-  "- faltas_total: media 25.9 · ≥21: 83% · ≥23: 72% · ≥25: 58% · ≥27: 44% · ≥29: 31% · ≥31: 20%",
-  "- posesion_local: media 39.5 · ≥29: 91% · ≥34: 77% · ≥39: 55% · ≥44: 32% · ≥49: 14% · ≥54: 5%",
-  "- ambos_marcan: 54%",
-  "- resultado: 1 12% · X 14% · 2 73%"
+  "- goles_total: media 3.3 · ≥1: 96% · ≥2: 85% · ≥3: 65% · ≥4: 43% · ≥5: 24% · ≥6: 12%",
+  "- goles_1a_parte: media 1.5 · ≥1: 77% · ≥2: 43% · ≥3: 18% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
+  "- tiros_local: media 10.7 · ≥8: 80% · ≥9: 70% · ≥10: 60% · ≥11: 49% · ≥12: 39% · ≥13: 29%",
+  "- tiros_visitante: media 19.2 · ≥15: 78% · ≥17: 66% · ≥19: 52% · ≥21: 39% · ≥23: 27% · ≥25: 18%",
+  "- tiros_puerta_local: media 3.9 · ≥1: 98% · ≥2: 89% · ≥3: 74% · ≥4: 54% · ≥5: 35% · ≥6: 20%",
+  "- tiros_puerta_visitante: media 7.7 · ≥5: 87% · ≥6: 76% · ≥7: 64% · ≥8: 50% · ≥9: 37% · ≥10: 26%",
+  "- corners_local: media 4.4 · ≥2: 91% · ≥3: 78% · ≥4: 62% · ≥5: 44% · ≥6: 29% · ≥7: 18%",
+  "- corners_visitante: media 6.7 · ≥4: 85% · ≥5: 74% · ≥6: 61% · ≥7: 48% · ≥8: 36% · ≥9: 26%",
+  "- corners_total: media 11.1 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 43% · ≥13: 34% · ≥14: 25%",
+  "- tarjetas_local: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 47% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- tarjetas_visitante: media 2.0 · ≥1: 87% · ≥2: 60% · ≥3: 33% · ≥4: 15% · ≥5: 5% · ≥6: 2%",
+  "- tarjetas_total: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
+  "- faltas_total: media 26.2 · ≥22: 80% · ≥24: 67% · ≥26: 53% · ≥28: 39% · ≥30: 27% · ≥32: 17%",
+  "- posesion_local: media 40.0 · ≥30: 90% · ≥35: 75% · ≥40: 53% · ≥45: 29% · ≥50: 13% · ≥55: 4%",
+  "- ambos_marcan: 56%",
+  "- resultado: 1 13% · X 15% · 2 72%"
  ],
  "sanciones": {
   "Deportivo": {
@@ -1106,6 +1134,26 @@
  "noticias": {
   "Deportivo": [
    {
+    "fecha": "2026-12-17",
+    "titular": "Otra noche de sustos en la Copa: Osasuna cae y Deportivo y Valencia se salvan al final",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-17",
+    "titular": "Una rata sorprende a los jugadores del Athletic en el banquillo de Riazor: \"¡La cogéis con la mano!\"",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "1-2: El Dépor noquea sobre la bocina a un guerrero Mirandés",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "Nsongo y Aubameyang, los socios de oro del Depor",
+    "señales": []
+   },
+   {
     "fecha": "2026-12-13",
     "titular": "Terzic: \"Imaginé a Guruzeta en el campo, le he echado de menos\"",
     "señales": []
@@ -1114,29 +1162,23 @@
     "fecha": "2026-12-13",
     "titular": "El 1x1 del Athletic ante el Dépor",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Yuri: \"Tengo la sensación de que el Athletic ha sido mejor equipo\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Antonio Hidalgo: \"Nos sabe mal el empate al final”",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Aprobados y suspensos del Depor-Athletic: Nsongo Bil lo es todo",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "El Dépor estrenó la camiseta conmemorativa de los 120 años",
-    "señales": []
    }
   ],
   "Real Madrid": [
+   {
+    "fecha": "2026-12-16",
+    "titular": "Huijsen, lesionado en la rodilla",
+    "señales": [
+     "lesión"
+    ]
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "Asencio está de vuelta",
+    "señales": [
+     "regreso"
+    ]
+   },
    {
     "fecha": "2026-12-14",
     "titular": "El lamento de Giménez: quinta amarilla y baja ante el Real Madrid",
@@ -1145,28 +1187,18 @@
     ]
    },
    {
-    "fecha": "2026-12-14",
-    "titular": "David Sánchez: \"Penalti para el Real Madrid no es un meme\"",
+    "fecha": "2026-12-17",
+    "titular": "El presidente del Real Ávila desvela cuánto dinero supone recibir al Real Madrid en Copa del Rey",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Un partido redondo del Real Madrid",
+    "fecha": "2026-12-17",
+    "titular": "El Real Madrid no se fía del Ávila",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "José Mourinho: \"¿Ganar la Liga? El Barça es un gran equipo, y eso no tiene nada que ver con el resto\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Mourinho le cierra la puerta a Thiago Pitarch: \"Si viene a hablar conmigo, le digo que no\"",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Arrasate: “Cuando el Real Madrid huele la sangre, ya sabes lo que pasa”",
+    "fecha": "2026-12-17",
+    "titular": "La Copa: ilusión, engorro, escapatoria...",
     "señales": []
    }
   ]
@@ -1181,7 +1213,7 @@
   "2026-11-30 · Espanyol - Getafe: Prepartido con once confirmado: «bajas aplicadas» incluye a titulares habituales que empiezan en el banquillo. En la previa, distinguir suplente (puede entrar y cambiar el partido) de baja real; comprobar la convocatoria antes de escribir «fuera».",
   "2026-12-05 · Alavés - Espanyol: Una noticia de lesión u operación no es una baja: solo cuenta la lista oficial, el parte o la convocatoria del club, o el entrenador. «Será intervenido» y jugó (Guevara)."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 81 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 18,1 (medio); tiros por partido 10,9 (bajo); xG por partido 1,15 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto); xG que concede 1,61 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,7 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 71 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,2 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,2/19,4, empatando 9,2/13,4, perdiendo 15,0/14,1\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,4, encajados +0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 18,1 (medio); tiros por partido 18,1 (muy alto); xG por partido 2,11 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 11,2 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta) 86 % (muy alto); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,6 (alto)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,26 (alto); tiros a balón parado que concede 1,1 (bajo); córners a favor 7,2 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 16,3/11,6, empatando 16,8/10,2, perdiendo 20,4/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,3, encajados −4,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Madrid presiona arriba: el 86 % de sus faltas las hace en campo rival. Y el Dépor acierta el 81 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n- [Balón parado] El Madrid debería forzar más córners de lo normal. Se le esperan unos 6 córners, y la media de los equipos que juegan fuera es 4,3. Saca 7,2 por partido y el Dépor concede 5,9. (fuerza 0,68)\n### Guion\n- Arranque: posesión esperada de Deportivo ~40 %; tiros esperados Deportivo 11,1 · Real Madrid 18,5.\n- Marca primero el Dépor (23 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 75 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 30 % menos de peligro. El Madrid aprieta cuando pierde y genera un 14 % más de peligro.\n- Marca primero el Madrid (74 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 62 % de los casos.\n- Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 62 % · ≥3: 38 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 33 % | tiros_local: media 11,1 · ≥9: 70 % · ≥11: 52 % · ≥13: 34 % | xg_local: 1,18\n- Real Madrid: tiros_cabeza_visitante: media 2,1 · ≥1: 84 % · ≥2: 58 % · ≥3: 35 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 83 % · ≥2: 55 % · ≥3: 30 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 6,3 · ≥4: 80 % · ≥6: 55 % · ≥8: 32 % | tiros_visitante: media 18,5 · ≥16: 65 % · ≥18: 52 % · ≥20: 40 % | xg_visitante: 1,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Deportivo\n- **Ataque organizado**: posesión 45 % (bajo); precisión de pase 81 % (medio); juego directo (balón largo) 15 % (alto); centros por partido 18,1 (medio); tiros por partido 10,9 (bajo); xG por partido 1,15 (bajo); calidad de sus ocasiones (xG por tiro) 0,10 (muy bajo); tiros desde dentro del área 65 % (medio); ocasiones tras centro 27 % (alto); ocasiones tras pase filtrado 4 % (alto); tiros desde fuera 35 % (medio)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto); xG que concede 1,61 (alto); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 2,7 (muy alto); pases que deja dar al rival por acción defensiva (PPDA) 13,5 (alto); faltas en campo rival (presión alta) 71 % (muy bajo); fueras de juego que provoca (línea alta) 1,2 (bajo)\n- **Tras perder el balón**: tiros que concede al contraataque 0,4 (medio)\n- **Tras recuperarlo**: tiros al contraataque 0,2 (muy bajo)\n- **Balón parado**: tiros a balón parado 1,8 (alto); xG a balón parado 0,22 (medio); tiros a balón parado que concede 2,2 (alto); córners a favor 5,5 (alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 5,2/19,4, empatando 9,2/13,4, perdiendo 15,0/14,1\n- **Goles frente a xG** en sus 19 partidos con narración: marcados −1,4, encajados +0,1 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Real Madrid\n- **Ataque organizado**: posesión 56 % (alto); precisión de pase 89 % (muy alto); juego directo (balón largo) 10 % (bajo); centros por partido 18,1 (medio); tiros por partido 18,1 (muy alto); xG por partido 2,11 (muy alto); calidad de sus ocasiones (xG por tiro) 0,11 (medio); tiros desde dentro del área 68 % (alto); ocasiones tras centro 18 % (medio); ocasiones tras pase filtrado 3 % (medio); tiros desde fuera 32 % (bajo)\n- **Defensa organizada**: tiros que concede 11,2 (bajo); xG que concede 1,08 (muy bajo); calidad de lo que concede 0,10 (bajo); remates de cabeza que concede 1,3 (muy bajo); pases que deja dar al rival por acción defensiva (PPDA) 12,6 (medio); faltas en campo rival (presión alta) 86 % (muy alto); fueras de juego que provoca (línea alta) 1,5 (medio)\n- **Tras perder el balón**: tiros que concede al contraataque 0,3 (bajo)\n- **Tras recuperarlo**: tiros al contraataque 0,6 (medio)\n- **Balón parado**: tiros a balón parado 2,6 (muy alto); xG a balón parado 0,26 (medio); tiros a balón parado que concede 1,1 (bajo); córners a favor 7,2 (muy alto)\n- **Según el marcador** (tiros por 90 / concedidos por 90): ganando 16,3/11,6, empatando 16,8/10,2, perdiendo 20,4/11,6\n- **Goles frente a xG** en sus 19 partidos con narración: marcados +7,3, encajados −4,6 (positivo en marcados = definición por encima de lo normal; en encajados = recibe más de lo que concede)\n### Dónde se decide (cruces)\n- [Defensa organizada] El Madrid presiona arriba: el 86 % de sus faltas las hace en campo rival. Y el Dépor acierta el 81 % de sus pases, por debajo de la media de la liga. (fuerza 0,77)\n- [Balón parado] El Madrid debería forzar más córners de lo normal. Se le esperan unos 6 córners, y la media de los equipos que juegan fuera es 4,3. Saca 7,2 por partido y el Dépor concede 5,9. (fuerza 0,70)\n### Guion\n- Arranque: posesión esperada de Deportivo ~41 %; tiros esperados Deportivo 11,0 · Real Madrid 18,6.\n- Marca primero el Dépor (24 %): Ni con el gol a favor sería favorito: el Madrid empata o remonta en el 74 % de los casos. Por delante, el Dépor suele echarse atrás y genera un 30 % menos de peligro. El Madrid aprieta cuando pierde y genera un 14 % más de peligro.\n- Marca primero el Madrid (73 %): Lo normal es que lo cierre: el Madrid gana 9 de cada 10 veces que se adelanta. El Dépor aprieta cuando pierde y genera un 18 % más de peligro.\n- Sin goles (3 %): Un 0-0 es raro. El primer gol suele llegar pronto, antes del 30' en el 62 % de los casos.\n- Qué vigilar: Faltas del Madrid en campo rival; Córners del Madrid: 3 o más al descanso.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Deportivo: tiros_cabeza_local: media 2,3 · ≥1: 85 % · ≥2: 62 % · ≥3: 39 % | tiros_balon_parado_local: media 1,7 · ≥1: 79 % · ≥2: 48 % · ≥3: 24 % | tiros_contraataque_local: media 0,4 · ≥1: 31 % · ≥2: 5 % · ≥3: 1 % | corners_local: media 4,6 · ≥2: 91 % · ≥4: 63 % · ≥6: 32 % | tiros_local: media 11,0 · ≥9: 70 % · ≥11: 51 % · ≥13: 34 % | xg_local: 1,18\n- Real Madrid: tiros_cabeza_visitante: media 2,1 · ≥1: 84 % · ≥2: 58 % · ≥3: 35 % | tiros_balon_parado_visitante: media 1,9 · ≥1: 83 % · ≥2: 55 % · ≥3: 30 % | tiros_contraataque_visitante: media 0,5 · ≥1: 37 % · ≥2: 8 % · ≥3: 1 % | corners_visitante: media 6,4 · ≥4: 81 % · ≥6: 57 % · ≥8: 33 % | tiros_visitante: media 18,6 · ≥16: 66 % · ≥18: 53 % · ≥20: 41 % | xg_visitante: 1,79\n- Otras stats de lectura: pct_tiros_area_<lado> (en %), faltas_campo_rival_<lado>, fueras_juego_<lado>, tiros_tras_centro_<lado>.",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1227,12 +1259,65 @@
      "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261211/1004261801/rodrygo-cerca-volver.html",
      "motivo": "Recuperación de la rotura del cruzado y el menisco; no tendrá minutos hasta enero",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Real Madrid",
+     "jugador": "Dean Huijsen",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-17",
+     "fuente": "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
+     "fuentes": [
+      "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html",
+      "https://as.com/futbol/primera/huijsen-lesion-en-la-rodilla-f202612-n/",
+      "https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html"
+     ],
+     "motivo": "Esguince del ligamento lateral externo de la rodilla derecha; vuelta prevista en enero",
+     "hasta": "2026-12-31"
     }
    ]
   },
   "prensa": {
-   "Deportivo": [],
-   "Real Madrid": []
+   "Deportivo": [
+    {
+     "fecha": "2026-12-16T11:06",
+     "medio": "Marca",
+     "titular": "Mirandés - Deportivo: horario, dónde ver hoy en TV y canal del partido de Copa del Rey",
+     "enlace": "https://www.marca.com/futbol/copa-rey/2026/12/16/mirandes-deportivo-horario-ver-hoy-tv-canal-partido-copa-rey.html"
+    }
+   ],
+   "Real Madrid": [
+    {
+     "fecha": "2026-12-16T17:01",
+     "medio": "Mundo Deportivo",
+     "titular": "Huijsen, lesionado, adiós hasta enero",
+     "enlace": "https://www.mundodeportivo.com/futbol/real-madrid/20261216/1004263888/huijsen-lesionado-adios-enero.html"
+    },
+    {
+     "fecha": "2026-12-16T16:48",
+     "medio": "Marca",
+     "titular": "Huijsen, lesionado en la rodilla",
+     "enlace": "https://www.marca.com/futbol/real-madrid/2026/12/16/huijsen-lesionado-rodilla.html"
+    },
+    {
+     "fecha": "2026-12-16T14:56",
+     "medio": "Marca",
+     "titular": "Mourinho reparte descansos y dejará al menos a seis titulares sin viajar a Ávila",
+     "enlace": "https://www.marca.com/futbol/real-madrid/2026/12/16/mourinho-reparte-descansos-dejara-seis-titulares-viajar-avila.html"
+    },
+    {
+     "fecha": "2026-12-16T08:49",
+     "medio": "Marca",
+     "titular": "La Justicia vuelve a dar la razón a LaLiga frente al Real Madrid por la Asamblea de Dubái",
+     "enlace": "https://www.marca.com/futbol/primera-division/2026/12/16/justicia-vuelve-dar-razon-laliga-frente-real-madrid-asamblea-dubai.html"
+    },
+    {
+     "fecha": "2026-12-16T06:23",
+     "medio": "Marca",
+     "titular": "Nico Paz, con el Real Madrid pendiente, habla de su futuro y se rinde a Cesc Fábregas",
+     "enlace": "https://www.marca.com/futbol/liga-italiana/2026/12/16/nico-paz-real-madrid-pendiente-habla-futuro-rinde-cesc-fabregas.html"
+    }
+   ]
   }
  }
 }

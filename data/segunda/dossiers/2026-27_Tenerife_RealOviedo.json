@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.42426914210271505,
-   0.2614699956209584,
-   0.31426086227632666
+   0.4156912640473832,
+   0.2665875930969334,
+   0.31772114285568354
   ],
-  "mas_2_5": 0.4966326582736483,
-  "ambos_marcan": 0.5577314374325294,
+  "mas_2_5": 0.47697436237133484,
+  "ambos_marcan": 0.5434020367539346,
   "corners_esperados": [
-   5.442315642978382,
-   4.656595983471682
+   5.4332375752260145,
+   4.513525961103483
   ],
   "tarjetas_esperadas": [
-   2.59759449630645,
-   3.160021223062351
+   2.7273765973774364,
+   3.2399781396336556
   ],
-  "faltas_esperadas_total": 28.44867309448708,
+  "faltas_esperadas_total": 29.181684404498565,
   "tiros_esperados": [
-   13.165251028590518,
-   11.955982057585143
+   13.05417762309426,
+   12.814834996649983
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.4189772380533886,
-   0.25851967053008806,
-   0.32250309141652334
+   0.4142703237244668,
+   0.26266034242616354,
+   0.32306933384936964
   ]
  },
  "mercado": {
@@ -97,12 +97,12 @@
    5.8
   ],
   "xg_5": [
-   0.9575,
-   0.895
+   0.958,
+   1.238
   ],
   "xg_contra_5": [
-   1.045,
-   2.0125
+   1.004,
+   1.8380000000000003
   ],
   "eficacia_10": [
    0.3333333333333333,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 1899.2915522653898,
  "clima": {
-  "temperatura": 21.4,
+  "temperatura": 21.3,
   "lluvia_mm": 0.0,
-  "viento_kmh": 22.8
+  "viento_kmh": 20.6
  },
  "estilo": {
   "Tenerife": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -294,7 +294,7 @@
     "foulsCommitted": 1.087,
     "foulsSuffered": 0.303,
     "yellowCards": 0.284,
-    "totalShots": 0.351,
+    "totalShots": 0.352,
     "shotsOnTarget": 0.1,
     "totalGoals": 0.024,
     "goalAssists": 0.026
@@ -376,7 +376,7 @@
     "banda": "C",
     "minutos_ponderados": 434,
     "foulsCommitted": 1.402,
-    "foulsSuffered": 1.548,
+    "foulsSuffered": 1.549,
     "yellowCards": 0.324,
     "totalShots": 1.324,
     "shotsOnTarget": 0.294,
@@ -484,20 +484,6 @@
     "goalAssists": 0.021
    },
    {
-    "jugador": "David Jiménez",
-    "pos": "RB",
-    "grupo": "DEF",
-    "banda": "R",
-    "minutos_ponderados": 627,
-    "foulsCommitted": 1.169,
-    "foulsSuffered": 0.891,
-    "yellowCards": 0.57,
-    "totalShots": 0.698,
-    "shotsOnTarget": 0.132,
-    "totalGoals": 0.015,
-    "goalAssists": 0.171
-   },
-   {
     "jugador": "Alexandru Mihai Isfan",
     "pos": "F",
     "grupo": "DEL",
@@ -538,6 +524,20 @@
     "shotsOnTarget": 0.208,
     "totalGoals": 0.04,
     "goalAssists": 0.066
+   },
+   {
+    "jugador": "Jacobo González",
+    "pos": "LF",
+    "grupo": "DEL",
+    "banda": "L",
+    "minutos_ponderados": 4041,
+    "foulsCommitted": 1.984,
+    "foulsSuffered": 1.145,
+    "yellowCards": 0.209,
+    "totalShots": 3.31,
+    "shotsOnTarget": 1.029,
+    "totalGoals": 0.237,
+    "goalAssists": 0.119
    }
   ],
   "formacion_habitual": {
@@ -546,6 +546,72 @@
   }
  },
  "duelos_banda": [
+  {
+   "atacan": "away",
+   "banda_ataque": "L",
+   "atacantes": [
+    {
+     "jugador": "Enzo Pérez Miranda",
+     "pos": "LM",
+     "grupo": "MED",
+     "banda": "L",
+     "minutos_ponderados": 770,
+     "foulsCommitted": 1.401,
+     "foulsSuffered": 1.939,
+     "yellowCards": 0.375,
+     "totalShots": 1.004,
+     "shotsOnTarget": 0.48,
+     "totalGoals": 0.102,
+     "goalAssists": 0.23
+    },
+    {
+     "jugador": "Jacobo González",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4041,
+     "foulsCommitted": 1.984,
+     "foulsSuffered": 1.145,
+     "yellowCards": 0.209,
+     "totalShots": 3.31,
+     "shotsOnTarget": 1.029,
+     "totalGoals": 0.237,
+     "goalAssists": 0.119
+    }
+   ],
+   "defensores": [
+    {
+     "jugador": "César Álvarez",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 1507,
+     "foulsCommitted": 0.834,
+     "foulsSuffered": 0.96,
+     "yellowCards": 0.191,
+     "totalShots": 0.727,
+     "shotsOnTarget": 0.088,
+     "totalGoals": 0.024,
+     "goalAssists": 0.021
+    },
+    {
+     "jugador": "Jorge Moreno",
+     "pos": "RB",
+     "grupo": "DEF",
+     "banda": "R",
+     "minutos_ponderados": 2816,
+     "foulsCommitted": 1.087,
+     "foulsSuffered": 0.303,
+     "yellowCards": 0.284,
+     "totalShots": 0.352,
+     "shotsOnTarget": 0.1,
+     "totalGoals": 0.024,
+     "goalAssists": 0.026
+    }
+   ],
+   "intensidad_faltas": 5.925,
+   "riesgo_tarjeta": 1.465
+  },
   {
    "atacan": "home",
    "banda_ataque": "L",
@@ -579,76 +645,10 @@
      "shotsOnTarget": 0.764,
      "totalGoals": 0.215,
      "goalAssists": 0.118
-    },
-    {
-     "jugador": "David Jiménez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 627,
-     "foulsCommitted": 1.169,
-     "foulsSuffered": 0.891,
-     "yellowCards": 0.57,
-     "totalShots": 0.698,
-     "shotsOnTarget": 0.132,
-     "totalGoals": 0.015,
-     "goalAssists": 0.171
     }
    ],
-   "intensidad_faltas": 8.963,
-   "riesgo_tarjeta": 2.592
-  },
-  {
-   "atacan": "away",
-   "banda_ataque": "L",
-   "atacantes": [
-    {
-     "jugador": "Enzo Pérez Miranda",
-     "pos": "LM",
-     "grupo": "MED",
-     "banda": "L",
-     "minutos_ponderados": 770,
-     "foulsCommitted": 1.401,
-     "foulsSuffered": 1.939,
-     "yellowCards": 0.375,
-     "totalShots": 1.004,
-     "shotsOnTarget": 0.48,
-     "totalGoals": 0.102,
-     "goalAssists": 0.23
-    }
-   ],
-   "defensores": [
-    {
-     "jugador": "César Álvarez",
-     "pos": "RM",
-     "grupo": "MED",
-     "banda": "R",
-     "minutos_ponderados": 1507,
-     "foulsCommitted": 0.834,
-     "foulsSuffered": 0.96,
-     "yellowCards": 0.191,
-     "totalShots": 0.727,
-     "shotsOnTarget": 0.088,
-     "totalGoals": 0.024,
-     "goalAssists": 0.021
-    },
-    {
-     "jugador": "Jorge Moreno",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 2816,
-     "foulsCommitted": 1.087,
-     "foulsSuffered": 0.303,
-     "yellowCards": 0.284,
-     "totalShots": 0.351,
-     "shotsOnTarget": 0.1,
-     "totalGoals": 0.024,
-     "goalAssists": 0.026
-    }
-   ],
-   "intensidad_faltas": 3.726,
-   "riesgo_tarjeta": 0.921
+   "intensidad_faltas": 5.341,
+   "riesgo_tarjeta": 0.827
   },
   {
    "atacan": "home",
@@ -752,7 +752,7 @@
     }
    ],
    "intensidad_faltas": 3.919,
-   "riesgo_tarjeta": 0.447
+   "riesgo_tarjeta": 0.448
   }
  ],
  "jugadores_clave": {
@@ -779,7 +779,7 @@
      "banda": "C",
      "minutos_ponderados": 434,
      "foulsCommitted": 1.402,
-     "foulsSuffered": 1.548,
+     "foulsSuffered": 1.549,
      "yellowCards": 0.324,
      "totalShots": 1.324,
      "shotsOnTarget": 0.294,
@@ -853,7 +853,7 @@
      "banda": "C",
      "minutos_ponderados": 434,
      "foulsCommitted": 1.402,
-     "foulsSuffered": 1.548,
+     "foulsSuffered": 1.549,
      "yellowCards": 0.324,
      "totalShots": 1.324,
      "shotsOnTarget": 0.294,
@@ -869,7 +869,7 @@
      "foulsCommitted": 1.087,
      "foulsSuffered": 0.303,
      "yellowCards": 0.284,
-     "totalShots": 0.351,
+     "totalShots": 0.352,
      "shotsOnTarget": 0.1,
      "totalGoals": 0.024,
      "goalAssists": 0.026
@@ -878,6 +878,20 @@
   },
   "Real Oviedo": {
    "amenaza": [
+    {
+     "jugador": "Jacobo González",
+     "pos": "LF",
+     "grupo": "DEL",
+     "banda": "L",
+     "minutos_ponderados": 4041,
+     "foulsCommitted": 1.984,
+     "foulsSuffered": 1.145,
+     "yellowCards": 0.209,
+     "totalShots": 3.31,
+     "shotsOnTarget": 1.029,
+     "totalGoals": 0.237,
+     "goalAssists": 0.119
+    },
     {
      "jugador": "Alexandru Mihai Isfan",
      "pos": "F",
@@ -905,20 +919,6 @@
      "shotsOnTarget": 0.764,
      "totalGoals": 0.215,
      "goalAssists": 0.118
-    },
-    {
-     "jugador": "Mikel Goti",
-     "pos": "CF-R",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 1574,
-     "foulsCommitted": 1.365,
-     "foulsSuffered": 1.371,
-     "yellowCards": 0.192,
-     "totalShots": 2.338,
-     "shotsOnTarget": 0.923,
-     "totalGoals": 0.168,
-     "goalAssists": 0.109
     }
    ],
    "provocan_faltas": [
@@ -953,20 +953,6 @@
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "David Jiménez",
-     "pos": "RB",
-     "grupo": "DEF",
-     "banda": "R",
-     "minutos_ponderados": 627,
-     "foulsCommitted": 1.169,
-     "foulsSuffered": 0.891,
-     "yellowCards": 0.57,
-     "totalShots": 0.698,
-     "shotsOnTarget": 0.132,
-     "totalGoals": 0.015,
-     "goalAssists": 0.171
-    },
-    {
      "jugador": "Enzo Pérez Miranda",
      "pos": "LM",
      "grupo": "MED",
@@ -993,29 +979,43 @@
      "shotsOnTarget": 0.208,
      "totalGoals": 0.04,
      "goalAssists": 0.066
+    },
+    {
+     "jugador": "Alexandru Mihai Isfan",
+     "pos": "F",
+     "grupo": "DEL",
+     "banda": "C",
+     "minutos_ponderados": 660,
+     "foulsCommitted": 1.146,
+     "foulsSuffered": 1.196,
+     "yellowCards": 0.3,
+     "totalShots": 2.373,
+     "shotsOnTarget": 1.078,
+     "totalGoals": 0.265,
+     "goalAssists": 0.119
     }
    ]
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.4 · ≥1: 76% · ≥2: 42% · ≥3: 17% · ≥4: 6% · ≥5: 2% · ≥6: 0%",
-  "- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 12% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 13.2 · ≥9: 87% · ≥11: 73% · ≥13: 54% · ≥15: 35% · ≥17: 20% · ≥19: 11%",
-  "- tiros_visitante: media 12.0 · ≥9: 80% · ≥10: 71% · ≥11: 61% · ≥12: 52% · ≥13: 42% · ≥14: 33%",
-  "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 24% · ≥7: 13%",
-  "- tiros_puerta_visitante: media 3.7 · ≥1: 97% · ≥2: 88% · ≥3: 71% · ≥4: 50% · ≥5: 31% · ≥6: 17%",
+  "- goles_local: media 1.4 · ≥1: 75% · ≥2: 40% · ≥3: 16% · ≥4: 5% · ≥5: 1% · ≥6: 0%",
+  "- goles_visitante: media 1.2 · ≥1: 69% · ≥2: 32% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
+  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 30% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 13.1 · ≥9: 87% · ≥11: 72% · ≥13: 53% · ≥15: 34% · ≥17: 20% · ≥19: 10%",
+  "- tiros_visitante: media 12.8 · ≥8: 90% · ≥10: 77% · ≥12: 60% · ≥14: 41% · ≥16: 25% · ≥18: 14%",
+  "- tiros_puerta_local: media 4.2 · ≥2: 92% · ≥3: 78% · ≥4: 60% · ≥5: 40% · ≥6: 24% · ≥7: 13%",
+  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 53% · ≥5: 33% · ≥6: 18%",
   "- corners_local: media 5.4 · ≥3: 89% · ≥4: 77% · ≥5: 61% · ≥6: 45% · ≥7: 31% · ≥8: 20%",
-  "- corners_visitante: media 4.7 · ≥2: 93% · ≥3: 82% · ≥4: 66% · ≥5: 49% · ≥6: 33% · ≥7: 20%",
-  "- corners_total: media 10.1 · ≥8: 76% · ≥9: 66% · ≥10: 54% · ≥11: 43% · ≥12: 32% · ≥13: 23%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 82% · ≥3: 61% · ≥4: 39% · ≥5: 21% · ≥6: 10%",
-  "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 68% · ≥6: 51% · ≥7: 35% · ≥8: 22%",
-  "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
-  "- posesion_local: media 45.5 · ≥35: 93% · ≥40: 78% · ≥45: 55% · ≥50: 30% · ≥55: 12% · ≥60: 3%",
-  "- ambos_marcan: 56%",
-  "- resultado: 1 42% · X 26% · 2 31%"
+  "- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
+  "- corners_total: media 9.9 · ≥7: 84% · ≥8: 75% · ≥9: 64% · ≥10: 52% · ≥11: 41% · ≥12: 31%",
+  "- tarjetas_local: media 2.7 · ≥1: 93% · ≥2: 76% · ≥3: 51% · ≥4: 29% · ≥5: 14% · ≥6: 6%",
+  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
+  "- tarjetas_total: media 6.0 · ≥3: 94% · ≥4: 85% · ≥5: 71% · ≥6: 55% · ≥7: 39% · ≥8: 25%",
+  "- faltas_total: media 29.2 · ≥25: 81% · ≥27: 68% · ≥29: 54% · ≥31: 39% · ≥33: 26% · ≥35: 16%",
+  "- posesion_local: media 45.6 · ≥35: 93% · ≥40: 79% · ≥45: 56% · ≥50: 30% · ≥55: 12% · ≥60: 3%",
+  "- ambos_marcan: 54%",
+  "- resultado: 1 42% · X 27% · 2 32%"
  ],
  "sanciones": {
   "Tenerife": {
@@ -1100,42 +1100,37 @@
     "fecha": "2026-12-11",
     "titular": "Escribá: “Queremos ganar al Tenerife y que la gente se vaya contenta”",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "0-2: El Tenerife rompe la racha positiva del Granada",
-    "señales": []
    }
   ],
   "Real Oviedo": [
    {
-    "fecha": "2026-12-14",
-    "titular": "Aplausos para Vinicius",
+    "fecha": "2026-12-17",
+    "titular": "El Real Oviedo y su comité de empresa acercan posturas para la firma del convenio colectivo",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "El vestuario del Oviedo vuelve a sonreír: “Tocaba defender con el corazón”",
+    "fecha": "2026-12-16",
+    "titular": "Los puntos del Real Oviedo abren la puerta a la esperanza",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "La revelación de Raúl tras su primera victoria con el Oviedo",
+    "fecha": "2026-12-16",
+    "titular": "Raúl mira a la cantera para cerrar el año con el Oviedo",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Raúl le da la vuelta al Oviedo y estrena su casillero de victorias en chándal",
+    "fecha": "2026-12-16",
+    "titular": "El Real Oviedo recurre al Vetusta para reforzar su defensa antes de viajar a Tenerife",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Raúl agradece el apoyo de la grada y la entrega de sus jugadores",
+    "fecha": "2026-12-16",
+    "titular": "El Vetusta, ayuda para completar la zaga del Real Oviedo",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Raúl estrena a la quinta el casillero de victorias con el Oviedo",
+    "fecha": "2026-12-16",
+    "titular": "El Oviedo, con la defensa en cuadro para despedir el año en Tenerife",
     "señales": []
    }
   ]
@@ -1143,7 +1138,7 @@
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,3 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,7 (medio)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,5 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Real Oviedo (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Tenerife ~44 %; tiros esperados Tenerife 13,4 · Real Oviedo 12,0.\n- Marca primero el Tenerife (52 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 34 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Oviedo (41 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (47 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 13,4 · ≥11: 70 % · ≥13: 53 % · ≥15: 38 %\n- Real Oviedo: corners_visitante: media 4,5 · ≥2: 90 % · ≥4: 61 % · ≥6: 31 % | tiros_visitante: media 12,0 · ≥10: 68 % · ≥12: 51 % · ≥14: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Tenerife\n- **Ataque organizado**: posesión 42 % (muy bajo); precisión de pase 78 % (bajo); tiros por partido 10,3 (muy bajo)\n- **Defensa organizada**: tiros que concede 12,7 (medio)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Real Oviedo\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 81 % (medio); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 14,6 (alto)\n- **Balón parado**: córners a favor 5,5 (alto)\n- _Sin narración jugada a jugada en los últimos partidos de Tenerife ni de Real Oviedo (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Tenerife ~45 %; tiros esperados Tenerife 13,4 · Real Oviedo 12,4.\n- Marca primero el Tenerife (51 %): Tendría mucho ganado (el Tenerife gana 7 de cada 10 veces), pero el Oviedo empata o remonta en el 34 % de los casos. Por delante, el Tenerife suele echarse atrás y genera un 20 % menos de peligro. El Oviedo aprieta cuando pierde y genera un 20 % más de peligro.\n- Marca primero el Oviedo (41 %): Ni así está hecho: el Tenerife empata o remonta casi la mitad de las veces (45 %). Por delante, el Oviedo suele echarse atrás y genera un 22 % menos de peligro. El Tenerife aprieta cuando pierde y genera un 23 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Tenerife: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 13,4 · ≥11: 69 % · ≥13: 53 % · ≥15: 38 %\n- Real Oviedo: corners_visitante: media 4,4 · ≥2: 90 % · ≥4: 60 % · ≥6: 30 % | tiros_visitante: media 12,4 · ≥10: 71 % · ≥12: 54 % · ≥14: 37 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1169,11 +1164,67 @@
      "hasta": "2026-12-29"
     }
    ],
-   "Real Oviedo": []
+   "Real Oviedo": [
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "Chris Ramos",
+     "pos": "DEL",
+     "importancia": "rotacion",
+     "desde": "2026-12-14",
+     "fuente": "https://www.elgoldigital.com/futbol/oviedo/chris-ramos-rotura-cruzado-oviedo/",
+     "motivo": "Rotura del ligamento cruzado de la rodilla derecha",
+     "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "David Jiménez",
+     "pos": "DEF",
+     "importancia": "rotacion",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Real Oviedo",
+     "jugador": "Carlos Domínguez",
+     "pos": "DEF",
+     "importancia": "titular",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por roja directa",
+     "hasta": "2026-12-20"
+    }
+   ]
   },
   "prensa": {
    "Tenerife": [],
-   "Real Oviedo": []
+   "Real Oviedo": [
+    {
+     "fecha": "2026-12-17T08:17",
+     "medio": "El Comercio",
+     "titular": "El Real Oviedo y su comité de empresa acercan posturas para la firma del convenio colectivo",
+     "enlace": "https://www.elcomercio.es/real-oviedo/real-oviedo-comite-empresa-acercan-posturas-firma-20261217091704-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T16:22",
+     "medio": "Marca",
+     "titular": "Raúl mira a la cantera para cerrar el año con el Oviedo",
+     "enlace": "https://www.marca.com/futbol/oviedo/2026/12/16/raul-mira-cantera-cerrar-ano-oviedo.html"
+    },
+    {
+     "fecha": "2026-12-16T16:20",
+     "medio": "El Comercio",
+     "titular": "El Real Oviedo recurre al Vetusta para reforzar su defensa antes de viajar a Tenerife",
+     "enlace": "https://www.elcomercio.es/real-oviedo/real-oviedo-recurre-vetusta-reforzar-defensa-viajar-20261216172046-nt.html"
+    },
+    {
+     "fecha": "2026-12-16T00:09",
+     "medio": "AS",
+     "titular": "El Oviedo, con la defensa en cuadro para despedir el año en Tenerife",
+     "enlace": "https://as.com/futbol/segunda/el-oviedo-con-la-defensa-en-cuadro-para-despedir-el-ano-en-tenerife-f202612-n/"
+    }
+   ]
   }
  }
 }

@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.5902196116930635,
-   0.2284191398704803,
-   0.18136124843645615
+   0.576936834071221,
+   0.23511627631531334,
+   0.18794688961346567
   ],
-  "mas_2_5": 0.5176411384191548,
-  "ambos_marcan": 0.5222655669540432,
+  "mas_2_5": 0.5002689340156576,
+  "ambos_marcan": 0.5140170638992745,
   "corners_esperados": [
-   5.621968036469403,
-   3.936152628108359
+   5.657650749056474,
+   3.8103779180107313
   ],
   "tarjetas_esperadas": [
-   2.6285979160078803,
-   3.1869037299050587
+   2.5660398387604197,
+   3.2507407406180784
   ],
-  "faltas_esperadas_total": 28.448891990182254,
+  "faltas_esperadas_total": 28.346664858753417,
   "tiros_esperados": [
-   15.489468284110332,
-   11.85820657395166
+   15.570102420416854,
+   11.048686200228088
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.5696147601814296,
-   0.2472676559682512,
-   0.1831175838503192
+   0.5626884159775081,
+   0.2500164089981161,
+   0.18729517502437582
   ]
  },
  "mercado": {
@@ -78,7 +78,7 @@
   ],
   "posicion": [
    12.0,
-   16.0
+   17.0
   ],
   "puntos_por_partido": [
    1.3888888888888888,
@@ -97,12 +97,12 @@
    4.3
   ],
   "xg_5": [
-   1.2275,
-   1.1900000000000002
+   1.15,
+   1.2200000000000002
   ],
   "xg_contra_5": [
-   0.9575,
-   0.8925000000000001
+   1.06,
+   0.898
   ],
   "eficacia_10": [
    0.19047619047619047,
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 389.7653498230697,
  "clima": {
-  "temperatura": 9.1,
-  "lluvia_mm": 6.300000000000001,
-  "viento_kmh": 30.5
+  "temperatura": 10.1,
+  "lluvia_mm": 3.3000000000000007,
+  "viento_kmh": 23.5
  },
  "estilo": {
   "Sporting Gijón": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -333,10 +333,10 @@
     "grupo": "DEL",
     "banda": "C",
     "minutos_ponderados": 628,
-    "foulsCommitted": 1.271,
+    "foulsCommitted": 1.272,
     "foulsSuffered": 1.628,
     "yellowCards": 0.159,
-    "totalShots": 2.294,
+    "totalShots": 2.295,
     "shotsOnTarget": 0.874,
     "totalGoals": 0.338,
     "goalAssists": 0.05
@@ -428,20 +428,6 @@
     "goalAssists": 0.105
    },
    {
-    "jugador": "Álvaro Morata",
-    "pos": "CF-R",
-    "grupo": "DEL",
-    "banda": "C",
-    "minutos_ponderados": 784,
-    "foulsCommitted": 2.39,
-    "foulsSuffered": 2.342,
-    "yellowCards": 0.41,
-    "totalShots": 2.07,
-    "shotsOnTarget": 0.911,
-    "totalGoals": 0.367,
-    "goalAssists": 0.113
-   },
-   {
     "jugador": "Ignasi Miquel",
     "pos": "CD-L",
     "grupo": "DEF",
@@ -489,7 +475,7 @@
     "grupo": "MED",
     "banda": "R",
     "minutos_ponderados": 1149,
-    "foulsCommitted": 1.541,
+    "foulsCommitted": 1.542,
     "foulsSuffered": 1.391,
     "yellowCards": 0.318,
     "totalShots": 1.831,
@@ -538,6 +524,20 @@
     "shotsOnTarget": 0.119,
     "totalGoals": 0.024,
     "goalAssists": 0.067
+   },
+   {
+    "jugador": "Andrés Campos",
+    "pos": "CM-R",
+    "grupo": "MED",
+    "banda": "C",
+    "minutos_ponderados": 131,
+    "foulsCommitted": 1.982,
+    "foulsSuffered": 2.281,
+    "yellowCards": 0.494,
+    "totalShots": 1.436,
+    "shotsOnTarget": 0.295,
+    "totalGoals": 0.081,
+    "goalAssists": 0.071
    }
   ],
   "formacion_habitual": {
@@ -570,7 +570,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1149,
-     "foulsCommitted": 1.541,
+     "foulsCommitted": 1.542,
      "foulsSuffered": 1.391,
      "yellowCards": 0.318,
      "totalShots": 1.831,
@@ -623,7 +623,7 @@
      "goalAssists": 0.122
     }
    ],
-   "intensidad_faltas": 8.754,
+   "intensidad_faltas": 8.755,
    "riesgo_tarjeta": 1.388
   },
   {
@@ -784,7 +784,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1149,
-     "foulsCommitted": 1.541,
+     "foulsCommitted": 1.542,
      "foulsSuffered": 1.391,
      "yellowCards": 0.318,
      "totalShots": 1.831,
@@ -820,10 +820,10 @@
      "grupo": "DEL",
      "banda": "C",
      "minutos_ponderados": 628,
-     "foulsCommitted": 1.271,
+     "foulsCommitted": 1.272,
      "foulsSuffered": 1.628,
      "yellowCards": 0.159,
-     "totalShots": 2.294,
+     "totalShots": 2.295,
      "shotsOnTarget": 0.874,
      "totalGoals": 0.338,
      "goalAssists": 0.05
@@ -935,48 +935,48 @@
      "goalAssists": 0.105
     },
     {
-     "jugador": "Álvaro Morata",
-     "pos": "CF-R",
-     "grupo": "DEL",
-     "banda": "C",
-     "minutos_ponderados": 784,
-     "foulsCommitted": 2.39,
-     "foulsSuffered": 2.342,
-     "yellowCards": 0.41,
-     "totalShots": 2.07,
-     "shotsOnTarget": 0.911,
-     "totalGoals": 0.367,
-     "goalAssists": 0.113
-    },
-    {
      "jugador": "Unax Del Cura",
      "pos": "RM",
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1149,
-     "foulsCommitted": 1.541,
+     "foulsCommitted": 1.542,
      "foulsSuffered": 1.391,
      "yellowCards": 0.318,
      "totalShots": 1.831,
      "shotsOnTarget": 0.868,
      "totalGoals": 0.249,
      "goalAssists": 0.163
+    },
+    {
+     "jugador": "Álex Sancris",
+     "pos": "RM",
+     "grupo": "MED",
+     "banda": "R",
+     "minutos_ponderados": 3528,
+     "foulsCommitted": 1.276,
+     "foulsSuffered": 1.053,
+     "yellowCards": 0.3,
+     "totalShots": 1.771,
+     "shotsOnTarget": 0.72,
+     "totalGoals": 0.188,
+     "goalAssists": 0.356
     }
    ],
    "provocan_faltas": [
     {
-     "jugador": "Álvaro Morata",
-     "pos": "CF-R",
-     "grupo": "DEL",
+     "jugador": "Andrés Campos",
+     "pos": "CM-R",
+     "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 784,
-     "foulsCommitted": 2.39,
-     "foulsSuffered": 2.342,
-     "yellowCards": 0.41,
-     "totalShots": 2.07,
-     "shotsOnTarget": 0.911,
-     "totalGoals": 0.367,
-     "goalAssists": 0.113
+     "minutos_ponderados": 131,
+     "foulsCommitted": 1.982,
+     "foulsSuffered": 2.281,
+     "yellowCards": 0.494,
+     "totalShots": 1.436,
+     "shotsOnTarget": 0.295,
+     "totalGoals": 0.081,
+     "goalAssists": 0.071
     },
     {
      "jugador": "Dani Rodríguez",
@@ -995,18 +995,18 @@
    ],
    "candidatos_tarjeta": [
     {
-     "jugador": "Álvaro Morata",
-     "pos": "CF-R",
-     "grupo": "DEL",
+     "jugador": "Andrés Campos",
+     "pos": "CM-R",
+     "grupo": "MED",
      "banda": "C",
-     "minutos_ponderados": 784,
-     "foulsCommitted": 2.39,
-     "foulsSuffered": 2.342,
-     "yellowCards": 0.41,
-     "totalShots": 2.07,
-     "shotsOnTarget": 0.911,
-     "totalGoals": 0.367,
-     "goalAssists": 0.113
+     "minutos_ponderados": 131,
+     "foulsCommitted": 1.982,
+     "foulsSuffered": 2.281,
+     "yellowCards": 0.494,
+     "totalShots": 1.436,
+     "shotsOnTarget": 0.295,
+     "totalGoals": 0.081,
+     "goalAssists": 0.071
     },
     {
      "jugador": "Ruben Pulido Peñas",
@@ -1028,7 +1028,7 @@
      "grupo": "MED",
      "banda": "R",
      "minutos_ponderados": 1149,
-     "foulsCommitted": 1.541,
+     "foulsCommitted": 1.542,
      "foulsSuffered": 1.391,
      "yellowCards": 0.318,
      "totalShots": 1.831,
@@ -1040,24 +1040,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.8 · ≥1: 84% · ≥2: 54% · ≥3: 27% · ≥4: 11% · ≥5: 4% · ≥6: 1%",
-  "- goles_visitante: media 0.9 · ≥1: 59% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
-  "- goles_total: media 2.7 · ≥1: 93% · ≥2: 75% · ≥3: 50% · ≥4: 28% · ≥5: 14% · ≥6: 6%",
-  "- goles_1a_parte: media 1.2 · ≥1: 69% · ≥2: 33% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 15.5 · ≥11: 86% · ≥13: 73% · ≥15: 56% · ≥17: 39% · ≥19: 25% · ≥21: 14%",
-  "- tiros_visitante: media 11.9 · ≥9: 79% · ≥10: 70% · ≥11: 61% · ≥12: 51% · ≥13: 41% · ≥14: 32%",
-  "- tiros_puerta_local: media 5.5 · ≥3: 91% · ≥4: 80% · ≥5: 65% · ≥6: 47% · ≥7: 32% · ≥8: 19%",
-  "- tiros_puerta_visitante: media 3.8 · ≥1: 98% · ≥2: 89% · ≥3: 73% · ≥4: 52% · ≥5: 33% · ≥6: 18%",
-  "- corners_local: media 5.6 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 48% · ≥7: 34% · ≥8: 22%",
-  "- corners_visitante: media 3.9 · ≥1: 97% · ≥2: 89% · ≥3: 73% · ≥4: 54% · ≥5: 36% · ≥6: 22%",
-  "- corners_total: media 9.6 · ≥7: 82% · ≥8: 72% · ≥9: 60% · ≥10: 48% · ≥11: 37% · ≥12: 27%",
-  "- tarjetas_local: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
-  "- tarjetas_visitante: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 62% · ≥4: 39% · ≥5: 22% · ≥6: 10%",
+  "- goles_local: media 1.7 · ≥1: 82% · ≥2: 52% · ≥3: 25% · ≥4: 10% · ≥5: 3% · ≥6: 1%",
+  "- goles_visitante: media 0.9 · ≥1: 58% · ≥2: 22% · ≥3: 6% · ≥4: 1% · ≥5: 0% · ≥6: 0%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 74% · ≥3: 49% · ≥4: 27% · ≥5: 13% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 68% · ≥2: 31% · ≥3: 11% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 15.6 · ≥11: 87% · ≥13: 73% · ≥15: 57% · ≥17: 40% · ≥19: 25% · ≥21: 14%",
+  "- tiros_visitante: media 11.0 · ≥9: 73% · ≥10: 63% · ≥11: 53% · ≥12: 42% · ≥13: 33% · ≥14: 25%",
+  "- tiros_puerta_local: media 5.4 · ≥3: 90% · ≥4: 78% · ≥5: 62% · ≥6: 45% · ≥7: 29% · ≥8: 17%",
+  "- tiros_puerta_visitante: media 3.7 · ≥1: 98% · ≥2: 89% · ≥3: 72% · ≥4: 51% · ≥5: 32% · ≥6: 18%",
+  "- corners_local: media 5.7 · ≥3: 90% · ≥4: 79% · ≥5: 64% · ≥6: 49% · ≥7: 34% · ≥8: 23%",
+  "- corners_visitante: media 3.8 · ≥1: 97% · ≥2: 87% · ≥3: 71% · ≥4: 52% · ≥5: 34% · ≥6: 20%",
+  "- corners_total: media 9.5 · ≥7: 81% · ≥8: 71% · ≥9: 59% · ≥10: 47% · ≥11: 36% · ≥12: 26%",
+  "- tarjetas_local: media 2.6 · ≥1: 92% · ≥2: 73% · ≥3: 47% · ≥4: 26% · ≥5: 12% · ≥6: 5%",
+  "- tarjetas_visitante: media 3.3 · ≥1: 96% · ≥2: 84% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
   "- tarjetas_total: media 5.8 · ≥3: 93% · ≥4: 83% · ≥5: 69% · ≥6: 52% · ≥7: 36% · ≥8: 23%",
-  "- faltas_total: media 28.4 · ≥24: 82% · ≥26: 70% · ≥28: 56% · ≥30: 41% · ≥32: 28% · ≥34: 17%",
-  "- posesion_local: media 48.9 · ≥38: 93% · ≥43: 80% · ≥48: 57% · ≥53: 32% · ≥58: 13% · ≥63: 4%",
-  "- ambos_marcan: 52%",
-  "- resultado: 1 59% · X 23% · 2 18%"
+  "- faltas_total: media 28.3 · ≥24: 82% · ≥26: 70% · ≥28: 55% · ≥30: 40% · ≥32: 27% · ≥34: 17%",
+  "- posesion_local: media 49.6 · ≥39: 93% · ≥44: 79% · ≥49: 56% · ≥54: 30% · ≥59: 12% · ≥64: 3%",
+  "- ambos_marcan: 51%",
+  "- resultado: 1 58% · X 24% · 2 19%"
  ],
  "sanciones": {
   "Sporting Gijón": {
@@ -1094,6 +1094,12 @@
      "motivo": "ciclo de amarillas (5.ª)",
      "titularidades": 1.0,
      "pos": "CM-L"
+    },
+    {
+     "jugador": "Álvaro Morata",
+     "motivo": "ciclo de amarillas (5.ª)",
+     "titularidades": 0.8,
+     "pos": "CF-L"
     }
    ],
    "apercibidos": [
@@ -1104,11 +1110,6 @@
     },
     {
      "jugador": "Álex Millán",
-     "amarillas": 4,
-     "titularidades": 0.8
-    },
-    {
-     "jugador": "Álvaro Morata",
      "amarillas": 4,
      "titularidades": 0.8
     }
@@ -1126,39 +1127,47 @@
  "noticias": {
   "Sporting Gijón": [
    {
-    "fecha": "2026-12-07",
-    "titular": "Larcamón recupera a dos delanteros: Casas y Ferrari se entrenan con el grupo",
-    "señales": [
-     "regreso"
-    ]
-   },
-   {
-    "fecha": "2026-12-13",
-    "titular": "Eibar y Sporting firman unas tablas con sabor a derrota",
+    "fecha": "2026-12-16",
+    "titular": "El Sporting no se reserva en la Copa del Rey ante el Cádiz",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "González Fuertes y la expulsión de Ferrari: \"Es un criterio de la UEFA, estuvimos en contra\"",
+    "fecha": "2026-12-16",
+    "titular": "Ilusiones y reencuentros coperos en el Sporting",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Resumen del SD Eibar vs. Real Sporting, jornada 18 de LaLiga Hypermotion",
+    "fecha": "2026-12-15",
+    "titular": "Un '9' del Sporting de Gijón sobre las tablas: Antonio Casas se sale del guion",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "Más expulsiones que ocasiones entre Eibar y Sporting",
+    "fecha": "2026-12-15",
+    "titular": "Larcamón, sobre su futuro en el Sporting: «Dios proveerá, pero confío en que este recorrido va a terminar muy bien»",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Sergio Álvarez no hará de anfitrión ante el Sporting",
+    "fecha": "2026-12-15",
+    "titular": "José Riestra, presidente ejecutivo del Sporting: «La confianza es plena en Larcamón»",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-15",
+    "titular": "El derbi en el que todos ganan: el Real Oviedo y el Sporting de Gijón se unen en una campaña de donación de sangre",
     "señales": []
    }
   ],
   "Leganés": [
+   {
+    "fecha": "2026-12-15",
+    "titular": "El Leganés no se despega de su sombra",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-14",
+    "titular": "El Leganés pierde a Morata hasta 2027",
+    "señales": []
+   },
    {
     "fecha": "2026-12-13",
     "titular": "La polémica marca el final del Leganés - Ceuta",
@@ -1178,23 +1187,13 @@
     "fecha": "2026-12-10",
     "titular": "El Leganés calca sus números de la pasada temporada",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Leganés quiere llenar Butarque por Ceuta",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 12,0 (bajo)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Leganés\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~49 %; tiros esperados Sporting Gijón 16,4 · Leganés 10,7.\n- Marca primero el Sporting (65 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Leganés (29 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 61 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 35 % | tiros_local: media 16,4 · ≥14: 66 % · ≥16: 52 % · ≥18: 39 %\n- Leganés: corners_visitante: media 4,0 · ≥1: 96 % · ≥2: 86 % · ≥3: 71 % | tiros_visitante: media 10,7 · ≥8: 76 % · ≥10: 58 % · ≥12: 39 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Sporting Gijón\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 83 % (medio); tiros por partido 13,0 (medio)\n- **Defensa organizada**: tiros que concede 12,0 (bajo)\n- **Balón parado**: córners a favor 4,8 (medio)\n### Leganés\n- **Ataque organizado**: posesión 52 % (alto); precisión de pase 82 % (medio); tiros por partido 11,1 (bajo)\n- **Defensa organizada**: tiros que concede 16,3 (muy alto)\n- **Balón parado**: córners a favor 4,2 (bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Sporting Gijón ni de Leganés (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Sporting Gijón ~49 %; tiros esperados Sporting Gijón 16,4 · Leganés 10,4.\n- Marca primero el Sporting (64 %): Lo normal es que lo cierre: el Sporting gana 8 de cada 10 veces que se adelanta.\n- Marca primero el Leganés (30 %): Ni con el gol a favor sería favorito: el Sporting empata o remonta en el 60 % de los casos. Por delante, el Leganés suele echarse atrás y genera un 33 % menos de peligro. El Sporting aprieta cuando pierde y genera un 19 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 25 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Sporting Gijón: corners_local: media 5,7 · ≥3: 87 % · ≥5: 62 % · ≥7: 36 % | tiros_local: media 16,4 · ≥14: 67 % · ≥16: 53 % · ≥18: 39 %\n- Leganés: corners_visitante: media 3,9 · ≥1: 96 % · ≥2: 86 % · ≥3: 69 % | tiros_visitante: media 10,4 · ≥8: 74 % · ≥10: 55 % · ≥12: 36 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1208,6 +1207,16 @@
      "fuente": "https://www.marca.com/futbol/sporting/2026/12/09/nicolas-larcamon-activa-primeros-refuerzos.html",
      "motivo": "Lesionado; probablemente fuera lo que queda de año",
      "hasta": "2026-12-31"
+    },
+    {
+     "equipo": "Sporting Gijón",
+     "jugador": "Andrés Ferrari",
+     "pos": "MED",
+     "importancia": "rotacion",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por roja directa",
+     "hasta": "2026-12-20"
     }
    ],
    "Leganés": [
@@ -1220,12 +1229,46 @@
      "fuente": "https://www.cdleganes.com/rp-luis-carrion-previa-leganes-ceuta-j18",
      "motivo": "Lesión en el cuádriceps",
      "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Leganés",
+     "jugador": "Miguel Atienza",
+     "pos": "MED",
+     "importancia": "titular",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
+    },
+    {
+     "equipo": "Leganés",
+     "jugador": "Álvaro Morata",
+     "pos": "DEL",
+     "importancia": "titular",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-20"
     }
    ]
   },
   "prensa": {
-   "Sporting Gijón": [],
-   "Leganés": []
+   "Sporting Gijón": [
+    {
+     "fecha": "2026-12-16T19:11",
+     "medio": "AS",
+     "titular": "Larcamón dirigió en Cádiz el último entrenamiento previo al duelo copero",
+     "enlace": "https://as.com/futbol/larcamon-dirigio-en-cadiz-el-ultimo-entrenamiento-previo-al-duelo-copero-f202612-n/"
+    }
+   ],
+   "Leganés": [
+    {
+     "fecha": "2026-12-16T18:46",
+     "medio": "AS",
+     "titular": "Sancris super-star",
+     "enlace": "https://as.com/futbol/sancris-super-star-f202612-n/"
+    }
+   ]
   }
  }
 }

@@ -16,29 +16,29 @@
  },
  "modelo": {
   "1X2": [
-   0.2380763332038212,
-   0.2556484627292601,
-   0.5062752040669187
+   0.2406114563666324,
+   0.2502531488843709,
+   0.5091353947489965
   ],
-  "mas_2_5": 0.47454516312829115,
-  "ambos_marcan": 0.5211855603541187,
+  "mas_2_5": 0.49833880476226194,
+  "ambos_marcan": 0.5398885066480322,
   "corners_esperados": [
-   5.0275728719030734,
-   4.3792326065763785
+   5.172976921857822,
+   4.514980555720381
   ],
   "tarjetas_esperadas": [
-   3.2405598171744643,
-   2.8066619600529727
+   3.233297064592798,
+   2.81171205283053
   ],
-  "faltas_esperadas_total": 29.87166303220256,
+  "faltas_esperadas_total": 30.733418600408047,
   "tiros_esperados": [
-   13.548040729539634,
-   12.399605759253202
+   13.776236097237629,
+   12.477949391655107
   ],
   "solo_modelo_1X2_sin_cuotas": [
-   0.2592428194768236,
-   0.28188299021234625,
-   0.4588741903108302
+   0.25845429696616723,
+   0.284016316022972,
+   0.45752938701086077
   ]
  },
  "mercado": {
@@ -94,19 +94,19 @@
   ],
   "tiros_puerta_10": [
    4.3,
-   5.0
+   5.1
   ],
   "xg_5": [
-   1.175,
-   1.6525000000000003
+   1.124,
+   1.6160000000000003
   ],
   "xg_contra_5": [
-   2.1624999999999996,
-   1.135
+   1.9979999999999998,
+   1.076
   ],
   "eficacia_10": [
    0.20930232558139536,
-   0.16
+   0.1568627450980392
   ]
  },
  "motivacion": {
@@ -141,9 +141,9 @@
  },
  "viaje_visitante_km": 847.0880961136023,
  "clima": {
-  "temperatura": 18.1,
-  "lluvia_mm": 0.0,
-  "viento_kmh": 29.2
+  "temperatura": 16.9,
+  "lluvia_mm": 0.2,
+  "viento_kmh": 29.3
  },
  "estilo": {
   "Ceuta": {
@@ -208,18 +208,18 @@
   }
  },
  "estilo_media_liga": {
-  "possessionPct": 49.059,
-  "totalPasses": 300.409,
+  "possessionPct": 49.012,
+  "totalPasses": 300.187,
   "pass_acc": 0.801,
   "totalCrosses": null,
   "long_share": null,
-  "totalTackles": 11.53,
-  "totalClearance": 15.796,
+  "totalTackles": 11.51,
+  "totalClearance": 15.842,
   "interceptions": null,
-  "foulsCommitted": 13.516,
-  "wonCorners": 4.738,
-  "totalShots": 12.434,
-  "offsides": 1.403
+  "foulsCommitted": 13.534,
+  "wonCorners": 4.765,
+  "totalShots": 12.435,
+  "offsides": 1.401
  },
  "estilo_sin_dato": [
   "interceptions",
@@ -378,7 +378,7 @@
     "foulsCommitted": 0.914,
     "foulsSuffered": 1.332,
     "yellowCards": 0.159,
-    "totalShots": 1.782,
+    "totalShots": 1.783,
     "shotsOnTarget": 0.669,
     "totalGoals": 0.16,
     "goalAssists": 0.06
@@ -504,7 +504,7 @@
     "banda": "C",
     "minutos_ponderados": 633,
     "foulsCommitted": 0.608,
-    "foulsSuffered": 0.963,
+    "foulsSuffered": 0.964,
     "yellowCards": 0.097,
     "totalShots": 0.62,
     "shotsOnTarget": 0.21,
@@ -609,7 +609,7 @@
      "goalAssists": 0.073
     }
    ],
-   "intensidad_faltas": 10.139,
+   "intensidad_faltas": 10.14,
    "riesgo_tarjeta": 1.906
   },
   {
@@ -653,7 +653,7 @@
      "foulsCommitted": 0.914,
      "foulsSuffered": 1.332,
      "yellowCards": 0.159,
-     "totalShots": 1.782,
+     "totalShots": 1.783,
      "shotsOnTarget": 0.669,
      "totalGoals": 0.16,
      "goalAssists": 0.06
@@ -851,7 +851,7 @@
      "foulsCommitted": 0.914,
      "foulsSuffered": 1.332,
      "yellowCards": 0.159,
-     "totalShots": 1.782,
+     "totalShots": 1.783,
      "shotsOnTarget": 0.669,
      "totalGoals": 0.16,
      "goalAssists": 0.06
@@ -1054,24 +1054,24 @@
   }
  },
  "prob_modelo": [
-  "- goles_local: media 1.0 · ≥1: 62% · ≥2: 25% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
-  "- goles_visitante: media 1.5 · ≥1: 79% · ≥2: 46% · ≥3: 20% · ≥4: 7% · ≥5: 2% · ≥6: 1%",
-  "- goles_total: media 2.5 · ≥1: 92% · ≥2: 72% · ≥3: 46% · ≥4: 25% · ≥5: 11% · ≥6: 4%",
-  "- goles_1a_parte: media 1.1 · ≥1: 66% · ≥2: 29% · ≥3: 10% · ≥4: 2% · ≥5: 1% · ≥6: 0%",
-  "- tiros_local: media 13.5 · ≥9: 89% · ≥11: 75% · ≥13: 57% · ≥15: 39% · ≥17: 23% · ≥19: 12%",
-  "- tiros_visitante: media 12.4 · ≥8: 89% · ≥10: 74% · ≥12: 56% · ≥14: 37% · ≥16: 22% · ≥18: 12%",
+  "- goles_local: media 1.0 · ≥1: 64% · ≥2: 27% · ≥3: 8% · ≥4: 2% · ≥5: 0% · ≥6: 0%",
+  "- goles_visitante: media 1.6 · ≥1: 80% · ≥2: 47% · ≥3: 22% · ≥4: 8% · ≥5: 2% · ≥6: 1%",
+  "- goles_total: media 2.6 · ≥1: 93% · ≥2: 73% · ≥3: 48% · ≥4: 27% · ≥5: 12% · ≥6: 5%",
+  "- goles_1a_parte: media 1.1 · ≥1: 67% · ≥2: 31% · ≥3: 10% · ≥4: 3% · ≥5: 1% · ≥6: 0%",
+  "- tiros_local: media 13.8 · ≥9: 90% · ≥11: 77% · ≥13: 59% · ≥15: 41% · ≥17: 25% · ≥19: 14%",
+  "- tiros_visitante: media 12.5 · ≥8: 89% · ≥10: 75% · ≥12: 57% · ≥14: 38% · ≥16: 22% · ≥18: 12%",
   "- tiros_puerta_local: media 4.1 · ≥2: 91% · ≥3: 77% · ≥4: 58% · ≥5: 39% · ≥6: 23% · ≥7: 12%",
-  "- tiros_puerta_visitante: media 4.6 · ≥2: 94% · ≥3: 83% · ≥4: 67% · ≥5: 48% · ≥6: 31% · ≥7: 18%",
-  "- corners_local: media 5.0 · ≥3: 86% · ≥4: 72% · ≥5: 55% · ≥6: 39% · ≥7: 25% · ≥8: 15%",
-  "- corners_visitante: media 4.4 · ≥2: 92% · ≥3: 79% · ≥4: 62% · ≥5: 44% · ≥6: 28% · ≥7: 17%",
-  "- corners_total: media 9.4 · ≥7: 81% · ≥8: 70% · ≥9: 58% · ≥10: 46% · ≥11: 35% · ≥12: 25%",
-  "- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 41% · ≥5: 23% · ≥6: 11%",
+  "- tiros_puerta_visitante: media 4.2 · ≥2: 92% · ≥3: 79% · ≥4: 60% · ≥5: 41% · ≥6: 25% · ≥7: 13%",
+  "- corners_local: media 5.2 · ≥3: 87% · ≥4: 73% · ≥5: 57% · ≥6: 41% · ≥7: 27% · ≥8: 17%",
+  "- corners_visitante: media 4.5 · ≥2: 92% · ≥3: 80% · ≥4: 64% · ≥5: 46% · ≥6: 31% · ≥7: 19%",
+  "- corners_total: media 9.7 · ≥7: 83% · ≥8: 73% · ≥9: 61% · ≥10: 49% · ≥11: 38% · ≥12: 28%",
+  "- tarjetas_local: media 3.2 · ≥1: 96% · ≥2: 83% · ≥3: 63% · ≥4: 40% · ≥5: 23% · ≥6: 11%",
   "- tarjetas_visitante: media 2.8 · ≥1: 94% · ≥2: 77% · ≥3: 53% · ≥4: 31% · ≥5: 15% · ≥6: 7%",
   "- tarjetas_total: media 6.0 · ≥4: 85% · ≥5: 72% · ≥6: 56% · ≥7: 40% · ≥8: 26% · ≥9: 16%",
-  "- faltas_total: media 29.9 · ≥25: 84% · ≥27: 73% · ≥29: 59% · ≥31: 44% · ≥33: 31% · ≥35: 20%",
-  "- posesion_local: media 47.0 · ≥36: 93% · ≥41: 80% · ≥46: 58% · ≥51: 32% · ≥56: 13% · ≥61: 4%",
-  "- ambos_marcan: 52%",
-  "- resultado: 1 24% · X 26% · 2 51%"
+  "- faltas_total: media 30.7 · ≥26: 83% · ≥28: 71% · ≥30: 58% · ≥32: 43% · ≥34: 30% · ≥36: 19%",
+  "- posesion_local: media 47.4 · ≥37: 92% · ≥42: 78% · ≥47: 55% · ≥52: 29% · ≥57: 12% · ≥62: 3%",
+  "- ambos_marcan: 54%",
+  "- resultado: 1 24% · X 25% · 2 51%"
  ],
  "sanciones": {
   "Ceuta": {
@@ -1128,37 +1128,47 @@
  "noticias": {
   "Ceuta": [
    {
-    "fecha": "2026-12-13",
-    "titular": "El Ceuta, rebelde en el precipicio",
+    "fecha": "2026-12-17",
+    "titular": "Firmado el Acuerdo de Gestión de 2027 para la sanidad de Ceuta",
     "señales": []
    },
    {
-    "fecha": "2026-12-13",
-    "titular": "La polémica marca el final del Leganés - Ceuta",
+    "fecha": "2026-12-17",
+    "titular": "La Guardia Civil admite a la jueza Tardón que la llegada de inmigrantes a Ceuta se había disparado ya cinco días antes de la invasión",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Aprobados y suspensos del Ceuta: un punto para seguir creyendo en la utopía",
+    "fecha": "2026-12-16",
+    "titular": "La paradoja económica de Ceuta: ¿Puede su economía sostener a toda su población?",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "El Ceuta pesca un punto postrero ante un frágil Leganés",
+    "fecha": "2026-12-16",
+    "titular": "Inauguración de la exposición Mediterráneos en el Museo de Ceuta",
     "señales": []
    },
    {
-    "fecha": "2026-12-12",
-    "titular": "Butarque resucita al Ceuta",
+    "fecha": "2026-12-16",
+    "titular": "Exigencias para cruzar la frontera entre Ceuta y Marruecos: de los 1.000 euros al seguro médico",
     "señales": []
    },
    {
-    "fecha": "2026-12-09",
-    "titular": "El Leganés cederá 3€ de cada entrada ante el Ceuta para apoyar a la Ciudad Autónoma",
+    "fecha": "2026-12-15",
+    "titular": "El tejido empresarial de Ceuta recibe un doble reconocimiento nacional en Pamplona y Madrid",
     "señales": []
    }
   ],
   "Eibar": [
+   {
+    "fecha": "2026-12-16",
+    "titular": "El Eibar renueva a Aranbarri en su peor momento",
+    "señales": []
+   },
+   {
+    "fecha": "2026-12-16",
+    "titular": "Gorostiza y Mendilibar, el liderazgo que ató el Eibar a la élite",
+    "señales": []
+   },
    {
     "fecha": "2026-12-13",
     "titular": "Eibar y Sporting firman unas tablas con sabor a derrota",
@@ -1178,23 +1188,13 @@
     "fecha": "2026-12-13",
     "titular": "Más expulsiones que ocasiones entre Eibar y Sporting",
     "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "2-0: El Castellón se impone con autoridad al Eibar y recupera el liderato",
-    "señales": []
-   },
-   {
-    "fecha": "2026-12-09",
-    "titular": "El Castellón se impone con autoridad al Eibar y recupera el liderato",
-    "señales": []
    }
   ]
  },
  "lecciones_cuaderno": [
   "2026-12-06 · Celta B - Mallorca: [interno] Al re-sellar una previa, la confianza de cada tesis se vuelve a sacar del número nuevo del modelo; no se hereda la del sellado anterior. La tesis de posesión se quedó en 0,72 cuando el modelo ya daba 0,62."
  ],
- "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 81 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 15,1 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~50 %; tiros esperados Ceuta 15,6 · Eibar 12,1.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (53 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde y genera un 24 % más de peligro.\n- Marca primero el Eibar (58 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 27 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (7 %): El primer gol puede tardar. En un 27 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,6 · ≥3: 86 % · ≥5: 60 % · ≥7: 34 % | tiros_local: media 15,6 · ≥13: 69 % · ≥15: 54 % · ≥17: 40 %\n- Eibar: corners_visitante: media 4,0 · ≥2: 87 % · ≥4: 54 % · ≥6: 24 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %",
+ "lectura": "## Lectura por momentos del juego (motor, últimos partidos de cada equipo, percentil frente a la liga)\n### Ceuta\n- **Ataque organizado**: posesión 51 % (medio); precisión de pase 81 % (bajo); tiros por partido 14,1 (alto)\n- **Defensa organizada**: tiros que concede 13,0 (medio)\n- **Balón parado**: córners a favor 6,3 (muy alto)\n### Eibar\n- **Ataque organizado**: posesión 49 % (medio); precisión de pase 82 % (medio); tiros por partido 13,3 (medio)\n- **Defensa organizada**: tiros que concede 15,1 (muy alto)\n- **Balón parado**: córners a favor 3,6 (muy bajo)\n- _Sin narración jugada a jugada en los últimos partidos de Ceuta ni de Eibar (ESPN no la da en Segunda desde 2024-25), y sin centros ni balones largos en la estadística: no hay xG, tiros según el marcador, remates de cabeza, contras ni tiros a balón parado. La lectura se apoya en posesión, pases, tiros y córners; no escribas tesis sobre lo que falta._\n### Dónde se decide (cruces)\n- Sin cruces claros: los que salen de la narración (cabeza, contra, balón parado, bandas, presión) no se pueden calcular sin ella, y en córners ninguno de los dos se sale de lo habitual.\n### Guion\n- Arranque: posesión esperada de Ceuta ~50 %; tiros esperados Ceuta 15,7 · Eibar 12,1.\n- Marca primero el Ceuta (35 %): Ni así está hecho: el Eibar empata o remonta casi la mitad de las veces (54 %). Por delante, el Ceuta suele echarse atrás y genera un 21 % menos de peligro. El Eibar aprieta cuando pierde y genera un 24 % más de peligro.\n- Marca primero el Eibar (59 %): Tendría mucho ganado (el Eibar gana 7 de cada 10 veces), pero el Ceuta empata o remonta en el 27 % de los casos. Por delante, el Eibar suele echarse atrás y genera un 21 % menos de peligro. El Ceuta aprieta cuando pierde y genera un 21 % más de peligro.\n- Sin goles (6 %): El primer gol puede tardar. En un 26 % de los casos no llega hasta la segunda parte.\n### Números esperados por canal (punto de partida de las tesis de lectura; stat = <nombre>_local / _visitante)\n- Ceuta: corners_local: media 5,7 · ≥3: 87 % · ≥5: 61 % · ≥7: 35 % | tiros_local: media 15,7 · ≥13: 69 % · ≥15: 55 % · ≥17: 41 %\n- Eibar: corners_visitante: media 4,1 · ≥2: 88 % · ≥4: 56 % · ≥6: 26 % | tiros_visitante: media 12,1 · ≥10: 69 % · ≥12: 51 % · ≥14: 35 %",
  "convocatoria": {
   "oficial": {},
   "registradas": {
@@ -1218,13 +1218,48 @@
      "fuente": "https://elfarodeceuta.es/deportes/carlos-hernandez-baja-delicada-partido-eibar/",
      "motivo": "Sancionado por acumulación de amarillas",
      "hasta": "2026-12-19"
+    },
+    {
+     "equipo": "Ceuta",
+     "jugador": "Kuki Zalazar",
+     "pos": "MED",
+     "importancia": "clave",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por acumulación de amarillas",
+     "hasta": "2026-12-19"
     }
    ],
-   "Eibar": []
+   "Eibar": [
+    {
+     "equipo": "Eibar",
+     "jugador": "Anaitz Arbilla",
+     "pos": "DEF",
+     "importancia": "clave",
+     "desde": "2026-12-16",
+     "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+     "motivo": "Sancionado por roja directa",
+     "hasta": "2026-12-19"
+    }
+   ]
   },
   "prensa": {
-   "Ceuta": [],
-   "Eibar": []
+   "Ceuta": [
+    {
+     "fecha": "2026-12-15T11:22",
+     "medio": "AS",
+     "titular": "Kuki y Carlos se despiden del 2026",
+     "enlace": "https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/"
+    }
+   ],
+   "Eibar": [
+    {
+     "fecha": "2026-12-15T11:22",
+     "medio": "AS",
+     "titular": "Kuki y Carlos se despiden del 2026",
+     "enlace": "https://as.com/futbol/segunda/kuki-y-carlos-se-despiden-del-2026-f202612-n/"
+    }
+   ]
   }
  }
 }
