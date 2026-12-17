@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-16T22:34:11.919893+01:00",
+ "hecho": "2026-12-17T10:18:15.346143+01:00",
  "resultados": [
   {
    "nivel": "ok",
@@ -22,9 +22,19 @@
    "texto": "Probabilidades coherentes en 11 partidos (última predicción)."
   },
   {
+   "nivel": "aviso",
+   "donde": "Liga F",
+   "texto": "Datos de hace 12 h (límite 12 h)."
+  },
+  {
+   "nivel": "aviso",
+   "donde": "Lista de la quiniela",
+   "texto": "Datos de hace 12 h (límite 12 h)."
+  },
+  {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Las 48 bajas registradas tienen su fuente."
+   "texto": "Las 51 bajas registradas tienen su fuente."
   },
   {
    "nivel": "ok",
@@ -34,12 +44,12 @@
   {
    "nivel": "ok",
    "donde": "Primera",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 15: 17 ajustes aplicados y 6 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 16: 20 ajustes aplicados y 7 casos por mirar a mano."
   },
   {
    "nivel": "ok",
    "donde": "Segunda",
-   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 17: 22 ajustes aplicados y 25 casos por mirar a mano."
+   "texto": "Tarjetas contrastadas con las actas de la RFEF hasta la jornada 18: 26 ajustes aplicados y 29 casos por mirar a mano."
   },
   {
    "nivel": "ok",
