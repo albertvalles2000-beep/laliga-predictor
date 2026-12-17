@@ -86,6 +86,11 @@ PANEL_URL = PANEL_URLS.get(LIGA, "")
 # (ahora) o dos, el público y el interno (cuando haya web).
 TITULAR = os.environ.get("LAB_TITULAR", "")
 CONTACTO = os.environ.get("LAB_CONTACTO", "")
+# 17/12/2026: el aviso legal completo (futbol/legal.py) pide también NIF, domicilio y, si es sociedad, el registro;
+# mientras estén vacíos, la página dice «Pendiente de completar».
+NIF = os.environ.get("LAB_NIF", "")
+DOMICILIO = os.environ.get("LAB_DOMICILIO", "")
+REGISTRO = os.environ.get("LAB_REGISTRO", "")
 
 # Wikimedia (Wikidata, Wikipedia y Commons) pide que cada programa se presente con un contacto; sin él frena las
 # consultas desde direcciones compartidas. El usuario dio este correo para eso el 14/12/2026; solo va en estas consultas.

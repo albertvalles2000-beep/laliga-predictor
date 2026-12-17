@@ -274,6 +274,40 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
     out = [head]
     # › cómo va en cada competición: liga, copa y europa
     out.append(comp_html(team, m, st))
+    # › sus partidos (17/12/2026, pedido del usuario: justo antes de «El equipo en 30 segundos»): la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
+    # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
+    m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
+    cas, pts_, jug_, nx_ = "", 0, 0, False
+    _pmd = pd.to_numeric(m_[~m_.played.astype(bool)].matchday, errors="coerce").min()   # primera jornada que le queda
+    for r in m_.itertuples():
+        home = r.home == team
+        riv = r.away if home else r.home
+        md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
+        donde = "en casa" if home else "fuera"
+        if r.played:
+            gf_, ga_ = (r.fthg, r.ftag) if home else (r.ftag, r.fthg)
+            k = "G" if gf_ > ga_ else ("E" if gf_ == ga_ else "P")
+            pts_ += {"G": 3, "E": 1, "P": 0}[k]; jug_ += 1
+            hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
+            pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
+            cls, txt = f"tz r{k}", f"{int(gf_)}-{int(ga_)}"
+            tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra ' + N.el(riv) if home else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})"
+            if _pmd == _pmd and r.matchday == r.matchday and r.matchday > _pmd:   # jugado antes de su turno (14/12/2026)
+                cls += " adl"; tit += " · partido adelantado"
+        else:
+            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
+            cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
+            tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
+            nx_ = True
+        cas += (f"<a class='{cls}' href='{hr}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{crests.img(riv, 26)}"
+                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em>{'<span class=tz-adl>Adelantado</span>' if ' adl' in cls else ''}</a>")
+    if cas:
+        quedan = len(m_) - jug_
+        cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
+               f"<span><b>{quedan}</b> por jugar</span><span class='tz-ley'><i class='rG'></i>Victoria <i class='rE'></i>Empate "
+               f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
+        out.append(R._cap("", "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
+                          "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>"))
     # › el equipo en 30 segundos
     fr = _resumen(team, st, P, tab, form5)
     kp = ""
@@ -360,40 +394,6 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
                           f"<p class='note'>Por minutos jugados en Liga esta temporada.</p>")); n += 1
     for tit, body in FX.equipo_tras_plantilla(team, ps):
         out.append(R._cap(n, tit, body)); n += 1
-    # 3 · sus partidos: la tira de la temporada (opción A de los bocetos del 9/12/2026): una casilla por jornada con el
-    # color del resultado, el escudo del rival y el marcador o la fecha; el próximo partido, marcado en ámbar
-    m_ = m.assign(_j=m.matchday.fillna(99)).sort_values(["_j", "date"])
-    cas, pts_, jug_, nx_ = "", 0, 0, False
-    _pmd = pd.to_numeric(m_[~m_.played.astype(bool)].matchday, errors="coerce").min()   # primera jornada que le queda
-    for r in m_.itertuples():
-        home = r.home == team
-        riv = r.away if home else r.home
-        md = f"J{int(r.matchday)}" if r.matchday == r.matchday else ""
-        donde = "en casa" if home else "fuera"
-        if r.played:
-            gf_, ga_ = (r.fthg, r.ftag) if home else (r.ftag, r.fthg)
-            k = "G" if gf_ > ga_ else ("E" if gf_ == ga_ else "P")
-            pts_ += {"G": 3, "E": 1, "P": 0}[k]; jug_ += 1
-            hr = f"#{R.slug(r.match_id)}-final" if R.slug(r.match_id) + "-final" in fichas else f"#a/{urllib.parse.quote(r.match_id)}"
-            pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
-            cls, txt = f"tz r{k}", f"{int(gf_)}-{int(ga_)}"
-            tit = f"{md} · {pal} {int(gf_)}-{int(ga_)} {'contra ' + N.el(riv) if home else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})"
-            if _pmd == _pmd and r.matchday == r.matchday and r.matchday > _pmd:   # jugado antes de su turno (14/12/2026)
-                cls += " adl"; tit += " · partido adelantado"
-        else:
-            hr = f"#{R.slug(r.match_id)}" if R.slug(r.match_id) in fichas else f"#{tslug(riv)}"   # su previa o, si aún no la hay, el rival
-            cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{pd.Timestamp(r.date):%d/%m}"
-            tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{riv}, {donde} ({pd.Timestamp(r.date):%d/%m})"
-            nx_ = True
-        cas += (f"<a class='{cls}' href='{hr}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{crests.img(riv, 26)}"
-                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em>{'<span class=tz-adl>Adelantado</span>' if ' adl' in cls else ''}</a>")
-    if cas:
-        quedan = len(m_) - jug_
-        cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
-               f"<span><b>{quedan}</b> por jugar</span><span class='tz-ley'><i class='rG'></i>Victoria <i class='rE'></i>Empate "
-               f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
-        out.append(R._cap(n, "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m_) + 1) // 2}'>{cas}</div>"
-                          "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>")); n += 1
     # 4 · en casa y fuera
     def split(side):
         x = pl[(pl.home == team)] if side == "home" else pl[(pl.away == team)]

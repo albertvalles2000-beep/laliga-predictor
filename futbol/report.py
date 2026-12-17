@@ -5549,35 +5549,8 @@ def lu_cambios(home: str, away: str, inc: dict | None) -> str:
     return f"<div class='lu-cb'><h4 class='lu-cb-t'>Los cambios</h4><div class='lu-cb-c'>{''.join(col)}</div></div>"
 
 
-LEGAL_REVISION = "30/11/2026"
 MARCAS = ("Escudos de los clubes y logotipos de las competiciones: imágenes de ESPN; son marcas de sus titulares y aquí solo sirven "
           "para identificarlos. Proyecto independiente, sin relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado ni los clubes.")
-
-
-def legal_html(anexo: str = "") -> str:
-    """Aviso legal y privacidad (el mismo en todas las páginas, desplegable al pie). `anexo`: créditos de la página."""
-    tit = f" de {e(config.TITULAR)}" if config.TITULAR else ""
-    con = (f" Contacto: {e(config.CONTACTO)}." if config.CONTACTO else "")
-    borrar = ("escribe al contacto de arriba" if config.CONTACTO else "pídeselo a quien te compartió esta página")
-    return f"""<details class="legal" id="aviso-legal"><summary>Aviso legal, privacidad y créditos</summary><div class="lg-b">
-<div><h4>Quién está detrás</h4><p>El Laboratorio es un proyecto independiente de análisis de fútbol{tit}.{con} No es una casa de apuestas ni acepta
-apuestas. No tiene relación con LaLiga, la RFEF, Liga F, Loterías y Apuestas del Estado, ninguna
-casa de apuestas ni ningún club.</p></div>
-<div><h4>Qué valor tiene lo publicado</h4><p>Las probabilidades y las cuotas estimadas salen de modelos estadísticos y pueden fallar: son
-información, no consejos de apuesta ni garantía de nada. Los datos se comprueban automáticamente varias veces al día, pero puede haber
-errores o retrasos; en caso de duda, vale lo que publique cada competición.</p></div>
-<div><h4>Juego responsable</h4><p>Apostar y jugar a la quiniela solo está permitido a mayores de 18 años. Juega solo lo que puedas permitirte
-perder. Si el juego deja de ser un entretenimiento, en <a href="https://www.jugarbien.es" target="_blank" rel="noopener">jugarbien.es</a>
-hay información y ayuda.</p></div>
-<div><h4>Fuentes, marcas e imágenes</h4><p>Datos: football-data.co.uk, openfootball, ESPN, BDFutbol, Open-Meteo y
-combinacionganadora.com (quiniela). Noticias: titular y enlace a cada medio; el contenido es suyo. Vídeos: enlaces a los canales oficiales
-de LaLiga en YouTube. {MARCAS} Fotos de estadios: Wikimedia Commons, con el autor y la licencia de cada una al pie de la página.</p></div>
-<div><h4>Privacidad</h4><p>Estas páginas no usan cookies propias, analítica ni publicidad, y no piden datos personales. Están alojadas en
-claude.ai (Anthropic), que trata los datos de acceso según su propia política de privacidad. Si en la Quiniela guardas tus signos o subes la
-foto o el texto de tu quiniela, se guarda en la propia página para analizarlo y lo puede ver quien tenga acceso a ella: no incluyas datos
-personales. Para borrar algo, {borrar}.</p></div>
-<div class="lg-anx"><h4>Anexo: créditos de esta página</h4>{anexo}</div>
-<p class="lg-d">Última revisión: {LEGAL_REVISION}.</p></div></details>"""
 
 
 DYN_JS = r"""<script>
@@ -5630,12 +5603,13 @@ DYN_JS = r"""<script>
 
 
 def site_footer(fuentes: str) -> str:
+    from . import legal as _legal
     """Pie común: fuentes de la página, marcas, créditos de fotos, juego responsable y aviso legal."""
     fc = fotos_credits()
-    anexo = f"<p>{fuentes}</p><p>{MARCAS}</p>" + (f"<p>{fc}</p>" if fc else "")
+    anexo = f"<p>{fuentes}</p>" + (f"<p>{fc}</p>" if fc else "")
     return ("<footer class='sitef'><p>Son estimaciones de probabilidad, no certezas. Solo mayores de 18 años: apuesta con "
             "responsabilidad y solo lo que puedas permitirte perder.</p>"
-            f"{legal_html(anexo)}</footer>" + DYN_JS)
+            f"{_legal.html_legal(MARCAS, anexo)}</footer>" + DYN_JS)   # 17/12/2026: aviso legal completo y puerta de +18
 
 
 def fotos_credits() -> str:
