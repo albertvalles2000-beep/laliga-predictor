@@ -302,7 +302,9 @@ def paquete(md: int) -> str:
            "Normas: de tres a cinco líneas, una frase cada una, de 240 caracteres como mucho. Cuenta el fútbol de la jornada: "
            "quién sube y quién baja, las sorpresas, las goleadas, las rachas que siguen o se cortan y cómo queda la tabla por "
            "arriba y por abajo. Solo hechos que estén en este paquete. No se habla de nosotros: ni lecturas, ni previsiones, "
-           "ni aciertos o fallos, ni porcentajes, ni apuestas o cuotas. Frases de periódico sobrio, sin adjetivos de relleno.", ""]
+           "ni aciertos o fallos, ni porcentajes, ni apuestas o cuotas. Frases de periódico sobrio, sin adjetivos de relleno. "
+           "Cada línea va en una tarjeta aparte en la Portada: tiene que entenderse sola, con su propio sujeto, sin «Detrás,», "
+           "«Ese punto…», «También» ni nada que dependa de la línea anterior.", ""]
     gl = int(jug.fthg.sum() + jug.ftag.sum())
     loc, emp, vis = int((jug.fthg > jug.ftag).sum()), int((jug.fthg == jug.ftag).sum()), int((jug.fthg < jug.ftag).sum())
     out += ["## La jornada en números",

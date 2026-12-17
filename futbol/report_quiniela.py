@@ -31,7 +31,8 @@ _QN = {"Bodoglimt": "Bodø/Glimt", "Inter De Milán": "Inter", "Manch. United": 
        "Sl. Bratislava": "Slovan Bratislava", "Rep. Irlanda": "Irlanda", "Repub. Checa": "Chequia", "S. Marino": "San Marino",
        "R. Zaragoza": "Zaragoza", "R. Sociedad B": "Real Sociedad B", "Lille Losc": "Lille", "Lillestroem": "Lillestrøm",
        "Lask Linz": "LASK", "Jaen": "Jaén", "Hacken": "Häcken", "Ol Lyonnes": "OL Lyonnes", "Paris SG": "PSG", "Plzen": "Viktoria Plzeň",
-       "Inter Club D Escaldes": "Inter Club d'Escaldes", "SCU Torreense": "Torreense", "CSU Craiova": "Universitatea Craiova"}
+       "Inter Club D Escaldes": "Inter Club d'Escaldes", "SCU Torreense": "Torreense", "CSU Craiova": "Universitatea Craiova",
+       "Panathinaik": "Panathinaikos", "Mjallby Aif": "Mjällby", "Mjallby": "Mjällby"}
 
 
 def _nq(n) -> str:

@@ -106,6 +106,8 @@ está cerrada y sin resumen (todos sus partidos jugados y con crónica, salvo lo
    líneas que lo hagan. Frases de periódico sobrio, sin adjetivos de relleno ni frases hechas. Cada línea, 30 palabras
    como mucho, y no más de dos que empiecen igual («El X ganó…»): «Doblete de Vargas en el 6-1 del Sevilla al Málaga».
    Los clubes, como se dicen («el Barça», no «el Barcelona»).
+   Cada línea va en una tarjeta aparte en la Portada, así que **se entiende sola**: con su propio sujeto y sin «Detrás,»,
+   «Ese punto…» ni nada que dependa de la anterior (revisión del 17/12/2026).
 2. Un agente NUEVO, que no lo ha escrito, comprueba cada afirmación y cada cifra contra el paquete y deja el
    veredicto con el formato de siempre (`{"afirmaciones": [{texto, tipo, estado, fuente, correccion}]}`, con
    `estado` igual a `ok`, `falso`, `sin_fuente` u `opinion`).

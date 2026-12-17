@@ -3818,49 +3818,49 @@
     "visitante": "Athletic Club",
     "goles": [
      0,
-     3
+     6
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 11,
     "local": "Real Ávila CF",
     "visitante": "Real Madrid",
     "goles": [
-     0,
-     1
+     1,
+     3
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 12,
     "local": "Panathinaik",
     "visitante": "Brighton",
     "goles": [
-     0,
+     1,
      1
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 13,
     "local": "Atalanta",
     "visitante": "Mjallby Aif",
     "goles": [
-     2,
+     4,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 14,
     "local": "Gent",
     "visitante": "Brann",
     "goles": [
-     1,
+     2,
      0
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 15,
@@ -3868,9 +3868,9 @@
     "visitante": "Getafe",
     "goles": [
      1,
-     0
+     2
     ],
-    "final": false
+    "final": true
    }
   ]
  },

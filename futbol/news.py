@@ -165,12 +165,18 @@ def _get(url: str) -> str | None:
         return None
 
 
+def _texto(s: str) -> str:
+    """Texto de una etiqueta RSS: sin CDATA ni marcas, también cuando el canal los manda escapados
+    (Diario de Navarra manda «&lt;![CDATA[…]]&gt;» y se colaba en los titulares)."""
+    quita = lambda t: re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", "", t)
+    return quita(html.unescape(quita(s or ""))).strip()
+
+
 def _rss(team: str, slug: str) -> list[dict]:
     x = _get(MARCA.format(slug=slug))
     out = []
     for it in re.findall(r"<item>(.*?)</item>", x or "", re.S):
-        g = lambda tag: html.unescape(re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", "", (re.search(
-            rf"<{tag}>(.*?)</{tag}>", it, re.S) or [None, ""])[1])).strip()
+        g = lambda tag: _texto((re.search(rf"<{tag}>(.*?)</{tag}>", it, re.S) or [None, ""])[1])
         try:
             date = parsedate_to_datetime(g("pubDate")).astimezone(tz=None).replace(tzinfo=None)
         except (TypeError, ValueError):
@@ -249,8 +255,7 @@ def _local(teams: list[str]) -> list[dict]:
 def _items(xml: str) -> list[dict]:
     out = []
     for it in re.findall(r"<item>(.*?)</item>", xml or "", re.S):
-        g = lambda tag: html.unescape(re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", "", (re.search(
-            rf"<{tag}[^>]*>(.*?)</{tag}>", it, re.S) or [None, ""])[1])).strip()
+        g = lambda tag: _texto((re.search(rf"<{tag}[^>]*>(.*?)</{tag}>", it, re.S) or [None, ""])[1])
         try:
             date = parsedate_to_datetime(g("pubDate")).astimezone(tz=None).replace(tzinfo=None)
         except (TypeError, ValueError):

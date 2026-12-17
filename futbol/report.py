@@ -968,13 +968,17 @@ a.lu-a:hover > g, a.lu-a:focus-visible > g { transform: scale(1.16); } a.lu-a:ho
   .fh-cx > div { flex-direction: column; text-align: center; gap: 4px; padding: 8px 6px; }
   .fh-cx b { font-size: 15px; } .fh-cx small { font-size: 11px; } .fh-cx .fe-ic { width: 20px; height: 20px; }
   .fh > .fe-st-btn { right: 14px; } }
+/* tableta y ventana estrecha (641-1100 px): el contexto baja a su fila y, hasta 900, nombre corto (revisión del 17/12/2026:
+   «FC BARCEL/ONA» y la franja en columnas de una letra) */
+@media (min-width: 641px) and (max-width: 1100px) { .fh-bot { grid-template-columns: minmax(0, 1fr); } .fh-n b { font-size: 30px !important; overflow-wrap: normal; } }
+@media (min-width: 641px) and (max-width: 900px) { .fh .nm-of { display: none; } .fh .nm-ct { display: inline; } .fh-t > .cr { --s: 78px !important; } }
 .fr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .fr-r { display: grid; gap: 14px; }
 .lu-card { padding-bottom: 10px; } .lu-card .lu-h { background: transparent; }
 /* jornadas por confirmar (14/12/2026): hora en pequeño, «vs» en medio y fichas con lo que ya sabemos */
 html body .fxs > .fx .tm.pc { font: 600 10.5px/1.15 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); text-align: center; }
 html body .fxs > .fx .tm.pc small { display: block; font: inherit; color: inherit; }
-.fxs > .fx .ox.vs { font: 400 15px var(--titular, var(--display)); color: #8a97a5; letter-spacing: .05em; text-transform: uppercase; }
+.fxs > .fx .ox.vs { font: 400 15px var(--titular, var(--display)); color: #5f6b78; letter-spacing: .05em; text-transform: uppercase; }
 html body .fxs > .fx .ox.vs, .ox.vs { display: flex; justify-content: center; align-items: center; }   /* 14/12/2026: el «vs» iba en la primera casilla de la rejilla del 1 X 2 */
 .fut-n { margin: 14px 2px; padding: 10px 14px; background: #fff; box-shadow: inset 3px 0 0 #f0b23e, 0 1px 3px rgba(18,38,58,.08); font: 500 14px var(--display); color: #12263a; }
 .fut-g { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 14px; }
@@ -1418,7 +1422,7 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .lx-n { font-size: 12.5px; text-align: center; color: var(--fg); line-height: 1.25; }
 .lx-b { height: 8px; background: #edf1f5; display: flex; } .lx-b.h { justify-content: flex-end; }
 .lx-ley { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 6px; margin: 6px 0 4px; font: 500 12px var(--body); color: var(--muted); text-align: center !important; }
-.lx-ley i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; margin-left: 10px; } .lx-ley i:first-child { margin-left: 0; }
+.lx-ley i { display: inline-block; width: 16px; height: 8px; border-radius: 2px; } .lx-k { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 6px; }   /* cada cuadrito con su palabra (17/12/2026) */
 .lx-ley i.good { background: var(--good); } .lx-ley i.bad { background: var(--bad); } .lx-ley i.mid { background: var(--navy); opacity: .55; }
 .lx-b i { display: block; height: 100%; } .lx-b i.good { background: var(--good); } .lx-b i.bad { background: var(--bad); } .lx-b i.mid { background: var(--navy); opacity: .55; }
 .lx-st { display: grid; gap: 2px; padding: 6px 0; font-size: 13px; } .lx-st em { font-style: normal; font-weight: 700; }
@@ -1457,6 +1461,9 @@ button:active:not(:disabled), .pp-btn:active, .go-tab:active, .q-file:active { t
 .ax-bul li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--fg); }
 .ax-bul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); } .ax-plan .an-p { font-size: 15.5px; line-height: 1.6; color: var(--fg); margin: 0 0 6px; }
 .kp-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 10px; }
+@media (min-width: 761px) { .kp-row:has(> :nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kp-row:has(> :nth-child(5):last-child) > * { grid-column: span 2; } .kp-row:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 3; } }
+@media (max-width: 760px) { .kp-row > :nth-child(odd):last-child { grid-column: 1 / -1; } }
 .kp { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
 .kp-l { font: 700 11px var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .kp-v { display: flex; justify-content: space-between; font: 700 20px var(--display); } .kp-v b { color: var(--fg); }
@@ -2309,10 +2316,11 @@ def h2h_html(pl: pd.DataFrame, r, n: int = 6, cron: bool = True) -> str:
     gan = lambda x: x.home if x.fthg > x.ftag else (x.away if x.ftag > x.fthg else None)
     wh = sum(gan(x) == H for x in g.itertuples()); wa = sum(gan(x) == A for x in g.itertuples()); de = len(g) - wh - wa
     w = lambda k: f"flex:{k}"
+    ch_, ca_ = colores_partido(H, A)   # el color de cada club, como en el resto de la ficha (antes navy y ámbar: 17/12/2026)
     bal = (f"<div class='h2x-b'><div class='h2x-s h'>{crests.img(H, 30)}<b>{wh}</b><span>{'victoria' if wh == 1 else 'victorias'}</span></div>"
            f"<div class='h2x-s x'><b>{de}</b><span>{'empate' if de == 1 else 'empates'}</span></div>"
            f"<div class='h2x-s a'><span>{'victoria' if wa == 1 else 'victorias'}</span><b>{wa}</b>{crests.img(A, 30)}</div></div>"
-           f"<div class='h2x-bar' aria-hidden='true'><i class='h' style='{w(wh)}'></i><i class='x' style='{w(de)}'></i><i class='a' style='{w(wa)}'></i></div>"
+           f"<div class='h2x-bar' aria-hidden='true'><i class='h' style='{w(wh)};background:{ch_}'></i><i class='x' style='{w(de)}'></i><i class='a' style='{w(wa)};background:{ca_}'></i></div>"
            f"<p class='h2x-n'>{len(g)} partidos de liga desde {g.iloc[0].date:%Y}</p>")
     rows = []
     for x in g.iloc[::-1].head(n).itertuples():
@@ -6962,7 +6970,7 @@ def lectura_html(match_id: str, played: bool = False, partes: bool = False):
     # piezas sueltas para la pestaña Análisis (recorrido de arriba abajo)
     P["L"] = L
     P["momentos_body"] = (f"<div class='lx'><div class='lx-hd'><b>{e(na)}</b><span>comparado con la liga</span><b>{e(nb)}</b></div>"
-                          "<p class='lx-ley'><i class='good'></i>Mejor que la media de la liga<i class='mid'></i>En la media<i class='bad'></i>Peor</p>"   # leyenda (14/12/2026)
+                          "<p class='lx-ley'><span class='lx-k'><i class='good'></i>Mejor que la media de la liga</span><span class='lx-k'><i class='mid'></i>En la media</span><span class='lx-k'><i class='bad'></i>Peor</span></p>"   # leyenda (14/12/2026)
                           f"{''.join(blocks)}</div>" + (f"<div class='axc-st'><h4 class='an-h'>Según el marcador</h4>{est}</div>" if est else ""))
     P["cruces_cards"] = "".join(
         f"<div class='cx-c'><span class='lx-tag'>{e(LE.MOMENTOS[c['momento']])}</span><p>{e(c['texto'])}</p>"
@@ -7812,6 +7820,7 @@ JS = r"""
       a.setAttribute("href", usa ? "#" + ret : a.dataset.h0); a.textContent = usa ? etiqueta(ret) : a.dataset.t0;
     });
   };
+  const posLista = {};
   const show = () => {
     let id = decodeURIComponent(location.hash.slice(1));
     // enlaces compartidos (ver JS_NAV en tema.py): #j-<id> es la ficha de un jugador y #x-<hex>, un partido del archivo
@@ -7820,6 +7829,8 @@ JS = r"""
     // un enlace guardado antes del partido (la Quiniela, uno compartido) lleva a la ficha del partido ya jugado
     const hay = window.LabSec ? window.LabSec.hay : x => !!document.getElementById(x);   // la ficha puede seguir en su <template>
     if (id && !hay(id) && hay(id + "-final")) id += "-final";
+    if (!home.hidden) posLista[prev || ""] = scrollY;   // por dónde iba en la lista, para volver ahí con «Atrás» (17/12/2026)
+    const volviendo = !!(pila.length && pila[pila.length - 1] === id);
     const from = prev; prev = id;
     if (pila.length && pila[pila.length - 1] === id) pila.pop();
     else if (from && from !== id) { pila.push(from); if (pila.length > 60) pila.shift(); }
@@ -7865,7 +7876,9 @@ JS = r"""
       window.__lastView = v;
       views.forEach(x => { x.hidden = x.dataset.view !== v; });
       document.querySelectorAll(".tabs a").forEach(a => a.setAttribute("aria-current", a.dataset.view === v ? "page" : "false"));
-      if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) ancla(el); }
+      const y0 = posLista[id || ""];
+      if (volviendo && y0 != null) requestAnimationFrame(() => window.scrollTo(0, y0));
+      else if (id && !id.startsWith("v-") && id !== "inicio") { const el = document.getElementById(id); if (el) ancla(el); }
       else if (id.startsWith("v-")) window.scrollTo(0, 0);
     }
   };
@@ -8389,7 +8402,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
               "Jugadores, onces y estilos: ESPN. Biografías y trayectorias: Wikidata (CC0) y ESPN. Caras de los jugadores: Wikimedia Commons (autor y licencia en cada foto). Árbitros: BDFutbol y designaciones publicadas. Clima: Open-Meteo. "
               "Noticias: Marca, AS, Mundo Deportivo, Relevo y ESPN. Resúmenes en vídeo: canales oficiales de LaLiga en YouTube.")}
 </div>
-""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
+""" + clasif_data_js() + JORNADAS_JS + "<!--INT--><script>window.LAB_INTERNO = true;</script><!--/INT-->" + ARCHIVE_JS + f"<script>window.LAB_TEMPORADA = {json.dumps(str(matches[matches.played].season.max()))}; window.LAB_URL = {_web.lab_url_js(config.LIGA)};</script>" + "<!--LAB_BUSCA-->" + jugadores.VISOR_JS + _fx.JS + _mt_js + _fx.COL_JS + _fx.DEST_JS + _fx.EQ_JS + BUSCA_JS + JS.replace("__LIGA__", config.LIGA) + _tx.JS + _nav.JS + _nav.pildora_html() + _nav.JS_PILDORA + """
 """
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     try:   # los onces dibujados de las fichas cortas, aparte (se cargan al abrir una)

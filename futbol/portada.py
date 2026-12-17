@@ -1139,6 +1139,12 @@ def build() -> str:
 {PCSS}
 {_fxh.hist_css()}{HJ_CSS}
 </style>
+<script>(() => {{   // sin saltos al cargar (revisión del 17/12/2026): la barra empieza ya escondida y la pantalla de la marca
+  // se enseña cuando han llegado sus letras (o al segundo y medio, si no llegan)
+  const r = document.documentElement; r.classList.add("lb-pt");
+  const ok = () => r.classList.add("pf-ok"); setTimeout(ok, 1500);
+  try {{ Promise.all([document.fonts.load('400 100px "Bebas Neue"'), document.fonts.load('400 30px "Anton"')]).then(ok, ok); }} catch (e) {{ ok(); }}
+}})();</script>
 {appbar_html("h")}
 {full}
 {ticker}
@@ -1408,6 +1414,7 @@ PCSS = """
 .pz-t circle:nth-child(4) { animation-delay: 3.6s; } .pz-t circle:nth-child(5) { animation-delay: 3.75s; } .pz-t circle:nth-child(6) { animation-delay: 3.9s; }
 @keyframes pz-traza { to { stroke-dashoffset: 0; } } @keyframes pz-ve { to { opacity: 1; } } @keyframes pz-corre { to { stroke-dashoffset: -14; } }
 @keyframes pz-tiro { from { opacity: 0; transform: scale(.2); } to { opacity: .9; transform: scale(1); } }
+html.lb-pt:not(.pf-ok) .pf-in { opacity: 0; } .pf-in { transition: opacity .35s ease; }
 .pf-in { width: 100%; max-width: 1200px; margin: 0 auto; padding-block: 22px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; align-content: space-between; gap: 28px; }
 .pf-top, .pf-bot { display: grid; gap: 16px; justify-items: start; } .pf-bot { justify-items: stretch; }
@@ -1563,7 +1570,7 @@ PCSS = """
   background: linear-gradient(105deg, var(--h) 0 49.7%, var(--a) 50.3% 100%); }
 .kr-top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,17,27,.18), rgba(7,17,27,.6)); }
 .kr-top > * { position: relative; }
-.kr-e { display: grid; justify-items: center; gap: 6px; min-width: 0; } .kr-e b { max-width: 100%; font: 700 15px var(--display); text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kr-e { display: grid; justify-items: center; gap: 6px; min-width: 0; } .kr-e b { max-width: 100%; font: 700 15px/1.1 var(--display); text-transform: uppercase; text-align: center; text-wrap: balance; }   /* «REAL SOCIED…» cortado (17/12/2026): en dos líneas si no cabe */
 .kr-sc { font: 700 46px/1 var(--display); text-shadow: 0 2px 10px rgba(0,0,0,.4); white-space: nowrap; } .kr-sc i { font-style: normal; margin: 0 5px; opacity: .65; }
 .kr-g { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr); padding-top: 8px; border-top: 1px solid rgba(255,255,255,.22); }
 .kr-g ul { list-style: none; margin: 0; padding: 0; text-align: center; font: 500 12.5px/1.4 var(--body); color: #eef4fa; } .kr-g li i { font-style: normal; font-weight: 700; color: #fff; }

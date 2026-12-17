@@ -2425,7 +2425,7 @@ COL_CSS = """
   border-radius: 20px; background: #eef2f6; color: #4a5866; cursor: pointer; transition: background .3s, color .3s; }
 .lc-ch button:hover { background: #dfe6ee; }
 .lc-ch button.on { background: #12263a; color: #fff; }
-.lc-v { padding: 12px 14px 14px; min-height: 250px; }
+.lc-v { padding: 12px 14px 14px; min-height: 160px; }   /* 250 dejaba un hueco blanco de unos 120 px bajo los bloques cortos (17/12/2026) */
 .lc-p { display: none; } .lc-p.on { display: block; }
 .lc-p h5 { font: 600 11px var(--ui, 'Libre Franklin', sans-serif); letter-spacing: .13em; text-transform: uppercase; color: #12263a; margin: 14px 0 8px; }
 .lc-p h5:first-child { margin-top: 2px; }
@@ -2613,13 +2613,32 @@ blockquote.fr-dest::before { content: "«"; color: #f0b23e; margin-right: 2px; }
 @media (max-width: 700px) { blockquote.fr-dest { font-size: 19px; margin: 16px 0 18px; padding-left: 14px; } }
 @media (prefers-reduced-motion: no-preference) { blockquote.fr-dest.vis { animation: fr-in .7s ease-out backwards; } }
 @keyframes fr-in { from { opacity: 0; transform: translateX(-14px); } }
-/* pestañas de la ficha en el móvil: se apagan al borde cuando hay más a la derecha (14/12/2026) */
+/* pestañas de la ficha en el móvil: se apagan al borde cuando hay más a la derecha (14/12/2026). Con un degradado del
+   blanco de la barra encima, no con una máscara: la máscara volvía transparente el fondo de la barra fija y por el borde
+   asomaba el texto de la página (revisión del 17/12/2026) */
 @media (max-width: 760px) {
-  .fnav.mas { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 64px), transparent); }
-  .fnav.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px); mask-image: linear-gradient(90deg, transparent, #000 40px); }
-  .fnav.mas.mas-i { -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent); mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 64px), transparent); }
+  .fnav.mas::after, .fnav.mas-i::before { content: ""; position: sticky; flex: 0 0 44px; align-self: stretch; pointer-events: none; z-index: 1; }
+  .fnav.mas::after { right: 0; margin-left: -44px; background: linear-gradient(90deg, rgba(255,255,255,0), var(--surface, #fff) 85%); }
+  .fnav.mas-i::before { left: 0; margin-right: -44px; background: linear-gradient(270deg, rgba(255,255,255,0), var(--surface, #fff) 85%); }
 }
 """
+
+EQ_JS = r"""<script>
+(() => {   // «Resumen» a dos columnas equilibradas (14/12/2026): si la izquierda queda mucho más larga, las bajas pasan a la derecha
+  const eq = () => document.querySelectorAll('.detail:not([hidden]) .fr-grid:not([data-eq])').forEach(g => {
+    const l = g.querySelector(':scope > .fr-l'), r = g.querySelector(':scope > .fr-r');
+    if (!l || !r || !l.offsetHeight || getComputedStyle(g).gridTemplateColumns.trim().split(/\s+/).length < 2) return;
+    g.dataset.eq = '1';
+    const bj = l.querySelector('.bj2'); if (!bj) return;
+    const h = bj.offsetHeight, d = l.offsetHeight - r.offsetHeight;
+    if (d < h + 40) return;   // solo si después sigue mandando la izquierda o quedan parejas
+    const p = document.createElement('div'); p.className = 'panel bj2-p'; p.appendChild(bj); r.appendChild(p);
+  });
+  const luego = () => setTimeout(eq, 160);
+  addEventListener('hashchange', luego); addEventListener('load', luego);
+  document.addEventListener('click', ev => { if (ev.target.closest('a[href^="#"], .fnav button')) luego(); });
+})();
+</script>"""
 
 DEST_JS = r"""<script>
 (() => {

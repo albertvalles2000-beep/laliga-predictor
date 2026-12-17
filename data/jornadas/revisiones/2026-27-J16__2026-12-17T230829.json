@@ -1,0 +1,140 @@
+{
+  "afirmaciones": [
+    {
+      "texto": "El Barça ganó 0-6 en La Rosaleda",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Málaga 0-6 Barcelona (12/12); crónica: «ganó 0-6 en La Rosaleda»",
+      "correccion": ""
+    },
+    {
+      "texto": "con dobletes de Fermín López y Gabriel Jesus",
+      "tipo": "goleadores",
+      "estado": "ok",
+      "fuente": "Goleadores: Fermín López (Barcelona, 2); Gabriel Jesus (Barcelona, 2)",
+      "correccion": ""
+    },
+    {
+      "texto": "encadena siete victorias seguidas",
+      "tipo": "racha",
+      "estado": "ok",
+      "fuente": "Rachas tras el partido: Barcelona, 7 victorias seguidas",
+      "correccion": ""
+    },
+    {
+      "texto": "saca ocho puntos al Madrid",
+      "tipo": "tabla",
+      "estado": "ok",
+      "fuente": "Clasificación después: Barcelona 48, Real Madrid 40 (los dos con 17 partidos)",
+      "correccion": ""
+    },
+    {
+      "texto": "El Madrid ganó 5-0 a Osasuna",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Madrid 5-0 Osasuna (13/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Osasuna no tiró entre palos",
+      "tipo": "cifra",
+      "estado": "ok",
+      "fuente": "Tiros (a puerta): Osasuna 7 (0); crónica: «no tiró ni una vez entre los tres palos»",
+      "correccion": ""
+    },
+    {
+      "texto": "el Atlético empató 2-2 con el Valencia",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Atlético de Madrid 2-2 Valencia (13/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "con los cuatro goles antes del descanso",
+      "tipo": "minutos",
+      "estado": "ok",
+      "fuente": "Al descanso: 2-2; goles en el 18', 29', 34' y 44'",
+      "correccion": ""
+    },
+    {
+      "texto": "Petar Ratkov y Toni Martínez hicieron tres goles cada uno",
+      "tipo": "goleadores",
+      "estado": "ok",
+      "fuente": "Goleadores: Petar Ratkov (Levante, 3); Toni Martínez (Alavés, 3)",
+      "correccion": ""
+    },
+    {
+      "texto": "en el 3-3 del Levante con el Alavés",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Levante 3-3 Alavés (12/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "el Alavés levantó un 3-0",
+      "tipo": "marcador",
+      "estado": "ok",
+      "fuente": "Levante marca en el 5', 18' y 51' (3-0); el Alavés en el 56', 64/65' y 90+12",
+      "correccion": ""
+    },
+    {
+      "texto": "y empató de penalti en el añadido",
+      "tipo": "minutos",
+      "estado": "ok",
+      "fuente": "Crónica: penalti de Toni Martínez en el 90+12 tras revisión del VAR",
+      "correccion": ""
+    },
+    {
+      "texto": "Con el 3-3 ante el Alavés, el Levante sale del descenso",
+      "tipo": "tabla",
+      "estado": "ok",
+      "fuente": "Levante 3-3 Alavés; Levante 17.º (18.º antes); descenso: los tres últimos (18.º-20.º)",
+      "correccion": ""
+    },
+    {
+      "texto": "y deja en él al Getafe",
+      "tipo": "tabla",
+      "estado": "ok",
+      "fuente": "Getafe 18.º (17.º antes), en descenso",
+      "correccion": ""
+    },
+    {
+      "texto": "el Getafe perdió 2-0 en Anoeta ante la Real",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Real Sociedad 2-0 Getafe (13/12); crónica: «ganó 2-0 en Anoeta»",
+      "correccion": ""
+    },
+    {
+      "texto": "la Real, ahora sexta",
+      "tipo": "tabla",
+      "estado": "ok",
+      "fuente": "Real Sociedad 6.º (7.º antes, sube 1)",
+      "correccion": ""
+    },
+    {
+      "texto": "Seis de los diez partidos acabaron en empate",
+      "tipo": "cifra",
+      "estado": "ok",
+      "fuente": "La jornada en números: Empates: 6; Partidos jugados: 10 de 10",
+      "correccion": ""
+    },
+    {
+      "texto": "el 1-1 entre Espanyol y Celta",
+      "tipo": "resultado",
+      "estado": "ok",
+      "fuente": "Espanyol 1-1 Celta de Vigo (14/12)",
+      "correccion": ""
+    },
+    {
+      "texto": "Puado falló dos veces un penalti repetido en el añadido",
+      "tipo": "hecho",
+      "estado": "ok",
+      "fuente": "Crónica: «En el añadido … un penalti que Puado falló, se repitió y volvió a fallar»",
+      "correccion": ""
+    }
+  ],
+  "jornada": 16,
+  "huella": "ccf741828c8569b4c2d94d9695188e9a07b9a92bcec6a85c8f0fba244016f077",
+  "hecha": "2026-12-17T23:08:29.881465+00:00"
+}
