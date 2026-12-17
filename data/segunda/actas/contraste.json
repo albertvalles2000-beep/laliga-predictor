@@ -1,5 +1,5 @@
 {
- "hecho": "2026-12-14T12:03+01:00",
+ "hecho": "2026-12-17T09:50+01:00",
  "ajustes": [
   {
    "equipo": "Real Sociedad B",
@@ -234,6 +234,48 @@
    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf",
    "sin_fila": true,
    "match_id": "2026-27_RealSociedadB_Leganés"
+  },
+  {
+   "equipo": "Almería",
+   "jugador": "Marcos Luna Marcos Ruiz",
+   "fecha": "2026-12-11",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "equipo": "Córdoba",
+   "jugador": "Álex Martín",
+   "fecha": "2026-12-13",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación en el banquillo, que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+   "sin_fila": true,
+   "match_id": "2026-27_Córdoba_Castellón"
+  },
+  {
+   "equipo": "Córdoba",
+   "jugador": "Juan Gutiérrez",
+   "fecha": "2026-12-13",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "equipo": "Leganés",
+   "jugador": "Álvaro Morata",
+   "fecha": "2026-12-12",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   }
  ],
  "dudas": [
@@ -515,6 +557,50 @@
    "motivo": "ESPN apunta una amarilla que el acta de la jornada 15 no recoge",
    "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J15.pdf",
    "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "equipo": "Granada",
+   "jugador": "Alberto Flores",
+   "fecha": "2026-12-13",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "equipo": "Granada",
+   "jugador": "Juanjo",
+   "fecha": "2026-12-13",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 18 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "equipo": "Real Sociedad B",
+   "jugador": "Lander Astiazarán",
+   "fecha": "2026-12-12",
+   "ajuste": 1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "El acta de la jornada 18 recoge una amonestación que ESPN no apunta",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
+  },
+  {
+   "equipo": "Real Sociedad B",
+   "jugador": "Alex Marchal",
+   "fecha": "2026-12-12",
+   "ajuste": -1,
+   "auto": true,
+   "jornada": 18,
+   "motivo": "ESPN apunta una amarilla que el acta de la jornada 18 no recoge",
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf",
+   "tipo": "en el mismo partido el acta da una a uno y ESPN a otro: ¿es el mismo jugador?"
   }
  ],
  "jornadas": [
@@ -532,112 +618,211 @@
   14,
   15,
   16,
-  17
+  17,
+  18
  ],
  "sin_acta": [
   8,
-  9,
-  18
+  9
  ],
  "suspensiones": [
   {
-   "nombre": "GALLEGO PUIGSECH, ENRIQUE",
-   "alias": "ENRIC GALLEGO",
-   "club": "CD Tenerife",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Tenerife",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
-  },
-  {
-   "nombre": "JIMENEZ BENITEZ, ALBERTO",
-   "alias": "ALBERTO",
-   "club": "CD Castellón",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Castellón",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
-  },
-  {
-   "nombre": "MARCOS SANTAMARIA, OSCAR",
-   "alias": "MARCOS",
-   "club": "RC Celta Fortuna",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Celta B",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
-  },
-  {
-   "nombre": "LUENGO REDONDO, OIER",
-   "alias": "LUENGO",
-   "club": "Burgos CF",
-   "partidos": 1,
-   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
-   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
-   "equipo": "Burgos",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
-  },
-  {
-   "nombre": "RODRIGUEZ SOUSA, DAMIAN",
-   "alias": "RODRIGUEZ",
+   "nombre": "GARCIA PASCUAL, ALVARO MIGUEL",
+   "alias": "PASCUAL",
    "club": "Cádiz CF",
    "partidos": 1,
    "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
    "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
    "equipo": "Cádiz",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   },
   {
-   "nombre": "PEZZOLESI FEDERICO, VALENTIN ALEJANDRO",
-   "alias": "VALENTÍN",
+   "nombre": "ATIENZA VILLA, MIGUEL ANGEL",
+   "alias": "ATIENZA",
+   "club": "CD Leganés",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Leganés",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "MORATA MARTIN, ALVARO BORJA",
+   "alias": "MORATA",
+   "club": "CD Leganés",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión porAcumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Leganés",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "ZALAZAR MARTINEZ, JOSE LUIS",
+   "alias": "ZALAZAR",
+   "club": "AD Ceuta FC",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Ceuta",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "HERNANDEZ ALARCON, CARLOS",
+   "alias": "CARLOS HDEZ.",
+   "club": "AD Ceuta FC",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Ceuta",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "RODRIGUEZ RUIZ, JESE",
+   "alias": "JESE",
    "club": "UD Las Palmas",
    "partidos": 1,
    "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
    "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
    "equipo": "Las Palmas",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   },
   {
-   "nombre": "ANTOLIN GARZON, MARVELOUS",
-   "alias": "MARVEL",
-   "club": "CD Leganés",
+   "nombre": "JIMENEZ CORREDOR, DAVID",
+   "alias": "D. JIMÉNEZ",
+   "club": "Real Oviedo",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por doble amonestación y consiguiente expulsión, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 120 )",
-   "seccion": "POR DOBLE AMONESTACIÓN Y CONSIGUIENTE EXPULSIÓN",
-   "equipo": "Leganés",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Real Oviedo",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   },
   {
-   "nombre": "ORRIOLS CERAROLS, ALBERT",
-   "alias": "ORRIOLS",
-   "club": "CE Sabadell FC",
+   "nombre": "CORDOBA QUEREJETA, IÑIGO",
+   "alias": "CORDOBA",
+   "club": "CD Castellón",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión porAcumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Castellón",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "GUTIÉRREZ MARTÍNEZ, JUAN",
+   "alias": "JUAN",
+   "club": "Córdoba CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Córdoba",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "MARTIN VALERON, JOSE ALEJANDRO",
+   "alias": "ALEX",
+   "club": "Córdoba CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Córdoba",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "GUMBAU GARRIGA, GERARD",
+   "alias": "GUMBAU",
+   "club": "Granada CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Granada",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "CALATAYUD GARCIA, MIGUEL",
+   "alias": "CALATAYUD",
+   "club": "RCD Mallorca",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Mallorca",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "PONCEAU, JULIEN",
+   "alias": "J. PONCEAU",
+   "club": "Real Valladolid CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Acumulación de amonestaciones en diferentes partidos. (Artículo: 119)",
+   "seccion": "UN PARTIDO DE SUSPENSIÓN, POR ACUMULACIÓN DE AMONESTACIONES",
+   "equipo": "Valladolid",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "DOMINGUEZ CACERES, CARLOS",
+   "alias": "DOMINGUEZ",
+   "club": "Real Oviedo",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por Expulsión directa durante el partido, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 121.1)",
+   "seccion": "SUSPENSIÓN",
+   "equipo": "Real Oviedo",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "ARBILLA ZABALA, ANAITZ",
+   "alias": "ARBILLA",
+   "club": "SD Eibar",
    "partidos": 1,
    "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
    "seccion": "SUSPENSIÓN",
-   "equipo": "Sabadell",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
+   "equipo": "Eibar",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   },
   {
-   "nombre": "GALLEGO PUIGSECH, ENRIQUE",
-   "alias": "ENRIC GALLEGO",
-   "club": "CD Tenerife",
+   "nombre": "FERRARI MALVEIRA, ANDRES MARTIN",
+   "alias": "",
+   "club": "Real Sporting de Gijón",
    "partidos": 1,
-   "motivo": "1 partido de suspensión por conducta contraria al buen orden deportivo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 129)",
+   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
    "seccion": "SUSPENSIÓN",
-   "equipo": "Tenerife",
-   "jornada": 17,
-   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J17.pdf"
+   "equipo": "Sporting Gijón",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "FUENTES GONZÁLEZ, ADRIÁN",
+   "alias": "FUENTES",
+   "club": "RCD Mallorca",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
+   "seccion": "SUSPENSIÓN",
+   "equipo": "Mallorca",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
+  },
+  {
+   "nombre": "CLERC MARTINEZ, CARLOS",
+   "alias": "C. CLERC",
+   "club": "Real Valladolid CF",
+   "partidos": 1,
+   "motivo": "1 partido de suspensión por producirse de manera violenta con ocasión del juego o como consecuencia directa de algún lance del mismo, con multa/s accesoria/as en aplicación del artículo 52 CD.. (Artículo: 130.1)",
+   "seccion": "SUSPENSIÓN",
+   "equipo": "Valladolid",
+   "jornada": 18,
+   "fuente": "https://rfef.es/sites/default/files/sanciones/Segunda_Division_J18.pdf"
   }
  ]
 }
