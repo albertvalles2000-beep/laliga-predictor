@@ -130,7 +130,7 @@ CSS = """<style>
 .lgx-dl dt { font: 700 12px var(--display, sans-serif); text-transform: uppercase; letter-spacing: .04em; color: #4a5a6a; align-self: center; }
 .lgx-dl dd { margin: 0; color: #14202b; }
 .lgx-p { font-style: normal; display: inline-block; padding: 1px 7px; background: #fdf0d6; color: #7a4f00; font-size: 12.5px; font-weight: 700; }
-.lgx-rev { margin: 12px 0 0; font-size: 12px; color: #6b7a89; }
+.lgx-rev { margin: 12px 0 0; font-size: 12px; color: #5f6b78; }
 .lgx-gate { background: radial-gradient(ellipse 70% 60% at 50% 30%, #1d4466, #0b1b2b 75%); }
 .lgx-gbox { width: min(440px, 100%); display: grid; gap: 12px; justify-items: center; text-align: center; color: #fff; padding: 26px 22px 22px;
   border: 1px solid rgba(140,196,245,.28); border-bottom: 4px solid #f0b23e; background: rgba(20,48,74,.75); animation: lgxin .45s cubic-bezier(.22,.8,.24,1) backwards; }

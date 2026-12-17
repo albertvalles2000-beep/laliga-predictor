@@ -1,0 +1,1222 @@
+"""Panel de Liga F con la estructura de Primera (aprobado por el usuario el 17/12/2026, «sí a todo»).
+
+Pestañas Jornada, Temporada, Estadísticas y Equipos (sin Apuestas ni Interno), con la barra, la marca, «Sigue a tu equipo»,
+el buscador y la píldora del móvil de Primera. Liga F va sin apuestas y sin recuentos nuestros.
+
+- Jornada: cabecera con cifras y el selector de jornadas, «Partido de la jornada» con los colores de los dos clubes (no hay
+  fotos de sus campos), el 1 X 2 en casillas y el último cara a cara; la lista «Suave fina» de cada jornada; a la derecha,
+  la clasificación con flechas y zonas, el Pichichi, las asistencias y las rachas en cuadritos.
+- Ficha del partido: cabecera «Estadio» sin foto, vídeo oficial (canal de Liga F en YouTube), la línea del partido, el
+  partido en cifras, los onces y los cambios (jugados); cómo llegan, lo que esperamos, la forma, el cara a cara y la ida.
+- Temporada: cómo puede acabar la liga (barras de puntos, con una simulación del resto de partidos), la carrera por arriba,
+  la tabla en el tiempo, goles y forma, récords y puntos remontados.
+- Estadísticas: jugadoras, porteras y equipos (de los resúmenes de ESPN de cada partido), con la carrera del pichichi, el
+  muro, las rematadoras y el comparador.
+- Equipos: una tarjeta por equipo y su ficha («Sus partidos», «El equipo en 30 segundos», la plantilla y «En casa y
+  fuera»); ficha de cada jugadora (se monta al abrirla, desde los datos que lleva la página).
+
+Para no copiar los bloques de Primera se llaman sus funciones (report.py, temporada_extra.py, fichas_extra.py) dentro de
+`_como_ligaf()`, que mientras dura cambia los escudos, colores y nombres por los de Liga F y sirve los datos de ESPN de
+Liga F donde esas funciones leen la base de Primera. Al salir lo deja todo como estaba.
+"""
+from __future__ import annotations
+
+import contextlib
+import hashlib
+import html
+import json
+import math
+import re
+
+import numpy as np
+import pandas as pd
+
+from . import config, crests, db, nombres
+from . import ligaf as LF
+
+e = html.escape
+TZ = "Europe/Madrid"
+SEASON, PREV = "LF-2026-27", "LF-2025-26"     # con prefijo: el archivo de «Así fue cada jornada» de Primera no se cuela
+INICIO = pd.Timestamp(LF.INICIO)
+OUT = LF.OUT
+
+# color de cada club (para el «Partido de la jornada», las barras y las tarjetas): el de la camiseta
+COLOR = {"Barcelona": "#a50044", "Real Madrid": "#c9b26b", "Atlético Madrid": "#cb3524", "Athletic Club": "#ee2523",
+         "Espanyol": "#1f5fa8", "Tenerife": "#1d3f8f", "Madrid CFF": "#7a1f2b", "Dux Logroño": "#8c1d3a",
+         "Real Sociedad": "#0067b1", "FC Badalona": "#3a3a3a", "Deportivo": "#2a5caa", "Eibar": "#8c1d3a", "Sevilla": "#d8232a",
+         "Alavés": "#1b4f9c", "Granada": "#c8102e", "Valencia": "#e87c1e", "Levante": "#003e7e", "Alhama": "#c8102e"}
+CORTO = {"Barcelona": "Barça", "Atlético Madrid": "Atlético", "Athletic Club": "Athletic", "Deportivo": "Dépor",
+         "FC Badalona": "Badalona", "Dux Logroño": "Logroño"}
+OFICIAL = {"Barcelona": "FC Barcelona", "Atlético Madrid": "Atlético de Madrid", "Real Madrid": "Real Madrid",
+           "Athletic Club": "Athletic Club", "Espanyol": "RCD Espanyol", "Tenerife": "Costa Adeje Tenerife", "Madrid CFF": "Madrid CFF",
+           "Dux Logroño": "DUX Logroño", "Real Sociedad": "Real Sociedad", "FC Badalona": "FC Badalona Women",
+           "Deportivo": "RC Deportivo", "Eibar": "SD Eibar", "Sevilla": "Sevilla FC", "Alavés": "Deportivo Alavés",
+           "Granada": "Granada CF", "Valencia": "Valencia CF", "Levante": "Levante UD"}
+FEM = {"Real Sociedad"}
+
+
+# --------------------------------------------------------------------------------------------------- datos
+def _local(s) -> pd.Series:
+    return pd.to_datetime(s, utc=True).dt.tz_convert(TZ).dt.tz_localize(None)
+
+
+def _jornadas(M: pd.DataFrame) -> pd.Series:
+    """Número de jornada de cada partido: cada equipo juega una vez por jornada, así que, por orden de fecha, cada partido
+    va a la primera jornada que ninguno de los dos ha jugado aún (un aplazado vuelve a la suya)."""
+    usadas: dict = {}
+    out = {}
+    for x in M.sort_values(["date", "match_id"]).itertuples():
+        a, b = usadas.setdefault(x.home, set()), usadas.setdefault(x.away, set())
+        j = 1
+        while j in a or j in b:
+            j += 1
+        a.add(j); b.add(j)
+        out[x.Index] = j
+    return pd.Series(out)
+
+
+def cargar() -> tuple[pd.DataFrame, dict]:
+    """Los partidos de Liga F con las columnas de la base de Primera (fthg, ftag, matchday, season, cifras de equipo) y los
+    resúmenes de ESPN de cada partido jugado de la temporada."""
+    df = pd.read_json(LF.DIR / "partidos.json", orient="records")
+    R = LF.resumenes()
+    M = pd.DataFrame({"match_id": df.id.astype(str), "ko": pd.to_datetime(df.date, utc=True), "home": df.home, "away": df.away,
+                      "fthg": pd.to_numeric(df.hg, errors="coerce"), "ftag": pd.to_numeric(df.ag, errors="coerce"),
+                      "played": df.played.astype(bool)})
+    M["date"] = _local(M.ko)
+    M["time"] = M.date.dt.strftime("%H:%M")
+    M["season"] = np.where(M.date >= INICIO, SEASON, PREV)
+    M.loc[~M.played, ["fthg", "ftag"]] = np.nan
+    M["matchday"] = np.nan
+    for s in (SEASON, PREV):
+        k = M.season == s
+        M.loc[k, "matchday"] = _jornadas(M[k])
+    num = lambda v: pd.to_numeric(v, errors="coerce")
+    cols = {"hs": ("h", "totalShots"), "as_": ("a", "totalShots"), "hst": ("h", "shotsOnTarget"), "ast": ("a", "shotsOnTarget"),
+            "hc": ("h", "wonCorners"), "ac": ("a", "wonCorners"), "hy": ("h", "yellowCards"), "ay": ("a", "yellowCards"),
+            "hr": ("h", "redCards"), "ar": ("a", "redCards"), "hf": ("h", "foulsCommitted"), "af": ("a", "foulsCommitted"),
+            "hposs": ("h", "possessionPct"), "hsv": ("h", "saves"), "asv": ("a", "saves")}
+    for c, (s, k) in cols.items():
+        M[c] = [num(((R.get(i) or {}).get("est") or {}).get(s, {}).get(k)) for i in M.match_id]
+    M["hxg"] = M["axg"] = np.nan
+    hh, ha = [], []
+    for i in M.match_id:
+        g = (R.get(i) or {}).get("goles") if (R.get(i) or {}).get("ok") else None
+        hh.append(sum(1 for x in g if x["s"] == "h" and x["min"] <= 45) if g is not None else np.nan)
+        ha.append(sum(1 for x in g if x["s"] == "a" and x["min"] <= 45) if g is not None else np.nan)
+    M["hthg"], M["htag"] = hh, ha
+    # 17/12/2026: ESPN pone a toda una jornada sin fijar el mismo día y la misma hora (domingo a las 21:00): con cuatro o
+    # más partidos por jugar a la misma hora, día y hora están por confirmar (como las jornadas sin hora de Primera).
+    k = ~M.played
+    n = M[k].groupby([M.date.dt.date, M.time]).match_id.transform("size")
+    M["pc"] = False
+    M.loc[n.index, "pc"] = n >= 4
+    return M.sort_values("date").reset_index(drop=True), R
+
+
+def player_stats(M: pd.DataFrame, R: dict) -> pd.DataFrame:
+    """Una fila por jugadora y partido, con las columnas de player_stats de Primera."""
+    lado = dict(zip(M.match_id, zip(M.home, M.away)))
+    rows = []
+    for mid, x in R.items():
+        if mid not in lado:
+            continue
+        for j in x.get("jug") or []:
+            rows.append({"match_id": mid, "player_id": j["pid"], "player": j["j"], "team": lado[mid][0 if j["s"] == "h" else 1],
+                         "side": "home" if j["s"] == "h" else "away", "pos": "G" if j["pos"] == "G" else j["pos"], "starter": int(j["tit"]),
+                         "minutes": j["min"], "totalGoals": j["g"], "goalAssists": j["a"], "totalShots": j["sh"], "shotsOnTarget": j["sot"],
+                         "yellowCards": j["y"], "redCards": j["r"], "foulsCommitted": 0, "foulsSuffered": 0, "offsides": 0,
+                         "saves": j["sv"] if j["pos"] == "G" else np.nan, "goalsConceded": j["gc"], "ownGoals": j["pp"]})
+    cols = ["match_id", "player_id", "player", "team", "side", "pos", "starter", "minutes", "totalGoals", "goalAssists", "totalShots",
+            "shotsOnTarget", "yellowCards", "redCards", "foulsCommitted", "foulsSuffered", "offsides", "saves", "goalsConceded", "ownGoals"]
+    return pd.DataFrame(rows, columns=cols)
+
+
+def _posicion(pos_list) -> str:
+    """Línea de una jugadora por la posición más repetida en sus partidos (sin contar «SUB»)."""
+    from collections import Counter
+    c = Counter(p for p in pos_list if p and p != "SUB")
+    p = c.most_common(1)[0][0] if c else ""
+    if p == "G":
+        return "POR"
+    if re.match(r"^(CD|LB|RB|LWB|RWB|SW|D)\b", p):
+        return "DEF"
+    if re.match(r"^(CF|ST|F|LW|RW|LF|RF)\b", p):
+        return "DEL"
+    return "MED" if p else ""
+
+
+def simular(M: pd.DataFrame, n: int = 5000, seed: int = 7) -> pd.DataFrame:
+    """Cómo puede acabar la liga: los partidos que quedan, con los goles esperados del modelo de Liga F (ligaf.model)."""
+    cur = M[M.season == SEASON]
+    jug, quedan = cur[cur.played], cur[~cur.played]
+    eqs = sorted(set(cur.home) | set(cur.away))
+    if jug.empty:
+        return pd.DataFrame()
+    base = {t: [0, 0, 0] for t in eqs}
+    for r in jug.itertuples():
+        for t, a, b in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            base[t][0] += 3 if a > b else (1 if a == b else 0); base[t][1] += int(a - b); base[t][2] += int(a)
+    df = pd.DataFrame({"date": pd.to_datetime(M.ko), "home": M.home, "away": M.away, "hg": M.fthg, "ag": M.ftag, "played": M.played})
+    Mo = LF.model(df, pd.Timestamp.now(tz="UTC"))
+    idx = {t: i for i, t in enumerate(eqs)}
+    rng = np.random.default_rng(seed)
+    P = np.tile(np.array([base[t][0] for t in eqs], float), (n, 1))
+    D = np.tile(np.array([base[t][1] for t in eqs], float), (n, 1))
+    G = np.tile(np.array([base[t][2] for t in eqs], float), (n, 1))
+    for r in quedan.itertuples():
+        _, _, _, lh, la = LF.probs(Mo, r.home, r.away)
+        gh, ga = rng.poisson(lh, n), rng.poisson(la, n)
+        i, j = idx[r.home], idx[r.away]
+        P[:, i] += np.where(gh > ga, 3, np.where(gh == ga, 1, 0)); P[:, j] += np.where(ga > gh, 3, np.where(gh == ga, 1, 0))
+        D[:, i] += gh - ga; D[:, j] += ga - gh; G[:, i] += gh; G[:, j] += ga
+    clave = P * 1e6 + D * 1e3 + G + rng.random(P.shape) * 1e-3
+    puesto = (-clave).argsort(axis=1).argsort(axis=1) + 1
+    k = len(eqs)
+    return pd.DataFrame({"equipo": eqs, "puntos_actuales": [base[t][0] for t in eqs], "puntos_esperados": P.mean(axis=0),
+                         "campeon": (puesto == 1).mean(axis=0), "zona1": (puesto <= 3).mean(axis=0),
+                         "descenso": (puesto >= k - 1).mean(axis=0)})
+
+
+# --------------------------------------------------------------------------------------------------- escudos y nombres
+_LFCR: dict = {}
+
+
+def _img(team: str, size: int = 24, cls: str = "cr") -> str:
+    src = _LFCR.get(team)
+    if not src:
+        return _ORIG["img"](team, size, cls)
+    cid = hashlib.md5(team.encode()).hexdigest()[:8]
+    crests._USED[cid] = src
+    return f'<i class="{cls} crx crx-{cid}" data-t="{crests.tslug(team)}" style="--s:{size}px" aria-hidden="true"></i>'
+
+
+def _color(team: str, default: str = "#1b3550") -> str:
+    return COLOR.get(team, default)
+
+
+def _corto(t: str) -> str:
+    return CORTO.get(t, t)
+
+
+def _oficial(t: str) -> str:
+    return OFICIAL.get(t, t)
+
+
+def _el(t: str, mayus: bool = False) -> str:
+    a = "la" if t in FEM else "el"
+    return f"{a.capitalize() if mayus else a} {_corto(t)}"
+
+
+def _del(t: str) -> str:
+    return f"de la {_corto(t)}" if t in FEM else f"del {_corto(t)}"
+
+
+def _al(t: str) -> str:
+    return f"a la {_corto(t)}" if t in FEM else f"al {_corto(t)}"
+
+
+_ORIG: dict = {}
+PIDS: dict = {}       # nombre de la jugadora → su id de ESPN (para enlazar los nombres a su ficha)
+
+
+def _jl(name, team: str | None = None) -> str:
+    pid = PIDS.get(str(name))
+    return f"<a class='pl' href='#j/{e(pid)}'>{e(str(name))}</a>" if pid else e(str(name))
+
+
+def _goles_tx(orig):
+    """El orden de los goles de temporada_extra contando también los 0-0 (sin goles no hay minuto que falte): sin ellos
+    las remontadas decían «del resto no tenemos el minuto» por los partidos sin goles."""
+    def f(p):
+        out = orig(p)
+        for r in p.itertuples():
+            if r.fthg == 0 and r.ftag == 0 and r.match_id not in out:
+                out[r.match_id] = {"lados": [], "min": []}
+        return out
+    return f
+
+
+@contextlib.contextmanager
+def _como_ligaf(M: pd.DataFrame, ps: pd.DataFrame, goles: pd.DataFrame, sids: dict):
+    """Mientras dura, las funciones de Primera (report, temporada_extra, fichas_extra) pintan Liga F: escudos, colores y
+    nombres de Liga F, zonas de su tabla (Champions las tres primeras, descenso las dos últimas) y los datos de ESPN donde
+    leen la base de Primera. Al salir se deja todo como estaba."""
+    from . import report as R
+    from . import temporada_extra as TX
+
+    def query(sql, params=()):
+        if "player_stats" in sql:
+            return ps.copy()
+        if "pbp_goals" in sql:
+            return goles.copy()
+        raise LookupError("sin esa tabla en Liga F")
+
+    def load_table(name):
+        return ps.copy() if name == "player_stats" else None
+
+    cambios = [(crests, "img", _img), (crests, "color", _color), (crests, "kit", lambda t: (_color(t), "#ffffff", "liso")),
+               (nombres, "corto", _corto), (nombres, "oficial", _oficial), (nombres, "el", _el), (nombres, "del_", _del),
+               (nombres, "al", _al), (config, "ZONAS_TABLA", (3, 0, 2)), (config, "SEGUNDA", False), (db, "query", query),
+               (db, "load_table", load_table), (TX, "_sids", lambda: dict(sids)), (R, "jl", _jl), (TX, "_goles", _goles_tx(TX._goles))]
+    viejo = [(m, k, getattr(m, k)) for m, k, _ in cambios]
+    _ORIG["img"] = crests.img
+    ref = R.MATCHES_REF.get("m")
+    try:
+        for m, k, v in cambios:
+            setattr(m, k, v)
+        R.MATCHES_REF["m"] = M
+        yield R
+    finally:
+        for m, k, v in viejo:
+            setattr(m, k, v)
+        if ref is None:
+            R.MATCHES_REF.pop("m", None)
+        else:
+            R.MATCHES_REF["m"] = ref
+
+
+# --------------------------------------------------------------------------------------------------- piezas
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _sid(mid) -> str:
+    return f"f-{mid}"
+
+
+def _tabla(M: pd.DataFrame, before=None) -> dict:
+    """{equipo: (puesto, puntos, pj, gf, gc)} de la temporada en curso con lo jugado antes de una fecha."""
+    p = M[(M.season == SEASON) & M.played]
+    if before is not None:
+        p = p[p.date < before]
+    st = {t: [0, 0, 0, 0, 0] for t in set(M[M.season == SEASON].home) | set(M[M.season == SEASON].away)}
+    for r in p.itertuples():
+        for t, a, b in ((r.home, r.fthg, r.ftag), (r.away, r.ftag, r.fthg)):
+            s = st[t]
+            s[0] += 3 if a > b else (1 if a == b else 0); s[1] += 1; s[2] += int(a); s[3] += int(b)
+    orden = sorted(st, key=lambda t: (-st[t][0], -(st[t][2] - st[t][3]), -st[t][2], t))
+    return {t: (i + 1, st[t][0], st[t][1], st[t][2], st[t][3]) for i, t in enumerate(orden)}
+
+
+def _res(x, t) -> tuple[int, int, str]:
+    gf, ga = (x.fthg, x.ftag) if x.home == t else (x.ftag, x.fthg)
+    return int(gf), int(ga), ("G" if gf > ga else ("E" if gf == ga else "P"))
+
+
+def _chips(M, t, before, side="h", n=5) -> str:
+    """La racha en cuadritos (sin letras), con el último partido junto al escudo y resaltado."""
+    g = M[M.played & ((M.home == t) | (M.away == t)) & (M.date < before)].tail(n)
+    out = []
+    for i, x in enumerate(g.itertuples()):
+        gf, ga, k = _res(x, t)
+        ult = " ult" if i == len(g) - 1 else ""
+        tit = f"{'Último partido: ' if ult else ''}{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]} · {x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"
+        out.append(f"<i class='f{k}{ult}' role='img' title='{e(tit)}' aria-label='{e(tit)}'></i>")
+    return "<span class='fm'>" + "".join(out[::-1] if side == "a" else out) + "</span>"
+
+
+def _p3(M, x):
+    """1 X 2, goles esperados y la matriz de marcadores con lo jugado antes del partido."""
+    df = pd.DataFrame({"date": M.ko, "home": M.home, "away": M.away, "hg": M.fthg, "ag": M.ftag, "played": M.played})
+    Mo = LF.model(df, x.ko)
+    if not Mo:
+        return None
+    return LF.probs(Mo, x.home, x.away)
+
+
+def _dia(d: pd.Timestamp) -> str:
+    dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    return f"{dias[d.weekday()]} {d.day} de {MESES[d.month - 1]}"
+
+
+def _cuando(x, hora: bool = True) -> str:
+    """El día (y la hora) de un partido; si están por confirmar, la semana de la jornada."""
+    if getattr(x, "pc", False):
+        return f"Jornada del {x.date.day} de {MESES[x.date.month - 1]} · día y hora por confirmar"
+    return _dia(x.date) + (f" · {x.date:%H:%M}" if hora and not x.played else "")
+
+
+def hero_html(M, x, tab: dict) -> str:
+    """«Partido de la jornada» con los colores de los dos clubes (sin foto: no hay fotos de sus campos), los dos escudos, el
+    1 X 2 en casillas (o el marcador) y debajo cómo llega cada uno y el último cara a cara."""
+    h, a = x.home, x.away
+    when = _cuando(x)
+    def eq(t):
+        s = tab.get(t)
+        return (f"<div>{_img(t, 64)}<b>{e(_corto(t))}</b>"
+                + (f"<small>{s[0]}.ª · {s[1]} puntos</small>" if s else "") + "</div>")
+    if x.played:
+        mid = f"<em class='lh-sc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</em>"
+        px = ""
+        lab = "Partido de la jornada · Final"
+    else:
+        mid = "<em>contra</em>"
+        p = _p3(M, x)
+        px = ""
+        if p:
+            q = LF.pct3(*p[:3]); fav = int(np.argmax(p[:3]))
+            px = "<div class='lh-p3'>" + "".join(f"<span class='{'fav' if i == fav else ''}'><b>{q[i]} %</b>{e(n)}</span>"
+                                               for i, n in enumerate((_corto(h), "Empate", _corto(a)))) + "</div>"
+        lab = "Partido de la jornada"
+    prev = M[M.played & (M.date < x.date) & (((M.home == h) & (M.away == a)) | ((M.home == a) & (M.away == h)))].tail(1)
+    if len(prev):
+        y = prev.iloc[0]
+        cara = (f"<a href='#{_sid(y.match_id)}' class='lh-cc'>" if y.season == SEASON else "<span class='lh-cc'>")
+        cara += (f"{_img(y.home, 20)}<span class='sc2'>{int(y.fthg)}-{int(y.ftag)}</span>{_img(y.away, 20)}"
+                 f"<span><small>Último cara a cara</small>{e(_corto(y.home))} – {e(_corto(y.away))}, {MESES[y.date.month - 1]} de {y.date.year}</span>")
+        cara += "</a>" if y.season == SEASON else "</span>"
+    else:
+        cara = "<span class='lh-cc'><span><small>Último cara a cara</small>Primera vez en Liga F</span></span>"
+    tira = (f"<div class='lh-strip'><div>{_chips(M, h, x.date)}<span><small>Cómo llega</small>{e(_corto(h))}</span></div>"
+            f"<div>{cara}</div><div>{_chips(M, a, x.date, 'a')}<span><small>Cómo llega</small>{e(_corto(a))}</span></div></div>")
+    return (f"<a class='lh' href='#{_sid(x.match_id)}' style='--ch:{_color(h)};--ca:{_color(a)}' aria-label='Ver la ficha de {e(h)} - {e(a)}'>"
+            f"<span class='lh-lab'><span>{lab}</span><span>{e(when)}</span></span>"
+            f"<div class='lh-tt'>{eq(h)}{mid}{eq(a)}</div>{px}<span class='lh-go'>Ver el partido <i class='fl'>→</i></span></a>{tira}")
+
+
+def _destacado(M, g: pd.DataFrame, tab: dict):
+    """El partido de la jornada: el de los dos equipos mejor clasificados (entre los ocho primeros, si hay)."""
+    if g.empty:
+        return None
+    k = lambda x: tab.get(x.home, (99,))[0] + tab.get(x.away, (99,))[0]
+    xs = sorted(g.itertuples(), key=k)
+    return xs[0]
+
+
+def jornada_view(R, M, Rs, md_def: int) -> str:
+    cur = M[M.season == SEASON]
+    tab = _tabla(M)
+    now = pd.Timestamp.now(tz=TZ).tz_localize(None)
+    blocks = []
+    mds = sorted(int(j) for j in cur.matchday.dropna().unique())
+    for md in mds:
+        g = cur[cur.matchday == md].sort_values("date")
+        h = _destacado(M, g[~g.played] if (~g.played).any() else g, tab)
+        days, last = "", None
+        for x in g.itertuples():
+            dl = _cuando(x, hora=False)
+            if dl != last:
+                days += ("</div>" if last else "") + f"<h3 class='day' data-day='{x.date:%Y-%m-%d}'>{e(dl)}<em class='rel' hidden></em></h3><div class='fxs'>"
+                last = dl
+            if x.played:
+                days += R.fx_row(_sid(x.match_id), x.time, x.home, x.away, None, x.date, (int(x.fthg), int(x.ftag)))
+            else:
+                p = _p3(M, x)
+                days += R.fx_row(_sid(x.match_id), "Por confirmar" if x.pc else x.time, x.home, x.away, list(p[:3]) if p else None,
+                                 x.date, None, ko=None if x.pc else x.ko)
+        days += "</div>" if last else ""
+        blocks.append(f"<div class='jd' data-jd='{md}'{'' if md == md_def else ' hidden'}>{hero_html(M, h, tab) if h is not None else ''}{days}</div>")
+    opts = "".join(f"<option value='{m}'{' selected' if m == md_def else ''}>Jornada {m}</option>" for m in mds)
+    nav = (f"<div class='jnav-w'><button type='button' class='jnow' data-j='{md_def}' hidden>↺ Ir a la actual</button>"
+           f"<div class='jnav' role='group' aria-label='Elegir jornada'><button type='button' data-d='-1' aria-label='Jornada anterior'>‹</button>"
+           f"<select id='jsel' aria-label='Jornada'>{opts}</select><button type='button' data-d='1' aria-label='Jornada siguiente'>›</button></div></div>")
+    return nav, "".join(blocks)
+
+
+def _ley_lf(h: str) -> str:
+    """Leyenda de las zonas de Liga F: Champions (las tres primeras) y descenso (las dos últimas); sin «Europa»."""
+    return re.sub(r"<span><i class='z2'></i>[^<]*</span>", "", h)
+
+
+# --------------------------------------------------------------------------------------------------- ficha del partido
+VC_PLAY = "<svg viewBox='0 0 20 20' aria-hidden='true'><path d='M6 4l10 6-10 6z'/></svg>"
+VC_SAL = "<svg class='vc-sal' viewBox='0 0 20 20' aria-hidden='true'><path d='M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8'/></svg>"
+FH_BAL = "<svg class='fh-bal' viewBox='0 0 20 20' aria-hidden='true'><circle cx='10' cy='10' r='8.2'/><path d='M10 5.6l3.4 2.5-1.3 4h-4.2l-1.3-4z'/></svg>"
+FH_PIN = ("<svg class='fh-ic' viewBox='0 0 30 30' aria-hidden='true'><path d='M15 27s-8-8.5-8-14a8 8 0 0 1 16 0c0 5.5-8 14-8 14z'/>"
+          "<circle cx='15' cy='13' r='3'/></svg>")
+
+
+def video_html(x, v: dict | None) -> str:
+    """El resumen del canal oficial de Liga F en YouTube, en formato «Pantalla» (sin foto: el color del local)."""
+    if not v:
+        return ""
+    cr = lambda t: re.sub(r' data-t="[^"]*"', "", _img(t, 44))
+    return (f"<a class='vcard' href='https://www.youtube.com/watch?v={e(v['id'])}' target='_blank' rel='noopener' "
+            f"aria-label='Ver el resumen {e(x.home)}-{e(x.away)} en YouTube'><span class='vc-ph' style='--cc:{_color(x.home)}'></span>"
+            f"<span class='vc-mk'>{cr(x.home)}<b>{int(x.fthg)}<i></i>{int(x.ftag)}</b>{cr(x.away)}</span><span class='vc-pl'>{VC_PLAY}</span>"
+            f"<span class='vc-tt'><small>Vídeo oficial<span class='vc-cn'> · Liga F</span></small><b>Ver el resumen</b></span>"
+            f"<span class='vc-yt'><span class='vc-ytn'>YouTube</span> {VC_SAL}</span></a>")
+
+
+def _inc(x, r: dict) -> dict:
+    """Los goles, tarjetas y cambios del resumen de ESPN en el formato de report.incidencias."""
+    out = {"sub": [], "tj": {}, "gol": {}, "sale": {}, "ev": []}
+    lado = {"h": "home", "a": "away"}
+    for c in r.get("cambios") or []:
+        mn = f"{c['min']}'"
+        out["sub"].append((mn, lado[c["s"]], c["in"], c["out"]))
+        out["sale"][c["out"]] = mn
+        out["ev"].append({"min": mn, "tipo": "sub", "lado": lado[c["s"]], "para": lado[c["s"]], "quien": c["in"], "otro": c["out"]})
+    for t in r.get("tarj") or []:
+        mn = f"{t['min']}'"
+        doble = t["t"] == "r" and any(k == "A" for k, _ in out["tj"].get(t["j"], []))
+        out["tj"].setdefault(t["j"], []).append(("A" if t["t"] == "y" else "R", mn))
+        out["ev"].append({"min": mn, "tipo": "R" if t["t"] == "r" else "A", "lado": lado[t["s"]], "para": lado[t["s"]], "quien": t["j"], "doble": doble})
+    if r.get("ok"):
+        for g in r.get("goles") or []:
+            mn = g["m"].replace("’", "'")
+            out["gol"].setdefault(g["j"], []).append((mn, "pp" if g["pp"] else "g"))
+            de = lado[g["s"]]
+            out["ev"].append({"min": mn, "tipo": "pp" if g["pp"] else "g", "lado": ("away" if de == "home" else "home") if g["pp"] else de,
+                              "para": de, "quien": g["j"], "pen": g["pen"]})
+    return out
+
+
+def _cabecera(M, x, tab_antes: dict, r: dict | None, p) -> str:
+    """Cabecera «Estadio» de la ficha, sin foto: el azul marino con los colores de los dos clubes a los lados."""
+    def team(t, side):
+        s = tab_antes.get(t)
+        gl = []
+        if x.played and r and r.get("ok"):
+            por: dict = {}
+            for g in r["goles"]:
+                if (g["s"] == "h") == (side == "h"):
+                    nom = "En propia puerta" if g["pp"] else g["j"]
+                    por.setdefault(nom, []).append(g["m"].replace("’", "'") + (" (p.)" if g["pen"] else ""))
+            gl = [f"{e(n) if n == 'En propia puerta' else _jl(n)}\u00a0<span class='nw'>{', '.join(e(m) for m in v)}</span>" for n, v in por.items()]
+        ps = (f"<small class='fh-ps'><em>{s[0]}.ª</em> {s[1]} pts{' antes del partido' if x.played else ''}</small>" if s and s[2] else "")
+        gls = "<ul class='fh-gl'>" + "".join(f"<li>{FH_BAL}<span>{g}</span></li>" for g in gl) + "</ul>" if gl else ""
+        return (f"<div class='fh-t {side}'>{_img(t, 96)}<div class='fh-tx'><a class='fh-n' href='#{crests.tslug(t)}'><b>{nombres.doble(t)}</b></a>"
+                f"{ps}{_chips(M, t, x.date, side).replace("<span class='fm'>", "<span class='fm' aria-label='Sus últimos cinco partidos'>", 1)}{gls}</div></div>")
+    dia = _dia(x.date)
+    if x.played:
+        cen = f"<div class='fh-c'><span class='fh-fin'>Final</span><div class='hsc'>{int(x.fthg)}<i>-</i>{int(x.ftag)}</div><small>{e(dia)}</small></div>"
+    elif x.pc:
+        cen = (f"<div class='fh-c'><small>Jornada del {x.date.day} de {MESES[x.date.month - 1]}</small><strong class='mvs'>VS</strong>"
+               f"<small>Día y hora por confirmar</small></div>")
+    else:
+        iso = f"{x.ko.tz_convert('UTC'):%Y-%m-%dT%H:%M:%SZ}"
+        cen = (f"<div class='fh-c'><small>{e(dia)}</small><strong class='mvs'>{e(x.time)}</strong>"
+               f"<span class='fh-cd' data-ko='{iso}' hidden></span></div>")
+    tiles = ""
+    if p and not x.played:
+        q = LF.pct3(*p[:3]); fav = int(np.argmax(p[:3]))
+        labs = [(_img(x.home, 22), _corto(x.home)), ("", "Empate"), (_img(x.away, 22), _corto(x.away))]
+        tiles = ("<div class='fh-p3'>" + "".join(f"<div class='fh-p{' fav' if i == fav else ''}' style='--i:{i}'><span>{c}{e(l)}</span>"
+                                               f"<b>{q[i]}<small>%</small></b></div>" for i, (c, l) in enumerate(labs)) + "</div>")
+    est = (r or {}).get("estadio") or ""
+    lugar = f"<span class='fh-lu'>{FH_PIN}{e(est)}</span>" if est else ""
+    return (f"<header class='fh'><div class='fh-ph lf'></div><div class='fh-in'><div class='fh-top'><span class='fh-j'>Jornada {int(x.matchday)}</span>{lugar}</div>"
+            f"<div class='fh-row'>{team(x.home, 'h')}{cen}{team(x.away, 'a')}</div>"
+            + (f"<div class='fh-bot'>{tiles}</div>" if tiles else "") + "</div></header>")
+
+
+def _cifras_partido(R, x) -> str:
+    """El partido en cifras: barras enfrentadas con el color de cada club."""
+    filas = [("Posesión %", x.hposs, 100 - x.hposs if x.hposs == x.hposs else np.nan), ("Tiros", x.hs, x.as_), ("Tiros a puerta", x.hst, x.ast),
+             ("Córners", x.hc, x.ac), ("Paradas", x.hsv, x.asv), ("Faltas", x.hf, x.af), ("Tarjetas", (x.hy or 0) + (x.hr or 0), (x.ay or 0) + (x.ar or 0))]
+    out = ""
+    for k, a, b in filas:
+        if a != a or b != b or a is None or b is None:
+            continue
+        tot = (a + b) or 1
+        fm = lambda v: f"{v:.0f}"
+        out += (f"<div class='cmp-r'><span class='va{' w' if a > b else ''}'>{fm(a)}</span><span class='bars'><i class='ba' style='width:{100 * a / tot:.0f}%'></i>"
+                f"<i class='bb' style='width:{100 * b / tot:.0f}%'></i></span><span class='vb{' w' if b > a else ''}'>{fm(b)}</span><small>{e(k)}</small></div>")
+    if not out:
+        return ""
+    return f"<div class='cmp-grid' style='{R.cc_style(x.home, x.away)}'>{R.cmp_head(x.home, x.away)}{out}</div><p class='note'>Datos de ESPN.</p>"
+
+
+def _sin_ceros(h: str) -> str:
+    """«En casa esta temporada: 0 victorias, 1 empate y 2 derrotas» → «En casa esta temporada: 1 empate y 2 derrotas»."""
+    def f(m):
+        partes = [x for x in re.split(r", | y ", m.group(2)) if not x.startswith("0 ")]
+        if not partes:
+            return m.group(0)
+        return m.group(1) + (partes[0] if len(partes) == 1 else ", ".join(partes[:-1]) + " y " + partes[-1])
+    return re.sub(r"((?:En casa|Fuera) esta temporada: )(\d+ \w+(?:, \d+ \w+)* y \d+ \w+)", f, h)
+
+
+def _linea_movil(h: str) -> str:
+    """En el móvil (unos 340 px de tira) un nombre largo a mitad de partido se salía por la derecha: el nombre de pila va
+    en `.lf-nom` (se esconde en el móvil) y, si con el apellido tampoco cabe hacia la derecha, se escribe hacia la izquierda
+    (`izm`, como hace la tira con los del final)."""
+    def nombre(m):
+        t = m.group(2)
+        p = t.split(" ", 1)
+        return m.group(1) + (f"<span class='lf-nom'>{p[0]} </span>{p[1]}" if len(p) == 2 else t) + "</a>"
+    h = re.sub(r"(<a class='pl' href='[^']*'>)([^<]*)</a>", nombre, h)
+
+    def lado(m):
+        cl, pos, resto = m.group(2), float(m.group(3)), m.group(4)
+        n = len(re.sub(r"<span class='lf-nom'>.*?</span>|<[^>]+>", "", resto.split("<em", 1)[0]))
+        cl = cl.replace(" izm", "")
+        for w in ((n * 7.4 + 64) / 3.4, (n * 7.4 + 30) / 3.4):     # con el marcador y, si no cabe, sin él
+            if pos + w <= 100 or pos - w >= 0:
+                break
+        else:
+            cl += " lf-apr"                                        # ni así: se quita el marcador de la etiqueta
+        if pos + w > 100 and (pos - w >= 0 or pos > 50):
+            cl += " izm"
+        return f"{m.group(1)}{cl}' style='--x:{m.group(3)}{resto}"
+    return re.sub(r"(<span class='lp-e lp-[gr])([^']*)' style='--x:([\d.]+)(.*?</span></span>)", lado, h)
+
+
+def _onces(x, r: dict) -> str:
+    def col(s, t):
+        J = [j for j in r.get("jug") or [] if j["s"] == s]
+        tit = sorted([j for j in J if j["tit"]], key=lambda j: {"G": 0}.get(j["pos"], 1))
+        if not tit:
+            return ""
+        sale = {str(c.get("pout")): c.get("min") for c in r.get("cambios") or [] if c.get("s") == s}
+        def cambio(j):
+            m = sale.get(str(j["pid"]))
+            if m is None:
+                return ""
+            return (f"<span class='lf-sb' title='Cambiada en el {m}'><svg viewBox='0 0 16 16' aria-hidden='true'><circle cx='8' cy='8' r='7' "
+                    f"fill='#fff' stroke='rgba(0,0,0,.45)'/><path d='M5 8h6M8.5 5.5 11 8l-2.5 2.5' fill='none' stroke='#d7261e' stroke-width='1.8' "
+                    f"stroke-linecap='round' stroke-linejoin='round'/></svg>{e(str(m))}{'' if str(m).endswith(chr(39)) else chr(39)}</span>")
+        li = "".join(f"<li><b>{e(str(j['d']))}</b>{_jl(j['j'])}{'<i class=lu-g title=Gol></i>' * j['g']}"
+                     f"{'<i class=lu-ta title=Amarilla></i>' if j['y'] else ''}{'<i class=lu-tr title=Roja></i>' if j['r'] else ''}{cambio(j)}</li>" for j in tit)
+        return f"<div><h4>{_img(t, 18)}{e(_corto(t))}</h4><ol class='lf-xi'>{li}</ol></div>"
+    a, b = col("h", x.home), col("a", x.away)
+    return f"<div class='lf-xis'>{a}{b}</div>" if a or b else ""
+
+
+def _forma(M, t, before) -> str:
+    g = M[M.played & ((M.home == t) | (M.away == t)) & (M.date < before)].tail(5).iloc[::-1]
+    li = ""
+    for x in g.itertuples():
+        gf, ga, k = _res(x, t)
+        enl = f"href='#{_sid(x.match_id)}'" if x.season == SEASON else ""
+        tag = "a" if enl else "span"
+        li += (f"<li><{tag} {enl} class='lf-fr'><i class='f{k}' aria-label='{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]}'>{k}</i>"
+               f"<span class='d'>{x.date:%d/%m}</span><span class='l'>{e(_corto(x.home))} <b>{int(x.fthg)}-{int(x.ftag)}</b> {e(_corto(x.away))}</span></{tag}></li>")
+    return f"<div><h4>{_img(t, 20)}{e(_corto(t))}</h4><ul class='lf-r'>{li}</ul></div>" if li else ""
+
+
+def _cara(M, x) -> str:
+    H, A = x.home, x.away
+    g = M[M.played & (M.date < x.date) & (((M.home == H) & (M.away == A)) | ((M.home == A) & (M.away == H)))]
+    if g.empty:
+        return "<p class='note'>No se habían cruzado en Liga F en las dos últimas temporadas.</p>"
+    gan = lambda y: y.home if y.fthg > y.ftag else (y.away if y.ftag > y.fthg else None)
+    wh = sum(gan(y) == H for y in g.itertuples()); wa = sum(gan(y) == A for y in g.itertuples()); de = len(g) - wh - wa
+    bal = (f"<div class='h2x-b'><div class='h2x-s h'>{_img(H, 30)}<b>{wh}</b><span>{'victoria' if wh == 1 else 'victorias'}</span></div>"
+           f"<div class='h2x-s x'><b>{de}</b><span>{'empate' if de == 1 else 'empates'}</span></div>"
+           f"<div class='h2x-s a'><span>{'victoria' if wa == 1 else 'victorias'}</span><b>{wa}</b>{_img(A, 30)}</div></div>"
+           f"<div class='h2x-bar' aria-hidden='true'><i class='h' style='flex:{wh}'></i><i class='x' style='flex:{de}'></i><i class='a' style='flex:{wa}'></i></div>"
+           f"<p class='h2x-n'>{len(g)} {'partido' if len(g) == 1 else 'partidos'} de Liga F desde {g.iloc[0].date.year}</p>")
+    rows = ""
+    for y in g.iloc[::-1].head(6).itertuples():
+        wn = gan(y)
+        sc = f"<span class='h2x-sc'>{int(y.fthg)}<i>-</i>{int(y.ftag)}</span>"
+        if y.season == SEASON:
+            sc = f"<a class='h2x-sc' href='#{_sid(y.match_id)}'>{int(y.fthg)}<i>-</i>{int(y.ftag)}</a>"
+        rows += (f"<li><span class='h2x-d'>{y.date:%d/%m/%y}</span><span class='h2x-t h{' w' if wn == y.home else ''}'>{e(_corto(y.home))}{_img(y.home, 20)}</span>"
+                 f"{sc}<span class='h2x-t a{' w' if wn == y.away else ''}'>{_img(y.away, 20)}{e(_corto(y.away))}</span></li>")
+    return f"<div class='h2x'>{bal}<ul class='h2x-l'>{rows}</ul></div>"
+
+
+def _ida(M, x) -> str:
+    """La ida (o la vuelta): el otro partido de los dos esta temporada."""
+    o = M[(M.season == SEASON) & (M.home == x.away) & (M.away == x.home)]
+    if o.empty:
+        return ""
+    y = o.iloc[0]
+    es_ida = y.date < x.date
+    lab = "La ida" if es_ida else "La vuelta"
+    if y.played:
+        cen = f"<b class='lf-id-sc'>{int(y.fthg)}<i>-</i>{int(y.ftag)}</b>"
+        txt = f"{_dia(y.date)} · jornada {int(y.matchday)}"
+    else:
+        cen = "<b class='lf-id-sc vs'>vs</b>"
+        txt = (f"Jornada {int(y.matchday)} · día y hora por confirmar" if y.pc else f"{_dia(y.date)} · jornada {int(y.matchday)}")
+    return (f"<a class='lf-id' href='#{_sid(y.match_id)}'><small>{lab}</small><span class='lf-id-m'>{_img(y.home, 30)}<span>{e(_corto(y.home))}</span>"
+            f"{cen}<span>{e(_corto(y.away))}</span>{_img(y.away, 30)}</span><span class='lf-id-d'>{e(txt)}</span></a>")
+
+
+def _espera(x, p) -> str:
+    ph, pd_, pa, lh, la = p
+    P = lambda l, k: math.exp(-l) * l ** k / math.factorial(k)
+    best = max(((i, j) for i in range(6) for j in range(6)), key=lambda ij: P(lh, ij[0]) * P(la, ij[1]))
+    pb = P(lh, best[0]) * P(la, best[1])
+    o25 = 1 - sum(P(lh, i) * P(la, j) for i in range(3) for j in range(3) if i + j <= 2)
+    btts = (1 - P(lh, 0)) * (1 - P(la, 0))
+    c = lambda v: f"{v:.1f}".replace(".", ",")
+    kp = [(f"{c(lh)} – {c(la)}", "Goles esperados", f"{_corto(x.home)} – {_corto(x.away)}"),
+          (f"{best[0]}-{best[1]}", "Marcador más probable", f"{100 * pb:.0f} %"),
+          (f"{100 * o25:.0f} %", "Más de 2,5 goles", ""), (f"{100 * btts:.0f} %", "Ambos marcan", "")]
+    return ("<div class='kp-row'>" + "".join(f"<div class='kp1'><span class='kp-l'>{e(l)}</span><b>{v}</b><small>{e(s)}</small></div>" for v, l, s in kp)
+            + "</div><p class='note'>Con los goles que marca y encaja cada equipo en sus últimos partidos y la ventaja de jugar en casa.</p>")
+
+
+def ficha(R, M, x, Rs: dict, vids: dict) -> str:
+    r = Rs.get(x.match_id) if x.played else None
+    tab_antes = _tabla(M, x.date)
+    p = None if x.played else _p3(M, x)
+    out, n = [], 1
+    if x.played:
+        v = video_html(x, vids.get(x.match_id))
+        if v:
+            out.append(R._cap("", "El resumen", f"<div class='lf-vid'>{v}</div>", "ax-hero"))
+        if r:
+            inc = _inc(x, r)
+            try:
+                from . import fichas_extra as FX
+                lp = _linea_movil(FX.linea_html(x, inc, _jl))
+            except Exception as ex:
+                print(f"[aviso] línea del partido {x.home}-{x.away}: {ex}")
+                lp = ""
+            if lp:
+                out.append(R._cap(n, "La línea del partido", lp)); n += 1
+            c = _cifras_partido(R, x)
+            if c:
+                out.append(R._cap(n, "El partido en cifras", c)); n += 1
+            on = _onces(x, r)
+            if on:
+                out.append(R._cap(n, "Los onces", on + R.lu_cambios(x.home, x.away, inc))); n += 1
+    lleg = _sin_ceros((R.llegan_html(x.home, x.away, x.date, n=4, bare=True) or "").replace("Su máximo goleador:", "Su máxima goleadora:"))
+    if lleg:
+        out.append(R._cap(n, "Cómo llegaban" if x.played else "Cómo llegan", lleg)); n += 1
+    if p:
+        out.append(R._cap(n, "Lo que esperamos", _espera(x, p))); n += 1
+    fo = _forma(M, x.home, x.date) + _forma(M, x.away, x.date)
+    if fo:
+        out.append(R._cap(n, "La forma", f"<div class='lf-fo'>{fo}</div><p class='note'>Sus últimos cinco partidos de liga antes de este. Pulsa uno para verlo.</p>")); n += 1
+    out.append(R._cap(n, "Cara a cara", _cara(M, x))); n += 1
+    ida = _ida(M, x)
+    if ida:
+        out.append(R._cap(n, "La ida" if "La ida" in ida else "La vuelta", ida)); n += 1
+    return (f"<section class='detail' id='{_sid(x.match_id)}' style='{R.cc_style(x.home, x.away)}' hidden>"
+            f"<a class='back' href='#inicio'><i class='fl'>←</i> Todos los partidos</a>{_cabecera(M, x, tab_antes, r, p)}"
+            f"<div class='ax'>{''.join(out)}</div><a class='back' href='#inicio'><i class='fl'>←</i> Todos los partidos</a></section>")
+
+
+# --------------------------------------------------------------------------------------------------- equipos
+ICO_CASA = ('<svg class="ico" viewBox="0 0 16 16" aria-label="en casa" role="img"><path d="M2 7.5 8 2.5l6 5V14H10v-4H6v4H2z" '
+            'fill="currentColor"/></svg>')
+
+
+def tarjeta(M, t, tab) -> str:
+    s = tab.get(t)
+    hoy = pd.Timestamp.now(tz=TZ).tz_localize(None) + pd.Timedelta(days=1)
+    chips = _chips(M, t, hoy, "a")
+    nx = M[(M.season == SEASON) & ~M.played & ((M.home == t) | (M.away == t))].head(1)
+    prox = ""
+    if len(nx):
+        r = nx.iloc[0]
+        casa = r.home == t
+        prox = f"<span class='nx'>Próximo: <b>{e(_corto(r.away if casa else r.home))}</b> · {'en casa' if casa else 'fuera'}</span>"
+    ph = f"<span class='ph' style='background:linear-gradient(135deg,{_color(t)},#0e1a26 80%)'></span>"
+    return (f"<a class='tm-c' href='#{crests.tslug(t)}'>{ph}<span class='p'>{s[0]}</span><span class='bd'>{_img(t, 64)}<b>{nombres.doble(t)}</b>"
+            f"<span class='m'><em>{s[1]}</em> pts · {s[2]} PJ</span>{chips}{prox}</span></a>")
+
+
+def team_page(R, M, t, tab, ps: pd.DataFrame) -> str:
+    m = M[(M.season == SEASON) & ((M.home == t) | (M.away == t))].sort_values("date")
+    pl = m[m.played]
+    s = tab[t]
+    g_ = sum(_res(x, t)[2] == "G" for x in pl.itertuples()); e_ = sum(_res(x, t)[2] == "E" for x in pl.itertuples()); p_ = len(pl) - g_ - e_
+    gf = sum(_res(x, t)[0] for x in pl.itertuples()); gc = sum(_res(x, t)[1] for x in pl.itertuples())
+    hoy = pd.Timestamp.now(tz=TZ).tz_localize(None) + pd.Timedelta(days=1)
+    nx = m[~m.played].head(1)
+    nx_html = ""
+    if len(nx):
+        r = nx.iloc[0]
+        riv = r.away if r.home == t else r.home
+        casa = r.home == t
+        nx_html = (f"<a class='tm-nx' href='#{_sid(r.match_id)}'><span class='tm-nx-l'>Próximo partido</span>"
+                   f"<span class='tm-nx-m'>{_img(riv, 34)}<b>{e(_corto(riv))}</b></span>"
+                   f"<span class='tm-nx-d'>{R.ICO_CASA if casa else R.ICO_AVION} {'En casa' if casa else 'Fuera'} · {e(_cuando(r) if r.pc else _dia(r.date) + ', ' + f'{r.date:%H:%M}')}</span>"
+                   f"<span class='tm-nx-go'>Ver el partido <i class='fl'>→</i></span></a>")
+    pl_ = lambda n, a, b: f"{n} {a if n == 1 else b}"
+    est = ""
+    for mid in pl[pl.home == t].match_id[::-1]:
+        est = (LF.resumenes().get(mid) or {}).get("estadio") or est
+        if est:
+            break
+    meta = f"<p class='tm-meta nojust'>Estadio: <b>{e(est)}</b></p>" if est else ""
+    head = (f"<header class='tm-h' style='--c:{_color(t)}'>{_img(t, 72)}<div class='tm-hi'><h2>{nombres.doble(t)}</h2>{meta}"
+            f"<p>{s[0]}.ª · {s[1]} puntos · {pl_(g_, 'victoria', 'victorias')}, {pl_(e_, 'empate', 'empates')}, {pl_(p_, 'derrota', 'derrotas')} · goles {gf}-{gc}</p>"
+            f"{_chips(M, t, hoy, 'a')}</div>{nx_html}</header>")
+    out = [head]
+    # sus partidos: la tira de la temporada
+    cas, pts_, jug_, nx_ = "", 0, 0, False
+    for r in m.sort_values(["matchday", "date"]).itertuples():
+        home = r.home == t
+        riv = r.away if home else r.home
+        md = f"J{int(r.matchday)}"
+        if r.played:
+            a, b, k = _res(r, t)
+            pts_ += {"G": 3, "E": 1, "P": 0}[k]; jug_ += 1
+            pal = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
+            cls, txt = f"tz r{k}", f"{a}-{b}"
+            tit = f"{md} · {pal} {a}-{b} {'contra ' + _el(riv) if home else 'en el campo ' + _del(riv)} ({r.date:%d/%m})"
+        else:
+            cls, txt = "tz pend" + ("" if nx_ else " nx"), f"{r.date:%d/%m}"
+            tit = f"{md} · {'Próximo partido: ' if not nx_ else ''}{_corto(riv)}, {'en casa' if home else 'fuera'} ({r.date:%d/%m})"
+            nx_ = True
+        cas += (f"<a class='{cls}' href='#{_sid(r.match_id)}' title='{e(tit)}' aria-label='{e(tit)}'><small>{md}</small>{_img(riv, 26)}"
+                f"<b>{txt}</b><em>{R.ICO_CASA if home else R.ICO_AVION}</em></a>")
+    cab = (f"<div class='tz-sum'><span><b>{jug_}</b> {'jugado' if jug_ == 1 else 'jugados'}</span><span><b>{pts_}</b> puntos</span>"
+           f"<span><b>{len(m) - jug_}</b> por jugar</span><span class='tz-ley'><i class='rG'></i>Victoria <i class='rE'></i>Empate "
+           f"<i class='rP'></i>Derrota <i class='pend'></i>Por jugar</span></div>")
+    out.append(R._cap("", "Sus partidos", f"{cab}<div class='tz-row' style='--n:{(len(m) + 1) // 2}'>{cas}</div>"
+                      "<p class='note'>Su marcador va primero. Pulsa una casilla para ver el partido.</p>"))
+    # el equipo en 30 segundos: cifras por partido con su puesto en la liga
+    cur = M[(M.season == SEASON) & M.played]
+    def media(team, f):
+        v = [f(x, x.home == team) for x in cur.itertuples() if team in (x.home, x.away)]
+        v = [y for y in v if y == y and y is not None]
+        return sum(v) / len(v) if v else np.nan
+    K = [("Goles a favor", lambda x, h: x.fthg if h else x.ftag, True, 1), ("Goles en contra", lambda x, h: x.ftag if h else x.fthg, False, 1),
+         ("Posesión", lambda x, h: x.hposs if h else 100 - x.hposs, True, 0), ("Tiros por partido", lambda x, h: x.hs if h else x.as_, True, 1),
+         ("Tiros a puerta", lambda x, h: x.hst if h else x.ast, True, 1), ("Córners a favor", lambda x, h: x.hc if h else x.ac, True, 1)]
+    eqs = list(tab)
+    kp = ""
+    for lab, f, mas, d in K:
+        vals = {q: media(q, f) for q in eqs}
+        v = vals.get(t)
+        if v != v:
+            continue
+        rk = 1 + sum((w > v) if mas else (w < v) for w in vals.values() if w == w)
+        fm = f"{v:.{d}f}".replace(".", ",") + (" %" if lab == "Posesión" else "")
+        kp += f"<div class='kp1'><span class='kp-l'>{e(lab)}</span><b>{fm}</b><small>{rk}.º de {len(eqs)}</small></div>"
+    fr = []
+    if len(pl):
+        fr.append(f"{s[0]}.ª con {s[1]} puntos en {s[2]} partidos.")
+        cero = sum(1 for x in pl.itertuples() if _res(x, t)[1] == 0)
+        if cero:
+            fr.append(f"{pl_(cero, 'portería', 'porterías')} a cero.")
+        q = ps[ps.team == t].groupby("player").totalGoals.sum().sort_values(ascending=False)
+        if len(q) and q.iloc[0] > 0:
+            fr.append(f"Su máxima goleadora: **{q.index[0]}**, con {pl_(int(q.iloc[0]), 'gol', 'goles')}.")
+    body = (f"<div class='ax-plan'>{R._vinetas(fr)}</div>" if fr else "") + (f"<div class='kp-row'>{kp}</div><p class='note'>Media por partido de la temporada y puesto en la liga.</p>" if kp else "")
+    body = re.sub(r"<b>([^<]+)</b>, con", lambda mm: f"{_jl(html.unescape(mm.group(1)))}, con", body)
+    if body:
+        out.append(R._cap("", "El equipo en 30 segundos", body, "ax-hero"))
+    n = 1
+    # la plantilla (las que han jugado esta temporada, de las actas de ESPN)
+    g = ps[ps.team == t]
+    if not g.empty:
+        a = g.groupby("player_id").agg(j=("player", "last"), pj=("match_id", "nunique"), tit=("starter", "sum"), mins=("minutes", "sum"),
+                                       goles=("totalGoals", "sum"), asis=("goalAssists", "sum"), pos=("pos", list))
+        a["grp"] = [_posicion(v) for v in a.pos]
+        def lider(col, lab, uni):
+            x = a[a[col] > 0].sort_values([col, "mins"], ascending=[False, True])
+            if x.empty:
+                return ""
+            pid, v = x.index[0], int(x[col].iloc[0])
+            otros = ", ".join(f"{y.j} {int(getattr(y, col))}" for y in x.iloc[1:3].itertuples())
+            return (f"<a class='ld' href='#j/{e(pid)}'><span class='ld-n'><b>{v}</b><small>{e(uni)}</small></span>"
+                    f"<span class='ld-t'><small>{e(lab)}</small><b>{e(x.j.iloc[0])}</b>"
+                    + (f"<span class='ld-o'>Después: {e(otros)}</span>" if otros else "") + "</span></a>")
+        lideres = lider("goles", "Máxima goleadora", "goles") + lider("asis", "Más asistencias", "asistencias")
+        NOM = {"POR": "Porteras", "DEF": "Defensas", "MED": "Centrocampistas", "DEL": "Delanteras", "": "Otras"}
+        grupos = ""
+        for gk in ("POR", "DEF", "MED", "DEL", ""):
+            x = a[a.grp == gk].sort_values(["mins", "tit"], ascending=False)
+            if x.empty:
+                continue
+            cards = ""
+            for pid, y in x.iterrows():
+                ex = " · ".join(z for z in [f"{int(y.goles)} {'gol' if y.goles == 1 else 'goles'}" if y.goles else "",
+                                            f"{int(y.asis)} asist." if y.asis else ""] if z)
+                tt = (f"{int(y.pj)} {'partido' if y.pj == 1 else 'partidos'}, "
+                      + (f"{int(y.tit)} de titular" if y.tit else ("de suplente" if y.pj == 1 else "todos de suplente")))
+                cards += (f"<a class='pj' href='#j/{e(pid)}'><span class='pj-t'><b>{e(y.j)}</b><small>{tt}{(' · ' + ex) if ex else ''}</small></span></a>")
+            grupos += f"<h4 class='an-h pl-gh'>{NOM[gk]}</h4><div class='pj-grid'>{cards}</div>"
+        out.append(R._cap(n, "La plantilla", f"<div class='ld-grid'>{lideres}</div>{grupos}<p class='note'>Las que han jugado en Liga F esta temporada, por minutos. Datos de las actas de ESPN.</p>")); n += 1
+    # en casa y fuera
+    def split(home):
+        x = pl[pl.home == t] if home else pl[pl.away == t]
+        if x.empty:
+            return None
+        a_ = (x.fthg if home else x.ftag).astype(float); b_ = (x.ftag if home else x.fthg).astype(float)
+        sh = (x.hs if home else x.as_).astype(float)
+        return {"Puntos por partido": np.where(a_ > b_, 3, np.where(a_ == b_, 1, 0)).mean(), "Goles a favor": a_.mean(),
+                "Goles en contra": b_.mean(), "Tiros por partido": sh.mean(), "n": len(x)}
+    H, A = split(True), split(False)
+    if H and A:
+        cmp_ = ""
+        for k in ("Puntos por partido", "Goles a favor", "Goles en contra", "Tiros por partido"):
+            a_, b_ = H[k], A[k]
+            if a_ != a_ or b_ != b_:
+                continue
+            low = k == "Goles en contra"
+            sa, sb = ((1 / max(a_, .01)), (1 / max(b_, .01))) if low else (a_, b_)
+            tot = (sa + sb) or 1
+            fm = lambda v: f"{v:.{2 if k.startswith('Puntos') else 1}f}".replace(".", ",")
+            cmp_ += (f"<div class='cmp-r'><span class='va{' w' if sa > sb else ''}'>{fm(a_)}</span><span class='bars'><i class='ba' style='width:{100 * sa / tot:.0f}%'></i>"
+                     f"<i class='bb' style='width:{100 * sb / tot:.0f}%'></i></span><span class='vb{' w' if sb > sa else ''}'>{fm(b_)}</span><small>{e(k)}</small></div>")
+        out.append(R._cap(n, "En casa y fuera", f"<div class='cmp-grid' style='--ch:{R._color_barra(t)};--ca:{R._GRIS_VIS}'><div class='cmp-hd'><span><i class='sw'></i><b>En casa · {H['n']} partidos</b></span>"
+                          f"<span class='a'><b>Fuera · {A['n']} partidos</b><i class='sw a'></i></span></div>{cmp_}</div>")); n += 1
+    return (f"<section class='detail team' id='{crests.tslug(t)}' hidden><a class='back' href='#v-equipos'>← Todos los equipos</a>"
+            f"<div class='ax'>{''.join(out)}</div><a class='back' href='#v-equipos'>← Todos los equipos</a></section>")
+
+
+def sigue_html(M, tab) -> tuple[str, str]:
+    """«Sigue a tu equipo»: la misma franja que Primera (navegacion.JS), con su clave propia en el navegador."""
+    teams = sorted(tab, key=lambda t: t.lower())
+    hoy = pd.Timestamp.now(tz=TZ).tz_localize(None) + pd.Timedelta(days=1)
+    sel = lambda: ("<select class='tu-s' aria-label='Elige tu equipo'><option value=''>Elige equipo…</option>"
+                   + "".join(f"<option value='{crests.tslug(t)}'>{e(_corto(t))}</option>" for t in teams) + "</select>")
+    tpls = []
+    for t in teams:
+        s = tab[t]
+        sl = crests.tslug(t)
+        nx = M[(M.season == SEASON) & ~M.played & ((M.home == t) | (M.away == t))].head(1)
+        prox = ""
+        if len(nx):
+            r = nx.iloc[0]
+            casa = r.home == t
+            dias = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+            prox = (f"<a class='tu-pr' href='#{_sid(r.match_id)}'><small>Próximo</small><b>{e(_corto(r.away if casa else r.home))}</b>"
+                    f"<span>{('semana del ' + str(r.date.day) + ' ' + MESES[r.date.month - 1][:3] + ' · hora por confirmar') if r.pc else f'{dias[r.date.dayofweek]} {r.date.day} {MESES[r.date.month - 1][:3]} · {r.date:%H:%M}'} · {'en casa' if casa else 'fuera'}</span></a>")
+        tpls.append(f"<template class='tu-t' data-t='{sl}'><a class='tu-cr' href='#{sl}' aria-label='{e(t)}'>{_img(t, 46)}</a>"
+                    f"<div class='tu-i'><small>Tu equipo</small><a class='tu-n' href='#{sl}'>{e(_corto(t))}</a>"
+                    f"<div class='tu-d'><strong>{s[0]}.ª</strong> · {s[1]} puntos · {s[2]} partidos</div>{_chips(M, t, hoy, 'h')}</div>{prox}"
+                    f"<div class='tu-b'><button type='button' class='tu-c'>Cambiar</button>"
+                    f"<button type='button' class='tu-q' aria-label='Dejar de seguir a {e(_corto(t))}'>Quitar</button></div></template>")
+    franja = (f"<div class='tu' id='tu-eq' data-k='lab-tu-f' hidden><div class='tu-sel' hidden><span class='tu-l'>Sigue a tu equipo</span>"
+              f"{sel()}<button type='button' class='tu-x' aria-label='Cerrar'>×</button></div><div class='tu-on' hidden></div>{''.join(tpls)}</div>")
+    return franja, f"<div class='tu-eqv'><span class='tu-l'>Tu equipo</span>{sel()}</div>"
+
+
+# --------------------------------------------------------------------------------------------------- jugadoras
+def jugadoras_data(M, ps: pd.DataFrame) -> dict:
+    """Lo que necesita la ficha de cada jugadora (se monta en el navegador al abrirla)."""
+    info = M.set_index("match_id")
+    out = {}
+    for pid, g in ps.groupby("player_id"):
+        if not pid:
+            continue
+        g = g.assign(d=g.match_id.map(info.date)).sort_values("d")
+        t = g.team.iloc[-1]
+        P = []
+        for y in g.itertuples():
+            x = info.loc[y.match_id]
+            casa = x.home == y.team
+            riv = x.away if casa else x.home
+            gf, gc = (x.fthg, x.ftag) if casa else (x.ftag, x.fthg)
+            P.append([_sid(y.match_id), f"{y.d:%d/%m}", int(x.matchday), riv, int(casa), int(gf), int(gc), int(y.minutes), int(y.starter),
+                      int(y.totalGoals), int(y.goalAssists), int(y.yellowCards), int(y.redCards),
+                      int(y.saves) if y.saves == y.saves else -1, int(y.goalsConceded)])
+        out[str(pid)] = {"n": g.player.iloc[-1], "t": t, "l": _posicion(list(g.pos)), "p": P}
+    return out
+
+
+JUG_JS = r"""<script>
+(() => {   // ficha de cada jugadora de Liga F: se monta al abrirla (#j/<id>) con los datos que lleva la página
+  const D = window.LF_J || {}, EQ = window.LF_EQ || {};
+  let antes = "";
+  addEventListener("hashchange", ev => { try { const h = new URL(ev.oldURL).hash.slice(1); if (h && !h.startsWith("j/")) antes = decodeURIComponent(h); } catch (_) {} });
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const mil = n => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+  const cr = (t, s) => EQ[t] ? `<i class="cr crx crx-${EQ[t][0]}" style="--s:${s}px" aria-hidden="true"></i>` : "";
+  const LIN = {POR: "Portera", DEF: "Defensa", MED: "Centrocampista", DEL: "Delantera"};
+  window.LabPlayer = {open(id, v) {
+    const j = D[id];
+    const vuelta = antes ? `<a class="back" href="#${esc(antes)}">← Volver</a>` : `<a class="back" href="#v-estadisticas">← Estadísticas</a>`;
+    if (!j) { v.innerHTML = vuelta + "<p class='note'>No tenemos la ficha de esta jugadora.</p>"; return; }
+    const P = j.p, por = j.l === "POR";
+    const s = k => P.reduce((a, x) => a + (x[k] > 0 ? x[k] : 0), 0);
+    const pj = P.length, tit = s(8), min = s(7), gol = s(9), asi = s(10), am = s(11), ro = s(12), sv = s(13), gc = s(14);
+    const cero = P.filter(x => x[7] >= 85 && x[14] === 0).length;
+    const cif = por ? [[pj, "partidos"], [mil(min), "minutos"], [sv, "paradas"], [gc, "goles encajados"], [cero, "porterías a cero"]]
+                    : [[pj, "partidos"], [tit, "de titular"], [mil(min), "minutos"], [gol, "goles"], [asi, "asistencias"]];
+    const eq = EQ[j.t] || ["", j.t, ""];
+    const filas = P.slice().reverse().map(x => {
+      const r = x[5] > x[6] ? "G" : x[5] === x[6] ? "E" : "P";
+      const ex = [x[9] ? "⚽".repeat(Math.min(x[9], 4)) : "", x[10] ? `${x[10]} asist.` : "", x[11] ? "<i class='lu-ta' title='Amarilla'></i>" : "", x[12] ? "<i class='lu-tr' title='Roja'></i>" : "",
+                  por && x[13] >= 0 ? `${x[13]} paradas` : ""].filter(Boolean).join(" ");
+      return `<a class="lfj-m" href="#${x[0]}"><small>J${x[2]} · ${x[1]}</small><span class="lfj-r">${cr(x[3], 22)}<b>${x[4] ? "" : "en "}${esc((EQ[x[3]] || [0, x[3]])[1])}</b></span>`
+        + `<span class="lfj-s r${r}">${x[5]}-${x[6]}</span><span class="lfj-n">${x[8] ? "Titular" : "Suplente"} · ${x[7]}'</span><span class="lfj-x">${ex}</span></a>`;
+    }).join("");
+    v.innerHTML = `${vuelta}<header class="tm-h lfj-h" style="--c:${eq[2] || "#1b3550"}">${cr(j.t, 72)}<div class="tm-hi"><h2>${esc(j.n)}</h2>`
+      + `<p><a class="fh-n" href="#${eq[3] || ""}">${esc(eq[1])}</a>${LIN[j.l] ? " · " + LIN[j.l] : ""}</p></div></header>`
+      + `<div class="ax"><section class="axc ax-hero"><header class="axc-h"><h3>La jugadora en cifras</h3></header><div class="lfj-c">${cif.map(c => `<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")}</div>`
+      + `${am || ro ? `<p class="note">${am} ${am === 1 ? "amarilla" : "amarillas"}${ro ? ` y ${ro} ${ro === 1 ? "roja" : "rojas"}` : ""} esta temporada.</p>` : ""}</section>`
+      + `<section class="axc"><header class="axc-h"><span class="axc-n">1</span><h3>Sus partidos</h3></header><div class="lfj-ms">${filas}</div>`
+      + `<p class="note">Partidos de Liga F de esta temporada en los que jugó, el último primero. El marcador es el de su equipo.</p></section></div>${vuelta}`;
+  }};
+})();
+</script>"""
+
+
+# --------------------------------------------------------------------------------------------------- CSS propio
+CSS_LF = """
+/* Liga F (17/12/2026): «Partido de la jornada» con los colores de los dos clubes, sin foto */
+a.lh { position: relative; display: block; color: #fff !important; text-decoration: none; padding: 18px 20px 16px; overflow: hidden; isolation: isolate;
+  border-bottom: 4px solid var(--ambar, #f0b23e); background: linear-gradient(105deg, var(--ch) 0 30%, transparent 30.2%), linear-gradient(105deg, transparent 69.8%, var(--ca) 70%),
+  radial-gradient(120% 160% at 50% 0, #1d4468, #12263a 70%); box-shadow: 0 14px 30px -22px rgba(18,38,58,.55); }
+a.lh::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,24,38,.55), rgba(11,24,38,.86) 30%, rgba(11,24,38,.86) 70%, rgba(11,24,38,.55)); }
+a.lh > * { position: relative; }
+.lh-lab { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--ambar, #f0b23e); font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase;
+  background: rgba(10,22,34,.75); padding: 5px 10px; }
+.lh-lab span + span { color: #fff; }
+.lh-tt { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 14px 0 12px; text-align: center; }
+.lh-tt > div { display: grid; justify-items: center; gap: 6px; min-width: 0; }
+.lh-tt b { font: 400 clamp(22px, 3vw, 34px)/1 var(--titular); text-transform: uppercase; overflow-wrap: anywhere; }
+.lh-tt small { color: #dbe4ee; font-size: 12.5px; }
+.lh-tt > em { font: 400 24px var(--titular); font-style: normal; color: var(--ambar, #f0b23e); }
+.lh-tt > em.lh-sc { font-size: clamp(40px, 6vw, 64px); color: #fff; } .lh-tt > em.lh-sc i { color: var(--ambar, #f0b23e); font-style: normal; margin: 0 .08em; }
+.lh-p3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto; }
+.lh-p3 span { background: rgba(255,255,255,.12); text-align: center; padding: 6px; font: 600 10.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #e3eaf2;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lh-p3 span b { display: block; font: 400 24px/1 var(--titular); color: #fff; letter-spacing: 0; }
+.lh-p3 span.fav { background: #fdf0d3; color: #5c3b04; } .lh-p3 span.fav b { color: #12263a; }
+.lh-go { display: block; margin-top: 12px; text-align: right; font: 700 11.5px var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ambar, #f0b23e); }
+.lh-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); background: #fff; box-shadow: 0 14px 30px -22px rgba(18,38,58,.45); margin-bottom: 14px; }
+.lh-strip > div { padding: 10px 12px; display: flex; align-items: center; gap: 8px; font-size: 13px; border-right: 1px solid var(--line); min-width: 0; }
+.lh-strip > div:last-child { border: 0; }
+.lh-strip small { display: block; font: 700 10px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lh-cc { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; min-width: 0; }
+a.lh-cc:hover { background: #f2f6fa; }
+.lh-strip .sc2 { font: 400 15px var(--titular); background: var(--navy); color: #fff; padding: 2px 6px; white-space: nowrap; }
+@media (max-width: 640px) { .lh-strip { grid-template-columns: minmax(0, 1fr); } .lh-strip > div { border-right: 0; border-bottom: 1px solid var(--line); } a.lh { padding: 14px 12px; } }
+.jd > a.lh { margin-top: 0; }
+/* cabecera de la ficha sin foto: los colores de los dos clubes a los lados */
+.fh-ph.lf::before { background: linear-gradient(105deg, var(--ch) 0 22%, transparent 22.2%), linear-gradient(105deg, transparent 77.8%, var(--ca) 78%) !important; opacity: .55 !important; }
+.lf-vid .vcard { max-width: 560px; }
+.lf-fo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lf-fo h4, .lf-xis h4 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font: 700 14px var(--display); text-transform: uppercase; color: var(--navy); }
+.lf-r { list-style: none; margin: 0; padding: 0; }
+.lf-r li .lf-fr { display: flex; gap: 10px; align-items: center; padding: 6px 4px; border-bottom: 1px solid #edf0f3; font-size: 13.5px; color: inherit; text-decoration: none; }
+.lf-r li a.lf-fr:hover { background: #f2f6fa; }
+.lf-r .d { color: var(--muted); font-size: 12px; min-width: 40px; }
+.lf-r i { font-style: normal; font: 700 11px var(--display); width: 18px; height: 18px; display: grid; place-items: center; color: #fff; flex: none; }
+.lf-r i.fG { background: #1e7a3c; } .lf-r i.fE { background: #6b7783; } .lf-r i.fP { background: #c62828; }
+.lf-xis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 12px; }
+.lf-xi { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.lf-xi li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #edf0f3; font-size: 13.5px; }
+.lf-xi li b { width: 24px; text-align: right; font: 700 12px var(--display); color: var(--muted); }
+.lf-xi .lu-g { flex: none; width: 12px; height: 12px; border-radius: 50% !important; background: radial-gradient(circle, #12263a 0 2.4px, #fff 2.8px) !important; box-shadow: inset 0 0 0 1.5px #12263a; display: inline-block; }
+.lf-xi .lf-sb { display: inline-flex; align-items: center; gap: 3px; font: 700 11px var(--display); color: #b3261e; }
+.lf-xi .lf-sb svg { width: 14px; height: 14px; }
+.lf-xi li > a, .lf-xi li > span.nm { margin-right: 2px; }
+@media (max-width: 560px) { .lp .lf-nom, .lp .lf-apr .lp-m { display: none; } }
+/* «Hora por confirmar» no cabía en la casilla de 46 px de la fila compacta del móvil (17/12/2026) */
+@media (max-width: 600px) { html body .fxs > .fx.pc { grid-template-columns: 66px minmax(0, 1fr) auto minmax(0, 1fr); }
+  html body .fxs > .fx .tm.pc { font-size: 9.5px; letter-spacing: 0; padding: 0 2px; } }
+.lf-xi .lu-ta, .lf-xi .lu-tr, .lfj-x .lu-ta, .lfj-x .lu-tr { display: inline-block; width: 9px; height: 12px; background: #f2c200; } .lf-xi .lu-tr, .lfj-x .lu-tr { background: #c62828; }
+a.lf-id { display: grid; gap: 6px; justify-items: center; padding: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px #d5dde5; color: inherit; text-decoration: none; max-width: 560px; }
+a.lf-id:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+a.lf-id small { font: 700 10.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.lf-id-m { display: flex; align-items: center; gap: 10px; font: 400 18px var(--titular); text-transform: uppercase; color: var(--navy); flex-wrap: wrap; justify-content: center; }
+.lf-id-sc { background: var(--navy); color: #fff; padding: 3px 10px; border-bottom: 3px solid var(--ambar, #f0b23e); font: 400 22px var(--titular); }
+.lf-id-sc i { font-style: normal; color: var(--ambar, #f0b23e); margin: 0 .1em; }
+.lf-id-d { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 700px) { .lf-fo, .lf-xis { grid-template-columns: minmax(0, 1fr); } }
+/* ficha de jugadora */
+.lfj-h .fh-n { color: #fff; }
+.lfj-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.lfj-c div { background: #fff; box-shadow: inset 0 0 0 1.5px #d5dde5; padding: 10px 12px; display: grid; gap: 2px; }
+.lfj-c b { font: 400 30px/1 var(--titular); color: var(--navy); } .lfj-c span { font: 600 11px var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.lfj-ms { display: grid; gap: 4px; }
+a.lfj-m { display: grid; grid-template-columns: 92px minmax(0, 1fr) 54px 130px minmax(0, 1fr); align-items: center; gap: 10px; padding: 7px 10px; background: #fff;
+  color: inherit; text-decoration: none; box-shadow: inset 0 0 0 1px #e3e9ef; }
+a.lfj-m:hover { background: #f2f6fa; }
+.lfj-m small { color: var(--muted); font-size: 12px; } .lfj-r { display: flex; align-items: center; gap: 8px; min-width: 0; } .lfj-r b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lfj-s { font: 400 16px var(--titular); text-align: center; color: #fff; padding: 2px 0; } .lfj-s.rG { background: #1e7a3c; } .lfj-s.rE { background: #6b7783; } .lfj-s.rP { background: #c62828; }
+.lfj-n { font-size: 12.5px; color: var(--muted); } .lfj-x { font-size: 12.5px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 700px) { a.lfj-m { grid-template-columns: 70px minmax(0, 1fr) 48px; } .lfj-n, .lfj-x { grid-column: 2 / -1; } }
+"""
+
+
+# --------------------------------------------------------------------------------------------------- montaje
+def _cambia(h: str, pares) -> str:
+    for a, b in pares:
+        h = h.replace(a, b)
+    return h
+
+
+# textos de Primera que en Liga F van en femenino o con sus zonas
+FEMENINO_EST = [(">Jugadores<", ">Jugadoras<"), (">Porteros<", ">Porteras<"), (">Jugador<", ">Jugadora<"), (">Portero<", ">Portera<"),
+                ("'#est-jugadores'>Jugadores", "'#est-jugadores'>Jugadoras"), ("'#est-porteros'>Porteros", "'#est-porteros'>Porteras"),
+                ("Porteros con 450 minutos o más", "Porteras con 450 minutos o más"), ("El de mejor porcentaje de paradas", "La de mejor porcentaje de paradas"),
+                ("Los rematadores", "Las rematadoras"), ("Ver los rematadores", "Ver las rematadoras"), ("Ocultar los rematadores", "Ocultar las rematadoras"),
+                ("Los más certeros", "Las más certeras"), ("jugadores con 15 tiros o más", "jugadoras con 15 tiros o más"),
+                ("Porterías a cero, en partidos que jugó enteros", "Porterías a cero, en partidos que jugó enteros"),
+                ("Datos de las actas de cada partido de la temporada.", "Datos de las actas de ESPN de cada partido de la temporada."),
+                ("Cómo han ido sumando goles los seis primeros", "Cómo han ido sumando goles las seis primeras")]
+LIGAF_TEMP = [("Campeón ", "Campeona "), ("Top 4 ", "Champions "), ("de ser campeón", "de ser campeona"),
+              ("quedar entre los cuatro primeros", "quedar entre los tres primeros (las plazas de la Champions)")]
+
+
+def _sin_xg(h: str) -> str:
+    """La tabla de equipos de Estadísticas sin las columnas de goles esperados (Liga F no los tiene)."""
+    i = h.find("<section class=\"panel st-sec\" id=\"est-equipos\">")
+    if i < 0:
+        return h
+    j = h.find("</section>", i)
+    sec = h[i:j]
+    celda = re.compile(r"<t[hd][^>]*>.*?</t[hd]>", re.S)
+
+    def fila(m):
+        tr = m.group(0)
+        cs = celda.findall(tr)
+        if len(cs) < 9:
+            return tr
+        cs = cs[:6] + cs[8:]
+        out = []
+        for k, c in enumerate(cs):
+            out.append(re.sub(r"data-k='\d+'", f"data-k='{k}'", c) if c.startswith("<th") and "data-k=" in c else c)
+        return re.sub(r"<tr([^>]*)>.*</tr>", lambda mm: f"<tr{mm.group(1)}>" + "".join(out) + "</tr>", tr, flags=re.S)
+    sec = re.sub(r"<tr[^>]*>.*?</tr>", fila, sec, flags=re.S)
+    sec = sec.replace("En «GC» y «xG en contra», ordenar pone primero a quien menos concede.", "En «GC», ordenar pone primero a quien menos concede.")
+    return h[:i] + sec + h[j:]
+
+
+def build() -> str:
+    from . import report as R
+    from . import temporada_extra as TX
+    from . import fichas_extra as FX
+    from . import navegacion as NAV
+    from . import equipos as EQ
+    from . import tema, ligaf_videos
+    _LFCR.clear()
+    try:
+        _LFCR.update(json.loads((LF.DIR / "crests.json").read_text()))
+    except Exception:
+        pass
+    crests.reset_used()
+    M, Rs = cargar()
+    ps = player_stats(M, Rs)
+    PIDS.clear()
+    PIDS.update({r.player: r.player_id for r in ps.itertuples()})
+    gl = [{"match_id": mid, "minuto": g["min"], "side": "home" if g["s"] == "h" else "away"}
+          for mid, x in Rs.items() if x.get("ok") for g in x["goles"]]
+    goles = pd.DataFrame(gl, columns=["match_id", "minuto", "side"])
+    cur = M[M.season == SEASON]
+    sids = {mid: _sid(mid) for mid in cur.match_id}
+    vids = ligaf_videos.load().get("partidos", {})
+    now = pd.Timestamp.now(tz=TZ).tz_localize(None)
+    pend = cur[~cur.played & (cur.date >= now - pd.Timedelta(hours=3))]
+    md_def = int(pend.matchday.min()) if len(pend) else int(cur[cur.played].matchday.max())
+    tab = _tabla(M)
+    sim = simular(M)
+    temp_n = "Liga F · 2026-27"
+    with _como_ligaf(M, ps, goles, sids) as R:
+        # Jornada
+        nav, blocks = jornada_view(R, M, Rs, md_def)
+        LC = R.liga_cifras(M)
+        c_j = []
+        if LC.get("lider"):
+            c_j.append((f"{LC['lider'][1]}<small>pts</small>", f"{LC['lider'][0]}, líder",
+                        f"<a class='vst-a' href='#{crests.tslug(LC['lider'][0])}'>{e(_corto(LC['lider'][0]))}</a>, líder"))
+        if LC.get("pichichi"):
+            _pi, _em = LC["pichichi"], LC.get("pichichi_emp", 0)
+            cola = "máxima goleadora" if not _em else ("empatada arriba con otra" if _em == 1 else f"empatada arriba con {_em} más")
+            c_j.append((f"{_pi[1]}<small>goles</small>", f"{_pi[0]}, {cola}", f"<a class='pl vst-a' href='#j/{_pi[2]}'>{e(_pi[0])}</a>, {cola}"))
+        c_j.append((f"{LC['jugados']}<small>/{LC['total']}</small>", "partidos jugados"))
+        st_jornada = R.vstage(temp_n, f"Jornada <b>{md_def}</b>", c_j, extra=nav, tid="jtitle")
+        lado = _ley_lf(R.standings_html(M)) + R.leaders_html(M)
+        lado = lado.replace("<h5>Ganando<small>victorias seguidas</small>", "<h5>Ganando<small>victorias seguidas</small>")
+        # Temporada
+        c_t = []
+        if not sim.empty:
+            pv = lambda v: ("&gt;99" if v >= 0.995 else ("&lt;1" if v < 0.005 else f"{100 * v:.0f}")) + "<small>%</small>"
+            S_ = sim.sort_values("campeon", ascending=False)
+            c_t.append((pv(S_.campeon.iloc[0]), f"{_corto(S_.equipo.iloc[0])}, campeona"))
+            if S_.campeon.iloc[1] >= 0.005:
+                c_t.append((pv(S_.campeon.iloc[1]), f"{_corto(S_.equipo.iloc[1])}, campeona"))
+            D_ = sim.sort_values("descenso", ascending=False)
+            c_t.append((pv(D_.descenso.iloc[0]), f"{_corto(D_.equipo.iloc[0])}, descenso"))
+        temporada = _cambia(R.temporada_html(M, sim), LIGAF_TEMP)
+        temporada = _ley_lf(temporada)
+        st_temp = R.vstage(temp_n, "La <b>temporada</b>", c_t)
+        # Estadísticas
+        st_est = R.vstage(temp_n, "Las <b>estadísticas</b>", R.est_cifras(M), wide=True)
+        est = _sin_xg(_cambia(R.estadisticas_html(M), FEMENINO_EST))
+        # Equipos
+        usadas = int(ps[ps.minutes > 0].player_id.nunique()) if len(ps) else 0
+        at = max(tab, key=lambda t: tab[t][3])
+        st_eq = R.vstage(temp_n, "Los <b>equipos</b>", [(str(len(tab)), "equipos en la liga"), (str(usadas), "jugadoras han jugado esta temporada"),
+                                                           (f"{tab[at][3]}<small>goles</small>", f"{_corto(at)}, mejor ataque")])
+        orden = sorted(tab, key=lambda t: tab[t][0])
+        tarjetas = "<div class='tm-grid'>" + "".join(tarjeta(M, t, tab) for t in orden) + "</div>"
+        equipos = "".join(team_page(R, M, t, tab, ps) for t in orden)
+        franja, linea = sigue_html(M, tab)
+        # fichas de partido
+        fichas = "".join(ficha(R, M, x, Rs, vids) for x in cur.itertuples())
+        # buscador
+        idx = [[_oficial(t), "Equipo", crests.tslug(t), hashlib.md5(t.encode()).hexdigest()[:8], f"{_oficial(t)} {t} {_corto(t)}",
+                {"p": tab[t][0], "pt": tab[t][1], "f": "".join(_res(x, t)[2] for x in cur[cur.played & ((cur.home == t) | (cur.away == t))].iloc[::-1].head(5).itertuples())}]
+               for t in orden]
+        for t in orden:
+            q = cur[(cur.home == t) | (cur.away == t)]
+            for y in list(q[~q.played].head(1).itertuples()) + list(q[q.played].tail(1).itertuples()):
+                det = f"Jugado · {int(y.fthg)}-{int(y.ftag)}" if y.played else f"Partido · {y.date:%d/%m}"
+                ent = [f"{_corto(y.home)} – {_corto(y.away)}", det, _sid(y.match_id), hashlib.md5(y.home.encode()).hexdigest()[:8],
+                       f"{y.home} {y.away} {_corto(y.home)} {_corto(y.away)} {_oficial(y.home)} {_oficial(y.away)}"]
+                if ent not in idx:
+                    idx.append(ent)
+        J = jugadoras_data(M, ps)
+        for pid, j in sorted(J.items(), key=lambda kv: kv[1]["n"]):
+            g_ = sum(x[9] for x in j["p"]); a_ = sum(x[10] for x in j["p"]); mn = sum(x[7] for x in j["p"])
+            sv = sum(max(x[13], 0) for x in j["p"]) if j["l"] == "POR" else 0
+            pv_ = {k: v for k, v in (("gol", g_), ("asi", a_), ("min", mn), ("sv", sv)) if v}
+            idx.append([j["n"], f"Jugadora · {_corto(j['t'])}", f"j/{pid}", hashlib.md5(j["t"].encode()).hexdigest()[:8], "", pv_])
+        eqd = {t: [hashlib.md5(t.encode()).hexdigest()[:8], _corto(t), _color(t), crests.tslug(t)] for t in tab}
+        for t in tab:
+            _img(t, 22)
+        busca = (f"<script>window.LAB_BUSCA = {json.dumps(idx, ensure_ascii=False, separators=(',', ':'))};"
+                 f"window.LF_J = {json.dumps(J, ensure_ascii=False, separators=(',', ':'))};"
+                 f"window.LF_EQ = {json.dumps(eqd, ensure_ascii=False, separators=(',', ':'))};</script>")
+        busca_js = (R.BUSCA_JS.replace('x[2].slice(0, 2) === "p-"', '(x[2].slice(0, 2) === "p-" || x[2].slice(0, 2) === "f-")')
+                    .replace('j: "Jugadores"', 'j: "Jugadoras"')
+                    .replace("No hay ningún equipo, partido, jugador ni entrenador con ese nombre.", "No hay ningún equipo, partido ni jugadora con ese nombre."))
+        busca_js = busca_js.replace('placeholder="Equipo, jugador o entrenador"', "")
+        js_nav = R.JS.split("</script>", 1)[0] + "</script>"      # el enrutado de Primera: pestañas, fichas y «Volver»
+        appbar = R.appbar_html("f", '<a href="#v-jornada" data-view="jornada">Jornada</a><a href="#v-temporada" data-view="temporada">Temporada</a>'
+                               '<a href="#v-estadisticas" data-view="estadisticas">Estadísticas</a><a href="#v-equipos" data-view="equipos">Equipos</a>', buscar=True)
+        appbar = appbar.replace('placeholder="Equipo, jugador o entrenador"', 'placeholder="Equipo, partido o jugadora"').replace(
+            'aria-label="Buscar equipo, jugador o entrenador"', 'aria-label="Buscar equipo, partido o jugadora"')
+        pildora = re.sub(r"<a href='#v-apuestas'.*?</a>", "", NAV.pildora_html(), flags=re.S)
+        pildora = re.sub(r"<!--INT-->.*?<!--/INT-->", "", pildora, flags=re.S)
+        foot = R.site_footer("Fuentes: ESPN (calendario, resultados, clasificación, escudos, goleadoras y cifras de cada partido). "
+                             "Resúmenes en vídeo: canal oficial de Liga F en YouTube. Probabilidades: cálculo propio.")
+        page = f"""<meta charset="utf-8"><title>Laboratorio Liga F</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{FX.CSS}{CSS_LF}
+.stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }}
+.fh-n {{ color: inherit; text-decoration: none; }}</style>
+{appbar}
+<div class="wrap">
+<div id="inicio">
+{franja}
+<div class="view" data-view="jornada">
+  {st_jornada}
+  <div class="jgrid"><div class="jmain">
+  <section id="jornadas">{blocks}</section>
+  <p class="note">Las probabilidades salen de los goles que marca y encaja cada equipo en sus últimos partidos y de la ventaja de jugar en casa.</p>
+  </div>
+  <aside class="jside">{lado}</aside></div>
+</div>
+<div class="view" data-view="temporada" hidden>
+  {st_temp}
+  {temporada}
+</div>
+<div class="view" data-view="estadisticas" hidden>
+  {st_est}
+  {est}
+</div>
+<div class="view" data-view="equipos" hidden>
+  {st_eq}
+  {linea}{tarjetas}
+</div>
+</div>
+{fichas}
+{equipos}
+<section class="detail" id="jugador-ver" hidden></section>
+{foot}
+</div>
+{busca}{R.JORNADAS_JS}<script>window.LAB_URL = {json.dumps(config.PANEL_URLS.get("f", ""))};</script>
+{JUG_JS}{js_nav}{busca_js}{TX.JS}{FX.JS}{NAV.JS}{pildora}{NAV.JS_PILDORA}"""
+        page = R.es_texto(R.es_decimals(page), flechas=False)
+        page = crests.with_crests(page)
+    from . import fotos
+    page = fotos.solo_usadas(page)
+    page = tema.aplicar(page)
+    page = R.diferir_fichas(page)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(page, encoding="utf-8")
+    n_g = sum(1 for x in Rs.values() if x.get("ok"))
+    print(f"[liga F] panel: {len(cur)} fichas de partido, {len(tab)} equipos, {len(J)} jugadoras; "
+          f"{n_g} partidos con goleadoras y {sum(1 for k in cur.match_id if k in vids)} con vídeo")
+    return str(OUT)
