@@ -83,6 +83,46 @@ def _listas(liga: int, handle: str, verbose: bool = False) -> dict:
     return mias
 
 
+API = "https://www.googleapis.com/youtube/v3/playlistItems"
+INICIO = "2026-07-15"      # la temporada 2026-27: lo subido antes no interesa
+
+
+def _subidas(cid: str, hasta: str, verbose: bool = False) -> list[dict]:
+    """Los vídeos de la lista de subidas del canal (UU…) publicados desde `hasta`, con la API de datos de YouTube.
+
+    17/12/2026: los feeds RSS solo traen los ~15 últimos vídeos y las listas por jornada no tienen todos los partidos.
+    La clave la añade el proxy del entorno (secreto de red de www.googleapis.com, cabecera X-Goog-Api-Key): aquí no se
+    lee ni se guarda. Cada página (50 vídeos) gasta 1 unidad de las 10.000 diarias. Sin clave, la API responde 403 y se
+    sigue solo con los feeds."""
+    out, tok = [], None
+    for _ in range(80):                        # tope: 4.000 vídeos
+        prm = {"part": "snippet", "playlistId": "UU" + cid[2:], "maxResults": 50}
+        if tok:
+            prm["pageToken"] = tok
+        r = requests.get(API, params=prm, headers=UA, timeout=20)
+        if r.status_code in (400, 401, 403):
+            if verbose:
+                print(f"  API de YouTube no disponible ({r.status_code}): sigo con los feeds")
+            return out
+        r.raise_for_status()
+        d = r.json()
+        viejo = False
+        for it in d.get("items", []):
+            sn = it.get("snippet", {})
+            pub = sn.get("publishedAt", "")
+            vid = (sn.get("resourceId") or {}).get("videoId")
+            if not vid or not pub:
+                continue
+            if pub[:10] < hasta:
+                viejo = True
+                continue
+            out.append({"id": vid, "title": html.unescape(sn.get("title", "")), "published": pub})
+        tok = d.get("nextPageToken")
+        if viejo or not tok:
+            break
+    return out
+
+
 def refresh(verbose: bool = False) -> int:
     """Añade los resúmenes nuevos de los dos canales y de sus listas por jornada. Devuelve cuántos ha añadido."""
     have = load()
@@ -145,6 +185,32 @@ def refresh(verbose: bool = False) -> int:
                 todo = {}
             todo.update(listas)
             LISTAS.write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf-8")
+    # la lista de subidas completa con la API (si hay clave): la primera vez desde el inicio de la temporada, luego
+    # desde dos días antes del último repaso (por si se publicó tarde)
+    try:
+        todo = json.loads(LISTAS.read_text(encoding="utf-8"))
+    except Exception:
+        todo = {}
+    hoy = pd.Timestamp.now(tz="UTC")
+    marca = False
+    for liga, (cid, handle, _) in CHANNELS.items():
+        k = f"_api{liga}"
+        desde = todo.get(k, {}).get("desde")
+        desde = (pd.Timestamp(desde) - pd.Timedelta(days=2)).strftime("%Y-%m-%d") if desde else INICIO
+        try:
+            ents = _subidas(cid, desde, verbose)
+        except Exception as ex:
+            if verbose:
+                print(f"  API de YouTube, liga {liga}: {ex}")
+            continue
+        if not ents:
+            continue
+        for ent in ents:
+            cambio |= mete(ent, liga, False)
+        todo[k] = {"liga": 0, "desde": hoy.strftime("%Y-%m-%d")}
+        marca = True
+    if marca:
+        LISTAS.write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf-8")
     # fuera los resúmenes de otras temporadas que se colaron antes del filtro
     viejos = [v for v in have if VIEJO.search(v["title"])]
     for v in viejos:

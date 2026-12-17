@@ -1120,6 +1120,8 @@ PCSS = """
 .pt-h::before { content: ""; flex: none; width: 9px; height: 26px; background: var(--accent); transform: skewX(-16deg); }
 .pt-h::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--navy), var(--line-2) 40%, transparent); }
 .pt-hero { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 16px; align-items: stretch; }
+/* 17/12/2026: la foto del partido de la jornada llega hasta abajo de la columna (apuesta + quiniela), sin hueco debajo */
+.pt-hl { display: grid; } .pt-hl > .hero-a { display: grid; } .pt-hl > .hero-a > .ph-hero { height: auto; }
 .pt-hr { display: grid; gap: 16px; grid-template-rows: auto 1fr; }
 .hero-a { display: block; text-decoration: none; color: inherit; } .hero-a .ph-hero { height: 100%; } .hero-a .ph-img { min-height: 100%; }
 .hero-st .st-t .cr { width: 84px; height: 84px; } .hero-st .st-t b { font-size: 28px; }

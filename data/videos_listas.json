@@ -216,5 +216,13 @@
   "title": "RESÚMENES J5 | LALIGA EA SPORTS 2026/27",
   "jornada": 5,
   "n": 99
+ },
+ "_api1": {
+  "liga": 0,
+  "desde": "2026-12-17"
+ },
+ "_api2": {
+  "liga": 0,
+  "desde": "2026-12-17"
  }
 }
