@@ -3810,7 +3810,7 @@
      2,
      4
     ],
-    "final": false
+    "final": true
    },
    {
     "n": 10,
@@ -3818,7 +3818,7 @@
     "visitante": "Athletic Club",
     "goles": [
      0,
-     1
+     3
     ],
     "final": false
    },
@@ -3838,7 +3838,7 @@
     "visitante": "Brighton",
     "goles": [
      0,
-     0
+     1
     ],
     "final": false
    },
@@ -3847,7 +3847,7 @@
     "local": "Atalanta",
     "visitante": "Mjallby Aif",
     "goles": [
-     1,
+     2,
      0
     ],
     "final": false
@@ -3867,7 +3867,7 @@
     "local": "Ajax",
     "visitante": "Getafe",
     "goles": [
-     0,
+     1,
      0
     ],
     "final": false
