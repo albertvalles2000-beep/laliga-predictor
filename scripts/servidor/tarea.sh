@@ -50,11 +50,33 @@ PREAMBULO="Estás en el SERVIDOR PROPIO de El Laboratorio, no en claude.ai. El p
 
 $ORDEN"
 
-{
-  echo "=== $(date '+%F %T') · $NOMBRE $INICIO"
-  timeout 4h claude -p "$PREAMBULO" --permission-mode bypassPermissions --output-format text
-  echo "=== fin $(date '+%F %T') · código $?"
-} >> "$LOG" 2>&1
+echo "=== $(date '+%F %T') · $NOMBRE $INICIO" >> "$LOG"
+SALIDA="$(mktemp)"
+timeout 4h claude -p "$PREAMBULO" --permission-mode bypassPermissions --output-format json > "$SALIDA" 2>> "$LOG"
+CODIGO=$?
+# La respuesta va al registro y lo que costó (con clave de la API) a registro/gasto.csv, para saber el gasto real
+python - "$SALIDA" "$LOG" "$NOMBRE" <<'PY'
+import csv, datetime, json, os, sys
+salida, log, nombre = sys.argv[1:4]
+try:
+    d = json.load(open(salida, encoding="utf-8"))
+except (OSError, ValueError):
+    d = {}
+with open(log, "a", encoding="utf-8") as f:
+    f.write((d.get("result") or open(salida, encoding="utf-8", errors="replace").read()) + "\n")
+coste = d.get("total_cost_usd")
+if coste is not None:
+    ruta = os.path.join(os.path.dirname(log), "gasto.csv")
+    nuevo = not os.path.exists(ruta)
+    with open(ruta, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if nuevo:
+            w.writerow(["fecha", "tarea", "dolares", "minutos", "turnos"])
+        w.writerow([datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), nombre, round(coste, 4),
+                    round((d.get("duration_ms") or 0) / 60000, 1), d.get("num_turns")])
+PY
+mv "$SALIDA" "registro/.ultima_salida.json"
+echo "=== fin $(date '+%F %T') · código $CODIGO" >> "$LOG"
 
 # El resumen de los lunes se deja también en la parte interna de la web
 if [ "$NOMBRE" = "resumen_semanal" ] && [ -d "$LAB_WEB_DIR/interno" ]; then

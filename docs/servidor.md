@@ -32,6 +32,12 @@ previas, crónicas, prepartidos y páginas. Para seguirla sin saber de servidore
 Cada bloque gris es un comando: se copia, se pega en la terminal del servidor y se pulsa Intro. Si pide confirmar,
 `y` o `s` e Intro. Lo que va en MAYÚSCULAS (IP, DOMINIO) se cambia por lo vuestro.
 
+### 0. Comprobar que el VPS lleva Ubuntu 24.04
+
+En el panel del hosting, la ficha del VPS dice el sistema operativo. Si no lleva **Ubuntu 24.04**, en ese mismo panel
+suele haber «Reinstalar» o «Cambiar sistema operativo»: elegid Ubuntu 24.04 (sin panel de control añadido). Ojo:
+reinstalar borra lo que hubiera en el VPS. Una vez dentro (paso 1), también se ve con `cat /etc/os-release`.
+
 ### 1. Entrar al servidor
 
 En el panel del hosting apunta la **IP** y la **contraseña de root**. Desde el ordenador abre una terminal
@@ -68,6 +74,12 @@ add-apt-repository -y ppa:deadsnakes/ppa && apt update && apt install -y python3
 
 ```bash
 apt install -y caddy
+```
+
+Si el sistema es **Ubuntu 22.04** y ese comando dice que no encuentra `caddy`, se instala desde su repositorio oficial:
+
+```bash
+apt install -y debian-keyring debian-archive-keyring apt-transport-https && curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg && curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' > /etc/apt/sources.list.d/caddy-stable.list && apt update && apt install -y caddy
 ```
 
 ```bash
@@ -120,7 +132,10 @@ cd ~/laliga-predictor && claude
 - Pregunta si te fías de la carpeta: sí.
 - **Con una cuenta de Claude**: elige entrar con la cuenta. Sale un enlace: se abre en el navegador de quien tenga la
   cuenta, se entra y se pega en la terminal el código que da.
-- **Con una clave de la API de Anthropic**: no hace falta entrar; la clave va en el paso 8 como `ANTHROPIC_API_KEY`.
+- **Con una clave de la API de Anthropic** (la recomendada para un servidor que trabaja solo): se crea en
+  console.anthropic.com → API keys, con un **límite de gasto mensual** puesto en Billing → Limits. No hace falta
+  entrar; la clave va en el paso 8 como `ANTHROPIC_API_KEY`. Lo que cuesta cada tarea queda en
+  `registro/gasto.csv`.
 
 Para salir, escribe `/exit`.
 
@@ -162,6 +177,10 @@ cd ~/laliga-predictor && nohup scripts/servidor/arrancar.sh > ~/arranque.log 2>&
 Para ver cómo va: `tail -f ~/arranque.log` (y `Ctrl+C` para dejar de mirar). Termina con «Hecho».
 
 ### 10. Poner la web en el dominio
+
+**Si aún no tenéis dominio**, se puede probar con la IP: en el punto 3 de abajo, cambia la línea
+`DOMINIO, www.DOMINIO {` por `:80 {`. La web se abre en `http://IP` (sin candado). Cuando compréis el dominio, se
+vuelve a poner la línea con el dominio y se recarga Caddy.
 
 1. En el panel del dominio, crea un registro **A** del dominio y otro de `www` apuntando a la IP del servidor. Puede
    tardar de minutos a unas horas.
