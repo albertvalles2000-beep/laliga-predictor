@@ -328,7 +328,8 @@ html.lb-pt.lb-on .appbar { transform: none; box-shadow: 0 10px 22px -16px rgba(8
   html.lb-pt .ab-top .ab-in { flex-wrap: nowrap !important; align-items: center; min-height: 50px !important; }
   html.lb-pt .appbar .lg-switch { flex-basis: auto !important; margin: 0 -16px 0 auto !important; padding-right: 16px; }
   html.lb-pt .appbar .lg-switch:has(+ .sb-b) { flex: 0 1 auto !important; min-width: 0; margin-right: 0 !important; padding-right: 0; }   /* con la lupa al lado, las ligas se desplazan sin taparla */
-  html.lb-pt .appbar .lg-switch + .sb-b { margin-left: 2px; }
+  html.lb-pt .appbar .lg-switch:has(+ .sb-b) { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  html.lb-pt .appbar .lg-switch + .sb-b { margin-left: 2px; min-width: 44px; min-height: 44px; justify-content: center; border: 0; }
   html.lb-pt .appbar .lg-switch a, html.lb-pt .appbar .lg-switch span { padding: 0 10px !important; font-size: 11.5px !important; min-height: 50px; }
   html.lb-pt .appbar .lg-switch a::after { bottom: 10px; left: 10px; right: 10px; }
   html.lb-pt .appbar .lg-switch .lg-on { display: none !important; }
