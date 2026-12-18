@@ -34,7 +34,58 @@
     "Y así es imposible\", recogieron las cámaras de Teledeporte."
    ],
    "error": null
+  },
+  "https://as.com/futbol/primera/a-que-hora-es-el-barcelona-real-sociedad-tv-horario-donde-y-como-ver-laliga-ea-sports-online-hoy-f202612-n/": {
+   "src": "AS",
+   "fecha": "2026-12-18T16:00",
+   "titulo": "¿A qué hora es el Barcelona - Real Sociedad? TV, horario, dónde y cómo ver LaLiga EA Sports online hoy",
+   "canales": [
+    "M+ LaLiga"
+   ],
+   "frases": [
+    "El Barcelona - Real Sociedad de la jornada 17 de LaLiga EA Sports se podrá disfrutar en directo en televisión a través de Movistar Plus + por Movistar LaLiga y LaLiga 3 en Movistar   y en Orange  , LaLiga HDR en Movistar   y en Orange  , LaLiga TV Bar y LaLiga TV M4."
+   ],
+   "error": null
+  },
+  "https://as.com/futbol/primera/sevilla-racing-tv-horario-y-como-ver-laliga-ea-sports-online-hoy-f202612-n/": {
+   "src": "AS",
+   "fecha": "2026-12-18T16:00",
+   "titulo": "Sevilla - Racing: TV, horario y cómo ver LaLiga EA Sports online hoy",
+   "canales": [
+    "DAZN"
+   ],
+   "frases": [
+    "El Sevilla - Racing de la jornada 17 de LaLiga EA Sports se podrá disfrutar en directo en televisión a través de DAZN LaLiga  , DAZN App Gratis y LaLiga TV Bar."
+   ],
+   "error": null
+  },
+  "https://www.lasprovincias.es/valenciacf/valencia-rcd-espanyol-horario-ver-directo-television-20261218165843-nt.html": {
+   "src": "Las Provincias",
+   "fecha": "2026-12-18T15:58",
+   "titulo": "Valencia CF - RCD Espanyol: horario y dónde ver en directo por televisión el último partido de liga del 2026",
+   "canales": [],
+   "frases": [],
+   "error": null
   }
  },
- "partidos": {}
+ "partidos": {
+  "2026-27_Sevilla_Racing": {
+   "canales": [
+    "DAZN"
+   ],
+   "fuentes": {
+    "DAZN": [
+     [
+      "Diario de Sevilla",
+      "https://www.diariodesevilla.es/sevillafc/horario-ver-sevilla-fc-racing-santander-laliga-jornada-17_0_2008760615.html"
+     ],
+     [
+      "AS",
+      "https://as.com/futbol/primera/sevilla-racing-tv-horario-y-como-ver-laliga-ea-sports-online-hoy-f202612-n/"
+     ]
+    ]
+   },
+   "visto": "2026-12-18T16:40"
+  }
+ }
 }
