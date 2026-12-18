@@ -1199,7 +1199,7 @@ def build() -> str:
         page = f"""<meta charset="utf-8"><title>Liga F · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{R.CSS}{EQ.CSS}{NAV.CSS}{NAV.CSS_PILDORA}{TX.CSS}{FX.CSS}{CSS_LF}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }}
 .fh-n {{ color: inherit; text-decoration: none; }}</style>

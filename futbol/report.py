@@ -114,7 +114,7 @@ CSS = """
   --good: #2e7d4f; --bad: #c0392b; --warn: #b7791f; --pitch: #2f7a4b; --pitch-2: #358553; --pitch-line: rgba(255,255,255,.6);
   --r: 0px; --bar-ink: #ffffff;
   --display: "Roboto Condensed", "Arial Narrow", sans-serif;
-  --brand: "Chakra Petch", "Roboto Condensed", "Arial Narrow", sans-serif;   /* solo el nombre «Al Segundo Palo» (antes «El Laboratorio»; 17/12/2026) */
+  --brand: "Bebas Neue", "Anton", "Roboto Condensed", sans-serif;   /* solo el nombre «Al Segundo Palo» (antes «El Laboratorio»; 17/12/2026) */
   --body: "Roboto", Arial, sans-serif;
   --mono: "Roboto Condensed", "Arial Narrow", sans-serif;
   color-scheme: light;
@@ -9158,7 +9158,7 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
     page = f"""<meta charset="utf-8"><title>{'Segunda' if config.SEGUNDA else 'Primera'} · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&family=Chakra+Petch:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
 {_flag_font}
 <style>{CSS}{_arb.CSS}{_ej.CSS}{_pn.CSS}{_evo_css()}{_eq_css}{_nav.CSS}{_nav.CSS_PILDORA}{_tx.CSS}{_mt_css}{_fx.CSS}{_fx.COL_CSS}{_fx.DEST_CSS}
 .stand td.tn a {{ display: inline-flex; gap: 6px; align-items: center; color: inherit; text-decoration: none; }} .stand td.tn a:hover span {{ text-decoration: underline; }}

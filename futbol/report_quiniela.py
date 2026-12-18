@@ -753,7 +753,7 @@ def _pagina(out, publica: bool = False, interno: bool = False) -> str:
     page = f"""<meta charset="utf-8"><title>Quiniela · Al Segundo Palo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap">
 <style>{CSS}
 .qform td {{ padding: 6px 8px; }} .qform td:nth-child(n+3), .qform th:nth-child(n+3) {{ text-align: center; }} .qform td .qb {{ margin-inline: auto; }}   /* 1, X y 2 encima de su botón */
 .qb {{ font: 600 15px var(--mono); width: 52px; min-height: 44px; border-radius: var(--r); border: 1px solid var(--line); background: var(--surface);
