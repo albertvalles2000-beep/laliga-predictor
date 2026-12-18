@@ -474,21 +474,21 @@ def carrera_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
     filas = ""
     for i, (pid, x) in enumerate(g.iterrows()):
         k = orden.index(i)
-        filas += (f"<a class='tx-rr' href='#j/{e(_pid(pid))}' data-i='{i}' style='transform:translateY({k * 46}px)' aria-label='{e(x.player)}, {S[i][-1]} goles'>"
-                  f"<span class='tx-rb' style='background:{_tinta(x.team)};width:calc(120px + (100% - 120px) * {S[i][-1] / mx:.4f})'>{_cr(x.team, 22)}"
+        filas += (f"<a class='tx-rr' href='#j/{e(_pid(pid))}' data-i='{i}' style='transform:translateY({k * 32}px)' aria-label='{e(x.player)}, {S[i][-1]} goles'>"
+                  f"<span class='tx-rb' style='background:{_tinta(x.team)};width:calc(120px + (100% - 120px) * {S[i][-1] / mx:.4f})'>{_cr(x.team, 18)}"
                   f"<b>{e(x.player)}</b><em>{S[i][-1]}</em></span></a>")
     data = {"l": [c[0] for c in cortes], "s": S, "mx": mx}
     return f"""<section class="panel st-sec" id="est-carrera"><h2>La carrera del pichichi</h2>
 <p class="note">Cómo han ido sumando goles los seis primeros, jornada a jornada. Mueve la barra para ir a una jornada o pulsa «Reproducir» para verlo desde la 1.</p>
 <div class="tx-ctl"><button type="button" class="tx-btn tx-play" aria-pressed="false">▶ Reproducir</button>
 <input type="range" min="0" max="{len(cortes) - 1}" value="{len(cortes) - 1}" step="1" aria-label="Jornada"><span class="tx-jj">{cortes[-1][0]}</span></div>
-<div class="tx-race" style="height:{len(S) * 46}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
+<div class="tx-race" style="height:{len(S) * 32}px">{filas}<script type="application/json" class="tx-d">{_js(data)}</script></div></section>"""
 
 
 # ----------------------------------------------------------------------------- 48 · los porteros, «el muro»
 @_seguro()
 def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
-    """Opción B: el portero que más para (con más de 450 minutos) en grande y los cuatro siguientes."""
+    """El portero que más para (con 450 minutos o más) en grande y debajo la clasificación entera con sus cifras."""
     season, p, eqs = _temporada(matches)
     ps = _ps(p) if ps is None else ps
     if ps.empty:
@@ -509,11 +509,23 @@ def muro_html(matches: pd.DataFrame, ps: pd.DataFrame | None = None) -> str:
            f"<span>{_eq(t.team)} · {_mil(t.m)} minutos en {_pl(int(t.pj), 'partido', 'partidos')}</span>"
            f"<div class='cf'><div><small>% de paradas</small><b>{_coma(t.pct)} %</b></div><div><small>Encajados</small><b>{int(t.gc)}</b></div>"
            f"<div><small>A cero</small><b>{int(t.cero)}</b></div></div></div></div>")
-    resto = "".join(f"<div><span class='n'>{i}</span>{_cr(x.team, 22, True)}<span class='nm'>{_jug(pid, x.player)}</span><em>{_coma(x.pct)} %</em></div>"
-                    for i, (pid, x) in enumerate(list(A.iloc[1:5].iterrows()), 2))
-    return (f"<div class='tx-muro'>{top}<div class='tx-muro-list'>{resto}</div>"
+    # 18/12/2026: la clasificación entera, como el Pichichi (el primero en grande y todos los demás debajo con sus cifras)
+    mxp = float(A.pct.max()) or 1
+
+    def fila(i, pid, x):
+        return (f"<div class='r'><span class='n'>{i}</span>{_cr(x.team, 22, True)}<span class='nm'>{_jug(pid, x.player)}<small>{e(nombres.corto(x.team))}</small></span>"
+                f"<span class='pb'><i style='width:{100 * x.pct / mxp:.1f}%'></i></span><em>{_coma(x.pct)} %</em>"
+                f"<span class='c'>{int(x.gc)}</span><span class='c'>{int(x.cero)}</span><span class='c x'>{int(x.pj)}</span></div>")
+    filas = [fila(i, pid, x) for i, (pid, x) in enumerate(list(A.iloc[1:].iterrows()), 2)]
+    cab = ("<div class='h'><span></span><span></span><span class='nm'>Portero</span><span class='pb'></span><em>% paradas</em>"
+           "<span class='c'>Encaj.</span><span class='c'>A cero</span><span class='c x'>PJ</span></div>")
+    mas = ""
+    if len(filas) > 9:
+        mas = (f"<details class='tx-muro-mas'><summary><span class='tx-ver'>Ver los {len(filas) - 9} restantes</span><span class='tx-ocu'>Ver menos</span></summary>"
+               f"<div class='tx-muro-list'>{''.join(filas[9:])}</div></details>")
+    return (f"<div class='tx-muro'>{top}<div class='tx-muro-list'>{cab}{''.join(filas[:9])}</div>{mas}"
             f"<p class='tx-nota'>Porteros con 450 minutos o más, ordenados por el porcentaje de tiros a puerta que paran. "
-            f"Porterías a cero, en partidos que jugó enteros.</p></div>")
+            f"Porterías a cero, en partidos que jugó enteros. Debajo, la tabla con todos los porteros.</p></div>")
 
 
 # ----------------------------------------------------------------------------- 49 · los rematadores (plegado)
@@ -599,8 +611,7 @@ def comparador_html(matches: pd.DataFrame) -> str:
 
 
 def estadisticas(html_: str, matches: pd.DataFrame) -> str:
-    """Mete los bloques nuevos en Estadísticas: la carrera del pichichi encima de la tabla de goleadores, los rematadores
-    debajo, el muro al principio de Porteros y el comparador antes de la tabla de equipos."""
+    """Mete los bloques nuevos en Estadísticas: los rematadores y la carrera del pichichi debajo de la tabla de jugadores, el muro al principio de Porteros y el comparador antes de la tabla de equipos."""
     try:
         season, p, eqs = _temporada(matches)
         ps = _ps(p)
@@ -611,11 +622,9 @@ def estadisticas(html_: str, matches: pd.DataFrame) -> str:
     j0 = '<section class="panel st-sec" id="est-jugadores">'
     k0 = '<section class="panel st-sec" id="est-porteros"><h2>Porteros</h2>'
     q0 = '<section class="panel st-sec" id="est-equipos">'
-    if j0 in html_:
-        html_ = html_.replace(j0, car + j0, 1)
-        if rem:
-            i = html_.find("</section>", html_.find(j0)) + len("</section>")
-            html_ = html_[:i] + rem + html_[i:]
+    if j0 in html_:     # 18/12/2026: la carrera del pichichi ya no va la primera: después de Jugadores y los rematadores
+        i = html_.find("</section>", html_.find(j0)) + len("</section>")
+        html_ = html_[:i] + rem + car + html_[i:]
     else:
         html_ += car + rem
     html_ = html_.replace(k0, k0 + muro, 1) if k0 in html_ else html_ + muro
@@ -1413,12 +1422,12 @@ a.tx-rc b { font: 400 30px/1 var(--titular); color: #12263a; } a.tx-rc span { fo
 
 /* 22 · la carrera del pichichi */
 .tx-race { position: relative; }
-a.tx-rr { position: absolute; left: 0; right: 0; top: 0; height: 40px; display: block; text-decoration: none; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
-.tx-rb { box-sizing: border-box; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #fff; min-width: 120px; overflow: hidden;
+a.tx-rr { position: absolute; left: 0; right: 0; top: 0; height: 26px; display: block; text-decoration: none; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
+.tx-rb { box-sizing: border-box; height: 26px; display: flex; align-items: center; gap: 7px; padding: 0 9px; color: #fff; min-width: 120px; overflow: hidden;
   transition: width .5s cubic-bezier(.3,.8,.3,1), box-shadow .18s; }
 a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
-.tx-rb b { font: 400 16px/1.4 var(--titular); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
-.tx-rb em { font: 400 24px/1 var(--titular); font-style: normal; }
+.tx-rb b { font: 400 13.5px/1.4 var(--titular); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.tx-rb em { font: 400 17px/1 var(--titular); font-style: normal; }
 .tx-rb .cr { filter: drop-shadow(0 0 2px rgba(0,0,0,.45)); }
 
 /* 48 · el muro */
@@ -1433,11 +1442,25 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
 .tx-muro .cf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-top: 10px; }
 .tx-muro .cf div { background: rgba(255,255,255,.08); padding: 8px; } .tx-muro .cf b { display: block; font: 400 24px/1.1 var(--titular); color: #fff; }
 .tx-muro .cf small { color: #d6dee6; letter-spacing: .04em; }
-.tx-muro-list { display: grid; gap: 4px; } .tx-muro-list .nm { min-width: 0; text-align: left; justify-self: start; }
-.tx-muro-list > div { display: grid; grid-template-columns: 22px 22px minmax(0,1fr) 64px; gap: 8px; align-items: center; padding: 6px 8px; background: #f1f4f7; font: 500 13px var(--display); }
+.tx-muro-list { display: grid; gap: 3px; }
+.tx-muro-list > div { display: grid; grid-template-columns: 24px 22px minmax(0,1fr) minmax(60px,150px) 58px 50px 50px 36px; gap: 8px; align-items: center;
+  padding: 6px 10px; background: #f1f4f7; font: 500 13px var(--display); }
+.tx-muro-list > div.h { background: none; padding: 2px 10px 4px; font: 700 10.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #5b6b7a); }
+.tx-muro-list > div.h em { font-weight: 700; color: inherit; font-size: 10.5px; }
 .tx-muro-list .n { font: 400 16px var(--titular); color: #12263a; text-align: center; }
-.tx-muro-list .nm { min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tx-muro-list em { font-style: normal; font-weight: 700; text-align: right; }
+.tx-muro-list .nm { min-width: 0; text-align: left; justify-self: stretch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-muro-list .nm small { margin-left: 7px; font-size: 11.5px; color: var(--muted, #5b6b7a); }
+.tx-muro-list .pb { height: 6px; background: #dfe5eb; } .tx-muro-list > div.h .pb { background: none; } .tx-muro-list .pb i { display: block; height: 100%; background: #12263a; }
+.tx-muro-list em { font-style: normal; font-weight: 700; text-align: right; color: #12263a; font-variant-numeric: tabular-nums; }
+.tx-muro-list .c { text-align: center; font-variant-numeric: tabular-nums; }
+.tx-muro-mas > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 14px; background: #fff;
+  box-shadow: 0 0 0 1px #d5dde5; font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #12263a; }
+.tx-muro-mas > summary::-webkit-details-marker { display: none; }
+.tx-muro-mas > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid #f0b23e; border-bottom: 2px solid #f0b23e; transform: translateY(-2px) rotate(45deg); }
+.tx-muro-mas[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.tx-muro-mas > summary:hover { background: #f1f4f7; }
+.tx-muro-mas[open] > summary .tx-ver, .tx-muro-mas:not([open]) > summary .tx-ocu { display: none; }
+.tx-muro-mas > .tx-muro-list { margin-top: 6px; }
 
 /* 49 · los rematadores */
 .tx-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
@@ -1487,6 +1510,8 @@ a.tx-rr:hover .tx-rb { box-shadow: 0 8px 18px -10px rgba(18,38,58,.8); }
   .tx-cp-r { grid-template-columns: 40px minmax(0,1fr) 74px minmax(0,1fr) 40px; gap: 5px; } .tx-cp-r small { font-size: 10px; letter-spacing: .03em; }
   .tx-cp-h .tx-a { font-size: 15px; } .tx-cp-h .cr { --s: 34px !important; }
   .tx-muro .top > div > b { font-size: 24px; } .tx-muro .cf b { font-size: 20px; }
+  .tx-muro-list > div { grid-template-columns: 20px 20px minmax(0,1fr) 50px 40px 40px; gap: 6px; padding: 6px 8px; }
+  .tx-muro-list .pb, .tx-muro-list .x { display: none; } .tx-muro-list .nm small { display: none; }
   .tx-pin .cr { --s: 17px !important; }
   .tx-mapinfo b { font-size: 24px; }
 }
@@ -1571,7 +1596,7 @@ JS = r"""<script>(() => {
     function show(k) {
       const v = D.s.map(s => s[k]), ord = v.map((_, i) => i).sort((a, b) => v[b] - v[a] || fin[b] - fin[a] || a - b);
       ord.forEach((i, p) => { const r = rows.find(x => +x.dataset.i === i); if (!r) return;
-        r.style.transform = 'translateY(' + (p * 46) + 'px)';
+        r.style.transform = 'translateY(' + (p * 32) + 'px)';
         r.querySelector('.tx-rb').style.width = 'calc(120px + (100% - 120px) * ' + (D.mx ? v[i] / D.mx : 0) + ')';
         r.querySelector('em').textContent = v[i]; });
       if (rng) rng.value = k; if (jj) jj.textContent = D.l[k];

@@ -90,8 +90,8 @@ if WEB:
 PANEL_URL = PANEL_URLS.get(LIGA, "")
 # Aviso legal: quién publica las páginas y cómo contactar (se muestran tal cual; vacíos = texto genérico).
 # También se pueden poner con las variables de entorno LAB_TITULAR y LAB_CONTACTO.
-# La pestaña «Interno» y los recuentos nuestros dependen de `PANEL_UNICO` en report.py: un solo panel con todo
-# (ahora) o dos, el público y el interno (cuando haya web).
+# La pestaña «Interno» y los recuentos nuestros dependen de `PANEL_UNICO` en report.py: desde el 18/12/2026 van
+# aparte (False): el panel público sin ellos y el interno en reports[/segunda]/interno/, que va al artifact Interno.
 TITULAR = os.environ.get("LAB_TITULAR", "")
 CONTACTO = os.environ.get("LAB_CONTACTO", "")
 # 17/12/2026: el aviso legal completo (futbol/legal.py) pide también NIF, domicilio y, si es sociedad, el registro;

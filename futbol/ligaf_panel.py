@@ -32,6 +32,7 @@ import numpy as np
 import pandas as pd
 
 from . import config, crests, db, nombres
+from .tema import fm_i
 from . import ligaf as LF
 from . import web as _web   # modo web (LAB_WEB=1): dirección de «Compartir»
 
@@ -305,14 +306,13 @@ def _res(x, t) -> tuple[int, int, str]:
 
 
 def _chips(M, t, before, side="h", n=5) -> str:
-    """La racha en cuadritos (sin letras), con el último partido junto al escudo y resaltado."""
+    """La racha en cuadritos con su letra, con el último partido junto al escudo y resaltado; al pulsar, el globo."""
     g = M[M.played & ((M.home == t) | (M.away == t)) & (M.date < before)].tail(n)
     out = []
     for i, x in enumerate(g.itertuples()):
         gf, ga, k = _res(x, t)
-        ult = " ult" if i == len(g) - 1 else ""
-        tit = f"{'Último partido: ' if ult else ''}{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]} · {x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"
-        out.append(f"<i class='f{k}{ult}' role='img' title='{e(tit)}' aria-label='{e(tit)}'></i>")
+        casa = x.home == t     # 18/12/2026: letra V/E/D y globo con los cinco partidos, como en Primera
+        out.append(fm_i(k, i == len(g) - 1, len(g) - 1 - i, _corto(x.away if casa else x.home), gf, ga, casa, f"{x.date:%d/%m}", _sid(x.match_id)))
     return "<span class='fm'>" + "".join(out[::-1] if side == "a" else out) + "</span>"
 
 

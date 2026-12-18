@@ -762,20 +762,100 @@ _STYLE = re.compile(r"(<style[^>]*>)(.*?)(</style>)", re.S)
 _ATTR = re.compile(r"""style=(['"])(.*?)\1""", re.S)
 
 
+# ----------------------------------------------------------------------------- la racha en «globo» (18/12/2026, aprobado)
+# Cada cuadrito lleva su letra (V, E o D, para no depender del color) y los datos del partido; al pulsarlo se abre un
+# globo con los cinco: rival, en casa o fuera, marcador, fecha y la ficha del partido.
+def fm_i(k: str, ult: bool, n: int, rival: str, gf: int, ga: int, casa: bool, fecha: str, href: str = "") -> str:
+    """Un cuadrito de la racha. `k` es G/E/P (como en el resto del código); `n`, 0 para el último partido."""
+    import html as _h
+    verbo = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[k]
+    lab = f"{'Último partido: ' if ult else ''}{verbo} {gf}-{ga} {'contra' if casa else 'en el campo de'} {rival} ({fecha})"
+    return (f"<i class='f{k}{' ult' if ult else ''}' data-l='{ {'G': 'V', 'E': 'E', 'P': 'D'}[k]}' data-n='{n}' data-r='{_h.escape(rival, True)}'"
+            f" data-s='{gf}-{ga}' data-c='{'c' if casa else 'f'}' data-d='{fecha}'{f' data-p={chr(39)}{href}{chr(39)}' if href else ''}"
+            f" role='img' aria-label='{_h.escape(lab, True)}'></i>")
+
+
+CSS_RACHA = """
+.fm i[data-l] { box-sizing: border-box; display: inline-grid !important; place-items: center; width: 15px !important; height: 15px !important;
+  font: 700 9px/1 'Roboto Condensed', var(--display, sans-serif) !important; color: #fff !important; font-style: normal; opacity: 1 !important;
+  border-radius: 2px; cursor: pointer; transition: transform .12s; margin: 0 !important; }
+.fm i[data-l]::after { content: attr(data-l); }
+.fm i[data-l].fG { background: #2e7d4f !important; } .fm i[data-l].fE { background: #7c8894 !important; } .fm i[data-l].fP { background: #c0392b !important; }
+.fm i[data-l].ult { width: 17px !important; height: 17px !important; font-size: 10px !important; box-shadow: 0 0 0 1.5px #fff, 0 0 0 3px #f0b23e !important; margin: 0 3px !important; }
+.fm:has(i[data-l]) { display: inline-flex !important; align-items: center; gap: 2px !important; }
+.fm i[data-l]:hover { transform: translateY(-1px) scale(1.08); }
+.rcg-pop { position: absolute; z-index: 9000; width: min(300px, calc(100vw - 24px)); background: #12263a; color: #fff; box-shadow: 0 18px 40px -16px rgba(0,0,0,.65);
+  padding: 10px 10px 8px; font: 500 13px/1.3 'Libre Franklin', var(--body, sans-serif); text-align: left; }
+.rcg-pop::before { content: ""; position: absolute; top: -6px; left: var(--fx, 50%); width: 12px; height: 12px; margin-left: -6px; background: #12263a; transform: rotate(45deg); }
+.rcg-pop.arr-b::before { top: auto; bottom: -6px; }
+.rcg-pop h5 { margin: 0 0 6px; font: 700 10.5px 'Roboto Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #ffd28a; display: flex; justify-content: space-between; }
+.rcg-pop h5 button { all: unset; cursor: pointer; color: #c9d6e2; font-size: 15px; line-height: 1; padding: 0 2px; }
+.rcg-pop a, .rcg-pop .rcg-r { display: grid; grid-template-columns: 20px minmax(0,1fr) auto 44px; gap: 8px; align-items: center; padding: 6px 4px; color: #fff !important;
+  text-decoration: none !important; border-top: 1px solid rgba(255,255,255,.1); }
+.rcg-pop a:hover { background: rgba(255,255,255,.08); box-shadow: none; }
+.rcg-pop .rcg-k { width: 20px; height: 20px; display: grid; place-items: center; font: 700 11px 'Roboto Condensed', sans-serif; border-radius: 2px; }
+.rcg-pop .rcg-k.fG { background: #2e7d4f; } .rcg-pop .rcg-k.fE { background: #7c8894; } .rcg-pop .rcg-k.fP { background: #c0392b; }
+.rcg-pop .rcg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rcg-pop .rcg-t small { display: block; font-size: 11px; color: #c9d6e2; }
+.rcg-pop .rcg-s { font: 400 18px/1 'Anton', var(--titular, sans-serif); letter-spacing: .02em; }
+.rcg-pop .rcg-d { font-size: 11.5px; color: #c9d6e2; text-align: right; }
+.rcg-pop .rcg-u { margin-left: 6px; padding: 1px 5px; background: #f0b23e; color: #12263a; font: 700 9.5px 'Roboto Condensed', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) { .rcg-pop { animation: rcg-in .16s ease-out backwards; } @keyframes rcg-in { from { opacity: 0; transform: translateY(4px); } } }
+"""
+
+JS_RACHA = """<script>(() => {
+  // la racha en globo: al pulsar un cuadrito, los cinco partidos con su rival, marcador, fecha y la ficha (18/12/2026)
+  let pop = null, de = null;
+  const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const cierra = () => { if (pop) { pop.remove(); pop = null; de = null; } };
+  function abre(fm) {
+    if (de === fm) { cierra(); return; }
+    cierra();
+    const is = [...fm.querySelectorAll("i[data-l]")].sort((a, b) => (+a.dataset.n) - (+b.dataset.n));
+    if (!is.length) return;
+    const fila = i => {
+      const d = i.dataset, dentro = `<span class="rcg-k f${d.l === "V" ? "G" : d.l === "E" ? "E" : "P"}">${esc(d.l)}</span>` +
+        `<span class="rcg-t">${esc(d.r)}<small>${d.c === "c" ? "En casa" : "Fuera"}${+d.n === 0 ? '<span class="rcg-u">Último</span>' : ""}</small></span>` +
+        `<span class="rcg-s">${esc(d.s)}</span><span class="rcg-d">${esc(d.d)}</span>`;
+      return d.p ? `<a href="#${esc(d.p)}">${dentro}</a>` : `<div class="rcg-r">${dentro}</div>`;
+    };
+    pop = document.createElement("div"); pop.className = "rcg-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Últimos partidos");
+    pop.innerHTML = `<h5><span>Sus últimos ${is.length === 1 ? "partido" : is.length + " partidos"}</span><button type="button" aria-label="Cerrar">×</button></h5>` + is.map(fila).join("");
+    document.body.appendChild(pop); de = fm;
+    const r = fm.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    let x = r.left + r.width / 2 - w / 2; x = Math.max(12, Math.min(x, innerWidth - w - 12));
+    const abajo = r.bottom + h + 14 < innerHeight || r.top < h + 14;
+    pop.style.left = (x + scrollX) + "px";
+    pop.style.top = (abajo ? r.bottom + 10 + scrollY : r.top - h - 10 + scrollY) + "px";
+    pop.classList.toggle("arr-b", !abajo);
+    pop.style.setProperty("--fx", Math.max(14, Math.min(w - 14, r.left + r.width / 2 - x)) + "px");
+    pop.querySelector("button").focus({preventScroll: true});
+  }
+  document.addEventListener("click", ev => {
+    const i = ev.target.closest(".fm i[data-l]");
+    if (i) { ev.preventDefault(); ev.stopPropagation(); abre(i.closest(".fm")); return; }
+    if (pop && (ev.target.closest(".rcg-pop button") || !ev.target.closest(".rcg-pop"))) cierra();
+    else if (pop && ev.target.closest(".rcg-pop a")) setTimeout(cierra, 0);
+  }, true);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape") cierra(); });
+  addEventListener("resize", cierra); addEventListener("hashchange", cierra);
+})();</script>"""
+
+
 def aplicar(html: str, oficial: bool = False) -> str:
     """`oficial`: la página conserva sus propios colores (la Quiniela, rojo sobre blanco); solo recibe la barra, la letra
     de los titulares, la redacción justificada y la entrada de los bloques."""
     if os.environ.get("TEMA_CRUDO"):      # para probar el tema sobre la página sin tratar
         return html
     # sin idioma declarado el navegador no parte palabras y el justificado deja huecos enormes en columnas estrechas (14/12/2026)
-    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}</style>"
+    extra = "<script>document.documentElement.lang='es'</script>" + FUENTES + f"<style id='tema'>{':root { --muted: #5a6673; }' if oficial else CSS_PIZARRA}{CSS}{CSS_MOV}{CSS_NAV}{CSS_RACHA}</style>"
     if "</head>" in html:
         html = html.replace("</head>", extra + "</head>", 1)
     elif "</style>" in html:      # las páginas no llevan <head>: justo detrás de la hoja de estilos principal
         html = html.replace("</style>", "</style>" + extra, 1)
     else:
         html = extra + html
-    js = JS + JS_BARRA + JS_MOV + JS_NAV
+    js = JS + JS_BARRA + JS_MOV + JS_NAV + JS_RACHA
     return html.replace("</body>", js + "</body>", 1) if "</body>" in html else html + js
 
 

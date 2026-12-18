@@ -15,6 +15,7 @@ from . import fichas_extra as _fx   # bloques nuevos de las fichas (bocetos apro
 from . import markets as mk
 from . import temporada_extra as _tx
 from . import web as _web   # modo web (LAB_WEB=1): enlaces, interno aparte y almacén propio
+from .tema import fm_i as _tema_fm   # cuadrito de la racha con su globo (18/12/2026)
 
 DAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MONTHS = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -1719,7 +1720,7 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .cl-t a.cl-tm:hover { background: rgba(18,38,58,.06); } .cl-t td.l .mvp { margin-left: 6px; }
 .cl-fo { white-space: nowrap; } .cl-fo i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 1px; vertical-align: middle; background: #c3cad2; }
 .cl-fo i.w { background: #2e7d4f; } .cl-fo i.d { background: #a3adb8; } .cl-fo i.l { background: #c62828; }
-.cl-fo i:last-child { outline: 1.5px solid #f0b23e; outline-offset: 1px; }
+.cl-fo i:first-child { outline: 1.5px solid #f0b23e; outline-offset: 1px; }
 .cl-ley .lz { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: -1px; } .cl-ley .lz:first-child { margin-left: 0; }
 .cl-ley .z1 { background: #1e7a3c; } .cl-ley .z2 { background: #1f5fae; } .cl-ley .z3 { background: #c62828; } .cl-t tr.z1 td:first-child { box-shadow: inset 3px 0 0 #1e7a3c; }
 .cl-t tr.z2 td:first-child { box-shadow: inset 3px 0 0 #1f5fae; } .cl-t tr.z3 td:first-child { box-shadow: inset 3px 0 0 #c62828; }
@@ -1915,6 +1916,8 @@ a.ek-r { color: inherit; text-decoration: none; justify-self: start; max-width: 
 .box.gl li { display: grid; grid-template-columns: 20px 20px minmax(0, 1fr) auto; gap: 6px; align-items: center; padding: 5px 14px; font-size: 13.5px; border-bottom: 1px solid #edf0f3; }
 .box.gl li:last-child { border-bottom: 0; } .box.gl li .n { color: var(--muted); font-size: 12px; }
 .box.gl li b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .box.gl li em { font: 700 15px var(--display); font-style: normal; color: var(--navy); }
+/* Estadísticas · Equipos: «por partido» debajo del nombre de la columna */
+th small.st-pp { display: block; margin-top: 1px; font: 500 9.5px/1.1 var(--display); letter-spacing: .02em; text-transform: none; opacity: .78; white-space: nowrap; }
 /* Jornada · Pichichi y Asistencias: el líder en grande */
 .ld1 .ld-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 14px; color: #fff; text-decoration: none;
   background: linear-gradient(135deg, #12263a, #1f3e5c); transition: filter .15s; }
@@ -2623,7 +2626,7 @@ BUSCA_JS = r"""
   }
   function previa(x) {
     const v = x[5] || {};
-    if (tipo(x) === "e" && v.p) return `<span class="sb-pv"><em>${v.p}.º</em><small>${v.pt} pts</small><span class="sb-fm">${[...(v.f || "")].map((c, k) => `<i class="${c}${k ? "" : " ult"}">${c}</i>`).join("")}</span></span>`;
+    if (tipo(x) === "e" && v.p) return `<span class="sb-pv"><em>${v.p}.º</em><small>${v.pt} pts</small><span class="sb-fm">${[...(v.f || "")].map((c, k) => `<i class="${c}${k ? "" : " ult"}">${({G: "V", E: "E", P: "D"})[c] || c}</i>`).join("")}</span></span>`;
     if (tipo(x) === "j") {
       const tx = v.sv ? [`${v.sv} paradas`] : [v.gol ? `${v.gol} gol${v.gol > 1 ? "es" : ""}` : "", v.asi ? `${v.asi} asist.` : ""].filter(Boolean);
       if (v.min) tx.push(`${mil(v.min)} min`);
@@ -2822,9 +2825,9 @@ def form_of(team: str, before, side: str = "h") -> str:
     for i, x in enumerate(g.itertuples()):
         gf, ga = (x.fthg, x.ftag) if x.home == team else (x.ftag, x.fthg)
         res = "G" if gf > ga else ("E" if gf == ga else "P")
-        ult = " ult" if i == len(g) - 1 else ""
-        tit = f"{'Último partido: ' if ult else ''}{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[res]} · {x.home} {int(x.fthg)}-{int(x.ftag)} {x.away}"
-        out.append(f'<i class="f{res}{ult}" role="img" title="{e(tit)}" aria-label="{e(tit)}"></i>')
+        casa = x.home == team    # 18/12/2026: letra V/E/D y globo con los cinco partidos (tema.fm_i)
+        out.append(_tema_fm(res, i == len(g) - 1, len(g) - 1 - i, nombres.corto(x.away if casa else x.home), int(gf), int(ga), casa,
+                            f"{x.date:%d/%m}", slug(x.match_id) if x.season == m.season.max() else ""))
     return '<span class="fm">' + "".join(out[::-1] if side == "a" else out) + "</span>"
 
 
@@ -4136,10 +4139,14 @@ def estadisticas_html(matches: pd.DataFrame) -> str:
             txt = num(shown, dg) + ("%" if lab == "Posesión" and v == v else "")
             tds.append(f"<td data-v='{(v if v == v else -1e9):.4f}'{' class=\"bst\"' if best[i] is not None and v == best[i] and i > 1 and lab not in ('Tarjetas', 'Faltas') else ''}>{txt}</td>")
         trs.append(f"<tr><td class='rk'></td><td class='l pn'><span class='pn-in'>{crests.img(t, 18)}<span>{e(nombres.corto(t))}</span></span></td>{''.join(tds)}</tr>")
-    tth = "".join(f"<th data-k='{i + 2}'{' aria-sort=\"descending\"' if i == 1 else ''}>{lab}</th>" for i, (lab, _, _) in enumerate(tcols))
+    # 18/12/2026: que se vea en la cabecera qué columnas son medias por partido («Tarjetas» no se entendía)
+    pp = {"xG": "por partido", "xG en contra": "por partido", "Tiros": "por partido", "A puerta": "por partido", "Córners": "por partido",
+          "Posesión": "media", "Tarjetas": "por partido", "Faltas": "por partido", "GF": "a favor", "GC": "en contra"}
+    tth = "".join(f"<th data-k='{i + 2}'{' aria-sort=\"descending\"' if i == 1 else ''}" + (f" title='{ {'GF': 'Goles a favor', 'GC': 'Goles en contra'}.get(lab, lab + ' ' + pp[lab])}'" if lab in pp else "") + f">{lab}" + (f"<small class='st-pp'>{pp[lab]}</small>" if lab in pp else "") + "</th>"
+                  for i, (lab, _, _) in enumerate(tcols))
     ttab = f"""<section class="panel st-sec" id="est-equipos"><h2>Equipos</h2>
 <div class="tblw"><table class="sortt" data-limit="0" data-key="3"><thead><tr><th>#</th><th class="l">Equipo</th>{tth}</tr></thead><tbody>{''.join(trs)}</tbody></table></div>
-<p class="note">Tiros, córners, tarjetas y faltas son medias por partido. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. Marcado en ámbar, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></section>"""
+<p class="note">GF y GC son los goles a favor y en contra de toda la temporada; el resto, salvo las porterías a cero, son medias por partido. Tarjetas: amarillas y rojas. En «GC» y «xG en contra», ordenar pone primero a quien menos concede. Marcado en ámbar, el mejor de cada columna (salvo tarjetas y faltas). La barra de cada celda compara ese dato con el mayor de su columna.</p></section>"""
     nav = "<nav class='st-nav'><a href='#est-jugadores'>Jugadores</a><a href='#est-porteros'>Porteros</a><a href='#est-equipos'>Equipos</a></nav>"
     out_st = _tx.estadisticas(f"{nav}{ptab}{gtab}{ttab}", matches)
     try:   # el mapa de tiros C (17/12/2026), entre los jugadores y los porteros (solo Primera, que tiene dónde fue cada tiro)
@@ -4762,8 +4769,9 @@ def clasif_data_js() -> str:
         mv_ = movimiento_tabla(p_)
         for t in {x["t"] for v in T.values() for x in v}:
             q = p_[(p_.home == t) | (p_.away == t)].tail(5)
+            # el más reciente, a la izquierda: en la tabla el escudo va a la izquierda (18/12/2026)
             fo = "".join("<i class='" + ("w" if gf > ga else "d" if gf == ga else "l") + "'></i>"
-                         for gf, ga in ((r.fthg, r.ftag) if r.home == t else (r.ftag, r.fthg) for r in q.itertuples()))
+                         for gf, ga in ((r.fthg, r.ftag) if r.home == t else (r.ftag, r.fthg) for r in q.iloc[::-1].itertuples()))
             X[t] = [crests.img(t, 18), _tsl(t), flecha_html(mv_.get(t)), fo]
     except Exception as ex:
         print("[aviso] clasificación de la ficha sin extras:", ex)
@@ -5288,10 +5296,9 @@ def _form_chips(team: str, before, side: str = "a") -> tuple[str, dict]:
         casa = r.home == team
         gf, ga = (int(r.fthg), int(r.ftag)) if casa else (int(r.ftag), int(r.fthg))
         x = "G" if gf > ga else ("E" if gf == ga else "P")
-        verb = {"G": "Ganó", "E": "Empató", "P": "Perdió"}[x]
-        tit = f"{verb} {gf}-{ga} {'contra ' + nombres.el(r.away) if casa else 'en el campo ' + nombres.del_(r.home)} ({r.date:%d/%m})"
-        # solo el color: la letra iba dentro y se escondía con CSS; ahora va en el título y en la etiqueta (10/12/2026)
-        out.append(f"<i class='f{x}{' ult' if i == len(g) - 1 else ''}' role='img' title='{e(tit)}' aria-label='{e(tit)}'></i>")
+        # 18/12/2026: letra V/E/D y, al pulsar, el globo con los cinco partidos (tema.fm_i)
+        out.append(_tema_fm(x, i == len(g) - 1, len(g) - 1 - i, nombres.corto(r.away if casa else r.home), gf, ga, casa,
+                            f"{r.date:%d/%m}", slug(r.match_id) if r.season == m.season.max() else ""))
     chips = "".join(out[::-1] if side == "h" else out)   # el más reciente, junto al escudo
     return chips, season_stats(team, kn)
 
@@ -8455,7 +8462,7 @@ _re_int = re.compile(r"<!--INT-->.*?<!--/INT-->", re.S)
 # Un solo panel, con la pestaña Interno dentro (pedido el 7/12/2026 para no compilar ni publicar dos veces). El día que
 # se monte la web se pone a False: la salida pública vuelve a ir sin lo que hay entre las marcas INT y la completa se
 # escribe aparte en `interno/panel.html`.
-PANEL_UNICO = True
+PANEL_UNICO = False   # 18/12/2026: Interno sale de los paneles; la versión completa se publica en una página aparte, solo del dueño
 
 # Fichas montadas al abrirlas (punto 29, aprobado el 11/12/2026). Cada ficha cerrada (partido, crónica, equipo,
 # entrenador) va dentro de un <template data-sec="id"> y el navegador no la monta hasta que se abre: en un móvil con el
@@ -8829,6 +8836,15 @@ def build_report(days_ahead: int = 10, lo: float = 2.0, hi: float = 4.0, res: di
         completo = completo.replace(f"<title>{liga_} · Al Segundo Palo</title>", f"<title>Interno {liga_}</title>", 1)
         if config.WEB:   # en la web, lo que se guardaba con claude.use va al almacén propio (futbol/web_api.py)
             completo = _web.con_shim(completo, config.LIGA)
+        else:   # la página «Interno» (artifact privado): Primera en la raíz y Segunda en segunda/; abre en Interno
+            sel = ("<nav class='int-liga' aria-label='Liga'>"
+                   + ("<a href='../index.html#v-interno'>Primera</a><b>Segunda</b>" if config.SEGUNDA else "<b>Primera</b><a href='segunda/panel.html#v-interno'>Segunda</a>")
+                   + "</nav><style>.int-liga{display:flex;gap:6px;margin:0 0 14px}.int-liga>*{font:700 12px/1 var(--etiqueta,'Roboto Condensed',sans-serif);"
+                   "letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:4px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}"
+                   ".int-liga b{background:var(--marino,#13294b);color:#fff}.int-liga a{background:#fff;color:var(--marino,#13294b);box-shadow:0 1px 3px rgba(0,0,0,.12);text-decoration:none}"
+                   ".int-liga a:hover{background:#eef2f7}</style>")
+            completo = completo.replace('<div class="jh"><h1>Interno</h1></div>', '<div class="jh"><h1>Interno</h1></div>' + sel, 1)
+            completo = completo.replace("</body>", "<script>if(!location.hash||location.hash=='#')location.replace('#v-interno');</script></body>", 1)
         (interno / "panel.html").write_text(completo, encoding="utf-8")
     from . import fotos
     fotos.copy_to(config.REPORTS_DIR)

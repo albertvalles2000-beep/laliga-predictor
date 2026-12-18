@@ -20,11 +20,11 @@ cambia, se pasa `python3 .claude/hooks/prueba_guarda.py`.
   aciertos del tipo «2 de 4» en las páginas públicas (pedido el 6/12/2026: «queremos quedar bien»). Se puede no
   enseñar un dato; no se inventa ni se enseñan solo los aciertos como si fueran el balance. El balance completo se
   sigue en Interno.
-- Un solo panel por liga, con la pestaña Interno dentro (pedido el 7/12/2026: «de momento no hace falta tener 3
-  distintos… si no gastamos mucho»). Primera y Segunda vuelven a llevar Interno, «Partido completo» y los recuentos
-  nuestros; no se compila ni se publica versión interna aparte. Cuando se haga la web se separa otra vez
-  (`PANEL_UNICO = False` en `futbol/report.py`; lo interno va entre `<!--INT-->` y `<!--/INT-->`). Portada, Quiniela y
-  Liga F siguen sin recuentos nuestros.
+- Interno aparte (18/12/2026, pedido suyo: «Página aparte solo tuya»): Primera y Segunda ya **no** llevan la pestaña
+  Interno ni los recuentos nuestros. `PANEL_UNICO = False` en `futbol/report.py`: lo que va entre `<!--INT-->` y
+  `<!--/INT-->` sale del panel público y el completo se escribe en `reports[/segunda]/interno/panel.html`, que va al
+  artifact privado **Interno** (https://claude.ai/artifact/MmNbaUo5fjmMoyYiqFxJYs; Segunda dentro, en `segunda/`). No
+  se comparte ni se enlaza desde lo público. Portada, Quiniela y Liga F siguen sin recuentos nuestros.
 - «La jornada en cinco líneas» cuenta el fútbol de la jornada (quién sube y baja, sorpresas, goleadas, rachas) y no
   habla de nosotros; la Portada no marca con ✓ o ✗ los resultados y lleva un selector de liga (6/12/2026).
 - Quiere toda la página dinámica, visual, interactiva y sin frases que suenen a máquina (6/12/2026).

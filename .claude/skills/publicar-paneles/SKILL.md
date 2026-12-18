@@ -47,15 +47,20 @@ cada fichero a una carpeta **nueva** del scratchpad (`mkdir -p` y `cp`; nunca `r
 
 **Fotos de estadios.** Hay hasta tres por estadio (`<equipo>.jpg`, `--2`, `--3`); qué foto usa la ficha de partido, la Portada y la ficha de equipo, y el encuadre de cada una, lo dice `data/fotos/encuadres.json` (`fotos.variante`, `fotos.estilo`). Primera, Segunda y Portada nombran fotos: si una es nueva, ha cambiado o el panel no la tenía publicada, se añade a `files` del panel que la nombra (`grep -o "fotos/[a-z0-9-]*\.jpg" <panel> | sort -u`, comparado con `action: list`, `scope: files` del artifact); las que ya están publicadas y no han cambiado no hace falta reenviarlas.
 
-**Un solo panel, con Interno dentro (decidido por el usuario el 7/12/2026).** Mientras no haya web, los paneles de
-Primera y Segunda llevan la pestaña Interno, «Partido completo» y los recuentos nuestros: `report` escribe un único
-`panel.html` por liga (`PANEL_UNICO = True` en `futbol/report.py`) y no hay versión interna aparte. El usuario sabe
-que lo ve quien tenga invitación a esos paneles. Los dos artifacts internos antiguos (Interno Primera e
-Interno Segunda) se borraron el 13/12/2026 a petición del usuario; cuando se haga la web, lo interno irá en páginas nuevas.
+**Interno, en su artifact privado (decidido por el usuario el 18/12/2026).** Primera y Segunda se compilan con
+`PANEL_UNICO = False` (`futbol/report.py`): el panel público sale sin la pestaña Interno, sin «Partido completo» y sin
+recuentos nuestros, y el completo se escribe en `reports/interno/panel.html` y `reports/segunda/interno/panel.html`.
+Los dos van a un solo artifact privado, **Interno** (https://claude.ai/artifact/MmNbaUo5fjmMoyYiqFxJYs), que no se
+comparte ni se enlaza desde lo público:
 
-- Portada, Quiniela y Liga F siguen sin recuentos nuestros ni enlaces a Interno.
-- El día que se monte la web: `PANEL_UNICO = False`. Entonces lo que va entre `<!--INT-->` y `<!--/INT-->` sale del
-  panel público y el completo se escribe en `reports[/segunda]/interno/panel.html`, que no se comparte ni se enlaza.
+- `index.html` ← `reports/interno/panel.html` (es el `file_path`), con `archivo/`, `jugadores/`, `onces/` y `tiros/`
+  de la temporada copiados de `reports/` como en Primera.
+- `segunda/panel.html` ← `reports/segunda/interno/panel.html` con `<!doctype html>` delante (es una página de `files`),
+  y `segunda/archivo/`, `segunda/jugadores/` y `segunda/onces/` de la temporada desde `reports/segunda/`.
+- Las temporadas pasadas y las fotos ya están dentro (copiadas en el servidor el 18/12); solo se reenvía lo que cambie.
+  Una foto nueva se copia con `{"artifact": <url del panel público>, "path": "fotos/<equipo>.jpg"}`.
+- Se actualiza cada vez que se actualizan Primera o Segunda. Portada, Quiniela y Liga F siguen sin recuentos nuestros
+  ni enlaces a Interno.
 
 
 ## 4. En el servidor (`LAB_WEB=1`)
@@ -78,7 +83,7 @@ y Caddy la sirve. Se nota porque la variable `LAB_WEB` vale `1` (la ponen `scrip
 
 - Publicar un panel con errores de `comprobar` que dependan de nosotros, o con probabilidades incoherentes.
 - Pasar `capabilities` al publicar, o publicar sin `url` (crearía un artifact nuevo).
-- Con la web montada (`PANEL_UNICO = False`): publicar el panel interno en un artifact público, compartirlo o enlazarlo.
+- Publicar el panel interno en otro artifact que no sea Interno, compartirlo o enlazarlo desde lo público.
 - `git add -A` o listas de ficheros generadas con un comando; `rm -rf` con variables. Las dos cosas, y tocar a mano una previa o
   crónica sellada, las corta el guardián (`.claude/hooks/guarda.py`): si una orden sale rechazada con «Regla del
   Laboratorio», se corrige la orden; no se rodea.

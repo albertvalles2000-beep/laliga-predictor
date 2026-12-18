@@ -225,14 +225,13 @@ def team_page(team: str, matches: pd.DataFrame, T: pd.DataFrame, ref: pd.DataFra
         k = "G" if gf > ga else ("E" if gf == ga else "P")
         seq.append(k)
         riv = r.away if casa else r.home
-        tits.append(f"{ {'G': 'Ganó', 'E': 'Empató', 'P': 'Perdió'}[k]} {int(gf)}-{int(ga)} "
-                    f"{'contra ' + N.el(riv) if casa else 'en el campo ' + N.del_(riv)} ({pd.Timestamp(r.date):%d/%m})")
+        tits.append((N.corto(riv), int(gf), int(ga), casa, f"{pd.Timestamp(r.date):%d/%m}", R.slug(r.match_id)))
         g_ += k == "G"; e_ += k == "E"; p_ += k == "P"
     st = {**S, "pj": len(pl), "g": g_, "e": e_, "p": p_} if S else {}
     form5 = sum(3 if k == "G" else 1 if k == "E" else 0 for k in seq[-5:]) if seq else None
     # racha: solo el color (la letra y el partido, en el title), el último junto al escudo y resaltado, como en Jornada
-    chips = "".join(f"<i class='f{k}{' ult' if i == 0 else ''}' role='img' title='{e(t)}' aria-label='{e(t)}'></i>"
-                    for i, (k, t) in enumerate(list(zip(seq, tits))[-5:][::-1]))
+    from .tema import fm_i     # 18/12/2026: letra V/E/D y globo con los cinco partidos
+    chips = "".join(fm_i(k, i == 0, i, *t) for i, (k, t) in enumerate(list(zip(seq, tits))[-5:][::-1]))
     P = LE.profile(T, team, today + pd.Timedelta(days=1)) or {}
     P = {k: (v if (k not in dict((c, 1) for c, *_ in PERFIL) or k in tab.columns) else np.nan) for k, v in P.items()}
     if not (P.get("xg") == P.get("xg") and (P.get("xg") or 0) > 0.3):   # sin xG no hay «marca más de lo que genera»
