@@ -2338,10 +2338,10 @@ def mini_linea_de(marcas: list, home: str, away: str, clase: str = "lcl", ch: fl
     def caja(g):
         w, c = ancho(g), (g["a"] + g["b"]) / 2
         if c + w / 2 > 100:
-            return 100 - w, 100, "mr"
+            return 100 - w, 100, "lcl-mr"
         if c - w / 2 < 0:
-            return 0, w, "ml"
-        return c - w / 2, c + w / 2, "mc"
+            return 0, w, "lcl-ml"
+        return c - w / 2, c + w / 2, "lcl-mc"
 
     filas = {"home": [], "away": []}
     for lado, pos, k, mn, tit in marcas:
@@ -2356,8 +2356,8 @@ def mini_linea_de(marcas: list, home: str, away: str, clase: str = "lcl", ch: fl
     for lado, f in filas.items():
         for g in f:
             x0, x1, al = caja(g)
-            st = "right:0" if al == "mr" else "left:0" if al == "ml" else f"left:{(g['a'] + g['b']) / 2:.1f}%"
-            txt = " · ".join(f"<span class='mro'>{e(m)}</span>" if k == "r" else e(m) for m, k in g["p"])
+            st = "right:0" if al == "lcl-mr" else "left:0" if al == "lcl-ml" else f"left:{(g['a'] + g['b']) / 2:.1f}%"
+            txt = " · ".join(f"<span class='lcl-ro'>{e(m)}</span>" if k == "r" else e(m) for m, k in g["p"])
             h += f"<em class='lcl-m {'up' if lado == 'home' else 'dn'} {al}' style='{st}'>{txt}</em>"
     return (f"<div class='{clase}' role='img' aria-label='La línea del partido: los goles del {e(N.corto(home))} arriba y los del "
             f"{e(N.corto(away))} abajo'><div class='lcl-t'><b></b>{h}</div>"
@@ -2580,8 +2580,8 @@ COL_CSS = """
 .lcl-k i { position: absolute; left: -4px; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #12263a; }
 .lcl-k.r i { left: -3px; top: 18.5px; width: 6px; height: 9px; border-radius: 1px; background: #e0413a; box-shadow: none; }
 .lcl-m { position: absolute; font: 600 10.5px/1 var(--cond, var(--display)); font-style: normal; color: #f0b23e; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lcl-m.mc { transform: translateX(-50%); } .lcl-m.up { top: 3px; } .lcl-m.dn { bottom: 3px; }
-.lcl-m .mro { color: #ffb3ae; }
+.lcl-m.lcl-mc { transform: translateX(-50%); } .lcl-m.up { top: 3px; } .lcl-m.dn { bottom: 3px; }
+.lcl-m .lcl-ro { color: #ffb3ae; }
 .lcl-x { display: flex; justify-content: space-between; margin-top: 3px; font: 500 9.5px var(--cond, var(--display)); letter-spacing: .05em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .lc-gls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; font-size: 12px; line-height: 1.35; }
 .lc-gls > div { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1px; }
